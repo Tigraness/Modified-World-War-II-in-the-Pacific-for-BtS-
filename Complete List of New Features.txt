@@ -59,7 +59,7 @@ AIR WAR
 - Air Transport building: +1 aircraft and allows airlifts (one per team) [*]
 - Torpedo and dive bombers have a higher evasion chance
 - British carriers take 50% less damage from air attacks (armoured flight decks)
-- One-shot (Gaius's "lucky hit"): planes with an air combat limit of 50 or more can damage ships to 100% and sink them; every air strike on a ship sinks it outright 6% of the time (12% with Surprise). Gaius had 10%/20% [DLL] [*] [needs test]
+- One-shot (Gaius's "lucky hit"): planes with an air combat limit of 50 or more can damage ships to 100% and sink them; every air strike on a ship sinks it outright 5% of the time (10% with Surprise). Gaius had 10%/20% [DLL] [*] [needs test]
 - A plane that sinks a ship gets the kill and 2 experience (the 2011 DLL credited nobody) [DLL] [*] [needs test]
 - Air attacks on ships (air strikes and Port Airbomb) miss 20% of the time; hits deal 1 to 3 times normal air strike damage, so damage varies from hit to hit [DLL] [*] [needs test]
 - All one-shot numbers are in GlobalDefinesAlt.xml [*]
@@ -69,7 +69,7 @@ BOMBING MISSIONS
 - Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]
 - Airbomb Buildings destroys a civil building 50% of the time, with a 40% chance to kill 1 population [DLL] [*] [needs test]
 - Airbomb Factories destroys a production building 35% of the time, with a 20% chance to kill 1 population [DLL] [*] [needs test]
-- Port Airbomb hits a random enemy ship in port with the same damage rule as an air strike at sea (ships can be damaged to 100%), then a one-shot sinks it, damaged or not, 12% of the time (24% with Surprise). Gaius had 20%/40% [DLL] [*] [needs test]
+- Port Airbomb hits a random enemy ship in port with the same damage rule as an air strike at sea (ships can be damaged to 100%), then a one-shot sinks it, damaged or not, 10% of the time (20% with Surprise). Gaius had 20%/40% [DLL] [*] [needs test]
 - Port Airbomb kills 1 population 20% of the time on every raid on a city [DLL] [*] [needs test]
 - Port Airbomb needs the target port in sight first (Gaius's Beta 2 anti-exploit rule) [DLL] [needs test]
 - Strategic Airbomb destroys 25% of the hammers in the city's current build 50% of the time, with a 20% chance to kill 1 population; it only touches the target city [DLL] [needs test]

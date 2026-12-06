@@ -20,11 +20,11 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_ONE_SHOT_CHANCE</DefineName>
-		<iDefineIntVal>6</iDefineIntVal>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_ONE_SHOT_SURPRISE_CHANCE</DefineName>
-		<iDefineIntVal>12</iDefineIntVal>
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_SINK_SHIP_XP</DefineName>
@@ -33,11 +33,11 @@
 	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance of a one-shot: the bombed ship (damaged or not) sinks outright (second value with Surprise), and that a raid on a city kills 1 population. -->
 	<Define>
 		<DefineName>WW2_PORT_ONE_SHOT_CHANCE</DefineName>
-		<iDefineIntVal>12</iDefineIntVal>
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_PORT_ONE_SHOT_SURPRISE_CHANCE</DefineName>
-		<iDefineIntVal>24</iDefineIntVal>
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_PORT_POP_LOSS_CHANCE</DefineName>

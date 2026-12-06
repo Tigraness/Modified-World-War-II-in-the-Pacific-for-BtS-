@@ -12325,8 +12325,8 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 /* Replaces DCM 2.6's "critical hit" (Ninja2), whose defines the mod never set.                 */
 /* A plane whose air combat limit is at least WW2_SHIP_SINK_MIN_AIR_LIMIT (50, which covers    */
 /* every bomber and fighter in the mod) can damage a ship all the way to 100%, so ships can be */
-/* sunk, and gets a one-shot roll that sinks the ship outright: WW2_ONE_SHOT_CHANCE (6%), or  */
-/* WW2_ONE_SHOT_SURPRISE_CHANCE (12%) if the plane has the Surprise promotion (2011: 10/20%).  */
+/* sunk, and gets a one-shot roll that sinks the ship outright: WW2_ONE_SHOT_CHANCE (5%), or  */
+/* WW2_ONE_SHOT_SURPRISE_CHANCE (10%) if the plane has the Surprise promotion (2011: 10/20%).  */
 /* Same rule as Gaius Octavius's 2011 DLL, except the plane now gets the kill and experience.  */
 /************************************************************************************************/
 	int iAirLimit = airCombatLimit();
@@ -12342,7 +12342,7 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 	{
 		iAirLimit = pDefender->maxHitPoints();
 
-		int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_ONE_SHOT_SURPRISE_CHANCE", 12) : getWW2Define("WW2_ONE_SHOT_CHANCE", 6);
+		int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_ONE_SHOT_SURPRISE_CHANCE", 10) : getWW2Define("WW2_ONE_SHOT_CHANCE", 5);
 		bLuckyHit = rollWW2Chance(iLuckyChance, "One-shot");
 	}
 
@@ -13966,8 +13966,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 /* WWII in the Pacific+ (Tigranes): Port Airbomb                                               */
 /* Picks one enemy ship on the target plot at random. Damage follows the same rule as an air  */
 /* strike at sea (ships can be damaged to 100%). Then a roll sinks the ship                    */
-/* outright (one-shot, any ship, damaged or not): WW2_PORT_ONE_SHOT_CHANCE (12%), or           */
-/* WW2_PORT_ONE_SHOT_SURPRISE_CHANCE (24%) with Surprise (2011 DLL: 20/40%). A sunk ship gives */
+/* outright (one-shot, any ship, damaged or not): WW2_PORT_ONE_SHOT_CHANCE (10%), or           */
+/* WW2_PORT_ONE_SHOT_SURPRISE_CHANCE (20%) with Surprise (2011 DLL: 20/40%). A sunk ship gives */
 /* the plane the kill and XP.                                                                  */
 /* Also fixes two DCM 2.6 faults: the "no ship" branch read a null unit (crash), and the       */
 /* messages passed their names in an order that did not match the mod's text.                 */
@@ -14016,7 +14016,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 		}
 		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iPortAirLimit));
 
-		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 24) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 12);
+		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 20) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 10);
 		if (!bMissed && rollWW2Chance(iSinkChance, "Port airbomb sink"))
 		{
 			iUnitDamage = pUnit->maxHitPoints();
