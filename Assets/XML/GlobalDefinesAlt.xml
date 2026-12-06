@@ -30,4 +30,17 @@
 		<DefineName>WW2_SINK_SHIP_XP</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance that the bombed ship sinks outright (second value with Surprise), and that a raid on a city kills 1 population. -->
+	<Define>
+		<DefineName>WW2_PORT_SINK_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PORT_SINK_SURPRISE_CHANCE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PORT_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 </Civ4Defines>
