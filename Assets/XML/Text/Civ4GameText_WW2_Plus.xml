@@ -3,19 +3,19 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LUCKY_HIT_YOU</Tag>
-		<English>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</English>
-		<French>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</French>
-		<German>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</German>
-		<Italian>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</Italian>
-		<Spanish>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+		<English>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LUCKY_HIT_ENEMY</Tag>
-		<English>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</English>
-		<French>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</French>
-		<German>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</German>
-		<Italian>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
-		<Spanish>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+		<English>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_YOU</Tag>

@@ -13,31 +13,31 @@
 		<DefineName>DCM_RANGE_BOMBARD</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): Lucky Strike. Planes with an air combat limit of at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage ships to 100% (sunk). After each air strike on a ship they roll a lucky hit (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship. -->
+	<!-- WWII in the Pacific+ (Tigranes): One-shot. Planes with an air combat limit of at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage ships to 100% (sunk). After each air strike on a ship they roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship. -->
 	<Define>
 		<DefineName>WW2_SHIP_SINK_MIN_AIR_LIMIT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>WW2_LUCKY_HIT_CHANCE</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<DefineName>WW2_ONE_SHOT_CHANCE</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>WW2_LUCKY_HIT_SURPRISE_CHANCE</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<DefineName>WW2_ONE_SHOT_SURPRISE_CHANCE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_SINK_SHIP_XP</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance that the bombed ship sinks outright (second value with Surprise), and that a raid on a city kills 1 population. -->
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance of a one-shot: the bombed ship (damaged or not) sinks outright (second value with Surprise), and that a raid on a city kills 1 population. -->
 	<Define>
-		<DefineName>WW2_PORT_SINK_CHANCE</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<DefineName>WW2_PORT_ONE_SHOT_CHANCE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>WW2_PORT_SINK_SURPRISE_CHANCE</DefineName>
-		<iDefineIntVal>40</iDefineIntVal>
+		<DefineName>WW2_PORT_ONE_SHOT_SURPRISE_CHANCE</DefineName>
+		<iDefineIntVal>24</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_PORT_POP_LOSS_CHANCE</DefineName>
