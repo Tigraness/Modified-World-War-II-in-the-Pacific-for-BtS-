@@ -15,8 +15,13 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - Strings inside it show it is based on the Unofficial 3.19 Patch v1.20 plus Dale's Combat
   Mod, with the mod author's own changes (air combat, manpower, amphibious landing
   penalty, port-only repairs).
-- C++ source is NOT in this repository yet. Do not change the DLL until matching source
-  is added under `CvGameCoreDLL/`.
+- The original author (Gaius Octavius) never released this C++ source. Searched Dec 2026:
+  all 40 pages of the CivFanatics thread, his six resources, and the user's own posts and
+  messages. Don't repeat that search.
+- Plan: rebuild from Dale's Combat Mod v2.6 for BtS 3.19 (source included in the mod's
+  `C++ Changed` folder), which fixes the strategic-bombing bug that can block all
+  building in a civ, then re-implement the scenario's custom rules on top. Work on a
+  branch; keep `main` playable.
 
 ## Building (cloud, Linux)
 - `tools/setup-wine.sh` installs WineHQ stable (11.x). Ubuntu's own wine 9.0 package
