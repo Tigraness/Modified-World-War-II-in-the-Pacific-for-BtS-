@@ -13983,21 +13983,28 @@ bool CvUnit::airBomb4(int iX, int iY)
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
 		if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead())
 		{
-			iCount++;
+			// Balance (Tigranes): pilots go for the biggest ships. Each ship's chance to be picked is
+			// proportional to its strength (battleship 52, cruiser 40, destroyer 30, transport 16), unless
+			// WW2_PORT_TARGET_BY_SIZE is 0, which picks every ship with the same chance (DCM 2.6).
+			iCount += (getWW2Define("WW2_PORT_TARGET_BY_SIZE", 1) != 0) ? std::max(1, pLoopUnit->baseCombatStr()) : 1;
 		}
 	}
 	if (iCount > 0)
 	{
-		iCount = (GC.getGameINLINE().getSorenRandNum(iCount, "Choose ship") + 1);
+		iCount = GC.getGameINLINE().getSorenRandNum(iCount, "Choose ship");
 		pUnitNode = pPlot->headUnitNode();
-		while (iCount > 0 && pUnitNode != NULL)
+		while (pUnitNode != NULL)
 		{
 			pLoopUnit = ::getUnit(pUnitNode->m_data);
 			pUnitNode = pPlot->nextUnitNode(pUnitNode);
 			if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead())
 			{
-				iCount--;
 				pUnit = pLoopUnit;
+				iCount -= (getWW2Define("WW2_PORT_TARGET_BY_SIZE", 1) != 0) ? std::max(1, pLoopUnit->baseCombatStr()) : 1;
+				if (iCount < 0)
+				{
+					break;
+				}
 			}
 		}
 	}

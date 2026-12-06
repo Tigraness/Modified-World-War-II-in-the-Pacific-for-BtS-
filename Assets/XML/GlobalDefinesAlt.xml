@@ -86,4 +86,9 @@
 		<DefineName>WW2_SHIP_DAMAGE_MAX_PERCENT</DefineName>
 		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb target. 1 = a ship's chance to be picked is proportional to its strength (big ships first); 0 = every ship has the same chance. -->
+	<Define>
+		<DefineName>WW2_PORT_TARGET_BY_SIZE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>
