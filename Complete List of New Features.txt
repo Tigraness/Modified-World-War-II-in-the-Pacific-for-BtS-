@@ -68,7 +68,7 @@ BOMBING MISSIONS
 - Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]
 - Airbomb Buildings destroys a civil building 50% of the time, with a 40% chance to kill 1 population [DLL] [*] [needs test]
 - Airbomb Factories destroys a production building 35% of the time, with a 20% chance to kill 1 population [DLL] [*] [needs test]
-- Port Airbomb hits a random enemy ship in port for 2 to 4 times normal air damage, capped at the plane's limit; a ship that was already damaged (50% or more) sinks 15% of the time (25% with Surprise). Gaius had 20%/40% on any ship [DLL] [*] [needs test]
+- Port Airbomb hits a random enemy ship in port for 2 to 4 times normal air damage, capped at the plane's limit, then sinks it 20% of the time (40% with Surprise) [DLL] [needs test]
 - Port Airbomb kills 1 population 20% of the time on every raid on a city [DLL] [*] [needs test]
 - Port Airbomb needs the target port in sight first (Gaius's Beta 2 anti-exploit rule) [DLL] [needs test]
 - Strategic Airbomb destroys 25% of the hammers in the city's current build 50% of the time, with a 20% chance to kill 1 population; it only touches the target city [DLL] [needs test]
