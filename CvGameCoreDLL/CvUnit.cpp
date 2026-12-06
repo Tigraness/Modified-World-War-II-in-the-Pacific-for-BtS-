@@ -13942,8 +13942,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes): Port Airbomb                                               */
-/* Picks one enemy ship on the target plot at random. Damage is 2 to 4 times the plane's air   */
-/* strike damage (DCM 2.6), capped at the plane's air combat limit. Then a roll sinks the ship */
+/* Picks one enemy ship on the target plot at random. Damage follows the same rule as an air  */
+/* strike at sea (ships can be damaged to 100%). Then a roll sinks the ship                    */
 /* outright (one-shot, any ship, damaged or not): WW2_PORT_ONE_SHOT_CHANCE (12%), or           */
 /* WW2_PORT_ONE_SHOT_SURPRISE_CHANCE (24%) with Surprise (2011 DLL: 20/40%). A sunk ship gives */
 /* the plane the kill and XP.                                                                  */
@@ -13980,8 +13980,16 @@ bool CvUnit::airBomb4(int iX, int iY)
 
 	if (pUnit != NULL)
 	{
-		iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
-		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), airCombatLimit()));
+		// Same damage rule as an air strike at sea (Tigranes): normal air strike damage, and a plane whose air
+		// combat limit is at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage the ship all the way to 100%. DCM 2.6
+		// dealt 2 to 4 times the damage but stopped at the plane's limit, so ships in port never fell below 50%.
+		iDamage = airCombatDamage(pUnit);
+		int iPortAirLimit = airCombatLimit();
+		if (airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
+		{
+			iPortAirLimit = pUnit->maxHitPoints();
+		}
+		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iPortAirLimit));
 
 		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 24) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 12);
 		if (rollWW2Chance(iSinkChance, "Port airbomb sink"))
