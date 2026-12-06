@@ -83,6 +83,18 @@ static int rollWW2ShipDamage(int iBaseDamage, bool& bMissed)
 	return std::max(1, (iBaseDamage * iPercent) / 100);
 }
 
+// Civilian losses from stray bombs (Tigranes): rare for tactical planes (fighters, dive, torpedo and carrier
+// planes): WW2_TACTICAL_POP_LOSS_CHANCE (2%). Strategic bombers, the planes that can fly Strategic Airbomb
+// (bDCMAirBomb5), keep each mission's own chance (szDefine).
+static int getWW2PopLossChance(const CvUnit* pPlane, const char* szDefine, int iDefault)
+{
+	if (GC.getUnitInfo(pPlane->getUnitType()).getDCMAirBomb5())
+	{
+		return getWW2Define(szDefine, iDefault);
+	}
+	return getWW2Define("WW2_TACTICAL_POP_LOSS_CHANCE", 2);
+}
+
 // Experience for a plane that sinks a ship (stock air strikes and DCM bombing give none).
 static void giveWW2SinkExperience(CvUnit* pPlane, const CvPlot* pPlot)
 {
@@ -13622,7 +13634,7 @@ bool CvUnit::airBomb2(int iX, int iY)
 			}
 			if(pCity->getPopulation() > 1)
 			{
-				if (rollWW2Chance(getWW2Define("WW2_AIRBOMB2_POP_LOSS_CHANCE", 40), "Airbomb population"))
+				if (rollWW2Chance(getWW2PopLossChance(this, "WW2_AIRBOMB2_POP_LOSS_CHANCE", 40), "Airbomb population"))
 				{
 					pCity->changePopulation(-1);
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
@@ -13805,7 +13817,7 @@ bool CvUnit::airBomb3(int iX, int iY)
 
 			if(pCity->getPopulation() > 1)
 			{
-				if (rollWW2Chance(getWW2Define("WW2_AIRBOMB3_POP_LOSS_CHANCE", 20), "Airbomb population"))
+				if (rollWW2Chance(getWW2PopLossChance(this, "WW2_AIRBOMB3_POP_LOSS_CHANCE", 20), "Airbomb population"))
 				{
 					pCity->changePopulation(-1);
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
@@ -14064,7 +14076,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 	// Stray bombs: a port raid on a city can kill civilians, whether or not a ship was hit.
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
-		if (rollWW2Chance(getWW2Define("WW2_PORT_POP_LOSS_CHANCE", 20), "Airbomb population"))
+		if (rollWW2Chance(getWW2PopLossChance(this, "WW2_PORT_POP_LOSS_CHANCE", 20), "Airbomb population"))
 		{
 			pCity->changePopulation(-1);
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
@@ -14204,7 +14216,7 @@ bool CvUnit::airBomb5(int iX, int iY)
 		}
 		if(pCity->getPopulation() > 1)
 		{
-			if (rollWW2Chance(getWW2Define("WW2_AIRBOMB5_POP_LOSS_CHANCE", 20), "Airbomb population"))
+			if (rollWW2Chance(getWW2PopLossChance(this, "WW2_AIRBOMB5_POP_LOSS_CHANCE", 20), "Airbomb population"))
 			{
 				pCity->changePopulation(-1);
 						
