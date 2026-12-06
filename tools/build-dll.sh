@@ -18,8 +18,10 @@ export LIB="$(w "$TOOLKIT/lib");$(w "$PSDK/lib");$(w "$CIV4LIB/Boost-1.32.0/libs
 # Wine needs a per-user runtime folder, or wineserver 9.0 crashes with "free(): invalid pointer".
 [ -d "/run/user/$(id -u)" ] || { sudo mkdir -p "/run/user/$(id -u)" && sudo chown "$(id -u)" "/run/user/$(id -u)" && sudo chmod 700 "/run/user/$(id -u)"; }
 
-# Release flags, taken from Nightinggale's Civ4 SDK makefile.
-CFLAGS="/nologo /MD /O2 /Oy /Oi /G7 /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS /DNDEBUG /DFINAL_RELEASE /GR /Gy /W3 /EHsc /Gd /Gm-"
+# Release flags, taken from Nightinggale's Civ4 SDK makefile, minus /G7: Gaius's DLL was built
+# without it (its code uses inc/imul where /G7 emits add/lea), and matching his flags lets
+# tools/compare-dll.py line up our functions with his. Set EXTRA_CFLAGS=/G7 to put it back.
+CFLAGS="/nologo /MD /O2 /Oy /Oi ${EXTRA_CFLAGS:-} /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS /DNDEBUG /DFINAL_RELEASE /GR /Gy /W3 /EHsc /Gd /Gm-"
 PCH="$(w "$OUT/obj/CvGameCoreDLL.pch")"
 cd "$SRC"
 
