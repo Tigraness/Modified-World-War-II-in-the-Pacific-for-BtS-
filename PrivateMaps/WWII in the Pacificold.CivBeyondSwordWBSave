@@ -23,7 +23,7 @@ BeginGame
 	TargetScore=20
 	StartYear=1941
 	Description=TXT_KEY_WWIIPAC_DESC
-	ModPath=Mods\WWII in the Pacific
+	ModPath=Mods\WWII in the Pacific+
 EndGame
 BeginTeam
 	TeamID=0
