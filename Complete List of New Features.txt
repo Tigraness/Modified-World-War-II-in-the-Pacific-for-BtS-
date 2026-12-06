@@ -47,6 +47,7 @@ SCENARIO AND VICTORY
 - More historical cities [*]
 - Cities can be liberated to India [*]
 - The Nationalist (KMT) and Communist (CCP) Chinese start at war [*]
+- Chinese Civil War scenario: a second map built on the same rules, a base for a follow-up "duel" sequel set after 1945 [*]
 - Scenario maps switch on DCM air bombing and ranged bombard through game options (needed by DCM 2.6) [*]
 
 AIR WAR
