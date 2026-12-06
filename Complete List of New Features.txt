@@ -2,6 +2,7 @@ WWII in the Pacific+
 Complete List of New Features (compared with the standard rules of Civilization IV: Beyond the Sword 3.19)
 
 Based on "World War II in the Pacific" Public Beta 2 by Gaius Octavius, retouched by Tigranes.
+Developed by Tigranes together with Claude (Anthropic's AI), who co-designed the new rules and wrote and built the new DLL.
 The new game DLL is built from Dale's Combat Mod (DCM) 2.6 on top of BtS 3.19.
 
 HOW TO READ THIS LIST

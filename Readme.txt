@@ -1,4 +1,17 @@
 =======================================
+WWII in the Pacific+
+=======================================
+
+Credits
+- Gaius Octavius: original author of "World War II in the Pacific" (his readme follows below)
+- Tigranes: lead developer of WWII in the Pacific+, rules, maps and testing
+- Claude (Anthropic's AI): co-developer; new rules, the rebuilt game DLL and its cloud build
+- Dale: Dale's Combat Mod 2.6, the base of the new DLL
+
+See "Complete List of New Features.txt" for everything that differs from standard BtS 3.19.
+
+
+=======================================
 World War II in the Pacific
 Public Beta 2 for Beyond the Sword 3.19
 =======================================
