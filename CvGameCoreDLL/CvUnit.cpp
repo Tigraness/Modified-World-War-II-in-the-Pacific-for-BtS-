@@ -13578,27 +13578,29 @@ bool CvUnit::airBomb2(int iX, int iY)
 			iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
 			build = buildingList.nodeNum(iI)->m_data;
 
-			if (pCity->getNumRealBuilding((BuildingTypes)build) > 0)
+			// WWII in the Pacific+ (Tigranes): the raid only destroys the building WW2_AIRBOMB2_CHANCE percent of the time
+			// (DCM 2.6 always destroyed it, so its "failed" messages could never show).
+			if (pCity->getNumRealBuilding((BuildingTypes)build) > 0 && rollWW2Chance(getWW2Define("WW2_AIRBOMB2_CHANCE", 50), "Airbomb civil building hit"))
 			{
 				pCity->setNumRealBuilding((BuildingTypes)build, 0);
 		
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB2SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB2SUCCESS", GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 					
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2SUCCESS", GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, GC.getBuildingInfo((BuildingTypes)build).getArtInfo()->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			} 
 			else 
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB2FAIL", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB2FAIL", pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 					
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2FAIL", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2FAIL", pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			}
 			if(pCity->getPopulation() > 1)
 			{
-				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 2)
+				if (rollWW2Chance(getWW2Define("WW2_AIRBOMB2_POP_LOSS_CHANCE", 40), "Airbomb population"))
 				{
 					pCity->changePopulation(-1);
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
@@ -13758,28 +13760,30 @@ bool CvUnit::airBomb3(int iX, int iY)
 			iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
 			build = buildingList.nodeNum(iI)->m_data;
 
-			if (pCity->getNumRealBuilding((BuildingTypes)build) > 0)
+			// WWII in the Pacific+ (Tigranes): the raid only destroys the building WW2_AIRBOMB3_CHANCE percent of the time
+			// (DCM 2.6 always destroyed it, so its "failed" messages could never show).
+			if (pCity->getNumRealBuilding((BuildingTypes)build) > 0 && rollWW2Chance(getWW2Define("WW2_AIRBOMB3_CHANCE", 35), "Airbomb production building hit"))
 			{
 				pCity->setNumRealBuilding((BuildingTypes)build, 0);
 				
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB3SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB3SUCCESS", GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 					
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB3SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB3SUCCESS", GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, GC.getBuildingInfo((BuildingTypes)build).getArtInfo()->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			} 
 			else 
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB3FAIL", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB3FAIL", pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 					
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB3FAIL", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB3FAIL", pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			}
 
 			if(pCity->getPopulation() > 1)
 			{
-				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 1)
+				if (rollWW2Chance(getWW2Define("WW2_AIRBOMB3_POP_LOSS_CHANCE", 20), "Airbomb population"))
 				{
 					pCity->changePopulation(-1);
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());

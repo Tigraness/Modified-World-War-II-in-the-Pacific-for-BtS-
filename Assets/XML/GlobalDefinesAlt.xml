@@ -43,4 +43,21 @@
 		<DefineName>WW2_PORT_POP_LOSS_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Airbomb Buildings (2) and Airbomb Factories (3). Percent chance that the raid destroys the chosen building, and that it kills 1 population. -->
+	<Define>
+		<DefineName>WW2_AIRBOMB2_CHANCE</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB2_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB3_CHANCE</DefineName>
+		<iDefineIntVal>35</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB3_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 </Civ4Defines>
