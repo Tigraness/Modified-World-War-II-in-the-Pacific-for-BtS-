@@ -30,8 +30,10 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - `tools/setup-toolchain.sh`: VC++ Toolkit 2003 + Windows SDK (unpacked from the
   SourceForge Civ4 SDK installer), Boost 1.32 and Python 2.4, into ~/civ4sdk.
 - `tools/compat/sal.h`: empty SAL macros so VC 7.1 can read the newer SDK headers.
-- `tools/build-dll.sh <src> <out>`: Release build, about 1-2 minutes. Stock BtS 3.19
-  source builds with 0 errors.
+- `tools/build-dll.sh CvGameCoreDLL <out>`: Release build, about 1-2 minutes.
+- `CvGameCoreDLL/` (branch dcm-2.6-rebuild): stock 3.19 source + DCM 2.6's 13 changed
+  files, each committed unmodified. Builds with 0 errors/warnings; the DLL is within
+  4 KB of DCM's own and imports the same libraries.
 
 ## Working rules
 - Commit the unmodified original before changing anything; one fix per commit, with a
