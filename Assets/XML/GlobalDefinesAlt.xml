@@ -30,18 +30,22 @@
 		<DefineName>WW2_SINK_SHIP_XP</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance that the bombed ship sinks outright (second value with Surprise), and that a raid on a city kills 1 population. -->
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance that the bombed ship sinks outright (second value with Surprise), and that a raid on a city kills 1 population. Only a ship already damaged by at least WW2_PORT_SINK_MIN_DAMAGE percent before the raid can sink (0 = any ship). -->
 	<Define>
 		<DefineName>WW2_PORT_SINK_CHANCE</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_PORT_SINK_SURPRISE_CHANCE</DefineName>
-		<iDefineIntVal>40</iDefineIntVal>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_PORT_POP_LOSS_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PORT_SINK_MIN_DAMAGE</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): Airbomb Buildings (2) and Airbomb Factories (3). Percent chance that the raid destroys the chosen building, and that it kills 1 population. -->
 	<Define>

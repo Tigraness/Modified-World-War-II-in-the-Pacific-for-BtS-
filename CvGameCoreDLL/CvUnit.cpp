@@ -13943,9 +13943,10 @@ bool CvUnit::airBomb4(int iX, int iY)
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes): Port Airbomb                                               */
 /* Picks one enemy ship on the target plot at random. Damage is 2 to 4 times the plane's air   */
-/* strike damage (DCM 2.6), capped at the plane's air combat limit. Then a roll sinks the ship */
-/* outright: WW2_PORT_SINK_CHANCE (20%), or WW2_PORT_SINK_SURPRISE_CHANCE (40%) with Surprise, */
-/* the same odds as Gaius Octavius's 2011 DLL. A sunk ship gives the plane the kill and XP.    */
+/* strike damage (DCM 2.6), capped at the plane's air combat limit. If the ship was already    */
+/* damaged, a roll sinks it outright: WW2_PORT_SINK_CHANCE (15%), or                           */
+/* WW2_PORT_SINK_SURPRISE_CHANCE (25%) with Surprise. A sunk ship gives the plane the kill and */
+/* XP. (Gaius Octavius's 2011 DLL: 20%/40% on any ship; too deadly at Pearl Harbor.)           */
 /* Also fixes two DCM 2.6 faults: the "no ship" branch read a null unit (crash), and the       */
 /* messages passed their names in an order that did not match the mod's text.                 */
 /************************************************************************************************/
@@ -13982,10 +13983,16 @@ bool CvUnit::airBomb4(int iX, int iY)
 		iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
 		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), airCombatLimit()));
 
-		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_SINK_SURPRISE_CHANCE", 40) : getWW2Define("WW2_PORT_SINK_CHANCE", 20);
-		if (rollWW2Chance(iSinkChance, "Port airbomb sink"))
+		// Balance (Tigranes, after the first Pearl Harbor test): a ship can only be sunk in port if it was already
+		// damaged by at least WW2_PORT_SINK_MIN_DAMAGE percent before this raid (0 = any ship). The first raid on a
+		// ship damages it; later raids may finish it off. At Pearl Harbor most ships were damaged, few were lost.
+		if (pUnit->getDamage() >= getWW2Define("WW2_PORT_SINK_MIN_DAMAGE", 50))
 		{
-			iUnitDamage = pUnit->maxHitPoints();
+			int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_SINK_SURPRISE_CHANCE", 25) : getWW2Define("WW2_PORT_SINK_CHANCE", 15);
+			if (rollWW2Chance(iSinkChance, "Port airbomb sink"))
+			{
+				iUnitDamage = pUnit->maxHitPoints();
+			}
 		}
 
 		if (iUnitDamage >= pUnit->maxHitPoints())
