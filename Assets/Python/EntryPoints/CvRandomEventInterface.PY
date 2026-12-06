@@ -7503,6 +7503,53 @@ def listChinesePartisanPlots(city):
 	return listPlots
 
 
+def isChinesePartisanFaction(iPlayer):
+	# A Chinese faction can raise partisans while it is alive and at war with Japan.
+	player = gc.getPlayer(iPlayer)
+	if not player.isAlive():
+		return false
+	return gc.getTeam(player.getTeam()).isAtWar(gc.getPlayer(0).getTeam())
+
+
+def pickChinesePartisanFaction(city):
+	# Tigranes: guerrillas come from Nationalist China (player 3) or Communist
+	# China (player 7) in rough historical proportion for the region and year.
+	# Communist share of risings:
+	#   North China, y >= 76 (Peking, Taiyuan, Tsingtao, Kaifeng): 75%.
+	#     Eighth Route Army base areas; most Nationalist guerrillas there had
+	#     been destroyed or gone over to the puppets by 1942.
+	#   Central China, y 70-75 (Nanking, Shanghai, Wuhan): 55%.
+	#     New Fourth Army against sizeable Nationalist guerrilla forces.
+	#   South China, y < 70 (Canton): 25%.
+	#     Mostly Nationalist guerrillas; the Communist East River Column was small.
+	# From 1944 (turn 72) the Communist share rises by 10 points as their base
+	# areas grew and Nationalist guerrilla forces withered.
+	# Returns -1 when neither faction can raise partisans.
+	iNationalist = 3
+	iCommunist = 7
+	bNationalist = isChinesePartisanFaction(iNationalist)
+	bCommunist = isChinesePartisanFaction(iCommunist)
+	if not bNationalist and not bCommunist:
+		return -1
+	if not bCommunist:
+		return iNationalist
+	if not bNationalist:
+		return iCommunist
+
+	if city.getY() >= 76:
+		iCommunistShare = 75
+	elif city.getY() >= 70:
+		iCommunistShare = 55
+	else:
+		iCommunistShare = 25
+	if gc.getGame().getGameTurn() >= 72:
+		iCommunistShare += 10
+
+	if gc.getGame().getSorenRandNum(100, "Chinese partisans faction") < iCommunistShare:
+		return iCommunist
+	return iNationalist
+
+
 def canTriggerChinesePartisans(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
@@ -7515,6 +7562,9 @@ def canTriggerChinesePartisans(argsList):
 		return false
 
 	if len(listChinesePartisanPlots(city)) == 0:
+		return false
+
+	if not isChinesePartisanFaction(3) and not isChinesePartisanFaction(7):
 		return false
 
 	# Tigranes: the trigger is checked every turn (weight -1), so the chance
@@ -7558,8 +7608,15 @@ def applyChinesePartisans(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	otherPlayer = gc.getPlayer(3)
-	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
+	city = player.getCity(kTriggeredData.iCityId)
+	if city is None or city.isNone():
+		return
+
+	# Tigranes: Nationalist or Communist partisans, see pickChinesePartisanFaction.
+	iFaction = pickChinesePartisanFaction(city)
+	if iFaction < 0:
+		return
+	otherPlayer = gc.getPlayer(iFaction)
 	
 	team = gc.getTeam(otherPlayer.getTeam())
 
@@ -7573,9 +7630,6 @@ def applyChinesePartisans(argsList):
 
 	# Tigranes: a small band of 1 or 2 units on an empty tile near the city,
 	# instead of 4 units dropped on the event tile (which could hold Japanese units).
-	city = player.getCity(kTriggeredData.iCityId)
-	if city is None or city.isNone():
-		return
 	listPlots = listChinesePartisanPlots(city)
 	if len(listPlots) == 0:
 		return
