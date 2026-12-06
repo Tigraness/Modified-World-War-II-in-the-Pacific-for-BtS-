@@ -13859,7 +13859,9 @@ bool CvUnit::canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const
 	{
 		return false;
 	}
-	if (!pPlot->isVisible(getTeam(), false))
+	// WWII in the Pacific+ (Tigranes): the target port must be visible, i.e. scouted first. DCM 2.6 tested the
+	// plane's own plot here, so planes could raid ports they could not see (Gaius Octavius fixed this in Beta 2).
+	if (!pTargetPlot->isVisible(getTeam(), false))
 	{
 		return false;
 	}
