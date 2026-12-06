@@ -26,6 +26,59 @@
 #include "FProfiler.h"
 #include "CvPopupInfo.h"
 #include "CvArtFileMgr.h"
+#include "FVariableSystem.h"
+
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes): bombing rule helpers                                        */
+/* Every chance used by the bombing rules is read from GlobalDefinesAlt.xml, so the numbers can */
+/* be changed without rebuilding the DLL. The second argument is the value used if the define  */
+/* is missing from the XML.                                                                     */
+/************************************************************************************************/
+static int getWW2Define(const char* szName, int iDefault)
+{
+	int iValue = iDefault;
+	GC.getDefinesVarSystem()->GetValue(szName, iValue);
+	return iValue;
+}
+
+static bool hasWW2Surprise(const CvUnit* pUnit)
+{
+	static PromotionTypes eSurprise = NO_PROMOTION;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eSurprise = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SURPRISE", true);
+		bLookedUp = true;
+	}
+	return (eSurprise != NO_PROMOTION && pUnit->isHasPromotion(eSurprise));
+}
+
+// Rolls a percentage chance: returns true iChance times out of 100.
+static bool rollWW2Chance(int iChance, const char* szLog)
+{
+	if (iChance <= 0)
+	{
+		return false;
+	}
+	if (iChance >= 100)
+	{
+		return true;
+	}
+	return (GC.getGameINLINE().getSorenRandNum(100, szLog) < iChance);
+}
+
+// Experience for a plane that sinks a ship (stock air strikes and DCM bombing give none).
+static void giveWW2SinkExperience(CvUnit* pPlane, const CvPlot* pPlot)
+{
+	int iXP = getWW2Define("WW2_SINK_SHIP_XP", 2);
+	if (iXP > 0)
+	{
+		pPlane->changeExperience(iXP, GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"), true, pPlot->getOwnerINLINE() == pPlane->getOwnerINLINE(), true);
+	}
+}
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes): bombing rule helpers                    END                 */
+/************************************************************************************************/
 
 // Public Functions...
 
@@ -12251,49 +12304,62 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 
 	int iDamage = airCombatDamage(pDefender);
 
-    //Ninja2
-	// Lethal Sea Bombard START
-	// Credit to Gedemon, modified by NP300
-    // Air Forces START
-    //added plot defenseModifier
-	//added critical hit chance
-    int iAirLimit;
-    if (pDefender->getDomainType() == DOMAIN_SEA)
-    {
-        iAirLimit = airCombatLimit() + GC.getDefineINT("EXTRA_MAX_AIR_DAMAGE_TO_SEA");//sea units can suffer more damage, the damage threshold is increased
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes): Lucky Strike                                                */
+/* Replaces DCM 2.6's "critical hit" (Ninja2), whose defines the mod never set.                 */
+/* A plane whose air combat limit is at least WW2_SHIP_SINK_MIN_AIR_LIMIT (50, which covers    */
+/* every bomber and fighter in the mod) can damage a ship all the way to 100%, so ships can be */
+/* sunk, and gets a "lucky hit" roll that sinks the ship outright: WW2_LUCKY_HIT_CHANCE (10%), */
+/* or WW2_LUCKY_HIT_SURPRISE_CHANCE (20%) if the plane has the Surprise promotion.             */
+/* Same rule as Gaius Octavius's 2011 DLL, except the plane now gets the kill and experience.  */
+/************************************************************************************************/
+	int iAirLimit = airCombatLimit();
+	bool bLuckyHit = false;
 
-		int iCriticalHitChance;
-		int iDamageMultiplier;
-		iCriticalHitChance = std::max(GC.getDefineINT("CRITICAL_AIR_HIT_CHANCE"), (airCurrCombatStr(this) / pDefender->currCombatStr(NULL,NULL)));
+	if (pDefender->getDomainType() == DOMAIN_SEA && airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
+	{
+		iAirLimit = pDefender->maxHitPoints();
 
-		if (GC.getGameINLINE().getSorenRandNum(99, "Critical Damage") <= iCriticalHitChance)
-		{
-			iDamageMultiplier = 2;
-			//Insert "Critical Hit!" message here
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CRITICAL_HIT_CHANCE");//, pDefender->getNameKey(), getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_LUCKY_HIT_SURPRISE_CHANCE", 20) : getWW2Define("WW2_LUCKY_HIT_CHANCE", 10);
+		bLuckyHit = rollWW2Chance(iLuckyChance, "Lucky hit");
+	}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_CRITICAL_HIT_CHANCE");//, getNameKey(), pDefender->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-		}
-		else
-		{
-			iDamageMultiplier = 1;
-		}
+	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), iAirLimit));
+	if (bLuckyHit)
+	{
+		iUnitDamage = pDefender->maxHitPoints();
+	}
+	bool bSunk = (pDefender->getDomainType() == DOMAIN_SEA && iUnitDamage >= pDefender->maxHitPoints());
 
-		iDamage *= iDamageMultiplier;
-    }
-	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), airCombatLimit()));
+	CvWString szBuffer;
+	if (bSunk)
+	{
+		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_ENEMY" : "TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY", getNameKey(), pDefender->getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-	CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
-	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_YOU" : "TXT_KEY_WW2_AIRSTRIKE_SINK_YOU", getNameKey(), pDefender->getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
+	else
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+		gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
 
 	collateralCombat(pPlot, pDefender);
 
 	pDefender->setDamage(iUnitDamage, getOwnerINLINE());
+
+	if (bSunk)
+	{
+		giveWW2SinkExperience(this, pPlot);
+	}
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes): Lucky Strike                            END                 */
+/************************************************************************************************/
 
 	return true;
 }

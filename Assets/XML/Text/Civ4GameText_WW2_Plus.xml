@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): text for rules added in the rebuilt DLL -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LUCKY_HIT_YOU</Tag>
+		<English>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>Lucky hit! Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LUCKY_HIT_ENEMY</Tag>
+		<English>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>Lucky hit! An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_YOU</Tag>
+		<English>Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY</Tag>
+		<English>An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+	</TEXT>
+</Civ4GameText>
