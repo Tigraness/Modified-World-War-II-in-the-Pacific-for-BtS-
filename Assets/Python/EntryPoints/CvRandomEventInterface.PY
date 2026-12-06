@@ -7484,11 +7484,37 @@ def getHelpQuitIndia(argsList):
 
 ###### Chinese Partisans ######
 
+def listChinesePartisanPlots(city):
+	# Tigranes: empty land tiles within two tiles of the city, on the same
+	# landmass. Partisans never appear on top of Japanese units.
+	listPlots = []
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			plot = gc.getMap().plot(city.getX() + iDX, city.getY() + iDY)
+			if plot is None or plot.isNone():
+				continue
+			if plot.isWater() or plot.isPeak() or plot.isCity() or plot.isImpassable():
+				continue
+			if plot.getArea() != city.plot().getArea():
+				continue
+			if plot.getNumUnits() > 0:
+				continue
+			listPlots.append(plot)
+	return listPlots
+
+
 def canTriggerChinesePartisans(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if kTriggeredData.ePlayer != 0:
+		return false
+
+	city = player.getCity(kTriggeredData.iCityId)
+	if city is None or city.isNone():
+		return false
+
+	if len(listChinesePartisanPlots(city)) == 0:
 		return false
 
 	# Tigranes: the trigger is checked every turn (weight -1), so the chance
@@ -7545,7 +7571,18 @@ def applyChinesePartisans(argsList):
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_3')
 
-	for i in range(4):
+	# Tigranes: a small band of 1 or 2 units on an empty tile near the city,
+	# instead of 4 units dropped on the event tile (which could hold Japanese units).
+	city = player.getCity(kTriggeredData.iCityId)
+	if city is None or city.isNone():
+		return
+	listPlots = listChinesePartisanPlots(city)
+	if len(listPlots) == 0:
+		return
+	plot = listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Chinese partisans placement")]
+
+	iNumUnits = 1 + gc.getGame().getSorenRandNum(2, "Chinese partisans number of units")
+	for i in range(iNumUnits):
 		unit = otherPlayer.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
 		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GUERILLA3"), True)

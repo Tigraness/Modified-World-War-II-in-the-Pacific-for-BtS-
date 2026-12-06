@@ -814,11 +814,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_CHINESE_PARTISANS_HELP_1</Tag>
-		<English>Enemy infantry spawn near the city.</English>
-		<French>Enemy infantry spawn near the city.</French>
-		<German>Enemy infantry spawn near the city.</German>
-		<Italian>Enemy infantry spawn near the city.</Italian>
-		<Spanish>Enemy infantry spawn near the city.</Spanish>
+		<English>1 or 2 enemy guerrilla infantry appear near the city.</English>
+		<French>1 or 2 enemy guerrilla infantry appear near the city.</French>
+		<German>1 or 2 enemy guerrilla infantry appear near the city.</German>
+		<Italian>1 or 2 enemy guerrilla infantry appear near the city.</Italian>
+		<Spanish>1 or 2 enemy guerrilla infantry appear near the city.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_JAPANESE_SURRENDER</Tag>
