@@ -1,0 +1,117 @@
+EVENT_FOREST_FIRE_1 : bPickCity=1 iGold=-10 iAIValue=1000
+EVENT_FOREST_FIRE_2 : bPickCity=1 iGold=-4 FeatureType=FEATURE_FOREST iAIValue=1000
+EVENT_FOREST_FIRE_3 : bPickCity=1 iHurryAnger=1 FeatureType=FEATURE_FOREST iAIValue=1000
+EVENT_RAND_GOLD : iGold=100 iRandomGold=200 iAIValue=1000
+EVENT_MOTOR_OIL_1 : iGold=50 iAIValue=1000
+EVENT_MOTOR_OIL_2 : iGold=-50 iFreeUnitSupport=15 iAIValue=1000
+EVENT_INDUSTRIAL_FIRE_1 : bPickCity=1 BuildingClass=BUILDINGCLASS_FACTORY iAIValue=1000
+EVENT_INDUSTRIAL_FIRE_2 : bPickCity=1 iGold=-100 iAIValue=1000
+EVENT_LABORATORY_1 : bPickCity=1 iTechPercent=15 iAIValue=1000
+EVENT_EXPERIENCED_CAPTAIN_1 : bPickCity=1 BuildingExtraCommerces=[BUILDINGCLASS_DRYDOCK COMMERCE_GOLD 2] iAIValue=1000
+EVENT_EXPERIENCED_CAPTAIN_2 : bPickCity=1 iGold=-250 BuildingClass=BUILDINGCLASS_MILITARY_ACADEMY iBuildingChange=1 iAIValue=1000
+EVENT_DEFECTING_AGENT_1 : iEspionagePoints=-300 iAIValue=1000
+EVENT_DEFECTING_AGENT_2 : iGold=-50 AdditionalEvents=[EVENT_DEFECTING_AGENT_3 50] iAIValue=1000
+EVENT_DEFECTING_AGENT_3 : iAttitudeModifier=-2 iAIValue=1000
+EVENT_JAIL_1 : bPickCity=1 iAIValue=1000
+EVENT_JAIL_2 : iGold=-100 iAIValue=1000
+EVENT_SPY_DISCOVERED_1 : iEspionagePoints=400 iOurAttitudeModifier=2 iAttitudeModifier=2 iAIValue=1000
+EVENT_SPY_DISCOVERED_2 : iGold=-300 iEspionagePoints=300 UnitClass=UNITCLASS_GREAT_SPY iNumFreeUnits=1 iAIValue=1000
+EVENT_SPY_DISCOVERED_3 : bDeclareWar=1 iFreeUnitSupport=20 iHappyTurns=30 PythonCallback=doSpyDiscovered3 PythonCanDo=canDoSpyDiscovered3 PythonHelp=getHelpSpyDiscovered3 iAIValue=1000
+EVENT_BETTER_COAL_1 : BuildingExtraYields=[BUILDINGCLASS_COAL_PLANT YIELD_PRODUCTION 4] iAIValue=1000
+EVENT_BETTER_COAL_2 : BuildingExtraYields=[BUILDINGCLASS_DRYDOCK YIELD_PRODUCTION 2] BuildingExtraHealths=[BUILDINGCLASS_DRYDOCK 1] iAIValue=1000
+EVENT_BROKEN_DAM_1 : bPickCity=1 BuildingClass=BUILDINGCLASS_HYDRO_PLANT iHurryAnger=1 iAIValue=1000
+EVENT_BROKEN_DAM_2 : bPickCity=1 iGold=-260 iHurryAnger=1 iAIValue=1000
+EVENT_BROKEN_DAM_3 : bPickCity=1 iGold=-360 iAIValue=1000
+EVENT_TORNADO_1 : iAIValue=1000
+EVENT_HURRICANE_1 : bPickCity=1 PythonCallback=applyHurricane1 PythonCanDo=canApplyHurricane1 iAIValue=1000
+EVENT_HURRICANE_2 : bPickCity=1 PythonCanDo=canApplyHurricane2 iAIValue=1000
+EVENT_CYCLONE_1 : bPickCity=1 PythonCallback=applyHurricane1 PythonCanDo=canApplyHurricane1 iAIValue=1000
+EVENT_CYCLONE_2 : bPickCity=1 PythonCanDo=canApplyHurricane2 iAIValue=1000
+EVENT_TSUNAMI_1 : bPickCity=1 PythonCallback=applyTsunami1 PythonCanDo=canApplyTsunami1 iAIValue=1000
+EVENT_TSUNAMI_2 : bPickCity=1 iPopulationChange=-5 PythonCallback=applyTsunami2 PythonCanDo=canApplyTsunami2 PythonHelp=getHelpTsunami2 iAIValue=1000
+EVENT_MONSOON_1 : bPickCity=1 PythonCallback=applyHurricane1 PythonCanDo=canApplyHurricane1 iAIValue=1000
+EVENT_MONSOON_2 : bPickCity=1 PythonCanDo=canApplyHurricane2 iAIValue=1000
+EVENT_BLIZZARD_1 : iAIValue=1000
+EVENT_BLIZZARD_2 : iGold=-5 iAIValue=1000
+EVENT_FRIENDLY_LOCALS_1 : iUnitExperience=1 iAIValue=1000
+EVENT_ATOMIC_TEST : PythonCallback=applyAtomTest iAIValue=1000
+EVENT_USA_BB_1 : PythonCallback=applyUSBB1 iAIValue=1000
+EVENT_USA_BB_2 : PythonCallback=applyUSBB2 iAIValue=1000
+EVENT_USA_BB_3 : PythonCallback=applyUSBB3 iAIValue=1000
+EVENT_USA_BB_4 : PythonCallback=applyUSBB4 iAIValue=1000
+EVENT_USA_BB_5 : PythonCallback=applyUSBB5 iAIValue=1000
+EVENT_USA_BB_6 : PythonCallback=applyUSBB6 iAIValue=1000
+EVENT_USA_BB_7 : PythonCallback=applyUSBB7 iAIValue=1000
+EVENT_USA_BB_8 : PythonCallback=applyUSBB8 iAIValue=1000
+EVENT_USA_BB_9 : PythonCallback=applyUSBB9 iAIValue=1000
+EVENT_USA_BB_10 : PythonCallback=applyUSBB10 iAIValue=1000
+EVENT_USA_CV_1 : PythonCallback=applyUSCV1 iAIValue=1000
+EVENT_USA_CV_2 : PythonCallback=applyUSCV2 iAIValue=1000
+EVENT_USA_CV_3 : PythonCallback=applyUSCV3 iAIValue=1000
+EVENT_USA_CV_4 : PythonCallback=applyUSCV4 iAIValue=1000
+EVENT_USA_CV_5 : PythonCallback=applyUSCV5 iAIValue=1000
+EVENT_USA_CV_6 : PythonCallback=applyUSCV6 iAIValue=1000
+EVENT_USA_CV_7 : PythonCallback=applyUSCV7 iAIValue=1000
+EVENT_USA_CV_8 : PythonCallback=applyUSCV8 iAIValue=1000
+EVENT_USA_CV_9 : PythonCallback=applyUSCV9 iAIValue=1000
+EVENT_USA_CV_10 : PythonCallback=applyUSCV10 iAIValue=1000
+EVENT_USA_CV_11 : PythonCallback=applyUSCV11 iAIValue=1000
+EVENT_USA_CV_12 : PythonCallback=applyUSCV12 iAIValue=1000
+EVENT_USA_CV_13 : PythonCallback=applyUSCV13 iAIValue=1000
+EVENT_USA_CV_14 : PythonCallback=applyUSCV14 iAIValue=1000
+EVENT_USA_CV_15 : PythonCallback=applyUSCV15 iAIValue=1000
+EVENT_USA_CV_16 : PythonCallback=applyUSCV16 iAIValue=1000
+EVENT_USA_PEARL_HARBOR_AFTERMATH : iFreeUnitSupport=10 iHappy=1 PythonCallback=applyPHA iAIValue=1000
+EVENT_JAPAN_DIVINE_WIND : PythonCallback=applyDivineWind iAIValue=1000
+EVENT_UK_SHIPS_1 : PythonCallback=applyUKships1 iAIValue=1000
+EVENT_UK_SHIPS_2 : PythonCallback=applyUKships2 iAIValue=1000
+EVENT_UK_SHIPS_3 : PythonCallback=applyUKships3 iAIValue=1000
+EVENT_UK_SHIPS_4 : PythonCallback=applyUKships4 iAIValue=1000
+EVENT_UK_SHIPS_5 : PythonCallback=applyUKships5 iAIValue=1000
+EVENT_UK_SHIPS_6 : PythonCallback=applyUKships6 iAIValue=1000
+EVENT_UK_SHIPS_7 : PythonCallback=applyUKships7 iAIValue=1000
+EVENT_UK_SHIPS_8 : PythonCallback=applyUKships8 iAIValue=1000
+EVENT_UK_SHIPS_8A : PythonCallback=applyUKships8a iAIValue=1000
+EVENT_UK_SHIPS_8B : PythonCallback=applyUKships8b iAIValue=1000
+EVENT_UK_SHIPS_8C : PythonCallback=applyUKships8c iAIValue=1000
+EVENT_UK_SHIPS_9 : PythonCallback=applyUKships9 iAIValue=1000
+EVENT_UK_SHIPS_10 : PythonCallback=applyUKships10 iAIValue=1000
+EVENT_UK_LAND_1 : PythonCallback=applyUKland1 iAIValue=1000
+EVENT_UK_LAND_1B : PythonCallback=applyUKland1b iAIValue=1000
+EVENT_UK_LAND_1C : PythonCallback=applyUKland1c iAIValue=1000
+EVENT_UK_LAND_2 : PythonCallback=applyUKland2 iAIValue=1000
+EVENT_UK_LAND_3 : PythonCallback=applyUKland3 iAIValue=1000
+EVENT_UK_LAND_4 : PythonCallback=applyUKland4 iAIValue=1000
+EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS_1 : PythonCallback=applyHI1 iAIValue=1000
+EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS_2 : PythonCallback=applyHI2 iAIValue=1000
+EVENT_JAPAN_X_DAY : PythonCallback=applyJapanXDay iAIValue=1000
+EVENT_AUGUST_STORM : PythonCallback=applyAugustStorm PythonHelp=getHelpAugustStorm iAIValue=1000
+EVENT_GUADALCANAL_1 : bQuest=1 bGlobal=1 PythonHelp=getHelpGuadalcanal1 iAIValue=1000
+EVENT_GUADALCANAL_DONE_1 : bGlobal=1 ClearEvents=[EVENT_GUADALCANAL_1 100] PythonCallback=applyGuadalcanalDone PythonHelp=getHelpGuadalcanalDone iAIValue=1000
+EVENT_MIDWAY_1 : bQuest=1 PythonHelp=getHelpMidway1 iAIValue=1000
+EVENT_MIDWAY_DONE_1 : bGlobal=1 ClearEvents=[EVENT_MIDWAY_1 100] PythonCallback=applyMidwayDone PythonHelp=getHelpMidwayDone1 iAIValue=1000
+EVENT_RETURN_TO_PHILIPPINES_1 : bQuest=1 PythonHelp=getHelpReturnToManila1 iAIValue=1000
+EVENT_RETURN_TO_PHILIPPINES_DONE_1 : bGlobal=1 ClearEvents=[EVENT_RETURN_TO_PHILIPPINES_1 100] PythonCallback=applyReturnToManilaDone PythonHelp=getHelpReturnToManilaDone1 iAIValue=1000
+EVENT_RETURN_TO_PHILIPPINES_DONE_2 : bGlobal=1 ClearEvents=[EVENT_RETURN_TO_PHILIPPINES_1 100] PythonCallback=applyReturnToManilaDone2 PythonHelp=getHelpReturnToManilaDone2 iAIValue=1000
+EVENT_CONUS : PythonCallback=applyCONUS iAIValue=1000
+EVENT_INA1 : PythonCallback=applyINA1 iAIValue=1000
+EVENT_INA2 : PythonCallback=applyINA2 iAIValue=1000
+EVENT_INA3 : PythonCallback=applyINA3 iAIValue=1000
+EVENT_INA4 : PythonCallback=applyINA4 iAIValue=1000
+EVENT_BENGAL_FAMINE_1 : PythonCallback=applyBengal iAIValue=1000
+EVENT_QUIT_INDIA_1 : PythonCallback=applyQuitIndia PythonHelp=getHelpQuitIndia iAIValue=1000
+EVENT_CHINESE_PARTISANS_1 : PythonHelp=getHelpChinesePartisans iAIValue=1000
+EVENT_JAPANESE_SURRENDER_1 : PythonCallback=applyJapaneseSurrender PythonHelp=getHelpJapaneseSurrender iAIValue=1000
+EVENT_JAPANESE_SURRENDER_2 : iHappy=-5 iAIValue=100
+EVENT_FALL_OF_HAWAII_1 : iHurryAnger=5 PythonCallback=applyFallHawaii iAIValue=1000
+EVENT_CONVOY_SUNK_1 : bPickCity=1 PythonCallback=applyConvoySunk PythonHelp=getHelpConvoySunk iAIValue=1000
+EVENT_LEND_LEASE_CHINA_1 : iGold=-500 PythonCallback=applyLendLeaseChina iAIValue=1000
+EVENT_LEND_LEASE_CHINA_2 : iAIValue=500
+EVENT_LEND_LEASE_CHINA_ARRIVES_1 : UnitClass=UNITCLASS_ARTILLERY iNumFreeUnits=1 iAIValue=1000
+EVENT_LEND_LEASE_CHINA_ARRIVES_2 : UnitClass=UNITCLASS_FIGHTER iNumFreeUnits=1 iAIValue=1000
+EVENT_MAGIC_1 : bGlobal=1 PythonCallback=applyMagic PythonHelp=getHelpMagic1 iAIValue=1000
+EVENT_JAPAN_CVL_CONVERSION_1 : PythonCallback=applyJapanCVLConversion1 iAIValue=1000
+EVENT_MUSASHI_1 : PythonCallback=applyMusashi iAIValue=1000
+EVENT_JUNYO_1 : PythonCallback=applyJunyo iAIValue=1000
+EVENT_HIYO_1 : PythonCallback=applyHiyo iAIValue=1000
+EVENT_GERMAN_SUBS_1 : PythonCallback=applyGermanSubs iAIValue=1000

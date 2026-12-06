@@ -1,0 +1,1150 @@
+def canTriggerAtomTest(argsList):
+    iProject = CvUtil.findInfoTypeNum(gc.getProjectInfo, gc.getNumProjectInfos(), 'PROJECT_MANHATTAN_PROJECT')
+    if gc.getTeam(player.getTeam()).getProjectCount(iProject) != 0:
+    return true
+    return false
+def applyAtomTest(argsList):
+    iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_ATOMIC_BOMB')
+    gc.getTeam(player.getTeam()).setHasTech(iTech, true, kTriggeredData.ePlayer, false, false)
+
+###### US BBs Arrive 1 - Mississippi, Idaho, New Mexico, Jan '42 ######
+def canTriggerUSBB1(argsList):
+    if gc.getGame().getGameTurn() == 23:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def canTriggerUSBB1city(argsList):
+    # This function is not used anymore because ships now arrive off the coast, not in the city
+    if (city.getNameKey() == "San Diego"):
+    if city.getOwner() != 0:
+    return true
+    if (city.getNameKey() == "San Francisco"):
+    if city.getOwner() != 0:
+    return true
+    return false
+def applyUSBB1(argsList):
+    SPAWN: UNIT_PENNSYLVANIA@163,73; UNIT_YORKTOWN@163,73 "USS Yorktown" +RADAR; UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73; UNIT_CRUISER@163,73 "USS Atlanta" +INTERCEPTION1; UNIT_DESTROYER@163,73 "3rd Destroyer Division"
+    # President Adams, President Hayes, President Jackson
+    SPAWN: UNIT_TRANSPORT@163,73
+    # Silversides, Grenadier, Grampus, Grayback, Trigger
+    SPAWN: UNIT_SUBMARINE@163,73
+    # assigned to Far East Air Force, February '42
+    SPAWN: UNIT_P40@158,80 "49th Fighter Group"; UNIT_B25@158,80 "3rd Light Bombardment Group"
+
+###### US BBs Arrive 2 - North Carolina, CV Wasp, 10-19 Jun '42 ######
+def canTriggerUSBB2(argsList):
+    if gc.getGame().getGameTurn() == 33:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB2(argsList):
+    SPAWN: UNIT_SOUTH_DAKOTA@163,73 "USS North Carolina" +RADAR; UNIT_YORKTOWN@163,73 "USS Wasp" +RADAR; UNIT_WILDCAT@163,73; UNIT_AVENGER@163,73; 2x UNIT_DAUNTLESS@163,73; UNIT_CRUISER@163,73 "USS San Diego" +INTERCEPTION1; UNIT_CRUISER@163,73 "USS San Juan" +INTERCEPTION1
+    # Woodworth, Bailey, Bancroft, Buchanan (May 1942)
+    SPAWN: UNIT_DESTROYER@163,73
+    # Fuller, Heywood, George F. Elliot (May 1942)
+    SPAWN: UNIT_TRANSPORT@163,73
+
+###### US BBs Arrive 3 - Washington, South Dakota, Sep '42 ######
+def canTriggerUSBB3(argsList):
+    if gc.getGame().getGameTurn() == 39:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB3(argsList):
+    SPAWN: UNIT_SOUTH_DAKOTA@163,73 "USS Washington" +RADAR; UNIT_SOUTH_DAKOTA@163,73 "USS South Dakota"; UNIT_CRUISER@163,73 "USS Juneau" +INTERCEPTION1
+
+###### US BBs Arrive 4 - Indiana, Oct '42 ######
+def canTriggerUSBB4(argsList):
+    if gc.getGame().getGameTurn() == 41:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB4(argsList):
+    SPAWN: UNIT_SOUTH_DAKOTA@163,73 "USS Indiana"
+    # arrived Nov '42
+    SPAWN: UNIT_CRUISER@163,73 "USS Columbia"; UNIT_DESTROYER@163,73
+
+###### US BBs Arrive 5 - Massachusetts, Feb '43 ######
+def canTriggerUSBB5(argsList):
+    if gc.getGame().getGameTurn() == 49:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB5(argsList):
+    SPAWN: UNIT_SOUTH_DAKOTA@163,73 "USS Massachusetts"
+    # arrived Jan '43
+    SPAWN: UNIT_CRUISER@163,73 "USS Wichita"
+    # arrived Jan '43
+    SPAWN: UNIT_CRUISER@163,73 "USS Cleveland"
+    # arrived Jan '43
+    SPAWN: UNIT_CRUISER@163,73 "USS Montpelier"; UNIT_CRUISER@163,73 "USS Denver"
+    # arrived Mar '43
+    SPAWN: UNIT_CRUISER@163,73 "USS Santa Fe"
+
+###### US BBs Arrive 6 - Alabama, Sep '43 ######
+def canTriggerUSBB6(argsList):
+    if gc.getGame().getGameTurn() == 63:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB6(argsList):
+    SPAWN: UNIT_SOUTH_DAKOTA@163,73 "USS Alabama"; UNIT_CRUISER@163,73 "USS Birmingham"
+
+###### US BBs Arrive 7 - Iowa, New Jersey, Jan '44 ######
+def canTriggerUSBB7(argsList):
+    if gc.getGame().getGameTurn() == 72:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB7(argsList):
+    SPAWN: UNIT_IOWA@163,73 "USS Iowa"; UNIT_IOWA@163,73 "USS New Jersey"
+    # arrived late Jan '44
+    SPAWN: UNIT_CRUISER_2@163,73 "USS Canberra" +RADAR
+
+###### US BBs Arrive 8 - Wisconsin, Oct '44 ######
+def canTriggerUSBB8(argsList):
+    if gc.getGame().getGameTurn() == 90:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB8(argsList):
+    SPAWN: UNIT_IOWA@163,73 "USS Wisconsin"; UNIT_CRUISER@163,73 "USS Astoria"
+
+###### US BBs Arrive 9 - Missouri, Texas, New York, 14 Dec '44 ######
+def canTriggerUSBB9(argsList):
+    if gc.getGame().getGameTurn() == 93:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB9(argsList):
+    SPAWN: UNIT_IOWA@163,73 "USS Missouri"; UNIT_PENNSYLVANIA@163,73 "USS Texas" +RADAR; UNIT_PENNSYLVANIA@163,73 "USS New York" +RADAR; UNIT_CRUISER@163,73 "USS Flint" +INTERCEPTION1
+
+###### US BBs Arrive 10 - Arkansas, Jan '45 ######
+def canTriggerUSBB10(argsList):
+    if gc.getGame().getGameTurn() == 96:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSBB10(argsList):
+    SPAWN: UNIT_PENNSYLVANIA@163,73 "USS Arkansas"; UNIT_CRUISER@163,73 "USS Tuscaloosa"
+
+###### US Carriers Arrive 1 - Hornet, Mar '42 ######
+def canTriggerUSCV1(argsList):
+    if gc.getGame().getGameTurn() == 26:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV1(argsList):
+    SPAWN: UNIT_YORKTOWN@163,73 "USS Hornet" +RADAR; UNIT_B25_SPECIAL@163,73 +ACE; UNIT_CRUISER@163,73 "USS Vincennes"; UNIT_CRUISER@163,73 "USS Nashville"; UNIT_SUBMARINE@163,73 "53rd Submarine Division"
+    # headed to New Caledonia
+    SPAWN: UNIT_P40@158,80 "8th Fighter Group"
+    # assigned to 5 Air Force
+    SPAWN: UNIT_B17@158,80 "43rd Bombardment Group"
+
+###### US Carriers Arrive 2 - Essex, May '43 ######
+def canTriggerUSCV2(argsList):
+    if gc.getGame().getGameTurn() == 56:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV2(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Essex"
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
+    SPAWN: UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    else:
+    SPAWN: UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73
+
+###### US Carriers Arrive 3 - Yorktown, July '43 ######
+def canTriggerUSCV3(argsList):
+    if gc.getGame().getGameTurn() == 60:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV3(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Yorktown"
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
+    SPAWN: UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    else:
+    SPAWN: UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73; UNIT_LIGHT_CARRIER@163,73 "USS Independence"; UNIT_WILDCAT@163,73; UNIT_LIGHT_CARRIER@163,73 "USS Belleau Wood"; UNIT_WILDCAT@163,73; UNIT_CRUISER@163,73 "USS Mobile"
+
+###### US Carriers Arrive 4 - Lexington, Aug '43 ######
+def canTriggerUSCV4(argsList):
+    if gc.getGame().getGameTurn() == 62:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV4(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Lexington"
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
+    SPAWN: UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    else:
+    SPAWN: UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73; UNIT_LIGHT_CARRIER@163,73 "USS Princeton"; UNIT_WILDCAT@163,73
+
+###### US Carriers Arrive 5 - Bunker Hill, Oct '43 ######
+def canTriggerUSCV5(argsList):
+    if gc.getGame().getGameTurn() == 66:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV5(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Bunker Hill"
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
+    SPAWN: UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    else:
+    SPAWN: UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73
+    # arrived at Pearl Harbor 19 September 1943
+    SPAWN: UNIT_LIGHT_CARRIER@163,73 "USS Cowpens"; UNIT_WILDCAT@163,73
+    # arrived San Diego 4 October
+    SPAWN: UNIT_CRUISER_2@163,73 "USS Baltimore" +RADAR
+
+###### US Carriers Arrive 6 - Intrepid, Dec '43 ######
+def canTriggerUSCV6(argsList):
+    if gc.getGame().getGameTurn() == 70:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV6(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Intrepid"
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
+    SPAWN: UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    else:
+    SPAWN: UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73
+    # arrived 3 November 1943
+    SPAWN: UNIT_CRUISER@163,73 "USS Oakland" +INTERCEPTION1
+    # arrived 4 December '43
+    SPAWN: UNIT_CRUISER@163,73 "USS Biloxi"
+    # arrived Dec '43
+    SPAWN: UNIT_CRUISER_2@163,73 "USS Boston" +RADAR
+
+###### US Carriers Arrive 7 - Hornet, Wasp, March '44 ######
+def canTriggerUSCV7(argsList):
+    if gc.getGame().getGameTurn() == 76:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV7(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Hornet"; UNIT_ESSEX@163,73 "USS Wasp"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    # Reno was built in San Francisco and departed 14 April 1944 after a shakedown cruise
+    SPAWN: UNIT_CRUISER@163,73 "USS Reno" +INTERCEPTION1
+
+###### US Carriers Arrive 8 - Franklin, May '44 ######
+def canTriggerUSCV8(argsList):
+    if gc.getGame().getGameTurn() == 79:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV8(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Franklin"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+    # arrived San Diego in April '44
+    SPAWN: UNIT_CRUISER@163,73 "USS Miami"
+
+###### US Carriers Arrive 9 - Ticonderoga, Hancock, Sep '44 ######
+def canTriggerUSCV9(argsList):
+    if gc.getGame().getGameTurn() == 88:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV9(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Ticonderoga"; UNIT_ESSEX@163,73 "USS Hancock"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73; UNIT_DESTROYER_2@163,73; UNIT_TRANSPORT@163,73
+
+###### US Carriers Arrive 10 - Randolph, Bennington, Jan '45 ######
+def canTriggerUSCV10(argsList):
+    if gc.getGame().getGameTurn() == 95:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV10(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Randolph"; UNIT_ESSEX@163,73 "USS Bennington"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+
+###### US Carriers Arrive 11 - Shangri-La, Feb '45 ######
+def canTriggerUSCV11(argsList):
+    if gc.getGame().getGameTurn() == 97:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV11(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Shangri-La"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+
+###### US Carriers Arrive 12 - Bon Homme Richard, Mar '45 ######
+def canTriggerUSCV12(argsList):
+    if gc.getGame().getGameTurn() == 100:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV12(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Bon Homme Richard"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73; UNIT_CRUISER_2@163,73 "USS Quincy" +RADAR
+
+###### US Carriers Arrive 13 - Antietam, June '45 ######
+def canTriggerUSCV13(argsList):
+    if gc.getGame().getGameTurn() == 105:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV13(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Antietam"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+
+###### US Carriers Arrive 14 - Boxer, Aug '45 ######
+def canTriggerUSCV14(argsList):
+    if gc.getGame().getGameTurn() == 109:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV14(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Boxer"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+
+###### US Carriers Arrive 15 - Lake Champlain, Oct '45 ######
+def canTriggerUSCV15(argsList):
+    if gc.getGame().getGameTurn() == 113:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV15(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Lake Champlain"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+
+###### US Carriers Arrive 16 - Kearsarge, Midway, Oct-Nov '45 ######
+def canTriggerUSCV16(argsList):
+    if gc.getGame().getGameTurn() == 114:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyUSCV16(argsList):
+    SPAWN: UNIT_ESSEX@163,73 "USS Kearsarge"; UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73; UNIT_MIDWAY@163,73 "USS Midway"; 2x UNIT_CORSAIR@163,73; UNIT_AVENGER@163,73; 2x UNIT_HELLDIVER@163,73
+
+###### USA - Aftermath of Pearl Harbor ######
+def canTriggerPHA(argsList):
+    if gc.getGame().getGameTurn() < 24:
+    if kTriggeredData.ePlayer == 1:
+    return true
+    return false
+def applyPHA(argsList):
+    CyInterface().playGeneralSound("AS2D_FDR_INFAMY")
+    SPAWN: UNIT_B25@125,63 "30th Bombardment Group"; UNIT_FLAK@125,63 "64th Coastal Artillery"; UNIT_FLAK@125,63 "97th Coastal Artillery"; UNIT_FLAK@125,63 "98th Coastal Artillery"; UNIT_FLAK@125,63 "251st Coastal Artillery"; UNIT_P36@133,116 "11th Fighter Squadron"
+
+###### Japan - Divine Wind ######
+def canTriggerDivineWind(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 72:
+    return false
+    # 49,55 - Manila
+    # 49,60 - Aparri
+    # 53,49 - Davao
+    # 72,58 - Saipan
+    # 93,50 - Kwajalein
+    # Saipan and Kwajalein cannot be Japanese
+    if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0):
+    return false
+    # At least one Philippine city must be in Allied hands
+    # Technically this could trigger if a neutral power or Siam captured a city
+    if (gc.getMap().plot(49,55).getPlotCity().getOwner() == 0) and (gc.getMap().plot(49,60).getPlotCity().getOwner() == 0) and (gc.getMap().plot(53,49).getPlotCity().getOwner() == 0):
+    return false
+    return true
+def applyDivineWind(argsList):
+    iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_DIVINE_WIND')
+    gc.getTeam(player.getTeam()).setHasTech(iTech, true, kTriggeredData.ePlayer, false, false)
+
+###### British Ships Arrive 1 - January 1942 ######
+def canTriggerUKships1(argsList):
+    if gc.getGame().getGameTurn() == 24:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships1(argsList):
+    SPAWN: UNIT_ILLUSTRIOUS@11,47 "HMS Indomitable"; UNIT_FULMAR@11,47; UNIT_SWORDFISH@11,47
+    # Aircraft were already offloaded at Ceylon
+    SPAWN: UNIT_LIGHT_CARRIER@11,47 "HMS Hermes"; UNIT_DESTROYER@11,47; UNIT_SUBMARINE@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 2 - Feb '42 ######
+def canTriggerUKships2(argsList):
+    if gc.getGame().getGameTurn() == 25:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships2(argsList):
+    SPAWN: UNIT_CRUISER@11,47 "HMS Newcastle"; UNIT_CRUISER@11,47 "HMS Birmingham"; UNIT_DESTROYER@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 3 - Mar '42 ######
+def canTriggerUKships3(argsList):
+    if gc.getGame().getGameTurn() == 28:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships3(argsList):
+    SPAWN: UNIT_CRUISER@11,47; UNIT_DESTROYER@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 4 - Apr '42 ######
+def canTriggerUKships4(argsList):
+    if gc.getGame().getGameTurn() == 29:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships4(argsList):
+    SPAWN: UNIT_CRUISER@11,47 "HMS Devonshire"; UNIT_QUEEN_ELIZABETH@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 5 - May '42 ######
+def canTriggerUKships5(argsList):
+    if gc.getGame().getGameTurn() == 31:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships5(argsList):
+    SPAWN: UNIT_CRUISER@11,47 "HMS Hermione"; UNIT_ILLUSTRIOUS@11,47 "HMS Illustrious"; UNIT_FULMAR@11,47; UNIT_SWORDFISH@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 6 - Jan-Feb '43 ######
+def canTriggerUKships6(argsList):
+    if gc.getGame().getGameTurn() == 48:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships6(argsList):
+    SPAWN: UNIT_QUEEN_ELIZABETH@11,47 "HMS Renown"; UNIT_ILLUSTRIOUS@11,47 "HMS Victorious"; UNIT_SEAFIRE@11,47; UNIT_SWORDFISH@11,47; UNIT_DESTROYER@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 7 - Jun '43 ######
+def canTriggerUKships7(argsList):
+    if gc.getGame().getGameTurn() == 58:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships7(argsList):
+    SPAWN: UNIT_CRUISER@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 8 - Jan '44 ######
+def canTriggerUKships8(argsList):
+    if gc.getGame().getGameTurn() == 72:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships8(argsList):
+    SPAWN: UNIT_QUEEN_ELIZABETH@11,47 "HMS Queen Elizabeth"; UNIT_CRUISER@11,47 "HMS Kenya"; UNIT_CRUISER@11,47 "HMS Nigeria"; UNIT_SUBMARINE@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 8a - Apr '44 ######
+def canTriggerUKships8a(argsList):
+    if gc.getGame().getGameTurn() == 78:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships8a(argsList):
+    SPAWN: UNIT_KING_GEORGE_V@11,47 "Richelieu"
+    # arrived May 1944
+    SPAWN: UNIT_CRUISER@11,47 "HMS Phoebe" +INTERCEPTION1; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 8b - Jul '44 ######
+def canTriggerUKships8b(argsList):
+    if gc.getGame().getGameTurn() == 84:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships8b(argsList):
+    SPAWN: UNIT_KING_GEORGE_V@11,47 "HMS Howe"; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 8c - Dec '44 ######
+def canTriggerUKships8c(argsList):
+    if gc.getGame().getGameTurn() == 93:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships8c(argsList):
+    SPAWN: UNIT_IMPLACABLE@11,47 "HMS Indefatigable"; 3x UNIT_SEAFIRE@11,47; UNIT_KING_GEORGE_V@11,47 "HMS King George V"; UNIT_CRUISER@11,47 "HMS Argonaut" +INTERCEPTION1; UNIT_CRUISER@11,47 "HMS Euryales" +INTERCEPTION1; UNIT_CRUISER@11,47 "HMS Newfoundland"; UNIT_CRUISER@11,47 "HMS Ceylon"; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 9 - Jan '45 ######
+def canTriggerUKships9(argsList):
+    if gc.getGame().getGameTurn() == 96:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships9(argsList):
+    SPAWN: UNIT_LIGHT_CARRIER@11,47 "HMS Venerable"; UNIT_LIGHT_CARRIER@11,47 "HMS Vengeance"; 2x UNIT_SEAFIRE@11,47; UNIT_CRUISER@11,47 "HMS Uganda"; UNIT_CRUISER@11,47 "HMS Cleopatra" +INTERCEPTION1; UNIT_DESTROYER@11,47; UNIT_SUBMARINE@11,47; UNIT_ARTILLERY@23,68
+
+###### British Ships Arrive 10 - Jun '45 ######
+def canTriggerUKships10(argsList):
+    if gc.getGame().getGameTurn() == 105:
+    if kTriggeredData.ePlayer == 2:
+    return true
+    return false
+def applyUKships10(argsList):
+    SPAWN: UNIT_IMPLACABLE@11,47 "HMS Implacable"; 3x UNIT_SEAFIRE@11,47; UNIT_KING_GEORGE_V@11,47 "HMS Duke of York"; UNIT_KING_GEORGE_V@11,47 "HMS Anson"; UNIT_SUBMARINE@11,47; UNIT_ARTILLERY@23,68
+
+###### British Land Reinforcements - Late Dec '41 ######
+def canTriggerUKland1(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 23:
+    return false
+    # Delhi cannot be Japanese
+    if (gc.getMap().plot(6,70).getPlotCity().getOwner() == 0):
+    return false
+    return true
+def applyUKland1(argsList):
+    SPAWN: UNIT_BRITISH_INFANTRY@6,70 "18th Infantry Division"; UNIT_MACHINE_GUN@23,68
+
+###### British Land Reinforcements - Late Mar '42 ######
+def canTriggerUKland1b(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 28:
+    return false
+    return true
+def applyUKland1b(argsList):
+    # Trincomalee cannot be Japanese
+    if (gc.getMap().plot(11,49).getPlotCity().getOwner() != 0):
+    SPAWN: UNIT_ANZAC@11,49 "6th Australian Infantry Division"
+    # if Trincomalee has fallen
+    if (gc.getMap().plot(11,49).getPlotCity().getOwner() == 0):
+    if (gc.getMap().plot(6,70).getPlotCity().getOwner() != 0): # Delhi
+    SPAWN: UNIT_ANZAC@6,70 "6th Australian Infantry Division"
+    # Perth cannot be Japanese
+    if (gc.getMap().plot(45,11).getPlotCity().getOwner() != 0):
+    SPAWN: UNIT_ANZAC@45,11 "7th Australian Infantry Division"
+    # if Perth has fallen
+    if (gc.getMap().plot(45,11).getPlotCity().getOwner() == 0):
+    if (gc.getMap().plot(59,20).getPlotCity().getOwner() != 0): # Alice Springs
+    SPAWN: UNIT_ANZAC@59,20 "7th Australian Infantry Division"; UNIT_MACHINE_GUN@23,68
+
+###### British Land Reinforcements - Apr '43 ######
+def canTriggerUKland1c(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 54:
+    return false
+    return true
+def applyUKland1c(argsList):
+    # Perth cannot be Japanese
+    if (gc.getMap().plot(45,11).getPlotCity().getOwner() != 0):
+    SPAWN: UNIT_ANZAC@45,11 "9th Australian Infantry Division"
+    # if Perth has fallen
+    if (gc.getMap().plot(45,11).getPlotCity().getOwner() == 0):
+    if (gc.getMap().plot(59,20).getPlotCity().getOwner() != 0): # Alice Springs
+    SPAWN: UNIT_ANZAC@59,20 "9th Australian Infantry Division"; UNIT_MACHINE_GUN@23,68
+
+###### British Land Reinforcements - Aug '43 ######
+def canTriggerUKland2(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 62:
+    return false
+    # Delhi cannot be Japanese
+    if (gc.getMap().plot(6,70).getPlotCity().getOwner() == 0):
+    return false
+    return true
+def applyUKland2(argsList):
+    SPAWN: UNIT_BRITISH_INFANTRY_2@6,70 "81st West African Division"; UNIT_MACHINE_GUN@23,68
+
+###### British Land Reinforcements - Nov '43 ######
+def canTriggerUKland3(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 67:
+    return false
+    # Delhi cannot be Japanese
+    if (gc.getMap().plot(6,70).getPlotCity().getOwner() == 0):
+    return false
+    return true
+def applyUKland3(argsList):
+    SPAWN: UNIT_COLONIAL_INFANTRY_2@6,70 "5th Indian Division"; UNIT_MACHINE_GUN@23,68
+
+###### British Land Reinforcements - Aug '44 ######
+def canTriggerUKland4(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 86:
+    return false
+    # Delhi cannot be Japanese
+    if (gc.getMap().plot(6,70).getPlotCity().getOwner() == 0):
+    return false
+    return true
+def applyUKland4(argsList):
+    SPAWN: UNIT_BRITISH_INFANTRY_2@6,70 "11th East African Division"; UNIT_BRITISH_INFANTRY_2@6,70 "82nd West African Division"; UNIT_MACHINE_GUN@23,68
+
+###### Japan - Home Islands Reinforcements ######
+def canTriggerHI1(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 72:
+    return false
+    # Iwo Jima cannot be Japanese
+    if (gc.getMap().plot(68,67).getPlotCity().getOwner() == 0):
+    return false
+    # Tokyo must be Japanese
+    if (gc.getMap().plot(66,78).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyHI1(argsList):
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_NIPPONESE_3@66,78
+    iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_DIVINE_WIND')
+    if not team.isHasTech(iTech):
+    gc.getTeam(player.getTeam()).setHasTech(iTech, true, kTriggeredData.ePlayer, false, false)
+
+###### Japan - Home Islands Reinforcements ######
+def canTriggerHI2(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 72:
+    return false
+    # Okinawa cannot be Japanese
+    if (gc.getMap().plot(55,68).getPlotCity().getOwner() == 0):
+    return false
+    # Tokyo must be Japanese
+    if (gc.getMap().plot(66,78).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyHI2(argsList):
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_NIPPONESE_3@66,78
+    iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_DIVINE_WIND')
+    if not team.isHasTech(iTech):
+    gc.getTeam(player.getTeam()).setHasTech(iTech, true, kTriggeredData.ePlayer, false, false)
+
+###### Japan - X Day ######
+def canTriggerJapanXDay(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    # removed for now to prevent early landing exploit
+    #if gc.getGame().getGameTurn() < 72:
+    #return false
+    # if any home island city falls, trigger
+    if (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
+    return false
+    return true
+def applyJapanXDay(argsList):
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_NIPPONESE_3@65,79
+    iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_DIVINE_WIND')
+    if not team.isHasTech(iTech):
+    gc.getTeam(player.getTeam()).setHasTech(iTech, true, kTriggeredData.ePlayer, false, false)
+
+###### Russia - August Storm ######
+def canTriggerAugustStorm(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() != 109:
+    return false
+    return true
+def applyAugustStorm(argsList):
+    gc.getTeam(gc.getPlayer(5).getTeam()).declareWar(gc.getPlayer(0).getTeam(), false, WarPlanTypes.WARPLAN_TOTAL)
+    # Activate the immobile garrisons in Manchuria
+    iGarP = gc.getInfoTypeForString("PROMOTION_GARRISON")
+    pPlot = gc.getMap().plot(52, 87) # Hsinking
+    unit = pPlot.getUnit(i)
+    if unit.isHasPromotion(iGarP):
+    unit.setHasPromotion(iGarP, False)
+    pPlot = gc.getMap().plot(54, 90) # Harbin
+    unit = pPlot.getUnit(i)
+    if unit.isHasPromotion(iGarP):
+    unit.setHasPromotion(iGarP, False)
+    pPlot = gc.getMap().plot(52, 94) # Nunkiang
+    unit = pPlot.getUnit(i)
+    if unit.isHasPromotion(iGarP):
+    unit.setHasPromotion(iGarP, False)
+    pPlot = gc.getMap().plot(41, 86) # Kalgan
+    unit = pPlot.getUnit(i)
+    if unit.isHasPromotion(iGarP):
+    unit.setHasPromotion(iGarP, False)
+    pPlot = gc.getMap().plot(47, 86) # Rehe
+    unit = pPlot.getUnit(i)
+    if unit.isHasPromotion(iGarP):
+    unit.setHasPromotion(iGarP, False)
+    # Red Army
+    SPAWN: 2x UNIT_PE2@52,100; 2x UNIT_LA7@52,100; 2x UNIT_YAK9@52,100; 2x UNIT_IS_2@52,100; UNIT_T34@52,96; UNIT_RED_INFANTRY_3@52,96; UNIT_MOBILE_ARTILLERY@52,96; 2x UNIT_PE2@60,87; 2x UNIT_LA7@60,87; 2x UNIT_YAK9@60,87; 2x UNIT_IS_2@60,87; UNIT_T34@56,84; UNIT_RED_INFANTRY_3@56,84; UNIT_MOBILE_ARTILLERY@56,84
+def getHelpAugustStorm(argsList):
+    szHelp = localText.getText("TXT_KEY_AUGUST_STORM_HELP", ())
+    return szHelp
+
+######## Quest - Guadalcanal ###########
+def canTriggerGuadalcanal(argsList):
+    if gc.getGame().getGameTurn() < 37 or gc.getGame().getGameTurn() > 40:
+    return false
+    # Don't trigger this for players other than Japan, America, and England
+    if kTriggeredData.ePlayer > 2:
+    return false
+    # Don't trigger if Japan is still bogged down in the Philippines or Malaya
+    if (gc.getMap().plot(49,55).getPlotCity().getOwner() != 0):
+    return false
+    if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def getHelpGuadalcanal1(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_GUADALCANAL_HELP_1", ())
+    return szHelp
+def canTriggerGuadalcanalDone(argsList):
+    if gc.getGame().getGameTurn() != 49:
+    return false
+    if (gc.getMap().plot(87, 34).getPlotCity().getOwner() != kTriggeredData.ePlayer):
+    return false
+    return true
+def applyGuadalcanalDone(argsList):
+    team = gc.getTeam(player.getTeam())
+    iCourthouse = gc.getInfoTypeForString("BUILDINGCLASS_COURTHOUSE")
+    if kTriggeredData.ePlayer == 0:
+    gc.getMap().plot(66, 7).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Adelaide
+    gc.getMap().plot(66, 24).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Burketown
+    gc.getMap().plot(72, 5).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Melbourne
+    gc.getMap().plot(73, 24).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Townsville
+    gc.getMap().plot(77, 9).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Sydney
+    gc.getMap().plot(77, 20).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Rockhampton
+    gc.getMap().plot(79, 16).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Brisbane
+    ##		the old penalties have been disabled for now due to an exploit
+    ##		gc.getMap().plot(66, 7).getPlotCity().changeProduction(-gc.getMap().plot(66, 7).getPlotCity().getProduction() * 2 / 3) # Adelaide
+    ##		gc.getMap().plot(66, 24).getPlotCity().changeProduction(-gc.getMap().plot(66, 24).getPlotCity().getProduction() * 2 / 3) # Burketown
+    ##		gc.getMap().plot(72, 5).getPlotCity().changeProduction(-gc.getMap().plot(72, 5).getPlotCity().getProduction() * 2 / 3) # Melbourne
+    ##		gc.getMap().plot(73, 24).getPlotCity().changeProduction(-gc.getMap().plot(73, 24).getPlotCity().getProduction() * 2 / 3) # Townsville
+    ##		gc.getMap().plot(77, 9).getPlotCity().changeProduction(-gc.getMap().plot(77, 9).getPlotCity().getProduction() * 1 / 2) # Sydney
+    ##		gc.getMap().plot(77, 20).getPlotCity().changeProduction(-gc.getMap().plot(77, 20).getPlotCity().getProduction() * 2 / 3) # Rockhampton
+    ##		gc.getMap().plot(79, 16).getPlotCity().changeProduction(-gc.getMap().plot(79, 16).getPlotCity().getProduction() * 2 / 3) # Brisbane
+    elif kTriggeredData.ePlayer == 1 or kTriggeredData.ePlayer == 2:
+    gc.getMap().plot(66, 78).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Tokyo
+    gc.getMap().plot(57, 75).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Nagasaki
+    gc.getMap().plot(59, 77).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Hiroshima
+    gc.getMap().plot(63, 76).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Osaka
+    gc.getMap().plot(68, 82).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Sendai
+    ##		gc.getMap().plot(66, 78).getPlotCity().changeProduction(-gc.getMap().plot(66, 78).getPlotCity().getProduction() * 1 / 3) # Tokyo
+    ##		gc.getMap().plot(57, 75).getPlotCity().changeProduction(-gc.getMap().plot(57, 75).getPlotCity().getProduction() * 1 / 3) # Nagasaki
+    ##		gc.getMap().plot(59, 77).getPlotCity().changeProduction(-gc.getMap().plot(59, 77).getPlotCity().getProduction() * 1 / 2) # Hiroshima
+    ##		gc.getMap().plot(63, 76).getPlotCity().changeProduction(-gc.getMap().plot(63, 76).getPlotCity().getProduction() * 2 / 3) # Osaka
+    ##		gc.getMap().plot(68, 82).getPlotCity().changeProduction(-gc.getMap().plot(68, 82).getPlotCity().getProduction() * 1 / 2) # Sendai
+def getHelpGuadalcanalDone(argsList):
+    if kTriggeredData.ePlayer == 0:
+    szHelp = localText.getText("TXT_KEY_EVENT_GUADALCANAL_DONE_HELP_1", ())
+    elif kTriggeredData.ePlayer == 1 or kTriggeredData.ePlayer == 2:
+    szHelp = localText.getText("TXT_KEY_EVENT_GUADALCANAL_DONE_HELP_2", ())
+    return szHelp
+
+#### Quest - Midway ###########
+def canTriggerMidway(argsList):
+    if gc.getGame().getGameTurn() < 27:
+    return false
+    # Don't trigger this for players other than Japan, America
+    if kTriggeredData.ePlayer > 1:
+    return false
+    # Don't trigger if the war has reached Hawaii
+    if gc.getMap().plot(125,63).getPlotCity().getOwner() == 0:
+    return false
+    if gc.getMap().plot(131,61).getPlotCity().getOwner() == 0:
+    return false
+    return true
+def getHelpMidway1(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_MIDWAY_HELP_1", ())
+    return szHelp
+def canTriggerMidwayDone(argsList):
+    if gc.getGame().getGameTurn() != 35:
+    return false
+    if (gc.getMap().plot(107,70).getPlotCity().getOwner() != kTriggeredData.ePlayer):
+    return false
+    return true
+def applyMidwayDone(argsList):
+    team = gc.getTeam(player.getTeam())
+    if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66,78).getPlotCity().getOwner() == 0:
+    SPAWN: UNIT_LIGHT_CARRIER@66,78; UNIT_A6M2_ZERO@66,78
+    elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158,80).getPlotCity().getOwner() == 1:
+    SPAWN: UNIT_LIGHT_CARRIER@158,80; UNIT_WILDCAT@158,80
+def getHelpMidwayDone1(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_MIDWAY_DONE_HELP_1", ())
+    return szHelp
+
+######## Quest - Liberation of the Philippines ###########
+def canTriggerReturnToManila(argsList):
+    if gc.getGame().getGameTurn() < 71 or gc.getGame().getGameTurn() > 80:
+    return false
+    # Japan must still own Manila
+    if (gc.getMap().plot(49,55).getPlotCity().getOwner() != 0):
+    return false
+    # Don't bother if Japan has already lost Tokyo
+    if (gc.getMap().plot(66,78).getPlotCity().getOwner() != 0):
+    return false
+    # Japan must not control Kwajalein, Midway, Saipan, and Guadalcanal
+    if (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0):
+    return false
+    if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0):
+    return false
+    if (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0):
+    return false
+    if (gc.getMap().plot(87,34).getPlotCity().getOwner() == 0):
+    return false
+    # Only Japan and America
+    if kTriggeredData.ePlayer > 1:
+    return false
+    return true
+def getHelpReturnToManila1(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_PHILIPPINES_HELP_1", ())
+    return szHelp
+def canTriggerReturnToManilaDone(argsList):
+    if gc.getGame().getGameTurn() != 95:
+    return false
+    if (gc.getMap().plot(49,55).getPlotCity().getOwner() != kTriggeredData.ePlayer):
+    return false
+    return true
+def applyReturnToManilaDone(argsList):
+    team = gc.getTeam(player.getTeam())
+    if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66, 78).getPlotCity().getOwner() == 0:
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_NIPPONESE_3@66,78
+    elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158, 80).getPlotCity().getOwner() == 1:
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_GI_3@158,80
+def applyReturnToManilaDone2(argsList):
+    team = gc.getTeam(player.getTeam())
+    if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66, 78).getPlotCity().getOwner() == 0:
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_RAIDER_PATROL')):
+    SPAWN: UNIT_SUBMARINE_2@66,78
+    elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158, 80).getPlotCity().getOwner() == 1:
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_RAIDER_PATROL')):
+    SPAWN: UNIT_SUBMARINE_2@158,80
+def getHelpReturnToManilaDone1(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_1", ())
+    return szHelp
+def getHelpReturnToManilaDone2(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2", ())
+    return szHelp
+
+###### America - Attack on CONUS ######
+def canTriggerCONUS(argsList):
+    if kTriggeredData.ePlayer != 1:
+    return false
+    # Trigger if any American mainland city falls, excluding Alaska
+    if (gc.getMap().plot(157,89).getPlotCity().getOwner() == 1) and (gc.getMap().plot(158,80).getPlotCity().getOwner() == 1) and (gc.getMap().plot(159,84).getPlotCity().getOwner() == 1) and (gc.getMap().plot(159,93).getPlotCity().getOwner() == 1) and (gc.getMap().plot(162,77).getPlotCity().getOwner() == 1) and (gc.getMap().plot(162,91).getPlotCity().getOwner() == 1) and (gc.getMap().plot(164,74).getPlotCity().getOwner() == 1) and (gc.getMap().plot(166,79).getPlotCity().getOwner() == 1) and (gc.getMap().plot(166,89).getPlotCity().getOwner() == 1) and (gc.getMap().plot(168,74).getPlotCity().getOwner() == 1) and (gc.getMap().plot(168,84).getPlotCity().getOwner() == 1):
+    return false
+    return true
+def applyCONUS(argsList):
+    team = gc.getTeam(player.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_GI_3@168,83; UNIT_SHERMAN@168,83; UNIT_ARTILLERY@168,83
+
+###### Formation of the INA Part I - Aug-Sep '42 ######
+def canTriggerINA1(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 39:
+    return false
+    # Singapore must have fallen
+    if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyINA1(argsList):
+    SPAWN: 2x UNIT_COLONIAL_INFANTRY@34,43
+
+###### Formation of the INA Part II - Mid '43 ######
+def canTriggerINA2(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 56:
+    return false
+    # Singapore must have fallen
+    if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+    return false
+    # Rangoon must have fallen
+    if (gc.getMap().plot(26,58).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyINA2(argsList):
+    SPAWN: 2x UNIT_COLONIAL_INFANTRY@26,58
+
+###### Formation of the INA Part III - Late '43 ######
+def canTriggerINA3(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 67:
+    return false
+    # Singapore must have fallen
+    if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+    return false
+    # Rangoon must have fallen
+    if (gc.getMap().plot(26,58).getPlotCity().getOwner() != 0):
+    return false
+    # Calcutta must have fallen
+    if (gc.getMap().plot(17,63).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyINA3(argsList):
+    SPAWN: 2x UNIT_COLONIAL_INFANTRY@17,63
+
+###### Formation of the INA Part IV - Mid '44 ######
+def canTriggerINA4(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 82:
+    return false
+    # Singapore must have fallen
+    if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+    return false
+    # Rangoon must have fallen
+    if (gc.getMap().plot(26,58).getPlotCity().getOwner() != 0):
+    return false
+    # Calcutta must have fallen
+    if (gc.getMap().plot(17,63).getPlotCity().getOwner() != 0):
+    return false
+    # Kanpur must have fallen
+    if (gc.getMap().plot(11,67).getPlotCity().getOwner() != 0):
+    return false
+    # Visakhapatnam must have fallen
+    if (gc.getMap().plot(12,60).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyINA4(argsList):
+    SPAWN: 3x UNIT_COLONIAL_INFANTRY@11,67
+
+###### The Bengal Famine ######
+def canTriggerBengal(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() < 54:
+    return false
+    # Rangoon
+    if (gc.getMap().plot(26,58).getPlotCity().getOwner() != 0):
+    return false
+    # Mandalay
+    if (gc.getMap().plot(27,63).getPlotCity().getOwner() != 0):
+    return false
+    return true
+def applyBengal(argsList):
+    gc.getMap().plot(17,63).getPlotCity().changeExtraHealth(-25) # Calcutta
+    gc.getMap().plot(21,67).getPlotCity().changeExtraHealth(-15) # Cherrapunji
+    gc.getMap().plot(22,62).getPlotCity().changeExtraHealth(-15) # Akyab
+
+###### Quit India Movement ######
+def canTriggerQuitIndia(argsList):
+    if kTriggeredData.ePlayer != 2:
+    return false
+    if gc.getGame().getGameTurn() != 37:
+    return false
+    return true
+def applyQuitIndia(argsList):
+    gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(-16) # Delhi
+    gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(-15) # Indore
+    gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(-15) # Bombay
+    gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(-15) # Bangalore
+    gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(-15) # Madras
+    gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(-15) # Visakhapatnam
+    gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(-15) # Kanpur
+    gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(-12) # Trincomalee
+    gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(-15) # Calcutta
+    gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(-10) # Cherrapunji
+    gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(-8) # Akyab
+    gc.getMap().plot(11,67).getPlotCity().setOccupationTimer(3) # Kanpur
+def getHelpQuitIndia(argsList):
+    szHelp = localText.getText("TXT_KEY_QUIT_INDIA_HELP", ())
+    return szHelp
+
+###### Chinese Partisans ######
+def canTriggerChinesePartisans(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    return true
+def canTriggerChinesePartisansCity(argsList):
+    iCityId = argsList[2]
+    if city.getPopulation() < 3:
+    return false
+    if city.getOwner() != 0:
+    return false
+    if city.getX() < 26 or city.getX() > 49:
+    return false
+    if city.getY() < 67 or city.getY() > 83:
+    return false
+    return true
+def applyChinesePartisans(argsList):
+    otherPlayer = gc.getPlayer(3)
+    plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
+    team = gc.getTeam(otherPlayer.getTeam())
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+    if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+    SPAWN: UNIT_CHINESE_INFANTRY_3@11,67 +COMBAT1 +GUERILLA3 +COMMANDO
+def getHelpChinesePartisans(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_CHINESE_PARTISANS_HELP_1", ())
+    return szHelp
+
+###### The Surrender of Japan ######
+def canTriggerJapaneseSurrender(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 110:
+    return false
+    # Japan cannot control Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, or Pearl Harbor
+    if (gc.getMap().plot(55,68).getPlotCity().getOwner() == 0) or (gc.getMap().plot(68,67).getPlotCity().getOwner() == 0) or (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0) or (gc.getMap().plot(49,55).getPlotCity().getOwner() == 0) or (gc.getMap().plot(26,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(17,63).getPlotCity().getOwner() == 0) or (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0) or (gc.getMap().plot(125,63).getPlotCity().getOwner() == 0):
+    return false
+    # Japan's navy eliminated
+    iCarrier = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER')
+    iCarrier2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER_2')
+    iCarrier3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MODERN_CARRIER')
+    iBattleship = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP')
+    iBattleship2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP_2')
+    iBattleship3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP_3')
+    if (player.getUnitClassCount(iCarrier) + player.getUnitClassCount(iCarrier2) + player.getUnitClassCount(iCarrier3) + player.getUnitClassCount(iBattleship) + player.getUnitClassCount(iBattleship2) + player.getUnitClassCount(iBattleship3)) > 5:
+    return false
+    # Little Boy and Fat Man
+    USplayer = gc.getPlayer(1)
+    CWplayer = gc.getPlayer(2)
+    iAtomicBomb = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ATOMIC')
+    if USplayer.getUnitClassCount(iAtomicBomb) + CWplayer.getUnitClassCount(iAtomicBomb) < 2:
+    return false
+    return true
+def applyJapaneseSurrender(argsList):
+    gc.getGame().setWinner(1, 3)
+def getHelpJapaneseSurrender(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_1", ())
+    return szHelp
+
+###### The Fall of Hawaii ######
+def canTriggerFallHawaii(argsList):
+    if kTriggeredData.ePlayer != 1:
+    return false
+    if gc.getMap().plot(125,63).getPlotCity().getOwner() != 0:
+    return false
+    if gc.getMap().plot(131,61).getPlotCity().getOwner() != 0:
+    return false
+    return true
+def applyFallHawaii(argsList):
+    SPAWN: 2x UNIT_P40@168,84; UNIT_AVENGER@168,84; UNIT_DAUNTLESS@168,84; UNIT_B17@168,84; UNIT_FLAK@168,84
+    # USS Ranger transferred to the West Coast in a pinch
+    iCarrier = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER')
+    iCarrier2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER_2')
+    iCarrier3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MODERN_CARRIER')
+    if (player.getUnitClassCount(iCarrier) + player.getUnitClassCount(iCarrier2) + player.getUnitClassCount(iCarrier3)) < 4:
+    SPAWN: UNIT_YORKTOWN@163,73 "USS Ranger"; UNIT_WILDCAT@163,73; UNIT_DEVASTATOR@163,73; 2x UNIT_DAUNTLESS@163,73; 2x UNIT_DESTROYER@163,73
+
+###### Convoy Sunk ######
+def canTriggerConvoySunk(argsList):
+    if kTriggeredData.ePlayer > 4:
+    return false
+    if gc.getGame().getGameTurn() < 25:
+    return false
+    return true
+def canTriggerConvoySunkcity(argsList):
+    if city.isNone():
+    return false
+    if not city.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()):
+    return false
+    if city.getProduction() < 50 or city.getProduction() > 500:
+    return false
+    return true
+def applyConvoySunk(argsList):
+    city.changeProduction(-city.getProduction() * 1 / 2)
+def getHelpConvoySunk(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_CONVOY_SUNK_HELP_1", ())
+    return szHelp
+
+###### Lend Lease to China ######
+def canTriggerLendLeaseChina(argsList):
+    if kTriggeredData.ePlayer != 1:
+    return false
+    if not gc.getPlayer(kTriggeredData.ePlayer).canTradeNetworkWith(3):
+    return false
+    return true
+def applyLendLeaseChina(argsList):
+    gc.getPlayer(3).trigger(gc.getInfoTypeForString("EVENTTRIGGER_LEND_LEASE_CHINA_ARRIVES"))
+
+###### Magic ######
+def canTriggerMagic(argsList):
+    if kTriggeredData.ePlayer != 1:
+    return false
+    if gc.getGame().getGameTurn() < 27 or gc.getGame().getGameTurn() > 33:
+    return false
+    if gc.getGame().getGameTurn() < 33 and gc.getGame().getSorenRandNum(100, "Magic Event Trigger Chance") < 80:
+    return false
+    return true
+def applyMagic(argsList):
+    # Hawaii if owned, or SF
+    if gc.getMap().plot(125,63).getPlotCity().getOwner() == 1:
+    SPAWN: UNIT_GREAT_SPY@125,63 "Joseph Rochefort"
+    promo = gc.getInfoTypeForString("PROMOTION_SURPRISE")
+    (loopUnit, iter) = player.firstUnit(false)
+    while (loopUnit):
+    if loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_CV_FIGHTER") or loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_NAVAL_BOMBER") or loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_TORPEDO_BOMBER") or loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_CV_FIGHTER_2") or loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_NAVAL_BOMBER_II") or loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_TORPEDO_BOMBER_II"):
+    # only carrier groups
+    if loopUnit.isCargo():
+    loopUnit.setHasPromotion(promo, True)
+    (loopUnit, iter) = player.nextUnit(iter, false)
+    # Rochefort tracks the enemy carriers
+    (loopUnit, iter) = gc.getPlayer(0).firstUnit(false)
+    while (loopUnit):
+    if loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_CARRIER") or loopUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_CARRIER_2"):
+    unit.setReconPlot(gc.getMap().plot(loopUnit.getX(),loopUnit.getY()))
+    (loopUnit, iter) = gc.getPlayer(0).nextUnit(iter, false)
+def getHelpMagic1(argsList):
+    szHelp = localText.getText("TXT_KEY_EVENT_HELP_MAGIC_1", ())
+    return szHelp
+
+###### Japanese Conversion of Seaplane Tenders ######
+    # not active
+def canTriggerJapanCVLConversion1(argsList):
+    if kTriggeredData.ePlayer != 0:
+    return false
+    if gc.getGame().getGameTurn() < 71:
+    return false
+    # Carrier shortage
+    iCarrier = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER')
+    iCarrier2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER_2')
+    iCarrier3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MODERN_CARRIER')
+    if (player.getUnitClassCount(iCarrier) + player.getUnitClassCount(iCarrier2) + player.getUnitClassCount(iCarrier3)) > 4:
+    return false
+    return true
+def applyJapanCVLConversion1(argsList):
+    SPAWN: UNIT_LIGHT_CARRIER@66,78 "IJN Chitose"; UNIT_LIGHT_CARRIER@66,78 "IJN Chiyoda"
+
+###### Japanese Battleship Commissioned - Musashi, 5 August 1942 ######
+def canTriggerMusashi(argsList):
+    if gc.getGame().getGameTurn() == 37:
+    if kTriggeredData.ePlayer == 0:
+    return true
+    return false
+def applyMusashi(argsList):
+    SPAWN: UNIT_YAMATO@57,75 "IJN Musashi"
+
+###### Japanese Carriers Commissioned - Junyo, 3 May 1942 ######
+def canTriggerJunyo(argsList):
+    if gc.getGame().getGameTurn() == 31:
+    if kTriggeredData.ePlayer == 0:
+    return true
+    return false
+def applyJunyo(argsList):
+    SPAWN: UNIT_LIGHT_CARRIER@57,75 "IJN Junyo" +HEAVY_CARRIER
+
+###### Japanese Carriers Commissioned - Hiyo, 31 July 1942 ######
+def canTriggerHiyo(argsList):
+    if gc.getGame().getGameTurn() == 37:
+    if kTriggeredData.ePlayer == 0:
+    return true
+    return false
+def applyHiyo(argsList):
+    SPAWN: UNIT_LIGHT_CARRIER@56,76 "IJN Hiyo" +HEAVY_CARRIER
+
+###### German Submarines Arrive - September 1944 ######
+def canTriggerGermanSubs(argsList):
+    if gc.getGame().getGameTurn() == 76:
+    if kTriggeredData.ePlayer == 0:
+    return true
+    return false
+def applyGermanSubs(argsList):
+    if (gc.getMap().plot(27,46).getPlotCity().getOwner() == 0):
+    elif (gc.getMap().plot(34,43).getPlotCity().getOwner() == 0):
+    SPAWN: UNIT_SUBMARINE_2@34,43 "U-boat Force"
+
+###### Japanese Carriers Commissioned - Taiho, 7 March 1944 ######
+    # def canTriggerTaiho(argsList):
+    #	kTriggeredData = argsList[0]
+    #	player = gc.getPlayer(kTriggeredData.ePlayer)
+    #
+    #	if gc.getGame().getGameTurn() == 76:
+    #		if kTriggeredData.ePlayer == 0:
+    #			return true
+    #
+    #	return false
+    #
+    #
+    #        def applyTaiho(argsList):
+    #	iEvent = argsList[0]
+    #	kTriggeredData = argsList[1]
+    #	player = gc.getPlayer(kTriggeredData.ePlayer)
+    SPAWN: UNIT_SHOKAKU@56,76 "IJN Taiho" +RADAR; UNIT_KATE_2@56,76; UNIT_D4Y_JUDY@56,76; 2x UNIT_A6M5_ZERO@56,76
