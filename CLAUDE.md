@@ -24,10 +24,14 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   branch; keep `main` playable.
 
 ## Building (cloud, Linux)
-- `tools/setup-wine.sh` installs WineHQ stable (11.x). Ubuntu's own wine 9.0 package
-  crashes at startup in the cloud VM ("free(): invalid pointer"), so use WineHQ.
-- Still to add: VC++ Toolkit 2003 + Platform SDK under Wine, Boost 1.32 and Python 2.4
-  from the BtS SDK, and a makefile (Dawn of Civilization's is a reference).
+- `tools/setup-wine.sh`: Ubuntu's wine 9.0. It only crashed ("free(): invalid pointer")
+  because /run/user/<uid> was missing; the script creates it. dl.winehq.org and
+  forums.civfanatics.com are blocked from the cloud; SourceForge and GitHub clones work.
+- `tools/setup-toolchain.sh`: VC++ Toolkit 2003 + Windows SDK (unpacked from the
+  SourceForge Civ4 SDK installer), Boost 1.32 and Python 2.4, into ~/civ4sdk.
+- `tools/compat/sal.h`: empty SAL macros so VC 7.1 can read the newer SDK headers.
+- `tools/build-dll.sh <src> <out>`: Release build, about 1-2 minutes. Stock BtS 3.19
+  source builds with 0 errors.
 
 ## Working rules
 - Commit the unmodified original before changing anything; one fix per commit, with a
