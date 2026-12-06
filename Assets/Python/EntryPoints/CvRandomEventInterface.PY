@@ -7491,6 +7491,18 @@ def canTriggerChinesePartisans(argsList):
 	if kTriggeredData.ePlayer != 0:
 		return false
 
+	# Tigranes: the trigger is checked every turn (weight -1), so the chance
+	# of a partisan rising is set here rather than left to the random-event
+	# lottery. Rarer in 1942-43 (Japanese "Three Alls" reprisals), more
+	# frequent from 1944 (garrisons stripped for Ichi-Go). Turn 72 = Early Jan 1944.
+	if gc.getGame().getGameTurn() < 72:
+		iChance = 7
+	else:
+		iChance = 11
+
+	if gc.getGame().getSorenRandNum(100, "Chinese partisans chance") >= iChance:
+		return false
+
 	return true
 
 
