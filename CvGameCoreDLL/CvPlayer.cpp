@@ -2518,6 +2518,33 @@ void CvPlayer::doTurn()
 		pLoopCity->doTurn();
 	}
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - SA: Opp Fire START
+	CvUnit* pLoopUnit;
+	//if (GC.isDCM_OPP_FIRE())
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_OPP_FIRE))
+	{
+		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			pLoopUnit->doOpportunityFire();
+		}
+	}
+	// Dale - SA: Opp Fire END
+	// Dale - SA: Active Defense START
+	//if (GC.isDCM_ACTIVE_DEFENSE())
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_ACTIVE_DEFENSE))
+	{
+		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			pLoopUnit->doActiveDefense();
+		}
+	}
+	// Dale - SA: Active Defense END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (getGoldenAgeTurns() > 0)
 	{
 		changeGoldenAgeTurns(-1);

@@ -224,6 +224,9 @@ enum AttachableTypes
 	NO_ATTACHABLE = -1,
 };
 
+// Dale - RB: Field Bombard new interface added at end of list
+// Dale - AB: Bombing new interfaces added at end of list
+// Dale - FE: Fighter new interfaces added at end of list
 enum InterfaceModeTypes			// Exposed to Python
 {
 	NO_INTERFACEMODE = -1,
@@ -247,6 +250,22 @@ enum InterfaceModeTypes			// Exposed to Python
 	INTERFACEMODE_REBASE,
 	INTERFACEMODE_PYTHON_PICK_PLOT,
 	INTERFACEMODE_SAVE_PLOT_NIFS,
+/************************************************************************************************/
+/* DCM                                     04/19/09                                Johny Smith  */
+/************************************************************************************************/
+	INTERFACEMODE_AIRBOMB1,
+	INTERFACEMODE_AIRBOMB2,
+	INTERFACEMODE_AIRBOMB3,
+	INTERFACEMODE_AIRBOMB4,
+	INTERFACEMODE_AIRBOMB5,
+	//Hangar Airbomb START//
+	INTERFACEMODE_AIRBOMB6,
+	//Hangar Airbomb END//
+	INTERFACEMODE_BOMBARD,
+	INTERFACEMODE_FENGAGE,
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 #ifdef _USRDLL
 	NUM_INTERFACEMODE_TYPES
@@ -728,6 +747,19 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_NO_GOODY_HUTS,
 	GAMEOPTION_NO_EVENTS,
 	GAMEOPTION_NO_ESPIONAGE,
+/************************************************************************************************/
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	GAMEOPTION_DCM_AIR_BOMBING,
+	GAMEOPTION_DCM_RANGE_BOMBARD,
+	GAMEOPTION_DCM_FENGAGE,
+	GAMEOPTION_DCM_OPP_FIRE,
+	GAMEOPTION_DCM_ACTIVE_DEFENSE,
+	GAMEOPTION_DCM_STACK_ATTACK,
+	GAMEOPTION_DCM_ATTACK_SUPPORT,
+/************************************************************************************************/
+/* DCM			                      		END                                                 */
+/************************************************************************************************/
 
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
@@ -786,6 +818,7 @@ enum PlayerOptionTypes			// Exposed to Python
 	PLAYEROPTION_MODDER_1,
 	PLAYEROPTION_MODDER_2,
 	PLAYEROPTION_MODDER_3,
+	PLAYEROPTION_ROUTE_BOMBING, //Route Bombing Option by Stolenrays 
 
 #ifdef _USRDLL
 	NUM_PLAYEROPTION_TYPES
@@ -1365,6 +1398,9 @@ enum AutomateTypes			// Exposed to Python
 #endif
 };
 
+// Dale - RB: Field bombard new mission at end of list
+// Dale - AB: Bombing new missions at end of list
+// Dale - FE: Fighters new missions at end of list
 // any additions need to be reflected in GlobalTypes.xml
 enum MissionTypes				// Exposed to Python
 {
@@ -1418,6 +1454,22 @@ enum MissionTypes				// Exposed to Python
 	MISSION_DAMAGE,
 	MISSION_MULTI_SELECT,
 	MISSION_MULTI_DESELECT,
+/************************************************************************************************/
+/* DCM      START                          04/19/09                                Johny Smith  */
+/************************************************************************************************/
+	MISSION_AIRBOMB1,
+	MISSION_FACTORY_AIRBOMB,
+	MISSION_BUILDING_AIRBOMB,
+	MISSION_PORT_AIRBOMB,
+	MISSION_PRODUCTION_AIRBOMB,
+	//Hangar Airbomb START//
+	MISSION_HANGAR_AIRBOMB,
+	//Hangar Airbomb END//
+	MISSION_RBOMBARD,
+	MISSION_FENGAGE,
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 #ifdef _USRDLL
 	NUM_MISSION_TYPES

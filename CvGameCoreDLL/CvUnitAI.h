@@ -148,6 +148,26 @@ protected:
 	bool AI_bombardCity();
 	bool AI_cityAttack(int iRange, int iOddsThreshold, bool bFollow = false);
 	bool AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack = 0, bool bFollow = false);
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+// Dale - RB: Field Bombard START
+	bool AI_RbombardPlot(int iRange, int iBonusValueThreshold); // RevolutionDCM
+	bool AI_RbombardUnit(int iRange, int iHighestOddsThreshold, int iMinStack, int iSeigeDiff, int iPowerThreshold);
+	bool AI_RbombardCity(CvCity* pCity);
+	bool CvUnitAI::AI_RbombardNaval();
+// Dale - RB: Field Bombard END
+	bool AI_factoryAirbomb();
+	bool AI_buildingAirbomb();
+	bool AI_productionAirbomb();
+	bool AI_portAirbomb(int iRange);
+	bool AI_hangarAirbomb(int iRange);
+// Dale - FE: Fighters START
+	bool AI_fighterEngage();
+// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	bool AI_rangeAttack(int iRange);
 	bool AI_leaveAttack(int iRange, int iThreshold, int iStrengthThreshold);
 	bool AI_blockade();

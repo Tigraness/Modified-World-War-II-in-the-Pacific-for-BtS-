@@ -323,7 +323,19 @@ void CvSelectionGroup::updateTimers()
 				}
 
 				bCombat = true;
-				break;
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+				// Dale - SA: Stack Attack START
+				//if (!GC.isDCM_STACK_ATTACK())
+				if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_STACK_ATTACK))
+				{
+					break;
+				}
+				// Dale - SA: Stack Attack END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 			}
 		}
 
@@ -608,6 +620,28 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
 		case MISSION_DIE_ANIMATION:
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - AB: Bombing START
+		case MISSION_AIRBOMB1:
+		case MISSION_FACTORY_AIRBOMB:
+		case MISSION_BUILDING_AIRBOMB:
+		case MISSION_PORT_AIRBOMB:
+		case MISSION_PRODUCTION_AIRBOMB:
+		//Hangar Airbomb START//
+		case MISSION_HANGAR_AIRBOMB:
+		//Hangar Airbomb END//
+		// Dale - AB: Bombing END
+		// Dale - RB: Field Bombard START
+		case MISSION_RBOMBARD:
+		// Dale - RB: Field Bombard END
+		// Dale - FE: Fighters START
+		case MISSION_FENGAGE:
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 			break;
 
 		default:
@@ -773,6 +807,24 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 				return true;
 			}
 			break;
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - RB: Field Bombard START
+		case MISSION_RBOMBARD:
+			//if(GC.isDCM_RANGE_BOMBARD())
+			if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+			{
+				if (pLoopUnit->canBombardAtRanged(pPlot, iData1, iData2))
+				{
+					return true;
+				}
+			}
+			break;
+		// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                    Johny Smith  */
+/************************************************************************************************/
 
 		case MISSION_RANGE_ATTACK:
 			if (pLoopUnit->canRangeStrikeAt(pPlot, iData1, iData2))
@@ -936,7 +988,67 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 		case MISSION_MULTI_SELECT:
 		case MISSION_MULTI_DESELECT:
 			break;
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - AB: Bombing START
+		case MISSION_AIRBOMB1:
+			if (pLoopUnit->canAirBomb1At(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
 
+		case MISSION_FACTORY_AIRBOMB:
+			if (pLoopUnit->canAirBomb2At(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_BUILDING_AIRBOMB:
+			if (pLoopUnit->canAirBomb3At(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_PORT_AIRBOMB:
+			if (pLoopUnit->canAirBomb4At(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_PRODUCTION_AIRBOMB:
+			if (pLoopUnit->canAirBomb5At(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+
+		//Hangar Airbomb START//
+		case MISSION_HANGAR_AIRBOMB:
+			if (pLoopUnit->canAirBomb6At(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+		//Hangar Airbomb END//
+
+		// Dale - AB: Bombing END
+
+		// Dale - FE: Fighters START
+		case MISSION_FENGAGE:
+			if (pLoopUnit->canFEngageAt(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		default:
 			FAssert(false);
 			break;
@@ -1077,6 +1189,25 @@ void CvSelectionGroup::startMission()
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
 		case MISSION_DIE_ANIMATION:
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - AB: Bombing START
+		case MISSION_AIRBOMB1:
+		case MISSION_FACTORY_AIRBOMB:
+		case MISSION_BUILDING_AIRBOMB:
+		case MISSION_PORT_AIRBOMB:
+		case MISSION_PRODUCTION_AIRBOMB:
+		//Hangar Airbomb START//
+		case MISSION_HANGAR_AIRBOMB:
+		//Hangar Airbomb END//
+		// Dale - AB: Bombing END
+		// Dale - RB: Field Bombard START
+		case MISSION_RBOMBARD:
+		// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 			break;
 
 		default:
@@ -1158,6 +1289,20 @@ void CvSelectionGroup::startMission()
 						bAction = true;
 					}
 					break;
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+				case MISSION_RBOMBARD:
+					// Dale - RB: Field Bombard START
+					//if(GC.isDCM_RANGE_BOMBARD())
+					if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+					{
+						if (pLoopUnit->bombardRanged(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+						{
+							bAction = true;
+						}
+					}
+					break;
 
 				case MISSION_RANGE_ATTACK:
 					if (pLoopUnit->rangeStrike(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
@@ -1165,6 +1310,9 @@ void CvSelectionGroup::startMission()
 						bAction = true;
 					}
 					break;
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 				case MISSION_PILLAGE:
 					if (pLoopUnit->pillage())
@@ -1312,6 +1460,62 @@ void CvSelectionGroup::startMission()
 					pUnitNode = NULL; // allow one unit at a time to do espionage
 					break;
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+				// Dale - AB: Bombing START
+				case MISSION_AIRBOMB1:
+					if (pLoopUnit->airBomb1(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				case MISSION_FACTORY_AIRBOMB:
+					if (pLoopUnit->airBomb2(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				case MISSION_BUILDING_AIRBOMB:
+					if (pLoopUnit->airBomb3(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				case MISSION_PORT_AIRBOMB:
+					if (pLoopUnit->airBomb4(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+
+				case MISSION_PRODUCTION_AIRBOMB:
+					if (pLoopUnit->airBomb5(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				//Hangar Airbomb START//
+				case MISSION_HANGAR_AIRBOMB:
+					if (pLoopUnit->airBomb6(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				//Hangar Airbomb END/
+
+				// Dale - AB: Bombing END
+				// Dale - FE: Fighters START
+				case MISSION_FENGAGE:
+					if (pLoopUnit->fighterEngage(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 				case MISSION_DIE_ANIMATION:
 					bAction = true;
 					break;
@@ -1547,6 +1751,25 @@ void CvSelectionGroup::continueMission(int iSteps)
 				case MISSION_LEAD:
 				case MISSION_ESPIONAGE:
 				case MISSION_DIE_ANIMATION:
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+				// Dale - AB: Bombing START
+				case MISSION_AIRBOMB1:
+				case MISSION_FACTORY_AIRBOMB:
+				case MISSION_BUILDING_AIRBOMB:
+				case MISSION_PORT_AIRBOMB:
+				case MISSION_PRODUCTION_AIRBOMB:
+				//Hangar Airbomb START//
+				case MISSION_HANGAR_AIRBOMB:
+				//Hangar Airbomb END//
+				// Dale - AB: Bombing END
+				// Dale - RB: Field Bombard START
+				case MISSION_RBOMBARD:
+				// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 					break;
 
 				case MISSION_BUILD:
@@ -1631,6 +1854,26 @@ void CvSelectionGroup::continueMission(int iSteps)
 			case MISSION_LEAD:
 			case MISSION_ESPIONAGE:
 			case MISSION_DIE_ANIMATION:
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+			// Dale - AB: Bombing START
+			case MISSION_AIRBOMB1:
+			case MISSION_FACTORY_AIRBOMB:
+			case MISSION_BUILDING_AIRBOMB:
+			case MISSION_PORT_AIRBOMB:
+			case MISSION_PRODUCTION_AIRBOMB:
+			//Hangar Airbomb START//
+			case MISSION_HANGAR_AIRBOMB:
+			//Hangar Airbomb END//
+
+			// Dale - AB: Bombing END
+			// Dale - RB: Field Bombard START
+			case MISSION_RBOMBARD:
+			// Dale - RB: Field Bombard END
+			// Dale - FE: Fighters START
+			case MISSION_FENGAGE:
+			// Dale - FE: Fighters END
 				bDone = true;
 				break;
 
@@ -1966,6 +2209,73 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 				return true;
 			}
 			break;
+/************************************************************************************************/
+/* DCM                                     04/19/09                                Johny Smith  */
+/************************************************************************************************/
+		// Dale - AB: Bombing START
+		case INTERFACEMODE_AIRBOMB1:
+			if (pLoopUnit->canAirBomb1(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB2:
+			if (pLoopUnit->canAirBomb2(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+		case INTERFACEMODE_AIRBOMB3:
+			if (pLoopUnit->canAirBomb3(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB4:
+			if (pLoopUnit->canAirBomb4(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB5:
+			if (pLoopUnit->canAirBomb5(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+
+		//Hangar Airbomb START//
+		case INTERFACEMODE_AIRBOMB6:
+			if (pLoopUnit->canAirBomb6(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+		//Hangar Airbomb END//
+		// Dale - AB: Bombing END
+		// Dale - RB: Field Bombard START
+		case INTERFACEMODE_BOMBARD:
+			if (pLoopUnit->canRBombard(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+		// Dale - RB: Field Bombard END
+		// Dale - FE: Fighters START
+		case INTERFACEMODE_FENGAGE:
+			//if (pLoopUnit->canFEngage(pLoopUnit->plot()) && GC.isDCM_FIGHTER_ENGAGE())
+			if (pLoopUnit->canFEngage(pLoopUnit->plot()) && GC.getGameINLINE().isOption(GAMEOPTION_DCM_FENGAGE))
+			{
+				return true;
+			}
+			break;
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		}
 
 		pUnitNode = nextUnitNode(pUnitNode);
@@ -2070,6 +2380,130 @@ bool CvSelectionGroup::canDoInterfaceModeAt(InterfaceModeTypes eInterfaceMode, C
 				}
 			}
 			break;
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - AB: Bombing START
+		case INTERFACEMODE_AIRBOMB1:
+			if (pLoopUnit != NULL)
+			{
+				//if (GC.isDCM_AIR_BOMBING())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+				{
+					if (pLoopUnit->canAirBomb1At(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB2:
+			if (pLoopUnit != NULL)
+			{
+				//if (GC.isDCM_AIR_BOMBING())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+				{
+					if (pLoopUnit->canAirBomb2At(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB3:
+			if (pLoopUnit != NULL)
+			{
+				//if (GC.isDCM_AIR_BOMBING())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+				{
+					if (pLoopUnit->canAirBomb3At(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB4:
+			if (pLoopUnit != NULL)
+			{
+				//if (GC.isDCM_AIR_BOMBING())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+				{
+					if (pLoopUnit->canAirBomb4At(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+
+		case INTERFACEMODE_AIRBOMB5:
+			if (pLoopUnit != NULL)
+			{
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+				{
+					if (pLoopUnit->canAirBomb5At(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+		
+		//Hangar Airbomb START//
+		case INTERFACEMODE_AIRBOMB6:
+			if (pLoopUnit != NULL)
+			{
+				//if (GC.isDCM_AIR_BOMBING())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+				{
+					if (pLoopUnit->canAirBomb6At(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+		//Hangar Airbomb END//
+
+		// Dale - AB: Bombing END
+
+		// Dale - RB: Field Bombard START
+		case INTERFACEMODE_BOMBARD:
+			if (pLoopUnit != NULL)
+			{
+				//if(GC.isDCM_RANGE_BOMBARD())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+				{
+					if (pLoopUnit->canBombardAtRanged(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+		// Dale - RB: Field Bombard END
+		// Dale - FE: Fighters START
+		case INTERFACEMODE_FENGAGE:
+			if (pLoopUnit != NULL)
+			{
+				//if(GC.isDCM_FIGHTER_ENGAGE())
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_FENGAGE))
+				{
+					if (pLoopUnit->canFEngageAt(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+					{
+						return true;
+					}
+				}
+			}
+			break;
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 		default:
 			return true;
@@ -2569,6 +3003,18 @@ bool CvSelectionGroup::canBombard(const CvPlot* pPlot)
 		{
 			return true;
 		}
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/	
+		// Dale - RB: Field Bombard START
+		if (pLoopUnit->canRBombard(pPlot))
+		{
+			return true;
+		}
+		// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                               End                               Johny Smith				*/
+/************************************************************************************************/		
 	}
 
 	return false;
@@ -2594,6 +3040,71 @@ bool CvSelectionGroup::visibilityRange()
 	return iMaxRange;
 }
 
+
+/************************************************************************************************/
+/* BETTER_BTS_AI_MOD/DCM                  03/30/10                                jdog5000      */
+/*                                                                                              */
+/* General AI                                                                                   */
+/************************************************************************************************/
+//
+// Approximate how many turns this group would take to reduce pCity's defense modifier to zero
+//
+int CvSelectionGroup::getBombardTurns(CvCity* pCity)
+{
+	PROFILE_FUNC();
+
+	bool bHasBomber = (getOwnerINLINE() != NO_PLAYER ? (GET_PLAYER(getOwnerINLINE()).AI_calculateTotalBombard(DOMAIN_AIR) > 0) : false);
+	bool bIgnoreBuildingDefense = bHasBomber;
+	int iTotalBombardRate = (bHasBomber ? 16 : 0);
+	int iUnitBombardRate = 0;
+
+	CLLNode<IDInfo>* pUnitNode = headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = nextUnitNode(pUnitNode);
+
+		if( pLoopUnit->bombardRate() > 0 )
+		{
+			iUnitBombardRate = pLoopUnit->bombardRate();
+
+			if( pLoopUnit->ignoreBuildingDefense() )
+			{
+				bIgnoreBuildingDefense = true;
+			}
+			else
+			{
+				iUnitBombardRate *= std::max(25, (100 - pCity->getBuildingBombardDefense()));
+				iUnitBombardRate /= 100;
+			}
+
+			iTotalBombardRate += iUnitBombardRate;
+		}
+	}
+
+
+	if( pCity->getTotalDefense(bIgnoreBuildingDefense) == 0 )
+	{
+		return 0;
+	}
+
+	int iBombardTurns = pCity->getTotalDefense(bIgnoreBuildingDefense);
+
+	if( iTotalBombardRate > 0 )
+	{
+		iBombardTurns = (GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage());
+		iBombardTurns *= pCity->getTotalDefense(false);
+		iBombardTurns += (GC.getMAX_CITY_DEFENSE_DAMAGE() * iTotalBombardRate) - 1;
+		iBombardTurns /= std::max(1, (GC.getMAX_CITY_DEFENSE_DAMAGE() * iTotalBombardRate));
+	}
+
+	//if( gUnitLogLevel > 2 ) logBBAI("      Bombard of %S will take %d turns at rate %d and current damage %d with bombard def %d", pCity->getName().GetCString(), iBombardTurns, iTotalBombardRate, pCity->getDefenseDamage(), (bIgnoreBuildingDefense ? 0 : pCity->getBuildingBombardDefense()));
+
+	return iBombardTurns;
+}
+/************************************************************************************************/
+/* BETTER_BTS_AI_MOD/DCM                   END                                                  */
+/************************************************************************************************/
 void CvSelectionGroup::unloadAll()
 {
 	CLLNode<IDInfo>* pUnitNode = headUnitNode();
@@ -2955,7 +3466,28 @@ bool CvSelectionGroup::groupDeclareWar(CvPlot* pPlot, bool bForce)
 // Returns true if attack was made...
 bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlreadyFighting)
 {
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	bool bAction;
+	bAction = false;
+	// Dale - SA: Stack Attack START
+
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_STACK_ATTACK))
+	{
+		return groupStackAttack(iX, iY, iFlags, bFailedAlreadyFighting);
+	}
+	// Dale - SA: Stack Attack END
+
+	// RevolutionDCM - attack support
+	CvPlot* pOrigPlot = plot();
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
 	CvPlot* pDestPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                             END                                              			*/
+/************************************************************************************************/
 
 	if (iFlags & MOVE_THROUGH_ENEMY)
 	{
@@ -2998,6 +3530,85 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 						return true;
 					}
 
+/************************************************************************************************/
+/* DCM                     Start                                                 				*/
+/************************************************************************************************/
+					// RevolutionDCM - attack support
+					if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_ATTACK_SUPPORT))
+					{
+						if (pDestPlot->getNumUnits() > 0)
+						{
+							pUnitNode = pDestPlot->headUnitNode();
+							while (pUnitNode != NULL)
+							{
+								pLoopUnit = ::getUnit(pUnitNode->m_data);
+								pUnitNode = pDestPlot->nextUnitNode(pUnitNode);
+								if (GET_TEAM(pLoopUnit->getTeam()).isAtWar(getTeam()))
+								{
+									if (pLoopUnit != NULL && this != NULL && pDestPlot != NULL && plot() != NULL)
+									{
+										if (pLoopUnit->canBombardAtRanged(pDestPlot, plot()->getX_INLINE(), plot()->getY_INLINE()))
+										{
+											if (pLoopUnit->bombardRanged(plot()->getX_INLINE(), plot()->getY_INLINE(), true))
+											{
+												bAction = true;
+											}
+										}
+										else if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isSuicide())
+										{
+											pLoopUnit->updateAirStrike(plot(), false, true);//airStrike(plot()))
+										}
+										pLoopUnit->setMadeAttack(false);
+									}
+								}
+							}
+						} 
+						else 
+						{
+							return bAttack;
+						}
+						if (pOrigPlot->getNumUnits() > 0)
+						{
+							pUnitNode = pOrigPlot->headUnitNode();
+							while (pUnitNode != NULL)
+							{
+								pLoopUnit = ::getUnit(pUnitNode->m_data);
+								pUnitNode = pOrigPlot->nextUnitNode(pUnitNode);
+								if (pLoopUnit->getOwnerINLINE() == getOwnerINLINE())
+								{
+									if (pLoopUnit != NULL && this != NULL && pDestPlot != NULL && plot() != NULL)
+									{
+										if (pLoopUnit->canBombardAtRanged(plot(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()))
+										{
+											if (pLoopUnit->bombardRanged(pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE(), true))
+											{
+												bAction = true;
+											}
+										}
+										else 
+										{
+											if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isSuicide())
+											{
+												if (plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1)
+												{
+													pLoopUnit->updateAirStrike(pDestPlot, false, false);//airStrike(pDestPlot))
+												}
+											}
+										}
+										pLoopUnit->setMadeAttack(false);
+									}
+								}
+							}
+						} 
+						else 
+						{
+							return bAttack;
+						}
+					}
+					// RevolutionDCM - attack support end
+/************************************************************************************************/
+/* DCM                             END                                              			*/
+/************************************************************************************************/
 					while (true)
 					{
 						pBestAttackUnit = AI_getBestGroupAttacker(pDestPlot, false, iAttackOdds, false, bNoBlitz);
@@ -4507,3 +5118,176 @@ void CvSelectionGroup::deactivateHeadMission()
 		}
 	}
 }
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+// Dale - SA: Stack Attack START
+bool CvSelectionGroup::groupStackAttack(int iX, int iY, int iFlags, bool& bFailedAlreadyFighting)
+{
+	CvPlot* pDestPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	CvPlot* pOrigPlot = plot();
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+	if (iFlags & MOVE_THROUGH_ENEMY)
+	{
+		if (generatePath(plot(), pDestPlot, iFlags))
+		{
+			pDestPlot = getPathFirstPlot();
+		}
+	}
+	FAssertMsg(pDestPlot != NULL, "DestPlot is not assigned a valid value");
+	bool bStack = (isHuman() && ((getDomainType() == DOMAIN_AIR) || true));//GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_STACK_ATTACK)));
+	bool bAttack = false;
+	bool bAction = false;
+	bFailedAlreadyFighting = false;
+	if (getNumUnits() > 0)
+	{
+		if ((getDomainType() == DOMAIN_AIR) || (stepDistance(getX(), getY(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1))
+		{
+			if ((iFlags & MOVE_DIRECT_ATTACK) || (getDomainType() == DOMAIN_AIR) || (iFlags & MOVE_THROUGH_ENEMY) || (generatePath(plot(), pDestPlot, iFlags) && (getPathFirstPlot() == pDestPlot)))
+			{
+				int iAttackOdds;
+				CvUnit* pBestAttackUnit = AI_getBestGroupAttacker(pDestPlot, true, iAttackOdds);
+				if (pBestAttackUnit != NULL)
+				{
+					// if there are no defenders, do not attack
+					CvUnit* pBestDefender = pDestPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), pBestAttackUnit, true);
+					if (NULL == pBestDefender)
+					{
+						return false;
+					}
+					bool bNoBlitz = (!pBestAttackUnit->isBlitz() || !pBestAttackUnit->isMadeAttack());
+					if (groupDeclareWar(pDestPlot))
+					{
+						return true;
+					}
+
+					// RevolutionDCM - attack support
+					if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_ATTACK_SUPPORT))
+					{
+						if (pDestPlot->getNumUnits() > 0)
+						{
+							pUnitNode = pDestPlot->headUnitNode();
+							while (pUnitNode != NULL)
+							{
+								pLoopUnit = ::getUnit(pUnitNode->m_data);
+								pUnitNode = pDestPlot->nextUnitNode(pUnitNode);
+								if (GET_TEAM(pLoopUnit->getTeam()).isAtWar(getTeam()))
+								{
+									if (pLoopUnit != NULL && this != NULL && pDestPlot != NULL && plot() != NULL)
+									{
+										if (pLoopUnit->canBombardAtRanged(pDestPlot, plot()->getX_INLINE(), plot()->getY_INLINE()))
+										{
+											if (pLoopUnit->bombardRanged(plot()->getX_INLINE(), plot()->getY_INLINE(), true))
+											{
+												bAction = true;
+											}
+										}
+										else 
+										{
+											if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isSuicide())
+											{
+												pLoopUnit->updateAirStrike(plot(), false, true);//airStrike(plot()))
+											}
+										}
+										pLoopUnit->setMadeAttack(false);
+									}
+								}
+							}
+						} 
+						else 
+						{
+							return bAttack;
+						}
+						if (pOrigPlot->getNumUnits() > 0)
+						{
+							pUnitNode = pOrigPlot->headUnitNode();
+							while (pUnitNode != NULL)
+							{
+								pLoopUnit = ::getUnit(pUnitNode->m_data);
+								pUnitNode = pOrigPlot->nextUnitNode(pUnitNode);
+								if (pLoopUnit->getOwnerINLINE() == getOwnerINLINE())
+								{
+									if (pLoopUnit != NULL && this != NULL && pDestPlot != NULL && plot() != NULL)
+									{
+										if (pLoopUnit->canBombardAtRanged(plot(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()))
+										{
+											if (pLoopUnit->bombardRanged(pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE(), true))
+											{
+												bAction = true;
+											}
+										}
+										else 
+										{
+											if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isSuicide())
+											{
+												if (plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pDestPlot->getX_INLINE(), pDestPlot->getY_INLINE()) == 1)
+												{
+													pLoopUnit->updateAirStrike(pDestPlot, false, false);//airStrike(pDestPlot))
+												}
+											}
+											
+										}
+										pLoopUnit->setMadeAttack(false);
+									}
+								}
+							}
+						} 
+						else 
+						{
+							return bAttack;
+						}
+					}
+					// RevolutionDCM - attack support end
+					while (true)
+					{
+						pBestAttackUnit = AI_getBestGroupAttacker(pDestPlot, false, iAttackOdds, false, bNoBlitz);
+						if (pBestAttackUnit == NULL)
+						{
+							break;
+						}
+						if (iAttackOdds < 68)
+						{
+						    CvUnit * pBestSacrifice = AI_getBestGroupSacrifice(pDestPlot, false, false, bNoBlitz);
+						    if (pBestSacrifice != NULL)
+						    {
+                                pBestAttackUnit = pBestSacrifice;
+						    }
+						}
+						bAttack = true;
+						CySelectionGroup* pyGroup = new CySelectionGroup(this);
+						CyPlot* pyPlot = new CyPlot(pDestPlot);
+						CyArgsList argsList;
+						argsList.add(gDLL->getPythonIFace()->makePythonObject(pyGroup));	// pass in Selection Group class
+						argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));	// pass in Plot class
+						long lResult=0;
+						gDLL->getPythonIFace()->callFunction(PYGameModule, "doCombat", argsList.makeFunctionArgs(), &lResult);
+						delete pyGroup;	// python fxn must not hold on to this pointer 
+						delete pyPlot;	// python fxn must not hold on to this pointer 
+						if (lResult == 1)
+						{
+							break;
+						}
+						pBestAttackUnit->attack(pDestPlot, false);
+						if (bFailedAlreadyFighting || !bStack)
+						{
+							// if this is AI stack, follow through with the attack to the end
+							if (!isHuman() && getNumUnits() > 1)
+							{
+								AI_queueGroupAttack(iX, iY);
+							}
+							
+							break;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return bAttack;
+}
+// Dale - SA: Stack Attack END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/

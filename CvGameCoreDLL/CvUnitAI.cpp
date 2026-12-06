@@ -1757,6 +1757,22 @@ void CvUnitAI::AI_attackMove()
 
 			if (collateralDamage() > 0)
 			{
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+				// RevolutionDCM - ranged bombardment AI
+				// In theory trebs can be set to UNITAI_ATTACK
+				// Dale - RB: Field Bombard START
+				if (AI_RbombardUnit(1, 50, 3, 1, 120))
+				{
+					return;
+				}
+				// RevolutionDCM - end
+/************************************************************************************************/
+/*  DCM											END												*/
+/************************************************************************************************/
+
 				if (AI_anyAttack(1, 45, 3))
 				{
 					return;
@@ -2154,6 +2170,19 @@ void CvUnitAI::AI_attackCityMove()
 		return;
 	}
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// RevolutionDCM - new field bombard AI
+	// Dale - RB: Field Bombard START
+	//if (AI_RbombardCity())
+	//{
+	//	return;
+	//}
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	bool bCity = plot()->isCity();
 
 	if (!bCity)
@@ -2216,6 +2245,20 @@ void CvUnitAI::AI_attackCityMove()
 			int iTargetCount = GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(this, MISSIONAI_GROUP);
 			if ((iTargetCount * 5) > getGroup()->getNumUnits())
 			{
+/************************************************************************************************/
+/* DCM                       				START                                               */
+/************************************************************************************************/
+
+				// RevolutionDCM - ranged bombardment AI
+				// Dale - RB: Field Bombard START
+				if (AI_RbombardUnit(getDCMBombRange(), 30, 5, 2, 110))
+				{
+					return;
+				}
+				// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 				if (AI_moveToStagingCity())
 				{
 					return;
@@ -2226,6 +2269,20 @@ void CvUnitAI::AI_attackCityMove()
 
 	if (collateralDamage() > 0)
 	{
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+		// RevolutionDCM - ranged bombardment AI
+		// Dale - RB: Field Bombard START
+		if (AI_RbombardUnit(1, 50, 3, 2, 130))
+		{
+			return;
+		}
+		// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		if (AI_anyAttack(1, 45, 3))
 		{
 			return;
@@ -2414,6 +2471,20 @@ void CvUnitAI::AI_collateralMove()
 	{
 		return;
 	}
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment AI
+	// Dale - RB: Field Bombard START
+	if (AI_RbombardUnit(1, 50, 3, 1, 100))
+	{
+		return;
+	}
+	// RevolutionDCM - end	
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 	if (AI_anyAttack(1, 45, 3))
 	{
@@ -2424,7 +2495,20 @@ void CvUnitAI::AI_collateralMove()
 	{
 		return;
 	}
-
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment AI
+	// Dale - RB: Field Bombard START
+	if (AI_RbombardUnit(1, 40, 3, 0, 100))
+	{
+		return;
+	}
+	// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (AI_anyAttack(1, 35, 3))
 	{
 		return;
@@ -2434,7 +2518,20 @@ void CvUnitAI::AI_collateralMove()
 	{
 		return;
 	}
-
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment AI
+	// Dale - RB: Field Bombard START
+	if (AI_RbombardUnit(1, 25, 5, 0, 80))
+	{
+		return;
+	}
+	// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (AI_anyAttack(1, 20, 5))
 	{
 		return;
@@ -2452,7 +2549,20 @@ void CvUnitAI::AI_collateralMove()
 			return;
 		}
 	}
-
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment AI
+	// Dale - RB: Field Bombard START
+	if (AI_RbombardUnit(getDCMBombRange(), 40, 3, 0, 100))
+	{
+		return;
+	}
+	// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (AI_anyAttack(2, 55, 3))
 	{
 		return;
@@ -2472,6 +2582,21 @@ void CvUnitAI::AI_collateralMove()
 	{
 		return;
 	}
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment plot AI
+	// Dale - RB: Field Bombard START
+	if (AI_RbombardPlot(getDCMBombRange(), 20))
+	{
+		return;
+	}
+	// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
+
 
 	if (AI_guardCity(false, true, 3))
 	{
@@ -2902,6 +3027,19 @@ void CvUnitAI::AI_cityDefenseMove()
 		}
 	}
 
+/************************************************************************************************/
+/* DCM                                     04/19/09                                Johny Smith  */
+/************************************************************************************************/
+	// RevolutionDCM - new field bombard AI
+	// Dale - RB: Field Bombard START
+	//if (AI_RbombardCity())
+	//{
+	//	return;
+	//}
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (AI_guardCityBestDefender())
 	{
 		return;
@@ -3037,7 +3175,19 @@ void CvUnitAI::AI_cityDefenseExtraMove()
 	{
 		return;
 	}
-
+/************************************************************************************************/
+/* DCM                                     04/19/09                                Johny Smith  */
+/************************************************************************************************/
+	// RevolutionDCM - new field bombard ai
+	// Dale - RB: Field Bombard START
+	//if (AI_RbombardCity())
+	//{
+	//	return;
+	//}
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (AI_guardCityBestDefender())
 	{
 		return;
@@ -4266,7 +4416,25 @@ void CvUnitAI::AI_attackSeaMove()
 	{
 		return;
 	}
-	
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - sea bombard AI formally DCM 1.7 AI_RbombardCity()
+	// Dale - RB: Field Bombard START
+	//if (AI_RbombardCity())
+	//{
+	//	return;
+	//}
+	if (AI_RbombardNaval())
+	{
+		return;
+	}
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
+
 	if (AI_anyAttack(1, 35))
 	{
 		return;
@@ -4830,6 +4998,24 @@ void CvUnitAI::AI_assaultSeaMove()
 		}
 	}
 	
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - sea bombard AI formally DCM 1.7 AI_RbombardCity()
+	// Dale - RB: Field Bombard START
+	//if (AI_RbombardCity())
+	//{
+	//	return;
+	//}
+	if (AI_RbombardNaval())
+	{
+		return;
+	}
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (!bIsCity)
 	{
 	 	if (plot()->isOwned() && isEnemy(plot()->getTeam()))
@@ -5336,6 +5522,7 @@ void CvUnitAI::AI_missileCarrierSeaMove()
 
 void CvUnitAI::AI_attackAirMove()
 {
+	int iRange = 0;
 	if (AI_airRetreatFromCityDanger())
 	{
 		return;
@@ -5352,6 +5539,23 @@ void CvUnitAI::AI_attackAirMove()
 		{
 			return;
 		}
+		if (AI_factoryAirbomb())
+		{
+			return;
+		}
+		if (AI_buildingAirbomb())
+		{
+			return;
+		}
+		if (AI_productionAirbomb())
+		{
+			return;
+		}
+		if (AI_portAirbomb(iRange))
+		{
+			return;
+		}
+		
 		if (AI_airStrike())
 		{
 			return;
@@ -5381,6 +5585,12 @@ void CvUnitAI::AI_attackAirMove()
 			}
 		}
 	}
+
+	if (AI_hangarAirbomb(iRange))
+	{
+		return;
+	}
+
 	
 	int iDefenseValue = kPlayer.AI_unitValue(getUnitType(), UNITAI_DEFENSE_AIR, pArea);
 	if (iDefenseValue > iAttackValue)
@@ -5405,8 +5615,37 @@ void CvUnitAI::AI_attackAirMove()
 		{
 			return;
 		}
+		if (AI_factoryAirbomb())
+		{
+			return;
+		}
+		if (AI_buildingAirbomb())
+		{
+			return;
+		}
+		if (AI_productionAirbomb())
+		{
+			return;
+		}
 	}
 
+	// Dale - FE: Fighters START
+	if (AI_fighterEngage())
+	{
+		return;
+	}
+	// Dale - FE: Fighters END
+	
+	if (AI_hangarAirbomb(iRange))
+	{
+		return;
+	}	
+		
+	if (AI_portAirbomb(iRange))
+	{
+		return;
+	}
+		
 	if (AI_airStrike())
 	{
 		return;
@@ -5441,6 +5680,7 @@ void CvUnitAI::AI_attackAirMove()
 
 void CvUnitAI::AI_defenseAirMove()
 {
+	int iRange = 0;
 	if (AI_airRetreatFromCityDanger())
 	{
 		return;
@@ -5457,6 +5697,23 @@ void CvUnitAI::AI_defenseAirMove()
 
 		if ((pCity != NULL) && pCity->AI_isDanger())
 		{
+			// Dale - FE: Fighters START
+			if (AI_fighterEngage())
+			{
+				return;
+			}
+			// Dale - FE: Fighters END
+			
+			if (AI_hangarAirbomb(iRange))
+			{
+				return;
+			}
+			
+			if (AI_portAirbomb(iRange))
+			{
+				return;
+			}	
+			
 			if (AI_airStrike())
 			{
 				return;
@@ -5468,12 +5725,18 @@ void CvUnitAI::AI_defenseAirMove()
 			{
 				return;
 			}
-
+			
+			// Dale - FE: Fighters START
+			if (AI_fighterEngage())
+			{
+				return;
+			}
+			// Dale - FE: Fighters END
+					
 			if (AI_airStrike())
 			{
 				return;
 			}
-			
 			if (AI_getBirthmark() % 2 == 0)
 			{
 				if (AI_airBombPlots())
@@ -5520,6 +5783,7 @@ void CvUnitAI::AI_defenseAirMove()
 
 void CvUnitAI::AI_carrierAirMove()
 {
+	int iRange = 0;
 	// XXX maybe protect land troops?
 
 	if (getDamage() > 0)
@@ -5537,6 +5801,12 @@ void CvUnitAI::AI_carrierAirMove()
 			getGroup()->pushMission(MISSION_AIRPATROL);
 			return;
 		}
+		
+		if (AI_hangarAirbomb(iRange))
+		{
+			return;
+		}
+		
 		else if (AI_airBombDefenses())
 		{
 			return;
@@ -5544,6 +5814,34 @@ void CvUnitAI::AI_carrierAirMove()
 		else if (iRand == 1)
 		{
 			if (AI_airBombPlots())
+			{
+				return;
+			}
+			if (AI_factoryAirbomb())
+			{
+				return;
+			}
+			if (AI_buildingAirbomb())
+			{
+				return;
+			}
+			if (AI_productionAirbomb())
+			{
+				return;
+			}		
+			// Dale - FE: Fighters START
+			if (AI_fighterEngage())
+			{
+				return;
+			}
+			// Dale - FE: Fighters END
+	
+			if (AI_hangarAirbomb(iRange))
+			{
+				return;
+			}	
+				
+			if (AI_portAirbomb(iRange))
 			{
 				return;
 			}
@@ -5555,12 +5853,40 @@ void CvUnitAI::AI_carrierAirMove()
 		}
 		else
 		{
-			if (AI_airStrike())
+			// Dale - FE: Fighters START
+			if (AI_fighterEngage())
+			{
+				return;
+			}
+			// Dale - FE: Fighters END
+					
+			if (AI_hangarAirbomb(iRange))
+			{
+				return;
+			}	
+			
+			if (AI_portAirbomb(iRange))
 			{
 				return;
 			}
 			
+			if (AI_airStrike())
+			{
+				return;
+			}
 			if (AI_airBombPlots())
+			{
+				return;
+			}
+			if (AI_factoryAirbomb())
+			{
+				return;
+			}
+			if (AI_buildingAirbomb())
+			{
+				return;
+			}
+			if (AI_productionAirbomb())
 			{
 				return;
 			}
@@ -5628,12 +5954,42 @@ void CvUnitAI::AI_missileAirMove()
 			{
 				return;
 			}
+			if (AI_factoryAirbomb())
+			{
+				return;
+			}
+			if (AI_buildingAirbomb())
+			{
+				return;
+			}
+			if (AI_productionAirbomb())
+			{
+				return;
+			}
 		}
 
 		iRand = GC.getGameINLINE().getSorenRandNum(3, "AI Air Missile Carrier Move");
 		if (iRand == 0)
 		{
+			int iRange = 0;
 			if (AI_airBombDefenses())
+			{
+				return;
+			}
+			
+			// Dale - FE: Fighters START
+			if (AI_fighterEngage())
+			{
+				return;
+			}
+			// Dale - FE: Fighters END
+	
+			if (AI_hangarAirbomb(iRange))
+			{
+				return;
+			}	
+				
+			if (AI_portAirbomb(iRange))
 			{
 				return;
 			}
@@ -5645,6 +6001,19 @@ void CvUnitAI::AI_missileAirMove()
 		}
 		else
 		{	
+			int iRange = 0;
+			// Dale - FE: Fighters START
+			if (AI_fighterEngage())
+			{
+				return;
+			}
+			// Dale - FE: Fighters END
+	
+			if (AI_hangarAirbomb(iRange))
+			{
+				return;
+			}	
+	
 			if (AI_airStrike())
 			{
 				return;
@@ -5660,8 +6029,36 @@ void CvUnitAI::AI_missileAirMove()
 		{
 			return;
 		}
-		
+		if (AI_factoryAirbomb())
+		{
+			return;
+		}
+		if (AI_buildingAirbomb())
+		{
+			return;
+		}
+		if (AI_productionAirbomb())
+		{
+			return;
+		}		
 		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+	
+	// Dale - FE: Fighters START
+	if (AI_fighterEngage())
+	{
+		return;
+	}
+	// Dale - FE: Fighters END
+	int iRange = 0;
+	if (AI_hangarAirbomb(iRange))
+	{
+		return;
+	}	
+		
+	if (AI_portAirbomb(iRange))
+	{
 		return;
 	}
 	
@@ -8306,6 +8703,20 @@ bool CvUnitAI::AI_afterAttack()
 	{
 		return true;
 	}
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment plot AI
+	// Dale - RB: Field Bombard START
+	if (AI_RbombardPlot(getDCMBombRange(), 0))
+	{
+		return true;
+	}
+	// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM										END												    */
+/************************************************************************************************/
 
 	if (AI_pillageRange(2))
 	{
@@ -10780,10 +11191,21 @@ bool CvUnitAI::AI_bombardCity()
 		//int iOurStrength = pBombardCity->plot()->AI_sumStrength(getOwnerINLINE(), NO_PLAYER, DOMAIN_LAND, false, false, false)
 		
 		if (pBombardCity->getDefenseDamage() < ((GC.getMAX_CITY_DEFENSE_DAMAGE() * 3) / 4))
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+		// RevolutionDCM - ranged bombard AI wraps standard bombard
+		if (!AI_RbombardCity(pBombardCity))
 		{
+			// vanilla behaviour
 			getGroup()->pushMission(MISSION_BOMBARD);
 			return true;
 		}
+		// RevolutionDCM - end
+/************************************************************************************************/
+/* DCM										END												    */
+/************************************************************************************************/
 	}
 
 	return false;
@@ -10878,10 +11300,22 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack, bool 
 
 	FAssert(canMove());
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// RevolutionDCM - return this function to vanilla except 
 	if (AI_rangeAttack(iRange))
 	{
 		return true;
 	}
+
+	if (AI_hangarAirbomb(iRange))
+	{
+		return true;
+	}
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 	if (bFollow)
 	{
@@ -11174,6 +11608,20 @@ bool CvUnitAI::AI_blockade()
 		
 		if (atPlot(pBestBlockadePlot))
 		{
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+			// RevolutionDCM - new field bombard ai
+			// Dale - RB: Field Bombard START
+			//if (canRBombard(plot()))
+			//{
+			//	getGroup()->pushMission(MISSION_RBOMBARD, pBestBlockadePlot->getX_INLINE(), pBestBlockadePlot->getY_INLINE(), 0, false, false, MISSIONAI_BLOCKADE, pBestBlockadePlot);
+			//}
+			// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 			if (canBombard(plot()))
 			{
 				getGroup()->pushMission(MISSION_BOMBARD, -1, -1, 0, false, false, MISSIONAI_BLOCKADE, pBestBlockadePlot);
@@ -11512,8 +11960,27 @@ bool CvUnitAI::AI_seaBombardRange(int iMaxRange)
 			// if we are at the plot from which to bombard, and we have a unit that can bombard this turn, do it
 			if (bBombardUnitCanBombardNow && pGroup->canBombard(pBestBombardPlot))
 			{
-				getGroup()->pushMission(MISSION_BOMBARD, -1, -1, 0, false, false, MISSIONAI_BLOCKADE, pBestBombardPlot);
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+				// RevolutionDCM - sea bombard AI formally DCM 1.7 AI_RbombardCity()
+				// Dale - RB: Field Bombard START
+				//if (AI_RbombardCity())
+				//{
+				//	return;
+				//}
+				if (AI_RbombardNaval())
+				{
+					return true;
+				}
+				// Dale - RB: Field Bombard END
 
+				// RevolutionDCM - bug fix 04/07/2009 DCM 1.7 accidently omits this line - thanks Arian for reporting
+				getGroup()->pushMission(MISSION_BOMBARD, -1, -1, 0, false, false, MISSIONAI_BLOCKADE, pBestBombardPlot);
+/************************************************************************************************/
+/* DCM										END												    */
+/************************************************************************************************/
 				// if city bombarded enough, wake up any units that were waiting to bombard this city
 				CvCity* pBombardCity = bombardTarget(pBestBombardPlot); // is NULL if city cannot be bombarded any more
 				if (pBombardCity == NULL || pBombardCity->getDefenseDamage() < ((GC.getMAX_CITY_DEFENSE_DAMAGE()*5)/6))
@@ -15157,10 +15624,58 @@ bool CvUnitAI::AI_airBombPlots()
 						if (pLoopPlot->getBonusType(pLoopPlot->getTeam()) != NO_BONUS)
 						{
 							iValue += AI_pillageValue(pLoopPlot, 15);
+							
+/*************************************************************************************************/
+/**AI route bombing value                     12/01/10                            NotSoGood      */
+/**                                                                                              */
+/**                                                                                              */
+/*************************************************************************************************/
+							iValue += GC.getGameINLINE().getSorenRandNum(5, "AI Air Bomb");
 
-							iValue += GC.getGameINLINE().getSorenRandNum(10, "AI Air Bomb");
+							if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && GC.getDefineINT("ROUTE_BOMBING_ENABLE"))
+							{
+								iValue += AI_pillageValue(pLoopPlot, 0);
+
+								if (!pLoopPlot->isRiverNetwork(pLoopPlot->getTeam()) && pLoopPlot->getRouteType() != NO_ROUTE)
+								{
+									iValue += GC.getGameINLINE().getSorenRandNum(10, "AI Air Bomb");
+								}
+							}
 						}
-						else if (isSuicide())
+						else if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && GC.getDefineINT("ROUTE_BOMBING_ENABLE"))
+						{
+							iValue += AI_pillageValue(pLoopPlot, 0);
+						}
+						else if (pLoopPlot->getRouteType() != NO_ROUTE)
+						{
+							//Loops the nearby plots to calculate if you should bomb the plot
+							for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+							{
+								CvPlot* pCheckPlot = plotDirection(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), (DirectionTypes)iI);
+								
+								if (pCheckPlot != NULL && !pCheckPlot->isWater())
+								{
+									if(pCheckPlot->isTradeNetworkConnected(pCheckPlot, pCheckPlot->getTeam()))
+									{
+										if (!pCheckPlot->isRiverNetwork(pCheckPlot->getTeam()))
+										{
+											if (pCheckPlot->getBonusType() != NO_BONUS)
+											{
+												iValue += 1;
+												if(pCheckPlot->getImprovementType() != NO_IMPROVEMENT)
+												{
+													iValue += 1;
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+						if (isSuicide())
+/*************************************************************************************************/
+/**AI route bombing value                    END                                                 */
+/*************************************************************************************************/
 						{
 							//This should only be reached when the unit is desperate to die
 							iValue += AI_pillageValue(pLoopPlot);
@@ -16124,13 +16639,25 @@ bool CvUnitAI::AI_followBombard()
 	CvPlot* pAdjacentPlot1;
 	CvPlot* pAdjacentPlot2;
 	int iI, iJ;
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
 
-	if (canBombard(plot()))
+	if(canBombard(plot())) 
 	{
-		getGroup()->pushMission(MISSION_BOMBARD);
-		return true;
+		// RevolutionDCM - ranged bombard AI wraps standard bombard
+		if (!AI_RbombardCity(bombardTarget(plot())))
+		{
+			// vanilla behaviour
+			getGroup()->pushMission(MISSION_BOMBARD);
+			return true;
+		}
+		// RevolutionDCM - end
 	}
-
+/************************************************************************************************/
+/* DCM										END												    */
+/************************************************************************************************/
 	if (getDomainType() == DOMAIN_LAND)
 	{
 		for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
@@ -16278,8 +16805,17 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 	}
 
 	iValue = 0;
-
-	if (getDomainType() != DOMAIN_AIR)
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// RevolutionDCM - ranged bombardment plot
+	// Dale - RB: Field Bombard START
+	//if (getDomainType() != DOMAIN_AIR && getDCMBombRange() < 1)
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	{
 		if (pPlot->isRoute())
 		{
@@ -16329,8 +16865,17 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 			iValue += (pPlot->calculateImprovementYieldChange(eImprovement, YIELD_PRODUCTION, pPlot->getOwnerINLINE()) * 4);
 			iValue += (pPlot->calculateImprovementYieldChange(eImprovement, YIELD_COMMERCE, pPlot->getOwnerINLINE()) * 3);
 		}
-
-		if (getDomainType() != DOMAIN_AIR)
+/************************************************************************************************/
+/* REVOLUTIONDCM                            05/24/08                                Glider1     */
+/* DCM                       				START                                               */
+/************************************************************************************************/
+		// RevolutionDCM - ranged bombardment plot
+		// Dale - RB: Field Bombard START
+		//if (getDomainType() != DOMAIN_AIR && getDCMBombRange() < 1)
+		// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM										END												    */
+/************************************************************************************************/
 		{
 			iValue += GC.getImprovementInfo(eImprovement).getPillageGold();
 		}
@@ -17259,3 +17804,780 @@ void CvUnitAI::write(FDataStreamBase* pStream)
 }
 
 // Private Functions...
+/************************************************************************************************/
+/* DCM                       				START                                               */
+/************************************************************************************************/
+// Dale - RB: Field Bombard START
+// RevolutionDCM - ranged bombardment
+// returns true if a mission was pushed...
+bool CvUnitAI::AI_RbombardPlot(int iRange, int iBonusValueThreshold)
+{
+	PROFILE_FUNC();
+
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	int iSearchRange;
+	int iPathTurns = 0;
+	int iValue = 0;
+	int iBestValue = 0;
+	int iDX = 0, iDY = 0;
+	pBestPlot = NULL;
+
+	//if(!GC.isDCM_RANGE_BOMBARD())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		return false;
+	}
+
+	iSearchRange = AI_searchRange(iRange);
+
+	for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL)
+			{
+				if (AI_plotValid(pLoopPlot)	&& !pLoopPlot->isCity() && pLoopPlot->getImprovementType() != NO_IMPROVEMENT && pLoopPlot->getTeam() != getTeam())
+				{	
+					if (canBombardAtRanged(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						if (iBonusValueThreshold > 0)
+						{
+							ImprovementTypes eImprovement;
+							if (pLoopPlot->getImprovementDuration() > ((pLoopPlot->isWater()) ? 20 : 5))
+							{
+								eImprovement = pLoopPlot->getImprovementType();
+							}
+							else
+							{
+								eImprovement = pLoopPlot->getRevealedImprovementType(getTeam(), false);
+							}
+							if (eImprovement != NO_IMPROVEMENT)
+							{
+								iValue = std::max(0, GC.getImprovementInfo(eImprovement).getPillageGold() - 10); // cottages = 0, hamlets = 5, villages = 10, towns = 15
+								iValue *= 100;
+								iValue /= 15; // cottages = 0, hamlets = 33, villages = 67, towns = 100
+								if (pLoopPlot->getWorkingCity() == NULL)
+								{
+									iValue *= 50;
+									iValue /= 100;
+								}
+								if (iValue < iBonusValueThreshold) iValue = 0;
+							}
+						} else
+						{
+							iValue = AI_pillageValue(pLoopPlot, 0); // returns any improvement with highest pillage value
+						}
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_RBOMBARD, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
+// Returns true if a mission was pushed...
+bool CvUnitAI::AI_RbombardUnit(int iRange, int iHighestOddsThreshold, int iMinStack, int iSeigeDiff, int iPowerThreshold)
+{
+	// iRange = bombard range to consider
+	// iHighestOddsThreshold = the highest chance of successful attack
+	// iMinStack = the minimum stack size to bombard
+	// iSeigeDiff = the difference in range bombard capable seige, us to them
+	// iPowerThreshold = comparison of stack strengths as a percent ration with 100 being equality
+
+	PROFILE_FUNC();
+
+	CvUnit* pDefender;
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	int iSearchRange;
+	int iValue;
+	int iBestValue;
+	int iDX, iDY;
+
+	//if(!GC.isDCM_RANGE_BOMBARD())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		return false;
+	}
+
+	iSearchRange = AI_searchRange(iRange);
+
+	iBestValue = 999; // looking for the odds at or below iHighestOddsThreshold
+	pBestPlot = NULL;
+
+	for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if (AI_plotValid(pLoopPlot) && !pLoopPlot->isCity())
+				{
+					if (canBombardAtRanged(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						if (pLoopPlot->isVisibleEnemyUnit(this) || AI_potentialEnemy(pLoopPlot->getTeam()))
+						{
+							if (pLoopPlot->getNumVisibleEnemyDefenders(this) >= iMinStack)
+							{
+								pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+								if (pDefender->isRbombardable(iMinStack))
+								{
+									iValue = AI_attackOdds(pLoopPlot, true);
+									if (iValue <= iHighestOddsThreshold)
+									{
+										int ourSeige = getRbombardSeigeCount(plot());
+										int theirSeige = pDefender->getRbombardSeigeCount(pLoopPlot);
+										if ((ourSeige - theirSeige) >= iSeigeDiff)
+										{
+											int ourStrength = GET_PLAYER(getOwner()).AI_getOurPlotStrength(plot(), iRange, false, false) * 100;
+											int theirStrength = GET_PLAYER(getOwner()).AI_getEnemyPlotStrength(plot(), iRange, false, false);
+											if (theirStrength <= 0) theirStrength = 1;
+											int strengthRatio = (ourStrength / theirStrength);
+											if ((strengthRatio >= iPowerThreshold) && (theirStrength > 1))
+											{
+												if (iValue < iBestValue)
+												{
+													iBestValue = iValue;
+													pBestPlot = pLoopPlot;
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_RBOMBARD, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
+// Returns true if a mission was pushed...
+bool CvUnitAI::AI_RbombardCity(CvCity* pCity)
+{
+	PROFILE_FUNC();
+
+	CvUnit* pDefender;
+	CvPlot* pPlot;
+
+	//if(!GC.isDCM_RANGE_BOMBARD())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		return false;
+	}
+
+	if (pCity == NULL)
+	{
+		return false;
+	}
+
+	pPlot = pCity->plot();
+	if (pPlot == NULL)
+	{
+		return false; // ok will never happen but anyway...
+	}
+
+	if(!canBombardAtRanged(plot(), pPlot->getX_INLINE(),pPlot->getY_INLINE()))
+	{
+		return false;
+	}
+
+	pDefender = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+	if (pDefender != NULL)
+	{
+		if (collateralDamageMaxUnits() > pPlot->getNumUnits())
+		{
+			if (pDefender->isRbombardable(3) && getGroup()->getBombardTurns(pCity) < 3)//From BBAI
+			{
+				getGroup()->pushMission(MISSION_RBOMBARD, pPlot->getX_INLINE(),pPlot->getY_INLINE());
+				return true;
+			}
+		}
+	}
+	return false;
+}
+// RevolutionDCM - sea bombard AI identical to DCM 1.7 AI_RbombardCity() AI
+// Returns true if a mission was pushed...
+bool CvUnitAI::AI_RbombardNaval()
+{
+	PROFILE_FUNC();
+
+	CvCity* pCity;
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	CvUnit* pDefender;
+	int iSearchRange;
+	int iPotentialAttackers;
+	int iValue;
+	int iDamage;
+	int iBestValue;
+	int iDX, iDY;
+
+	if(!canRBombard(plot()))
+	{
+		return false;
+	}
+
+	iSearchRange = getDCMBombRange();
+	iBestValue = 0;
+	pBestPlot = NULL;
+	for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			pLoopPlot	= plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL)
+			{
+				if (canBombardAtRanged(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+				{
+					iValue = 0;
+					pCity = pLoopPlot->getPlotCity();
+					if (pCity != NULL)
+					{
+						iValue += std::max(0, (std::min((pCity->getDefenseDamage() + airBombCurrRate()), GC.getMAX_CITY_DEFENSE_DAMAGE()) - pCity->getDefenseDamage()));
+						iValue *= 5;
+						if (pCity->AI_isDanger())
+						{
+							iValue *= 2;
+						}
+						if (pCity == pCity->area()->getTargetCity(getOwnerINLINE()))
+						{
+							iValue *= 3;
+						}
+					}
+					iPotentialAttackers = GET_PLAYER(getOwnerINLINE()).AI_adjacentPotentialAttackers(pLoopPlot);//pLoopPlot->getNumVisibleEnemyDefenders(NO_PLAYER);
+					if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+					{
+						pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+
+						if(pDefender != NULL && pDefender->canDefend())
+						{
+							iDamage = GC.getGameINLINE().getSorenRandNum(bombardRate(), "AI Bombard");
+//							iValue = max(0, (min((pDefender->getDamage() + iDamage), bombardRate()) - pDefender->getDamage()));
+							iValue += ((((iDamage * collateralDamage()) / 100) * std::min((pLoopPlot->getNumVisibleEnemyDefenders(this) - 1), collateralDamageMaxUnits())) / 2);
+							iValue *= (3 + iPotentialAttackers);
+							iValue /= 4;
+						}
+					}
+					iValue *= GC.getGameINLINE().getSorenRandNum(20, "AI Bombard");
+					if (iValue > iBestValue)
+					{
+						iBestValue = iValue;
+						pBestPlot = pLoopPlot;
+						FAssert(!atPlot(pBestPlot));
+					}
+				}
+			}
+		}
+		if (pBestPlot != NULL)
+		{
+			getGroup()->pushMission(MISSION_RBOMBARD, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+			return true;
+		}
+	}
+	return false;
+}
+// Dale - RB: Field Bombard END
+// RevolutionDCM - end
+// Dale - FE: Fighters START
+bool CvUnitAI::AI_fighterEngage()
+{
+	PROFILE_FUNC();
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	CvUnit* pDefender;
+	CvUnit* pLoopUnit;
+	int iSearchRange;
+	int iPotentialAttackers;
+	int iValue;
+	int iDamage;
+	int iBestValue;
+	int iDX, iDY;
+	CLLNode<IDInfo>* pUnitNode;
+	int iCount;
+
+	if (!canFEngage(plot()))
+	{
+		return false;
+	}
+	if (currFirepower(NULL, NULL) <= 0)
+	{
+		return false;
+	}
+	if (GC.getGameINLINE().getSorenRandNum(10, "Randomness") < 5)
+	{
+		return false;
+	}
+
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_FENGAGE))
+	{
+		iSearchRange = airRange();
+		iBestValue = 0;
+		pBestPlot = NULL;
+		for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+		{
+			for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+			{
+				pLoopPlot	= plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL)
+				{
+					if (canFEngageAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						iValue = 0;
+						iCount = 0;
+						pUnitNode = pLoopPlot->headUnitNode();
+						while (pUnitNode != NULL)
+						{
+							pDefender = ::getUnit(pUnitNode->m_data);
+							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+							pLoopUnit = ::getUnit(pUnitNode->m_data);
+							if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+							{
+								if (pDefender->getDomainType() == DOMAIN_AIR)
+								{
+									iCount++;
+								}
+							}
+						}
+						iPotentialAttackers = iCount;
+						iValue += iCount;
+						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+						{
+							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+							iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));
+							iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
+						}
+						iValue *= GC.getGameINLINE().getSorenRandNum(5, "AI FEngage");
+						if (iValue > iBestValue)
+						{
+//							for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
+//							{
+//								gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, true, GC.getDefineINT("EVENT_MESSAGE_TIME"), "Got here!", "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE());
+//							}
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+							FAssert(!atPlot(pBestPlot));
+						}
+					}
+				}
+			}
+		}
+		if (pBestPlot != NULL)
+		{
+			getGroup()->pushMission(MISSION_FENGAGE, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+			return true;
+		}
+	}
+	return false;
+}
+// Dale - FE: Fighters START
+// Returns true if a mission was pushed...
+bool CvUnitAI::AI_productionAirbomb()
+{
+	PROFILE_FUNC();
+	CvCity* pCity;
+	int iBestValue;
+	iBestValue = 0;
+	CvPlot* pBestPlot = NULL;
+
+	if (!canAirBomb5(plot()))
+	{
+		return false;
+	}
+	int iSearchRange = airRange();
+
+	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				{
+					if (!atPlot(pLoopPlot) && canAirBomb5At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						int iValue = 0;
+						int iCount = 0;
+							
+						pCity = pLoopPlot->getPlotCity();
+						iValue = (pCity->getPopulation() * 2);
+						iValue += pCity->getYieldRate(YIELD_PRODUCTION);
+
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if ((pBestPlot != NULL))
+	{
+		if (pCity->getProduction() > ((pCity->getProductionNeeded() * 2) / 3))
+		{
+			if (pCity->isProductionUnit())
+			{
+				if (isLimitedUnitClass((UnitClassTypes)(GC.getUnitInfo(pCity->getProductionUnit()).getUnitClassType())))
+				{
+					getGroup()->pushMission(MISSION_PRODUCTION_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+					return true;
+				}
+			}
+			else if (pCity->isProductionBuilding())
+			{
+				if (isLimitedWonderClass((BuildingClassTypes)(GC.getBuildingInfo(pCity->getProductionBuilding()).getBuildingClassType())))
+				{
+					getGroup()->pushMission(MISSION_PRODUCTION_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+					return true;
+				}
+			}
+			else if (pCity->isProductionProject())
+			{
+				if (isLimitedProject(pCity->getProductionProject()))
+				{
+					getGroup()->pushMission(MISSION_PRODUCTION_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+// Stolenrays - PA: Factory Airbomb START
+bool CvUnitAI::AI_factoryAirbomb()
+{
+	PROFILE_FUNC();
+
+	CvCity* pCity;
+	CvWString szBuffer;
+	int build, iI;
+	CLinkList<int> buildingList;
+	FAssert(canMove());
+	CvPlot* pBestPlot = NULL;
+
+	if (!canAirBomb3(plot()))
+	{
+		return false;
+	}
+
+	int iSearchRange = airRange();
+	int iBestValue = 0;
+
+	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				{
+					if (!atPlot(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						int iValue = 0;
+						int iCount = 0;
+						buildingList.clear();
+						pCity = pLoopPlot->getPlotCity();	
+						for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+						{
+							if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+							{
+								if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 3)
+								{
+									buildingList.insertAtEnd(iI);
+
+								}
+							}
+						}
+						if (buildingList.getLength() > 0)
+						{
+							iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
+							build = buildingList.nodeNum(iI)->m_data;
+							{
+								iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
+								build = buildingList.nodeNum(iI)->m_data;
+								iCount++;
+							}
+						}										
+						iValue += iCount;
+						iValue += (pCity->getPopulation() * 2);
+
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+							FAssert(!atPlot(pBestPlot));
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_FACTORY_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
+// Stolenrays - PA: Factory Airbomb END
+
+
+// Stolenrays - BA: Building Airbomb START
+bool CvUnitAI::AI_buildingAirbomb()
+{
+	PROFILE_FUNC();
+
+	CvCity* pCity;
+	CvWString szBuffer;
+	int build, iI;
+	CLinkList<int> buildingList;
+	FAssert(canMove());
+	CvPlot* pBestPlot = NULL;
+
+	if (!canAirBomb3(plot()))
+	{
+		return false;
+	}
+
+	int iSearchRange = airRange();
+	int iBestValue = 0;
+
+	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				{
+					if (!atPlot(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						int iValue = 0;
+						int iCount = 0;
+						buildingList.clear();
+						pCity = pLoopPlot->getPlotCity();	
+						for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+						{
+							if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+							{
+								if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 2)
+								{
+									buildingList.insertAtEnd(iI);
+
+								}
+							}
+						}
+						if (buildingList.getLength() > 0)
+						{
+							iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
+							build = buildingList.nodeNum(iI)->m_data;
+							{
+								iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
+								build = buildingList.nodeNum(iI)->m_data;
+								iCount++;
+							}
+						}										
+						iValue += iCount;
+						iValue += (pCity->getPopulation() * 2);
+
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+							FAssert(!atPlot(pBestPlot));
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_BUILDING_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
+// Stolenrays - PA: Building Airbomb END
+// Stolenrays - PA: Port Airbomb START
+// Returns true if a mission was pushed...
+bool CvUnitAI::AI_portAirbomb(int iRange)
+{
+	PROFILE_FUNC();
+
+	CvUnit* pDefender;
+	FAssert(canMove());
+	CvPlot* pBestPlot = NULL;
+	CvUnit* pLoopUnit;
+	if (!canAirBomb4(plot()))
+	{
+		return false;
+	}
+
+	int iSearchRange = AI_searchRange(iRange);
+	int iBestValue = 0;
+
+	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				{
+					if (!atPlot(pLoopPlot) && canAirBomb4At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						CLLNode<IDInfo>* pUnitNode;
+						int iValue = 0;
+						int iCount = 0;
+						pUnitNode = pLoopPlot->headUnitNode();
+						while (pUnitNode != NULL)
+						{
+							pDefender = ::getUnit(pUnitNode->m_data);
+							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+							pLoopUnit = ::getUnit(pUnitNode->m_data);
+							if (pDefender->getDomainType() == DOMAIN_SEA)
+							{
+								iCount++;
+							}
+						}
+						int iPotentialAttackers = iCount;
+						iValue += iCount;
+						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+						{
+							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+							int iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));								iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
+						}
+					
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+							FAssert(!atPlot(pBestPlot));
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		FAssert(!atPlot(pBestPlot));
+		getGroup()->pushMission(MISSION_PORT_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+// Stolenrays - PA: Port Airbomb END
+// Stolenrays - HA: Hangar Airbomb START
+bool CvUnitAI::AI_hangarAirbomb(int iRange)
+{
+	PROFILE_FUNC();
+
+	CvUnit* pDefender;
+	FAssert(canMove());
+	CvPlot* pBestPlot = NULL;
+	CvUnit* pLoopUnit;
+	if (!canAirBomb6(plot()))
+	{
+		return false;
+	}
+
+	int iSearchRange = AI_searchRange(iRange);
+	int iBestValue = 0;
+
+	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				{
+					if (!atPlot(pLoopPlot) && canAirBomb6At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					{
+						CLLNode<IDInfo>* pUnitNode;
+						int iValue = 0;
+						int iCount = 0;
+						pUnitNode = pLoopPlot->headUnitNode();
+						while (pUnitNode != NULL)
+						{
+							pDefender = ::getUnit(pUnitNode->m_data);
+							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+							pLoopUnit = ::getUnit(pUnitNode->m_data);
+							if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+							{
+								if (pDefender->getDomainType() == DOMAIN_AIR)
+								{
+									iCount++;
+								}
+							}
+						}
+						int iPotentialAttackers = iCount;
+						iValue += iCount;
+						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+						{
+							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+							int iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));								iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
+						}
+					
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPlot = pLoopPlot;
+							FAssert(!atPlot(pBestPlot));
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		FAssert(!atPlot(pBestPlot));
+		getGroup()->pushMission(MISSION_HANGAR_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+// Stolenrays - HA: Hangar Airbomb END
+/************************************************************************************************/
+/* DCM                            END                                               Glider1     */
+/************************************************************************************************/

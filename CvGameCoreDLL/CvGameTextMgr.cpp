@@ -1152,6 +1152,32 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(gDLL->getText("TXT_KEY_UNIT_FLANKING_STRIKES", szTempBuffer.GetCString()));
 		}
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+		// Dale - RB: Field Bombard START
+		if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+		{
+			if (pUnit->getDCMBombRange() > 0 || pUnit->getDCMBombAccuracy() > 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_IS_DCM_BOMBARD"));
+			}
+			if (pUnit->getDCMBombRange() > 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_IS_RANGE_BOMBARD", pUnit->getDCMBombRange()));
+			}
+			if (pUnit->getDCMBombAccuracy() > 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_IS_ACCURACY_BOMBARD", pUnit->getDCMBombAccuracy()));
+			}
+		}
+		// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		if (pUnit->bombardRate() > 0)
 		{
 			if (bShort)
@@ -1165,7 +1191,22 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szString.append(gDLL->getText("TXT_KEY_UNIT_BOMBARD_RATE", ((pUnit->bombardRate() * 100) / GC.getMAX_CITY_DEFENSE_DAMAGE())));
 			}
 		}
-
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+		// Dale - FE: Fighters START
+		if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_FENGAGE))
+		{
+			if (GC.getUnitInfo(pUnit->getUnitType()).getDCMFighterEngage())
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_IS_FIGHTER_ENGAGE"));
+			}
+		}
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		if (pUnit->isSpy())
 		{
 			szString.append(NEWLINE);
@@ -4066,6 +4107,18 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_BOMBARD_TEXT", GC.getPromotionInfo(ePromotion).getBombardRateChange()));
 	}
+	
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+	if (GC.getPromotionInfo(ePromotion).getDCMBombAccuracyChange() != 0)  // Ninja2
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_DCMBOMB_ACCURACY_CHANGE_TEXT", GC.getPromotionInfo(ePromotion).getDCMBombAccuracyChange()));
+	}
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 
 	if (GC.getPromotionInfo(ePromotion).getFirstStrikesChange() != 0)
 	{
@@ -5924,12 +5977,55 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_BOMB_RATE", ((GC.getUnitInfo(eUnit).getBombRate() * 100) / GC.getMAX_CITY_DEFENSE_DAMAGE())));
 	}
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		if (GC.getUnitInfo(eUnit).getDCMBombRange() > 0 || GC.getUnitInfo(eUnit).getDCMBombAccuracy() > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IS_DCM_BOMBARD"));
+		}
+		if (GC.getUnitInfo(eUnit).getDCMBombRange() > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IS_RANGE_BOMBARD", GC.getUnitInfo(eUnit).getDCMBombRange()));
+		}
+		if (GC.getUnitInfo(eUnit).getDCMBombAccuracy() > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IS_ACCURACY_BOMBARD", GC.getUnitInfo(eUnit).getDCMBombAccuracy()));
+		}
+	}
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (GC.getUnitInfo(eUnit).getBombardRate() > 0)
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_BOMBARD_RATE", ((GC.getUnitInfo(eUnit).getBombardRate() * 100) / GC.getMAX_CITY_DEFENSE_DAMAGE())));
 	}
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
 
+
+	// Dale - FE: Fighters START
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_FENGAGE))
+	{
+		if (GC.getUnitInfo(eUnit).getDCMFighterEngage())
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_IS_FIGHTER_ENGAGE"));
+		}
+	}
+	// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	bFirst = true;
 
 	for (iI = 0; iI < GC.getNumPromotionInfos(); ++iI)

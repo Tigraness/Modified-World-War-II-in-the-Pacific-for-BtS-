@@ -158,7 +158,52 @@ void CvGame::updateColoredPlots()
 				}
 			}
 		}
+/************************************************************************************************/
+/* DCM                       				START                                               */
+/************************************************************************************************/
+		// Dale - RB: Field Bombard START
+		if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+		{
+			iMaxAirRange = 0;
 
+			pSelectedUnitNode = gDLL->getInterfaceIFace()->headSelectionListNode();
+
+			while (pSelectedUnitNode != NULL)
+			{
+				pSelectedUnit = ::getUnit(pSelectedUnitNode->m_data);
+				pSelectedUnitNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pSelectedUnitNode);
+
+				if (pSelectedUnit != NULL)
+				{
+					iMaxAirRange = std::max(iMaxAirRange, pSelectedUnit->getDCMBombRange());
+				}
+			}
+
+			if (iMaxAirRange > 0)
+			{
+				for (iDX = -(iMaxAirRange); iDX <= iMaxAirRange; iDX++)
+				{
+					for (iDY = -(iMaxAirRange); iDY <= iMaxAirRange; iDY++)
+					{
+						pLoopPlot = plotXY(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), iDX, iDY);
+
+						if (pLoopPlot != NULL)
+						{
+							if (plotDistance(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iMaxAirRange)
+							{
+								NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_WHITE")).getColor());
+								color.a = 0.4f;
+								gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, PLOT_STYLE_TARGET, PLOT_LANDSCAPE_LAYER_BASE);
+							}
+						}
+					}
+				}
+			}
+		}
+		// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		if (pHeadSelectedUnit->getDomainType() == DOMAIN_AIR)
 		{
 			iMaxAirRange = 0;

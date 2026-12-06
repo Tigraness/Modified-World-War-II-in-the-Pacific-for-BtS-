@@ -400,6 +400,14 @@ public:
 	int domainModifier(DomainTypes eDomain) const;													// Exposed to Python
 
 	int bombardRate() const;																								// Exposed to Python
+/************************************************************************************************/
+/* DCM									   START												*/
+/************************************************************************************************/
+	void setDCMBombAccuracy(int iNewValue);  //Ninja2
+	void changeDCMBombAccuracy(int iChange);  //Ninja2	
+/************************************************************************************************/
+/* DCM									   END													*/
+/************************************************************************************************/																							// Exposed to Python
 	int airBombBaseRate() const;																											// Exposed to Python
 	int airBombCurrRate() const;																											// Exposed to Python
 
@@ -751,6 +759,64 @@ public:
 	DllExport void getLayerAnimationPaths(std::vector<AnimationPathTypes>& aAnimationPaths) const;
 	DllExport int getSelectionSoundScript() const;
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+// Dale - AB: Bombing START
+	bool canAirBomb1(const CvPlot* pPlot) const;
+	bool canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const;
+	bool airBomb1(int iX, int iY);
+	bool canAirBomb2(const CvPlot* pPlot) const;
+	bool canAirBomb2At(const CvPlot* pPlot, int iX, int iY) const;
+	bool airBomb2(int iX, int iY);
+	bool canAirBomb3(const CvPlot* pPlot) const;
+	bool canAirBomb3At(const CvPlot* pPlot, int iX, int iY) const;
+	bool airBomb3(int iX, int iY);
+	bool canAirBomb4(const CvPlot* pPlot) const;
+	bool canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const;
+	bool airBomb4(int iX, int iY);
+	bool canAirBomb5(const CvPlot* pPlot) const;
+	bool canAirBomb5At(const CvPlot* pPlot, int iX, int iY) const;
+	bool airBomb5(int iX, int iY);
+	//Hangar Airbomb START//
+	bool canAirBomb6(const CvPlot* pPlot) const;
+	bool canAirBomb6At(const CvPlot* pPlot, int iX, int iY) const;
+	bool airBomb6(int iX, int iY);
+	//Hangar Airbomb END//
+// Dale - AB: Bombing END
+// Dale - RB: Field Bombard START
+	bool canRBombard(const CvPlot* pPlot) const;
+	bool canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const;
+	bool bombardRanged(int iX, int iY, bool sAttack = false);
+	// RevolutionDCM - ranged bombard
+	bool isRbombardable(int iMinStack);
+	int getRbombardSeigeCount(CvPlot* pPlot);
+	// RevolutionDCM - end
+
+	int getDCMBombRange() const;
+	int getDCMBombAccuracy() const;
+private:
+	int m_iDCMBombRange;
+	int m_iDCMBombAccuracy;
+public:
+// Dale - RB: Field Bombard END
+// Dale - SA: Stack Attack START
+	void updateStackCombat(bool bQuick = false);
+// Dale - SA: Stack Attack END
+// Dale - SA: Opp Fire START
+	void doOpportunityFire();
+// Dale - SA: Opp Fire END
+// Dale - SA: Active Defense START
+	void doActiveDefense();
+// Dale - SA: Active Defense END
+// Dale - FE: Fighters START
+	bool canFEngage(const CvPlot* pPlot) const;
+	bool canFEngageAt(const CvPlot* pPlot, int iX, int iY) const;
+	bool fighterEngage(int iX, int iY);
+// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
@@ -870,8 +936,18 @@ protected:
 
 	bool interceptTest(const CvPlot* pPlot);
 	CvUnit* airStrikeTarget(const CvPlot* pPlot) const;
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+	// Dale - SA: Stack Attack START
+public:
 	bool canAirStrike(const CvPlot* pPlot) const;
 	bool airStrike(CvPlot* pPlot);
+protected:
+	// Dale - SA: Stack Attack END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 	int planBattle( CvBattleDefinition & kBattleDefinition ) const;
 	int computeUnitsToDie( const CvBattleDefinition & kDefinition, bool bRanged, BattleUnitTypes iUnit ) const;

@@ -341,7 +341,20 @@ public:
 	bool isIgnoreIrrigation() const;			// Exposed to Python
 	bool isWaterWork() const;							// Exposed to Python
 	bool isRiverTrade() const;							// Exposed to Python
-
+/************************************************************************************************/
+/* DCM      START                           04/19/09                                Johny Smith */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	bool getDCMAirBombTech1() const;
+	bool getDCMAirBombTech2() const;
+protected:
+	bool m_bDCMAirBombTech1;
+	bool m_bDCMAirBombTech2;
+public:
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	std::wstring getQuote() const;	// Exposed to Python
 	void setQuoteKey(const TCHAR* szVal);
 	const TCHAR* getSound() const;				// Exposed to Python
@@ -460,6 +473,13 @@ public:
 	int getCargoChange() const;				// Exposed to Python
 	int getCollateralDamageChange() const;				// Exposed to Python
 	int getBombardRateChange() const;				// Exposed to Python
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+	int getDCMBombAccuracyChange() const;				//Exposed to Python			//Ninja2
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 	int getFirstStrikesChange() const;				// Exposed to Python
 	int getChanceFirstStrikesChange() const;				// Exposed to Python
 	int getEnemyHealChange() const;				// Exposed to Python
@@ -534,6 +554,13 @@ protected:
 	int m_iCargoChange;				
 	int m_iCollateralDamageChange;	
 	int m_iBombardRateChange;			
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+	int m_iDCMBombAccuracyChange;  //Ninja2
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 	int m_iFirstStrikesChange;				
 	int m_iChanceFirstStrikesChange;	
 	int m_iEnemyHealChange;				
@@ -919,6 +946,46 @@ public:
 	bool isAlwaysHostile() const;			// Exposed to Python
 	bool isNoRevealMap() const;			// Exposed to Python
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	int getDCMBombRange() const;
+	int getDCMBombAccuracy() const;
+protected:
+	int m_iDCMBombRange;
+	int m_iDCMBombAccuracy;
+public:
+	// Dale - RB: Field Bombard END
+	// Dale - AB: Bombing START
+	bool getDCMAirBomb1() const;
+	bool getDCMAirBomb2() const;
+	bool getDCMAirBomb3() const;
+	bool getDCMAirBomb4() const;
+	bool getDCMAirBomb5() const;
+	//Hangar Airbomb START//
+	bool getDCMAirBomb6() const;
+	//Hangar Airbomb END//
+protected:
+	bool m_bDCMAirBomb1;
+	bool m_bDCMAirBomb2;
+	bool m_bDCMAirBomb3;
+	bool m_bDCMAirBomb4;
+	bool m_bDCMAirBomb5;
+	//Hangar Airbomb START//
+	bool m_bDCMAirBomb6;
+	//Hangar Airbomb End//
+public:
+	// Dale - AB: Bombing END
+	// Dale - FE: Fighters START
+	bool getDCMFighterEngage() const;
+protected:
+	bool m_bDCMFighterEngage;
+public:
+	// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	float getUnitMaxSpeed() const;					// Exposed to Python
 	float getUnitPadTime() const;					// Exposed to Python
 
@@ -1645,6 +1712,18 @@ public:
 	bool isAreaBorderObstacle() const;		// Exposed to Python
 	bool isForceTeamVoteEligible() const;				// Exposed to Python
 	bool isCapital() const;				// Exposed to Python
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	int getDCMAirbombMission() const;
+protected:
+	int m_iDCMAirbombMission;
+public:
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	bool isGovernmentCenter() const;				// Exposed to Python
 	bool isGoldenAge() const;				// Exposed to Python
 	bool isMapCentering() const;				// Exposed to Python
@@ -1669,7 +1748,7 @@ public:
 
 	int getYieldChange(int i) const;				// Exposed to Python
 	int* getYieldChangeArray() const;
-	int getYieldModifier(int i) const;;				// Exposed to Python
+	int getYieldModifier(int i) const;				// Exposed to Python
 	int* getYieldModifierArray() const;
 	int getPowerYieldModifier(int i) const;				// Exposed to Python
 	int* getPowerYieldModifierArray() const;

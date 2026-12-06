@@ -72,6 +72,15 @@ public:
 	bool canDefend();																																										// Exposed to Python
 	bool canBombard(const CvPlot* pPlot);
 	bool visibilityRange();
+/************************************************************************************************/
+/* BETTER_BTS_AI_MOD/DCM                  08/19/09                                jdog5000      */
+/*                                                                                              */
+/* General AI                                                                                   */
+/************************************************************************************************/
+	int getBombardTurns( CvCity* pCity );
+/************************************************************************************************/
+/* BETTER_BTS_AI_MOD/DCM                   END                                                  */
+/************************************************************************************************/
 
 	void unloadAll();
 	bool alwaysInvisible() const;																																							// Exposed to Python
@@ -201,6 +210,15 @@ public:
 	virtual void AI_seperateNonAI(UnitAITypes eUnitAI) = 0;
 	virtual void AI_seperateAI(UnitAITypes eUnitAI) = 0;
 	virtual bool AI_isFull() = 0;
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+	// Dale - SA: Stack Attack START
+	bool groupStackAttack(int iX, int iY, int iFlags, bool& bFailedAlreadyFighting);
+	// Dale - SA: Stack Attack END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 protected:
 	// WARNING: adding to this class will cause the civ4 exe to crash

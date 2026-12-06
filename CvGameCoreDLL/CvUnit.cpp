@@ -166,6 +166,13 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 			setHasPromotion(((PromotionTypes)iI), true);
 		}
 	}
+/************************************************************************************************/
+/* DCM									   START												*/
+/************************************************************************************************/
+	setDCMBombAccuracy(GC.getUnitInfo(getUnitType()).getDCMBombAccuracy());  //Ninja2
+/************************************************************************************************/
+/* DCM									   END												*/
+/************************************************************************************************/
 
 	FAssertMsg((GC.getNumTraitInfos() > 0), "GC.getNumTraitInfos() is less than or equal to zero but is expected to be larger than zero in CvUnit::init");
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
@@ -275,6 +282,17 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	//--------------------------------
 	// Uninit class
 	uninit();
+
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	m_iDCMBombRange = 0;
+	m_iDCMBombAccuracy = 0;
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 	m_iID = iID;
 	m_iGroupID = FFreeList::INVALID_INDEX;
@@ -752,6 +770,20 @@ void CvUnit::updateAirStrike(CvPlot* pPlot, bool bQuick, bool bFinish)
 			bVisible = isCombatVisible(NULL);
 		}
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - NB: A-Bomb START
+		if(canNuke(pPlot))
+		{
+			kill(true);
+			return;
+		}
+		// Dale - NB: A-Bomb END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
+
 		if (!airStrike(pPlot))
 		{
 			return;
@@ -1180,6 +1212,21 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 
 void CvUnit::updateCombat(bool bQuick)
 {
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - SA: Stack Attack START
+	//if (GC.isDCM_STACK_ATTACK())
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_STACK_ATTACK))
+	{
+		updateStackCombat(bQuick);
+		return;
+	}
+	// Dale - SA: Stack Attack END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
+
 	CvWString szBuffer;
 
 	bool bFinish = false;
@@ -3768,13 +3815,24 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
 	{
-		if (isNukeVictim(pTargetPlot, ((TeamTypes)iI)))
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - NB: A-Bomb START
+		if (!((TeamTypes)iI == GET_TEAM(getTeam()).getID()))
 		{
-			if (!isEnemy((TeamTypes)iI, pPlot))
+			if (isNukeVictim(pTargetPlot, ((TeamTypes)iI)))
 			{
-				return false;
+				if (!isEnemy((TeamTypes)iI))
+				{
+					return false;
+				}
 			}
 		}
+		// Dale - NB: A-Bomb END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	}
 
 	return true;
@@ -3808,11 +3866,37 @@ bool CvUnit::nuke(int iX, int iY)
 		{
 			if (!isEnemy((TeamTypes)iI))
 			{
-				GET_TEAM(getTeam()).declareWar(((TeamTypes)iI), false, WARPLAN_LIMITED);
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+				// Dale - NB: A-Bomb START
+				if (!((TeamTypes)iI == GET_TEAM(getTeam()).getID()))
+				{
+					GET_TEAM(getTeam()).declareWar(((TeamTypes)iI), false, WARPLAN_TOTAL);
+				}
+				// Dale - NB: A-Bomb END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 			}
 		}
 	}
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - NB: A-Bomb START
+	if(airBaseCombatStr() != 0)
+	{
+		if (interceptTest(pPlot))
+		{
+			return true;
+		}
+	}
+	// Dale - NB: A-Bomb END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	iBestInterception = 0;
 	eBestTeam = NO_TEAM;
 
@@ -3864,16 +3948,41 @@ bool CvUnit::nuke(int iX, int iY)
 
 	if (pPlot->isActiveVisible(false))
 	{
-		// Nuke entity mission
-		CvMissionDefinition kDefiniton;
-		kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_NUKE).getTime() * gDLL->getSecsPerTurn());
-		kDefiniton.setMissionType(MISSION_NUKE);
-		kDefiniton.setPlot(pPlot);
-		kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
-		kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - NB: A-Bomb START
+		if(airBaseCombatStr() != 0)
+		{
+			CvAirMissionDefinition kAirMission;
 
-		// Add the non-intercepted mission (defender is NULL)
-		gDLL->getEntityIFace()->AddMission(&kDefiniton);
+			kAirMission.setMissionTime(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime() * gDLL->getSecsPerTurn());
+			kAirMission.setMissionType(MISSION_AIRSTRIKE);
+			kAirMission.setPlot(pPlot);
+			kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+			kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+			kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+			kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+
+			gDLL->getEntityIFace()->AddMission(&kAirMission);
+		}
+		else
+		{
+			// Nuke entity mission
+			CvMissionDefinition kDefiniton;
+			kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_NUKE).getTime() * gDLL->getSecsPerTurn());
+			kDefiniton.setMissionType(MISSION_NUKE);
+			kDefiniton.setPlot(pPlot);
+			kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
+			kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+
+			// Add the non-intercepted mission (defender is NULL)
+			gDLL->getEntityIFace()->AddMission(&kDefiniton);
+		}
+		// Dale - NB: A-Bomb END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	}
 
 	setMadeAttack(true);
@@ -4139,6 +4248,22 @@ bool CvUnit::paradrop(int iX, int iY)
 
 bool CvUnit::canAirBomb(const CvPlot* pPlot) const
 {
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	//if (GC.isDCM_AIR_BOMBING())
+	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		if (isHuman())
+		{
+			return false;
+		}
+	}
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (getDomainType() != DOMAIN_AIR)
 	{
 		return false;
@@ -4185,18 +4310,128 @@ bool CvUnit::canAirBombAt(const CvPlot* pPlot, int iX, int iY) const
 
 	pCity = pTargetPlot->getPlotCity();
 
-	if (pCity != NULL)
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		// Dale - AB: Bombing START
+	if (pTargetPlot->getImprovementType() != NO_IMPROVEMENT)
 	{
-		if (!(pCity->isBombardable(this)))
+		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).isActsAsCity() && pCity == NULL)
 		{
-			return false;
+			if (GC.getUnitInfo(getUnitType()).getDCMAirBomb4())
+			{
+				int iCount = 0;
+				CvUnit* pUnit = NULL;
+				CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+				CvUnit* pLoopUnit;
+				while (pUnitNode != NULL)
+				{
+					pLoopUnit = ::getUnit(pUnitNode->m_data);
+					pUnitNode = pPlot->nextUnitNode(pUnitNode);
+					if (pLoopUnit->getDomainType() == DOMAIN_SEA && atWar(pLoopUnit->getTeam(), getTeam()))
+					{
+						iCount++;
+					}
+				}
+				if (iCount > 0)
+				{
+					return true;
+				}
+			}
+			//DCM HANGAR AIRBOMB START//
+			if (GC.getUnitInfo(getUnitType()).getDCMAirBomb6())
+			{
+				int iCount = 0;
+				CvUnit* pUnit = NULL;
+				CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+				CvUnit* pLoopUnit;
+				while (pUnitNode != NULL)
+				{
+					pLoopUnit = ::getUnit(pUnitNode->m_data);
+					pUnitNode = pPlot->nextUnitNode(pUnitNode);
+					
+					if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+					{
+						if (pLoopUnit->getDomainType() == DOMAIN_AIR && atWar(pLoopUnit->getTeam(), getTeam()))
+						{
+							iCount++;
+						}
+					}
+				}
+				if (iCount > 0)
+				{
+					return true;
+				}
+			//DCM HANGAR AIRBOMB END
+			}
 		}
+	}
+	else if (pCity != NULL)
+	{
+		if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+		{
+			int iI, iLoop;
+			CvUnit* pLoopUnit;
+			for (iI = 0; iI < MAX_PLAYERS; ++iI)
+			{
+				if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+				{
+					for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+					{
+						if (pLoopUnit->plot() == pTargetPlot)
+						{
+							if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+							{
+								if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+								{
+									return true;
+								}
+							}
+						}
+					}
+				}
+			}
+			if (pCity->isBombardable(this))
+			{
+				return true;
+			}
+			return false;
+		} 
+		else 
+		{
+			if (!(pCity->isBombardable(this)))
+			{
+				return false;
+			}
+		}
+		// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	}
 	else
 	{
 		if (pTargetPlot->getImprovementType() == NO_IMPROVEMENT)
 		{
+/*************************************************************************************************/
+/**Can bomb routes                        31/12/09                                NotSoGood      */
+/**                                                                                              */
+/**                                                                                              */
+/*************************************************************************************************/
+/**Original code start
 			return false;
+/**Original code end**/
+			if ( GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
+			{
+				return pTargetPlot->getRouteType() != NO_ROUTE;
+			}
+			else
+			{
+				return false;
+			}
+/*************************************************************************************************/
+/**Can bomb routes                        END                                                    */
+/*************************************************************************************************/
 		}
 
 		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).isPermanent())
@@ -4219,6 +4454,15 @@ bool CvUnit::airBomb(int iX, int iY)
 	CvCity* pCity;
 	CvPlot* pPlot;
 	CvWString szBuffer;
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	int iCount = 0;
+	CvUnit* pUnit = NULL;
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+	// Dale - AB: Bombing END
 
 	if (!canAirBombAt(plot(), iX, iY))
 	{
@@ -4227,6 +4471,12 @@ bool CvUnit::airBomb(int iX, int iY)
 
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 
+/*************************************************************************************************/
+/**allowes air bombing unowned plots         12/01/10                             NotSoGood      */
+/**                                                                                              */
+/**                                                                                              */
+/*************************************************************************************************/
+/**Original code start
 	if (!isEnemy(pPlot->getTeam()))
 	{
 		getGroup()->groupDeclareWar(pPlot, true);
@@ -4236,31 +4486,47 @@ bool CvUnit::airBomb(int iX, int iY)
 	{
 		return false;
 	}
+/**Original code end**/
+	if (pPlot->isOwned())
+	{
+		if (!isEnemy(pPlot->getTeam()))
+		{
+			getGroup()->groupDeclareWar(pPlot, true);
+		}
 
+		if (!isEnemy(pPlot->getTeam()))
+		{
+			return false;
+		}
+	}
+/*************************************************************************************************/
+/**allowes air bombing unowned plots              END                                            */
+/*************************************************************************************************/
 	if (interceptTest(pPlot))
 	{
 		return true;
 	}
-
 	pCity = pPlot->getPlotCity();
-
-	if (pCity != NULL)
+	// RevolutionDCM start - AB Bombing<->BTS interaction bug fix
+	if (pPlot->getImprovementType() != NO_IMPROVEMENT)
 	{
-		pCity->changeDefenseModifier(-airBombCurrRate());
-
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
-
-		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
-	}
-	else
-	{
-		if (pPlot->getImprovementType() != NO_IMPROVEMENT)
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
 		{
-			if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
-					GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
+			// RevolutionDCM start - vanilla airbomb behaviour
+			if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >= GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
 			{
+/*************************************************************************************************/
+/**Can bomb routes                        31/12/09                                NotSoGood      */
+/**                                                                                              */
+/**                                                                                              */
+/*************************************************************************************************/
+				if (pPlot->getRouteType() != NO_ROUTE && GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
+				{
+					pPlot->setRouteType(NO_ROUTE, true);
+				}
+/*************************************************************************************************/
+/**Can bomb routes                        END                                                    */
+/*************************************************************************************************/
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
@@ -4277,9 +4543,103 @@ bool CvUnit::airBomb(int iX, int iY)
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
+			// RevolutionDCM end - vanilla airbomb behaviour
+		} 
+		else
+		// RevolutionDCM end - AB Bombing<->BTS interaction bug fix
+		{
+			// Dale - AB: AI Bombing START
+			//Hangar Airbomb START//
+			if (GC.getImprovementInfo(pPlot->getImprovementType()).isActsAsCity() && pCity == NULL)
+			{
+				if (GC.getUnitInfo(getUnitType()).getDCMAirBomb4())
+				{
+					iCount = 0;
+					pUnit = NULL;
+					pUnitNode = pPlot->headUnitNode();
+					while (pUnitNode != NULL)
+					{
+						pLoopUnit = ::getUnit(pUnitNode->m_data);
+						pUnitNode = pPlot->nextUnitNode(pUnitNode);
+						if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+						{
+							iCount++;
+						}
+					}
+					if (iCount > 0)
+					{
+						airBomb4(iX, iY);
+					}
+				}
+				//Hangar Airbomb START//
+				if (GC.getUnitInfo(getUnitType()).getDCMAirBomb6())
+				{
+					iCount = 0;
+					pUnit = NULL;
+					pUnitNode = pPlot->headUnitNode();
+					while (pUnitNode != NULL)
+					{
+						pLoopUnit = ::getUnit(pUnitNode->m_data);
+						pUnitNode = pPlot->nextUnitNode(pUnitNode);
+						if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+						{
+							if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+							{
+								iCount++;
+							}
+						}
+					}
+					if (iCount > 0)
+					{
+						airBomb6(iX, iY);
+					}
+				}	
+			//Hangar Airbomb END//
+			}
+			// Dale - AB: AI Bombing END
+		}
+	} 
+	else
+	{
+		// RevolutionDCM start - AB Bombing<->BTS interaction bug fix					
+		if (pCity != NULL)
+		{
+			//if (!GC.isDCM_AIR_BOMBING())
+			if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+			{
+				// RevolutionDCM start - vanilla airbomb behaviour
+				pCity->changeDefenseModifier(-airBombCurrRate());
+				
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+				
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
+				// RevolutionDCM end - vanilla airbomb behaviour
+			} 
+			else
+			{
+				// Dale - AB: AI Bombing START
+				if(pCity->getPopulation() > 1)
+				{
+					if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 2)
+					{
+						pCity->changePopulation(-1);
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+							
+						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP");
+						gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					}
+				}
+				// Dale - AB: AI Bombing END
+			}
+		// RevolutionDCM end - AB Bombing<->BTS interaction bug fix
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		}
 	}
-
 	setReconPlot(pPlot);
 
 	setMadeAttack(true);
@@ -4346,9 +4706,29 @@ CvCity* CvUnit::bombardTarget(const CvPlot* pPlot) const
 	return pBestCity;
 }
 
-
+/************************************************************************************************/
+/* DCM                       				START                                               */
+/************************************************************************************************/
 bool CvUnit::canBombard(const CvPlot* pPlot) const
 {
+	// Dale - Field Bombard: make sure the unit can bombard start
+	//if (GC.isDCM_RANGE_BOMBARD())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		if(getDCMBombRange() < 1)
+		{
+            return false;
+		}
+	} 
+	else 
+	{
+		// Dale - Field Bombard: the old....
+		if (bombardTarget(pPlot) == NULL)
+		{
+			return false;
+		}
+	}
+	// Dale - Field Bombard: make sure the unit can bombard end
 	if (bombardRate() <= 0)
 	{
 		return false;
@@ -4364,10 +4744,17 @@ bool CvUnit::canBombard(const CvPlot* pPlot) const
 		return false;
 	}
 
-	if (bombardTarget(pPlot) == NULL)
-	{
-		return false;
-	}
+/************************************************************************************************/
+/* DCM 2.0                                                                                      */
+/************************************************************************************************/
+// Dale - Field Bombard: moved above
+//	if (bombardTarget(pPlot) == NULL)
+//	{
+//		return false;
+//	}
+/************************************************************************************************/
+/* DCM 2.0                                     END                                              */
+/************************************************************************************************/
 
 	return true;
 }
@@ -4384,48 +4771,55 @@ bool CvUnit::bombard()
 	CvCity* pBombardCity = bombardTarget(pPlot);
 	FAssertMsg(pBombardCity != NULL, "BombardCity is not assigned a valid value");
 
-	CvPlot* pTargetPlot = pBombardCity->plot();
-	if (!isEnemy(pTargetPlot->getTeam()))
+	// Dale - RB: Bug Fix (RevolutionDCM - just checks for a null value)
+	if (pBombardCity != NULL)
 	{
-		getGroup()->groupDeclareWar(pTargetPlot, true);
-	}
+		CvPlot* pTargetPlot = pBombardCity->plot();
 
-	if (!isEnemy(pTargetPlot->getTeam()))
-	{
-		return false;
-	}
+		if (!isEnemy(pTargetPlot->getTeam()))
+		{
+			getGroup()->groupDeclareWar(pTargetPlot, true);
+		}
 
-	int iBombardModifier = 0;
-	if (!ignoreBuildingDefense())
-	{
-		iBombardModifier -= pBombardCity->getBuildingBombardDefense();
-	}
+		if (!isEnemy(pTargetPlot->getTeam()))
+		{
+			return false;
+		}
 
-	pBombardCity->changeDefenseModifier(-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
+		int iBombardModifier = 0;
+		if (!ignoreBuildingDefense())
+		{
+			iBombardModifier -= pBombardCity->getBuildingBombardDefense();
+		}
 
-	setMadeAttack(true);
-	changeMoves(GC.getMOVE_DENOMINATOR());
+		pBombardCity->changeDefenseModifier(-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
 
-	CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
-	gDLL->getInterfaceIFace()->addMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
+		setMadeAttack(true);
+		changeMoves(GC.getMOVE_DENOMINATOR());
 
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
+		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
 
-	if (pPlot->isActiveVisible(false))
-	{
-		CvUnit *pDefender = pBombardCity->plot()->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
 
-		// Bombard entity mission
-		CvMissionDefinition kDefiniton;
-		kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_BOMBARD).getTime() * gDLL->getSecsPerTurn());
-		kDefiniton.setMissionType(MISSION_BOMBARD);
-		kDefiniton.setPlot(pBombardCity->plot());
-		kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
-		kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
-		gDLL->getEntityIFace()->AddMission(&kDefiniton);
-	}
+		if (pPlot->isActiveVisible(false))
+		{
+			CvUnit *pDefender = pBombardCity->plot()->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
 
+			// Bombard entity mission
+			CvMissionDefinition kDefiniton;
+			kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_BOMBARD).getTime() * gDLL->getSecsPerTurn());
+			kDefiniton.setMissionType(MISSION_BOMBARD);
+			kDefiniton.setPlot(pBombardCity->plot());
+			kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
+			kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+			gDLL->getEntityIFace()->AddMission(&kDefiniton);
+		}
+	}//DCM Bug Fix END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	return true;
 }
 
@@ -7227,6 +7621,29 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
 		case MISSION_DIE_ANIMATION:
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+// Dale - AB: Bombing START
+		case MISSION_AIRBOMB1:
+		case MISSION_FACTORY_AIRBOMB:
+		case MISSION_BUILDING_AIRBOMB:
+		case MISSION_PORT_AIRBOMB:
+		case MISSION_PRODUCTION_AIRBOMB:
+		//Hangar Airbomb START//
+		case MISSION_HANGAR_AIRBOMB:
+		//Hangar Airbomb END//
+
+		// Dale - AB: Bombing END
+		// Dale - RB: Field Bombard START
+		case MISSION_RBOMBARD:
+		// Dale - RB: Field Bombard END
+		// Dale - FE: Fighters START
+		case MISSION_FENGAGE:
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 			break;
 
 		case MISSION_BUILD:
@@ -11150,6 +11567,13 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeExtraWithdrawal(GC.getPromotionInfo(eIndex).getWithdrawalChange() * iChange);
 		changeExtraCollateralDamage(GC.getPromotionInfo(eIndex).getCollateralDamageChange() * iChange);
 		changeExtraBombardRate(GC.getPromotionInfo(eIndex).getBombardRateChange() * iChange);
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+		changeDCMBombAccuracy(GC.getPromotionInfo(eIndex).getDCMBombAccuracyChange() * iChange);  //Ninja2
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 		changeExtraEnemyHeal(GC.getPromotionInfo(eIndex).getEnemyHealChange() * iChange);
 		changeExtraNeutralHeal(GC.getPromotionInfo(eIndex).getNeutralHealChange() * iChange);
 		changeExtraFriendlyHeal(GC.getPromotionInfo(eIndex).getFriendlyHealChange() * iChange);
@@ -11259,6 +11683,16 @@ void CvUnit::read(FDataStreamBase* pStream)
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	pStream->Read(&m_iDCMBombRange);
+	pStream->Read(&m_iDCMBombAccuracy);
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	pStream->Read(&m_iID);
 	pStream->Read(&m_iGroupID);
 	pStream->Read(&m_iHotKeyNumber);
@@ -11368,6 +11802,16 @@ void CvUnit::write(FDataStreamBase* pStream)
 	uint uiFlag=2;
 	pStream->Write(uiFlag);		// flag for expansion
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	pStream->Write(m_iDCMBombRange);
+	pStream->Write(m_iDCMBombAccuracy);
+	// Dale - RB: Field Bombard END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	pStream->Write(m_iID);
 	pStream->Write(m_iGroupID);
 	pStream->Write(m_iHotKeyNumber);
@@ -11807,6 +12251,38 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 
 	int iDamage = airCombatDamage(pDefender);
 
+    //Ninja2
+	// Lethal Sea Bombard START
+	// Credit to Gedemon, modified by NP300
+    // Air Forces START
+    //added plot defenseModifier
+	//added critical hit chance
+    int iAirLimit;
+    if (pDefender->getDomainType() == DOMAIN_SEA)
+    {
+        iAirLimit = airCombatLimit() + GC.getDefineINT("EXTRA_MAX_AIR_DAMAGE_TO_SEA");//sea units can suffer more damage, the damage threshold is increased
+
+		int iCriticalHitChance;
+		int iDamageMultiplier;
+		iCriticalHitChance = std::max(GC.getDefineINT("CRITICAL_AIR_HIT_CHANCE"), (airCurrCombatStr(this) / pDefender->currCombatStr(NULL,NULL)));
+
+		if (GC.getGameINLINE().getSorenRandNum(99, "Critical Damage") <= iCriticalHitChance)
+		{
+			iDamageMultiplier = 2;
+			//Insert "Critical Hit!" message here
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CRITICAL_HIT_CHANCE");//, pDefender->getNameKey(), getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+			szBuffer = gDLL->getText("TXT_KEY_MISC_CRITICAL_HIT_CHANCE");//, getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		else
+		{
+			iDamageMultiplier = 1;
+		}
+
+		iDamage *= iDamageMultiplier;
+    }
 	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), airCombatLimit()));
 
 	CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
@@ -12673,3 +13149,2277 @@ int CvUnit::getSelectionSoundScript() const
 	}
 	return iScriptId;
 }
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+// Dale - AB: Bombing START
+bool CvUnit::canAirBomb1(const CvPlot* pPlot) const
+{
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		return false;
+	}
+
+	if (!GC.getUnitInfo(getUnitType()).getDCMAirBomb1())
+	{
+		return false;
+	}
+	
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+
+	if (airBombBaseRate() == 0)
+	{
+		return false;
+	}
+
+	if (isMadeAttack())
+	{
+		return false;
+	}
+
+	return true;
+}
+
+bool CvUnit::canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+
+	if (!canAirBomb1(pPlot))
+	{
+		return false;
+	}
+
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+
+	if (pTargetPlot->isOwned())
+	{
+		if (!atWar(pTargetPlot->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+
+	pCity = pTargetPlot->getPlotCity();
+
+	if (pCity != NULL)
+	{
+		if (!(pCity->isBombardable(this)))
+		{
+			return false;
+		}
+	}
+	else
+	{
+		if (pTargetPlot->getImprovementType() == NO_IMPROVEMENT)
+		{
+/*************************************************************************************************/
+/**Can bomb routes                        31/12/09                                NotSoGood      */
+/*************************************************************************************************/
+/**Original code start
+			return false;
+/**Original code end**/
+			if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
+			{
+				return pTargetPlot->getRouteType() != NO_ROUTE;
+			}
+			else
+			{
+				return false;
+			}
+		}
+/*************************************************************************************************/
+/**Can bomb routes                        END                                                    */
+/*************************************************************************************************/
+
+		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).isPermanent())
+		{
+			return false;
+		}
+
+		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).getAirBombDefense() == -1)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+bool CvUnit::airBomb1(int iX, int iY)
+{
+	CvCity* pCity;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+
+	if (!canAirBomb1At(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+/*************************************************************************************************/
+/**allowes air bombing unowned plots         12/01/10                             NotSoGood      */
+/**                                                                                              */
+/**                                                                                              */
+/*************************************************************************************************/
+/**Original code start
+	if (!isEnemy(pPlot->getTeam()))
+	{
+		getGroup()->groupDeclareWar(pPlot, true);
+	}
+	if (!isEnemy(pPlot->getTeam()))
+	{
+		return false;
+	}
+/**Original code end**/
+	if (pPlot->isOwned())
+	{
+		if (!isEnemy(pPlot->getTeam()))
+		{
+			getGroup()->groupDeclareWar(pPlot, true);
+		}
+
+		if (!isEnemy(pPlot->getTeam()))
+		{
+			return false;
+		}
+	}
+/*************************************************************************************************/
+/**allowes air bombing unowned plots              END                                            */
+/*************************************************************************************************/
+	pCity = pPlot->getPlotCity();
+
+	if (pCity != NULL)
+	{
+		pCity->changeDefenseDamage(airBombCurrRate());
+
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+
+		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
+	}
+	else
+	{
+		if (pPlot->getImprovementType() != NO_IMPROVEMENT)
+		{
+			if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
+					GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+				if (pPlot->isOwned())
+				{
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
+					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+				}
+				pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
+			}
+			else
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			}
+		}
+/*************************************************************************************************/
+/**Can bomb routes                        31/12/09                                NotSoGood      */
+/**                                                                                              */
+/**                                                                                              */
+/*************************************************************************************************/	
+		else if (pPlot->getRouteType() != NO_ROUTE && GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
+		{
+			if (GC.getGameINLINE().getSorenRandNum(100, "Route bombing success chance") <= 80)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				if (pPlot->isOwned())
+				{
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
+					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				}
+				pPlot->setRouteType(NO_ROUTE,true);
+			}
+			else
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			}
+		}
+/*************************************************************************************************/
+/**Can bomb routes                        END                                                    */
+/*************************************************************************************************/
+	}
+
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+bool CvUnit::canAirBomb2(const CvPlot* pPlot) const
+{
+	//if (!GC.isDCM_AIR_BOMBING())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		return false;
+	}
+
+	if (!GC.getUnitInfo(getUnitType()).getDCMAirBomb2())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		if (GC.getTechInfo((TechTypes)iI).getDCMAirBombTech2())
+		{
+            if (!GET_TEAM(GET_PLAYER(getOwnerINLINE()).getTeam()).isHasTech((TechTypes)iI))
+			{
+				return false;
+			}
+		}
+	}
+	if (airBombBaseRate() == 0)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	return true;
+}
+
+bool CvUnit::canAirBomb2At(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+	if (!canAirBomb2(pPlot))
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+
+	if (!pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if (!atWar(pTargetPlot->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+	pCity = pTargetPlot->getPlotCity();
+	if (pCity == NULL)
+	{
+		return false;
+	}
+	if (pCity != NULL)
+	{
+		CLinkList<int> buildingList;
+		buildingList.clear();
+
+		for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 2 && pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+			{
+				buildingList.insertAtEnd(iI);
+			}
+		}
+		if (buildingList.getLength() == 0)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool CvUnit::airBomb2(int iX, int iY)
+{
+	CvCity* pCity;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	int build, iI;
+	CLinkList<int> buildingList;
+
+	if (!canAirBomb2At(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+
+	pCity = pPlot->getPlotCity();
+
+	if (pCity != NULL)
+	{
+		buildingList.clear();
+		for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+			{
+				if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 2)
+				{
+					buildingList.insertAtEnd(iI);
+				}
+			}
+		}
+		if (buildingList.getLength() > 0)
+		{
+			iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
+			build = buildingList.nodeNum(iI)->m_data;
+
+			if (pCity->getNumRealBuilding((BuildingTypes)build) > 0)
+			{
+				pCity->setNumRealBuilding((BuildingTypes)build, 0);
+		
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB2SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, GC.getBuildingInfo((BuildingTypes)build).getArtInfo()->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+			} 
+			else 
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB2FAIL", getNameKey(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2FAIL", getNameKey(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+			}
+			if(pCity->getPopulation() > 1)
+			{
+				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 2)
+				{
+					pCity->changePopulation(-1);
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+				}
+			}
+		}
+	}
+
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+
+bool CvUnit::canAirBomb3(const CvPlot* pPlot) const
+{
+	//if (!GC.isDCM_AIR_BOMBING())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		return false;
+	}
+	if (!GC.getUnitInfo(getUnitType()).getDCMAirBomb3())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	
+	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		if (GC.getTechInfo((TechTypes)iI).getDCMAirBombTech1())
+		{
+            if (!GET_TEAM(GET_PLAYER(getOwnerINLINE()).getTeam()).isHasTech((TechTypes)iI))
+			{
+				return false;
+			}
+		}
+	}
+
+	if (airBombBaseRate() == 0)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	return true;
+}
+
+bool CvUnit::canAirBomb3At(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+	if (!canAirBomb3(pPlot))
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if (!atWar(pTargetPlot->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+	pCity = pTargetPlot->getPlotCity();
+	if (pCity == NULL)
+	{
+		return false;
+	}
+	if (pCity != NULL)
+	{
+		CLinkList<int> buildingList;
+		buildingList.clear();
+
+		for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 3 && pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+			{
+				buildingList.insertAtEnd(iI);
+			}
+		}
+		if (buildingList.getLength() == 0)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool CvUnit::airBomb3(int iX, int iY)
+{
+	CvCity* pCity;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	int build, iI;
+	CLinkList<int> buildingList;
+
+	if (!canAirBomb3At(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+	pCity = pPlot->getPlotCity();
+
+	if (pCity != NULL)
+	{
+		buildingList.clear();
+		for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+			{
+				if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 3)
+				{
+					buildingList.insertAtEnd(iI);
+				}
+			}
+		}
+		if (buildingList.getLength() > 0)
+		{
+			iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
+			build = buildingList.nodeNum(iI)->m_data;
+
+			if (pCity->getNumRealBuilding((BuildingTypes)build) > 0)
+			{
+				pCity->setNumRealBuilding((BuildingTypes)build, 0);
+				
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB3SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB3SUCCESS", getNameKey(), GC.getBuildingInfo((BuildingTypes)build).getTextKeyWide(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, GC.getBuildingInfo((BuildingTypes)build).getArtInfo()->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+			} 
+			else 
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB3FAIL", getNameKey(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB3FAIL", getNameKey(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+			}
+
+			if(pCity->getPopulation() > 1)
+			{
+				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 1)
+				{
+					pCity->changePopulation(-1);
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+						
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+				}
+			}
+		}
+	}
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+
+bool CvUnit::canAirBomb4(const CvPlot* pPlot) const
+{
+	//if (!GC.isDCM_AIR_BOMBING())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		return false;
+	}
+	if (!GC.getUnitInfo(getUnitType()).getDCMAirBomb4())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	if (airBombBaseRate() == 0)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	return true;
+}
+
+
+bool CvUnit::canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+	CvUnit* pLoopUnit;
+	int iI, iLoop;
+	if (!canAirBomb4(pPlot))
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (!pPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if (!atWar(pTargetPlot->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+	pCity = pTargetPlot->getPlotCity();
+	if (pCity != NULL)
+	{
+		for (iI = 0; iI < MAX_PLAYERS; ++iI)
+		{
+			if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+			{
+				for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+				{
+					if (pLoopUnit->plot() == pTargetPlot)
+					{
+						if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+						{
+							return true;
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pTargetPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).isActsAsCity() && pCity == NULL)
+		{
+			for (iI = 0; iI < MAX_PLAYERS; ++iI)
+			{
+				if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+				{
+					for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+					{
+						if (pLoopUnit->plot() == pTargetPlot)
+						{
+							if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+							{
+								return true;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool CvUnit::airBomb4(int iX, int iY)
+{
+	CvCity* pCity;
+	CvUnit* pUnit;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+	int iDamage, iCount;
+	int iUnitDamage;
+
+	if (!canAirBomb4At(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+
+	pCity = pPlot->getPlotCity();
+	iCount = 0;
+	pUnit = NULL;
+	pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+		{
+			iCount++;
+		}
+	}
+	iCount = (GC.getGameINLINE().getSorenRandNum(iCount, "Choose ship") + 1);
+	pUnitNode = pPlot->headUnitNode();
+	while (iCount > 0)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+		{
+			iCount--;
+			pUnit = pLoopUnit;
+		}
+	}
+
+	if (pUnit != NULL)
+	{
+		iDamage = (airCombatDamage(pUnit) * 2);
+		iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
+		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), airCombatLimit()));
+
+		if (iUnitDamage >= pUnit->maxHitPoints())
+		{
+			if (pCity != NULL)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB4SUCCESS", pUnit->getNameKey(), getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+					
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB4SUCCESS", getNameKey(), pUnit->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			}
+		} 
+		else 
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pUnit->getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		pUnit->setDamage(iUnitDamage, getOwnerINLINE());
+	}
+	else 
+	{
+		if (pCity != NULL)
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB4FAIL", pUnit->getNameKey(), getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB4FAIL", getNameKey(), pUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		if (pCity != NULL)
+		{
+			if(pCity->getPopulation() > 1)
+			{
+				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 1)
+				{
+					pCity->changePopulation(-1);
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+						
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				}
+			}
+		}
+	}
+
+
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+bool CvUnit::canAirBomb5(const CvPlot* pPlot) const
+{
+	//if (!GC.isDCM_AIR_BOMBING())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		return false;
+	}
+	if (!GC.getUnitInfo(getUnitType()).getDCMAirBomb5())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	if (airBombBaseRate() == 0)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	return true;
+}
+bool CvUnit::canAirBomb5At(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+	if (!canAirBomb5(pPlot))
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if (!atWar(pTargetPlot->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+	pCity = pTargetPlot->getPlotCity();
+	if (pCity == NULL)
+	{
+		return false;
+	}
+	if (!(pCity->getProduction() > 0))
+	{
+		return false;
+	}
+	return true;
+}
+bool CvUnit::airBomb5(int iX, int iY)
+{
+	CvCity* pCity;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+
+	if (!canAirBomb5At(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+	pCity = pPlot->getPlotCity();
+
+	if (pCity != NULL)
+	{
+		if (GC.getGameINLINE().getSorenRandNum(100, "Airbomb") < 50)
+		{
+			pCity->setProduction(pCity->getProduction() / 2);
+				
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB5SUCCESS", getNameKey(), pCity->getProduction(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+				
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB5SUCCESS", getNameKey(), pCity->getProduction(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+				
+		} 
+		else 
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB5FAIL", getNameKey(), pCity->getProduction(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+				
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB5FAIL", getNameKey(), pCity->getProduction(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+		}
+		if(pCity->getPopulation() > 1)
+		{
+			if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 1)
+			{
+				pCity->changePopulation(-1);
+						
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+						
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+			}
+		}
+	}
+
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+//DCM Hangar Airbomb START//
+bool CvUnit::canAirBomb6(const CvPlot* pPlot) const
+{
+	//if (!GC.isDCM_AIR_BOMBING())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
+	{
+		return false;
+	}
+	if (!GC.getUnitInfo(getUnitType()).getDCMAirBomb6())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	if (airBombBaseRate() == 0)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	return true;
+}
+bool CvUnit::canAirBomb6At(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+	CvUnit* pLoopUnit;
+	int iI, iLoop;
+	if (!canAirBomb6(pPlot))
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if (!atWar(pTargetPlot->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+	pCity = pTargetPlot->getPlotCity();
+	if (pCity != NULL)
+	{
+		for (iI = 0; iI < MAX_PLAYERS; ++iI)
+		{
+			if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+			{
+				for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+				{
+					if (pLoopUnit->plot() == pTargetPlot)
+					{
+						if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+						{
+							if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+							{
+								return true;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if (pTargetPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).isActsAsCity() && pCity == NULL)
+		{
+			for (iI = 0; iI < MAX_PLAYERS; ++iI)
+			{
+				if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+				{
+					for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+					{
+						if (pLoopUnit->plot() == pTargetPlot)
+						{
+							if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+							{
+								if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+								{
+									return true;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+bool CvUnit::airBomb6(int iX, int iY)
+{
+	CvCity* pCity;
+	CvUnit* pUnit;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+	int iDamage, iCount;
+	int iUnitDamage;
+
+	if (!canAirBomb6At(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+	pCity = pPlot->getPlotCity();
+	iCount = 0;
+	pUnit = NULL;
+	pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		
+		if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				iCount++;
+			}
+		}
+	}
+	iCount = (GC.getGameINLINE().getSorenRandNum(iCount, "Choose plane") + 1);
+	pUnitNode = pPlot->headUnitNode();
+	while (iCount > 0)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		
+		if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				iCount--;
+				pUnit = pLoopUnit;
+			}
+		}
+	}
+
+//if (pCity != NULL)
+	if (pUnit != NULL)
+	{
+		iDamage = (airCombatDamage(pUnit) * 2);
+		iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
+		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), airCombatLimit()));
+				
+		if (iUnitDamage >= pUnit->maxHitPoints())
+		{
+			if (pCity != NULL)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB6SUCCESS", pUnit->getNameKey(), getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB6SUCCESS", getNameKey(), pUnit->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			}
+		} 
+		else 
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pUnit->getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		pUnit->setDamage(iUnitDamage, getOwnerINLINE());
+	}				
+	else 
+	{
+		if (pCity != NULL)
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB6FAIL", pUnit->getNameKey(), getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+					
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB6FAIL", getNameKey(), pUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		if (pCity != NULL)
+		{
+			if(pCity->getPopulation() > 1)
+			{
+				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 1)
+				{
+					pCity->changePopulation(-1);
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+							
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				}
+			}
+		}
+	}
+
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+//DCM Hangar Airbomb END//
+// Dale - AB: Bombing END
+// Dale - RB: Field Bombard START
+bool CvUnit::canRBombard(const CvPlot* pPlot) const
+{
+	//if (!GC.isDCM_RANGE_BOMBARD())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		return false;
+	}
+
+	if(getDCMBombRange() < 1)
+	{
+        return false;
+	}
+
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		return false;
+	}
+	// RevolutionDCM - end
+	if (bombardRate() <= 0)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	if (isCargo())
+	{
+		return false;
+	}
+	return true;
+}
+
+// Dale - Field Bombard: added for ranged bombarding.  Works similar to canAirBombAt()
+bool CvUnit::canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvCity* pCity;
+	CvPlot* pTargetPlot;
+	if (!canRBombard(pPlot))
+	{
+		return false;
+	}
+
+	if (iX < 0 || iY < 0)
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+
+	// Dale - Field Bombard: check distance
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > getDCMBombRange())
+	{
+		return false;
+	}
+	if (!pPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	// Dale - Field Bombard: check war status with owner
+	if (pTargetPlot->isOwned())
+	{
+		if(pTargetPlot->getTeam() != getTeam())
+		{
+			if (!atWar(pTargetPlot->getTeam(), getTeam()))
+			{
+				return false;
+			}
+		}
+	}
+	pCity = pTargetPlot->getPlotCity();
+	// Dale - Field Bombard: check city
+	if (pCity != NULL)
+	{
+		if (!(pCity->isBombardable(this)))
+		{
+			if(pTargetPlot->getNumVisibleEnemyDefenders(this) == 0)
+			{
+                return false;
+			}
+		}
+	} 
+	else 
+	{
+		// Dale - Field Bombard: check improvements
+		if(pTargetPlot->getNumVisibleEnemyDefenders(this) == 0)
+		{
+			if (pTargetPlot->getImprovementType() == NO_IMPROVEMENT)
+			{
+				return false;
+			}
+			if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).isPermanent())
+			{
+				return false;
+			}
+			if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).getAirBombDefense() == -1)
+			{
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+// RevolutionDCM - significant changes to this function
+// Dale - Field Bombard: remodelled for ranged bombard
+bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
+{
+	CvCity* pCity;
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	CvUnit* pLoopUnit = NULL;
+	int iDefenderNum, iUnitDamage, iMinDefenders;
+	// Dale - Field Bombard: check valid to bombard
+	if (!canBombardAtRanged(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+	int modified_accuracy = GC.getDefineINT("DCM_RB_CITY_INACCURACY");
+	if (modified_accuracy <= 0)
+	{
+		modified_accuracy = 350; // default
+	}
+
+	int modified_miss = GC.getDefineINT("DCM_RB_CITYBOMBARD_CHANCE");
+	if (modified_miss <= 0)
+	{
+		modified_miss = 5; // default
+	}
+
+	pCity = pPlot->getPlotCity();
+	iDefenderNum = pPlot->getNumVisibleEnemyDefenders(this);
+	iMinDefenders = GC.getDefineINT("RB_MIN_DEFENDERS");
+
+	// Dale - Field Bombard: set damage to units
+	if (iDefenderNum > iMinDefenders)
+	{
+		pLoopUnit = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+		iUnitDamage = GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage");//(rand() % (bombardRate()));
+	}
+	// Dale - Field Bombard: bombard a city
+	if (pCity != NULL)
+	{
+		int bombardCity = GC.getGameINLINE().getSorenRandNum(modified_miss, "Range Bombard City");
+		// Introduce a slight chance that ranged bombardment hits city defenders rather than defenses
+		if(pCity->isBombardable(this) && bombardCity > 0)
+		{
+			// RevolutionDCM - city bombard no different from vanilla in essense.
+			int iBombardModifier = 0;
+
+			if (!ignoreBuildingDefense())
+			{
+				iBombardModifier -= pCity->getBuildingBombardDefense();
+			}
+			// RevolutionDCM - only difference to standard city bombardment is to scale back 
+			// bombard damage according to distance from the city.
+			int distance = plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			if (distance > 1)
+			{
+				iBombardModifier = -50;
+			}
+
+			pCity->changeDefenseModifier(-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
+
+			setMadeAttack(true);
+			changeMoves(GC.getMOVE_DENOMINATOR());
+
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
+		// Dale - Field Bombard: units in the city
+		} 
+		else		
+		{
+			if (iDefenderNum > iMinDefenders)
+			{
+				// Give a reduced chance of range bombarding city defenders by default
+				int odds = modified_accuracy;
+				// Occasionally give city bombard a better chance at hitting city defenders if the city defenses
+				// are still bombardable. This produces differentiation from standard bombard that seige also have
+				// available to them as an option, and compensates range bombard for not lowering city defenses.
+				if (pCity->isBombardable(this) && bombardCity == 0)
+				{
+					odds = 100; 
+				}
+				// standard odds made worse if greater than one tile out 
+				int shotDistance = plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				odds += (shotDistance - 1) * 50;
+
+				pLoopUnit = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+				if (pLoopUnit != NULL)
+				{
+				
+					if (GC.getGameINLINE().getSorenRandNum(odds, "Bombard Accuracy") <= getDCMBombAccuracy())
+					{
+						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_CITY_ATTACKED", getNameKey(), pLoopUnit->getNameKey(), -(((iUnitDamage - pLoopUnit->getDamage()) * 100) / pLoopUnit->maxHitPoints()), pCity->getNameKey());
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
+						
+						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_CITY_ATTACKED", pLoopUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pLoopUnit->getDamage()) * 100) / pLoopUnit->maxHitPoints()), pCity->getNameKey());
+						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+						
+						collateralCombat(pPlot, pLoopUnit);
+						pLoopUnit->changeDamage(iUnitDamage, getOwner());
+					} 
+					else
+					{
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_BOMB_CITY_MISSED", getNameKey(), pCity->getNameKey());
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE());
+						
+						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_BOMB_CITY_MISSED", getNameKey(), pCity->getNameKey());
+						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		// Dale - Field Bombard: units in open
+		if (iDefenderNum > iMinDefenders)
+		{
+			// Field bombard case. If bombarding from a city, odds of success are reduced
+			// For the sake of game balance by default.
+			int odds = 100;
+			if (plot()->getPlotCity() != NULL)
+			{
+				odds = modified_accuracy;			
+			}
+			// standard odds made worse if greater than one tile out 
+			int shotDistance = plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			odds += (shotDistance - 1) * 50;
+
+			pLoopUnit = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+			if (pLoopUnit != NULL)
+			{
+				//RevolutionDCM - change proposal to ranged bombardment. Only collateral damage can be issued.
+				
+				if (GC.getGameINLINE().getSorenRandNum(odds, "Bombard Accuracy") <= getDCMBombAccuracy())
+				{		
+					//RevolutionDCM - Bombard fix - report killed units
+					if (pLoopUnit->isDead())
+					{
+						if (pLoopUnit->isBarbarian())
+						{
+							GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
+						}
+						if (!m_pUnitInfo->isHiddenNationality() && !pLoopUnit->getUnitInfo().isHiddenNationality())
+						{
+							GET_TEAM(pLoopUnit->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_DEFENDING"));
+							GET_TEAM(getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
+							GET_TEAM(getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
+						}
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pLoopUnit->getNameKey());
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			
+						if (getVisualOwner(pLoopUnit->getTeam()) != getOwnerINLINE())
+						{
+							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit->getNameKey(), getNameKey());
+						}
+						else
+						{
+							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit->getNameKey(), getNameKey(), getVisualCivAdjective(pLoopUnit->getTeam()));
+						}
+						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+						// report event to Python, along with some other key state
+						CvEventReporter::getInstance().combatResult(this, pLoopUnit);
+					}
+					else
+					{
+						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_ATTACKED", getNameKey(), pLoopUnit->getNameKey(), -(((iUnitDamage - pLoopUnit->getDamage()) * 100) / pLoopUnit->maxHitPoints()));
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
+					
+						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_ATTACKED", pLoopUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pLoopUnit->getDamage()) * 100) / pLoopUnit->maxHitPoints()));
+						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+					
+						collateralCombat(pPlot, pLoopUnit);
+						pLoopUnit->changeDamage(iUnitDamage, getOwner());
+					}
+				} 
+				else
+				{
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_BOMB_MISSED", getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE());
+					
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_BOMB_MISSED", getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+				}
+			}
+		} 
+		else
+		{
+			// Plot bombardment
+			if (pPlot->getImprovementType() != NO_IMPROVEMENT) 
+			{
+				if (GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bomb - Offense") >=
+						GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Bomb - Defense"))
+				{
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+					if (pPlot->isOwned())
+					{
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
+						gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+					}
+					pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
+				}
+				else
+				{
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				}
+			}
+		}
+	}
+	if (!sAttack)
+	{
+		setMadeAttack(true);
+		changeMoves(GC.getMOVE_DENOMINATOR());
+	}
+	if (pPlot->isActiveVisible(false))
+	{
+		// Bombard entity mission
+		CvMissionDefinition kDefiniton;
+		kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_RBOMBARD).getTime() * gDLL->getSecsPerTurn());
+		kDefiniton.setMissionType(MISSION_BOMBARD);
+		kDefiniton.setPlot(pPlot);
+		kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pLoopUnit);
+		gDLL->getEntityIFace()->AddMission(&kDefiniton);
+	}
+	return true;
+}
+
+// RevolutionDCM - ranged bombard
+// Estimate if a unit stack is worth range bombarding
+bool CvUnit::isRbombardable(int iMinStack)
+{
+	int collateralCount = 0;
+	int averageDamage = 0;
+	int averageProtection = 0;
+	int seigeCount = 0;
+	
+	CvUnit* nextUnit = NULL;
+	int unitCount = plot()->getNumUnits();
+	if (unitCount >= iMinStack)
+	{
+		for (int i = 0; i < unitCount; i++)
+		{
+			nextUnit = plot()->getUnitByIndex(i);
+			if (nextUnit != NULL)
+			{
+				if (nextUnit->canRBombard(plot()))
+				{
+					seigeCount++;
+				}
+				averageDamage += nextUnit->getDamage();
+				averageProtection += nextUnit->getCollateralDamageProtection();
+			}
+		}
+		if (unitCount > 0)
+		{
+			collateralCount = unitCount - seigeCount;
+			averageDamage /= unitCount;
+			averageProtection /= unitCount;
+			if (collateralCount > 0 && collateralCount < 8 && averageDamage < 40 && averageProtection < 10)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+int CvUnit::getRbombardSeigeCount(CvPlot* pPlot)
+{
+	CvUnit* nextUnit = NULL;
+	int seigeCount = 0;
+
+	if (pPlot == NULL)
+	{
+		return 0;
+	}
+
+	int unitCount = pPlot->getNumUnits();
+	for (int i = 0; i < unitCount; i++)
+	{
+		nextUnit = pPlot->getUnitByIndex(i);
+		if (nextUnit != NULL)
+		{
+			if (nextUnit->canRBombard(pPlot))
+			{
+				seigeCount++;
+			}
+		}
+	}
+	return seigeCount;
+}
+// RevolutionDCM - end
+
+int CvUnit::getDCMBombRange() const	// Dale - Field Bombard: new xml value
+{
+	return GC.getUnitInfo(getUnitType()).getDCMBombRange();
+}
+
+// Dale - RB: Field Bombard END
+
+//Accuracy Promotion Start - Ninja2
+/*Original code start
+int CvUnit::getDCMBombAccuracy() const
+{
+	return GC.getUnitInfo(getUnitType()).getDCMBombAccuracy();
+}
+Original code end*/
+int CvUnit::getDCMBombAccuracy() const
+{
+	return m_iDCMBombAccuracy;
+}
+
+void CvUnit::setDCMBombAccuracy(int iNewValue)
+{
+    m_iDCMBombAccuracy = iNewValue;
+}
+
+void CvUnit::changeDCMBombAccuracy(int iChange)
+{
+    setDCMBombAccuracy(getDCMBombAccuracy() + iChange);
+}
+//Accuracy Promotion End - Ninja2
+
+// Dale - SA: Stack Attack START
+void CvUnit::updateStackCombat(bool bQuick)
+{
+	CvWString szBuffer;
+
+	bool bFinish = false;
+	bool bVisible = false;
+
+	if (getCombatTimer() > 0)
+	{
+		changeCombatTimer(-1);
+
+		if (getCombatTimer() > 0)
+		{
+			return;
+		}
+		else
+		{
+			bFinish = true;
+		}
+	}
+
+	CvPlot* pPlot = getAttackPlot();
+
+	if (pPlot == NULL)
+	{
+		return;
+	}
+
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		updateAirStrike(pPlot, bQuick, bFinish);
+		return;
+	}
+
+	CvUnit* pDefender = NULL;
+	if (bFinish)
+	{
+		pDefender = getCombatUnit();
+	}
+	else
+	{
+		pDefender = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+	}
+
+	if (pDefender == NULL)
+	{
+		setAttackPlot(NULL, false);
+		setCombatUnit(NULL);
+
+		getGroup()->groupMove(pPlot, true, ((canAdvance(pPlot, 0)) ? this : NULL));
+
+		getGroup()->clearMissionQueue();
+
+		return;
+	}
+
+	//check if quick combat
+	if (!bQuick)
+	{
+		bVisible = isCombatVisible(pDefender);
+	}
+
+	//FAssertMsg((pPlot == pDefender->plot()), "There is not expected to be a defender or the defender's plot is expected to be pPlot (the attack plot)");
+
+	//if not finished and not fighting yet, set up combat damage and mission
+	if (!bFinish)
+	{
+		if (!isFighting())
+		{
+//			if (plot()->isFighting() || pPlot->isFighting())
+//			{
+//				return;
+//			}
+
+			setMadeAttack(true);
+
+			//rotate to face plot
+			DirectionTypes newDirection = estimateDirection(this->plot(), pDefender->plot());
+			if (newDirection != NO_DIRECTION)
+			{
+				setFacingDirection(newDirection);
+			}
+
+			//rotate enemy to face us
+			newDirection = estimateDirection(pDefender->plot(), this->plot());
+			if (newDirection != NO_DIRECTION)
+			{
+				pDefender->setFacingDirection(newDirection);
+			}
+
+			setCombatUnit(pDefender, true);
+			pDefender->setCombatUnit(this, false);
+
+			pDefender->getGroup()->clearMissionQueue();
+
+			bool bFocused = (bVisible && isCombatFocus() && gDLL->getInterfaceIFace()->isCombatFocus());
+
+			if (bFocused)
+			{
+				DirectionTypes directionType = directionXY(plot(), pPlot);
+				//								N			NE				E				SE					S				SW					W				NW
+				NiPoint2 directions[8] = {NiPoint2(0, 1), NiPoint2(1, 1), NiPoint2(1, 0), NiPoint2(1, -1), NiPoint2(0, -1), NiPoint2(-1, -1), NiPoint2(-1, 0), NiPoint2(-1, 1)};
+				NiPoint3 attackDirection = NiPoint3(directions[directionType].x, directions[directionType].y, 0);
+				float plotSize = GC.getPLOT_SIZE();
+				NiPoint3 lookAtPoint(plot()->getPoint().x + plotSize / 2 * attackDirection.x, plot()->getPoint().y + plotSize / 2 * attackDirection.y, (plot()->getPoint().z + pPlot->getPoint().z) / 2);
+				attackDirection.Unitize();
+				gDLL->getInterfaceIFace()->lookAt(lookAtPoint, (((getOwnerINLINE() != GC.getGameINLINE().getActivePlayer()) || gDLL->getGraphicOption(GRAPHICOPTION_NO_COMBAT_ZOOM)) ? CAMERALOOKAT_BATTLE : CAMERALOOKAT_BATTLE_ZOOM_IN), attackDirection);
+			}
+			else
+			{
+				PlayerTypes eAttacker = getVisualOwner(pDefender->getTeam());
+				CvWString szMessage;
+				if (BARBARIAN_PLAYER != eAttacker)
+				{
+					szMessage = gDLL->getText("TXT_KEY_MISC_YOU_UNITS_UNDER_ATTACK", GET_PLAYER(getOwnerINLINE()).getNameKey());
+				}
+				else
+				{
+					szMessage = gDLL->getText("TXT_KEY_MISC_YOU_UNITS_UNDER_ATTACK_UNKNOWN");
+				}
+
+				gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true);
+			}
+		}
+
+		FAssertMsg(pDefender != NULL, "Defender is not assigned a valid value");
+
+		FAssertMsg(plot()->isFighting(), "Current unit instance plot is not fighting as expected");
+		FAssertMsg(pPlot->isFighting(), "pPlot is not fighting as expected");
+
+		if (!pDefender->canDefend())
+		{
+			if (!bVisible)
+			{
+				bFinish = true;
+			}
+			else
+			{
+				CvMissionDefinition kMission;
+				kMission.setMissionTime(getCombatTimer() * gDLL->getSecsPerTurn());
+				kMission.setMissionType(MISSION_SURRENDER);
+				kMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+				kMission.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+				kMission.setPlot(pPlot);
+				gDLL->getEntityIFace()->AddMission(&kMission);
+
+				// Surrender mission
+				setCombatTimer(GC.getMissionInfo(MISSION_SURRENDER).getTime());
+
+				GC.getGameINLINE().incrementTurnTimer(getCombatTimer());
+			}
+
+			// Kill them!
+			pDefender->setDamage(GC.getMAX_HIT_POINTS());
+		}
+		else
+		{
+			CvBattleDefinition kBattle;
+			kBattle.setUnit(BATTLE_UNIT_ATTACKER, this);
+			kBattle.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+			kBattle.setDamage(BATTLE_UNIT_ATTACKER, BATTLE_TIME_BEGIN, getDamage());
+			kBattle.setDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_BEGIN, pDefender->getDamage());
+
+			resolveCombat(pDefender, pPlot, kBattle);
+
+			if (!bVisible)
+			{
+				bFinish = true;
+			}
+			else
+			{
+				kBattle.setDamage(BATTLE_UNIT_ATTACKER, BATTLE_TIME_END, getDamage());
+				kBattle.setDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_END, pDefender->getDamage());
+				kBattle.setAdvanceSquare(canAdvance(pPlot, 1));
+
+				if (isRanged() && pDefender->isRanged())
+				{
+					kBattle.setDamage(BATTLE_UNIT_ATTACKER, BATTLE_TIME_RANGED, kBattle.getDamage(BATTLE_UNIT_ATTACKER, BATTLE_TIME_END));
+					kBattle.setDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_RANGED, kBattle.getDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_END));
+				}
+				else
+				{
+					kBattle.addDamage(BATTLE_UNIT_ATTACKER, BATTLE_TIME_RANGED, kBattle.getDamage(BATTLE_UNIT_ATTACKER, BATTLE_TIME_BEGIN));
+					kBattle.addDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_RANGED, kBattle.getDamage(BATTLE_UNIT_DEFENDER, BATTLE_TIME_BEGIN));
+				}
+
+				int iTurns = planBattle( kBattle);
+				kBattle.setMissionTime(iTurns * gDLL->getSecsPerTurn());
+				setCombatTimer(iTurns);
+
+				GC.getGameINLINE().incrementTurnTimer(getCombatTimer());
+
+				if (pPlot->isActiveVisible(false))
+				{
+					ExecuteMove(0.5f, true);
+					// RevolutionDCM - stack attack - this next line is one source of stack attack CTD's
+					gDLL->getEntityIFace()->AddMission(&kBattle);
+				}
+			}
+		}
+	}
+
+	if (bFinish)
+	{
+		if (bVisible)
+		{
+			if (isCombatFocus() && gDLL->getInterfaceIFace()->isCombatFocus())
+			{
+				if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+				{
+					gDLL->getInterfaceIFace()->releaseLockedCamera();
+				}
+			}
+		}
+
+		//end the combat mission if this code executes first
+		gDLL->getEntityIFace()->RemoveUnitFromBattle(this);
+		gDLL->getEntityIFace()->RemoveUnitFromBattle(pDefender);
+		setAttackPlot(NULL, false);
+		setCombatUnit(NULL);
+		pDefender->setCombatUnit(NULL);
+		NotifyEntity(MISSION_DAMAGE);
+		pDefender->NotifyEntity(MISSION_DAMAGE);
+
+		if (isDead())
+		{
+			if (isBarbarian())
+			{
+				GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
+			}
+
+			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
+			{
+				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_ATTACKING"));
+				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_DEFENDING"));
+				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
+			}
+
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+			// report event to Python, along with some other key state
+			CvEventReporter::getInstance().combatResult(pDefender, this);
+		}
+		else if (pDefender->isDead())
+		{
+			if (pDefender->isBarbarian())
+			{
+				GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
+			}
+
+			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
+			{
+				GET_TEAM(pDefender->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_DEFENDING"));
+				GET_TEAM(getTeam()).changeWarWeariness(pDefender->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
+				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
+			}
+
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			if (getVisualOwner(pDefender->getTeam()) != getOwnerINLINE())
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getNameKey(), getNameKey());
+			}
+			else
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			}
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			// report event to Python, along with some other key state
+			CvEventReporter::getInstance().combatResult(this, pDefender);
+			bool bAdvance = false;
+
+			if (isSuicide())
+			{
+				kill(true);
+				pDefender->kill(false);
+				pDefender = NULL;
+			}
+			else
+			{
+				bAdvance = canAdvance(pPlot, ((pDefender->canDefend()) ? 1 : 0));
+
+				if (bAdvance)
+				{
+					if (!isNoCapture())
+					{
+						pDefender->setCapturingPlayer(getOwnerINLINE());
+					}
+				}
+				pDefender->kill(false);
+				pDefender = NULL;
+				if (!bAdvance)
+				{
+					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+					checkRemoveSelectionAfterAttack();
+					if (!canMove() || !isBlitz())
+					{
+						if (IsSelected())
+						{
+							if (gDLL->getInterfaceIFace()->getLengthSelectionList() > 1)
+							{
+								gDLL->getInterfaceIFace()->removeFromSelectionList(this);
+							}
+						}
+					}
+				}
+			}
+
+			if (pPlot->getNumVisibleEnemyDefenders(this) == 0)
+			{
+				getGroup()->groupMove(pPlot, true, ((bAdvance) ? this : NULL));
+			}
+
+			// This is is put before the plot advancement, the unit will always try to walk back
+			// to the square that they came from, before advancing.
+			getGroup()->clearMissionQueue();
+		}
+		else
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+			checkRemoveSelectionAfterAttack();
+
+			getGroup()->clearMissionQueue();
+		}
+	}
+}
+// Dale - SA: Stack Attack END
+// Dale - SA: Opp Fire START
+void CvUnit::doOpportunityFire()
+{
+	int iI, iUnitDamage;
+	CvPlot* pLoopPlot;
+	CvPlot* pAttackPlot = NULL;
+	CvUnit* pDefender = NULL;
+	CvWString szBuffer;
+	//if (!GC.isDCM_OPP_FIRE())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_OPP_FIRE))
+	{
+		return;
+	}
+	if (bombardRate() <= 0)
+	{
+		return;
+	}
+	if (getFortifyTurns() > 0)
+	{
+		for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			pLoopPlot = plotDirection(plot()->getX_INLINE(), plot()->getY_INLINE(), ((DirectionTypes)iI));
+			if (pLoopPlot != NULL)
+			{
+				if (pLoopPlot->getNumUnits() > 0)
+				{
+					pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+					if (pDefender != NULL)
+					{
+
+						iUnitDamage = (GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage") * 5);
+						pDefender->changeDamage(iUnitDamage, getOwner());
+		
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);				
+						
+						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);
+						if (pLoopPlot->isActiveVisible(false))
+						{
+							// Bombard entity mission
+							CvMissionDefinition kDefiniton;
+							kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_BOMBARD).getTime() * gDLL->getSecsPerTurn());
+							kDefiniton.setMissionType(MISSION_BOMBARD);
+							kDefiniton.setPlot(pLoopPlot);
+							kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
+							kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+							gDLL->getEntityIFace()->AddMission(&kDefiniton);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+// Dale - SA: Opp Fire END
+// Dale - SA: Active Defense START
+void CvUnit::doActiveDefense()
+{
+	int iDamage, iUnitDamage, iSearchRange, iDX, iDY;
+	CvPlot* pLoopPlot;
+	CvPlot* pAttackPlot = NULL;
+	CvUnit* pDefender = NULL;
+	CvWString szBuffer;
+	//if (!GC.isDCM_ACTIVE_DEFENSE())
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_ACTIVE_DEFENSE))
+	{
+		return;
+	}
+	if (getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+	{
+		return;
+	}
+	iSearchRange = 2;
+	for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL)
+			{
+				if (pLoopPlot->getNumUnits() > 0)
+				{
+					pDefender = airStrikeTarget(pLoopPlot);
+					if (pDefender != NULL)
+					{
+						iDamage = airCombatDamage(pDefender);
+						iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), airCombatLimit()));
+						
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_ACTIVE_DEFENSE", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+						
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_ACTIVE_DEFENSE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+						
+						collateralCombat(pLoopPlot, pDefender);
+						pDefender->setDamage(iUnitDamage, getOwnerINLINE());
+						if (pLoopPlot->isActiveVisible(false))
+						{
+							CvAirMissionDefinition kAirMission;
+							kAirMission.setMissionType(MISSION_AIRSTRIKE);
+							kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+							kAirMission.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+							kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+							kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+							kAirMission.setPlot(pLoopPlot);
+							setCombatTimer(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime());
+							GC.getGameINLINE().incrementTurnTimer(getCombatTimer());
+							kAirMission.setMissionTime(getCombatTimer() * gDLL->getSecsPerTurn());
+							gDLL->getEntityIFace()->AddMission(&kAirMission);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+// Dale - SA: Active Defense END
+
+// Dale - FE: Fighters START
+bool CvUnit::canFEngage(const CvPlot* pPlot) const
+{
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_FENGAGE))
+	{
+		return false;
+	}
+
+	if (!GC.getUnitInfo(getUnitType()).getDCMFighterEngage())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+//	if (isCargo())
+//	{
+//		return false;
+//	}
+	return true;
+}
+
+bool CvUnit::canFEngageAt(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvPlot* pTargetPlot;
+	int iI, iLoop;
+	CvUnit* pLoopUnit;
+	if (!canFEngage(pPlot))
+	{
+		return false;
+	}
+
+	if(iX < 0 || iY < 0)
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if(pTargetPlot->getTeam() != getTeam())
+		{
+			if (!atWar(pTargetPlot->getTeam(), getTeam()))
+			{
+				return false;
+			}
+		}
+	}
+	for (iI = 0; iI < MAX_PLAYERS; ++iI)
+	{
+		if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+		{
+			for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+			{
+				if (pLoopUnit->plot() == pTargetPlot)
+				{
+					if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+					{
+						if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+						{
+							return true;
+						}
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool CvUnit::fighterEngage(int iX, int iY)
+{
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	CvUnit* pDefender = NULL;
+	CvUnit* pLoopUnit;
+	CLLNode<IDInfo>* pUnitNode;
+	int iCount;
+	bool bTarget = false;
+	if (!canFEngageAt(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+	iCount = 0;
+	pDefender = NULL;
+	pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				iCount++;
+			}
+		}
+	}
+	iCount = (GC.getGameINLINE().getSorenRandNum(iCount, "Choose plane") + 1);
+	pUnitNode = pPlot->headUnitNode();
+	while (iCount > 0)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				iCount--;
+				pDefender = pLoopUnit;
+			}
+		}
+	}
+	if (pDefender != NULL)
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRSTRIKE);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+		resolveAirCombat(pDefender, pPlot, kAirMission);
+		if (pPlot->isActiveVisible(false))
+		{
+			kAirMission.setPlot(pPlot);
+			kAirMission.setMissionTime(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime() * gDLL->getSecsPerTurn());
+			setCombatTimer(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime());
+			GC.getGameINLINE().incrementTurnTimer(getCombatTimer());
+			gDLL->getEntityIFace()->AddMission(&kAirMission);
+		}
+		if (isDead())
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		else if (kAirMission.getDamage(BATTLE_UNIT_ATTACKER) > 0)
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pDefender->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pDefender->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getNameKey(), pDefender->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		if (pDefender->isDead())
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getNameKey(), pDefender->getNameKey(), pDefender->getVisualCivAdjective(getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pDefender->getNameKey(), getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		else if (kAirMission.getDamage(BATTLE_UNIT_DEFENDER) > 0)
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getNameKey(), pDefender->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pDefender->getVisualCivAdjective(getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pDefender->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		if (0 == kAirMission.getDamage(BATTLE_UNIT_ATTACKER) + kAirMission.getDamage(BATTLE_UNIT_DEFENDER))
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+	}
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	return true;
+}
+// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/

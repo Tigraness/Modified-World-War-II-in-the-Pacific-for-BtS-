@@ -5,6 +5,32 @@
 # include <boost/python/enum.hpp>
 #include "CvGameCoreDLLDefNew.h"
 
+// Dale - AB: Bombing PLEASE NOTE!
+//		There are new interfaces defined in this file.
+//		Browse to: python::enum_<InterfaceModeTypes>("InterfaceModeTypes")
+//		At the bottom of that list you will see the new interfaces
+//		for bombing.  Do not forget to add this, or your
+//		units will rebase instead.  :)
+//		There are also new missions defined in this file.
+//		Browse to: 	python::enum_<MissionTypes>("MissionTypes")
+//		At the bottom of that list the new missions are listed.
+
+// Dale - RB: Field Bombard PLEASE NOTE!
+//		There is a new interface defined in this file.
+//		Browse to: python::enum_<InterfaceModeTypes>("InterfaceModeTypes")
+//		At the bottom of that list you will see the new interface
+//		for field bombardment.  Do not forget to add this, or your
+//		bombarding units will rebase instead.  :)
+
+// Dale - FE: Fighters PLEASE NOTE!
+//		There is a new interface defined in this file.
+//		Browse to: python::enum_<InterfaceModeTypes>("InterfaceModeTypes")
+//		At the bottom of that list you will see the new interface
+//		for fighters.
+//		There are also new missions defined in this file.
+//		Browse to: 	python::enum_<MissionTypes>("MissionTypes")
+//		At the bottom of that list the new missions are listed.
+
 //
 // Python interface for free enums
 //
@@ -149,6 +175,23 @@ void CyEnumsPythonInterface()
 		.value("INTERFACEMODE_REBASE", INTERFACEMODE_REBASE)
 		.value("INTERFACEMODE_PYTHON_PICK_PLOT", INTERFACEMODE_PYTHON_PICK_PLOT)
 		.value("INTERFACEMODE_SAVE_PLOT_NIFS", INTERFACEMODE_SAVE_PLOT_NIFS)
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		.value("INTERFACEMODE_AIRBOMB1", INTERFACEMODE_AIRBOMB1)
+		.value("INTERFACEMODE_AIRBOMB2", INTERFACEMODE_AIRBOMB2)
+		.value("INTERFACEMODE_AIRBOMB3", INTERFACEMODE_AIRBOMB3)
+		.value("INTERFACEMODE_AIRBOMB4", INTERFACEMODE_AIRBOMB4)
+		.value("INTERFACEMODE_AIRBOMB5", INTERFACEMODE_AIRBOMB5)
+		//Hangar Airbomb START//
+		.value("INTERFACEMODE_AIRBOMB6", INTERFACEMODE_AIRBOMB6)
+		//Hangar Airbomb END//
+		.value("INTERFACEMODE_BOMBARD", INTERFACEMODE_BOMBARD)
+		.value("INTERFACEMODE_FENGAGE", INTERFACEMODE_FENGAGE)
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
+
 		.value("NUM_INTERFACEMODE_TYPES", NUM_INTERFACEMODE_TYPES)
 		;
 
@@ -1023,6 +1066,22 @@ void CyEnumsPythonInterface()
 		.value("MISSION_DAMAGE", MISSION_DAMAGE )
 		.value("MISSION_MULTI_SELECT", MISSION_MULTI_SELECT )
 		.value("MISSION_MULTI_DESELECT", MISSION_MULTI_DESELECT )
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+		.value("MISSION_AIRBOMB1", MISSION_AIRBOMB1)
+		.value("MISSION_FACTORY_AIRBOMB", MISSION_FACTORY_AIRBOMB)
+		.value("MISSION_BUILDING_AIRBOMB", MISSION_BUILDING_AIRBOMB)
+		.value("MISSION_PORT_AIRBOMB", MISSION_PORT_AIRBOMB)
+		.value("MISSION_PRODUCTION_AIRBOMB", MISSION_PRODUCTION_AIRBOMB)
+		//Hangar Airbomb START//
+		.value("MISSION_HANGAR_AIRBOMB", MISSION_HANGAR_AIRBOMB)
+		//Hangar Airbomb END//
+		.value("MISSION_RBOMBARD", MISSION_RBOMBARD)
+		.value("MISSION_FENGAGE", MISSION_FENGAGE)
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		.value("NUM_MISSION_TYPES", NUM_MISSION_TYPES )
 		;
 

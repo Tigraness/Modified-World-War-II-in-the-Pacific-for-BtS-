@@ -1007,6 +1007,16 @@ m_bIrrigation(false),
 m_bIgnoreIrrigation(false),
 m_bWaterWork(false),
 m_bRiverTrade(false),
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+// Dale - AB: Bombing START
+m_bDCMAirBombTech1(0),
+m_bDCMAirBombTech2(0),
+// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 m_piDomainExtraMoves(NULL), 
 m_piFlavorValue(NULL), 
 m_piPrereqOrTechs(NULL),
@@ -1218,6 +1228,21 @@ bool CvTechInfo::isRiverTrade() const
 	return m_bRiverTrade;
 }
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+bool CvTechInfo::getDCMAirBombTech1() const
+{
+	return m_bDCMAirBombTech1;
+}
+
+bool CvTechInfo::getDCMAirBombTech2() const
+{
+	return m_bDCMAirBombTech2;
+}
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 std::wstring CvTechInfo::getQuote()	const
 {
 	return gDLL->getText(m_szQuoteKey);
@@ -1328,7 +1353,16 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bRiverTrade);
 	stream->Read(&m_iGridX);
 	stream->Read(&m_iGridY);
-
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	stream->Read(&m_bDCMAirBombTech1);
+	stream->Read(&m_bDCMAirBombTech2);
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	SAFE_DELETE_ARRAY(m_piDomainExtraMoves);
 	m_piDomainExtraMoves = new int[NUM_DOMAIN_TYPES];
 	stream->Read(NUM_DOMAIN_TYPES, m_piDomainExtraMoves);
@@ -1402,7 +1436,14 @@ void CvTechInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bRiverTrade);
 	stream->Write(m_iGridX);
 	stream->Write(m_iGridY);
-	
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	stream->Write(m_bDCMAirBombTech1);
+	stream->Write(m_bDCMAirBombTech2);
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	stream->Write(NUM_DOMAIN_TYPES, m_piDomainExtraMoves);
 	stream->Write(GC.getNumFlavorTypes(), m_piFlavorValue);
 	stream->Write(GC.getNUM_OR_TECH_PREREQS(), m_piPrereqOrTechs);
@@ -1467,7 +1508,14 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRiverTrade, "bRiverTrade");
 	pXML->GetChildXmlValByName(&m_iGridX, "iGridX");
 	pXML->GetChildXmlValByName(&m_iGridY, "iGridY");
-
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	pXML->GetChildXmlValByName(&m_bDCMAirBombTech1, "bDCMAirBombTech1");
+	pXML->GetChildXmlValByName(&m_bDCMAirBombTech2, "bDCMAirBombTech2");
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"CommerceFlexible"))
 	{
 		pXML->SetCommerce(&m_pbCommerceFlexible);
@@ -1589,6 +1637,13 @@ m_iWithdrawalChange(0),
 m_iCargoChange(0),
 m_iCollateralDamageChange(0),
 m_iBombardRateChange(0),	
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+m_iDCMBombAccuracyChange(0),  //Ninja2	
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 m_iFirstStrikesChange(0),
 m_iChanceFirstStrikesChange(0),
 m_iEnemyHealChange(0),
@@ -1742,6 +1797,18 @@ int CvPromotionInfo::getBombardRateChange() const
 {
 	return m_iBombardRateChange;
 }
+
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+//Ninja2
+int CvPromotionInfo::getDCMBombAccuracyChange() const
+{
+	return m_iDCMBombAccuracyChange;
+}
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 
 int CvPromotionInfo::getFirstStrikesChange() const			
 {
@@ -1982,6 +2049,13 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iCargoChange);				
 	stream->Read(&m_iCollateralDamageChange);	
 	stream->Read(&m_iBombardRateChange);			
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/		
+	stream->Read(&m_iDCMBombAccuracyChange);  //Ninja2
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 	stream->Read(&m_iFirstStrikesChange);				
 	stream->Read(&m_iChanceFirstStrikesChange);	
 	stream->Read(&m_iEnemyHealChange);				
@@ -2076,6 +2150,13 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iCargoChange);				
 	stream->Write(m_iCollateralDamageChange);	
 	stream->Write(m_iBombardRateChange);			
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/	
+	stream->Write(m_iDCMBombAccuracyChange);  //Ninja2
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 	stream->Write(m_iFirstStrikesChange);				
 	stream->Write(m_iChanceFirstStrikesChange);	
 	stream->Write(m_iEnemyHealChange);				
@@ -2162,6 +2243,13 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCargoChange, "iCargoChange");
 	pXML->GetChildXmlValByName(&m_iCollateralDamageChange, "iCollateralDamageChange");
 	pXML->GetChildXmlValByName(&m_iBombardRateChange, "iBombardRateChange");
+/************************************************************************************************/
+/* DCM                                     START                                                */
+/************************************************************************************************/
+	pXML->GetChildXmlValByName(&m_iDCMBombAccuracyChange, "iDCMBombAccuracyChange");  //Ninja2
+/************************************************************************************************/
+/* DCM                                     END                                                */
+/************************************************************************************************/
 	pXML->GetChildXmlValByName(&m_iFirstStrikesChange, "iFirstStrikesChange");
 	pXML->GetChildXmlValByName(&m_iChanceFirstStrikesChange, "iChanceFirstStrikesChange");
 	pXML->GetChildXmlValByName(&m_iEnemyHealChange, "iEnemyHealChange");
@@ -2975,6 +3063,30 @@ std::wstring CvActionInfo::getHotKeyDescription() const
 //
 //------------------------------------------------------------------------------------------------------
 CvUnitInfo::CvUnitInfo() :
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+// Dale - RB: Field Bombard START
+m_iDCMBombRange(0),
+m_iDCMBombAccuracy(0),
+// Dale - RB: Field Bombard END
+// Dale - AB: Bombing START
+m_bDCMAirBomb1(0),
+m_bDCMAirBomb2(0),
+m_bDCMAirBomb3(0),
+m_bDCMAirBomb4(0),
+m_bDCMAirBomb5(0),
+//Hangar Airbomb START//
+m_bDCMAirBomb6(0),
+//Hangar Airbomb END//
+
+// Dale - AB: Bombing END
+// Dale - FE: Fighters START
+m_bDCMFighterEngage(0),
+// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 m_iAIWeight(0),
 m_iProductionCost(0),
 m_iHurryCostModifier(0),
@@ -3179,6 +3291,63 @@ CvUnitInfo::~CvUnitInfo()
 	SAFE_DELETE_ARRAY(m_paszMiddleArtDefineTags);
 	SAFE_DELETE_ARRAY(m_paszUnitNames);
 }
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+// Dale - RB: Field Bombard START
+int CvUnitInfo::getDCMBombRange() const
+{
+	return m_iDCMBombRange;
+}
+
+int CvUnitInfo::getDCMBombAccuracy() const
+{
+	return m_iDCMBombAccuracy;
+}
+// Dale - RB: Field Bombard END
+
+// Dale - AB: Bombing START
+bool CvUnitInfo::getDCMAirBomb1() const
+{
+	return m_bDCMAirBomb1;
+}
+
+bool CvUnitInfo::getDCMAirBomb2() const
+{
+	return m_bDCMAirBomb2;
+}
+
+bool CvUnitInfo::getDCMAirBomb3() const
+{
+	return m_bDCMAirBomb3;
+}
+
+bool CvUnitInfo::getDCMAirBomb4() const
+{
+	return m_bDCMAirBomb4;
+}
+
+bool CvUnitInfo::getDCMAirBomb5() const
+{
+	return m_bDCMAirBomb5;
+}
+//Hangar Airbomb START//
+bool CvUnitInfo::getDCMAirBomb6() const
+{
+	return m_bDCMAirBomb6;
+}
+//Hangar Airbomb END//
+
+// Dale - AB: Bombing END
+// Dale - FE: Fighters START
+bool CvUnitInfo::getDCMFighterEngage() const
+{
+	return m_bDCMFighterEngage;
+}
+// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 
 int CvUnitInfo::getAIWeight() const			
 {
@@ -4158,6 +4327,30 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	uint uiFlag=0;
 	stream->Read(&uiFlag);	// flags for expansion
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	stream->Read(&m_iDCMBombRange);
+	stream->Read(&m_iDCMBombAccuracy);
+	// Dale - RB: Field Bombard END
+	// Dale - AB: Bombing START
+	stream->Read(&m_bDCMAirBomb1);
+	stream->Read(&m_bDCMAirBomb2);
+	stream->Read(&m_bDCMAirBomb3);
+	stream->Read(&m_bDCMAirBomb4);
+	stream->Read(&m_bDCMAirBomb5);
+	//Hangar Airbomb START//
+	stream->Read(&m_bDCMAirBomb6);
+	//Hangar Airbomb END//
+
+	// Dale - AB: Bombing END
+	// Dale - FE: Fighters START
+	stream->Read(&m_bDCMFighterEngage);
+	// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	stream->Read(&m_iAIWeight);
 	stream->Read(&m_iProductionCost);
 	stream->Read(&m_iHurryCostModifier);
@@ -4457,6 +4650,30 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	uint uiFlag=0;
 	stream->Write(uiFlag);		// flag for expansion
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	stream->Write(m_iDCMBombRange);
+	stream->Write(m_iDCMBombAccuracy);
+	// Dale - RB: Field Bombard END
+	// Dale - AB: Bombing START
+	stream->Write(m_bDCMAirBomb1);
+	stream->Write(m_bDCMAirBomb2);
+	stream->Write(m_bDCMAirBomb3);
+	stream->Write(m_bDCMAirBomb4);
+	stream->Write(m_bDCMAirBomb5);
+	//Hangar Airbomb START//
+	stream->Write(m_bDCMAirBomb6);
+	//Hangar Airbomb END//
+
+	// Dale - AB: Bombing END
+	// Dale - FE: Fighters START
+	stream->Write(m_bDCMFighterEngage);
+	// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	stream->Write(m_iAIWeight);
 	stream->Write(m_iProductionCost);
 	stream->Write(m_iHurryCostModifier);
@@ -4964,7 +5181,30 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	m_iLeaderPromotion = pXML->FindInInfoClass(szTextVal);
 
 	pXML->GetChildXmlValByName(&m_iLeaderExperience, "iLeaderExperience");
+/************************************************************************************************/
+/* DCM                       				START                                               */
+/************************************************************************************************/
+	// Dale - RB: Field Bombard START
+	pXML->GetChildXmlValByName(&m_iDCMBombRange, "iDCMBombRange");
+	pXML->GetChildXmlValByName(&m_iDCMBombAccuracy, "iDCMBombAccuracy");
+	// Dale - RB: Field Bombard END
+	// Dale - AB: Bombing START
+	pXML->GetChildXmlValByName(&m_bDCMAirBomb1, "bDCMAirBomb1");
+	pXML->GetChildXmlValByName(&m_bDCMAirBomb2, "bDCMAirBomb2");
+	pXML->GetChildXmlValByName(&m_bDCMAirBomb3, "bDCMAirBomb3");
+	pXML->GetChildXmlValByName(&m_bDCMAirBomb4, "bDCMAirBomb4");
+	pXML->GetChildXmlValByName(&m_bDCMAirBomb5, "bDCMAirBomb5");
+	//Hangar Airbomb START//
+	pXML->GetChildXmlValByName(&m_bDCMAirBomb6, "bDCMAirBomb6");
+	//Hangar Airbomb END//
 
+	// Dale - AB: Bombing END
+	// Dale - FE: Fighters START
+	pXML->GetChildXmlValByName(&m_bDCMFighterEngage, "bDCMFighterEngage");
+	// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM			                      		END                                                 */
+/************************************************************************************************/
 	updateArtDefineButton();
 
 	return true;
@@ -6364,6 +6604,16 @@ bool CvUnitClassInfo::readPass3()
 //
 //------------------------------------------------------------------------------------------------------
 CvBuildingInfo::CvBuildingInfo() :
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+// Dale - AB: Bombing START
+m_iDCMAirbombMission(0),
+// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM			                      		END                                                 */
+/************************************************************************************************/
+
 m_iBuildingClassType(NO_BUILDINGCLASS),
 m_iVictoryPrereq(NO_VICTORY),
 m_iFreeStartEra(NO_ERA),
@@ -7080,6 +7330,17 @@ bool CvBuildingInfo::isCapital() const
 	return m_bCapital;
 }
 
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+int CvBuildingInfo::getDCMAirbombMission() const
+{
+	return m_iDCMAirbombMission;
+}
+
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 bool CvBuildingInfo::isGovernmentCenter() const	
 {
 	return m_bGovernmentCenter;
@@ -7669,6 +7930,15 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iBombardDefenseModifier);
 	stream->Read(&m_iAllCityDefenseModifier);
 	stream->Read(&m_iEspionageDefenseModifier);
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	stream->Read(&m_iDCMAirbombMission);
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	stream->Read(&m_iMissionType);
 	stream->Read(&m_iVoteSourceType);
 
@@ -7988,6 +8258,15 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bAreaBorderObstacle);
 	stream->Write(m_bForceTeamVoteEligible);
 	stream->Write(m_bCapital);
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	stream->Write(m_iDCMAirbombMission);
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	stream->Write(m_bGovernmentCenter);
 	stream->Write(m_bGoldenAge);
 	stream->Write(m_bMapCentering);
@@ -8240,6 +8519,15 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bAreaBorderObstacle, "bBorderObstacle");
 	pXML->GetChildXmlValByName(&m_bForceTeamVoteEligible, "bForceTeamVoteEligible");
 	pXML->GetChildXmlValByName(&m_bCapital, "bCapital");
+/************************************************************************************************/
+/* DCM									   START				04/19/09           Johny Smith  */
+/************************************************************************************************/
+	// Dale - AB: Bombing START
+	pXML->GetChildXmlValByName(&m_iDCMAirbombMission,"iDCMAirbombMission");
+	// Dale - AB: Bombing END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 	pXML->GetChildXmlValByName(&m_bGovernmentCenter, "bGovernmentCenter");
 	pXML->GetChildXmlValByName(&m_bGoldenAge, "bGoldenAge");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
