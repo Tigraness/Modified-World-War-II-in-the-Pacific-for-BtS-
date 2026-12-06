@@ -9755,7 +9755,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 4 (Pearl Harbor balance)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 5 (one-shot odds)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}
