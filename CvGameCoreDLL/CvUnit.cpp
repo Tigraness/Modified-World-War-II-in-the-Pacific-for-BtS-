@@ -13883,7 +13883,7 @@ bool CvUnit::canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const
 				{
 					if (pLoopUnit->plot() == pTargetPlot)
 					{
-						if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+						if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isDead())
 						{
 							return true;
 						}
@@ -13904,7 +13904,7 @@ bool CvUnit::canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const
 					{
 						if (pLoopUnit->plot() == pTargetPlot)
 						{
-							if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+							if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isDead())
 							{
 								return true;
 							}
@@ -13950,6 +13950,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 /* Also fixes two DCM 2.6 faults: the "no ship" branch read a null unit (crash), and the       */
 /* messages passed their names in an order that did not match the mod's text.                 */
 /************************************************************************************************/
+	// A ship sunk earlier in the same stack attack stays on the plot until the mission ends (delayed death),
+	// so dead ships are skipped below, or one could be picked and "sunk" again.
 	iCount = 0;
 	pUnit = NULL;
 	pUnitNode = pPlot->headUnitNode();
@@ -13957,7 +13959,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 	{
 		pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
-		if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()))
+		if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead())
 		{
 			iCount++;
 		}
@@ -13970,7 +13972,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 		{
 			pLoopUnit = ::getUnit(pUnitNode->m_data);
 			pUnitNode = pPlot->nextUnitNode(pUnitNode);
-			if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()))
+			if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead())
 			{
 				iCount--;
 				pUnit = pLoopUnit;
