@@ -77,8 +77,8 @@ static int rollWW2ShipDamage(int iBaseDamage, bool& bMissed)
 	{
 		return 0;
 	}
-	int iMin = std::max(0, getWW2Define("WW2_SHIP_DAMAGE_MIN_PERCENT", 100));
-	int iMax = std::max(iMin, getWW2Define("WW2_SHIP_DAMAGE_MAX_PERCENT", 300));
+	int iMin = std::max(0, getWW2Define("WW2_SHIP_DAMAGE_MIN_PERCENT", 50));
+	int iMax = std::max(iMin, getWW2Define("WW2_SHIP_DAMAGE_MAX_PERCENT", 150));
 	int iPercent = iMin + GC.getGameINLINE().getSorenRandNum(iMax - iMin + 1, "Air attack on ship: damage");
 	return std::max(1, (iBaseDamage * iPercent) / 100);
 }

@@ -80,10 +80,10 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_SHIP_DAMAGE_MIN_PERCENT</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_SHIP_DAMAGE_MAX_PERCENT</DefineName>
-		<iDefineIntVal>300</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 </Civ4Defines>
