@@ -377,29 +377,6 @@
 			<bSelectAll>0</bSelectAll>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
-			<Type>INTERFACEMODE_BOMBARD</Type>
-			<Description>TXT_KEY_CONCEPT_RBOMBARD_TEXT</Description>
-			<Help>TXT_KEY_INTERFACEMODE_BOMBARD_HELP</Help>
-			<CursorType>CURSOR_AIRBOMB</CursorType>
-			<Mission>MISSION_RBOMBARD</Mission>
-			<HotKey>KB_B</HotKey>
-			<bAltDown>0</bAltDown>
-			<bShiftDown>0</bShiftDown>
-			<bCtrlDown>0</bCtrlDown>
-			<iHotKeyPriority>0</iHotKeyPriority>
-			<HotKeyAlt/>
-			<bAltDownAlt>0</bAltDownAlt>
-			<bShiftDownAlt>0</bShiftDownAlt>
-			<bCtrlDownAlt>0</bCtrlDownAlt>
-			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
-			<bVisible>1</bVisible>
-			<bGotoPlot>0</bGotoPlot>
-			<bHighlightPlot>1</bHighlightPlot>
-			<bSelectType>0</bSelectType>
-			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
-		</InterfaceModeInfo>
-		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_AIRBOMB1</Type>
 			<Description>TXT_KEY_INTERFACEMODE_AIRBOMB1</Description>
 			<Help>TXT_KEY_INTERFACEMODE_AIRBOMB1_HELP</Help>
@@ -513,6 +490,75 @@
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
 			<Button>Art/Interface/Buttons/Actions/Airbomb_strat.dds</Button>
+		</InterfaceModeInfo>
+		<InterfaceModeInfo>
+			<Type>INTERFACEMODE_AIRBOMB6</Type>
+			<Description>TXT_KEY_INTERFACEMODE_AIRBOMB6</Description>
+			<Help>TXT_KEY_INTERFACEMODE_AIRBOMB6_HELP</Help>
+			<CursorType>CURSOR_AIRBOMB</CursorType>
+			<Mission>MISSION_AIRBOMB6</Mission>
+			<HotKey>KB_B</HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<bGotoPlot>0</bGotoPlot>
+			<bHighlightPlot>1</bHighlightPlot>
+			<bSelectType>0</bSelectType>
+			<bSelectAll>0</bSelectAll>
+			<Button>Art/Interface/Buttons/Actions/Airbomb_hangar.dds</Button>
+		</InterfaceModeInfo>
+		<InterfaceModeInfo>
+			<Type>INTERFACEMODE_BOMBARD</Type>
+			<Description>TXT_KEY_CONCEPT_RBOMBARD_TEXT</Description>
+			<Help>TXT_KEY_INTERFACEMODE_BOMBARD_HELP</Help>
+			<CursorType>CURSOR_AIRBOMB</CursorType>
+			<Mission>MISSION_RBOMBARD</Mission>
+			<HotKey>KB_B</HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<bGotoPlot>0</bGotoPlot>
+			<bHighlightPlot>1</bHighlightPlot>
+			<bSelectType>0</bSelectType>
+			<bSelectAll>0</bSelectAll>
+			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+		</InterfaceModeInfo>
+		<InterfaceModeInfo>
+			<Type>INTERFACEMODE_FENGAGE</Type>
+			<Description>TXT_KEY_INTERFACEMODE_FENGAGE</Description>
+			<Help>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Help>
+			<CursorType>CURSOR_AIRSTRIKE</CursorType>
+			<Mission>MISSION_FENGAGE</Mission>
+			<HotKey>KB_S</HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<bGotoPlot>0</bGotoPlot>
+			<bHighlightPlot>1</bHighlightPlot>
+			<bSelectType>0</bSelectType>
+			<bSelectAll>0</bSelectAll>
+			<Button>Art/Interface/Buttons/Actions/fengage.dds</Button>
 		</InterfaceModeInfo>
 	</InterfaceModeInfos>
 </Civ4InterfaceModeInfos>

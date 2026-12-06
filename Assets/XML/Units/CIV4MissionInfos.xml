@@ -814,18 +814,6 @@
 			<bSound>0</bSound>
 		</MissionInfo>
 		<MissionInfo>
-			<Type>MISSION_RBOMBARD</Type>
-			<Description>TXT_KEY_MISSION_RBOMBARD</Description>
-			<Help>TXT_KEY_MISSION_RBOMBARD_HELP</Help>
-			<Waypoint>NONE</Waypoint>
-			<EntityEventType>ENTITY_EVENT_BOMBARD</EntityEventType>
-			<iTime>10</iTime>
-			<bTarget>0</bTarget>
-			<bBuild>0</bBuild>
-			<bSound>1</bSound>
-			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
-		</MissionInfo>
-		<MissionInfo>
 			<Type>MISSION_AIRBOMB1</Type>
 			<Description>TXT_KEY_MISSION_AIRBOMB1</Description>
 			<Help>TXT_KEY_MISSION_AIRBOMB1_HELP</Help>
@@ -879,6 +867,41 @@
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
 			<Button>Art/Interface/Buttons/Actions/Airbomb_strat.dds</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_AIRBOMB6</Type>
+			<Description>TXT_KEY_MISSION_AIRBOMB6</Description>
+			<Help>TXT_KEY_MISSION_AIRBOMB6_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<iTime>20</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<Button>Art/Interface/Buttons/Actions/Airbomb_hangar.dds</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_RBOMBARD</Type>
+			<Description>TXT_KEY_MISSION_RBOMBARD</Description>
+			<Help>TXT_KEY_MISSION_RBOMBARD_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_BOMBARD</EntityEventType>
+			<iTime>10</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_FENGAGE</Type>
+			<Description>TXT_KEY_MISSION_FENGAGE</Description>
+			<Help>TXT_KEY_MISSION_FENGAGE_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_AIRSTRIKE</EntityEventType>
+			<iTime>20</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<Button>Art/Interface/Buttons/Actions/fengage.dds</Button>
 		</MissionInfo>
 	</MissionInfos>
 </Civ4MissionInfos>
