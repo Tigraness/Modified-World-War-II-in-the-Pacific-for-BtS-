@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- RevolutionDCM/LoR -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by lcollins (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Cities -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- Text that Dale's Combat Mod 2.6 adds and WWII in the Pacific did not have yet.
+	     Copied from DCM 2.6 (Civ4GameText_DCM.xml); entries the mod already defines are left out. -->
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_AIR_BOMBING</Tag>
+		<English>Airbomb Missions</English>
+		<French>Missions de bombardement aérien</French>
+		<German>
+			<Text>Luftbombardierungsmissionen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>Missioni di bombardamento</Italian>
+		<Spanish>Misiones de bombardeo aéreo</Spanish>
+		<Finnish>Airbomb Missions</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB6</Tag>
+		<English>Hangar Airbomb</English>
+		<French>Hangar Airbomb</French>
+		<German>Flugzeughalle Luftbombardierung</German>
+		<Italian>Bombardamento Aviorimessa</Italian>
+		<Spanish>Bombardeo Hangar</Spanish>
+		<Finnish>Lentokonehalli Airbomb</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB4</Tag>
+		<English>Port Airbomb</English>
+		<French>Port Airbomb</French>
+		<German>Luftbombardierung Häfen</German>
+		<Italian>Bombarda porto</Italian>
+		<Spanish>Bombardear Puerto</Spanish>
+		<Finnish>Port Airbomb</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB6</Tag>
+		<English>Hangar Airbomb</English>
+		<French>Hangar Airbomb</French>
+		<German>Flugzeughalle Luftbombardierung</German>
+		<Italian>Bombardamento Aviorimessa</Italian>
+		<Spanish>Bombardeo Hangar</Spanish>
+		<Finnish>Lentokonehalli Airbomb</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_AIR_BOMBING_PEDIA</Tag>
+		<English>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are six different air-bombing missions for air units. &quot;Airbomb defenses&quot; allows you to bombard plot improvements or city defense percentage. &quot;Airbomb buildings&quot; allows you to attempt to destroy one of the city's buildings. &quot;Airbomb Factories&quot; allows you to attempt to destroy one of the city's production buildings. &quot;Port airbomb&quot; allows you to attempt to damage a ship in the port, with a chance to sink her. &quot;Hangar airbomb&quot; allows you to attempt to damage a non-intercepting plane in the city, with a chance to destroy it on the ground.  &quot;Strategic Airbomb&quot; allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</English>
+		<French>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. &quot;Airbomb defenses&quot; allows you to bombard plot improvements or city defense percentage. &quot;Airbomb buildings&quot; allows you to attempt to destroy one of the city's buildings. &quot;Airbomb Factories&quot; allows you to attempt to destroy one of the city's production buildings. &quot;Port airbomb&quot; allows you to attempt to damage a ship in the port, with a chance to sink her. &quot;Strategic Airbomb&quot; allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</French>
+		<German>[H1]Luftbombardierung[\H1][PARAGRAPH:2]Es gibt 5 verschiedene Luftbombardierungen für Flugeinheiten.  &quot;Luftbombardierung Verteidigungen&quot; erlaubt die Bombardierung von Geländemodernisierungen oder von Stadtverteigungswerten. &quot;Luftbombardierung Gebäude&quot; erlaubt den Versuch Gebäude in der Stadt zu zerstören. &quot;Luftbombardierung Fabriken&quot; erlaubt den Versuch gezielt die Produktionsanlagen einer Stadt zu zerstören. &quot;PLuftbombardierung Häfen&quot; erlaubt den Versuch ein Schiff im Hafen, mit einer gewissen Wahrscheinlichkeit es zu versenken, zu bombardieren. &quot;Strategische Luftbombardierung&quot; erlaubt den Versuch, die gegenwärtige Produktion der Stadt zu beschädigen.  Alle Luftbombardierungen sind durch Abfangmissionen gefährdet.[PARAGRAPH:2]</German>
+		<Italian>[H1]Missioni di bombardamento[\H1][PARAGRAPH:2]Esistono cinque differenti missioni di bombardamento aereo. &quot;Bombarda difese&quot; consente di colpire caselle con miglioramenti o danneggiare difese cittadine. &quot;Bombarda edifici&quot; consente di provare a distruggere uno degli edifici cittadini. &quot;Bombarda fabbriche&quot; consente di provare a distruggere uno degli edifici produttivi della città. &quot;Bombarda porto&quot; consente di provare a distruggere una delle navi in porto, con la probabilità di affondarla. &quot;Bombardamento strategico&quot; consente di provare a danneggiare la produzione cittadina in corso.  Queste missioni rischiano tutte l'intercettazione aerea.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Misiones de Bombardeo[\H1][PARAGRAPH:2]Hay cinco misiones de bombardeo distintas para las unidades aéreas. &quot;Bombardear defensas&quot; permite bombardear mejoras o las defensas de la ciudad. &quot;Bombardear edificios&quot; permite intentar destruir uno de los edificios de la ciudad. &quot;Bombardear fábricas&quot; permite que intentes destruir uno de los edificios de producción de la ciudad. &quot;Bombardear Puerto&quot; permite que intentes dañar un barco estacionado en la ciudad, con alguna probabilidad de que lo hundas. &quot;Bombardeo Estratégico&quot; permite que intentes dañar la producción actual de la ciudad. Todas las misiones de bombardeo son susceptibles de ser interceptadas.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. &quot;Airbomb defenses&quot; allows you to bombard plot improvements or city defense percentage. &quot;Airbomb buildings&quot; allows you to attempt to destroy one of the city's buildings. &quot;Airbomb Factories&quot; allows you to attempt to destroy one of the city's production buildings. &quot;Port airbomb&quot; allows you to attempt to damage a ship in the port, with a chance to sink her. &quot;Strategic Airbomb&quot; allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB6_HELP</Tag>
+		<English>&quot;Hangar Airbomb&quot; allows you to attempt to damage a plane on the ground.</English>
+		<French>&quot;Hangar Bombe Aérienne&quot; vous permet de tenter d'endommager un avion au sol.</French>
+		<German>&quot;Flugzeughalle Luftbombardierung&quot; können Sie versuchen, ein Flugzeug auf dem Boden zu beschädigen.</German>
+		<Italian>&quot;Bombardamento Aviorimessa&quot; permette di tentare di danneggiare un aereo a terra.</Italian>
+		<Spanish>&quot;Bombardeo Hangar&quot; le permite intentar dañar un avión en tierra.</Spanish>
+		<Finnish>&quot;Lentokonehalli Airbomb&quot; voit yrittää vahingoittaa koneen päällä.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB6_HELP</Tag>
+		<English>Select an air unit that can airbomb, select the hangar airbomb mission, then click on the target city to damage and attempt to destroy a plane on the ground.</English>
+		<French>Sélectionnez une unité aérienne qui peut bombe aérienne, sélectionnez la mission bombe aérienne hangar, puis cliquez sur la ville cible des dégâts et tenter de détruire un avion au sol.</French>
+		<German>Wählen Sie eine Lufteinheit, die Luftbombardierungen durchführen kann, aktivieren Sie die Mission Luftbombardierung Häfen und klicken Sie dann auf die Zielstadt, um zu versuchen, dort ein Schiff zu beschädigen oder zu versenken.</German>
+		<Italian>Selezionare l'unità di aria che può airbomb, selezionare la missione bombardamento aviorimessa&quot;, quindi fare clic sulla città di destinazione per i danni e tentare di distruggere un aereo a terra.</Italian>
+		<Spanish>Seleccione una unidad de aire que puede airbomb, seleccione la misión bombardeo hangar, a continuación, haga clic en la ciudad de destino a los daños y tratar de destruir un avión en el suelo.</Spanish>
+		<Finnish>Valitse ilma yksikkö voi airbomb Valitse hallissa airbomb tehtävän, napsauta kohde kaupungin vahinkoja ja yrittää tuhota koneen päällä.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB6SUCCESS</Tag>
+		<English>Your %s1_UnitName has damaged a %s2_UnitName on the ground.</English>
+		<French>You have bombed a ship.</French>
+		<German>Du hast ein Schiff bombardiert.</German>
+		<Italian>Hai colpito una nave!</Italian>
+		<Spanish>Has bombardeado un barco.</Spanish>
+		<Finnish>You have bombed a ship.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB6SUCCESS</Tag>
+		<English>An enemy %s1_UnitName has damaged our %s2_UnitName on the ground.</English>
+		<French>The enemy has bombed a ship.</French>
+		<German>Der Feind hat ein Schiff bombardiert.</German>
+		<Italian>Il nemico ti ha colpito una nave.</Italian>
+		<Spanish>El enemigo ha bombardeado un barco.</Spanish>
+		<Finnish>The enemy has bombed a ship.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOUSINK_AIRBOMB6SUCCESS</Tag>
+		<English>Your %s1_UnitName has DESTROYED a %s2_UnitName on the ground.</English>
+		<French>You have SUNK a %s1_UnitName.</French>
+		<German>Der Feind hat ein Schiff bombardiert.</German>
+		<Italian>Hai AFFONDATO [NUM1:un:una:dei:delle] %s1_UnitName!</Italian>
+		<Spanish>Has HUNDIDO un %s1_UnitName.</Spanish>
+		<Finnish>You have SUNK a %s1_UnitName.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMYSINK_AIRBOMB6SUCCESS</Tag>
+		<English>An enemy %s1_UnitName has DESTROYED our %s2_UnitName on the ground.</English>
+		<French>The enemy has SUNK a %s1_UnitName.</French>
+		<German>Du hast ein %s1_UnitName VERSENKT.</German>
+		<Italian>Il nemico ti ha AFFONDATO [NUM1:un:una:dei:delle] %s1_UnitName.</Italian>
+		<Spanish>El enemigo ha HUNDIDO un %s1_UnitName.</Spanish>
+		<Finnish>The enemy has SUNK a %s1_UnitName.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB6FAIL</Tag>
+		<English>Your %s1_UnitName has failed to damage a %s2_UnitName on the ground.</English>
+		<French>You have failed to bomb a ship in %s1_CityName.</French>
+		<German>Der Feind hat ein %s1_UnitName VERSENKT.</German>
+		<Italian>Missione fallita! Non hai colpito navi a %s1_CityName.</Italian>
+		<Spanish>No has consegudio bombardear los barcos de %s1_CityName.</Spanish>
+		<Finnish>You have failed to bomb a ship in %s1_CityName.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB6FAIL</Tag>
+		<English>An enemy %s1_UnitName has failed to damage your %s2_UnitName on the ground.</English>
+		<French>The enemy has failed to bomb a ship in %s1_CityName.</French>
+		<German>Es ist nicht gelungen, ein Schiff zu bombardieren in %s1_CityName.</German>
+		<Italian>Il nemico non è riuscito a colpire navi a %s1_CityName.</Italian>
+		<Spanish>El enemigo no ha consegudio bombardear los barcos de %s1_CityName.</Spanish>
+		<Finnish>The enemy has failed to bomb a ship in %s1_CityName.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IS_ACCURACY_BOMBARD</Tag>
+		<English>[ICON_BULLET]Accuracy: %d1_BombAccuracy</English>
+		<French>[ICON_BULLET]Accuracy: %d1_BombAccuracy</French>
+		<German>[ICON_BULLET]Treffgenauigkeit: %d1_BombAccuracy</German>
+		<Italian>[ICON_BULLET]Precisione: %d1_BombAccuracy</Italian>
+		<Spanish>[ICON_BULLET]Precisión: %d1_BombAccuracy</Spanish>
+		<Finnish>[ICON_BULLET]Accuracy: %d1_BombAccuracy</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_RBOMBARD</Tag>
+		<English>Ranged Bombardment</English>
+		<French>Bombardement à distance</French>
+		<German>Fernbombardierung</German>
+		<Italian>Bombardamento ad area</Italian>
+		<Spanish>Bombardeo a Distancia</Spanish>
+		<Finnish>Ranged Bombardment</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_RBOMBARD_HELP</Tag>
+		<English>Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities. Bombarding is possible from a range. Thus the Cannon will be able to bombard into adjacent plots, while artillery can bombard into plots up to 2 plots away.</English>
+		<French>[H1]Bombardement à distance [\H1][PARAGRAPH:2]Le bombardement à distance permet aux unités de siège d'effectuer des bombardements de terrain (par opposition aux bombardements de cités). En sélectionnant l'icone Bombardement vous pouvez choisir de bombarder des unités, des améliorations de terrain ou des villes. Le bombardement à distance est également possible. Dans &quot;Les sentiers de la guerre&quot;, l'artillerie standard peut bombarder des cases adjacentes tandis que l'artillerie lourde est autorisée à tirer jusqu'à une distance de deux cases.[PARAGRAPH:2]</French>
+		<German>[H1]Fernbombardierung[\H1][PARAGRAPH:2]Die Fernbombardierung ermöglicht Belagerungseinheiten, auch offenes Gelände zu bombardieren (statt ausschließlich Städte). Durch Auswahl des Symbols Bombardierung können Sie wählen, ob Einheiten, Modernisierungen oder Städte bombardiert werden sollen. Darüber hinaus sind auch Bombardierungsangriffe aus der Ferne möglich: In Road to War kann die Standardartillerie benachbarte Geländefelder und die schwere Artillerie bis zu 2 Geländefelder entfernt bombardieren.[PARAGRAPH:2]</German>
+		<Italian>[H1]Bombardamento ad area[\H1][PARAGRAPH:2]Il bombardamento ad area permette alle unità d'assedio di bombardare anche sul campo (invece che solo sulle città). Selezionando l'icona apposita puoi decidere se bombardare unità, miglioramenti o città. Inoltre è possibile bombardare dalla distanza. Così ne La strada per la guerra l'artiglieria sarà in grado di bombardare nelle caselle adiacenti, mentre l'artiglieria pesante potrà farlo fino a una distanza di 2 caselle.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Cañoneo de alcance[\H1][PARAGRAPH:2]El cañoneo de alcance permite a las unidades de asedio cañonear el campo de batalla (al contrario que bombardear solo ciudades). Si se selecciona el icono de cañoneo, se puede elegir entre bombardear unidades, mejoras o ciudades. También se puede cañonear desde una distancia. Por lo tanto, en &quot;The Road to War&quot;, la artillería estándar podrá bombardear casillas adyacentes, mientras que la pesada podrá hacerlo hasta a 2 casillas de distancia.[PARAGRAPH:2]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_OPP_FIRE</Tag>
+		<English>Your %s1_UnitName has gained opportunity fire on a %s2_EnUName! (%d3_Damage%% Damage)</English>
+		<French>Your %s1_UnitName has gained opportunity fire on a %s2_EnUName!</French>
+		<German>Dein %s1_UnitName hat einen Gelegenheitstreffer auf %s2_EnUName erzielt!</German>
+		<Italian>Una tua unità %s1_UnitName ha bombardato (Fuoco di opportunità) una unità nemica (%s2_EnUName)!</Italian>
+		<Spanish>¡Tu %s1_UnitName ha obtenido ataque de oportunidad  sobre %s2_EnUName!</Spanish>
+		<Finnish>Your %s1_UnitName has gained opportunity fire on a %s2_EnUName!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_OPP_FIRE</Tag>
+		<English>A %s1_EnUName has gained opportunity fire on your %s2_UnitName! (%d3_Damage%% Damage)</English>
+		<French>A %s1_EnUName has gained opportunity fire on your %s2_UnitName!</French>
+		<German>Ein %s1_EnUName hat einen Gelegenheitstreffer auf Deinem %s2_UnitName erzielt!</German>
+		<Italian>L'unità nemica %s1_EnUName ha bombardato (Fuoco di opportunità) una tua unità (%s2_UnitName)!</Italian>
+		<Spanish>Un %s1_EnUName ha obtenido ataque de oportunidad  sobre tu %s2_UnitName!</Spanish>
+		<Finnish>¡A %s1_EnUName has gained opportunity fire on your %s2_UnitName!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_STACK_ATTACK</Tag>
+		<English>Combined Arms Stack Attack</English>
+		<French>Combined Arms Stack Attack</French>
+		<German>Kombinierter Einheiten-Stapelangriff</German>
+		<Italian>Attacco di Gruppo</Italian>
+		<Spanish>Ataque Combinado</Spanish>
+		<Finnish>Combined Arms Stack Attack</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_STACK_ATTACK_PEDIA</Tag>
+		<English>[H1]Combined Arms Stack Attack[\H1][PARAGRAPH:2]Combined Arms Stack Attack allows a full stack of units to engage an enemy stack of units. It replaces the one-on-one combat concept and allows a full stack to work together to elliminate an enemy stack.[PARAGRAPH:2]When a stack engages another stack, air units on location will fly sorties, bombard capable units will barrage the enemy, ranged (eg: archers) units will rain arrows from behind lines whilst melee troops will engage the enemy front line.[PARAGRAPH:2]</English>
+		<French>[H1]Combined Arms Stack Attack[\H1][PARAGRAPH:2]Combined Arms Stack Attack allows a full stack of units to engage an enemy stack of units. It replaces the one-on-one combat concept and allows a full stack to work together to elliminate an enemy stack.[PARAGRAPH:2]When a stack engages another stack, air units on location will fly sorties, bombard capable units will barrage the enemy, ranged (eg: archers) units will rain arrows from behind lines whilst melee troops will engage the enemy front line.[PARAGRAPH:2]</French>
+		<German>[H1]Kombinierter Einheiten-Stapelangriff[\H1][PARAGRAPH:2]Der kombinierte Einheiten-Stapelangriff ermöglicht es einem kompletten Einheitenstapel einen anderen anzugreifen. Er ersetzt den Kampf Einheit gegen Einheit und ermöglicht es einem Einheitenstapel zusammenzuarbeiten, um einen feindlichen zu eliminieren. [PARAGRAPH:2]Wenn ein Stapel einen anderen angreift, so wird die Luftwaffe auf diesem Feld Angriffe fliegen, Belagerungseinheiten werden den feind beschießen, Ferneinheiten (Bogenschützen) werden einen Pfeilehagel aussenden während die Bodentruppen an der Front angreifen.[PARAGRAPH:2]</German>
+		<Italian>[H1]Attacco di Gruppo[\H1][PARAGRAPH:2]&quot;Attacco di Gruppo&quot; consente ad un intero gruppo di unità di attaccare un gruppo di unità nemiche. Sostituisce il concetto di combattimento &quot;uno contro uno&quot; e consente ad un intero gruppo di unire le forze per eliminare un gruppo nemico.[PARAGRAPH:2]Quando un gruppo attacca un altro gruppo, le unità aeree effettueranno attacchi aerei, le unità da bombardamento spareranno sul nemico, le unità da distanza (es. arcieri) lanceranno frecce dalle retrovie e le unità da mischia attaccheranno il fronte nemico.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Ataque Combinado[\H1][PARAGRAPH:2]El Ataque Combinado permite un grupo de unidades apiladas en una casilla enfrentarse a otro grupo de unidades apiladas. Reemplaza el combate 1X1 y permite que el grupo apilado una sus capacidades para eliminar el grupo apilado enemigo.[PARAGRAPH:2]Cuando un grupo ataca a otro grupo, los caza realizaran ataques aéreos, los bombarderos bombardearan las unidades de la casilla enemiga, unidades con capacidad de ataque a distancia cañonearan la línea de defensa mientras que las tropas cuerpo a cuerpo se enfrentaran al enemigo en primera línea.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Combined Arms Stack Attack[\H1][PARAGRAPH:2]Combined Arms Stack Attack allows a full stack of units to engage an enemy stack of units. It replaces the one-on-one combat concept and allows a full stack to work together to elliminate an enemy stack.[PARAGRAPH:2]When a stack engages another stack, air units on location will fly sorties, bombard capable units will barrage the enemy, ranged (eg: archers) units will rain arrows from behind lines whilst melee troops will engage the enemy front line.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_OPP_FIRE</Tag>
+		<English>Opportunity Fire</English>
+		<French>Opportunity Fire</French>
+		<German>Gelegenheitstreffer</German>
+		<Italian>Fuoco di opportunità</Italian>
+		<Spanish>Ataque de Oportunidad</Spanish>
+		<Finnish>Opportunity Fire</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_OPP_FIRE_PEDIA</Tag>
+		<English>[H1]Opportunity Fire[\H1][PARAGRAPH:2]Opportunity Fire allows fortified bombard capable units (such as artillery) to automatically barrage enemy units which close on the fortified unit's location. This process is undertaken at the start of that unit's turn.[PARAGRAPH:2]</English>
+		<French>[H1]Opportunity Fire[\H1][PARAGRAPH:2]Opportunity Fire allows fortified bombard capable units (such as artillery) to automatically barrage enemy units which close on the fortified unit's location. This process is undertaken at the start of that unit's turn.[PARAGRAPH:2]</French>
+		<German>[H1]Gelegenheitstreffer[\H1][PARAGRAPH:2]Gelegenheitstreffer erlaubt es Einheiten, die bombardieren können (z.B. Artillerie) automatisch Feindeinheiten zu beschießen, die sich ihner befestigten Position nähern. Dies geschieht zu Beginn des Durchgangs dieser Einheit.[PARAGRAPH:2]</German>
+		<Italian>[H1]Fuoco di opportunità[\H1][PARAGRAPH:2]&quot;Fuoco di opportunità&quot; consente ad unità da bombardamento (es. Artiglieria) fortificate di effettuare colpi di sbarramento verso le unità nemiche in avvicinamento. Questo processo viene effettuato all'inizio del turno di tale unità.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Ataque de Oportunidad[\H1][PARAGRAPH:2]El Ataque de Oportunidad permite a las unidades fortificadas capaces de atacar a distancia (como la artillería) disparar automáticamente a unidades enemigas que se muevan cerca de las unidades fortificadas. Este proceso se realiza al principio de esa unidad.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Opportunity Fire[\H1][PARAGRAPH:2]Opportunity Fire allows fortified bombard capable units (such as artillery) to automatically barrage enemy units which close on the fortified unit's location. This process is undertaken at the start of that unit's turn.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_ACTIVE_DEFENSE</Tag>
+		<English>Active Defense</English>
+		<French>Active Defense</French>
+		<German>Aktive Verteidigung</German>
+		<Italian>Difesa Attiva</Italian>
+		<Spanish>Defensa Activa</Spanish>
+		<Finnish>Active Defense</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_ACTIVE_DEFENSE_PEDIA</Tag>
+		<English>[H1]Active Defense[\H1][PARAGRAPH:2]Active Defense allows patrolling fighters to engage enemy troops closing on them. This includes fighters on patrol in any location (city, carrier, etc). They will automatically engage the enemy in an airstrike when the enemy comes within 2 plots of the aircraft.[PARAGRAPH:2]</English>
+		<French>[H1]Active Defense[\H1][PARAGRAPH:2]Active Defense allows patrolling fighters to engage enemy troops closing on them. This includes fighters on patrol in any location (city, carrier, etc). They will automatically engage the enemy in an airstrike when the enemy comes within 2 plots of the aircraft.[PARAGRAPH:2]</French>
+		<German>H1]Aktive Verteidigung[\H1][PARAGRAPH:2]Aktive Verteidigung erlaubt es patroullierenden Jägern feindliche Truppen anzugreifen, die sich ihnen nähern. Dies betrifft Jäger auf Patrouille in beliebigen Geländefeldern (Stadt, Flugzeugträger, etc.). Sie werden autmatisch den Luftkampf starten, wenn sich der Feind auf 2 Felder Entfernung nähert.[PARAGRAPH:2]</German>
+		<Italian>[H1]Difesa Attiva[\H1][PARAGRAPH:2]&quot;Difesa Attiva&quot; consente ai caccia in pattugliamento di attaccare unità nemiche in avvicinamento.Questo include tutti i caccia in pattuglia su ogni obbiettivo (città, portaerei ecc.). I caccia attaccheranno automaticamente il nemico quando questo si avvicinierà nel raggio di 2 caselle.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Defensa Activa[\H1][PARAGRAPH:2]La Defensa Activa permite a los cazas en patrulla atacar a tropas enemigas acercándose a su posición. Esto incluye cazas de patrulla en cualquier localización (ciudad, portaaviones, etc.). Atacaran automáticamente en modo ataque aéreo al enemigo que se acerque a 2 casillas de distancia de donde se encuentre el caza patrullando.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Active Defense[\H1][PARAGRAPH:2]Active Defense allows patrolling fighters to engage enemy troops closing on them. This includes fighters on patrol in any location (city, carrier, etc). They will automatically engage the enemy in an airstrike when the enemy comes within 2 plots of the aircraft.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_BOMB_MISSED</Tag>
+		<English>Your %s1_UnitName has missed its target.</English>
+		<French>Your %s1_UnitName has missed its target.</French>
+		<German>Deine %s1_UnitName hat das Ziel verfehlt.</German>
+		<Italian>Una tua unità (%s1_UnitName) ha mancato il bersaglio.</Italian>
+		<Spanish>Tu %s1_UnitName ha fallado el objetivo.</Spanish>
+		<Finnish>Your %s1_UnitName has missed its target.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_BOMB_MISSED</Tag>
+		<English>An enemy %s1_EnUName has missed its target.</English>
+		<French>An enemy %s1_EnUName has missed its target.</French>
+		<German>Eine feindliche %s1_EnUName hat das Ziel verfehlt.</German>
+		<Italian>Una unità nemica (%s1_EnUName) ha mancato il bersaglio.</Italian>
+		<Spanish>Un %s1_EnUName enemiga ha fallado el objetivo.</Spanish>
+		<Finnish>An enemy %s1_EnUName has missed its target.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_BOMB_CITY_MISSED</Tag>
+		<English>Your %s1_UnitName has missed its target in %s2_CityName.</English>
+		<French>Your %s1_UnitName has missed its target in %s2_CityName.</French>
+		<German>Deine %s1_UnitName hat das Ziel verfehlt.</German>
+		<Italian>Una tua unità (%s1_UnitName) ha mancato il bersaglio.</Italian>
+		<Spanish>Tu %s1_UnitName ha fallado el objetivo.</Spanish>
+		<Finnish>Your %s1_UnitName has missed its target.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_BOMB_CITY_MISSED</Tag>
+		<English>An enemy %s1_EnUName has missed its target in %s2_CityName.</English>
+		<French>An enemy %s1_EnUName has missed its target  in %s2_CityName.</French>
+		<German>Eine feindliche %s1_EnUName hat das Ziel verfehlt.</German>
+		<Italian>Una unità nemica (%s1_EnUName) ha mancato il bersaglio.</Italian>
+		<Spanish>Un %s1_EnUName enemiga ha fallado el objetivo.</Spanish>
+		<Finnish>An enemy %s1_EnUName has missed its target  in %s2_CityName.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_FENGAGE</Tag>
+		<English>Fighter Engagement</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_FENGAGE_PEDIA</Tag>
+		<English>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air.[PARAGRAPH:2]</English>
+		<French>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</French>
+		<German>[H1]]Jägereinsatz[\H1][PARAGRAPH:2]Jägereinsatz ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
+		<Italian>[H1]Ingaggio[\H1][PARAGRAPH:2]&quot;Ingaggio&quot; consente alle unità aeree da caccia di attaccare i caccia nemici a terra o in volo.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Superioridad Aérea[\H1][PARAGRAPH:2]La Superioridad Aérea permite a los cazas atacar cazas enemigos tanto en tierra como en el aire.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
+		<English>Fighter Engagement</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Tag>
+		<English>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air.</English>
+		<French>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air or on the ground.</French>
+		<German>&quot;Jägereinsatz&quot; ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen</German>
+		<Italian>&quot;Ingaggio&quot; consente alle unità aeree da caccia di attaccare i caccia nemici a terra o in volo.</Italian>
+		<Spanish>&quot;Superioridad Aérea&quot; permite a los cazas atacar cazas enemigos tanto en tierra como en el aire.</Spanish>
+		<Finnish>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air or on the ground.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FENGAGE</Tag>
+		<English>Fighter Engagement</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FENGAGE_HELP</Tag>
+		<English>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</English>
+		<French>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</French>
+		<German>Wählen Sie eine Jägereinheit, wählen Sie die Jägereinsatzmission und anschließend die feindliche Einheit, die angegriffen werden soll.</German>
+		<Italian>Seleziona una unità da caccia, seleziona la missione &quot;Ingaggio&quot; e infine selezione l'unità nemica da attaccare.</Italian>
+		<Spanish>Escoge un caza, selecciona la misión Superioridad Aérea y luego selecciona al caza enemigo a atacar.</Spanish>
+		<Finnish>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_ATTACK_SUPPORT</Tag>
+		<English>Attack Support</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_ATTACK_SUPPORT_PEDIA</Tag>
+		<English>[H1]Attack Support[\H1][PARAGRAPH:2]Formely incorporated in &quot;stack attack&quot;, this option allows range bombard to free bombard every time a unit in a stack attacks. Both sides of the battle, the attacker and defender, get this free bombard ability.</English>
+		<French>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</French>
+		<German>[H1]]Jägereinsatz[\H1][PARAGRAPH:2]Jägereinsatz ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
+		<Italian>[H1]Ingaggio[\H1][PARAGRAPH:2]&quot;Ingaggio&quot; consente alle unità aeree da caccia di attaccare i caccia nemici a terra o in volo.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Superioridad Aérea[\H1][PARAGRAPH:2]La Superioridad Aérea permite a los cazas atacar cazas enemigos tanto en tierra como en el aire.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_ROUTE_BOMBING</Tag>
+		<English>Route Bombing</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_ROUTE_BOMBING_PEDIA</Tag>
+		<English>[H1]Route Bombing[\H1][PARAGRAPH:2]This is a little modcomp that allows you to air bomb routes. It uses the original improvement and city defence bombing button. </English>
+		<French>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</French>
+		<German>[H1]]Jägereinsatz[\H1][PARAGRAPH:2]Jägereinsatz ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
+		<Italian>[H1]Ingaggio[\H1][PARAGRAPH:2]&quot;Ingaggio&quot; consente alle unità aeree da caccia di attaccare i caccia nemici a terra o in volo.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Superioridad Aérea[\H1][PARAGRAPH:2]La Superioridad Aérea permite a los cazas atacar cazas enemigos tanto en tierra como en el aire.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IS_FIGHTER_ENGAGE</Tag>
+		<English>[ICON_BULLET]Can perform Fighter Engagement mission.</English>
+		<French>[ICON_BULLET]Can perform Fighter Engagement mission.</French>
+		<German>[ICON_BULLET]Kann Jägereinsatzmissionen durchführen.</German>
+		<Italian>[ICON_BULLET]Puoi effettuare missioni di 'Ingaggio' aereo.</Italian>
+		<Spanish>[ICON_BULLET]Puede realizar la misión Superioridad Aérea.</Spanish>
+		<Finnish>[ICON_BULLET]Can perform Fighter Engagement mission.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IS_DCM_BOMBARD</Tag>
+		<English>[ICON_BULLET]Can perform Ranged Attacks</English>
+		<French>[ICON_BULLET]Can perform Ranged Attacks</French>
+		<German>[ICON_BULLET]Kann Fernangriffe durchführen</German>
+		<Italian>[ICON_BULLET]Puoi effettuare 'Bombardamento ad Area'</Italian>
+		<Spanish>[ICON_BULLET]Puede realizar Ataques a Distancia</Spanish>
+		<Finnish>[ICON_BULLET]Can perform Ranged Attacks</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HAS_RANGED_BOMBARD_ATTACKED</Tag>
+		<English>Your %s1_UnitName has ranged bombard attacked an enemy %s2_EnUName! (%d3_Damage%% Damage)</English>
+		<French>Your %s1_UnitName has ranged bombard attacked!</French>
+		<German>Dein %s1_UnitName hat eine Fernbombardierung durchgeführt!</German>
+		<Italian>La tua unità %s1_UnitName ha effettuato un bombardamento ad area!</Italian>
+		<Spanish>¡Tu %s1_UnitName ha atacado a distancia al enemigo!</Spanish>
+		<Finnish>Your %s1_UnitName has ranged bombard attacked!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HAS_BEEN_RANGED_BOMBARD_ATTACKED</Tag>
+		<English>Your %s1_UnitName has been ranged bomabard attacked by an enemy %s2_EnUName! (%d3_Damage%% Damage)</English>
+		<French>You have been ranged bomabard attacked by an enemy %s1_EnUName!</French>
+		<German>Du wurdest von einem feindlichen %s1_EnUName per Fernbombardierung angegriffen!</German>
+		<Italian>Sei stato attaccato (bombardamento ad area) da una unità nemica (%s1_EnUName)!</Italian>
+		<Spanish>¡Has sido atacado a distancia por %s1_EnUName!</Spanish>
+		<Finnish>You have been ranged bomabard attacked by an enemy %s1_EnUName!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HAS_RANGED_BOMBARD_CITY_ATTACKED</Tag>
+		<English>Your %s1_UnitName has ranged bombard attacked an enemy %s2_EnUName in %s4_CityName! (%d3_Damage%% Damage)</English>
+		<French>Your %s1_UnitName has ranged bombard attacked!</French>
+		<German>Dein %s1_UnitName hat eine Fernbombardierung durchgeführt!</German>
+		<Italian>La tua unità %s1_UnitName ha effettuato un bombardamento ad area!</Italian>
+		<Spanish>¡Tu %s1_UnitName ha atacado a distancia al enemigo!</Spanish>
+		<Finnish>Your %s1_UnitName has ranged bombard attacked!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HAS_BEEN_RANGED_BOMBARD_CITY_ATTACKED</Tag>
+		<English>Your %s1_UnitName in %s4_CityName has been ranged bomabard attacked by an enemy %s2_EnUName! (%d3_Damage%% Damage)</English>
+		<French>You have been ranged bomabard attacked by an enemy %s1_EnUName!</French>
+		<German>Du wurdest von einem feindlichen %s1_EnUName per Fernbombardierung angegriffen!</German>
+		<Italian>Sei stato attaccato (bombardamento ad area) da una unità nemica (%s1_EnUName)!</Italian>
+		<Spanish>¡Has sido atacado a distancia por %s1_EnUName!</Spanish>
+		<Finnish>You have been ranged bomabard attacked by an enemy %s1_EnUName!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_ARE_ATTACKED_ACTIVE_DEFENSE</Tag>
+		<English>Your %s1_UnitName was attacked by an enemy %s2_EnUName via Active Defense! (%d3_Damage%% Damage)</English>
+		<French>Your %s1_UnitName has ranged bombard attacked!</French>
+		<German>Dein %s1_UnitName hat eine Fernbombardierung durchgeführt!</German>
+		<Italian>La tua unità %s1_UnitName ha effettuato un bombardamento ad area!</Italian>
+		<Spanish>¡Tu %s1_UnitName ha atacado a distancia al enemigo!</Spanish>
+		<Finnish>Your %s1_UnitName has ranged bombard attacked!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_ATTACK_ACTIVE_DEFENSE</Tag>
+		<English>Your %s1_UnitName has attacked an enemy %s2_EnUName via Active Defense! (%d3_Damage%% Damage)</English>
+		<French>You have been ranged bomabard attacked by an enemy %s1_EnUName!</French>
+		<German>Du wurdest von einem feindlichen %s1_EnUName per Fernbombardierung angegriffen!</German>
+		<Italian>Sei stato attaccato (bombardamento ad area) da una unità nemica (%s1_EnUName)!</Italian>
+		<Spanish>¡Has sido atacado a distancia por %s1_EnUName!</Spanish>
+		<Finnish>You have been ranged bomabard attacked by an enemy %s1_EnUName!</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_AIRBOMBING</Tag>
+		<English>Airbombing Missions</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_AIRBOMBING_HELP</Tag>
+		<English>Advanced Airbombing Missions</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_RANGE_BOMBARD</Tag>
+		<English>Range Bombardment</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_RANGE_BOMBARD_HELP</Tag>
+		<English>Attack City Defenses and Units at Range</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_FENGAGE</Tag>
+		<English>Fighter Engagment</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_FENGAGE_HELP</Tag>
+		<English>Fighters can target enemy intercepting fighters</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_OPP_FIRE</Tag>
+		<English>Opportunity Fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_OPP_FIRE_HELP</Tag>
+		<English>Free Range Bombardment while fortified against nearby enemies</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_ACTIVE_DEFENSE</Tag>
+		<English>Active Defense</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_ACTIVE_DEFENSE_HELP</Tag>
+		<English>Patroling Fighters engage enemy troops closing on them</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_STACK_ATTACK</Tag>
+		<English>Combined Arms Stack Attack</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_STACK_ATTACK_HELP</Tag>
+		<English>Combined Arms Stack Attack</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_ATTACK_SUPPORT</Tag>
+		<English>Attack Support</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_DCM_ATTACK_SUPPORT_HELP</Tag>
+		<English>Range Bombard Units bombard assist the attacking/defending stack attack units</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLAYEROPTION_ROUTE_BOMBING</Tag>
+		<English>Route Bombing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLAYEROPTION_ROUTE_BOMBING_HELP</Tag>
+		<English>Routes &amp; No Man's Land can be targeted by Airbombing</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DCMBOMB_ACCURACY_CHANGE_TEXT</Tag>
+		<English>[ICON_BULLET]+%d1%% Bombard Accuracy </English>
+	</TEXT>
+</Civ4GameText>
