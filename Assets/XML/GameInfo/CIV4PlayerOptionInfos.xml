@@ -121,10 +121,11 @@
 			<bDefault>0</bDefault>
 		</PlayerOptionInfo>
 		<PlayerOptionInfo>
+			<!-- WWII in the Pacific+ (Tigranes): Route Bombing uses the first modder slot. -->
 			<Type>PLAYEROPTION_MODDER_1</Type>
-			<Description>TXT_KEY_PLAYER_OPTION_MODDER_1</Description>
-			<Help>TXT_KEY_PLAYER_OPTION_MODDER_1_HELP</Help>
-			<bDefault>0</bDefault>
+			<Description>TXT_KEY_PLAYEROPTION_ROUTE_BOMBING</Description>
+			<Help>TXT_KEY_PLAYEROPTION_ROUTE_BOMBING_HELP</Help>
+			<bDefault>1</bDefault>
 		</PlayerOptionInfo>
 		<PlayerOptionInfo>
 			<Type>PLAYEROPTION_MODDER_2</Type>
@@ -137,12 +138,6 @@
 			<Description>TXT_KEY_PLAYER_OPTION_MODDER_3</Description>
 			<Help>TXT_KEY_PLAYER_OPTION_MODDER_3_HELP</Help>
 			<bDefault>0</bDefault>
-		</PlayerOptionInfo>
-		<PlayerOptionInfo>
-			<Type>PLAYEROPTION_ROUTE_BOMBING</Type>
-			<Description>TXT_KEY_PLAYEROPTION_ROUTE_BOMBING</Description>
-			<Help>TXT_KEY_PLAYEROPTION_ROUTE_BOMBING_HELP</Help>
-			<bDefault>1</bDefault>
 		</PlayerOptionInfo>
 	</PlayerOptionInfos>
 </Civ4PlayerOptionInfos>

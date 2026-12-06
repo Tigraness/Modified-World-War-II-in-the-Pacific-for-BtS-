@@ -818,12 +818,16 @@ enum PlayerOptionTypes			// Exposed to Python
 	PLAYEROPTION_MODDER_1,
 	PLAYEROPTION_MODDER_2,
 	PLAYEROPTION_MODDER_3,
-	PLAYEROPTION_ROUTE_BOMBING, //Route Bombing Option by Stolenrays 
 
 #ifdef _USRDLL
 	NUM_PLAYEROPTION_TYPES
 #endif
 };
+
+// WWII in the Pacific+ (Tigranes): DCM 2.6 added Route Bombing as a 23rd player option. The game
+// keeps player options in the player profile, which expects the stock 22, so the extra entry
+// made every option reset at each start. Route Bombing now uses the stock PLAYEROPTION_MODDER_1 slot.
+#define PLAYEROPTION_ROUTE_BOMBING PLAYEROPTION_MODDER_1
 
 enum GraphicOptionTypes			// Exposed to Python
 {
