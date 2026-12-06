@@ -1,0 +1,167 @@
+WWII in the Pacific+
+Complete List of New Features (compared with the standard rules of Civilization IV: Beyond the Sword 3.19)
+
+Based on "World War II in the Pacific" Public Beta 2 by Gaius Octavius, retouched by Tigranes.
+The new game DLL is built from Dale's Combat Mod (DCM) 2.6 on top of BtS 3.19.
+
+HOW TO READ THIS LIST
+- A line with no mark is Gaius Octavius's rule (from his Readme, his forum posts or his 2011 DLL).
+- A line ending in [*] is Tigranes's addition or change.
+- [DLL] marks a rule that lives in the game DLL. Everything else is in XML or Python.
+- [needs test] marks a rule coded in the new DLL that has not been tried in the game yet.
+- Numbers in GlobalDefinesAlt.xml can be changed without rebuilding the DLL.
+
+TABLE OF CONTENTS
+- Included Mods
+- Scenario and Victory
+- Air War
+- Bombing Missions
+- Naval War
+- Land War and Logistics
+- Production and Manpower
+- Buildings and Wonders
+- Units
+- Promotions
+- Technologies and Civics
+- Resources
+- Scripted Events
+- AI
+- Interface and Text
+- Bug Fixes in the New DLL
+- Still To Be Coded in the New DLL
+- Planned by Gaius, Never Released
+
+INCLUDED MODS
+- Dale's Combat Mod: air bombing missions and ranged bombardment (Gaius used an early version; the new DLL uses DCM 2.6) [*]
+- Unofficial BtS 3.19 Patch 1.20 (in Gaius's 2011 DLL; not yet merged into the new DLL)
+
+SCENARIO AND VICTORY
+- Starts in December 1941 with the attacks on Pearl Harbor, the Philippines, the Dutch East Indies and Malaya; about 100 turns of two weeks, ending in January 1946
+- Historical starting orders of battle, city sizes and starting buildings
+- Objective victory: 20 objective cities (Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco). Holding all 20 wins at once; otherwise the side holding the most in January 1946 wins
+- Every war and peace at game start is permanent
+- No barbarians, no city razing, no city flipping, no vassal states, no huts
+- Extra cities added in Beta 2: Weipa, Broken Hill, Reno, Paramushiro, Matsuwa, Bora Bora, Marcus, Johnston, Espiritu Santo, Canton Island, Addu, Makassar
+- Oil and rubber placed at their real 1941 locations
+- Hills in New Guinea and Burma turned into impassable mountains
+- More historical cities [*]
+- Cities can be liberated to India [*]
+- The Nationalist (KMT) and Communist (CCP) Chinese start at war [*]
+- Scenario maps switch on DCM air bombing and ranged bombard through game options (needed by DCM 2.6) [*]
+
+AIR WAR
+- Carrier aircraft and land aircraft are separate: carriers carry only carrier planes (fighters, dive and torpedo bombers, recon). Land fighters and bombers cannot base on carriers
+- Carrier capacity by class: Light Carrier 1, Illustrious 2, Soryu/Implacable/Unryu 3, Yorktown/Essex/Shokaku/Audacious 4, Midway 5
+- Naval aircraft target enemy carriers first when striking a sea tile [needs test with the new DLL]
+- A city bases 2 aircraft; an Airport adds 3
+- Air Transport building: +1 aircraft and allows airlifts (one per team) [*]
+- Torpedo and dive bombers have a higher evasion chance
+- British carriers take 50% less damage from air attacks (armoured flight decks)
+- Lucky Strike: planes with an air combat limit of 50 or more can damage ships to 100% and sink them; after every air strike on a ship a "lucky hit" sinks it outright 10% of the time (20% with Surprise) [DLL] [needs test]
+- A plane that sinks a ship gets the kill and 2 experience (the 2011 DLL credited nobody) [DLL] [*] [needs test]
+- All Lucky Strike numbers are in GlobalDefinesAlt.xml [*]
+
+BOMBING MISSIONS
+- Five air bombing missions from DCM: Airbomb Defenses, Airbomb Buildings, Airbomb Factories, Port Airbomb, Strategic Airbomb, all subject to interception
+- Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]
+- Airbomb Buildings destroys a civil building 50% of the time, with a 40% chance to kill 1 population [DLL] [*] [needs test]
+- Airbomb Factories destroys a production building 35% of the time, with a 20% chance to kill 1 population [DLL] [*] [needs test]
+- Port Airbomb hits a random enemy ship in port for 2 to 4 times normal air damage, capped at the plane's limit, then sinks it 20% of the time (40% with Surprise) [DLL] [needs test]
+- Port Airbomb kills 1 population 20% of the time on every raid on a city [DLL] [*] [needs test]
+- Port Airbomb needs the target port in sight first (Gaius's Beta 2 anti-exploit rule) [DLL] [needs test]
+- Strategic Airbomb destroys 25% of the hammers in the city's current build 50% of the time, with a 20% chance to kill 1 population; it only touches the target city [DLL] [needs test]
+- All bombing percentages are in GlobalDefinesAlt.xml [*]
+- Ranged bombardment at range 1 for artillery, mobile artillery, destroyers, cruisers and battleships (DCM)
+
+NAVAL WAR
+- Damaged ships repair only in port [DLL, still to code]
+- Ships use a 3-4-5 strength ladder (destroyer 30, cruiser 40, battleship 50 and up) so air damage scales with ship size
+- Battleships cost 2,200 to 2,500 hammers and fleet carriers 1,540 to 2,700; 1941 battleship classes cannot be built
+- Submarines make flank attacks against carriers and transports
+- Submarines carry 1 spy
+- Ships cannot enter fort tiles
+- Radar promotion: +1 sight for ships
+
+LAND WAR AND LOGISTICS
+- Transports carry 1 land unit
+- Liberty Ship carries 2 land units [*]
+- A transport that makes an amphibious assault or unloads onto an empty tile loses its remaining moves; unloading in a friendly port is free [DLL, still to code]
+- Healing per turn: 3 in enemy land, 6 in neutral land, 9 in friendly land, 12 in a city
+- Flak range 1 tile
+- Jungle reduces unhealthiness by 10% [*]
+
+PRODUCTION AND MANPOWER
+- National manpower: the 7 religions are renamed Japanese, American, British, Chinese, Soviet, ANZAC and Indian Manpower. 25 infantry, marine and colonial units need their nation's manpower in the city, so they can only be raised at home
+- Lower population threshold and cost for drafting infantry
+- Aircraft need an Industrial Park; tanks need a Factory (US tanks: Manufacturing Plant)
+- Destroyers, cruisers, submarines and light carriers need a Drydock; battleships and fleet carriers need a Dockyard
+- Marines, paratroopers, cavalry and anti-tank infantry need a Military Academy; artillery, flak and motorised units need a Forge
+- Oil for tanks, motorised units, aircraft and destroyers; iron for cruisers, battleships and most carriers; aluminium for Midway-class carriers; horses for cavalry
+- 37 buildings need a minimum city size (1 to 7) [DLL, still to code]
+
+BUILDINGS AND WONDERS
+- Fortifications building
+- Synthetic Oil Plant national wonder
+- Nuclear Reactor national wonder; Atomic Plant makes Nuclear Fuel
+- Chinese unique building: Training Grounds
+- Soviet and Dutch unique buildings [*]
+- Rebalanced The Kremlin and Shwedagon Paya
+- Corporations recast as wartime industries (General Mills, Vickers-Armstrongs, Kawasaki, Ford, Mitsubishi and others); Kawasaki gives no free oil
+
+UNITS
+- Historical unique aircraft, carriers, battleships, tanks and infantry for every nation (see Readme for the full list)
+- Beta 2 units: Liberty Ship, P-36 Hawk, Seafire, Fulmar, A5M Claude, Ki-27 Nate, D4Y Judy, F2A Buffalo, Pe-2, BT-7, T-34, Yak-9, La-7
+- I-400 submarine carrier
+- Atomic bombs need Nuclear Fuel (not raw Uranium) and are built only in a city with Atomic Research
+- Pre-war fighters cannot be built
+- Historical names for new ships, tanks, infantry and marines
+
+PROMOTIONS
+- Surprise: +50% evasion and +100% against ships. Japan gets it on the first turns; the Magic event gives it to US carrier planes. It is lost after any combat mission [removal after combat: DLL, still to code]
+- Heavy Carrier +1 cargo, Heavy Ship -4 moves, Garrison -1 move, Kamikaze (needs Divine Wind), Bomber Ace +25% against ships, Ace +25% evasion
+
+TECHNOLOGIES AND CIVICS
+- 33 technologies, including the side techs Allied, Axis, Neutral and Comintern that unlock civics
+- All 15 civics renamed for WWII (Paternal Autocrat, Police State, Democracy; Drafted Army, Guerrilla War, Standing Army; Communism, Socialism, Free Market; Consumer Goods, Modernization, Mobilization; Isolationism, Interventionism, Fanaticism)
+
+RESOURCES
+- Rubber resource
+- Nuclear Fuel resource
+- Oil and Uranium matter more than in normal BtS: oil fuels ships, planes and tanks, and Uranium leads to Nuclear Fuel and the atomic bomb
+
+SCRIPTED EVENTS
+- 95 event triggers, including: Aftermath of Pearl Harbor, Australian Divisions Recalled, Doolittle Raid, Magic decrypts, Midway quest, Guadalcanal quest, Indian National Army, Quit India, Bengal Famine, Return to the Philippines, Divine Wind, August Storm, Surrender Negotiations, China Lend-Lease, German U-boats, Japanese ship commissioning and carrier conversion, and reinforcement waves
+- Indian cities recover happiness in steps from turn 45 after Quit India
+- Chinese artillery and machine guns arrive in Assam over the Hump [*]
+
+AI
+- When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
+- AI civs at war are forced into total war plans
+- More AI-only Japanese expansions, such as Burma [*]
+
+INTERFACE AND TEXT
+- WWII-themed interface and new unit art
+- Civilopedia articles for the scenario's units, buildings and concepts
+- Missing DCM 2.6 text added, including the Port Airbomb button name, which never existed [*]
+
+BUG FIXES IN THE NEW DLL
+- Bombing buttons now match the right missions (the old XML order would have shifted every button by one with DCM 2.6) [*]
+- Port Airbomb no longer crashes the game when no ship is left to hit [DLL] [*]
+- Port Airbomb only picks enemy ships [DLL] [*]
+- Bombing messages name the right ship, building and city [DLL] [*]
+- Strategic Airbomb can no longer block building across a whole civilisation (the 2011 DLL bug) [DLL] [needs test]
+
+STILL TO BE CODED IN THE NEW DLL
+- Minimum city size for 37 buildings
+- Transports end their turn after an amphibious landing
+- Ships repair only in port
+- Surprise is lost after any combat mission
+- Check that naval aircraft still hit carriers first
+
+PLANNED BY GAIUS, NEVER RELEASED
+- Fuel and supply for units cut off from their capital
+- Rubber plants, oil refineries and supply factories
+- Military doctrine civics
+- Brigade and regiment size promotions
+- Trinity test before atomic bomb production
+- National manpower pool for refilling damaged units
