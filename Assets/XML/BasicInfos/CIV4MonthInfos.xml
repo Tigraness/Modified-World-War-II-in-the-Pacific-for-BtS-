@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Basic Infos -->
+<Civ4MonthInfos xmlns="x-schema:CIV4BasicInfoSchema.xml">
+	<MonthInfos>
+		<MonthInfo>
+			<Type>MONTH_EARLY_JANUARY</Type>
+			<Description>Early January</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_JANUARY</Type>
+			<Description>Late January</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_FEBRUARY</Type>
+			<Description>Early February</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_FEBRUARY</Type>
+			<Description>Late February</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_MARCH</Type>
+			<Description>Early March</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_MARCH</Type>
+			<Description>Late March</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_APRIL</Type>
+			<Description>Early April</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_APRIL</Type>
+			<Description>Late April</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_MAY</Type>
+			<Description>Early May</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_MAY</Type>
+			<Description>Late May</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_JUNE</Type>
+			<Description>Early June</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_JUNE</Type>
+			<Description>Late June</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_JULY</Type>
+			<Description>Early July</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_JULY</Type>
+			<Description>Late July</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_AUGUST</Type>
+			<Description>Early August</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_AUGUST</Type>
+			<Description>Late August</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_SEPTEMBER</Type>
+			<Description>Early September</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_SEPTEMBER</Type>
+			<Description>Late September</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_OCTOBER</Type>
+			<Description>Early October</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_OCTOBER</Type>
+			<Description>Late October</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_NOVEMBER</Type>
+			<Description>Early November</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_NOVEMBER</Type>
+			<Description>Late November</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_EARLY_DECEMBER</Type>
+			<Description>Early December</Description>
+		</MonthInfo>
+		<MonthInfo>
+			<Type>MONTH_DECEMBER</Type>
+			<Description>Late December</Description>
+		</MonthInfo>
+	</MonthInfos>
+</Civ4MonthInfos>

@@ -1,0 +1,804 @@
+## Sid Meier's Civilization 4
+## Copyright Firaxis Games 2005
+## 
+## CvWWIIEventManager
+## This class is passed an argsList from CvAppInterface.onEvent
+## The argsList can contain anything from mouse location to key info
+## The EVENTLIST that are being notified can be found 
+
+
+from CvPythonExtensions import *
+import CvUtil
+import CvScreensInterface
+import CvDebugTools
+import CvWBPopups
+import PyHelpers
+import Popup as PyPopup
+import CvCameraControls
+import CvTopCivs
+import CvEventManager
+import sys
+
+
+import CivSpecificNameUtils
+	
+gc = CyGlobalContext()
+localText = CyTranslator()
+PyPlayer = PyHelpers.PyPlayer
+PyInfo = PyHelpers.PyInfo
+
+
+# City coords
+tCalcutta = (17, 63)
+tRangoon = (26, 58)
+tSingapore = (34, 43)
+tChungking = (34, 72)
+tBatavia = (35, 36)
+tPeking = (44, 83)
+tNanking = (46, 73)
+tManila = (49, 55)
+tShanghai = (49, 73)
+tOkinawa = (55, 68)
+tTokyo = (66, 78)
+tIwoJima = (68, 67)
+tSaipan = (72, 58)
+tPortMoresby = (74, 33)
+tSydney = (77, 9)
+tGuadalcanal = (87, 34)
+tKwajalein = (93, 50)
+tMidway = (107, 70)
+tPearlHarbor = (125, 63)
+tSanFrancisco = (158, 80)
+
+# Pacific objectives
+tObjectivesList =       [       tCalcutta,
+                                tRangoon,
+                                tSingapore,
+                                tChungking,
+                                tBatavia,
+                                tPeking,
+                                tNanking,
+                                tManila,
+                                tShanghai,
+                                tOkinawa,
+                                tTokyo,
+                                tIwoJima,
+                                tSaipan,
+                                tPortMoresby,
+                                tSydney,
+                                tGuadalcanal,
+                                tKwajalein,
+                                tMidway,
+                                tPearlHarbor,
+                                tSanFrancisco   ]
+
+
+# globals
+###################################################
+class CvWWIIEventManager(CvEventManager.CvEventManager, object):
+
+	def __init__(self):
+		# initialize base class
+		self.parent = CvEventManager.CvEventManager
+		self.parent.__init__(self)
+		
+		
+
+	def onGameStart(self, argsList):
+		'Called at the start of the game'
+		self.parent.onGameStart(self, argsList)
+
+		# set nations to permanent peace or war
+		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
+			if(gc.getPlayer(iPlayerLoop1).isAlive()):
+				for iPlayerLoop2 in range(gc.getMAX_PLAYERS()):
+					if(gc.getPlayer(iPlayerLoop2).isAlive()):
+						gc.getTeam(gc.getPlayer(iPlayerLoop1).getTeam()).setPermanentWarPeace(iPlayerLoop2, true)
+
+
+                # opening moves, Japan is AI (historical Dec. 1941 movements)
+		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
+
+			# attack on Pearl Harbor
+			pPlot = CyMap().plot(125, 63)
+			for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "USS Arizona":
+					unit.setDamage(100, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Oklahoma":
+					unit.setDamage(100, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS West Virginia":
+					unit.setDamage(99, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS California":
+					unit.setDamage(99, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Maryland":
+					unit.setDamage(50, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Tennessee":
+					unit.setDamage(40, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Nevada":
+					unit.setDamage(75, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Pennsylvania":
+					unit.setDamage(20, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Helena":
+					unit.setDamage(65, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Raleigh":
+					unit.setDamage(35, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS New Orleans":
+					unit.setDamage(5, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS Honolulu":
+					unit.setDamage(3, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "USS St. Louis":
+					unit.setDamage(2, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "2nd Destroyer Division":
+					unit.setDamage(2, PlayerTypes.NO_PLAYER) # Aylwin
+				if unit.getNameKey() == "5th Destroyer Division":
+					unit.setDamage(50, PlayerTypes.NO_PLAYER) # Cassin, Downes
+				if unit.getNameKey() == "6th Destroyer Division":
+					unit.setDamage(28, PlayerTypes.NO_PLAYER) # Shaw, Cummings
+				if unit.getNameKey() == "7th Destroyer Division":
+					unit.setDamage(10, PlayerTypes.NO_PLAYER) # Bagley, Henley, Helm
+
+			# move the Kido Butai out of harm's way
+			pPlot = CyMap().plot(123, 70)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(0)
+				unit.setXY(88, 73, false, true, true)
+				unit.finishMoves()
+
+			# invasion of Guam
+			pPlot = CyMap().plot(71, 55)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				unit.setDamage(100, PlayerTypes.NO_PLAYER)
+
+			pPlot = CyMap().plot(66, 58)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					unit.setXY(71, 55, false, true, true)
+					unit.finishMoves()
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(0)
+				if unit.getDomainType() == DomainTypes.DOMAIN_SEA:
+					unit.setXY(70, 55, false, true, true)
+					unit.finishMoves()
+
+			# invasion of Malaya
+			pPlot = CyMap().plot(30, 48)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(0)
+				unit.setXY(32, 46, false, true, true)
+				unit.finishMoves()
+			pPlot = CyMap().plot(42, 67)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "18 Hoheishidan":
+					unit.setXY(32, 46, false, true, true)
+					unit.finishMoves()
+			gc.getMap().plot(31, 45).getPlotCity().changeDefenseDamage(100) # Kuala Lumpur
+			gc.getMap().plot(34, 43).getPlotCity().changeDefenseDamage(100) # Singapore's defenses outflanked by land
+
+			# invasion of Hong Kong
+			pPlot = CyMap().plot(43, 64)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				unit.setDamage(100, PlayerTypes.NO_PLAYER)
+
+			pPlot = CyMap().plot(43, 66)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(0)
+				unit.setXY(43, 64, false, true, true)
+				unit.finishMoves()
+
+			# invasion of the Philippines
+			pPlot = CyMap().plot(53,49)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				unit.setDamage(100, PlayerTypes.NO_PLAYER)
+
+			pPlot = CyMap().plot(50, 66)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "48 Hoheishidan" or unit.getNameKey() == "65 Infantry Brigade" or unit.getNameKey() == "4 Armored Regiment" or unit.getNameKey() == "7 Armored Regiment" or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_FLAK"):
+					unit.setXY(49, 60, false, true, true)
+					unit.finishMoves()
+				if unit.getNameKey() == "16 Hoheishidan":
+					unit.setXY(51, 55, false, true, true)
+					unit.finishMoves()
+
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
+					unit.finishMoves()
+
+			pPlot = CyMap().plot(62, 50)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "56 Infantry Brigade":
+					unit.setXY(53, 49, false, true, true)
+					unit.finishMoves()
+
+			# subsequent landings on Borneo (adjusted for city locations)
+			pPlot = CyMap().plot(52, 87)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "9 Hoheishidan":
+					unit.setXY(46, 44, false, true, true)
+					unit.finishMoves()
+
+			pPlot = CyMap().plot(36, 53)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Yokosuka 2 SNLF":
+					unit.setXY(41, 45, false, true, true)
+					unit.finishMoves()
+
+			pPlot = CyMap().plot(50, 66)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Kure 2 SNLF":
+					unit.setXY(45, 48, false, true, true)
+					unit.finishMoves()
+
+			# Japanese paratroops prepare for attack on Palembang
+			pPlot = CyMap().plot(39, 61)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Dash Forward":
+					unit.setXY(34, 50, false, true, true)
+					unit.finishMoves()
+
+			# landing on Tarawa 10 December 1941 (Japanese withdrew shortly thereafter)
+			pPlot = CyMap().plot(93, 50) # Kwajalein
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(98, 44, false, true, true) # Tarawa
+					unit.finishMoves()
+
+                        # Amboina
+                        pPlot = CyMap().plot(39, 61) # Hainan
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(56, 39, false, true, true) # Amboina
+					unit.finishMoves()
+  
+                        # Sansapor
+                        pPlot = CyMap().plot(62, 50) # Palau
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(60, 42, false, true, true) # Sansapor	
+                                        unit.finishMoves()
+                        # Sibu
+                        pPlot = CyMap().plot(36, 53) # Saigon
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(41, 45, false, true, true) # Sibu
+					unit.finishMoves()
+
+                      # Ternate
+                        pPlot = CyMap().plot(62, 50) # Palau
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MACHINE_GUN"):
+					unit.setXY(56, 43, false, true, true) # Ternate
+			                unit.finishMoves()
+
+			# sinking of the Prince of Wales and Repulse
+			pPlot = CyMap().plot(34, 43)
+			for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "HMS Prince of Wales":
+					unit.setDamage(100, PlayerTypes.NO_PLAYER)
+				if unit.getNameKey() == "HMS Repulse":
+					unit.setDamage(100, PlayerTypes.NO_PLAYER)
+
+
+		# total war plans
+		for i in range(gc.getMAX_CIV_PLAYERS()):
+			self.doAIWarPlans(i)
+
+
+
+	def onBeginGameTurn(self, argsList):
+		'Called at the beginning of a players turn'
+		self.parent.onBeginGameTurn(self, argsList)
+		iGameTurn = argsList[0]
+
+		# check for victory
+		iJapScore = 0
+		iAlliedScore = 0
+
+		for x in tObjectivesList:
+                        # count the number of Japanese objectives
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 0 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 8:
+				iJapScore += 1
+                        # count the number of Allied objectives
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 1 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 2 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 3 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 4:
+				iAlliedScore += 1
+
+		if iJapScore == 20:
+			gc.getGame().setWinner(0, 2)
+
+		elif iAlliedScore == 20:
+			gc.getGame().setWinner(1, 2)
+
+		# remove the element of surprise after the first turn
+		if iGameTurn <= 24:
+			player = gc.getPlayer(0)
+			promo = gc.getInfoTypeForString("PROMOTION_SURPRISE")
+			(loopUnit, iter) = player.firstUnit(false)
+			while (loopUnit):
+				loopUnit.setHasPromotion(promo, False)
+				(loopUnit, iter) = player.nextUnit(iter, false)
+
+
+		# AI follow-up movements
+		if iGameTurn == 22 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0:
+
+			pPlot = CyMap().plot(34, 50)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Dash Forward":
+					unit.setXY(33, 40, false, true, true)
+					unit.finishMoves()
+
+			pPlot = CyMap().plot(49, 65) # landings in the Philippines
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(48, 58, false, true, true) # Lingayen Gulf
+					unit.finishMoves()
+			pPlot = CyMap().plot(39, 61)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(48, 58, false, true, true) # Lingayen Gulf
+					unit.finishMoves()
+
+			gc.getMap().plot(49, 55).getPlotCity().changeDefenseDamage(100) # Japanese air attacks
+
+			# invasion of Rabaul
+			pPlot = CyMap().plot(71, 55) # 144th Infantry Regiment on Guam
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					unit.setXY(78, 38, false, true, true)
+					unit.finishMoves()
+
+			# invasion of Wake
+			pPlot = CyMap().plot(98, 44)
+			unit = pPlot.getUnit(0)
+			if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+				unit.setXY(93, 61, false, true, true)
+				unit.finishMoves()
+			pPlot = CyMap().plot(99, 43)
+			unit = pPlot.getUnit(0)
+			if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+				unit.setXY(93, 61, false, true, true)
+				unit.finishMoves()
+			pPlot = CyMap().plot(72, 58)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(93, 61, false, true, true)
+					unit.finishMoves()
+
+			# Celebes operation
+			pPlot = CyMap().plot(50, 66)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
+					unit.setXY(48, 39, false, true, true)
+					unit.finishMoves()
+                        # Hollandia
+                        pPlot = CyMap().plot(56, 39) # Amboina
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(67, 40, false, true, true) # Hollandia
+					unit.finishMoves()
+                        # Waingapoe
+                        pPlot = CyMap().plot(41, 45) # Sibu
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
+					unit.setXY(47, 34, false, true, true) # Waingapoe
+					unit.finishMoves()
+
+
+			# advance through Borneo
+			pPlot = CyMap().plot(41, 55)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					unit.setXY(46, 44, false, true, true)
+					unit.finishMoves()
+			pPlot = CyMap().plot(45, 48)
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					unit.setXY(45, 44, false, true, true)
+					unit.finishMoves()
+
+			# landings in Malaya
+			pPlot = CyMap().plot(36, 53) # Saigon
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(32, 46, false, true, true)
+					unit.finishMoves()
+			pPlot = CyMap().plot(33, 53) # Phnom-Penh
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(32, 46, false, true, true)
+					unit.finishMoves()
+			pPlot = CyMap().plot(39, 61) # Hainan
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(32, 46, false, true, true)
+					unit.finishMoves()
+
+			# landings in Java
+			pPlot = CyMap().plot(43, 64) # Hong Kong
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(35, 35, false, true, true)
+					unit.finishMoves()
+			pPlot = CyMap().plot(43, 64) # Hong Kong
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(35, 35, false, true, true)
+					unit.finishMoves()
+
+
+		if iGameTurn == 23 and not gc.getPlayer(0).isHuman():
+			pPlot = CyMap().plot(33, 40)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(i)
+				if unit.getNameKey() == "Dash Forward":
+					unit.setXY(27, 46, false, true, true)
+					unit.finishMoves()
+
+			# Timor operation
+			pPlot = CyMap().plot(48, 38)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
+					unit.setXY(52, 33, false, true, true)
+					unit.finishMoves()
+
+			# landings in Java
+			pPlot = CyMap().plot(54, 90) # Harbin
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(35, 35, false, true, true)
+					unit.finishMoves()
+			pPlot = CyMap().plot(54, 90) # Harbin
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
+					unit.setXY(35, 35, false, true, true)
+					unit.finishMoves()
+
+
+		if iGameTurn == 24 and not gc.getPlayer(0).isHuman():
+			pPlot = CyMap().plot(52, 33)
+			for i in range(pPlot.getNumUnits(),0,-1):
+				unit = pPlot.getUnit(0)
+				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
+					unit.setXY(47, 34, false, true, true)
+					unit.finishMoves()
+                        # Rangoon
+                        pPlot = CyMap().plot(35, 62) # Saigon
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "55 Hoheishidan":
+                                        unit.setXY(26, 58, false, true, true) # Rangoon
+					unit.finishMoves()
+                        pPlot = CyMap().plot(66, 78) # Tokyo
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "55 Hoheishidan (Depot)":
+                                        unit.setXY(26, 58, false, true, true) # Rangoon
+					unit.finishMoves()
+                        # Akyab
+                        pPlot = CyMap().plot(66, 78) # Tokyo
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "33 Hoheishidan":
+                                        unit.setXY(22, 62, false, true, true) # Akyab
+					unit.finishMoves()
+                        pPlot = CyMap().plot(57, 75) # Nagasaki
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "18 Hoheishidan":
+                                        unit.setXY(22, 62, false, true, true) # Akyab
+					unit.finishMoves()
+                        pPlot = CyMap().plot(57, 75) # Nagasaki
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "56 Hoheishidan (Depot)":
+                                        unit.setXY(22, 62, false, true, true) # Akyab
+					unit.finishMoves()
+                        # Mandalay
+                        pPlot = CyMap().plot(57, 75) # Nagasaki
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "56 Hoheishidan":
+                                        unit.setXY(27, 63, false, true, true) # Mandalay
+					unit.finishMoves()
+                        # Cebu
+                        pPlot = CyMap().plot(47, 34) # Waingapoe
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "Kawaguchi Detachment":
+                                        unit.setXY(53, 53, false, true, true) # Cebu
+					unit.finishMoves()
+
+		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
+			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
+			# if Aparri captured, throw everything at Manila
+				pPlot = CyMap().plot(49, 60)
+				for i in range(pPlot.getNumUnits(),0,-1):
+					unit = pPlot.getUnit(i)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
+						unit.setXY(49, 57, false, true, true)
+						unit.finishMoves()
+
+			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
+			# if Kuala Lumpur captured, throw everything at Singapore
+				pPlot = CyMap().plot(31, 45)
+				for i in range(pPlot.getNumUnits(),0,-1):
+					unit = pPlot.getUnit(i)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
+						unit.setXY(33, 44, false, true, true)
+						unit.finishMoves()
+
+			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() == 0:
+			# if the Philippines are secure, move into Borneo
+				pPlot = CyMap().plot(49, 55)
+				for i in range(pPlot.getNumUnits(),0,-1):
+					unit = pPlot.getUnit(i)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
+						unit.setXY(39, 42, false, true, true)
+						unit.finishMoves()
+				pPlot = CyMap().plot(49, 60)
+				for i in range(pPlot.getNumUnits(),0,-1):
+					unit = pPlot.getUnit(i)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
+						unit.setXY(42, 39, false, true, true)
+						unit.finishMoves()
+
+                        pPlot = CyMap().plot(68, 82) # Sendai
+                        for z in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(z)
+				if unit.getNameKey() == "2 Hoheishidan":
+                                        unit.setXY(87, 34, false, true, true) # Guadalcanal
+					unit.finishMoves()
+
+
+		# Quit India protests fade
+		if iGameTurn == 45:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
+			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
+			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
+			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(2) # Akyab
+
+		if iGameTurn == 47:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
+			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
+			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(2) # Akyab
+
+		if iGameTurn == 51:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(1) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(1) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
+			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(1) # Trincomalee
+			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
+
+		if iGameTurn == 55:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(1) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(1) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(1) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
+			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(1) # Trincomalee
+			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
+
+		if iGameTurn == 59:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
+			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
+			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
+
+		if iGameTurn == 63:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
+			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
+			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
+			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
+
+		if iGameTurn == 67:
+			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(1) # Delhi
+			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(1) # Indore
+			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(1) # Bombay
+			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(1) # Bangalore
+			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
+			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
+			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
+
+
+
+##	def onBeginPlayerTurn(self, argsList):
+##		'Called at the beginning of a players turn'
+##		self.parent.onBeginPlayerTurn(self, argsList)
+##		iGameTurn, iPlayer = argsList
+
+
+
+	def onUnitBuilt(self, argsList):
+		'Unit Completed'
+		self.parent.onUnitBuilt(self, argsList)
+		city = argsList[0]
+		unit = argsList[1]
+		owner = unit.getOwner()
+		player = PyPlayer(owner)
+		infoUnit = unit.getUnitClassType()
+		iCivilizationType = player.player.getCivilizationType()
+		iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, unit.getUnitType())
+
+		# Override for certain units, helps to consolidate naming (optimize ?)
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_CARRIER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_CARRIER_2") or infoUnit == gc.getInfoTypeForString("UNITCLASS_SUPERCARRIER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_LIGHT_CARRIER")):
+			if (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_AMERICA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_YORKTOWN")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ESSEX")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MIDWAY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_LIGHT_CARRIER"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_JAPAN")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SORYU")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SHOKAKU")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_UNRYU")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_LIGHT_CARRIER"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_ENGLAND")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ILLUSTRIOUS")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_IMPLACABLE")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_AUDACIOUS")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_LIGHT_CARRIER"))
+			else:
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CARRIER")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CARRIER_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SUPERCARRIER")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_LIGHT_CARRIER"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_BATTLESHIP_2") or infoUnit == gc.getInfoTypeForString("UNITCLASS_BATTLESHIP_3")):
+			if (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_AMERICA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SOUTH_DAKOTA")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_IOWA"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_JAPAN")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_NAGATO")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_YAMATO"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_ENGLAND")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_NELSON")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_KING_GEORGE_V"))
+			else:
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BATTLESHIP_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BATTLESHIP_3"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or infoUnit == gc.getInfoTypeForString("UNITCLASS_INFANTRY_2") or infoUnit == gc.getInfoTypeForString("UNITCLASS_INFANTRY_3")):
+			if (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_AMERICA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_GI")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_GI_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_GI_3"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_JAPAN")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_NIPPONESE")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_NIPPONESE_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_NIPPONESE_3"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_ENGLAND")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BRITISH_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BRITISH_INFANTRY_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BRITISH_INFANTRY_3"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_CHINA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHINESE_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHINESE_INFANTRY_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHINESE_INFANTRY_3"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_RUSSIA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_RED_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_RED_INFANTRY_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_RED_INFANTRY_3"))
+			else:
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_INFANTRY_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_INFANTRY_3"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK") or infoUnit == gc.getInfoTypeForString("UNITCLASS_TANK") or infoUnit == gc.getInfoTypeForString("UNITCLASS_HEAVY_TANK")):
+			if (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_AMERICA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_STUART")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SHERMAN")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_PERSHING"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_JAPAN")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_HA_GO")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_TYPE97")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHI_NU"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_ENGLAND")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_LIGHT_TANK")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MATILDA")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHURCHILL"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_RUSSIA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BT7")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_T34")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_HEAVY_TANK"))
+			else:
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_LIGHT_TANK")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_TANK")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_HEAVY_TANK"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_MARINE") or infoUnit == gc.getInfoTypeForString("UNITCLASS_MARINE_2") or infoUnit == gc.getInfoTypeForString("UNITCLASS_MARINE_3")):
+			if (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_AMERICA")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_AMERICAN_NAVY_SEAL")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_AMERICAN_NAVY_SEAL_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_AMERICAN_NAVY_SEAL_3"))
+			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_ENGLAND")):
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ANZAC")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ANZAC_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ANZAC_3"))
+			else:
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MARINE")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MARINE_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MARINE_3"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_MOTORIZED_INFANTRY") or infoUnit == gc.getInfoTypeForString("UNITCLASS_MECHANIZED_INFANTRY")):
+			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MOTORIZED_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MECHANIZED_INFANTRY"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_DESTROYER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_DESTROYER_2")):
+			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_DESTROYER")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_DESTROYER_2"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_SUBMARINE") or infoUnit == gc.getInfoTypeForString("UNITCLASS_SUBMARINE_2")):
+			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SUBMARINE")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_SUBMARINE_2"))
+
+		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_CRUISER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_CRUISER_2")):
+			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CRUISER")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CRUISER_2"))
+
+
+		if(len(unit.getNameNoDesc()) == 0): # Rename units with no names
+			# Pass the civilization, unit type and counter along to the renamer
+			unit.setName(CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount))
+		
+
+
+	def onGreatPersonBorn(self, argsList):
+		'Great Person Born'
+		pUnit, iPlayer, pCity = argsList
+		player = PyPlayer(iPlayer)
+		infoUnit = pUnit.getUnitClassType()	
+		iCivilizationType = player.player.getCivilizationType()
+		iCount = CyStatistics().getPlayerNumUnitsBuilt(iPlayer, pUnit.getUnitType())
+
+		# Check if we should even show the popup:
+		if pUnit.isNone() or pCity.isNone():
+			return
+		
+		if(len(pUnit.getNameNoDesc()) == 0):
+			# Pass the civilization and unit type along to the renamer
+			pUnit.setName(CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount))
+
+
+
+	# Force AI war plan to Total War
+	def doAIWarPlans(self, playerNum):
+		pPlayer = gc.getPlayer(playerNum)
+		iTeam = pPlayer.getTeam()
+		pTeam = gc.getTeam(iTeam)
+		if (not pPlayer.isHuman() and pPlayer.isAlive()):
+			if (pTeam.getAtWarCount(false) > 0):
+				for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
+					if (iTeam != iLoopTeam):
+						if (pTeam.isAtWar(iLoopTeam)):
+							pTeam.AI_setWarPlan(iLoopTeam, WarPlanTypes.WARPLAN_TOTAL)
+			else:
+				for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
+					if (iTeam != iLoopTeam):
+						pTeam.AI_setWarPlan(iLoopTeam, WarPlanTypes.WARPLAN_PREPARING_TOTAL)
+		return

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by lcollins (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AIRBORNE_WARFARE_PEDIA</Tag>
+		<English>[TAB]It was not long after propeller-driven aircraft were first used in war (during WWI) that the idea of using planes to deliver combat troops was tested. Perhaps surprisingly, however, it was in the Soviet Union in 1930 that troops were first dropped from a bomber during a military exercise. A few years later, in a public exercise, the Russians impressed foreign dignitaries when over 1000 parachutists landed successfully. The importance of this event was no doubt not lost on Japanese military officials, as they (along with Germany) were quick to see the potential of using airborne troops to surprise and quickly overwhelm key positions. During the opening months of WWII, Japan staged successful airborne landings during their bid to capture the Dutch East Indies, notably their airdrop near Palembang's airfield in Sumatra on 14 January, 1942. Although the United States did not conduct any major airdrops in the Pacific Theatre during WWII, plans had been drawn up to use elements of the 101st Airborne Division if an actual invasion on the home islands of Japan had been necessary.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_JET_ENGINES_PEDIA</Tag>
+		<English>[TAB]A Britisher named Frank Whittle designed the first working jet engine in 1930. However, it was the Germans during WWII who mass-produced the first jet combat aircraft, the Me-262, which began to see service in 1944. In order to assist their Pacific partner, the Germans provided working plans for their jet and its high-performance engines to the Japanese. Armed with the German blueprints, the Japanese developed the Kikka (Orange Blossom), a close cousin to the Me-262. Unfortunately for Japan, it was a case of "too little, too late." </English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ARMORED_TACTICS_PEDIA</Tag>
+		<English>[TAB]The armored fighting vehicle now commonly known as the "tank" was first used in combat by the British during WWI's Battle of the Somme (September, 1916). The principle duties of these original, bulky rhomboidal monsters were to support the infantry attack and create a breach in the enemy trench line. During the inter-war years much thought was given to tank employment and design (at least by some countries), perhaps none more so than by Germany's Heinz Guderian. It was Guderian who correctly foresaw the power of the tank using blitzkrieg (or "lightning war") tactics. At the start of WWII, the tank arsenal of most nations was composed of under-gunned light tanks. As the war progressed, the involved nations developed heavier, larger, and ever more powerful medium and heavy tanks.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DIVINE_WIND_PEDIA</Tag>
+		<English>[TAB]By the latter half of 1944 the Japanese war machine was already in dire straits. Most of the skilled aircrews with which it had so eventfully begun the war with were now dead, victims of a highly successful war of attrition waged by the Allied powers. Japan was desperately determined to defend her shrinking empire, however, especially her home islands. Out of desperation grew the idea of piloting an explosive-filled plane (called a kamikaze) directly into an Allied naval vessel -- guided by a brave airman that needed only know the rudiments of flying. Since every good Japanese soldier was already prepared to give his life for the Emperor, finding the dedicated pilots was not a significant problem. By final tally, over 2,250 kamikaze attacks claimed about 5,000 Allied killed and 10,000 wounded.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_NAVAL_TACTICS_PEDIA</Tag>
+		<English>[TAB]Prior to WWII, the overall strategy of the U.S. Navy was centered on the big guns of its impressive lineup of battleships. The Japanese surprise attack on Pearl Harbor sunk or heavily damaged most of the U.S. Pacific fleet's impressive array of big-gunned battleships in one fell swoop, forcing the U.S. Navy to quickly recognize the importance of the naval air arm and the weapon needed to deliver it -- the aircraft carrier. Virtually overnight the U.S. naval strategy changed from that of "big guns" to carrier-borne aircraft. As the war progressed naval tactics continued to evolve, and the navies of both sides demanded new ships, ships that were heavier armed and armored -- and faster -- than their predecessors.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ARMORED_TACTICS_QUOTE</Tag>
+		<English>"Don't fight a battle if you don't gain anything by winning." [PARAGRAPH:1]- George S. Patton, Jr.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DIVINE_WIND_QUOTE</Tag>
+		<English>"At the cost of three pilots and three planes today the enemy killed a probable total of 392 of our men, wounded 264 others, destroyed about 70 planes and wrecked a fine and famous ship. The flight deck of that ship tonight looks like the crater of a volcano.... But the ship has not been sunk...." [PARAGRAPH:1]- Phelps Adams, on the bombing of the U.S.S. Bunker Hill</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AIRBORNE_WARFARE_QUOTE</Tag>
+		<English>"NUTS!" [PARAGRAPH:1]- General Anthony McAuliffe, to the German commander at Bastogne</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_NAVAL_TACTICS_QUOTE</Tag>
+		<English>"In the first six to twelve months of a war with the United States and Great Britain I will run wild and win victory upon victory. But then, if the war continues after that, I have no expectation of success." [PARAGRAPH:1]- Admiral Yamamoto</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_JET_ENGINES_QUOTE</Tag>
+		<English>"Reciprocating engines are exhausted. They have hundreds of parts jerking to and fro, and they cannot be made more powerful without becoming too complicated. The engine of the future must produce 2,000 hp with one moving part: a spinning turbine and compressor." [PARAGRAPH:1]- Sir Frank Whittle</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STRATEGIC_BOMBING_QUOTE</Tag>
+		<English>"Japanese cities, being made of wood and paper, would burn very easily. The Army talks big, but if war came and there were large-scale air raids, there's no telling what would happen." - Admiral Yamamoto, 1939</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STRATEGIC_BOMBING_PEDIA</Tag>
+		<English>Strategic bombing is a military strategy used in a total war with the goal of defeating an enemy nation-state by destroying its economic ability to wage war rather than destroying its land or naval forces. It is a systematically organized and executed attack from the air which can utilize strategic bombers, cruise missiles, or nuclear-armed fighter-bomber aircraft to attack targets deemed vital to an enemy's war-making capacity. It differs from terror bombing in that the latter targets civilian populations, in an attempt either to bend a nation's will to that of the attacker, such as the World War II bombing of Rotterdam, or to punish a nation for political actions, as in the 1941 bombing of Belgrade for "treachery".[PARAGRAPH:2]During WWII, Japanese strategic bombing was independently conducted by the Imperial Japanese Navy Air Service and the Imperial Japanese Army Air Service. Bombing efforts mostly targeted large Chinese cities such as Shanghai, Wuhan and Chonging, with around 5,000 raids from February 1938 to August 1943 in the later case. The United States strategic bombing of Japan took place between 1942 and 1945. In the last seven months of the campaign, a change to firebombing tactics resulted in great destruction of 67 Japanese cities, as many as 500,000 Japanese deaths and some 5 million more made homeless. Emperor Hirohito's viewing of the destroyed areas of Tokyo in March 1945, is said to have been the beginning of his personal involvement in the peace process, culminating in Japan's surrender five months later.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SUPERCHARGED_ENGINES_QUOTE</Tag>
+		<English>"It is possible to fly without motors, but not without knowledge and skill." [PARAGRAPH:1]- Wilbur Wright</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SUPERCHARGED_ENGINES_PEDIA</Tag>
+		<English>A supercharger is an air compressor used for forced induction of an internal combustion engine. The greater mass flow-rate provides more oxygen to support combustion than would be available in a naturally-aspirated engine, which allows more fuel to be provided and more work to be done per cycle, increasing the power output of the engine.[PARAGRAPH:2]Superchargers are a natural addition to aircraft engines for operation at high altitude. As an aircraft climbs to higher altitude, the pressure of the surrounding air quickly falls off. A supercharger compresses the air back to sea-level pressures, or even much higher, in order to make the engine produce just as much power at cruise altitude as it does at sea level. With the reduced aerodynamic drag at high altitude and the engine still producing rated power, a supercharged airplane can fly much faster at altitude than a naturally-aspirated one.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CARRIER_WARFARE_QUOTE</Tag>
+		<English>"Within five minutes all her planes would be launched. Five minutes! Who would have dreamed that the tide of battle would shift completely in that brief interval of time?" [PARAGRAPH:1]- Commander Mitsuo Fuchida, on the bombing of the carrier Akagi at Midway</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CARRIER_WARFARE_PEDIA</Tag>
+		<English>The aircraft carrier first came into widespread use during World War II. Carriers act as floating airfields, carrying fighters far from friendly territory to be launched against enemy targets. This allows an air strike against targets on both land and sea that would otherwise be far out of range.[PARAGRAPH:2]The range of the aircraft launched from carriers forever changed the methodology of naval battles. Opposing fleets could now engage in battle without either fleet ever entering the other's visual range, ending the dominance of the battleship as the strongest vessel on the sea.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ATOMIC_BOMB_QUOTE</Tag>
+		<English>"Having found the bomb we have used it. We have used it against those who attacked us without warning at Pearl Harbor, against those who have starved and beaten and executed American prisoners of war, against those who have abandoned all pretense of obeying international laws of warfare. We have used it in order to shorten the agony of war, in order to save the lives of thousands and thousands of young Americans." [PARAGRAPH:1]- President Harry Truman</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ATOMIC_BOMB_PEDIA</Tag>
+		<English>The use of atomic bombs at Nagasaki and Hiroshima at the end of World War II changed the world's standards for measuring military power. Nuclear weapons can eradicate ground forces and armored divisions, and flatten cities with their awesome explosive power. In the years following World War II, arsenals of nuclear weapons were rapidly built by opposing nations, each fearing the capabilities of the other. This massive arms buildup has acted as a deterrent to full-scale war, since all the governments involved are aware of the consequences should such a war take place. The threat imposed by the huge nuclear arsenals of the world powers may one day be eradicated by the development of the Strategic Defense Initiative, or SDI, a system designed to destroy enemy missiles in flight before they can reach their targets.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AMPHIBIOUS_OPERATIONS_QUOTE</Tag>
+		<English>"The outstanding achievement of this war in the field of joint undertakings was the perfection of amphibious operations, the most difficult of all operations in modern warfare." [PARAGRAPH:1]- Admiral Ernest J. King</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AMPHIBIOUS_OPERATIONS_PEDIA</Tag>
+		<English>Amphibious warfare is the use of naval firepower, logistics and strategy to project military power ashore. In previous eras it stood as the primary method of delivering troops to non-contiguous enemy-held terrain. In this modern era amphibious warfare persists in the form of commando insertion by fast patrol boats, zodiacs and mini-submersibles.[PARAGRAPH:2]During World War I, amphibious warfare was still in its infancy: tactics and equipment were rudimentary and required much improvisation. The first amphibious assault of the war ended in disaster in 1914. A large British Indian Army force was directed to launch an amphibious assault on Tanga, German East Africa. British actions prior to the assault, however, alerted the Germans to prepare to repel an invasion. The Indian forces suffered heavy casualties when they advanced on the city, forcing them to withdraw back to their boats, leaving much of their equipment behind. The Allied invasion against the Ottoman Empire at the Battle of Gallipoli in 1915 proved even more disastrous than Tanga, in part due to incompetence at the high command strata.[PARAGRAPH:2]By the Second World War tactics and equipment had moved on. Purpose built landing craft were used at the evacuation from Dunkirk (Operation Dynamo) and an amphibious operation was tried out at Dieppe in 1942. The operation proved a failure but the lessons, hard learned, were used later. Arguably the most famous amphibious assault was the Normandy landings on 6 June 1944, in which British, Canadian, and US forces were landed at Utah, Omaha, Gold, Juno and Sword beaches. In the Pacific Theatre, almost every campaign involved "island hopping" assaults from the sea.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AIR_DROP_TANKS_QUOTE</Tag>
+		<English>"When I saw Mustangs over Berlin, I knew the jig was up." [PARAGRAPH:1]- Hermann Göring</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AIR_DROP_TANKS_PEDIA</Tag>
+		<English>An aeronautic drop tank, or external tank, is an expendable and often jettisonable external fuel tank carried by aircraft for long-range flights. The first drop tanks were designed to be discarded when empty or in the event of combat or emergency in order to reduce drag and weight and to increase maneuverability. Modern external tanks are often retained except in an emergency.[PARAGRAPH:2]The drop tank was first used during the Spanish Civil War to allow fighter aircraft to carry additional fuel for long-range escort flights without requiring a dramatically larger, heavier, less maneuverable fuselage. During World War II, the German Luftwaffe began using external fuel tanks with the introduction of a 300 liter (79 US gallon) light alloy model for the Ju 87R, a long range version of the Stuka dive bomber, in early 1940. The Allies commonly used them to allow fighters increased range and patrol time over continental Europe. The first RAF use of such external fuel tanks occurred in 1942, during the transit of Supermarine Spitfires to Malta.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_REINFORCED_TANK_ARMOR_QUOTE</Tag>
+		<English>"Wars may be fought with weapons, but they are won by men. It is the spirit of the men who follow and of the man who leads that gains that victory." [PARAGRAPH:1]- George S. Patton, Jr.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_REINFORCED_TANK_ARMOR_PEDIA</Tag>
+		<English>Sloped armor is armor that is neither in a vertical nor a horizontal position. Such "angled" armor is often mounted on tanks and other armored fighting vehicles (AFVs). Sloping an armor plate makes it harder to penetrate for antitank-weapons, such as armor-piercing shells (kinetic energy penetrators) and rockets, if they take a more or less horizontal path to their target, as is often the case.[PARAGRAPH:2]The principle itself was well known of old and had been in use on warships (one of the earliest recorded uses of sloped armor was on early Confederate ironclads, such as the CSS Virginia) and partially implemented on the first French tank, the Schneider CA1 in the First World War, but the first tanks to be completely fitted with sloped armor were the French SOMUA S35 and other contemporary French tanks like the Renault R35, which had fully cast hulls and turrets. It was also used to a greater effect on the famous Soviet T-34 battle tank by the Soviet tank design team of the Kharkov Locomotive Factory. It was a technological response to the more effective anti-tank guns being put into service at this time. Sloped armor became very much the fashion after World War II, its most pure expression being perhaps the British Chieftain.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CRYPTOGRAPHY_QUOTE</Tag>
+		<English>"Surprise was paramount because we believed that the Japanese did not know of the presence of our carriers. " [PARAGRAPH:1]- Commander Joseph Worthington, on the U.S. Navy's planning for the Battle of Midway</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CRYPTOGRAPHY_PEDIA</Tag>
+		<English>Cryptography is the practice and study of hiding information. Modern cryptography originated during the early 20th century, when the invention of complex mechanical and electromechanical machines, such as the Enigma rotor machine, provided more sophisticated and efficient means of encryption; the subsequent introduction of electronics and computing allowed elaborate schemes of still greater complexity, most of which are entirely unsuited to pen and paper.[PARAGRAPH:2]The development of cryptography has been paralleled by the development of cryptanalysis -- the "breaking" of codes and ciphers. The discovery and application, early on, of frequency analysis to the reading of encrypted communications has on occasion altered the course of history. The Zimmermann Telegram triggered the United States' entry into World War I, and Allied reading of Nazi Germany's ciphers shortened World War II, in some evaluations by as much as two years.[PARAGRAPH:2]U.S. Navy cryptographers (with cooperation from British and Dutch cryptographers after 1940) broke into several Japanese Navy crypto systems during the Pacific War. The break into one of them, JN-25, famously led to the American victory in the Battle of Midway, and to the publication of that fact in the Chicago Tribune shortly after the battle, though the Japanese seem not to have noticed for they kept using the JN-25 system. A U.S. Army group, the SIS, managed to break the highest security Japanese diplomatic cipher system (an electromechanical 'stepping switch' machine called Purple by the Americans) even before WWII began.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MECHANICAL_BOMBSIGHTS_QUOTE</Tag>
+		<English>"The Bomber Command had defined "target area" as a circle with a radius of 1,000 feet. Photographs from several of our planes later showed that Vince Evans laid those bombs of ours ten or fifteen feet from the target's epicenter... The other bombardiers, those who had survived, toggled their switches off Vince's release and just simply rained down blazing hell on those trapped U-boats." [PARAGRAPH:1]- Colonel Robert Morgan, "The Man Who Flew the Memphis Belle"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MECHANICAL_BOMBSIGHTS_PEDIA</Tag>
+		<English>A bombsight is a device used by bomber aircraft to accurately drop bombs. Early bombsights were nothing more than crosshairs; the first useful mechanical bombsight was the Drift Sight Mk 1A, introduced on the Handley Page O/400 heavy bomber of World War I. It was an improvement in sighting equipment, as it accounted for aircraft altitude and speed, wind velocity, and drift. The Norden bombsight, used by the United States Army Air Force in World War II, brought all of these factors together and was a technical achievement enabling high-precision, high-altitude bombing under certain conditions.[PARAGRAPH:2]In the 1950s, mechanical computing devices were replaced with electronic ones, and became integrated into weapons systems. They may be controlled by the pilot directly and provide information through the heads-up display or a video display on the instrument panel. The definition of bombsight is becoming blurred as "smart" bombs with in-flight guidance, such as laser-guided bombs or those using GPS replace "dumb" gravity bombs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MECHANIZED_WAVE_QUOTE</Tag>
+		<English>"For every advance that the Japanese have made since they started their frenzied career of conquest, they have had to pay a very heavy toll in warships, in transports, in planes, and in men. They are feeling the effects of those losses."[PARAGRAPH:1]- Franklin D. Roosevelt</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MECHANIZED_WAVE_PEDIA</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RAIDER_PATROL_QUOTE</Tag>
+		<English>"Execute Unrestricted Air and Submarine Warfare Against Japan." [PARAGRAPH:1]- Orders from Washington to the Pacific, several hours after Pearl Harbor</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RAIDER_PATROL_PEDIA</Tag>
+		<English>Commerce raiding is a form of naval warfare used to destroy or disrupt the logistics of an enemy on the open sea, rather than engaging the combatants themselves or enforcing a blockade against them. The practice was heavily criticized by the naval theorist A.T. Mahan, who regarded it as a distraction from the destruction of the enemy's fighting power. Nevertheless, commerce raiding was an important part of naval strategy from the Early Modern period up to and including the Second World War.[PARAGRAPH:2]During World War II, the United States Navy was able to conduct both a merchant and fleet war against Japanese shipping, while the US Navy's surface forces conducted offensive fleet engagements against the Imperial Navy. The bulk of the Japanese merchant marine was sunk by American submarines. By the end of the war, Japan only had 12% of the tonnage of her pre-war shipping afloat. The Japanese Navy also participated in commerce raiding, although it concentrated its efforts on hopes of a "decisive battle" in the Pacific. The Indian Ocean raid, carried out by the Carrier Striking Task Force from 31 March to 10 April 1942 against Allied shipping and bases in the Indian Ocean, was one such example.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_SONAR_TRACKING_QUOTE</Tag>
+		<English>"Experience in prewar maneuvers and exercises had given the navy a greatly exaggerated idea of the effectiveness of aircraft and destroyers equipped with sonar in hunting down submarines." [PARAGRAPH:1]- Ronald H. Spector, Eagle Against the Sun</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_SONAR_TRACKING_PEDIA</Tag>
+		<English>Sonar (originally an acronym for SOund Navigation And Ranging) is a technique that uses sound propagation to navigate, communicate with or detect other vessels. Two types of technology share the name "sonar": passive sonar is essentially listening for the sound made by vessels; active sonar is emitting pulses of sounds and listening for echoes. By 1918, both France and Britain had built prototype active systems. The British tested their ASDIC on HMS Antrim in 1920, and started production in 1922. The US Sonar QB set arrived in 1931.[PARAGRAPH:2]At the start of World War II, British ASDIC technology was transferred for free to the United States. Research on ASDIC and underwater sound was expanded in the UK and in the US. Many new types of military sound detection were developed. These included sonobuoys, first developed by the British in 1944 under the codename High Tea, dipping/dunking sonar and mine detection sonar. This work formed the basis for post war developments related to countering the nuclear submarine. Work on sonar had also been carried out in the Axis countries, notably in Germany, which included countermeasures. At the end of World War II this German work was assimilated by Britain and the US. Sonars have continued to be developed by many countries, including Russia, for both military and civil uses.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ASSAULT_RIFLES_QUOTE</Tag>
+		<English>"Suppose you're a sergeant machine-gunner, and your army is retreating and the enemy advancing. The captain takes you to a machine gun covering the road. 'You're to stay here and hold this position,' he tells you. 'For how long?' you ask. 'Never mind,' he answers, 'just hold it.' Then you know you're expendable."[PARAGRAPH:1]- William L. White on the fall of the Philippines</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ASSAULT_RIFLES_PEDIA</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_HULL_CONSTRUCTION_QUOTE</Tag>
+		<English>"Something is happening that Adolf Hitler does not understand... It is the miracle of production."[PARAGRAPH:1]- Time Magazine, 1943</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_HULL_CONSTRUCTION_PEDIA</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ATOMIC_RESEARCH_INITIATIVE_QUOTE</Tag>
+		<English>"Some recent work by E. Fermi and L. Szilard... leads me to expect that the element uranium may be turned to a new and important source of energy in the immediate future. Certain aspects of the situation call for watchfulness and, if necessary, quick action on the part of the administration."[PARAGRAPH:1]- Letter from Albert Einstein to Franklin D. Roosevelt, August 2, 1939</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SEMI_AUTOMATIC_TANK_GUNS_QUOTE</Tag>
+		<English>"I believe that the horrifying deterioration in the ethical conduct of people today stems from the mechanization and dehumanization of our lives." - Albert Einstein</English>
+		<French>"Je pense que l'horrible d&#233;clin de l'&#233;thique observ&#233; dans le comportement de nos contemporains d&#233;coule de la m&#233;canisation et de la d&#233;shumanisation de nos vies." - Albert Einstein</French>
+		<German>"Ich glaube, dass der erschreckende Verfall im ethischen Verhalten der Menschen in erster Linie mit der Mechanisierung und Entpers&#246;nlichung unseres Lebens zu tun hat." - Albert Einstein</German>
+		<Italian>"Ritengo che il terribile deterioramento della condotta etica delle popolazioni di oggi derivi dalla meccanizzazione e dalla deumanizzazione delle nostre vite." - Albert Einstein</Italian>
+		<Spanish>"Creo que el horroroso deterioro de la conducta &#233;tica de la gente de hoy en d&#237;a es producto de la mecanizaci&#243;n y deshumanizaci&#243;n de nuestras vidas." - Albert Einstein</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SEMI_AUTOMATIC_TANK_GUNS_PEDIA</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_NAVAL_ARTILLERY_RADAR_QUOTE</Tag>
+		<English>"The star shells rose, terrible and red. Giant tracers flashed across the night in orange arches... the sea seemed a sheet of polished obsidian on which the warships seemed to have been dropped and were immobilized, centered amid concentric circles like shock waves that form around a stone dropped in mud."[PARAGRAPH:1]- Robert Leckie on the naval battle for Guadalcanal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_NAVAL_ARTILLERY_RADAR_PEDIA</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STEAM_CATAPULTS_QUOTE</Tag>
+		<English>"All Third Fleet ships recently reported sunk by Radio Tokyo have been salvaged and are retiring at high speed toward the Japanese Fleet."[PARAGRAPH:1]- William Halsey, October 1944</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STEAM_CATAPULTS_PEDIA</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_REINFORCED_CARRIER_DECKS_PEDIA</Tag>
+		<English>An armored flight deck is an aircraft carrier flight deck that incorporates substantial armor in its design, as opposed to unarmored (wooden) flight decks, such as those of most USN and Japanese carriers during World War II. In theory, armor at the flight deck level would protect both the hangar deck and the aircraft stored there from most bombs. The downside is that armoring carriers' flight decks reduces the maximum size of their air groups.[PARAGRAPH:2]Armored flight decks were widely used in British Royal Navy carriers, for the reason that they had to be ready to fight a war in the confines of the North Sea and Mediterranean Sea, under the umbrella of land-based enemy air forces. By contrast, both the USN and the Japanese Navy expected to be operating within the vast expanses of the Pacific Ocean, where heavier bombers were rare and carrier space was at a premium, and they retained traditional wooden decks in their designs until late in the war. This difference became apparent during the kamikaze attacks of 1945, when multiple hits to British carriers were insufficent to put them out of action. As the USN liaison officer on HMS Indefatigable commented: "When a kamikaze hits a U.S. carrier it means 6 months of repair at Pearl. When a kamikaze hits a Limey carrier it's just a case of 'Sweepers, man your brooms.'"</English>
+	</TEXT>
+</Civ4GameText>

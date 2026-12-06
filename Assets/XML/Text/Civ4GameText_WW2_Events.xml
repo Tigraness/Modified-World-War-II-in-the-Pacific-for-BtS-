@@ -1,0 +1,1071 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by lcollins (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_REINFORCEMENTS</Tag>
+		<English>Reinforcements have arrived.</English>
+		<French>Des renforts sont arriv&#233;s.</French>
+		<German>Verst&#228;rkungstruppen sind eingetroffen.</German>
+		<Italian>Arrivati dei rinforzi.</Italian>
+		<Spanish>Han llegado refuerzos.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_REINFORCEMENTS_NEAR</Tag>
+		<English>Reinforcements arrive near %s1_City.</English>
+		<French>Des renforts approchent de %s1_City.</French>
+		<German>Verst&#228;rkungstruppen treffen nahe der Stadt %s1_City ein.</German>
+		<Italian>Arrivati dei rinforzi vicino a %s1_City.</Italian>
+		<Spanish>Llegan refuerzos cerca de %s1_City.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_REINFORCEMENTS_CITY</Tag>
+		<English>Reinforcements arrive in %s1_City.</English>
+		<French>Des renforts arrivent &#224; %s1_City.</French>
+		<German>Verst&#228;rkungstruppen treffen in %s1_City ein.</German>
+		<Italian>Arrivati dei rinforzi a %s1_City.</Italian>
+		<Spanish>Llegan refuerzos a %s1_City.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_GOLD</Tag>
+		<English>We have received financial aid from home.</English>
+		<French>Nous avons re&#231;u une aide financi&#232;re de notre patrie : %d1_Gold or.</French>
+		<German>Wir haben finanzielle Unterst&#252;tzung aus der Heimat erhalten: %d1_Gold Gold.</German>
+		<Italian>Ricevuti aiuti finanziari dalla patria: %d1_Gold oro.</Italian>
+		<Spanish>Hemos recibido ayuda financiera de la patria: %d1_Gold de oro.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYLOST_TITLE</Tag>
+		<English>One of our supply ships was captured by the enemy.</English>
+		<French>Un de nos navires de ravitaillement a &#233;t&#233; captur&#233; par l'ennemi.</French>
+		<German>Der Feind hat eins unserer Versorgungsschiffe gekapert.</German>
+		<Italian>Catturata una delle nostre navi di rifornimento.</Italian>
+		<Spanish>El enemigo ha capturado uno de nuestros barcos de suministro.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYLOST_PROD</Tag>
+		<English>Our city %s1_city lost %d2_prod Hammers worth of production.</English>
+		<French>La production (marteaux) de notre ville %s1_city a chut&#233; de %d2_prod.</French>
+		<German>Unsere Stadt %s1_city hat %d2_prod Produktionseinheiten verloren.</German>
+		<Italian>La nostra citt&#224; %s1_city ha perso %d2_prod produzione.</Italian>
+		<Spanish>La ciudad de %s1_city ha perdido %d2_prod [NUM2:martillo:martillos] de producci&#243;n.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYLOST_MEDIC</Tag>
+		<English>Due to lack of supplies, one of our units can no longer perform its [COLOR_HIGHLIGHT_TEXT]Medic[COLOR_REVERT] duties.</English>
+		<French>En raison d'un manque de ravitaillement, l'une de nos unit&#233;s ne peut plus agir comme [COLOR_HIGHLIGHT_TEXT]Infirmier[COLOR_REVERT].</French>
+		<German>Eine unserer Einheiten kann auf Grund von Versorgungsengp&#228;ssen nicht mehr als [COLOR_HIGHLIGHT_TEXT]Arzt[COLOR_REVERT] t&#228;tig sein.</German>
+		<Italian>In seguito alla mancanza di rifornimenti, una delle nostre unit&#224; non pu&#242; pi&#249; eseguire il suo compito di [COLOR_HIGHLIGHT_TEXT]medico[COLOR_REVERT].</Italian>
+		<Spanish>Debido a la falta de suministros, una de nuestras unidades ya no puede llevar a cabo su cometido de [COLOR_HIGHLIGHT_TEXT]M&#233;dica[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYLOST_REPAIR</Tag>
+		<English>Due to lack of supplies, one of our Tanks can no longer [COLOR_HIGHLIGHT_TEXT]Repair[COLOR_REVERT] on the road.</English>
+		<French>En raison d'un manque de ravitaillement, l'un de nos blind&#233;s ne peut plus effectuer de [COLOR_HIGHLIGHT_TEXT]r&#233;parations[COLOR_REVERT] sur la route.</French>
+		<German>Einer unserer Panzer kann auf Grund von Versorgungsengp&#228;ssen keine [COLOR_HIGHLIGHT_TEXT]Reparaturen[COLOR_REVERT] mehr unterwegs durchf&#252;hren.</German>
+		<Italian>In seguito alla mancanza di rifornimenti, uno dei nostri carri armati non pu&#242; pi&#249; [COLOR_HIGHLIGHT_TEXT]ripararsi[COLOR_REVERT] lungo la strada.</Italian>
+		<Spanish>Debido a la falta de suministros, uno de nuestros tanques ya no puede [COLOR_HIGHLIGHT_TEXT]Reparar[COLOR_REVERT] en marcha.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYGAIN_TITLE</Tag>
+		<English>We captured an enemy ship full of supplies.</English>
+		<French>Nous avons captur&#233; un navire ennemi charg&#233; de ravitaillement.</French>
+		<German>Wir haben ein feindliches Schiff voller Versorgungsg&#252;ter gekapert.</German>
+		<Italian>Catturata una nave di rifornimento nemica.</Italian>
+		<Spanish>Hemos capturado un barco enemigo cargado de suministros.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYGAIN_PROD</Tag>
+		<English>Our city %s1_city gained %d2_prod Hammers worth of production.</English>
+		<French>La production (marteaux) de notre ville %s1_city a augment&#233; de %d2_prod.</French>
+		<German>Unsere Stadt %s1_city hat %d2_prod Produktionseinheiten hinzugewonnen.</German>
+		<Italian>La nostra citt&#224; %s1_city ha guadagnato %d2_prod produzione.</Italian>
+		<Spanish>La ciudad de %s1_city ha ganado %d2_prod [NUM2:martillo:martillos] de producci&#243;n.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYGAIN_MEDIC</Tag>
+		<English>A medic auxillery has been joined to an infantry division. The medic auxillery will help heal troops in the same tile. [COLOR_HIGHLIGHT_TEXT]Medic[COLOR_REVERT] promotion gained.</English>
+		<French>Un infirmier a &#233;t&#233; affect&#233; dans une division d'infanterie. Il pourra soigner les troupes dans la m&#234;me case. Promotion [COLOR_HIGHLIGHT_TEXT]Infirmier[COLOR_REVERT] obtenue.</French>
+		<German>Ein Sanit&#228;ter hat sich einer Infanteriedivision angeschlossen. Der Sanit&#228;ter wird bei der Heilung von Truppen auf demselben Gel&#228;ndefeld assistieren. Bef&#246;rderung zum [COLOR_HIGHLIGHT_TEXT]Arzt[COLOR_REVERT] erworben.</German>
+		<Italian>Un medico ausiliario si &#232; unito a una divisione di fanteria. Il medico aiuter&#224; a curare le truppe sulla stessa casella. Ottenuta la promozione [COLOR_HIGHLIGHT_TEXT]medico[COLOR_REVERT].</Italian>
+		<Spanish>Una agregaci&#243;n m&#233;dica se ha unido a una divisi&#243;n de infanter&#237;a. Ayudar&#225; a curar a las tropas que se encuentren en la misma casilla. Obtenido el ascenso de [COLOR_HIGHLIGHT_TEXT]M&#233;dica[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EVENT_RAND_SUPPLYGAIN_REPAIR</Tag>
+		<English>The supplies have been used to give one of our Tanks the [COLOR_HIGHLIGHT_TEXT]Repair[COLOR_REVERT] promotion. It can now repair while moving.</English>
+		<French>Le ravitaillement a permis &#224; l'un de nos blind&#233;s d'obtenir la promotion [COLOR_HIGHLIGHT_TEXT]r&#233;paration[COLOR_REVERT]. Il peut maintenant se r&#233;parer tout en se d&#233;pla&#231;ant.</French>
+		<German>Die Versorgungsg&#252;ter wurden verwendet, um einen unserer Panzer mit der Eigenschaft [COLOR_HIGHLIGHT_TEXT]Reparatur[COLOR_REVERT] auszustatten. Er kann nun unterwegs instandgesetzt werden.</German>
+		<Italian>I rifornimenti sono stati impiegati per concedere la promozione [COLOR_HIGHLIGHT_TEXT]riparazione[COLOR_REVERT]. Ora pu&#242; ripararsi durante il movimento.</Italian>
+		<Spanish>Hemos usado los suministros para dar a uno de nuestros tanques el ascenso de [COLOR_HIGHLIGHT_TEXT]Reparar[COLOR_REVERT]. Ya puede reparar mientras est&#233; en marcha.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_RAND_GOLD</Tag>
+		<English>The %s1_civ_adjective treasury is experiencing an unexpected surplus this month, thanks to the generous purchase of war bonds.</English>
+		<French>The %s1_civ_adjective treasury is experiencing an unexpected surplus this month, thanks to the generous purchase of war bonds.</French>
+		<German>The %s1_civ_adjective treasury is experiencing an unexpected surplus this month, thanks to the generous purchase of war bonds.</German>
+		<Italian>The %s1_civ_adjective treasury is experiencing an unexpected surplus this month, thanks to the generous purchase of war bonds.</Italian>
+		<Spanish>The %s1_civ_adjective treasury is experiencing an unexpected surplus this month, thanks to the generous purchase of war bonds.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_RAND_GOLD</Tag>
+		<English>Our troops have received financial aid due to the generous purchase of war bonds by citizens.</English>
+		<French>Our troops have received financial aid due to the generous purchase of war bonds by citizens.</French>
+		<German>Our troops have received financial aid due to the generous purchase of war bonds by citizens.</German>
+		<Italian>Our troops have received financial aid due to the generous purchase of war bonds by citizens.</Italian>
+		<Spanish>Our troops have received financial aid due to the generous purchase of war bonds by citizens.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RAND_GOLD</Tag>
+		<English>Good news!</English>
+		<French>Good news!</French>
+		<German>Good news!</German>
+		<Italian>Good news!</Italian>
+		<Spanish>Good news!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_RAND_MEDICGAIN</Tag>
+		<English>An elite %s1_civ_adjective medical unit has gained experience in helping wounded soldiers.</English>
+		<French>An elite %s1_civ_adjective medical unit has gained experience in helping wounded soldiers.</French>
+		<German>An elite %s1_civ_adjective medical unit has gained experience in helping wounded soldiers.</German>
+		<Italian>An elite %s1_civ_adjective medical unit has gained experience in helping wounded soldiers.</Italian>
+		<Spanish>An elite %s1_civ_adjective medical unit has gained experience in helping wounded soldiers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_RAND_MEDICGAIN</Tag>
+		<English>A medical detachment of one of our infantry divisions has become exceptionally skilled at healing the wounded.</English>
+		<French>A medical detachment of one of our infantry divisions has become exceptionally skilled at healing the wounded.</French>
+		<German>A medical detachment of one of our infantry divisions has become exceptionally skilled at healing the wounded.</German>
+		<Italian>A medical detachment of one of our infantry divisions has become exceptionally skilled at healing the wounded.</Italian>
+		<Spanish>A medical detachment of one of our infantry divisions has become exceptionally skilled at healing the wounded.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RAND_MEDICGAIN</Tag>
+		<English>Send them a citation.</English>
+		<French>Send them a citation.</French>
+		<German>Send them a citation.</German>
+		<Italian>Send them a citation.</Italian>
+		<Spanish>Send them a citation.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RAND_MEDICGAIN_HELP</Tag>
+		<English>[ICON_BULLET]Our %s1_unit will gain the [COLOR_HIGHLIGHT_TEXT]%s2_promotion[COLOR_REVERT] promotion.</English>
+		<French>[ICON_BULLET]Our %s1_unit will gain the [COLOR_HIGHLIGHT_TEXT]%s2_promotion[COLOR_REVERT] promotion.</French>
+		<German>[ICON_BULLET]Our %s1_unit will gain the [COLOR_HIGHLIGHT_TEXT]%s2_promotion[COLOR_REVERT] promotion.</German>
+		<Italian>[ICON_BULLET]Our %s1_unit will gain the [COLOR_HIGHLIGHT_TEXT]%s2_promotion[COLOR_REVERT] promotion.</Italian>
+		<Spanish>[ICON_BULLET]Our %s1_unit will gain the [COLOR_HIGHLIGHT_TEXT]%s2_promotion[COLOR_REVERT] promotion.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_US_ATOM_TEST</Tag>
+		<English>The test of the first atomic bomb has been successful. We can now unleash the awesome power of this new weapon against our enemies and bring the bloody Pacific campaign to a quick end.</English>
+		<French>The test of the first atomic bomb has been successful. We can now unleash the awesome power of this new weapon against our enemies and bring the bloody Pacific campaign to a quick end.</French>
+		<German>The test of the first atomic bomb has been successful. We can now unleash the awesome power of this new weapon against our enemies and bring the bloody Pacific campaign to a quick end.</German>
+		<Italian>The test of the first atomic bomb has been successful. We can now unleash the awesome power of this new weapon against our enemies and bring the bloody Pacific campaign to a quick end.</Italian>
+		<Spanish>The test of the first atomic bomb has been successful. We can now unleash the awesome power of this new weapon against our enemies and bring the bloody Pacific campaign to a quick end.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ATOMIC_BOMB_TEST</Tag>
+		<English>I am become death, the destroyer of worlds.</English>
+		<French>I am become death, the destroyer of worlds.</French>
+		<German>I am become death, the destroyer of worlds.</German>
+		<Italian>I am become death, the destroyer of worlds.</Italian>
+		<Spanish>I am become death, the destroyer of worlds.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_USA_BB_1</Tag>
+		<English>[TAB]After the bombing of Pearl Harbor, most of the U.S. Pacific Fleet lay in ruins, with eight of the nine prized battleships stationed at Honolulu either badly damaged or destroyed. In response the U.S. Navy quickly dispatched three older warships (Mississippi, Idaho, and New Mexico) and the carrier Yorktown from the Atlantic as reinforcements, which arrived in California via Panama in January 1942.</English>
+		<French>[TAB]After the bombing of Pearl Harbor, most of the U.S. Pacific Fleet lay in ruins, with eight of the nine prized battleships stationed at Honolulu either badly damaged or destroyed. In response the U.S. Navy quickly dispatched three older warships (Mississippi, Idaho, and New Mexico) and the carrier Yorktown from the Atlantic as reinforcements, which arrived in California via Panama in January 1942.</French>
+		<German>[TAB]After the bombing of Pearl Harbor, most of the U.S. Pacific Fleet lay in ruins, with eight of the nine prized battleships stationed at Honolulu either badly damaged or destroyed. In response the U.S. Navy quickly dispatched three older warships (Mississippi, Idaho, and New Mexico) and the carrier Yorktown from the Atlantic as reinforcements, which arrived in California via Panama in January 1942.</German>
+		<Italian>[TAB]After the bombing of Pearl Harbor, most of the U.S. Pacific Fleet lay in ruins, with eight of the nine prized battleships stationed at Honolulu either badly damaged or destroyed. In response the U.S. Navy quickly dispatched three older warships (Mississippi, Idaho, and New Mexico) and the carrier Yorktown from the Atlantic as reinforcements, which arrived in California via Panama in January 1942.</Italian>
+		<Spanish>[TAB]After the bombing of Pearl Harbor, most of the U.S. Pacific Fleet lay in ruins, with eight of the nine prized battleships stationed at Honolulu either badly damaged or destroyed. In response the U.S. Navy quickly dispatched three older warships (Mississippi, Idaho, and New Mexico) and the carrier Yorktown from the Atlantic as reinforcements, which arrived in California via Panama in January 1942.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_USA_SHIPS_ARRIVE</Tag>
+		<English>[TAB]As World War II progressed, the United States would periodically transfer warships and equipment from the Atlantic to the Pacific. Newer vessels built on America's eastern seaboard were especially valuable in the fight against Japan, due to the vast size of the Pacific Ocean and the initial numerical inferiority of the U.S. fleet. Some 40 battleships and carriers alone were sent west between December of 1941 and V-J Day, slowly overwhelming the IJN and ensuring Allied dominance of the seas.</English>
+		<French>[TAB]As World War II progressed, the United States would periodically transfer warships and equipment from the Atlantic to the Pacific. Newer vessels built on America's eastern seaboard were especially valuable in the fight against Japan, due to the vast size of the Pacific Ocean and the initial numerical inferiority of the U.S. fleet. Some 40 battleships and carriers alone were sent west between December of 1941 and V-J Day, slowly overwhelming the IJN and ensuring Allied dominance of the seas.</French>
+		<German>[TAB]As World War II progressed, the United States would periodically transfer warships and equipment from the Atlantic to the Pacific. Newer vessels built on America's eastern seaboard were especially valuable in the fight against Japan, due to the vast size of the Pacific Ocean and the initial numerical inferiority of the U.S. fleet. Some 40 battleships and carriers alone were sent west between December of 1941 and V-J Day, slowly overwhelming the IJN and ensuring Allied dominance of the seas.</German>
+		<Italian>[TAB]As World War II progressed, the United States would periodically transfer warships and equipment from the Atlantic to the Pacific. Newer vessels built on America's eastern seaboard were especially valuable in the fight against Japan, due to the vast size of the Pacific Ocean and the initial numerical inferiority of the U.S. fleet. Some 40 battleships and carriers alone were sent west between December of 1941 and V-J Day, slowly overwhelming the IJN and ensuring Allied dominance of the seas.</Italian>
+		<Spanish>[TAB]As World War II progressed, the United States would periodically transfer warships and equipment from the Atlantic to the Pacific. Newer vessels built on America's eastern seaboard were especially valuable in the fight against Japan, due to the vast size of the Pacific Ocean and the initial numerical inferiority of the U.S. fleet. Some 40 battleships and carriers alone were sent west between December of 1941 and V-J Day, slowly overwhelming the IJN and ensuring Allied dominance of the seas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_USA_HORNET</Tag>
+		<English>[TAB]With the shift in U.S. strategy following Pearl Harbor, the aircraft carrier became the centerpiece of American naval defense plans. But with only three operational carriers in the Pacific -- Enterprise, Lexington, and Saratoga -- the U.S. was badly outnumbered by the elite Japanese Kido Butai. The arrival of the USS Hornet in March of 1942 would help even the odds and, with the Doolittle Raid one month later, set in motion a chain of events resulting in the spectacular Battle of Midway.</English>
+		<French>[TAB]With the shift in U.S. strategy following Pearl Harbor, the aircraft carrier became the centerpiece of American naval defense plans. But with only three operational carriers in the Pacific -- Enterprise, Lexington, and Saratoga -- the U.S. was badly outnumbered by the elite Japanese Kido Butai. The arrival of the USS Hornet in March of 1942 would help even the odds and, with the Doolittle Raid one month later, set in motion a chain of events resulting in the spectacular Battle of Midway.</French>
+		<German>[TAB]With the shift in U.S. strategy following Pearl Harbor, the aircraft carrier became the centerpiece of American naval defense plans. But with only three operational carriers in the Pacific -- Enterprise, Lexington, and Saratoga -- the U.S. was badly outnumbered by the elite Japanese Kido Butai. The arrival of the USS Hornet in March of 1942 would help even the odds and, with the Doolittle Raid one month later, set in motion a chain of events resulting in the spectacular Battle of Midway.</German>
+		<Italian>[TAB]With the shift in U.S. strategy following Pearl Harbor, the aircraft carrier became the centerpiece of American naval defense plans. But with only three operational carriers in the Pacific -- Enterprise, Lexington, and Saratoga -- the U.S. was badly outnumbered by the elite Japanese Kido Butai. The arrival of the USS Hornet in March of 1942 would help even the odds and, with the Doolittle Raid one month later, set in motion a chain of events resulting in the spectacular Battle of Midway.</Italian>
+		<Spanish>[TAB]With the shift in U.S. strategy following Pearl Harbor, the aircraft carrier became the centerpiece of American naval defense plans. But with only three operational carriers in the Pacific -- Enterprise, Lexington, and Saratoga -- the U.S. was badly outnumbered by the elite Japanese Kido Butai. The arrival of the USS Hornet in March of 1942 would help even the odds and, with the Doolittle Raid one month later, set in motion a chain of events resulting in the spectacular Battle of Midway.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_USA_PEARL_HARBOR_AFTERMATH</Tag>
+		<English>[TAB]The day after the surprise attack on Pearl Harbor, President Roosevelt addressed a joint session of Congress and asked for a declaration of war against the Empire of Japan. Public opinion, once firmly committed to isolationism, had transformed overnight into staunch support for the Allied cause. During the ensuing weeks the United States would experience a dramatic surge in enlistments and displays of patriotism.</English>
+		<French>[TAB]The day after the surprise attack on Pearl Harbor, President Roosevelt addressed a joint session of Congress and asked for a declaration of war against the Empire of Japan. Public opinion, once firmly committed to isolationism, had transformed overnight into staunch support for the Allied cause. During the ensuing weeks the United States would experience a dramatic surge in enlistments and displays of patriotism.</French>
+		<German>[TAB]The day after the surprise attack on Pearl Harbor, President Roosevelt addressed a joint session of Congress and asked for a declaration of war against the Empire of Japan. Public opinion, once firmly committed to isolationism, had transformed overnight into staunch support for the Allied cause. During the ensuing weeks the United States would experience a dramatic surge in enlistments and displays of patriotism.</German>
+		<Italian>[TAB]The day after the surprise attack on Pearl Harbor, President Roosevelt addressed a joint session of Congress and asked for a declaration of war against the Empire of Japan. Public opinion, once firmly committed to isolationism, had transformed overnight into staunch support for the Allied cause. During the ensuing weeks the United States would experience a dramatic surge in enlistments and displays of patriotism.</Italian>
+		<Spanish>[TAB]The day after the surprise attack on Pearl Harbor, President Roosevelt addressed a joint session of Congress and asked for a declaration of war against the Empire of Japan. Public opinion, once firmly committed to isolationism, had transformed overnight into staunch support for the Allied cause. During the ensuing weeks the United States would experience a dramatic surge in enlistments and displays of patriotism.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPAN_DIVINE_WIND</Tag>
+		<English>[TAB]With the loss of most of its naval bases in the central Pacific and the relentless U.S. drive toward the Philippines, Japan's strategic position began rapidly deteriorating. America's strategy of attrition had succeeded in killing the vast majority of experienced pilots with which the Japanese had so easily dominated the early phase of the war. By late 1944, the Japanese High Command had begun looking for new, unconventional ways to turn back the Allied juggernaut -- including the use of manned aircraft as flying bombs.</English>
+		<French>[TAB]With the loss of most of its naval bases in the central Pacific and the relentless U.S. drive toward the Philippines, Japan's strategic position began rapidly deteriorating. America's strategy of attrition had succeeded in killing the vast majority of experienced pilots with which the Japanese had so easily dominated the early phase of the war. By late 1944, the Japanese High Command had begun looking for new, unconventional ways to turn back the Allied juggernaut -- including the use of manned aircraft as flying bombs.</French>
+		<German>[TAB]With the loss of most of its naval bases in the central Pacific and the relentless U.S. drive toward the Philippines, Japan's strategic position began rapidly deteriorating. America's strategy of attrition had succeeded in killing the vast majority of experienced pilots with which the Japanese had so easily dominated the early phase of the war. By late 1944, the Japanese High Command had begun looking for new, unconventional ways to turn back the Allied juggernaut -- including the use of manned aircraft as flying bombs.</German>
+		<Italian>[TAB]With the loss of most of its naval bases in the central Pacific and the relentless U.S. drive toward the Philippines, Japan's strategic position began rapidly deteriorating. America's strategy of attrition had succeeded in killing the vast majority of experienced pilots with which the Japanese had so easily dominated the early phase of the war. By late 1944, the Japanese High Command had begun looking for new, unconventional ways to turn back the Allied juggernaut -- including the use of manned aircraft as flying bombs.</Italian>
+		<Spanish>[TAB]With the loss of most of its naval bases in the central Pacific and the relentless U.S. drive toward the Philippines, Japan's strategic position began rapidly deteriorating. America's strategy of attrition had succeeded in killing the vast majority of experienced pilots with which the Japanese had so easily dominated the early phase of the war. By late 1944, the Japanese High Command had begun looking for new, unconventional ways to turn back the Allied juggernaut -- including the use of manned aircraft as flying bombs.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPAN_X_DAY</Tag>
+		<English>[TAB]After a long island-hopping campaign across the Pacific, ending with the capture of Japan's outlying air bases, the Allied powers were ready to storm Japan itself. Operation Olympic, the codename for the invasion of Kyushu, was approved by President Harry Truman in the summer of 1945 and preparations were made for an amphibious assault that would dwarf even the Normandy landings of D-Day. In response, the Japanese mobilized nearly a million men to unleash a bloodbath which, it was hoped, would finally force the elusive negotiated peace.</English>
+		<French>[TAB]After a long island-hopping campaign across the Pacific, ending with the capture of Japan's outlying air bases, the Allied powers were ready to storm Japan itself. Operation Olympic, the codename for the invasion of Kyushu, was approved by President Harry Truman in the summer of 1945 and preparations were made for an amphibious assault that would dwarf even the Normandy landings of D-Day. In response, the Japanese mobilized nearly a million men to unleash a bloodbath which, it was hoped, would finally force the elusive negotiated peace.</French>
+		<German>[TAB]After a long island-hopping campaign across the Pacific, ending with the capture of Japan's outlying air bases, the Allied powers were ready to storm Japan itself. Operation Olympic, the codename for the invasion of Kyushu, was approved by President Harry Truman in the summer of 1945 and preparations were made for an amphibious assault that would dwarf even the Normandy landings of D-Day. In response, the Japanese mobilized nearly a million men to unleash a bloodbath which, it was hoped, would finally force the elusive negotiated peace.</German>
+		<Italian>[TAB]After a long island-hopping campaign across the Pacific, ending with the capture of Japan's outlying air bases, the Allied powers were ready to storm Japan itself. Operation Olympic, the codename for the invasion of Kyushu, was approved by President Harry Truman in the summer of 1945 and preparations were made for an amphibious assault that would dwarf even the Normandy landings of D-Day. In response, the Japanese mobilized nearly a million men to unleash a bloodbath which, it was hoped, would finally force the elusive negotiated peace.</Italian>
+		<Spanish>[TAB]After a long island-hopping campaign across the Pacific, ending with the capture of Japan's outlying air bases, the Allied powers were ready to storm Japan itself. Operation Olympic, the codename for the invasion of Kyushu, was approved by President Harry Truman in the summer of 1945 and preparations were made for an amphibious assault that would dwarf even the Normandy landings of D-Day. In response, the Japanese mobilized nearly a million men to unleash a bloodbath which, it was hoped, would finally force the elusive negotiated peace.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS</Tag>
+		<English>[TAB]As the U.S. steadily advanced toward the Home Islands, preparations for a climactic battle within Japan itself gained momentum. In Kyushu alone the Japanese would station some 750,000 troops by July of 1945, aiming to inflict casualties so devastating that America would be forced to come to the bargaining table.</English>
+		<French>[TAB]As the U.S. steadily advanced toward the Home Islands, preparations for a climactic battle within Japan itself gained momentum. In Kyushu alone the Japanese would station some 750,000 troops by July of 1945, aiming to inflict casualties so devastating that America would be forced to come to the bargaining table.</French>
+		<German>[TAB]As the U.S. steadily advanced toward the Home Islands, preparations for a climactic battle within Japan itself gained momentum. In Kyushu alone the Japanese would station some 750,000 troops by July of 1945, aiming to inflict casualties so devastating that America would be forced to come to the bargaining table.</German>
+		<Italian>[TAB]As the U.S. steadily advanced toward the Home Islands, preparations for a climactic battle within Japan itself gained momentum. In Kyushu alone the Japanese would station some 750,000 troops by July of 1945, aiming to inflict casualties so devastating that America would be forced to come to the bargaining table.</Italian>
+		<Spanish>[TAB]As the U.S. steadily advanced toward the Home Islands, preparations for a climactic battle within Japan itself gained momentum. In Kyushu alone the Japanese would station some 750,000 troops by July of 1945, aiming to inflict casualties so devastating that America would be forced to come to the bargaining table.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_UK_LAND_ARRIVE</Tag>
+		<English>[TAB]As World War II progressed, reinforcements from Commonwealth armies would be periodically dispatched from Europe and North Africa to the Pacific. Many of these units had received their first taste of combat in the campaign against Rommel, and were highly skilled in desert warfare.</English>
+		<French>[TAB]As World War II progressed, reinforcements from Commonwealth armies would be periodically dispatched from Europe and North Africa to the Pacific. Many of these units had received their first taste of combat in the campaign against Rommel, and were highly skilled in desert warfare.</French>
+		<German>[TAB]As World War II progressed, reinforcements from Commonwealth armies would be periodically dispatched from Europe and North Africa to the Pacific. Many of these units had received their first taste of combat in the campaign against Rommel, and were highly skilled in desert warfare.</German>
+		<Italian>[TAB]As World War II progressed, reinforcements from Commonwealth armies would be periodically dispatched from Europe and North Africa to the Pacific. Many of these units had received their first taste of combat in the campaign against Rommel, and were highly skilled in desert warfare.</Italian>
+		<Spanish>[TAB]As World War II progressed, reinforcements from Commonwealth armies would be periodically dispatched from Europe and North Africa to the Pacific. Many of these units had received their first taste of combat in the campaign against Rommel, and were highly skilled in desert warfare.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_AUS_LAND_ARRIVE</Tag>
+		<English>[TAB]After the Japanese invaded the Philippines and Malaya, the Australian Army recalled two of its divisions from the 2nd AIF, which was then serving in the Middle East. These troops were quickly sent to garrison Ceylon and Java from advancing Japanese forces and later formed part of the defense in the Kokoda Track campaign of late 1942.</English>
+		<French>[TAB]After the Japanese invaded the Philippines and Malaya, the Australian Army recalled two of its divisions from the 2nd AIF, which was then serving in the Middle East. These troops were quickly sent to garrison Ceylon and Java from advancing Japanese forces and later formed part of the defense in the Kokoda Track campaign of late 1942.</French>
+		<German>[TAB]After the Japanese invaded the Philippines and Malaya, the Australian Army recalled two of its divisions from the 2nd AIF, which was then serving in the Middle East. These troops were quickly sent to garrison Ceylon and Java from advancing Japanese forces and later formed part of the defense in the Kokoda Track campaign of late 1942.</German>
+		<Italian>[TAB]After the Japanese invaded the Philippines and Malaya, the Australian Army recalled two of its divisions from the 2nd AIF, which was then serving in the Middle East. These troops were quickly sent to garrison Ceylon and Java from advancing Japanese forces and later formed part of the defense in the Kokoda Track campaign of late 1942.</Italian>
+		<Spanish>[TAB]After the Japanese invaded the Philippines and Malaya, the Australian Army recalled two of its divisions from the 2nd AIF, which was then serving in the Middle East. These troops were quickly sent to garrison Ceylon and Java from advancing Japanese forces and later formed part of the defense in the Kokoda Track campaign of late 1942.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_EARLY_CW_REINFORCEMENTS</Tag>
+		<English>[TAB]The outbreak of war in the Pacific found most Commonwealth nations unprepared. Australia and New Zealand's best divisions were serving overseas in North Africa, India's army was still under-trained and under-equipped, and Britain's small naval task force at Singapore was hopelessly outclassed by the Imperial Japanese Navy. However, by early 1942 a small but steady stream of reinforcements began pouring in from India's Northwest Frontier, Africa and the Middle East, and the Mediterranean.</English>
+		<French>[TAB]The outbreak of war in the Pacific found most Commonwealth nations unprepared. Australia and New Zealand's best divisions were serving overseas in North Africa, India's army was still under-trained and under-equipped, and Britain's small naval task force at Singapore was hopelessly outclassed by the Imperial Japanese Navy. However, by early 1942 a small but steady stream of reinforcements began pouring in from India's Northwest Frontier, Africa and the Middle East, and the Mediterranean.</French>
+		<German>[TAB]The outbreak of war in the Pacific found most Commonwealth nations unprepared. Australia and New Zealand's best divisions were serving overseas in North Africa, India's army was still under-trained and under-equipped, and Britain's small naval task force at Singapore was hopelessly outclassed by the Imperial Japanese Navy. However, by early 1942 a small but steady stream of reinforcements began pouring in from India's Northwest Frontier, Africa and the Middle East, and the Mediterranean.</German>
+		<Italian>[TAB]The outbreak of war in the Pacific found most Commonwealth nations unprepared. Australia and New Zealand's best divisions were serving overseas in North Africa, India's army was still under-trained and under-equipped, and Britain's small naval task force at Singapore was hopelessly outclassed by the Imperial Japanese Navy. However, by early 1942 a small but steady stream of reinforcements began pouring in from India's Northwest Frontier, Africa and the Middle East, and the Mediterranean.</Italian>
+		<Spanish>[TAB]The outbreak of war in the Pacific found most Commonwealth nations unprepared. Australia and New Zealand's best divisions were serving overseas in North Africa, India's army was still under-trained and under-equipped, and Britain's small naval task force at Singapore was hopelessly outclassed by the Imperial Japanese Navy. However, by early 1942 a small but steady stream of reinforcements began pouring in from India's Northwest Frontier, Africa and the Middle East, and the Mediterranean.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_UK_SHIPS_ARRIVE</Tag>
+		<English>[TAB]The Commonwealth navies of the Pacific War saw comparatively fewer battles than their American counterpart, but were instrumental in several early engagements in the South and Western Pacific areas. The importance of keeping open the vital shipping lanes to Australia and India was not lost on British planners, who frequently dispatched vessels from the Mediterranean and Atlantic fleets (including a number of famous WW1 dreadnoughts) to assist in the fight against Japan. By the summer of 1945, this force would include several large aircraft carriers and modern King George V class battleships.</English>
+		<French>[TAB]The Commonwealth navies of the Pacific War saw comparatively fewer battles than their American counterpart, but were instrumental in several early engagements in the South and Western Pacific areas. The importance of keeping open the vital shipping lanes to Australia and India was not lost on British planners, who frequently dispatched vessels from the Mediterranean and Atlantic fleets (including a number of famous WW1 dreadnoughts) to assist in the fight against Japan. By the summer of 1945, this force would include several large aircraft carriers and modern King George V class battleships.</French>
+		<German>[TAB]The Commonwealth navies of the Pacific War saw comparatively fewer battles than their American counterpart, but were instrumental in several early engagements in the South and Western Pacific areas. The importance of keeping open the vital shipping lanes to Australia and India was not lost on British planners, who frequently dispatched vessels from the Mediterranean and Atlantic fleets (including a number of famous WW1 dreadnoughts) to assist in the fight against Japan. By the summer of 1945, this force would include several large aircraft carriers and modern King George V class battleships.</German>
+		<Italian>[TAB]The Commonwealth navies of the Pacific War saw comparatively fewer battles than their American counterpart, but were instrumental in several early engagements in the South and Western Pacific areas. The importance of keeping open the vital shipping lanes to Australia and India was not lost on British planners, who frequently dispatched vessels from the Mediterranean and Atlantic fleets (including a number of famous WW1 dreadnoughts) to assist in the fight against Japan. By the summer of 1945, this force would include several large aircraft carriers and modern King George V class battleships.</Italian>
+		<Spanish>[TAB]The Commonwealth navies of the Pacific War saw comparatively fewer battles than their American counterpart, but were instrumental in several early engagements in the South and Western Pacific areas. The importance of keeping open the vital shipping lanes to Australia and India was not lost on British planners, who frequently dispatched vessels from the Mediterranean and Atlantic fleets (including a number of famous WW1 dreadnoughts) to assist in the fight against Japan. By the summer of 1945, this force would include several large aircraft carriers and modern King George V class battleships.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_AUGUST_STORM</Tag>
+		<English>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</English>
+		<French>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</French>
+		<German>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</German>
+		<Italian>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Italian>
+		<Spanish>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUGUST_STORM_HELP</Tag>
+		<English>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</English>
+		<French>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</French>
+		<German>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</German>
+		<Italian>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Italian>
+		<Spanish>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_GUADALCANAL_1</Tag>
+		<English>With the Japanese in control of the Central Pacific, vital sealanes to Oceania were compromised. Air bases in the Marshalls, Gilberts, and Caroline Islands enabled long-range naval bombers to attack Allied shipping from North America, threatening to isolate Australia and New Guinea.[PARAGRAPH:1]Both sides appreciated the strategic significance of Guadalcanal, situated at the southern end of the Solomon Islands. From there the Japanese could bomb convoys approaching the Coral Sea as well as bases in New Caledonia and the New Hebrides; the Allies could use it as an important base for future amphibious operations.</English>
+		<French>With the Japanese in control of the Central Pacific, vital sealanes to Oceania were compromised. Air bases in the Marshalls, Gilberts, and Caroline Islands enabled long-range naval bombers to attack Allied shipping from North America, threatening to isolate Australia and New Guinea.[PARAGRAPH:1]Both sides appreciated the strategic significance of Guadalcanal, situated at the southern end of the Solomon Islands. From there the Japanese could bomb convoys approaching the Coral Sea as well as bases in New Caledonia and the New Hebrides; the Allies could use it as an important base for future amphibious operations.</French>
+		<German>With the Japanese in control of the Central Pacific, vital sealanes to Oceania were compromised. Air bases in the Marshalls, Gilberts, and Caroline Islands enabled long-range naval bombers to attack Allied shipping from North America, threatening to isolate Australia and New Guinea.[PARAGRAPH:1]Both sides appreciated the strategic significance of Guadalcanal, situated at the southern end of the Solomon Islands. From there the Japanese could bomb convoys approaching the Coral Sea as well as bases in New Caledonia and the New Hebrides; the Allies could use it as an important base for future amphibious operations.</German>
+		<Italian>With the Japanese in control of the Central Pacific, vital sealanes to Oceania were compromised. Air bases in the Marshalls, Gilberts, and Caroline Islands enabled long-range naval bombers to attack Allied shipping from North America, threatening to isolate Australia and New Guinea.[PARAGRAPH:1]Both sides appreciated the strategic significance of Guadalcanal, situated at the southern end of the Solomon Islands. From there the Japanese could bomb convoys approaching the Coral Sea as well as bases in New Caledonia and the New Hebrides; the Allies could use it as an important base for future amphibious operations.</Italian>
+		<Spanish>With the Japanese in control of the Central Pacific, vital sealanes to Oceania were compromised. Air bases in the Marshalls, Gilberts, and Caroline Islands enabled long-range naval bombers to attack Allied shipping from North America, threatening to isolate Australia and New Guinea.[PARAGRAPH:1]Both sides appreciated the strategic significance of Guadalcanal, situated at the southern end of the Solomon Islands. From there the Japanese could bomb convoys approaching the Coral Sea as well as bases in New Caledonia and the New Hebrides; the Allies could use it as an important base for future amphibious operations.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GUADALCANAL_1</Tag>
+		<English>The Battle of Guadalcanal[PARAGRAPH:1]You are tasked to take control of Guadalcanal.</English>
+		<French>The Battle of Guadalcanal[PARAGRAPH:1]You are tasked to take control of Guadalcanal.</French>
+		<German>The Battle of Guadalcanal[PARAGRAPH:1]You are tasked to take control of Guadalcanal.</German>
+		<Italian>The Battle of Guadalcanal[PARAGRAPH:1]You are tasked to take control of Guadalcanal.</Italian>
+		<Spanish>The Battle of Guadalcanal[PARAGRAPH:1]You are tasked to take control of Guadalcanal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GUADALCANAL_HELP_1</Tag>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_GUADALCANAL_DONE_1</Tag>
+		<English>Congratulations! Control over Guadalcanal will help us dominate the South Pacific sealanes, enabling us to focus our limited resources elsewhere.</English>
+		<French>Congratulations! Control over Guadalcanal will help us dominate the South Pacific sealanes, enabling us to focus our limited resources elsewhere.</French>
+		<German>Congratulations! Control over Guadalcanal will help us dominate the South Pacific sealanes, enabling us to focus our limited resources elsewhere.</German>
+		<Italian>Congratulations! Control over Guadalcanal will help us dominate the South Pacific sealanes, enabling us to focus our limited resources elsewhere.</Italian>
+		<Spanish>Congratulations! Control over Guadalcanal will help us dominate the South Pacific sealanes, enabling us to focus our limited resources elsewhere.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GUADALCANAL_DONE_1</Tag>
+		<English>This will set the enemy's plans back considerably.</English>
+		<French>This will set the enemy's plans back considerably.</French>
+		<German>This will set the enemy's plans back considerably.</German>
+		<Italian>This will set the enemy's plans back considerably.</Italian>
+		<Spanish>This will set the enemy's plans back considerably.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GUADALCANAL_DONE_HELP_1</Tag>
+		<English>Cities in east Australia lose production from sunk convoys.</English>
+		<French>Cities in east Australia lose production from sunk convoys.</French>
+		<German>Cities in east Australia lose production from sunk convoys.</German>
+		<Italian>Cities in east Australia lose production from sunk convoys.</Italian>
+		<Spanish>Cities in east Australia lose production from sunk convoys.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GUADALCANAL_DONE_HELP_2</Tag>
+		<English>Major Japanese cities lose production from sunk convoys.</English>
+		<French>Major Japanese cities lose production from sunk convoys.</French>
+		<German>Major Japanese cities lose production from sunk convoys.</German>
+		<Italian>Major Japanese cities lose production from sunk convoys.</Italian>
+		<Spanish>Major Japanese cities lose production from sunk convoys.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_GUADALCANAL_DONE</Tag>
+		<English>%s1_civ_adjective control over Guadalcanal has enabled them to dominate the shipping lanes to Australia and New Guinea. Reports indicate this has adversely affected their enemies' supply efficiency.</English>
+		<French>%s1_civ_adjective control over Guadalcanal has enabled them to dominate the shipping lanes to Australia and New Guinea. Reports indicate this has adversely affected their enemies' supply efficiency.</French>
+		<German>%s1_civ_adjective control over Guadalcanal has enabled them to dominate the shipping lanes to Australia and New Guinea. Reports indicate this has adversely affected their enemies' supply efficiency.</German>
+		<Italian>%s1_civ_adjective control over Guadalcanal has enabled them to dominate the shipping lanes to Australia and New Guinea. Reports indicate this has adversely affected their enemies' supply efficiency.</Italian>
+		<Spanish>%s1_civ_adjective control over Guadalcanal has enabled them to dominate the shipping lanes to Australia and New Guinea. Reports indicate this has adversely affected their enemies' supply efficiency.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FAIL_GUADALCANAL</Tag>
+		<English>You have lost "The Battle of Guadalcanal"!</English>
+		<French>You have lost "The Battle of Guadalcanal"!</French>
+		<German>You have lost "The Battle of Guadalcanal"!</German>
+		<Italian>You have lost "The Battle of Guadalcanal"!</Italian>
+		<Spanish>You have lost "The Battle of Guadalcanal"!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MIDWAY_1</Tag>
+		<English>A day after Pearl Harbor, Japan bombed Midway Island as part of its surprise offensive throughout the Pacific. The atoll's strategic value at the far end of the Hawaiian archipelago was obvious, and the IJN planned to seize Midway in a major thrust eastward during early 1942. The Americans, having broken the Japanese naval codes, soon learned of the operation and decided to set up an ambush in what would become the turning point of the war.</English>
+		<French>A day after Pearl Harbor, Japan bombed Midway Island as part of its surprise offensive throughout the Pacific. The atoll's strategic value at the far end of the Hawaiian archipelago was obvious, and the IJN planned to seize Midway in a major thrust eastward during early 1942. The Americans, having broken the Japanese naval codes, soon learned of the operation and decided to set up an ambush in what would become the turning point of the war.</French>
+		<German>A day after Pearl Harbor, Japan bombed Midway Island as part of its surprise offensive throughout the Pacific. The atoll's strategic value at the far end of the Hawaiian archipelago was obvious, and the IJN planned to seize Midway in a major thrust eastward during early 1942. The Americans, having broken the Japanese naval codes, soon learned of the operation and decided to set up an ambush in what would become the turning point of the war.</German>
+		<Italian>A day after Pearl Harbor, Japan bombed Midway Island as part of its surprise offensive throughout the Pacific. The atoll's strategic value at the far end of the Hawaiian archipelago was obvious, and the IJN planned to seize Midway in a major thrust eastward during early 1942. The Americans, having broken the Japanese naval codes, soon learned of the operation and decided to set up an ambush in what would become the turning point of the war.</Italian>
+		<Spanish>A day after Pearl Harbor, Japan bombed Midway Island as part of its surprise offensive throughout the Pacific. The atoll's strategic value at the far end of the Hawaiian archipelago was obvious, and the IJN planned to seize Midway in a major thrust eastward during early 1942. The Americans, having broken the Japanese naval codes, soon learned of the operation and decided to set up an ambush in what would become the turning point of the war.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDWAY_1</Tag>
+		<English>The Battle of Midway[PARAGRAPH:1]You are tasked to take control of Midway.</English>
+		<French>The Battle of Midway[PARAGRAPH:1]You are tasked to take control of Midway.</French>
+		<German>The Battle of Midway[PARAGRAPH:1]You are tasked to take control of Midway.</German>
+		<Italian>The Battle of Midway[PARAGRAPH:1]You are tasked to take control of Midway.</Italian>
+		<Spanish>The Battle of Midway[PARAGRAPH:1]You are tasked to take control of Midway.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDWAY_HELP_1</Tag>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MIDWAY_DONE_1</Tag>
+		<English>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</English>
+		<French>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</French>
+		<German>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</German>
+		<Italian>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</Italian>
+		<Spanish>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDWAY_DONE_1</Tag>
+		<English>Let us commission new ships to support future offensives.</English>
+		<French>Let us commission new ships to support future offensives.</French>
+		<German>Let us commission new ships to support future offensives.</German>
+		<Italian>Let us commission new ships to support future offensives.</Italian>
+		<Spanish>Let us commission new ships to support future offensives.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDWAY_DONE_HELP_1</Tag>
+		<English>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</English>
+		<French>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</French>
+		<German>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</German>
+		<Italian>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</Italian>
+		<Spanish>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_MIDWAY_DONE</Tag>
+		<English>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</English>
+		<French>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</French>
+		<German>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</German>
+		<Italian>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</Italian>
+		<Spanish>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FAIL_MIDWAY</Tag>
+		<English>You have lost "The Battle of Midway"!</English>
+		<French>You have lost "The Battle of Midway"!</French>
+		<German>You have lost "The Battle of Midway"!</German>
+		<Italian>You have lost "The Battle of Midway"!</Italian>
+		<Spanish>You have lost "The Battle of Midway"!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_RETURN_TO_PHILIPPINES_1</Tag>
+		<English>The surrender of the Philippines in the spring of 1942 marked a low point for Allied morale. As the war turned over the next two years and the Japanese were driven back from New Guinea, however, plans for General MacArthur's return to Leyte were drawn up. The operation would require considerable land and naval assets as well as air superiority.</English>
+		<French>The surrender of the Philippines in the spring of 1942 marked a low point for Allied morale. As the war turned over the next two years and the Japanese were driven back from New Guinea, however, plans for General MacArthur's return to Leyte were drawn up. The operation would require considerable land and naval assets as well as air superiority.</French>
+		<German>The surrender of the Philippines in the spring of 1942 marked a low point for Allied morale. As the war turned over the next two years and the Japanese were driven back from New Guinea, however, plans for General MacArthur's return to Leyte were drawn up. The operation would require considerable land and naval assets as well as air superiority.</German>
+		<Italian>The surrender of the Philippines in the spring of 1942 marked a low point for Allied morale. As the war turned over the next two years and the Japanese were driven back from New Guinea, however, plans for General MacArthur's return to Leyte were drawn up. The operation would require considerable land and naval assets as well as air superiority.</Italian>
+		<Spanish>The surrender of the Philippines in the spring of 1942 marked a low point for Allied morale. As the war turned over the next two years and the Japanese were driven back from New Guinea, however, plans for General MacArthur's return to Leyte were drawn up. The operation would require considerable land and naval assets as well as air superiority.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_PHILIPPINES_1</Tag>
+		<English>The Return to the Philippines[PARAGRAPH:1]You are tasked to take control of Manila.</English>
+		<French>The Return to the Philippines[PARAGRAPH:1]You are tasked to take control of Manila.</French>
+		<German>The Return to the Philippines[PARAGRAPH:1]You are tasked to take control of Manila.</German>
+		<Italian>The Return to the Philippines[PARAGRAPH:1]You are tasked to take control of Manila.</Italian>
+		<Spanish>The Return to the Philippines[PARAGRAPH:1]You are tasked to take control of Manila.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_PHILIPPINES_HELP_1</Tag>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture and/or defend Manila until January 1, 1945. If you succeed you will be rewarded with reinforcements.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture and/or defend Manila until January 1, 1945. If you succeed you will be rewarded with reinforcements.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture and/or defend Manila until January 1, 1945. If you succeed you will be rewarded with reinforcements.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture and/or defend Manila until January 1, 1945. If you succeed you will be rewarded with reinforcements.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture and/or defend Manila until January 1, 1945. If you succeed you will be rewarded with reinforcements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_RETURN_TO_PHILIPPINES_DONE_1</Tag>
+		<English>Congratulations! Control over Manila will greatly strengthen our position in the western Pacific.</English>
+		<French>Congratulations! Control over Manila will greatly strengthen our position in the western Pacific.</French>
+		<German>Congratulations! Control over Manila will greatly strengthen our position in the western Pacific.</German>
+		<Italian>Congratulations! Control over Manila will greatly strengthen our position in the western Pacific.</Italian>
+		<Spanish>Congratulations! Control over Manila will greatly strengthen our position in the western Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_PHILIPPINES_DONE_1</Tag>
+		<English>The propaganda from our victory should boost army enlistments.</English>
+		<French>The propaganda from our victory should boost army enlistments.</French>
+		<German>The propaganda from our victory should boost army enlistments.</German>
+		<Italian>The propaganda from our victory should boost army enlistments.</Italian>
+		<Spanish>The propaganda from our victory should boost army enlistments.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_PHILIPPINES_DONE_2</Tag>
+		<English>Manila's harbor will provide an excellent base for submarine raids.</English>
+		<French>Manila's harbor will provide an excellent base for submarine raids.</French>
+		<German>Manila's harbor will provide an excellent base for submarine raids.</German>
+		<Italian>Manila's harbor will provide an excellent base for submarine raids.</Italian>
+		<Spanish>Manila's harbor will provide an excellent base for submarine raids.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_RETURN_TO_PHILIPPINES_DONE</Tag>
+		<English>%s1_civ_adjective control over Manila has strengthened their strategic position in the Philippines. New units are reportedly being raised to secure the rest of the islands.</English>
+		<French>%s1_civ_adjective control over Manila has strengthened their strategic position in the Philippines. New units are reportedly being raised to secure the rest of the islands.</French>
+		<German>%s1_civ_adjective control over Manila has strengthened their strategic position in the Philippines. New units are reportedly being raised to secure the rest of the islands.</German>
+		<Italian>%s1_civ_adjective control over Manila has strengthened their strategic position in the Philippines. New units are reportedly being raised to secure the rest of the islands.</Italian>
+		<Spanish>%s1_civ_adjective control over Manila has strengthened their strategic position in the Philippines. New units are reportedly being raised to secure the rest of the islands.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FAIL_RETURN_TO_PHILIPPINES</Tag>
+		<English>You have failed the quest of "The Return to the Philippines"!</English>
+		<French>You have failed the quest of "The Return to the Philippines"!</French>
+		<German>You have failed the quest of "The Return to the Philippines"!</German>
+		<Italian>You have failed the quest of "The Return to the Philippines"!</Italian>
+		<Spanish>You have failed the quest of "The Return to the Philippines"!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_1</Tag>
+		<English>Receive 4 infantry units.</English>
+		<French>Receive 4 infantry units.</French>
+		<German>Receive 4 infantry units.</German>
+		<Italian>Receive 4 infantry units.</Italian>
+		<Spanish>Receive 4 infantry units.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2</Tag>
+		<English>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</English>
+		<French>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</French>
+		<German>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</German>
+		<Italian>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</Italian>
+		<Spanish>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_CONUS</Tag>
+		<English>[TAB]Beginning with the disaster at Pearl Harbor on 7 December 1941, Japan's dazzling naval victories pushed the U.S. fleet progressively east. The fall of key bases at Midway and Hawaii left the West Coast open to submarine and carrier raids, further demoralizing the American population. Now, with the approval of the Imperial Japanese Army, a limited amphibious operation against mainland U.S. ports has been launched to force a negotiated settlement. This is the first time the continental United States has been invaded by a foreign enemy since the War of 1812.</English>
+		<French>[TAB]Beginning with the disaster at Pearl Harbor on 7 December 1941, Japan's dazzling naval victories pushed the U.S. fleet progressively east. The fall of key bases at Midway and Hawaii left the West Coast open to submarine and carrier raids, further demoralizing the American population. Now, with the approval of the Imperial Japanese Army, a limited amphibious operation against mainland U.S. ports has been launched to force a negotiated settlement. This is the first time the continental United States has been invaded by a foreign enemy since the War of 1812.</French>
+		<German>[TAB]Beginning with the disaster at Pearl Harbor on 7 December 1941, Japan's dazzling naval victories pushed the U.S. fleet progressively east. The fall of key bases at Midway and Hawaii left the West Coast open to submarine and carrier raids, further demoralizing the American population. Now, with the approval of the Imperial Japanese Army, a limited amphibious operation against mainland U.S. ports has been launched to force a negotiated settlement. This is the first time the continental United States has been invaded by a foreign enemy since the War of 1812.</German>
+		<Italian>[TAB]Beginning with the disaster at Pearl Harbor on 7 December 1941, Japan's dazzling naval victories pushed the U.S. fleet progressively east. The fall of key bases at Midway and Hawaii left the West Coast open to submarine and carrier raids, further demoralizing the American population. Now, with the approval of the Imperial Japanese Army, a limited amphibious operation against mainland U.S. ports has been launched to force a negotiated settlement. This is the first time the continental United States has been invaded by a foreign enemy since the War of 1812.</Italian>
+		<Spanish>[TAB]Beginning with the disaster at Pearl Harbor on 7 December 1941, Japan's dazzling naval victories pushed the U.S. fleet progressively east. The fall of key bases at Midway and Hawaii left the West Coast open to submarine and carrier raids, further demoralizing the American population. Now, with the approval of the Imperial Japanese Army, a limited amphibious operation against mainland U.S. ports has been launched to force a negotiated settlement. This is the first time the continental United States has been invaded by a foreign enemy since the War of 1812.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_INA1</Tag>
+		<English>[TAB]Among the Commonwealth forces defending Malaya in early 1942 were several divisons of Indian infantry. After the fall of Singapore, these became POWs along with the rest of the British and Australian troops. Dissension in the ranks, fueled by Indian nationalism and anti-British sentiment, prompted Japan to put many of the men back into uniform as an "army of liberation." The Indian National Army eventually grew to 40,000 and played a minor role in several South-East Asian campaigns, including the Arakan Offensive.</English>
+		<French>[TAB]Among the Commonwealth forces defending Malaya in early 1942 were several divisons of Indian infantry. After the fall of Singapore, these became POWs along with the rest of the British and Australian troops. Dissension in the ranks, fueled by Indian nationalism and anti-British sentiment, prompted Japan to put many of the men back into uniform as an "army of liberation." The Indian National Army eventually grew to 40,000 and played a minor role in several South-East Asian campaigns, including the Arakan Offensive.</French>
+		<German>[TAB]Among the Commonwealth forces defending Malaya in early 1942 were several divisons of Indian infantry. After the fall of Singapore, these became POWs along with the rest of the British and Australian troops. Dissension in the ranks, fueled by Indian nationalism and anti-British sentiment, prompted Japan to put many of the men back into uniform as an "army of liberation." The Indian National Army eventually grew to 40,000 and played a minor role in several South-East Asian campaigns, including the Arakan Offensive.</German>
+		<Italian>[TAB]Among the Commonwealth forces defending Malaya in early 1942 were several divisons of Indian infantry. After the fall of Singapore, these became POWs along with the rest of the British and Australian troops. Dissension in the ranks, fueled by Indian nationalism and anti-British sentiment, prompted Japan to put many of the men back into uniform as an "army of liberation." The Indian National Army eventually grew to 40,000 and played a minor role in several South-East Asian campaigns, including the Arakan Offensive.</Italian>
+		<Spanish>[TAB]Among the Commonwealth forces defending Malaya in early 1942 were several divisons of Indian infantry. After the fall of Singapore, these became POWs along with the rest of the British and Australian troops. Dissension in the ranks, fueled by Indian nationalism and anti-British sentiment, prompted Japan to put many of the men back into uniform as an "army of liberation." The Indian National Army eventually grew to 40,000 and played a minor role in several South-East Asian campaigns, including the Arakan Offensive.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_INA_CONTD</Tag>
+		<English>[TAB]Our offensive deep into India has resulted in even more Commonwealth prisoners, a large proportion of them Indians. Some have indicated they are willing to serve with the INA in exchange for freedom.</English>
+		<French>[TAB]Our offensive deep into India has resulted in even more Commonwealth prisoners, a large proportion of them Indians. Some have indicated they are willing to serve with the INA in exchange for freedom.</French>
+		<German>[TAB]Our offensive deep into India has resulted in even more Commonwealth prisoners, a large proportion of them Indians. Some have indicated they are willing to serve with the INA in exchange for freedom.</German>
+		<Italian>[TAB]Our offensive deep into India has resulted in even more Commonwealth prisoners, a large proportion of them Indians. Some have indicated they are willing to serve with the INA in exchange for freedom.</Italian>
+		<Spanish>[TAB]Our offensive deep into India has resulted in even more Commonwealth prisoners, a large proportion of them Indians. Some have indicated they are willing to serve with the INA in exchange for freedom.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_BENGAL_FAMINE</Tag>
+		<English>Famine has struck the inhabitants of Bengal.</English>
+		<French>Famine has struck the inhabitants of Bengal.</French>
+		<German>Famine has struck the inhabitants of Bengal.</German>
+		<Italian>Famine has struck the inhabitants of Bengal.</Italian>
+		<Spanish>Famine has struck the inhabitants of Bengal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BENGAL_FAMINE</Tag>
+		<English>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</English>
+		<French>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</French>
+		<German>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</German>
+		<Italian>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</Italian>
+		<Spanish>[TAB]The Japanese advance through Burma coincided with a major famine in British-controlled Bengal. At the time, Burma was one of the world's leading rice exporters, supplying 15% of India's total crop. The disruption of trade following Japanese occupation, in addition to wartime logistical pressures, poor administration, and the effects of bad weather precipitated a widespread food shortage. As many as three million people eventually died from starvation and malnutrition.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BENGAL_FAMINE_1</Tag>
+		<English>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</English>
+		<French>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</French>
+		<German>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</German>
+		<Italian>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</Italian>
+		<Spanish>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_QUIT_INDIA</Tag>
+		<English>The Indian National Congress is calling for Britain to "Quit" India.</English>
+		<French>The Indian National Congress is calling for Britain to "Quit" India.</French>
+		<German>The Indian National Congress is calling for Britain to "Quit" India.</German>
+		<Italian>The Indian National Congress is calling for Britain to "Quit" India.</Italian>
+		<Spanish>The Indian National Congress is calling for Britain to "Quit" India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_QUIT_INDIA</Tag>
+		<English>[TAB]In March 1942, the British government sent a delegation to India under Stafford Cripps to negotiate with the Indian National Congress. Its purpose was to secure the support of pro-independence leaders -- many of whom were reluctant to fight Japan in defense of British imperialism -- in exchange for gradual steps toward Indian autonomy. The talks went nowhere, and on August 8 the Congress passed its "Quit India Resolution" demanding immediate independence from Great Britain.[PARAGRAPH:1]British authorities responded by ordering the arrest of top party leaders, including Mohandas Gandhi, the next day. A national revolt then ensued; huge protests and thousands of acts of sabotage took place all over the country. By September over 100,000 Congress sympathizers were in prison. The movement gradually petered out by 1944 but marked the beginning of the end for British rule in India.</English>
+		<French>[TAB]In March 1942, the British government sent a delegation to India under Stafford Cripps to negotiate with the Indian National Congress. Its purpose was to secure the support of pro-independence leaders -- many of whom were reluctant to fight Japan in defense of British imperialism -- in exchange for gradual steps toward Indian autonomy. The talks went nowhere, and on August 8 the Congress passed its "Quit India Resolution" demanding immediate independence from Great Britain.[PARAGRAPH:1]British authorities responded by ordering the arrest of top party leaders, including Mohandas Gandhi, the next day. A national revolt then ensued; huge protests and thousands of acts of sabotage took place all over the country. By September over 100,000 Congress sympathizers were in prison. The movement gradually petered out by 1944 but marked the beginning of the end for British rule in India.</French>
+		<German>[TAB]In March 1942, the British government sent a delegation to India under Stafford Cripps to negotiate with the Indian National Congress. Its purpose was to secure the support of pro-independence leaders -- many of whom were reluctant to fight Japan in defense of British imperialism -- in exchange for gradual steps toward Indian autonomy. The talks went nowhere, and on August 8 the Congress passed its "Quit India Resolution" demanding immediate independence from Great Britain.[PARAGRAPH:1]British authorities responded by ordering the arrest of top party leaders, including Mohandas Gandhi, the next day. A national revolt then ensued; huge protests and thousands of acts of sabotage took place all over the country. By September over 100,000 Congress sympathizers were in prison. The movement gradually petered out by 1944 but marked the beginning of the end for British rule in India.</German>
+		<Italian>[TAB]In March 1942, the British government sent a delegation to India under Stafford Cripps to negotiate with the Indian National Congress. Its purpose was to secure the support of pro-independence leaders -- many of whom were reluctant to fight Japan in defense of British imperialism -- in exchange for gradual steps toward Indian autonomy. The talks went nowhere, and on August 8 the Congress passed its "Quit India Resolution" demanding immediate independence from Great Britain.[PARAGRAPH:1]British authorities responded by ordering the arrest of top party leaders, including Mohandas Gandhi, the next day. A national revolt then ensued; huge protests and thousands of acts of sabotage took place all over the country. By September over 100,000 Congress sympathizers were in prison. The movement gradually petered out by 1944 but marked the beginning of the end for British rule in India.</Italian>
+		<Spanish>[TAB]In March 1942, the British government sent a delegation to India under Stafford Cripps to negotiate with the Indian National Congress. Its purpose was to secure the support of pro-independence leaders -- many of whom were reluctant to fight Japan in defense of British imperialism -- in exchange for gradual steps toward Indian autonomy. The talks went nowhere, and on August 8 the Congress passed its "Quit India Resolution" demanding immediate independence from Great Britain.[PARAGRAPH:1]British authorities responded by ordering the arrest of top party leaders, including Mohandas Gandhi, the next day. A national revolt then ensued; huge protests and thousands of acts of sabotage took place all over the country. By September over 100,000 Congress sympathizers were in prison. The movement gradually petered out by 1944 but marked the beginning of the end for British rule in India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_QUIT_INDIA_1</Tag>
+		<English>Crush these uprisings.</English>
+		<French>Crush these uprisings.</French>
+		<German>Crush these uprisings.</German>
+		<Italian>Crush these uprisings.</Italian>
+		<Spanish>Crush these uprisings.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_QUIT_INDIA_HELP</Tag>
+		<English>Increased unhappiness in all Indian cities.[NEWLINE]Revolt in Kanpur.</English>
+		<French>Increased unhappiness in all Indian cities.[NEWLINE]Revolt in Kanpur.</French>
+		<German>Increased unhappiness in all Indian cities.[NEWLINE]Revolt in Kanpur.</German>
+		<Italian>Increased unhappiness in all Indian cities.[NEWLINE]Revolt in Kanpur.</Italian>
+		<Spanish>Increased unhappiness in all Indian cities.[NEWLINE]Revolt in Kanpur.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_HAD_SHIPS_ARRIVE</Tag>
+		<English>New American reinforcements have arrived in the Pacific.</English>
+		<French>New American reinforcements have arrived in the Pacific.</French>
+		<German>New American reinforcements have arrived in the Pacific.</German>
+		<Italian>New American reinforcements have arrived in the Pacific.</Italian>
+		<Spanish>New American reinforcements have arrived in the Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_HAD_AWAKENING</Tag>
+		<English>Following the attack on Pearl Harbor, droves of Americans are enlisting in the military.</English>
+		<French>Following the attack on Pearl Harbor, droves of Americans are enlisting in the military.</French>
+		<German>Following the attack on Pearl Harbor, droves of Americans are enlisting in the military.</German>
+		<Italian>Following the attack on Pearl Harbor, droves of Americans are enlisting in the military.</Italian>
+		<Spanish>Following the attack on Pearl Harbor, droves of Americans are enlisting in the military.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRITAIN_HAD_SHIPS_ARRIVE</Tag>
+		<English>New British reinforcements have arrived in the Pacific.</English>
+		<French>New British reinforcements have arrived in the Pacific.</French>
+		<German>New British reinforcements have arrived in the Pacific.</German>
+		<Italian>New British reinforcements have arrived in the Pacific.</Italian>
+		<Spanish>New British reinforcements have arrived in the Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRITAIN_INDIA_LAND</Tag>
+		<English>New British divisions have arrived in India.</English>
+		<French>New British divisions have arrived in India.</French>
+		<German>New British divisions have arrived in India.</German>
+		<Italian>New British divisions have arrived in India.</Italian>
+		<Spanish>New British divisions have arrived in India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_HOME_ISLAND_REINFORCEMENTS</Tag>
+		<English>New Japanese divisions are being raised in the Home Islands to counter the Allied advance.</English>
+		<French>New Japanese divisions are being raised in the Home Islands to counter the Allied advance.</French>
+		<German>New Japanese divisions are being raised in the Home Islands to counter the Allied advance.</German>
+		<Italian>New Japanese divisions are being raised in the Home Islands to counter the Allied advance.</Italian>
+		<Spanish>New Japanese divisions are being raised in the Home Islands to counter the Allied advance.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_X_DAY</Tag>
+		<English>Japanese militia units are being mobilized following the invasion of the Home Islands.</English>
+		<French>Japanese militia units are being mobilized following the invasion of the Home Islands.</French>
+		<German>Japanese militia units are being mobilized following the invasion of the Home Islands.</German>
+		<Italian>Japanese militia units are being mobilized following the invasion of the Home Islands.</Italian>
+		<Spanish>Japanese militia units are being mobilized following the invasion of the Home Islands.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUGUST_STORM</Tag>
+		<English>Russia has begun invading Manchuria.</English>
+		<French>Russia has begun invading Manchuria.</French>
+		<German>Russia has begun invading Manchuria.</German>
+		<Italian>Russia has begun invading Manchuria.</Italian>
+		<Spanish>Russia has begun invading Manchuria.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONUS_INVASION</Tag>
+		<English>Following the Japanese landings, American National Guard units are being transferred to the Pacific coast.</English>
+		<French>Following the Japanese landings, American National Guard units are being transferred to the Pacific coast.</French>
+		<German>Following the Japanese landings, American National Guard units are being transferred to the Pacific coast.</German>
+		<Italian>Following the Japanese landings, American National Guard units are being transferred to the Pacific coast.</Italian>
+		<Spanish>Following the Japanese landings, American National Guard units are being transferred to the Pacific coast.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INA_FORMATION</Tag>
+		<English>Japan has begun forming an "Indian National Army" to fight British imperialism in Asia.</English>
+		<French>Japan has begun forming an "Indian National Army" to fight British imperialism in Asia.</French>
+		<German>Japan has begun forming an "Indian National Army" to fight British imperialism in Asia.</German>
+		<Italian>Japan has begun forming an "Indian National Army" to fight British imperialism in Asia.</Italian>
+		<Spanish>Japan has begun forming an "Indian National Army" to fight British imperialism in Asia.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INA_FORMATION_2</Tag>
+		<English>New recruits have joined the Indian National Army.</English>
+		<French>New recruits have joined the Indian National Army.</French>
+		<German>New recruits have joined the Indian National Army.</German>
+		<Italian>New recruits have joined the Indian National Army.</Italian>
+		<Spanish>New recruits have joined the Indian National Army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUS_DIV_RECALLED</Tag>
+		<English>Australian divisions have been recalled to the Pacific.</English>
+		<French>Australian divisions have been recalled to the Pacific.</French>
+		<German>Australian divisions have been recalled to the Pacific.</German>
+		<Italian>Australian divisions have been recalled to the Pacific.</Italian>
+		<Spanish>Australian divisions have been recalled to the Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUS_9TH_DIV_RECALLED</Tag>
+		<English>The 9th Australian Division has arrived in the Pacific.</English>
+		<French>The 9th Australian Division has arrived in the Pacific.</French>
+		<German>The 9th Australian Division has arrived in the Pacific.</German>
+		<Italian>The 9th Australian Division has arrived in the Pacific.</Italian>
+		<Spanish>The 9th Australian Division has arrived in the Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUS_6TH_7TH_DIV_RECALLED</Tag>
+		<English>Australian 6th and 7th divisions arrive in the Pacific.</English>
+		<French>Australian 6th and 7th divisions arrive in the Pacific.</French>
+		<German>Australian 6th and 7th divisions arrive in the Pacific.</German>
+		<Italian>Australian 6th and 7th divisions arrive in the Pacific.</Italian>
+		<Spanish>Australian 6th and 7th divisions arrive in the Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUS_9TH_ARRIVES</Tag>
+		<English>9th Australian Division arrives in the Pacific.</English>
+		<French>9th Australian Division arrives in the Pacific.</French>
+		<German>9th Australian Division arrives in the Pacific.</German>
+		<Italian>9th Australian Division arrives in the Pacific.</Italian>
+		<Spanish>9th Australian Division arrives in the Pacific.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_CV_SAN_DIEGO</Tag>
+		<English>New aircraft carriers arrive near San Diego.</English>
+		<French>New aircraft carriers arrive near San Diego.</French>
+		<German>New aircraft carriers arrive near San Diego.</German>
+		<Italian>New aircraft carriers arrive near San Diego.</Italian>
+		<Spanish>New aircraft carriers arrive near San Diego.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_INFAMY</Tag>
+		<English>This date will live in infamy.</English>
+		<French>This date will live in infamy.</French>
+		<German>This date will live in infamy.</German>
+		<Italian>This date will live in infamy.</Italian>
+		<Spanish>This date will live in infamy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRITAIN_SHIPS_ARRIVE_CEYLON</Tag>
+		<English>New ships arrive near Ceylon.</English>
+		<French>New ships arrive near Ceylon.</French>
+		<German>New ships arrive near Ceylon.</German>
+		<Italian>New ships arrive near Ceylon.</Italian>
+		<Spanish>New ships arrive near Ceylon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRITAIN_DIVISIONS_ARRIVE_INDIA</Tag>
+		<English>New divisions arrive in India.</English>
+		<French>New divisions arrive in India.</French>
+		<German>New divisions arrive in India.</German>
+		<Italian>New divisions arrive in India.</Italian>
+		<Spanish>New divisions arrive in India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_MUST_DEFEND_HOMELAND</Tag>
+		<English>We must defend our homeland from the invaders.</English>
+		<French>We must defend our homeland from the invaders.</French>
+		<German>We must defend our homeland from the invaders.</German>
+		<Italian>We must defend our homeland from the invaders.</Italian>
+		<Spanish>We must defend our homeland from the invaders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_X_DAY_LANDINGS</Tag>
+		<English>Expel the barbarian!</English>
+		<French>Expel the barbarian!</French>
+		<German>Expel the barbarian!</German>
+		<Italian>Expel the barbarian!</Italian>
+		<Spanish>Expel the barbarian!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RUSSIA_DOW_JAPAN</Tag>
+		<English>Russia declares war on Japan.</English>
+		<French>Russia declares war on Japan.</French>
+		<German>Russia declares war on Japan.</German>
+		<Italian>Russia declares war on Japan.</Italian>
+		<Spanish>Russia declares war on Japan.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_MOBILIZE_NATL_GUARD</Tag>
+		<English>Mobilize the National Guard!</English>
+		<French>Mobilize the National Guard!</French>
+		<German>Mobilize the National Guard!</German>
+		<Italian>Mobilize the National Guard!</Italian>
+		<Spanish>Mobilize the National Guard!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_DO_INA1</Tag>
+		<English>Put them into service with the Imperial Army.</English>
+		<French>Put them into service with the Imperial Army.</French>
+		<German>Put them into service with the Imperial Army.</German>
+		<Italian>Put them into service with the Imperial Army.</Italian>
+		<Spanish>Put them into service with the Imperial Army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_DO_INA2</Tag>
+		<English>Continue with Indian recruitment.</English>
+		<French>Continue with Indian recruitment.</French>
+		<German>Continue with Indian recruitment.</German>
+		<Italian>Continue with Indian recruitment.</Italian>
+		<Spanish>Continue with Indian recruitment.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_GREATLY_STRENGTHEN_FLEET</Tag>
+		<English>This will greatly strengthen our fleet.</English>
+		<French>This will greatly strengthen our fleet.</French>
+		<German>This will greatly strengthen our fleet.</German>
+		<Italian>This will greatly strengthen our fleet.</Italian>
+		<Spanish>This will greatly strengthen our fleet.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_USA_HORNET_CALIFORNIA</Tag>
+		<English>USS Hornet arrives off California with a special cargo of modified B-25s.</English>
+		<French>USS Hornet arrives off California with a special cargo of modified B-25s.</French>
+		<German>USS Hornet arrives off California with a special cargo of modified B-25s.</German>
+		<Italian>USS Hornet arrives off California with a special cargo of modified B-25s.</Italian>
+		<Spanish>USS Hornet arrives off California with a special cargo of modified B-25s.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_DO_DIVINE_WIND</Tag>
+		<English>We must defend our homeland.</English>
+		<French>We must defend our homeland.</French>
+		<German>We must defend our homeland.</German>
+		<Italian>We must defend our homeland.</Italian>
+		<Spanish>We must defend our homeland.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_CHINESE_PARTISANS</Tag>
+		<English>Chinese partisans have organized a guerrilla movement near %s2_city.</English>
+		<French>Chinese partisans have organized a guerrilla movement near %s2_city.</French>
+		<German>Chinese partisans have organized a guerrilla movement near %s2_city.</German>
+		<Italian>Chinese partisans have organized a guerrilla movement near %s2_city.</Italian>
+		<Spanish>Chinese partisans have organized a guerrilla movement near %s2_city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_CHINESE_PARTISANS</Tag>
+		<English>Garrison commanders in %s2_city report a conspicuous rise in local partisan activity. Chinese guerrillas are harassing our supply lines.</English>
+		<French>Garrison commanders in %s2_city report a conspicuous rise in local partisan activity. Chinese guerrillas are harassing our supply lines.</French>
+		<German>Garrison commanders in %s2_city report a conspicuous rise in local partisan activity. Chinese guerrillas are harassing our supply lines.</German>
+		<Italian>Garrison commanders in %s2_city report a conspicuous rise in local partisan activity. Chinese guerrillas are harassing our supply lines.</Italian>
+		<Spanish>Garrison commanders in %s2_city report a conspicuous rise in local partisan activity. Chinese guerrillas are harassing our supply lines.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_CHINESE_PARTISANS_1</Tag>
+		<English>Do what we can to clear out these bandits.</English>
+		<French>Do what we can to clear out these bandits.</French>
+		<German>Do what we can to clear out these bandits.</German>
+		<Italian>Do what we can to clear out these bandits.</Italian>
+		<Spanish>Do what we can to clear out these bandits.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_CHINESE_PARTISANS_HELP_1</Tag>
+		<English>Enemy infantry spawn near the city.</English>
+		<French>Enemy infantry spawn near the city.</French>
+		<German>Enemy infantry spawn near the city.</German>
+		<Italian>Enemy infantry spawn near the city.</Italian>
+		<Spanish>Enemy infantry spawn near the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_JAPANESE_SURRENDER</Tag>
+		<English>[COLOR_POSITIVE_TEXT]V-J Day! The Japanese have surrendered![COLOR_REVERT]</English>
+		<French>[COLOR_POSITIVE_TEXT]V-J Day! The Japanese have surrendered![COLOR_REVERT]</French>
+		<German>[COLOR_POSITIVE_TEXT]V-J Day! The Japanese have surrendered![COLOR_REVERT]</German>
+		<Italian>[COLOR_POSITIVE_TEXT]V-J Day! The Japanese have surrendered![COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_POSITIVE_TEXT]V-J Day! The Japanese have surrendered![COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPANESE_SURRENDER</Tag>
+		<English>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</English>
+		<French>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</French>
+		<German>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</German>
+		<Italian>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</Italian>
+		<Spanish>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPANESE_SURRENDER_1</Tag>
+		<English>Surrender to the Allies.</English>
+		<French>Surrender to the Allies.</French>
+		<German>Surrender to the Allies.</German>
+		<Italian>Surrender to the Allies.</Italian>
+		<Spanish>Surrender to the Allies.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPANESE_SURRENDER_2</Tag>
+		<English>Fight to the bitter end!</English>
+		<French>Fight to the bitter end!</French>
+		<German>Fight to the bitter end!</German>
+		<Italian>Fight to the bitter end!</Italian>
+		<Spanish>Fight to the bitter end!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_1</Tag>
+		<English>Game over!</English>
+		<French>Game over!</French>
+		<German>Game over!</German>
+		<Italian>Game over!</Italian>
+		<Spanish>Game over!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_FALL_OF_HAWAII</Tag>
+		<English>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</English>
+		<French>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</French>
+		<German>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</German>
+		<Italian>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</Italian>
+		<Spanish>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FALL_OF_HAWAII</Tag>
+		<English>[TAB]The fall of Hawaii has thrown the U.S. West Coast into chaos. Citizens are panicking as rumors of Japanese plans to invade California spread wildly. While senior military officials have dismissed this as beyond the enemy's logistical capacity, they are deeply concerned about hostile aircraft and submarines operating so close to the homeland. Something must be done to turn the tide -- soon.</English>
+		<French>[TAB]The fall of Hawaii has thrown the U.S. West Coast into chaos. Citizens are panicking as rumors of Japanese plans to invade California spread wildly. While senior military officials have dismissed this as beyond the enemy's logistical capacity, they are deeply concerned about hostile aircraft and submarines operating so close to the homeland. Something must be done to turn the tide -- soon.</French>
+		<German>[TAB]The fall of Hawaii has thrown the U.S. West Coast into chaos. Citizens are panicking as rumors of Japanese plans to invade California spread wildly. While senior military officials have dismissed this as beyond the enemy's logistical capacity, they are deeply concerned about hostile aircraft and submarines operating so close to the homeland. Something must be done to turn the tide -- soon.</German>
+		<Italian>[TAB]The fall of Hawaii has thrown the U.S. West Coast into chaos. Citizens are panicking as rumors of Japanese plans to invade California spread wildly. While senior military officials have dismissed this as beyond the enemy's logistical capacity, they are deeply concerned about hostile aircraft and submarines operating so close to the homeland. Something must be done to turn the tide -- soon.</Italian>
+		<Spanish>[TAB]The fall of Hawaii has thrown the U.S. West Coast into chaos. Citizens are panicking as rumors of Japanese plans to invade California spread wildly. While senior military officials have dismissed this as beyond the enemy's logistical capacity, they are deeply concerned about hostile aircraft and submarines operating so close to the homeland. Something must be done to turn the tide -- soon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FALL_OF_HAWAII_1</Tag>
+		<English>Strengthen coastal defenses and prepare regular anti-submarine patrols.</English>
+		<French>Strengthen coastal defenses and prepare regular anti-submarine patrols.</French>
+		<German>Strengthen coastal defenses and prepare regular anti-submarine patrols.</German>
+		<Italian>Strengthen coastal defenses and prepare regular anti-submarine patrols.</Italian>
+		<Spanish>Strengthen coastal defenses and prepare regular anti-submarine patrols.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_CONVOY_SUNK</Tag>
+		<English>A large %s1_civ_adjective convoy was attacked and sunk en route to its destination.</English>
+		<French>A large %s1_civ_adjective convoy was attacked and sunk en route to its destination.</French>
+		<German>A large %s1_civ_adjective convoy was attacked and sunk en route to its destination.</German>
+		<Italian>A large %s1_civ_adjective convoy was attacked and sunk en route to its destination.</Italian>
+		<Spanish>A large %s1_civ_adjective convoy was attacked and sunk en route to its destination.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_CONVOY_SUNK_1</Tag>
+		<English>One of our convoys ferrying supplies to the front was attacked by enemy submarines. Most of the ships were either badly damaged or sunk.</English>
+		<French>One of our convoys ferrying supplies to the front was attacked by enemy submarines. Most of the ships were either badly damaged or sunk.</French>
+		<German>One of our convoys ferrying supplies to the front was attacked by enemy submarines. Most of the ships were either badly damaged or sunk.</German>
+		<Italian>One of our convoys ferrying supplies to the front was attacked by enemy submarines. Most of the ships were either badly damaged or sunk.</Italian>
+		<Spanish>One of our convoys ferrying supplies to the front was attacked by enemy submarines. Most of the ships were either badly damaged or sunk.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_CONVOY_SUNK_1</Tag>
+		<English>This cannot happen. Organize a new convoy to replace the lost supplies.</English>
+		<French>This cannot happen. Organize a new convoy to replace the lost supplies.</French>
+		<German>This cannot happen. Organize a new convoy to replace the lost supplies.</German>
+		<Italian>This cannot happen. Organize a new convoy to replace the lost supplies.</Italian>
+		<Spanish>This cannot happen. Organize a new convoy to replace the lost supplies.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_CONVOY_SUNK_HELP_1</Tag>
+		<English>-50% production progress in the city.</English>
+		<French>-50% production progress in the city.</French>
+		<German>-50% production progress in the city.</German>
+		<Italian>-50% production progress in the city.</Italian>
+		<Spanish>-50% production progress in the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_CHINA_1</Tag>
+		<English>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</English>
+		<French>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</French>
+		<German>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</German>
+		<Italian>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</Italian>
+		<Spanish>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_1</Tag>
+		<English>Send more supplies to China.</English>
+		<French>Send more supplies to China.</French>
+		<German>Send more supplies to China.</German>
+		<Italian>Send more supplies to China.</Italian>
+		<Spanish>Send more supplies to China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_2</Tag>
+		<English>Not this time.</English>
+		<French>Not this time.</French>
+		<German>Not this time.</German>
+		<Italian>Not this time.</Italian>
+		<Spanish>Not this time.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_CHINA_ARRIVES</Tag>
+		<English>New Lend-Lease supplies have arrived in China.</English>
+		<French>New Lend-Lease supplies have arrived in China.</French>
+		<German>New Lend-Lease supplies have arrived in China.</German>
+		<Italian>New Lend-Lease supplies have arrived in China.</Italian>
+		<Spanish>New Lend-Lease supplies have arrived in China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_LEND_LEASE_CHINA_ARRIVES_1</Tag>
+		<English>A new caravan of Lend-Lease supplies is being organized by the United States. What type of equipment should we request?</English>
+		<French>A new caravan of Lend-Lease supplies is being organized by the United States. What type of equipment should we request?</French>
+		<German>A new caravan of Lend-Lease supplies is being organized by the United States. What type of equipment should we request?</German>
+		<Italian>A new caravan of Lend-Lease supplies is being organized by the United States. What type of equipment should we request?</Italian>
+		<Spanish>A new caravan of Lend-Lease supplies is being organized by the United States. What type of equipment should we request?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_ARRIVES_1</Tag>
+		<English>Artillery</English>
+		<French>Artillery</French>
+		<German>Artillery</German>
+		<Italian>Artillery</Italian>
+		<Spanish>Artillery</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_ARRIVES_2</Tag>
+		<English>Fighter Planes</English>
+		<French>Fighter Planes</French>
+		<German>Fighter Planes</German>
+		<Italian>Fighter Planes</Italian>
+		<Spanish>Fighter Planes</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MAGIC</Tag>
+		<English>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</English>
+		<French>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</French>
+		<German>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</German>
+		<Italian>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</Italian>
+		<Spanish>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MAGIC_1</Tag>
+		<English>Maybe we can ambush them.</English>
+		<French>Maybe we can ambush them.</French>
+		<German>Maybe we can ambush them.</German>
+		<Italian>Maybe we can ambush them.</Italian>
+		<Spanish>Maybe we can ambush them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_HELP_MAGIC_1</Tag>
+		<English>Joseph Rochefort arrives.[NEWLINE]American carrier groups temporarily receive the Surprise promotion.[NEWLINE]One Japanese carrier task force is located.</English>
+		<French>Joseph Rochefort arrives.[NEWLINE]American carrier groups temporarily receive the Surprise promotion.[NEWLINE]One Japanese carrier task force is located.</French>
+		<German>Joseph Rochefort arrives.[NEWLINE]American carrier groups temporarily receive the Surprise promotion.[NEWLINE]One Japanese carrier task force is located.</German>
+		<Italian>Joseph Rochefort arrives.[NEWLINE]American carrier groups temporarily receive the Surprise promotion.[NEWLINE]One Japanese carrier task force is located.</Italian>
+		<Spanish>Joseph Rochefort arrives.[NEWLINE]American carrier groups temporarily receive the Surprise promotion.[NEWLINE]One Japanese carrier task force is located.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPAN_CVL_CONVERSION_1</Tag>
+		<English>After most of its large fleet carriers had been sunk, the Japanese Navy began converting smaller vessels, such as seaplane tenders and cruisers, to light carriers. The third Yamato-class battleship (Shinano) also underwent conversion to a large carrier midway through her construction, but was sunk by a submarine just ten days after being commissioned.</English>
+		<French>After most of its large fleet carriers had been sunk, the Japanese Navy began converting smaller vessels, such as seaplane tenders and cruisers, to light carriers. The third Yamato-class battleship (Shinano) also underwent conversion to a large carrier midway through her construction, but was sunk by a submarine just ten days after being commissioned.</French>
+		<German>After most of its large fleet carriers had been sunk, the Japanese Navy began converting smaller vessels, such as seaplane tenders and cruisers, to light carriers. The third Yamato-class battleship (Shinano) also underwent conversion to a large carrier midway through her construction, but was sunk by a submarine just ten days after being commissioned.</German>
+		<Italian>After most of its large fleet carriers had been sunk, the Japanese Navy began converting smaller vessels, such as seaplane tenders and cruisers, to light carriers. The third Yamato-class battleship (Shinano) also underwent conversion to a large carrier midway through her construction, but was sunk by a submarine just ten days after being commissioned.</Italian>
+		<Spanish>After most of its large fleet carriers had been sunk, the Japanese Navy began converting smaller vessels, such as seaplane tenders and cruisers, to light carriers. The third Yamato-class battleship (Shinano) also underwent conversion to a large carrier midway through her construction, but was sunk by a submarine just ten days after being commissioned.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_CVL_1</Tag>
+		<English>Recommission the Chitose and Chiyoda.</English>
+		<French>Recommission the Chitose and Chiyoda.</French>
+		<German>Recommission the Chitose and Chiyoda.</German>
+		<Italian>Recommission the Chitose and Chiyoda.</Italian>
+		<Spanish>Recommission the Chitose and Chiyoda.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MUSASHI</Tag>
+		<English>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy.</English>
+		<French>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy.</French>
+		<German>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy.</German>
+		<Italian>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy.</Italian>
+		<Spanish>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_MUSASHI_1</Tag>
+		<English>Commission the Musashi.</English>
+		<French>Commission the Musashi.</French>
+		<German>Commission the Musashi.</German>
+		<Italian>Commission the Musashi.</Italian>
+		<Spanish>Commission the Musashi.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_JAPAN_CVL_CONVERSION_2</Tag>
+		<English>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</English>
+		<French>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</French>
+		<German>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</German>
+		<Italian>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</Italian>
+		<Spanish>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_JUNYO_1</Tag>
+		<English>Commission the Junyo.</English>
+		<French>Commission the Junyo.</French>
+		<German>Commission the Junyo.</German>
+		<Italian>Commission the Junyo.</Italian>
+		<Spanish>Commission the Junyo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_HIYO_1</Tag>
+		<English>Commission the Hiyo.</English>
+		<French>Commission the Hiyo.</French>
+		<German>Commission the Hiyo.</German>
+		<Italian>Commission the Hiyo.</Italian>
+		<Spanish>Commission the Hiyo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_GERMAN_SUBS</Tag>
+		<English>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</English>
+		<French>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</French>
+		<German>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</German>
+		<Italian>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</Italian>
+		<Spanish>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GERMAN_SUBS_1</Tag>
+		<English>German submarines arrive.</English>
+		<French>German submarines arrive.</French>
+		<German>German submarines arrive.</German>
+		<Italian>German submarines arrive.</Italian>
+		<Spanish>German submarines arrive.</Spanish>
+	</TEXT>
+</Civ4GameText>

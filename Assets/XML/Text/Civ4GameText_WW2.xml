@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by lcollins (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Cities -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WWIIPAC_DESC</Tag>
+		<English>War has been declared! It is December 1941, and the "peaceful" Pacific Ocean is about to witness the full fury of air, naval and land warfare during World War II. A military-rich but resource-poor Japan has dangerous assault forces poised to attack complacent Allied bases in Malaya and the Philippines. Far to the northeast, near Hawaii, a powerful Japanese naval-air strike force is within range of the "unsuspecting" U.S. fleet stationed near Honolulu.</English>
+		<French>War has been declared! It is December 1941, and the "peaceful" Pacific Ocean is about to witness the full fury of air, naval and land warfare during World War II. A military-rich but resource-poor Japan has dangerous assault forces poised to attack complacent Allied bases in Malaya and the Philippines. Far to the northeast, near Hawaii, a powerful Japanese naval-air strike force is within range of the "unsuspecting" U.S. fleet stationed near Honolulu.</French>
+		<German>War has been declared! It is December 1941, and the "peaceful" Pacific Ocean is about to witness the full fury of air, naval and land warfare during World War II. A military-rich but resource-poor Japan has dangerous assault forces poised to attack complacent Allied bases in Malaya and the Philippines. Far to the northeast, near Hawaii, a powerful Japanese naval-air strike force is within range of the "unsuspecting" U.S. fleet stationed near Honolulu.</German>
+		<Italian>War has been declared! It is December 1941, and the "peaceful" Pacific Ocean is about to witness the full fury of air, naval and land warfare during World War II. A military-rich but resource-poor Japan has dangerous assault forces poised to attack complacent Allied bases in Malaya and the Philippines. Far to the northeast, near Hawaii, a powerful Japanese naval-air strike force is within range of the "unsuspecting" U.S. fleet stationed near Honolulu.</Italian>
+		<Spanish>War has been declared! It is December 1941, and the "peaceful" Pacific Ocean is about to witness the full fury of air, naval and land warfare during World War II. A military-rich but resource-poor Japan has dangerous assault forces poised to attack complacent Allied bases in Malaya and the Philippines. Far to the northeast, near Hawaii, a powerful Japanese naval-air strike force is within range of the "unsuspecting" U.S. fleet stationed near Honolulu.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_CITY_SIZE</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires a city size of at least %d1_Num[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Requires a city size of at least %d1_Num[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Requires a city size of at least %d1_Num[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Requires a city size of at least %d1_Num[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Requires a city size of at least %d1_Num[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BOMBARD_DEFENSE_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Damage to Defenses from Bombardment (Except vs. Mechanized Units)</English>
+		<French>[ICON_BULLET]%D1_Mod%% Damage to Defenses from Bombardment (Except vs. Mechanized Units)</French>
+		<German>[ICON_BULLET]%D1_Mod%% Damage to Defenses from Bombardment (Except vs. Mechanized Units)</German>
+		<Italian>[ICON_BULLET]%D1_Mod%% Damage to Defenses from Bombardment (Except vs. Mechanized Units)</Italian>
+		<Spanish>[ICON_BULLET]%D1_Mod%% Damage to Defenses from Bombardment (Except vs. Mechanized Units)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DEFENSE_MOD</Tag>
+		<English>[ICON_BULLET]%d1_Mod%% Defense (Except vs. Mechanized Units)</English>
+		<French>[ICON_BULLET]%d1_Mod%% Defense (Except vs. Mechanized Units)</French>
+		<German>[ICON_BULLET]%d1_Mod%% Defense (Except vs. Mechanized Units)</German>
+		<Italian>[ICON_BULLET]%d1_Mod%% Defense (Except vs. Mechanized Units)</Italian>
+		<Spanish>[ICON_BULLET]%d1_Mod%% Defense (Except vs. Mechanized Units)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_BOMBING_TEXT</Tag>
+		<English>Airbomb Missions</English>
+		<French>Missions de bombardement a&#233;rien</French>
+		<German>
+			<Text>Luftbombardierungsmissionen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>Missioni di bombardamento</Italian>
+		<Spanish>Misiones de bombardeo a&#233;reo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB1</Tag>
+		<English>Airbomb Defenses</English>
+		<French>Bombardement de d&#233;fenses</French>
+		<German>Luftbombardierung Verteidigungen</German>
+		<Italian>Bombarda difese</Italian>
+		<Spanish>Bombardear defensas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB2</Tag>
+		<English>Airbomb Buildings</English>
+		<French>Bombardement de b&#226;timents</French>
+		<German>Luftbombardierung Geb&#228;ude</German>
+		<Italian>Bombarda edifici</Italian>
+		<Spanish>Bombardear edificios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB3</Tag>
+		<English>Airbomb Factories</English>
+		<French>Bombardement d'usines</French>
+		<German>Luftbombardierung Fabriken</German>
+		<Italian>Bombarda fabbriche</Italian>
+		<Spanish>Bombardear f&#225;bricas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB4</Tag>
+		<English>Port Airbomb</English>
+		<French>Port Airbomb</French>
+		<German>Port Airbomb</German>
+		<Italian>Port Airbomb</Italian>
+		<Spanish>Port Airbomb</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB5</Tag>
+		<English>Strategic Airbomb</English>
+		<French>Strategic Airbomb</French>
+		<German>Strategic Airbomb</German>
+		<Italian>Strategic Airbomb</Italian>
+		<Spanish>Strategic Airbomb</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB1</Tag>
+		<English>Airbomb Defenses</English>
+		<French>Bombardement de d&#233;fenses</French>
+		<German>Luftbombardierung Verteidigungen</German>
+		<Italian>Bombarda difese</Italian>
+		<Spanish>Bombardear defensas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB2</Tag>
+		<English>Airbomb Buildings</English>
+		<French>Bombardement de b&#226;timents</French>
+		<German>Luftbombardierung Geb&#228;ude</German>
+		<Italian>Bombarda edifici</Italian>
+		<Spanish>Bombardear edificios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB3</Tag>
+		<English>Airbomb Factories</English>
+		<French>Bombardement d'usines</French>
+		<German>Luftbombardierung Fabriken</German>
+		<Italian>Bombarda fabbriche</Italian>
+		<Spanish>Bombardear f&#225;bricas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB5</Tag>
+		<English>Strategic Airbomb</English>
+		<French>Strategic Airbomb</French>
+		<German>Strategic Airbomb</German>
+		<Italian>Strategic Airbomb</Italian>
+		<Spanish>Strategic Airbomb</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_BOMBING_PEDIA</Tag>
+		<English>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. "Airbomb defenses" allows you to bombard plot improvements or city defense percentage. "Airbomb buildings" allows you to attempt to destroy one of the city's buildings. "Airbomb Factories" allows you to attempt to destroy one of the city's production buildings. "Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her. "Strategic Airbomb" allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</English>
+		<French>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. "Airbomb defenses" allows you to bombard plot improvements or city defense percentage. "Airbomb buildings" allows you to attempt to destroy one of the city's buildings. "Airbomb Factories" allows you to attempt to destroy one of the city's production buildings. "Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her. "Strategic Airbomb" allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</French>
+		<German>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. "Airbomb defenses" allows you to bombard plot improvements or city defense percentage. "Airbomb buildings" allows you to attempt to destroy one of the city's buildings. "Airbomb Factories" allows you to attempt to destroy one of the city's production buildings. "Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her. "Strategic Airbomb" allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</German>
+		<Italian>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. "Airbomb defenses" allows you to bombard plot improvements or city defense percentage. "Airbomb buildings" allows you to attempt to destroy one of the city's buildings. "Airbomb Factories" allows you to attempt to destroy one of the city's production buildings. "Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her. "Strategic Airbomb" allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Airbomb Missions[\H1][PARAGRAPH:2]There are five different air-bombing missions for air units. "Airbomb defenses" allows you to bombard plot improvements or city defense percentage. "Airbomb buildings" allows you to attempt to destroy one of the city's buildings. "Airbomb Factories" allows you to attempt to destroy one of the city's production buildings. "Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her. "Strategic Airbomb" allows you to attempt to damage the current production project of the city.  The airbomb missions are all subject to air interceptions.[PARAGRAPH:2]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB1_HELP</Tag>
+		<English>"Airbomb defenses" allows you to bombard plot improvements or city defense percentage.</English>
+		<French>"Airbomb defenses" allows you to bombard plot improvements or city defense percentage.</French>
+		<German>"Airbomb defenses" allows you to bombard plot improvements or city defense percentage.</German>
+		<Italian>"Airbomb defenses" allows you to bombard plot improvements or city defense percentage.</Italian>
+		<Spanish>"Airbomb defenses" allows you to bombard plot improvements or city defense percentage.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB2_HELP</Tag>
+		<English>"Airbomb buildings" allows you to attempt to destroy one of the city's buildings.</English>
+		<French>"Airbomb buildings" allows you to attempt to destroy one of the city's buildings.</French>
+		<German>"Airbomb buildings" allows you to attempt to destroy one of the city's buildings.</German>
+		<Italian>"Airbomb buildings" allows you to attempt to destroy one of the city's buildings.</Italian>
+		<Spanish>"Airbomb buildings" allows you to attempt to destroy one of the city's buildings.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB3_HELP</Tag>
+		<English>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</English>
+		<French>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</French>
+		<German>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</German>
+		<Italian>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</Italian>
+		<Spanish>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB4_HELP</Tag>
+		<English>"Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her.</English>
+		<French>"Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her.</French>
+		<German>"Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her.</German>
+		<Italian>"Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her.</Italian>
+		<Spanish>"Port airbomb" allows you to attempt to damage a ship in the port, with a chance to sink her.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB5_HELP</Tag>
+		<English>"Strategic Airbomb" allows you to attempt to damage the current production project of the city.</English>
+		<French>"Strategic Airbomb" allows you to attempt to damage the current production project of the city.</French>
+		<German>"Strategic Airbomb" allows you to attempt to damage the current production project of the city.</German>
+		<Italian>"Strategic Airbomb" allows you to attempt to damage the current production project of the city.</Italian>
+		<Spanish>"Strategic Airbomb" allows you to attempt to damage the current production project of the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB1_HELP</Tag>
+		<English>Select an air unit that can airbomb, select the airbomb defense mission, then click on the target city to reduce defense, or target improvement to destroy it.</English>
+		<French>Sélectionnez une unité aérienne capable de bombarder, puis la mission de bombardement de défenses. Cliquez ensuite sur la cible pour réduire son pourcentage de défense ou ciblez une amélioration de terrain pour la détruire.</French>
+		<German>Wählen Sie eine Lufteinheit, die Luftbombardierungen durchführen kann, aktivieren Sie die Mission "Luftbombardierung Verteidigungen" und klicken Sie dann auf die Zielstadt, um deren Verteidigung zu schwächen, oder auf eine Modernisierung, um diese zu zerstören.</German>
+		<Italian>Seleziona un'unità aerea in grado di bombardare, quindi Bombarda difese e poi clicca sulla città bersaglio per ridurne le difese, oppure sul miglioramento bersaglio per distruggerlo.</Italian>
+		<Spanish>Se elige una unidad que pueda realizar bombardeos aéreos, la misión de bombardear defensas y se hace clic en la ciudad objetivo (para reducir su defensa) o en la mejora objetivo (para destruirla).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB2_HELP</Tag>
+		<English>Select an air unit that can airbomb, select the airbomb building mission, then click on the target city to attempt to destroy one civil building.</English>
+		<French>Sélectionnez une unité aérienne capable de bombarder, puis la mission de bombardement de bâtiments civils. Cliquez ensuite sur la cible pour tenter de détruire un bâtiment civil.</French>
+		<German>Wählen Sie eine Lufteinheit, die Luftbombardierungen durchführen kann, wählen Sie die Mission "Luftbombardierung Zivile Gebäude" und klicken Sie dann auf die Zielstadt, um zu versuchen, dort ein ziviles Gebäude zu zerstören.</German>
+		<Italian>Seleziona un'unità aerea in grado di bombardare, quindi Bombarda edifici civili, poi clicca sulla città bersaglio per cercare di distruggere un edificio civile.</Italian>
+		<Spanish>Se elige una unidad que pueda realizar bombardeos aéreos, la misión de bombardear edificios civiles y se hace clic en la ciudad objetivo para intentar destruir un edificio civil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB3_HELP</Tag>
+		<English>Select an air unit that can airbomb, select the airbomb production mission, then click on the target city to attempt to destroy one factory.</English>
+		<French>Sélectionnez une unité aérienne capable de bombarder, puis la mission de bombardement d'infrastructure de production. Cliquez ensuite sur la cible pour tenter de détruire une usine.</French>
+		<German>Wählen Sie eine Lufteinheit, die Luftbombardierungen durchführen kann, aktivieren Sie die Mission "Luftbombardierung Produktion" und klicken Sie dann auf die Zielstadt, um zu versuchen, dort eine Fabrik zu zerstören.</German>
+		<Italian>Seleziona un'unità aerea in grado di bombardare, quindi Bombarda produzione, poi clicca sulla città bersaglio per cercare di distruggere una fabbrica.</Italian>
+		<Spanish>Se elige una unidad que pueda realizar bombardeos aéreos, la misión de bombardear fábricas y se hace clic en la ciudad objetivo para intentar destruir una fábrica.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB4_HELP</Tag>
+		<English>Select an air unit that can airbomb, select the port airbomb mission, then click on the target city to damage and attempt to sink a ship.</English>
+		<French>Select an air unit that can airbomb, select the port airbomb mission, then click on the target city to damage and attempt to sink a ship.</French>
+		<German>Select an air unit that can airbomb, select the port airbomb mission, then click on the target city to damage and attempt to sink a ship.</German>
+		<Italian>Select an air unit that can airbomb, select the port airbomb mission, then click on the target city to damage and attempt to sink a ship.</Italian>
+		<Spanish>Select an air unit that can airbomb, select the port airbomb mission, then click on the target city to damage and attempt to sink a ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_AIRBOMB5_HELP</Tag>
+		<English>Select an air unit that can airbomb, select the strategic airbomb mission, then click on the target city to damage the current production project.</English>
+		<French>Select an air unit that can airbomb, select the strategic airbomb mission, then click on the target city to damage the current production project.</French>
+		<German>Select an air unit that can airbomb, select the strategic airbomb mission, then click on the target city to damage the current production project.</German>
+		<Italian>Select an air unit that can airbomb, select the strategic airbomb mission, then click on the target city to damage the current production project.</Italian>
+		<Spanish>Select an air unit that can airbomb, select the strategic airbomb mission, then click on the target city to damage the current production project.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB2SUCCESS</Tag>
+		<English>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</English>
+		<French>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</French>
+		<German>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</German>
+		<Italian>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Italian>
+		<Spanish>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB2SUCCESS</Tag>
+		<English>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</English>
+		<French>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</French>
+		<German>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</German>
+		<Italian>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Italian>
+		<Spanish>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB2FAIL</Tag>
+		<English>You failed to destroy a building in %s1_CityName.</English>
+		<French>You failed to destroy a building in %s1_CityName.</French>
+		<German>You failed to destroy a building in %s1_CityName.</German>
+		<Italian>You failed to destroy a building in %s1_CityName.</Italian>
+		<Spanish>You failed to destroy a building in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB2FAIL</Tag>
+		<English>The enemy has failed to destroy a building in %s1_CityName.</English>
+		<French>The enemy has failed to destroy a building in %s1_CityName.</French>
+		<German>The enemy has failed to destroy a building in %s1_CityName.</German>
+		<Italian>The enemy has failed to destroy a building in %s1_CityName.</Italian>
+		<Spanish>The enemy has failed to destroy a building in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB3SUCCESS</Tag>
+		<English>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</English>
+		<French>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</French>
+		<German>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</German>
+		<Italian>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Italian>
+		<Spanish>You have destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB3SUCCESS</Tag>
+		<English>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</English>
+		<French>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</French>
+		<German>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</German>
+		<Italian>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Italian>
+		<Spanish>The enemy has destroyed a [COLOR_BUILDING_TEXT]%s1_BldgName[COLOR_REVERT] in %s2_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB3FAIL</Tag>
+		<English>You have failed to destroy a production building in %s1_CityName.</English>
+		<French>You have failed to destroy a production building in %s1_CityName.</French>
+		<German>You have failed to destroy a production building in %s1_CityName.</German>
+		<Italian>You have failed to destroy a production building in %s1_CityName.</Italian>
+		<Spanish>You have failed to destroy a production building in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB3FAIL</Tag>
+		<English>The enemy has failed to destroy a production building in %s1_CityName.</English>
+		<French>The enemy has failed to destroy a production building in %s1_CityName.</French>
+		<German>The enemy has failed to destroy a production building in %s1_CityName.</German>
+		<Italian>The enemy has failed to destroy a production building in %s1_CityName.</Italian>
+		<Spanish>The enemy has failed to destroy a production building in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB4SUCCESS</Tag>
+		<English>You have bombed a ship.</English>
+		<French>You have bombed a ship.</French>
+		<German>You have bombed a ship.</German>
+		<Italian>You have bombed a ship.</Italian>
+		<Spanish>You have bombed a ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB4SUCCESS</Tag>
+		<English>The enemy has bombed a ship!</English>
+		<French>The enemy has bombed a ship!</French>
+		<German>The enemy has bombed a ship!</German>
+		<Italian>The enemy has bombed a ship!</Italian>
+		<Spanish>The enemy has bombed a ship!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOUSINK_AIRBOMB4SUCCESS</Tag>
+		<English>You have sunk the %s1_UnitName!</English>
+		<French>You have sunk the %s1_UnitName!</French>
+		<German>You have sunk the %s1_UnitName!</German>
+		<Italian>You have sunk the %s1_UnitName!</Italian>
+		<Spanish>You have sunk the %s1_UnitName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMYSINK_AIRBOMB4SUCCESS</Tag>
+		<English>The enemy has sunk the %s1_UnitName!</English>
+		<French>The enemy has sunk the %s1_UnitName!</French>
+		<German>The enemy has sunk the %s1_UnitName!</German>
+		<Italian>The enemy has sunk the %s1_UnitName!</Italian>
+		<Spanish>The enemy has sunk the %s1_UnitName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB4FAIL</Tag>
+		<English>You have failed to bomb a ship in %s1_CityName.</English>
+		<French>You have failed to bomb a ship in %s1_CityName.</French>
+		<German>You have failed to bomb a ship in %s1_CityName.</German>
+		<Italian>You have failed to bomb a ship in %s1_CityName.</Italian>
+		<Spanish>You have failed to bomb a ship in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB4FAIL</Tag>
+		<English>The enemy has failed to bomb a ship in %s1_CityName.</English>
+		<French>The enemy has failed to bomb a ship in %s1_CityName.</French>
+		<German>The enemy has failed to bomb a ship in %s1_CityName.</German>
+		<Italian>The enemy has failed to bomb a ship in %s1_CityName.</Italian>
+		<Spanish>The enemy has failed to bomb a ship in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB_POP</Tag>
+		<English>Your bombs fell astray and killed some civilians!</English>
+		<French>Your bombs fell astray and killed some civilians!</French>
+		<German>Your bombs fell astray and killed some civilians!</German>
+		<Italian>Your bombs fell astray and killed some civilians!</Italian>
+		<Spanish>Your bombs fell astray and killed some civilians!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB_POP</Tag>
+		<English>The enemy's bombs fell astray and killed some civilians!</English>
+		<French>The enemy's bombs fell astray and killed some civilians!</French>
+		<German>The enemy's bombs fell astray and killed some civilians!</German>
+		<Italian>The enemy's bombs fell astray and killed some civilians!</Italian>
+		<Spanish>The enemy's bombs fell astray and killed some civilians!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB5SUCCESS</Tag>
+		<English>You have successfully damaged production in %s1_CityName.</English>
+		<French>You have successfully damaged production in %s1_CityName.</French>
+		<German>You have successfully damaged production in %s1_CityName.</German>
+		<Italian>You have successfully damaged production in %s1_CityName.</Italian>
+		<Spanish>You have successfully damaged production in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB5SUCCESS</Tag>
+		<English>Production has been damaged in %s1_CityName.</English>
+		<French>Production has been damaged in %s1_CityName.</French>
+		<German>Production has been damaged in %s1_CityName.</German>
+		<Italian>Production has been damaged in %s1_CityName.</Italian>
+		<Spanish>Production has been damaged in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_AIRBOMB5FAIL</Tag>
+		<English>You have failed to damage production in %s1_CityName.</English>
+		<French>You have failed to damage production in %s1_CityName.</French>
+		<German>You have failed to damage production in %s1_CityName.</German>
+		<Italian>You have failed to damage production in %s1_CityName.</Italian>
+		<Spanish>You have failed to damage production in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_AIRBOMB5FAIL</Tag>
+		<English>Production has not been damaged in %s1_CityName.</English>
+		<French>Production has not been damaged in %s1_CityName.</French>
+		<German>Production has not been damaged in %s1_CityName.</German>
+		<Italian>Production has not been damaged in %s1_CityName.</Italian>
+		<Spanish>Production has not been damaged in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_SPACESHIP_PEDIA</Tag>
+		<English>[H1]Spaceship[\H1][PARAGRAPH:2]A space ship? Sounds like Jules Verne science-fiction! And let me guess: it's filled with little green men...</English>
+		<French>[H1]Spaceship[\H1][PARAGRAPH:2]A space ship? Sounds like Jules Verne science-fiction! And let me guess: it's filled with little green men...</French>
+		<German>[H1]Spaceship[\H1][PARAGRAPH:2]A space ship? Sounds like Jules Verne science-fiction! And let me guess: it's filled with little green men...</German>
+		<Italian>[H1]Spaceship[\H1][PARAGRAPH:2]A space ship? Sounds like Jules Verne science-fiction! And let me guess: it's filled with little green men...</Italian>
+		<Spanish>[H1]Spaceship[\H1][PARAGRAPH:2]A space ship? Sounds like Jules Verne science-fiction! And let me guess: it's filled with little green men...</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_VICTORY_PEDIA</Tag>
+		<English>[H1]Victory [\H1][PARAGRAPH:2]There is only one path to victory in World War II in the Pacific: take enough ground and inflict enough casualties on your enemy to force him into surrendering. This can be accomplished by taking every objective city on the map, by having the highest score at the end of the game, or in MP games, by having your opponent(s) resign.[PARAGRAPH:2]Objective cities: Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Kwajalein, Guadalcanal, Midway, Pearl Harbor, San Francisco.</English>
+		<French>[H1]Victory [\H1][PARAGRAPH:2]There is only one path to victory in World War II in the Pacific: take enough ground and inflict enough casualties on your enemy to force him into surrendering. This can be accomplished by taking every objective city on the map, by having the highest score at the end of the game, or in MP games, by having your opponent(s) resign.[PARAGRAPH:2]Objective cities: Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Kwajalein, Guadalcanal, Midway, Pearl Harbor, San Francisco.</French>
+		<German>[H1]Victory [\H1][PARAGRAPH:2]There is only one path to victory in World War II in the Pacific: take enough ground and inflict enough casualties on your enemy to force him into surrendering. This can be accomplished by taking every objective city on the map, by having the highest score at the end of the game, or in MP games, by having your opponent(s) resign.[PARAGRAPH:2]Objective cities: Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Kwajalein, Guadalcanal, Midway, Pearl Harbor, San Francisco.</German>
+		<Italian>[H1]Victory [\H1][PARAGRAPH:2]There is only one path to victory in World War II in the Pacific: take enough ground and inflict enough casualties on your enemy to force him into surrendering. This can be accomplished by taking every objective city on the map, by having the highest score at the end of the game, or in MP games, by having your opponent(s) resign.[PARAGRAPH:2]Objective cities: Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Kwajalein, Guadalcanal, Midway, Pearl Harbor, San Francisco.</Italian>
+		<Spanish>[H1]Victory [\H1][PARAGRAPH:2]There is only one path to victory in World War II in the Pacific: take enough ground and inflict enough casualties on your enemy to force him into surrendering. This can be accomplished by taking every objective city on the map, by having the highest score at the end of the game, or in MP games, by having your opponent(s) resign.[PARAGRAPH:2]Objective cities: Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Kwajalein, Guadalcanal, Midway, Pearl Harbor, San Francisco.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_SCREEN_TARGET_SCORE</Tag>
+		<English>Target objectives: %d1</English>
+		<French>Target objectives : %d1</French>
+		<German>Target objectives: %d1</German>
+		<Italian>Target objectives: %d1</Italian>
+		<Spanish>Target objectives: %d1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IS_RANGE_BOMBARD</Tag>
+		<English>Ranged Bombardment: %d1_BombRange</English>
+		<French>Ranged Bombardment: %d1_BombRange</French>
+		<German>Ranged Bombardment: %d1_BombRange</German>
+		<Italian>Ranged Bombardment: %d1_BombRange</Italian>
+		<Spanish>Ranged Bombardment: %d1_BombRange</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_RBOMBARD_TEXT</Tag>
+		<English>Ranged Bombardment</English>
+		<French>Bombardement à distance</French>
+		<German>Fernbombardierung</German>
+		<Italian>Bombardamento ad area</Italian>
+		<Spanish>Cañoneo de alcance</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_RBOMBARD_PEDIA</Tag>
+		<English>[H1]Ranged Bombardment[\H1][PARAGRAPH:2]Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities.[PARAGRAPH:2]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_BOMBARD_HELP</Tag>
+		<English>[H1]Ranged Bombardment[\H1][PARAGRAPH:2]Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_RBOMBARD</Tag>
+		<English>Ranged Bombardment</English>
+		<French>Bombardement à distance</French>
+		<German>Fernbombardierung</German>
+		<Italian>Bombardamento ad area</Italian>
+		<Spanish>Cañoneo de alcance</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_RBOMBARD_HELP</Tag>
+		<English>Select an artillery unit, select the bombard mission, then click on the plot to bombard.</English>
+		<French>Sélectionnez une unité d'artillerie puis une mission de bombardement. Cliquez ensuite sur la case à bombarder.</French>
+		<German>Wählen Sie eine Artillerieeinheit, aktivieren Sie die Mission "Bombardierung" und klicken Sie dann auf das Geländefeld, das bombardiert werden soll.</German>
+		<Italian>Seleziona un'unità di artiglieria, seleziona il bombardamento, quindi clicca sulla casella da bombardare.</Italian>
+		<Spanish>Se elige una unidad de artillería, una misión de bombardeo y se hace clic en la casilla a bombardear.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GP_BORN_SOMEWHERE</Tag>
+		<English>A Great Person has been born in a far away land!</English>
+		<French>Naissance de %s1_GPName dans un pays lointain !</French>
+		<German>Die Gro&#223;e Pers&#246;nlichkeit %s1_GPName wurde in einem fernen Land geboren!</German>
+		<Italian>%s1_GPName &#232; [NUM1:nato:nata] in una terra lontana!</Italian>
+		<Spanish>%s1_GPName ha nacido en una tierra muy lejana.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HIROHITO_PEDIA</Tag>
+		<English>[H1]Hirohito [\H1][NEWLINE][BOLD]Emperor of Japan [\BOLD][NEWLINE][BOLD]Lived: [\BOLD] 1901 - 1989[NEWLINE][PARAGRAPH:2][BOLD]Background:[\BOLD][NEWLINE][TAB]Born in the Aoyama Palace in Tokyo, Hirohito was the first son of Crown Prince Yoshihito and Crown Princess Sadako. On December 25, 1926, upon the death of his father Yoshihito, he succeeded him to the throne. The first part of Hirohito's reign took place against a background of increasing military power within the government, through both legal and extralegal means. The Imperial Japanese Army and Imperial Japanese Navy had held veto power over the formation of cabinets since 1900, and between 1921 and 1944 there were no fewer than 64 incidents of right-wing political violence.[PARAGRAPH:2]Prior to World War II, Japan invaded Manchuria in 1931 and the rest of China in 1937 in the Second Sino-Japanese War. In the ensuing years, Japan would form alliances with Nazi Germany and Fascist Italy, thus creating the Axis Powers. Ostensibly for the purpose of self-defense and imperial preservation, Japan undertook a series of aggressive military actions in the Pacific which would bring it into conflict with the United States. Japan's relations with the Allied powers, especially America, increasingly deteriorated as new trade embargoes--meant to curb Japan's ability to wage war effectively--were passed. By late 1941 a plan was drawn up by Japan's naval genius, Isoroku Yamamoto, which called for a decisive move against the Allied forces with one swift blow, and on December 7, 1941, World War II broke out in the Pacific. In simultaneous attacks, Japanese forces struck at the US Fleet in Pearl Harbor and began the invasion of Malaysia. From this point, there was no turning back.[PARAGRAPH:2]With the nation now fully committed to the war, Emperor Hirohito took a keen interest in military progress and sought to boost morale. According to Akira Yamada and Akira Fujiwara, the emperor even made major interventions in some military operations. For example, he pressed Sugiyama four times, on January 13 and 21 and February 9 and 26, to increase troop strength and launch an attack of Bataan. On February 9, March 19 and May 29, he ordered the Army Chief of staff to examine the possibilities for an attack on Chungking which led to operation Gogo.[PARAGRAPH:2]As the tide of war gradually began to turn around late 1942 and early 1943, some people argue that the flow of information to the palace gradually began to bear less and less relation to reality, while others suggest that the emperor worked closely with Prime Minister Tojo, continued to be well and accurately briefed by the military, and knew Japan's military position precisely right up to the point of surrender.[PARAGRAPH:2]In early 1945, in the wake of the loss of Leyte, the Emperor began a series of individual meetings with senior government officials to consider the progress of the war. All but one advised continuing. The exception was ex-Prime Minister Fumimaro Konoe, who feared a communist revolution even more than defeat and urged a negotiated surrender. On August 9, 1945, following the atomic bombings of Hiroshima and Nagasaki and the Soviet declaration of war, Hirohito told his advisors to "quickly control the situation" because "the Soviet Union has declared war and today began hostilities against us." On August 10, the cabinet drafted an "Imperial Rescript ending the War" following the emperor's indications that the declaration did not compromise any demand which prejudiced the prerogatives of His Majesty as a Sovereign Ruler, and on August 12, the emperor informed the imperial family of his decision to surrender. The news broke over American radio on August 14, 1945, V-J day, and the formal ceremony ending World War II took place on September 2, in Tokyo harbor aboard the U.S.S. Missouri. Hirohito would continue in his governmental capacity until 1989, the only leader of the Axis Powers to remain alive and in office following the end of the Second World War.[NEWLINE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CHIANG_PEDIA</Tag>
+		<English>[H1]Chiang Kai-shek [\H1][NEWLINE][BOLD]President of the Republic of China [\BOLD][NEWLINE][BOLD]Lived: [\BOLD] 1887 - 1975[NEWLINE][PARAGRAPH:2][BOLD]Background:[\BOLD][NEWLINE][TAB]Born in Xikou, China, Chiang Kai-shek left his country to study in Japan in 1906. After serving in the Japanese army, he returned to China in 1911 after learning of the outbreak of the Wuchang Uprising and fought in the revolution as an artillery officer. Chiang ultimately became a founding member of the Kuomintang, the Chinese Nationalist Party.[PARAGRAPH:2]By 1930, Chiang Kai-shek gained nominal control of China, but his party was too weak to lead and too strong to be overthrown. In 1928, Chiang was named Generalissimo of all Chinese forces and Chairman of the National Government, a post he held until 1932 and later from 1943 until 1948. According to Sun Yat-sen's plans, the Kuomintang was to rebuild China in three steps: military rule, political tutelage, and finally constitutional rule. The ultimate goal of the Kuomintang revolution was democratic rule, which was not feasible in China's fragmented state. Since the Kuomintang had completed the first step of the revolution through its seizure of power in 1928, Chiang's rule thus began the period of political tutelage under the dictatorship of the Kuomintang, to prepare China for the final transitional to constitutional democracy. During this period, many features of a modern, functional Chinese state emerged and developed.[PARAGRAPH:2]After Japan's invasion of Manchuria in 1931, Chiang resigned as Chairman of the National Government. He returned shortly, adopting a slogan "first internal pacification, then external resistance", which meant that the government would first attempt to defeat the Communists before engaging the Japanese directly. But Japan's advance on Shanghai and bombardment of Nanjing in 1932 disrupted Chiang Kai-shek's offensives against Communists. Even though on the surface Chiang seemed more preoccupied with eradicating the communists first, Chiang was preparing to fight an eventual showdown with Japan. During the period from 1931 to the beginning of full-scale war in 1937, the central government under Chiang worked assiduously to expand and modernize its armed forces, build fortifications and communication lines around the country, and develop a viable military industry capable of supporting the war effort.[PARAGRAPH:2]The Second Sino-Japanese War broke out in July 1937. In August of the same year, Chiang sent 500,000 of his best trained and equipped soldiers to defend Shanghai. With about 200,000 Chinese casualties, Chiang lost his political base of Whampoa-trained officers. Although Chiang lost militarily, the battle dispelled Japanese claims that it could conquer China in three months and demonstrated to the Western powers (which occupied parts of the city and invested heavily in it) that the Chinese would not surrender under intense Japanese fire. This was skillful diplomatic maneuvering on the part of Chiang, who knew the city would eventually fall, but wanted to make a strong gesture in order to secure Western military aid for China. By December, the capital city of Nanjing had fallen to the Japanese and Chiang moved the government inland to Chongqing. Devoid of economic and industrial resources, Chiang could not counter-attack and held off the rest of the war preserving whatever territory he still controlled, though his strategy succeeded in stretching Japanese supply lines and bogging down Japanese soldiers in the vast Chinese interior who would otherwise have been sent to conquer southeast Asia and the Pacific islands.[PARAGRAPH:2]With the Attack on Pearl Harbor and the opening of the Pacific War, China became one of the Allied Powers. During and after World War II, Chiang and his American-educated wife Soong May-ling, commonly referred to as "Madame Chiang Kai-shek", held the unwavering support of the United States China Lobby which saw in them the hope of a Christian and democratic China. Chiang Kai-shek's policies were far from democratic, but this remained unknown to the U.S. public due to strong state-imposed censorship in China and self-imposed censorship in the U.S. during the war years and after.[PARAGRAPH:2]In 1945 when Japan surrendered Chiang's Chongqing government was ill-equipped and damaged from fighting the Japanese, which made it difficult to reassert its authority in eastern China. Sometimes it gained cities that were of former Japanese troops which was a deeply unpopular course of action. With American help it was able to reclaim the coastal cities, but the Communists, who were more motivated and disciplined, maintained control of the majority of the countryside in the north. In the early morning of December 10, 1949, Communist troops laid siege to Chengdu, the last KMT occupied city in mainland China, where Chiang Kai-shek and his son Chiang Ching-kuo directed the defense at the Chengdu Central Military Academy. They were evacuated to Taiwan on the same day, forever removing them from the Chinese mainland.[NEWLINE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_WILHELMINA_PEDIA</Tag>
+		<English>[H1]Wilhelmina [\H1][NEWLINE][BOLD]Queen of the Netherlands [\BOLD][NEWLINE][BOLD]Lived: [\BOLD] 1880 - 1962[NEWLINE][PARAGRAPH:2][BOLD]Background:[\BOLD][NEWLINE][TAB]Queen Wilhelmina, Princess of Orange-Nassau, ruled the Netherlands for fifty years, longer than any other Dutch monarch. Her reign saw many turning points in both Dutch and world history: World War I and World War II, the Great Crisis of 1933, as well as the decline of the Netherlands as a major colonial empire. Outside the Netherlands she is primarily remembered for her role in the Second World War, in which she proved to be a great inspiration to the Dutch resistance, as well as a prominent leader of the Dutch government in exile.[PARAGRAPH:2]On 10 May 1940, Nazi Germany invaded the Netherlands, and Queen Wilhelmina and her family fled to the United Kingdom three days later. Queen Wilhelmina had wanted to stay in the Netherlands: she had planned to go to the southern province of Zeeland with her troops in order to coordinate further resistance from the town of Breskens and remain there until help arrived, much as King Albert I of Belgium had done during World War I. She went aboard a British cruiser at The Hague, which was to take her there. However, when she was on board the captain stated that he was forbidden to make contact with the Dutch shore, as Zeeland was under heavy attack from the Luftwaffe and it was too dangerous to return. Wilhelmina then took the decision to go to Britain, planning to return as soon as possible. The Dutch armed forces in the Netherlands, apart from those in Zeeland, surrendered on 14 May. In Britain, Queen Wilhelmina took charge of the Dutch government in exile, setting up a chain of command and immediately communicating a message to her people.[PARAGRAPH:2]Relations between the Dutch government and the Queen were tense, with mutual dislike growing as the war progressed. Wilhelmina went on to be the most prominent figure, owing to her experience and knowledge. She was also very popular and respected among the leaders of the world. The government did not have a parliament to back them and had few employees to assist them. A first test of power came about when the Dutch prime minister, Dirk Jan de Geer, intended to open negotiations with the Nazis for a separate peace, as he believed the Allies would not win. Wilhelmina was against this and sought to remove the prime minister from power. With the aid of a minister, Pieter Gerbrandy, she succeeded.[PARAGRAPH:2]During the war her photograph was a sign of resistance against the Germans. Like Winston Churchill, Queen Wilhelmina broadcast messages to the Dutch people over Radio Oranje. As always, the Queen pulled no punches, calling Adolf Hitler "the arch-enemy of mankind". Her late-night broadcasts were eagerly awaited by her people, who had to hide in order to listen to them illegally. During the war, the Queen was almost killed by a bomb that took the life of several of her guards and severely damaged her country home near South Mimms in England. In 1944 Queen Wilhelmina became only the second woman to be inducted into the Order of the Garter. Churchill described her as the only real man among the governments-in-exile in London.[PARAGRAPH:2]In England she developed ideas about a new political and social life for the Dutch after the liberation. She wanted a strong cabinet formed by people active in the resistance. She dismissed De Geer during the war and installed a prime minister with the approval of other Dutch politicians. The Queen "hated" politicians, instead stating a love for the people. When the Netherlands was liberated in 1945 she was disappointed to see the same political factions taking power as before the war.[PARAGRAPH:2]Following the end of World War II, Queen Wilhelmina made the decision not to return to her palace but move into a mansion in The Hague, where she lived for eight months, and she travelled through the countryside to motivate people, sometimes using a bicycle instead of a car. However, in 1947, while the country was still recovering from World War II, the revolt in the oil-rich Dutch East Indies saw sharp criticism of the Queen by the Dutch economic elite. Her loss of popularity and the forced departure from the East Indies under international pressure led to her abdication soon after. Her daughter, Juliana, succeeded her.[NEWLINE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_BUMTSEND_PEDIA</Tag>
+		<English>[H1]Gonchigiyn Bumtsend[\H1][NEWLINE][BOLD]Chairman of Mongolia[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Background:[\BOLD][NEWLINE][TAB]Gonchigiyn Bumtsend, also Gonchighiyin Bumatsenda (September 11, 1881 - September 23, 1953) was Chairman of the People's Great Hural of Mongolia and thereby head of state of that country from July 1951 until his death. Having participated in the 1921 revolution that established the Mongolian People's Republic, Gonchigiyn Bumtsend was chosen to serve as chairman of the Presidium of the Lower Hural in 1940. He became a member of the country's Politburo three years later, in 1943 and chairman of the Great Hural eight years later. It was an honorary role, with power residing in the hands of the prime minister, Horloogiyn Choybalsan.</English>
+		<French>[H1]Gonchigiyn Bumtsend[\H1][NEWLINE][BOLD]Président du Parlement  de Mongolie[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Biographie :[\BOLD][NEWLINE][TAB]Gonchigiyn Bumtsend ou Gonchighiyin Bumatsenda (11 septembre 1881 - 23 septembre 1953) est Président du Grand Khural de Mongolie (parlement monocaméral) et de fait chef d'Etat de juillet 1951 jusqu'à sa mort. Gonchigiyn Bumtsend participe à la révolution de 1921, qui établit la République Populaire de Mongolie. Il est choisi pour occuper les fonctions de Président du Praesidium en 1940. Il devient membre du Politburo en 1943 et Président du Grand Khural en 1948. Cette fonction est avant tout honorifique, le pouvoir résidant entre les mains du Premier ministre, Horloogiyn Choybalsan.</French>
+		<German>[H1]Gonchigiin Bumtsend[\H1][NEWLINE][BOLD]Staatsoberhaupt der Mongolei[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Hintergrund:[\BOLD][NEWLINE][TAB]Gonchigiin Bumtsend, auch Gonchighiyin Bumatsenda (11. September 1881 - 23. September 1953) war vom Juli 1951 bis zu seinem Tod Vorsitzender des Großen Staats-Churals der Mongolei und somit Oberhaupt des Landes. Da er an der Revolution von 1921 teilgenommen hatte, die die Mongolische Volksrepublik etablierte, wurde Gonchigiin Bumtsend 1940 als Vorsitzender des Präsidiums des Kleinen Staats-Churals auserkoren. Drei Jahre später, 1943, wurde er ehrenamtliches Mitglied des Politbüros des Landes und acht Jahre später ehrenamtlicher Vorsitzender des Großen Staats-Churals, die Macht ruhte in den Händen von Premierminister Khorloogiin Choibalsan.</German>
+		<Italian>[H1]Gonchigiyn Bumtsend[\H1][NEWLINE][BOLD]Presidente della Mongolia[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Informazioni:[\BOLD][NEWLINE][TAB]Gonchigiyn Bumtsend, detto anche Gonchighiyin Bumatsenda (11 settembre 1881 - 23 settembre 1953) fu Presidente del Grande Hural del Popolo della Mongolia e quindi anche capo di Stato dal luglio 1951 alla sua morte. Avendo partecipato alla rivoluzione del 1921 che instaurò la Repubblica Popolare Mongola, Gonchigiyn Bumtsend venne scelto come presidente del Presidio dell'Hural Inferiore nel 1940. Tre anni più tardi divenne un membro del Politburo del Paese e presidente del Grande Hural otto anni dopo. Era una carica onoraria: il potere si trovava in realtà nelle mani del primo ministro, Horloogiyn Choybalsan.</Italian>
+		<Spanish>[H1]Gonchigiyn Bumtsend[\H1][NEWLINE][BOLD]Presidente de Mongolia[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Biografía:[\BOLD][NEWLINE][TAB]Gonchigiyn Bumtsend, también Gonchighiyin Bumatsenda (11 de septiembre de 1881-23 de septiembre de 1953) fue presidente de la Gran República Popular de Mongolia y, por tanto, jefe de estado de ese país desde julio de 1951 hasta su muerte. Por su participación en 1921 en la revolución que estableció la República Popular de Mongolia, Gonchigiyn Bumtsend fue elegido líder del presídium del Bajo Hural en 1940. Tres años más tarde, en 1943, ya era un miembro del Politburó del país y presidente del Gran Hural ocho años después. Se trataba de un cargo honorario cuyo poder de decisión estaba en manos del primer ministro, Horloogiyn Choybalsan.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PHIBUN_PEDIA</Tag>
+		<English>[H1]Plaek Pibulsonggram[\H1][NEWLINE][BOLD]Prime Minister of Siam[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Background:[\BOLD][NEWLINE][TAB]Field Marshal Plaek Pibulsonggram (last name sometimes spelled Phibunsongkhram, Phibul Songkhram or Pibul Songgram) (July 14, 1897 - June 11, 1964) was Prime Minister and military dictator of Thailand from 1938 to 1944 and 1948 to 1957. Born Plaek Khittasangkha in 1897, he entered the Artillery Corps in 1914 upon graduation from the Chulachomklao Royal Military Academy. Following advanced studies in France, the honorary title of Luang Pibulsonggram was bestowed upon him by King Prajadhipok in 1928. (He was later to take Pibulsonggram as his surname.)</English>
+		<French>[H1]Plaek Pibulsonggram[\H1][NEWLINE][BOLD]Premier Ministre de Thaïlande[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Biographie :[\BOLD][NEWLINE][TAB]Le général de brigade Plaek Pibulsonggram (son nom se prononce parfois Phibunsongkhram, Phibul Songkhram ou Pibul Songgram) (14 juillet 1897 - 11 juin 1964) est Premier Ministre et dictateur militaire de Thaïlande de 1938 à 1944 et de 1948 à 1957. Né Plaek Khittasangkha en 1897, il intègre l'Artillerie en 1914 après être sorti de l'Académie Militaire Royale de Chulachomklao. Il poursuit des études supérieures en France. Le titre honorifique de Luang Pibulsonggram lui est accordé par le roi Prajadhipok en 1928. Plus tard, il adoptera le nom de Pibulsonggram.</French>
+		<German>[H1]Plaek Pibulsonggram[\H1][NEWLINE][BOLD]Premierminister Siams[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Hintergrund:[\BOLD][NEWLINE][TAB]Feldmarschall Plaek Pibulsonggram (Nachname auch mit der Schreibung Phibunsongkhram, Phibul Songkhram oder Pibul Songgram bekannt) (14. Juli 1897 - 11. Juni 1964) war von 1938 bis 1944 und von 1948 bis 1957 Premierminister und militärischer Diktator Thailands. Er wurde 1897 als Plaek Khittasangkha geboren und trat 1914 nach dem Abschluss der Königlichen Chulachomklao-Militärakademie dem Artilleriekorps bei. Nach weiteren Studien in Frankreich wurde ihm 1928 König Prajadhipok der Ehrentitel des Luang Pibulsonggram verliehen. (Später nahm er den Nachnamen Pibulsonggram an.)</German>
+		<Italian>[H1]Plaek Pibulsonggram[\H1][NEWLINE][BOLD]Primo ministro del Siam[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Informazioni:[\BOLD][NEWLINE][TAB]Il feldmaresciallo Plaek Pibulsonggram (il cognome alle volte è scritto Phibunsongkhram, Phibul Songkhram o Pibul Songgram) (14 luglio 1897 - 11 giugno 1964) fu il primo ministro e dittatore militare della Tailandia dal 1938 al 1944 e dal 1948 al 1957. Nato Plaek Khittasangkha nel 1897, entrò in artiglieria nel 1914 dopo essersi diplomato all'Accademia militare reale Chulachomklao. Dopo gli studi superiori in Francia gli venne conferito il titolo onorario di Luang Pibulsonggram da re Prajadhipok nel 1928 (più tardi avrebbe adottato Pibulsonggram come cognome).</Italian>
+		<Spanish>[H1]Plaek Pibulsonggram[\H1][NEWLINE][BOLD]Primer Ministro de Siam[\BOLD][NEWLINE][PARAGRAPH:2][BOLD]Biografía:[\BOLD][NEWLINE][TAB]El mariscal de campo Plaek Pibulsonggram (cuyo apellido a veces se escribe &quot;Phibunsongkhram&quot;, &quot;Phibul Songkhram&quot; o &quot;Pibul Songgram&quot;) (14 de julio de 1897-11 de junio de 1964) fue el primer ministro y dictador militar de Tailandia de 1938 a 1944 y de 1948 a 1957. Nacido con el nombre de Plaek Khittasangkha en 1897, se enroló en el cuerpo de artillería en 1914 y se graduó en la Real Academia Militar de Chulachomklao. Cursó estudios superiores en Francia y el rey Prajadhipok le otorgó el título honorario de Luang Pibulsonggram en 1928 (más tarde él mismo se apropió de Pibulsonggram como apellido).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ENGLAND_PEDIA</Tag>
+		<English>[TAB]The British Commonwealth of Nations was formed in 1931 consisting of Great Britain and former British colonies with the British monarch as its symbolic head. In the area threatened by Japanese forces during World War II, the Commonwealth was represented by Great Britain, Australia, New Zealand and India. (Canada was not directly threatened by the Japanese, but its military forces were involved from the first day of the war due to the presence of Canadian infantry at Hong Kong.) Great Britain still governed a number of colonies, including Hong Kong, Malaya, Singapore, North Borneo, the Solomon Islands, Vanuatu and Fiji. Papua New Guinea was also a colony, but Britain had transferred control of it to Australia in 1906.[PARAGRAPH:2]James Cook claimed both New Zealand and Australia for Great Britain in 1769 and 1770 respectively. Settlement by Europeans followed and, although both had by the early 20th century achieved at least partial independence, a feeling of loyalty to Britain was still pervasive. By the time of World War II Australia and New Zealand had separate armies but the acronym ANZAC, coined in World War I and standing for Australian and New Zealand Army Corps, was often used when referring to troops from both countries.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_PEDIA</Tag>
+		<English>[TAB]In 1602 the Dutch East India Company was founded to protect the trading interests of the Netherlands' in the Indian Ocean area. They were given a trade monopoly and allowed to maintain an armed force. Over the following years the company took control of Java, Sumatra, southern Borneo and many surrounding islands to form the Dutch East Indies. They also controlled the western section of New Guinea known as Dutch New Guinea. By 1799, however, the Dutch East India Company found itself in serious debt and the Dutch government assumed control of their debts, assets and the governing of their colonies.[PARAGRAPH:2]With the Netherlands in Europe falling to the Germans in the summer of 1940, the rich raw materials of the Dutch South Pacific colonies, particularly oil and rubber, were a target too tempting for the resource-starved Japanese to pass up. World War II served to hasten the end of the imperialistic ambitions of the Dutch in the South Pacific. Today the area is known as Indonesia.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ISOLATIONISM_PEDIA</Tag>
+		<English>[TAB]Isolationism is a national policy of avoiding political or economic entanglements with other countries. The term is most often applied to the political atmosphere in the U.S. in the 1930s, although other nations followed similar courses in the years leading up to World War II. The failure of President Woodrow Wilson's internationalism, liberal opposition to war as an instrument of policy, and the rigors of the Great Depression were among the primary reasons for Americans' reluctance to concern themselves with the growth of fascism in Europe. Despite the official stance of neutrality, President Roosevelt managed to persuade Congress to pass the Lend-Lease Act, which allowed America to provide foreign aid to countries it deemed vital to U.S. security. After the bombing of Pearl Harbor, support for isolationism all but collapsed within the U.S., and the nation geared itself for total war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_INTERVENTIONISM_PEDIA</Tag>
+		<English>[TAB]Interventionism is a term for a policy of non-defensive activity undertaken by a nation-state to manipulate an economy or society. The most common applications of the term are for economic interventionism (a state's intervention in its own economy) and foreign interventionism (a state's intervention in the affairs of another nation). Prior to WWII, many outspoken voices of political interventionism, such as Winston Churchill, were maligned in the popular media. After the German invasion of Poland and the subsequent outbreak of war, many nations began to undertake a more proactive stance toward foreign powers. One of the most notable cases is the Lend-Lease Act, which America -- though officially still neutral -- passed in early 1941. Lend-Lease allowed funds and materiel to be shipped overseas to the Allies, constituting a major step away from the isolationist mindset of the 1930s and bringing the U.S. closer to outright conflict with the Axis powers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DRAFTED_ARMY_PEDIA</Tag>
+		<English>[TAB]A drafted army is one in which conscripted soldiers make up a sizable percentage of the total force. During World War II, conscription was widely employed by nations on all sides as a means of maintaining manpower levels. In the Pacific, for example, Japan often conscripted local inhabitants to supplement its own forces. Great Britain, the United States, the Soviet Union, and China also utilized drafts throughout the conflict, with varying lengths of service.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_GUERRILLA_WAR_PEDIA</Tag>
+		<English>[TAB]Guerrilla warfare is a type of unconventional warfare in which small groups of combatants use mobile tactics to combat a larger, less mobile, formal army. Usually employed when the defending nation is vastly outnumbered or outgunned, guerrilla wars have occasionally been successful in fending off what would otherwise be utter defeat. Some of the primary goals of guerrilla warfare include harassing the enemy, wearing down his resolve, and buying time to strengthen one's own forces. During the Second Sino-Japanese War of the late 1930s, guerrilla tactics were often used by Chinese forces to slow the advance of the Imperial Army, and to create instability within the captured territory to prevent Japan from using local resources effectively.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STANDING_ARMY_PEDIA</Tag>
+		<English>[TAB]A standing army is an army composed of full time professional soldiers who do not disband during times of peace. They differ from army reserves, who are activated only during such times as war or natural disasters. Standing armies tend to be better equipped, better trained, and better prepared for emergencies, defensive deterrence and particularly wars.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SOCIALISM_PEDIA</Tag>
+		<English>[TAB]Socialism is a broad array of ideologies and political movements with the goal of a socio-economic system in which property and the distribution of wealth are subject to control by the community for the purposes of increasing social and economic equality and cooperation. The modern socialist movement largely originated in the late-19th century working class movement. In this period, the term socialism was first used in connection with European social critics who criticized capitalism and private property. Although the great majority of people calling themselves socialists in the 19th and 20th centuries have shared this vision, they have disagreed about its more specific ideas. Some of them have argued that only the complete nationalization of the means of production would suffice to implement their aims. Others have proposed selective nationalization of key industries, with controlled private ownership of the remainder. Some socialists insist that only strong centralized state direction and a command economy will suffice. Others advocate a "market socialism" in which the market economy would be directed and guided by socialist planners.[PARAGRAPH:2]"To each according to his need" has been a frequent battle cry of socialists, but many of them would in fact settle for a society in which each would be paid in accordance with his contribution to the commonwealth, provided that society would first assure all citizens minimum levels of housing, clothing, and nourishment as well as free access to essential services such as education, health, transportation, and recreation. </English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CONSUMER_GOODS_PEDIA</Tag>
+		<English>[TAB]An economy devoted primarily to the production of consumer goods and services is typical of a nation in peacetime. Government interference, depending on the overall structure of the economy, is minimal insofar as military production or war planning is concerned. The resulting increase in relative prosperity leads to a higher standard of living for citizens, but sometimes comes at the expense of military preparedness.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MODERNIZATION_PEDIA</Tag>
+		<English>[TAB]Nations undergoing modernization are undertaking the task of transformation from an agricultural to an industrial-based economy. The Soviet Union, under the auspices of the "Five Year Plan," began such a process in 1928, with the express goal of rapid industrialization and the formation of a better, more modern transportation and communication network. China adopted similar policies during Mao's "Great Leap Forward" of the 1950s. In both cases, although the result was massive urbanization and a huge increase of industrial power, many peasant farmers were displaced and huge numbers perished due to famine and forced labor. Fortunately, modernization need not necessarily take on such negative qualities, as evidenced by the peaceful development of nations such as Australia, New Zealand, the United States and Canada.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MOBILIZATION_PEDIA</Tag>
+		<English>[TAB]Mobilization is the act of assembling and making both troops and supplies ready for war. During WWII, vast numbers of troops were mobilized for conflict around the globe; such a gargantuan undertaking required huge commitments from industrial suppliers. Allied and Axis nations' factories ran virtually nonstop, turning out ships, armaments, supplies, aircraft and vehicles in record time.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FANATICISM_PEDIA</Tag>
+		<English>[TAB]Fanaticism is a fervent devotion to a cause or belief, sometimes (but not necessarily) religious in nature. The fanatical loyalty of the Japanese people to their country and Emperor during WWII, for example, often demonstrated itself through soldiers' total self-sacrifice. Japanese army training stressed the "superiority of spiritual factors" -- loyalty, martial spirit, and confidence in victory -- over more materialistic, Western considerations. This resulted in a strong offensive mindset and an often unshakable faith in ultimate victory even after the war began to turn against Japan.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_RELIGION_PEDIA</Tag>
+		<English>[H1]Manpower[\H1][PARAGRAPH:2]In this scenario, the standard Civ 4 religion mechanic has been replaced with a new concept called Manpower. Broadly speaking, Manpower represents the human backbone of your military, from the lowliest grunt to the highest general. Each city on the world map has a pre-placed Manpower type, and the majority of land units require your civilization's national manpower in order to be built. This is to represent regional variations in armed forces as well as the difficulty of recruiting large armies outside your homeland.</English>
+		<French>[H1]Manpower[\H1][PARAGRAPH:2]In this scenario, the standard Civ 4 religion mechanic has been replaced with a new concept called Manpower. Broadly speaking, Manpower represents the human backbone of your military, from the lowliest grunt to the highest general. Each city on the world map has a pre-placed Manpower type, and the majority of land units require your civilization's national manpower in order to be built. This is to represent regional variations in armed forces as well as the difficulty of recruiting large armies outside your homeland.</French>
+		<German>[H1]Manpower[\H1][PARAGRAPH:2]In this scenario, the standard Civ 4 religion mechanic has been replaced with a new concept called Manpower. Broadly speaking, Manpower represents the human backbone of your military, from the lowliest grunt to the highest general. Each city on the world map has a pre-placed Manpower type, and the majority of land units require your civilization's national manpower in order to be built. This is to represent regional variations in armed forces as well as the difficulty of recruiting large armies outside your homeland.</German>
+		<Italian>[H1]Manpower[\H1][PARAGRAPH:2]In this scenario, the standard Civ 4 religion mechanic has been replaced with a new concept called Manpower. Broadly speaking, Manpower represents the human backbone of your military, from the lowliest grunt to the highest general. Each city on the world map has a pre-placed Manpower type, and the majority of land units require your civilization's national manpower in order to be built. This is to represent regional variations in armed forces as well as the difficulty of recruiting large armies outside your homeland.</Italian>
+		<Spanish>[H1]Manpower[\H1][PARAGRAPH:2]In this scenario, the standard Civ 4 religion mechanic has been replaced with a new concept called Manpower. Broadly speaking, Manpower represents the human backbone of your military, from the lowliest grunt to the highest general. Each city on the world map has a pre-placed Manpower type, and the majority of land units require your civilization's national manpower in order to be built. This is to represent regional variations in armed forces as well as the difficulty of recruiting large armies outside your homeland.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT</Tag>
+		<English>While defending, your %s1_UnitName has killed a %s2_EnUName!</English>
+		<French>En se d&#233;fendant, votre %s1_UnitName a &#233;limin&#233; [NUM2:un:une:des:des] %s2_EnUName (%s3_owner_adjective) !</French>
+		<German>Eure Einheit %s1_UnitName hat w&#228;hrend eines Verteidigungsman&#246;vers eine Einheit %s2_EnUName (%s3_owner_adjective) vernichtet!</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName ha ucciso l'unit&#224; nemica %s2_EnUName (%s3_owner_adjective)!</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha:ha:han:han] acabado con [NUM2:un:una:unos:unas] %s2_EnUName (%s3_owner_adjective).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED</Tag>
+		<English>While defending, your %s1_UnitName was destroyed by a %s2_EnUName!</English>
+		<French>En se d&#233;fendant, votre unit&#233; "%s1_UnitName" a &#233;t&#233; d&#233;truite par [NUM2:un:une:des:des] %s2_EnUName (%s3_owner_adjective) !</French>
+		<German>Eure Einheit %s1_UnitName wurde w&#228;hrend eines Verteidigungsman&#246;vers von einer Einheit %s2_EnUName (%s3_owner_adjective) vernichtet!</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName &#232; stata distrutta dall'unit&#224; nemica %s2_EnUName (%s3_owner_adjective)!</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] por [NUM2:un:una:unos:unas] %s2_EnUName (%s3_owner_adjective).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVILIZATION_SIAM_PEDIA</Tag>
+		<English>[TAB]In 1917 Siam declared war on Germany, mainly to gain favor with the British and the French. Siam's token participation in World War I gained it a seat at the Versailles Peace Conference, and Foreign Minister Devrawongse used this opportunity to argue for the repeal of the 19th century treaties and the restoration of full Siamese sovereignty. The United States obliged in 1920, while France and Britain delayed until 1925. This victory gained the king some popularity, but it was soon undercut by discontent over other issues, such as his extravagance, which became more noticeable when a sharp postwar recession hit Siam in 1919. [PARAGRAPH:2]The military came to power in the bloodless Siamese coup d'etat of 1932, which transformed the government of Thailand from an absolute to a constitutional monarchy. King Prajadhipok initially accepted this change but later abdicated due to his strained relations with the government. The new regime of 1932 was led by a group of colonels headed by Phraya Phahol Pholphayuhasena and Phraya Songsuradej. In December they produced a constitution -- Siam's first -- which included a National Assembly, half appointed and half indirectly-elected. The people were promised that full democratic elections would be held once half the population had completed primary education -- which was expected to be sometime in the 1940s. A prime minister and Cabinet were appointed and a facade of constitutional rule was maintained. In 1939, Prime Minister Plaek Pibulsonggram changed the country's name from Siam to Prathet Thai, or Thailand, meaning "land of the free." This was a nationalist gesture: it implied the unity of all the Tai-speaking peoples, including the Lao and the Shan, but excluding the Chinese. The regime's slogan became "Thailand for the Thai." [PARAGRAPH:2]In early January 1941, Thailand invaded French Indochina, beginning the French-Thai War. The Thais, better equipped and outnumbering the French forces, easily took Laos. The French decisively won the naval Battle of Koh Chang. The Japanese mediated the conflict, and a general armistice was declared on January 28. On May 9 a peace treaty was signed in Tokyo, with the French being coerced by the Japanese into relinquishing its hold on the disputed territories. After the end of World War II, Prime Minister Pridi Phanomyong agreed to return the captured territories to France, as a condition for admission to the newly created United Nations. [PARAGRAPH:2]On December 8, 1941, a few hours after the attack on Pearl Harbor, Japan demanded the right to move troops across Thailand to the Malayan frontier. Japan invaded the country and engaged the Thai army for six to eight hours before Plaek Pibulsonggram ordered an armistice. Shortly thereafter Japan was granted free passage, and on December 21, 1941, Thailand and Japan signed a military alliance with a secret protocol wherein Tokyo agreed to help Thailand get back territories lost to the British and French colonial powers and Thailand undertook to assist Japan in her war against the Allies. After Japan's defeat in 1945, with the help of a group of Thais known as Seri Thai who were supported by the United States, Thailand was treated as a defeated country by the British and French, although American support mitigated the Allied terms. Thailand was not occupied by the Allies, but it was forced to return the territory it had gained to the British and the French. In the postwar period Thailand enjoyed close relations with the United States, which it saw as a protector from the communist revolutions in neighboring countries.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DAWN_OF_MAN_SCREEN_TITLE</Tag>
+		<English>World War II in the Pacific</English>
+		<French>World War II in the Pacific</French>
+		<German>World War II in the Pacific</German>
+		<Italian>World War II in the Pacific</Italian>
+		<Spanish>World War II in the Pacific</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DAWN_OF_MAN_TEXT</Tag>
+		<English>The date is December 7, 1941. For several years the Empire of Japan has been expanding its holdings: westward into China and, following the fall of France in Europe, southwestward into French Indochina. To counter Japan's aggressive moves, a coalition of western nations seeks to deny Japan access to the rich oil and rubber resources of Malaya. Now, in late 1941, Japan is poised to strike powerful blows against the Allied nations in order to form and secure the "Greater East Asian Co-Prosperity Sphere".[NEWLINE][NEWLINE]Victory in this scenario is achieved by capturing as many objective cities as possible before the game ends (January 1, 1946; 98 turns). As Japan, you must achieve naval superiority early and secure the valuable DEI oil fields before the Allies can mobilize their overwhelming industrial strength. As one of the western powers, you should try to delay Japanese advances in Malaya, Indonesia, and the central Pacific by harassing enemy shipping and forcing a war of attrition. The United States and British Commonwealth will receive periodic reinforcements from the Atlantic as the scenario progresses, making them especially dangerous later on.[NEWLINE][NEWLINE]%s3_leader, your people have vested absolute power in you, trusting that you can lead your civilization to a glorious victory in the Pacific!</English>
+		<French>The date is December 7, 1941. For several years the Empire of Japan has been expanding its holdings: westward into China and, following the fall of France in Europe, southwestward into French Indochina. To counter Japan's aggressive moves, a coalition of western nations seeks to deny Japan access to the rich oil and rubber resources of Malaya. Now, in late 1941, Japan is poised to strike powerful blows against the Allied nations in order to form and secure the "Greater East Asian Co-Prosperity Sphere".[NEWLINE][NEWLINE]Victory in this scenario is achieved by capturing as many objective cities as possible before the game ends (January 1, 1946; 98 turns). As Japan, you must achieve naval superiority early and secure the valuable DEI oil fields before the Allies can mobilize their overwhelming industrial strength. As one of the western powers, you should try to delay Japanese advances in Malaya, Indonesia, and the central Pacific by harassing enemy shipping and forcing a war of attrition. The United States and British Commonwealth will receive periodic reinforcements from the Atlantic as the scenario progresses, making them especially dangerous later on.[NEWLINE][NEWLINE]%s3_leader, your people have vested absolute power in you, trusting that you can lead your civilization to a glorious victory in the Pacific!</French>
+		<German>The date is December 7, 1941. For several years the Empire of Japan has been expanding its holdings: westward into China and, following the fall of France in Europe, southwestward into French Indochina. To counter Japan's aggressive moves, a coalition of western nations seeks to deny Japan access to the rich oil and rubber resources of Malaya. Now, in late 1941, Japan is poised to strike powerful blows against the Allied nations in order to form and secure the "Greater East Asian Co-Prosperity Sphere".[NEWLINE][NEWLINE]Victory in this scenario is achieved by capturing as many objective cities as possible before the game ends (January 1, 1946; 98 turns). As Japan, you must achieve naval superiority early and secure the valuable DEI oil fields before the Allies can mobilize their overwhelming industrial strength. As one of the western powers, you should try to delay Japanese advances in Malaya, Indonesia, and the central Pacific by harassing enemy shipping and forcing a war of attrition. The United States and British Commonwealth will receive periodic reinforcements from the Atlantic as the scenario progresses, making them especially dangerous later on.[NEWLINE][NEWLINE]%s3_leader, your people have vested absolute power in you, trusting that you can lead your civilization to a glorious victory in the Pacific!</German>
+		<Italian>The date is December 7, 1941. For several years the Empire of Japan has been expanding its holdings: westward into China and, following the fall of France in Europe, southwestward into French Indochina. To counter Japan's aggressive moves, a coalition of western nations seeks to deny Japan access to the rich oil and rubber resources of Malaya. Now, in late 1941, Japan is poised to strike powerful blows against the Allied nations in order to form and secure the "Greater East Asian Co-Prosperity Sphere".[NEWLINE][NEWLINE]Victory in this scenario is achieved by capturing as many objective cities as possible before the game ends (January 1, 1946; 98 turns). As Japan, you must achieve naval superiority early and secure the valuable DEI oil fields before the Allies can mobilize their overwhelming industrial strength. As one of the western powers, you should try to delay Japanese advances in Malaya, Indonesia, and the central Pacific by harassing enemy shipping and forcing a war of attrition. The United States and British Commonwealth will receive periodic reinforcements from the Atlantic as the scenario progresses, making them especially dangerous later on.[NEWLINE][NEWLINE]%s3_leader, your people have vested absolute power in you, trusting that you can lead your civilization to a glorious victory in the Pacific!</Italian>
+		<Spanish>The date is December 7, 1941. For several years the Empire of Japan has been expanding its holdings: westward into China and, following the fall of France in Europe, southwestward into French Indochina. To counter Japan's aggressive moves, a coalition of western nations seeks to deny Japan access to the rich oil and rubber resources of Malaya. Now, in late 1941, Japan is poised to strike powerful blows against the Allied nations in order to form and secure the "Greater East Asian Co-Prosperity Sphere".[NEWLINE][NEWLINE]Victory in this scenario is achieved by capturing as many objective cities as possible before the game ends (January 1, 1946; 98 turns). As Japan, you must achieve naval superiority early and secure the valuable DEI oil fields before the Allies can mobilize their overwhelming industrial strength. As one of the western powers, you should try to delay Japanese advances in Malaya, Indonesia, and the central Pacific by harassing enemy shipping and forcing a war of attrition. The United States and British Commonwealth will receive periodic reinforcements from the Atlantic as the scenario progresses, making them especially dangerous later on.[NEWLINE][NEWLINE]%s3_leader, your people have vested absolute power in you, trusting that you can lead your civilization to a glorious victory in the Pacific!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_1</Tag>
+		<English>Don't neglect corporations! Building executives may temporarily tie up war resources, but the boost to production and commerce will usually make up for it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_2</Tag>
+		<English>Not all fighter aircraft are capable of operating from carriers. Bear this in mind when selecting replacements for lost CAGs in the production screen.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_3</Tag>
+		<English>Naval bombers will automatically target enemy carriers when running air strike missions in open seas. Use this to your advantage: take out your opponent's air defenses, then move in with your remaining force and destroy his surviving fleet.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_4</Tag>
+		<English>Light carriers cannot hold as many aircraft as their larger cousins, but they are excellent platforms for dedicated interceptor units. Spreading your fighter planes over several CVLs will help minimize losses when the enemy sinks a carrier.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_5</Tag>
+		<English>To complete the Atomic Bomb Test (Manhattan Project), your civilization must have a supply of Nuclear Fuel.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_6</Tag>
+		<English>Atomic Bombs can only be built in the city with the Atomic Research Complex. Bear this in mind when selecting a construction site.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_7</Tag>
+		<English>Victory in the Pacific is achieved by capturing and holding more objective cities than your opponent(s). These are: Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Kwajalein, Guadalcanal, Midway, Pearl Harbor, and San Francisco.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_8</Tag>
+		<English>Most units require a building to be recruited. Planes need an Aircraft Plant, tanks require a Factory, and marines and paratroopers must be trained at a city with a Military Academy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_9</Tag>
+		<English>When playing as an Allied nation, don't forget to expand your industrial base early on. You may start with few units, but your economic potential is great.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HINT_10</Tag>
+		<English>Carriers and battleships must be built in cities with a Shipyard. Balance your production so that you don't tie up valuable ports with orders that could be filled elsewhere.</English>
+	</TEXT>
+</Civ4GameText>
