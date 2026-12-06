@@ -35,6 +35,15 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   files, each committed unmodified. Builds with 0 errors/warnings; the DLL is within
   4 KB of DCM's own and imports the same libraries.
 
+## DCM 2.6 and the mod's XML
+- Missions, interface modes, game options and player options are matched to the DLL's enums by
+  position in the XML, not by name. After any enum change, diff the XML order against CvEnums.h.
+- The mod carries DCM 2.6's CIV4GameOptionInfos/CIV4PlayerOptionInfos; maps must list
+  Option=GAMEOPTION_DCM_AIRBOMBING and GAMEOPTION_DCM_RANGE_BOMBARD.
+- Bombing-rule percentages are WW2_* defines in Assets/XML/GlobalDefinesAlt.xml, read through
+  getWW2Define() at the top of CvUnit.cpp. Rule text lives in Civ4GameText_WW2_Plus.xml.
+- "Complete List of New Features.txt" (repo root) lists every rule; keep it current.
+
 ## Working rules
 - Commit the unmodified original before changing anything; one fix per commit, with a
   message that says what was wrong and why the change fixes it.
