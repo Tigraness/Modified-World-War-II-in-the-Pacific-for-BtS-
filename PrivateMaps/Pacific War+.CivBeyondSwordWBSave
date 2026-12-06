@@ -108372,6 +108372,24 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_ATTACK_CITY
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_FLAK, UnitOwner=1
+		UnitName=64th Coast Artillery (AA)
+		Damage=0
+		Level=1, Experience=1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FLAK, UnitOwner=1
+		UnitName=251st Coast Artillery (AA)
+		Damage=0
+		Level=1, Experience=1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
 	BeginCity
 		CityOwner=1
 		CityName=PEARL HARBOR
