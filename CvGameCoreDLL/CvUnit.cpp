@@ -67,6 +67,22 @@ static bool rollWW2Chance(int iChance, const char* szLog)
 	return (GC.getGameINLINE().getSorenRandNum(100, szLog) < iChance);
 }
 
+// Air attack on a ship (air strike or Port Airbomb): WW2_SHIP_MISS_CHANCE percent of attacks miss and do no
+// damage; the rest deal the normal air strike damage times a random WW2_SHIP_DAMAGE_MIN_PERCENT to
+// WW2_SHIP_DAMAGE_MAX_PERCENT percent, so hits range from scratches to heavy damage.
+static int rollWW2ShipDamage(int iBaseDamage, bool& bMissed)
+{
+	bMissed = rollWW2Chance(getWW2Define("WW2_SHIP_MISS_CHANCE", 20), "Air attack on ship: miss");
+	if (bMissed)
+	{
+		return 0;
+	}
+	int iMin = std::max(0, getWW2Define("WW2_SHIP_DAMAGE_MIN_PERCENT", 100));
+	int iMax = std::max(iMin, getWW2Define("WW2_SHIP_DAMAGE_MAX_PERCENT", 300));
+	int iPercent = iMin + GC.getGameINLINE().getSorenRandNum(iMax - iMin + 1, "Air attack on ship: damage");
+	return std::max(1, (iBaseDamage * iPercent) / 100);
+}
+
 // Experience for a plane that sinks a ship (stock air strikes and DCM bombing give none).
 static void giveWW2SinkExperience(CvUnit* pPlane, const CvPlot* pPlot)
 {
@@ -12315,8 +12331,14 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 /************************************************************************************************/
 	int iAirLimit = airCombatLimit();
 	bool bLuckyHit = false;
+	bool bMissed = false;
 
-	if (pDefender->getDomainType() == DOMAIN_SEA && airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
+	if (pDefender->getDomainType() == DOMAIN_SEA)
+	{
+		iDamage = rollWW2ShipDamage(iDamage, bMissed);
+	}
+
+	if (pDefender->getDomainType() == DOMAIN_SEA && !bMissed && airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
 	{
 		iAirLimit = pDefender->maxHitPoints();
 
@@ -13985,7 +14007,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 		// Same damage rule as an air strike at sea (Tigranes): normal air strike damage, and a plane whose air
 		// combat limit is at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage the ship all the way to 100%. DCM 2.6
 		// dealt 2 to 4 times the damage but stopped at the plane's limit, so ships in port never fell below 50%.
-		iDamage = airCombatDamage(pUnit);
+		bool bMissed = false;
+		iDamage = rollWW2ShipDamage(airCombatDamage(pUnit), bMissed);
 		int iPortAirLimit = airCombatLimit();
 		if (airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
 		{
@@ -13994,7 +14017,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iPortAirLimit));
 
 		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 24) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 12);
-		if (rollWW2Chance(iSinkChance, "Port airbomb sink"))
+		if (!bMissed && rollWW2Chance(iSinkChance, "Port airbomb sink"))
 		{
 			iUnitDamage = pUnit->maxHitPoints();
 		}

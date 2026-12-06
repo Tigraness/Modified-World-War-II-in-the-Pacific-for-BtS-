@@ -61,6 +61,7 @@ AIR WAR
 - British carriers take 50% less damage from air attacks (armoured flight decks)
 - One-shot (Gaius's "lucky hit"): planes with an air combat limit of 50 or more can damage ships to 100% and sink them; every air strike on a ship sinks it outright 6% of the time (12% with Surprise). Gaius had 10%/20% [DLL] [*] [needs test]
 - A plane that sinks a ship gets the kill and 2 experience (the 2011 DLL credited nobody) [DLL] [*] [needs test]
+- Air attacks on ships (air strikes and Port Airbomb) miss 20% of the time; hits deal 1 to 3 times normal air strike damage, so damage varies from hit to hit [DLL] [*] [needs test]
 - All one-shot numbers are in GlobalDefinesAlt.xml [*]
 
 BOMBING MISSIONS

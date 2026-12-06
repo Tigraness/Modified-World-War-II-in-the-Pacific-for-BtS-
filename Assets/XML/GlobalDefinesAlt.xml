@@ -73,4 +73,17 @@
 		<DefineName>WW2_AIRBOMB5_POP_LOSS_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): air attacks on ships (air strikes and Port Airbomb). Percent of attacks that miss (no damage, no one-shot); the rest deal normal air strike damage times a random percent between MIN and MAX. -->
+	<Define>
+		<DefineName>WW2_SHIP_MISS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_SHIP_DAMAGE_MIN_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_SHIP_DAMAGE_MAX_PERCENT</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
 </Civ4Defines>
