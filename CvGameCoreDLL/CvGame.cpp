@@ -2057,7 +2057,9 @@ void CvGame::update()
 
 		if (getTurnSlice() == 0)
 		{
+			ww2Trace("update: autosave start, turn %d", getGameTurn());
 			gDLL->getEngineIFace()->AutoSave(true);
+			ww2Trace("update: autosave done");
 		}
 
 		if (getNumGameTurnActive() == 0)
@@ -2068,13 +2070,18 @@ void CvGame::update()
 			}
 		}
 
+		ww2Trace("update: slice %d score", getTurnSlice());
 		updateScore();
 
+		ww2Trace("update: war");
 		updateWar();
 
+		ww2Trace("update: moves");
 		updateMoves();
 
+		ww2Trace("update: timers");
 		updateTimers();
+		ww2Trace("update: timers done");
 
 		updateTurnTimer();
 

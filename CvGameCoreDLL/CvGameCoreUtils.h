@@ -353,4 +353,8 @@ void getMissionTypeString(CvWString& szString, MissionTypes eMissionType);
 void getMissionAIString(CvWString& szString, MissionAITypes eMissionAI);
 void getUnitAIString(CvWString& szString, UnitAITypes eUnitAI);
 
+// WWII in the Pacific+ diagnostic trace (test builds): writes one line to Logs\WW2trace.log
+// during the scenario's first turns, so a crash can be located from the last line written.
+void ww2Trace(const char* szFormat, ...);
+
 #endif

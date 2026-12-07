@@ -78,6 +78,8 @@ bool CvUnitAI::AI_update()
 	FAssertMsg(canMove(), "canMove is expected to be true");
 	FAssertMsg(isGroupHead(), "isGroupHead is expected to be true"); // XXX is this a good idea???
 
+	ww2Trace("AI_update player %d unit %d %s (%S) UNITAI %d at %d,%d damage %d", getOwnerINLINE(), getID(), GC.getUnitInfo(getUnitType()).getType(), getName().GetCString(), AI_getUnitAIType(), getX_INLINE(), getY_INLINE(), getDamage());
+
 	// allow python to handle it
 	CyUnit* pyUnit = new CyUnit(this);
 	CyArgsList argsList;
