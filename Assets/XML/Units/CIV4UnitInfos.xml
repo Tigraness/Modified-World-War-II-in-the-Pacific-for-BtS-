@@ -28119,7 +28119,7 @@
 			<DomainMods>
 				<DomainMod>
 					<DomainType>DOMAIN_SEA</DomainType>
-					<iDomainMod>-50</iDomainMod>
+					<iDomainMod>0</iDomainMod>
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
@@ -30896,7 +30896,7 @@
 			<DomainMods>
 				<DomainMod>
 					<DomainType>DOMAIN_SEA</DomainType>
-					<iDomainMod>-50</iDomainMod>
+					<iDomainMod>0</iDomainMod>
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
