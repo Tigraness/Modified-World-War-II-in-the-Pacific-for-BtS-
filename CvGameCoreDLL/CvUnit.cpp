@@ -14356,6 +14356,13 @@ bool CvUnit::airBomb5(int iX, int iY)
 	return true;
 }
 //DCM Hangar Airbomb START//
+// WWII in the Pacific+ (Tigranes): civilian-loss chance of a raid by this plane on pCity (Biohazard, Firebombing
+// included), so the AI can prefer the targets where its red promotions count.
+int CvUnit::getWW2CivilianLossChance(const CvCity* pCity) const
+{
+	return getWW2PopLossChance(this, pCity);
+}
+
 bool CvUnit::canAirBomb6(const CvPlot* pPlot) const
 {
 	//if (!GC.isDCM_AIR_BOMBING())

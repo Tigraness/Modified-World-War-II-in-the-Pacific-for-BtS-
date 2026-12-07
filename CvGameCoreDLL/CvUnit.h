@@ -780,6 +780,7 @@ public:
 	bool airBomb5(int iX, int iY);
 	//Hangar Airbomb START//
 	bool canAirBomb6(const CvPlot* pPlot) const;
+	int getWW2CivilianLossChance(const CvCity* pCity) const;	// WWII in the Pacific+: for the AI
 	bool canAirBomb6At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb6(int iX, int iY);
 	//Hangar Airbomb END//

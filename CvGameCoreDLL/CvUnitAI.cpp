@@ -6241,6 +6241,29 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 		return 0;
 	}
 
+	// WWII in the Pacific+ (Tigranes): the national red promotions have no stat fields the code below would see.
+	// Banzai (+50% attack, the unit dies after attacking): only for Japanese attack infantry, never planes (it would
+	// turn a reusable plane into a one-shot one). Biohazard and Firebombing: worth about a Combat promotion to bombers.
+	{
+		CvString szType = GC.getPromotionInfo(ePromotion).getType();
+		if (szType == "PROMOTION_KAMIKAZE")
+		{
+			if (getDomainType() == DOMAIN_LAND && (AI_getUnitAIType() == UNITAI_ATTACK || AI_getUnitAIType() == UNITAI_ATTACK_CITY))
+			{
+				return 6;
+			}
+			return 0;
+		}
+		if (szType == "PROMOTION_BIOHAZARD")
+		{
+			return 10;
+		}
+		if (szType == "PROMOTION_FIREBOMBING")
+		{
+			return 15;
+		}
+	}
+
 	if (GC.getPromotionInfo(ePromotion).isBlitz())
 	{
 		if ((AI_getUnitAIType() == UNITAI_RESERVE  && baseMoves() > 1) || 
@@ -18284,9 +18307,7 @@ bool CvUnitAI::AI_factoryAirbomb()
 	PROFILE_FUNC();
 
 	CvCity* pCity;
-	CvWString szBuffer;
-	int build, iI;
-	CLinkList<int> buildingList;
+	int iI;
 	FAssert(canMove());
 	CvPlot* pBestPlot = NULL;
 
@@ -18310,33 +18331,22 @@ bool CvUnitAI::AI_factoryAirbomb()
 				{
 					if (!atPlot(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
-						int iValue = 0;
-						int iCount = 0;
-						buildingList.clear();
-						pCity = pLoopPlot->getPlotCity();	
+						// WWII in the Pacific+ (Tigranes): Strategic Airbomb hits a factory (30%), another building (20%) or the
+						// current build (35%). Value big, productive cities with factories, plus the expected civilian losses
+						// (so Firebombing B-29s and Biohazard bombers over China pick crowded cities), times the chance to get
+						// past the interceptors.
+						pCity = pLoopPlot->getPlotCity();
+						int iValue = pCity->getPopulation() * 2 + pCity->getYieldRate(YIELD_PRODUCTION);
 						for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 						{
-							if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0)
+							if (pCity->getNumRealBuilding((BuildingTypes)iI) > 0 && GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 3)
 							{
-								if (GC.getBuildingInfo((BuildingTypes)iI).getDCMAirbombMission() == 3)
-								{
-									buildingList.insertAtEnd(iI);
-
-								}
+								iValue += 10;
+								break;
 							}
 						}
-						if (buildingList.getLength() > 0)
-						{
-							iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
-							build = buildingList.nodeNum(iI)->m_data;
-							{
-								iI = GC.getGameINLINE().getSorenRandNum(buildingList.getLength(), "Airbomb building");
-								build = buildingList.nodeNum(iI)->m_data;
-								iCount++;
-							}
-						}										
-						iValue += iCount;
-						iValue += (pCity->getPopulation() * 2);
+						iValue += (pCity->getPopulation() * getWW2CivilianLossChance(pCity)) / 10;
+						iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
 
 						if (iValue > iBestValue)
 						{
@@ -18442,6 +18452,19 @@ bool CvUnitAI::AI_buildingAirbomb()
 // Stolenrays - PA: Building Airbomb END
 // Stolenrays - PA: Port Airbomb START
 // Returns true if a mission was pushed...
+// WWII in the Pacific+ (Tigranes): percent chance that a bombing raid on pPlot gets through the best enemy interceptor
+// (its interception chance, reduced by our evasion). Bombing missions weight their targets by it.
+int CvUnitAI::AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const
+{
+	CvUnit* pInterceptor = bestInterceptor(pPlot);
+	if (pInterceptor == NULL)
+	{
+		return 100;
+	}
+	int iIntercept = (pInterceptor->currInterceptionProbability() * (100 - evasionProbability())) / 100;
+	return range(100 - iIntercept, 0, 100);
+}
+
 bool CvUnitAI::AI_portAirbomb(int iRange)
 {
 	PROFILE_FUNC();
@@ -18470,33 +18493,32 @@ bool CvUnitAI::AI_portAirbomb(int iRange)
 				{
 					if (!atPlot(pLoopPlot) && canAirBomb4At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
-						CLLNode<IDInfo>* pUnitNode;
-						int iValue = 0;
+						// WWII in the Pacific+ (Tigranes): the raid hits one ship picked with weight strength squared, so value
+						// a port by the strength-squared-weighted mean strength of its healthy ships (big ships attract the
+						// bombs), times the chance to get past the interceptors.
+						CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+						int iWeightSum = 0;
+						int iWeightedStr = 0;
 						int iCount = 0;
-						pUnitNode = pLoopPlot->headUnitNode();
 						while (pUnitNode != NULL)
 						{
 							pDefender = ::getUnit(pUnitNode->m_data);
 							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							// WWII in the Pacific+: DCM 2.6 read the next node here, which is NULL after the last unit (crash).
 							pLoopUnit = pDefender;
-							if (pDefender->getDomainType() == DOMAIN_SEA)
+							if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isDead() && isEnemy(pLoopUnit->getTeam()))
 							{
+								int iStr = std::max(1, GC.getUnitInfo(pLoopUnit->getUnitType()).getCombat());
+								iWeightSum += iStr * iStr;
+								iWeightedStr += iStr * iStr * iStr * (100 - (pLoopUnit->getDamage() * 100) / std::max(1, pLoopUnit->maxHitPoints())) / 100;
 								iCount++;
 							}
 						}
-						int iPotentialAttackers = iCount;
-						iValue += iCount;
-						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+						int iValue = 0;
+						if (iCount > 0)
 						{
-							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-							// WWII in the Pacific+: a plane gets no defender back when every unit there is already beyond its damage limit.
-							if (pDefender != NULL)
-							{
-							int iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));								iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
-							}
+							iValue = (10 * iWeightedStr) / std::max(1, iWeightSum) + iCount;
+							iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
 						}
-					
 						if (iValue > iBestValue)
 						{
 							iBestValue = iValue;
@@ -18546,36 +18568,29 @@ bool CvUnitAI::AI_hangarAirbomb(int iRange)
 				{
 					if (!atPlot(pLoopPlot) && canAirBomb6At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
-						CLLNode<IDInfo>* pUnitNode;
-						int iValue = 0;
+						// WWII in the Pacific+ (Tigranes): a hit destroys or damages one random parked plane (not those on
+						// intercept duty), so value an airfield by the mean cost of its parked planes plus their number, times
+						// the chance to get past the interceptors.
+						CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+						int iCostSum = 0;
 						int iCount = 0;
-						pUnitNode = pLoopPlot->headUnitNode();
 						while (pUnitNode != NULL)
 						{
 							pDefender = ::getUnit(pUnitNode->m_data);
 							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							// WWII in the Pacific+: DCM 2.6 read the next node here, which is NULL after the last unit (crash).
 							pLoopUnit = pDefender;
-							if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+							if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isDead() && isEnemy(pLoopUnit->getTeam()) && pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
 							{
-								if (pDefender->getDomainType() == DOMAIN_AIR)
-								{
-									iCount++;
-								}
+								iCostSum += std::max(10, GC.getUnitInfo(pLoopUnit->getUnitType()).getProductionCost());
+								iCount++;
 							}
 						}
-						int iPotentialAttackers = iCount;
-						iValue += iCount;
-						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+						int iValue = 0;
+						if (iCount > 0)
 						{
-							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-							// WWII in the Pacific+: a plane gets no defender back when every unit there is already beyond its damage limit.
-							if (pDefender != NULL)
-							{
-							int iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));								iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
-							}
+							iValue = iCostSum / (10 * iCount) + iCount;
+							iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
 						}
-					
 						if (iValue > iBestValue)
 						{
 							iBestValue = iValue;
