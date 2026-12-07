@@ -24626,7 +24626,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Dive Bomber I</Description>
 			<Civilopedia>TXT_KEY_UNIT_DIVE_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -24840,7 +24840,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>SBD Dauntless</Description>
 			<Civilopedia>TXT_KEY_UNIT_DAUNTLESS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25054,7 +25054,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>D3A Val</Description>
 			<Civilopedia>TXT_KEY_UNIT_VAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25272,7 +25272,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Dive Bomber II</Description>
 			<Civilopedia>TXT_KEY_UNIT_DIVE_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25490,7 +25490,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>SB2C Helldiver</Description>
 			<Civilopedia>TXT_KEY_UNIT_SB2C_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25708,7 +25708,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>D4Y Judy</Description>
 			<Civilopedia>TXT_KEY_UNIT_JUDY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -27804,7 +27804,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>NONE</SeeInvisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>Bomber I</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
@@ -27987,7 +27987,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>NONE</SeeInvisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>B-25 Mitchell</Description>
 			<Civilopedia>TXT_KEY_UNIT_B25_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
@@ -28715,7 +28715,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>NONE</SeeInvisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>Bomber II</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
@@ -29081,7 +29081,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>NONE</SeeInvisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>G4M Betty</Description>
 			<Civilopedia>TXT_KEY_UNIT_G4M_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
@@ -29264,7 +29264,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>NONE</SeeInvisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>Vickers Wellington</Description>
 			<Civilopedia>TXT_KEY_UNIT_WELLINGTON_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
