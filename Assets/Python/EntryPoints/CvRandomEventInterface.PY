@@ -4757,6 +4757,25 @@ def applyUSCV2(argsList):
 
 
 
+###### WWII in the Pacific+ (Tigranes): Independence-class light carriers ######
+# The Independence-class CVLs (Independence, Princeton, Belleau Wood, Cowpens, Monterey, Langley, Cabot,
+# Bataan, San Jacinto) were cruiser hulls with a full air group of about 33 planes, twice an escort
+# carrier's. They get the red Heavy Carrier promotion (one extra plane slot) plus a fighter and a torpedo
+# bomber. Fighter and torpedo bomber follow the same rule as the Essex/Yorktown events: Hellcat and
+# Avenger once America has Reinforced Carrier Decks and Mechanical Bombsights, else Wildcat and Devastator.
+# Escort carriers keep their single fighter.
+def giveIndependenceAirGroup(player, plot, carrier):
+	carrier.setHasPromotion(gc.getInfoTypeForString("PROMOTION_HEAVY_CARRIER"), True)
+	team = gc.getTeam(player.getTeam())
+	if team.isHasTech(gc.getInfoTypeForString('TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(gc.getInfoTypeForString('TECH_MECHANICAL_BOMBSIGHTS')):
+		lPlanes = ['UNIT_HELLCAT', 'UNIT_AVENGER']
+	else:
+		lPlanes = ['UNIT_WILDCAT', 'UNIT_DEVASTATOR']
+	for szPlane in lPlanes:
+		unit = player.initUnit(gc.getInfoTypeForString(szPlane), plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setExperience(5,5)
+		unit.setMoves(0)
+
 ###### US Carriers Arrive 3 - Yorktown, July '43 ######
 
 def canTriggerUSCV3(argsList):
@@ -4826,21 +4845,13 @@ def applyUSCV3(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Independence")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Belleau Wood")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')	
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
@@ -4918,11 +4929,7 @@ def applyUSCV4(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Princeton")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
 
 
@@ -4996,11 +5003,7 @@ def applyUSCV5(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Cowpens")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
         # arrived San Diego 4 October
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER_2')	
