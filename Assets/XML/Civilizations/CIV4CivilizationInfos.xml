@@ -917,7 +917,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_TORPEDO_BOMBER_II</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_FAA_AVENGER</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
