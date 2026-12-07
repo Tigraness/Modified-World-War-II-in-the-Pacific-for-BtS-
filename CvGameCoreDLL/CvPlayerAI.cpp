@@ -1047,7 +1047,6 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup) const
 void CvPlayerAI::AI_unitUpdate()
 {
 	PROFILE_FUNC();
-	ww2Trace("AI_unitUpdate player %d", getID());
 
 	CLLNode<int>* pCurrUnitNode;
 	CvSelectionGroup* pLoopSelectionGroup;

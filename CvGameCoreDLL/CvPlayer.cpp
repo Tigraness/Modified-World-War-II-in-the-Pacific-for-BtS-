@@ -2471,7 +2471,6 @@ const TCHAR* CvPlayer::getUnitButton(UnitTypes eUnit) const
 void CvPlayer::doTurn()
 {
 	PROFILE_FUNC();
-	ww2Trace("doTurn player %d", getID());
 
 	CvCity* pLoopCity;
 	int iLoop;

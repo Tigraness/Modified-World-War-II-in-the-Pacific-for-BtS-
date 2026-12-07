@@ -1072,8 +1072,6 @@ void CvSelectionGroup::startMission()
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 	FAssert(headMissionQueueNode() != NULL);
 
-	ww2Trace("  startMission player %d group %d mission %d target %d,%d head unit %d", getOwnerINLINE(), getID(), headMissionQueueNode()->m_data.eMissionType, headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2, (getHeadUnit() != NULL) ? getHeadUnit()->getID() : -1);
-
 	if (!GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS))
 	{
 		if (!GET_PLAYER(getOwnerINLINE()).isTurnActive())

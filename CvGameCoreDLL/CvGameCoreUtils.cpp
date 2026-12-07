@@ -2151,19 +2151,3 @@ void getUnitAIString(CvWString& szString, UnitAITypes eUnitAI)
 	default: szString = CvWString::format(L"unknown(%d)", eUnitAI); break;
 	}
 }
-
-// WWII in the Pacific+ diagnostic trace (test builds)
-void ww2Trace(const char* szFormat, ...)
-{
-	if (GC.getGameINLINE().getGameTurn() > 24)
-	{
-		return;
-	}
-	char szBuf[1024];
-	va_list args;
-	va_start(args, szFormat);
-	_vsnprintf(szBuf, sizeof(szBuf) - 1, szFormat, args);
-	va_end(args);
-	szBuf[sizeof(szBuf) - 1] = 0;
-	gDLL->logMsg("WW2trace.log", szBuf);
-}
