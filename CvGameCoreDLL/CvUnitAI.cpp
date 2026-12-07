@@ -15675,9 +15675,12 @@ bool CvUnitAI::AI_airBombPlots()
 								
 								if (pCheckPlot != NULL && !pCheckPlot->isWater())
 								{
-									if(pCheckPlot->isTradeNetworkConnected(pCheckPlot, pCheckPlot->getTeam()))
+									// WWII in the Pacific+: DCM 2.6 used the neighbouring tile's own team here, which is "no team" for a tile
+									// outside every border; the game then read team data at position -1 and could crash. Use the
+									// bombed tile's owner instead (always a real team here), whose road network is being judged.
+									if(pCheckPlot->isTradeNetworkConnected(pCheckPlot, pLoopPlot->getTeam()))
 									{
-										if (!pCheckPlot->isRiverNetwork(pCheckPlot->getTeam()))
+										if (!pCheckPlot->isRiverNetwork(pLoopPlot->getTeam()))
 										{
 											if (pCheckPlot->getBonusType() != NO_BONUS)
 											{
