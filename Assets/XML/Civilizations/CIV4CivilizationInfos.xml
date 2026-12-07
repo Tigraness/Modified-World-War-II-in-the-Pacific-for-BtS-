@@ -937,7 +937,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_TORPEDO_BOMBER_II</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_TARPON</UnitType>
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
