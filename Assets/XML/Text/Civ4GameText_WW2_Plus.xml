@@ -49,4 +49,36 @@
 		<Italian>Enemy bombs missed every target in %s1_CityName.</Italian>
 		<Spanish>Enemy bombs missed every target in %s1_CityName.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD</Tag>
+		<English>Biohazard</English>
+		<French>Biohazard</French>
+		<German>Biohazard</German>
+		<Italian>Biohazard</Italian>
+		<Spanish>Biohazard</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING</Tag>
+		<English>Firebombing</English>
+		<French>Firebombing</French>
+		<German>Firebombing</German>
+		<Italian>Firebombing</Italian>
+		<Spanish>Firebombing</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Spanish>
+	</TEXT>
 </Civ4GameText>

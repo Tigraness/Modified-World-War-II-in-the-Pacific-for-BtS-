@@ -86,19 +86,54 @@ static int rollWW2ShipDamage(int iBaseDamage, bool& bMissed)
 // Civilian losses from stray bombs (Tigranes): every bombing raid on a city rolls once. Level bombers with a bomb
 // rate of at least WW2_STRATEGIC_MIN_BOMB_RATE (12: the mid-war and heavy bombers) kill 1 population
 // WW2_STRATEGIC_POP_LOSS_CHANCE (20%) of the time; every other plane WW2_TACTICAL_POP_LOSS_CHANCE (2%).
+// Red promotions (Tigranes): Biohazard (Japan, level bombers) adds WW2_BIOHAZARD_POP_LOSS_BONUS against Chinese
+// cities; Firebombing (America, Heavy Bomber class = B-29) adds WW2_FIREBOMB_POP_LOSS_BONUS everywhere, and its
+// civilian losses cost WW2_FIREBOMB_EXTRA_POP_LOSS more population.
+static bool hasWW2Promotion(const CvUnit* pUnit, const char* szPromotion)
+{
+	int iPromotion = GC.getInfoTypeForString(szPromotion);
+	return (iPromotion != NO_PROMOTION && pUnit->isHasPromotion((PromotionTypes)iPromotion));
+}
+
+static bool isWW2CivType(PlayerTypes ePlayer, const char* szCiv)
+{
+	return (ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).getCivilizationType() == (CivilizationTypes)GC.getInfoTypeForString(szCiv));
+}
+
 static int getWW2PopLossChance(const CvUnit* pPlane, const CvCity* pCity)
 {
+	int iChance;
 	if (GC.getUnitInfo(pPlane->getUnitType()).getBombRate() >= getWW2Define("WW2_STRATEGIC_MIN_BOMB_RATE", 12))
 	{
-		return getWW2Define("WW2_STRATEGIC_POP_LOSS_CHANCE", 20);
+		iChance = getWW2Define("WW2_STRATEGIC_POP_LOSS_CHANCE", 20);
 	}
-	return getWW2Define("WW2_TACTICAL_POP_LOSS_CHANCE", 2);
+	else
+	{
+		iChance = getWW2Define("WW2_TACTICAL_POP_LOSS_CHANCE", 2);
+	}
+	if (pCity != NULL && hasWW2Promotion(pPlane, "PROMOTION_BIOHAZARD"))
+	{
+		if (isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_CHINA") || isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_COMMUNIST_CHINA"))
+		{
+			iChance += getWW2Define("WW2_BIOHAZARD_POP_LOSS_BONUS", 20);
+		}
+	}
+	if (hasWW2Promotion(pPlane, "PROMOTION_FIREBOMBING"))
+	{
+		iChance += getWW2Define("WW2_FIREBOMB_POP_LOSS_BONUS", 20);
+	}
+	return iChance;
 }
 
 // Population a civilian-loss hit removes; a city never drops below size 1.
 static int getWW2PopLossAmount(const CvUnit* pPlane, const CvCity* pCity)
 {
-	return std::max(0, std::min(1, pCity->getPopulation() - 1));
+	int iLoss = 1;
+	if (hasWW2Promotion(pPlane, "PROMOTION_FIREBOMBING"))
+	{
+		iLoss += std::max(0, getWW2Define("WW2_FIREBOMB_EXTRA_POP_LOSS", 1));
+	}
+	return std::max(0, std::min(iLoss, pCity->getPopulation() - 1));
 }
 
 // Port Airbomb target weight (Tigranes): WW2_PORT_TARGET_BY_SIZE 0 gives every ship the same chance (DCM 2.6),
@@ -11561,6 +11596,23 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 			{
 				return false;
 			}
+		}
+	}
+
+	// WWII in the Pacific+ (Tigranes): national red promotions. Biohazard: Japanese level bombers (units that can fly
+	// Strategic Airbomb). Firebombing: American Heavy Bomber class (the B-29 Superfortress).
+	if (ePromotion == (PromotionTypes)GC.getInfoTypeForString("PROMOTION_BIOHAZARD"))
+	{
+		if (!isWW2CivType(getOwnerINLINE(), "CIVILIZATION_JAPAN") || !GC.getUnitInfo(getUnitType()).getDCMAirBomb3())
+		{
+			return false;
+		}
+	}
+	if (ePromotion == (PromotionTypes)GC.getInfoTypeForString("PROMOTION_FIREBOMBING"))
+	{
+		if (!isWW2CivType(getOwnerINLINE(), "CIVILIZATION_AMERICA") || getUnitClassType() != (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_HEAVY_BOMBER"))
+		{
+			return false;
 		}
 	}
 
