@@ -9755,7 +9755,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 10 (patrol bomber, plane stats, Banzai, event photos, city size)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 10.1 (patrol bomber, plane stats, Banzai, event photos, city size; bombard squares fix)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}
