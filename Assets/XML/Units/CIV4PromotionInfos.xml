@@ -3981,7 +3981,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/heavy_ship.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/WW2_Red_heavy_ship.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_KAMIKAZE</Type>
@@ -4052,7 +4052,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/kamikaze.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/WW2_Red_kamikaze.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BOMBER_ACE</Type>
@@ -4192,7 +4192,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/garrison.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/WW2_Red_garrison.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SURPRISE</Type>
@@ -4261,7 +4261,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/surprise.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/WW2_Red_Surprise.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RADAR</Type>
