@@ -229,6 +229,7 @@ DllExport CvCity* getCity(IDInfo city);	// Exposed to Python
 DllExport CvUnit* getUnit(IDInfo unit);	// Exposed to Python
 
 bool isBeforeUnitCycle(const CvUnit* pFirstUnit, const CvUnit* pSecondUnit);
+bool isWW2NationalPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit);	// WWII in the Pacific+
 bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader);	// Exposed to Python
 
 int getPopulationAsset(int iPopulation);								// Exposed to Python

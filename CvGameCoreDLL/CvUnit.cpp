@@ -11608,6 +11608,14 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 			return false;
 		}
 	}
+	// Banzai (Tigranes): Japan only; the unit types are limited in isWW2NationalPromotionValid.
+	if (ePromotion == (PromotionTypes)GC.getInfoTypeForString("PROMOTION_KAMIKAZE"))
+	{
+		if (!isWW2CivType(getOwnerINLINE(), "CIVILIZATION_JAPAN"))
+		{
+			return false;
+		}
+	}
 	if (ePromotion == (PromotionTypes)GC.getInfoTypeForString("PROMOTION_FIREBOMBING"))
 	{
 		if (!isWW2CivType(getOwnerINLINE(), "CIVILIZATION_AMERICA") || getUnitClassType() != (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_HEAVY_BOMBER"))

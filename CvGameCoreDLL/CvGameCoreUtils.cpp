@@ -211,6 +211,51 @@ bool isBeforeUnitCycle(const CvUnit* pFirstUnit, const CvUnit* pSecondUnit)
 	return (pFirstUnit->getID() < pSecondUnit->getID());
 }
 
+// WWII in the Pacific+ (Tigranes): national red promotions are only valid for the unit types of their nation, so the
+// Civilopedia and the promotion lists show them only where they can really be earned. A unit type belongs to a nation
+// when it is that civilization's unit for its class (unique or default unit).
+static bool isWW2NationUnit(UnitTypes eUnit, const char* szCiv)
+{
+	CivilizationTypes eCiv = (CivilizationTypes)GC.getInfoTypeForString(szCiv);
+	if (eCiv == NO_CIVILIZATION)
+	{
+		return false;
+	}
+	return (GC.getCivilizationInfo(eCiv).getCivilizationUnits(GC.getUnitInfo(eUnit).getUnitClassType()) == eUnit);
+}
+
+static bool isWW2UnitClass(UnitTypes eUnit, const char* szClass)
+{
+	return (GC.getUnitInfo(eUnit).getUnitClassType() == (UnitClassTypes)GC.getInfoTypeForString(szClass));
+}
+
+bool isWW2NationalPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit)
+{
+	const CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
+	CvString szType = kPromotion.getType();
+	if (szType == "PROMOTION_BIOHAZARD")
+	{
+		// Japanese level bombers (planes that can fly Strategic Airbomb)
+		return (isWW2NationUnit(eUnit, "CIVILIZATION_JAPAN") && GC.getUnitInfo(eUnit).getDCMAirBomb3());
+	}
+	if (szType == "PROMOTION_FIREBOMBING")
+	{
+		// American Heavy Bomber class: the B-29 Superfortress
+		return (isWW2NationUnit(eUnit, "CIVILIZATION_AMERICA") && isWW2UnitClass(eUnit, "UNITCLASS_HEAVY_BOMBER"));
+	}
+	if (szType == "PROMOTION_KAMIKAZE")
+	{
+		// Banzai: Japanese planes and Japanese infantry ('41, '43, '45), not artillery or other Gun units
+		if (!isWW2NationUnit(eUnit, "CIVILIZATION_JAPAN"))
+		{
+			return false;
+		}
+		return (GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_AIR ||
+			isWW2UnitClass(eUnit, "UNITCLASS_INFANTRY") || isWW2UnitClass(eUnit, "UNITCLASS_INFANTRY_2") || isWW2UnitClass(eUnit, "UNITCLASS_INFANTRY_3"));
+	}
+	return true;
+}
+
 bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 {
 	CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
@@ -232,6 +277,11 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 	}
 
 	if (!(kPromotion.getUnitCombat(kUnit.getUnitCombatType())))
+	{
+		return false;
+	}
+
+	if (!isWW2NationalPromotionValid(ePromotion, eUnit))
 	{
 		return false;
 	}
