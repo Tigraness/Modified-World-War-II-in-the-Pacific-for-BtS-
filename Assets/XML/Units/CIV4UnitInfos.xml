@@ -30508,18 +30508,6 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
-					<iUnitClassMod>200</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
-					<iUnitClassMod>200</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
-					<iUnitClassMod>200</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>200</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -30533,6 +30521,14 @@
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
+					<iUnitClassMod>100</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_DESTROYER</UnitClassType>
+					<iUnitClassMod>100</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_DESTROYER_2</UnitClassType>
 					<iUnitClassMod>100</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
