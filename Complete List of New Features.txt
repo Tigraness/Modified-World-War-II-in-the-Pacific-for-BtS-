@@ -119,7 +119,7 @@ UNITS
 - Atomic bombs need Nuclear Fuel (not raw Uranium) and are built only in a city with Atomic Research
 - Pre-war fighters cannot be built
 - Historical names for new ships, tanks, infantry and marines
-- F6F Hellcat: America's new Advanced Carrier Fighter, unlocked by Supercharged Engines. Air strength 16, stronger than Japan's best carrier fighter, the A6M5 Zero (15). Only America can build it. 3D model probably by dutchking (CFC), via the "WW II December 1941" mod; button rendered from that model [*]
+- F6F Hellcat: America's unique Carrier Fighter III (the new Advanced Carrier Fighter class), unlocked by Supercharged Engines. Air strength 16, stronger than Japan's best carrier fighter, the A6M5 Zero (15). No other nation has a Carrier Fighter III. 3D model probably by dutchking (CFC), via the "WW II December 1941" mod, repainted near-black glossy sea blue and drawn larger than the Wildcat; button rendered from that model [*]
 - F4U Corsair air strength lowered from 16 to 14 (Wildcat 13): historically it had trouble landing on carriers and flew mostly from land until 1945 [*]
 
 PROMOTIONS
