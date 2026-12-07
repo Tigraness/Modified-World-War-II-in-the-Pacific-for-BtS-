@@ -24008,7 +24008,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>13</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
