@@ -6451,7 +6451,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HELLCAT</Type>
 			<Button>Art/Units/America/hellcat/HellcatButton.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.56</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
