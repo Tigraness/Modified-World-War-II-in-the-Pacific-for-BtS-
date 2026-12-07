@@ -1813,6 +1813,10 @@
 					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_BOMBER</UnitClassType>
+					<UnitType>UNIT_B25</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>

@@ -36020,12 +36020,12 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_TORPEDO_BOMBER, UnitOwner=4
+		UnitType=UNIT_B25, UnitOwner=4
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
 		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
+		UnitAIType=UNITAI_ATTACK_AIR
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=4
@@ -42606,12 +42606,12 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_TORPEDO_BOMBER, UnitOwner=4
+		UnitType=UNIT_B25, UnitOwner=4
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
 		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
+		UnitAIType=UNITAI_ATTACK_AIR
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_F2A, UnitOwner=4
