@@ -139,7 +139,7 @@ SCRIPTED EVENTS
 - 95 event triggers, including: Aftermath of Pearl Harbor, Australian Divisions Recalled, Doolittle Raid, Magic decrypts, Midway quest, Guadalcanal quest, Indian National Army, Quit India, Bengal Famine, Return to the Philippines, Divine Wind, August Storm, Surrender Negotiations, China Lend-Lease, German U-boats, Japanese ship commissioning and carrier conversion, and reinforcement waves
 - Indian cities recover happiness in steps from turn 45 after Quit India
 - Chinese artillery and machine guns arrive in Assam over the Hump [*]
-- US carriers arriving from May 1943 to January 1945 (Essex to Randolph) bring Hellcats instead of Corsairs, as historically; Bennington (January 1945) and the 1945 carriers keep Corsairs [*]
+- US carriers arriving from July 1943 to January 1945 (Yorktown to Randolph) bring Hellcats instead of Corsairs, as historically; Essex (May 1943), Bennington (January 1945) and the 1945 carriers keep Corsairs [*]
 
 AI
 - When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
