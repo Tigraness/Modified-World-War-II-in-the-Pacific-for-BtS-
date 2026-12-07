@@ -28750,7 +28750,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Il-2 Sturmovik</Description>
-			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_WW2_IL2_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -29661,7 +29661,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Pe-2</Description>
-			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_WW2_PE2_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
