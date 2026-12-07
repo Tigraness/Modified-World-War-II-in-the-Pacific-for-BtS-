@@ -65,10 +65,12 @@ AIR WAR
 - All one-shot numbers are in GlobalDefinesAlt.xml [*]
 
 BOMBING MISSIONS
+- Each bombing mission has its own hotkey: Airbomb Defenses and Range Bombard B, Strategic Airbomb Alt+B, Port Airbomb P, Hangar Airbomb Alt+H [*]
+- The dashed range-bombard squares disappear once a unit has fired or attacked this turn, like its bombard button [DLL] [*]
 - Air bombing missions from DCM, all subject to interception: Airbomb Defenses (every plane), Strategic Airbomb (level bombers), Port Airbomb (every plane except recon planes and airships) and Hangar Airbomb (level and dive bombers). Fighter Engage is not used [*]
 - Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]
 - Strategic Airbomb (Airbomb 3) merges DCM's Airbomb Buildings, Airbomb Factories and Strategic Airbomb into one raid on any enemy city, open to all level bombers from the start: 30% destroys a factory, 20% another building, 35% destroys 25% of the hammers in the current build, 15% misses. A missing target falls through to the next one. It only touches the target city [DLL] [*] [needs test]
-- Hangar Airbomb (Airbomb 6): hits a random enemy plane parked in the city (not one on intercept duty). 20% miss; a hit does 2 to 4 times air strike damage and can destroy the plane on the ground (DCM 2.6 stopped at 50%), with the kill and 2 experience [DLL] [*] [needs test]
+- Hangar Airbomb (Airbomb 6): hits a random enemy plane parked in the city (not one on intercept duty). 20% of raids are duds; a hit destroys the plane with 40% chance, scaled by bomber strength / target strength and kept between 20% and 60% (the kill gives 2 experience); otherwise the plane loses 25-60% of its health. About one plane destroyed per three raids (build 10) [DLL] [*] [needs test]
 - Port Airbomb hits a random enemy ship in port, weighted by strength squared so battleships draw well ahead of cruisers, with the same damage rule as an air strike at sea (ships can be damaged to 100%), then a one-shot sinks it, damaged or not, 10% of the time (20% with Surprise). Gaius had 20%/40%. A 20,000-raid model of Pearl Harbor gives 2.6 battleships sunk or 50%+ damaged on average [DLL] [*] [needs test]
 - Port Airbomb needs the target port in sight first (Gaius's Beta 2 anti-exploit rule) [DLL] [needs test]
 - Civilian losses: every bombing raid on a city kills 1 population 2% of the time, or 20% for strategic bombers (bomb rate 12 and up: Bomber and Heavy Bomber classes). A city never drops below size 1 [DLL] [*] [needs test]
@@ -99,7 +101,7 @@ PRODUCTION AND MANPOWER
 - Destroyers, cruisers, submarines and light carriers need a Drydock; battleships and fleet carriers need a Dockyard
 - Marines, paratroopers, cavalry and anti-tank infantry need a Military Academy; artillery, flak and motorised units need a Forge
 - Oil for tanks, motorised units, aircraft and destroyers; iron for cruisers, battleships and most carriers; aluminium for Midway-class carriers; horses for cavalry
-- 37 buildings need a minimum city size (1 to 7) [DLL, still to code]
+- 37 buildings need a minimum city size (e.g. Factory, Aircraft Plant, Shipyard, Drydock, power plants 7; Bank 5; Barracks 2); shown in the building help [DLL] [needs test]
 
 BUILDINGS AND WONDERS
 - Fortifications building
@@ -111,16 +113,27 @@ BUILDINGS AND WONDERS
 - Corporations recast as wartime industries (General Mills, Vickers-Armstrongs, Kawasaki, Ford, Mitsubishi and others); Kawasaki gives no free oil
 
 UNITS
+- Patrol Bomber (new class, America and Britain only): PB4Y-1 Liberator (US Navy) and Liberator (RAF). Air 10, range 18, bomb rate 6, evasion 10, +50% against ships, sees submarines, cost 180, needs Mechanical Bombsights. Land based; attack, Port and Hangar Airbomb. 3D model 'B-24 Liberator' by asioasioasio (CFC), repainted sea blue (US) and Coastal Command grey/white with SEAC roundels (RAF); buttons rendered from the model [*]
+- Tarpon (British Avenger): Britain's Torpedo Bomber II, same stats and model as the TBF Avenger [*]
+- Pe-2 is the Soviet Light Bomber (no tech, cost 160); the Il-2 Sturmovik moves to its own Soviet-only class, Ground Attack Aircraft; the Soviet Bomber II is the generic bomber (Il-4/Tu-2 stand-in) [*]
+- Dutch air force: B-25 as light bomber, no torpedo bombers; the two Dutch torpedo bombers on the map (Ketapang, Tarakan) are B-25s [*]
+- Airships are American only and no longer upgrade into fighters [*]
+- Plane stats checked against history (build 10): dive bombers +50% vs carriers instead of battleships; Kamikaze no battleship bonus, +100% vs destroyers; Betty and B-25 no penalty vs ships; Betty bomb rate 8, range 20; Pe-2 bomb rate 8; B-29 range 27, evasion 30; A6M2 Zero range 13, A6M5 Zero range 11 and air 13; P-47 range 12; generic Fighter III and Tempest range 9; Frank range 10; Spitfire air 14; Seafire 13; Fulmar 9; Avenger 10; P-36 and P-40 range 5 [*]
+- Submarine spotting: medium bombers (B-25, Wellington, Betty, generic Light Bomber and Bomber) see submarines; dive bombers no longer do [*]
+- Carrier plane ranges and the Kamikaze range are deliberately long, for gameplay; kamikazes take no airfield slot [*]
 - Historical unique aircraft, carriers, battleships, tanks and infantry for every nation (see Readme for the full list)
 - Beta 2 units: Liberty Ship, P-36 Hawk, Seafire, Fulmar, A5M Claude, Ki-27 Nate, D4Y Judy, F2A Buffalo, Pe-2, BT-7, T-34, Yak-9, La-7
 - I-400 submarine carrier
 - Atomic bombs need Nuclear Fuel (not raw Uranium) and are built only in a city with Atomic Research
 - Pre-war fighters cannot be built
 - Historical names for new ships, tanks, infantry and marines
-- F6F Hellcat: America's unique Carrier Fighter III (the new Advanced Carrier Fighter class), unlocked by Supercharged Engines. Air strength 16, stronger than Japan's best carrier fighter, the A6M5 Zero (15). No other nation has a Carrier Fighter III. 3D model probably by dutchking (CFC), via the "WW II December 1941" mod, reshaped (low tapered wing with dihedral, deep belly, big cowling), repainted near-black glossy sea blue and drawn larger than the Wildcat; button rendered from that model [*]
+- F6F Hellcat: America's unique Carrier Fighter III (the new Advanced Carrier Fighter class), unlocked by Supercharged Engines. Air strength 16, stronger than Japan's best carrier fighter, the A6M2 Zero (14). No other nation has a Carrier Fighter III. 3D model probably by dutchking (CFC), via the "WW II December 1941" mod, reshaped (low tapered wing with dihedral, deep belly, big cowling), repainted near-black glossy sea blue and drawn larger than the Wildcat; button rendered from that model [*]
 - F4U Corsair air strength lowered from 16 to 14 (Wildcat 13) and air range from 10 to 9: historically it had trouble landing on carriers and flew mostly from land until 1945 [*]
 
 PROMOTIONS
+- Red buttons for every special promotion (Heavy Carrier, Heavy Ship, Banzai, Immobile Garrison, Surprise, Biohazard, Firebombing) [*]
+- Banzai: Japan only, Japanese infantry and planes; +50% strength, the unit dies after attacking; no collateral bonus [DLL] [*]
+- National promotions show only on their own nation's units in the Civilopedia and promotion lists [DLL] [*]
 - Surprise: +50% evasion and +100% against ships. Japan gets it on the first turns; the Magic event gives it to US carrier planes. It is lost after any combat mission [removal after combat: DLL, still to code]
 - Heavy Carrier +1 cargo, Heavy Ship -4 moves, Garrison -1 move, Kamikaze (needs Divine Wind), Bomber Ace +25% against ships, Ace +25% evasion
 - Biohazard (red, Japan only): Japanese level bombers after Combat 2, from the start. +20% chance of civilian losses when bombing a Chinese city [DLL] [*] [needs test]
@@ -136,12 +149,17 @@ RESOURCES
 - Oil and Uranium matter more than in normal BtS: oil fuels ships, planes and tanks, and Uranium leads to Nuclear Fuel and the atomic bomb
 
 SCRIPTED EVENTS
+- Event pop-ups show their archive photo above the text again (Gaius's <EventArt>, read by the new DLL) [DLL] [*]
+- Independence-class light carriers (Independence, Belleau Wood, Princeton, Cowpens) arrive with the red Heavy Carrier promotion, a fighter and a torpedo bomber (Hellcat and Avenger once America has the techs) [*]
+- British Pacific Fleet (Dec '44): HMS Indomitable receives two Hellcats (or the nearest British city to Ceylon, if she is sunk or full) [*]
 - 95 event triggers, including: Aftermath of Pearl Harbor, Australian Divisions Recalled, Doolittle Raid, Magic decrypts, Midway quest, Guadalcanal quest, Indian National Army, Quit India, Bengal Famine, Return to the Philippines, Divine Wind, August Storm, Surrender Negotiations, China Lend-Lease, German U-boats, Japanese ship commissioning and carrier conversion, and reinforcement waves
 - Indian cities recover happiness in steps from turn 45 after Quit India
 - Chinese artillery and machine guns arrive in Assam over the Hump [*]
 - US carriers arriving from July 1943 to January 1945 (Yorktown to Randolph) bring Hellcats instead of Corsairs, as historically; Essex (May 1943), Bennington (January 1945) and the 1945 carriers keep Corsairs [*]
 
 AI
+- The AI values Strategic, Port and Hangar Airbomb targets by the new rules and by the chance to get past interceptors; it values Biohazard and Firebombing, and takes Banzai only for attack infantry [DLL] [*]
+- Kamikazes do not count against the AI's normal aircraft quota [DLL] [*]
 - When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
 - AI civs at war are forced into total war plans
 - More AI-only Japanese expansions, such as Burma [*]
@@ -160,7 +178,6 @@ BUG FIXES IN THE NEW DLL
 - Strategic Airbomb can no longer block building across a whole civilisation (the 2011 DLL bug) [DLL] [needs test]
 
 STILL TO BE CODED IN THE NEW DLL
-- Minimum city size for 37 buildings
 - Transports end their turn after an amphibious landing
 - Ships repair only in port
 - Surprise is lost after any combat mission
