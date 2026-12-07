@@ -91,6 +91,7 @@ bool CvUnitAI::AI_update()
 	{
 		return false;
 	}
+	ww2Trace("   python AI_unitUpdate done");
 
 	if (getDomainType() == DOMAIN_LAND)
 	{
@@ -118,6 +119,7 @@ bool CvUnitAI::AI_update()
 	{
 		return false;
 	}
+	ww2Trace("   afterAttack done");
 
 	if (getGroup()->isAutomated())
 	{
@@ -5683,11 +5685,13 @@ void CvUnitAI::AI_attackAirMove()
 void CvUnitAI::AI_defenseAirMove()
 {
 	int iRange = 0;
+	ww2Trace("   defenseAir: AI_airRetreatFromCityDanger()");
 	if (AI_airRetreatFromCityDanger())
 	{
 		return;
 	}
 
+	ww2Trace("   defenseAir: AI_airAttackDamagedSkip()");
 	if (AI_airAttackDamagedSkip())
 	{
 		return;
@@ -5700,22 +5704,26 @@ void CvUnitAI::AI_defenseAirMove()
 		if ((pCity != NULL) && pCity->AI_isDanger())
 		{
 			// Dale - FE: Fighters START
+			ww2Trace("   defenseAir: AI_fighterEngage()");
 			if (AI_fighterEngage())
 			{
 				return;
 			}
 			// Dale - FE: Fighters END
 			
+			ww2Trace("   defenseAir: AI_hangarAirbomb(iRange)");
 			if (AI_hangarAirbomb(iRange))
 			{
 				return;
 			}
 			
+			ww2Trace("   defenseAir: AI_portAirbomb(iRange)");
 			if (AI_portAirbomb(iRange))
 			{
 				return;
 			}	
 			
+			ww2Trace("   defenseAir: AI_airStrike()");
 			if (AI_airStrike())
 			{
 				return;
@@ -5723,24 +5731,29 @@ void CvUnitAI::AI_defenseAirMove()
 		}
 		else
 		{
+			ww2Trace("   defenseAir: AI_airBombDefenses()");
 			if (AI_airBombDefenses())
 			{
 				return;
 			}
 			
 			// Dale - FE: Fighters START
+			ww2Trace("   defenseAir: AI_fighterEngage()");
 			if (AI_fighterEngage())
 			{
 				return;
 			}
 			// Dale - FE: Fighters END
 					
+			ww2Trace("   defenseAir: AI_airStrike()");
 			if (AI_airStrike())
 			{
 				return;
 			}
+			ww2Trace("   defenseAir: AI_getBirthmark()");
 			if (AI_getBirthmark() % 2 == 0)
 			{
+				ww2Trace("   defenseAir: AI_airBombPlots()");
 				if (AI_airBombPlots())
 				{
 					return;
@@ -5748,6 +5761,7 @@ void CvUnitAI::AI_defenseAirMove()
 			}
 		}
 
+		ww2Trace("   defenseAir: AI_travelToUpgradeCity()");
 		if (AI_travelToUpgradeCity())
 		{
 			return;
@@ -5760,6 +5774,7 @@ void CvUnitAI::AI_defenseAirMove()
 	{
 		if (GC.getGame().getSorenRandNum(bNoWar ? 2 : 4, "AI defensive air recon") == 0)
 		{
+			ww2Trace("   defenseAir: AI_exploreAir()");
 			if (AI_exploreAir())
 			{
 				return;
@@ -5767,6 +5782,7 @@ void CvUnitAI::AI_defenseAirMove()
 		}
 	}
 	
+	ww2Trace("   defenseAir: AI_airDefensiveCity()");
 	if (AI_airDefensiveCity())
 	{
 		return;
@@ -15220,6 +15236,7 @@ bool CvUnitAI::AI_airOffensiveCity()
 				
 
 				
+				ww2Trace("    airOffensiveCity candidate %d,%d valid %d", pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), bValid ? 1 : 0);
 				if (bValid)
 				{
 					if (atPlot(pLoopPlot) || canMoveInto(pLoopPlot))
@@ -15539,6 +15556,7 @@ bool CvUnitAI::AI_airStrike()
 
 						FAssert(pDefender != NULL);
 						FAssert(pDefender->canDefend());
+						ww2Trace("    airStrike candidate %d,%d defender %d", pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), (pDefender != NULL) ? pDefender->getID() : -1);
 
 						// XXX factor in air defenses...
 
@@ -15763,6 +15781,7 @@ bool CvUnitAI::AI_airBombDefenses()
 
 					if (canAirBombAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
+						ww2Trace("    airBombDefenses candidate %d,%d", pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
 						iPotentialAttackers = GET_PLAYER(getOwnerINLINE()).AI_adjacentPotentialAttackers(pLoopPlot);
 						iPotentialAttackers += std::max(0, GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCity->plot(), NO_MISSIONAI, getGroup(), 2) - 4);
 
