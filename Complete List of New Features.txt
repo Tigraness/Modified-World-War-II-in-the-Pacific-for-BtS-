@@ -119,6 +119,8 @@ UNITS
 - Atomic bombs need Nuclear Fuel (not raw Uranium) and are built only in a city with Atomic Research
 - Pre-war fighters cannot be built
 - Historical names for new ships, tanks, infantry and marines
+- F6F Hellcat: America's new Advanced Carrier Fighter, unlocked by Supercharged Engines. Air strength 16, stronger than Japan's best carrier fighter, the A6M5 Zero (15). Only America can build it. 3D model from the "WW II December 1941" mod; button rendered from that model [*]
+- F4U Corsair air strength lowered from 16 to 14 (Wildcat 13): historically it had trouble landing on carriers and flew mostly from land until 1945 [*]
 
 PROMOTIONS
 - Surprise: +50% evasion and +100% against ships. Japan gets it on the first turns; the Magic event gives it to US carrier planes. It is lost after any combat mission [removal after combat: DLL, still to code]
@@ -137,6 +139,7 @@ SCRIPTED EVENTS
 - 95 event triggers, including: Aftermath of Pearl Harbor, Australian Divisions Recalled, Doolittle Raid, Magic decrypts, Midway quest, Guadalcanal quest, Indian National Army, Quit India, Bengal Famine, Return to the Philippines, Divine Wind, August Storm, Surrender Negotiations, China Lend-Lease, German U-boats, Japanese ship commissioning and carrier conversion, and reinforcement waves
 - Indian cities recover happiness in steps from turn 45 after Quit India
 - Chinese artillery and machine guns arrive in Assam over the Hump [*]
+- US carriers arriving from May 1943 to January 1945 (Essex to Randolph) bring Hellcats instead of Corsairs, as historically; Bennington (January 1945) and the 1945 carriers keep Corsairs [*]
 
 AI
 - When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
