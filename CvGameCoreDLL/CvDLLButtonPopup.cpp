@@ -2392,6 +2392,13 @@ bool CvDLLButtonPopup::launchEventPopup(CvPopup* pPopup, CvPopupInfo &info)
 	}
 
 	CvEventTriggerInfo& kTrigger = GC.getEventTriggerInfo(pTriggeredData->m_eTrigger);
+
+	// WWII in the Pacific+ (Tigranes): the event's archive photo (<EventArt>, 128x128 DDS) above the text, as in the
+	// original mod. Gaius's old DLL read this tag; stock BtS and DCM ignore it.
+	if (kTrigger.getEventArt() != NULL && kTrigger.getEventArt()[0] != '\0')
+	{
+		gDLL->getInterfaceIFace()->popupAddDDS(pPopup, kTrigger.getEventArt(), 128, 128);
+	}
 	
 	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, pTriggeredData->m_szText);
 

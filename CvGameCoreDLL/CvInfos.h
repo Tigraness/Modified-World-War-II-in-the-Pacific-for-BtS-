@@ -5978,6 +5978,7 @@ public:
 	const char* getPythonCanDo() const;
 	const char* getPythonCanDoCity() const;
 	const char* getPythonCanDoUnit() const;
+	const char* getEventArt() const;	// WWII in the Pacific+: photo shown above the event text
 
 	void read(FDataStreamBase* );
 	void write(FDataStreamBase* );
@@ -6058,6 +6059,7 @@ private:
 	CvString m_szPythonCanDo;
 	CvString m_szPythonCanDoCity;
 	CvString m_szPythonCanDoUnit;
+	CvString m_szEventArt;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

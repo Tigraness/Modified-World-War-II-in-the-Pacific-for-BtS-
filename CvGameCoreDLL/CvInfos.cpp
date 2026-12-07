@@ -20525,6 +20525,11 @@ const char* CvEventTriggerInfo::getPythonCanDoUnit() const
 	return m_szPythonCanDoUnit;
 }
 
+const char* CvEventTriggerInfo::getEventArt() const
+{
+	return m_szEventArt;
+}
+
 void CvEventTriggerInfo::read(FDataStreamBase* stream)
 {
 	int iNumElements;
@@ -20725,6 +20730,7 @@ void CvEventTriggerInfo::read(FDataStreamBase* stream)
 	stream->ReadString(m_szPythonCanDo);
 	stream->ReadString(m_szPythonCanDoCity);
 	stream->ReadString(m_szPythonCanDoUnit);
+	stream->ReadString(m_szEventArt);
 }
 
 void CvEventTriggerInfo::write(FDataStreamBase* stream)
@@ -20875,6 +20881,7 @@ void CvEventTriggerInfo::write(FDataStreamBase* stream)
 	stream->WriteString(m_szPythonCanDo);
 	stream->WriteString(m_szPythonCanDoCity);
 	stream->WriteString(m_szPythonCanDoUnit);
+	stream->WriteString(m_szEventArt);
 }
 
 bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
@@ -21410,6 +21417,8 @@ bool CvEventTriggerInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(m_szPythonCanDo, "PythonCanDo");
 	pXML->GetChildXmlValByName(m_szPythonCanDoCity, "PythonCanDoCity");
 	pXML->GetChildXmlValByName(m_szPythonCanDoUnit, "PythonCanDoUnit");
+	// WWII in the Pacific+ (Tigranes): archive photo for the event pop-up (a feature of Gaius's old DLL)
+	pXML->GetChildXmlValByName(m_szEventArt, "EventArt");
 
 	return true;
 }
