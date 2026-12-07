@@ -1645,7 +1645,9 @@ void CvCityAI::AI_chooseProduction()
 		int iBestMissileValue = kPlayer.AI_bestCityUnitAIValue(UNITAI_MISSILE_AIR, this, &eBestMissile);
 		if ((iBestAirValue + iBestMissileValue) > 0)
 		{
-			iAircraftHave = kPlayer.AI_getNumAIUnits(UNITAI_ATTACK_AIR) + kPlayer.AI_getNumAIUnits(UNITAI_DEFENSE_AIR) + kPlayer.AI_getNumAIUnits(UNITAI_MISSILE_AIR);
+			// WWII in the Pacific+ (Tigranes): kamikazes (missile air units) take no airfield slot (air unit cap 0), so they
+			// do not count against the planes a city should build; they are rated separately below.
+			iAircraftHave = kPlayer.AI_getNumAIUnits(UNITAI_ATTACK_AIR) + kPlayer.AI_getNumAIUnits(UNITAI_DEFENSE_AIR);
 			if (NO_UNIT != eBestAttackAircraft)
 			{
 				iAircraftNeed = (2 + kPlayer.getNumCities() * (3 * GC.getUnitInfo(eBestAttackAircraft).getAirCombat())) / (2 * std::max(1, GC.getGame().getBestLandUnitCombat()));
