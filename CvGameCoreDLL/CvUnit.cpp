@@ -83,16 +83,22 @@ static int rollWW2ShipDamage(int iBaseDamage, bool& bMissed)
 	return std::max(1, (iBaseDamage * iPercent) / 100);
 }
 
-// Civilian losses from stray bombs (Tigranes): rare for tactical planes (fighters, dive, torpedo and carrier
-// planes): WW2_TACTICAL_POP_LOSS_CHANCE (2%). Strategic bombers, the planes that can fly Strategic Airbomb
-// (bDCMAirBomb5), keep each mission's own chance (szDefine).
-static int getWW2PopLossChance(const CvUnit* pPlane, const char* szDefine, int iDefault)
+// Civilian losses from stray bombs (Tigranes): every bombing raid on a city rolls once. Level bombers with a bomb
+// rate of at least WW2_STRATEGIC_MIN_BOMB_RATE (12: the mid-war and heavy bombers) kill 1 population
+// WW2_STRATEGIC_POP_LOSS_CHANCE (20%) of the time; every other plane WW2_TACTICAL_POP_LOSS_CHANCE (2%).
+static int getWW2PopLossChance(const CvUnit* pPlane, const CvCity* pCity)
 {
-	if (GC.getUnitInfo(pPlane->getUnitType()).getDCMAirBomb5())
+	if (GC.getUnitInfo(pPlane->getUnitType()).getBombRate() >= getWW2Define("WW2_STRATEGIC_MIN_BOMB_RATE", 12))
 	{
-		return getWW2Define(szDefine, iDefault);
+		return getWW2Define("WW2_STRATEGIC_POP_LOSS_CHANCE", 20);
 	}
 	return getWW2Define("WW2_TACTICAL_POP_LOSS_CHANCE", 2);
+}
+
+// Population a civilian-loss hit removes; a city never drops below size 1.
+static int getWW2PopLossAmount(const CvUnit* pPlane, const CvCity* pCity)
+{
+	return std::max(0, std::min(1, pCity->getPopulation() - 1));
 }
 
 // Port Airbomb target weight (Tigranes): WW2_PORT_TARGET_BY_SIZE 0 gives every ship the same chance (DCM 2.6),
@@ -4719,9 +4725,9 @@ bool CvUnit::airBomb(int iX, int iY)
 				// Dale - AB: AI Bombing START
 				if(pCity->getPopulation() > 1)
 				{
-					if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 2)
+					if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 					{
-						pCity->changePopulation(-1);
+						pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 							
@@ -13650,9 +13656,9 @@ bool CvUnit::airBomb2(int iX, int iY)
 			}
 			if(pCity->getPopulation() > 1)
 			{
-				if (rollWW2Chance(getWW2PopLossChance(this, "WW2_AIRBOMB2_POP_LOSS_CHANCE", 40), "Airbomb population"))
+				if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 				{
-					pCity->changePopulation(-1);
+					pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
 					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 					
@@ -13857,9 +13863,9 @@ bool CvUnit::airBomb3(int iX, int iY)
 
 		if (pCity->getPopulation() > 1)
 		{
-			if (rollWW2Chance(getWW2PopLossChance(this, "WW2_AIRBOMB3_POP_LOSS_CHANCE", 20), "Airbomb population"))
+			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 			{
-				pCity->changePopulation(-1);
+				pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
@@ -14115,9 +14121,9 @@ bool CvUnit::airBomb4(int iX, int iY)
 	// Stray bombs: a port raid on a city can kill civilians, whether or not a ship was hit.
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
-		if (rollWW2Chance(getWW2PopLossChance(this, "WW2_PORT_POP_LOSS_CHANCE", 20), "Airbomb population"))
+		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 		{
-			pCity->changePopulation(-1);
+			pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
@@ -14255,9 +14261,9 @@ bool CvUnit::airBomb5(int iX, int iY)
 		}
 		if(pCity->getPopulation() > 1)
 		{
-			if (rollWW2Chance(getWW2PopLossChance(this, "WW2_AIRBOMB5_POP_LOSS_CHANCE", 20), "Airbomb population"))
+			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 			{
-				pCity->changePopulation(-1);
+				pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 						
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
@@ -14490,9 +14496,9 @@ bool CvUnit::airBomb6(int iX, int iY)
 
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
-		if (rollWW2Chance(getWW2PopLossChance(this, "WW2_HANGAR_POP_LOSS_CHANCE", 20), "Airbomb population"))
+		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 		{
-			pCity->changePopulation(-1);
+			pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 

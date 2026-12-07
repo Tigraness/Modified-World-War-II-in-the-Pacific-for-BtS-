@@ -91,7 +91,7 @@
 		<DefineName>WW2_PORT_TARGET_BY_SIZE</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that a raid by a tactical plane (anything that cannot fly Strategic Airbomb: fighters, dive, torpedo and carrier planes) kills 1 population. Strategic bombers use each mission's own POP_LOSS chance above. -->
+	<!-- WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that any bombing raid on a city kills 1 population, for every plane except strategic bombers (below). The older per-mission POP_LOSS defines above are no longer read. -->
 	<Define>
 		<DefineName>WW2_TACTICAL_POP_LOSS_CHANCE</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
@@ -120,5 +120,15 @@
 	<Define>
 		<DefineName>WW2_HANGAR_CAN_DESTROY</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Civilian losses: planes with at least this bomb rate (Bomber and Heavy Bomber classes) count as strategic bombers. -->
+	<Define>
+		<DefineName>WW2_STRATEGIC_MIN_BOMB_RATE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Civilian losses: percent chance that a raid by a strategic bomber kills 1 population. -->
+	<Define>
+		<DefineName>WW2_STRATEGIC_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 </Civ4Defines>
