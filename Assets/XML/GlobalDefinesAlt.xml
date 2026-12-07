@@ -121,6 +121,31 @@
 		<DefineName>WW2_HANGAR_CAN_DESTROY</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: base percent chance that a hit destroys the plane, times bomber air strength / target air strength. -->
+	<Define>
+		<DefineName>WW2_HANGAR_KILL_CHANCE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: lowest destroy chance after scaling. -->
+	<Define>
+		<DefineName>WW2_HANGAR_KILL_MIN</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: highest destroy chance after scaling. -->
+	<Define>
+		<DefineName>WW2_HANGAR_KILL_MAX</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: a hit that does not destroy the plane takes at least this percent of its health. -->
+	<Define>
+		<DefineName>WW2_HANGAR_DAMAGE_MIN</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: ... and at most this percent (the plane always survives with some health). -->
+	<Define>
+		<DefineName>WW2_HANGAR_DAMAGE_MAX</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): Civilian losses: planes with at least this bomb rate (Bomber and Heavy Bomber classes) count as strategic bombers. -->
 	<Define>
 		<DefineName>WW2_STRATEGIC_MIN_BOMB_RATE</DefineName>

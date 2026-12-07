@@ -14515,16 +14515,35 @@ bool CvUnit::airBomb6(int iX, int iY)
 
 	if (pUnit != NULL)
 	{
-		// WWII in the Pacific+ (Tigranes): WW2_HANGAR_MISS_CHANCE (20%) of raids miss. A hit does DCM's 2 to 4 times
-		// the air strike damage, and planes parked on the ground can be destroyed outright (DCM 2.6 stopped at the
-		// bomber's air combat limit, 50%, so no plane was ever lost on the ground).
-		iDamage = 0;
+		// WWII in the Pacific+ (Tigranes, build 10): hangar raids were far too deadly. After flak and interception,
+		// WW2_HANGAR_MISS_CHANCE (20%) of raids are duds. A hit strikes one random parked plane: it is destroyed with
+		// WW2_HANGAR_KILL_CHANCE (40%) scaled by bomber strength / target strength and clamped to
+		// WW2_HANGAR_KILL_MIN..WW2_HANGAR_KILL_MAX (20..60%); otherwise it loses WW2_HANGAR_DAMAGE_MIN..MAX (25..60%)
+		// of its health but survives. About one plane destroyed per three raids.
+		iUnitDamage = pUnit->getDamage();
 		if (!rollWW2Chance(getWW2Define("WW2_HANGAR_MISS_CHANCE", 20), "Hangar airbomb: miss"))
 		{
-			iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
+			int iKillChance = 0;
+			if (getWW2Define("WW2_HANGAR_CAN_DESTROY", 1) != 0)
+			{
+				int iOurStr = std::max(1, GC.getUnitInfo(getUnitType()).getAirCombat());
+				int iTheirStr = std::max(1, GC.getUnitInfo(pUnit->getUnitType()).getAirCombat());
+				iKillChance = (getWW2Define("WW2_HANGAR_KILL_CHANCE", 40) * iOurStr) / iTheirStr;
+				iKillChance = range(iKillChance, getWW2Define("WW2_HANGAR_KILL_MIN", 20), getWW2Define("WW2_HANGAR_KILL_MAX", 60));
+			}
+			if (rollWW2Chance(iKillChance, "Hangar airbomb: destroyed"))
+			{
+				iUnitDamage = pUnit->maxHitPoints();
+			}
+			else
+			{
+				int iMin = std::max(0, getWW2Define("WW2_HANGAR_DAMAGE_MIN", 25));
+				int iMax = std::max(iMin, getWW2Define("WW2_HANGAR_DAMAGE_MAX", 60));
+				iDamage = ((iMin + GC.getGameINLINE().getSorenRandNum(iMax - iMin + 1, "Hangar airbomb: damage")) * pUnit->maxHitPoints()) / 100;
+				iUnitDamage = std::min(pUnit->getDamage() + iDamage, pUnit->maxHitPoints() - 1);
+				iUnitDamage = std::max(iUnitDamage, pUnit->getDamage());
+			}
 		}
-		int iHangarLimit = (getWW2Define("WW2_HANGAR_CAN_DESTROY", 1) != 0) ? pUnit->maxHitPoints() : airCombatLimit();
-		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iHangarLimit));
 
 		if (iUnitDamage >= pUnit->maxHitPoints())
 		{
