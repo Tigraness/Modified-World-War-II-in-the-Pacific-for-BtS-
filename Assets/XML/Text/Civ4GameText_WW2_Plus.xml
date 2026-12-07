@@ -105,4 +105,12 @@
 		<Italian>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]In this mod the Liberator is Britain's Patrol Bomber: it sees submarines, has +50% against ships and can strike ports and airfields, but it flies from land bases only and is no strategic bomber.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</Italian>
 		<Spanish>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]In this mod the Liberator is Britain's Patrol Bomber: it sees submarines, has +50% against ships and can strike ports and airfields, but it flies from land bases only and is no strategic bomber.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BANZAI_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</Spanish>
+	</TEXT>
 </Civ4GameText>
