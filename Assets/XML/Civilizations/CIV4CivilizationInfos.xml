@@ -489,6 +489,10 @@
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -731,6 +735,10 @@
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -946,6 +954,10 @@
 			<Unit>
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
 					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>UNIT_LIBERATOR_GR</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -1206,6 +1218,10 @@
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1421,6 +1437,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1654,6 +1674,10 @@
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1847,6 +1871,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2061,6 +2089,10 @@
 					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2184,6 +2216,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2334,6 +2370,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

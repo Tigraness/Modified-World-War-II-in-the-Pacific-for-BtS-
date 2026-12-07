@@ -583,6 +583,15 @@
 			<DefaultUnit>UNIT_BOMBER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_PATROL_BOMBER</Type>
+			<Description>Patrol Bomber</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_PB4Y</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_HEAVY_BOMBER</Type>
 			<Description>Bomber III</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
