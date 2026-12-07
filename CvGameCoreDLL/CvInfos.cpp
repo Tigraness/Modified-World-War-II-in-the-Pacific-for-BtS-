@@ -6634,6 +6634,7 @@ m_iHurryAngerModifier(0),
 m_iAdvancedStartCost(0),
 m_iAdvancedStartCostIncrease(0),
 m_iMinAreaSize(0),									
+m_iCitySizePrereq(0),
 m_iNumCitiesPrereq(0),							
 m_iNumTeamsPrereq(0),							
 m_iUnitLevelPrereq(0),							
@@ -6933,6 +6934,11 @@ int CvBuildingInfo::getAdvancedStartCostIncrease() const
 int CvBuildingInfo::getMinAreaSize() const				
 {
 	return m_iMinAreaSize;
+}
+
+int CvBuildingInfo::getCitySizePrereq() const
+{
+	return m_iCitySizePrereq;
 }
 
 int CvBuildingInfo::getNumCitiesPrereq() const		
@@ -7864,6 +7870,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iAdvancedStartCost);
 	stream->Read(&m_iAdvancedStartCostIncrease);
 	stream->Read(&m_iMinAreaSize);
+	stream->Read(&m_iCitySizePrereq);
 	stream->Read(&m_iNumCitiesPrereq);
 	stream->Read(&m_iNumTeamsPrereq);
 	stream->Read(&m_iUnitLevelPrereq);
@@ -8178,6 +8185,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iAdvancedStartCost);
 	stream->Write(m_iAdvancedStartCostIncrease);
 	stream->Write(m_iMinAreaSize);
+	stream->Write(m_iCitySizePrereq);
 	stream->Write(m_iNumCitiesPrereq);
 	stream->Write(m_iNumTeamsPrereq);
 	stream->Write(m_iUnitLevelPrereq);
@@ -8547,6 +8555,8 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCost, "iAdvancedStartCost");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCostIncrease, "iAdvancedStartCostIncrease");
 	pXML->GetChildXmlValByName(&m_iMinAreaSize, "iMinAreaSize");
+	// WWII in the Pacific+ (Tigranes): minimum city size, a rule of Gaius's old DLL
+	pXML->GetChildXmlValByName(&m_iCitySizePrereq, "iCitySizePrereq");
 	pXML->GetChildXmlValByName(&m_iConquestProbability, "iConquestProb");
 	pXML->GetChildXmlValByName(&m_iNumCitiesPrereq, "iCitiesPrereq");
 	pXML->GetChildXmlValByName(&m_iNumTeamsPrereq, "iTeamsPrereq");

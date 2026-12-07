@@ -1631,6 +1631,7 @@ public:
 	int getAdvancedStartCost() const;				// Exposed to Python
 	int getAdvancedStartCostIncrease() const;				// Exposed to Python
 	int getMinAreaSize() const;				// Exposed to Python
+	int getCitySizePrereq() const;			// WWII in the Pacific+: minimum city population
 	int getNumCitiesPrereq() const;				// Exposed to Python
 	int getNumTeamsPrereq() const;				// Exposed to Python
 	int getUnitLevelPrereq() const;				// Exposed to Python
@@ -1840,6 +1841,7 @@ protected:
 	int m_iAdvancedStartCost;
 	int m_iAdvancedStartCostIncrease;
 	int m_iMinAreaSize;									
+	int m_iCitySizePrereq;
 	int m_iNumCitiesPrereq;							
 	int m_iNumTeamsPrereq;							
 	int m_iUnitLevelPrereq;							

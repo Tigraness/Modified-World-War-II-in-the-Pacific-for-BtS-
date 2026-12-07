@@ -1907,6 +1907,13 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			}
 		}
 
+		// WWII in the Pacific+ (Tigranes): buildings with iCitySizePrereq need a city of at least that size
+		// (e.g. Factory, Aircraft Plant, Shipyard, Drydock and power plants 7, Bank 5, Barracks 2).
+		if (getPopulation() < GC.getBuildingInfo(eBuilding).getCitySizePrereq())
+		{
+			return false;
+		}
+
 		if (!(GC.getBuildingClassInfo((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())).isNoLimit()))
 		{
 			if (isWorldWonderClass((BuildingClassTypes)(GC.getBuildingInfo(eBuilding).getBuildingClassType())))

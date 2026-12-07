@@ -7762,6 +7762,15 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 			}
 		}
 
+		if (kBuilding.getCitySizePrereq() > 0)
+		{
+			if (NULL == pCity || pCity->getPopulation() < kBuilding.getCitySizePrereq())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_CITY_SIZE", kBuilding.getCitySizePrereq()));
+			}
+		}
+
 		if (kBuilding.getNumCitiesPrereq() > 0)
 		{
 			if (NO_PLAYER == ePlayer || GET_PLAYER(ePlayer).getNumCities() < kBuilding.getNumCitiesPrereq())
