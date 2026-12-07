@@ -29164,7 +29164,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>26</iAirRange>
+			<iAirRange>20</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -29217,7 +29217,7 @@
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
-			<iBombRate>12</iBombRate>
+			<iBombRate>8</iBombRate>
 			<iBombardRate>0</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
 			<DomainCargo>NONE</DomainCargo>
@@ -29583,7 +29583,7 @@
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
-			<iBombRate>12</iBombRate>
+			<iBombRate>8</iBombRate>
 			<iBombardRate>0</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
 			<DomainCargo>NONE</DomainCargo>
