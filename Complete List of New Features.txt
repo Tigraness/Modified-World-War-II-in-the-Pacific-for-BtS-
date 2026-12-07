@@ -48,7 +48,7 @@ SCENARIO AND VICTORY
 - More historical cities [*]
 - Cities can be liberated to India [*]
 - The Nationalist (KMT) and Communist (CCP) Chinese start at war [*]
-- Chinese Civil War scenario: a second map built on the same rules, a base for a follow-up "duel" sequel set after 1945 [*]
+- Chinese Civil War scenario: a second map built on the same rules, a base for a follow-up "duel" sequel set after 1945. Retired for now (kept in "Retired Maps", outside the scenario list) until the main modmod is finished [*]
 - Scenario maps switch on DCM air bombing and ranged bombard through game options (needed by DCM 2.6) [*]
 
 AIR WAR
@@ -65,15 +65,13 @@ AIR WAR
 - All one-shot numbers are in GlobalDefinesAlt.xml [*]
 
 BOMBING MISSIONS
-- Five air bombing missions from DCM: Airbomb Defenses, Airbomb Buildings, Airbomb Factories, Port Airbomb, Strategic Airbomb, all subject to interception
+- Air bombing missions from DCM, all subject to interception: Airbomb Defenses (every plane), Strategic Airbomb (level bombers), Port Airbomb (every plane except recon planes and airships) and Hangar Airbomb (level and dive bombers). Fighter Engage is not used [*]
 - Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]
-- Airbomb Buildings destroys a civil building 50% of the time, with a 40% chance to kill 1 population [DLL] [*] [needs test]
-- Airbomb Factories destroys a production building 35% of the time, with a 20% chance to kill 1 population [DLL] [*] [needs test]
-- Port Airbomb hits a random enemy ship in port, bigger ships more often (chance proportional to strength), with the same damage rule as an air strike at sea (ships can be damaged to 100%), then a one-shot sinks it, damaged or not, 10% of the time (20% with Surprise). Gaius had 20%/40% [DLL] [*] [needs test]
-- Port Airbomb kills 1 population 20% of the time on every raid on a city [DLL] [*] [needs test]
+- Strategic Airbomb (Airbomb 3) merges DCM's Airbomb Buildings, Airbomb Factories and Strategic Airbomb into one raid on any enemy city, open to all level bombers from the start: 30% destroys a factory, 20% another building, 35% destroys 25% of the hammers in the current build, 15% misses. A missing target falls through to the next one. It only touches the target city [DLL] [*] [needs test]
+- Hangar Airbomb (Airbomb 6): hits a random enemy plane parked in the city (not one on intercept duty). 20% miss; a hit does 2 to 4 times air strike damage and can destroy the plane on the ground (DCM 2.6 stopped at 50%), with the kill and 2 experience [DLL] [*] [needs test]
+- Port Airbomb hits a random enemy ship in port, weighted by strength squared so battleships draw well ahead of cruisers, with the same damage rule as an air strike at sea (ships can be damaged to 100%), then a one-shot sinks it, damaged or not, 10% of the time (20% with Surprise). Gaius had 20%/40%. A 20,000-raid model of Pearl Harbor gives 2.6 battleships sunk or 50%+ damaged on average [DLL] [*] [needs test]
 - Port Airbomb needs the target port in sight first (Gaius's Beta 2 anti-exploit rule) [DLL] [needs test]
-- Strategic Airbomb destroys 25% of the hammers in the city's current build 50% of the time, with a 20% chance to kill 1 population; it only touches the target city [DLL] [needs test]
-- Stray bombs rarely kill civilians unless the raid is by a strategic bomber: 2% for fighters, dive, torpedo and carrier planes; strategic bombers keep each mission's own chance [DLL] [*] [needs test]
+- Civilian losses: every bombing raid on a city kills 1 population 2% of the time, or 20% for strategic bombers (bomb rate 12 and up: Bomber and Heavy Bomber classes). A city never drops below size 1 [DLL] [*] [needs test]
 - All bombing percentages are in GlobalDefinesAlt.xml [*]
 - Ranged bombardment at range 1 for artillery, mobile artillery, destroyers, cruisers and battleships (DCM)
 
@@ -120,11 +118,13 @@ UNITS
 - Pre-war fighters cannot be built
 - Historical names for new ships, tanks, infantry and marines
 - F6F Hellcat: America's unique Carrier Fighter III (the new Advanced Carrier Fighter class), unlocked by Supercharged Engines. Air strength 16, stronger than Japan's best carrier fighter, the A6M5 Zero (15). No other nation has a Carrier Fighter III. 3D model probably by dutchking (CFC), via the "WW II December 1941" mod, reshaped (low tapered wing with dihedral, deep belly, big cowling), repainted near-black glossy sea blue and drawn larger than the Wildcat; button rendered from that model [*]
-- F4U Corsair air strength lowered from 16 to 14 (Wildcat 13): historically it had trouble landing on carriers and flew mostly from land until 1945 [*]
+- F4U Corsair air strength lowered from 16 to 14 (Wildcat 13) and air range from 10 to 9: historically it had trouble landing on carriers and flew mostly from land until 1945 [*]
 
 PROMOTIONS
 - Surprise: +50% evasion and +100% against ships. Japan gets it on the first turns; the Magic event gives it to US carrier planes. It is lost after any combat mission [removal after combat: DLL, still to code]
 - Heavy Carrier +1 cargo, Heavy Ship -4 moves, Garrison -1 move, Kamikaze (needs Divine Wind), Bomber Ace +25% against ships, Ace +25% evasion
+- Biohazard (red, Japan only): Japanese level bombers after Combat 2, from the start. +20% chance of civilian losses when bombing a Chinese city [DLL] [*] [needs test]
+- Firebombing (red, America only): the B-29 Superfortress after Combat 2, needs Strategic Bombing. +20% civilian-loss chance (40% in total) and each loss costs 2 population [DLL] [*] [needs test]
 
 TECHNOLOGIES AND CIVICS
 - 33 technologies, including the side techs Allied, Axis, Neutral and Comintern that unlock civics
