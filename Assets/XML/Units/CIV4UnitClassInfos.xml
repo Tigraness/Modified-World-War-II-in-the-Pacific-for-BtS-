@@ -493,6 +493,15 @@
 			<DefaultUnit>UNIT_CV_FIGHTER_2</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_CV_FIGHTER_3</Type>
+			<Description>Advanced Carrier Fighter</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_HELLCAT</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_NAVAL_BOMBER</Type>
 			<Description>Dive Bomber</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
