@@ -477,6 +477,10 @@
 					<UnitClassType>UNITCLASS_KAMIKAZE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -711,6 +715,10 @@
 					<UnitClassType>UNITCLASS_KAMIKAZE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -917,6 +925,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_TORPEDO_BOMBER_II</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1170,6 +1182,10 @@
 					<UnitClassType>UNITCLASS_TORPEDO_BOMBER_II</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1378,6 +1394,10 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_SPECIAL_BOMBER</UnitClassType>
 					<UnitType>UNIT_I400</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -1602,6 +1622,10 @@
 					<UnitClassType>UNITCLASS_FIGHTER_3</UnitClassType>
 					<UnitType>UNIT_FRANK</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1783,6 +1807,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KAMIKAZE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1997,6 +2025,10 @@
 					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
 					<UnitType>UNIT_PE2</UnitType>
 				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2112,6 +2144,10 @@
 			<Units>
 				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2254,6 +2290,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
