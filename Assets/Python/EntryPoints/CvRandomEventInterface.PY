@@ -4720,7 +4720,7 @@ def applyUSCV2(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
