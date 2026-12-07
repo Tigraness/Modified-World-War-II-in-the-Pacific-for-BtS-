@@ -95,6 +95,22 @@ static int getWW2PopLossChance(const CvUnit* pPlane, const char* szDefine, int i
 	return getWW2Define("WW2_TACTICAL_POP_LOSS_CHANCE", 2);
 }
 
+// Port Airbomb target weight (Tigranes): WW2_PORT_TARGET_BY_SIZE 0 gives every ship the same chance (DCM 2.6),
+// 1 weights by strength, 2 (default) by strength squared, so battleships draw more bombs than cruisers.
+static int getWW2PortTargetWeight(const CvUnit* pShip)
+{
+	int iStrength = std::max(1, pShip->baseCombatStr());
+	switch (getWW2Define("WW2_PORT_TARGET_BY_SIZE", 2))
+	{
+	case 0:
+		return 1;
+	case 1:
+		return iStrength;
+	default:
+		return iStrength * iStrength;
+	}
+}
+
 // Experience for a plane that sinks a ship (stock air strikes and DCM bombing give none).
 static void giveWW2SinkExperience(CvUnit* pPlane, const CvPlot* pPlot)
 {
@@ -13997,8 +14013,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 		{
 			// Balance (Tigranes): pilots go for the biggest ships. Each ship's chance to be picked is
 			// proportional to its strength (battleship 52, cruiser 40, destroyer 30, transport 16), unless
-			// WW2_PORT_TARGET_BY_SIZE is 0, which picks every ship with the same chance (DCM 2.6).
-			iCount += (getWW2Define("WW2_PORT_TARGET_BY_SIZE", 1) != 0) ? std::max(1, pLoopUnit->baseCombatStr()) : 1;
+			// See getWW2PortTargetWeight: WW2_PORT_TARGET_BY_SIZE 0 = equal chance (DCM 2.6), 1 = strength, 2 = strength squared.
+			iCount += getWW2PortTargetWeight(pLoopUnit);
 		}
 	}
 	if (iCount > 0)
@@ -14012,7 +14028,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 			if (pLoopUnit->getDomainType() == DOMAIN_SEA && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead())
 			{
 				pUnit = pLoopUnit;
-				iCount -= (getWW2Define("WW2_PORT_TARGET_BY_SIZE", 1) != 0) ? std::max(1, pLoopUnit->baseCombatStr()) : 1;
+				iCount -= getWW2PortTargetWeight(pLoopUnit);
 				if (iCount < 0)
 				{
 					break;

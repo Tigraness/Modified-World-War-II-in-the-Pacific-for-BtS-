@@ -86,10 +86,10 @@
 		<DefineName>WW2_SHIP_DAMAGE_MAX_PERCENT</DefineName>
 		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb target. 1 = a ship's chance to be picked is proportional to its strength (big ships first); 0 = every ship has the same chance. -->
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb target. 0 = every ship has the same chance; 1 = chance proportional to strength; 2 = proportional to strength squared (battleships drawn well ahead of cruisers). -->
 	<Define>
 		<DefineName>WW2_PORT_TARGET_BY_SIZE</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that a raid by a tactical plane (anything that cannot fly Strategic Airbomb: fighters, dive, torpedo and carrier planes) kills 1 population. Strategic bombers use each mission's own POP_LOSS chance above. -->
 	<Define>
