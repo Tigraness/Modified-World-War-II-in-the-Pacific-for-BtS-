@@ -565,6 +565,15 @@
 			<DefaultUnit>UNIT_LIGHT_BOMBER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_GROUND_ATTACK</Type>
+			<Description>Ground Attack Aircraft</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_STURMOVIK</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_BOMBER</Type>
 			<Description>Bomber II</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

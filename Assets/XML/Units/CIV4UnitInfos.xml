@@ -28522,7 +28522,7 @@
 			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_LIGHT_BOMBER</Class>
+			<Class>UNITCLASS_GROUND_ATTACK</Class>
 			<Type>UNIT_STURMOVIK</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -29433,7 +29433,7 @@
 			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_BOMBER</Class>
+			<Class>UNITCLASS_LIGHT_BOMBER</Class>
 			<Type>UNIT_PE2</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -29507,7 +29507,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
-			<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes>
 				<PrereqTech>NONE</PrereqTech>
 				<PrereqTech>NONE</PrereqTech>
@@ -29518,7 +29518,7 @@
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
-			<iCost>200</iCost>
+			<iCost>160</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
