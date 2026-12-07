@@ -111,4 +111,14 @@
 		<DefineName>WW2_CITYBOMB_PRODUCTION_CHANCE</DefineName>
 		<iDefineIntVal>35</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb (Airbomb 6, Tigranes): percent of raids on parked planes that miss. -->
+	<Define>
+		<DefineName>WW2_HANGAR_MISS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: 1 = planes on the ground can be destroyed outright; 0 = damage stops at the bomber's air combat limit (DCM 2.6). -->
+	<Define>
+		<DefineName>WW2_HANGAR_CAN_DESTROY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

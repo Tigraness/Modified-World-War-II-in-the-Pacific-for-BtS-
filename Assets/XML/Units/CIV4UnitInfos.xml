@@ -24824,6 +24824,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER</Class>
@@ -25033,6 +25034,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER</Class>
@@ -25246,6 +25248,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER_II</Class>
@@ -25459,6 +25462,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER_II</Class>
@@ -25672,6 +25676,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER_II</Class>
@@ -25885,6 +25890,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_TORPEDO_BOMBER</Class>
@@ -27945,6 +27951,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28127,6 +28134,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28309,6 +28317,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28491,6 +28500,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28669,6 +28679,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -28851,6 +28862,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29033,6 +29045,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29215,6 +29228,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29397,6 +29411,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29579,6 +29594,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29766,6 +29782,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29953,6 +29970,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -30140,6 +30158,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -30327,6 +30346,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_KAMIKAZE</Class>
@@ -30895,6 +30915,7 @@
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SPECIAL_BOMBER</Class>

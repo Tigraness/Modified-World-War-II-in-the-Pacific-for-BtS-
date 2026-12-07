@@ -14413,6 +14413,8 @@ bool CvUnit::airBomb6(int iX, int iY)
 		return true;
 	}
 	pCity = pPlot->getPlotCity();
+	// WWII in the Pacific+ (Tigranes): pick an enemy plane on the ground that is still alive (BtS keeps a destroyed
+	// unit on its plot until the mission ends), not one on intercept duty.
 	iCount = 0;
 	pUnit = NULL;
 	pUnitNode = pPlot->headUnitNode();
@@ -14420,84 +14422,82 @@ bool CvUnit::airBomb6(int iX, int iY)
 	{
 		pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
-		
-		if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+		if (pLoopUnit->getDomainType() == DOMAIN_AIR && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead() && pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
 		{
-			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
-			{
-				iCount++;
-			}
+			iCount++;
 		}
 	}
-	iCount = (GC.getGameINLINE().getSorenRandNum(iCount, "Choose plane") + 1);
-	pUnitNode = pPlot->headUnitNode();
-	while (iCount > 0)
+	if (iCount > 0)
 	{
-		pLoopUnit = ::getUnit(pUnitNode->m_data);
-		pUnitNode = pPlot->nextUnitNode(pUnitNode);
-		
-		if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
+		iCount = GC.getGameINLINE().getSorenRandNum(iCount, "Choose plane");
+		pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
 		{
-			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isDead() && pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
 			{
+				if (iCount == 0)
+				{
+					pUnit = pLoopUnit;
+					break;
+				}
 				iCount--;
-				pUnit = pLoopUnit;
 			}
 		}
 	}
 
-//if (pCity != NULL)
 	if (pUnit != NULL)
 	{
-		iDamage = (airCombatDamage(pUnit) * 2);
-		iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
-		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), airCombatLimit()));
-				
+		// WWII in the Pacific+ (Tigranes): WW2_HANGAR_MISS_CHANCE (20%) of raids miss. A hit does DCM's 2 to 4 times
+		// the air strike damage, and planes parked on the ground can be destroyed outright (DCM 2.6 stopped at the
+		// bomber's air combat limit, 50%, so no plane was ever lost on the ground).
+		iDamage = 0;
+		if (!rollWW2Chance(getWW2Define("WW2_HANGAR_MISS_CHANCE", 20), "Hangar airbomb: miss"))
+		{
+			iDamage = (airCombatDamage(pUnit) * (GC.getGameINLINE().getSorenRandNum(3, "Spin the dice") + 2));
+		}
+		int iHangarLimit = (getWW2Define("WW2_HANGAR_CAN_DESTROY", 1) != 0) ? pUnit->maxHitPoints() : airCombatLimit();
+		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iHangarLimit));
+
 		if (iUnitDamage >= pUnit->maxHitPoints())
 		{
-			if (pCity != NULL)
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB6SUCCESS", pUnit->getNameKey(), getNameKey());
-				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-			
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB6SUCCESS", getNameKey(), pUnit->getNameKey());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-			}
-		} 
-		else 
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB6SUCCESS", getNameKey(), pUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB6SUCCESS", getNameKey(), pUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			giveWW2SinkExperience(this, pPlot);
+		}
+		else if (iUnitDamage > pUnit->getDamage())
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-				
+
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pUnit->getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
-		pUnit->setDamage(iUnitDamage, getOwnerINLINE());
-	}				
-	else 
-	{
-		if (pCity != NULL)
+		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB6FAIL", pUnit->getNameKey(), getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-					
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB6FAIL", getNameKey(), pUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB6FAIL", getNameKey(), pUnit->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
-		if (pCity != NULL)
+		pUnit->setDamage(iUnitDamage, getOwnerINLINE());
+	}
+
+	if (pCity != NULL && pCity->getPopulation() > 1)
+	{
+		if (rollWW2Chance(getWW2PopLossChance(this, "WW2_HANGAR_POP_LOSS_CHANCE", 20), "Airbomb population"))
 		{
-			if(pCity->getPopulation() > 1)
-			{
-				if(GC.getGameINLINE().getSorenRandNum(5, "Airbomb population") < 1)
-				{
-					pCity->changePopulation(-1);
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-							
-					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-				}
-			}
+			pCity->changePopulation(-1);
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 	}
 
