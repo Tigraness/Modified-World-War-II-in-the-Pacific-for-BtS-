@@ -6148,6 +6148,33 @@ def applyUKships8b(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(10,10)
 
+###### WWII in the Pacific+ (Tigranes): Hellcats for HMS Indomitable, British Pacific Fleet ######
+# In 1945 HMS Indomitable flew Hellcats (1839 and 1844 Squadrons) with the British Pacific Fleet at
+# Palembang and Okinawa. Britain cannot build the Hellcat (it is America's unique unit), so this event
+# hands over two. They go aboard Indomitable if she is still afloat and has room; any left over are
+# based in the British city nearest to Ceylon.
+def giveIndomitableHellcats(player, fallbackPlot):
+	iHellcat = gc.getInfoTypeForString('UNIT_HELLCAT')
+	iLeft = 2
+	(loopUnit, iter) = player.firstUnit(False)
+	while (loopUnit):
+		if not loopUnit.isDead() and loopUnit.getNameNoDesc() == "HMS Indomitable" and loopUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+			iSpace = loopUnit.cargoSpaceAvailable(gc.getInfoTypeForString('SPECIALUNIT_CV_FIGHTER'), DomainTypes.DOMAIN_AIR)
+			for i in range(min(iLeft, iSpace)):
+				unit = player.initUnit(iHellcat, loopUnit.getX(), loopUnit.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+				unit.setExperience(4,4)
+				unit.setMoves(0)
+				iLeft -= 1
+			break
+		(loopUnit, iter) = player.nextUnit(iter, False)
+	if iLeft > 0:
+		city = gc.getMap().findCity(fallbackPlot.getX(), fallbackPlot.getY(), player.getID(), TeamTypes.NO_TEAM, False, False, TeamTypes.NO_TEAM, DirectionTypes.NO_DIRECTION, CyCity())
+		if city and not city.isNone():
+			for i in range(iLeft):
+				unit = player.initUnit(iHellcat, city.getX(), city.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+				unit.setExperience(4,4)
+				unit.setMoves(0)
+
 ###### British Ships Arrive 8c - Dec '44 ######
 
 def canTriggerUKships8c(argsList):
@@ -6182,6 +6209,8 @@ def applyUKships8c(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(4,4)
 	unit.setMoves(0)
+
+	giveIndomitableHellcats(player, plot)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_KING_GEORGE_V')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
