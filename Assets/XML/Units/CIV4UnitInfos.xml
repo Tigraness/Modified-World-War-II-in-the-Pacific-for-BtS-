@@ -27941,10 +27941,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28123,10 +28123,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28305,10 +28305,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28487,10 +28487,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28665,10 +28665,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -28847,10 +28847,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29029,10 +29029,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29211,10 +29211,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29393,10 +29393,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29575,10 +29575,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29762,10 +29762,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29949,10 +29949,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -30136,10 +30136,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -30323,10 +30323,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_KAMIKAZE</Class>
@@ -30532,8 +30532,8 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>0</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
-			<bDCMAirBomb3>1</bDCMAirBomb3>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
@@ -30891,10 +30891,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SPECIAL_BOMBER</Class>

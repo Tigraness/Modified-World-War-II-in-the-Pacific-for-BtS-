@@ -67,7 +67,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB3</Tag>
-		<English>Airbomb Factories</English>
+		<English>Strategic Airbomb</English>
 		<French>Bombardement d'usines</French>
 		<German>Luftbombardierung Fabriken</German>
 		<Italian>Bombarda fabbriche</Italian>
@@ -107,7 +107,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_AIRBOMB3</Tag>
-		<English>Airbomb Factories</English>
+		<English>Strategic Airbomb</English>
 		<French>Bombardement d'usines</French>
 		<German>Luftbombardierung Fabriken</German>
 		<Italian>Bombarda fabbriche</Italian>
@@ -147,7 +147,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_AIRBOMB3_HELP</Tag>
-		<English>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</English>
+		<English>"Strategic Airbomb" (level bombers): one raid on an enemy city. 30% destroys a factory, 20% another building, 35% wrecks a quarter of the hammers in the current build, 15% misses.</English>
 		<French>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</French>
 		<German>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</German>
 		<Italian>"Airbomb Factories" allows you to attempt to destroy one of the city's production buildings.</Italian>
@@ -187,7 +187,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_AIRBOMB3_HELP</Tag>
-		<English>Select an air unit that can airbomb, select the airbomb production mission, then click on the target city to attempt to destroy one factory.</English>
+		<English>Select a level bomber, choose Strategic Airbomb, then click an enemy city. 30% destroys a factory, 20% another building, 35% wrecks a quarter of the hammers in the current build, 15% misses.</English>
 		<French>Sélectionnez une unité aérienne capable de bombarder, puis la mission de bombardement d'infrastructure de production. Cliquez ensuite sur la cible pour tenter de détruire une usine.</French>
 		<German>Wählen Sie eine Lufteinheit, die Luftbombardierungen durchführen kann, aktivieren Sie die Mission "Luftbombardierung Produktion" und klicken Sie dann auf die Zielstadt, um zu versuchen, dort eine Fabrik zu zerstören.</German>
 		<Italian>Seleziona un'unità aerea in grado di bombardare, quindi Bombarda produzione, poi clicca sulla città bersaglio per cercare di distruggere una fabbrica.</Italian>

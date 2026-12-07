@@ -33,4 +33,20 @@
 		<Italian>An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
 		<Spanish>An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_CITYBOMB_MISS</Tag>
+		<English>Your bombs missed every target in %s1_CityName.</English>
+		<French>Your bombs missed every target in %s1_CityName.</French>
+		<German>Your bombs missed every target in %s1_CityName.</German>
+		<Italian>Your bombs missed every target in %s1_CityName.</Italian>
+		<Spanish>Your bombs missed every target in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_CITYBOMB_MISS</Tag>
+		<English>Enemy bombs missed every target in %s1_CityName.</English>
+		<French>Enemy bombs missed every target in %s1_CityName.</French>
+		<German>Enemy bombs missed every target in %s1_CityName.</German>
+		<Italian>Enemy bombs missed every target in %s1_CityName.</Italian>
+		<Spanish>Enemy bombs missed every target in %s1_CityName.</Spanish>
+	</TEXT>
 </Civ4GameText>

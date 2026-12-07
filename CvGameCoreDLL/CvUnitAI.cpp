@@ -18372,7 +18372,7 @@ bool CvUnitAI::AI_buildingAirbomb()
 	FAssert(canMove());
 	CvPlot* pBestPlot = NULL;
 
-	if (!canAirBomb3(plot()))
+	if (!canAirBomb2(plot()))
 	{
 		return false;
 	}
@@ -18390,7 +18390,7 @@ bool CvUnitAI::AI_buildingAirbomb()
 			{
 				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
 				{
-					if (!atPlot(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					if (!atPlot(pLoopPlot) && canAirBomb2At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
 						int iValue = 0;
 						int iCount = 0;

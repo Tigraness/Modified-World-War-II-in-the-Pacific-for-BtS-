@@ -96,4 +96,19 @@
 		<DefineName>WW2_TACTICAL_POP_LOSS_CHANCE</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb (Airbomb 3, Tigranes): percent of raids that destroy a factory-type building (iDCMAirbombMission 3). -->
+	<Define>
+		<DefineName>WW2_CITYBOMB_FACTORY_CHANCE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb: percent of raids that destroy another bombable building (iDCMAirbombMission 2). -->
+	<Define>
+		<DefineName>WW2_CITYBOMB_BUILDING_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb: percent of raids that wreck WW2_AIRBOMB5_PRODUCTION_LOSS percent of the current build. The rest of the 100 miss; a missing target falls through to the next one. -->
+	<Define>
+		<DefineName>WW2_CITYBOMB_PRODUCTION_CHANCE</DefineName>
+		<iDefineIntVal>35</iDefineIntVal>
+	</Define>
 </Civ4Defines>
