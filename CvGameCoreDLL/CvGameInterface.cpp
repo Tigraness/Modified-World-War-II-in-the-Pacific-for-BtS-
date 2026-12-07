@@ -173,7 +173,9 @@ void CvGame::updateColoredPlots()
 				pSelectedUnit = ::getUnit(pSelectedUnitNode->m_data);
 				pSelectedUnitNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pSelectedUnitNode);
 
-				if (pSelectedUnit != NULL)
+				// WWII in the Pacific+ (Tigranes): only units that can still range-bombard this turn draw their range,
+				// so the dashed squares vanish together with the action button once a ship has fired (or attacked).
+				if (pSelectedUnit != NULL && pSelectedUnit->canRBombard(pSelectedUnit->plot()))
 				{
 					iMaxAirRange = std::max(iMaxAirRange, pSelectedUnit->getDCMBombRange());
 				}
