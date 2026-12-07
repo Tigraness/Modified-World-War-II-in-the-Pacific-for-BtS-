@@ -10956,7 +10956,16 @@ bool CvUnit::isMadeAttack() const
 
 void CvUnit::setMadeAttack(bool bNewValue)
 {
-	m_bMadeAttack = bNewValue;
+	if (m_bMadeAttack != bNewValue)
+	{
+		m_bMadeAttack = bNewValue;
+		// WWII in the Pacific+ (Tigranes): redraw the map overlays, so the dashed range-bombard squares of a unit
+		// that has just fired or attacked disappear at once instead of staying until the selection changes.
+		if (IsSelected())
+		{
+			gDLL->getInterfaceIFace()->setDirty(ColoredPlots_DIRTY_BIT, true);
+		}
+	}
 }
 
 
