@@ -1068,4 +1068,76 @@
 		<Italian>German submarines arrive.</Italian>
 		<Spanish>German submarines arrive.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_ULITHI_USA</Tag>
+		<English>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</English>
+		<French>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</French>
+		<German>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</German>
+		<Italian>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Italian>
+		<Spanish>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_USA</Tag>
+		<English>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</English>
+		<French>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</French>
+		<German>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</German>
+		<Italian>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Italian>
+		<Spanish>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_USA_1</Tag>
+		<English>Naval Base Ulithi</English>
+		<French>Naval Base Ulithi</French>
+		<German>Naval Base Ulithi</German>
+		<Italian>Naval Base Ulithi</Italian>
+		<Spanish>Naval Base Ulithi</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_ULITHI_UK</Tag>
+		<English>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</English>
+		<French>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</French>
+		<German>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</German>
+		<Italian>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Italian>
+		<Spanish>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_UK</Tag>
+		<English>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</English>
+		<French>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</French>
+		<German>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</German>
+		<Italian>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Italian>
+		<Spanish>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_UK_1</Tag>
+		<English>Naval Base Ulithi</English>
+		<French>Naval Base Ulithi</French>
+		<German>Naval Base Ulithi</German>
+		<Italian>Naval Base Ulithi</Italian>
+		<Spanish>Naval Base Ulithi</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_RABAUL</Tag>
+		<English>Japanese forces have taken Rabaul and are turning it into a fortress.</English>
+		<French>Japanese forces have taken Rabaul and are turning it into a fortress.</French>
+		<German>Japanese forces have taken Rabaul and are turning it into a fortress.</German>
+		<Italian>Japanese forces have taken Rabaul and are turning it into a fortress.</Italian>
+		<Spanish>Japanese forces have taken Rabaul and are turning it into a fortress.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RABAUL</Tag>
+		<English>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</English>
+		<French>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</French>
+		<German>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</German>
+		<Italian>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</Italian>
+		<Spanish>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RABAUL_1</Tag>
+		<English>Fortress Rabaul</English>
+		<French>Fortress Rabaul</French>
+		<German>Fortress Rabaul</German>
+		<Italian>Fortress Rabaul</Italian>
+		<Spanish>Fortress Rabaul</Spanish>
+	</TEXT>
 </Civ4GameText>

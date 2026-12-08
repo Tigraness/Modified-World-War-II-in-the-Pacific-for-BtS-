@@ -8058,5 +8058,87 @@ def applyGermanSubs(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
+######## WWII in the Pacific+ (Tigranes, build 11): capture events, each fires once per game ########
+# Ulithi (70,49) starts Japanese; the first time America or Britain takes it, the captor gets a Naval Air
+# Station with three carrier planes. Rabaul (78,38) starts British; the first time Japan takes it, Japan gets
+# two Garrison '41, a Naval Air Station with a Zero, and two H8K Emily flying boats.
+# "Once per game" is kept in the game's script data, so it survives save and load.
 
+tWW2Ulithi = (70, 49)
+tWW2Rabaul = (78, 38)
 
+def ww2EventDone(szFlag):
+	return gc.getGame().getScriptData().find("<" + szFlag + ">") != -1
+
+def ww2SetEventDone(szFlag):
+	gc.getGame().setScriptData(gc.getGame().getScriptData() + "<" + szFlag + ">")
+
+def ww2OwnsCity(iPlayer, tCoords):
+	plot = gc.getMap().plot(tCoords[0], tCoords[1])
+	return plot.isCity() and plot.getPlotCity().getOwner() == iPlayer
+
+def ww2GiveUnit(player, szUnit, plot, eUnitAI):
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), szUnit)
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), eUnitAI, DirectionTypes.DIRECTION_SOUTH)
+	unit.setExperience(5,5)
+	return unit
+
+def ww2GiveAirStation(player, plot, lPlanes):
+	# Naval Air Station with its planes on board (three carrier planes fit on it).
+	nas = ww2GiveUnit(player, 'UNIT_CARRIER', plot, UnitAITypes.UNITAI_CARRIER_SEA)
+	nas.setName("NAS " + plot.getPlotCity().getName())
+	for szPlane, eUnitAI in lPlanes:
+		unit = ww2GiveUnit(player, szPlane, plot, eUnitAI)
+		unit.setMoves(0)
+		if nas.cargoSpaceAvailable(unit.getSpecialUnitType(), unit.getDomainType()) > 0:
+			unit.setTransportUnit(nas)
+
+def canTriggerUlithiUSA(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 1 or ww2EventDone("ULITHI"):
+		return false
+	return ww2OwnsCity(1, tWW2Ulithi)
+
+def canTriggerUlithiUK(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 2 or ww2EventDone("ULITHI"):
+		return false
+	return ww2OwnsCity(2, tWW2Ulithi)
+
+def applyUlithi(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	if ww2EventDone("ULITHI") or not ww2OwnsCity(kTriggeredData.ePlayer, tWW2Ulithi):
+		return
+	ww2SetEventDone("ULITHI")
+	plot = gc.getMap().plot(tWW2Ulithi[0], tWW2Ulithi[1])
+	if kTriggeredData.ePlayer == 1:
+		# A late-1944 fast-carrier air group
+		lPlanes = [('UNIT_HELLCAT', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_AVENGER', UnitAITypes.UNITAI_CARRIER_AIR), ('UNIT_HELLDIVER', UnitAITypes.UNITAI_CARRIER_AIR)]
+	else:
+		# The British Pacific Fleet's air groups, which staged at Ulithi in March 1945
+		lPlanes = [('UNIT_CORSAIR', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_SEAFIRE', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_TARPON', UnitAITypes.UNITAI_CARRIER_AIR)]
+	ww2GiveAirStation(player, plot, lPlanes)
+
+def canTriggerRabaul(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 0 or ww2EventDone("RABAUL"):
+		return false
+	return ww2OwnsCity(0, tWW2Rabaul)
+
+def applyRabaul(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	if ww2EventDone("RABAUL") or not ww2OwnsCity(kTriggeredData.ePlayer, tWW2Rabaul):
+		return
+	ww2SetEventDone("RABAUL")
+	plot = gc.getMap().plot(tWW2Rabaul[0], tWW2Rabaul[1])
+	# The garrisons are city defenders, so the AI keeps them in the fortress.
+	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	ww2GiveAirStation(player, plot, [('UNIT_A6M2_ZERO', UnitAITypes.UNITAI_DEFENSE_AIR)])
+	for i in range(2):
+		unit = ww2GiveUnit(player, 'UNIT_H8K', plot, UnitAITypes.UNITAI_ATTACK_AIR)
+		unit.setMoves(0)
