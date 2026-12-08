@@ -5690,6 +5690,34 @@ void CvUnitAI::AI_defenseAirMove()
 	{
 		return;
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 11): fighters parked on the ground can be strafed or bombed in
+	// a hangar raid, and only fighters on Intercept defend the airfield. When enemy raiders can reach this
+	// airfield, keep at least half of our fighters here on Intercept before any of them flies off.
+	if (canAirDefend() && plot()->isCity() && AI_ww2AirRaidLikely())
+	{
+		int iFighters = 0;
+		int iOnIntercept = 0;
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_AIR && pLoopUnit->canAirDefend())
+			{
+				iFighters++;
+				if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+				{
+					iOnIntercept++;
+				}
+			}
+		}
+		if (iOnIntercept * 2 <= iFighters)
+		{
+			getGroup()->pushMission(MISSION_AIRPATROL);
+			return;
+		}
+	}
 	
 	if ((GC.getGameINLINE().getSorenRandNum(2, "AI Air Defense Move") == 0))
 	{
@@ -5732,6 +5760,12 @@ void CvUnitAI::AI_defenseAirMove()
 				return;
 			}
 			// Dale - FE: Fighters END
+
+			// WWII in the Pacific+ (build 11): all fighters can strafe parked planes (Hangar Airbomb).
+			if (AI_hangarAirbomb(iRange))
+			{
+				return;
+			}
 					
 			if (AI_airStrike())
 			{
@@ -18454,6 +18488,32 @@ bool CvUnitAI::AI_buildingAirbomb()
 // Returns true if a mission was pushed...
 // WWII in the Pacific+ (Tigranes): percent chance that a bombing raid on pPlot gets through the best enemy interceptor
 // (its interception chance, reduced by our evasion). Bombing missions weight their targets by it.
+// WWII in the Pacific+ (Tigranes, build 11): true when an enemy plane that can fly a Hangar Airbomb has this
+// unit's tile within its range, so planes parked here could be hit on the ground.
+bool CvUnitAI::AI_ww2AirRaidLikely() const
+{
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive() || !isEnemy(kPlayer.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR && GC.getUnitInfo(pLoopUnit->getUnitType()).getDCMAirBomb6())
+			{
+				if (plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), getX_INLINE(), getY_INLINE()) <= pLoopUnit->airRange())
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
 int CvUnitAI::AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const
 {
 	CvUnit* pInterceptor = bestInterceptor(pPlot);

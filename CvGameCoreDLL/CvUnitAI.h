@@ -163,6 +163,7 @@ protected:
 	bool AI_portAirbomb(int iRange);
 	bool AI_hangarAirbomb(int iRange);
 	int AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const;	// WWII in the Pacific+
+	bool AI_ww2AirRaidLikely() const;	// WWII in the Pacific+ (build 11)
 // Dale - FE: Fighters START
 	bool AI_fighterEngage();
 // Dale - FE: Fighters END
