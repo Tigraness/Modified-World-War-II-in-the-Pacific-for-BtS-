@@ -24490,7 +24490,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>F6F Hellcat</Description>
 			<Civilopedia>TXT_KEY_UNIT_HELLCAT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_HELLCAT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27258,7 +27258,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>Tarpon</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_TARPON_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TORPEDO_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_TARPON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -28800,7 +28800,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Il-2 Sturmovik</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_IL2_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_IL2_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -29162,7 +29162,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>B-17 Flying Fortress</Description>
 			<Civilopedia>TXT_KEY_UNIT_B17_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_B17_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -29345,7 +29345,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>B-24 Liberator</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_B24_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_B24_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -29894,7 +29894,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Pe-2</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_PE2_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_PE2_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -30829,7 +30829,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>PB4Y-1 Liberator</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_PB4Y_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_PB4Y_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -31012,7 +31012,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>Liberator</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_LIBERATOR_GR_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_LIBERATOR_GR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -31195,7 +31195,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>H8K2 Emily</Description>
 			<Civilopedia>TXT_KEY_UNIT_WW2_H8K_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_H8K_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -31758,8 +31758,8 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Modified B-25 Mitchell</Description>
-			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_UNIT_WW2_B25_SPECIAL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_B25_SPECIAL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -31792,7 +31792,7 @@
 			<bPrereqBonuses>0</bPrereqBonuses>
 			<bPrereqReligion>0</bPrereqReligion>
 			<bMechanized>1</bMechanized>
-			<bGraphicalOnly>1</bGraphicalOnly>
+			<bGraphicalOnly>0</bGraphicalOnly>
 			<bSuicide>1</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
