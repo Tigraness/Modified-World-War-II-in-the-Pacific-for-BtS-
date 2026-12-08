@@ -217,7 +217,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
-					<UnitType>UNIT_B17</UnitType>
+					<UnitType>UNIT_B24</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_HEAVY_BOMBER</UnitClassType>
