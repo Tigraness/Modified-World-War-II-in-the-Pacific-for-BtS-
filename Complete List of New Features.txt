@@ -165,8 +165,8 @@ SCRIPTED EVENTS
 - Indian cities recover happiness in steps from turn 45 after Quit India
 - Chinese artillery and machine guns arrive in Assam over the Hump [*]
 - US carriers arriving from July 1943 to January 1945 (Yorktown to Randolph) bring Hellcats instead of Corsairs, as historically; Essex (May 1943), Bennington (January 1945) and the 1945 carriers keep Corsairs [*]
-- Naval Base Ulithi (new, build 11): the first time America or Britain captures Ulithi, the captor gets a Naval Air Station there with three carrier planes (USA: Hellcat, Avenger, Helldiver; Britain: Corsair, Seafire, Tarpon). Once per game. Photo: "Murderers' Row", US Navy 80-G-294131, National Archives, public domain [*] [needs test]
-- Fortress Rabaul (new, build 11): the first time Japan captures Rabaul, it gets two Garrison '41, a Naval Air Station with an A6M2 Zero, and two H8K Emily flying boats. Once per game. Photo: Zeros at a Rabaul airfield, 1942, Japanese wartime photo, public domain [*] [needs test]
+- Naval Base Ulithi (new, build 11): the first time America or Britain captures Ulithi, the captor gets a Naval Air Station there with three carrier planes (USA: Hellcat, Avenger, Helldiver; Britain: Corsair, Seafire, Tarpon) and a Flak unit. Fires the moment the city is taken; the new units can act from the next turn. Once per game. Photo: "Murderers' Row", US Navy 80-G-294131, National Archives, public domain [*] [needs test]
+- Fortress Rabaul (new, build 11): the first time Japan captures Rabaul, it gets two Garrison '41, a Naval Air Station carrying an A6M2 Zero and two H8K Emily flying boats. Fires the moment the city is taken; the new units can act from the next turn. Once per game. Photo: Zeros at a Rabaul airfield, 1942, Japanese wartime photo, public domain [*] [needs test]
 
 AI
 - The AI values Strategic, Port and Hangar Airbomb targets by the new rules and by the chance to get past interceptors; it values Biohazard and Firebombing, and takes Banzai only for attack infantry [DLL] [*]

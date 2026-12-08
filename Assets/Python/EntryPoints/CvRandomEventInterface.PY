@@ -8081,6 +8081,8 @@ def ww2GiveUnit(player, szUnit, plot, eUnitAI):
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), szUnit)
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), eUnitAI, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
+	# The events fire the moment the city is taken: new units act from next turn.
+	unit.finishMoves()
 	return unit
 
 def ww2GiveAirStation(player, plot, lPlanes):
@@ -8120,6 +8122,8 @@ def applyUlithi(argsList):
 		# The British Pacific Fleet's air groups, which staged at Ulithi in March 1945
 		lPlanes = [('UNIT_CORSAIR', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_SEAFIRE', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_TARPON', UnitAITypes.UNITAI_CARRIER_AIR)]
 	ww2GiveAirStation(player, plot, lPlanes)
+	# Anti-aircraft guns for the anchorage
+	ww2GiveUnit(player, 'UNIT_FLAK', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
 
 def canTriggerRabaul(argsList):
 	kTriggeredData = argsList[0]

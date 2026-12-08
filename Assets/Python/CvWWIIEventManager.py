@@ -714,6 +714,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onLoadGame(self, argsList)
 		self.bKidoButaiSelected = False
 
+	def onCityAcquired(self, argsList):
+		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
+		self.parent.onCityAcquired(self, argsList)
+		iPreviousOwner, iNewOwner, pCity, bConquest, bTrade = argsList
+		tPlot = (pCity.getX(), pCity.getY())
+		lTriggers = []
+		if tPlot == (70, 49):
+			lTriggers = [(1, 'EVENTTRIGGER_ULITHI_USA'), (2, 'EVENTTRIGGER_ULITHI_UK')]
+		elif tPlot == (78, 38):
+			lTriggers = [(0, 'EVENTTRIGGER_RABAUL')]
+		for iPlayer, szTrigger in lTriggers:
+			if iPlayer == iNewOwner:
+				eTrigger = gc.getInfoTypeForString(szTrigger)
+				if eTrigger >= 0:
+					gc.getPlayer(iNewOwner).trigger(eTrigger)
+
 
 ##	def onBeginPlayerTurn(self, argsList):
 ##		'Called at the beginning of a players turn'
