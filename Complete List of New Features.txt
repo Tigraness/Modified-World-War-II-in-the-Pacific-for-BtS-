@@ -67,7 +67,7 @@ AIR WAR
 - All one-shot numbers are in GlobalDefinesAlt.xml [*]
 
 BOMBING MISSIONS
-- Each bombing mission has its own hotkey: Airbomb Defenses and Range Bombard B, Strategic Airbomb Alt+B, Port Airbomb P, Hangar Airbomb Alt+H [*]
+- Each bombing mission has its own hotkey: Airbomb Defenses and Range Bombard B, Strategic Airbomb Alt+B, Port Airbomb P, Hangar Airbomb A [*]
 - The dashed range-bombard squares disappear once a unit has fired or attacked this turn, like its bombard button [DLL] [*]
 - Air bombing missions from DCM, all subject to interception: Airbomb Defenses (every plane), Strategic Airbomb (level bombers), Port Airbomb (every plane except recon planes and airships) and Hangar Airbomb (level and dive bombers, and every fighter as strafing, from build 11). Fighter Engage is not used [*]
 - Planes parked in a city, fighters included, are fair game for a Hangar Airbomb; only fighters on an Intercept mission defend the airfield [DLL] [*]
