@@ -152,6 +152,13 @@ static int getWW2PortTargetWeight(const CvUnit* pShip)
 	}
 }
 
+// Fighters (Tigranes, build 11): a plane that can intercept is a fighter. Fighters strafe: they still damage
+// ships (and can finish off a damaged one), but never get the lucky one-shot that sinks a ship outright.
+static bool isWW2Fighter(const CvUnit* pUnit)
+{
+	return pUnit->getDomainType() == DOMAIN_AIR && GC.getUnitInfo(pUnit->getUnitType()).getInterceptionProbability() > 0;
+}
+
 // Experience for a plane that sinks a ship (stock air strikes and DCM bombing give none).
 static void giveWW2SinkExperience(CvUnit* pPlane, const CvPlot* pPlot)
 {
@@ -12445,8 +12452,12 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 	{
 		iAirLimit = pDefender->maxHitPoints();
 
-		int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_ONE_SHOT_SURPRISE_CHANCE", 10) : getWW2Define("WW2_ONE_SHOT_CHANCE", 5);
-		bLuckyHit = rollWW2Chance(iLuckyChance, "One-shot");
+		// Build 11 (Tigranes): fighters never roll the one-shot.
+		if (!isWW2Fighter(this))
+		{
+			int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_ONE_SHOT_SURPRISE_CHANCE", 10) : getWW2Define("WW2_ONE_SHOT_CHANCE", 5);
+			bLuckyHit = rollWW2Chance(iLuckyChance, "One-shot");
+		}
 	}
 
 	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), iAirLimit));
@@ -14150,7 +14161,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iPortAirLimit));
 
 		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 20) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 10);
-		if (!bMissed && rollWW2Chance(iSinkChance, "Port airbomb sink"))
+		// Build 11 (Tigranes): fighters strafe ships in port but never sink one with a lucky hit.
+		if (!bMissed && !isWW2Fighter(this) && rollWW2Chance(iSinkChance, "Port airbomb sink"))
 		{
 			iUnitDamage = pUnit->maxHitPoints();
 		}
