@@ -60,6 +60,7 @@ AIR WAR
 - Torpedo and dive bombers have a higher evasion chance
 - British carriers take 50% less damage from air attacks (armoured flight decks)
 - One-shot (Gaius's "lucky hit"): planes with an air combat limit of 50 or more can damage ships to 100% and sink them; every air strike on a ship sinks it outright 5% of the time (10% with Surprise). Gaius had 10%/20% [DLL] [*] [needs test]
+- Fighters never get the one-shot, at sea or in port (build 11). They still strafe: their damage can take a ship to 100%, so they can finish off a damaged ship [DLL] [*] [needs test]
 - A plane that sinks a ship gets the kill and 2 experience (the 2011 DLL credited nobody) [DLL] [*] [needs test]
 - Air attacks on ships (air strikes and Port Airbomb) miss 20% of the time; hits deal half to one and a half times normal air strike damage, so damage varies from hit to hit [DLL] [*] [needs test]
 - All one-shot numbers are in GlobalDefinesAlt.xml [*]
@@ -67,7 +68,8 @@ AIR WAR
 BOMBING MISSIONS
 - Each bombing mission has its own hotkey: Airbomb Defenses and Range Bombard B, Strategic Airbomb Alt+B, Port Airbomb P, Hangar Airbomb Alt+H [*]
 - The dashed range-bombard squares disappear once a unit has fired or attacked this turn, like its bombard button [DLL] [*]
-- Air bombing missions from DCM, all subject to interception: Airbomb Defenses (every plane), Strategic Airbomb (level bombers), Port Airbomb (every plane except recon planes and airships) and Hangar Airbomb (level and dive bombers). Fighter Engage is not used [*]
+- Air bombing missions from DCM, all subject to interception: Airbomb Defenses (every plane), Strategic Airbomb (level bombers), Port Airbomb (every plane except recon planes and airships) and Hangar Airbomb (level and dive bombers, and every fighter as strafing, from build 11). Fighter Engage is not used [*]
+- Planes parked in a city, fighters included, are fair game for a Hangar Airbomb; only fighters on an Intercept mission defend the airfield [DLL] [*]
 - Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]
 - Strategic Airbomb (Airbomb 3) merges DCM's Airbomb Buildings, Airbomb Factories and Strategic Airbomb into one raid on any enemy city, open to all level bombers from the start: 30% destroys a factory, 20% another building, 35% destroys 25% of the hammers in the current build, 15% misses. A missing target falls through to the next one. It only touches the target city [DLL] [*] [needs test]
 - Hangar Airbomb (Airbomb 6): hits a random enemy plane parked in the city (not one on intercept duty). 20% of raids are duds; a hit destroys the plane with 40% chance, scaled by bomber strength / target strength and kept between 20% and 60% (the kill gives 2 experience); otherwise the plane loses 25-60% of its health. About one plane destroyed per three raids (build 10) [DLL] [*] [needs test]
@@ -76,6 +78,8 @@ BOMBING MISSIONS
 - Civilian losses: every bombing raid on a city kills 1 population 2% of the time, or 20% for strategic bombers (bomb rate 12 and up: Bomber and Heavy Bomber classes). A city never drops below size 1 [DLL] [*] [needs test]
 - All bombing percentages are in GlobalDefinesAlt.xml [*]
 - Ranged bombardment at range 1 for artillery, mobile artillery, destroyers, cruisers and battleships (DCM)
+- Shore bombardment: artillery can range-bombard enemy ships at sea, even in neutral waters (DCM refused any tile owned by a neutral nation); a neutral nation's cities and improvements stay off limits (build 11) [DLL] [*] [needs test]
+- Ranged bombard accuracy 50 for every bombarding unit: about half the shots hit at one tile, fewer at range or from a city. The mod never set DCM's accuracy, so only 1 shot in 100 hit units before build 11 [*] [needs test]
 
 NAVAL WAR
 - Damaged ships repair only in port [DLL, still to code]
@@ -115,6 +119,9 @@ BUILDINGS AND WONDERS
 UNITS
 - Patrol Bomber (new class, America and Britain only): PB4Y-1 Liberator (US Navy) and Liberator (RAF). Air 10, range 18, bomb rate 6, evasion 10, +50% against ships, sees submarines, cost 180, needs Mechanical Bombsights. Land based; attack, Port and Hangar Airbomb. 3D model 'B-24 Liberator' by asioasioasio (CFC), repainted sea blue (US) and Coastal Command grey/white with SEAC roundels (RAF); buttons rendered from the model [*]
 - Tarpon (British Avenger): Britain's Torpedo Bomber II, same stats and model as the TBF Avenger [*]
+- American bomber line: B-25 Mitchell (Bomber I), B-24 Liberator (Bomber II, buildable), B-29 Superfortress (Bomber III). The B-24 has air 13, range 22, bomb rate 12, -25% against ships, cost 225; model by asioasioasio (CFC), repainted USAAF olive drab. The B-17 Flying Fortress comes only with the starting forces and in events and cannot be built (build 11) [*]
+- H8K2 Emily: Japan's Patrol Bomber. Cost 190, range 22, air 9, +50% against ships, bomb rate 4, sees submarines, needs Mechanical Bombsights; attack, Port and Hangar Airbomb. Model: Short Sunderland by Snake_B (CFC, "Seaplanes" pack), repainted in Imperial Japanese Navy colours (build 11) [*]
+- Planes never upgrade into the next plane: every maker and design stays buildable, except special cases such as the B-17 [*]
 - Pe-2 is the Soviet Light Bomber (no tech, cost 160); the Il-2 Sturmovik moves to its own Soviet-only class, Ground Attack Aircraft; the Soviet Bomber II is the generic bomber (Il-4/Tu-2 stand-in) [*]
 - Dutch air force: B-25 as light bomber, no torpedo bombers; the two Dutch torpedo bombers on the map (Ketapang, Tarakan) are B-25s [*]
 - Airships are American only and no longer upgrade into fighters [*]
@@ -156,10 +163,14 @@ SCRIPTED EVENTS
 - Indian cities recover happiness in steps from turn 45 after Quit India
 - Chinese artillery and machine guns arrive in Assam over the Hump [*]
 - US carriers arriving from July 1943 to January 1945 (Yorktown to Randolph) bring Hellcats instead of Corsairs, as historically; Essex (May 1943), Bennington (January 1945) and the 1945 carriers keep Corsairs [*]
+- Naval Base Ulithi (new, build 11): the first time America or Britain captures Ulithi, the captor gets a Naval Air Station there with three carrier planes (USA: Hellcat, Avenger, Helldiver; Britain: Corsair, Seafire, Tarpon). Once per game. Photo: "Murderers' Row", US Navy 80-G-294131, National Archives, public domain [*] [needs test]
+- Fortress Rabaul (new, build 11): the first time Japan captures Rabaul, it gets two Garrison '41, a Naval Air Station with an A6M2 Zero, and two H8K Emily flying boats. Once per game. Photo: Zeros at a Rabaul airfield, 1942, Japanese wartime photo, public domain [*] [needs test]
 
 AI
 - The AI values Strategic, Port and Hangar Airbomb targets by the new rules and by the chance to get past interceptors; it values Biohazard and Firebombing, and takes Banzai only for attack infantry [DLL] [*]
 - Kamikazes do not count against the AI's normal aircraft quota [DLL] [*]
+- When enemy raiders can reach one of its airfields, the AI keeps at least half of the fighters there on Intercept, and its fighters strafe enemy airfields when their own city is safe (build 11) [DLL] [*]
+- The AI shells ships from the shore with its artillery, and the Ulithi and Rabaul events fire for AI players too; Rabaul's garrisons are set as city defenders so the AI holds the fortress (build 11) [DLL] [*]
 - When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
 - AI civs at war are forced into total war plans
 - More AI-only Japanese expansions, such as Burma [*]

@@ -196,6 +196,7 @@ Credits & Special Thanks
 GeneralMatt
 dutchking
 asioasioasio
+Snake_B (PBY Catalina and Short Sunderland models; the Sunderland is the base of the H8K Emily)
 Dale
 Snafusmith
 Wolfshanze
@@ -264,3 +265,5 @@ Increased evasion chance of torpedo and dive bombers
 Submarines now do flank attacks against carriers and transports
 Kawasaki no longer provides free oil
 Removed an exploit where planes could conduct port strikes without first doing a recon of the target
+
+Event photos (WWII in the Pacific+): Naval Base Ulithi - "Murderers' Row", US Navy photo 80-G-294131, National Archives, public domain. Fortress Rabaul - Zeros at a Rabaul airfield, 1942, Japanese wartime photo, public domain.
