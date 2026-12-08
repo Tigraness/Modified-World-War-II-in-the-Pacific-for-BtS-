@@ -31363,7 +31363,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
-			<bDCMAirBomb6>1</bDCMAirBomb6>
+			<bDCMAirBomb6>0</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_KAMIKAZE</Class>
