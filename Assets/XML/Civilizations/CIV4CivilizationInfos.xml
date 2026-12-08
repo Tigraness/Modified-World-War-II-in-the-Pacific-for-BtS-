@@ -1441,7 +1441,7 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_H8K</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
