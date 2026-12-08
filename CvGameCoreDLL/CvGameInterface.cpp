@@ -1158,7 +1158,13 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible, bool
 						pMissionPlot = pSelectedInterfaceList->plot();
 					}
 
-					if (pSelectedInterfaceList->canStartMission(GC.getActionInfo(iAction).getMissionType(), GC.getActionInfo(iAction).getMissionData(), -1, pMissionPlot, bTestVisible, bUseCache))
+					// WWII in the Pacific+ (Tigranes, build 11): one bombard button. A unit with DCM range bombard
+					// hides the stock Bombard button (both used B); range bombard also hits city defenses.
+					// Interface only: the AI still uses both missions directly.
+					bool bHideStockBombard = (GC.getActionInfo(iAction).getMissionType() == MISSION_BOMBARD)
+						&& isOption(GAMEOPTION_DCM_RANGE_BOMBARD) && pHeadSelectedUnit->canRBombard(pHeadSelectedUnit->plot());
+
+					if (!bHideStockBombard && pSelectedInterfaceList->canStartMission(GC.getActionInfo(iAction).getMissionType(), GC.getActionInfo(iAction).getMissionData(), -1, pMissionPlot, bTestVisible, bUseCache))
 					{
 						return true;
 					}
@@ -1224,7 +1230,24 @@ void CvGame::handleAction(int iAction)
 			}
 		}
 
-		gDLL->getInterfaceIFace()->setInterfaceMode((InterfaceModeTypes)GC.getActionInfo(iAction).getInterfaceModeType());
+		// WWII in the Pacific+ (Tigranes, build 11): smart bombard button. With exactly one real target
+		// in range (for example only the defenses of the adjacent city) the bombard fires at once;
+		// with two or more the target pointer appears as before.
+		bool bFiredAtOnce = false;
+		if (GC.getActionInfo(iAction).getInterfaceModeType() == INTERFACEMODE_BOMBARD && pHeadSelectedUnit != NULL)
+		{
+			CvPlot* pTarget = pHeadSelectedUnit->getSingleRangedBombardTarget();
+			if (pTarget != NULL)
+			{
+				selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_RBOMBARD, pTarget->getX_INLINE(), pTarget->getY_INLINE(), 0, false, bShift);
+				bFiredAtOnce = true;
+			}
+		}
+
+		if (!bFiredAtOnce)
+		{
+			gDLL->getInterfaceIFace()->setInterfaceMode((InterfaceModeTypes)GC.getActionInfo(iAction).getInterfaceModeType());
+		}
 	}
 
 	if (GC.getActionInfo(iAction).getMissionType() != NO_MISSION)

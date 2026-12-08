@@ -788,6 +788,7 @@ public:
 // Dale - RB: Field Bombard START
 	bool canRBombard(const CvPlot* pPlot) const;
 	bool canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const;
+	CvPlot* getSingleRangedBombardTarget() const; // WWII in the Pacific+: smart bombard button
 	bool bombardRanged(int iX, int iY, bool sAttack = false);
 	// RevolutionDCM - ranged bombard
 	bool isRbombardable(int iMinStack);

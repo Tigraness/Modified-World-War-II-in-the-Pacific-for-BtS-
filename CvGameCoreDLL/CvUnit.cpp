@@ -14672,6 +14672,49 @@ bool CvUnit::canRBombard(const CvPlot* pPlot) const
 }
 
 // Dale - Field Bombard: added for ranged bombarding.  Works similar to canAirBombAt()
+// WWII in the Pacific+ (Tigranes, build 11): the one real target of a range bombard, if there is exactly
+// one. A real target holds visible enemy units, or belongs to a player we are at war with (a city's
+// defenses or an improvement). Returns NULL when there is none or more than one.
+CvPlot* CvUnit::getSingleRangedBombardTarget() const
+{
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD) || !canRBombard(plot()))
+	{
+		return NULL;
+	}
+
+	CvPlot* pFound = NULL;
+	int iRange = getDCMBombRange();
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot == plot() || !pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			if (!canBombardAtRanged(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				continue;
+			}
+			bool bReal = (pLoopPlot->getNumVisibleEnemyDefenders(this) > 0);
+			if (!bReal && pLoopPlot->isOwned() && atWar(pLoopPlot->getTeam(), getTeam()))
+			{
+				bReal = true;
+			}
+			if (bReal)
+			{
+				if (pFound != NULL)
+				{
+					return NULL;
+				}
+				pFound = pLoopPlot;
+			}
+		}
+	}
+	return pFound;
+}
+
 bool CvUnit::canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const
 {
 	CvCity* pCity;
