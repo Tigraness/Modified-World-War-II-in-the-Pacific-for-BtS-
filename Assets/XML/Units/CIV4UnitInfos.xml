@@ -31186,7 +31186,7 @@
 			<Class>UNITCLASS_PATROL_BOMBER</Class>
 			<Type>UNIT_H8K</Type>
 			<UniqueNames/>
-			<Special>NONE</Special>
+			<Special>SPECIALUNIT_CV_FIGHTER</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_AIR</Combat>
 			<Domain>DOMAIN_AIR</Domain>

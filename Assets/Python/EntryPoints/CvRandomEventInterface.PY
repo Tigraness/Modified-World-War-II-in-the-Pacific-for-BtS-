@@ -8138,7 +8138,5 @@ def applyRabaul(argsList):
 	# The garrisons are city defenders, so the AI keeps them in the fortress.
 	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
 	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
-	ww2GiveAirStation(player, plot, [('UNIT_A6M2_ZERO', UnitAITypes.UNITAI_DEFENSE_AIR)])
-	for i in range(2):
-		unit = ww2GiveUnit(player, 'UNIT_H8K', plot, UnitAITypes.UNITAI_ATTACK_AIR)
-		unit.setMoves(0)
+	# The Emily is a flying boat like the Catalina, so it rides the Naval Air Station too.
+	ww2GiveAirStation(player, plot, [('UNIT_A6M2_ZERO', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_H8K', UnitAITypes.UNITAI_ATTACK_AIR), ('UNIT_H8K', UnitAITypes.UNITAI_ATTACK_AIR)])
