@@ -138443,8 +138443,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=165,y=92
-	BonusType=BONUS_COW
-	ImprovementType=IMPROVEMENT_PASTURE
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -140036,6 +140034,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=167,y=92
+	BonusType=BONUS_COW
+	ImprovementType=IMPROVEMENT_PASTURE
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
