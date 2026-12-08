@@ -15655,9 +15655,12 @@ bool CvUnitAI::AI_airBombPlots()
 								
 								if (pCheckPlot != NULL && !pCheckPlot->isWater())
 								{
-									if(pCheckPlot->isTradeNetworkConnected(pCheckPlot, pCheckPlot->getTeam()))
+									// WWII in the Pacific+: DCM 2.6 used the neighbouring tile's own team here, which is "no team" for a tile
+									// outside every border; the game then read team data at position -1 and could crash. Use the
+									// bombed tile's owner instead (always a real team here), whose road network is being judged.
+									if(pCheckPlot->isTradeNetworkConnected(pCheckPlot, pLoopPlot->getTeam()))
 									{
-										if (!pCheckPlot->isRiverNetwork(pCheckPlot->getTeam()))
+										if (!pCheckPlot->isRiverNetwork(pLoopPlot->getTeam()))
 										{
 											if (pCheckPlot->getBonusType() != NO_BONUS)
 											{
@@ -18151,7 +18154,8 @@ bool CvUnitAI::AI_fighterEngage()
 						{
 							pDefender = ::getUnit(pUnitNode->m_data);
 							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							pLoopUnit = ::getUnit(pUnitNode->m_data);
+							// WWII in the Pacific+: DCM 2.6 read the next node here, which is NULL after the last unit (crash).
+							pLoopUnit = pDefender;
 							if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
 							{
 								if (pDefender->getDomainType() == DOMAIN_AIR)
@@ -18165,6 +18169,10 @@ bool CvUnitAI::AI_fighterEngage()
 						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
 						{
 							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+							if (pDefender == NULL)
+							{
+								continue;
+							}
 							iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));
 							iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
 						}
@@ -18364,7 +18372,7 @@ bool CvUnitAI::AI_buildingAirbomb()
 	FAssert(canMove());
 	CvPlot* pBestPlot = NULL;
 
-	if (!canAirBomb3(plot()))
+	if (!canAirBomb2(plot()))
 	{
 		return false;
 	}
@@ -18382,7 +18390,7 @@ bool CvUnitAI::AI_buildingAirbomb()
 			{
 				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
 				{
-					if (!atPlot(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					if (!atPlot(pLoopPlot) && canAirBomb2At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
 						int iValue = 0;
 						int iCount = 0;
@@ -18470,7 +18478,8 @@ bool CvUnitAI::AI_portAirbomb(int iRange)
 						{
 							pDefender = ::getUnit(pUnitNode->m_data);
 							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							pLoopUnit = ::getUnit(pUnitNode->m_data);
+							// WWII in the Pacific+: DCM 2.6 read the next node here, which is NULL after the last unit (crash).
+							pLoopUnit = pDefender;
 							if (pDefender->getDomainType() == DOMAIN_SEA)
 							{
 								iCount++;
@@ -18481,7 +18490,11 @@ bool CvUnitAI::AI_portAirbomb(int iRange)
 						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
 						{
 							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+							// WWII in the Pacific+: a plane gets no defender back when every unit there is already beyond its damage limit.
+							if (pDefender != NULL)
+							{
 							int iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));								iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
+							}
 						}
 					
 						if (iValue > iBestValue)
@@ -18541,7 +18554,8 @@ bool CvUnitAI::AI_hangarAirbomb(int iRange)
 						{
 							pDefender = ::getUnit(pUnitNode->m_data);
 							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							pLoopUnit = ::getUnit(pUnitNode->m_data);
+							// WWII in the Pacific+: DCM 2.6 read the next node here, which is NULL after the last unit (crash).
+							pLoopUnit = pDefender;
 							if (pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
 							{
 								if (pDefender->getDomainType() == DOMAIN_AIR)
@@ -18555,7 +18569,11 @@ bool CvUnitAI::AI_hangarAirbomb(int iRange)
 						if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
 						{
 							pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+							// WWII in the Pacific+: a plane gets no defender back when every unit there is already beyond its damage limit.
+							if (pDefender != NULL)
+							{
 							int iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));								iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
+							}
 						}
 					
 						if (iValue > iBestValue)

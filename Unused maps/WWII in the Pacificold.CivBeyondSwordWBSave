@@ -9,6 +9,8 @@ BeginGame
 	Option=GAMEOPTION_AGGRESSIVE_AI
 	Option=GAMEOPTION_NO_VASSAL_STATES
 	Option=GAMEOPTION_NO_GOODY_HUTS
+	Option=GAMEOPTION_DCM_AIRBOMBING
+	Option=GAMEOPTION_DCM_RANGE_BOMBARD
         option=gameoption_no_tech_brokering
 	ForceControl=FORCECONTROL_SPEED
 	ForceControl=FORCECONTROL_OPTIONS
@@ -21,7 +23,7 @@ BeginGame
 	TargetScore=20
 	StartYear=1941
 	Description=TXT_KEY_WWIIPAC_DESC
-	ModPath=Mods\WWII in the Pacific
+	ModPath=Mods\WWII in the Pacific+
 EndGame
 BeginTeam
 	TeamID=0

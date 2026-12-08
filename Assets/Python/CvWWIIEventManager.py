@@ -81,12 +81,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# initialize base class
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
+		self.bKidoButaiSelected = False
 		
 		
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
 		self.parent.onGameStart(self, argsList)
+		self.bKidoButaiSelected = False
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
@@ -674,6 +676,43 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 
+
+
+	def onGameUpdate(self, argsList):
+		'Called many times a second while the game runs'
+		self.parent.onGameUpdate(self, argsList)
+
+		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
+		# selected and the camera on the carriers, instead of a tank in Malaya.
+		# Done once per game start or load, so a reloaded first turn gets it again.
+		if self.bKidoButaiSelected:
+			return
+		game = gc.getGame()
+		if game.getGameTurn() != 22: # scenario start, early December 1941
+			self.bKidoButaiSelected = True
+			return
+		if game.getActivePlayer() != 0:
+			return
+		pJapan = gc.getPlayer(0)
+		if not pJapan.isHuman() or not pJapan.isTurnActive():
+			return
+		self.bKidoButaiSelected = True
+
+		pPlot = CyMap().plot(123, 70)
+		for szType in ("UNIT_KATE", "UNIT_D3A1_VAL", "UNIT_A6M2_ZERO"):
+			iType = gc.getInfoTypeForString(szType)
+			for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getOwner() == 0 and pUnit.getUnitType() == iType and pUnit.canMove():
+					CyInterface().selectUnit(pUnit, True, False, False)
+					CyCamera().JustLookAtPlot(pPlot)
+					return
+
+
+	def onLoadGame(self, argsList):
+		'Called when a saved game is loaded'
+		self.parent.onLoadGame(self, argsList)
+		self.bKidoButaiSelected = False
 
 
 ##	def onBeginPlayerTurn(self, argsList):

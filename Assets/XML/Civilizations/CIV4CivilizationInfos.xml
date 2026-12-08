@@ -192,6 +192,10 @@
 					<UnitType>UNIT_CORSAIR</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>UNIT_HELLCAT</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>UNIT_DAUNTLESS</UnitType>
 				</Unit>
@@ -450,6 +454,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -680,6 +688,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -886,6 +898,10 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_2</UnitClassType>
 					<UnitType>UNIT_SEAFIRE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
@@ -1135,6 +1151,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1322,6 +1342,10 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_2</UnitClassType>
 					<UnitType>UNIT_A6M5_ZERO</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
@@ -1543,6 +1567,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1731,6 +1759,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -1938,6 +1970,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -2073,7 +2109,12 @@
 				<City>TXT_KEY_CITY_NAME_TARTAR</City>
 			</Cities>
 			<Buildings/>
-			<Units/>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
@@ -2209,6 +2250,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_COLONIAL_INFANTRY_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

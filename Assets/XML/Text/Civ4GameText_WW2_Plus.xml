@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): text for rules added in the rebuilt DLL -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LUCKY_HIT_YOU</Tag>
+		<English>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LUCKY_HIT_ENEMY</Tag>
+		<English>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_YOU</Tag>
+		<English>Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY</Tag>
+		<English>An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_CITYBOMB_MISS</Tag>
+		<English>Your bombs missed every target in %s1_CityName.</English>
+		<French>Your bombs missed every target in %s1_CityName.</French>
+		<German>Your bombs missed every target in %s1_CityName.</German>
+		<Italian>Your bombs missed every target in %s1_CityName.</Italian>
+		<Spanish>Your bombs missed every target in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_CITYBOMB_MISS</Tag>
+		<English>Enemy bombs missed every target in %s1_CityName.</English>
+		<French>Enemy bombs missed every target in %s1_CityName.</French>
+		<German>Enemy bombs missed every target in %s1_CityName.</German>
+		<Italian>Enemy bombs missed every target in %s1_CityName.</Italian>
+		<Spanish>Enemy bombs missed every target in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD</Tag>
+		<English>Biohazard</English>
+		<French>Biohazard</French>
+		<German>Biohazard</German>
+		<Italian>Biohazard</Italian>
+		<Spanish>Biohazard</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING</Tag>
+		<English>Firebombing</English>
+		<French>Firebombing</French>
+		<German>Firebombing</German>
+		<Italian>Firebombing</Italian>
+		<Spanish>Firebombing</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -4786,7 +4786,7 @@ def applyUSCV3(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -4878,7 +4878,7 @@ def applyUSCV4(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -4955,7 +4955,7 @@ def applyUSCV5(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -5040,7 +5040,7 @@ def applyUSCV6(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -5125,7 +5125,7 @@ def applyUSCV7(argsList):
 	unit.setName("USS Wasp")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5142,7 +5142,7 @@ def applyUSCV7(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5193,7 +5193,7 @@ def applyUSCV8(argsList):
 	unit.setName("USS Franklin")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5247,7 +5247,7 @@ def applyUSCV9(argsList):
 	unit.setName("USS Hancock")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5264,7 +5264,7 @@ def applyUSCV9(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5319,7 +5319,7 @@ def applyUSCV10(argsList):
 	unit.setName("USS Bennington")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)

@@ -13,4 +13,137 @@
 		<DefineName>DCM_RANGE_BOMBARD</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): One-shot. Planes with an air combat limit of at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage ships to 100% (sunk). After each air strike on a ship they roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship. -->
+	<Define>
+		<DefineName>WW2_SHIP_SINK_MIN_AIR_LIMIT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_ONE_SHOT_CHANCE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_ONE_SHOT_SURPRISE_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_SINK_SHIP_XP</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance of a one-shot: the bombed ship (damaged or not) sinks outright (second value with Surprise), and that a raid on a city kills 1 population. -->
+	<Define>
+		<DefineName>WW2_PORT_ONE_SHOT_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PORT_ONE_SHOT_SURPRISE_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PORT_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Airbomb Buildings (2) and Airbomb Factories (3). Percent chance that the raid destroys the chosen building, and that it kills 1 population. -->
+	<Define>
+		<DefineName>WW2_AIRBOMB2_CHANCE</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB2_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB3_CHANCE</DefineName>
+		<iDefineIntVal>35</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB3_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb (5). Percent chance of a hit, percent of the hammers in the current build that a hit destroys, and percent chance to kill 1 population. -->
+	<Define>
+		<DefineName>WW2_AIRBOMB5_CHANCE</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB5_PRODUCTION_LOSS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AIRBOMB5_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): air attacks on ships (air strikes and Port Airbomb). Percent of attacks that miss (no damage, no one-shot); the rest deal normal air strike damage times a random percent between MIN and MAX. -->
+	<Define>
+		<DefineName>WW2_SHIP_MISS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_SHIP_DAMAGE_MIN_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_SHIP_DAMAGE_MAX_PERCENT</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Port Airbomb target. 0 = every ship has the same chance; 1 = chance proportional to strength; 2 = proportional to strength squared (battleships drawn well ahead of cruisers). -->
+	<Define>
+		<DefineName>WW2_PORT_TARGET_BY_SIZE</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that any bombing raid on a city kills 1 population, for every plane except strategic bombers (below). The older per-mission POP_LOSS defines above are no longer read. -->
+	<Define>
+		<DefineName>WW2_TACTICAL_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb (Airbomb 3, Tigranes): percent of raids that destroy a factory-type building (iDCMAirbombMission 3). -->
+	<Define>
+		<DefineName>WW2_CITYBOMB_FACTORY_CHANCE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb: percent of raids that destroy another bombable building (iDCMAirbombMission 2). -->
+	<Define>
+		<DefineName>WW2_CITYBOMB_BUILDING_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Strategic Airbomb: percent of raids that wreck WW2_AIRBOMB5_PRODUCTION_LOSS percent of the current build. The rest of the 100 miss; a missing target falls through to the next one. -->
+	<Define>
+		<DefineName>WW2_CITYBOMB_PRODUCTION_CHANCE</DefineName>
+		<iDefineIntVal>35</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb (Airbomb 6, Tigranes): percent of raids on parked planes that miss. -->
+	<Define>
+		<DefineName>WW2_HANGAR_MISS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: 1 = planes on the ground can be destroyed outright; 0 = damage stops at the bomber's air combat limit (DCM 2.6). -->
+	<Define>
+		<DefineName>WW2_HANGAR_CAN_DESTROY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Civilian losses: planes with at least this bomb rate (Bomber and Heavy Bomber classes) count as strategic bombers. -->
+	<Define>
+		<DefineName>WW2_STRATEGIC_MIN_BOMB_RATE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Civilian losses: percent chance that a raid by a strategic bomber kills 1 population. -->
+	<Define>
+		<DefineName>WW2_STRATEGIC_POP_LOSS_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Biohazard promotion (Japan, level bombers): extra percent chance of civilian losses when bombing a Chinese city (China or Communist China). -->
+	<Define>
+		<DefineName>WW2_BIOHAZARD_POP_LOSS_BONUS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Firebombing promotion (America, Heavy Bomber class = B-29): extra percent chance of civilian losses on any city raid. -->
+	<Define>
+		<DefineName>WW2_FIREBOMB_POP_LOSS_BONUS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): Firebombing promotion: extra population lost when civilian losses happen (1 = 2 in total). -->
+	<Define>
+		<DefineName>WW2_FIREBOMB_EXTRA_POP_LOSS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>
