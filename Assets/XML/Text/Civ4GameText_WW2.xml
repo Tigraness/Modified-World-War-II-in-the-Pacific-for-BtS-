@@ -411,11 +411,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_RBOMBARD_PEDIA</Tag>
-		<English>[H1]Ranged Bombardment[\H1][PARAGRAPH:2]Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities.[PARAGRAPH:2]</English>
+		<English>[H1]Ranged Bombardment[\H1][PARAGRAPH:2]Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities.[PARAGRAPH:2]WWII in the Pacific+: units that can range-bombard show one bombard button (hotkey B) instead of two; it also covers the old city-defense bombard. If only one target is in range, for example just the defenses of the city next to you, clicking the button fires at once. With two or more targets the target pointer appears so you can choose.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_BOMBARD_HELP</Tag>
-		<English>[H1]Ranged Bombardment[\H1][PARAGRAPH:2]Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities.</English>
+		<English>[H1]Ranged Bombardment[\H1][PARAGRAPH:2]Ranged Bombardment allows siege units to bombard in the field (as opposed to only bombarding cities). By selecting the bombard icon you can select whether to bombard units, improvements or cities.[PARAGRAPH:2]WWII in the Pacific+: units that can range-bombard show one bombard button (hotkey B) instead of two; it also covers the old city-defense bombard. If only one target is in range, for example just the defenses of the city next to you, clicking the button fires at once. With two or more targets the target pointer appears so you can choose.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_RBOMBARD</Tag>
