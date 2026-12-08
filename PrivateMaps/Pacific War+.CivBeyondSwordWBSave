@@ -140027,17 +140027,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=167,y=91
-	BonusType=BONUS_SHEEP
-	ImprovementType=IMPROVEMENT_PASTURE
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
 	x=167,y=92
-	BonusType=BONUS_OIL
-	ImprovementType=IMPROVEMENT_WELL
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -140060,7 +140058,8 @@ BeginPlot
 	x=167,y=95
 	RiverNSDirection=0
 	isWOfRiver
-	ImprovementType=IMPROVEMENT_WINDMILL
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -140891,8 +140890,36 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=168,y=92
+	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
-	PlotType=0
+	PlotType=2
+	BeginCity
+		CityOwner=1
+		CityName=Helena
+		CityPopulation=4
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_JAIL
+		BuildingType=BUILDING_LEVEE
+		ReligionType=RELIGION_CHRISTIANITY
+		Player1Culture=1000
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot

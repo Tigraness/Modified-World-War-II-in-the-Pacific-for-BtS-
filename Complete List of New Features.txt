@@ -46,6 +46,7 @@ SCENARIO AND VICTORY
 - Oil and rubber placed at their real 1941 locations
 - Hills in New Guinea and Burma turned into impassable mountains
 - More historical cities [*]
+- Montana (build 11): Helena added (American, same size and buildings as Boise); Butte shown as a copper mine on a hill just southwest of it; the oil well north of Calgary moved two tiles south of Calgary. The map's east edge stands at about 110 W [*]
 - Cities can be liberated to India [*]
 - The Nationalist (KMT) and Communist (CCP) Chinese start at war [*]
 - Chinese Civil War scenario: a second map built on the same rules, a base for a follow-up "duel" sequel set after 1945. Retired for now (kept in "Retired Maps", outside the scenario list) until the main modmod is finished [*]
