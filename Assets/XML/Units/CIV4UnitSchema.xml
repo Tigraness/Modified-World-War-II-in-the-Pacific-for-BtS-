@@ -511,6 +511,7 @@
 	<ElementType name="LeaderPromotion" content="textOnly"/>
 	<ElementType name="iLeaderExperience" content="textOnly" dt:type="int"/>
 	<ElementType name="iDCMBombRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iDCMBombAccuracy" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb1" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb2" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb3" content="textOnly" dt:type="int"/>
@@ -675,6 +676,7 @@
 		<element type="iLeaderExperience"/>
 		<element type="iOrderPriority" minOccurs="0"/>
 		<element type="iDCMBombRange" minOccurs="0"/>
+		<element type="iDCMBombAccuracy" minOccurs="0"/>
 		<element type="bDCMAirBomb1" minOccurs="0"/>
 		<element type="bDCMAirBomb2" minOccurs="0"/>
 		<element type="bDCMAirBomb3" minOccurs="0"/>
