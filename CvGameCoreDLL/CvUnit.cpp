@@ -14697,13 +14697,20 @@ bool CvUnit::canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 	// Dale - Field Bombard: check war status with owner
+	// WWII in the Pacific+ (Tigranes, build 11): shore bombardment. DCM refused any target on a tile owned by
+	// someone we are not at war with, so artillery on the Malayan coast could not fire at HMS Prince of Wales
+	// in neutral Siamese waters. Enemy units on a neutral tile are now fair targets; the neutral owner's city
+	// and improvements are still off limits.
 	if (pTargetPlot->isOwned())
 	{
 		if(pTargetPlot->getTeam() != getTeam())
 		{
 			if (!atWar(pTargetPlot->getTeam(), getTeam()))
 			{
-				return false;
+				if (pTargetPlot->isCity() || pTargetPlot->getNumVisibleEnemyDefenders(this) == 0)
+				{
+					return false;
+				}
 			}
 		}
 	}
