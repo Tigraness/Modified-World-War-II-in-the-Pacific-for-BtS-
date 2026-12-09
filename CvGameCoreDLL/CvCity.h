@@ -853,6 +853,7 @@ public:
 	void setBuildingHealthChange(BuildingClassTypes eBuildingClass, int iChange);          // Exposed to Python
 
 	PlayerTypes getLiberationPlayer(bool bConquest) const;   // Exposed to Python
+	PlayerTypes getLiberationPlayerStock(bool bConquest) const; // WWII in the Pacific+: the BtS rule, before house rule #4
 	void liberate(bool bConquest);    // Exposed to Python
 
 	void changeNoBonusCount(BonusTypes eBonus, int iChange);   // Exposed to Python
@@ -884,6 +885,7 @@ public:
 	virtual int AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags = 0) = 0;
 	virtual int AI_projectValue(ProjectTypes eProject) = 0;
 	virtual int AI_neededSeaWorkers() = 0;
+	bool isWW2GiftAllowedTo(PlayerTypes eTo) const; // WWII in the Pacific+ (Tigranes, build 12): house rule #4
 	virtual bool AI_isDefended(int iExtra = 0) = 0;
 	virtual bool AI_isAirDefended(int iExtra = 0) = 0;
 	virtual bool AI_isDanger() = 0;

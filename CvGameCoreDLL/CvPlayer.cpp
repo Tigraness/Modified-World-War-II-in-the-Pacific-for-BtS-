@@ -3864,6 +3864,13 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		{
 			CvCity* pCityTraded = getCity(item.m_iData);
 
+			// WWII in the Pacific+ (Tigranes, build 12, house rule #4): cities go only to their historical owner,
+			// and objective cities never change hands by trade. Applies to humans and the AI alike.
+			if (NULL == pCityTraded || !pCityTraded->isWW2GiftAllowedTo(eWhoTo))
+			{
+				return false;
+			}
+
 			if (NULL != pCityTraded && pCityTraded->getLiberationPlayer(false) == eWhoTo)
 			{
 				return true;

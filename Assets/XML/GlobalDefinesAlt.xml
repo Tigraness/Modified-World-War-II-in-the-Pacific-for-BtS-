@@ -171,4 +171,19 @@
 		<DefineName>WW2_FIREBOMB_EXTRA_POP_LOSS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 12): house rule #4, city gifts. A city can be gifted, traded or liberated only to its 1941 owner (its owner on the scenario map), to Communist China if listed in WW2_GIFT_CHINA_CITIES (mainland China), or to India if listed in WW2_GIFT_INDIA_CITIES (cities in India). Cities in WW2_GIFT_NEVER_CITIES (the 20 objectives) can never change hands that way. Lists are x,y map coordinates separated by semicolons. -->
+	<Define>
+		<DefineName>WW2_GIFT_NEVER_CITIES</DefineName>
+		<DefineTextVal>17,63;26,58;34,43;34,72;35,36;44,83;46,73;49,55;49,73;55,68;66,78;68,67;72,58;74,33;77,9;87,34;93,50;107,70;125,63;158,80</DefineTextVal>
+	</Define>
+	<!-- Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded). -->
+	<Define>
+		<DefineName>WW2_GIFT_CHINA_CITIES</DefineName>
+		<DefineTextVal>29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,87;52,94;50,82;37,81</DefineTextVal>
+	</Define>
+	<!-- India: Bombay, Bangalore, Calcutta, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan. Ceylon, Burma and the Andamans excluded. -->
+	<Define>
+		<DefineName>WW2_GIFT_INDIA_CITIES</DefineName>
+		<DefineTextVal>3,59;6,53;17,63;6,70;6,64;11,67;9,55;12,60;21,67;23,68</DefineTextVal>
+	</Define>
 </Civ4Defines>

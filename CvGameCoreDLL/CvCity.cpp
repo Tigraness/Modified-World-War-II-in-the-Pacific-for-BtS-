@@ -26,6 +26,7 @@
 #include "CvDLLEntityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
+#include "FVariableSystem.h"
 
 // Public Functions...
 
@@ -13378,6 +13379,18 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 		return NO_PLAYER;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 12): liberation is a gift too, so it follows house rule #4
+	PlayerTypes eLiberator = getLiberationPlayerStock(bConquest);
+	if (eLiberator != NO_PLAYER && !isWW2GiftAllowedTo(eLiberator))
+	{
+		return NO_PLAYER;
+	}
+	return eLiberator;
+}
+
+PlayerTypes CvCity::getLiberationPlayerStock(bool bConquest) const
+{
+
 	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 	{
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
@@ -13632,3 +13645,100 @@ void CvCity::getBuildQueue(std::vector<std::string>& astrQueue) const
 	}
 }
 
+
+// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #4): city gifts only to the historical owner.
+// A city may change hands by gift, trade or liberation only to its 1941 owner on the scenario map (the city's
+// original owner), to Communist China if it is a mainland Chinese city, or to India if it is an Indian city.
+// The 20 objective cities can never be given away, so nobody can deny a victory by handing Calcutta to India.
+// The three city lists are WW2_GIFT_* defines in GlobalDefinesAlt.xml ("x,y;x,y;...").
+static void parseWW2CityList(const char* szDefine, std::vector<int>& aiPlots)
+{
+	const char* szList = NULL;
+	if (!GC.getDefinesVarSystem()->GetValue(szDefine, szList) || szList == NULL)
+	{
+		return;
+	}
+	int iX = -1;
+	int iNum = -1;
+	for (const char* p = szList; ; ++p)
+	{
+		char c = *p;
+		if (c >= '0' && c <= '9')
+		{
+			iNum = ((iNum < 0) ? 0 : iNum * 10) + (c - '0');
+		}
+		else if (c == ',')
+		{
+			iX = iNum;
+			iNum = -1;
+		}
+		else if (c == ';' || c == '\0')
+		{
+			if (iX >= 0 && iNum >= 0)
+			{
+				aiPlots.push_back(iX * 1000 + iNum);
+			}
+			iX = -1;
+			iNum = -1;
+			if (c == '\0')
+			{
+				break;
+			}
+		}
+	}
+}
+
+static bool isWW2CityInList(const CvCity* pCity, const std::vector<int>& aiPlots)
+{
+	int iKey = pCity->getX_INLINE() * 1000 + pCity->getY_INLINE();
+	for (uint i = 0; i < aiPlots.size(); ++i)
+	{
+		if (aiPlots[i] == iKey)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvCity::isWW2GiftAllowedTo(PlayerTypes eTo) const
+{
+	static bool bInit = false;
+	static std::vector<int> aiNever;
+	static std::vector<int> aiChina;
+	static std::vector<int> aiIndia;
+	static int iCommunistChina = -1;
+	static int iIndia = -1;
+	if (!bInit)
+	{
+		parseWW2CityList("WW2_GIFT_NEVER_CITIES", aiNever);
+		parseWW2CityList("WW2_GIFT_CHINA_CITIES", aiChina);
+		parseWW2CityList("WW2_GIFT_INDIA_CITIES", aiIndia);
+		iCommunistChina = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+		iIndia = GC.getInfoTypeForString("CIVILIZATION_INDIA", true);
+		bInit = true;
+	}
+
+	if (eTo == NO_PLAYER || eTo == getOwnerINLINE())
+	{
+		return false;
+	}
+	if (isWW2CityInList(this, aiNever))
+	{
+		return false;
+	}
+	if (eTo == getOriginalOwner())
+	{
+		return true;
+	}
+	int iCiv = GET_PLAYER(eTo).getCivilizationType();
+	if (iCiv == iCommunistChina && isWW2CityInList(this, aiChina))
+	{
+		return true;
+	}
+	if (iCiv == iIndia && isWW2CityInList(this, aiIndia))
+	{
+		return true;
+	}
+	return false;
+}
