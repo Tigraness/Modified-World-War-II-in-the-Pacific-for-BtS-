@@ -116,7 +116,7 @@ PRODUCTION AND MANPOWER
 - 37 buildings need a minimum city size (e.g. Factory, Aircraft Plant, Shipyard, Drydock, power plants 7; Bank 5; Barracks 2); shown in the building help [DLL] [needs test]
 
 BUILDINGS AND WONDERS
-- Fortifications building
+- Fortifications building (+50% city defense, +50% bombard defense; ignored by tanks, artillery, ships and planes, but not by Mechanized Infantry) [*]
 - Synthetic Oil Plant national wonder
 - Nuclear Reactor national wonder; Atomic Plant makes Nuclear Fuel
 - Chinese unique building: Training Grounds
