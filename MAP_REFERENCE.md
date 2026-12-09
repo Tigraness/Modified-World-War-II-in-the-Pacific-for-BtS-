@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-12` (commit 0c3ce0c, 9 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-12` (commit d3791c1, 9 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -483,7 +483,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (532)
+## Resources (528)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -539,9 +539,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (31,83) Ningsia [mine]; (41,42) Ketapang [mine]; (63,77) Osaka [mine]; (65,91) Toyohara; (67,37) Merauke [mine]; (76,15) Brisbane; (100,2) Auckland [mine]; (162,82) Reno [mine]
 
-### Gold (35)
+### Gold (31)
 
-(8,59) Madras; (10,106) Omsk; (25,60) RANGOON [mine]; (26,91) Noyon; (29,49) Phuket [mine]; (33,93) Biger; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Blagoveshchensk; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Nikolayevsk; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
+(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Blagoveshchensk; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Nikolayevsk; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
 
 ### Horse (7)
 
@@ -626,11 +626,7 @@ H = on a real gold field of the era, P = plausible but loose or a duplicate, A =
 
 | x,y | Nearest city | Verdict | Why |
 |---|---|---|---|
-| 10,106 | Omsk | A | West Siberian forest near Omsk; no gold field there (the Altai/Kuznetsk fields lie further east) |
-| 25,60 | RANGOON | A | Lower Burma by Rangoon; Burma had no notable gold mining |
-| 26,91 | Noyon | A | Western Mongolia; the Mongolian fields (Zaamar, Boroo) are north of Ulan Bator, not here |
 | 29,49 | Phuket | A | Phuket/Kra Isthmus is tin country, not gold (Raub in Pahang is the Malayan gold mine, further south) |
-| 33,93 | Biger | A | Gobi near Biger; no gold field |
 | 8,59 | Madras | H | Hyderabad/Mysore gold belt (Hutti, Kolar), the main Indian gold fields |
 | 38,55 | Hue | H | Bong Mieu mine (Quang Nam), worked by the French, near Hue/Tourane |
 | 38,98 | Ulan Ude | H | Transbaikal gold fields east of Lake Baikal |
@@ -662,7 +658,7 @@ H = on a real gold field of the era, P = plausible but loose or a duplicate, A =
 | 162,94 | Spokane | P | Northern Idaho / NE Washington; Coeur d'Alene is mainly silver |
 | 163,80 | Los Angeles | P | Between Los Angeles and Reno: Mojave (Randsburg) or Nevada camps; the Mother Lode by Sacramento has none |
 
-Totals: 22 H, 8 P, 5 A.
+Totals: 22 H, 8 P, 1 A.
 
 Real WW2-era gold fields with no gold tile on the map:
 
