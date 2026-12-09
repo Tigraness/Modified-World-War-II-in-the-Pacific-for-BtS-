@@ -11833,7 +11833,7 @@
 			<DefaultUnitAI>UNITAI_CITY_SPECIAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>Garrison '41</Description>
+			<Description>Garrison</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -12028,9 +12028,9 @@
 			<DefaultUnitAI>UNITAI_CITY_SPECIAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>Garrison '44</Description>
-			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Description>Fukkaku Garrison</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>

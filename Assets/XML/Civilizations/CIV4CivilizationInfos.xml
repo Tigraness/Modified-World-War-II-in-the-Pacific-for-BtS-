@@ -88,6 +88,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_GI</UnitType>
 				</Unit>
@@ -848,6 +852,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_BRITISH_INFANTRY</UnitType>
 				</Unit>
@@ -1146,6 +1154,10 @@
 				</Building>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>NONE</UnitType>
@@ -1583,6 +1595,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1806,6 +1822,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_COLONIAL_INFANTRY</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -2001,6 +2021,10 @@
 				</Building>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_RED_INFANTRY</UnitType>
@@ -2243,6 +2267,10 @@
 			<Buildings/>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -2376,6 +2404,10 @@
 			<Buildings>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
 					<UnitType>NONE</UnitType>
