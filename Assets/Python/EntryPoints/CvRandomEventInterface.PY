@@ -6223,7 +6223,7 @@ def applyUKships8c(argsList):
 	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_INTERCEPTION1"), True)
 	unit.setExperience(2,2)
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setName("HMS Euryales")
+	unit.setName("HMS Euryalus")
 	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_INTERCEPTION1"), True)
 	unit.setExperience(2,2)
 
