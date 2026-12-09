@@ -3169,8 +3169,22 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport)
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #3): no unit gifts between two human players.
+	// Gifts to or from a computer player stay possible, within the limits below.
+	if (isHuman() && GET_PLAYER(pPlot->getOwnerINLINE()).isHuman())
+	{
+		return false;
+	}
+
 	if (!bTestVisible)
 	{
+		// WWII in the Pacific+ (build 12): a gifted plane must fit the receiver's airfield (2 planes in a city
+		// without an Airport). Within one team the count does not change, so only gifts across teams are checked.
+		if (getDomainType() == DOMAIN_AIR && pTransport == NULL && pPlot->getTeam() != getTeam() && !ww2AirSpaceFor(pPlot, pPlot->getOwnerINLINE()))
+		{
+			return false;
+		}
+
 		if (GET_TEAM(pPlot->getTeam()).isUnitClassMaxedOut(getUnitClassType(), GET_TEAM(pPlot->getTeam()).getUnitClassMaking(getUnitClassType())))
 		{
 			return false;
