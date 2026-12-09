@@ -18714,10 +18714,15 @@ bool CvUnitAI::AI_ww2Airlift()
 	default:
 		return false;
 	}
-	// keep the source city safe: do not strip its last needed defender while it is threatened
-	if (pSource->AI_isDanger() && !pSource->AI_isDefended(1))
+	// keep the source city safe: never fly out one of its needed garrison units, and nothing at all while the
+	// city is threatened and short of defenders
+	if (!pSource->AI_isDefended(1))
 	{
-		return false;
+		UnitAITypes eAI = AI_getUnitAIType();
+		if (pSource->AI_isDanger() || eAI == UNITAI_CITY_DEFENSE || eAI == UNITAI_CITY_COUNTER || eAI == UNITAI_CITY_SPECIAL)
+		{
+			return false;
+		}
 	}
 
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
