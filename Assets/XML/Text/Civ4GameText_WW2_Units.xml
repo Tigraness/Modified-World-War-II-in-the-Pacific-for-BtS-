@@ -468,4 +468,16 @@
 		<Tag>TXT_KEY_UNIT_TORPEDO_BOMBER_PEDIA</Tag>
 		<English>[TAB]Torpedo bombers, as the name implies, were naval aircraft designed to deliver torpedoes against shipping. They could also be employed as horizontal bombers against ground targets. Some were even employed at times as dive bombers.[PARAGRAPH:2]The torpedo bomber was originally envisioned as a kind of flying torpedo boat, capable of slipping past defenses to threaten even the largest warships. However, a torpedo capable of damaging a battleship weights nearly a ton, which was a rather heavy load for a single-engine aircraft at the start of the Second World War. This meant that a loaded torpedo bomber was quite sluggish. Furthermore, the necessity of delivering aerial torpedoes from low altitude and close range at a modest aircraft speed meant that even the high-performance torpedo bombers introduced later in the war were vulnerable during their approach. Torpedo bombers suffered heavy casualties when they attempted to operate against an intact fighter defense. The case of the American torpedo bombers at Midway is legendary, but it should be remembered that the Japanese torpedo squadrons also suffered heavy losses, at Midway and elswhere.[PARAGRAPH:2]Torpedoes are of no use against anything but shipping, and it was unacceptable for a large percentage of the strike aircraft on a carrier to be useless for raids against ground targets. All torpedo bombers were also capable of operating as horizontal bombers, and because they were designed to carry a heavy torpedo, they could also carry a heavy bomb load. The Americans made the serendipitous discovery that the TBF Avenger was even capable of operating as a dive bomber if its sturdy landing gear were lowered to act as a dive brake.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SEABEES_PEDIA</Tag>
+		<English>[TAB]Before 1942 the U.S. Navy hired civilian contractors to build its overseas bases. When war came, those civilians could not legally bear arms, and more than a thousand of them were captured when Wake Island fell. Rear Admiral Ben Moreell, chief of the Bureau of Yards and Docks, won approval on 5 January 1942 to form Naval Construction Battalions of enlisted sailors. From the initials "C.B." came their name: the Seabees.[PARAGRAPH:1][TAB]The first Seabees were experienced tradesmen - carpenters, steelworkers, equipment operators, plumbers and electricians - and many were older than the average recruit. Their motto was "Construimus, Batuimus" ("We Build, We Fight"), and their insignia, drawn by Frank J. Iafrate, showed an angry bee in a sailor's cap carrying a tommy gun, a hammer and a wrench.[PARAGRAPH:1][TAB]More than 300,000 men served as Seabees during the war. They finished Henderson Field on Guadalcanal under fire, built the runways on Tinian from which the B-29s flew against Japan, and raised hundreds of airfields, harbours, hospitals and fuel depots across the Pacific, often landing with the first assault waves.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SEABEES</Tag>
+		<English>Seabees</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SEABEES_STRATEGY</Tag>
+		<English>America's unique Worker. Seabees build roads, railroads, airfields and every other improvement exactly like a Worker; only the name and look honour the Navy's construction battalions.</English>
+	</TEXT>
 </Civ4GameText>

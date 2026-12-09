@@ -134,6 +134,7 @@ UNITS
 - Submarine spotting: medium bombers (B-25, Wellington, Betty, generic Light Bomber and Bomber) see submarines; dive bombers no longer do [*]
 - Carrier plane ranges and the Kamikaze range are deliberately long, for gameplay; kamikazes take no airfield slot [*]
 - Workers look like 20th-century labourers for every nation instead of the medieval peasants BtS shows in early eras (build 12): British overalls for Britain and the Dutch, grey overalls for Japan and the USSR, Chuggi's Asian Worker (CFC) for both Chinas and Siam, the stock modern worker otherwise. India keeps its vanilla Fast Worker untouched [*]
+- Seabees (build 12): America's unique Worker, the Navy's Naval Construction Battalions. Same abilities, cost and speed as a Worker; stock modern worker model in olive drab [*]
 - Historical unique aircraft, carriers, battleships, tanks and infantry for every nation (see Readme for the full list)
 - Beta 2 units: Liberty Ship, P-36 Hawk, Seafire, Fulmar, A5M Claude, Ki-27 Nate, D4Y Judy, F2A Buffalo, Pe-2, BT-7, T-34, Yak-9, La-7
 - I-400 submarine carrier
