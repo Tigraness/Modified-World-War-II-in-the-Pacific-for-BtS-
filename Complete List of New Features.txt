@@ -3,7 +3,7 @@ Complete List of New Features (compared with the standard rules of Civilization 
 
 Based on "World War II in the Pacific" Public Beta 2 by Gaius Octavius, retouched by Tigranes.
 Developed by Tigranes together with Claude (Anthropic's AI), who co-designed the new rules and wrote and built the new DLL.
-The new game DLL is built from Dale's Combat Mod (DCM) 2.6 on top of BtS 3.19.
+The new game DLL is built from Dale's Combat Mod (DCM) 2.6, by Dale, on top of BtS 3.19.
 
 HOW TO READ THIS LIST
 - A line with no mark is Gaius Octavius's rule (from his Readme, his forum posts or his 2011 DLL).
@@ -33,7 +33,7 @@ TABLE OF CONTENTS
 - Planned by Gaius, Never Released
 
 INCLUDED MODS
-- Dale's Combat Mod: air bombing missions and ranged bombardment (Gaius used an early version; the new DLL uses DCM 2.6) [*]
+- Dale's Combat Mod (DCM) by Dale: air bombing missions and ranged bombardment are Dale's work (Gaius used an early version; the new DLL uses DCM 2.6) [*]
 - Unofficial BtS 3.19 Patch 1.20 (in Gaius's 2011 DLL; not yet merged into the new DLL)
 
 SCENARIO AND VICTORY

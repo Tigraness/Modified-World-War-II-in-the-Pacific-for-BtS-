@@ -6,7 +6,8 @@ Credits
 - Gaius Octavius: original author of "World War II in the Pacific" (his readme follows below)
 - Tigranes: lead developer of WWII in the Pacific+, rules, maps and testing
 - Claude (Anthropic's AI): co-developer; new rules, the rebuilt game DLL and its cloud build
-- Dale: Dale's Combat Mod 2.6, the base of the new DLL
+- Dale: author of Dale's Combat Mod (DCM). DCM 2.6 is the base of the new DLL, and its air bombing missions and ranged bombardment are Dale's work
+- Chuggi: Asian Worker (Modern) model, used for Chinese, Siamese and Korean workers (build 12)
 
 See "Complete List of New Features.txt" for everything that differs from standard BtS 3.19.
 
