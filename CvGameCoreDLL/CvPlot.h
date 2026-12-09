@@ -283,6 +283,7 @@ public:
 
 	PlotTypes getPlotType() const;																																			// Exposed to Python
 	DllExport bool isWater() const;																																								// Exposed to Python
+	bool isWW2NeutralFor(TeamTypes eTeam) const; // WWII in the Pacific+ (build 12): owned by a nation at war with nobody
 	bool isFlatlands() const;																																											// Exposed to Python
 	DllExport bool isHills() const;																																								// Exposed to Python
 	DllExport bool isPeak() const;																																								// Exposed to Python

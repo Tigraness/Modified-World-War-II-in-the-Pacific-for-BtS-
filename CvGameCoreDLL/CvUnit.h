@@ -111,6 +111,10 @@ public:
 	void fightInterceptor(const CvPlot* pPlot, bool bQuick);
 	void move(CvPlot* pPlot, bool bShow);
 	bool jumpToNearestValidPlot();																																// Exposed to Python
+	// WWII in the Pacific+ (Tigranes, build 12): house rules
+	bool isWW2Internable() const;
+	void ww2Intern(PlayerTypes eTo);
+	bool ww2AirSpaceFor(const CvPlot* pPlot, PlayerTypes ePlayer) const;
 
 	bool canAutomate(AutomateTypes eAutomate) const;																							// Exposed to Python
 	void automate(AutomateTypes eAutomate);

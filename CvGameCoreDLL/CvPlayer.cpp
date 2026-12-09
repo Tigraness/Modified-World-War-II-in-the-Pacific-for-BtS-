@@ -2480,6 +2480,9 @@ void CvPlayer::doTurn()
 
 	CvEventReporter::getInstance().beginPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
 
+	// WWII in the Pacific+ (Tigranes, build 12): units left in neutral territory at the end of the turn are interned
+	doWW2Internment();
+
 	doUpdateCacheOnTurn();
 
 	GC.getGameINLINE().verifyDeals();
@@ -21532,4 +21535,66 @@ bool CvPlayer::hasSpaceshipArrived() const
 	}
 
 	return false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #2): internment. Runs at the end of this player's
+// turn (start of CvPlayer::doTurn). Every military unit of a nation at war that ends its turn on land or sea
+// owned by a neutral nation (at war with nobody) is interned: given to that nation if the computer plays it,
+// destroyed if a human does. All players read one line per neutral in the event log. One pass over the units.
+void CvPlayer::doWW2Internment()
+{
+	if (!isAlive() || isBarbarian() || GET_TEAM(getTeam()).getAtWarCount(true) == 0)
+	{
+		return;
+	}
+
+	std::vector<CvUnit*> aUnits;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->isCargo() || pLoopUnit->isDelayedDeath())
+		{
+			continue;
+		}
+		if (!pLoopUnit->plot()->isWW2NeutralFor(getTeam()) || !pLoopUnit->isWW2Internable())
+		{
+			continue;
+		}
+		aUnits.push_back(pLoopUnit);
+	}
+	if (aUnits.empty())
+	{
+		return;
+	}
+
+	int aiCount[MAX_PLAYERS];
+	int iI;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		aiCount[iI] = 0;
+	}
+	for (uint i = 0; i < aUnits.size(); ++i)
+	{
+		PlayerTypes eNeutral = aUnits[i]->plot()->getOwnerINLINE();
+		aiCount[eNeutral] += 1 + aUnits[i]->getCargo();
+		aUnits[i]->ww2Intern(eNeutral);
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (aiCount[iI] == 0)
+		{
+			continue;
+		}
+		PlayerTypes eNeutral = (PlayerTypes)iI;
+		CvWString szBuffer = gDLL->getText(GET_PLAYER(eNeutral).isHuman() ? "TXT_KEY_WW2_UNITS_INTERNED_DESTROYED" : "TXT_KEY_WW2_UNITS_INTERNED",
+			getCivilizationShortDescriptionKey(), GET_PLAYER(eNeutral).getCivilizationShortDescriptionKey(), aiCount[iI]);
+		for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+		{
+			if (GET_PLAYER((PlayerTypes)iJ).isAlive())
+			{
+				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iJ, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+			}
+		}
+	}
 }

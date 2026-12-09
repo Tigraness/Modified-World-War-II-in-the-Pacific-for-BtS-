@@ -233,4 +233,20 @@
 		<Italian>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</Italian>
 		<Spanish>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNITS_INTERNED</Tag>
+		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNITS_INTERNED_DESTROYED</Tag>
+		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</Spanish>
+	</TEXT>
 </Civ4GameText>

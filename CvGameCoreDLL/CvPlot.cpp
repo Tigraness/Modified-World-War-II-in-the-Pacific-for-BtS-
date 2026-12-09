@@ -9841,3 +9841,20 @@ bool CvPlot::checkLateEra() const
 	return (GET_PLAYER(ePlayer).getCurrentEra() > GC.getNumEraInfos() / 2);
 }
 
+
+// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #2): a tile owned by a nation that is at war with
+// nobody (India, or the USSR before August Storm) is neutral ground for every other team.
+bool CvPlot::isWW2NeutralFor(TeamTypes eTeam) const
+{
+	TeamTypes eOwner = getTeam();
+	if (eOwner == NO_TEAM || eOwner == eTeam)
+	{
+		return false;
+	}
+	CvTeam& kOwner = GET_TEAM(eOwner);
+	if (!kOwner.isAlive() || kOwner.isBarbarian() || kOwner.isMinorCiv())
+	{
+		return false;
+	}
+	return (kOwner.getAtWarCount(true) == 0);
+}

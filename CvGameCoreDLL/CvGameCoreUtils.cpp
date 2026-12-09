@@ -1445,6 +1445,13 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 					if (pToPlot->getTeam() != pLoopUnit->getTeam())
 					{
 						iCost += PATH_TERRITORY_WEIGHT;
+
+						// WWII in the Pacific+ (Tigranes, build 12): a computer player's military units avoid ending a
+						// turn in neutral territory, where they would be interned (house rule #2).
+						if (!pLoopUnit->isHuman() && pToPlot->isWW2NeutralFor(pLoopUnit->getTeam()) && pLoopUnit->isWW2Internable())
+						{
+							iCost += PATH_MOVEMENT_WEIGHT * GC.getMOVE_DENOMINATOR() * 10; // worth a ten-move detour
+						}
 					}
 
 					// Damage caused by features (mods)

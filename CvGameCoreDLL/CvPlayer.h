@@ -91,6 +91,7 @@ public:
 	DllExport const TCHAR* getUnitButton(UnitTypes eUnit) const;																														// Exposed to Python
 
 	void doTurn();
+	void doWW2Internment(); // WWII in the Pacific+ (Tigranes, build 12): PBEM house rule #2
 	void doTurnUnits();
 
 	void verifyCivics();

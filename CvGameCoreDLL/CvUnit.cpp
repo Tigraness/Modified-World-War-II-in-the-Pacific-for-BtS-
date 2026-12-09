@@ -15790,3 +15790,112 @@ bool CvUnit::fighterEngage(int iX, int iY)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
+
+// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #2): military units get interned in neutral territory.
+// Civilians are exempt: workers (Seabees, Korean Laborers), spies, Great People, executives, and merchant ships
+// (the Liberty Ship) unless they carry troops.
+bool CvUnit::isWW2Internable() const
+{
+	if (getDomainType() != DOMAIN_AIR && !canFight())
+	{
+		return false;
+	}
+	static int iLibertyShip = -2;
+	if (iLibertyShip == -2)
+	{
+		iLibertyShip = GC.getInfoTypeForString("UNIT_LIBERTY_SHIP", true);
+	}
+	if (getUnitType() == iLibertyShip)
+	{
+		std::vector<CvUnit*> aCargoUnits;
+		getCargoUnits(aCargoUnits);
+		for (uint i = 0; i < aCargoUnits.size(); ++i)
+		{
+			if (aCargoUnits[i]->isWW2Internable())
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	return true;
+}
+
+// Hands the unit (and its cargo) to the neutral tile owner. A human neutral cannot receive units (no back-door
+// gifts between players; Lend-Lease covers aid), so the unit is destroyed instead. Never destroyed for limits:
+// the gift may exceed a national unit cap, and a unit with no valid place to stand moves to the nearest one.
+void CvUnit::ww2Intern(PlayerTypes eTo)
+{
+	if (GET_PLAYER(eTo).isHuman())
+	{
+		kill(true);
+		return;
+	}
+
+	std::vector<CvUnit*> aCargoUnits;
+	getCargoUnits(aCargoUnits);
+	for (uint i = 0; i < aCargoUnits.size(); ++i)
+	{
+		aCargoUnits[i]->ww2Intern(eTo);
+	}
+
+	CvUnit* pNewUnit = GET_PLAYER(eTo).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
+	if (pNewUnit == NULL)
+	{
+		return;
+	}
+	pNewUnit->convert(this);
+
+	if (!pNewUnit->isCargo())
+	{
+		if (pNewUnit->getDomainType() == DOMAIN_AIR)
+		{
+			// a plane needs an airfield with room: the neutral's nearest city that has some
+			if (!pNewUnit->ww2AirSpaceFor(pNewUnit->plot(), eTo))
+			{
+				CvCity* pBest = NULL;
+				int iBestDist = MAX_INT;
+				int iLoop;
+				for (CvCity* pLoopCity = GET_PLAYER(eTo).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eTo).nextCity(&iLoop))
+				{
+					int iDist = plotDistance(pNewUnit->getX_INLINE(), pNewUnit->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+					if (iDist < iBestDist && pNewUnit->ww2AirSpaceFor(pLoopCity->plot(), eTo))
+					{
+						iBestDist = iDist;
+						pBest = pLoopCity;
+					}
+				}
+				if (pBest != NULL)
+				{
+					pNewUnit->setXY(pBest->getX_INLINE(), pBest->getY_INLINE());
+				}
+			}
+		}
+		else if (!pNewUnit->plot()->isValidDomainForLocation(*pNewUnit))
+		{
+			pNewUnit->jumpToNearestValidPlot();
+		}
+	}
+}
+
+// true when ePlayer's team has room for this plane in the city on pPlot (the mod's airfield limit: 2 planes in a
+// city without an Airport). Kamikazes take no airfield slot.
+bool CvUnit::ww2AirSpaceFor(const CvPlot* pPlot, PlayerTypes ePlayer) const
+{
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return true;
+	}
+	int iCap = m_pUnitInfo->getAirUnitCap();
+	if (iCap <= 0)
+	{
+		return true;
+	}
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL)
+	{
+		return false;
+	}
+	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+	return (pPlot->countNumAirUnits(eTeam) + iCap <= pCity->getAirUnitCapacity(eTeam));
+}
