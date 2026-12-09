@@ -188,6 +188,7 @@ INTERFACE AND TEXT
 - Civilopedia articles for the scenario's units, buildings and concepts
 - Missing DCM 2.6 text added, including the Port Airbomb button name, which never existed [*]
 - When Japan is played by a human, the first turn opens on a B5N2 Kate of the Kido Butai off Pearl Harbor, instead of a tank in Malaya [*]
+- Civilopedia, Game Concepts (build 12): six pages list every scenario event by date, one per year from 1941 to 1945 plus Turning Points for conditional, quest and random events [*]
 
 BUG FIXES IN THE NEW DLL
 - Bombing buttons now match the right missions (the old XML order would have shifted every button by one with DCM 2.6) [*]

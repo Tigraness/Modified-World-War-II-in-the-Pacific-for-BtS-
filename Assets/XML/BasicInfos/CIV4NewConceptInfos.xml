@@ -436,5 +436,36 @@
 			<Description>TXT_KEY_STRATEGY_NAVAL</Description>
 			<Civilopedia>TXT_KEY_STRATEGY_NAVAL_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 12): scenario events by date -->
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_EVENTS_1941</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_1941</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_1941_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_EVENTS_1942</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_1942</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_1942_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_EVENTS_1943</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_1943</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_1943_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_EVENTS_1944</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_1944</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_1944_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_EVENTS_1945</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_1945</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_1945_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_EVENTS_ANYTIME</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_ANYTIME</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_ANYTIME_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>
