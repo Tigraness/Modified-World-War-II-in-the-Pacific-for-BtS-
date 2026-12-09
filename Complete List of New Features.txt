@@ -58,7 +58,7 @@ AIR WAR
 - Carrier capacity by class: Light Carrier 1, Illustrious 2, Soryu/Implacable/Unryu 3, Yorktown/Essex/Shokaku/Audacious 4, Midway 5
 - Naval aircraft target enemy carriers first when striking a sea tile [needs test with the new DLL]
 - A city bases 2 aircraft; an Airport adds 3
-- Air Transport building: +1 aircraft and allows airlifts (one per team) [*]
+- Air Transport (build 12): an unbuildable world wonder, limited to the four on the map (Omsk, Dinjan, Tokyo, San Francisco). +1 aircraft and the only building that allows airlifts (one unit per turn). It cannot be bombed or sabotaged and changes hands with a captured city (it used to be destroyed) [*]
 - Torpedo and dive bombers have a higher evasion chance
 - British carriers take 50% less damage from air attacks (armoured flight decks)
 - One-shot (Gaius's "lucky hit"): planes with an air combat limit of 50 or more can damage ships to 100% and sink them; every air strike on a ship sinks it outright 5% of the time (10% with Surprise). Gaius had 10%/20% [DLL] [*] [needs test]
