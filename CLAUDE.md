@@ -7,6 +7,9 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - `Assets/XML`, `Assets/Python`: game rules, units, events. Editable without compiling.
 - `Assets/CvGameCoreDLL.dll`: custom game DLL (see below).
 - `PrivateMaps/*.CivBeyondSwordWBSave`: scenario maps (WorldBuilder text format).
+- `MAP_REFERENCE.md`: map size, landmasses, every city and resource with coordinates, gold review.
+  Check it first whenever map positions come up, and regenerate it with
+  `tools/map-reference/make_map_reference.py` whenever the map changes.
 - `Resource/`: interface theme. `Readme.txt`: original mod readme.
 
 ## The DLL
