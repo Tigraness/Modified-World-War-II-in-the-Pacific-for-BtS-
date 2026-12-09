@@ -101,6 +101,7 @@ LAND WAR AND LOGISTICS
 - Healing per turn: 3 in enemy land, 6 in neutral land, 9 in friendly land, 12 in a city
 - Flak range 1 tile
 - Jungle reduces unhealthiness by 10% [*]
+- House rule in code (build 12): no switching transports or carriers at sea. A unit that is already aboard a ship (troops, spies in submarines, planes on carriers) can load onto another transport or carrier only in a port. Planes can still rebase to a carrier on another tile, and loading from the shore is unchanged. Applies to the AI too [DLL] [*] [needs test]
 
 PRODUCTION AND MANPOWER
 - National manpower: the 7 religions are renamed Japanese, American, British, Chinese, Soviet, ANZAC and Indian Manpower. 25 infantry, marine and colonial units need their nation's manpower in the city, so they can only be raised at home

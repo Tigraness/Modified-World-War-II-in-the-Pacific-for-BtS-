@@ -3268,6 +3268,16 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #1): no switching transports or carriers at sea.
+	// A unit that is already cargo may move onto another transport or carrier only in a port (city tile). This
+	// covers every cargo: troops, spies in submarines, planes on carriers. Planes can still rebase to a carrier
+	// on another tile (that move loads them on arrival, when they are no longer cargo), and loading from the
+	// shore onto a ship is untouched. The AI picks transports through this same check.
+	if (isCargo() && atPlot(pPlot) && !pPlot->isCity())
+	{
+		return false;
+	}
+
 	if (NO_SPECIALUNIT != getSpecialUnitType())
 	{
 		if (GC.getSpecialUnitInfo(getSpecialUnitType()).isCityLoad())
