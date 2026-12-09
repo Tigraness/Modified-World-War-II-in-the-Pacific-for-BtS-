@@ -191,4 +191,9 @@
 		<DefineName>WW2_BUILDING_DEFENSE_FLOOR_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Units with PROMOTION_FUKKAKU (Japan's Fukkaku Garrison) cannot be taken below this health (percent) by air strikes, naval or artillery ranged fire, opportunity fire or collateral damage. Direct attacks are not limited. -->
+	<Define>
+		<DefineName>WW2_FUKKAKU_MIN_HEALTH</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
 </Civ4Defines>

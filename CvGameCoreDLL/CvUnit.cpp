@@ -53,6 +53,36 @@ static bool hasWW2Surprise(const CvUnit* pUnit)
 	return (eSurprise != NO_PROMOTION && pUnit->isHasPromotion(eSurprise));
 }
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Units with PROMOTION_FUKKAKU     */
+/* (Japan's Fukkaku Garrison) fought from caves and tunnels that bombardment barely touched: air  */
+/* strikes, naval and artillery ranged fire, opportunity fire and collateral damage cannot take  */
+/* them below WW2_FUKKAKU_MIN_HEALTH (75%) health. Direct attacks are not limited.               */
+/************************************************************************************************/
+static bool hasWW2Fukkaku(const CvUnit* pUnit)
+{
+	static PromotionTypes eFukkaku = NO_PROMOTION;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eFukkaku = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_FUKKAKU", true);
+		bLookedUp = true;
+	}
+	return (eFukkaku != NO_PROMOTION && pUnit->isHasPromotion(eFukkaku));
+}
+
+// Returns the damage pVictim may end up with from bombardment, given the damage it would get.
+static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage)
+{
+	if (iNewDamage <= pVictim->getDamage() || !hasWW2Fukkaku(pVictim))
+	{
+		return iNewDamage;
+	}
+	int iMinHealth = std::max(0, std::min(100, getWW2Define("WW2_FUKKAKU_MIN_HEALTH", 75)));
+	int iMaxDamage = (pVictim->maxHitPoints() * (100 - iMinHealth)) / 100;
+	return std::max(pVictim->getDamage(), std::min(iNewDamage, iMaxDamage));
+}
+
 // Rolls a percentage chance: returns true iChance times out of 100.
 static bool rollWW2Chance(int iChance, const char* szLog)
 {
@@ -12238,6 +12268,7 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 
 				int iMaxDamage = std::min(collateralDamageLimit(), (collateralDamageLimit() * (iCollateralStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor));
 				iUnitDamage = std::max(pBestUnit->getDamage(), std::min(pBestUnit->getDamage() + iCollateralDamage, iMaxDamage));
+				iUnitDamage = capWW2BombardDamage(pBestUnit, iUnitDamage);	// WW2: Fukkaku positions
 
 				if (pBestUnit->getDamage() != iUnitDamage)
 				{
@@ -12485,6 +12516,7 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 	}
 
 	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), iAirLimit));
+	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage);	// WW2: Fukkaku positions
 	if (bLuckyHit)
 	{
 		iUnitDamage = pDefender->maxHitPoints();
@@ -12630,6 +12662,7 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	iDamage = rangeCombatDamage(pDefender);
 
 	iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), airCombatLimit()));
+	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage);	// WW2: Fukkaku positions
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 	//red icon over attacking unit
@@ -14926,7 +14959,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 						
 						collateralCombat(pPlot, pLoopUnit);
-						pLoopUnit->changeDamage(iUnitDamage, getOwner());
+						pLoopUnit->changeDamage(capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage) - pLoopUnit->getDamage(), getOwner());	// WW2: Fukkaku positions
 					} 
 					else
 					{
@@ -15000,7 +15033,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 					
 						collateralCombat(pPlot, pLoopUnit);
-						pLoopUnit->changeDamage(iUnitDamage, getOwner());
+						pLoopUnit->changeDamage(capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage) - pLoopUnit->getDamage(), getOwner());	// WW2: Fukkaku positions
 					}
 				} 
 				else
@@ -15520,7 +15553,7 @@ void CvUnit::doOpportunityFire()
 					{
 
 						iUnitDamage = (GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage") * 5);
-						pDefender->changeDamage(iUnitDamage, getOwner());
+						pDefender->changeDamage(capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage) - pDefender->getDamage(), getOwner());	// WW2: Fukkaku positions
 		
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);				
@@ -15577,6 +15610,7 @@ void CvUnit::doActiveDefense()
 					{
 						iDamage = airCombatDamage(pDefender);
 						iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), airCombatLimit()));
+						iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage);	// WW2: Fukkaku positions
 						
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_ACTIVE_DEFENSE", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
