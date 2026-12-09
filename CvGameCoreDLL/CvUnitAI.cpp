@@ -212,6 +212,12 @@ bool CvUnitAI::AI_update()
 	}
 	else
 	{
+		// WWII in the Pacific+ (Tigranes, build 12): fly units out of an Air Transport city to where they are needed.
+		if (AI_ww2Airlift())
+		{
+			return false;
+		}
+
 		switch (AI_getUnitAIType())
 		{
 		case UNITAI_UNKNOWN:
@@ -18674,3 +18680,100 @@ bool CvUnitAI::AI_hangarAirbomb(int iRange)
 /************************************************************************************************/
 /* DCM                            END                                               Glider1     */
 /************************************************************************************************/
+
+// WWII in the Pacific+ (Tigranes, build 12): AI airlift. Only the four Air Transport cities (Omsk, Dinjan, Tokyo,
+// San Francisco) can airlift, so this costs nothing for every other unit: the first test fails unless the unit
+// stands in a city with an unused airlift this turn. Typical case: British reinforcement events drop Chinese
+// artillery and garrisons at Dinjan (Assam); the AI used to walk them through the jungle to Yunnan, while
+// historically they flew over the Hump. Any own city that needs troops can be the destination.
+bool CvUnitAI::AI_ww2Airlift()
+{
+	PROFILE_FUNC();
+
+	if (isHuman() || getDomainType() != DOMAIN_LAND || !canFight() || isCargo())
+	{
+		return false;
+	}
+	CvCity* pSource = plot()->getPlotCity();
+	if (pSource == NULL || pSource->getMaxAirlift() <= 0 || !canAirlift(plot()))
+	{
+		return false;
+	}
+	switch (AI_getUnitAIType())
+	{
+	case UNITAI_ATTACK:
+	case UNITAI_ATTACK_CITY:
+	case UNITAI_COLLATERAL:
+	case UNITAI_RESERVE:
+	case UNITAI_COUNTER:
+	case UNITAI_CITY_DEFENSE:
+	case UNITAI_CITY_COUNTER:
+	case UNITAI_CITY_SPECIAL:
+	case UNITAI_PILLAGE:
+		break;
+	default:
+		return false;
+	}
+	// keep the source city safe: do not strip its last needed defender while it is threatened
+	if (pSource->AI_isDanger() && !pSource->AI_isDefended(1))
+	{
+		return false;
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pBestCity = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity == pSource || pLoopCity->getMaxAirlift() > 0)
+		{
+			continue;
+		}
+		int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+		if (iDistance <= 3 && pLoopCity->area() == area())
+		{
+			continue; // close enough to walk
+		}
+		int iValue = 0;
+		int iDanger = kOwner.AI_getPlotDanger(pLoopCity->plot(), 3);
+		if (iDanger > 0)
+		{
+			iValue += 20 + 10 * std::min(iDanger, 6);
+		}
+		if (!pLoopCity->AI_isDefended())
+		{
+			iValue += 40;
+		}
+		if (pLoopCity->area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE)
+		{
+			iValue += 15;
+		}
+		if (iValue <= 0)
+		{
+			continue;
+		}
+		// bigger cities matter more, and so does a long walk saved
+		iValue *= (10 + pLoopCity->getPopulation());
+		iValue *= (10 + std::min(iDistance, 30));
+		if (iValue > iBestValue && canAirliftAt(plot(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()))
+		{
+			iBestValue = iValue;
+			pBestCity = pLoopCity;
+		}
+	}
+	if (pBestCity == NULL)
+	{
+		return false;
+	}
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	if (!airlift(pBestCity->getX_INLINE(), pBestCity->getY_INLINE()))
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}

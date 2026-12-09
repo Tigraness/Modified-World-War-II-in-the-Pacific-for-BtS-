@@ -184,6 +184,7 @@ AI
 - When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
 - AI civs at war are forced into total war plans
 - More AI-only Japanese expansions, such as Burma [*]
+- The AI airlifts (build 12): combat units standing in one of the four Air Transport cities are flown to the own city that most needs them (under threat or short of defenders, weighted by size and by the walk saved), so Chinese reinforcements at Dinjan fly the Hump instead of marching through the jungle. Only units in those four cities are checked, so it costs no speed [DLL] [*] [needs test]
 
 INTERFACE AND TEXT
 - WWII-themed interface and new unit art
