@@ -133,6 +133,7 @@ UNITS
 - Plane stats checked against history (build 10): dive bombers +50% vs carriers instead of battleships; Kamikaze no battleship bonus, +100% vs destroyers; Betty and B-25 no penalty vs ships; Betty bomb rate 8, range 20; Pe-2 bomb rate 8; B-29 range 27, evasion 30; A6M2 Zero range 13, A6M5 Zero range 11 and air 13; P-47 range 12; generic Fighter III and Tempest range 9; Frank range 10; Spitfire air 14; Seafire 13; Fulmar 9; Avenger 10; P-36 and P-40 range 5 [*]
 - Submarine spotting: medium bombers (B-25, Wellington, Betty, generic Light Bomber and Bomber) see submarines; dive bombers no longer do [*]
 - Carrier plane ranges and the Kamikaze range are deliberately long, for gameplay; kamikazes take no airfield slot [*]
+- Workers look like 20th-century labourers for every nation instead of the medieval peasants BtS shows in early eras (build 12): British overalls for Britain and the Dutch, grey overalls for Japan and the USSR, Chuggi's Asian Worker (CFC) for both Chinas and Siam, the stock modern worker otherwise. India keeps its vanilla Fast Worker untouched [*]
 - Historical unique aircraft, carriers, battleships, tanks and infantry for every nation (see Readme for the full list)
 - Beta 2 units: Liberty Ship, P-36 Hawk, Seafire, Fulmar, A5M Claude, Ki-27 Nate, D4Y Judy, F2A Buffalo, Pe-2, BT-7, T-34, Yak-9, La-7
 - I-400 submarine carrier
