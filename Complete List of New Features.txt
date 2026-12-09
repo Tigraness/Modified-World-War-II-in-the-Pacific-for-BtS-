@@ -70,6 +70,7 @@ BOMBING MISSIONS
 - Each bombing mission has its own hotkey: Airbomb Defenses and Range Bombard B, Strategic Airbomb Alt+B, Port Airbomb P, Hangar Airbomb A [*]
 - One smart bombard button (build 11): units with range bombard no longer show the stock Bombard button next to it. With exactly one target in range (e.g. only the adjacent city's defenses) the button fires at once; with two or more, pick the target. The AI is unaffected (it calls both bombard missions directly) [*]
 - The dashed range-bombard squares disappear once a unit has fired or attacked this turn, like its bombard button [DLL] [*]
+- Range bombard never targets the unit's own tile (build 12): DCM let a ship or gun hit the improvement it stood on. No dashed square is drawn there either; the AI follows the same rule [DLL] [*] [needs test]
 - Air bombing missions from DCM, all subject to interception: Airbomb Defenses (every plane), Strategic Airbomb (level bombers), Port Airbomb (every plane except recon planes and airships) and Hangar Airbomb (level and dive bombers, and every fighter as strafing, from build 11). Fighter Engage is not used [*]
 - Planes parked in a city, fighters included, are fair game for a Hangar Airbomb; only fighters on an Intercept mission defend the airfield [DLL] [*]
 - Bombers can bomb roads and railroads with Airbomb Defenses (DCM 2.6 Route Bombing player option, on by default, 81% success) [DLL] [*] [needs test]

@@ -14730,6 +14730,13 @@ bool CvUnit::canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const
 	}
 	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 
+	// WWII in the Pacific+ (Tigranes, build 12): never the tile the unit stands on. DCM let a ship or gun
+	// bombard the improvement under its own feet (friendly fire), which looked absurd.
+	if (pTargetPlot == NULL || pTargetPlot == pPlot)
+	{
+		return false;
+	}
+
 	// Dale - Field Bombard: check distance
 	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > getDCMBombRange())
 	{

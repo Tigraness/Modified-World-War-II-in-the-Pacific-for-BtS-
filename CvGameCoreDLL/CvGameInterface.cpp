@@ -189,7 +189,8 @@ void CvGame::updateColoredPlots()
 					{
 						pLoopPlot = plotXY(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), iDX, iDY);
 
-						if (pLoopPlot != NULL)
+						// WWII in the Pacific+ (build 12): the unit's own tile is never a target, so no square there.
+						if (pLoopPlot != NULL && pLoopPlot != pHeadSelectedUnit->plot())
 						{
 							if (plotDistance(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iMaxAirRange)
 							{
