@@ -157,6 +157,7 @@ PROMOTIONS
 TECHNOLOGIES AND CIVICS
 - 33 technologies, including the side techs Allied, Axis, Neutral and Comintern that unlock civics
 - All 15 civics renamed for WWII (Paternal Autocrat, Police State, Democracy; Drafted Army, Guerrilla War, Standing Army; Communism, Socialism, Free Market; Consumer Goods, Modernization, Mobilization; Isolationism, Interventionism, Fanaticism)
+- House rule in code (build 12): spies cannot force a civic change; the Switch Civic espionage mission is switched off for humans and AI [*]
 
 RESOURCES
 - Rubber resource
