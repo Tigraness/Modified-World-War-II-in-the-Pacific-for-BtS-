@@ -492,4 +492,8 @@
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_STRATEGY</Tag>
 		<English>A Japanese Worker that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities, cost and speed as a regular Worker and Japan can still train regular Workers everywhere.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORKER_PEDIA</Tag>
+		<English>[TAB]Every campaign of the Pacific War rested on work done far from the front line. Armies needed roads through jungle and mountains, airfields cut out of coral and rice paddies, rail lines, bridges, docks and fuel dumps, and they needed them quickly. Much of this was done by civilians: farmers, miners and townspeople hired, drafted or simply ordered to dig.[PARAGRAPH:1][TAB]China showed what masses of labourers could do. In 1937-38 some 200,000 workers, many of them women and children, built the Burma Road by hand across 1,100 kilometres of mountains, keeping China's last land link to the outside world open. Later, Allied engineers and tens of thousands of local workers pushed the Ledo Road through the jungles of northern Burma, while the Soviet Union and the British Empire drew on their own vast workforces to keep railways, factories and ports running.[PARAGRAPH:1][TAB]In the game, Workers build roads, railroads and improvements, and repair the damage left by bombing and fighting.</English>
+	</TEXT>
 </Civ4GameText>
