@@ -116,7 +116,9 @@ PRODUCTION AND MANPOWER
 - 37 buildings need a minimum city size (e.g. Factory, Aircraft Plant, Shipyard, Drydock, power plants 7; Bank 5; Barracks 2); shown in the building help [DLL] [needs test]
 
 BUILDINGS AND WONDERS
-- Fortifications building (+50% city defense, +50% bombard defense; ignored by tanks, artillery, ships and planes, but not by Mechanized Infantry) [*]
+- Fortifications building (+50% city defense, +50% bombard defense; ignored in combat by tanks, artillery, ships and planes, but not by Mechanized Infantry) [*]
+- Fortifications floor (build 13): a city still uses the higher of its building and culture defense, but bombardment can no longer take the building part below half its value, so Fortifications (and the palaces) always keep at least +25%; culture defense can still be bombed to zero (WW2_BUILDING_DEFENSE_FLOOR_PERCENT) [DLL] [*]
+- Bombard defense works (build 13): the Fortifications' and palaces' 50% bombard defense now halves the damage to city defenses from every bombarding unit, ships, artillery and planes alike (before, all of them ignored it); ranged bombard from two tiles away is halved again [DLL] [*]
 - Synthetic Oil Plant national wonder
 - Nuclear Reactor national wonder; Atomic Plant makes Nuclear Fuel
 - Chinese unique building: Training Grounds

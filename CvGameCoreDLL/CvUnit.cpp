@@ -4777,7 +4777,8 @@ bool CvUnit::airBomb(int iX, int iY)
 			if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
 			{
 				// RevolutionDCM start - vanilla airbomb behaviour
-				pCity->changeDefenseModifier(-airBombCurrRate());
+				// WWII in the Pacific+ (build 13): the bombard defense also protects against planes
+				pCity->changeDefenseModifier(-(airBombCurrRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100);
 				
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
@@ -4955,11 +4956,10 @@ bool CvUnit::bombard()
 			return false;
 		}
 
-		int iBombardModifier = 0;
-		if (!ignoreBuildingDefense())
-		{
-			iBombardModifier -= pBombardCity->getBuildingBombardDefense();
-		}
+		// WWII in the Pacific+ (Tigranes, build 13): the city's bombard defense (Fortifications: 50%)
+		// now protects against every bombarding unit. Before, ships, planes and artillery all had
+		// bIgnoreBuildingDefense, which also skipped the bombard defense, so it never applied.
+		int iBombardModifier = -pBombardCity->getBuildingBombardDefense();
 
 		pBombardCity->changeDefenseModifier(-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
 
@@ -13529,7 +13529,8 @@ bool CvUnit::airBomb1(int iX, int iY)
 
 	if (pCity != NULL)
 	{
-		pCity->changeDefenseDamage(airBombCurrRate());
+		// WWII in the Pacific+ (build 13): the bombard defense also protects against planes
+		pCity->changeDefenseDamage((airBombCurrRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100);
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
 		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
@@ -14871,21 +14872,19 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 		if(pCity->isBombardable(this) && bombardCity > 0)
 		{
 			// RevolutionDCM - city bombard no different from vanilla in essense.
-			int iBombardModifier = 0;
-
-			if (!ignoreBuildingDefense())
-			{
-				iBombardModifier -= pCity->getBuildingBombardDefense();
-			}
+			// WWII in the Pacific+ (build 13): the city's bombard defense applies to every unit (see
+			// bombard()), and the -50% for firing from more than one tile away now comes on top of it
+			// instead of replacing it.
+			int iBombardDamage = (bombardRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100;
 			// RevolutionDCM - only difference to standard city bombardment is to scale back 
 			// bombard damage according to distance from the city.
 			int distance = plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (distance > 1)
 			{
-				iBombardModifier = -50;
+				iBombardDamage /= 2;
 			}
 
-			pCity->changeDefenseModifier(-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
+			pCity->changeDefenseModifier(-iBombardDamage);
 
 			setMadeAttack(true);
 			changeMoves(GC.getMOVE_DENOMINATOR());

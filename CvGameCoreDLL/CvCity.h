@@ -502,6 +502,7 @@ public:
 	bool isBombardable(const CvUnit* pUnit) const;														// Exposed to Python
 	int getNaturalDefense() const;																				// Exposed to Python
 	int getTotalDefense(bool bIgnoreBuilding) const;											// Exposed to Python
+	int getBuildingDefenseFloor() const;	// WWII in the Pacific+ (build 13)
 	int getDefenseModifier(bool bIgnoreBuilding) const;										// Exposed to Python
 
 	int getOccupationTimer() const;															// Exposed to Python

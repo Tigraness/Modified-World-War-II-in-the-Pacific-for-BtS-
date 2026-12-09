@@ -3072,11 +3072,9 @@ int CvSelectionGroup::getBombardTurns(CvCity* pCity)
 			{
 				bIgnoreBuildingDefense = true;
 			}
-			else
-			{
-				iUnitBombardRate *= std::max(25, (100 - pCity->getBuildingBombardDefense()));
-				iUnitBombardRate /= 100;
-			}
+			// WWII in the Pacific+ (build 13): the bombard defense now slows every bombarding unit
+			iUnitBombardRate *= std::max(25, (100 - pCity->getBuildingBombardDefense()));
+			iUnitBombardRate /= 100;
 
 			iTotalBombardRate += iUnitBombardRate;
 		}

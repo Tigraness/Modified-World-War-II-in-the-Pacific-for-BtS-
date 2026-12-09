@@ -186,4 +186,9 @@
 		<DefineName>WW2_GIFT_INDIA_CITIES</DefineName>
 		<DefineTextVal>3,59;6,53;17,63;6,70;6,64;11,67;9,55;12,60;21,67;23,68</DefineTextVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 13): Fortifications floor. Bombardment cannot lower a city's building defense (Fortifications, palaces) below this percentage of its full value: +50% keeps at least +25%. The city still uses the higher of building and culture defense; culture defense can still be bombed to zero. -->
+	<Define>
+		<DefineName>WW2_BUILDING_DEFENSE_FLOOR_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 </Civ4Defines>

@@ -7018,7 +7018,9 @@ bool CvCity::isBombardable(const CvUnit* pUnit) const
 		return false;
 	}
 
-	return (getDefenseModifier(false) > 0);
+	// WWII in the Pacific+ (build 13): bombardable only while bombardment can still lower the
+	// defense, i.e. it is above what is left when fully bombed (the Fortifications floor).
+	return (getDefenseModifier(false) > (isOccupation() ? 0 : getBuildingDefenseFloor()));
 }
 
 
@@ -7039,6 +7041,26 @@ int CvCity::getTotalDefense(bool bIgnoreBuilding) const
 }
 
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): Fortifications are worn down by bombardment, but  */
+/* only to a floor. As before, a city's defense is the higher of its building defense and its   */
+/* culture defense, plus the owner's all-city bonus, and bombardment (defense damage) reduces   */
+/* it. Now the building part cannot be bombed below WW2_BUILDING_DEFENSE_FLOOR_PERCENT (50%) of */
+/* its full value: Fortifications (+50%) keep at least +25% however heavy the bombardment.      */
+/* Culture defense and the all-city bonus can still be bombed down to zero.                     */
+/************************************************************************************************/
+static int getWW2CityDefine(const char* szName, int iDefault)
+{
+	int iValue = iDefault;
+	GC.getDefinesVarSystem()->GetValue(szName, iValue);
+	return iValue;
+}
+
+int CvCity::getBuildingDefenseFloor() const
+{
+	return (getBuildingDefense() * std::max(0, std::min(100, getWW2CityDefine("WW2_BUILDING_DEFENSE_FLOOR_PERCENT", 50)))) / 100;
+}
+
 int CvCity::getDefenseModifier(bool bIgnoreBuilding) const
 {
 	if (isOccupation())
@@ -7046,7 +7068,18 @@ int CvCity::getDefenseModifier(bool bIgnoreBuilding) const
 		return 0;
 	}
 
-	return ((getTotalDefense(bIgnoreBuilding) * (GC.getMAX_CITY_DEFENSE_DAMAGE() - getDefenseDamage())) / GC.getMAX_CITY_DEFENSE_DAMAGE());
+	int iMax = GC.getMAX_CITY_DEFENSE_DAMAGE();
+	int iLeft = std::max(0, iMax - getDefenseDamage());
+
+	int iNatural = (getNaturalDefense() * iLeft) / iMax;
+	int iBuilding = 0;
+	if (!bIgnoreBuilding)
+	{
+		iBuilding = std::max(getBuildingDefenseFloor(), (getBuildingDefense() * iLeft) / iMax);
+	}
+	int iAllCity = (GET_PLAYER(getOwnerINLINE()).getCityDefenseModifier() * iLeft) / iMax;
+
+	return (std::max(iBuilding, iNatural) + iAllCity);
 }
 
 
