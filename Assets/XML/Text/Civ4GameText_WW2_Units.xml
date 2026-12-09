@@ -480,4 +480,16 @@
 		<Tag>TXT_KEY_UNIT_SEABEES_STRATEGY</Tag>
 		<English>America's unique Worker. Seabees build roads, railroads, airfields and every other improvement exactly like a Worker; only the name and look honour the Navy's construction battalions.</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Tag>
+		<English>[TAB]Korea had been a Japanese colony since 1910. Under Japan's National Mobilization Law of 1938, Koreans were drawn into the war economy, first through company recruitment, from 1942 through government "mediation" quotas, and from 1944 by outright labour conscription. Historians' estimates vary, but several hundred thousand Koreans were sent to mines, factories and construction sites in Japan, and many more worked in Korea itself, in Manchuria, on Sakhalin and on Pacific islands.[PARAGRAPH:1][TAB]Conditions were harsh: long hours underground or on airfields, poor food, beatings and little or no pay. Korean labourers built the airstrip on Betio in the Tarawa atoll; when the Americans landed in November 1943, about 1,200 Korean workers were trapped on the island with the Japanese garrison, and only a little over a hundred survived. Others laboured on Tinian, Saipan, Truk and in the coal mines of Kyushu and Hashima.[PARAGRAPH:1][TAB]Their story was long overlooked, and the question of their compensation remains a painful issue between Korea and Japan to this day. This unit honours them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS</Tag>
+		<English>Korean Laborers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_STRATEGY</Tag>
+		<English>A Japanese Worker that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities, cost and speed as a regular Worker and Japan can still train regular Workers everywhere.</English>
+	</TEXT>
 </Civ4GameText>

@@ -235,6 +235,10 @@
 					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
 					<UnitType>UNIT_SEABEES</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -497,6 +501,10 @@
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -743,6 +751,10 @@
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -962,6 +974,10 @@
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>UNIT_LIBERATOR_GR</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -1224,6 +1240,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1682,6 +1702,10 @@
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1879,6 +1903,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2097,6 +2125,10 @@
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2224,6 +2256,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2378,6 +2414,10 @@
 				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

@@ -1732,6 +1732,22 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 12): Korean Laborers are trained only in Seoul (55,80) and
+	// Pyongyang (54,82) on the scenario map. Only Japan has the unit at all (the other civs list it as NONE).
+	static int iKoreanLaborers = -2;
+	if (iKoreanLaborers == -2)
+	{
+		iKoreanLaborers = GC.getInfoTypeForString("UNIT_KOREAN_LABORERS", true);
+	}
+	if (eUnit == iKoreanLaborers)
+	{
+		bool bKorea = ((getX_INLINE() == 55 && getY_INLINE() == 80) || (getX_INLINE() == 54 && getY_INLINE() == 82));
+		if (!bKorea)
+		{
+			return false;
+		}
+	}
+
 	if (!bIgnoreUpgrades)
 	{
 		if (allUpgradesAvailable(eUnit) != NO_UNIT)
