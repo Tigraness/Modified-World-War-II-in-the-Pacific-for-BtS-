@@ -165,6 +165,7 @@ PROMOTIONS
 TECHNOLOGIES AND CIVICS
 - 33 technologies, including the side techs Allied, Axis, Neutral and Comintern that unlock civics
 - All 15 civics renamed for WWII (Paternal Autocrat, Police State, Democracy; Drafted Army, Guerrilla War, Standing Army; Communism, Socialism, Free Market; Consumer Goods, Modernization, Mobilization; Isolationism, Interventionism, Fanaticism)
+- Democracy can buy production with gold (build 13; Allied civic, like vanilla Universal Suffrage). Standard Civ4 price for a first test: 3 gold per production point still needed, 50% more if nothing has been built yet (NEW_HURRY_MODIFIER). America's edge is its larger treasury; allies on its team can use gold it gives them, much like Lend-Lease [*]
 - House rule in code (build 12): spies cannot force a civic change; the Switch Civic espionage mission is switched off for humans and AI [*]
 
 RESOURCES

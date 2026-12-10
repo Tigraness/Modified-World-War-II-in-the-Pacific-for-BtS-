@@ -205,7 +205,7 @@
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_GOLD</HurryType>
-					<bHurry>0</bHurry>
+					<bHurry>1</bHurry>
 				</Hurry>
 			</Hurrys>
 			<SpecialBuildingNotRequireds/>
