@@ -40,6 +40,7 @@ SCENARIO AND VICTORY
 - Starts in December 1941 with the attacks on Pearl Harbor, the Philippines, the Dutch East Indies and Malaya; 194 turns of two weeks, ending in January 1950 [*]
 - Historical starting orders of battle, city sizes and starting buildings
 - Objective victory: 20 objective cities (Calcutta, Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney, Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco). Holding all 20 wins at once; otherwise the side holding the most in January 1950 wins
+- Sides for victory (build 13): the Japanese side is Japan and Siam; the Allied side is America, Britain, the Netherlands, Nationalist China, Russia and Communist China (Russia and Communist China added). The January 1950 count now adds up whole sides, like the 20-city check: before, Siam's and the Chinese and Russian objectives counted for nobody, because the game totals scores by team. The scoreboard shows each side's total under Japan and America, 0 for their partners; India stays neutral. A tie in 1950 ends the game with no winner [*] [needs test]
 - Every war and peace at game start is permanent
 - No barbarians, no city razing, no city flipping, no vassal states, no huts
 - Extra cities added in Beta 2: Weipa, Broken Hill, Reno, Paramushiro, Matsuwa, Bora Bora, Marcus, Johnston, Espiritu Santo, Canton Island, Addu, Makassar

@@ -288,8 +288,24 @@ class CvGameUtils:
 						tPearlHarbor,
 						tSanFrancisco   ]
 
+		# The January 1950 time victory goes to the team with the highest score, but Siam,
+		# Nationalist China, Russia and Communist China are teams of their own. So, as in the
+		# 20-city victory check, Japan scores the objectives held by Japan and Siam, America
+		# scores those held by every Allied nation, and the other members of each side score 0.
+		# India is neutral and scores its own.
+		tJapaneseSide = (0, 8)
+		tAlliedSide = (1, 2, 3, 4, 5, 7)
+		if ePlayer == 0:
+			tCounted = tJapaneseSide
+		elif ePlayer == 1:
+			tCounted = tAlliedSide
+		elif ePlayer in tJapaneseSide or ePlayer in tAlliedSide:
+			return 0
+		else:
+			tCounted = (ePlayer,)
+
 		for x in tObjectivesList:
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == ePlayer:
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tCounted:
 				iScore += 1
 
 		return iScore

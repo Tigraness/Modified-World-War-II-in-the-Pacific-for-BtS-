@@ -319,7 +319,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 0 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 8:
 				iJapScore += 1
                         # count the number of Allied objectives
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 1 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 2 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 3 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 4:
+			# Allies: America, Britain, Nationalist China, Netherlands, Russia, Communist China
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in (1, 2, 3, 4, 5, 7):
 				iAlliedScore += 1
 
 		if iJapScore == 20:
