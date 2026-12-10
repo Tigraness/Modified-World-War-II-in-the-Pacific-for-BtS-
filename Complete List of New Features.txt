@@ -53,6 +53,7 @@ SCENARIO AND VICTORY
 - Chinese Civil War scenario: a second map built on the same rules, a base for a follow-up "duel" sequel set after 1945. Retired for now (kept in "Retired Maps", outside the scenario list) until the main modmod is finished [*]
 - Scenario maps switch on DCM air bombing and ranged bombard through game options (needed by DCM 2.6) [*]
 - No tech brokering (build 13): a tech received in a trade cannot be traded on to a third nation; techs a nation researched itself can still be traded. Brokering had let techs pass through neutral middlemen [*]
+- Complete kills (build 13): a nation that loses its last city stays in the war as long as it still has a unit, so its people keep their culture and the unhappiness it causes in captured cities (while a nation is dead the game ignores its culture). Each of the 9 nations has a spy on a Karakoram peak at (7,77), ringed by peaks so no unit can enter or leave it, which keeps every nation alive to the end. A human player can put his own spy to sleep there [*] [needs test]
 - House rule in code (build 12): a city can be gifted, traded or liberated only to its historical owner: its 1941 owner on the map, Communist China for mainland Chinese cities, or India for cities in India. The 20 objective cities can never change hands that way, so no one can deny a victory by handing Calcutta to India. City lists are WW2_GIFT_* in GlobalDefinesAlt.xml. The AI follows the same rule [DLL] [*] [needs test]
 
 AIR WAR
