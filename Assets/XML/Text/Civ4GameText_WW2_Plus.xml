@@ -273,4 +273,12 @@
 		<Italian>[ICON_BULLET]Air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</Italian>
 		<Spanish>[ICON_BULLET]Air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HURRY_POPULATION</Tag>
+		<English>War Requisition (sacrifice population)</English>
+		<French>War Requisition (sacrifice population)</French>
+		<German>War Requisition (sacrifice population)</German>
+		<Italian>War Requisition (sacrifice population)</Italian>
+		<Spanish>War Requisition (sacrifice population)</Spanish>
+	</TEXT>
 </Civ4GameText>

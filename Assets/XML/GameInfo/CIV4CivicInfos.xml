@@ -135,7 +135,7 @@
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_POPULATION</HurryType>
-					<bHurry>0</bHurry>
+					<bHurry>1</bHurry>
 				</Hurry>
 			</Hurrys>
 			<SpecialBuildingNotRequireds/>
