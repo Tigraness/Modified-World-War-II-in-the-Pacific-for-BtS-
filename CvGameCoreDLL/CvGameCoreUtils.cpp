@@ -2347,3 +2347,49 @@ void clearWW2RadarContacts()
 {
 	s_aWW2RadarContacts.clear();
 }
+
+// WWII in the Pacific+ (Tigranes, build 13): a Radar Station placed on the scenario map on a tile
+// that no culture reaches belongs to the owner of the nearest city within 3 tiles.
+// Runs once when a new game starts: one pass over the map, 49 tiles checked per station.
+void assignWW2RadarStartOwners()
+{
+	ImprovementTypes eRadar = getWW2RadarImprovement();
+	if (eRadar == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	CvMap& kMap = GC.getMapINLINE();
+	for (int iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+	{
+		CvPlot* pPlot = kMap.plotByIndexINLINE(iI);
+		if (pPlot->getImprovementType() != eRadar || pPlot->isOwned())
+		{
+			continue;
+		}
+
+		PlayerTypes eBestOwner = NO_PLAYER;
+		int iBestDistance = MAX_INT;
+		for (int iDX = -3; iDX <= 3; iDX++)
+		{
+			for (int iDY = -3; iDY <= 3; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isCity())
+				{
+					int iDistance = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+					if (iDistance < iBestDistance)
+					{
+						iBestDistance = iDistance;
+						eBestOwner = pLoopPlot->getOwnerINLINE();
+					}
+				}
+			}
+		}
+
+		if (eBestOwner != NO_PLAYER)
+		{
+			pPlot->setOwner(eBestOwner, false, false);
+		}
+	}
+}

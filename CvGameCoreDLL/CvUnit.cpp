@@ -9901,6 +9901,21 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			}
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 13): a land combat unit that enters an enemy (or unowned)
+		// Radar Station captures it, and the tile changes owner. One check per move, no loop.
+		if (pNewCity == NULL && getDomainType() == DOMAIN_LAND && canFight() && !isNoCapture() && !isBarbarian()
+			&& pNewPlot->getImprovementType() != NO_IMPROVEMENT && pNewPlot->getImprovementType() == getWW2RadarImprovement()
+			&& pNewPlot->getOwnerINLINE() != getOwnerINLINE() && !pNewPlot->isCity()
+			&& (!pNewPlot->isOwned() || GET_TEAM(getTeam()).isAtWar(pNewPlot->getTeam())))
+		{
+			PlayerTypes eOldRadarOwner = pNewPlot->getOwnerINLINE();
+			pNewPlot->setOwner(getOwnerINLINE(), false, true);
+			if (eOldRadarOwner != NO_PLAYER)
+			{
+				gDLL->getInterfaceIFace()->addMessage(eOldRadarOwner, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_RADAR_LOST"), "AS2D_CULTUREFLIP", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pNewPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+			}
+		}
+
 		//update facing direction
 		if(pOldPlot != NULL)
 		{

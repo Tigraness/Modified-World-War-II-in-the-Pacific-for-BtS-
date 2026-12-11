@@ -4411,6 +4411,12 @@ void CvGame::setFinalInitialized(bool bNewValue)
 
 		if (isFinalInitialized())
 		{
+			// WWII in the Pacific+ (Tigranes, build 13): Radar Stations on the scenario map get their owners
+			if (getElapsedGameTurns() == 0)
+			{
+				assignWW2RadarStartOwners();
+			}
+
 			updatePlotGroups();
 
 			GC.getMapINLINE().updateIrrigated();
