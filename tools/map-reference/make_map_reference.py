@@ -99,7 +99,7 @@ out=[]
 w=out.append
 w('# Map reference: Pacific War+ scenario')
 w('')
-w('Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-12` (commit '+REV+', 9 Dec 2026).')
+w('Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit '+REV+', 11 Dec 2026).')
 w('This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,')
 w('and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).')
 w('')
