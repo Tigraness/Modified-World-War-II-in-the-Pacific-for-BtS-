@@ -67512,6 +67512,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=71,y=61
+	ImprovementType=IMPROVEMENT_RADAR_STATION
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
