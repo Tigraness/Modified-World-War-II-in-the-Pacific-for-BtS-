@@ -115,6 +115,7 @@ LAND WAR AND LOGISTICS
 
 PRODUCTION AND MANPOWER
 - National manpower: the 7 religions are renamed Japanese, American, British, Chinese, Soviet, ANZAC and Indian Manpower. 25 infantry, marine and colonial units need their nation's manpower in the city, so they can only be raised at home
+- Formosa has Japanese Manpower as well as Chinese Manpower, so Japan can raise its own infantry there (build 13) [*]
 - Drafting infantry (Drafted Army): low cost, but a city needs at least 6 population to draft, and each draft makes 2 citizens unhappy for 10 turns (build 13; was 5 population and 5 turns, to stop cities being drained into armies) [*] [needs test]
 - Aircraft need an Industrial Park; tanks need a Factory (US tanks: Manufacturing Plant)
 - Destroyers, cruisers, submarines and light carriers need a Drydock; battleships and fleet carriers need a Dockyard

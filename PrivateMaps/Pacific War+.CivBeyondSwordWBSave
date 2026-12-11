@@ -48152,6 +48152,7 @@ BeginPlot
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_GROCER
 		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_HINDUISM
 		Player0Culture=500
 		Player3Culture=50
