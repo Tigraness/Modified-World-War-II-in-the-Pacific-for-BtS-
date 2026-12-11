@@ -220,6 +220,8 @@ INTERFACE AND TEXT
 - Civilopedia, Game Concepts (build 12): six pages list every scenario event by date, one per year from 1941 to 1945 plus Turning Point Events for conditional, quest and random events [*]
 - Civilopedia, Beyond The Sword Concepts (build 13): removed the BtS shortcut and strategy pages that showed as raw TXT_KEY names [XML]
 - Worker buttons (build 13): the Worker, the Seabees and the Korean Laborers each have their own button, a head-and-shoulders view of the unit's own model, instead of sharing the stock Worker button [*]
+- Worker buttons for each nation (build 13): the British and Dutch Worker (khaki), the Japanese and Soviet Worker (grey) and the Chinese Worker (dark, with the conical hat) get matching modern buttons in place of the stock peasant [*]
+- Named starting Workers (build 13): all 33 unnamed Workers, Seabees and Korean Laborers on the December 1941 map carry a period name, e.g. 1 Railway Regiment (Tokyo), South Manchuria Railway (Harbin), 22 Fortress Coy RE (Hong Kong), CPNAB Contractors (Pearl Harbor), 359 Brigade (Yenan), Madras Sappers (India). The two Naval Construction Battalions and the Allied Works Council were formed early in 1942 [*]
 
 BUG FIXES IN THE NEW DLL
 - Bombing buttons now match the right missions (the old XML order would have shifted every button by one with DCM 2.6) [*]

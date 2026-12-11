@@ -2717,6 +2717,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_INDIAN_FAST_WORKER, UnitOwner=6
+		UnitName=Madras Sappers
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -2724,6 +2725,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_INDIAN_FAST_WORKER, UnitOwner=6
+		UnitName=Bombay Sappers
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -2731,6 +2733,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_INDIAN_FAST_WORKER, UnitOwner=6
+		UnitName=Bengal Sappers
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -2738,6 +2741,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_INDIAN_FAST_WORKER, UnitOwner=6
+		UnitName=Faridkot Sappers
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -2745,6 +2749,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_INDIAN_FAST_WORKER, UnitOwner=6
+		UnitName=Malerkotla Sappers
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -22461,6 +22466,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=2
+		UnitName=Burma PWD
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -26208,6 +26214,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=8
+		UnitName=Royal State Railways
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -30334,6 +30341,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=2
+		UnitName=Singapore Fortress RE
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -30866,6 +30874,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=3
+		UnitName=Burma Road Builders
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -31071,6 +31080,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=3
+		UnitName=Szechwan Labor Corps
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -31746,6 +31756,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=4
+		UnitName=KNIL Genie
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -32068,6 +32079,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=23 Engineer Regiment
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -32939,6 +32951,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=15 Engineer Regiment
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -34538,6 +34551,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=7
+		UnitName=359 Brigade
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -37699,6 +37713,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=1 Army Engineers
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -38645,6 +38660,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=3 Engineer Regiment
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -39705,6 +39721,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=38 Engineer Regiment
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -39913,6 +39930,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=3
+		UnitName=Hunan Labor Corps
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -40931,6 +40949,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=2
+		UnitName=22 Fortress Coy RE
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -42058,6 +42077,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=North China Transport Co.
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -46646,6 +46666,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_SEABEES, UnitOwner=1
+		UnitName=14 Engineers (PS)
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -47128,6 +47149,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=Central China Railway
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -48130,6 +48152,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_KOREAN_LABORERS, UnitOwner=0
+		UnitName=Takao Labor Corps
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -50186,6 +50209,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=Kwantung Army Railway Command
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -52416,6 +52440,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=South Manchuria Railway
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -53207,6 +53232,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_KOREAN_LABORERS, UnitOwner=0
+		UnitName=Keijo Labor Corps
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -60522,6 +60548,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=4 Engineer Regiment
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -63119,6 +63146,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=1 Railway Regiment
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -72179,6 +72207,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=2
+		UnitName=Allied Works Council
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -73411,6 +73440,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
+		UnitName=4 Fleet Construction Dept
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -108591,6 +108621,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_SEABEES, UnitOwner=1
+		UnitName=CPNAB Contractors
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -132569,6 +132600,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_SEABEES, UnitOwner=1
+		UnitName=1 Naval Construction Bn
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -133718,6 +133750,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_SEABEES, UnitOwner=1
+		UnitName=2 Naval Construction Bn
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
