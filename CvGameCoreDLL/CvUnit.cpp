@@ -4330,6 +4330,8 @@ bool CvUnit::recon(int iX, int iY)
 	}
 
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 
 	setReconPlot(pPlot);
 
@@ -4682,6 +4684,8 @@ bool CvUnit::airBomb(int iX, int iY)
 	}
 
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 
 /*************************************************************************************************/
 /**allowes air bombing unowned plots         12/01/10                             NotSoGood      */
@@ -12491,6 +12495,8 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
 		return false;
@@ -13547,6 +13553,8 @@ bool CvUnit::airBomb1(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -13770,6 +13778,8 @@ bool CvUnit::airBomb2(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -13946,6 +13956,8 @@ bool CvUnit::airBomb3(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -14173,6 +14185,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -14389,6 +14403,8 @@ bool CvUnit::airBomb5(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -14582,6 +14598,8 @@ bool CvUnit::airBomb6(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
+	recordWW2RadarContact(this, pPlot);
 	
 	if (interceptTest(pPlot))
 	{
