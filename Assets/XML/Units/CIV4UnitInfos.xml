@@ -134,6 +134,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_REMOVE_JUNGLE</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
@@ -402,6 +406,10 @@
 				</Build>
 				<Build>
 					<BuildType>BUILD_FORT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
@@ -33599,6 +33607,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_REMOVE_JUNGLE</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
@@ -33867,6 +33879,10 @@
 				</Build>
 				<Build>
 					<BuildType>BUILD_FORT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
