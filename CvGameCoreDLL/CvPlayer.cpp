@@ -9710,8 +9710,9 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 /* of a nation's Radar Station (1 = the 3x3 box) is noted (recordWW2RadarContact). When a human   */
 /* nation's turn begins (or the debug player switch hands it over), the enemy ships and planes standing in range now are added, and    */
 /* each tile gets a count of the different ships and planes seen there, stopping at 3, never     */
-/* their types. Planes count aboard carriers; units hidden from the nation, like submerged       */
-/* submarines nobody is hunting, do not count. Python (CvEventInterface.radarSigns) then swaps   */
+/* their types. Planes count, also aboard carriers; submarines never count (build 14 fix), and a ship */
+/* or plane still standing on its tile in plain sight is left out, as the player sees it anyway.  */
+/* Python (CvEventInterface.radarSigns) then swaps                                               */
 /* the nation's old radar signs for new ones: * per ship, . per plane.                          */
 /* Cost: one pass over the map comparing a number per tile, at most 49 tiles per station, and    */
 /* the contacts noted this round. Every loop has a fixed end, so nothing here can run on.        */
@@ -9763,7 +9764,7 @@ void doWW2RadarSigns(const CvPlayer& kPlayer)
 				{
 					CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 					pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-					if (pLoopUnit != NULL && GET_TEAM(eTeam).isAtWar(pLoopUnit->getTeam()) && !pLoopUnit->isInvisible(eTeam, false))
+					if (pLoopUnit != NULL && GET_TEAM(eTeam).isAtWar(pLoopUnit->getTeam()) && !isWW2RadarBlind(pLoopUnit))
 					{
 						noteWW2RadarContact(ePlayer, iIndex, pLoopUnit);
 					}
@@ -9773,7 +9774,7 @@ void doWW2RadarSigns(const CvPlayer& kPlayer)
 	}
 
 	std::vector<int> aiContacts;	// plot index * 16 + ships * 4 + planes
-	takeWW2RadarContacts(ePlayer, aiContacts);
+	takeWW2RadarContacts(ePlayer, aiContacts, eTeam);
 
 	// Always call, even with no stations left, so the signs of a pillaged station are cleared.
 	int iCount = (int)aiContacts.size();
@@ -9890,7 +9891,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 14 (radar signs saved for PBEM, Aerial Mining, nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces, radar stations)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 14 (radar: carrier raids seen, submarines not, log lines; radar signs saved for PBEM, Aerial Mining, nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces, radar stations)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}

@@ -2295,6 +2295,14 @@ int getWW2RadarRange()
 	return iRange;
 }
 
+// Build 14 fix: radar never sees a unit with an invisibility type (submarines, even when a destroyer has
+// found them) or one that is always invisible. It does see planes that took off from a carrier: the old
+// test (CvUnit::isInvisible) treated every plane aboard a carrier as hidden cargo, so carrier raids left no dots.
+bool isWW2RadarBlind(const CvUnit* pUnit)
+{
+	return (pUnit->alwaysInvisible() || pUnit->getInvisibleType() != NO_INVISIBLE);
+}
+
 void noteWW2RadarContact(PlayerTypes eRadarPlayer, int iPlotIndex, const CvUnit* pUnit)
 {
 	bool bShip = (pUnit->getDomainType() == DOMAIN_SEA && !pUnit->isCargo());
@@ -2336,7 +2344,7 @@ void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot)
 			}
 			PlayerTypes eRadarPlayer = pStation->getOwnerINLINE();
 			TeamTypes eRadarTeam = pStation->getTeam();
-			if (!GET_TEAM(eRadarTeam).isAtWar(pUnit->getTeam()) || pUnit->isInvisible(eRadarTeam, false))
+			if (!GET_TEAM(eRadarTeam).isAtWar(pUnit->getTeam()) || isWW2RadarBlind(pUnit))
 			{
 				continue;
 			}
@@ -2345,7 +2353,9 @@ void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot)
 	}
 }
 
-void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts)
+// eSeenBy: a contact whose ship or plane still stands on that tile, in plain sight of that team, is left out:
+// the player sees it already, so a sign there would tell nothing. Contacts that moved on, or stand in fog, stay.
+void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts, TeamTypes eSeenBy)
 {
 	std::set<WW2RadarKey>::iterator itBegin = s_aWW2RadarContacts.lower_bound(WW2RadarKey(eRadarPlayer * WW2_RADAR_PLAYER_SPAN, std::pair<int, int>(-1, -1)));
 	std::set<WW2RadarKey>::iterator itEnd = s_aWW2RadarContacts.lower_bound(WW2RadarKey((eRadarPlayer + 1) * WW2_RADAR_PLAYER_SPAN, std::pair<int, int>(-1, -1)));
@@ -2359,13 +2369,22 @@ void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts
 		int iPlot = iLocal / 2;
 		if (iPlot != iCurrentPlot)
 		{
-			if (iCurrentPlot >= 0)
+			if (iCurrentPlot >= 0 && iShips + iPlanes > 0)
 			{
 				aiContacts.push_back(iCurrentPlot * 16 + iShips * 4 + iPlanes);
 			}
 			iCurrentPlot = iPlot;
 			iShips = 0;
 			iPlanes = 0;
+		}
+		if (eSeenBy != NO_TEAM && it->second.first >= 0 && it->second.first < MAX_PLAYERS)
+		{
+			CvUnit* pSeen = GET_PLAYER((PlayerTypes)it->second.first).getUnit(it->second.second);
+			if (pSeen != NULL && pSeen->plot() != NULL && GC.getMapINLINE().plotNumINLINE(pSeen->getX_INLINE(), pSeen->getY_INLINE()) == iPlot
+				&& pSeen->plot()->isVisible(eSeenBy, false))
+			{
+				continue;
+			}
 		}
 		if (iLocal % 2 == 1)
 		{
@@ -2376,7 +2395,7 @@ void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts
 			iPlanes = std::min(3, iPlanes + 1);
 		}
 	}
-	if (iCurrentPlot >= 0)
+	if (iCurrentPlot >= 0 && iShips + iPlanes > 0)
 	{
 		aiContacts.push_back(iCurrentPlot * 16 + iShips * 4 + iPlanes);
 	}
