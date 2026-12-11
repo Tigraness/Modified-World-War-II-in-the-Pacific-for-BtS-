@@ -6079,6 +6079,7 @@ BeginPlot
 		CityName=Delhi
 		CityPopulation=12
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
@@ -8777,7 +8778,6 @@ BeginPlot
 		CityName=Omsk
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -16075,7 +16075,6 @@ BeginPlot
 		CityName=Lhasa
 		CityPopulation=7
 		BuildingType=BUILDING_PALACE
-		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_TRAINING_GROUNDS
 		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BUNKER
@@ -22472,6 +22471,7 @@ BeginPlot
 		CityName=RANGOON
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -28509,7 +28509,6 @@ BeginPlot
 		CityName=Lanchow
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_TRAINING_GROUNDS
 		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
@@ -33336,6 +33335,7 @@ BeginPlot
 		CityName=Ulan Bator
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BUNKER
@@ -38857,6 +38857,7 @@ BeginPlot
 		CityName=Kalgan
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BUNKER
@@ -43947,6 +43948,7 @@ BeginPlot
 		CityName=NANKING
 		CityPopulation=12
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
@@ -46654,6 +46656,7 @@ BeginPlot
 		CityName=MANILA
 		CityPopulation=6
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BUNKER
@@ -50193,6 +50196,7 @@ BeginPlot
 		CityName=Hsinking
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
@@ -88641,6 +88645,7 @@ BeginPlot
 		CityName=Auckland
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
@@ -108587,7 +108592,6 @@ BeginPlot
 		CityName=PEARL HARBOR
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_GRANARY
