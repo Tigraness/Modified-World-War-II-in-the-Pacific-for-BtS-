@@ -2638,6 +2638,9 @@ void CvPlayer::doTurnUnits()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 14): ships that started their turn in an enemy minefield are hit
+	applyWW2MineStrikes();
+
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
 		gDLL->getFAStarIFace()->ForceReset(&GC.getInterfacePathFinder());

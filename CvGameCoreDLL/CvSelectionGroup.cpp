@@ -629,6 +629,8 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 		case MISSION_BUILDING_AIRBOMB:
 		case MISSION_PORT_AIRBOMB:
 		case MISSION_PRODUCTION_AIRBOMB:
+		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
+		case MISSION_WW2_SWEEP_MINES:
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -1020,6 +1022,21 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 			}
 			break;
 
+		// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+		case MISSION_WW2_LAY_MINES:
+			if (pLoopUnit->canWW2LayMinesAt(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_WW2_SWEEP_MINES:
+			if (pLoopUnit->canWW2SweepMines(pPlot, bTestVisible))
+			{
+				return true;
+			}
+			break;
+
 		case MISSION_PRODUCTION_AIRBOMB:
 			if (pLoopUnit->canAirBomb5At(pPlot, iData1, iData2))
 			{
@@ -1198,6 +1215,8 @@ void CvSelectionGroup::startMission()
 		case MISSION_BUILDING_AIRBOMB:
 		case MISSION_PORT_AIRBOMB:
 		case MISSION_PRODUCTION_AIRBOMB:
+		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
+		case MISSION_WW2_SWEEP_MINES:
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -1489,6 +1508,21 @@ void CvSelectionGroup::startMission()
 					}
 					break;
 
+				// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+				case MISSION_WW2_LAY_MINES:
+					if (pLoopUnit->layWW2Mines(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+
+				case MISSION_WW2_SWEEP_MINES:
+					if (pLoopUnit->sweepWW2Mines())
+					{
+						bAction = true;
+					}
+					break;
+
 				case MISSION_PRODUCTION_AIRBOMB:
 					if (pLoopUnit->airBomb5(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
@@ -1760,6 +1794,8 @@ void CvSelectionGroup::continueMission(int iSteps)
 				case MISSION_BUILDING_AIRBOMB:
 				case MISSION_PORT_AIRBOMB:
 				case MISSION_PRODUCTION_AIRBOMB:
+				case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
+				case MISSION_WW2_SWEEP_MINES:
 				//Hangar Airbomb START//
 				case MISSION_HANGAR_AIRBOMB:
 				//Hangar Airbomb END//
@@ -1863,6 +1899,8 @@ void CvSelectionGroup::continueMission(int iSteps)
 			case MISSION_BUILDING_AIRBOMB:
 			case MISSION_PORT_AIRBOMB:
 			case MISSION_PRODUCTION_AIRBOMB:
+			case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
+			case MISSION_WW2_SWEEP_MINES:
 			//Hangar Airbomb START//
 			case MISSION_HANGAR_AIRBOMB:
 			//Hangar Airbomb END//
@@ -2240,6 +2278,14 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 			}
 			break;
 
+		// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+		case INTERFACEMODE_WW2_LAY_MINES:
+			if (pLoopUnit->canWW2LayMines(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+
 		case INTERFACEMODE_AIRBOMB5:
 			if (pLoopUnit->canAirBomb5(pLoopUnit->plot()))
 			{
@@ -2436,6 +2482,17 @@ bool CvSelectionGroup::canDoInterfaceModeAt(InterfaceModeTypes eInterfaceMode, C
 					{
 						return true;
 					}
+				}
+			}
+			break;
+
+		// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+		case INTERFACEMODE_WW2_LAY_MINES:
+			if (pLoopUnit != NULL)
+			{
+				if (pLoopUnit->canWW2LayMinesAt(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+				{
+					return true;
 				}
 			}
 			break;
@@ -3714,6 +3771,9 @@ void CvSelectionGroup::groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUni
 			pLoopUnit->ExecuteMove(((float)(GC.getMissionInfo(MISSION_MOVE_TO).getTime() * gDLL->getMillisecsPerTurn())) / 1000.0f, false);
 		}
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 14): ships that entered an enemy minefield are hit now that the move is done
+	applyWW2MineStrikes();
 }
 
 

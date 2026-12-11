@@ -903,5 +903,30 @@
 			<bSound>1</bSound>
 			<Button>Art/Interface/Buttons/Actions/fengage.dds</Button>
 		</MissionInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Must stay last, in the same order as MissionTypes in CvEnums.h -->
+		<MissionInfo>
+			<Type>MISSION_WW2_LAY_MINES</Type>
+			<Description>TXT_KEY_MISSION_WW2_LAY_MINES</Description>
+			<Help>TXT_KEY_MISSION_WW2_LAY_MINES_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_AIRSTRIKE</EntityEventType>
+			<iTime>20</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_WW2_SWEEP_MINES</Type>
+			<Description>TXT_KEY_MISSION_WW2_SWEEP_MINES</Description>
+			<Help>TXT_KEY_MISSION_WW2_SWEEP_MINES_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<iTime>0</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>0</bSound>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Buttons/WW2/SweepMines.dds</Button>
+		</MissionInfo>
 	</MissionInfos>
 </Civ4MissionInfos>

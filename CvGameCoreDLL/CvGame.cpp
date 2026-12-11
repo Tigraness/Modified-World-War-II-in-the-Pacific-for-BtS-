@@ -414,6 +414,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	uninit();
 
 	clearWW2RadarContacts(); // WWII in the Pacific+ (build 13): radar contacts belong to one game
+	clearWW2Mines(); // WWII in the Pacific+ (build 14): who laid each minefield
 
 	m_iElapsedGameTurns = 0;
 	m_iStartTurn = 0;
@@ -7727,6 +7728,16 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumBuildingInfos(), m_aiShrineReligion);
 	pStream->Read(&m_iNumCultureVictoryCities);
 	pStream->Read(&m_eCultureVictoryCultureLevel);
+
+	// WWII in the Pacific+ (Tigranes, build 14): who laid each minefield (saves from build 13 and earlier have none)
+	if (uiFlag >= 2)
+	{
+		readWW2Mines(pStream);
+	}
+	else
+	{
+		clearWW2Mines();
+	}
 }
 
 
@@ -7734,7 +7745,7 @@ void CvGame::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=1;
+	uint uiFlag=2;	// WWII in the Pacific+ (build 14): 2 = minefields saved at the end
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iElapsedGameTurns);
@@ -7883,6 +7894,8 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumBuildingInfos(), m_aiShrineReligion);
 	pStream->Write(m_iNumCultureVictoryCities);
 	pStream->Write(m_eCultureVictoryCultureLevel);
+
+	writeWW2Mines(pStream);	// WWII in the Pacific+ (Tigranes, build 14), save flag 2
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)

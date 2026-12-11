@@ -779,6 +779,12 @@ public:
 	bool canAirBomb4(const CvPlot* pPlot) const;
 	bool canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb4(int iX, int iY);
+	// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+	bool canWW2LayMines(const CvPlot* pPlot) const;
+	bool canWW2LayMinesAt(const CvPlot* pPlot, int iX, int iY) const;
+	bool layWW2Mines(int iX, int iY);
+	bool canWW2SweepMines(const CvPlot* pPlot, bool bTestVisible) const;
+	bool sweepWW2Mines();
 	bool canAirBomb5(const CvPlot* pPlot) const;
 	bool canAirBomb5At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb5(int iX, int iY);

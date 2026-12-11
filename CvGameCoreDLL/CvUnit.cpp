@@ -904,6 +904,10 @@ void CvUnit::doTurn()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 14): a ship starting its turn in an enemy minefield is hit again
+	// (applied after all units have done their turn, in CvPlayer::doTurnUnits)
+	noteWW2MineStrike(this);
+
 	if (hasMoved())
 	{
 		if (isAlwaysHeal())
@@ -7853,6 +7857,8 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_BUILDING_AIRBOMB:
 		case MISSION_PORT_AIRBOMB:
 		case MISSION_PRODUCTION_AIRBOMB:
+		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
+		case MISSION_WW2_SWEEP_MINES:
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -9941,6 +9947,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 		// WWII in the Pacific+ (Tigranes, build 13): a ship or plane entering a tile near an enemy Radar Station is noted
 		recordWW2RadarContact(this, pNewPlot);
+		// WWII in the Pacific+ (Tigranes, build 14): a ship entering an enemy minefield is hit once the move is done
+		noteWW2MineStrike(this);
 
 		pNewPlot->area()->changeUnitsPerPlayer(getOwnerINLINE(), 1);
 		pNewPlot->area()->changePower(getOwnerINLINE(), m_pUnitInfo->getPowerValue());
@@ -14347,6 +14355,201 @@ bool CvUnit::airBomb4(int iX, int iY)
 	}
 	return true;
 }
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 14): Aerial Mining                                     */
+/* Lay Mines: an air mission, after the Aerial Mining tech, by heavy bombers (5 mines), bombers */
+/* (3) and torpedo bombers (2), on one Coast tile in range. Each mine is a dud with              */
+/* WW2_MINE_DUD_CHANCE (20%). A tile holds at most 5 mines, and only the team that laid them can */
+/* add more. Interceptors can stop the mission, as with bombing.                                */
+/* Sweep Mines: a destroyer on a tile mined by another team removes 1 mine (2 with the          */
+/* Minesweeping promotion) and ends its turn.                                                   */
+/************************************************************************************************/
+static TerrainTypes getWW2CoastTerrain()
+{
+	static TerrainTypes eCoast = NO_TERRAIN;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eCoast = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_COAST", true);
+		bLookedUp = true;
+	}
+	return eCoast;
+}
+
+bool CvUnit::canWW2LayMines(const CvPlot* pPlot) const
+{
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	if (getWW2MinesPerMission(getUnitType()) <= 0)
+	{
+		return false;
+	}
+	TechTypes eTech = getWW2AerialMiningTech();
+	if (eTech == NO_TECH || !GET_TEAM(getTeam()).isHasTech(eTech))
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+	return true;
+}
+
+bool CvUnit::canWW2LayMinesAt(const CvPlot* pPlot, int iX, int iY) const
+{
+	if (!canWW2LayMines(pPlot))
+	{
+		return false;
+	}
+	CvPlot* pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (pTargetPlot == NULL)
+	{
+		return false;
+	}
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (pTargetPlot->getTerrainType() != getWW2CoastTerrain() || pTargetPlot->isCity())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isRevealed(getTeam(), false))
+	{
+		return false;
+	}
+	// Not in the waters of a team we are at peace with (our own waters are fine)
+	if (pTargetPlot->isOwned() && pTargetPlot->getTeam() != getTeam() && !atWar(pTargetPlot->getTeam(), getTeam()))
+	{
+		return false;
+	}
+	// One feature per tile: an empty tile, or our own minefield that is not yet full
+	if (pTargetPlot->getFeatureType() != NO_FEATURE)
+	{
+		int iCount = getWW2MineCount(pTargetPlot);
+		if (iCount <= 0 || iCount >= WW2_MAX_MINES || getWW2MineTeam(pTargetPlot) != getTeam())
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool CvUnit::layWW2Mines(int iX, int iY)
+{
+	if (!canWW2LayMinesAt(plot(), iX, iY))
+	{
+		return false;
+	}
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	recordWW2RadarContact(this, pPlot);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+
+	int iDropped = getWW2MinesPerMission(getUnitType());
+	int iDudChance = getWW2Define("WW2_MINE_DUD_CHANCE", 20);
+	int iArmed = 0;
+	for (int iI = 0; iI < iDropped; iI++)
+	{
+		if (!rollWW2Chance(iDudChance, "Mine dud"))
+		{
+			iArmed++;
+		}
+	}
+	int iOldCount = getWW2MineCount(pPlot);
+	int iNewCount = std::min(WW2_MAX_MINES, iOldCount + iArmed);
+	if (iNewCount > iOldCount)
+	{
+		setWW2Mines(pPlot, iNewCount, getTeam());
+	}
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_LAID", getNameKey(), iArmed, iDropped, iNewCount);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+	if (pPlot->isOwned() && pPlot->getTeam() != getTeam() && iNewCount > iOldCount)
+	{
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+		{
+			if (GET_PLAYER((PlayerTypes)iPlayer).isAlive() && GET_PLAYER((PlayerTypes)iPlayer).getTeam() == pPlot->getTeam())
+			{
+				szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_LAID_ENEMY");
+				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			}
+		}
+	}
+
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
+}
+
+bool CvUnit::canWW2SweepMines(const CvPlot* pPlot, bool bTestVisible) const
+{
+	if (getDomainType() != DOMAIN_SEA || !isWW2MineSweeper(getUnitType()))
+	{
+		return false;
+	}
+	if (pPlot == NULL || getWW2MineCount(pPlot) <= 0)
+	{
+		return false;
+	}
+	// Shown only for mines laid by someone else; our own team's mines stay
+	if (getWW2MineTeam(pPlot) == getTeam())
+	{
+		return false;
+	}
+	if (!bTestVisible && !canMove())
+	{
+		return false;
+	}
+	return true;
+}
+
+bool CvUnit::sweepWW2Mines()
+{
+	CvPlot* pPlot = plot();
+	if (!canWW2SweepMines(pPlot, false))
+	{
+		return false;
+	}
+	int iSwept = 1;
+	PromotionTypes ePromotion = getWW2MinesweepingPromotion();
+	if (ePromotion != NO_PROMOTION && isHasPromotion(ePromotion))
+	{
+		iSwept = 2;
+	}
+	TeamTypes eLayer = getWW2MineTeam(pPlot);
+	int iOldCount = getWW2MineCount(pPlot);
+	int iNewCount = std::max(0, iOldCount - iSwept);
+	setWW2Mines(pPlot, iNewCount, eLayer);
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_SWEPT", getNameKey(), iOldCount - iNewCount, iNewCount);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+	finishMoves();
+	return true;
+}
+
 bool CvUnit::canAirBomb5(const CvPlot* pPlot) const
 {
 	//if (!GC.isDCM_AIR_BOMBING())

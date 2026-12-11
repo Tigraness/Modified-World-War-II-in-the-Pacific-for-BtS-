@@ -1277,6 +1277,12 @@ bool CvCity::canWork(CvPlot* pPlot) const
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 14): a tile mined by an enemy cannot be worked
+		if (isWW2MinedAgainst(pPlot, getTeam()))
+		{
+			return false;
+		}
+
 		/* Replaced by blockade mission, above
 		if (!(pPlot->plotCheck(PUF_canDefend, -1, -1, NO_PLAYER, getTeam())))
 		{

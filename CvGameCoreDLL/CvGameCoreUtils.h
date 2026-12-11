@@ -366,4 +366,22 @@ class CvPlayer;
 void doWW2RadarSigns(const CvPlayer& kPlayer); // CvPlayer.cpp
 void assignWW2RadarStartOwners();
 
+// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining (see CvGameCoreUtils.cpp)
+#define WW2_MAX_MINES (5)
+class FDataStreamBase;
+FeatureTypes getWW2MineFeature(int iCount);
+int getWW2MineCount(const CvPlot* pPlot);
+TeamTypes getWW2MineTeam(const CvPlot* pPlot);
+bool isWW2MinedAgainst(const CvPlot* pPlot, TeamTypes eTeam);
+void setWW2Mines(CvPlot* pPlot, int iCount, TeamTypes eTeam);
+bool isWW2MineSweeper(UnitTypes eUnit);
+TechTypes getWW2AerialMiningTech();
+PromotionTypes getWW2MinesweepingPromotion();
+int getWW2MinesPerMission(UnitTypes eUnit);
+void noteWW2MineStrike(const CvUnit* pUnit);
+void applyWW2MineStrikes();
+void clearWW2Mines();
+void readWW2Mines(FDataStreamBase* pStream);
+void writeWW2Mines(FDataStreamBase* pStream);
+
 #endif

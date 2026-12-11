@@ -3589,6 +3589,12 @@ bool CvPlot::isTradeNetwork(TeamTypes eTeam) const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 14): an enemy minefield cuts trade like a blockade
+	if (isWW2MinedAgainst(this, eTeam))
+	{
+		return false;
+	}
+
 	if (isTradeNetworkImpassable(eTeam))
 	{
 		return false;

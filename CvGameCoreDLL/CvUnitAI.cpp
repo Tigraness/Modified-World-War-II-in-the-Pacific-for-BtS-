@@ -218,6 +218,16 @@ bool CvUnitAI::AI_update()
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 14): destroyers sweep enemy mines, bombers lay them
+		if (AI_ww2SweepMines())
+		{
+			return false;
+		}
+		if (AI_ww2LayMines())
+		{
+			return false;
+		}
+
 		switch (AI_getUnitAIType())
 		{
 		case UNITAI_UNKNOWN:
@@ -18774,6 +18784,153 @@ bool CvUnitAI::AI_hangarAirbomb(int iRange)
 // stands in a city with an unused airlift this turn. Typical case: British reinforcement events drop Chinese
 // artillery and garrisons at Dinjan (Assam); the AI used to walk them through the jungle to Yunnan, while
 // historically they flew over the Hump. Any own city that needs troops can be the destination.
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 14): Aerial Mining, AI                                 */
+/* Bombers (not carrier planes) mine the Coast tiles next to enemy cities about one turn in      */
+/* three, when interceptors are unlikely to stop them. Destroyers sweep enemy mines on their     */
+/* tile, or sail to one within 4 tiles when healthy and alone. Other AI ships do not path        */
+/* through enemy minefields (see pathValid).                                                    */
+/* Cost: the bomber search looks at the 8 tiles around each enemy city in range; the destroyer   */
+/* search reads 81 tiles and only plans a path to tiles that hold mines.                        */
+/************************************************************************************************/
+bool CvUnitAI::AI_ww2LayMines()
+{
+	if (getDomainType() != DOMAIN_AIR || isCargo() || !canMove() || !canWW2LayMines(plot()))
+	{
+		return false;
+	}
+	if (getDamage() * 3 > maxHitPoints())
+	{
+		return false;
+	}
+	if (GC.getGameINLINE().getSorenRandNum(3, "AI lay mines") != 0)
+	{
+		return false;
+	}
+
+	int iRange = airRange();
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = 0;
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+		{
+			if (!pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			{
+				continue;
+			}
+			if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) > iRange + 1)
+			{
+				continue;
+			}
+			for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+			{
+				CvPlot* pLoopPlot = plotDirection(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), (DirectionTypes)iDir);
+				if (pLoopPlot == NULL || !canWW2LayMinesAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+				{
+					continue;
+				}
+				int iValue = 10 + pLoopCity->getPopulation();
+				if (pLoopCity->isWorkingPlot(pLoopPlot))
+				{
+					iValue += 10;
+				}
+				iValue *= (WW2_MAX_MINES - getWW2MineCount(pLoopPlot));
+				iValue += GC.getGameINLINE().getSorenRandNum(5, "AI mine tile");
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = pLoopPlot;
+				}
+			}
+		}
+	}
+
+	if (pBestPlot == NULL || AI_ww2RaidSurvivalPercent(pBestPlot) < 70)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_WW2_LAY_MINES, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
+bool CvUnitAI::AI_ww2SweepMines()
+{
+	if (getDomainType() != DOMAIN_SEA || !isWW2MineSweeper(getUnitType()) || !canMove())
+	{
+		return false;
+	}
+	if (canWW2SweepMines(plot(), false))
+	{
+		getGroup()->pushMission(MISSION_WW2_SWEEP_MINES);
+		return true;
+	}
+	if (getDamage() * 2 > maxHitPoints() || getGroup()->getNumUnits() > 1 || hasCargo())
+	{
+		return false;
+	}
+
+	const int iSearch = 4;
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = 0;
+	for (int iDX = -iSearch; iDX <= iSearch; iDX++)
+	{
+		for (int iDY = -iSearch; iDY <= iSearch; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot == plot() || !pLoopPlot->isWater() || pLoopPlot->area() != area())
+			{
+				continue;
+			}
+			if (getWW2MineCount(pLoopPlot) <= 0 || getWW2MineTeam(pLoopPlot) == getTeam())
+			{
+				continue;
+			}
+			// Mines that hurt us, or any foreign mines in our own waters
+			if (!isWW2MinedAgainst(pLoopPlot, getTeam()) && pLoopPlot->getTeam() != getTeam())
+			{
+				continue;
+			}
+			if (!pLoopPlot->isRevealed(getTeam(), false) || pLoopPlot->isVisibleEnemyUnit(this))
+			{
+				continue;
+			}
+			int iPathTurns;
+			if (!generatePath(pLoopPlot, 0, true, &iPathTurns))
+			{
+				continue;
+			}
+			int iValue = 1000 / (iPathTurns + 1);
+			if (pLoopPlot->getTeam() == getTeam())
+			{
+				iValue *= 2;
+			}
+			if (pLoopPlot->getWorkingCity() != NULL && pLoopPlot->getWorkingCity()->getTeam() == getTeam())
+			{
+				iValue *= 2;
+			}
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
 bool CvUnitAI::AI_ww2Airlift()
 {
 	PROFILE_FUNC();

@@ -3093,6 +3093,24 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(CvWString::format( ENDCOLR));
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 14): who laid the mines, and whether they block us
+		if (getWW2MineCount(pPlot) > 0)
+		{
+			TeamTypes eMineTeam = getWW2MineTeam(pPlot);
+			if (eMineTeam != NO_TEAM && GET_TEAM(eMineTeam).getLeaderID() != NO_PLAYER)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_WW2_MINES_LAID_BY", GET_PLAYER(GET_TEAM(eMineTeam).getLeaderID()).getCivilizationAdjectiveKey()));
+			}
+			if (isWW2MinedAgainst(pPlot, GC.getGameINLINE().getActiveTeam()))
+			{
+				szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT")));
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_WW2_MINES_BLOCKADE"));
+				szString.append(CvWString::format( ENDCOLR));
+			}
+		}
+
 	}
 
 	if (pPlot->getFeatureType() != NO_FEATURE)

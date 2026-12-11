@@ -560,5 +560,29 @@
 			<bSelectAll>0</bSelectAll>
 			<Button>Art/Interface/Buttons/Actions/fengage.dds</Button>
 		</InterfaceModeInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 14): pick the Coast tile to mine. Must stay last, same order as InterfaceModeTypes -->
+		<InterfaceModeInfo>
+			<Type>INTERFACEMODE_WW2_LAY_MINES</Type>
+			<Description>TXT_KEY_MISSION_WW2_LAY_MINES</Description>
+			<Help>TXT_KEY_MISSION_WW2_LAY_MINES_HELP</Help>
+			<CursorType>CURSOR_AIRBOMB</CursorType>
+			<Mission>MISSION_WW2_LAY_MINES</Mission>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<bGotoPlot>0</bGotoPlot>
+			<bHighlightPlot>1</bHighlightPlot>
+			<bSelectType>0</bSelectType>
+			<bSelectAll>0</bSelectAll>
+			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+		</InterfaceModeInfo>
 	</InterfaceModeInfos>
 </Civ4InterfaceModeInfos>

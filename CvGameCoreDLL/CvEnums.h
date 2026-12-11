@@ -263,6 +263,8 @@ enum InterfaceModeTypes			// Exposed to Python
 	//Hangar Airbomb END//
 	INTERFACEMODE_BOMBARD,
 	INTERFACEMODE_FENGAGE,
+	// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+	INTERFACEMODE_WW2_LAY_MINES,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
@@ -1471,6 +1473,9 @@ enum MissionTypes				// Exposed to Python
 	//Hangar Airbomb END//
 	MISSION_RBOMBARD,
 	MISSION_FENGAGE,
+	// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+	MISSION_WW2_LAY_MINES,
+	MISSION_WW2_SWEEP_MINES,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

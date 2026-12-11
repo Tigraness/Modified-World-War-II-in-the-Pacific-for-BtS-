@@ -122,6 +122,8 @@ protected:
 	bool AI_heal(int iDamagePercent = 0, int iMaxPath = MAX_INT);
 	bool AI_afterAttack();
 	bool AI_ww2Airlift(); // WWII in the Pacific+ (build 12)
+	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
+	bool AI_ww2SweepMines(); // WWII in the Pacific+ (build 14)
 	bool AI_goldenAge();
 	bool AI_spreadReligion();
 	bool AI_spreadCorporation();

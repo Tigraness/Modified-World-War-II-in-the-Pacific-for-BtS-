@@ -2,6 +2,7 @@
 #include "CvGameCoreUtils.h"
 #include <algorithm>
 #include <set>
+#include <map>
 #include "FVariableSystem.h"
 #include "CvUnit.h"
 #include "CvGameAI.h"
@@ -235,6 +236,11 @@ bool isWW2NationalPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit)
 {
 	const CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
 	CvString szType = kPromotion.getType();
+	if (szType == "PROMOTION_WW2_MINESWEEPING")
+	{
+		// WWII in the Pacific+ (build 14): only destroyers sweep mines
+		return isWW2MineSweeper(eUnit);
+	}
 	if (szType == "PROMOTION_BIOHAZARD")
 	{
 		// Japanese level bombers (planes that can fly Strategic Airbomb)
@@ -1601,6 +1607,22 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 	bAIControl = pSelectionGroup->AI_isControlled();
 
+	// WWII in the Pacific+ (Tigranes, build 14): AI ships keep out of enemy minefields; a group made only of
+	// destroyers may pass through (they sweep). The feature test comes first, so unmined tiles cost almost nothing.
+	if (bAIControl && pSelectionGroup->getDomainType() == DOMAIN_SEA && isWW2MinedAgainst(pFromPlot, pSelectionGroup->getHeadTeam()))
+	{
+		CLLNode<IDInfo>* pMineNode = pSelectionGroup->headUnitNode();
+		while (pMineNode != NULL)
+		{
+			CvUnit* pMineUnit = ::getUnit(pMineNode->m_data);
+			pMineNode = pSelectionGroup->nextUnitNode(pMineNode);
+			if (pMineUnit != NULL && !isWW2MineSweeper(pMineUnit->getUnitType()))
+			{
+				return FALSE;
+			}
+		}
+	}
+
 	if (bAIControl)
 	{
 		if ((parent->m_iData2 > 1) || (parent->m_iData1 == 0))
@@ -2408,5 +2430,343 @@ void assignWW2RadarStartOwners()
 		{
 			pPlot->setOwner(eBestOwner, false, false);
 		}
+	}
+}
+
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 14): Aerial Mining                                     */
+/* A minefield is one of five sea features, FEATURE_WW2_MINES_1 to FEATURE_WW2_MINES_5; the     */
+/* feature's number is the number of mines left on the tile, so the art changes as mines are    */
+/* laid or swept. The team that laid them is kept per tile here and saved with the game.        */
+/* Mines only harm teams at war with that team: their ships take damage on entering the tile and */
+/* at the start of each of their turns there, and their cities cannot work the tile or trade    */
+/* across it (blockade). Damage is applied after the move that caused it, never in the middle   */
+/* of one (killing a unit while its group is still moving is not safe).                         */
+/* Performance: every check starts with a feature test (a few integer compares); the per-tile   */
+/* map is only read on mined tiles. Plot groups are rebuilt only when a tile becomes mined or   */
+/* is swept clear, not on every mine.                                                           */
+/************************************************************************************************/
+static std::map<int, int> g_aiWW2MineTeam;		// plot index -> team that laid the mines
+static std::vector<std::pair<IDInfo, int> > g_aWW2MineStrikes;	// ships to hit, with the plot index they were hit on
+
+static int getWW2MineDefine(const char* szName, int iDefault)
+{
+	int iValue = iDefault;
+	GC.getDefinesVarSystem()->GetValue(szName, iValue);
+	return iValue;
+}
+
+FeatureTypes getWW2MineFeature(int iCount)
+{
+	static FeatureTypes aeFeature[WW2_MAX_MINES + 1];
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		aeFeature[0] = NO_FEATURE;
+		for (int iI = 1; iI <= WW2_MAX_MINES; iI++)
+		{
+			CvString szType;
+			szType.Format("FEATURE_WW2_MINES_%d", iI);
+			aeFeature[iI] = (FeatureTypes)GC.getInfoTypeForString(szType.GetCString(), true);
+		}
+		bLookedUp = true;
+	}
+	if (iCount < 0 || iCount > WW2_MAX_MINES)
+	{
+		return NO_FEATURE;
+	}
+	return aeFeature[iCount];
+}
+
+int getWW2MineCount(const CvPlot* pPlot)
+{
+	FeatureTypes eFeature = pPlot->getFeatureType();
+	if (eFeature == NO_FEATURE)
+	{
+		return 0;
+	}
+	for (int iI = 1; iI <= WW2_MAX_MINES; iI++)
+	{
+		if (eFeature == getWW2MineFeature(iI))
+		{
+			return iI;
+		}
+	}
+	return 0;
+}
+
+TeamTypes getWW2MineTeam(const CvPlot* pPlot)
+{
+	if (getWW2MineCount(pPlot) <= 0)
+	{
+		return NO_TEAM;
+	}
+	std::map<int, int>::const_iterator it = g_aiWW2MineTeam.find(GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()));
+	if (it == g_aiWW2MineTeam.end())
+	{
+		return NO_TEAM;		// placed in the World Builder: harmless, but can be swept
+	}
+	return (TeamTypes)it->second;
+}
+
+bool isWW2MinedAgainst(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (eTeam == NO_TEAM || getWW2MineCount(pPlot) <= 0)
+	{
+		return false;
+	}
+	TeamTypes eLayer = getWW2MineTeam(pPlot);
+	return (eLayer != NO_TEAM && eLayer != eTeam && atWar(eLayer, eTeam));
+}
+
+void setWW2Mines(CvPlot* pPlot, int iCount, TeamTypes eTeam)
+{
+	iCount = range(iCount, 0, WW2_MAX_MINES);
+	int iOldCount = getWW2MineCount(pPlot);
+	int iIndex = GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+	if (iCount > 0)
+	{
+		g_aiWW2MineTeam[iIndex] = (int)eTeam;
+	}
+	else
+	{
+		g_aiWW2MineTeam.erase(iIndex);
+	}
+
+	if (iCount != iOldCount)
+	{
+		pPlot->setFeatureType(getWW2MineFeature(iCount));
+	}
+
+	// A city working a tile its team may no longer work drops it at once.
+	CvCity* pWorkingCity = pPlot->getWorkingCity();
+	if (pWorkingCity != NULL)
+	{
+		int iCityPlot = pWorkingCity->getCityPlotIndex(pPlot);
+		if (iCityPlot != -1)
+		{
+			pWorkingCity->verifyWorkingPlot(iCityPlot);
+		}
+		pWorkingCity->AI_setAssignWorkDirty(true);
+	}
+
+	// The blockade only starts or ends when the tile becomes mined or is swept clear.
+	if ((iOldCount > 0) != (iCount > 0))
+	{
+		gDLL->getInterfaceIFace()->setDirty(BlockadedPlots_DIRTY_BIT, true);
+		GC.getGameINLINE().updatePlotGroups();
+	}
+}
+
+bool isWW2MineSweeper(UnitTypes eUnit)
+{
+	static UnitClassTypes eDestroyer = NO_UNITCLASS;
+	static UnitClassTypes eDestroyer2 = NO_UNITCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eDestroyer = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_DESTROYER", true);
+		eDestroyer2 = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_DESTROYER_2", true);
+		bLookedUp = true;
+	}
+	if (eUnit == NO_UNIT)
+	{
+		return false;
+	}
+	UnitClassTypes eClass = (UnitClassTypes)GC.getUnitInfo(eUnit).getUnitClassType();
+	return (eClass != NO_UNITCLASS && (eClass == eDestroyer || eClass == eDestroyer2));
+}
+
+static bool isWW2MerchantShip(UnitTypes eUnit)
+{
+	static UnitClassTypes eMerchant = NO_UNITCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eMerchant = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WORKBOAT", true);
+		bLookedUp = true;
+	}
+	return (eMerchant != NO_UNITCLASS && GC.getUnitInfo(eUnit).getUnitClassType() == eMerchant);
+}
+
+TechTypes getWW2AerialMiningTech()
+{
+	static TechTypes eTech = NO_TECH;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eTech = (TechTypes)GC.getInfoTypeForString("TECH_WW2_AERIAL_MINING", true);
+		bLookedUp = true;
+	}
+	return eTech;
+}
+
+PromotionTypes getWW2MinesweepingPromotion()
+{
+	static PromotionTypes ePromotion = NO_PROMOTION;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		ePromotion = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_WW2_MINESWEEPING", true);
+		bLookedUp = true;
+	}
+	return ePromotion;
+}
+
+// Mines one mission drops: heavy bombers 5, bombers 3, torpedo bombers 2, every other plane 0.
+int getWW2MinesPerMission(UnitTypes eUnit)
+{
+	static UnitClassTypes eHeavy = NO_UNITCLASS, eBomber = NO_UNITCLASS, eTorpedo = NO_UNITCLASS, eTorpedo2 = NO_UNITCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eHeavy = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_HEAVY_BOMBER", true);
+		eBomber = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_BOMBER", true);
+		eTorpedo = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_TORPEDO_BOMBER", true);
+		eTorpedo2 = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_TORPEDO_BOMBER_II", true);
+		bLookedUp = true;
+	}
+	if (eUnit == NO_UNIT)
+	{
+		return 0;
+	}
+	UnitClassTypes eClass = (UnitClassTypes)GC.getUnitInfo(eUnit).getUnitClassType();
+	if (eClass == NO_UNITCLASS)
+	{
+		return 0;
+	}
+	if (eClass == eHeavy)
+	{
+		return getWW2MineDefine("WW2_MINES_HEAVY_BOMBER", 5);
+	}
+	if (eClass == eBomber)
+	{
+		return getWW2MineDefine("WW2_MINES_BOMBER", 3);
+	}
+	if (eClass == eTorpedo || eClass == eTorpedo2)
+	{
+		return getWW2MineDefine("WW2_MINES_TORPEDO_BOMBER", 2);
+	}
+	return 0;
+}
+
+// Called when a ship enters a mined tile (bEntering) or starts its turn on one; the hit is applied later.
+void noteWW2MineStrike(const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_SEA || pUnit->isDead())
+	{
+		return;
+	}
+	CvPlot* pPlot = pUnit->plot();
+	if (pPlot == NULL || !isWW2MinedAgainst(pPlot, pUnit->getTeam()))
+	{
+		return;
+	}
+	g_aWW2MineStrikes.push_back(std::make_pair(pUnit->getIDInfo(), GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE())));
+}
+
+// Applies the noted hits. Each hit is used once (the list is emptied first), so this cannot loop.
+void applyWW2MineStrikes()
+{
+	if (g_aWW2MineStrikes.empty())
+	{
+		return;
+	}
+	std::vector<std::pair<IDInfo, int> > aStrikes;
+	aStrikes.swap(g_aWW2MineStrikes);
+
+	CvWString szBuffer;
+	for (uint iI = 0; iI < aStrikes.size(); iI++)
+	{
+		CvUnit* pUnit = ::getUnit(aStrikes[iI].first);
+		if (pUnit == NULL || pUnit->isDead())
+		{
+			continue;
+		}
+		CvPlot* pPlot = pUnit->plot();
+		if (pPlot == NULL || GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()) != aStrikes[iI].second)
+		{
+			continue;
+		}
+		if (!isWW2MinedAgainst(pPlot, pUnit->getTeam()))
+		{
+			continue;
+		}
+		TeamTypes eLayer = getWW2MineTeam(pPlot);
+		PlayerTypes eLayerPlayer = GET_TEAM(eLayer).getLeaderID();
+
+		int iDamage;
+		if (isWW2MerchantShip(pUnit->getUnitType()))
+		{
+			iDamage = pUnit->maxHitPoints();	// a Merchant Ship never survives a minefield
+		}
+		else if (isWW2MineSweeper(pUnit->getUnitType()))
+		{
+			iDamage = getWW2MineDefine("WW2_MINE_DAMAGE_DESTROYER", 10);
+		}
+		else
+		{
+			iDamage = getWW2MineDefine("WW2_MINE_DAMAGE", 15);
+		}
+		int iNewDamage = std::min(pUnit->maxHitPoints(), pUnit->getDamage() + std::max(0, iDamage));
+		if (iNewDamage <= pUnit->getDamage())
+		{
+			continue;
+		}
+
+		if (iNewDamage >= pUnit->maxHitPoints())
+		{
+			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK", pUnit->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+			{
+				if (GET_PLAYER((PlayerTypes)iPlayer).isAlive() && GET_PLAYER((PlayerTypes)iPlayer).getTeam() == eLayer)
+				{
+					szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK_ENEMY", pUnit->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				}
+			}
+		}
+		else
+		{
+			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_HIT", pUnit->getNameKey(), iNewDamage - pUnit->getDamage());
+			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+
+		pUnit->setDamage(iNewDamage, eLayerPlayer);	// at full damage this sinks the ship (delayed death, safe here)
+	}
+}
+
+void clearWW2Mines()
+{
+	g_aiWW2MineTeam.clear();
+	g_aWW2MineStrikes.clear();
+}
+
+void readWW2Mines(FDataStreamBase* pStream)
+{
+	g_aiWW2MineTeam.clear();
+	g_aWW2MineStrikes.clear();
+	int iSize = 0;
+	pStream->Read(&iSize);
+	for (int iI = 0; iI < iSize; iI++)
+	{
+		int iPlot = -1;
+		int iTeam = NO_TEAM;
+		pStream->Read(&iPlot);
+		pStream->Read(&iTeam);
+		g_aiWW2MineTeam[iPlot] = iTeam;
+	}
+}
+
+void writeWW2Mines(FDataStreamBase* pStream)
+{
+	int iSize = (int)g_aiWW2MineTeam.size();
+	pStream->Write(iSize);
+	for (std::map<int, int>::const_iterator it = g_aiWW2MineTeam.begin(); it != g_aiWW2MineTeam.end(); ++it)
+	{
+		pStream->Write(it->first);
+		pStream->Write(it->second);
 	}
 }

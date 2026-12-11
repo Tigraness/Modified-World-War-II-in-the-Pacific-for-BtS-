@@ -188,6 +188,7 @@ void CyEnumsPythonInterface()
 		//Hangar Airbomb END//
 		.value("INTERFACEMODE_BOMBARD", INTERFACEMODE_BOMBARD)
 		.value("INTERFACEMODE_FENGAGE", INTERFACEMODE_FENGAGE)
+		.value("INTERFACEMODE_WW2_LAY_MINES", INTERFACEMODE_WW2_LAY_MINES)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
@@ -1079,6 +1080,8 @@ void CyEnumsPythonInterface()
 		//Hangar Airbomb END//
 		.value("MISSION_RBOMBARD", MISSION_RBOMBARD)
 		.value("MISSION_FENGAGE", MISSION_FENGAGE)
+		.value("MISSION_WW2_LAY_MINES", MISSION_WW2_LAY_MINES)
+		.value("MISSION_WW2_SWEEP_MINES", MISSION_WW2_SWEEP_MINES)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
