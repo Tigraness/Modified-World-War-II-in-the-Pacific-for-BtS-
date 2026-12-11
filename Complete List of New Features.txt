@@ -104,6 +104,7 @@ LAND WAR AND LOGISTICS
 - Transports and Liberty Ships can no longer blockade (build 13, supply rule) [*]
 - Transports carry 1 land unit
 - Liberty Ship carries 2 land units [*]
+- Civilopedia (build 13): the Liberty Ship entry explains that it also stands for the amphibious tractors, amphibious tanks and landing craft of the American supply machine, and the Garrison entry says that Garrisons only defend and so cannot capture cities [*]
 - A transport that makes an amphibious assault or unloads onto an empty tile loses its remaining moves; unloading in a friendly port is free [DLL, still to code]
 - Healing per turn: 3 in enemy land, 6 in neutral land, 9 in friendly land, 12 in a city
 - Flak range 1 tile

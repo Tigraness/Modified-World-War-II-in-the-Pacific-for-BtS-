@@ -110,11 +110,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Tag>
-		<English>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere.</English>
-		<French>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere.</French>
-		<German>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere.</German>
-		<Italian>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere.</Italian>
-		<Spanish>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere.</Spanish>
+		<English>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere. Garrisons only defend: they cannot attack, so they cannot capture cities.</English>
+		<French>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere. Garrisons only defend: they cannot attack, so they cannot capture cities.</French>
+		<German>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere. Garrisons only defend: they cannot attack, so they cannot capture cities.</German>
+		<Italian>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere. Garrisons only defend: they cannot attack, so they cannot capture cities.</Italian>
+		<Spanish>[COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT] are lightly-trained infantry that are most useful defending forts and cities. Use them to hold key positions behind the lines while you send more experienced units elsewhere. Garrisons only defend: they cannot attack, so they cannot capture cities.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ATOMIC_BOMB_PEDIA</Tag>
@@ -382,7 +382,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIBERTY_SHIP_PEDIA</Tag>
-		<English>[TAB]Liberty ships were cargo ships built in the United States during World War II. Though British in conception, they were adapted by the U.S. as they were cheap and quick to build, and came to symbolize U.S. wartime industrial output. Based on vessels ordered by Britain to replace ships torpedoed by German U-boats, they were purchased for the U.S. fleet and for lend-lease provision to Britain. Eighteen American shipyards built 2,751 Libertys between 1941 and 1945, easily the largest number of ships produced to a single design.</English>
+		<English>[TAB]Liberty ships were cargo ships built in the United States during World War II. Though British in conception, they were adapted by the U.S. as they were cheap and quick to build, and came to symbolize U.S. wartime industrial output. Based on vessels ordered by Britain to replace ships torpedoed by German U-boats, they were purchased for the U.S. fleet and for lend-lease provision to Britain. Eighteen American shipyards built 2,751 Libertys between 1941 and 1945, easily the largest number of ships produced to a single design.[PARAGRAPH:2]In this game the Liberty Ship also stands for the rest of the American supply machine at the landings: the amphibious tractors, amphibious tanks, landing craft and landing gear that let the Allies put troops ashore almost anywhere. By 1944 an American soldier was backed by far more supplies than his Japanese opponent, which is why Liberty Ships are cheap and plentiful.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_I400_PEDIA</Tag>
