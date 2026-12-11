@@ -2876,9 +2876,9 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 		return NO_PLAYER;
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 13): a Radar Station keeps its tile with the nation that
-	// built it, whatever the culture around it, until the station is pillaged.
-	if (isOwned() && getImprovementType() != NO_IMPROVEMENT && getImprovementType() == getWW2RadarImprovement())
+	// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): a Radar Station or Fort keeps
+	// its tile with the nation that holds it, whatever the culture around it, until it is pillaged or destroyed.
+	if (isOwned() && isWW2ClaimImprovement(getImprovementType()))
 	{
 		return getOwnerINLINE();
 	}
@@ -5376,8 +5376,9 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 			CvEventReporter::getInstance().improvementDestroyed(eOldImprovement, getOwnerINLINE(), getX_INLINE(), getY_INLINE());
 		}
 
-		// WWII in the Pacific+ (Tigranes, build 13): once a Radar Station is gone, culture decides who owns its tile again.
-		if (eOldImprovement != NO_IMPROVEMENT && eOldImprovement == getWW2RadarImprovement())
+		// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): once a Radar Station or Fort is gone,
+		// culture decides who owns its tile again.
+		if (isWW2ClaimImprovement(eOldImprovement))
 		{
 			updateCulture(true, true);
 		}

@@ -2266,6 +2266,15 @@ ImprovementTypes getWW2FortImprovement()
 	return (ImprovementTypes)iFort;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 14): Radar Stations and Forts both claim their own tile:  */
+/* built on a neutral tile it becomes the builder's, the tile stays with its owner whatever the    */
+/* culture around it, a land combat unit that enters it captures it, and culture decides again    */
+/* once it is pillaged or destroyed. Two integer compares, no loop.                               */
+bool isWW2ClaimImprovement(ImprovementTypes eImprovement)
+{
+	return (eImprovement != NO_IMPROVEMENT && (eImprovement == getWW2RadarImprovement() || eImprovement == getWW2FortImprovement()));
+}
+
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): radar contacts seen during the enemy's turn.        */
 /* Each time a ship or plane enters a tile, the tiles within WW2_RADAR_RANGE of it are checked    */
@@ -2438,22 +2447,16 @@ void writeWW2RadarContacts(FDataStreamBase* pStream)
 	}
 }
 
-// WWII in the Pacific+ (Tigranes, build 13): a Radar Station placed on the scenario map on a tile
-// that no culture reaches belongs to the owner of the nearest city within 3 tiles.
-// Runs once when a new game starts: one pass over the map, 49 tiles checked per station.
+// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): a Radar Station or Fort placed
+// on the scenario map on a tile that no culture reaches belongs to the owner of the nearest city within 3 tiles.
+// Runs once when a new game starts: one pass over the map, 49 tiles checked per station or Fort.
 void assignWW2RadarStartOwners()
 {
-	ImprovementTypes eRadar = getWW2RadarImprovement();
-	if (eRadar == NO_IMPROVEMENT)
-	{
-		return;
-	}
-
 	CvMap& kMap = GC.getMapINLINE();
 	for (int iI = 0; iI < kMap.numPlotsINLINE(); iI++)
 	{
 		CvPlot* pPlot = kMap.plotByIndexINLINE(iI);
-		if (pPlot->getImprovementType() != eRadar || pPlot->isOwned())
+		if (!isWW2ClaimImprovement(pPlot->getImprovementType()) || pPlot->isOwned())
 		{
 			continue;
 		}

@@ -1502,7 +1502,7 @@
 			<iGoodyRange>0</iGoodyRange>
 			<iFeatureGrowth>0</iFeatureGrowth>
 			<iUpgradeTime>0</iUpgradeTime>
-			<iAirBombDefense>20</iAirBombDefense>
+			<iAirBombDefense>40</iAirBombDefense>
 			<iDefenseModifier>25</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>10</iPillageGold>

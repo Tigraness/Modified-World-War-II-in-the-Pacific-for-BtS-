@@ -6993,9 +6993,9 @@ bool CvUnit::build(BuildTypes eBuild)
 
 	if (bFinished)
 	{
-		// WWII in the Pacific+ (Tigranes, build 13): a Radar Station built on a neutral tile makes the
-		// tile the builder's, and it stays the builder's while the station stands (CvPlot::calculateCulturalOwner).
-		if (!plot()->isOwned() && plot()->getImprovementType() != NO_IMPROVEMENT && plot()->getImprovementType() == getWW2RadarImprovement())
+		// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): a Radar Station or Fort built
+		// on a neutral tile makes the tile the builder's, and it stays the builder's while it stands (CvPlot::calculateCulturalOwner).
+		if (!plot()->isOwned() && isWW2ClaimImprovement(plot()->getImprovementType()))
 		{
 			plot()->setOwner(getOwnerINLINE(), true, true);
 		}
@@ -9907,10 +9907,10 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			}
 		}
 
-		// WWII in the Pacific+ (Tigranes, build 13): a land combat unit that enters an enemy (or unowned)
-		// Radar Station captures it, and the tile changes owner. One check per move, no loop.
+		// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): a land combat unit that enters
+		// an enemy (or unowned) Radar Station or Fort captures it, and the tile changes owner. One check per move, no loop.
 		if (pNewCity == NULL && getDomainType() == DOMAIN_LAND && canFight() && !isNoCapture() && !isBarbarian()
-			&& pNewPlot->getImprovementType() != NO_IMPROVEMENT && pNewPlot->getImprovementType() == getWW2RadarImprovement()
+			&& isWW2ClaimImprovement(pNewPlot->getImprovementType())
 			&& pNewPlot->getOwnerINLINE() != getOwnerINLINE() && !pNewPlot->isCity()
 			&& (!pNewPlot->isOwned() || GET_TEAM(getTeam()).isAtWar(pNewPlot->getTeam())))
 		{
@@ -9918,7 +9918,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			pNewPlot->setOwner(getOwnerINLINE(), false, true);
 			if (eOldRadarOwner != NO_PLAYER)
 			{
-				gDLL->getInterfaceIFace()->addMessage(eOldRadarOwner, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_RADAR_LOST"), "AS2D_CULTUREFLIP", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pNewPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+				gDLL->getInterfaceIFace()->addMessage(eOldRadarOwner, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(pNewPlot->getImprovementType() == getWW2RadarImprovement() ? "TXT_KEY_WW2_RADAR_LOST" : "TXT_KEY_WW2_FORT_LOST"), "AS2D_CULTUREFLIP", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pNewPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
 			}
 		}
 

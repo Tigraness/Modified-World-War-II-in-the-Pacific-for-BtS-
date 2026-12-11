@@ -434,6 +434,14 @@
 		<Spanish>Enemy troops have captured one of your Radar Stations!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_FORT_LOST</Tag>
+		<English>Enemy troops have captured one of your Forts!</English>
+		<French>Enemy troops have captured one of your Forts!</French>
+		<German>Enemy troops have captured one of your Forts!</German>
+		<Italian>Enemy troops have captured one of your Forts!</Italian>
+		<Spanish>Enemy troops have captured one of your Forts!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING</Tag>
 		<English>Aerial Mining</English>
 		<French>Aerial Mining</French>
