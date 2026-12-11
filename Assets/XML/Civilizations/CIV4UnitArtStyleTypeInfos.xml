@@ -449,9 +449,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_2</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_FUKKAKU</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_FUKKAKU</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_FUKKAKU</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
