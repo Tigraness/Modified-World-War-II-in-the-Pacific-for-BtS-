@@ -10623,6 +10623,25 @@ void CvPlayerAI::AI_doCommerce()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 13), propaganda: Cinema, Stadium and Radio give happiness per espionage %.
+	// Work out the espionage % that would calm angry cities (one pass over our cities, capped at 20%).
+	int iPropagandaPercent = 0;
+	if (isCommerceFlexible(COMMERCE_ESPIONAGE) && getNumCities() > 0)
+	{
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			int iHappyPer = pLoopCity->getCommerceHappinessPer(COMMERCE_ESPIONAGE);
+			if (iHappyPer > 0)
+			{
+				iPropagandaPercent += ((pLoopCity->angryPopulation() * 100) / iHappyPer);
+			}
+		}
+
+		iPropagandaPercent /= getNumCities();
+		iPropagandaPercent -= (iPropagandaPercent % std::max(1, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS")));
+		iPropagandaPercent = std::min(iPropagandaPercent, 20);
+	}
+
 	if (isCommerceFlexible(COMMERCE_RESEARCH))
 	{
 		if ((isNoResearchAvailable() || AI_isDoStrategy(AI_STRATEGY_CULTURE4)) && !bFirstTech)
@@ -10736,6 +10755,20 @@ void CvPlayerAI::AI_doCommerce()
 		}
 	}
 	
+	// WWII in the Pacific+ (Tigranes, build 13), propaganda: raise espionage to the % worked out above, taken from research.
+	// At most 20 / increment steps, so the loop always ends.
+	if (iPropagandaPercent > 0)
+	{
+		int iStep = std::max(1, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+		int iGuard = 0;
+		while (getCommercePercent(COMMERCE_ESPIONAGE) < iPropagandaPercent && getCommercePercent(COMMERCE_RESEARCH) >= iStep && iGuard < 100)
+		{
+			changeCommercePercent(COMMERCE_RESEARCH, -iStep);
+			changeCommercePercent(COMMERCE_ESPIONAGE, iStep);
+			iGuard++;
+		}
+	}
+
 	if (!bFirstTech && (getGold() < iGoldTarget) && (getCommercePercent(COMMERCE_RESEARCH) > 40))
 	{
 		bool bHurryGold = false;

@@ -363,11 +363,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_THEATRE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of culture spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</English>
-		<French>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of culture spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</French>
-		<German>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of culture spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</German>
-		<Italian>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of culture spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</Italian>
-		<Spanish>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of culture spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</Spanish>
+		<English>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</English>
+		<French>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</French>
+		<German>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_THEATRE_PEDIA</Tag>
