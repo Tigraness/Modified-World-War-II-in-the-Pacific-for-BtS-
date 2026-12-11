@@ -214,6 +214,7 @@ Shqype
 snipperrabbit
 fk2006
 SirLamphead
+Leoreth (rubber resource art from Dawn of Civilization)
 The Hearts of Iron 2 CORE Project
 The Pacific War Online Encyclopedia by Kent G. Budge
 WWII Orders of Battle by Dr. Leo Niehorster

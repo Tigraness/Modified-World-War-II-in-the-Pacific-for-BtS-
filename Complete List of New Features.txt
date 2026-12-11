@@ -184,6 +184,7 @@ RESOURCES
 - Rubber resource
 - Nuclear Fuel resource
 - Oil and Uranium matter more than in normal BtS: oil fuels ships, planes and tanks, and Uranium leads to Nuclear Fuel and the atomic bomb
+- Rubber (build 13): its own rubber-tree model and button by Leoreth, from Dawn of Civilization, instead of the Sugar art. The mod now carries the stock BtS bonus art file with this one entry added [*]
 
 SCRIPTED EVENTS
 - Event pop-ups show their archive photo above the text again (Gaius's <EventArt>, read by the new DLL) [DLL] [*]

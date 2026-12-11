@@ -1684,7 +1684,7 @@
 			<Description>Rubber</Description>
 			<Civilopedia>TXT_KEY_BONUS_RUBBER_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_RUSH</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_SUGAR</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_RUBBER</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>TECH_CONSTRUCTION_ENGINEERING</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
