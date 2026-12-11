@@ -13,6 +13,9 @@ import CvUtil
 
 from CvPythonExtensions import *
 
+gc = CyGlobalContext()
+localText = CyTranslator()
+
 import CvWWIIEventManager
 
 normalEventManager = CvWWIIEventManager.CvWWIIEventManager()
@@ -36,6 +39,7 @@ def beginEvent(context, argsList=-1):
 # Called by the DLL when a human nation's turn begins. lContacts holds one number per tile where its
 # Radar Stations saw enemies: plot index * 16 + ships * 4 + planes (each 0 to 3). The nation's old radar
 # signs are removed first; its own signs are never touched (a radar sign is made only of * and .).
+# Where the nation's own sign stands on a contact tile, the contact goes to the message log instead.
 RADAR_SHIP = "*"
 RADAR_PLANE = "."
 
@@ -45,7 +49,7 @@ def isRadarCaption(szCaption):
 	for c in szCaption:
 		if c not in "*. ":
 			return False
-	return True
+	return ("*" in szCaption) or ("." in szCaption)
 
 def radarSigns(argsList):
 	try:
@@ -68,8 +72,6 @@ def radarSigns(argsList):
 		for i in range(iCount):
 			iCode = lContacts[i]
 			pPlot = cmap.plotByIndex(iCode / 16)
-			if (pPlot.getX(), pPlot.getY()) in lOwn:
-				continue
 			iShips = (iCode / 4) % 4
 			iPlanes = iCode % 4
 			lParts = []
@@ -77,7 +79,17 @@ def radarSigns(argsList):
 				lParts.append(" ".join([RADAR_SHIP] * iShips))
 			if iPlanes > 0:
 				lParts.append(" ".join([RADAR_PLANE] * iPlanes))
-			engine.addSign(pPlot, iPlayer, "  ".join(lParts))
+			szRadar = "  ".join(lParts)
+			if (pPlot.getX(), pPlot.getY()) in lOwn:
+				# The nation's own sign stands on this tile and only one sign per nation fits there, so the
+				# contact goes to the message log instead, with an arrow to the tile. The own sign stays.
+				iRadar = gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION")
+				szIcon = ""
+				if iRadar >= 0:
+					szIcon = gc.getImprovementInfo(iRadar).getButton()
+				CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_RADAR_UNDER_SIGN", (szRadar,)), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, szIcon, gc.getInfoTypeForString("COLOR_YELLOW"), pPlot.getX(), pPlot.getY(), True, True)
+				continue
+			engine.addSign(pPlot, iPlayer, szRadar)
 	except:
 		import traceback
 		traceback.print_exc()
