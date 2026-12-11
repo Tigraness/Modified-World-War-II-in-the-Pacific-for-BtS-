@@ -2857,6 +2857,13 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 		return NO_PLAYER;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 13): a Radar Station keeps its tile with the nation that
+	// built it, whatever the culture around it, until the station is pillaged.
+	if (isOwned() && getImprovementType() != NO_IMPROVEMENT && getImprovementType() == getWW2RadarImprovement())
+	{
+		return getOwnerINLINE();
+	}
+
 	iBestCulture = 0;
 	eBestPlayer = NO_PLAYER;
 
@@ -5342,6 +5349,12 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		if (getImprovementType() == NO_IMPROVEMENT)
 		{
 			CvEventReporter::getInstance().improvementDestroyed(eOldImprovement, getOwnerINLINE(), getX_INLINE(), getY_INLINE());
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 13): once a Radar Station is gone, culture decides who owns its tile again.
+		if (eOldImprovement != NO_IMPROVEMENT && eOldImprovement == getWW2RadarImprovement())
+		{
+			updateCulture(true, true);
 		}
 
 		CvCity* pWorkingCity = getWorkingCity();

@@ -2208,3 +2208,21 @@ void getUnitAIString(CvWString& szString, UnitAITypes eUnitAI)
 	default: szString = CvWString::format(L"unknown(%d)", eUnitAI); break;
 	}
 }
+
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): looks up IMPROVEMENT_RADAR_STATION once and keeps  */
+/* it, so the radar rules cost a single number comparison wherever they are checked.             */
+/************************************************************************************************/
+ImprovementTypes getWW2RadarImprovement()
+{
+	static int iRadar = -2;
+	if (iRadar == -2)
+	{
+		if (GC.getNumImprovementInfos() == 0)
+		{
+			return NO_IMPROVEMENT; // XML not loaded yet: look again next time
+		}
+		iRadar = GC.getInfoTypeForString("IMPROVEMENT_RADAR_STATION", true);
+	}
+	return (ImprovementTypes)iRadar;
+}

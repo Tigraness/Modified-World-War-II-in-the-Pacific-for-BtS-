@@ -6985,6 +6985,13 @@ bool CvUnit::build(BuildTypes eBuild)
 
 	if (bFinished)
 	{
+		// WWII in the Pacific+ (Tigranes, build 13): a Radar Station built on a neutral tile makes the
+		// tile the builder's, and it stays the builder's while the station stands (CvPlot::calculateCulturalOwner).
+		if (!plot()->isOwned() && plot()->getImprovementType() != NO_IMPROVEMENT && plot()->getImprovementType() == getWW2RadarImprovement())
+		{
+			plot()->setOwner(getOwnerINLINE(), true, true);
+		}
+
 		if (GC.getBuildInfo(eBuild).isKill())
 		{
 			kill(true);

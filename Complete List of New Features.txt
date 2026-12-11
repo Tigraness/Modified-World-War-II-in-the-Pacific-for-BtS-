@@ -98,6 +98,7 @@ NAVAL WAR
 - Submarines carry 1 spy
 - Ships cannot enter fort tiles
 - Radar promotion: +1 sight for ships
+- Radar Station (build 13): an improvement that Workers, Seabees and Korean Laborers can build with Naval Artillery Radar, on their own land or on a neutral tile; a station on a neutral tile makes the tile the builder's, and the tile stays the builder's whatever the culture around it until the station is pillaged. At the start of each of your turns, after every other nation has moved, it reports enemy ships and planes on the 8 tiles around it and its own tile (WW2_RADAR_RANGE, 1 = 3x3) with a sign on each tile: * per ship, . per plane, up to 3 each, never naming the type. Planes count on carriers too; submarines it cannot see are not reported. Old radar signs are replaced each turn; your own signs are left alone. Human nations only, as the AI cannot read signs. 3D model 'Radar Station' by asioasioasio (CFC), a hut with a turning radar array, used unchanged; button from the radar promotion. Civilopedia: Improvements, Radar Station [DLL] [*] [needs test]
 
 LAND WAR AND LOGISTICS
 - Supply rule (build 13): a city not connected to its capital by the trade network (roads, rivers, coast and ocean; broken by enemy land, enemy waters and blockading warships or submarines) is cut off. After 2 turns cut off it starves: land combat units inside lose 5% health per turn, down to 50% at worst, and do not heal. The capital and Air Transport cities are always supplied. Event log lines and a "Cut off: N turns" line in the city hover; Civilopedia: Game Concepts, Supply. Ruijin, Foochow, Kashgar and Urumtsi start cut off. Defines WW2_SUPPLY_GRACE_TURNS, WW2_STARVE_DAMAGE, WW2_STARVE_MAX_DAMAGE. Build 13 saves do not load in build 12 [DLL] [*] [needs test]
@@ -231,7 +232,6 @@ STILL TO BE CODED IN THE NEW DLL
 - Ships repair only in port
 - Surprise is lost after any combat mission
 - Check that naval aircraft still hit carriers first
-- Radar Station improvement, buildable on neutral tiles too (build 13: art only so far). 3D model 'Radar Station' by asioasioasio (CFC), a hut with a turning radar array, used unchanged; button from the radar promotion. No rule uses it yet [*]
 
 PLANNED BY GAIUS, NEVER RELEASED
 - Fuel and supply for units cut off from their capital (supply part done in build 13, see Land war and logistics)

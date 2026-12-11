@@ -9701,6 +9701,107 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 }
 
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): radar stations.                                    */
+/* Checked once per turn, when a human nation's turn begins, so every other nation has just       */
+/* ended its own turn. Each of the nation's Radar Stations looks at the tiles within             */
+/* WW2_RADAR_RANGE of it (1 = the 3x3 box around the station) and counts the ships and planes of  */
+/* nations at war with it, never their types: planes based on the tile, aboard carriers          */
+/* included; ships not carried as cargo. Units hidden from the nation, like submerged submarines  */
+/* nobody is hunting, are not counted. Counts stop at 3. Python (CvEventInterface.radarSigns)    */
+/* then swaps the nation's old radar signs for new ones: * per ship, . per plane.                */
+/* Cost: one pass over the map comparing a number per tile, then at most 49 tiles per station.   */
+/* Every loop has a fixed end, so nothing here can run on.                                       */
+/************************************************************************************************/
+static void doWW2RadarSigns(const CvPlayer& kPlayer)
+{
+	ImprovementTypes eRadar = getWW2RadarImprovement();
+	if (eRadar == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	int iRange = 1;
+	GC.getDefinesVarSystem()->GetValue("WW2_RADAR_RANGE", iRange);
+	iRange = std::max(0, std::min(3, iRange));
+
+	PlayerTypes ePlayer = kPlayer.getID();
+	TeamTypes eTeam = kPlayer.getTeam();
+	CvMap& kMap = GC.getMapINLINE();
+	std::vector<int> aiContacts;	// plot index * 16 + ships * 4 + planes
+	std::vector<bool> abCounted;	// tiles already counted, as stations close together share tiles
+
+	for (int iI = 0; iI < kMap.numPlotsINLINE(); ++iI)
+	{
+		CvPlot* pStation = kMap.plotByIndexINLINE(iI);
+		if (pStation->getImprovementType() != eRadar || pStation->getOwnerINLINE() != ePlayer)
+		{
+			continue;
+		}
+		if (abCounted.empty())
+		{
+			abCounted.resize(kMap.numPlotsINLINE(), false);
+		}
+
+		for (int iDX = -iRange; iDX <= iRange; ++iDX)
+		{
+			for (int iDY = -iRange; iDY <= iRange; ++iDY)
+			{
+				CvPlot* pLoopPlot = plotXY(pStation->getX_INLINE(), pStation->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL)
+				{
+					continue;
+				}
+				int iIndex = kMap.plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				if (abCounted[iIndex])
+				{
+					continue;
+				}
+				abCounted[iIndex] = true;
+
+				int iShips = 0;
+				int iPlanes = 0;
+				CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+				while (pUnitNode != NULL && (iShips < 3 || iPlanes < 3))
+				{
+					CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+					pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+					if (pLoopUnit == NULL || !GET_TEAM(eTeam).isAtWar(pLoopUnit->getTeam()) || pLoopUnit->isInvisible(eTeam, false))
+					{
+						continue;
+					}
+					if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo())
+					{
+						iShips = std::min(3, iShips + 1);
+					}
+					else if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+					{
+						iPlanes = std::min(3, iPlanes + 1);
+					}
+				}
+				if (iShips > 0 || iPlanes > 0)
+				{
+					aiContacts.push_back(iIndex * 16 + iShips * 4 + iPlanes);
+				}
+			}
+		}
+	}
+
+	// Always call, even with no stations left, so the signs of a pillaged station are cleared.
+	int iCount = (int)aiContacts.size();
+	if (iCount == 0)
+	{
+		aiContacts.push_back(-1);
+	}
+	CyArgsList argsList;
+	argsList.add((int)ePlayer);
+	argsList.add(iCount);
+	argsList.add(&aiContacts[0], (int)aiContacts.size());
+	long lResult = 0;
+	gDLL->getPythonIFace()->callFunction(PYEventModule, "radarSigns", argsList.makeFunctionArgs(), &lResult);
+}
+
+
 void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 {
 	int iI;
@@ -9780,11 +9881,17 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 
 				doWarnings();
 
+				// WWII in the Pacific+ (Tigranes, build 13): radar contact signs, human nations only
+				if (isHuman() && isAlive() && (GC.getGameINLINE().getElapsedGameTurns() > 0))
+				{
+					doWW2RadarSigns(*this);
+				}
+
 // WWII Pacific+ (Tigranes) - pipeline test START
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 13 (nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 13 (nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces, radar stations)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}

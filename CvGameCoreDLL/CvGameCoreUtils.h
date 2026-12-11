@@ -354,4 +354,7 @@ void getMissionTypeString(CvWString& szString, MissionTypes eMissionType);
 void getMissionAIString(CvWString& szString, MissionAITypes eMissionAI);
 void getUnitAIString(CvWString& szString, UnitAITypes eUnitAI);
 
+// WWII in the Pacific+ (Tigranes, build 13): the Radar Station improvement, or NO_IMPROVEMENT
+ImprovementTypes getWW2RadarImprovement();
+
 #endif

@@ -214,4 +214,9 @@
 		<DefineName>WW2_STARVE_MAX_DAMAGE</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 13): Radar Station reach in tiles around the station. 1 = the 3x3 box, 2 = 5x5, 3 = 7x7 (the most allowed). -->
+	<Define>
+		<DefineName>WW2_RADAR_RANGE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>
