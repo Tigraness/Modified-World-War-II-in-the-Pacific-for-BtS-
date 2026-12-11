@@ -204,6 +204,7 @@ AI
 - The AI airlifts (build 12): combat units standing in one of the four Air Transport cities are flown to the own city that most needs them (under threat or short of defenders, weighted by size and by the walk saved), so Chinese reinforcements at Dinjan fly the Hump instead of marching through the jungle. Only units in those four cities are checked, so it costs no speed [DLL] [*] [needs test]
 
 INTERFACE AND TEXT
+- Historical unit names fixed (build 13): no more Python error popup when a nation runs out of names for a unit type, or has no list for it. The naming code was rewritten as one short table: each unit type takes the next name from its nation's list, and keeps its normal name once the list runs out [*] [needs test]
 - WWII-themed interface and new unit art
 - Civilopedia articles for the scenario's units, buildings and concepts
 - Missing DCM 2.6 text added, including the Port Airbomb button name, which never existed [*]

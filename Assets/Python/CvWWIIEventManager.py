@@ -820,7 +820,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		if(len(unit.getNameNoDesc()) == 0): # Rename units with no names
 			# Pass the civilization, unit type and counter along to the renamer
-			unit.setName(CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount))
+			szName = CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount)
+			if len(szName) > 0: # an empty name keeps the stock name (build 13)
+				unit.setName(szName)
 		
 
 
@@ -838,7 +840,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		
 		if(len(pUnit.getNameNoDesc()) == 0):
 			# Pass the civilization and unit type along to the renamer
-			pUnit.setName(CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount))
+			szName = CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount)
+			if len(szName) > 0: # an empty name keeps the stock name (build 13)
+				pUnit.setName(szName)
 
 
 
