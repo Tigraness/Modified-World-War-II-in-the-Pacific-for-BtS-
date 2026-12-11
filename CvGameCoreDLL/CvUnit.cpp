@@ -54,21 +54,27 @@ static bool hasWW2Surprise(const CvUnit* pUnit)
 }
 
 /************************************************************************************************/
-/* WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Units with PROMOTION_FUKKAKU     */
-/* (Japan's Fukkaku Garrison) fought from caves and tunnels that bombardment barely touched: air  */
+/* WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Japan's Fukkaku Garrison         */
+/* (UNIT_MACHINE_GUN_2) fought from caves and tunnels that bombardment barely touched: air        */
 /* strikes, naval and artillery ranged fire, opportunity fire and collateral damage cannot take  */
 /* them below WW2_FUKKAKU_MIN_HEALTH (75%) health. Direct attacks are not limited.               */
 /************************************************************************************************/
-static bool hasWW2Fukkaku(const CvUnit* pUnit)
+// The ability belongs to the unit type itself, so it shows in the Civilopedia under the unit (no promotion).
+bool isWW2FukkakuUnit(UnitTypes eUnit)
 {
-	static PromotionTypes eFukkaku = NO_PROMOTION;
+	static UnitTypes eFukkaku = NO_UNIT;
 	static bool bLookedUp = false;
 	if (!bLookedUp)
 	{
-		eFukkaku = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_FUKKAKU", true);
+		eFukkaku = (UnitTypes)GC.getInfoTypeForString("UNIT_MACHINE_GUN_2", true);
 		bLookedUp = true;
 	}
-	return (eFukkaku != NO_PROMOTION && pUnit->isHasPromotion(eFukkaku));
+	return (eFukkaku != NO_UNIT && eUnit == eFukkaku);
+}
+
+static bool hasWW2Fukkaku(const CvUnit* pUnit)
+{
+	return isWW2FukkakuUnit(pUnit->getUnitType());
 }
 
 // Returns the damage pVictim may end up with from bombardment, given the damage it would get.

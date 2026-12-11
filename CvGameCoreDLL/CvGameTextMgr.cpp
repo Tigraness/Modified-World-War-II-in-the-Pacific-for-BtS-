@@ -908,6 +908,12 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(gDLL->getText("TXT_KEY_UNIT_PARADROP_RANGE", pUnit->getDropRange()));
 		}
 
+		if (isWW2FukkakuUnit(pUnit->getUnitType()))
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_UNIT_WW2_FUKKAKU_HELP"));
+		}
+
 		if (pUnit->hillsAttackModifier() == pUnit->hillsDefenseModifier())
 		{
 			if (pUnit->hillsAttackModifier() != 0)
@@ -5580,6 +5586,12 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CANNOT_CAPTURE"));
+	}
+
+	if (isWW2FukkakuUnit(eUnit))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WW2_FUKKAKU_HELP"));
 	}
 
 	if (GC.getUnitInfo(eUnit).isRivalTerritory())
