@@ -1,6 +1,8 @@
 #include "CvGameCoreDLL.h"
 #include "CvGameCoreUtils.h"
 #include <algorithm>
+#include <set>
+#include "FVariableSystem.h"
 #include "CvUnit.h"
 #include "CvGameAI.h"
 #include "CvPlayerAI.h"
@@ -2225,4 +2227,123 @@ ImprovementTypes getWW2RadarImprovement()
 		iRadar = GC.getInfoTypeForString("IMPROVEMENT_RADAR_STATION", true);
 	}
 	return (ImprovementTypes)iRadar;
+}
+
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): radar contacts seen during the enemy's turn.        */
+/* Each time a ship or plane enters a tile, the tiles within WW2_RADAR_RANGE of it are checked    */
+/* for a human nation's Radar Station at war with the unit's nation (9 tiles at range 1). If one */
+/* is found and the unit is not hidden from that nation, the contact is remembered: station      */
+/* owner, tile, ship or plane, and the unit itself, so a unit passing the same tile twice counts */
+/* once. When that nation's turn begins its contacts are turned into signs and forgotten.        */
+/* Land units leave at the first check. Nothing here loops over the whole map.                   */
+/* The record is not saved: loading a save made during another nation's turn starts it empty.   */
+/************************************************************************************************/
+typedef std::pair<int, std::pair<int, int> > WW2RadarKey;	// ((player, tile, ship?), (unit owner, unit id))
+static std::set<WW2RadarKey> s_aWW2RadarContacts;
+static const int WW2_RADAR_PLAYER_SPAN = 0x200000;	// tiles (under 2^20) * 2 for ship or plane
+
+int getWW2RadarRange()
+{
+	static int iRange = -1;
+	if (iRange < 0)
+	{
+		int iValue = 1;
+		GC.getDefinesVarSystem()->GetValue("WW2_RADAR_RANGE", iValue);
+		iRange = std::max(0, std::min(3, iValue));
+	}
+	return iRange;
+}
+
+void noteWW2RadarContact(PlayerTypes eRadarPlayer, int iPlotIndex, const CvUnit* pUnit)
+{
+	bool bShip = (pUnit->getDomainType() == DOMAIN_SEA && !pUnit->isCargo());
+	if (!bShip && pUnit->getDomainType() != DOMAIN_AIR)
+	{
+		return;
+	}
+	int iKey = eRadarPlayer * WW2_RADAR_PLAYER_SPAN + iPlotIndex * 2 + (bShip ? 1 : 0);
+	s_aWW2RadarContacts.insert(WW2RadarKey(iKey, std::pair<int, int>(pUnit->getOwnerINLINE(), pUnit->getID())));
+}
+
+void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot)
+{
+	if (pUnit == NULL || pPlot == NULL)
+	{
+		return;
+	}
+	DomainTypes eDomain = pUnit->getDomainType();
+	if (eDomain != DOMAIN_AIR && (eDomain != DOMAIN_SEA || pUnit->isCargo()))
+	{
+		return;
+	}
+	ImprovementTypes eRadar = getWW2RadarImprovement();
+	if (eRadar == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	int iRange = getWW2RadarRange();
+	int iPlotIndex = GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	for (int iDX = -iRange; iDX <= iRange; ++iDX)
+	{
+		for (int iDY = -iRange; iDY <= iRange; ++iDY)
+		{
+			CvPlot* pStation = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pStation == NULL || pStation->getImprovementType() != eRadar || !pStation->isOwned())
+			{
+				continue;
+			}
+			PlayerTypes eRadarPlayer = pStation->getOwnerINLINE();
+			TeamTypes eRadarTeam = pStation->getTeam();
+			if (!GET_PLAYER(eRadarPlayer).isHuman() || !GET_TEAM(eRadarTeam).isAtWar(pUnit->getTeam()) || pUnit->isInvisible(eRadarTeam, false))
+			{
+				continue;
+			}
+			noteWW2RadarContact(eRadarPlayer, iPlotIndex, pUnit);
+		}
+	}
+}
+
+void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts)
+{
+	std::set<WW2RadarKey>::iterator itBegin = s_aWW2RadarContacts.lower_bound(WW2RadarKey(eRadarPlayer * WW2_RADAR_PLAYER_SPAN, std::pair<int, int>(-1, -1)));
+	std::set<WW2RadarKey>::iterator itEnd = s_aWW2RadarContacts.lower_bound(WW2RadarKey((eRadarPlayer + 1) * WW2_RADAR_PLAYER_SPAN, std::pair<int, int>(-1, -1)));
+
+	int iCurrentPlot = -1;
+	int iShips = 0;
+	int iPlanes = 0;
+	for (std::set<WW2RadarKey>::iterator it = itBegin; it != itEnd; ++it)
+	{
+		int iLocal = it->first - eRadarPlayer * WW2_RADAR_PLAYER_SPAN;
+		int iPlot = iLocal / 2;
+		if (iPlot != iCurrentPlot)
+		{
+			if (iCurrentPlot >= 0)
+			{
+				aiContacts.push_back(iCurrentPlot * 16 + iShips * 4 + iPlanes);
+			}
+			iCurrentPlot = iPlot;
+			iShips = 0;
+			iPlanes = 0;
+		}
+		if (iLocal % 2 == 1)
+		{
+			iShips = std::min(3, iShips + 1);
+		}
+		else
+		{
+			iPlanes = std::min(3, iPlanes + 1);
+		}
+	}
+	if (iCurrentPlot >= 0)
+	{
+		aiContacts.push_back(iCurrentPlot * 16 + iShips * 4 + iPlanes);
+	}
+	s_aWW2RadarContacts.erase(itBegin, itEnd);
+}
+
+void clearWW2RadarContacts()
+{
+	s_aWW2RadarContacts.clear();
 }

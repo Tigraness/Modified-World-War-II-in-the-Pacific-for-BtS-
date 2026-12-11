@@ -9920,6 +9920,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 		pNewPlot->addUnit(this, bUpdate && !hasCargo());
 
+		// WWII in the Pacific+ (Tigranes, build 13): a ship or plane entering a tile near an enemy Radar Station is noted
+		recordWW2RadarContact(this, pNewPlot);
+
 		pNewPlot->area()->changeUnitsPerPlayer(getOwnerINLINE(), 1);
 		pNewPlot->area()->changePower(getOwnerINLINE(), m_pUnitInfo->getPowerValue());
 

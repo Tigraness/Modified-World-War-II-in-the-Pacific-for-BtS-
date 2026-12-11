@@ -9703,15 +9703,15 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): radar stations.                                    */
-/* Checked once per turn, when a human nation's turn begins, so every other nation has just       */
-/* ended its own turn. Each of the nation's Radar Stations looks at the tiles within             */
-/* WW2_RADAR_RANGE of it (1 = the 3x3 box around the station) and counts the ships and planes of  */
-/* nations at war with it, never their types: planes based on the tile, aboard carriers          */
-/* included; ships not carried as cargo. Units hidden from the nation, like submerged submarines  */
-/* nobody is hunting, are not counted. Counts stop at 3. Python (CvEventInterface.radarSigns)    */
-/* then swaps the nation's old radar signs for new ones: * per ship, . per plane.                */
-/* Cost: one pass over the map comparing a number per tile, then at most 49 tiles per station.   */
-/* Every loop has a fixed end, so nothing here can run on.                                       */
+/* While other nations move, every enemy ship or plane that enters a tile within WW2_RADAR_RANGE  */
+/* of a human nation's Radar Station (1 = the 3x3 box) is noted (recordWW2RadarContact). When     */
+/* that nation's turn begins, the enemy ships and planes standing in range now are added, and    */
+/* each tile gets a count of the different ships and planes seen there, stopping at 3, never     */
+/* their types. Planes count aboard carriers; units hidden from the nation, like submerged       */
+/* submarines nobody is hunting, do not count. Python (CvEventInterface.radarSigns) then swaps   */
+/* the nation's old radar signs for new ones: * per ship, . per plane.                          */
+/* Cost: one pass over the map comparing a number per tile, at most 49 tiles per station, and    */
+/* the contacts noted this round. Every loop has a fixed end, so nothing here can run on.        */
 /************************************************************************************************/
 static void doWW2RadarSigns(const CvPlayer& kPlayer)
 {
@@ -9721,15 +9721,11 @@ static void doWW2RadarSigns(const CvPlayer& kPlayer)
 		return;
 	}
 
-	int iRange = 1;
-	GC.getDefinesVarSystem()->GetValue("WW2_RADAR_RANGE", iRange);
-	iRange = std::max(0, std::min(3, iRange));
-
+	int iRange = getWW2RadarRange();
 	PlayerTypes ePlayer = kPlayer.getID();
 	TeamTypes eTeam = kPlayer.getTeam();
 	CvMap& kMap = GC.getMapINLINE();
-	std::vector<int> aiContacts;	// plot index * 16 + ships * 4 + planes
-	std::vector<bool> abCounted;	// tiles already counted, as stations close together share tiles
+	std::vector<bool> abCounted;	// tiles already looked at, as stations close together share tiles
 
 	for (int iI = 0; iI < kMap.numPlotsINLINE(); ++iI)
 	{
@@ -9759,33 +9755,22 @@ static void doWW2RadarSigns(const CvPlayer& kPlayer)
 				}
 				abCounted[iIndex] = true;
 
-				int iShips = 0;
-				int iPlanes = 0;
 				CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
-				while (pUnitNode != NULL && (iShips < 3 || iPlanes < 3))
+				while (pUnitNode != NULL)
 				{
 					CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 					pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-					if (pLoopUnit == NULL || !GET_TEAM(eTeam).isAtWar(pLoopUnit->getTeam()) || pLoopUnit->isInvisible(eTeam, false))
+					if (pLoopUnit != NULL && GET_TEAM(eTeam).isAtWar(pLoopUnit->getTeam()) && !pLoopUnit->isInvisible(eTeam, false))
 					{
-						continue;
+						noteWW2RadarContact(ePlayer, iIndex, pLoopUnit);
 					}
-					if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo())
-					{
-						iShips = std::min(3, iShips + 1);
-					}
-					else if (pLoopUnit->getDomainType() == DOMAIN_AIR)
-					{
-						iPlanes = std::min(3, iPlanes + 1);
-					}
-				}
-				if (iShips > 0 || iPlanes > 0)
-				{
-					aiContacts.push_back(iIndex * 16 + iShips * 4 + iPlanes);
 				}
 			}
 		}
 	}
+
+	std::vector<int> aiContacts;	// plot index * 16 + ships * 4 + planes
+	takeWW2RadarContacts(ePlayer, aiContacts);
 
 	// Always call, even with no stations left, so the signs of a pillaged station are cleared.
 	int iCount = (int)aiContacts.size();

@@ -413,6 +413,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	// Uninit class
 	uninit();
 
+	clearWW2RadarContacts(); // WWII in the Pacific+ (build 13): radar contacts belong to one game
+
 	m_iElapsedGameTurns = 0;
 	m_iStartTurn = 0;
 	m_iStartYear = 0;
