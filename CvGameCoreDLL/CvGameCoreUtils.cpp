@@ -2229,6 +2229,21 @@ ImprovementTypes getWW2RadarImprovement()
 	return (ImprovementTypes)iRadar;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 13): the same for IMPROVEMENT_FORT. */
+ImprovementTypes getWW2FortImprovement()
+{
+	static int iFort = -2;
+	if (iFort == -2)
+	{
+		if (GC.getNumImprovementInfos() == 0)
+		{
+			return NO_IMPROVEMENT; // XML not loaded yet: look again next time
+		}
+		iFort = GC.getInfoTypeForString("IMPROVEMENT_FORT", true);
+	}
+	return (ImprovementTypes)iFort;
+}
+
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): radar contacts seen during the enemy's turn.        */
 /* Each time a ship or plane enters a tile, the tiles within WW2_RADAR_RANGE of it are checked    */

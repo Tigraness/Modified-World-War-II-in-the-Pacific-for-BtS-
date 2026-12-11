@@ -2230,6 +2230,25 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 			return false;
 		}
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): no Fort next to another Fort and no Radar Station  */
+/* next to another Radar Station (a Fort next to a station is fine). Only these two builds look  */
+/* at the 8 neighbouring tiles, so the cost is 8 comparisons per check. The button still shows  */
+/* (greyed out); human players and the AI are both stopped here.                                 */
+/************************************************************************************************/
+		if (!bTestVisible && (eImprovement == getWW2FortImprovement() || eImprovement == getWW2RadarImprovement()))
+		{
+			for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+			{
+				CvPlot* pAdjacent = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iDir);
+				if (pAdjacent != NULL && pAdjacent->getImprovementType() == eImprovement)
+				{
+					return false;
+				}
+			}
+		}
+/************************************************************************************************/
+
 		if (getImprovementType() != NO_IMPROVEMENT)
 		{
 			if (GC.getImprovementInfo(getImprovementType()).isPermanent())

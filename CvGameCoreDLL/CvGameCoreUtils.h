@@ -356,6 +356,7 @@ void getUnitAIString(CvWString& szString, UnitAITypes eUnitAI);
 
 // WWII in the Pacific+ (Tigranes, build 13): the Radar Station improvement, or NO_IMPROVEMENT
 ImprovementTypes getWW2RadarImprovement();
+ImprovementTypes getWW2FortImprovement();
 int getWW2RadarRange();
 void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot);
 void noteWW2RadarContact(PlayerTypes eRadarPlayer, int iPlotIndex, const CvUnit* pUnit);
