@@ -2555,6 +2555,11 @@ void CvGame::nextActivePlayer(bool bForward)
 			GET_PLAYER(getActivePlayer()).setTurnActive(false, false);
 			GET_PLAYER(eNewPlayer).setTurnActive(true, false);
 			setActivePlayer(eNewPlayer, true);
+			// WWII in the Pacific+ (Tigranes, build 13): show the radar contacts of the nation just taken over
+			if (getElapsedGameTurns() > 0)
+			{
+				doWW2RadarSigns(GET_PLAYER(eNewPlayer));
+			}
 			break;
 		}
 	}

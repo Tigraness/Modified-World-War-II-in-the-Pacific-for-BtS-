@@ -2247,10 +2247,12 @@ ImprovementTypes getWW2FortImprovement()
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): radar contacts seen during the enemy's turn.        */
 /* Each time a ship or plane enters a tile, the tiles within WW2_RADAR_RANGE of it are checked    */
-/* for a human nation's Radar Station at war with the unit's nation (9 tiles at range 1). If one */
+/* for any nation's Radar Station at war with the unit's nation (9 tiles at range 1). If one     */
 /* is found and the unit is not hidden from that nation, the contact is remembered: station      */
 /* owner, tile, ship or plane, and the unit itself, so a unit passing the same tile twice counts */
-/* once. When that nation's turn begins its contacts are turned into signs and forgotten.        */
+/* once. When that nation's turn begins its contacts are turned into signs (human nations) or    */
+/* simply forgotten (AI nations). Taking control of a nation with the debug player switch shows  */
+/* its contacts at once, so a test can watch an AI nation's stations.                           */
 /* Land units leave at the first check. Nothing here loops over the whole map.                   */
 /* The record is not saved: loading a save made during another nation's turn starts it empty.   */
 /************************************************************************************************/
@@ -2311,7 +2313,7 @@ void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot)
 			}
 			PlayerTypes eRadarPlayer = pStation->getOwnerINLINE();
 			TeamTypes eRadarTeam = pStation->getTeam();
-			if (!GET_PLAYER(eRadarPlayer).isHuman() || !GET_TEAM(eRadarTeam).isAtWar(pUnit->getTeam()) || pUnit->isInvisible(eRadarTeam, false))
+			if (!GET_TEAM(eRadarTeam).isAtWar(pUnit->getTeam()) || pUnit->isInvisible(eRadarTeam, false))
 			{
 				continue;
 			}

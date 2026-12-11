@@ -9704,8 +9704,8 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): radar stations.                                    */
 /* While other nations move, every enemy ship or plane that enters a tile within WW2_RADAR_RANGE  */
-/* of a human nation's Radar Station (1 = the 3x3 box) is noted (recordWW2RadarContact). When     */
-/* that nation's turn begins, the enemy ships and planes standing in range now are added, and    */
+/* of a nation's Radar Station (1 = the 3x3 box) is noted (recordWW2RadarContact). When a human   */
+/* nation's turn begins (or the debug player switch hands it over), the enemy ships and planes standing in range now are added, and    */
 /* each tile gets a count of the different ships and planes seen there, stopping at 3, never     */
 /* their types. Planes count aboard carriers; units hidden from the nation, like submerged       */
 /* submarines nobody is hunting, do not count. Python (CvEventInterface.radarSigns) then swaps   */
@@ -9713,7 +9713,7 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 /* Cost: one pass over the map comparing a number per tile, at most 49 tiles per station, and    */
 /* the contacts noted this round. Every loop has a fixed end, so nothing here can run on.        */
 /************************************************************************************************/
-static void doWW2RadarSigns(const CvPlayer& kPlayer)
+void doWW2RadarSigns(const CvPlayer& kPlayer)
 {
 	ImprovementTypes eRadar = getWW2RadarImprovement();
 	if (eRadar == NO_IMPROVEMENT)
@@ -9866,10 +9866,16 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 
 				doWarnings();
 
-				// WWII in the Pacific+ (Tigranes, build 13): radar contact signs, human nations only
+				// WWII in the Pacific+ (Tigranes, build 13): radar contact signs for human nations;
+				// an AI nation's contacts are dropped here so they never pile up (one erase, no loop over the map).
 				if (isHuman() && isAlive() && (GC.getGameINLINE().getElapsedGameTurns() > 0))
 				{
 					doWW2RadarSigns(*this);
+				}
+				else
+				{
+					std::vector<int> aiDropped;
+					takeWW2RadarContacts(getID(), aiDropped);
 				}
 
 // WWII Pacific+ (Tigranes) - pipeline test START
