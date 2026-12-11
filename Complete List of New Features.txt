@@ -99,6 +99,8 @@ NAVAL WAR
 - Radar promotion: +1 sight for ships
 
 LAND WAR AND LOGISTICS
+- Supply rule (build 13): a city not connected to its capital by the trade network (roads, rivers, coast and ocean; broken by enemy land, enemy waters and blockading warships or submarines) is cut off. After 2 turns cut off it starves: land combat units inside lose 5% health per turn, down to 50% at worst, and do not heal. The capital and Air Transport cities are always supplied. Event log lines and a "Cut off: N turns" line in the city hover; Civilopedia: Game Concepts, Supply. Ruijin, Foochow, Kashgar and Urumtsi start cut off. Defines WW2_SUPPLY_GRACE_TURNS, WW2_STARVE_DAMAGE, WW2_STARVE_MAX_DAMAGE. Build 13 saves do not load in build 12 [DLL] [*] [needs test]
+- Transports and Liberty Ships can no longer blockade (build 13, supply rule) [*]
 - Transports carry 1 land unit
 - Liberty Ship carries 2 land units [*]
 - A transport that makes an amphibious assault or unloads onto an empty tile loses its remaining moves; unloading in a friendly port is free [DLL, still to code]
@@ -197,6 +199,7 @@ AI
 - When Japan is AI: scripted Pearl Harbor damage, Kido Butai withdrawal and historical landings (Guam, Malaya, Hong Kong, Philippines, Borneo, Rabaul, Wake, Java, Burma and more)
 - AI civs at war are forced into total war plans
 - More AI-only Japanese expansions, such as Burma [*]
+- Supply rule AI (build 13): warships prefer blockade spots that cut off garrisoned enemy cities and objectives, attack enemy ships near their own cut-off cities, and stop sending defenders into starving cities that are not objectives [DLL] [*] [needs test]
 - The AI airlifts (build 12): combat units standing in one of the four Air Transport cities are flown to the own city that most needs them (under threat or short of defenders, weighted by size and by the walk saved), so Chinese reinforcements at Dinjan fly the Hump instead of marching through the jungle. Only units in those four cities are checked, so it costs no speed [DLL] [*] [needs test]
 
 INTERFACE AND TEXT
@@ -220,7 +223,7 @@ STILL TO BE CODED IN THE NEW DLL
 - Check that naval aircraft still hit carriers first
 
 PLANNED BY GAIUS, NEVER RELEASED
-- Fuel and supply for units cut off from their capital
+- Fuel and supply for units cut off from their capital (supply part done in build 13, see Land war and logistics)
 - Rubber plants, oil refineries and supply factories
 - Military doctrine civics
 - Brigade and regiment size promotions

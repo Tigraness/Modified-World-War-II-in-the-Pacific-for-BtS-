@@ -201,4 +201,17 @@
 		<DefineName>WW2_NATIONS_NEVER_DIE</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 13): supply rule. A city not connected to its capital by the trade network (and without the Air Transport wonder) is cut off. After WW2_SUPPLY_GRACE_TURNS turns cut off it starves: each land combat unit of its team inside loses WW2_STARVE_DAMAGE hit points per turn, never past WW2_STARVE_MAX_DAMAGE percent damage, and land units don't heal there. -->
+	<Define>
+		<DefineName>WW2_SUPPLY_GRACE_TURNS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_STARVE_DAMAGE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_STARVE_MAX_DAMAGE</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 </Civ4Defines>

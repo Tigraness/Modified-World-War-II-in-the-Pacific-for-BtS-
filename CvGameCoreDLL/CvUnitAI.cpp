@@ -4450,6 +4450,12 @@ void CvUnitAI::AI_attackSeaMove()
 	{
 		return;
 	}
+
+	// WW2 supply rule: sink enemy ships that cut off our cities
+	if (AI_breakWW2Blockade(4, 40))
+	{
+		return;
+	}
 	
 	if (AI_seaBombardRange(6))
 	{
@@ -7735,7 +7741,8 @@ bool CvUnitAI::AI_guardCity(bool bLeave, bool bSearch, int iMaxPath)
 			{
 				if (!(pLoopCity->AI_isDefended((!AI_isCityAIType()) ? pLoopCity->plot()->plotCount(PUF_canDefendGroupHead, -1, -1, getOwnerINLINE(), NO_TEAM, PUF_isNotCityAIType) : 0)))	// XXX check for other team's units?
 				{
-					if (!(pLoopCity->plot()->isVisibleEnemyUnit(this)))
+					// WW2 supply rule (Tigranes, build 13): don't send defenders into a starving city unless it is an objective
+					if (!(pLoopCity->plot()->isVisibleEnemyUnit(this)) && (!pLoopCity->isWW2Starving() || pLoopCity->isWW2Objective()))
 					{
 						if ((GC.getGame().getGameTurn() - pLoopCity->getGameTurnAcquired() < 10) || GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_GUARD_CITY, getGroup()) < 2)
 						{
@@ -11623,6 +11630,18 @@ bool CvUnitAI::AI_blockade()
 
 										iValue += (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCity->plot(), MISSIONAI_ASSAULT, getGroup(), 2) * 3);
 
+										// WW2 supply rule (Tigranes, build 13): a blockade can cut a city off from its capital and
+										// starve its land garrison, softening it before a landing. Garrisoned cities and objectives
+										// are worth more; a capital never starves.
+										if (!pCity->isCapital())
+										{
+											iValue += 2 * std::min(6, pCity->plot()->getNumDefenders(pCity->getOwnerINLINE()));
+											if (pCity->isWW2Objective())
+											{
+												iValue += 4;
+											}
+										}
+
 										if (canBombard(pLoopPlot))
 										{
 											iValue *= 2;
@@ -11707,6 +11726,75 @@ bool CvUnitAI::AI_blockade()
 
 
 // Returns true if a mission was pushed...
+// WWII in the Pacific+ (Tigranes, build 13): supply rule. Attack enemy ships near one of our cities that is cut
+// off from the capital, since a blockade there starves the garrison. Returns true if a mission was pushed.
+bool CvUnitAI::AI_breakWW2Blockade(int iMaxPath, int iOddsThreshold)
+{
+	PROFILE_FUNC();
+
+	if (getDomainType() != DOMAIN_SEA || !canAttack())
+	{
+		return false;
+	}
+
+	int iRange = std::max(1, GC.getDefineINT("SHIP_BLOCKADE_RANGE"));
+	int iBestValue = 0;
+	CvPlot* pBestPlot = NULL;
+	int iLoop;
+
+	for (CvCity* pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
+	{
+		if (pLoopCity->getWW2TurnsCutOff() <= 0)
+		{
+			continue;
+		}
+		if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) > iRange + 2 * iMaxPath * std::max(1, baseMoves()))
+		{
+			continue;
+		}
+
+		for (int iDX = -iRange; iDX <= iRange; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || !pLoopPlot->isWater() || atPlot(pLoopPlot) || !AI_plotValid(pLoopPlot))
+				{
+					continue;
+				}
+				if (!pLoopPlot->isVisibleEnemyUnit(this))
+				{
+					continue;
+				}
+				int iPathTurns;
+				if (!generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > iMaxPath)
+				{
+					continue;
+				}
+				int iOdds = getGroup()->AI_attackOdds(pLoopPlot, true);
+				if (iOdds < AI_finalOddsThreshold(pLoopPlot, iOddsThreshold))
+				{
+					continue;
+				}
+				int iValue = (iOdds * (pLoopCity->isWW2Objective() ? 3 : 2)) / (iPathTurns + 1);
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = getPathEndTurnPlot();
+				}
+			}
+		}
+	}
+
+	if (pBestPlot != NULL && !atPlot(pBestPlot))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+
+	return false;
+}
+
 bool CvUnitAI::AI_pirateBlockade()
 {
 	PROFILE_FUNC();

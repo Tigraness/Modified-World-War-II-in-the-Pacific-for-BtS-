@@ -3194,6 +3194,13 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 		}
 	}
 
+	// WW2 supply rule (Tigranes, build 13)
+	if (pCity->getWW2TurnsCutOff() > 0 && pCity->getTeam() == GC.getGameINLINE().getActiveTeam())
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_WW2_CITY_BAR_CUT_OFF", pCity->getWW2TurnsCutOff()));
+	}
+
 	bFirst = true;
 
 	for (iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)

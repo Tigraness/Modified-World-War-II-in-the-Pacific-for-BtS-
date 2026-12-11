@@ -473,5 +473,10 @@
 			<Description>TXT_KEY_CONCEPT_WW2_NEVER_DIE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_NEVER_DIE_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_SUPPLY</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_SUPPLY</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_SUPPLY_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>

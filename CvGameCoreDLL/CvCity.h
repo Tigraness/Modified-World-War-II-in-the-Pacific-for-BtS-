@@ -396,6 +396,10 @@ public:
 	int getExtraHealth() const;																				// Exposed to Python
 	void changeExtraHealth(int iChange);													// Exposed to Python
 
+	// WW2 supply rule (Tigranes): turns this city has been cut off from its capital
+	int getWW2TurnsCutOff() const;
+	bool isWW2Starving() const;
+
 	int getHurryAngerTimer() const;																				// Exposed to Python
 	void changeHurryAngerTimer(int iChange);												// Exposed to Python
 
@@ -887,6 +891,7 @@ public:
 	virtual int AI_projectValue(ProjectTypes eProject) = 0;
 	virtual int AI_neededSeaWorkers() = 0;
 	bool isWW2GiftAllowedTo(PlayerTypes eTo) const; // WWII in the Pacific+ (Tigranes, build 12): house rule #4
+	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
 	virtual bool AI_isDefended(int iExtra = 0) = 0;
 	virtual bool AI_isAirDefended(int iExtra = 0) = 0;
 	virtual bool AI_isDanger() = 0;
@@ -970,6 +975,7 @@ protected:
 	int m_iBonusGoodHealth;
 	int m_iBonusBadHealth;
 	int m_iHurryAngerTimer;
+	int m_iWW2TurnsCutOff;
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;
 	int m_iHappinessTimer;
@@ -1126,6 +1132,7 @@ protected:
 	void doReligion();
 	void doGreatPeople();
 	void doMeltdown();
+	void doWW2Supply();
 	bool doCheckProduction();
 
 	int getExtraProductionDifference(int iExtra, UnitTypes eUnit) const;

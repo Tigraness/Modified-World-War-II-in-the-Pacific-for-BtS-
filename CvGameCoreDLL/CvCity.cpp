@@ -398,6 +398,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iBonusGoodHealth = 0;
 	m_iBonusBadHealth = 0;
 	m_iHurryAngerTimer = 0;
+	m_iWW2TurnsCutOff = 0;
 	m_iConscriptAngerTimer = 0;
 	m_iDefyResolutionAngerTimer = 0;
 	m_iHappinessTimer = 0;
@@ -884,6 +885,8 @@ void CvCity::doTurn()
 	doGreatPeople();
 
 	doMeltdown();
+
+	doWW2Supply();
 
 	updateEspionageVisibility(true);
 
@@ -11696,6 +11699,109 @@ void CvCity::doGreatPeople()
 }
 
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 13): supply rule. A city that is not connected to its    */
+/* owner's capital (the normal trade network: roads, rivers, coast and ocean, cut by enemy land,  */
+/* enemy waters and blockading warships) is cut off. The capital and a city with the Air         */
+/* Transport wonder are always supplied. After WW2_SUPPLY_GRACE_TURNS turns cut off, the city     */
+/* starves: each land combat unit of the owner's team in it loses WW2_STARVE_DAMAGE hit points    */
+/* per turn, never past WW2_STARVE_MAX_DAMAGE percent damage, and no land unit heals there.       */
+/************************************************************************************************/
+static int getWW2SupplyGraceTurns()
+{
+	static int iGrace = -1;
+	if (iGrace < 0)
+	{
+		iGrace = std::max(0, getWW2CityDefine("WW2_SUPPLY_GRACE_TURNS", 2));
+	}
+	return iGrace;
+}
+
+int CvCity::getWW2TurnsCutOff() const
+{
+	return m_iWW2TurnsCutOff;
+}
+
+bool CvCity::isWW2Starving() const
+{
+	return (m_iWW2TurnsCutOff > getWW2SupplyGraceTurns());
+}
+
+void CvCity::doWW2Supply()
+{
+	static BuildingTypes eAirTransport = NO_BUILDING;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eAirTransport = (BuildingTypes)GC.getInfoTypeForString("BUILDING_AIR_TRANSPORT", true);
+		bLookedUp = true;
+	}
+
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	bool bSupplied = true;
+	if (!isBarbarian() && !isCapital() && kOwner.getCapitalCity() != NULL)
+	{
+		if (eAirTransport == NO_BUILDING || getNumActiveBuilding(eAirTransport) <= 0)
+		{
+			bSupplied = isConnectedToCapital();
+		}
+	}
+
+	if (bSupplied)
+	{
+		m_iWW2TurnsCutOff = 0;
+		return;
+	}
+
+	m_iWW2TurnsCutOff++;
+	CvWString szBuffer;
+
+	if (m_iWW2TurnsCutOff == 1)
+	{
+		szBuffer = gDLL->getText("TXT_KEY_WW2_CITY_CUT_OFF", getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), getX_INLINE(), getY_INLINE());
+	}
+
+	if (!isWW2Starving())
+	{
+		return;
+	}
+
+	int iStarve = std::max(0, getWW2CityDefine("WW2_STARVE_DAMAGE", 5));
+	int iMaxPercent = std::max(0, std::min(99, getWW2CityDefine("WW2_STARVE_MAX_DAMAGE", 50)));
+	bool bAnyHurt = false;
+
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit == NULL || pLoopUnit->getTeam() != getTeam())
+		{
+			continue;
+		}
+		if (pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->canFight())
+		{
+			continue;
+		}
+
+		int iMaxDamage = (pLoopUnit->maxHitPoints() * iMaxPercent) / 100;
+		int iChange = std::min(iStarve, iMaxDamage - pLoopUnit->getDamage());
+		if (iChange > 0)
+		{
+			pLoopUnit->changeDamage(iChange, NO_PLAYER);
+			bAnyHurt = true;
+		}
+	}
+
+	if (bAnyHurt)
+	{
+		szBuffer = gDLL->getText("TXT_KEY_WW2_CITY_STARVING", getNameKey(), iStarve);
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), getX_INLINE(), getY_INLINE());
+	}
+}
+
 void CvCity::doMeltdown()
 {
 	CvWString szBuffer;
@@ -11979,13 +12085,18 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&iChange);
 		m_aBuildingHealthChange.push_back(std::make_pair((BuildingClassTypes)iBuildingClass, iChange));
 	}
+
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iWW2TurnsCutOff);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// 1: WW2 supply rule (build 13)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12200,6 +12311,8 @@ void CvCity::write(FDataStreamBase* pStream)
 		pStream->Write((*it).first);
 		pStream->Write((*it).second);
 	}
+
+	pStream->Write(m_iWW2TurnsCutOff);
 }
 
 
@@ -13732,6 +13845,19 @@ static bool isWW2CityInList(const CvCity* pCity, const std::vector<int>& aiPlots
 		}
 	}
 	return false;
+}
+
+// The 20 objective cities are the WW2_GIFT_NEVER_CITIES list (used by the AI for the supply rule).
+bool CvCity::isWW2Objective() const
+{
+	static bool bInit = false;
+	static std::vector<int> aiObjectives;
+	if (!bInit)
+	{
+		parseWW2CityList("WW2_GIFT_NEVER_CITIES", aiObjectives);
+		bInit = true;
+	}
+	return isWW2CityInList(this, aiObjectives);
 }
 
 bool CvCity::isWW2GiftAllowedTo(PlayerTypes eTo) const

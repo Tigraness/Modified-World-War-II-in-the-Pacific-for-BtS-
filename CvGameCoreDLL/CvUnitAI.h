@@ -174,6 +174,7 @@ protected:
 	bool AI_rangeAttack(int iRange);
 	bool AI_leaveAttack(int iRange, int iThreshold, int iStrengthThreshold);
 	bool AI_blockade();
+	bool AI_breakWW2Blockade(int iMaxPath, int iOddsThreshold); // WWII in the Pacific+ (Tigranes, build 13): supply rule
 	bool AI_pirateBlockade();
 	bool AI_seaBombardRange(int iMaxRange);
 	bool AI_pillage(int iBonusValueThreshold = 0);

@@ -3710,6 +3710,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	pCity = pPlot->getPlotCity();
 
+	// WW2 supply rule (Tigranes, build 13): land units don't heal in a starving city of their team
+	if (pCity != NULL && getDomainType() == DOMAIN_LAND && pCity->getTeam() == getTeam() && pCity->isWW2Starving())
+	{
+		return 0;
+	}
+
 	iTotalHeal = 0;
 
 	if (pPlot->isCity(true, getTeam()))
