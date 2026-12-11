@@ -478,7 +478,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+			<Button>Art/Interface/Buttons/WW2/Minefield.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -488,7 +488,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/WW2/LayMines.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/WW2/Minefield.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 		<FeatureArtInfo>
@@ -499,7 +499,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+			<Button>Art/Interface/Buttons/WW2/Minefield.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -509,7 +509,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/WW2/LayMines.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/WW2/Minefield.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 		<FeatureArtInfo>
@@ -520,7 +520,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+			<Button>Art/Interface/Buttons/WW2/Minefield.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -530,7 +530,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/WW2/LayMines.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/WW2/Minefield.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 		<FeatureArtInfo>
@@ -541,7 +541,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+			<Button>Art/Interface/Buttons/WW2/Minefield.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -551,7 +551,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/WW2/LayMines.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/WW2/Minefield.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 		<FeatureArtInfo>
@@ -562,7 +562,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/WW2/LayMines.dds</Button>
+			<Button>Art/Interface/Buttons/WW2/Minefield.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -572,7 +572,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/WW2/LayMines.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/WW2/Minefield.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 	</FeatureArtInfos>
