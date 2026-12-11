@@ -351,7 +351,7 @@
 	</Define>
 	<Define>
 		<DefineName>CONSCRIPT_MIN_CITY_POPULATION</DefineName>
-		<iDefineIntVal>4</iDefineIntVal>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>CONSCRIPT_POPULATION_PER_COST</DefineName>
@@ -835,11 +835,11 @@
 	</Define>
 	<Define>
 		<DefineName>HURRY_POP_ANGER</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>HURRY_ANGER_DIVISOR</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>CONSCRIPT_POP_ANGER</DefineName>
@@ -847,7 +847,7 @@
 	</Define>
 	<Define>
 		<DefineName>CONSCRIPT_ANGER_DIVISOR</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>DEFY_RESOLUTION_POP_ANGER</DefineName>

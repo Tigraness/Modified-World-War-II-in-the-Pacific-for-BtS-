@@ -8736,7 +8736,7 @@
 			<BuildingExtraHealths/>
 			<iHappy>0</iHappy>
 			<iHealth>0</iHealth>
-			<iHurryAnger>5</iHurryAnger>
+			<iHurryAnger>1</iHurryAnger>
 			<iHappyTurns>0</iHappyTurns>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
