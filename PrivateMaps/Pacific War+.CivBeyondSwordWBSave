@@ -71516,6 +71516,7 @@ EndPlot
 BeginPlot
 	x=76,y=33
 	ImprovementType=IMPROVEMENT_RADAR_STATION
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,
@@ -71623,6 +71624,7 @@ EndPlot
 BeginPlot
 	x=76,y=50
 	ImprovementType=IMPROVEMENT_RADAR_STATION
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -74183,6 +74185,7 @@ EndPlot
 BeginPlot
 	x=79,y=39
 	ImprovementType=IMPROVEMENT_RADAR_STATION
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -80638,6 +80641,7 @@ EndPlot
 BeginPlot
 	x=88,y=34
 	ImprovementType=IMPROVEMENT_RADAR_STATION
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,
@@ -84625,6 +84629,7 @@ EndPlot
 BeginPlot
 	x=93,y=61
 	ImprovementType=IMPROVEMENT_RADAR_STATION
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
