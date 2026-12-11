@@ -7016,6 +7016,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Karlag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=5
 		CityName=Alma Ata
@@ -14517,6 +14525,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Siblag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=5
 		CityName=Novosibirsk
@@ -21025,6 +21041,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Kraslag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=5
 		CityName=Krasnoyarsk
@@ -22435,6 +22459,13 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		FacingDirection=4
 		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=2
@@ -26174,6 +26205,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=8
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=8
@@ -30295,6 +30333,13 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=2
 		CityName=SINGAPORE
@@ -30820,6 +30865,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=3
 		CityName=Kunming
@@ -31017,6 +31069,13 @@ BeginPlot
 		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=3
@@ -31686,6 +31745,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK_CITY
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=4
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=4
 		CityName=BATAVIA
@@ -32000,6 +32066,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -32864,6 +32937,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -34455,6 +34535,13 @@ BeginPlot
 		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=7
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=7
@@ -37610,6 +37697,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=Taiyuan
@@ -38548,6 +38642,13 @@ BeginPlot
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK_CITY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -39601,6 +39702,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=Canton
@@ -39801,6 +39909,13 @@ BeginPlot
 		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=3
@@ -40812,6 +40927,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=2
@@ -41932,6 +42054,13 @@ BeginPlot
 		PromotionType=PROMOTION_INTERCEPTION1
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -46513,6 +46642,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_SEABEES, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=1
 		CityName=MANILA
@@ -46986,6 +47122,13 @@ BeginPlot
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK_CITY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -47981,6 +48124,13 @@ BeginPlot
 		PromotionType=PROMOTION_INTERCEPTION1
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KOREAN_LABORERS, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -50030,6 +50180,13 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=Hsinking
@@ -50378,6 +50535,14 @@ BeginPlot
 		PromotionType=PROMOTION_PINCH
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Amurlag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=5
@@ -52244,6 +52409,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=Harbin
@@ -53027,6 +53199,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KOREAN_LABORERS, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -57797,6 +57976,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Vtoraya Rechka transit camp
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=5
 		CityName=Vladivostok
@@ -60326,6 +60513,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -62916,6 +63110,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -71030,6 +71231,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Sevvostlag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=5
 		CityName=Magadan
@@ -71958,6 +72167,13 @@ BeginPlot
 		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=2
@@ -73183,6 +73399,13 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -108351,6 +108574,13 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_SEABEES, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=1
 		CityName=PEARL HARBOR
@@ -132324,6 +132554,13 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_ATTACK_CITY
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_SEABEES, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	BeginCity
 		CityOwner=1
 		CityName=SAN FRANCISCO
@@ -133465,6 +133702,13 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SEABEES, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	BeginCity
 		CityOwner=1
