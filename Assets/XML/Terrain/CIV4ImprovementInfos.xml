@@ -1479,8 +1479,8 @@
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
+				<iYieldChange>2</iYieldChange>
 				<iYieldChange>0</iYieldChange>
-				<iYieldChange>3</iYieldChange>
 			</YieldChanges>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -1505,7 +1505,7 @@
 			<iAirBombDefense>20</iAirBombDefense>
 			<iDefenseModifier>25</iDefenseModifier>
 			<iHappiness>0</iHappiness>
-			<iPillageGold>20</iPillageGold>
+			<iPillageGold>10</iPillageGold>
 			<bOutsideBorders>1</bOutsideBorders>
 			<TerrainMakesValids>
 				<TerrainMakesValid>
@@ -1532,17 +1532,17 @@
 			<FeatureMakesValids/>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
-			<TechYieldChanges>
-				<TechYieldChange>
-					<PrereqTech>TECH_CONSTRUCTION_ENGINEERING</PrereqTech>
-					<TechYields>
-						<iYield>0</iYield>
+			<TechYieldChanges/>
+			<RouteYieldChanges>
+				<RouteYieldChange>
+					<RouteType>ROUTE_RAILROAD</RouteType>
+					<RouteYields>
 						<iYield>0</iYield>
 						<iYield>1</iYield>
-					</TechYields>
-				</TechYieldChange>
-			</TechYieldChanges>
-			<RouteYieldChanges/>
+						<iYield>0</iYield>
+					</RouteYields>
+				</RouteYieldChange>
+			</RouteYieldChanges>
 			<bGraphicalOnly>0</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
@@ -1605,8 +1605,8 @@
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_RADAR_STATION</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
+				<iYieldChange>2</iYieldChange>
 				<iYieldChange>0</iYieldChange>
-				<iYieldChange>3</iYieldChange>
 			</YieldChanges>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -1631,7 +1631,7 @@
 			<iAirBombDefense>0</iAirBombDefense>
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
-			<iPillageGold>20</iPillageGold>
+			<iPillageGold>10</iPillageGold>
 			<bOutsideBorders>1</bOutsideBorders>
 			<TerrainMakesValids>
 				<TerrainMakesValid>
@@ -1658,17 +1658,17 @@
 			<FeatureMakesValids/>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
-			<TechYieldChanges>
-				<TechYieldChange>
-					<PrereqTech>TECH_CONSTRUCTION_ENGINEERING</PrereqTech>
-					<TechYields>
-						<iYield>0</iYield>
+			<TechYieldChanges/>
+			<RouteYieldChanges>
+				<RouteYieldChange>
+					<RouteType>ROUTE_RAILROAD</RouteType>
+					<RouteYields>
 						<iYield>0</iYield>
 						<iYield>1</iYield>
-					</TechYields>
-				</TechYieldChange>
-			</TechYieldChanges>
-			<RouteYieldChanges/>
+						<iYield>0</iYield>
+					</RouteYields>
+				</RouteYieldChange>
+			</RouteYieldChanges>
 			<bGraphicalOnly>0</bGraphicalOnly>
 		</ImprovementInfo>
 	</ImprovementInfos>
