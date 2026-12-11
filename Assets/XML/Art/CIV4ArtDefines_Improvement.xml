@@ -238,7 +238,7 @@
 			<fInterfaceScale>0.3</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/RadarStation/Radar.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Promotions/radar_1.dds</Button>
+			<Button>Art/Interface/Buttons/WW2/BuildRadarStation.dds</Button>
 		</ImprovementArtInfo>
 	</ImprovementArtInfos>
 </Civ4ArtDefines>
