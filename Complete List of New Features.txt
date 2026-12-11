@@ -231,6 +231,7 @@ STILL TO BE CODED IN THE NEW DLL
 - Ships repair only in port
 - Surprise is lost after any combat mission
 - Check that naval aircraft still hit carriers first
+- Radar Station improvement, buildable on neutral tiles too (build 13: art only so far). 3D model 'Radar Station' by asioasioasio (CFC), a hut with a turning radar array, used unchanged; button from the radar promotion. No rule uses it yet [*]
 
 PLANNED BY GAIUS, NEVER RELEASED
 - Fuel and supply for units cut off from their capital (supply part done in build 13, see Land war and logistics)
