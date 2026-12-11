@@ -9617,6 +9617,25 @@ void CvPlayer::verifyAlive()
 
 	if (isAlive())
 	{
+		// WWII in the Pacific+ (Tigranes, build 13): nations never die. A nation that has lost every city
+		// and unit stays in the game, so its culture keeps counting in the cities it lost (the game ignores a
+		// dead nation's culture) and it can win them back. Barbarians are left to the stock rule.
+		// WW2_NATIONS_NEVER_DIE (GlobalDefinesAlt.xml) = 0 switches this off.
+		if (!isBarbarian())
+		{
+			static int iNeverDie = -1;
+			if (iNeverDie < 0)
+			{
+				int iValue = 1;
+				GC.getDefinesVarSystem()->GetValue("WW2_NATIONS_NEVER_DIE", iValue);
+				iNeverDie = std::max(0, iValue);
+			}
+			if (iNeverDie > 0)
+			{
+				return;
+			}
+		}
+
 		bKill = false;
 
 		if (!bKill)

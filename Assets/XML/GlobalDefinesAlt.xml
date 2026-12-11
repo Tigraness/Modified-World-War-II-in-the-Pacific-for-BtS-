@@ -196,4 +196,9 @@
 		<DefineName>WW2_FUKKAKU_MIN_HEALTH</DefineName>
 		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 13): nations never die. 1 = a nation that loses every city and unit stays in the game (its culture keeps counting in the cities it lost); 0 = stock rule. Barbarians always use the stock rule. -->
+	<Define>
+		<DefineName>WW2_NATIONS_NEVER_DIE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

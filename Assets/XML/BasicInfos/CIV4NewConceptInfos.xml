@@ -467,5 +467,11 @@
 			<Description>TXT_KEY_CONCEPT_WW2_EVENTS_ANYTIME</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_EVENTS_ANYTIME_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 13): scenario rules -->
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_NEVER_DIE</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_NEVER_DIE</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_NEVER_DIE_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>
