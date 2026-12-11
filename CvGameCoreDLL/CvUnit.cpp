@@ -4434,7 +4434,8 @@ bool CvUnit::paradrop(int iX, int iY)
 	}
 	
 	//play paradrop animation by itself
-	if (pPlot->isActiveVisible(false))
+	// WWII in the Pacific+ (Tigranes, build 13): Seabees and other non-combat units are flown in, so no parachute animation
+	if (pPlot->isActiveVisible(false) && canFight())
 	{
 		CvAirMissionDefinition kAirMission;
 		kAirMission.setMissionType(MISSION_PARADROP);

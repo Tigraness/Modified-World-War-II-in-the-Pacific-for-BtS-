@@ -478,7 +478,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SEABEES_STRATEGY</Tag>
-		<English>America's unique Worker. Seabees build roads, railroads, airfields and every other improvement exactly like a Worker; only the name and look honour the Navy's construction battalions.</English>
+		<English>America's unique Worker. Seabees build roads, railroads, airfields and every other improvement exactly like a Worker; the name and look honour the Navy's construction battalions. Unlike a Worker, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Tag>
