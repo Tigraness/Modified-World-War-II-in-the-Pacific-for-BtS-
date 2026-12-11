@@ -490,7 +490,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_STRATEGY</Tag>
-		<English>A Japanese Worker that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities, cost and speed as a regular Worker and Japan can still train regular Workers everywhere.</English>
+		<English>A Japanese Worker that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities and speed as a regular Worker but costs a third less, as forced labour was cheap. In Seoul and Pyongyang Japan trains only Korean Laborers; everywhere else it trains regular Workers.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_PEDIA</Tag>

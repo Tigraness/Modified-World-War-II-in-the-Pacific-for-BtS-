@@ -1743,10 +1743,19 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 	{
 		iKoreanLaborers = GC.getInfoTypeForString("UNIT_KOREAN_LABORERS", true);
 	}
+	bool bKoreanCity = ((getX_INLINE() == 55 && getY_INLINE() == 80) || (getX_INLINE() == 54 && getY_INLINE() == 82));
 	if (eUnit == iKoreanLaborers)
 	{
-		bool bKorea = ((getX_INLINE() == 55 && getY_INLINE() == 80) || (getX_INLINE() == 54 && getY_INLINE() == 82));
-		if (!bKorea)
+		if (!bKoreanCity)
+		{
+			return false;
+		}
+	}
+	// Build 13: in Seoul and Pyongyang a nation that has Korean Laborers trains them instead of Workers.
+	else if (bKoreanCity && iKoreanLaborers != NO_UNIT && GC.getUnitInfo(eUnit).getUnitClassType() == (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WORKER"))
+	{
+		UnitClassTypes eKoreanClass = (UnitClassTypes)GC.getUnitInfo((UnitTypes)iKoreanLaborers).getUnitClassType();
+		if (GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eKoreanClass) == iKoreanLaborers)
 		{
 			return false;
 		}
