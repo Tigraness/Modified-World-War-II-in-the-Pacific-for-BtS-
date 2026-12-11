@@ -75,6 +75,42 @@ tObjectivesList =       [       tCalcutta,
 
 # globals
 ###################################################
+
+# *Tigranes (build 14): radar signs after a load. The DLL makes a human nation's radar signs at the start
+# of its turn (CvEventInterface.radarSigns), which also lists them in the nation's script data. In a PBEM
+# game that turn start can run on the previous player's computer before the turn file is saved, so if a
+# load comes back without a listed sign, it is put back here. A tile that already has a sign of that
+# nation is left alone. Runs once per load: one pass over the signs and the short lists, no loop that
+# can run on.
+def restoreRadarSigns():
+	try:
+		szStart = "WW2RADAR|"
+		engine = CyEngine()
+		cmap = CyMap()
+		dSigned = {}
+		for i in range(engine.getNumSigns()):
+			pSign = engine.getSignByIndex(i)
+			pPlot = pSign.getPlot()
+			dSigned[(int(pSign.getPlayerType()), pPlot.getX(), pPlot.getY())] = True
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive() or not pPlayer.isHuman():
+				continue
+			szData = pPlayer.getScriptData()
+			if not szData.startswith(szStart):
+				continue
+			for szEntry in szData[len(szStart):].split(";"):
+				if "=" not in szEntry:
+					continue
+				szIndex, szCaption = szEntry.split("=", 1)
+				pPlot = cmap.plotByIndex(int(szIndex))
+				if pPlot.isNone() or dSigned.has_key((iPlayer, pPlot.getX(), pPlot.getY())):
+					continue
+				engine.addSign(pPlot, iPlayer, szCaption)
+	except:
+		import traceback
+		traceback.print_exc()
+
 class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def __init__(self):
@@ -82,6 +118,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
 		self.bKidoButaiSelected = False
+		self.bRadarSignsChecked = True
 		
 		
 
@@ -683,6 +720,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called many times a second while the game runs'
 		self.parent.onGameUpdate(self, argsList)
 
+		# *Tigranes (build 14): once, on the first update after a load, put back any radar signs
+		# the load came back without (see restoreRadarSigns).
+		if not self.bRadarSignsChecked:
+			self.bRadarSignsChecked = True
+			restoreRadarSigns()
+
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
 		# Done once per game start or load, so a reloaded first turn gets it again.
@@ -714,6 +757,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called when a saved game is loaded'
 		self.parent.onLoadGame(self, argsList)
 		self.bKidoButaiSelected = False
+		self.bRadarSignsChecked = False
 
 	def onCityAcquired(self, argsList):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'

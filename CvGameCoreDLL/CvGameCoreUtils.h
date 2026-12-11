@@ -361,7 +361,10 @@ int getWW2RadarRange();
 void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot);
 void noteWW2RadarContact(PlayerTypes eRadarPlayer, int iPlotIndex, const CvUnit* pUnit);
 void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts);
+class FDataStreamBase;
 void clearWW2RadarContacts();
+void readWW2RadarContacts(FDataStreamBase* pStream);
+void writeWW2RadarContacts(FDataStreamBase* pStream);
 class CvPlayer;
 void doWW2RadarSigns(const CvPlayer& kPlayer); // CvPlayer.cpp
 void assignWW2RadarStartOwners();

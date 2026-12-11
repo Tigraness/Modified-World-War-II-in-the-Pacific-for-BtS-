@@ -2276,7 +2276,8 @@ ImprovementTypes getWW2FortImprovement()
 /* simply forgotten (AI nations). Taking control of a nation with the debug player switch shows  */
 /* its contacts at once, so a test can watch an AI nation's stations.                           */
 /* Land units leave at the first check. Nothing here loops over the whole map.                   */
-/* The record is not saved: loading a save made during another nation's turn starts it empty.   */
+/* Build 14: the record is saved with the game (CvGame save flag 3), so a PBEM turn file or a    */
+/* hotseat save made during another nation's turn keeps it.                                      */
 /************************************************************************************************/
 typedef std::pair<int, std::pair<int, int> > WW2RadarKey;	// ((player, tile, ship?), (unit owner, unit id))
 static std::set<WW2RadarKey> s_aWW2RadarContacts;
@@ -2385,6 +2386,37 @@ void takeWW2RadarContacts(PlayerTypes eRadarPlayer, std::vector<int>& aiContacts
 void clearWW2RadarContacts()
 {
 	s_aWW2RadarContacts.clear();
+}
+
+// WWII in the Pacific+ (Tigranes, build 14): the contacts noted but not yet shown are saved with the game.
+// Three numbers per contact; the list only holds what passed the stations since their owners' last turn.
+void readWW2RadarContacts(FDataStreamBase* pStream)
+{
+	s_aWW2RadarContacts.clear();
+	int iSize = 0;
+	pStream->Read(&iSize);
+	for (int iI = 0; iI < iSize; iI++)
+	{
+		int iKey = 0;
+		int iOwner = 0;
+		int iID = 0;
+		pStream->Read(&iKey);
+		pStream->Read(&iOwner);
+		pStream->Read(&iID);
+		s_aWW2RadarContacts.insert(WW2RadarKey(iKey, std::pair<int, int>(iOwner, iID)));
+	}
+}
+
+void writeWW2RadarContacts(FDataStreamBase* pStream)
+{
+	int iSize = (int)s_aWW2RadarContacts.size();
+	pStream->Write(iSize);
+	for (std::set<WW2RadarKey>::const_iterator it = s_aWW2RadarContacts.begin(); it != s_aWW2RadarContacts.end(); ++it)
+	{
+		pStream->Write(it->first);
+		pStream->Write(it->second.first);
+		pStream->Write(it->second.second);
+	}
 }
 
 // WWII in the Pacific+ (Tigranes, build 13): a Radar Station placed on the scenario map on a tile

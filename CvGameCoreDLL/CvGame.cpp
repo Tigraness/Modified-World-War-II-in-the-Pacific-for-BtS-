@@ -7738,6 +7738,17 @@ void CvGame::read(FDataStreamBase* pStream)
 	{
 		clearWW2Mines();
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 14): radar contacts not yet shown, so a PBEM or hotseat
+	// save handed over during another nation's turn keeps what the stations saw (flag 3)
+	if (uiFlag >= 3)
+	{
+		readWW2RadarContacts(pStream);
+	}
+	else
+	{
+		clearWW2RadarContacts();
+	}
 }
 
 
@@ -7745,7 +7756,7 @@ void CvGame::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=2;	// WWII in the Pacific+ (build 14): 2 = minefields saved at the end
+	uint uiFlag=3;	// WWII in the Pacific+ (build 14): 2 = minefields saved at the end, 3 = radar contacts after them
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iElapsedGameTurns);
@@ -7896,6 +7907,7 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(m_eCultureVictoryCultureLevel);
 
 	writeWW2Mines(pStream);	// WWII in the Pacific+ (Tigranes, build 14), save flag 2
+	writeWW2RadarContacts(pStream);	// save flag 3
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)

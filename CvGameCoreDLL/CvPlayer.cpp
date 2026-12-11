@@ -9871,9 +9871,14 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 
 				// WWII in the Pacific+ (Tigranes, build 13): radar contact signs for human nations;
 				// an AI nation's contacts are dropped here so they never pile up (one erase, no loop over the map).
-				if (isHuman() && isAlive() && (GC.getGameINLINE().getElapsedGameTurns() > 0))
+				// Build 14: also on the first turn of a game or scenario (the Pearl Harbor turn), but not while the
+				// game is still being set up (turn slice 0 of the first turn), when there is nothing to show yet.
+				if (isHuman())
 				{
-					doWW2RadarSigns(*this);
+					if (isAlive() && (GC.getGameINLINE().getElapsedGameTurns() > 0 || GC.getGameINLINE().getTurnSlice() > 0))
+					{
+						doWW2RadarSigns(*this);
+					}
 				}
 				else
 				{
@@ -9885,7 +9890,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 13 (nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces, radar stations)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 14 (radar signs saved for PBEM, Aerial Mining, nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces, radar stations)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}

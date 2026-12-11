@@ -42,6 +42,7 @@ def beginEvent(context, argsList=-1):
 # Where the nation's own sign stands on a contact tile, the contact goes to the message log instead.
 RADAR_SHIP = "*"
 RADAR_PLANE = "."
+RADAR_DATA = "WW2RADAR|"	# start of a nation's script data that lists its current radar signs
 
 def isRadarCaption(szCaption):
 	if len(szCaption) == 0:
@@ -58,6 +59,7 @@ def radarSigns(argsList):
 		cmap = CyMap()
 		lOld = []
 		lOwn = []
+		lShown = []
 		for i in range(engine.getNumSigns()):
 			pSign = engine.getSignByIndex(i)
 			if int(pSign.getPlayerType()) != iPlayer:
@@ -90,6 +92,10 @@ def radarSigns(argsList):
 				CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_RADAR_UNDER_SIGN", (szRadar,)), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, szIcon, gc.getInfoTypeForString("COLOR_YELLOW"), pPlot.getX(), pPlot.getY(), True, True)
 				continue
 			engine.addSign(pPlot, iPlayer, szRadar)
+			lShown.append("%d=%s" % (iCode / 16, szRadar))
+		# Build 14: the signs just made are also kept in the nation's script data (saved with the game),
+		# so a load that comes back without them can put them back (CvWWIIEventManager.restoreRadarSigns).
+		gc.getPlayer(iPlayer).setScriptData(RADAR_DATA + ";".join(lShown))
 	except:
 		import traceback
 		traceback.print_exc()
