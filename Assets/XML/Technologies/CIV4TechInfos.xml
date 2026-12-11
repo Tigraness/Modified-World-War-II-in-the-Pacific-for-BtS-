@@ -2409,9 +2409,10 @@
 			</Flavors>
 			<OrPreReqs>
 				<PrereqTech>TECH_STRATEGIC_BOMBING</PrereqTech>
-				<PrereqTech>TECH_ADVANCED_HULL_CONSTRUCTION</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs/>
+			<AndPreReqs>
+				<PrereqTech>TECH_ADVANCED_HULL_CONSTRUCTION</PrereqTech>
+			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_WW2_AERIAL_MINING_QUOTE</Quote>
 			<Sound>AS2D_TECH_GENERIC</Sound>
 			<SoundMP>AS2D_TECH_GENERIC</SoundMP>
