@@ -797,6 +797,50 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if not bAny:
 			return
 
+		# 1b. Forts and Radar Stations (build 18). They keep their tile whatever the culture, so the land
+		# handover above left every one of them with its old holder (the build 17 autorun: Britain kept
+		# all of them). A Fort or Radar Station of another nation now goes to India when an Indian city
+		# is its nearest city, at most 5 tiles away and strictly nearer than any other nation's city. A
+		# tie stays as it is (the Dhaka Fort, 2 tiles from both Calcutta and Cherrapunji, stays British).
+		# Done before the units move, so troops standing in those Forts leave India too. One pass over
+		# the map; only Fort and Radar tiles do any work, against a list of city positions.
+		lClaimTypes = [gc.getInfoTypeForString("IMPROVEMENT_FORT"), gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION")]
+		lIndianXY = []
+		lOtherXY = []
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive():
+				continue
+			(pCity, iter) = pPlayer.firstCity(False)
+			while pCity:
+				if iPlayer == iIndia:
+					lIndianXY.append((pCity.getX(), pCity.getY()))
+				else:
+					lOtherXY.append((pCity.getX(), pCity.getY()))
+				(pCity, iter) = pPlayer.nextCity(iter, False)
+		pMap = gc.getMap()
+		for iPlot in range(pMap.numPlots()):
+			pPlot = pMap.plotByIndex(iPlot)
+			if pPlot.getImprovementType() not in lClaimTypes:
+				continue
+			iHolder = pPlot.getOwner()
+			if iHolder < 0 or iHolder == iIndia or pPlot.isCity():
+				continue
+			iX = pPlot.getX()
+			iY = pPlot.getY()
+			iIndianDist = 99
+			for (iCX, iCY) in lIndianXY:
+				iIndianDist = min(iIndianDist, max(abs(iCX - iX), abs(iCY - iY)))
+			if iIndianDist > 5:
+				continue
+			bNearer = True
+			for (iCX, iCY) in lOtherXY:
+				if max(abs(iCX - iX), abs(iCY - iY)) <= iIndianDist:
+					bNearer = False
+					break
+			if bNearer:
+				pPlot.setOwnerNoUnitCheck(iIndia)
+
 		# India starts with Britain's techs (build 18). One pass over the tech list, once.
 		pBritain = gc.getPlayer(2)
 		if pBritain.isAlive():
@@ -815,7 +859,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# 2. Foreign units on Indian land
 		lMove = []
 		lJoin = []
-		pMap = gc.getMap()
 		for iPlot in range(pMap.numPlots()):
 			pPlot = pMap.plotByIndex(iPlot)
 			if pPlot.getOwner() != iIndia:
@@ -872,6 +915,28 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						pBest = pCity.plot()
 					(pCity, iter) = pPlayer.nextCity(iter, False)
 			return pBest
+		# Build 18: a land unit goes to the nearest city of its own team outside India on the same
+		# landmass (Calcutta for the British), so it can still fight or sail. In the build 17 autorun,
+		# 42 British units from Delhi were left on one empty tile in a strip of unclaimed land west of
+		# Indore. No such city: the nearest free tile outside India, as before.
+		if iDomain == DomainTypes.DOMAIN_LAND:
+			iArea = pUnit.plot().getArea()
+			pBest = None
+			iBest = 9999
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.getTeam() != iTeam:
+					continue
+				(pCity, iter) = pPlayer.firstCity(False)
+				while pCity:
+					if pCity.getOwner() != iIndia and pCity.plot().getArea() == iArea:
+						iDist = plotDistance(iX, iY, pCity.getX(), pCity.getY())
+						if iDist < iBest:
+							iBest = iDist
+							pBest = pCity.plot()
+					(pCity, iter) = pPlayer.nextCity(iter, False)
+			if pBest is not None:
+				return pBest
 		for iRange in range(1, 16):
 			for iDX in range(-iRange, iRange + 1):
 				for iDY in range(-iRange, iRange + 1):
