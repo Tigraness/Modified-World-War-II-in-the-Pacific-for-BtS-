@@ -577,6 +577,7 @@
 			</Flavors>
 			<OrPreReqs>
 				<PrereqTech>TECH_AMPHIBIOUS_OPERATIONS</PrereqTech>
+				<PrereqTech>TECH_WW2_TOTAL_MOBILIZATION</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs/>
 			<Quote>TXT_KEY_TECH_REINFORCED_TANK_ARMOR_QUOTE</Quote>
@@ -1565,6 +1566,7 @@
 				<PrereqTech>TECH_SUPERCHARGED_ENGINES</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
+				<PrereqTech>TECH_WW2_TOTAL_MOBILIZATION</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_STRATEGIC_BOMBING_QUOTE</Quote>
 			<Sound>AS2D_TECH_GENERIC</Sound>
