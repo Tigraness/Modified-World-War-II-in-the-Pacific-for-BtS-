@@ -8200,7 +8200,9 @@ void CvPlot::doFeature()
 				{
 					if (canHaveFeature((FeatureTypes)iI))
 					{
-						if ((getBonusType() == NO_BONUS) || (GC.getBonusInfo(getBonusType()).isFeature(iI)))
+						// WWII in the Pacific+ (Tigranes, build 19): no feature grows back on a resource tile, so a pillaged
+						// Oil Well (or any other lost improvement) can be rebuilt. Stock BtS let jungle regrow on oil.
+						if (getBonusType() == NO_BONUS)
 						{
 							iProbability = 0;
 

@@ -24,6 +24,18 @@
 
 #define FOUND_RANGE				(7)
 
+// WWII in the Pacific+ (Tigranes, build 19): the AI never pillages or bombs an Oil Well (anyone's), so a
+// lost oil tile can be won back intact. Human players still can. One cached type lookup, no loops.
+static bool isWW2AIKeepImprovement(ImprovementTypes eImprovement)
+{
+	static int iWW2Well = -2;
+	if (iWW2Well == -2)
+	{
+		iWW2Well = GC.getInfoTypeForString("IMPROVEMENT_WELL", true);
+	}
+	return (eImprovement != NO_IMPROVEMENT && (int)eImprovement == iWW2Well);
+}
+
 // Public Functions...
 
 CvUnitAI::CvUnitAI()
@@ -442,7 +454,7 @@ bool CvUnitAI::AI_follow()
 
 	if (isEnemy(plot()->getTeam()))
 	{
-		if (canPillage(plot()))
+		if (canPillage(plot()) && !isWW2AIKeepImprovement(plot()->getImprovementType())) // WW2 build 19: keep Oil Wells
 		{
 			getGroup()->pushMission(MISSION_PILLAGE);
 			return true;
@@ -16116,7 +16128,7 @@ bool CvUnitAI::AI_airBombPlots()
 
 			if (pLoopPlot != NULL)
 			{
-				if (!pLoopPlot->isCity() && pLoopPlot->isOwned() && pLoopPlot != plot())
+				if (!pLoopPlot->isCity() && pLoopPlot->isOwned() && pLoopPlot != plot() && !isWW2AIKeepImprovement(pLoopPlot->getImprovementType())) // WW2 build 19: keep Oil Wells
 				{
 					if (canAirBombAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
@@ -17479,6 +17491,12 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 	{
 		return 0;
 	}
+
+	// WW2 build 19: the AI never pillages or bombs an Oil Well.
+	if (isWW2AIKeepImprovement(pPlot->getImprovementType()))
+	{
+		return 0;
+	}
 	
 	iBonusValue = 0;
 	eNonObsoleteBonus = pPlot->getNonObsoleteBonusType(pPlot->getTeam());
@@ -18548,7 +18566,7 @@ bool CvUnitAI::AI_RbombardPlot(int iRange, int iBonusValueThreshold)
 			pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
 			if (pLoopPlot != NULL)
 			{
-				if (AI_plotValid(pLoopPlot)	&& !pLoopPlot->isCity() && pLoopPlot->getImprovementType() != NO_IMPROVEMENT && pLoopPlot->getTeam() != getTeam())
+				if (AI_plotValid(pLoopPlot)	&& !pLoopPlot->isCity() && pLoopPlot->getImprovementType() != NO_IMPROVEMENT && pLoopPlot->getTeam() != getTeam() && !isWW2AIKeepImprovement(pLoopPlot->getImprovementType())) // WW2 build 19: keep Oil Wells
 				{	
 					if (canBombardAtRanged(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
