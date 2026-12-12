@@ -63,7 +63,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Workers/UK/ModernWorker.nif</NIF>
 			<KFM>Art/Units/ModernWorker/ModernWorker.kfm</KFM>
-			<SHADERNIF>Art/Units/ModernWorker/ModernWorker_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Workers/UK/ModernWorker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -87,7 +87,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Workers/Grey/ModernWorker.nif</NIF>
 			<KFM>Art/Units/ModernWorker/ModernWorker.kfm</KFM>
-			<SHADERNIF>Art/Units/ModernWorker/ModernWorker_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Workers/Grey/ModernWorker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -111,7 +111,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Workers/Asian/Asian.nif</NIF>
 			<KFM>Art/Units/ModernWorker/ModernWorker.kfm</KFM>
-			<SHADERNIF>Art/Units/ModernWorker/ModernWorker_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Workers/Asian/Asian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -135,7 +135,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Workers/Seabees/ModernWorker.nif</NIF>
 			<KFM>Art/Units/ModernWorker/ModernWorker.kfm</KFM>
-			<SHADERNIF>Art/Units/ModernWorker/ModernWorker_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Workers/Seabees/ModernWorker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -159,7 +159,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Workers/Korean/Asian.nif</NIF>
 			<KFM>Art/Units/ModernWorker/ModernWorker.kfm</KFM>
-			<SHADERNIF>Art/Units/ModernWorker/ModernWorker_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Workers/Korean/Asian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
