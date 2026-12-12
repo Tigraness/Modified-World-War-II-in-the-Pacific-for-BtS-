@@ -143,7 +143,9 @@ $lastStatus = ''; $lastAuto = ''
 $deadline = $t0.AddMinutes($TimeoutMinutes)
 while ($true) {
     Start-Sleep -Seconds 5
-    $status = Get-Status
+    # @() again here: a function returning a one-element array hands back the bare string, and
+    # $status[-1] would then be its last character ("started 125 145" read as "5")
+    $status = @(Get-Status)
     $last = if ($status.Count) { $status[-1] } else { '' }
     if ($last -ne $lastStatus) { Write-Step "Status: $last"; $lastStatus = $last }
     if ($status.Count -and $status[0] -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] }
