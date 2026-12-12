@@ -1308,6 +1308,7 @@ void CvSelectionGroup::startMission()
 					if (pLoopUnit->airBomb(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 
@@ -1496,24 +1497,28 @@ void CvSelectionGroup::startMission()
 					if (pLoopUnit->airBomb1(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 				case MISSION_FACTORY_AIRBOMB:
 					if (pLoopUnit->airBomb2(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 				case MISSION_BUILDING_AIRBOMB:
 					if (pLoopUnit->airBomb3(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 				case MISSION_PORT_AIRBOMB:
 					if (pLoopUnit->airBomb4(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 
@@ -1543,6 +1548,7 @@ void CvSelectionGroup::startMission()
 					if (pLoopUnit->airBomb5(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 				//Hangar Airbomb START//
@@ -1550,6 +1556,7 @@ void CvSelectionGroup::startMission()
 					if (pLoopUnit->airBomb6(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
 						bAction = true;
+						pLoopUnit->loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 					}
 					break;
 				//Hangar Airbomb END/

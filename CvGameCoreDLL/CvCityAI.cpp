@@ -1643,15 +1643,75 @@ void CvCityAI::AI_chooseProduction()
 	// extra points the transport check has, and the first troops trained are Marines. It closes again by itself as
 	// the new troops fill the seats, so the extra spending is limited to what the transports can carry.
 	// Cost: a few counter reads plus one best-transport lookup, only in assault areas, once per build choice.
+	// WW2 build 20 (ships and troops meet, part 2): the patch above counted every landing unit in the area against
+	// the seats, so the West Coast army (about 22 units that never boarded) made 14 Liberty ships look full. Now a
+	// seat is taken only by a unit aboard, or by a landing unit standing in the same city as the transport (it will
+	// board there: CvUnitAI::AI_ww2BoardWaitingTransport). The number of loaded transports is kept for the warship
+	// quota below. Cost: one pass over our units, only in assault areas, once per build choice.
 	int iWW2EmptySeats = 0;
+	int iWW2LoadedTransports = -1; // -1: not counted here, the stock count is used
 	if (bAssault && !bAssaultAssist && (pWaterArea != NULL))
 	{
-		UnitTypes eWW2Transport = NO_UNIT;
-		kPlayer.AI_bestCityUnitAIValue(UNITAI_ASSAULT_SEA, this, &eWW2Transport);
-		int iWW2Capacity = (eWW2Transport != NO_UNIT) ? GC.getUnitInfo(eWW2Transport).getCargoSpace() : 1;
-		int iWW2Transports = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ASSAULT_SEA) + kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_ASSAULT_SEA);
-		int iWW2Troops = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) + kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) + kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_COUNTER);
-		iWW2EmptySeats = std::max(0, iWW2Transports * iWW2Capacity - iWW2Troops);
+		iWW2LoadedTransports = 0;
+		std::vector<CvPlot*> apWW2Ports;
+		std::vector<int> aiWW2PortRoom;
+		int iWW2Loop;
+		for (CvUnit* pWW2Unit = kPlayer.firstUnit(&iWW2Loop); pWW2Unit != NULL; pWW2Unit = kPlayer.nextUnit(&iWW2Loop))
+		{
+			if (pWW2Unit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+			{
+				continue;
+			}
+			CvPlot* pWW2Plot = pWW2Unit->plot();
+			if (pWW2Plot->area() != pWaterArea && pWW2Plot->area() != pArea)
+			{
+				continue;
+			}
+			int iWW2Room = std::max(0, pWW2Unit->cargoSpace() - pWW2Unit->getCargo());
+			if (pWW2Unit->getCargo() > 0)
+			{
+				iWW2LoadedTransports++;
+			}
+			iWW2EmptySeats += iWW2Room;
+			if (pWW2Plot->isCity() && iWW2Room > 0)
+			{
+				size_t iPort = 0;
+				for (; iPort < apWW2Ports.size(); iPort++)
+				{
+					if (apWW2Ports[iPort] == pWW2Plot)
+					{
+						break;
+					}
+				}
+				if (iPort == apWW2Ports.size())
+				{
+					apWW2Ports.push_back(pWW2Plot);
+					aiWW2PortRoom.push_back(0);
+				}
+				aiWW2PortRoom[iPort] += iWW2Room;
+			}
+		}
+		for (size_t iPort = 0; iPort < apWW2Ports.size(); iPort++)
+		{
+			CvPlot* pPort = apWW2Ports[iPort];
+			int iWaiting = 0;
+			CLLNode<IDInfo>* pWW2Node = pPort->headUnitNode();
+			while (pWW2Node != NULL)
+			{
+				CvUnit* pWaitUnit = ::getUnit(pWW2Node->m_data);
+				pWW2Node = pPort->nextUnitNode(pWW2Node);
+				if (pWaitUnit != NULL && pWaitUnit->getOwnerINLINE() == getOwnerINLINE() && pWaitUnit->getDomainType() == DOMAIN_LAND && !pWaitUnit->isCargo())
+				{
+					UnitAITypes eWaitAI = pWaitUnit->AI_getUnitAIType();
+					if (eWaitAI == UNITAI_ATTACK_CITY || eWaitAI == UNITAI_ATTACK || eWaitAI == UNITAI_COUNTER)
+					{
+						iWaiting++;
+					}
+				}
+			}
+			iWW2EmptySeats -= std::min(iWaiting, aiWW2PortRoom[iPort]);
+		}
+		iWW2EmptySeats = std::max(0, iWW2EmptySeats);
 	}
 	s_iWW2ProdSeats = iWW2EmptySeats;
 	int iWW2InvaderLimit = iMaxUnitSpending + ((iWW2EmptySeats > 0) ? 10 : 0);
@@ -1676,6 +1736,29 @@ void CvCityAI::AI_chooseProduction()
 			
 			int iEscorts = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ESCORT_SEA);
 			iEscorts += kPlayer.AI_totalAreaUnitAIs(pWaterArea, UNITAI_ESCORT_SEA);
+
+			// WW2 build 20 (ships and troops meet, part 3): while transports have empty seats, landing troops come
+			// before warships (Marines first, then the usual invader mix), on the same 60% roll the invader block
+			// below uses. Escorts and bombarding warships are sized by loaded transports only, so empty hulls in
+			// port no longer call for South Dakotas and Essexes.
+			if ((iWW2EmptySeats > 0) && !bFinancialTrouble && (!bImportantCity || bDefenseWar)
+				&& (GC.getGameINLINE().getSorenRandNum(100, "WW2 AI troops before warships") < 60))
+			{
+				UnitTypes eWW2Lander = ww2BestAmphibUnit(this);
+				if ((eWW2Lander != NO_UNIT) && AI_chooseUnit(eWW2Lander, UNITAI_ATTACK_CITY))
+				{
+					return;
+				}
+				UnitTypeWeightArray aWW2Landers;
+				aWW2Landers.push_back(std::make_pair(UNITAI_ATTACK_CITY, 100));
+				aWW2Landers.push_back(std::make_pair(UNITAI_COUNTER, 50));
+				aWW2Landers.push_back(std::make_pair(UNITAI_ATTACK, 40));
+				if (AI_chooseLeastRepresentedUnit(aWW2Landers))
+				{
+					return;
+				}
+			}
+			int iWW2QuotaTransports = (iWW2LoadedTransports >= 0) ? iWW2LoadedTransports : iTransports;
 			
 			//The way of calculating numbers is a bit fuzzy since the ships
 			//can make return trips. When massing for a war it'll train enough
@@ -1683,7 +1766,7 @@ void CvCityAI::AI_chooseProduction()
 			//training so many ships on the assumption that those out at sea
 			//will return...
 			
-			if ((iEscorts < ((1 + 2 * iTransports) / 3)) && (GC.getGame().getSorenRandNum(2, "AI train escort sea") == 0))
+			if ((iEscorts < ((1 + 2 * iWW2QuotaTransports) / 3)) && (GC.getGame().getSorenRandNum(2, "AI train escort sea") == 0))
 			{
 				if (AI_chooseUnit(UNITAI_ESCORT_SEA))
 				{
@@ -1701,7 +1784,7 @@ void CvCityAI::AI_chooseProduction()
 					int iAttackSea = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_SEA);
 					iAttackSea += kPlayer.AI_totalAreaUnitAIs(pWaterArea, UNITAI_ATTACK_SEA);
 						
-					if ((iAttackSea < ((1 + 2 * iTransports) / 2)) && (GC.getGame().getSorenRandNum(2, "AI train attack sea") == 0))
+					if ((iAttackSea < ((1 + 2 * iWW2QuotaTransports) / 2)) && (GC.getGame().getSorenRandNum(2, "AI train attack sea") == 0))
 					{
 						if (AI_chooseUnit(UNITAI_ATTACK_SEA))
 						{
@@ -6371,6 +6454,23 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 		}
 	}
 	
+	// WW2 build 20: AI America and AI Britain push General Mills and Ford hard,
+	// the way human Allied players do. Capped at 2 executives of each alive per player.
+	static int s_iWW2ExecCivA = -2;
+	static int s_iWW2ExecCivB = -2;
+	static int s_iWW2ExecCorpA = -1;
+	static int s_iWW2ExecCorpB = -1;
+	if (s_iWW2ExecCivA == -2)
+	{
+		s_iWW2ExecCivA = GC.getInfoTypeForString("CIVILIZATION_AMERICA");
+		s_iWW2ExecCivB = GC.getInfoTypeForString("CIVILIZATION_ENGLAND");
+		s_iWW2ExecCorpA = GC.getInfoTypeForString("CORPORATION_1"); // General Mills
+		s_iWW2ExecCorpB = GC.getInfoTypeForString("CORPORATION_4"); // Ford
+	}
+	bool bWW2AlliedExecPlayer = !kPlayer.isHuman()
+		&& ((s_iWW2ExecCivA >= 0 && kPlayer.getCivilizationType() == (CivilizationTypes)s_iWW2ExecCivA)
+		 || (s_iWW2ExecCivB >= 0 && kPlayer.getCivilizationType() == (CivilizationTypes)s_iWW2ExecCivB));
+
 	if (bExecutive)
 	{
 		for (int iCorporation = 0; iCorporation < GC.getNumCorporationInfos(); iCorporation++)
@@ -6381,7 +6481,25 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 				int iHasCount = kPlayer.getHasCorporationCount(eCorporation);
 				FAssert(iHasCount > 0);
 				int iRoll = (iHasCount > 4) ? iBaseChance : (((100 - iBaseChance) / iHasCount) + iBaseChance);
-				if (!kTeam.hasHeadquarters(eCorporation))
+				bool bWW2PushCorp = bWW2AlliedExecPlayer && (iCorporation == s_iWW2ExecCorpA || iCorporation == s_iWW2ExecCorpB);
+				if (bWW2PushCorp)
+				{
+					int iWW2Alive = 0;
+					int iWW2ExecLoop;
+					for (CvUnit* pWW2Exec = kPlayer.firstUnit(&iWW2ExecLoop); pWW2Exec != NULL; pWW2Exec = kPlayer.nextUnit(&iWW2ExecLoop))
+					{
+						if (pWW2Exec->getUnitInfo().getCorporationSpreads(eCorporation) > 0)
+						{
+							iWW2Alive++;
+						}
+					}
+					if (iWW2Alive >= 2)
+					{
+						continue;
+					}
+					iRoll = std::max(iRoll, 60);
+				}
+				else if (!kTeam.hasHeadquarters(eCorporation))
 				{
 					iRoll /= 8;			
 				}
@@ -6389,6 +6507,10 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 				if (iRoll > kGame.getSorenRandNum(100, "AI choose executive"))
 				{
 					int iCorporationValue = kPlayer.AI_executiveValue(area(), eCorporation);
+					if (bWW2PushCorp)
+					{
+						iCorporationValue *= 2;
+					}
 					if (iCorporationValue > 0)
 					{
 						for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)

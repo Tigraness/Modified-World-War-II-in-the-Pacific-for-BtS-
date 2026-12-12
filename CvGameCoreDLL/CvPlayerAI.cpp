@@ -430,6 +430,44 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 		return;
 	}
 
+	// WW2 build 20 (ships and troops meet, part 5): Logs/WW2_Transports.log, only for the AI USA (player 1) and only
+	// when logging is on in CivilizationIV.ini. One line per US transport at the end of each US turn: where it is,
+	// what it carries, its orders and the plan for its area. Nothing is decided from it. Cost: one pass over US units.
+	if (getID() == 1)
+	{
+		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+			{
+				continue;
+			}
+			CvSelectionGroup* pWW2Group = pLoopUnit->getGroup();
+			CvPlot* pWW2Plot = pLoopUnit->plot();
+			CvCity* pWW2City = pWW2Plot->getPlotCity();
+			CvWString szWW2Place = (pWW2City != NULL) ? CvWString(pWW2City->getName()) : CvWString(L"sea");
+			int iWW2Mission = -1;
+			int iWW2MX = -1;
+			int iWW2MY = -1;
+			if (pWW2Group != NULL && pWW2Group->getLengthMissionQueue() > 0)
+			{
+				iWW2Mission = pWW2Group->getMissionType(0);
+				iWW2MX = pWW2Group->getMissionData1(0);
+				iWW2MY = pWW2Group->getMissionData2(0);
+			}
+			CvPlot* pWW2MissionPlot = (pWW2Group != NULL) ? pWW2Group->AI_getMissionAIPlot() : NULL;
+			CvString szWW2Line;
+			szWW2Line.Format("turn %d transport %d %S at %d,%d (%S) cargo %d of %d | groupUnits %d mission %d (%d,%d) missionAI %d target %d,%d | areaAI %d\n",
+				GC.getGameINLINE().getGameTurn(), pLoopUnit->getID(), CvWString(pLoopUnit->getName()).GetCString(),
+				pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), szWW2Place.GetCString(),
+				pLoopUnit->getCargo(), pLoopUnit->cargoSpace(),
+				(pWW2Group != NULL) ? pWW2Group->getNumUnits() : 0, iWW2Mission, iWW2MX, iWW2MY,
+				(pWW2Group != NULL) ? (int)pWW2Group->AI_getMissionAIType() : -1,
+				(pWW2MissionPlot != NULL) ? pWW2MissionPlot->getX_INLINE() : -1, (pWW2MissionPlot != NULL) ? pWW2MissionPlot->getY_INLINE() : -1,
+				(int)pWW2Plot->area()->getAreaAIType(getTeam()));
+			gDLL->logMsg("WW2_Transports.log", szWW2Line);
+		}
+	}
+
 	CvPlot* pLastUpgradePlot = NULL;
 	for (iPass = 0; iPass < 4; iPass++)
 	{
@@ -3102,11 +3140,13 @@ int CvPlayerAI::AI_goldTarget() const
 
 	if (GC.getGameINLINE().getElapsedGameTurns() >= 40)
 	{
+		// WWII in the Pacific+ (Tigranes, build 20): the stock target averaged research, train and construct
+		// percents. This mod's research percent is 1200 at Normal speed (8x train), which made the gold target
+		// five times stock and kept AI Japan sitting on 6,000+ gold. Only train and construct count now.
 		int iMultiplier = 0;
-		iMultiplier += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
 		iMultiplier += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
 		iMultiplier += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getConstructPercent();
-		iMultiplier /= 3;
+		iMultiplier /= 2;
 
 		iGold += ((getNumCities() * 3) + (getTotalPopulation() / 3));
 
@@ -10657,6 +10697,9 @@ void CvPlayerAI::AI_doCommerce()
 	int iTargetTurns = 4 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
 	iTargetTurns /= 100;
 	iTargetTurns = std::max(3, iTargetTurns);
+	// WWII in the Pacific+ (Tigranes, build 20): the stock formula gave 48 turns of spending to cover at this
+	// mod's research speed, so the AI raised taxes far beyond need. About 8 turns is kept now.
+	iTargetTurns = std::min(8, iTargetTurns);
 
     if (isCommerceFlexible(COMMERCE_RESEARCH) && !AI_avoidScience())
 	{
@@ -11232,6 +11275,72 @@ void CvPlayerAI::AI_doDiplo()
 											pLoopDeal->kill(); // XXX test this for AI...
 										}
 									}
+								}
+							}
+						}
+
+						// WW2 build 20: an AI Britain sends an AI America its spare food and its spare
+						// iron, coal, aluminum and oil (the resources General Mills and Ford use),
+						// the way human UK players feed the US. Britain always keeps one copy, and
+						// each export lowers its spare count, so this stops by itself. One deal per turn.
+						{
+							static int s_iWW2CivEngland = -2;
+							static int s_iWW2CivAmerica = -2;
+							static int s_aiWW2GiftCorps[2] = {-1, -1};
+							if (s_iWW2CivEngland == -2)
+							{
+								s_iWW2CivEngland = GC.getInfoTypeForString("CIVILIZATION_ENGLAND");
+								s_iWW2CivAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA");
+								s_aiWW2GiftCorps[0] = GC.getInfoTypeForString("CORPORATION_1"); // General Mills
+								s_aiWW2GiftCorps[1] = GC.getInfoTypeForString("CORPORATION_4"); // Ford
+							}
+							CvPlayerAI& kWW2US = GET_PLAYER((PlayerTypes)iI);
+							if ((s_iWW2CivEngland >= 0) && (s_iWW2CivAmerica >= 0)
+								&& (getCivilizationType() == (CivilizationTypes)s_iWW2CivEngland)
+								&& (kWW2US.getCivilizationType() == (CivilizationTypes)s_iWW2CivAmerica)
+								&& !kWW2US.isHuman()
+								&& (kWW2US.getTeam() != getTeam())
+								&& !GET_TEAM(getTeam()).isAtWar(kWW2US.getTeam())
+								&& canContact((PlayerTypes)iI))
+							{
+								ourList.clear();
+								theirList.clear();
+								for (int iCorpPick = 0; iCorpPick < 2; iCorpPick++)
+								{
+									if (s_aiWW2GiftCorps[iCorpPick] < 0)
+									{
+										continue;
+									}
+									CvCorporationInfo& kCorp = GC.getCorporationInfo((CorporationTypes)s_aiWW2GiftCorps[iCorpPick]);
+									for (int iReq = 0; iReq < GC.getNUM_CORPORATION_PREREQ_BONUSES(); iReq++)
+									{
+										BonusTypes eWW2Bonus = (BonusTypes)kCorp.getPrereqBonus(iReq);
+										if (eWW2Bonus == NO_BONUS || getNumTradeableBonuses(eWW2Bonus) <= 1)
+										{
+											continue;
+										}
+										bool bWW2Listed = false;
+										for (pNode = ourList.head(); pNode; pNode = ourList.next(pNode))
+										{
+											if (pNode->m_data.m_iData == eWW2Bonus)
+											{
+												bWW2Listed = true;
+											}
+										}
+										if (bWW2Listed)
+										{
+											continue;
+										}
+										setTradeItem(&item, TRADE_RESOURCES, eWW2Bonus);
+										if (canTradeItem((PlayerTypes)iI, item, false))
+										{
+											ourList.insertAtEnd(item);
+										}
+									}
+								}
+								if (ourList.getLength() > 0)
+								{
+									GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
 								}
 							}
 						}

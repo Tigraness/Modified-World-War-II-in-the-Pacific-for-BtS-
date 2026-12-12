@@ -787,11 +787,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_STRATEGY</Tag>
-		<English>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</English>
-		<French>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</French>
-		<German>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</German>
-		<Italian>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</Italian>
-		<Spanish>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</Spanish>
+		<English>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</English>
+		<French>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</French>
+		<German>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</German>
+		<Italian>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</Italian>
+		<Spanish>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CATALINA_PEDIA</Tag>
@@ -888,5 +888,21 @@
 		<German>Autoplay is over: it is turn %d1 and your nation is yours again.</German>
 		<Italian>Autoplay is over: it is turn %d1 and your nation is yours again.</Italian>
 		<Spanish>Autoplay is over: it is turn %d1 and your nation is yours again.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARISM_PEDIA</Tag>
+		<English>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</English>
+		<French>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</French>
+		<German>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</German>
+		<Italian>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</Italian>
+		<Spanish>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARISM_STRATEGY</Tag>
+		<English>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</English>
+		<French>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</French>
+		<German>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</German>
+		<Italian>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Italian>
+		<Spanish>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Spanish>
 	</TEXT>
 </Civ4GameText>

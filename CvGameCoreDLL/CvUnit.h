@@ -963,6 +963,7 @@ protected:
 public:
 	bool canAirStrike(const CvPlot* pPlot) const;
 	bool airStrike(CvPlot* pPlot);
+	void loseWW2Surprise(); // WW2 build 20: Surprise lost after the first strike
 protected:
 	// Dale - SA: Stack Attack END
 /************************************************************************************************/

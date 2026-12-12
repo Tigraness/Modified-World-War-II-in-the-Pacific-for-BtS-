@@ -235,6 +235,12 @@ bool CvUnitAI::AI_update()
 	}
 	else
 	{
+		// WWII in the Pacific+ (Tigranes, build 20): idle landing troops board a transport waiting in their city.
+		if (AI_ww2BoardWaitingTransport())
+		{
+			return false;
+		}
+
 		// WWII in the Pacific+ (Tigranes, build 12): fly units out of an Air Transport city to where they are needed.
 		if (AI_ww2Airlift())
 		{
@@ -3889,6 +3895,12 @@ void CvUnitAI::AI_generalMove()
 		{
 			return;
 		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 20): Marines need a Military Academy
+	if (AI_ww2BuildAcademy())
+	{
+		return;
 	}
 	
 	if (AI_construct(1))
@@ -19953,5 +19965,251 @@ bool CvUnitAI::AI_ww2CaptureClaim(int iMaxTurns)
 		return false;
 	}
 	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_PILLAGE, pBestPlot);
+	return true;
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 20): ships and troops meet, part 1. In the build 19 patch autorun the
+// US West Coast held about 22 landing troops and the city build code counted them as cargo, but they never
+// boarded: their own orders kept them in place. Now an AI landing unit (city attack, attack or counter) in its
+// own coastal city, in an area planned for a sea assault, with no orders yet this turn, boards an own transport
+// in the same city that has room for its whole group, then ends its turn. Each unit boards at most once per
+// turn (a short list kept in memory, not in saves), so a transport that unloads it cannot start a load/unload
+// loop. Cost: one pass over the units on the city tile, only for idle landing units standing in a city.
+bool CvUnitAI::AI_ww2BoardWaitingTransport()
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || isCargo())
+	{
+		return false;
+	}
+	UnitAITypes eAI = AI_getUnitAIType();
+	if (eAI != UNITAI_ATTACK_CITY && eAI != UNITAI_ATTACK && eAI != UNITAI_COUNTER)
+	{
+		return false;
+	}
+	CvPlot* pPlot = plot();
+	if (!pPlot->isCity() || pPlot->getOwnerINLINE() != getOwnerINLINE() || !pPlot->isCoastalLand())
+	{
+		return false;
+	}
+	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
+	if (eAreaAI != AREAAI_ASSAULT && eAreaAI != AREAAI_ASSAULT_MASSING && eAreaAI != AREAAI_ASSAULT_ASSIST)
+	{
+		return false;
+	}
+	if (getGroup()->headMissionQueueNode() != NULL || !canMove())
+	{
+		return false;
+	}
+	if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pPlot, 2) > 0)
+	{
+		return false;
+	}
+
+	static int s_iTurn = -1;
+	static std::vector<std::pair<int, int> > s_aBoarded; // (owner, unit id) that boarded this turn
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn != s_iTurn)
+	{
+		s_iTurn = iTurn;
+		s_aBoarded.clear();
+	}
+	std::pair<int, int> kKey((int)getOwnerINLINE(), getID());
+	for (size_t i = 0; i < s_aBoarded.size(); i++)
+	{
+		if (s_aBoarded[i] == kKey)
+		{
+			return false;
+		}
+	}
+
+	int iGroupSize = getGroup()->getNumUnits();
+	{
+		// only landing troops board: never take a city defender or a worker along
+		CLLNode<IDInfo>* pCheckNode = getGroup()->headUnitNode();
+		while (pCheckNode != NULL)
+		{
+			CvUnit* pCheckUnit = ::getUnit(pCheckNode->m_data);
+			pCheckNode = getGroup()->nextUnitNode(pCheckNode);
+			if (pCheckUnit == NULL)
+			{
+				continue;
+			}
+			UnitAITypes eCheckAI = pCheckUnit->AI_getUnitAIType();
+			if (eCheckAI != UNITAI_ATTACK_CITY && eCheckAI != UNITAI_ATTACK && eCheckAI != UNITAI_COUNTER)
+			{
+				return false;
+			}
+		}
+	}
+	CvUnit* pBestTransport = NULL;
+	int iBestSpace = MAX_INT;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+		{
+			continue;
+		}
+		if (pLoopUnit->getGroup()->headMissionQueueNode() != NULL)
+		{
+			continue; // already sailing somewhere
+		}
+		int iSpace = pLoopUnit->cargoSpaceAvailable(getSpecialUnitType(), getDomainType());
+		if (iSpace < iGroupSize || !canLoadUnit(pLoopUnit, pPlot))
+		{
+			continue;
+		}
+		if (iSpace < iBestSpace) // fill the fullest transport first, so stacks are ready to sail sooner
+		{
+			iBestSpace = iSpace;
+			pBestTransport = pLoopUnit;
+		}
+	}
+	if (pBestTransport == NULL)
+	{
+		return false;
+	}
+
+	CLLNode<IDInfo>* pGroupNode = getGroup()->headUnitNode();
+	while (pGroupNode != NULL)
+	{
+		CvUnit* pGroupUnit = ::getUnit(pGroupNode->m_data);
+		pGroupNode = getGroup()->nextUnitNode(pGroupNode);
+		if (pGroupUnit != NULL)
+		{
+			s_aBoarded.push_back(std::make_pair((int)pGroupUnit->getOwnerINLINE(), pGroupUnit->getID()));
+		}
+	}
+	getGroup()->setTransportUnit(pBestTransport);
+	if (isCargo())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	return false;
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 20): ships and troops meet, part 4. Marines (and any other amphibious
+// land unit) need a Military Academy, which only a Great General can build. The AI US had one (San Francisco),
+// human US players build four. While an AI player has fewer than 3 Academies and its civilization has an
+// amphibious unit that needs one, its Great General settles one in its most productive coastal city on the same
+// landmass that has the manpower (state religion prerequisite) for that unit. One city loop, Great Generals only.
+bool CvUnitAI::AI_ww2BuildAcademy()
+{
+	if (isHuman() || isBarbarian())
+	{
+		return false;
+	}
+	static int s_iAcademy = -2;
+	if (s_iAcademy == -2)
+	{
+		s_iAcademy = GC.getInfoTypeForString("BUILDING_MILITARY_ACADEMY");
+	}
+	if (s_iAcademy < 0)
+	{
+		return false;
+	}
+	BuildingTypes eAcademy = (BuildingTypes)s_iAcademy;
+	if (!m_pUnitInfo->getBuildings(eAcademy) && !m_pUnitInfo->getForceBuildings(eAcademy))
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.getBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eAcademy).getBuildingClassType()) >= 3)
+	{
+		return false;
+	}
+
+	// religions (manpower) the civilization's amphibious units need; -1 means one needs none
+	std::vector<int> aiNeedReligion;
+	CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	for (int iC = 0; iC < GC.getNumUnitClassInfos(); iC++)
+	{
+		UnitTypes eUnit = (UnitTypes)kCiv.getCivilizationUnits(iC);
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+		CvUnitInfo& kInfo = GC.getUnitInfo(eUnit);
+		if (kInfo.getDomainType() != DOMAIN_LAND || kInfo.getPrereqBuilding() != s_iAcademy)
+		{
+			continue;
+		}
+		bool bAmphib = false;
+		for (int iP = 0; iP < GC.getNumPromotionInfos(); iP++)
+		{
+			if (kInfo.getFreePromotions(iP) && GC.getPromotionInfo((PromotionTypes)iP).isAmphib())
+			{
+				bAmphib = true;
+				break;
+			}
+		}
+		if (bAmphib)
+		{
+			aiNeedReligion.push_back(kInfo.getPrereqReligion());
+		}
+	}
+	if (aiNeedReligion.empty())
+	{
+		return false;
+	}
+
+	CvCity* pBestCity = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity->area() != area() || !pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			continue;
+		}
+		if (pLoopCity->getNumBuilding(eAcademy) > 0 || !canConstruct(pLoopCity->plot(), eAcademy))
+		{
+			continue;
+		}
+		bool bManpower = false;
+		for (size_t i = 0; i < aiNeedReligion.size(); i++)
+		{
+			if (aiNeedReligion[i] < 0 || pLoopCity->isHasReligion((ReligionTypes)aiNeedReligion[i]))
+			{
+				bManpower = true;
+				break;
+			}
+		}
+		if (!bManpower || pLoopCity->plot()->isVisibleEnemyUnit(this) || !AI_plotValid(pLoopCity->plot()))
+		{
+			continue;
+		}
+		if (kOwner.AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_CONSTRUCT, getGroup()) > 0)
+		{
+			continue;
+		}
+		int iValue = 1 + pLoopCity->getYieldRate(YIELD_PRODUCTION);
+		if (iValue > iBestValue && generatePath(pLoopCity->plot(), 0, true))
+		{
+			iBestValue = iValue;
+			pBestCity = pLoopCity;
+		}
+	}
+	if (pBestCity == NULL)
+	{
+		return false;
+	}
+	if (atPlot(pBestCity->plot()))
+	{
+		getGroup()->pushMission(MISSION_CONSTRUCT, eAcademy);
+		return true;
+	}
+	generatePath(pBestCity->plot(), 0, true);
+	CvPlot* pEndTurnPlot = getPathEndTurnPlot();
+	if (pEndTurnPlot == NULL || atPlot(pEndTurnPlot))
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pEndTurnPlot->getX_INLINE(), pEndTurnPlot->getY_INLINE(), 0, false, false, MISSIONAI_CONSTRUCT, pBestCity->plot());
 	return true;
 }

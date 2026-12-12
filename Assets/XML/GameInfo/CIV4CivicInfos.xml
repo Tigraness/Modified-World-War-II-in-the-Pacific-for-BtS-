@@ -74,9 +74,9 @@
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_GOVERNMENT</CivicOptionType>
 			<Type>CIVIC_POLICE_STATE</Type>
-			<Description>Police State</Description>
-			<Civilopedia>TXT_KEY_CIVIC_POLICE_STATE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_POLICE_STATE_STRATEGY</Strategy>
+			<Description>Militarism</Description>
+			<Civilopedia>TXT_KEY_CIVIC_MILITARISM_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_MILITARISM_STRATEGY</Strategy>
 			<Button>Art/Interface/Buttons/Civics/Police State.dds</Button>
 			<TechPrereq>TECH_AXIS</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>

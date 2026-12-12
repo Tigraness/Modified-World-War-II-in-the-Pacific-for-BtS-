@@ -53,6 +53,17 @@ static bool hasWW2Surprise(const CvUnit* pUnit)
 	return (eSurprise != NO_PROMOTION && pUnit->isHasPromotion(eSurprise));
 }
 
+// WWII in the Pacific+ (Tigranes, build 20): Surprise is for the first strike only. Called right after an air
+// strike or an air bombing mission has been carried out (the strike's own rolls have already used Surprise).
+// A plane shot down on the way is skipped. Cost: one promotion check per strike.
+void CvUnit::loseWW2Surprise()
+{
+	if (!isDead() && hasWW2Surprise(this))
+	{
+		setHasPromotion((PromotionTypes)GC.getInfoTypeForString("PROMOTION_SURPRISE"), false);
+	}
+}
+
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Japan's Fukkaku Garrison         */
 /* (UNIT_MACHINE_GUN_2) fought from caves and tunnels that bombardment barely touched: air        */
@@ -985,6 +996,7 @@ void CvUnit::updateAirStrike(CvPlot* pPlot, bool bQuick, bool bFinish)
 		{
 			return;
 		}
+		loseWW2Surprise(); // WW2 build 20: Surprise is for the first strike only
 
 		if (bVisible)
 		{
