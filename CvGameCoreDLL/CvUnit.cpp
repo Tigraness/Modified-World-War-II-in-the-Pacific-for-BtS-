@@ -4471,7 +4471,7 @@ bool CvUnit::paradrop(int iX, int iY)
 	
 	//play paradrop animation by itself
 	// WWII in the Pacific+ (Tigranes, build 13): Seabees and other non-combat units are flown in, so no parachute animation
-	if (pPlot->isActiveVisible(false) && canFight())
+	if (pPlot->isActiveVisible(false) && canFight() && m_pUnitInfo->getWorkRate() <= 0)
 	{
 		CvAirMissionDefinition kAirMission;
 		kAirMission.setMissionType(MISSION_PARADROP);
@@ -16338,6 +16338,11 @@ bool CvUnit::fighterEngage(int iX, int iY)
 bool CvUnit::isWW2Internable() const
 {
 	if (getDomainType() != DOMAIN_AIR && !canFight())
+	{
+		return false;
+	}
+	// Build 18: Seabees can now defend (strength 8) but stay civilians here, like every land worker.
+	if (getDomainType() == DOMAIN_LAND && m_pUnitInfo->getWorkRate() > 0)
 	{
 		return false;
 	}

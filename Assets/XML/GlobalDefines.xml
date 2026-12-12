@@ -743,7 +743,8 @@
 	</Define>
 	<Define>
 		<DefineName>TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<!-- WWII in the Pacific+ (Tigranes, build 18): 50 -> 100, so the three-nation Allied team no longer out-researches everyone -->
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</DefineName>

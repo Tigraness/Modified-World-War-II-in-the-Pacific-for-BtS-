@@ -745,7 +745,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if loopUnit.getUnitType() == iCatalina:
 					loopUnit.setHasPromotion(iRadar, True)
 				(loopUnit, iter) = pPlayer.nextUnit(iter, False)
-		szText = localText.getText("TXT_KEY_WW2_BLACK_CATS", ())
+		# build 18: only claim the Allies held Guadalcanal when the quest was actually fought
+		if bQuest:
+			szText = localText.getText("TXT_KEY_WW2_BLACK_CATS", ())
+		else:
+			szText = localText.getText("TXT_KEY_WW2_BLACK_CATS_NO_QUEST", ())
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 			if gc.getPlayer(iPlayer).isAlive():
 				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), 87, 34, True, True)
@@ -792,6 +796,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				pLand.setCulture(iOld, 0, True)
 		if not bAny:
 			return
+
+		# India starts with Britain's techs (build 18). One pass over the tech list, once.
+		pBritain = gc.getPlayer(2)
+		if pBritain.isAlive():
+			pBritishTeam = gc.getTeam(pBritain.getTeam())
+			pIndianTeam = gc.getTeam(pIndia.getTeam())
+			for iTech in range(gc.getNumTechInfos()):
+				if pBritishTeam.isHasTech(iTech) and not pIndianTeam.isHasTech(iTech):
+					pIndianTeam.setHasTech(iTech, True, iIndia, False, False)
 
 		# Delhi is the capital
 		pDelhi = gc.getMap().plot(6,70)

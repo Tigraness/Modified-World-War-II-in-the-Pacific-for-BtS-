@@ -46666,8 +46666,16 @@ BeginPlot
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SEABEES, UnitOwner=1
+		UnitType=UNIT_WORKER, UnitOwner=1
 		UnitName=14 Engineers (PS)
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		UnitName=809th Engineer Co (Aviation)
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
@@ -46746,6 +46754,14 @@ BeginPlot
 		FacingDirection=4
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		UnitName=803rd Engineer Bn (Aviation)
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
 	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot

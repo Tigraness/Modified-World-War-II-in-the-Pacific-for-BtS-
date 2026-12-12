@@ -478,7 +478,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SEABEES_STRATEGY</Tag>
-		<English>America's unique Worker. Seabees build roads, railroads, airfields and every other improvement exactly like a Worker; the name and look honour the Navy's construction battalions. Unlike a Worker, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
+		<English>America's construction battalions. Seabees need American Manpower in the city that trains them, and America's own cities with American Manpower train Seabees instead of Workers (America builds ordinary Workers everywhere else). Seabees build roads, railroads, airfields and every other improvement exactly like a Worker. They have strength 8 and defend themselves, but never attack, and a beaten Seabee is still captured as a Worker. Unlike a Worker, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Tag>

@@ -236,10 +236,6 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
-					<UnitType>UNIT_SEABEES</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -509,6 +505,10 @@
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -759,6 +759,10 @@
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -985,6 +989,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1258,6 +1266,10 @@
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1355,6 +1367,10 @@
 				</Building>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_RECON_PLANE</UnitClassType>
 					<UnitType>UNIT_JAKE</UnitType>
@@ -1730,6 +1746,10 @@
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1935,6 +1955,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2161,6 +2185,10 @@
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2296,6 +2324,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2458,6 +2490,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

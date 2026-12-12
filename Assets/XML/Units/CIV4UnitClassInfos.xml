@@ -25,6 +25,16 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_KOREAN_LABORERS</DefaultUnit>
 		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 18): America's Seabees, their own class since America builds Workers too -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_SEABEES</Type>
+			<Description>TXT_KEY_UNIT_SEABEES</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_SEABEES</DefaultUnit>
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SPY</Type>
 			<Description>TXT_KEY_UNIT_SPY</Description>

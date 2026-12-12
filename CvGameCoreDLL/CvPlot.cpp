@@ -2250,6 +2250,13 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 				}
 			}
 		}
+		// Build 18: Radar Stations watch the sea approaches, so they are built only on coastal land
+		// (a land tile next to ocean or coast; small lakes do not count). Stations already standing
+		// inland stay, since only a new build is checked here.
+		if (!bTestVisible && eImprovement == getWW2RadarImprovement() && !isCoastalLand())
+		{
+			return false;
+		}
 /************************************************************************************************/
 
 		if (getImprovementType() != NO_IMPROVEMENT)

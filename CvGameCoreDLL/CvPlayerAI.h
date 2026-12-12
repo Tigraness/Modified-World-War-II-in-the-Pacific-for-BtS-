@@ -87,6 +87,8 @@ public:
 	bool AI_avoidScience() const;
 	bool AI_isFinancialTrouble() const;
 	int AI_goldTarget() const;
+	// WWII in the Pacific+ (Tigranes, build 18): this turn's invasion targets and the own port nearest each one
+	void AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vector<CvCity*>& apStaging) const;
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bIgnoreCost = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 	void AI_chooseFreeTech();
@@ -354,6 +356,10 @@ protected:
 	int m_iExtraGoldTarget;
 	
 	mutable int m_iStrategyHash;
+	// build 18 invasion target cache, rebuilt once per turn, not saved
+	mutable int m_iWW2InvasionTurn;
+	mutable std::vector<IDInfo> m_aWW2InvasionTargets;
+	mutable std::vector<IDInfo> m_aWW2InvasionStaging;
 	mutable int m_iStrategyHashCacheTurn;
 	
 	

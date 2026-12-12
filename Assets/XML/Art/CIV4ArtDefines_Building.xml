@@ -275,7 +275,7 @@
 			<fInterfaceScale>0.42</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Airport.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,1</Button>
+			<Button>Art/Interface/Buttons/WW2/AirTransport.dds</Button><!-- build 18: own button (Air Transport), no longer the Airbase one -->
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FORGE</Type>

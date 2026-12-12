@@ -178,6 +178,10 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iReligionTimer = 0;
 	m_iExtraGoldTarget = 0;
 
+	m_iWW2InvasionTurn = -1;
+	m_aWW2InvasionTargets.clear();
+	m_aWW2InvasionStaging.clear();
+
 	for (iI = 0; iI < NUM_UNITAI_TYPES; iI++)
 	{
 		m_aiNumTrainAIUnits[iI] = 0;
@@ -2634,8 +2638,8 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 	// WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities are worth up to
 	// WW2_AI_OBJECTIVE_TARGET_PERCENT (default 100) more as targets, the full bonus when they are
 	// close to our cities and shrinking to nothing at the far side of the map, so the AI goes for the
-	// reachable ones first.
-	if (pCity->isWW2Objective())
+	// reachable ones first. Build 18: Japan's oil cities count as victory cities for Japan.
+	if (pCity->isWW2InvasionObjective(getID()))
 	{
 		static int iObjPercent = -1;
 		if (iObjPercent < 0)
@@ -10554,6 +10558,7 @@ void CvPlayerAI::AI_doCommerce()
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
 	iGoldTarget = AI_goldTarget();
+	const int iWW2FullGoldTarget = iGoldTarget; // build 18: kept before any later cut
 	int iTargetTurns = 4 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
 	iTargetTurns /= 100;
 	iTargetTurns = std::max(3, iTargetTurns);
@@ -10700,9 +10705,14 @@ void CvPlayerAI::AI_doCommerce()
 				}
 			}
 
+			// WWII in the Pacific+ (Tigranes, build 18): the wartime shift from science to gold stops once the
+			// treasury already holds more than twice the gold target (Japan sat on 22,000 unused gold).
 			if ((GET_TEAM(getTeam()).getChosenWarCount(true) > 0) || (GET_TEAM(getTeam()).getWarPlanCount(WARPLAN_ATTACKED_RECENT, true) > 0))
 			{
-				changeCommercePercent(COMMERCE_RESEARCH, -(GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS")));
+				if (getGold() <= 2 * iWW2FullGoldTarget)
+				{
+					changeCommercePercent(COMMERCE_RESEARCH, -(GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS")));
+				}
 			}
 
 			if ((getCommercePercent(COMMERCE_RESEARCH) == 0) && (calculateGoldRate() > 0))
@@ -17030,4 +17040,120 @@ bool CvPlayerAI::AI_isFirstTech(TechTypes eTech) const
 	return false;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 18): naval phases 3-4, the team's invasion targets.          */
+/* Once per turn each AI nation ranks the enemy coastal victory cities (and, for Japan, its oil       */
+/* cities) by the distance to its own nearest port and by the defenders it can see there, and keeps   */
+/* the best WW2_AI_INVASION_TARGETS. That nearest port is the staging port where the transports       */
+/* gather. Only ports on assault areas count (a land-war port unloads every transport, a neutral     */
+/* one never sails). Cost: (enemy victory cities, about 26) x (own coastal cities) step distances, once per turn. */
+void CvPlayerAI::AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vector<CvCity*>& apStaging) const
+{
+	apTargets.clear();
+	apStaging.clear();
+	if (isHuman() || isBarbarian() || !isAlive())
+	{
+		return;
+	}
 
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2InvasionTurn != iTurn)
+	{
+		m_iWW2InvasionTurn = iTurn;
+		m_aWW2InvasionTargets.clear();
+		m_aWW2InvasionStaging.clear();
+
+		int iLoop;
+		CvCity* pLoopCity;
+		std::vector<CvCity*> apPorts;
+		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			if (!pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			{
+				continue;
+			}
+			AreaAITypes eAreaAI = pLoopCity->area()->getAreaAIType(getTeam());
+			if (eAreaAI != AREAAI_ASSAULT && eAreaAI != AREAAI_ASSAULT_ASSIST)
+			{
+				continue; // only ports that invasions sail from (a land-war port unloads its transports)
+			}
+			apPorts.push_back(pLoopCity);
+		}
+
+		int iMaxTargets = std::max(1, GC.getDefineINT("WW2_AI_INVASION_TARGETS"));
+		std::vector<int> aiScores;
+		if (!apPorts.empty() && GET_TEAM(getTeam()).getAtWarCount(true) > 0)
+		{
+			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+			{
+				CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+				if (!kEnemy.isAlive() || !GET_TEAM(getTeam()).isAtWar(kEnemy.getTeam()))
+				{
+					continue;
+				}
+				for (pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+				{
+					if (!pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()) || !pLoopCity->isWW2InvasionObjective(getID()))
+					{
+						continue;
+					}
+					if (!pLoopCity->isRevealed(getTeam(), false))
+					{
+						continue;
+					}
+					int iBestDist = MAX_INT;
+					CvCity* pBestPort = NULL;
+					for (uint i = 0; i < apPorts.size(); ++i)
+					{
+						int iDist = stepDistance(apPorts[i]->getX_INLINE(), apPorts[i]->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+						if (iDist < iBestDist)
+						{
+							iBestDist = iDist;
+							pBestPort = apPorts[i];
+						}
+					}
+					if (pBestPort == NULL)
+					{
+						continue;
+					}
+					int iDefenders = 2; // unseen: assume a small garrison
+					if (pLoopCity->plot()->isVisible(getTeam(), false))
+					{
+						iDefenders = pLoopCity->plot()->getNumDefenders(pLoopCity->getOwnerINLINE());
+					}
+					int iScore = 1000000 / ((iBestDist + 5) * (std::min(20, iDefenders) + 2));
+					// insert in score order, keep the best iMaxTargets
+					uint iPos = 0;
+					while (iPos < aiScores.size() && aiScores[iPos] >= iScore)
+					{
+						iPos++;
+					}
+					if ((int)iPos >= iMaxTargets)
+					{
+						continue;
+					}
+					aiScores.insert(aiScores.begin() + iPos, iScore);
+					m_aWW2InvasionTargets.insert(m_aWW2InvasionTargets.begin() + iPos, pLoopCity->getIDInfo());
+					m_aWW2InvasionStaging.insert(m_aWW2InvasionStaging.begin() + iPos, pBestPort->getIDInfo());
+					if ((int)aiScores.size() > iMaxTargets)
+					{
+						aiScores.pop_back();
+						m_aWW2InvasionTargets.pop_back();
+						m_aWW2InvasionStaging.pop_back();
+					}
+				}
+			}
+		}
+	}
+
+	for (uint i = 0; i < m_aWW2InvasionTargets.size(); ++i)
+	{
+		CvCity* pTarget = ::getCity(m_aWW2InvasionTargets[i]);
+		CvCity* pStaging = ::getCity(m_aWW2InvasionStaging[i]);
+		if (pTarget == NULL || pStaging == NULL || pStaging->getOwnerINLINE() != getID() || !GET_TEAM(getTeam()).isAtWar(pTarget->getTeam()))
+		{
+			continue; // changed hands during this turn
+		}
+		apTargets.push_back(pTarget);
+		apStaging.push_back(pStaging);
+	}
+}

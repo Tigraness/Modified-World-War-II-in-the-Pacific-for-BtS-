@@ -1767,6 +1767,25 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 18): America's own cities with American Manpower train Seabees,
+	// not Workers. Workers stay available everywhere else (other American cities, every other nation).
+	static int iWW2WorkerClass = -2;
+	static int iWW2AmericaCiv = -1;
+	static int iWW2AmericanManpower = -1;
+	if (iWW2WorkerClass == -2)
+	{
+		iWW2WorkerClass = GC.getInfoTypeForString("UNITCLASS_WORKER", true);
+		iWW2AmericaCiv = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		iWW2AmericanManpower = GC.getInfoTypeForString("RELIGION_CHRISTIANITY", true);
+	}
+	if (iWW2WorkerClass >= 0 && iWW2AmericaCiv >= 0 && iWW2AmericanManpower >= 0
+		&& getCivilizationType() == iWW2AmericaCiv
+		&& GC.getUnitInfo(eUnit).getUnitClassType() == iWW2WorkerClass
+		&& isHasReligion((ReligionTypes)iWW2AmericanManpower))
+	{
+		return false;
+	}
+
 	if (!bIgnoreUpgrades)
 	{
 		if (allUpgradesAvailable(eUnit) != NO_UNIT)
@@ -13886,6 +13905,33 @@ bool CvCity::isWW2Objective() const
 		bInit = true;
 	}
 	return isWW2CityInList(this, aiObjectives);
+}
+
+// Build 18: what the AI treats as a victory target. For Japan, its oil cities (WW2_AI_JAPAN_OIL_CITIES) count too.
+bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
+{
+	if (isWW2Objective())
+	{
+		return true;
+	}
+	static bool bInit = false;
+	static std::vector<int> aiJapanOil;
+	static int iJapan = -1;
+	if (!bInit)
+	{
+		parseWW2CityList("WW2_AI_JAPAN_OIL_CITIES", aiJapanOil);
+		iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		bInit = true;
+	}
+	if (eAttacker == NO_PLAYER || iJapan < 0 || aiJapanOil.empty())
+	{
+		return false;
+	}
+	if (GET_PLAYER(eAttacker).getCivilizationType() != iJapan)
+	{
+		return false;
+	}
+	return isWW2CityInList(this, aiJapanOil);
 }
 
 bool CvCity::isWW2GiftAllowedTo(PlayerTypes eTo) const

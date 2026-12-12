@@ -56,6 +56,8 @@ protected:
 
 	int m_iAutomatedAbortTurn;
 
+	int m_iWW2GatherTurn; // WWII in the Pacific+ (build 18): turn a loaded transport began waiting in port, -1 if none
+
 	void AI_animalMove();
 	void AI_settleMove();
 	void AI_workerMove();
@@ -230,6 +232,10 @@ protected:
 	void AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined);	// WW2 build 17
 	void AI_ww2ReleaseInvasionEscorts(const std::vector<int>& aiJoined);	// WW2 build 17
 	bool AI_ww2CaptureClaim(int iMaxTurns);	// WW2 build 17
+	bool AI_ww2InvasionPlan(CvCity*& pTarget, CvCity*& pStaging);	// WW2 build 18
+	int AI_ww2PortCargo() const;	// WW2 build 18
+	void AI_ww2JoinInvasionTransports(std::vector<int>& aiJoined);	// WW2 build 18
+	bool AI_ww2MoveToStaging(CvCity* pTarget, CvCity* pStaging, bool bAtSea);	// WW2 build 18
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 

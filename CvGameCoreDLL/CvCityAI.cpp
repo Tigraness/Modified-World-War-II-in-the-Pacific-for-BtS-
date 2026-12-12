@@ -1306,6 +1306,12 @@ void CvCityAI::AI_chooseProduction()
 			return;
 		}
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 18): empty transports waiting in a forward port get troops
+	if (!bDanger && AI_ww2ForwardPortTroops())
+	{
+		return;
+	}
 	
 	
 	if ((iAreaBestFoundValue > iMinFoundValue) || (iWaterAreaBestFoundValue > iMinFoundValue))
@@ -2287,6 +2293,10 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 	aiUnitAIVal[UNITAI_EXPLORE] *= ((bDanger) ? 6 : 15);
 	aiUnitAIVal[UNITAI_ICBM] *= 18;
 	aiUnitAIVal[UNITAI_WORKER_SEA] *= ((bDanger) ? 3 : 10);
+	if (aiUnitAIVal[UNITAI_WORKER_SEA] > 0 && AI_ww2EnemyWarshipsNear(3))
+	{
+		aiUnitAIVal[UNITAI_WORKER_SEA] = 0; // build 18: no Work Boat while enemy warships are within 3 tiles
+	}
 	aiUnitAIVal[UNITAI_ATTACK_SEA] *= 5;
 	aiUnitAIVal[UNITAI_RESERVE_SEA] *= 4;
 	aiUnitAIVal[UNITAI_ESCORT_SEA] *= 20;
@@ -6033,6 +6043,13 @@ bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 {
 	UnitTypes eBestUnit;
 
+	// WWII in the Pacific+ (Tigranes, build 18): the AI kept rebuilding Work Boats that enemy warships
+	// sank at once. No Work Boat while enemy warships it can see are within 3 tiles of the city.
+	if (eUnitAI == UNITAI_WORKER_SEA && AI_ww2EnemyWarshipsNear(3))
+	{
+		return false;
+	}
+
 	if (eUnitAI != NO_UNITAI)
 	{
 		eBestUnit = AI_bestUnitAI(eUnitAI);
@@ -9485,4 +9502,125 @@ void CvCityAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_iNeededFloatingDefendersCacheTurn);
 	pStream->Write(m_iWorkersNeeded);
 	pStream->Write(m_iWorkersHave);
+}
+
+/* WWII in the Pacific+ (Tigranes, build 18): true when an enemy warship (a sea unit that can attack)  */
+/* that this team can see is within iRange tiles. (2 x iRange + 1)^2 tiles, only their unit lists.    */
+bool CvCityAI::AI_ww2EnemyWarshipsNear(int iRange) const
+{
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isWater() || !pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->canAttack()
+					&& GET_TEAM(getTeam()).isAtWar(pLoopUnit->getTeam()) && !pLoopUnit->isInvisible(getTeam(), false))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+/* build 18: a forward port (not on the capital's landmass) at war, holding own empty transports      */
+/* (UNITAI_ASSAULT_SEA) with more cargo room than the attack units waiting there, trains an attacker:  */
+/* Marines where it can (the best UNITAI_ATTACK_CITY or UNITAI_ATTACK unit), so the transports there   */
+/* have someone to carry. Only a count of the units on the city tile.                                 */
+bool CvCityAI::AI_ww2ForwardPortTroops()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (isHuman() || isBarbarian() || !isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+	{
+		return false;
+	}
+	if (GET_TEAM(getTeam()).getAtWarCount(true) == 0)
+	{
+		return false;
+	}
+	CvCity* pCapital = kPlayer.getCapitalCity();
+	if (pCapital == NULL || pCapital->area() == area())
+	{
+		return false;
+	}
+	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
+	if (eAreaAI != AREAAI_ASSAULT && eAreaAI != AREAAI_ASSAULT_ASSIST)
+	{
+		return false;
+	}
+	int iRoom = 0;
+	int iWaiting = 0;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE())
+		{
+			continue;
+		}
+		if (pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA && !pLoopUnit->hasCargo())
+		{
+			iRoom += pLoopUnit->cargoSpace();
+		}
+		else if (pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isCargo()
+			&& (pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK || pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_CITY))
+		{
+			iWaiting++;
+		}
+	}
+	if (iRoom == 0 || iWaiting >= iRoom)
+	{
+		return false;
+	}
+	// Marines first: the strongest land unit this city can train that starts with an amphibious promotion
+	UnitTypes eBestMarine = NO_UNIT;
+	int iBestCombat = 0;
+	for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iClass);
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+		CvUnitInfo& kUnit = GC.getUnitInfo(eLoopUnit);
+		if (kUnit.getDomainType() != DOMAIN_LAND || kUnit.getCombat() <= iBestCombat || kUnit.isOnlyDefensive())
+		{
+			continue;
+		}
+		bool bAmphib = false;
+		for (int iPromo = 0; iPromo < GC.getNumPromotionInfos(); iPromo++)
+		{
+			if (kUnit.getFreePromotions(iPromo) && GC.getPromotionInfo((PromotionTypes)iPromo).isAmphib())
+			{
+				bAmphib = true;
+				break;
+			}
+		}
+		if (bAmphib && canTrain(eLoopUnit))
+		{
+			eBestMarine = eLoopUnit;
+			iBestCombat = kUnit.getCombat();
+		}
+	}
+	if (eBestMarine != NO_UNIT)
+	{
+		pushOrder(ORDER_TRAIN, eBestMarine, UNITAI_ATTACK, false, false, false);
+		return true;
+	}
+	if (AI_chooseUnit(UNITAI_ATTACK_CITY))
+	{
+		return true;
+	}
+	return AI_chooseUnit(UNITAI_ATTACK);
 }

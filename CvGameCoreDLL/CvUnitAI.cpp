@@ -66,6 +66,8 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_eUnitAIType = eUnitAI;
 	
 	m_iAutomatedAbortTurn = -1;
+
+	m_iWW2GatherTurn = -1;
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
@@ -1275,7 +1277,23 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
-    if (!(getGroup()->canDefend()))
+	// WWII in the Pacific+ (Tigranes, build 18): armed workers (Seabees, strength 8) can defend, but they still
+	// retreat from a threat unless a real (non-worker) defender escorts them. Unarmed workers behave as before.
+	bool bWW2Escorted = false;
+	{
+		CLLNode<IDInfo>* pWW2Node = getGroup()->headUnitNode();
+		while (pWW2Node != NULL)
+		{
+			CvUnit* pWW2Unit = ::getUnit(pWW2Node->m_data);
+			pWW2Node = getGroup()->nextUnitNode(pWW2Node);
+			if (pWW2Unit != NULL && pWW2Unit->canDefend() && pWW2Unit->AI_getUnitAIType() != UNITAI_WORKER)
+			{
+				bWW2Escorted = true;
+				break;
+			}
+		}
+	}
+    if (!bWW2Escorted)
 	{
 		if (GET_PLAYER(getOwnerINLINE()).AI_isPlotThreatened(plot(), 2))
 		{
@@ -2252,6 +2270,26 @@ void CvUnitAI::AI_attackCityMove()
 		}
 	}
 	bool bReadyToAttack = ((getGroup()->getNumUnits() >= (bHuntBarbs ? 3 : AI_stackOfDoomExtra())));
+
+	// WWII in the Pacific+ (Tigranes, build 18): diagnosis of idle stacks (81 British units sat in Delhi in
+	// the build 17 autorun). A city-attack stack of 12 or more units in its own city writes one line per turn
+	// to Logs/WW2_IdleStacks.log (only when logging is on in CivilizationIV.ini): the area plan, whether it
+	// is ready to attack, and the area's target city with its distance. No path search, so it costs nothing
+	// noticeable; nothing is decided from it.
+	if (!isHuman() && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE() && getGroup()->getNumUnits() >= 12)
+	{
+		CvCity* pLogTarget = area()->getTargetCity(getOwnerINLINE());
+		CvWString szCity = plot()->getPlotCity()->getName();
+		CvWString szTarget = (pLogTarget != NULL) ? pLogTarget->getName() : CvWString(L"none");
+		CvString szLine;
+		szLine.Format("turn %d player %d city %S units %d areaAI %d landWar %d ready %d (need %d) target %S dist %d warPlans %d\n",
+			GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), szCity.GetCString(), getGroup()->getNumUnits(), (int)eAreaAIType,
+			bLandWar ? 1 : 0, bReadyToAttack ? 1 : 0, AI_stackOfDoomExtra(), szTarget.GetCString(),
+			(pLogTarget != NULL) ? stepDistance(getX_INLINE(), getY_INLINE(), pLogTarget->getX_INLINE(), pLogTarget->getY_INLINE()) : -1,
+			GET_TEAM(getTeam()).getAnyWarPlanCount(true));
+		gDLL->logMsg("WW2_IdleStacks.log", szLine);
+	}
+
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
 	{
 		if (!bLandWar)
@@ -4979,18 +5017,77 @@ void CvUnitAI::AI_assaultSeaMove()
 	// (AI_load accepts it) but the transports only sailed from AREAAI_ASSAULT, so they waited forever.
 	bool bAssaultArea = (eAreaAIType == AREAAI_ASSAULT || eAreaAIType == AREAAI_ASSAULT_ASSIST);
 
+	// WWII in the Pacific+ (Tigranes, build 18): naval phases 3-4. An AI invasion sails with
+	// WW2_AI_INVASION_SIZE (4) loaded land units instead of 5 to 10. Loaded transports gather in the port
+	// nearest the team's invasion target (CvPlayerAI::AI_ww2InvasionTargets) and strike together once the
+	// port holds 4 loaded units and twice the defenders seen in the target, or after
+	// WW2_AI_INVASION_GATHER_TURNS (10) turns with at least 3. A transport at sea with fewer than 4 units
+	// no longer lands alone (one Transport carries one unit, so it always counted as full): it goes back to
+	// the staging port. Once a stack has sailed for a target it keeps going (no gather/strike bouncing).
+	bool bWW2 = !isBarbarian() && !isHuman();
+	int iWW2Size = 0;
+	CvCity* pWW2Target = NULL;
+	CvCity* pWW2Staging = NULL;
+	bool bWW2JoinTransports = false;
+	if (bWW2)
+	{
+		iWW2Size = std::max(2, GC.getDefineINT("WW2_AI_INVASION_SIZE"));
+		iTargetStackSize = iWW2Size;
+		if (iCargo == 0)
+		{
+			m_iWW2GatherTurn = -1;
+		}
+		else
+		{
+			if (bIsCity && m_iWW2GatherTurn < 0)
+			{
+				m_iWW2GatherTurn = GC.getGameINLINE().getGameTurn();
+			}
+			AI_ww2InvasionPlan(pWW2Target, pWW2Staging);
+		}
+	}
+
 	if (bIsCity)
 	{
 		if (bAssaultArea)
 		{
-			if (iCargo >= iTargetStackSize)
+			if (bWW2)
+			{
+				int iPortCargo = AI_ww2PortCargo();
+				int iWaited = (m_iWW2GatherTurn < 0) ? 0 : (GC.getGameINLINE().getGameTurn() - m_iWW2GatherTurn);
+				int iGatherTurns = std::max(1, GC.getDefineINT("WW2_AI_INVASION_GATHER_TURNS"));
+				int iNeed = iWW2Size;
+				if (pWW2Target != NULL && pWW2Target->plot()->isVisible(getTeam(), false))
+				{
+					int iRatio = std::max(1, GC.getDefineINT("WW2_AI_INVASION_DEFENDER_RATIO"));
+					iNeed = std::max(iNeed, std::min(16, iRatio * pWW2Target->plot()->getNumDefenders(pWW2Target->getOwnerINLINE())));
+				}
+				if (iCargo > 0 && (iPortCargo >= iNeed || (iWaited >= iGatherTurns && iPortCargo >= iWW2Size - 1)))
+				{
+					bAttack = true;
+					bWW2JoinTransports = true;
+				}
+				else if (iCargo > 0 && iWaited >= 2 * iGatherTurns)
+				{
+					// too few troops came in twice the gather time: free them and start over
+					m_iWW2GatherTurn = -1;
+					getGroup()->unloadAll();
+					getGroup()->pushMission(MISSION_SKIP);
+					return;
+				}
+				else if (iCargo > 0 && AI_ww2MoveToStaging(pWW2Target, pWW2Staging, false))
+				{
+					return;
+				}
+			}
+			else if (iCargo >= iTargetStackSize)
 			{
 				bAttack = true;
 			}
 		}
 		if (!bAttack)
 		{
-			if (bAssaultArea && iCargo > 0)
+			if (bAssaultArea && iCargo > 0 && !bWW2) // build 18: WW2 AI transports gather above instead of joining alone
 			{
 				int iAttackers = GET_PLAYER(getOwnerINLINE()).AI_enemyTargetMissionAIs(MISSIONAI_ASSAULT, getGroup());
 				if (iAttackers >= iTargetStackSize)
@@ -5112,7 +5209,20 @@ void CvUnitAI::AI_assaultSeaMove()
 			}	
 		}
 	
-		if ((iCargo > iTargetStackSize) || bFull)
+		if (bWW2)
+		{
+			if (iCargo > 0)
+			{
+				// committed: this stack already sailed for an enemy target, keep going
+				CvPlot* pMissionPlot = getGroup()->AI_getMissionAIPlot();
+				bool bCommitted = (getGroup()->AI_getMissionAIType() == MISSIONAI_ASSAULT && pMissionPlot != NULL && pMissionPlot->isOwned() && isEnemy(pMissionPlot->getTeam()));
+				if (bCommitted || iCargo >= iWW2Size - 1)
+				{
+					bAttack = true;
+				}
+			}
+		}
+		else if ((iCargo > iTargetStackSize) || bFull)
 		{
 			bAttack = true;		
 		}
@@ -5155,6 +5265,10 @@ void CvUnitAI::AI_assaultSeaMove()
 			// WWII in the Pacific+ (Tigranes, build 17): idle warships in the same port sail in one stack
 			// with the transports. If no target is found they leave the stack again at once.
 			std::vector<int> aiJoinedEscorts;
+			if (bWW2JoinTransports)
+			{
+				AI_ww2JoinInvasionTransports(aiJoinedEscorts); // build 18: the loaded transports in port sail as one stack
+			}
 			AI_ww2JoinInvasionEscorts(aiJoinedEscorts);
 			if (AI_assaultSeaTransport(bAttackBarbarian))
 			{
@@ -5195,6 +5309,15 @@ void CvUnitAI::AI_assaultSeaMove()
 		getGroup()->unloadAll();
 		getGroup()->pushMission(MISSION_SKIP);
 		return;
+	}
+
+	// build 18: a part-loaded transport at sea goes back to the staging port to gather
+	if (bWW2 && !bIsCity && iCargo > 0)
+	{
+		if (AI_ww2MoveToStaging(pWW2Target, pWW2Staging, true))
+		{
+			return;
+		}
 	}
 
 	if (AI_retreatToCity(true))
@@ -11687,7 +11810,7 @@ bool CvUnitAI::AI_blockade()
 										if (!pCity->isCapital())
 										{
 											iValue += 2 * std::min(6, pCity->plot()->getNumDefenders(pCity->getOwnerINLINE()));
-											if (pCity->isWW2Objective())
+											if (pCity->isWW2InvasionObjective(getOwnerINLINE()))
 											{
 												iValue += 4;
 											}
@@ -11827,7 +11950,7 @@ bool CvUnitAI::AI_breakWW2Blockade(int iMaxPath, int iOddsThreshold)
 				{
 					continue;
 				}
-				int iValue = (iOdds * (pLoopCity->isWW2Objective() ? 3 : 2)) / (iPathTurns + 1);
+				int iValue = (iOdds * (pLoopCity->isWW2InvasionObjective(getOwnerINLINE()) ? 3 : 2)) / (iPathTurns + 1);
 				if (iValue > iBestValue)
 				{
 					iBestValue = iValue;
@@ -18193,6 +18316,11 @@ void CvUnitAI::read(FDataStreamBase* pStream)
 
 	pStream->Read((int*)&m_eUnitAIType);
 	pStream->Read(&m_iAutomatedAbortTurn);
+	m_iWW2GatherTurn = -1;
+	if (uiFlag & 1)
+	{
+		pStream->Read(&m_iWW2GatherTurn); // build 18
+	}
 }
 
 
@@ -18200,13 +18328,14 @@ void CvUnitAI::write(FDataStreamBase* pStream)
 {
 	CvUnit::write(pStream);
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// build 18: bit 1 = m_iWW2GatherTurn follows
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iBirthmark);
 
 	pStream->Write(m_eUnitAIType);
 	pStream->Write(m_iAutomatedAbortTurn);
+	pStream->Write(m_iWW2GatherTurn);
 }
 
 // Private Functions...
@@ -19284,6 +19413,37 @@ void CvUnitAI::AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& ap
 	int iI, iJ, iLoop;
 	CvCity* pLoopCity;
 
+	// Build 18: the team's invasion targets in range come first, at twice the victory weight. The other
+	// candidates below stay as fallbacks in case a target cannot be reached or unloaded on.
+	if (!bBarbarian && !isHuman())
+	{
+		std::vector<CvCity*> apTargets;
+		std::vector<CvCity*> apStaging;
+		GET_PLAYER(getOwnerINLINE()).AI_ww2InvasionTargets(apTargets, apStaging);
+		for (iI = 0; iI < (int)apTargets.size(); iI++)
+		{
+			CvPlot* pCityPlot = apTargets[iI]->plot();
+			if (stepDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE()) > iMaxDist)
+			{
+				continue;
+			}
+			for (iJ = -1; iJ < NUM_DIRECTION_TYPES; iJ++)
+			{
+				CvPlot* pLoopPlot = (iJ < 0) ? pCityPlot : plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iJ);
+				if (pLoopPlot == NULL || !pLoopPlot->isCoastalLand())
+				{
+					continue;
+				}
+				if (std::find(apCandidates.begin(), apCandidates.end(), pLoopPlot) != apCandidates.end())
+				{
+					continue;
+				}
+				apCandidates.push_back(pLoopPlot);
+				aiWeights.push_back(iVictoryWeight * 2);
+			}
+		}
+	}
+
 	// enemy victory cities, for the stepping-stone test
 	std::vector<CvPlot*> apObjectives;
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -19295,7 +19455,7 @@ void CvUnitAI::AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& ap
 		}
 		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 		{
-			if (pLoopCity->isWW2Objective() && isPotentialEnemy(pLoopCity->getTeam(), pLoopCity->plot()))
+			if (pLoopCity->isWW2InvasionObjective(getOwnerINLINE()) && isPotentialEnemy(pLoopCity->getTeam(), pLoopCity->plot()))
 			{
 				apObjectives.push_back(pLoopCity->plot());
 			}
@@ -19326,7 +19486,7 @@ void CvUnitAI::AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& ap
 				continue;
 			}
 			int iWeight = 1;
-			if (pLoopCity->isWW2Objective())
+			if (pLoopCity->isWW2InvasionObjective(getOwnerINLINE()))
 			{
 				iWeight = iVictoryWeight;
 			}
@@ -19413,6 +19573,118 @@ void CvUnitAI::AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined)
 			iWant--;
 		}
 	}
+}
+
+/* WWII in the Pacific+ (Tigranes, build 18): the team invasion target this transport works for: the  */
+/* best-ranked one whose staging port is within WW2_AI_ASSAULT_MAX_TURNS of sailing of the target.   */
+bool CvUnitAI::AI_ww2InvasionPlan(CvCity*& pTarget, CvCity*& pStaging)
+{
+	pTarget = NULL;
+	pStaging = NULL;
+	if (isHuman() || isBarbarian())
+	{
+		return false;
+	}
+	std::vector<CvCity*> apTargets;
+	std::vector<CvCity*> apStaging;
+	GET_PLAYER(getOwnerINLINE()).AI_ww2InvasionTargets(apTargets, apStaging);
+	int iMaxDist = std::max(1, GC.getDefineINT("WW2_AI_ASSAULT_MAX_TURNS")) * std::max(1, getGroup()->baseMoves());
+	for (uint i = 0; i < apTargets.size(); ++i)
+	{
+		if (stepDistance(apStaging[i]->getX_INLINE(), apStaging[i]->getY_INLINE(), apTargets[i]->getX_INLINE(), apTargets[i]->getY_INLINE()) <= iMaxDist)
+		{
+			pTarget = apTargets[i];
+			pStaging = apStaging[i];
+			return true;
+		}
+	}
+	return false;
+}
+
+/* build 18: own land units loaded on own transports (UNITAI_ASSAULT_SEA) on this tile */
+int CvUnitAI::AI_ww2PortCargo() const
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND)
+		{
+			continue;
+		}
+		CvUnit* pTransport = pLoopUnit->getTransportUnit();
+		if (pTransport != NULL && pTransport->AI_getUnitAIType() == UNITAI_ASSAULT_SEA)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+/* build 18: when a gathered invasion strikes, the other loaded transports in the port (full moves, */
+/* not yet moved) join this stack so all of them sail together. Released again if no target found.  */
+void CvUnitAI::AI_ww2JoinInvasionTransports(std::vector<int>& aiJoined)
+{
+	if (isHuman() || isBarbarian() || !plot()->isCity())
+	{
+		return;
+	}
+	CvSelectionGroup* pGroup = getGroup();
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit == this || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getGroup() == pGroup)
+		{
+			continue;
+		}
+		if (pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA || !pLoopUnit->hasCargo() || pLoopUnit->isCargo())
+		{
+			continue;
+		}
+		if (pLoopUnit->hasMoved() || !pLoopUnit->canMove())
+		{
+			continue;
+		}
+		pLoopUnit->joinGroup(pGroup);
+		if (pLoopUnit->getGroup() == pGroup)
+		{
+			aiJoined.push_back(pLoopUnit->getID());
+		}
+	}
+}
+
+/* build 18: sail a loaded transport to the staging port. From another port only when the staging   */
+/* port is at least 3 tiles closer to the target (so two ports cannot pass a transport back and      */
+/* forth) and no troops are still walking to board it; from sea always. One path, only when moving.  */
+bool CvUnitAI::AI_ww2MoveToStaging(CvCity* pTarget, CvCity* pStaging, bool bAtSea)
+{
+	if (pTarget == NULL || pStaging == NULL || atPlot(pStaging->plot()))
+	{
+		return false;
+	}
+	if (!bAtSea)
+	{
+		if (GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(this, MISSIONAI_LOAD_ASSAULT) > 0)
+		{
+			return false;
+		}
+		int iHere = stepDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		int iThere = stepDistance(pStaging->getX_INLINE(), pStaging->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		if (iThere + 3 > iHere)
+		{
+			return false;
+		}
+	}
+	if (!generatePath(pStaging->plot(), 0, true))
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE(), 0, false, false, NO_MISSIONAI, pStaging->plot());
+	return true;
 }
 
 void CvUnitAI::AI_ww2ReleaseInvasionEscorts(const std::vector<int>& aiJoined)
