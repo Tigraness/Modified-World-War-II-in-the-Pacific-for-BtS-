@@ -25,6 +25,31 @@ RE_IDLE = re.compile(r"turn (\d+) player (\d+) city (.+?) units (\d+) .*?target 
 RE_TRANSPORT = re.compile(r"turn (\d+) transport (\d+) (.+?) at (-?\d+),(-?\d+) \((.*?)\) cargo (\d+) of (\d+)")
 
 
+def scenario_names():
+    """Player number -> nation name (CivDesc), from the mod's scenario map in PrivateMaps.
+
+    The map lists its players in order, one BeginPlayer block each, so the n-th block is player n.
+    Used so every nation has a name, not only those PythonDbg.log names because they lost a unit.
+    """
+    names = {"18": "Barbarians"}
+    maps = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "PrivateMaps")
+    try:
+        files = sorted(f for f in os.listdir(maps) if f.endswith(".CivBeyondSwordWBSave"))
+    except OSError:
+        return names
+    if not files:
+        return names
+    player = -1
+    with open(os.path.join(maps, files[0]), encoding="latin-1") as f:
+        for line in f:
+            line = line.strip()
+            if line == "BeginPlayer":
+                player += 1
+            elif line.startswith("CivDesc=") and player >= 0:
+                names[str(player)] = line[len("CivDesc="):]
+    return names
+
+
 def read_lines(folder, name):
     path = os.path.join(folder, name)
     if not os.path.isfile(path):
@@ -41,7 +66,7 @@ def main():
     out = []
     w = out.append
 
-    names = {}  # player number -> civilization name, learnt from PythonDbg.log
+    names = scenario_names()  # player number -> nation name; PythonDbg.log can correct it below
 
     def who(p):
         return "%s (%s)" % (names.get(p, "player"), p) if p in names else "player %s" % p
