@@ -22,8 +22,9 @@ HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
 #>
 [CmdletBinding()]
 param(
-    # A save: a full path, or a name in Saves\single or Saves\single\auto (extension optional)
-    [Parameter(Mandatory = $true)][string]$Save,
+    # A save: a full path, or a name in Saves\single or Saves\single\auto (extension optional).
+    # Left out, the script lists the newest saves and asks (this is what "Run Autorun.cmd" does).
+    [string]$Save = '',
     # How many turns to autoplay from the save's turn (default 10 when TargetTurn is not given)
     [int]$Turns = 0,
     # Or: autoplay until this game turn starts
@@ -63,6 +64,37 @@ $AutoDir = Join-Path $SingleDir 'auto'
 $VirtualModDir = Join-Path $env:LOCALAPPDATA ('VirtualStore\' + $ModDir.Substring(3))
 $RequestFile = Join-Path $ModDir 'autorun.txt'
 $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualModDir 'autorun_status.txt'))
+
+# --- asking, when started without a save (Run Autorun.cmd) -------------------------------------
+if (-not $Save) {
+    # only saves of this mod: a save names its mod folder in its first bytes
+    $modTag = 'Mods\' + (Split-Path $ModDir -Leaf) + '\'
+    $recent = @(Get-ChildItem -LiteralPath $SingleDir -Filter '*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Where-Object {
+            $fs = [IO.File]::OpenRead($_.FullName)
+            try { $buf = New-Object byte[] 300; $n = $fs.Read($buf, 0, 300) } finally { $fs.Close() }
+            [Text.Encoding]::ASCII.GetString($buf, 0, $n).Contains($modTag)
+        } | Select-Object -First 10)
+    if (-not $recent.Count) { throw "No saves of this mod found in $SingleDir" }
+    Write-Host ''
+    Write-Host 'Newest saves:'
+    for ($i = 0; $i -lt $recent.Count; $i++) {
+        Write-Host ('  {0,2}. {1}   ({2:d MMM HH:mm})' -f ($i + 1), $recent[$i].BaseName, $recent[$i].LastWriteTime)
+    }
+    Write-Host ''
+    $answer = Read-Host 'Number of the save to play (Enter for 1)'
+    if (-not $answer) { $answer = '1' }
+    $n = 0
+    if (-not [int]::TryParse($answer, [ref]$n) -or $n -lt 1 -or $n -gt $recent.Count) { throw "Not a number from the list: $answer" }
+    $Save = $recent[$n - 1].FullName
+    if ($Turns -le 0 -and $TargetTurn -le 0) {
+        $answer = Read-Host 'How many turns should the AI play? (Enter for 10)'
+        if ($answer) {
+            if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
+        }
+    }
+    Write-Host ''
+}
 
 # --- the save ----------------------------------------------------------------------------------
 $SavePath = $null

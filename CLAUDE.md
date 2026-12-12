@@ -55,6 +55,8 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   `powershell -ExecutionPolicy Bypass -File ...` (execution policy is the default here).
 - Needs CheatCode set and AutoSaveInterval = 1 in CivilizationIV.ini; HidePythonExceptions = 1 keeps
   error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
+- `Run Autorun.cmd` (mod root): double-click; lists this mod's newest saves, asks for one and a number
+  of turns, then runs Start-Autorun.ps1. The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
 
 ## Working rules
