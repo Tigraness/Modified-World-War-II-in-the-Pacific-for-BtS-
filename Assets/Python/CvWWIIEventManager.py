@@ -18,6 +18,7 @@ import CvCameraControls
 import CvTopCivs
 import CvEventManager
 import sys
+import os
 
 
 import CivSpecificNameUtils
@@ -114,6 +115,40 @@ def restoreRadarSigns():
 # WWII in the Pacific+ (Tigranes, build 16): the popup event of the Ctrl+A autoplay tool
 WW2_AUTOPLAY_EVENT = 7616
 
+# WWII in the Pacific+: unattended autorun for testing (tools/autorun/Start-Autorun.ps1).
+# If autorun.txt sits in the mod folder when a game starts or loads, the Ctrl+A autoplay starts by
+# itself, with no keypress or popup. The file holds one line, "turns=10" (that many turns from now)
+# or "turn=60" (until that turn). It is deleted once read, so the next ordinary game is not affected.
+# Progress goes to autorun_status.txt in the same folder: "started <from> <to>", then "done <turn>"
+# at the end of the last autoplayed turn (the game autosaves the target turn right after that),
+# or "failed <reason>". Autoplay needs cheat mode, as with Ctrl+A.
+WW2_AUTORUN_REQUEST = "autorun.txt"
+WW2_AUTORUN_STATUS = "autorun_status.txt"
+
+def ww2AutorunFolders():
+	'Folders that may be the mod folder: the game runs from the Beyond the Sword folder.'
+	lFolders = []
+	try:
+		lFolders.append(os.path.join(os.getcwd(), "Mods", "WWII in the Pacific+"))
+	except:
+		pass
+	try:
+		lFolders.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+	except:
+		pass
+	return lFolders
+
+def ww2AutorunWriteStatus(szFolder, szLine):
+	try:
+		f = open(os.path.join(szFolder, WW2_AUTORUN_STATUS), "a")
+		try:
+			f.write(szLine + "\n")
+		finally:
+			f.close()
+	except:
+		import traceback
+		traceback.print_exc()
+
 class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def __init__(self):
@@ -122,6 +157,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.__init__(self)
 		self.bKidoButaiSelected = False
 		self.bRadarSignsChecked = True
+		self.bAutorunChecked = False # autorun.txt is looked for once per game start or load
+		self.szAutorunFolder = None # set while an autorun is going
+		self.iAutorunTarget = 0
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		
@@ -131,6 +169,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called at the start of the game'
 		self.parent.onGameStart(self, argsList)
 		self.bKidoButaiSelected = False
+		self.bAutorunChecked = False
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
@@ -974,6 +1013,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.bRadarSignsChecked = True
 			restoreRadarSigns()
 
+		# autorun.txt (see WW2_AUTORUN_REQUEST): once per start or load, when a person's turn is up,
+		# which is when Ctrl+A would be pressed
+		if not self.bAutorunChecked:
+			iActive = gc.getGame().getActivePlayer()
+			if iActive >= 0 and gc.getPlayer(iActive).isTurnActive():
+				self.bAutorunChecked = True
+				self.ww2CheckAutorun()
+
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
 		# Done once per game start or load, so a reloaded first turn gets it again.
@@ -1050,6 +1097,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		if iTarget <= iTurn:
 			return
+		self.ww2StartAutoPlay(iTarget)
+
+	def ww2StartAutoPlay(self, iTarget):
+		'Starts the Ctrl+A autoplay until iTarget; returns the target the DLL accepted, 0 if none (no cheat mode).'
+		iTurn = gc.getGame().getGameTurn()
 		bJapanWasHuman = gc.getPlayer(0).isHuman() # build 19
 		gc.getGame().setWW2AutoPlayTurn(iTarget)
 		iSet = gc.getGame().getWW2AutoPlayTurn()
@@ -1063,6 +1115,69 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				self.doAIWarPlans(0)
 		else:
 			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS", ()), "")
+		return iSet
+
+	def ww2CheckAutorun(self):
+		'Starts autoplay from autorun.txt in the mod folder, if it is there (see WW2_AUTORUN_REQUEST).'
+		szFolder = None
+		for szCandidate in ww2AutorunFolders():
+			if os.path.isfile(os.path.join(szCandidate, WW2_AUTORUN_REQUEST)):
+				szFolder = szCandidate
+				break
+		if szFolder == None:
+			return
+		szPath = os.path.join(szFolder, WW2_AUTORUN_REQUEST)
+		szText = ""
+		try:
+			f = open(szPath, "r")
+			try:
+				szText = f.read()
+			finally:
+				f.close()
+		except:
+			pass
+		try:
+			os.remove(szPath)
+		except:
+			ww2AutorunWriteStatus(szFolder, "failed could not delete " + WW2_AUTORUN_REQUEST)
+			return
+
+		iTurn = gc.getGame().getGameTurn()
+		iTarget = 0
+		for szLine in szText.splitlines():
+			szLine = szLine.strip().lower().replace(" ", "")
+			try:
+				if szLine.startswith("turns="):
+					iTarget = iTurn + int(szLine[6:])
+				elif szLine.startswith("turn="):
+					iTarget = int(szLine[5:])
+			except:
+				iTarget = 0
+		if iTarget <= iTurn:
+			ww2AutorunWriteStatus(szFolder, "failed no turn after %d in %s: %s" % (iTurn, WW2_AUTORUN_REQUEST, szText.strip()))
+			return
+
+		iSet = self.ww2StartAutoPlay(iTarget)
+		if iSet <= 0:
+			ww2AutorunWriteStatus(szFolder, "failed autoplay did not start (cheat mode off? set CheatCode = chipotle in CivilizationIV.ini)")
+			return
+		self.szAutorunFolder = szFolder
+		self.iAutorunTarget = iSet
+		ww2AutorunWriteStatus(szFolder, "started %d %d" % (iTurn, iSet))
+
+	def onEndGameTurn(self, argsList):
+		'Called at the end of each game turn, before the turn number goes up'
+		self.parent.onEndGameTurn(self, argsList)
+		iGameTurn = argsList[0]
+		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
+		# that turn right after this event, so say "done" now. A Ctrl+A or Pause stop lowers the target,
+		# so this also catches an autorun stopped by hand.
+		if self.iAutorunTarget > 0:
+			iPlayTurn = gc.getGame().getWW2AutoPlayTurn()
+			if iPlayTurn <= iGameTurn + 1:
+				ww2AutorunWriteStatus(self.szAutorunFolder, "done %d" % (iGameTurn + 1))
+				self.iAutorunTarget = 0
+				self.szAutorunFolder = None
 
 	def ww2JapanOpeningDone(self):
 		'Build 19: the opening sinks the USS Arizona at Pearl Harbor (125,63); while she is still there it has not run.'
@@ -1077,6 +1192,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onLoadGame(self, argsList)
 		self.bKidoButaiSelected = False
 		self.bRadarSignsChecked = False
+		# loading turns autoplay off, so an autorun going on stops here
+		if self.iAutorunTarget > 0:
+			ww2AutorunWriteStatus(self.szAutorunFolder, "failed a game was loaded during the autorun")
+			self.iAutorunTarget = 0
+			self.szAutorunFolder = None
+		self.bAutorunChecked = False
 
 	def onCityAcquired(self, argsList):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'

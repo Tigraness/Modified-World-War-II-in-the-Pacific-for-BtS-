@@ -1,3 +1,7 @@
 # Windows thumbnail caches
 Thumbs.db
 desktop.ini
+
+# Autorun control files (tools/autorun)
+autorun.txt
+autorun_status.txt
