@@ -641,4 +641,84 @@
 		<Italian>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</Italian>
 		<Spanish>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION</Tag>
+		<English>Total Mobilization</English>
+		<French>Total Mobilization</French>
+		<German>Total Mobilization</German>
+		<Italian>Total Mobilization</Italian>
+		<Spanish>Total Mobilization</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_STRATEGY</Tag>
+		<English>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</English>
+		<French>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</French>
+		<German>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</German>
+		<Italian>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</Italian>
+		<Spanish>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_QUOTE</Tag>
+		<English>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</English>
+		<French>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</French>
+		<German>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</German>
+		<Italian>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</Italian>
+		<Spanish>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_PEDIA</Tag>
+		<English>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</English>
+		<French>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</French>
+		<German>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</German>
+		<Italian>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</Italian>
+		<Spanish>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_YAWATA</Tag>
+		<English>Yawata Steel Works</English>
+		<French>Yawata Steel Works</French>
+		<German>Yawata Steel Works</German>
+		<Italian>Yawata Steel Works</Italian>
+		<Spanish>Yawata Steel Works</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_YAWATA_STRATEGY</Tag>
+		<English>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</English>
+		<French>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</French>
+		<German>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</German>
+		<Italian>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Italian>
+		<Spanish>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_YAWATA_PEDIA</Tag>
+		<English>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</English>
+		<French>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</French>
+		<German>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</German>
+		<Italian>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</Italian>
+		<Spanish>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PENTAGON</Tag>
+		<English>Makalapa</English>
+		<French>Makalapa</French>
+		<German>Makalapa</German>
+		<Italian>Makalapa</Italian>
+		<Spanish>Makalapa</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PENTAGON_STRATEGY</Tag>
+		<English>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</English>
+		<French>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</French>
+		<German>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</German>
+		<Italian>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</Italian>
+		<Spanish>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PENTAGON_PEDIA</Tag>
+		<English>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</English>
+		<French>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</French>
+		<German>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</German>
+		<Italian>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</Italian>
+		<Spanish>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</Spanish>
+	</TEXT>
 </Civ4GameText>
