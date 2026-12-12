@@ -6241,7 +6241,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_P40</Type>
 			<Button>Art/Interface/Buttons/Units/p40.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.467</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6271,7 +6271,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_OSCAR</Type>
 			<Button>Art/Units/Japan/Oscar/a6m.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.439</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6301,7 +6301,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HURRICANE</Type>
 			<Button>Art/Units/Britain/Hurricane/hawker_hurricane.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.481</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6361,7 +6361,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_P38</Type>
 			<Button>Art/Interface/Buttons/Units/p38button2.dds</Button>
-			<fScale>0.465</fScale>
+			<fScale>0.398</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6391,7 +6391,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TONY</Type>
 			<Button>Art/Interface/Buttons/Units/Tony.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.494</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6421,7 +6421,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_P47</Type>
 			<Button>Art/Interface/Buttons/Units/p47.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.483</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6481,7 +6481,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TEMPEST</Type>
 			<Button>Art/Interface/Buttons/Units/tempest.dds</Button>
-			<fScale>0.62</fScale>
+			<fScale>0.494</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6541,7 +6541,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CORSAIR</Type>
 			<Button>Art/Units/America/corsair/corsairbutton.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.496</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6571,7 +6571,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HELLCAT</Type>
 			<Button>Art/Units/America/hellcat/HellcatButton.dds</Button>
-			<fScale>0.56</fScale>
+			<fScale>0.492</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6601,7 +6601,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SPITFIRE</Type>
 			<Button>Art/Units/Britain/Spitfire/button.dds</Button>
-			<fScale>0.62</fScale>
+			<fScale>0.488</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6631,7 +6631,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_AVENGER</Type>
 			<Button>Art/Interface/Buttons/Units/Avenger.dds</Button>
-			<fScale>0.48</fScale>
+			<fScale>0.468</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6661,7 +6661,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TARPON</Type>
 			<Button>Art/Units/Britain/Tarpon/TarponButton.dds</Button>
-			<fScale>0.48</fScale>
+			<fScale>0.468</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6691,7 +6691,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_DAUNTLESS</Type>
 			<Button>Art/Units/America/Dauntless/sbd_button.dds</Button>
-			<fScale>0.35</fScale>
+			<fScale>0.318</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6721,7 +6721,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_VAL</Type>
 			<Button>Art/Units/Japan/Val/btnVal.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.466</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6751,7 +6751,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HELLDIVER</Type>
 			<Button>Art/Interface/Buttons/Units/Helldiver.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.52</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6781,7 +6781,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TBD_DEVASTATOR</Type>
 			<Button>Art/Interface/Buttons/Units/devastator.dds</Button>
-			<fScale>0.32</fScale>
+			<fScale>0.319</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6811,7 +6811,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ZERO</Type>
 			<Button>Art/Interface/Buttons/Units/zero.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.456</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6841,7 +6841,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_P51</Type>
 			<Button>Art/Units/America/P_51_Mustang/p51.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.446</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6871,7 +6871,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KIKKA</Type>
 			<Button>Art/Units/Japan/Kikka/button_nakajima_kikka.dds</Button>
-			<fScale>0.62</fScale>
+			<fScale>0.45</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6901,7 +6901,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SWORDFISH</Type>
 			<Button>Art/Units/Britain/Swordfish/Swordfish.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.491</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6931,7 +6931,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CHINESE_P40</Type>
 			<Button>Art/Units/China/p40FT/p40FT.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.467</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6961,7 +6961,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BRITISH_P40</Type>
 			<Button>Art/Interface/Buttons/Units/p40.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.467</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -6991,7 +6991,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B17</Type>
 			<Button>Art/Units/America/B_17_G/b17.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.331</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7021,7 +7021,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PB4Y</Type>
 			<Button>Art/Units/America/PB4Y/PB4Y_Button.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.362</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7051,7 +7051,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B24</Type>
 			<Button>Art/Units/America/B24/B24_Button.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.362</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7081,7 +7081,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIBERATOR_GR</Type>
 			<Button>Art/Units/Britain/Liberator/Liberator_Button.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.362</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7111,7 +7111,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KAMIKAZE</Type>
 			<Button>Art/Interface/Buttons/Units/Kamikaze.dds</Button>
-			<fScale>1.0</fScale>
+			<fScale>0.57</fScale>
 			<fInterfaceScale>0.75</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7139,7 +7139,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_E16A1</Type>
 			<Button>Art/Units/Japan/Paul/E16A1_ico2.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.444</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7169,7 +7169,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PBY_CATALINA</Type>
 			<Button>Art/Interface/Buttons/Units/Catalina.dds</Button>
-			<fScale>0.27</fScale>
+			<fScale>0.226</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7199,7 +7199,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_H8K</Type>
 			<Button>Art/Units/Japan/H8K/Button.dds</Button>
-			<fScale>0.3</fScale>
+			<fScale>0.384</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7229,7 +7229,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_F6F</Type>
 			<Button>Art/Interface/Buttons/Units/F4F.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.472</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7259,7 +7259,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_F2A</Type>
 			<Button>Art/Interface/Buttons/Units/F2A.dds</Button>
-			<fScale>0.75</fScale>
+			<fScale>0.668</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7289,7 +7289,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_F2A_GENERIC</Type>
 			<Button>Art/Interface/Buttons/Units/F2A.dds</Button>
-			<fScale>0.75</fScale>
+			<fScale>0.668</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7319,7 +7319,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_D4Y_JUDY</Type>
 			<Button>Art/Interface/Buttons/Units/D4Y.dds</Button>
-			<fScale>0.47</fScale>
+			<fScale>0.416</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7349,7 +7349,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KATE_2</Type>
 			<Button>Art/Interface/Buttons/Units/B6N.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.518</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7379,7 +7379,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KATE</Type>
 			<Button>Art/Units/Japan/Kate/Button.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.524</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7409,7 +7409,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LA7</Type>
 			<Button>Art/Units/Russia/La7/la7.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.454</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7439,7 +7439,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_STURMOVIK</Type>
 			<Button>Art/Units/Russia/Sturmovik/button.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7469,7 +7469,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FOKKERTV</Type>
 			<Button>Art/Interface/Buttons/Units/fokker_t_v.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.381</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7499,7 +7499,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FOKKER_DXXI</Type>
 			<Button>Art/Interface/Buttons/Units/fokker_d_xxi.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.476</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7529,7 +7529,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KI_27</Type>
 			<Button>Art/Interface/Buttons/Units/ki_27_otsu.dds</Button>
-			<fScale>0.52</fScale>
+			<fScale>0.45</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7559,7 +7559,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BETTY</Type>
 			<Button>Art/Units/Japan/G4M3/CAMEO1.DDS</Button>
-			<fScale>0.25</fScale>
+			<fScale>0.22</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7589,7 +7589,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PE8</Type>
 			<Button>,Art/Interface/Buttons/Units/Bomber.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,10</Button>
-			<fScale>0.45</fScale>
+			<fScale>0.319</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7619,7 +7619,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LANCASTER</Type>
 			<Button>,Art/Interface/Buttons/Units/Bomber.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,10</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.404</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7649,7 +7649,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_BOMBER</Type>
 			<Button>Art/Interface/Buttons/Units/B10_bomber.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.466</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7679,7 +7679,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WELLINGTON</Type>
 			<Button>Art/Units/Britain/Wellington/vickers_wellington.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.421</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7709,7 +7709,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B25</Type>
 			<Button>Art/Interface/Buttons/Units/B25.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.404</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7739,7 +7739,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SALLY</Type>
 			<Button>Art/Interface/Buttons/Units/sally.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.359</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7769,7 +7769,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BLENHEIM</Type>
 			<Button>Art/Interface/Buttons/Units/blen.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.422</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7799,7 +7799,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_G8N</Type>
 			<Button>Art/Interface/Buttons/Units/G8N.dds</Button>
-			<fScale>0.47</fScale>
+			<fScale>0.401</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7918,7 +7918,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B29</Type>
 			<Button>Art/Units/America/B-29/b_29.dds</Button>
-			<fScale>0.35</fScale>
+			<fScale>0.247</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7948,7 +7948,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B29_DK</Type>
 			<Button>Art/Units/America/B-29/b_29.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.363</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7978,7 +7978,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B25_SNAFU</Type>
 			<Button>Art/Interface/Buttons/Units/b25US.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.416</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8077,7 +8077,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_P_80_SHOOTING_STAR</Type>
 			<Button>Art/Interface/Buttons/Units/p80_shooting_star.dds</Button>
-			<fScale>0.51</fScale>
+			<fScale>0.43</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8107,7 +8107,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GLOSTER_METEOR</Type>
 			<Button>Art/Units/Britain/Gloster/gloster_meteor_button.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.476</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8137,7 +8137,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SEAFIRE</Type>
 			<Button>Art/Interface/Buttons/Units/seafire.dds</Button>
-			<fScale>0.62</fScale>
+			<fScale>0.488</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8167,7 +8167,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_A5M</Type>
 			<Button>Art/Interface/Buttons/Units/a5m_claude.dds</Button>
-			<fScale>0.49</fScale>
+			<fScale>0.39</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8197,7 +8197,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FRANK</Type>
 			<Button>Art/Interface/Buttons/Units/ki_100.dds</Button>
-			<fScale>0.52</fScale>
+			<fScale>0.419</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8227,7 +8227,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_P36</Type>
 			<Button>Art/Interface/Buttons/Units/p_36_hawk.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.466</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8306,7 +8306,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FAIREY_FULMAR</Type>
 			<Button>Art/Interface/Buttons/Units/Fulmar.dds</Button>
-			<fScale>0.47</fScale>
+			<fScale>0.403</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8336,7 +8336,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_YAK_9</Type>
 			<Button>Art/Interface/Buttons/Units/yak_9.dds</Button>
-			<fScale>0.48</fScale>
+			<fScale>0.385</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -8366,7 +8366,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PE_2</Type>
 			<Button>Art/Interface/Buttons/Units/pe_2.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
