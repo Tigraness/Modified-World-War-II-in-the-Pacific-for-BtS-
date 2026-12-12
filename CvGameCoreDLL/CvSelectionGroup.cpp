@@ -631,6 +631,7 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 		case MISSION_PRODUCTION_AIRBOMB:
 		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
 		case MISSION_WW2_SWEEP_MINES:
+		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -1037,6 +1038,13 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 			}
 			break;
 
+		case MISSION_WW2_ENCOURAGE_EMIGRATION:
+			if (pLoopUnit->canWW2EncourageEmigration(pPlot, bTestVisible))
+			{
+				return true;
+			}
+			break;
+
 		case MISSION_PRODUCTION_AIRBOMB:
 			if (pLoopUnit->canAirBomb5At(pPlot, iData1, iData2))
 			{
@@ -1217,6 +1225,7 @@ void CvSelectionGroup::startMission()
 		case MISSION_PRODUCTION_AIRBOMB:
 		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
 		case MISSION_WW2_SWEEP_MINES:
+		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -1523,6 +1532,13 @@ void CvSelectionGroup::startMission()
 					}
 					break;
 
+				case MISSION_WW2_ENCOURAGE_EMIGRATION:
+					if (pLoopUnit->encourageWW2Emigration())
+					{
+						bAction = true;
+					}
+					break;
+
 				case MISSION_PRODUCTION_AIRBOMB:
 					if (pLoopUnit->airBomb5(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
@@ -1796,6 +1812,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 				case MISSION_PRODUCTION_AIRBOMB:
 				case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
 				case MISSION_WW2_SWEEP_MINES:
+				case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 				//Hangar Airbomb START//
 				case MISSION_HANGAR_AIRBOMB:
 				//Hangar Airbomb END//
@@ -1901,6 +1918,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 			case MISSION_PRODUCTION_AIRBOMB:
 			case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
 			case MISSION_WW2_SWEEP_MINES:
+			case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 			//Hangar Airbomb START//
 			case MISSION_HANGAR_AIRBOMB:
 			//Hangar Airbomb END//

@@ -11785,6 +11785,7 @@ void CvCity::doWW2Supply()
 	int iStarve = std::max(0, getWW2CityDefine("WW2_STARVE_DAMAGE", 5));
 	int iMaxPercent = std::max(0, std::min(99, getWW2CityDefine("WW2_STARVE_MAX_DAMAGE", 50)));
 	bool bAnyHurt = false;
+	PromotionTypes eBoxDefense = getWW2BoxDefensePromotion();
 
 	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
 	while (pUnitNode != NULL)
@@ -11797,6 +11798,11 @@ void CvCity::doWW2Supply()
 			continue;
 		}
 		if (pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->canFight())
+		{
+			continue;
+		}
+		// Build 15: Box Defense (Indian Infantry) units are supplied by air and don't starve
+		if (eBoxDefense != NO_PROMOTION && pLoopUnit->isHasPromotion(eBoxDefense))
 		{
 			continue;
 		}

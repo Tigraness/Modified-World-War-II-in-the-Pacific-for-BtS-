@@ -635,10 +635,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(2) # Akyab
 
 		if iGameTurn == 47:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -648,10 +646,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(2) # Akyab
 
 		if iGameTurn == 51:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -661,10 +657,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(1) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 55:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -674,10 +668,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(1) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 59:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -687,10 +679,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 63:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -700,10 +690,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 67:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(1) # Delhi
@@ -714,7 +702,141 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 
+		# Indian independence (build 15): late August 1947
+		if iGameTurn == 159:
+			self.ww2IndianIndependence()
 
+
+
+	# WWII in the Pacific+ (Tigranes, build 15): Indian independence, as in the last PBEM house rule.
+	# These cities go to the computer's India (player 6), whoever holds them. Calcutta, Trincomalee,
+	# Addu and Akyab stay. The land of each city (its 21 tiles that the old holder owned) becomes Indian.
+	# Every foreign unit on Indian land moves to the nearest tile outside it, except the three levels
+	# of Indian Infantry: those stay and join India's army. Runs once; it looks at the map once and
+	# at up to 15 tiles around each unit it moves, so expect a short pause on that turn.
+	def ww2IndianIndependence(self):
+		iIndia = 6
+		pIndia = gc.getPlayer(iIndia)
+		if pIndia.isHuman():
+			return
+		lCities = [(6,70), (3,59), (6,53), (6,64), (9,55), (11,67), (12,60), (21,67), (22,53), (23,68)] # Delhi first
+		lIndianInfantry = []
+		for szType in ("UNIT_COLONIAL_INFANTRY", "UNIT_COLONIAL_INFANTRY_2", "UNIT_COLONIAL_INFANTRY_3"):
+			iType = gc.getInfoTypeForString(szType)
+			if iType >= 0:
+				lIndianInfantry.append(iType)
+
+		# 1. The cities and their land
+		bAny = False
+		for (iX, iY) in lCities:
+			pPlot = gc.getMap().plot(iX, iY)
+			if not pPlot.isCity():
+				continue
+			pCity = pPlot.getPlotCity()
+			iOld = pCity.getOwner()
+			if iOld == iIndia:
+				continue
+			pIndia.acquireCity(pCity, False, True)
+			bAny = True
+			pNew = pPlot.getPlotCity()
+			if pNew.isNone():
+				continue
+			for i in range(21):
+				pLand = pNew.getCityIndexPlot(i)
+				if pLand is None or pLand.isNone() or pLand.isCity() or pLand.getOwner() != iOld:
+					continue
+				iCulture = pLand.getCulture(iOld)
+				pLand.setCulture(iIndia, pLand.getCulture(iIndia) + iCulture + 1, False)
+				pLand.setCulture(iOld, 0, True)
+		if not bAny:
+			return
+
+		# Delhi is the capital
+		pDelhi = gc.getMap().plot(6,70)
+		iPalace = gc.getInfoTypeForString("BUILDING_PALACE")
+		if pDelhi.isCity() and pDelhi.getOwner() == iIndia and iPalace >= 0 and pDelhi.getPlotCity().getNumRealBuilding(iPalace) == 0:
+			pDelhi.getPlotCity().setNumRealBuilding(iPalace, 1)
+
+		# 2. Foreign units on Indian land
+		lMove = []
+		lJoin = []
+		pMap = gc.getMap()
+		for iPlot in range(pMap.numPlots()):
+			pPlot = pMap.plotByIndex(iPlot)
+			if pPlot.getOwner() != iIndia:
+				continue
+			for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getOwner() == iIndia or pUnit.isCargo():
+					continue
+				if pUnit.getUnitType() in lIndianInfantry:
+					lJoin.append(pUnit)
+				else:
+					lMove.append(pUnit)
+		for pUnit in lMove:
+			if pUnit.isNone() or pUnit.isDead():
+				continue
+			pTarget = self.ww2FindTileOutsideIndia(pUnit, iIndia)
+			if pTarget is None:
+				pUnit.kill(False, -1)
+			else:
+				pUnit.setXY(pTarget.getX(), pTarget.getY(), False, True, False)
+		iJoined = 0
+		for pUnit in lJoin:
+			if pUnit.isNone() or pUnit.isDead():
+				continue
+			pNewUnit = pIndia.initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes(pUnit.getUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
+			pNewUnit.convert(pUnit)
+			iJoined += 1
+
+		szText = localText.getText("TXT_KEY_WW2_INDIA_INDEPENDENCE", (iJoined, ))
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WARNING_TEXT")), 6, 70, True, True)
+
+	def ww2FindTileOutsideIndia(self, pUnit, iIndia):
+		iOwner = pUnit.getOwner()
+		iTeam = pUnit.getTeam()
+		iDomain = pUnit.getDomainType()
+		iX = pUnit.getX()
+		iY = pUnit.getY()
+		pMap = gc.getMap()
+		if iDomain == DomainTypes.DOMAIN_AIR:
+			# nearest city of its own team outside India
+			pBest = None
+			iBest = 9999
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.getTeam() != iTeam:
+					continue
+				(pCity, iter) = pPlayer.firstCity(False)
+				while pCity:
+					iDist = plotDistance(iX, iY, pCity.getX(), pCity.getY())
+					if iDist < iBest:
+						iBest = iDist
+						pBest = pCity.plot()
+					(pCity, iter) = pPlayer.nextCity(iter, False)
+			return pBest
+		for iRange in range(1, 16):
+			for iDX in range(-iRange, iRange + 1):
+				for iDY in range(-iRange, iRange + 1):
+					if max(abs(iDX), abs(iDY)) != iRange:
+						continue
+					pPlot = pMap.plot(iX + iDX, iY + iDY)
+					if pPlot is None or pPlot.isNone() or pPlot.getOwner() == iIndia:
+						continue
+					if iDomain == DomainTypes.DOMAIN_SEA:
+						if not pPlot.isWater() and not (pPlot.isCity() and pPlot.getTeam() == iTeam and pPlot.getPlotCity().isCoastal(10)):
+							continue
+					else:
+						if pPlot.isWater() or pPlot.isImpassable() or pPlot.isPeak():
+							continue
+						if pPlot.isCity() and pPlot.getTeam() != iTeam:
+							continue
+					if pPlot.isVisibleEnemyUnit(iOwner):
+						continue
+					return pPlot
+		return None
 
 	def onGameUpdate(self, argsList):
 		'Called many times a second while the game runs'

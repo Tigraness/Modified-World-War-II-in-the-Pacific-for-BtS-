@@ -3444,6 +3444,13 @@ void CvUnitAI::AI_prophetMove()
 {
 	PROFILE_FUNC();
 
+	// WWII in the Pacific+ (build 15): spread our manpower when it reaches at least 2 cities
+	if (findWW2EmigrationCities(plot(), NULL) >= 2 && canWW2EncourageEmigration(plot(), false))
+	{
+		getGroup()->pushMission(MISSION_WW2_ENCOURAGE_EMIGRATION);
+		return;
+	}
+
 	if (AI_construct(1))
 	{
 		return;
@@ -4528,6 +4535,12 @@ void CvUnitAI::AI_attackSeaMove()
 	}
 	
 	if (AI_protect(35))
+	{
+		return;
+	}
+
+	// WW2 (build 15): a strong British fleet sails out instead of idling in a far port
+	if (AI_ww2FleetSortie())
 	{
 		return;
 	}
@@ -16707,10 +16720,173 @@ bool CvUnitAI::AI_moveToStagingCity()
 	return false;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 15): the British naval AI used to run from every threat to   */
+/* the safest port (Addu Atoll, far west and out of Japanese range) and then never came back, because */
+/* attack ships only look 1-6 tiles for targets and patrol inside their own waters. When the British */
+/* AI has enough warships together (WW2_AI_BOLD_FLEET_SHIPS on one tile, 0 = off), its attack and     */
+/* reserve ships stay to fight instead of retreating, and an idle fleet sails out to guard the most    */
+/* threatened Allied port, or to raid the nearest enemy port when no Allied port is threatened.        */
+bool CvUnitAI::AI_isWW2BoldFleet() const
+{
+	if (getDomainType() != DOMAIN_SEA || isHuman())
+	{
+		return false;
+	}
+	if (AI_getUnitAIType() != UNITAI_ATTACK_SEA && AI_getUnitAIType() != UNITAI_RESERVE_SEA)
+	{
+		return false;
+	}
+	CivilizationTypes eEngland = getWW2EnglandCiv();
+	if (eEngland == NO_CIVILIZATION || GET_PLAYER(getOwnerINLINE()).getCivilizationType() != eEngland)
+	{
+		return false;
+	}
+	int iNeeded = GC.getDefineINT("WW2_AI_BOLD_FLEET_SHIPS");
+	if (iNeeded <= 0)
+	{
+		return false;
+	}
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->canAttack())
+		{
+			iCount++;
+			if (iCount >= iNeeded)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+bool CvUnitAI::AI_ww2FleetSortie()
+{
+	if (!AI_isWW2BoldFleet())
+	{
+		return false;
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// Something is near: if we sit in an Allied port, stay and guard it.
+	if (kOwner.AI_getPlotDanger(plot(), 3) > 0)
+	{
+		if (plot()->isCity(true) && plot()->getTeam() == getTeam())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
+		return false;
+	}
+
+	int iMaxTurns = std::max(1, GC.getDefineINT("WW2_AI_FLEET_SORTIE_TURNS"));
+	CvPlot* pTarget = NULL;
+
+	// 1. The most threatened Allied port on this ocean.
+	int iBestDanger = 0;
+	int iBestDist = MAX_INT;
+	int iI;
+	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() != getTeam())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			CvPlot* pCityPlot = pLoopCity->plot();
+			if (atPlot(pCityPlot) || !pCityPlot->isAdjacentToArea(area()))
+			{
+				continue;
+			}
+			int iDist = stepDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+			if (iDist > iMaxTurns * std::max(1, baseMoves()))
+			{
+				continue;
+			}
+			int iDanger = kOwner.AI_getPlotDanger(pCityPlot, 3);
+			if (iDanger > iBestDanger || (iDanger == iBestDanger && iDanger > 0 && iDist < iBestDist))
+			{
+				iBestDanger = iDanger;
+				iBestDist = iDist;
+				pTarget = pCityPlot;
+			}
+		}
+	}
+
+	// 2. No Allied port is threatened: raid the nearest enemy port (a water tile next to it).
+	if (pTarget == NULL)
+	{
+		iBestDist = MAX_INT;
+		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+			if (!kLoopPlayer.isAlive() || !isEnemy(kLoopPlayer.getTeam()))
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+			{
+				CvPlot* pCityPlot = pLoopCity->plot();
+				if (!pCityPlot->isAdjacentToArea(area()) || !pCityPlot->isRevealed(getTeam(), false))
+				{
+					continue;
+				}
+				int iDist = stepDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+				if (iDist >= iBestDist || iDist > iMaxTurns * std::max(1, baseMoves()))
+				{
+					continue;
+				}
+				for (int iJ = 0; iJ < NUM_DIRECTION_TYPES; iJ++)
+				{
+					CvPlot* pAdjacent = plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iJ);
+					if (pAdjacent != NULL && pAdjacent->isWater() && pAdjacent->area() == area() && !atPlot(pAdjacent) && !pAdjacent->isVisibleEnemyUnit(this))
+					{
+						iBestDist = iDist;
+						pTarget = pAdjacent;
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	if (pTarget == NULL)
+	{
+		return false;
+	}
+
+	int iPathTurns;
+	if (generatePath(pTarget, 0, true, &iPathTurns) && iPathTurns <= iMaxTurns)
+	{
+		CvPlot* pEndTurnPlot = getPathEndTurnPlot();
+		if (pEndTurnPlot != NULL && !atPlot(pEndTurnPlot))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pEndTurnPlot->getX_INLINE(), pEndTurnPlot->getY_INLINE());
+			return true;
+		}
+	}
+	return false;
+}
+
 bool CvUnitAI::AI_seaRetreatFromCityDanger()
 {
 	if (plot()->isCity(true) && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) //prioritize getting outta there
 	{
+		// WW2 (build 15): a strong British fleet stays and fights
+		if (AI_isWW2BoldFleet())
+		{
+			return AI_anyAttack(2, 30);
+		}
+
 		if (AI_anyAttack(2, 40))
 		{
 			return true;

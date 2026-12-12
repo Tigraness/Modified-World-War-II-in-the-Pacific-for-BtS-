@@ -224,6 +224,8 @@ protected:
 	bool AI_espionageSpy();
 	bool AI_moveToStagingCity();
 	bool AI_seaRetreatFromCityDanger();
+	bool AI_isWW2BoldFleet() const;
+	bool AI_ww2FleetSortie();
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 

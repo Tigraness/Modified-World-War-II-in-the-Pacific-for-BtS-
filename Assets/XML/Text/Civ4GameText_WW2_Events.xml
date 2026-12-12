@@ -534,11 +534,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BENGAL_FAMINE_1</Tag>
-		<English>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</English>
-		<French>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</French>
-		<German>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</German>
-		<Italian>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</Italian>
-		<Spanish>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</Spanish>
+		<English>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</English>
+		<French>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</French>
+		<German>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</German>
+		<Italian>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</Italian>
+		<Spanish>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_QUIT_INDIA</Tag>

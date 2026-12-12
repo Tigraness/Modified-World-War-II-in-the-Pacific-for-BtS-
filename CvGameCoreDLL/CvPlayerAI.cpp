@@ -2615,14 +2615,34 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 
 	pNearestCity = GC.getMapINLINE().findCity(pCity->getX_INLINE(), pCity->getY_INLINE(), getID());
 
+	// WWII in the Pacific+ (Tigranes, build 15): closeness 0..100 of the target to our nearest city,
+	// from the path distance the stock code already measures (no extra pathfinding)
+	int iCloseness = 50;
 	if (pNearestCity != NULL)
 	{
-		iValue += std::max(1, ((GC.getMapINLINE().maxStepDistance() * 2) - GC.getMapINLINE().calculatePathDistance(pNearestCity->plot(), pCity->plot())));
+		int iMaxDist = std::max(1, GC.getMapINLINE().maxStepDistance() * 2);
+		int iCloseValue = std::max(1, (iMaxDist - GC.getMapINLINE().calculatePathDistance(pNearestCity->plot(), pCity->plot())));
+		iValue += iCloseValue;
+		iCloseness = std::min(100, (iCloseValue * 100) / iMaxDist);
 	}
 
 	if (bRandomize)
 	{
 		iValue += GC.getGameINLINE().getSorenRandNum(((pCity->getPopulation() / 2) + 1), "AI Target City Value");
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities are worth up to
+	// WW2_AI_OBJECTIVE_TARGET_PERCENT (default 100) more as targets, the full bonus when they are
+	// close to our cities and shrinking to nothing at the far side of the map, so the AI goes for the
+	// reachable ones first.
+	if (pCity->isWW2Objective())
+	{
+		static int iObjPercent = -1;
+		if (iObjPercent < 0)
+		{
+			iObjPercent = std::max(0, GC.getDefineINT("WW2_AI_OBJECTIVE_TARGET_PERCENT"));
+		}
+		iValue += (iValue * iObjPercent * iCloseness) / 10000;
 	}
 
 	return iValue;

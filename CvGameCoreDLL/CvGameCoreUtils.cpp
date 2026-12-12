@@ -2251,6 +2251,48 @@ ImprovementTypes getWW2RadarImprovement()
 	return (ImprovementTypes)iRadar;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 15): PROMOTION_MARCH and PROMOTION_WW2_BOX_DEFENSE, looked */
+/* up once (the supply rule asks for them every turn for every unit in a cut-off city).           */
+static PromotionTypes lookUpWW2Promotion(int& iCache, const char* szType)
+{
+	if (iCache == -2)
+	{
+		if (GC.getNumPromotionInfos() == 0)
+		{
+			return NO_PROMOTION; // XML not loaded yet: look again next time
+		}
+		iCache = GC.getInfoTypeForString(szType, true);
+	}
+	return (PromotionTypes)iCache;
+}
+
+PromotionTypes getWW2MarchPromotion()
+{
+	static int iMarch = -2;
+	return lookUpWW2Promotion(iMarch, "PROMOTION_MARCH");
+}
+
+PromotionTypes getWW2BoxDefensePromotion()
+{
+	static int iBox = -2;
+	return lookUpWW2Promotion(iBox, "PROMOTION_WW2_BOX_DEFENSE");
+}
+
+/* WWII in the Pacific+ (Tigranes, build 15): CIVILIZATION_ENGLAND (the Commonwealth), looked up once. */
+CivilizationTypes getWW2EnglandCiv()
+{
+	static int iEngland = -2;
+	if (iEngland == -2)
+	{
+		if (GC.getNumCivilizationInfos() == 0)
+		{
+			return NO_CIVILIZATION;
+		}
+		iEngland = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+	}
+	return (CivilizationTypes)iEngland;
+}
+
 /* WWII in the Pacific+ (Tigranes, build 13): the same for IMPROVEMENT_FORT. */
 ImprovementTypes getWW2FortImprovement()
 {

@@ -1476,6 +1476,8 @@ enum MissionTypes				// Exposed to Python
 	// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
 	MISSION_WW2_LAY_MINES,
 	MISSION_WW2_SWEEP_MINES,
+	// WWII in the Pacific+ (Tigranes, build 15): Great Prophet spreads manpower
+	MISSION_WW2_ENCOURAGE_EMIGRATION,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

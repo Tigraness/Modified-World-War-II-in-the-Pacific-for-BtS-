@@ -226,7 +226,47 @@ class CvGameUtils:
 
 	def AI_unitUpdate(self,argsList):
 		pUnit = argsList[0]
+		# WWII in the Pacific+ (build 15): safety net for the British fleet that idles at Addu Atoll
+		if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and pUnit.canAttack():
+			return self.ww2SendIdleFleetFromAddu(pUnit)
 		return False
+
+	# A British warship that has stayed within 3 tiles of Addu Atoll (2,42) for 10 turns in a row sails
+	# to Trincomalee (11,49) if it is Allied, or to the sea next to it to raid if the enemy holds it.
+	# The count lives in memory only, so it starts again after a save is loaded.
+	ww2AdduSeen = {}
+	def ww2SendIdleFleetFromAddu(self, pUnit):
+		iOwner = pUnit.getOwner()
+		pPlayer = gc.getPlayer(iOwner)
+		if pPlayer.isHuman() or pPlayer.getCivilizationType() != gc.getInfoTypeForString("CIVILIZATION_ENGLAND"):
+			return False
+		key = (iOwner, pUnit.getID())
+		if max(abs(pUnit.getX() - 2), abs(pUnit.getY() - 42)) > 3:
+			if key in self.ww2AdduSeen:
+				del self.ww2AdduSeen[key]
+			return False
+		iTurn = gc.getGame().getGameTurn()
+		iFirst, iLast = self.ww2AdduSeen.get(key, (iTurn, iTurn))
+		if iLast < iTurn - 1:
+			iFirst = iTurn
+		self.ww2AdduSeen[key] = (iFirst, iTurn)
+		if iTurn - iFirst < 10:
+			return False
+		pTrinco = gc.getMap().plot(11, 49)
+		iX, iY = 11, 49
+		if not pTrinco.isCity() or pTrinco.getTeam() != pPlayer.getTeam():
+			# raid: the first free water tile next to Trincomalee
+			iX = -1
+			for iDir in range(DirectionTypes.NUM_DIRECTION_TYPES):
+				pAdj = plotDirection(11, 49, DirectionTypes(iDir))
+				if not pAdj.isNone() and pAdj.isWater() and not pAdj.isVisibleEnemyUnit(iOwner):
+					iX, iY = pAdj.getX(), pAdj.getY()
+					break
+			if iX < 0:
+				return False
+		del self.ww2AdduSeen[key]
+		pUnit.getGroup().pushMoveToMission(iX, iY)
+		return pUnit.getGroup().getLengthMissionQueue() > 0 or not pUnit.canMove()
 
 	def AI_doWar(self,argsList):
 		eTeam = argsList[0]

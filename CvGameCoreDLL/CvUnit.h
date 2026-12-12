@@ -456,6 +456,7 @@ public:
 	}
 #endif
 	void setXY(int iX, int iY, bool bGroup = false, bool bUpdate = true, bool bShow = false, bool bCheckPlotVisible = false);	// Exposed to Python
+	bool doWW2EscapeCapturedCity(CvPlot* pCityPlot);	// WW2 build 15
 	bool at(int iX, int iY) const;																														// Exposed to Python
 	DllExport bool atPlot(const CvPlot* pPlot) const;																					// Exposed to Python
 	DllExport CvPlot* plot() const;																														// Exposed to Python
@@ -785,6 +786,11 @@ public:
 	bool layWW2Mines(int iX, int iY);
 	bool canWW2SweepMines(const CvPlot* pPlot, bool bTestVisible) const;
 	bool sweepWW2Mines();
+	// WWII in the Pacific+ (build 15): Great Prophet "Encourage Emigration"
+	ReligionTypes getWW2EmigrationReligion() const;
+	int findWW2EmigrationCities(const CvPlot* pPlot, CvCity** apCities) const;
+	bool canWW2EncourageEmigration(const CvPlot* pPlot, bool bTestVisible) const;
+	bool encourageWW2Emigration();
 	bool canAirBomb5(const CvPlot* pPlot) const;
 	bool canAirBomb5At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb5(int iX, int iY);

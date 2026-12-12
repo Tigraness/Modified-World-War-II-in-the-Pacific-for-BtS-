@@ -16849,6 +16849,7 @@ BeginPlot
 	x=19,y=65
 	RiverNSDirection=2
 	isWOfRiver
+	ImprovementType=IMPROVEMENT_FORT
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2

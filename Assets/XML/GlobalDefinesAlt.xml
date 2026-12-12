@@ -244,4 +244,32 @@
 		<DefineName>WW2_MINE_DAMAGE_DESTROYER</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities (WW2_GIFT_NEVER_CITIES). The AI values attacking one WW2_AI_OBJECTIVE_TARGET_PERCENT percent more (less the farther away it is), and keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders in its own (half of that in peace time without danger). -->
+	<Define>
+		<DefineName>WW2_AI_OBJECTIVE_TARGET_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_OBJECTIVE_DEFENDERS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- build 15: when a city is captured, a ship inside with more than this percent of its hit points moves to a free water tile next to the city; any other ship is lost. 34 matches the red part of the health bar. -->
+	<Define>
+		<DefineName>WW2_SHIP_ESCAPE_MIN_HEALTH</DefineName>
+		<iDefineIntVal>34</iDefineIntVal>
+	</Define>
+	<!-- build 15: when the British AI has at least this many warships on one tile, its attack and reserve ships stay to fight instead of retreating, and an idle fleet sails (at most WW2_AI_FLEET_SORTIE_TURNS turns away) to guard the most threatened Allied port, or to raid the nearest enemy port. 0 turns this off. -->
+	<Define>
+		<DefineName>WW2_AI_BOLD_FLEET_SHIPS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_FLEET_SORTIE_TURNS</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<!-- build 15: Encourage Emigration spreads a Great Prophet's manpower to at most this many cities. -->
+	<Define>
+		<DefineName>WW2_EMIGRATION_CITIES</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
 </Civ4Defines>

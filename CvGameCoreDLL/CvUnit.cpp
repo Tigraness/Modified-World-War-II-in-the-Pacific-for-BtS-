@@ -3720,10 +3720,15 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	pCity = pPlot->getPlotCity();
 
-	// WW2 supply rule (Tigranes, build 13): land units don't heal in a starving city of their team
+	// WW2 supply rule (Tigranes, build 13): land units don't heal in a starving city of their team.
+	// Build 15: units with March heal there as normal (they still starve unless they have Box Defense).
 	if (pCity != NULL && getDomainType() == DOMAIN_LAND && pCity->getTeam() == getTeam() && pCity->isWW2Starving())
 	{
-		return 0;
+		PromotionTypes eMarch = getWW2MarchPromotion();
+		if (eMarch == NO_PROMOTION || !isHasPromotion(eMarch))
+		{
+			return 0;
+		}
 	}
 
 	iTotalHeal = 0;
@@ -7859,6 +7864,7 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_PRODUCTION_AIRBOMB:
 		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
 		case MISSION_WW2_SWEEP_MINES:
+		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -9669,6 +9675,51 @@ int CvUnit::getY() const
 }
 
 
+/* WWII in the Pacific+ (Tigranes, build 15): ships in a captured city. A ship above the red      */
+/* health threshold (more than WW2_SHIP_ESCAPE_MIN_HEALTH percent, default 34, the bottom-panel  */
+/* health bar turns red at 34% or less) moves to the first adjacent water tile it may legally   */
+/* enter (no enemy there, borders respected). Returns false if it can't, and the caller then     */
+/* captures or kills it as before.                                                               */
+bool CvUnit::doWW2EscapeCapturedCity(CvPlot* pCityPlot)
+{
+	static int iMinHealth = -1;
+	if (iMinHealth < 0)
+	{
+		iMinHealth = std::max(0, std::min(100, GC.getDefineINT("WW2_SHIP_ESCAPE_MIN_HEALTH")));
+		if (iMinHealth == 0)
+		{
+			iMinHealth = 34;
+		}
+	}
+
+	if (currHitPoints() * 100 <= maxHitPoints() * iMinHealth)
+	{
+		return false;
+	}
+
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacentPlot = plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), ((DirectionTypes)iI));
+		if (pAdjacentPlot == NULL || !pAdjacentPlot->isWater())
+		{
+			continue;
+		}
+		if (pAdjacentPlot->isVisibleEnemyUnit(this) || !canMoveInto(pAdjacentPlot))
+		{
+			continue;
+		}
+
+		CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_SHIP_ESCAPED_CITY", getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE());
+
+		joinGroup(NULL);
+		setXY(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE());
+		return true;
+	}
+
+	return false;
+}
+
 void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool bCheckPlotVisible)
 {
 	CLLNode<IDInfo>* pUnitNode;
@@ -9756,6 +9807,13 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					{
 						if (!pLoopUnit->canCoexistWithEnemyUnit(getTeam()))
 						{
+							// WWII in the Pacific+ (Tigranes, build 15): a ship in a city that falls slips out to a
+							// free adjacent water tile if it is not in the red (more than 34% health); otherwise,
+							// or if no tile is free, it is lost as before. At most 8 tiles checked per ship.
+							if (pLoopUnit->getDomainType() == DOMAIN_SEA && pNewPlot->isCity() && pLoopUnit->doWW2EscapeCapturedCity(pNewPlot))
+							{
+								continue;
+							}
 							if (NO_UNITCLASS == pLoopUnit->getUnitInfo().getUnitCaptureClassType() && pLoopUnit->canDefend(pNewPlot))
 							{
 								pLoopUnit->jumpToNearestValidPlot(); // can kill unit
@@ -14547,6 +14605,151 @@ bool CvUnit::sweepWW2Mines()
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 	finishMoves();
+	return true;
+}
+
+/* WWII in the Pacific+ (Tigranes, build 15): Encourage Emigration. A Great Prophet is used up to spread */
+/* its owner's manpower (the renamed religions) to the nearest cities of its team that lack it, at most  */
+/* WW2_EMIGRATION_CITIES (4). Cost: one pass over the team's cities, only when a Great Prophet is         */
+/* selected or the AI moves one.                                                                       */
+ReligionTypes CvUnit::getWW2EmigrationReligion() const
+{
+	// civilization -> manpower; looked up once (XML types never change during a session)
+	static const char* aszMap[][2] = {
+		{"CIVILIZATION_JAPAN", "RELIGION_JUDAISM"},				// Japanese Manpower
+		{"CIVILIZATION_AMERICA", "RELIGION_CHRISTIANITY"},		// American Manpower
+		{"CIVILIZATION_ENGLAND", "RELIGION_ISLAM"},				// British Manpower (never ANZAC)
+		{"CIVILIZATION_CHINA", "RELIGION_HINDUISM"},				// Chinese Manpower
+		{"CIVILIZATION_COMMUNIST_CHINA", "RELIGION_HINDUISM"},
+		{"CIVILIZATION_RUSSIA", "RELIGION_BUDDHISM"},			// Soviet Manpower
+		{"CIVILIZATION_INDIA", "RELIGION_TAOISM"},				// Indian Manpower
+		{"CIVILIZATION_KHMER", "RELIGION_TAOISM"},				// Siam: Indian influence
+		{"CIVILIZATION_NETHERLANDS", "RELIGION_TAOISM"}			// Indonesia: Indian influence
+	};
+	static const int iNumMap = (int)(sizeof(aszMap) / sizeof(aszMap[0]));
+	static int aiCiv[9];
+	static int aiReligion[9];
+	static bool bInit = false;
+	if (!bInit)
+	{
+		if (GC.getNumReligionInfos() == 0 || GC.getNumCivilizationInfos() == 0)
+		{
+			return NO_RELIGION;
+		}
+		for (int iM = 0; iM < iNumMap; iM++)
+		{
+			aiCiv[iM] = GC.getInfoTypeForString(aszMap[iM][0], true);
+			aiReligion[iM] = GC.getInfoTypeForString(aszMap[iM][1], true);
+		}
+		bInit = true;
+	}
+	int eCiv = GET_PLAYER(getOwnerINLINE()).getCivilizationType();
+	for (int iM = 0; iM < iNumMap; iM++)
+	{
+		if (aiCiv[iM] == eCiv && eCiv != NO_CIVILIZATION)
+		{
+			return (ReligionTypes)aiReligion[iM];
+		}
+	}
+	return NO_RELIGION;
+}
+
+int CvUnit::findWW2EmigrationCities(const CvPlot* pPlot, CvCity** apCities) const
+{
+	ReligionTypes eReligion = getWW2EmigrationReligion();
+	if (eReligion == NO_RELIGION || pPlot == NULL)
+	{
+		return 0;
+	}
+	int iMax = range(GC.getDefineINT("WW2_EMIGRATION_CITIES"), 1, 8);
+	int aiDist[8];
+	int iFound = 0;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() != getTeam())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->isHasReligion(eReligion))
+			{
+				continue;
+			}
+			int iDist = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			// keep the nearest iMax, sorted
+			int iPos = iFound;
+			while (iPos > 0 && aiDist[iPos - 1] > iDist)
+			{
+				iPos--;
+			}
+			if (iPos >= iMax)
+			{
+				continue;
+			}
+			int iLast = std::min(iFound, iMax - 1);
+			for (int iK = iLast; iK > iPos; iK--)
+			{
+				aiDist[iK] = aiDist[iK - 1];
+				if (apCities != NULL)
+				{
+					apCities[iK] = apCities[iK - 1];
+				}
+			}
+			aiDist[iPos] = iDist;
+			if (apCities != NULL)
+			{
+				apCities[iPos] = pLoopCity;
+			}
+			if (iFound < iMax)
+			{
+				iFound++;
+			}
+		}
+	}
+	return iFound;
+}
+
+bool CvUnit::canWW2EncourageEmigration(const CvPlot* pPlot, bool bTestVisible) const
+{
+	static int iProphetClass = -2;
+	if (iProphetClass == -2)
+	{
+		if (GC.getNumUnitClassInfos() == 0)
+		{
+			return false;
+		}
+		iProphetClass = GC.getInfoTypeForString("UNITCLASS_PROPHET", true);
+	}
+	if (iProphetClass < 0 || getUnitClassType() != (UnitClassTypes)iProphetClass)
+	{
+		return false;
+	}
+	if (!bTestVisible && !canMove())
+	{
+		return false;
+	}
+	return findWW2EmigrationCities(pPlot, NULL) > 0;
+}
+
+bool CvUnit::encourageWW2Emigration()
+{
+	if (!canWW2EncourageEmigration(plot(), false))
+	{
+		return false;
+	}
+	CvCity* apCities[8];
+	int iFound = findWW2EmigrationCities(plot(), apCities);
+	ReligionTypes eReligion = getWW2EmigrationReligion();
+	for (int iI = 0; iI < iFound; iI++)
+	{
+		apCities[iI]->setHasReligion(eReligion, true, true, true);
+	}
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_EMIGRATION_DONE", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), iFound);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOODY_SETTLER", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+	kill(true);
 	return true;
 }
 

@@ -4436,6 +4436,26 @@ int CvCityAI::AI_neededDefenders()
 	{
 		iDefenders += 10;
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities keep extra defenders,
+	// WW2_AI_OBJECTIVE_DEFENDERS (default 2) while enemies are near or the area is on the
+	// defensive, half of that (at least 1) otherwise.
+	if (isWW2Objective())
+	{
+		static int iObjDefenders = -1;
+		if (iObjDefenders < 0)
+		{
+			iObjDefenders = std::max(0, GC.getDefineINT("WW2_AI_OBJECTIVE_DEFENDERS"));
+		}
+		if (bDefenseWar || AI_isDanger())
+		{
+			iDefenders += iObjDefenders;
+		}
+		else if (iObjDefenders > 0)
+		{
+			iDefenders += std::max(1, iObjDefenders / 2);
+		}
+	}
 	
 	iDefenders = std::max(iDefenders, AI_minDefenders());
 

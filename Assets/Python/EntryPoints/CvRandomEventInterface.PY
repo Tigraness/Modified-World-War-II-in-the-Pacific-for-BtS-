@@ -7465,7 +7465,7 @@ def applyBengal(argsList):
 
 	gc.getMap().plot(17,63).getPlotCity().changeExtraHealth(-25) # Calcutta
 	gc.getMap().plot(21,67).getPlotCity().changeExtraHealth(-15) # Cherrapunji
-	gc.getMap().plot(22,62).getPlotCity().changeExtraHealth(-15) # Akyab
+	gc.getMap().plot(12,60).getPlotCity().changeExtraHealth(-15) # Visakhapatnam (build 15; Akyab dropped)
 
 
 
@@ -7496,10 +7496,8 @@ def applyQuitIndia(argsList):
 	gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(-15) # Madras
 	gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(-15) # Visakhapatnam
 	gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(-15) # Kanpur
-	gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(-12) # Trincomalee
 	gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(-15) # Calcutta
 	gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(-10) # Cherrapunji
-	gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(-8) # Akyab
 
 	gc.getMap().plot(11,67).getPlotCity().setOccupationTimer(3) # Kanpur
 
