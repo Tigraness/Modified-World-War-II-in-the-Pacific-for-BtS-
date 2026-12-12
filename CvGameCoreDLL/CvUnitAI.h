@@ -57,6 +57,8 @@ protected:
 	int m_iAutomatedAbortTurn;
 
 	int m_iWW2GatherTurn; // WWII in the Pacific+ (build 18): turn a loaded transport began waiting in port, -1 if none
+	int m_iWW2IdlePlot; // WWII in the Pacific+ (build 19): plot index of the own city a city-attack stack is idling in, -1 if none
+	int m_iWW2IdleSince; // WWII in the Pacific+ (build 19): turn that stack began idling there
 
 	void AI_animalMove();
 	void AI_settleMove();
@@ -64,6 +66,7 @@ protected:
 	void AI_barbAttackMove();
 	void AI_attackMove();
 	void AI_attackCityMove();
+	void AI_ww2FinishIdleStackLog();	// WW2 build 19
 	void AI_attackCityLemmingMove();
 	void AI_collateralMove();
 	void AI_pillageMove();

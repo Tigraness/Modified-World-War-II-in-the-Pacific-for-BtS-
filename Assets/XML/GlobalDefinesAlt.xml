@@ -186,10 +186,10 @@
 		<DefineName>WW2_GIFT_CHINA_CITIES</DefineName>
 		<DefineTextVal>29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,87;52,94;50,82;37,81</DefineTextVal>
 	</Define>
-	<!-- India: Bombay, Bangalore, Calcutta, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan. Ceylon, Burma and the Andamans excluded. -->
+	<!-- India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded. -->
 	<Define>
 		<DefineName>WW2_GIFT_INDIA_CITIES</DefineName>
-		<DefineTextVal>3,59;6,53;17,63;6,70;6,64;11,67;9,55;12,60;21,67;23,68</DefineTextVal>
+		<DefineTextVal>3,59;6,53;6,70;6,64;11,67;9,55;12,60;21,67;23,68;22,53</DefineTextVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 13): Fortifications floor. Bombardment cannot lower a city's building defense (Fortifications, palaces) below this percentage of its full value: +50% keeps at least +25%. The city still uses the higher of building and culture defense; culture defense can still be bombed to zero. -->
 	<Define>
@@ -314,10 +314,29 @@
 		<DefineName>WW2_AI_ASSAULT_VICTORY_WEIGHT</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
-	<!-- build 18: Japan's oil cities (Medan, Palembang, Ketapang, Sibu, Soerabaja, Tarakan), x,y map coordinates separated by semicolons. For Japan only they count as victory cities when the AI picks attack and invasion targets. -->
+	<!-- build 19 (island hopping phase 2): when the nearest victory-city target is more than this many tiles from the AI's staging port, or there is none, enemy coastal cities within this distance that save at least a fifth of the way to it become invasion targets too (stepping stones). -->
+	<Define>
+		<DefineName>WW2_AI_HOP_DISTANCE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<!-- build 19 (island hopping phase 2): an AI empty transport that has waited this many turns in a port with no troops for it sails to the own port on the same sea where the most landing troops wait without transports. -->
+	<Define>
+		<DefineName>WW2_AI_EMPTY_HULL_TURNS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- build 19 (island hopping phase 3): an AI city-attack stack of 4+ units that has sat in the same own city for WW2_AI_IDLE_STACK_TURNS turns rests (skips its target searches) for WW2_AI_IDLE_STACK_REST turns, then tries once, and so on. Not while enemies are within 2 tiles or one of its transports is in port. 0 rest turns switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_IDLE_STACK_TURNS</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_IDLE_STACK_REST</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<!-- build 18: Japan's oil cities (Medan, Palembang, Ketapang, Sibu, Soerabaja, Tarakan), x,y map coordinates separated by semicolons. For Japan only they count as victory cities when the AI picks attack and invasion targets. Build 19: Rabaul (78,38) added, Japan's extra target only (not a victory city). -->
 	<Define>
 		<DefineName>WW2_AI_JAPAN_OIL_CITIES</DefineName>
-		<DefineTextVal>27,46;33,40;39,41;41,45;42,35;45,44</DefineTextVal>
+		<DefineTextVal>27,46;33,40;39,41;41,45;42,35;45,44;78,38</DefineTextVal>
 	</Define>
 	<!-- build 18: an AI invasion sails from port with this many loaded land units (the stock AI waited for 5 to 10), or WW2_AI_INVASION_SIZE - 1 once its transports have waited WW2_AI_INVASION_GATHER_TURNS turns. -->
 	<Define>

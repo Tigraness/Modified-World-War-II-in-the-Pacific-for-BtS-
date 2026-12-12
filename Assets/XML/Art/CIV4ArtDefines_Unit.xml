@@ -4483,7 +4483,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HALFTRACK</Type>
 			<Button>Art/Interface/Buttons/Units/M3HT.dds</Button>
-			<fScale>0.52</fScale>
+			<fScale>0.42</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -7764,8 +7764,8 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 			<PatrolSound>AS3D_UN_FIGHTER_PATROL</PatrolSound>
-			<SelectionSound>AS3D_UN_HEAVY_BOMBER_RUN</SelectionSound>
-			<ActionSound>AS3D_UN_HEAVY_BOMBER_RUN</ActionSound>
+			<SelectionSound>AS3D_UN_FIGHTER_COMMAND_PATROL</SelectionSound>
+			<ActionSound>AS3D_UN_FIGHTER_COMMAND_PATROL</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BLENHEIM</Type>

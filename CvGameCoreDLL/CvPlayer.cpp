@@ -3285,7 +3285,7 @@ int CvPlayer::countOwnedBonuses(BonusTypes eBonus) const
 }
 
 
-int CvPlayer::countUnimprovedBonuses(CvArea* pArea, CvPlot* pFromPlot) const
+int CvPlayer::countUnimprovedBonuses(CvArea* pArea, CvPlot* pFromPlot, UnitTypes eWorkerUnit) const
 {
 	PROFILE_FUNC();
 
@@ -3308,7 +3308,24 @@ int CvPlayer::countUnimprovedBonuses(CvArea* pArea, CvPlot* pFromPlot) const
 		{
 			if (pLoopPlot->getOwnerINLINE() == getID())
 			{
-				if (!(pLoopPlot->isCity()))
+				// WW2 build 19: with eWorkerUnit given, a tile that unit may not enter is not counted (the Merchant Ship
+				// can never sail onto ocean, yet the ocean whales made every port want one more ship)
+				bool bWW2Unreachable = false;
+				if (eWorkerUnit != NO_UNIT)
+				{
+					CvUnitInfo& kWorker = GC.getUnitInfo(eWorkerUnit);
+					if (kWorker.getTerrainImpassable(pLoopPlot->getTerrainType()))
+					{
+						TechTypes eTech = (TechTypes)kWorker.getTerrainPassableTech(pLoopPlot->getTerrainType());
+						bWW2Unreachable = (eTech == NO_TECH || !GET_TEAM(getTeam()).isHasTech(eTech));
+					}
+					if (!bWW2Unreachable && pLoopPlot->getFeatureType() != NO_FEATURE && kWorker.getFeatureImpassable(pLoopPlot->getFeatureType()))
+					{
+						TechTypes eTech = (TechTypes)kWorker.getFeaturePassableTech(pLoopPlot->getFeatureType());
+						bWW2Unreachable = (eTech == NO_TECH || !GET_TEAM(getTeam()).isHasTech(eTech));
+					}
+				}
+				if (!(pLoopPlot->isCity()) && !bWW2Unreachable)
 				{
 					eNonObsoleteBonus = pLoopPlot->getNonObsoleteBonusType(getTeam());
 
@@ -9902,7 +9919,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 18 (AI invasions gather 3-4 loaded transports at staging ports, Japan targets oil cities, Seabees, coastal Radar Stations, idle stack log)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 19 (inflation from turn 22, island hopping phases 1-3, Fort capture around cities, Merchant Ship fix, production log)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}

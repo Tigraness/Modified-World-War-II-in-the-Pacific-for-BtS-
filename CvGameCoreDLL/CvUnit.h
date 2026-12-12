@@ -985,5 +985,6 @@ protected:
 
 // WWII in the Pacific+ (Tigranes, build 13): true for Japan's Fukkaku Garrison (bombardment floor at 75% health)
 bool isWW2FukkakuUnit(UnitTypes eUnit);
+bool isWW2FukkakuAtFloor(const CvUnit* pUnit);	// WW2 build 19
 
 #endif

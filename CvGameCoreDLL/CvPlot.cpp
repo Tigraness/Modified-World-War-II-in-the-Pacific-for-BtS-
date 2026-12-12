@@ -2515,7 +2515,8 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 					{
 						if (!bTestCanMove || (pLoopUnit->canMove() && !(pLoopUnit->isCargo())))
 						{
-							if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || (pLoopUnit->getDamage() < pAttacker->airCombatLimit()))
+							// WW2 build 19: a plane also skips a Fukkaku Garrison already at its bombardment floor
+							if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || ((pLoopUnit->getDamage() < pAttacker->airCombatLimit()) && !isWW2FukkakuAtFloor(pLoopUnit)))
 							{
 								if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker))
 								{

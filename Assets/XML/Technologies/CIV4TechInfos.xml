@@ -508,6 +508,7 @@
 			</Flavors>
 			<OrPreReqs>
 				<PrereqTech>TECH_CARRIER_WARFARE</PrereqTech>
+				<PrereqTech>TECH_AIRBORNE_WARFARE</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs/>
 			<Quote>TXT_KEY_TECH_AIR_DROP_TANKS_QUOTE</Quote>

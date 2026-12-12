@@ -124,8 +124,8 @@
 			<iGoldenAgePercent>100</iGoldenAgePercent>
 			<iHurryPercent>50</iHurryPercent>
 			<iHurryConscriptAngerPercent>50</iHurryConscriptAngerPercent>
-			<iInflationPercent>20</iInflationPercent>
-			<iInflationOffset>-90</iInflationOffset>
+			<iInflationPercent>40</iInflationPercent>
+			<iInflationOffset>-10</iInflationOffset>
 			<iVictoryDelayPercent>100</iVictoryDelayPercent>
 			<GameTurnInfos>
 				<GameTurnInfo>
@@ -157,8 +157,8 @@
 			<iGoldenAgePercent>100</iGoldenAgePercent>
 			<iHurryPercent>50</iHurryPercent>
 			<iHurryConscriptAngerPercent>50</iHurryConscriptAngerPercent>
-			<iInflationPercent>20</iInflationPercent>
-			<iInflationOffset>-90</iInflationOffset>
+			<iInflationPercent>40</iInflationPercent>
+			<iInflationOffset>-10</iInflationOffset>
 			<iVictoryDelayPercent>100</iVictoryDelayPercent>
 			<GameTurnInfos>
 				<GameTurnInfo>

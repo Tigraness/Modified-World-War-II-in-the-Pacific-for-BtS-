@@ -142,6 +142,18 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
 		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
+			self.ww2JapanOpening() # build 19: moved into its own function so Ctrl+A autoplay can run it too
+
+
+		# total war plans
+		for i in range(gc.getMAX_CIV_PLAYERS()):
+			self.doAIWarPlans(i)
+
+
+
+	def ww2JapanOpening(self):
+		'Build 19: the historical Dec. 1941 opening moves of AI Japan. Runs at game start when Japan is AI, or once when Ctrl+A autoplay takes over a human Japan before turn 23.'
+		if True:
 
 			# attack on Pearl Harbor
 			pPlot = CyMap().plot(125, 63)
@@ -196,13 +208,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setDamage(100, PlayerTypes.NO_PLAYER)
 
 			pPlot = CyMap().plot(66, 58)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(71, 55, false, true, true)
 					unit.finishMoves()
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_SEA:
 					unit.setXY(70, 55, false, true, true)
 					unit.finishMoves()
@@ -214,8 +226,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setXY(32, 46, false, true, true)
 				unit.finishMoves()
 			pPlot = CyMap().plot(42, 67)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "18 Hoheishidan":
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
@@ -241,8 +253,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setDamage(100, PlayerTypes.NO_PLAYER)
 
 			pPlot = CyMap().plot(50, 66)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "48 Hoheishidan" or unit.getNameKey() == "65 Infantry Brigade" or unit.getNameKey() == "4 Armored Regiment" or unit.getNameKey() == "7 Armored Regiment" or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_FLAK"):
 					unit.setXY(49, 60, false, true, true)
 					unit.finishMoves()
@@ -250,83 +262,83 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(51, 55, false, true, true)
 					unit.finishMoves()
 
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(62, 50)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "56 Infantry Brigade":
 					unit.setXY(53, 49, false, true, true)
 					unit.finishMoves()
 
 			# subsequent landings on Borneo (adjusted for city locations)
 			pPlot = CyMap().plot(52, 87)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "9 Hoheishidan":
 					unit.setXY(46, 44, false, true, true)
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(36, 53)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 2 SNLF":
 					unit.setXY(41, 45, false, true, true)
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(50, 66)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Kure 2 SNLF":
 					unit.setXY(45, 48, false, true, true)
 					unit.finishMoves()
 
 			# Japanese paratroops prepare for attack on Palembang
 			pPlot = CyMap().plot(39, 61)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Dash Forward":
 					unit.setXY(34, 50, false, true, true)
 					unit.finishMoves()
 
 			# landing on Tarawa 10 December 1941 (Japanese withdrew shortly thereafter)
 			pPlot = CyMap().plot(93, 50) # Kwajalein
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(98, 44, false, true, true) # Tarawa
 					unit.finishMoves()
 
                         # Amboina
                         pPlot = CyMap().plot(39, 61) # Hainan
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(56, 39, false, true, true) # Amboina
 					unit.finishMoves()
   
                         # Sansapor
                         pPlot = CyMap().plot(62, 50) # Palau
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(60, 42, false, true, true) # Sansapor	
                                         unit.finishMoves()
                         # Sibu
                         pPlot = CyMap().plot(36, 53) # Saigon
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(41, 45, false, true, true) # Sibu
 					unit.finishMoves()
 
                       # Ternate
                         pPlot = CyMap().plot(62, 50) # Palau
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MACHINE_GUN"):
 					unit.setXY(56, 43, false, true, true) # Ternate
 			                unit.finishMoves()
@@ -339,12 +351,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setDamage(100, PlayerTypes.NO_PLAYER)
 				if unit.getNameKey() == "HMS Repulse":
 					unit.setDamage(100, PlayerTypes.NO_PLAYER)
-
-
-		# total war plans
-		for i in range(gc.getMAX_CIV_PLAYERS()):
-			self.doAIWarPlans(i)
-
 
 
 	def onBeginGameTurn(self, argsList):
@@ -385,21 +391,21 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn == 22 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0:
 
 			pPlot = CyMap().plot(34, 50)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Dash Forward":
 					unit.setXY(33, 40, false, true, true)
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(49, 65) # landings in the Philippines
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(48, 58, false, true, true) # Lingayen Gulf
 					unit.finishMoves()
 			pPlot = CyMap().plot(39, 61)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(48, 58, false, true, true) # Lingayen Gulf
 					unit.finishMoves()
@@ -408,8 +414,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 			# invasion of Rabaul
 			pPlot = CyMap().plot(71, 55) # 144th Infantry Regiment on Guam
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(78, 38, false, true, true)
 					unit.finishMoves()
@@ -426,30 +432,30 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setXY(93, 61, false, true, true)
 				unit.finishMoves()
 			pPlot = CyMap().plot(72, 58)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(93, 61, false, true, true)
 					unit.finishMoves()
 
 			# Celebes operation
 			pPlot = CyMap().plot(50, 66)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.setXY(48, 39, false, true, true)
 					unit.finishMoves()
                         # Hollandia
                         pPlot = CyMap().plot(56, 39) # Amboina
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(67, 40, false, true, true) # Hollandia
 					unit.finishMoves()
                         # Waingapoe
                         pPlot = CyMap().plot(41, 45) # Sibu
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(47, 34, false, true, true) # Waingapoe
 					unit.finishMoves()
@@ -457,48 +463,48 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 			# advance through Borneo
 			pPlot = CyMap().plot(41, 55)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(46, 44, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(45, 48)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(45, 44, false, true, true)
 					unit.finishMoves()
 
 			# landings in Malaya
 			pPlot = CyMap().plot(36, 53) # Saigon
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(33, 53) # Phnom-Penh
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(39, 61) # Hainan
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
 
 			# landings in Java
 			pPlot = CyMap().plot(43, 64) # Hong Kong
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(43, 64) # Hong Kong
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
@@ -506,30 +512,30 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		if iGameTurn == 23 and not gc.getPlayer(0).isHuman():
 			pPlot = CyMap().plot(33, 40)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Dash Forward":
 					unit.setXY(27, 46, false, true, true)
 					unit.finishMoves()
 
 			# Timor operation
 			pPlot = CyMap().plot(48, 38)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.setXY(52, 33, false, true, true)
 					unit.finishMoves()
 
 			# landings in Java
 			pPlot = CyMap().plot(54, 90) # Harbin
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(54, 90) # Harbin
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
@@ -537,8 +543,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		if iGameTurn == 24 and not gc.getPlayer(0).isHuman():
 			pPlot = CyMap().plot(52, 33)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.setXY(47, 34, false, true, true)
 					unit.finishMoves()
@@ -593,8 +599,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
 			# if Aparri captured, throw everything at Manila
 				pPlot = CyMap().plot(49, 60)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(49, 57, false, true, true)
 						unit.finishMoves()
@@ -602,8 +608,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
 			# if Kuala Lumpur captured, throw everything at Singapore
 				pPlot = CyMap().plot(31, 45)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(33, 44, false, true, true)
 						unit.finishMoves()
@@ -611,14 +617,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() == 0:
 			# if the Philippines are secure, move into Borneo
 				pPlot = CyMap().plot(49, 55)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(39, 42, false, true, true)
 						unit.finishMoves()
 				pPlot = CyMap().plot(49, 60)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(42, 39, false, true, true)
 						unit.finishMoves()
@@ -1044,12 +1050,27 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		if iTarget <= iTurn:
 			return
+		bJapanWasHuman = gc.getPlayer(0).isHuman() # build 19
 		gc.getGame().setWW2AutoPlayTurn(iTarget)
 		iSet = gc.getGame().getWW2AutoPlayTurn()
 		if iSet > 0:
 			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STARTED", (iSet, )), "")
+			# build 19: the AI Japan opening (Pearl Harbor, the first landings, Rabaul on turn 22) used to run
+			# only when Japan was AI at game start. If autoplay takes over a human Japan before turn 23,
+			# run it now, once. The turn-22 follow-up checks isHuman() itself, so autoplay covers it.
+			if bJapanWasHuman and not gc.getPlayer(0).isHuman() and iTurn < 23 and not self.ww2JapanOpeningDone():
+				self.ww2JapanOpening()
+				self.doAIWarPlans(0)
 		else:
 			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS", ()), "")
+
+	def ww2JapanOpeningDone(self):
+		'Build 19: the opening sinks the USS Arizona at Pearl Harbor (125,63); while she is still there it has not run.'
+		pPlot = CyMap().plot(125, 63)
+		for z in range(pPlot.getNumUnits()):
+			if pPlot.getUnit(z).getNameKey() == "USS Arizona":
+				return False
+		return True
 
 	def onLoadGame(self, argsList):
 		'Called when a saved game is loaded'

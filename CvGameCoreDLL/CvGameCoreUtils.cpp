@@ -2357,6 +2357,60 @@ PlayerTypes getWW2ClaimHandover(const CvPlot* pPlot, PlayerTypes eHolder)
 	return eBest;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 19): when eNewOwner conquers a city from eOldOwner, every   */
+/* EMPTY Fort and Radar Station in that city's fat cross goes to eNewOwner, whether its holder is an  */
+/* enemy of eNewOwner or an ally against eOldOwner who is not on eNewOwner's team (the Soviets taking */
+/* a Japanese city get the American Forts around it). A Fort or Radar Station with a unit of its      */
+/* holder's team on it stays (Bataan). Teammates, masters and vassals of eNewOwner keep theirs.        */
+/* 21 tiles, once per captured city.                                                                  */
+void doWW2CityCaptureClaims(const CvPlot* pCityPlot, PlayerTypes eNewOwner, PlayerTypes eOldOwner)
+{
+	if (pCityPlot == NULL || eNewOwner == NO_PLAYER)
+	{
+		return;
+	}
+	TeamTypes eNewTeam = GET_PLAYER(eNewOwner).getTeam();
+	TeamTypes eOldTeam = (eOldOwner != NO_PLAYER) ? GET_PLAYER(eOldOwner).getTeam() : NO_TEAM;
+	for (int iI = 0; iI < NUM_CITY_PLOTS; ++iI)
+	{
+		CvPlot* pLoopPlot = plotCity(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iI);
+		if (pLoopPlot == NULL || pLoopPlot->isCity() || !pLoopPlot->isOwned() || !isWW2ClaimImprovement(pLoopPlot->getImprovementType()))
+		{
+			continue;
+		}
+		PlayerTypes eHolder = pLoopPlot->getOwnerINLINE();
+		TeamTypes eHolderTeam = pLoopPlot->getTeam();
+		if (eHolder == eNewOwner || eHolderTeam == eNewTeam || GET_TEAM(eHolderTeam).isVassal(eNewTeam) || GET_TEAM(eNewTeam).isVassal(eHolderTeam))
+		{
+			continue;
+		}
+		bool bEnemyOfNew = GET_TEAM(eHolderTeam).isAtWar(eNewTeam);
+		bool bAllyAgainstOld = (eOldTeam != NO_TEAM && GET_TEAM(eHolderTeam).isAtWar(eOldTeam));
+		if (!bEnemyOfNew && !bAllyAgainstOld)
+		{
+			continue; // a neutral's Fort stays where it is
+		}
+		bool bOccupied = false;
+		CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getTeam() == eHolderTeam)
+			{
+				bOccupied = true;
+				break;
+			}
+		}
+		if (bOccupied)
+		{
+			continue;
+		}
+		pLoopPlot->setOwner(eNewOwner, false, true);
+		gDLL->getInterfaceIFace()->addMessage(eHolder, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(pLoopPlot->getImprovementType() == getWW2RadarImprovement() ? "TXT_KEY_WW2_RADAR_LOST" : "TXT_KEY_WW2_FORT_LOST"), "AS2D_CULTUREFLIP", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pLoopPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+	}
+}
+
 /* WWII in the Pacific+ (Tigranes, build 17): run once at the first turn after a load, so saves made   */
 /* before build 17 lose their patchwork of vassal and teammate Forts and Radar Stations. One pass over */
 /* the map; only Fort and Radar tiles do any work.                                                    */

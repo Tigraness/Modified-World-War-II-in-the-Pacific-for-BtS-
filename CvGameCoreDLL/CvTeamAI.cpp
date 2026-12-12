@@ -453,7 +453,7 @@ AreaAITypes CvTeamAI::AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal
 		{
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
 			{
-				CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+				CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iPlayer); // WW2 build 19: stock BtS read the wrong player (iI)
 				if (kPlayer.isAlive())
 				{
 					if (kPlayer.getTeam() == getID())

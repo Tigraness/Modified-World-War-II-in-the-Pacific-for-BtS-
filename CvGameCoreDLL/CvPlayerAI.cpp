@@ -14775,12 +14775,18 @@ int CvPlayerAI::AI_goldToUpgradeAllUnits(int iExpThreshold) const
 		return m_iUpgradeUnitsCachedGold;
 	}
 
+	// WW2 build 19: only units that could upgrade where they stand are counted: inside their own team's
+	// borders, with the nearest own city able to train the new unit (in this mod that city needs the right
+	// manpower). Before, a unit anywhere counted as soon as the capital could train the upgrade, so Japan
+	// kept saving gold for upgrades that could never happen and the AI hoarded. The list of better unit
+	// types is still worked out once per unit type; the location check is one findCity per unit.
 	int iTotalGold = 0;
 	
 	CvCivilizationInfo& kCivilizationInfo = GC.getCivilizationInfo(getCivilizationType());
 	
-	// cache the value for each unit type
-	std::vector<int> aiUnitUpgradePrice(GC.getNumUnitInfos(), 0);	// initializes to zeros
+	// per unit type: 0 not yet worked out, 1 has better upgrades (listed below), -1 none
+	std::vector<int> aiUnitUpgradeState(GC.getNumUnitInfos(), 0);	// initializes to zeros
+	std::vector< std::vector< std::pair<UnitTypes, int> > > aaUpgrades(GC.getNumUnitInfos());
 
 	int iLoop;
 	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
@@ -14790,85 +14796,71 @@ int CvPlayerAI::AI_goldToUpgradeAllUnits(int iExpThreshold) const
 		{
 			continue;
 		}
-		
-		UnitTypes eUnitType = pLoopUnit->getUnitType();
 
-		// check cached value for this unit type
-		int iCachedUnitGold = aiUnitUpgradePrice[eUnitType];
-		if (iCachedUnitGold != 0)
+		// WW2 build 19: a unit outside its own team's borders can't upgrade where it stands
+		if (pLoopUnit->plot()->getTeam() != getTeam())
 		{
-			// if positive, add it to the sum
-			if (iCachedUnitGold > 0)
-			{
-				iTotalGold += iCachedUnitGold;
-			}
-			
-			// either way, done with this unit
 			continue;
 		}
 		
-		int iUnitGold = 0;
-		int iUnitUpgradePossibilities = 0;
-		
-		UnitAITypes eUnitAIType = pLoopUnit->AI_getUnitAIType();
-		CvArea* pUnitArea = pLoopUnit->area();
-		int iUnitValue = AI_unitValue(eUnitType, eUnitAIType, pUnitArea);
+		UnitTypes eUnitType = pLoopUnit->getUnitType();
 
-		for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+		if (aiUnitUpgradeState[eUnitType] == 0)
 		{
-			UnitClassTypes eUpgradeUnitClassType = (UnitClassTypes) iI;
-			UnitTypes eUpgradeUnitType = (UnitTypes)(kCivilizationInfo.getCivilizationUnits(iI));
+			UnitAITypes eUnitAIType = pLoopUnit->AI_getUnitAIType();
+			CvArea* pUnitArea = pLoopUnit->area();
+			int iUnitValue = AI_unitValue(eUnitType, eUnitAIType, pUnitArea);
 
-			if (NO_UNIT != eUpgradeUnitType)
+			for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 			{
-				// is it better?
-				int iUpgradeValue = AI_unitValue(eUpgradeUnitType, eUnitAIType, pUnitArea);
-				if (iUpgradeValue > iUnitValue)
-				{
-					// is this a valid upgrade?
-					if (pLoopUnit->upgradeAvailable(eUnitType, eUpgradeUnitClassType))
-					{
-						// can we actually make this upgrade?
-						bool bCanUpgrade = false;
-						CvCity* pCapitalCity = getCapitalCity();
-						if (pCapitalCity != NULL && pCapitalCity->canTrain(eUpgradeUnitType))
-						{
-							bCanUpgrade = true;
-						}
-						else
-						{
-							CvCity* pCloseCity = GC.getMapINLINE().findCity(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), getID(), NO_TEAM, true, (pLoopUnit->getDomainType() == DOMAIN_SEA));
-							if (pCloseCity != NULL && pCloseCity->canTrain(eUpgradeUnitType))
-							{
-								bCanUpgrade = true;
-							}
-						}
+				UnitClassTypes eUpgradeUnitClassType = (UnitClassTypes) iI;
+				UnitTypes eUpgradeUnitType = (UnitTypes)(kCivilizationInfo.getCivilizationUnits(iI));
 
-						if (bCanUpgrade)
+				if (NO_UNIT != eUpgradeUnitType)
+				{
+					// is it better?
+					int iUpgradeValue = AI_unitValue(eUpgradeUnitType, eUnitAIType, pUnitArea);
+					if (iUpgradeValue > iUnitValue)
+					{
+						// is this a valid upgrade?
+						if (pLoopUnit->upgradeAvailable(eUnitType, eUpgradeUnitClassType))
 						{
-							iUnitGold += pLoopUnit->upgradePrice(eUpgradeUnitType);
-							iUnitUpgradePossibilities++; 
+							aaUpgrades[eUnitType].push_back(std::make_pair(eUpgradeUnitType, pLoopUnit->upgradePrice(eUpgradeUnitType)));
 						}
 					}
 				}
 			}
+			aiUnitUpgradeState[eUnitType] = aaUpgrades[eUnitType].empty() ? -1 : 1;
 		}
-		
+
+		if (aiUnitUpgradeState[eUnitType] < 0)
+		{
+			continue;
+		}
+
+		// can we actually make this upgrade here?
+		CvCity* pCloseCity = GC.getMapINLINE().findCity(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), getID(), NO_TEAM, true, (pLoopUnit->getDomainType() == DOMAIN_SEA));
+		if (pCloseCity == NULL)
+		{
+			continue;
+		}
+
+		int iUnitGold = 0;
+		int iUnitUpgradePossibilities = 0;
+		const std::vector< std::pair<UnitTypes, int> >& aUpgrades = aaUpgrades[eUnitType];
+		for (unsigned int iJ = 0; iJ < aUpgrades.size(); iJ++)
+		{
+			if (pCloseCity->canTrain(aUpgrades[iJ].first))
+			{
+				iUnitGold += aUpgrades[iJ].second;
+				iUnitUpgradePossibilities++;
+			}
+		}
+
 		// if we found any, find average and add to total
 		if (iUnitUpgradePossibilities > 0)
 		{
-			iUnitGold /= iUnitUpgradePossibilities;
-
-			// add to cache
-			aiUnitUpgradePrice[eUnitType] = iUnitGold;
-
-			// add to sum
-			iTotalGold += iUnitGold;
-		}
-		else
-		{
-			// add to cache, dont upgrade to this type
-			aiUnitUpgradePrice[eUnitType] = -1;
+			iTotalGold += iUnitGold / iUnitUpgradePossibilities;
 		}
 	}
 
@@ -17288,6 +17280,139 @@ void CvPlayerAI::AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vec
 						aiScores.pop_back();
 						m_aWW2InvasionTargets.pop_back();
 						m_aWW2InvasionStaging.pop_back();
+					}
+				}
+			}
+
+			// WW2 build 19 (island hopping phase 2): stepping stones. When the nearest victory-city target
+			// is more than WW2_AI_HOP_DISTANCE steps from its staging port (or there is none), an enemy
+			// coastal city that lies between a port and that target is ranked too, by how much of the way
+			// it saves, so the next invasion takes the hop instead of waiting for a target out of range.
+			// Step distances only, about (enemy coastal cities) x (ports + 3), once per nation per turn.
+			int iHopDist = std::max(1, GC.getDefineINT("WW2_AI_HOP_DISTANCE"));
+			std::vector<CvCity*> apFar;
+			std::vector<int> aiFarDist;
+			for (uint iT = 0; iT < m_aWW2InvasionTargets.size(); ++iT)
+			{
+				CvCity* pT = ::getCity(m_aWW2InvasionTargets[iT]);
+				CvCity* pS = ::getCity(m_aWW2InvasionStaging[iT]);
+				if (pT != NULL && pS != NULL)
+				{
+					int iD = stepDistance(pS->getX_INLINE(), pS->getY_INLINE(), pT->getX_INLINE(), pT->getY_INLINE());
+					if (iD > iHopDist)
+					{
+						apFar.push_back(pT);
+						aiFarDist.push_back(iD);
+					}
+				}
+			}
+			bool bNoTarget = m_aWW2InvasionTargets.empty();
+			if (bNoTarget || !apFar.empty())
+			{
+				// with no target at all, every enemy victory city counts as the far goal
+				if (bNoTarget)
+				{
+					for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+					{
+						CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+						if (!kEnemy.isAlive() || !GET_TEAM(getTeam()).isAtWar(kEnemy.getTeam()))
+						{
+							continue;
+						}
+						for (pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+						{
+							if (pLoopCity->isWW2InvasionObjective(getID()))
+							{
+								int iBest = MAX_INT;
+								for (uint i = 0; i < apPorts.size(); ++i)
+								{
+									iBest = std::min(iBest, stepDistance(apPorts[i]->getX_INLINE(), apPorts[i]->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));
+								}
+								apFar.push_back(pLoopCity);
+								aiFarDist.push_back(iBest);
+							}
+						}
+					}
+				}
+				for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS && !apFar.empty(); iPlayer++)
+				{
+					CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+					if (!kEnemy.isAlive() || !GET_TEAM(getTeam()).isAtWar(kEnemy.getTeam()))
+					{
+						continue;
+					}
+					for (pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+					{
+						if (!pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()) || pLoopCity->isWW2InvasionObjective(getID()) || !pLoopCity->isRevealed(getTeam(), false))
+						{
+							continue;
+						}
+						bool bListed = false;
+						for (uint i = 0; i < m_aWW2InvasionTargets.size(); ++i)
+						{
+							if (::getCity(m_aWW2InvasionTargets[i]) == pLoopCity)
+							{
+								bListed = true;
+								break;
+							}
+						}
+						if (bListed)
+						{
+							continue;
+						}
+						int iBestDist = MAX_INT;
+						CvCity* pBestPort = NULL;
+						for (uint i = 0; i < apPorts.size(); ++i)
+						{
+							int iDist = stepDistance(apPorts[i]->getX_INLINE(), apPorts[i]->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+							if (iDist < iBestDist)
+							{
+								iBestDist = iDist;
+								pBestPort = apPorts[i];
+							}
+						}
+						if (pBestPort == NULL || iBestDist > iHopDist)
+						{
+							continue; // a stepping stone must itself be in reach
+						}
+						int iBestSaving = 0;
+						for (uint i = 0; i < apFar.size(); ++i)
+						{
+							int iStoneToGoal = stepDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), apFar[i]->getX_INLINE(), apFar[i]->getY_INLINE());
+							if (iStoneToGoal < aiFarDist[i])
+							{
+								iBestSaving = std::max(iBestSaving, ((aiFarDist[i] - iStoneToGoal) * 100) / std::max(1, aiFarDist[i]));
+							}
+						}
+						if (iBestSaving < 20)
+						{
+							continue; // saves less than a fifth of the way: not a hop
+						}
+						int iDefenders = 2;
+						if (pLoopCity->plot()->isVisible(getTeam(), false))
+						{
+							iDefenders = pLoopCity->plot()->getNumDefenders(pLoopCity->getOwnerINLINE());
+						}
+						// a stone scores like a victory city of the same distance, scaled by the share of the way it saves
+						int iScore = ((1000000 / ((iBestDist + 5) * (std::min(20, iDefenders) + 2))) * iBestSaving) / 100;
+						uint iPos = 0;
+						while (iPos < aiScores.size() && aiScores[iPos] >= iScore)
+						{
+							iPos++;
+						}
+						if ((int)iPos >= iMaxTargets)
+						{
+							continue;
+						}
+						aiScores.insert(aiScores.begin() + iPos, iScore);
+						m_aWW2InvasionTargets.insert(m_aWW2InvasionTargets.begin() + iPos, pLoopCity->getIDInfo());
+						m_aWW2InvasionStaging.insert(m_aWW2InvasionStaging.begin() + iPos, pBestPort->getIDInfo());
+						if ((int)aiScores.size() > iMaxTargets)
+						{
+							aiScores.pop_back();
+							m_aWW2InvasionTargets.pop_back();
+							m_aWW2InvasionStaging.pop_back();
+						}
 					}
 				}
 			}

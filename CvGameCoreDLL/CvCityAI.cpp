@@ -592,9 +592,51 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 }
 
 
+// WW2 build 19 (island hopping phase 1): Logs/WW2_Production.log, written only for the AI of the USA, the
+// Commonwealth and the Netherlands (players 1, 2, 4) and only when logging is on in CivilizationIV.ini. One line
+// each time one of their cities picks a new build: the build, the unit-cost share (with and without capital-ship
+// upkeep), the spending limit, the area plan and the team's war plans. The numbers are noted while the choice is
+// made and the line is written when the function returns, whichever return it takes. Nothing is decided from it.
+static int s_iWW2ProdCostPct = -1;
+static int s_iWW2ProdInvasionPct = -1;
+static int s_iWW2ProdMaxSpend = -1;
+
+struct CvWW2ProductionLog
+{
+	CvCityAI* m_pCity;
+	CvWW2ProductionLog(CvCityAI* pCity) : m_pCity(pCity)
+	{
+		s_iWW2ProdCostPct = -1;
+		s_iWW2ProdInvasionPct = -1;
+		s_iWW2ProdMaxSpend = -1;
+	}
+	~CvWW2ProductionLog()
+	{
+		if (m_pCity == NULL)
+		{
+			return;
+		}
+		CvPlayerAI& kOwner = GET_PLAYER(m_pCity->getOwnerINLINE());
+		CvArea* pArea = m_pCity->area();
+		CvWString szCity = m_pCity->getName();
+		CvWString szBuild = (m_pCity->getProductionName() != NULL) ? CvWString(m_pCity->getProductionName()) : CvWString(L"nothing");
+		CvString szLine;
+		szLine.Format("turn %d player %d city %S builds %S | unitCost %d%% withoutCapitalShips %d%% maxSpend %d | areaAI %d water %d | warPlans %d gold %d\n",
+			GC.getGameINLINE().getGameTurn(), m_pCity->getOwnerINLINE(), szCity.GetCString(), szBuild.GetCString(),
+			s_iWW2ProdCostPct, s_iWW2ProdInvasionPct, s_iWW2ProdMaxSpend,
+			(pArea != NULL) ? (int)pArea->getAreaAIType(kOwner.getTeam()) : -1,
+			(m_pCity->waterArea() != NULL) ? (int)m_pCity->waterArea()->getAreaAIType(kOwner.getTeam()) : -1,
+			GET_TEAM(kOwner.getTeam()).getAnyWarPlanCount(true), kOwner.getGold());
+		gDLL->logMsg("WW2_Production.log", szLine);
+	}
+};
+
 void CvCityAI::AI_chooseProduction()
 {
 	PROFILE_FUNC();
+
+	PlayerTypes eWW2LogOwner = getOwnerINLINE();
+	CvWW2ProductionLog kWW2ProductionLog((!isHuman() && (eWW2LogOwner == 1 || eWW2LogOwner == 2 || eWW2LogOwner == 4)) ? this : NULL);
 
 	CvArea* pWaterArea;
 	UnitTypes eProductionUnit;
@@ -722,6 +764,24 @@ void CvCityAI::AI_chooseProduction()
     bool bAlwaysPeace = GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE);
 
 	int iUnitCostPercentage = (kPlayer.calculateUnitCost() * 100) / std::max(1, kPlayer.calculatePreInflatedCosts());
+	// WW2 build 19 (island hopping phase 1): the upkeep of capital ships (iExtraCost: Essex, Iowa, Yamato and the
+	// others) counted as army spending, so the US (about 45% of its costs) never passed the checks that train
+	// landing troops (about 22%) and transports (about 32%). For those two checks only, the share is taken without
+	// that extra upkeep. Air units and the general unit check further down keep the full share, so this does not
+	// open the door to even more battleships. A few integer operations per city per build choice.
+	int iInvasionUnitCostPercentage = iUnitCostPercentage;
+	{
+		int iFreeUnitsW, iFreeMilitaryUnitsW, iPaidUnitsW, iPaidMilitaryUnitsW, iBaseUnitCostW, iMilitaryCostW, iExtraCostW;
+		int iSupportW = kPlayer.calculateUnitCost(iFreeUnitsW, iFreeMilitaryUnitsW, iPaidUnitsW, iPaidMilitaryUnitsW, iBaseUnitCostW, iMilitaryCostW, iExtraCostW);
+		int iRawW = iBaseUnitCostW + iMilitaryCostW + iExtraCostW;
+		if (iExtraCostW > 0 && iRawW > 0)
+		{
+			int iExtraSupportW = (iSupportW * iExtraCostW) / iRawW;
+			int iSupportNoExtraW = iSupportW - iExtraSupportW;
+			int iCostsNoExtraW = std::max(1, kPlayer.calculatePreInflatedCosts() - iExtraSupportW);
+			iInvasionUnitCostPercentage = (iSupportNoExtraW * 100) / iCostsNoExtraW;
+		}
+	}
 	int iWaterPercent = AI_calculateWaterWorldPercent();
 	
 	int iBuildUnitProb = AI_buildUnitProb();
@@ -729,6 +789,12 @@ void CvCityAI::AI_chooseProduction()
     int iExistingWorkers = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_WORKER);
     int iNeededWorkers = kPlayer.AI_neededWorkers(pArea);
     int iNeededSeaWorkers = (pWaterArea == NULL) ? 0 : AI_neededSeaWorkers();
+    // WW2 build 19: count only the Merchant Ships still missing in this sea. Before this, several build spots below
+    // ordered a new one whenever any resource was unimproved, even with idle ships already in port.
+    if (iNeededSeaWorkers > 0)
+    {
+        iNeededSeaWorkers = std::max(0, iNeededSeaWorkers - kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_WORKER_SEA));
+    }
     
     int iTargetCulturePerTurn = AI_calculateTargetCulturePerTurn();
     
@@ -1176,7 +1242,8 @@ void CvCityAI::AI_chooseProduction()
 	{
 		if (iNeededSeaWorkers > 0)
 		{
-			if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_WORKER_SEA) < iNeededSeaWorkers)
+			// WW2 build 19: iNeededSeaWorkers already has the existing ships taken off
+			if (iNeededSeaWorkers > 0)
 			{
 				if (AI_chooseUnit(UNITAI_WORKER_SEA))
 				{
@@ -1517,7 +1584,10 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
     
-    if (iUnitCostPercentage < (iMaxUnitSpending + 10))
+    s_iWW2ProdCostPct = iUnitCostPercentage; // WW2 build 19: for WW2_Production.log
+    s_iWW2ProdInvasionPct = iInvasionUnitCostPercentage;
+    s_iWW2ProdMaxSpend = iMaxUnitSpending;
+    if (iInvasionUnitCostPercentage < (iMaxUnitSpending + 10)) // WW2 build 19: without capital-ship upkeep
 	{
 		int iBestSeaAssaultCapacity = 0;
 		if (NULL != pWaterArea && (bAssault))
@@ -1721,7 +1791,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
     
-    if ((!bImportantCity || bDefenseWar) && (iUnitCostPercentage < iMaxUnitSpending))
+    if ((!bImportantCity || bDefenseWar) && (iInvasionUnitCostPercentage < iMaxUnitSpending)) // WW2 build 19: without capital-ship upkeep
     {
         if (!bFinancialTrouble && !bGetBetterUnits && (bLandWar || ((bAssault || kPlayer.AI_isDoStrategy(AI_STRATEGY_DAGGER)) && !bAssaultAssist)))
         {
@@ -4349,7 +4419,14 @@ int CvCityAI::AI_neededSeaWorkers()
 		iNeededSeaWorkers++;
 	}
 
-	iNeededSeaWorkers += GET_PLAYER(getOwnerINLINE()).countUnimprovedBonuses(pWaterArea, plot());
+	// WW2 build 19: only resources this nation's Merchant Ship can sail to
+	static int iWW2WorkBoatClass = -2;
+	if (iWW2WorkBoatClass == -2)
+	{
+		iWW2WorkBoatClass = GC.getInfoTypeForString("UNITCLASS_WORKBOAT", true);
+	}
+	UnitTypes eWW2SeaWorker = (iWW2WorkBoatClass >= 0) ? (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iWW2WorkBoatClass) : NO_UNIT;
+	iNeededSeaWorkers += GET_PLAYER(getOwnerINLINE()).countUnimprovedBonuses(pWaterArea, plot(), eWW2SeaWorker);
 
 	return iNeededSeaWorkers;
 }

@@ -40,6 +40,13 @@ CvUnitAI::~CvUnitAI()
 
 void CvUnitAI::AI_init(UnitAITypes eUnitAI)
 {
+	// WW2 build 19: scripts and the scenario file still create Artillery with the city-attack AI, which the
+	// unit's XML no longer allows. Such a unit takes its default AI instead (one check per new unit).
+	if (eUnitAI == UNITAI_ATTACK_CITY && !m_pUnitInfo->getUnitAIType(UNITAI_ATTACK_CITY))
+	{
+		eUnitAI = (UnitAITypes)m_pUnitInfo->getDefaultUnitAIType();
+	}
+
 	AI_reset(eUnitAI);
 
 	//--------------------------------
@@ -68,6 +75,8 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iAutomatedAbortTurn = -1;
 
 	m_iWW2GatherTurn = -1;
+	m_iWW2IdlePlot = -1; // build 19
+	m_iWW2IdleSince = -1;
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
@@ -261,6 +270,7 @@ bool CvUnitAI::AI_update()
 
 		case UNITAI_ATTACK_CITY:
 			AI_attackCityMove();
+			AI_ww2FinishIdleStackLog(); // WW2 build 19: adds what the stack did to its WW2_IdleStacks.log line
 			break;
 
 		case UNITAI_COLLATERAL:
@@ -2149,6 +2159,50 @@ void CvUnitAI::AI_paratrooperMove()
 }
 
 
+// WW2 build 19: the idle-stack log line (build 18) is held here and finished after the move, so it also says
+// what the stack did that turn: moved (and where to), split (units left the group, e.g. to heal), or stayed,
+// with the group's next mission and activity. Strings and a few integers; no search, nothing decided from it.
+static CvString s_szWW2IdleLine;
+static int s_iWW2IdleUnits = 0;
+static int s_iWW2IdleX = -1;
+static int s_iWW2IdleY = -1;
+static bool s_bWW2IdlePending = false;
+static bool s_bWW2IdleRest = false; // build 19: the stack rested this turn (phase 3)
+
+void CvUnitAI::AI_ww2FinishIdleStackLog()
+{
+	bool bRested = s_bWW2IdleRest;
+	s_bWW2IdleRest = false;
+	if (!s_bWW2IdlePending)
+	{
+		return;
+	}
+	s_bWW2IdlePending = false;
+	CvSelectionGroup* pGroup = getGroup();
+	int iUnitsNow = (pGroup != NULL) ? pGroup->getNumUnits() : 0;
+	bool bMoved = (getX_INLINE() != s_iWW2IdleX || getY_INLINE() != s_iWW2IdleY);
+	const char* szDid = bMoved ? "moved" : ((iUnitsNow < s_iWW2IdleUnits) ? "split" : (bRested ? "rested" : "stayed"));
+	int iMission = -1;
+	int iMissionX = -1;
+	int iMissionY = -1;
+	if (pGroup != NULL && pGroup->getLengthMissionQueue() > 0)
+	{
+		iMission = pGroup->getMissionType(0);
+		iMissionX = pGroup->getMissionData1(0);
+		iMissionY = pGroup->getMissionData2(0);
+	}
+	CvString szEnd;
+	szEnd.Format(" | did %s now %d,%d groupUnits %d mission %d (%d,%d) activity %d\n", szDid, getX_INLINE(), getY_INLINE(), iUnitsNow,
+		iMission, iMissionX, iMissionY, (pGroup != NULL) ? (int)pGroup->getActivityType() : -1);
+	CvString szLine = s_szWW2IdleLine;
+	if (!szLine.empty() && szLine[szLine.length() - 1] == '\n')
+	{
+		szLine.erase(szLine.length() - 1);
+	}
+	szLine += szEnd;
+	gDLL->logMsg("WW2_IdleStacks.log", szLine);
+}
+
 void CvUnitAI::AI_attackCityMove()
 {
 	PROFILE_FUNC();
@@ -2287,7 +2341,50 @@ void CvUnitAI::AI_attackCityMove()
 			bLandWar ? 1 : 0, bReadyToAttack ? 1 : 0, AI_stackOfDoomExtra(), szTarget.GetCString(),
 			(pLogTarget != NULL) ? stepDistance(getX_INLINE(), getY_INLINE(), pLogTarget->getX_INLINE(), pLogTarget->getY_INLINE()) : -1,
 			GET_TEAM(getTeam()).getAnyWarPlanCount(true));
-		gDLL->logMsg("WW2_IdleStacks.log", szLine);
+		// WW2 build 19: the line is written after the move, with what the stack did (see AI_ww2FinishIdleStackLog)
+		s_szWW2IdleLine = szLine;
+		s_iWW2IdleUnits = getGroup()->getNumUnits();
+		s_iWW2IdleX = getX_INLINE();
+		s_iWW2IdleY = getY_INLINE();
+		s_bWW2IdlePending = true;
+	}
+
+	// WW2 build 19 (island hopping phase 3): an AI city-attack stack that has sat in the same own city for
+	// WW2_AI_IDLE_STACK_TURNS (8) turns rests for WW2_AI_IDLE_STACK_REST (4) turns at a time, then tries once
+	// more. Resting skips the target and path searches below, which were the most expensive part of each late
+	// turn (Delhi 52, Vancouver 41, Weipa 46, the Soviet stacks of 100+). It does not rest while enemies are
+	// within 2 tiles or while one of its own transports is in port to load. Plain integer checks; the rest is
+	// bounded (it always tries again after the rest), so it cannot wait forever.
+	if (!isHuman() && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE() && getGroup()->getNumUnits() >= 4)
+	{
+		int iTurnNow = GC.getGameINLINE().getGameTurn();
+		int iPlotIndex = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+		if (m_iWW2IdlePlot != iPlotIndex || m_iWW2IdleSince < 0 || m_iWW2IdleSince > iTurnNow)
+		{
+			m_iWW2IdlePlot = iPlotIndex;
+			m_iWW2IdleSince = iTurnNow;
+		}
+		else
+		{
+			int iIdleWait = std::max(1, GC.getDefineINT("WW2_AI_IDLE_STACK_TURNS"));
+			int iIdleRest = std::max(0, GC.getDefineINT("WW2_AI_IDLE_STACK_REST"));
+			int iIdle = iTurnNow - m_iWW2IdleSince;
+			if (iIdleRest > 0 && iIdle >= iIdleWait && ((iIdle - iIdleWait) % (iIdleRest + 1)) < iIdleRest)
+			{
+				if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) == 0
+					&& plot()->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE()) == 0)
+				{
+					s_bWW2IdleRest = true;
+					getGroup()->pushMission(MISSION_SKIP);
+					return;
+				}
+			}
+		}
+	}
+	else
+	{
+		m_iWW2IdlePlot = -1;
+		m_iWW2IdleSince = -1;
 	}
 
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
@@ -4322,8 +4419,17 @@ void CvUnitAI::AI_workerSeaMove()
 				}
 				else
 				{
-					//Probably icelocked since it can't perform actions.
-					scrap();
+					// WW2 build 19: this used to scrap the ship ("probably icelocked"). In this mod the usual cause is a
+					// resource it may not reach right now (enemy warships near, or another ship already on it), so the
+					// city built a new ship next turn and scrapped it again: the build-and-scrap loop. Now only a ship
+					// beyond the number still needed in this sea is scrapped; the others wait in port for the way to clear.
+					CvArea* pWaterArea = pCity->waterArea();
+					if (pWaterArea != NULL && GET_PLAYER(getOwnerINLINE()).AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_WORKER_SEA) > pCity->AI_neededSeaWorkers())
+					{
+						scrap();
+						return;
+					}
+					getGroup()->pushMission(MISSION_SKIP);
 					return;
 				}	
 			}
@@ -5044,6 +5150,66 @@ void CvUnitAI::AI_assaultSeaMove()
 				m_iWW2GatherTurn = GC.getGameINLINE().getGameTurn();
 			}
 			AI_ww2InvasionPlan(pWW2Target, pWW2Staging);
+		}
+
+		// WW2 build 19 (island hopping phase 2): an empty transport that has waited WW2_AI_EMPTY_HULL_TURNS
+		// (5) turns in a port where no troops wait for it sails to the own port on the same sea where the
+		// most landing troops wait without hulls (13 empty Dutch Transports sat in Medan while British stacks
+		// waited in Vancouver and Weipa with none). One city loop and one path check, only for such a hull,
+		// and the wait counter starts again after each move, so it cannot shuttle every turn.
+		if (iCargo == 0 && bIsCity && plot()->getOwnerINLINE() == getOwnerINLINE())
+		{
+			int iTurnNow = GC.getGameINLINE().getGameTurn();
+			int iPlotIndex = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+			if (m_iWW2IdlePlot != iPlotIndex || m_iWW2IdleSince < 0 || m_iWW2IdleSince > iTurnNow)
+			{
+				m_iWW2IdlePlot = iPlotIndex;
+				m_iWW2IdleSince = iTurnNow;
+			}
+			else if (iTurnNow - m_iWW2IdleSince >= std::max(1, GC.getDefineINT("WW2_AI_EMPTY_HULL_TURNS")))
+			{
+				CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+				int iTroopsHere = plot()->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getOwnerINLINE()) + plot()->plotCount(PUF_isUnitAIType, UNITAI_ATTACK, -1, getOwnerINLINE());
+				int iHullsHere = plot()->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE());
+				if (iTroopsHere < iHullsHere)
+				{
+					CvCity* pBestPort = NULL;
+					int iBestValue = 0;
+					int iLoopCity;
+					for (CvCity* pLoopCity = kOwner.firstCity(&iLoopCity); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoopCity))
+					{
+						if (pLoopCity->plot() == plot() || !pLoopCity->plot()->isAdjacentToArea(area()))
+						{
+							continue;
+						}
+						CvPlot* pPortPlot = pLoopCity->plot();
+						int iWaiting = pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getOwnerINLINE()) + pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK, -1, getOwnerINLINE());
+						int iSurplus = iWaiting - pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE()) - kOwner.AI_plotTargetMissionAIs(pPortPlot, MISSIONAI_ASSAULT);
+						if (iSurplus < 2)
+						{
+							continue;
+						}
+						int iValue = (iSurplus * 1000) / (stepDistance(getX_INLINE(), getY_INLINE(), pPortPlot->getX_INLINE(), pPortPlot->getY_INLINE()) + 5);
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							pBestPort = pLoopCity;
+						}
+					}
+					m_iWW2IdleSince = iTurnNow; // look again only after another wait, found or not
+					if (pBestPort != NULL && generatePath(pBestPort->plot(), 0, true))
+					{
+						m_iWW2IdlePlot = -1;
+						getGroup()->pushMission(MISSION_MOVE_TO, pBestPort->getX_INLINE(), pBestPort->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pBestPort->plot());
+						return;
+					}
+				}
+			}
+		}
+		else if (iCargo > 0 || !bIsCity)
+		{
+			m_iWW2IdlePlot = -1;
+			m_iWW2IdleSince = -1;
 		}
 	}
 
@@ -18321,6 +18487,13 @@ void CvUnitAI::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2GatherTurn); // build 18
 	}
+	m_iWW2IdlePlot = -1;
+	m_iWW2IdleSince = -1;
+	if (uiFlag & 2)
+	{
+		pStream->Read(&m_iWW2IdlePlot); // build 19 (build 18 saves have no bit 2 and still load)
+		pStream->Read(&m_iWW2IdleSince);
+	}
 }
 
 
@@ -18328,7 +18501,7 @@ void CvUnitAI::write(FDataStreamBase* pStream)
 {
 	CvUnit::write(pStream);
 
-	uint uiFlag=1;	// build 18: bit 1 = m_iWW2GatherTurn follows
+	uint uiFlag=3;	// build 18: bit 1 = m_iWW2GatherTurn follows; build 19: bit 2 = the idle-stack pair follows
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iBirthmark);
@@ -18336,6 +18509,8 @@ void CvUnitAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_eUnitAIType);
 	pStream->Write(m_iAutomatedAbortTurn);
 	pStream->Write(m_iWW2GatherTurn);
+	pStream->Write(m_iWW2IdlePlot);
+	pStream->Write(m_iWW2IdleSince);
 }
 
 // Private Functions...

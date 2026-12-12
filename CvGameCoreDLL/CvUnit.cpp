@@ -89,6 +89,18 @@ static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage)
 	return std::max(pVictim->getDamage(), std::min(iNewDamage, iMaxDamage));
 }
 
+// WW2 build 19: true for a Fukkaku Garrison already at its bombardment floor, which no air strike can hurt.
+// CvPlot::getBestDefender skips such a unit for a plane, the same way it skips a unit at the plane's air combat
+// limit, so the AI stops sending strikes that do nothing (12 wasted Catalina strikes in the build 18 autorun).
+bool isWW2FukkakuAtFloor(const CvUnit* pUnit)
+{
+	if (pUnit == NULL || !hasWW2Fukkaku(pUnit))
+	{
+		return false;
+	}
+	return (capWW2BombardDamage(pUnit, pUnit->maxHitPoints()) <= pUnit->getDamage());
+}
+
 // Rolls a percentage chance: returns true iChance times out of 100.
 static bool rollWW2Chance(int iChance, const char* szLog)
 {
@@ -9954,8 +9966,11 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 				if (NO_PLAYER != eNewOwner)
 				{
+					PlayerTypes eOldCityOwner = pNewCity->getOwnerINLINE(); // WW2 build 19
 					GET_PLAYER(eNewOwner).acquireCity(pNewCity, true, false, true); // will delete the pointer
 					pNewCity = NULL;
+					// WW2 build 19: the empty Forts and Radar Stations around the city go to the conqueror
+					doWW2CityCaptureClaims(pNewPlot, eNewOwner, eOldCityOwner);
 				}
 			}
 		}

@@ -6067,6 +6067,7 @@ def applyUKships8(argsList):
 	unit.setName("HMS Nigeria")
 	unit.setExperience(4,4)
 
+	namedict = ["HMS Tally-Ho", "HMS Templar", "HMS Taurus"] # build 19: was never defined, the event stopped after the first submarine
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
 	for i in range(3):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
@@ -6288,6 +6289,7 @@ def applyUKships9(argsList):
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_DESTROYER')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 
+	namedict = ["HMS Shakespeare", "HMS Strongbow", "HMS Stygian"] # build 19: was never defined, the event stopped after the first submarine
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
 	for i in range(3):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)

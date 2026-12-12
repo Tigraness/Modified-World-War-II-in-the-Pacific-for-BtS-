@@ -362,6 +362,7 @@ CivilizationTypes getWW2EnglandCiv();
 bool isWW2ClaimImprovement(ImprovementTypes eImprovement);
 PlayerTypes getWW2ClaimHandover(const CvPlot* pPlot, PlayerTypes eHolder);	// WW2 build 17
 void doWW2ClaimOwnerPass();	// WW2 build 17
+void doWW2CityCaptureClaims(const CvPlot* pCityPlot, PlayerTypes eNewOwner, PlayerTypes eOldOwner);	// WW2 build 19
 ImprovementTypes getWW2FortImprovement();
 int getWW2RadarRange();
 void recordWW2RadarContact(const CvUnit* pUnit, const CvPlot* pPlot);
