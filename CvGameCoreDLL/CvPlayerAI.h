@@ -89,6 +89,8 @@ public:
 	int AI_goldTarget() const;
 	// WWII in the Pacific+ (Tigranes, build 18): this turn's invasion targets and the own port nearest each one
 	void AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vector<CvCity*>& apStaging) const;
+	// WWII in the Pacific+ (Tigranes, build 18): an AI with no Oil starts the Synthetic Oil Plant as soon as it can
+	void AI_ww2SyntheticFuel();
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bIgnoreCost = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 	void AI_chooseFreeTech();

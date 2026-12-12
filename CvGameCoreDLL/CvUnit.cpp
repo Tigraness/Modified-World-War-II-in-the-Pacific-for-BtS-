@@ -15100,13 +15100,16 @@ bool CvUnit::airBomb6(int iX, int iY)
 		// WW2_HANGAR_KILL_CHANCE (40%) scaled by bomber strength / target strength and clamped to
 		// WW2_HANGAR_KILL_MIN..WW2_HANGAR_KILL_MAX (20..60%); otherwise it loses WW2_HANGAR_DAMAGE_MIN..MAX (25..60%)
 		// of its health but survives. About one plane destroyed per three raids.
+		// Build 18: the raider's strength is its bomb rate x WW2_HANGAR_BOMB_FACTOR (3), not its air combat, so
+		// bombers are the plane killers and strafing fighters (bomb rate 2) mostly damage. Target strength is
+		// still its air combat. Zero vs P-36: 30% (was 60%); Val vs P-36: 60% (was 45%); Betty: 60% (the cap).
 		iUnitDamage = pUnit->getDamage();
 		if (!rollWW2Chance(getWW2Define("WW2_HANGAR_MISS_CHANCE", 20), "Hangar airbomb: miss"))
 		{
 			int iKillChance = 0;
 			if (getWW2Define("WW2_HANGAR_CAN_DESTROY", 1) != 0)
 			{
-				int iOurStr = std::max(1, GC.getUnitInfo(getUnitType()).getAirCombat());
+				int iOurStr = std::max(1, GC.getUnitInfo(getUnitType()).getBombRate() * getWW2Define("WW2_HANGAR_BOMB_FACTOR", 3));
 				int iTheirStr = std::max(1, GC.getUnitInfo(pUnit->getUnitType()).getAirCombat());
 				iKillChance = (getWW2Define("WW2_HANGAR_KILL_CHANCE", 40) * iOurStr) / iTheirStr;
 				iKillChance = range(iKillChance, getWW2Define("WW2_HANGAR_KILL_MIN", 20), getWW2Define("WW2_HANGAR_KILL_MAX", 60));

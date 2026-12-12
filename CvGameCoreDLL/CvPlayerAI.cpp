@@ -322,6 +322,12 @@ void CvPlayerAI::AI_doTurnPre()
 
 	AI_doCommerce();
 
+	// WWII in the Pacific+ (Tigranes, build 18): runs before the cities' turns, so a plant ordered here gets this turn's hammers
+	if (!isBarbarian())
+	{
+		AI_ww2SyntheticFuel();
+	}
+
 	AI_doMilitary();
 
 	AI_doCivics();
@@ -2998,6 +3004,95 @@ bool CvPlayerAI::AI_isFinancialTrouble() const
 	}
 
 	return false;
+}
+
+
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 18): Synthetic Oil Plant first                         */
+/* An AI whose capital has no Oil puts the Synthetic Oil Plant (a national wonder that gives    */
+/* one Oil) at the front of one city's queue on the first turn it can be built. The city is     */
+/* the one with the most hammers that has no enemy nearby, doubled if it shares the capital's   */
+/* trade network (that is where the Oil is needed). The city's current build stays in the      */
+/* queue behind it and keeps its hammers.                                                       */
+/* Cost: a few checks per AI per turn; the one pass over the cities runs only on turns when     */
+/* the AI has no Oil, has none started and can build the plant somewhere. No loops that can    */
+/* run long.                                                                                    */
+/************************************************************************************************/
+void CvPlayerAI::AI_ww2SyntheticFuel()
+{
+	static BonusTypes eOil = NO_BONUS;
+	static BuildingClassTypes eSynthClass = NO_BUILDINGCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eOil = (BonusTypes)GC.getInfoTypeForString("BONUS_OIL", true);
+		eSynthClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_SYNTHETIC_OIL_PLANT", true);
+		bLookedUp = true;
+	}
+
+	if (eOil == NO_BONUS || eSynthClass == NO_BUILDINGCLASS || isHuman() || !isAlive())
+	{
+		return;
+	}
+
+	CvCity* pCapital = getCapitalCity();
+	if (pCapital == NULL || pCapital->hasBonus(eOil))
+	{
+		return;
+	}
+
+	BuildingTypes eSynth = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eSynthClass);
+	if (eSynth == NO_BUILDING)
+	{
+		return;
+	}
+
+	TechTypes eSynthTech = (TechTypes)GC.getBuildingInfo(eSynth).getPrereqAndTech();
+	if (eSynthTech != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eSynthTech))
+	{
+		return;
+	}
+
+	// already built (national wonder) or already in a queue
+	if (getBuildingClassCountPlusMaking(eSynthClass) > 0)
+	{
+		return;
+	}
+
+	CvPlotGroup* pCapitalGroup = pCapital->plot()->getOwnerPlotGroup();
+	CvCity* pBestCity = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (!pLoopCity->canConstruct(eSynth))
+		{
+			continue;
+		}
+
+		if (pLoopCity->AI_isDanger())
+		{
+			continue;
+		}
+
+		int iValue = 1 + pLoopCity->getYieldRate(YIELD_PRODUCTION);
+		if (pCapitalGroup != NULL && pLoopCity->plot()->getOwnerPlotGroup() == pCapitalGroup)
+		{
+			iValue *= 2;
+		}
+
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBestCity = pLoopCity;
+		}
+	}
+
+	if (pBestCity != NULL)
+	{
+		// bAppend false: goes to the front of the queue; bPop false: the current build is kept behind it
+		pBestCity->pushOrder(ORDER_CONSTRUCT, eSynth, -1, false, false, false, false);
+	}
 }
 
 
@@ -10824,6 +10919,60 @@ void CvPlayerAI::AI_doCommerce()
 		}
 	}
 	
+	// WWII in the Pacific+ (Tigranes, build 18): research and espionage before gold hoarding.
+	// When the treasury holds more than twice the gold target, the gold part of the slider goes to
+	// espionage first (up to WW2_AI_HOARD_ESPIONAGE_PERCENT, default 10%, against the teams we are at
+	// war with if no other targets are set), then all of the rest to research. The hoard then shrinks
+	// until it is back under twice the target, where the normal rules take over again.
+	// Cost: at most 100 / increment steps per loop, once per AI per turn.
+	if (iWW2FullGoldTarget > 0 && getGold() > 2 * iWW2FullGoldTarget && getCommercePercent(COMMERCE_GOLD) > 0)
+	{
+		int iStep = std::max(1, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+		int iGuard = 0;
+
+		if (isCommerceFlexible(COMMERCE_ESPIONAGE) && !AI_isFinancialTrouble())
+		{
+			int iHoardEspionage = 10;
+			GC.getDefinesVarSystem()->GetValue("WW2_AI_HOARD_ESPIONAGE_PERCENT", iHoardEspionage);
+
+			if (getCommercePercent(COMMERCE_ESPIONAGE) < iHoardEspionage)
+			{
+				int iTotalWeight = 0;
+				for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+				{
+					iTotalWeight += getEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam);
+				}
+				if (iTotalWeight == 0)
+				{
+					for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+					{
+						if (iTeam != getTeam() && GET_TEAM((TeamTypes)iTeam).isAlive() && GET_TEAM(getTeam()).isAtWar((TeamTypes)iTeam) && GET_TEAM(getTeam()).isHasMet((TeamTypes)iTeam))
+						{
+							changeEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam, 1);
+						}
+					}
+				}
+
+				// raising espionage takes from the gold part of the slider first
+				while (getCommercePercent(COMMERCE_ESPIONAGE) < iHoardEspionage && getCommercePercent(COMMERCE_GOLD) >= iStep && iGuard < 100)
+				{
+					changeCommercePercent(COMMERCE_ESPIONAGE, iStep);
+					iGuard++;
+				}
+			}
+		}
+
+		if (isCommerceFlexible(COMMERCE_RESEARCH) && !isNoResearchAvailable())
+		{
+			// raising research takes from the gold part of the slider first
+			while (getCommercePercent(COMMERCE_GOLD) >= iStep && getCommercePercent(COMMERCE_RESEARCH) < 100 && iGuard < 200)
+			{
+				changeCommercePercent(COMMERCE_RESEARCH, iStep);
+				iGuard++;
+			}
+		}
+	}
+
 	// this is called on doTurn, so make sure our gold is high enough keep us above zero gold.
 	verifyGoldCommercePercent();
 }

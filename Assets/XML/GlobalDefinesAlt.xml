@@ -121,10 +121,15 @@
 		<DefineName>WW2_HANGAR_CAN_DESTROY</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: base percent chance that a hit destroys the plane, times bomber air strength / target air strength. -->
+	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: base percent chance that a hit destroys the plane, times raider strength / target air strength (build 18: raider strength = bomb rate x WW2_HANGAR_BOMB_FACTOR). -->
 	<Define>
 		<DefineName>WW2_HANGAR_KILL_CHANCE</DefineName>
 		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 18): Hangar Airbomb: raider strength = its bomb rate times this (Zero 2 x 3 = 6, Val 12, Betty 24), so bombers kill parked planes and strafing fighters mostly damage them. -->
+	<Define>
+		<DefineName>WW2_HANGAR_BOMB_FACTOR</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): Hangar Airbomb: lowest destroy chance after scaling. -->
 	<Define>
@@ -333,5 +338,10 @@
 	<Define>
 		<DefineName>WW2_AI_INVASION_TARGETS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 18): an AI holding more than twice its gold target moves the gold part of its slider to espionage, up to this percent, then the rest to research. -->
+	<Define>
+		<DefineName>WW2_AI_HOARD_ESPIONAGE_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 </Civ4Defines>
