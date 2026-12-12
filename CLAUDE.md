@@ -49,14 +49,18 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 
 ## Autoruns (Windows, real game)
 - User folder is OneDrive: `%USERPROFILE%\OneDrive\Documents\My Games\Beyond the Sword` (ini, Logs, Saves).
-- `tools/autorun/Start-Autorun.ps1 -Save <name or path> -Turns 10`: writes autorun.txt, launches the save,
-  waits for "done <turn>" in autorun_status.txt, closes the game it started, and copies Logs, the final
-  autosave and summary.md into `My Games\Beyond the Sword\Autoruns\`. Run it with
+- `tools/autorun/Start-Autorun.ps1 -Turns 10`: writes autorun.txt, starts the game with
+  `mod="\WWII in the Pacific+"`, the user loads a save from the menu, the mod starts autoplay on load;
+  the script waits for "done <turn>" in autorun_status.txt, closes the game it started, and copies Logs,
+  the final autosave and summary.md into `My Games\Beyond the Sword\Autoruns\`. Run it with
   `powershell -ExecutionPolicy Bypass -File ...` (execution policy is the default here).
+- Loading a save without a click is not possible (tried 12 Dec 2026): a save path given at start-up is
+  ignored, with or without the mod (also with `Mod =` set in the ini); `/fxsload=` opens only
+  WorldBuilder scenarios. `mod=` takes "\<folder>": the game drops the value's first character.
 - Needs CheatCode set and AutoSaveInterval = 1 in CivilizationIV.ini; HidePythonExceptions = 1 keeps
   error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
-- `Run Autorun.cmd` (mod root): double-click; lists this mod's newest saves, asks for one and a number
-  of turns, then runs Start-Autorun.ps1. The user does not use PowerShell directly.
+- `Run Autorun.cmd` (mod root): double-click; asks for a number of turns and runs Start-Autorun.ps1.
+  The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
 
 ## Working rules

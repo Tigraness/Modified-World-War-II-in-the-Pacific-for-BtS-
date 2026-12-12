@@ -1,35 +1,40 @@
 <#
 .SYNOPSIS
-Runs an unattended autoplay of WWII in the Pacific+ and keeps the logs and the final save.
+Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
 
 .DESCRIPTION
-1. Writes autorun.txt into the mod folder. When the game loads a save, the mod reads and deletes
-   that file and starts the Ctrl+A autoplay by itself (CvWWIIEventManager.ww2CheckAutorun).
-2. Starts Civ4BeyondSword.exe with the save, the same way double-clicking the save does.
-3. Waits for "done <turn>" in autorun_status.txt, then for the autosave of that turn.
-4. Closes the game it started (never one that was already running), copies the Logs folder, the
-   final save and a log summary into My Games\Beyond the Sword\Autoruns\<time> <save> T<turn>\,
-   and puts the final save in Saves\single as "Autorun <save> T<turn>".
+1. Writes autorun.txt into the mod folder.
+2. Starts Civ4BeyondSword.exe with this mod loaded (mod="\WWII in the Pacific+").
+3. You load a save from the game's menu (Single Player, Load Game). When the save is loaded, the mod
+   reads and deletes autorun.txt and starts the Ctrl+A autoplay by itself
+   (CvWWIIEventManager.ww2CheckAutorun). From here on nobody needs to touch anything.
+4. Waits for "done <turn>" in autorun_status.txt, then for the autosave of that turn.
+5. Closes the game it started (never one that was already running), copies the Logs folder, the
+   final save and a log summary into My Games\Beyond the Sword\Autoruns\<time> T<from>-T<to>\,
+   and puts the final save in Saves\single as "Autorun T<from>-T<to> <time>".
+
+Why the save is loaded by hand (tried 12 Dec 2026): the game ignores a save path given when it
+starts, with or without the mod loaded; /fxsload= only opens WorldBuilder scenarios ("Failed reading
+worldbuilder file" on a save). A mod="\<folder>" argument does load the mod.
 
 Needs cheat mode (CheatCode = chipotle in CivilizationIV.ini) and AutoSaveInterval = 1.
 HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
 
 .EXAMPLE
-.\Start-Autorun.ps1 -Save "Gandhi AD-1946-Early February" -Turns 10
+.\Start-Autorun.ps1 -Turns 10
 
 .EXAMPLE
-.\Start-Autorun.ps1 -Save "C:\path\to\game.CivBeyondSwordSave" -TargetTurn 60 -LeaveGameOpen
+.\Start-Autorun.ps1 -TargetTurn 60 -LeaveGameOpen
 #>
 [CmdletBinding()]
 param(
-    # A save: a full path, or a name in Saves\single or Saves\single\auto (extension optional).
-    # Left out, the script lists the newest saves and asks (this is what "Run Autorun.cmd" does).
-    [string]$Save = '',
-    # How many turns to autoplay from the save's turn (default 10 when TargetTurn is not given)
+    # How many turns to autoplay from the loaded save's turn (asked when neither this nor TargetTurn is given)
     [int]$Turns = 0,
     # Or: autoplay until this game turn starts
     [int]$TargetTurn = 0,
-    # Give up after this long (the game is then left open so you can look)
+    # How long to wait for a save to be loaded in the game
+    [int]$LoadMinutes = 30,
+    # Give up on the autoplay after this long (the game is then left open so you can look)
     [int]$TimeoutMinutes = 180,
     # My Games\Beyond the Sword; found automatically when left out
     [string]$UserDir = '',
@@ -43,6 +48,7 @@ function Write-Step($Text) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $Te
 
 # --- paths -------------------------------------------------------------------------------------
 $ModDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$ModName = Split-Path $ModDir -Leaf
 $BtsDir = Split-Path (Split-Path $ModDir -Parent) -Parent
 $Exe = Join-Path $BtsDir 'Civ4BeyondSword.exe'
 if (-not (Test-Path $Exe)) { throw "Civ4BeyondSword.exe not found in $BtsDir" }
@@ -65,58 +71,15 @@ $VirtualModDir = Join-Path $env:LOCALAPPDATA ('VirtualStore\' + $ModDir.Substrin
 $RequestFile = Join-Path $ModDir 'autorun.txt'
 $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualModDir 'autorun_status.txt'))
 
-# --- asking, when started without a save (Run Autorun.cmd) -------------------------------------
-if (-not $Save) {
-    # only saves of this mod: a save names its mod folder in its first bytes
-    $modTag = 'Mods\' + (Split-Path $ModDir -Leaf) + '\'
-    $recent = @(Get-ChildItem -LiteralPath $SingleDir -Filter '*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime -Descending | Where-Object {
-            $fs = [IO.File]::OpenRead($_.FullName)
-            try { $buf = New-Object byte[] 300; $n = $fs.Read($buf, 0, 300) } finally { $fs.Close() }
-            [Text.Encoding]::ASCII.GetString($buf, 0, $n).Contains($modTag)
-        } | Select-Object -First 10)
-    if (-not $recent.Count) { throw "No saves of this mod found in $SingleDir" }
-    Write-Host ''
-    Write-Host 'Newest saves:'
-    for ($i = 0; $i -lt $recent.Count; $i++) {
-        Write-Host ('  {0,2}. {1}   ({2:d MMM HH:mm})' -f ($i + 1), $recent[$i].BaseName, $recent[$i].LastWriteTime)
-    }
-    Write-Host ''
-    $answer = Read-Host 'Number of the save to play (Enter for 1)'
-    if (-not $answer) { $answer = '1' }
-    $n = 0
-    if (-not [int]::TryParse($answer, [ref]$n) -or $n -lt 1 -or $n -gt $recent.Count) { throw "Not a number from the list: $answer" }
-    $Save = $recent[$n - 1].FullName
-    if ($Turns -le 0 -and $TargetTurn -le 0) {
-        $answer = Read-Host 'How many turns should the AI play? (Enter for 10)'
-        if ($answer) {
-            if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
-        }
-    }
-    Write-Host ''
-}
-
-# --- the save ----------------------------------------------------------------------------------
-$SavePath = $null
-if (Test-Path -LiteralPath $Save -PathType Leaf) {
-    $SavePath = (Resolve-Path -LiteralPath $Save).Path
-} else {
-    $name = $Save
-    if ($name -notlike '*.CivBeyondSwordSave') { $name += '.CivBeyondSwordSave' }
-    foreach ($dir in @($SingleDir, $AutoDir)) {
-        $p = Join-Path $dir $name
-        if (Test-Path -LiteralPath $p) { $SavePath = $p; break }
-    }
-}
-if (-not $SavePath) { throw "Save not found: $Save (looked in $SingleDir and $AutoDir)" }
-$SaveBase = [IO.Path]::GetFileNameWithoutExtension($SavePath)
-
+# --- how far -----------------------------------------------------------------------------------
 if ($Turns -gt 0 -and $TargetTurn -gt 0) { throw 'Give -Turns or -TargetTurn, not both' }
-if ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" }
-else {
-    if ($Turns -le 0) { $Turns = 10 }
-    $Request = "turns=$Turns"
+if ($Turns -le 0 -and $TargetTurn -le 0) {
+    $answer = Read-Host 'How many turns should the AI play? (Enter for 10)'
+    if ($answer) {
+        if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
+    } else { $Turns = 10 }
 }
+if ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" } else { $Request = "turns=$Turns" }
 
 # --- checks ------------------------------------------------------------------------------------
 if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) {
@@ -140,11 +103,23 @@ Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($Request)"
 
 $t0 = Get-Date
-Write-Step "Starting the game with $SavePath"
-Start-Process -FilePath $Exe -ArgumentList ('"' + $SavePath + '"') -WorkingDirectory $BtsDir | Out-Null
+# The game makes the folder "Mods\" + the value without its first character + "\", so the value is
+# "\<folder>" ("Mods\<folder>" gave "Mods\ods\<folder>\ is an invalid mod directory").
+# ProcessStartInfo passes the arguments exactly as written (Start-Process re-quotes them).
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = $Exe
+$psi.Arguments = 'mod="\' + $ModName + '"'
+$psi.WorkingDirectory = $BtsDir
+$psi.UseShellExecute = $false
+Write-Step "Starting the game with the mod: $($psi.Arguments)"
+[void][System.Diagnostics.Process]::Start($psi)
 
-# Only game processes that started after this script launched one (the game may restart itself
-# to load the mod, so the first process is not followed by its id)
+Write-Host ''
+Write-Host '  >>> In the game: SINGLE PLAYER, then LOAD GAME, and pick your save. <<<' -ForegroundColor Yellow
+Write-Host '  >>> Once it has loaded, the AI takes over by itself. Then leave it alone. <<<' -ForegroundColor Yellow
+Write-Host ''
+
+# Only game processes started after this script started one
 function Get-OurGame {
     @(Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue |
         Where-Object { $_.StartTime -ge $t0.AddSeconds(-5) })
@@ -162,7 +137,7 @@ function Get-StatusTime {
     return Get-Date
 }
 
-$result = $null; $doneTurn = 0
+$result = $null; $fromTurn = 0; $doneTurn = 0
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''
 $deadline = $t0.AddMinutes($TimeoutMinutes)
@@ -171,6 +146,7 @@ while ($true) {
     $status = Get-Status
     $last = if ($status.Count) { $status[-1] } else { '' }
     if ($last -ne $lastStatus) { Write-Step "Status: $last"; $lastStatus = $last }
+    if ($status.Count -and $status[0] -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] }
     if ($last -like 'failed*') { $result = 'failed'; break }
     if ($last -match '^done (\d+)') { $result = 'done'; $doneTurn = [int]$Matches[1]; break }
 
@@ -180,12 +156,12 @@ while ($true) {
 
     if ((Get-OurGame).Count) { $seenGame = $true; $goneSince = $null }
     elseif (-not $goneSince) { $goneSince = Get-Date }
-    if ($goneSince -and ((Get-Date) - $goneSince).TotalSeconds -gt 60) {
+    if ($goneSince -and ((Get-Date) - $goneSince).TotalSeconds -gt 30) {
         $result = if ($seenGame) { 'game closed or crashed' } else { 'game did not start' }
         break
     }
-    if (-not $status.Count -and ((Get-Date) - $t0).TotalMinutes -gt 10) {
-        $result = 'autoplay never started (no status after 10 minutes; did the save open in the game?)'
+    if (-not $status.Count -and ((Get-Date) - $t0).TotalMinutes -gt $LoadMinutes) {
+        $result = "autoplay never started (no save loaded within $LoadMinutes minutes?)"
         break
     }
     if ((Get-Date) -gt $deadline) { $result = 'timeout'; break }
@@ -213,7 +189,11 @@ if ($result -eq 'done') {
 # --- close the game --------------------------------------------------------------------------
 $keepOpen = $LeaveGameOpen -or ($result -ne 'done' -and $result -notlike 'game*')
 if ($keepOpen) {
-    Write-Step 'Leaving the game open.'
+    $open = Get-OurGame
+    if ($open.Count) {
+        Write-Step 'Leaving the game open so you can look. When you close it, this window collects the logs.'
+        foreach ($p in $open) { $p.WaitForExit() }
+    }
 } else {
     foreach ($p in Get-OurGame) {
         Write-Step "Closing the game (process $($p.Id))"
@@ -221,6 +201,7 @@ if ($keepOpen) {
         if (-not $p.WaitForExit(20000)) { Stop-Process -Id $p.Id -Force }
     }
 }
+Start-Sleep -Seconds 2
 
 # --- collect -----------------------------------------------------------------------------------
 if (Test-Path -LiteralPath $RequestFile) {
@@ -228,16 +209,17 @@ if (Test-Path -LiteralPath $RequestFile) {
     Write-Step 'autorun.txt was never read by the game; removed it.'
 }
 
-$label = if ($doneTurn) { "T$doneTurn" } else { 'unfinished' }
-$runDir = Join-Path $UserDir ('Autoruns\{0:yyyy-MM-dd HHmm} {1} {2}' -f $t0, $SaveBase, $label)
+$label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } else { 'unfinished' }
+$runDir = Join-Path $UserDir ('Autoruns\{0:yyyy-MM-dd HHmm} {1}' -f $t0, $label)
 New-Item -ItemType Directory -Path $runDir -Force | Out-Null
 Copy-Item -Path (Join-Path $LogsDir '*') -Destination (New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force) -Recurse -ErrorAction SilentlyContinue
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination $runDir } }
 Set-Content -LiteralPath (Join-Path $runDir 'run.txt') -Encoding Ascii -Value @(
-    "save=$SavePath", "request=$Request", "result=$result", "started=$($t0.ToString('s'))", "ended=$((Get-Date).ToString('s'))")
+    "request=$Request", "result=$result", "fromTurn=$fromTurn", "doneTurn=$doneTurn",
+    "started=$($t0.ToString('s'))", "ended=$((Get-Date).ToString('s'))")
 if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination $runDir
-    $named = Join-Path $SingleDir ("Autorun $SaveBase T$doneTurn.CivBeyondSwordSave")
+    $named = Join-Path $SingleDir ('Autorun {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $label, $t0)
     Copy-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
 }
