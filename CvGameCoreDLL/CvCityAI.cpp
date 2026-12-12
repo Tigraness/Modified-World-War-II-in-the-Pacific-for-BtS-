@@ -600,6 +600,53 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 static int s_iWW2ProdCostPct = -1;
 static int s_iWW2ProdInvasionPct = -1;
 static int s_iWW2ProdMaxSpend = -1;
+static int s_iWW2ProdSeats = -1;
+
+// WW2 build 19 patch: the best amphibious land unit this city can train (a land unit whose free promotions
+// include one that gives amphibious attack, such as the US Marines). Which unit types are amphibious is worked
+// out once per game session and kept; after that each call is one pass over the unit classes with canTrain.
+static UnitTypes ww2BestAmphibUnit(const CvCity* pCity)
+{
+	static std::vector<char> s_aiAmphib; // per unit type: 1 amphibious land unit, 0 not
+	if (s_aiAmphib.size() != (size_t)GC.getNumUnitInfos())
+	{
+		s_aiAmphib.assign(GC.getNumUnitInfos(), 0);
+		for (int iU = 0; iU < GC.getNumUnitInfos(); iU++)
+		{
+			CvUnitInfo& kInfo = GC.getUnitInfo((UnitTypes)iU);
+			if (kInfo.getDomainType() != DOMAIN_LAND || kInfo.getCombat() <= 0)
+			{
+				continue;
+			}
+			for (int iP = 0; iP < GC.getNumPromotionInfos(); iP++)
+			{
+				if (kInfo.getFreePromotions(iP) && GC.getPromotionInfo((PromotionTypes)iP).isAmphib())
+				{
+					s_aiAmphib[iU] = 1;
+					break;
+				}
+			}
+		}
+	}
+
+	CvCivilizationInfo& kCiv = GC.getCivilizationInfo(GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType());
+	UnitTypes eBest = NO_UNIT;
+	int iBestCombat = 0;
+	for (int iC = 0; iC < GC.getNumUnitClassInfos(); iC++)
+	{
+		UnitTypes eUnit = (UnitTypes)kCiv.getCivilizationUnits(iC);
+		if (eUnit == NO_UNIT || !s_aiAmphib[eUnit])
+		{
+			continue;
+		}
+		if (GC.getUnitInfo(eUnit).getCombat() > iBestCombat && pCity->canTrain(eUnit))
+		{
+			iBestCombat = GC.getUnitInfo(eUnit).getCombat();
+			eBest = eUnit;
+		}
+	}
+	return eBest;
+}
 
 struct CvWW2ProductionLog
 {
@@ -609,6 +656,7 @@ struct CvWW2ProductionLog
 		s_iWW2ProdCostPct = -1;
 		s_iWW2ProdInvasionPct = -1;
 		s_iWW2ProdMaxSpend = -1;
+		s_iWW2ProdSeats = -1;
 	}
 	~CvWW2ProductionLog()
 	{
@@ -621,9 +669,10 @@ struct CvWW2ProductionLog
 		CvWString szCity = m_pCity->getName();
 		CvWString szBuild = (m_pCity->getProductionName() != NULL) ? CvWString(m_pCity->getProductionName()) : CvWString(L"nothing");
 		CvString szLine;
-		szLine.Format("turn %d player %d city %S builds %S | unitCost %d%% withoutCapitalShips %d%% maxSpend %d | areaAI %d water %d | warPlans %d gold %d\n",
+		// build 19 patch: "pct" and not a percent sign, because logMsg formats the line a second time
+		szLine.Format("turn %d player %d city %S builds %S | unitCost %dpct withoutCapitalShips %dpct maxSpend %d emptySeats %d | areaAI %d water %d | warPlans %d gold %d\n",
 			GC.getGameINLINE().getGameTurn(), m_pCity->getOwnerINLINE(), szCity.GetCString(), szBuild.GetCString(),
-			s_iWW2ProdCostPct, s_iWW2ProdInvasionPct, s_iWW2ProdMaxSpend,
+			s_iWW2ProdCostPct, s_iWW2ProdInvasionPct, s_iWW2ProdMaxSpend, s_iWW2ProdSeats,
 			(pArea != NULL) ? (int)pArea->getAreaAIType(kOwner.getTeam()) : -1,
 			(m_pCity->waterArea() != NULL) ? (int)m_pCity->waterArea()->getAreaAIType(kOwner.getTeam()) : -1,
 			GET_TEAM(kOwner.getTeam()).getAnyWarPlanCount(true), kOwner.getGold());
@@ -1587,6 +1636,25 @@ void CvCityAI::AI_chooseProduction()
     s_iWW2ProdCostPct = iUnitCostPercentage; // WW2 build 19: for WW2_Production.log
     s_iWW2ProdInvasionPct = iInvasionUnitCostPercentage;
     s_iWW2ProdMaxSpend = iMaxUnitSpending;
+
+	// WW2 build 19 patch: empty seats on our transports. In the build 19 autorun the US share of costs spent on
+	// units (without capital ships) passed the invader limit from about turn 74, so no landing troops were trained
+	// while 14 Liberty ships waited empty. While there are empty seats, the invader check below gets the same 10
+	// extra points the transport check has, and the first troops trained are Marines. It closes again by itself as
+	// the new troops fill the seats, so the extra spending is limited to what the transports can carry.
+	// Cost: a few counter reads plus one best-transport lookup, only in assault areas, once per build choice.
+	int iWW2EmptySeats = 0;
+	if (bAssault && !bAssaultAssist && (pWaterArea != NULL))
+	{
+		UnitTypes eWW2Transport = NO_UNIT;
+		kPlayer.AI_bestCityUnitAIValue(UNITAI_ASSAULT_SEA, this, &eWW2Transport);
+		int iWW2Capacity = (eWW2Transport != NO_UNIT) ? GC.getUnitInfo(eWW2Transport).getCargoSpace() : 1;
+		int iWW2Transports = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ASSAULT_SEA) + kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_ASSAULT_SEA);
+		int iWW2Troops = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) + kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) + kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_COUNTER);
+		iWW2EmptySeats = std::max(0, iWW2Transports * iWW2Capacity - iWW2Troops);
+	}
+	s_iWW2ProdSeats = iWW2EmptySeats;
+	int iWW2InvaderLimit = iMaxUnitSpending + ((iWW2EmptySeats > 0) ? 10 : 0);
     if (iInvasionUnitCostPercentage < (iMaxUnitSpending + 10)) // WW2 build 19: without capital-ship upkeep
 	{
 		int iBestSeaAssaultCapacity = 0;
@@ -1791,7 +1859,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
     
-    if ((!bImportantCity || bDefenseWar) && (iInvasionUnitCostPercentage < iMaxUnitSpending)) // WW2 build 19: without capital-ship upkeep
+    if ((!bImportantCity || bDefenseWar) && (iInvasionUnitCostPercentage < iWW2InvaderLimit)) // WW2 build 19: without capital-ship upkeep; +10 while transports have empty seats
     {
         if (!bFinancialTrouble && !bGetBetterUnits && (bLandWar || ((bAssault || kPlayer.AI_isDoStrategy(AI_STRATEGY_DAGGER)) && !bAssaultAssist)))
         {
@@ -1804,6 +1872,10 @@ void CvCityAI::AI_chooseProduction()
         	{
         		iTrainInvaderChance = (100 - ((100 - iTrainInvaderChance) / (bCrushStrategy ? 6 : 3)));
         	}        	
+        	if (iWW2EmptySeats > 0) // WW2 build 19 patch: transports are waiting
+        	{
+        		iTrainInvaderChance = std::max(iTrainInvaderChance, 60);
+        	}
         	
             if (GC.getGameINLINE().getSorenRandNum(100, "AI Dagger Offense Unit") < iTrainInvaderChance )
             {
@@ -1811,6 +1883,21 @@ void CvCityAI::AI_chooseProduction()
 					if (AI_chooseBuilding(BUILDINGFOCUS_EXPERIENCE, 20))
 					{
 						return;
+					}
+
+					// WW2 build 19 patch: Marines first for a landing. Always while transports have empty seats,
+					// otherwise one time in three in an assault area. Their own unit rules (American manpower for
+					// the US Marines) still apply through canTrain.
+					if (bAssault && ((iWW2EmptySeats > 0) || (GC.getGameINLINE().getSorenRandNum(3, "WW2 AI Marine") == 0)))
+					{
+						UnitTypes eWW2Marine = ww2BestAmphibUnit(this);
+						if (eWW2Marine != NO_UNIT)
+						{
+							if (AI_chooseUnit(eWW2Marine, UNITAI_ATTACK_CITY))
+							{
+								return;
+							}
+						}
 					}
 
 					UnitTypeWeightArray invaderTypes;
