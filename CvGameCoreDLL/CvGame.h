@@ -237,6 +237,9 @@ public:
 	int getAIAutoPlay();																				// Exposed to Python
 	DllExport void setAIAutoPlay(int iNewValue);																// Exposed to Python
 	void changeAIAutoPlay(int iChange);
+	// WWII in the Pacific+ (build 16): Ctrl+A autoplay to a turn
+	int getWW2AutoPlayTurn() const;
+	void setWW2AutoPlayTurn(int iTurn);
 
 	DllExport unsigned int getInitialTime();
 	DllExport void setInitialTime(unsigned int uiNewValue);
@@ -565,6 +568,7 @@ protected:
 	int m_iInitTech;
 	int m_iInitWonders;
 	int m_iAIAutoPlay;
+	int m_iWW2AutoPlayTurn;	// WW2 build 16, not saved: loading a game turns autoplay off
 
 	unsigned int m_uiInitialTime;
 

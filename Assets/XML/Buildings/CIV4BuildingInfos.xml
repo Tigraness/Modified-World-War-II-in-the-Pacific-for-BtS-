@@ -11050,8 +11050,10 @@
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<PrereqTech>TECH_WW2_TOTAL_MOBILIZATION</PrereqTech>
 			<TechTypes/>
-			<Bonus>NONE</Bonus>
-			<PrereqBonuses/>
+			<Bonus>BONUS_STONE</Bonus>
+			<PrereqBonuses>
+				<BonusType>BONUS_MARBLE</BonusType>
+			</PrereqBonuses>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>
@@ -11221,8 +11223,10 @@
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<PrereqTech>TECH_AMPHIBIOUS_OPERATIONS</PrereqTech>
 			<TechTypes/>
-			<Bonus>NONE</Bonus>
-			<PrereqBonuses/>
+			<Bonus>BONUS_COAL</Bonus>
+			<PrereqBonuses>
+				<BonusType>BONUS_IRON</BonusType>
+			</PrereqBonuses>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>

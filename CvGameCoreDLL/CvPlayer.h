@@ -70,6 +70,7 @@ public:
 	bool hasTrait(TraitTypes eTrait) const;																																			// Exposed to Python						
 	DllExport bool isHuman() const;																																							// Exposed to Python						
 	DllExport void updateHuman();
+	void setWW2HumanDisabled(bool bNewValue);	// WW2 build 16: Ctrl+A autoplay
 	DllExport bool isBarbarian() const;																																					// Exposed to Python						
 
 	DllExport const wchar* getName(uint uiForm = 0) const;																											// Exposed to Python
@@ -1150,6 +1151,7 @@ protected:
 	bool m_bFoundedFirstCity;
 	bool m_bStrike;
 	bool m_bHuman;
+	bool m_bWW2HumanDisabled;	// WW2 build 16, not saved
 
 	PlayerTypes m_eID;
 	LeaderHeadTypes m_ePersonalityType;

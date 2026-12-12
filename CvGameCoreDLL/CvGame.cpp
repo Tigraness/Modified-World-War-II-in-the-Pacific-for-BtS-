@@ -438,6 +438,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iInitTech = 0;
 	m_iInitWonders = 0;
 	m_iAIAutoPlay = 0;
+	m_iWW2AutoPlayTurn = 0;
 
 	m_uiInitialTime = 0;
 
@@ -2085,7 +2086,8 @@ void CvGame::update()
 
 		testAlive();
 
-		if ((getAIAutoPlay() == 0) && !(gDLL->GetAutorun()) && GAMESTATE_EXTENDED != getGameState())
+		// WW2 build 16: with Ctrl+A autoplay on nobody is human for a while, and that is no game over
+		if ((getAIAutoPlay() == 0) && (getWW2AutoPlayTurn() == 0) && !(gDLL->GetAutorun()) && GAMESTATE_EXTENDED != getGameState())
 		{
 			if (countHumanPlayersAlive() == 0)
 			{
@@ -3897,6 +3899,57 @@ void CvGame::changeAIAutoPlay(int iChange)
 	setAIAutoPlay(getAIAutoPlay() + iChange);
 }
 
+// WWII in the Pacific+ (Tigranes, build 16): Ctrl+A autoplay (the popup is in CvWWIIEventManager.py).
+// Every nation a person plays is handed to the AI until the start of turn iTurn, then given back with a
+// message. Unlike the stock autoplay, nothing is deleted. Works only with cheat mode on. 0 stops it; the
+// target is capped at the last turn of the game, and the check runs once per turn, so it cannot loop.
+// The value is not saved, so loading any game turns autoplay off.
+int CvGame::getWW2AutoPlayTurn() const
+{
+	return m_iWW2AutoPlayTurn;
+}
+
+void CvGame::setWW2AutoPlayTurn(int iTurn)
+{
+	if (iTurn > 0)
+	{
+		if (gDLL->getChtLvl() <= 0)
+		{
+			return;
+		}
+		iTurn = std::min(iTurn, getEstimateEndTurn());
+		if (iTurn <= getGameTurn())
+		{
+			iTurn = 0;
+		}
+	}
+	else
+	{
+		iTurn = 0;
+	}
+
+	bool bWasOn = (m_iWW2AutoPlayTurn > 0);
+	m_iWW2AutoPlayTurn = iTurn;
+	bool bOn = (m_iWW2AutoPlayTurn > 0);
+	if (bWasOn == bOn)
+	{
+		return;
+	}
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GC.getInitCore().getHuman((PlayerTypes)iI))
+		{
+			GET_PLAYER((PlayerTypes)iI).setWW2HumanDisabled(bOn);
+			if (!bOn && GET_PLAYER((PlayerTypes)iI).isAlive())
+			{
+				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_AUTOPLAY_DONE", getGameTurn()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
+			}
+		}
+	}
+	gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
+}
+
 
 unsigned int CvGame::getInitialTime()
 {
@@ -5629,6 +5682,12 @@ void CvGame::doTurn()
 
 	incrementGameTurn();
 	incrementElapsedGameTurns();
+
+	// WW2 build 16: Ctrl+A autoplay gives the nations back at the start of its target turn
+	if (getWW2AutoPlayTurn() > 0 && getGameTurn() >= getWW2AutoPlayTurn())
+	{
+		setWW2AutoPlayTurn(0);
+	}
 
 	if (isMPOption(MPOPTION_SIMULTANEOUS_TURNS))
 	{

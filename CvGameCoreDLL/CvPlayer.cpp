@@ -478,6 +478,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_bStrike = false;
 
 	m_eID = eID;
+	m_bWW2HumanDisabled = false;
 	updateTeamType();
 	updateHuman();
 
@@ -2238,7 +2239,17 @@ void CvPlayer::updateHuman()
 	}
 	else
 	{
-		m_bHuman = GC.getInitCore().getHuman(getID());
+		// WW2 build 16: while Ctrl+A autoplay runs, the AI plays this nation
+		m_bHuman = GC.getInitCore().getHuman(getID()) && !m_bWW2HumanDisabled;
+	}
+}
+
+void CvPlayer::setWW2HumanDisabled(bool bNewValue)
+{
+	if (m_bWW2HumanDisabled != bNewValue)
+	{
+		m_bWW2HumanDisabled = bNewValue;
+		updateHuman();
 	}
 }
 

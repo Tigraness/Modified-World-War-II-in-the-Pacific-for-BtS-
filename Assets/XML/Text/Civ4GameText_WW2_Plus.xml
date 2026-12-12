@@ -777,4 +777,108 @@
 		<Italian>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</Italian>
 		<Spanish>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_PEDIA</Tag>
+		<English>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</English>
+		<French>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</French>
+		<German>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</German>
+		<Italian>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</Italian>
+		<Spanish>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_STRATEGY</Tag>
+		<English>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</English>
+		<French>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</French>
+		<German>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</German>
+		<Italian>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</Italian>
+		<Spanish>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Police State.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CATALINA_PEDIA</Tag>
+		<English>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</English>
+		<French>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</French>
+		<German>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</German>
+		<Italian>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</Italian>
+		<Spanish>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JAKE_PEDIA</Tag>
+		<English>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</English>
+		<French>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</French>
+		<German>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</German>
+		<Italian>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</Italian>
+		<Spanish>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RECON_PLANE_HIT</Tag>
+		<English>Your %s1_unit was hit while scouting and comes back damaged.</English>
+		<French>Your %s1_unit was hit while scouting and comes back damaged.</French>
+		<German>Your %s1_unit was hit while scouting and comes back damaged.</German>
+		<Italian>Your %s1_unit was hit while scouting and comes back damaged.</Italian>
+		<Spanish>Your %s1_unit was hit while scouting and comes back damaged.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RECON_PLANE_LOST</Tag>
+		<English>Your damaged %s1_unit was shot down while scouting.</English>
+		<French>Your damaged %s1_unit was shot down while scouting.</French>
+		<German>Your damaged %s1_unit was shot down while scouting.</German>
+		<Italian>Your damaged %s1_unit was shot down while scouting.</Italian>
+		<Spanish>Your damaged %s1_unit was shot down while scouting.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BLACK_CATS</Tag>
+		<English>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</English>
+		<French>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</French>
+		<German>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</German>
+		<Italian>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</Italian>
+		<Spanish>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_TITLE</Tag>
+		<English>Autoplay</English>
+		<French>Autoplay</French>
+		<German>Autoplay</German>
+		<Italian>Autoplay</Italian>
+		<Spanish>Autoplay</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_BODY</Tag>
+		<English>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</English>
+		<French>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</French>
+		<German>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</German>
+		<Italian>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</Italian>
+		<Spanish>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_STARTED</Tag>
+		<English>Autoplay is on until turn %d1.</English>
+		<French>Autoplay is on until turn %d1.</French>
+		<German>Autoplay is on until turn %d1.</German>
+		<Italian>Autoplay is on until turn %d1.</Italian>
+		<Spanish>Autoplay is on until turn %d1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_STOPPING</Tag>
+		<English>Autoplay stops at the end of this turn.</English>
+		<French>Autoplay stops at the end of this turn.</French>
+		<German>Autoplay stops at the end of this turn.</German>
+		<Italian>Autoplay stops at the end of this turn.</Italian>
+		<Spanish>Autoplay stops at the end of this turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS</Tag>
+		<English>Autoplay works only with cheat mode on.</English>
+		<French>Autoplay works only with cheat mode on.</French>
+		<German>Autoplay works only with cheat mode on.</German>
+		<Italian>Autoplay works only with cheat mode on.</Italian>
+		<Spanish>Autoplay works only with cheat mode on.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_DONE</Tag>
+		<English>Autoplay is over: it is turn %d1 and your nation is yours again.</English>
+		<French>Autoplay is over: it is turn %d1 and your nation is yours again.</French>
+		<German>Autoplay is over: it is turn %d1 and your nation is yours again.</German>
+		<Italian>Autoplay is over: it is turn %d1 and your nation is yours again.</Italian>
+		<Spanish>Autoplay is over: it is turn %d1 and your nation is yours again.</Spanish>
+	</TEXT>
 </Civ4GameText>

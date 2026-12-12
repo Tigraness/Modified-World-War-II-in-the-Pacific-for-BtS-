@@ -6926,6 +6926,13 @@ def getHelpGuadalcanal1(argsList):
 	return szHelp
 
 
+# WWII in the Pacific+ (Tigranes, build 16): note in the game's script data that the Guadalcanal quest
+# started, so the Black Cats rule (CvWWIIEventManager.ww2BlackCats, turn 49) knows the quest was fought.
+def applyGuadalcanal1(argsList):
+	if not ww2EventDone("WW2_GUADALCANAL_QUEST"):
+		ww2SetEventDone("WW2_GUADALCANAL_QUEST")
+
+
 def canTriggerGuadalcanalDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)

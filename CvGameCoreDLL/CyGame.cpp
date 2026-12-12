@@ -546,6 +546,17 @@ void CyGame::setAIAutoPlay(int iNewValue)
 		m_pGame->setAIAutoPlay(iNewValue);
 }
 
+int CyGame::getWW2AutoPlayTurn() const
+{
+	return (NULL != m_pGame ? m_pGame->getWW2AutoPlayTurn() : 0);
+}
+
+void CyGame::setWW2AutoPlayTurn(int iTurn)
+{
+	if (m_pGame)
+		m_pGame->setWW2AutoPlayTurn(iTurn);
+}
+
 bool CyGame::isScoreDirty() const
 {
 	return m_pGame ? m_pGame->isScoreDirty() : false;

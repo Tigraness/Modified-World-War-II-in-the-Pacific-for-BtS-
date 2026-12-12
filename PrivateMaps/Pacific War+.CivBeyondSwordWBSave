@@ -567,7 +567,7 @@ BeginPlayer
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_POLICE_STATE
 	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
-	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SLAVERY
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_FREE_MARKET
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_ORGANIZED_RELIGION
 	AttitudePlayer=0, AttitudeExtra=20
@@ -29201,7 +29201,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -46939,7 +46939,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -47001,7 +47001,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=2, Experience=3
 		PromotionType=PROMOTION_COMBAT1
@@ -54917,7 +54917,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -56820,7 +56820,7 @@ BeginPlot
 		UnitAIType=UNITAI_CARRIER_SEA
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -56829,7 +56829,7 @@ BeginPlot
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -63001,7 +63001,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -63010,7 +63010,7 @@ BeginPlot
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=0
+		UnitType=UNIT_JAKE, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1

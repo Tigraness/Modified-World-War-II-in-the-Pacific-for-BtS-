@@ -272,4 +272,26 @@
 		<DefineName>WW2_EMIGRATION_CITIES</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 16): each recon mission has a WW2_RECON_RISK_PERCENT chance that the plane is hit and loses WW2_RECON_RISK_DAMAGE_PERCENT of its full health; a plane already at WW2_RECON_LOST_HEALTH percent health or less is lost instead. -->
+	<Define>
+		<DefineName>WW2_RECON_RISK_PERCENT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RECON_RISK_DAMAGE_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RECON_LOST_HEALTH</DefineName>
+		<iDefineIntVal>34</iDefineIntVal>
+	</Define>
+	<!-- build 16: once a tile has no improvement left, an air strike destroys a railroad this percent of the time, and a road the second percent. -->
+	<Define>
+		<DefineName>WW2_ROUTE_BOMB_RAILROAD_PERCENT</DefineName>
+		<iDefineIntVal>81</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_ROUTE_BOMB_ROAD_PERCENT</DefineName>
+		<iDefineIntVal>41</iDefineIntVal>
+	</Define>
 </Civ4Defines>

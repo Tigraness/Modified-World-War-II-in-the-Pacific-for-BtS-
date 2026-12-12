@@ -4346,6 +4346,25 @@ bool CvUnit::recon(int iX, int iY)
 
 	finishMoves();
 
+	// WWII in the Pacific+ (Tigranes, build 16): scouting is risky. WW2_RECON_RISK_PERCENT (10) times out of
+	// 100 the plane is hit and loses WW2_RECON_RISK_DAMAGE_PERCENT (25) percent of its full health; a plane
+	// already at WW2_RECON_LOST_HEALTH (34) percent health or less (the red part of the bar) is lost instead.
+	// The tiles it scouted stay revealed this turn either way. One roll per mission, no loops.
+	if (rollWW2Chance(getWW2Define("WW2_RECON_RISK_PERCENT", 10), "WW2 recon risk"))
+	{
+		CvWString szBuffer;
+		if (currHitPoints() * 100 <= maxHitPoints() * getWW2Define("WW2_RECON_LOST_HEALTH", 34))
+		{
+			szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_LOST", getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			kill(true);
+			return true;
+		}
+		changeDamage((maxHitPoints() * getWW2Define("WW2_RECON_RISK_DAMAGE_PERCENT", 25)) / 100, NO_PLAYER);
+		szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_HIT", getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
+
 	if (pPlot->isActiveVisible(false))
 	{
 		CvAirMissionDefinition kAirMission;
@@ -4644,14 +4663,8 @@ bool CvUnit::canAirBombAt(const CvPlot* pPlot, int iX, int iY) const
 /**Original code start
 			return false;
 /**Original code end**/
-			if ( GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
-			{
-				return pTargetPlot->getRouteType() != NO_ROUTE;
-			}
-			else
-			{
-				return false;
-			}
+			// WWII in the Pacific+ (build 16): route bombing is always on
+			return pTargetPlot->getRouteType() != NO_ROUTE;
 /*************************************************************************************************/
 /**Can bomb routes                        END                                                    */
 /*************************************************************************************************/
@@ -4738,36 +4751,8 @@ bool CvUnit::airBomb(int iX, int iY)
 		if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_AIR_BOMBING))
 		{
 			// RevolutionDCM start - vanilla airbomb behaviour
-			if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >= GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
-			{
-/*************************************************************************************************/
-/**Can bomb routes                        31/12/09                                NotSoGood      */
-/**                                                                                              */
-/**                                                                                              */
-/*************************************************************************************************/
-				if (pPlot->getRouteType() != NO_ROUTE && GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
-				{
-					pPlot->setRouteType(NO_ROUTE, true);
-				}
-/*************************************************************************************************/
-/**Can bomb routes                        END                                                    */
-/*************************************************************************************************/
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-
-				if (pPlot->isOwned())
-				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
-					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-				}
-
-				pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
-			}
-			else
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			}
+			// WWII in the Pacific+ (build 16): the improvement first, then the route on a later strike
+			airBombWW2Tile(pPlot);
 			// RevolutionDCM end - vanilla airbomb behaviour
 		} 
 		else
@@ -4821,9 +4806,19 @@ bool CvUnit::airBomb(int iX, int iY)
 				}	
 			//Hangar Airbomb END//
 			}
+			else if (pCity == NULL)
+			{
+				// WWII in the Pacific+ (build 16): any other improvement is bombed as with Airbomb Defenses
+				airBombWW2Tile(pPlot);
+			}
 			// Dale - AB: AI Bombing END
 		}
 	} 
+	else if (pCity == NULL)
+	{
+		// WWII in the Pacific+ (build 16): a tile with only a road or railroad
+		airBombWW2Tile(pPlot);
+	}
 	else
 	{
 		// RevolutionDCM start - AB Bombing<->BTS interaction bug fix					
@@ -10244,7 +10239,7 @@ void CvUnit::setReconPlot(CvPlot* pNewValue)
 	{
 		if (pOldPlot != NULL)
 		{
-			pOldPlot->changeAdjacentSight(getTeam(), GC.getDefineINT("RECON_VISIBILITY_RANGE"), false, this, true);
+			pOldPlot->changeAdjacentSight(getTeam(), reconVisibilityRange(), false, this, true);
 			pOldPlot->changeReconCount(-1); // changeAdjacentSight() tests for getReconCount()
 		}
 
@@ -10259,9 +10254,21 @@ void CvUnit::setReconPlot(CvPlot* pNewValue)
 			m_iReconY = pNewValue->getY_INLINE();
 
 			pNewValue->changeReconCount(1); // changeAdjacentSight() tests for getReconCount()
-			pNewValue->changeAdjacentSight(getTeam(), GC.getDefineINT("RECON_VISIBILITY_RANGE"), true, this, true);
+			pNewValue->changeAdjacentSight(getTeam(), reconVisibilityRange(), true, this, true);
 		}
 	}
+}
+
+// WWII in the Pacific+ (Tigranes, build 16): a plane's own extra sight (the Radar promotion of the Black
+// Cats) also widens what its missions reveal. Same value on the way in and out, so sight counts stay true.
+int CvUnit::reconVisibilityRange() const
+{
+	int iRange = GC.getDefineINT("RECON_VISIBILITY_RANGE");
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		iRange += getExtraVisibilityRange();
+	}
+	return iRange;
 }
 
 
@@ -10693,11 +10700,21 @@ void CvUnit::changeExtraVisibilityRange(int iChange)
 	if (iChange != 0)
 	{
 		plot()->changeAdjacentSight(getTeam(), visibilityRange(), false, this, true);
+		// WW2 build 16: the mission sight depends on it too, so take it off and put it back
+		CvPlot* pReconPlot = getReconPlot();
+		if (pReconPlot != NULL)
+		{
+			pReconPlot->changeAdjacentSight(getTeam(), reconVisibilityRange(), false, this, true);
+		}
 
 		m_iExtraVisibilityRange += iChange;
 		FAssert(getExtraVisibilityRange() >= 0);
 
 		plot()->changeAdjacentSight(getTeam(), visibilityRange(), true, this, true);
+		if (pReconPlot != NULL)
+		{
+			pReconPlot->changeAdjacentSight(getTeam(), reconVisibilityRange(), true, this, true);
+		}
 	}
 }
 
@@ -13596,14 +13613,8 @@ bool CvUnit::canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const
 /**Original code start
 			return false;
 /**Original code end**/
-			if (GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
-			{
-				return pTargetPlot->getRouteType() != NO_ROUTE;
-			}
-			else
-			{
-				return false;
-			}
+			// WWII in the Pacific+ (build 16): route bombing is always on
+			return pTargetPlot->getRouteType() != NO_ROUTE;
 		}
 /*************************************************************************************************/
 /**Can bomb routes                        END                                                    */
@@ -13685,55 +13696,8 @@ bool CvUnit::airBomb1(int iX, int iY)
 	}
 	else
 	{
-		if (pPlot->getImprovementType() != NO_IMPROVEMENT)
-		{
-			if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
-					GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-
-				if (pPlot->isOwned())
-				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
-					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-
-				}
-				pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
-			}
-			else
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			}
-		}
-/*************************************************************************************************/
-/**Can bomb routes                        31/12/09                                NotSoGood      */
-/**                                                                                              */
-/**                                                                                              */
-/*************************************************************************************************/	
-		else if (pPlot->getRouteType() != NO_ROUTE && GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_ROUTE_BOMBING))
-		{
-			if (GC.getGameINLINE().getSorenRandNum(100, "Route bombing success chance") <= 80)
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-				if (pPlot->isOwned())
-				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
-					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
-				}
-				pPlot->setRouteType(NO_ROUTE,true);
-			}
-			else
-			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			}
-		}
-/*************************************************************************************************/
-/**Can bomb routes                        END                                                    */
-/*************************************************************************************************/
+		// WWII in the Pacific+ (build 16): the improvement first, then the route
+		airBombWW2Tile(pPlot);
 	}
 
 	setReconPlot(pPlot);
@@ -13759,6 +13723,73 @@ bool CvUnit::airBomb1(int iX, int iY)
 	}
 	return true;
 }
+// WWII in the Pacific+ (Tigranes, build 16): one air strike on a tile without a city. An improvement is
+// always hit first; a hit steps it down once (town > village > hamlet > cottage > nothing; any other
+// improvement is destroyed) and leaves the road alone. Only a tile with no improvement left has its route
+// bombed: a railroad is destroyed WW2_ROUTE_BOMB_RAILROAD_PERCENT (81) times out of 100, a road
+// WW2_ROUTE_BOMB_ROAD_PERCENT (41). A railroad that is hit is gone with its road, as before.
+void CvUnit::airBombWW2Tile(CvPlot* pPlot)
+{
+	CvWString szBuffer;
+
+	if (pPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		const CvImprovementInfo& kImprovement = GC.getImprovementInfo(pPlot->getImprovementType());
+		if (kImprovement.isPermanent() || kImprovement.getAirBombDefense() == -1)
+		{
+			return;
+		}
+		if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
+				GC.getGameINLINE().getSorenRandNum(kImprovement.getAirBombDefense(), "Air Bomb - Defense"))
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), kImprovement.getTextKeyWide());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+			if (pPlot->isOwned())
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kImprovement.getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
+				gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			}
+			pPlot->setImprovementType((ImprovementTypes)(kImprovement.getImprovementPillage()));
+		}
+		else
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), kImprovement.getTextKeyWide());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		return;
+	}
+
+	if (pPlot->getRouteType() == NO_ROUTE)
+	{
+		return;
+	}
+
+	static int iRailroad = -2;
+	if (iRailroad == -2)
+	{
+		iRailroad = GC.getInfoTypeForString("ROUTE_RAILROAD");
+	}
+	int iChance = (pPlot->getRouteType() == iRailroad) ? getWW2Define("WW2_ROUTE_BOMB_RAILROAD_PERCENT", 81) : getWW2Define("WW2_ROUTE_BOMB_ROAD_PERCENT", 41);
+	const CvRouteInfo& kRoute = GC.getRouteInfo(pPlot->getRouteType());
+	if (rollWW2Chance(iChance, "Route bombing success chance"))
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), kRoute.getTextKeyWide());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		if (pPlot->isOwned())
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kRoute.getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		pPlot->setRouteType(NO_ROUTE, true);
+	}
+	else
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), kRoute.getTextKeyWide());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
+}
+
 bool CvUnit::canAirBomb2(const CvPlot* pPlot) const
 {
 	//if (!GC.isDCM_AIR_BOMBING())

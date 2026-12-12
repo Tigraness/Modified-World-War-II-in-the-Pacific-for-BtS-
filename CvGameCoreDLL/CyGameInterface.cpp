@@ -129,6 +129,8 @@ void CyGamePythonInterface()
 
 		.def("getAIAutoPlay", &CyGame::getAIAutoPlay)
 		.def("setAIAutoPlay", &CyGame::setAIAutoPlay)
+		.def("getWW2AutoPlayTurn", &CyGame::getWW2AutoPlayTurn, "int () - WW2 build 16: Ctrl+A autoplay target turn, 0 when off")
+		.def("setWW2AutoPlayTurn", &CyGame::setWW2AutoPlayTurn, "void (int iTurn) - WW2 build 16: autoplay every human nation until iTurn; 0 stops")
 
 		.def("isScoreDirty", &CyGame::isScoreDirty, "bool ()")
 		.def("setScoreDirty", &CyGame::setScoreDirty)

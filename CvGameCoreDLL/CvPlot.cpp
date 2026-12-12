@@ -1922,14 +1922,14 @@ void CvPlot::updateSight(bool bIncrement, bool bUpdatePlotGroups)
 
 	if (getReconCount() > 0)
 	{
-		int iRange = GC.getDefineINT("RECON_VISIBILITY_RANGE");
 		for (iI = 0; iI < MAX_PLAYERS; ++iI)
 		{
 			for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
 			{
 				if (pLoopUnit->getReconPlot() == this)
 				{
-					changeAdjacentSight(pLoopUnit->getTeam(), iRange, bIncrement, pLoopUnit, bUpdatePlotGroups);
+					// WW2 build 16: each plane's own mission sight
+					changeAdjacentSight(pLoopUnit->getTeam(), pLoopUnit->reconVisibilityRange(), bIncrement, pLoopUnit, bUpdatePlotGroups);
 				}
 			}
 		}
@@ -1943,12 +1943,15 @@ void CvPlot::updateSeeFromSight(bool bIncrement, bool bUpdatePlotGroups)
 	int iDX, iDY;
 
 	int iRange = GC.getDefineINT("UNIT_VISIBILITY_RANGE") + 1;
+	int iPromotionSight = 0;
 	for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
 	{
-		iRange += GC.getPromotionInfo((PromotionTypes)iPromotion).getVisibilityChange();
+		iPromotionSight += GC.getPromotionInfo((PromotionTypes)iPromotion).getVisibilityChange();
 	}
+	iRange += iPromotionSight;
 
-	iRange = std::max(GC.getDefineINT("RECON_VISIBILITY_RANGE") + 1, iRange);
+	// WW2 build 16: mission sight can now grow with promotions too
+	iRange = std::max(GC.getDefineINT("RECON_VISIBILITY_RANGE") + 1 + iPromotionSight, iRange);
 	
 	for (iDX = -iRange; iDX <= iRange; iDX++)
 	{

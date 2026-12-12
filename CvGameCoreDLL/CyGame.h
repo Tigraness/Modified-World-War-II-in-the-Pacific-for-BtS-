@@ -140,6 +140,8 @@ public:
 
 	int getAIAutoPlay() const;
 	void setAIAutoPlay(int iNewValue);
+	int getWW2AutoPlayTurn() const;
+	void setWW2AutoPlayTurn(int iTurn);
 
 	bool isScoreDirty() const;
 	void setScoreDirty(bool bNewValue);

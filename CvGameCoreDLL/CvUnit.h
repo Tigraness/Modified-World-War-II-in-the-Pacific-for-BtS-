@@ -468,6 +468,7 @@ public:
 	void setLastMoveTurn(int iNewValue);
 
 	CvPlot* getReconPlot() const;																															// Exposed to Python 
+	int reconVisibilityRange() const;	// WW2 build 16
 	void setReconPlot(CvPlot* pNewValue);																			// Exposed to Python
 
 	int getGameTurnCreated() const;																														// Exposed to Python
@@ -771,6 +772,7 @@ public:
 	bool canAirBomb1(const CvPlot* pPlot) const;
 	bool canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb1(int iX, int iY);
+	void airBombWW2Tile(CvPlot* pPlot);	// WW2 build 16
 	bool canAirBomb2(const CvPlot* pPlot) const;
 	bool canAirBomb2At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb2(int iX, int iY);

@@ -111,6 +111,9 @@ def restoreRadarSigns():
 		import traceback
 		traceback.print_exc()
 
+# WWII in the Pacific+ (Tigranes, build 16): the popup event of the Ctrl+A autoplay tool
+WW2_AUTOPLAY_EVENT = 7616
+
 class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def __init__(self):
@@ -119,6 +122,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.__init__(self)
 		self.bKidoButaiSelected = False
 		self.bRadarSignsChecked = True
+		# Ctrl+A autoplay popup (build 16)
+		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		
 		
 
@@ -706,7 +711,44 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn == 159:
 			self.ww2IndianIndependence()
 
+		# Black Cats (build 16): decided once, when the Guadalcanal quest ends
+		if iGameTurn == 49:
+			self.ww2BlackCats()
 
+
+
+	# WWII in the Pacific+ (Tigranes, build 16): the Black Cats. On turn 49, when the Guadalcanal quest
+	# ends, every PBY Catalina on the map gets the Radar promotion (+1 sight, also on its missions), and so
+	# does every Catalina built later (onUnitBuilt), unless the quest was fought and Japan or Siam holds
+	# Guadalcanal (87,34). If the quest never started, the Catalinas get it anyway. Jakes never do. The
+	# result is kept in the game's script data, so it survives save and load. Looks at every unit once,
+	# on that one turn only; nothing runs on other turns.
+	def ww2BlackCats(self):
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_BLACK_CATS>") != -1 or szData.find("<WW2_NO_BLACK_CATS>") != -1:
+			return
+		bQuest = szData.find("<WW2_GUADALCANAL_QUEST>") != -1
+		pPlot = gc.getMap().plot(87, 34)
+		bJapanHolds = pPlot.isCity() and pPlot.getPlotCity().getOwner() in (0, 8)
+		if bQuest and bJapanHolds:
+			gc.getGame().setScriptData(szData + "<WW2_NO_BLACK_CATS>")
+			return
+		gc.getGame().setScriptData(szData + "<WW2_BLACK_CATS>")
+		iCatalina = gc.getInfoTypeForString("UNIT_RECON_PLANE")
+		iRadar = gc.getInfoTypeForString("PROMOTION_RADAR")
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive():
+				continue
+			(loopUnit, iter) = pPlayer.firstUnit(False)
+			while (loopUnit):
+				if loopUnit.getUnitType() == iCatalina:
+					loopUnit.setHasPromotion(iRadar, True)
+				(loopUnit, iter) = pPlayer.nextUnit(iter, False)
+		szText = localText.getText("TXT_KEY_WW2_BLACK_CATS", ())
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), 87, 34, True, True)
 
 	# WWII in the Pacific+ (Tigranes, build 15): Indian independence, as in the last PBEM house rule.
 	# These cities go to the computer's India (player 6), whoever holds them. Calcutta, Trincomalee,
@@ -875,6 +917,62 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					return
 
 
+	# WWII in the Pacific+ (Tigranes, build 16): Ctrl+A autoplay, for testing. With cheat mode on, Ctrl+A
+	# opens a popup with the current turn: type a turn (60) or a count (+10). Every nation a person plays
+	# goes to the AI until that turn starts, then comes back with a message (CvGame::setWW2AutoPlayTurn).
+	# While it runs, Ctrl+A or Pause stops it at the end of the turn being played. Loading a game stops it.
+	def onKbdEvent(self, argsList):
+		'keypress handler - return 1 if the event was consumed'
+		eventType, key, mx, my, px, py = argsList
+		if eventType == self.EventKeyDown:
+			theKey = int(key)
+			bRunning = gc.getGame().getWW2AutoPlayTurn() > 0
+			if theKey == int(InputTypes.KB_A) and self.bCtrl and not self.bAlt and not self.bShift:
+				if bRunning:
+					self.ww2StopAutoPlay()
+					return 1
+				if getattr(self, "bAllowCheats", True):
+					self.beginEvent(WW2_AUTOPLAY_EVENT)
+					return 1
+			iPause = getattr(InputTypes, "KB_PAUSE", None)
+			if bRunning and iPause != None and theKey == int(iPause):
+				self.ww2StopAutoPlay()
+				return 1
+		return self.parent.onKbdEvent(self, argsList)
+
+	def ww2StopAutoPlay(self):
+		iNext = gc.getGame().getGameTurn() + 1
+		if gc.getGame().getWW2AutoPlayTurn() > iNext:
+			gc.getGame().setWW2AutoPlayTurn(iNext)
+		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STOPPING", ()), "")
+
+	def ww2AutoPlayBegin(self, argsList):
+		popup = PyPopup.PyPopup(WW2_AUTOPLAY_EVENT, EventContextTypes.EVENTCONTEXT_SELF)
+		popup.setHeaderString(localText.getText("TXT_KEY_WW2_AUTOPLAY_TITLE", ()))
+		popup.setBodyString(localText.getText("TXT_KEY_WW2_AUTOPLAY_BODY", (gc.getGame().getGameTurn(), )))
+		popup.createEditBox("+10")
+		popup.setEditBoxMaxCharCount(5)
+		popup.launch()
+
+	def ww2AutoPlayApply(self, playerID, userData, popupReturn):
+		szText = str(popupReturn.getEditBoxString(0)).strip()
+		iTurn = gc.getGame().getGameTurn()
+		try:
+			if szText.startswith("+"):
+				iTarget = iTurn + int(szText[1:])
+			else:
+				iTarget = int(szText)
+		except:
+			return
+		if iTarget <= iTurn:
+			return
+		gc.getGame().setWW2AutoPlayTurn(iTarget)
+		iSet = gc.getGame().getWW2AutoPlayTurn()
+		if iSet > 0:
+			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STARTED", (iSet, )), "")
+		else:
+			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS", ()), "")
+
 	def onLoadGame(self, argsList):
 		'Called when a saved game is loaded'
 		self.parent.onLoadGame(self, argsList)
@@ -915,6 +1013,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		infoUnit = unit.getUnitClassType()
 		iCivilizationType = player.player.getCivilizationType()
 		iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, unit.getUnitType())
+
+		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
+		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_RECON_PLANE") and gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:
+			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
 
 		# Override for certain units, helps to consolidate naming (optimize ?)
 		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_CARRIER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_CARRIER_2") or infoUnit == gc.getInfoTypeForString("UNITCLASS_SUPERCARRIER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_LIGHT_CARRIER")):

@@ -1356,6 +1356,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_RECON_PLANE</UnitClassType>
+					<UnitType>UNIT_JAKE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_NIPPONESE</UnitType>
 				</Unit>
@@ -1594,6 +1598,10 @@
 				</Building>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_RECON_PLANE</UnitClassType>
+					<UnitType>UNIT_JAKE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
 					<UnitType>NONE</UnitType>
