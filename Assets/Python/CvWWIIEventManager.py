@@ -122,8 +122,36 @@ WW2_AUTOPLAY_EVENT = 7616
 # Progress goes to autorun_status.txt in the same folder: "started <from> <to>", then "done <turn>"
 # at the end of the last autoplayed turn (the game autosaves the target turn right after that),
 # or "failed <reason>". Autoplay needs cheat mode, as with Ctrl+A.
+# A line "load=<full path of a save>" makes it hands-off from the start: the game cannot be told to load
+# a save when it starts, so the launcher starts a throwaway QuickStart game instead; when that game
+# starts, the scenario start-up is skipped (it expects the Pacific map), the load line is taken out of
+# autorun.txt and the save is loaded (CyInterface().exitingToMainMenu(<save>, False)); the status gets
+# "loading <save>", and the turns line then starts autoplay when the save has loaded, as above.
 WW2_AUTORUN_REQUEST = "autorun.txt"
 WW2_AUTORUN_STATUS = "autorun_status.txt"
+
+def ww2AutorunReadRequest():
+	'Returns (mod folder, text of autorun.txt), or (None, "") when there is no autorun.txt.'
+	for szFolder in ww2AutorunFolders():
+		szPath = os.path.join(szFolder, WW2_AUTORUN_REQUEST)
+		if os.path.isfile(szPath):
+			try:
+				f = open(szPath, "r")
+				try:
+					return (szFolder, f.read())
+				finally:
+					f.close()
+			except:
+				return (szFolder, "")
+	return (None, "")
+
+def ww2AutorunLoadLine(szText):
+	'The save path of a "load=" line in autorun.txt, as written (case and spaces kept), or "".'
+	for szLine in szText.splitlines():
+		szLine = szLine.strip()
+		if szLine.lower().startswith("load="):
+			return szLine[5:].strip()
+	return ""
 
 def ww2AutorunFolders():
 	'Folders that may be the mod folder: the game runs from the Beyond the Sword folder.'
@@ -160,6 +188,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.bAutorunChecked = False # autorun.txt is looked for once per game start or load
 		self.szAutorunFolder = None # set while an autorun is going
 		self.iAutorunTarget = 0
+		self.szAutorunLoad = "" # a save to load as soon as this throwaway game runs (autorun.txt "load=")
+		self.bAutorunLeaving = False # that save is being loaded: the throwaway game does nothing more
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		
@@ -170,6 +200,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onGameStart(self, argsList)
 		self.bKidoButaiSelected = False
 		self.bAutorunChecked = False
+
+		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
+		# exists to load that save, likely not on the Pacific map, so none of the scenario start-up runs
+		szFolder, szText = ww2AutorunReadRequest()
+		self.szAutorunLoad = ww2AutorunLoadLine(szText)
+		if self.szAutorunLoad:
+			return
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
@@ -1007,6 +1044,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called many times a second while the game runs'
 		self.parent.onGameUpdate(self, argsList)
 
+		# autorun.txt "load=": this throwaway game only exists to load the save (see WW2_AUTORUN_REQUEST).
+		# Until the save has loaded (onLoadGame), nothing else runs here, so the turns line is kept for it.
+		if self.bAutorunLeaving:
+			return
+		if self.szAutorunLoad:
+			szLoad = self.szAutorunLoad
+			self.szAutorunLoad = ""
+			self.bAutorunLeaving = True
+			self.ww2AutorunLoadSave(szLoad)
+			return
+
 		# *Tigranes (build 14): once, on the first update after a load, put back any radar signs
 		# the load came back without (see restoreRadarSigns).
 		if not self.bRadarSignsChecked:
@@ -1117,6 +1165,36 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS", ()), "")
 		return iSet
 
+	def ww2AutorunLoadSave(self, szLoad):
+		'Takes the load line out of autorun.txt, so the loaded game does not load again, and loads szLoad.'
+		szFolder, szText = ww2AutorunReadRequest()
+		if szFolder == None:
+			return
+		if not os.path.isfile(szLoad):
+			ww2AutorunWriteStatus(szFolder, "failed save not found: " + szLoad)
+			return
+		lKeep = []
+		for szLine in szText.splitlines():
+			if not szLine.strip().lower().startswith("load="):
+				lKeep.append(szLine)
+		try:
+			f = open(os.path.join(szFolder, WW2_AUTORUN_REQUEST), "w")
+			try:
+				f.write("\n".join(lKeep) + "\n")
+			finally:
+				f.close()
+		except:
+			ww2AutorunWriteStatus(szFolder, "failed could not rewrite " + WW2_AUTORUN_REQUEST)
+			return
+		ww2AutorunWriteStatus(szFolder, "loading " + szLoad)
+		try:
+			# (save file, False): as the Afterworld mod calls it for a plain exit to the menu
+			CyInterface().exitingToMainMenu(szLoad, False)
+		except:
+			import traceback
+			traceback.print_exc()
+			ww2AutorunWriteStatus(szFolder, "failed the save could not be loaded (see PythonErr.log)")
+
 	def ww2CheckAutorun(self):
 		'Starts autoplay from autorun.txt in the mod folder, if it is there (see WW2_AUTORUN_REQUEST).'
 		szFolder = None
@@ -1198,6 +1276,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.iAutorunTarget = 0
 			self.szAutorunFolder = None
 		self.bAutorunChecked = False
+		self.szAutorunLoad = ""
+		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 
 	def onCityAcquired(self, argsList):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
