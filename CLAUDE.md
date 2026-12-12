@@ -47,6 +47,16 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   getWW2Define() at the top of CvUnit.cpp. Rule text lives in Civ4GameText_WW2_Plus.xml.
 - "Complete List of New Features.txt" (repo root) lists every rule; keep it current.
 
+## Autoruns (Windows, real game)
+- User folder is OneDrive: `%USERPROFILE%\OneDrive\Documents\My Games\Beyond the Sword` (ini, Logs, Saves).
+- `tools/autorun/Start-Autorun.ps1 -Save <name or path> -Turns 10`: writes autorun.txt, launches the save,
+  waits for "done <turn>" in autorun_status.txt, closes the game it started, and copies Logs, the final
+  autosave and summary.md into `My Games\Beyond the Sword\Autoruns\`. Run it with
+  `powershell -ExecutionPolicy Bypass -File ...` (execution policy is the default here).
+- Needs CheatCode set and AutoSaveInterval = 1 in CivilizationIV.ini; HidePythonExceptions = 1 keeps
+  error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
+- `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
+
 ## Working rules
 - Commit the unmodified original before changing anything; one fix per commit, with a
   message that says what was wrong and why the change fixes it.

@@ -241,6 +241,7 @@ AI
 
 INTERFACE AND TEXT
 - Autoplay for testing (build 16): in cheat mode, Ctrl+A asks for a turn (60) or a number of turns (+10); every human nation is played by the AI until then and handed back with a message. Ctrl+A or Pause stops it at the end of the current turn; loading a save turns it off. No units or cities are deleted. While it runs, those nations count as AI for scripted events [DLL] [Python] [*] [needs test]
+- Unattended autorun for testing: if autorun.txt ("turns=10" or "turn=60") is in the mod folder when a game starts or loads, the Ctrl+A autoplay starts by itself; the file is deleted once read and progress goes to autorun_status.txt. tools\autorun\Start-Autorun.ps1 launches a save, waits for the target turn, closes the game and keeps the logs, the final save and a summary in My Games\Beyond the Sword\Autoruns [Python] [tools] [needs test]
 - Historical unit names fixed (build 13): no more Python error popup when a nation runs out of names for a unit type, or has no list for it. The naming code was rewritten as one short table: each unit type takes the next name from its nation's list, and keeps its normal name once the list runs out [*] [needs test]
 - WWII-themed interface and new unit art
 - Civilopedia articles for the scenario's units, buildings and concepts
