@@ -3952,6 +3952,30 @@ void CvGame::setWW2AutoPlayTurn(int iTurn)
 }
 
 
+// WW2: every AI diplomacy popup (demands, offers, declarations, first contact) goes through here
+// instead of straight to gDLL->beginDiplomacy. While the Ctrl+A autoplay or an autorun plays a nation a
+// person plays, a popup to that nation would stop the run until someone answers it (seen on 12 Dec
+// 2026: "cancel your deals with the vile Japanese" from the USA on turn 131 of an autorun as India). Such
+// a popup is dropped, as if the person had closed it, and logged in Logs/WW2_Diplomacy.log with the
+// target's isHuman() at that moment, which isHuman() should already have prevented.
+void CvGame::ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer)
+{
+	if (pDiplo != NULL && getWW2AutoPlayTurn() > 0 && ePlayer != NO_PLAYER && GC.getInitCore().getHuman(ePlayer))
+	{
+		DiploCommentTypes eComment = pDiplo->getDiploComment();
+		CvString szLine;
+		szLine.Format("turn %d from player %d to player %d: %s dropped during autoplay (target isHuman %d)\n",
+			getGameTurn(), (int)pDiplo->getWhoTalkingTo(), (int)ePlayer,
+			(eComment != NO_DIPLOCOMMENT) ? GC.getDiplomacyInfo(eComment).getType() : "no comment",
+			GET_PLAYER(ePlayer).isHuman() ? 1 : 0);
+		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+		SAFE_DELETE(pDiplo);
+		return;
+	}
+	gDLL->beginDiplomacy(pDiplo, ePlayer);
+}
+
+
 unsigned int CvGame::getInitialTime()
 {
 	return m_uiInitialTime;

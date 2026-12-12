@@ -9,6 +9,7 @@
 #include "CvDeal.h"
 #include "CvRandom.h"
 
+class CvDiploParameters;
 class CvPlot;
 class CvCity;
 class CvReplayMessage;
@@ -240,6 +241,7 @@ public:
 	// WWII in the Pacific+ (build 16): Ctrl+A autoplay to a turn
 	int getWW2AutoPlayTurn() const;
 	void setWW2AutoPlayTurn(int iTurn);
+	void ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer);	// WW2: AI diplomacy popups, held back during Ctrl+A autoplay
 
 	DllExport unsigned int getInitialTime();
 	DllExport void setInitialTime(unsigned int uiNewValue);

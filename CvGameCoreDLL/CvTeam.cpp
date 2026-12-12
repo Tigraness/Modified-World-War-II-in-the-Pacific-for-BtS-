@@ -1295,7 +1295,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 										FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 										pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DECLARE_WAR"));
 										pDiplo->setAIContact(true);
-										gDLL->beginDiplomacy(pDiplo, ((PlayerTypes)iI));
+										GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, ((PlayerTypes)iI));
 									}
 								}
 							}
@@ -3386,7 +3386,7 @@ void CvTeam::makeHasMet(TeamTypes eIndex, bool bNewDiplo)
 												FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 												pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_FIRST_CONTACT"));
 												pDiplo->setAIContact(true);
-												gDLL->beginDiplomacy(pDiplo, ((PlayerTypes)iI));
+												GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, ((PlayerTypes)iI));
 											}
 										}
 									}

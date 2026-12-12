@@ -645,7 +645,7 @@ void CvPlayerAI::AI_doPeace()
 													pDiplo->setAIContact(true);
 													pDiplo->setOurOfferList(theirList);
 													pDiplo->setTheirOfferList(ourList);
-													gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+													GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 													abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 												}
 											}
@@ -867,7 +867,7 @@ void CvPlayerAI::AI_doPeace()
 																pDiplo->setAIContact(true);
 																pDiplo->setOurOfferList(theirList);
 																pDiplo->setTheirOfferList(ourList);
-																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 															}
 														}
@@ -11257,7 +11257,7 @@ void CvPlayerAI::AI_doDiplo()
 													{
 														pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_NO_VASSAL"));
 														pDiplo->setAIContact(true);
-														gDLL->beginDiplomacy(pDiplo, ((PlayerTypes)iI));
+														GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, ((PlayerTypes)iI));
 
 													}
 													else
@@ -11266,7 +11266,7 @@ void CvPlayerAI::AI_doDiplo()
 														pDiplo->setAIContact(true);
 														pDiplo->setOurOfferList(theirList);
 														pDiplo->setTheirOfferList(ourList);
-														gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+														GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 													}
 													abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 												}
@@ -11394,7 +11394,7 @@ void CvPlayerAI::AI_doDiplo()
 											pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 											pDiplo->setAIContact(true);
 											pDiplo->setTheirOfferList(ourList);
-											gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+											GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 											abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 										}
 									}
@@ -11446,7 +11446,7 @@ void CvPlayerAI::AI_doDiplo()
 											pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 											pDiplo->setAIContact(true);
 											pDiplo->setTheirOfferList(ourList);
-											gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+											GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 											abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 										}
 									}
@@ -11555,7 +11555,7 @@ void CvPlayerAI::AI_doDiplo()
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_CITY"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setTheirOfferList(ourList);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -11600,7 +11600,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -11634,7 +11634,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -11684,7 +11684,7 @@ void CvPlayerAI::AI_doDiplo()
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_RELIGION_PRESSURE"));
 															pDiplo->setAIContact(true);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -11716,7 +11716,7 @@ void CvPlayerAI::AI_doDiplo()
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_CIVIC_PRESSURE"), GC.getCivicInfo(eFavoriteCivic).getTextKeyWide());
 																	pDiplo->setAIContact(true);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -11771,7 +11771,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_JOIN_WAR"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
 															pDiplo->setAIContact(true);
 															pDiplo->setData(eBestTeam);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -11803,7 +11803,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_STOP_TRADING"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
 															pDiplo->setAIContact(true);
 															pDiplo->setData(eBestTeam);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -11858,7 +11858,7 @@ void CvPlayerAI::AI_doDiplo()
 																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
 																pDiplo->setAIContact(true);
 																pDiplo->setTheirOfferList(ourList);
-																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 															}
 														}
@@ -11910,7 +11910,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_ASK_FOR_HELP"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -11950,7 +11950,7 @@ void CvPlayerAI::AI_doDiplo()
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -11988,7 +11988,7 @@ void CvPlayerAI::AI_doDiplo()
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -12048,7 +12048,7 @@ void CvPlayerAI::AI_doDiplo()
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -12111,7 +12111,7 @@ void CvPlayerAI::AI_doDiplo()
 																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -12149,7 +12149,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -12189,7 +12189,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
@@ -12340,7 +12340,7 @@ void CvPlayerAI::AI_doDiplo()
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
 																	pDiplo->setTheirOfferList(ourList);
-																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																	GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 																}
 															}
@@ -12441,7 +12441,7 @@ void CvPlayerAI::AI_doDiplo()
 																pDiplo->setAIContact(true);
 																pDiplo->setOurOfferList(theirList);
 																pDiplo->setTheirOfferList(ourList);
-																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 															}
 														}
@@ -12485,7 +12485,7 @@ void CvPlayerAI::AI_doDiplo()
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+															GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
 														}
 													}
