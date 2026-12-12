@@ -651,11 +651,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_STRATEGY</Tag>
-		<English>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</English>
-		<French>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</French>
-		<German>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</German>
-		<Italian>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</Italian>
-		<Spanish>Research Total Mobilization to build Yawata Steel Works, the steel wonder that raises production in all your cities.</Spanish>
+		<English>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</English>
+		<French>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</French>
+		<German>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</German>
+		<Italian>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</Italian>
+		<Spanish>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_QUOTE</Tag>
@@ -683,11 +683,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_YAWATA_STRATEGY</Tag>
-		<English>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</English>
-		<French>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</French>
-		<German>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</German>
-		<Italian>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Italian>
-		<Spanish>Yawata Steel Works gives +10% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Spanish>
+		<English>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</English>
+		<French>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</French>
+		<German>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</German>
+		<Italian>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Italian>
+		<Spanish>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_YAWATA_PEDIA</Tag>
