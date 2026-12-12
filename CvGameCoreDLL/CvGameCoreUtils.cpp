@@ -2317,6 +2317,61 @@ bool isWW2ClaimImprovement(ImprovementTypes eImprovement)
 	return (eImprovement != NO_IMPROVEMENT && (eImprovement == getWW2RadarImprovement() || eImprovement == getWW2FortImprovement()));
 }
 
+/* WWII in the Pacific+ (Tigranes, build 17): a Fort or Radar Station held by eHolder goes to the      */
+/* nearest city of eHolder, a teammate or eHolder's master among the 21 tiles of the fat cross around */
+/* it (eHolder's own city wins a tie). No such city: eHolder keeps it. 21 tiles, no other loop.       */
+PlayerTypes getWW2ClaimHandover(const CvPlot* pPlot, PlayerTypes eHolder)
+{
+	if (pPlot == NULL || eHolder == NO_PLAYER)
+	{
+		return eHolder;
+	}
+	TeamTypes eHolderTeam = GET_PLAYER(eHolder).getTeam();
+	PlayerTypes eBest = eHolder;
+	int iBestPriority = MAX_INT;
+	for (int iI = 0; iI < NUM_CITY_PLOTS; ++iI)
+	{
+		CvPlot* pLoopPlot = plotCity(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iI);
+		if (pLoopPlot == NULL)
+		{
+			continue;
+		}
+		CvCity* pLoopCity = pLoopPlot->getPlotCity();
+		if (pLoopCity == NULL)
+		{
+			continue;
+		}
+		PlayerTypes eCityOwner = pLoopCity->getOwnerINLINE();
+		TeamTypes eCityTeam = pLoopCity->getTeam();
+		if (eCityOwner != eHolder && eCityTeam != eHolderTeam && !GET_TEAM(eHolderTeam).isVassal(eCityTeam))
+		{
+			continue;
+		}
+		int iPriority = GC.getCityPlotPriority()[iI];
+		if (iPriority < iBestPriority || (iPriority == iBestPriority && eCityOwner == eHolder))
+		{
+			iBestPriority = iPriority;
+			eBest = eCityOwner;
+		}
+	}
+	return eBest;
+}
+
+/* WWII in the Pacific+ (Tigranes, build 17): run once at the first turn after a load, so saves made   */
+/* before build 17 lose their patchwork of vassal and teammate Forts and Radar Stations. One pass over */
+/* the map; only Fort and Radar tiles do any work.                                                    */
+void doWW2ClaimOwnerPass()
+{
+	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); ++iI)
+	{
+		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+		if (pLoopPlot->isOwned() && !pLoopPlot->isCity() && isWW2ClaimImprovement(pLoopPlot->getImprovementType()))
+		{
+			pLoopPlot->updateCulture(true, true);
+		}
+	}
+}
+
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): radar contacts seen during the enemy's turn.        */
 /* Each time a ship or plane enters a tile, the tiles within WW2_RADAR_RANGE of it are checked    */

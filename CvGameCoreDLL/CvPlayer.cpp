@@ -9902,7 +9902,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 14 (Forts claim their tile like radar stations; radar: carrier raids seen, submarines not, log lines; radar signs saved for PBEM, Aerial Mining, nations never die, supply rule, Fukkaku Garrison, Fortifications floor, Seabees paradrop, Forbidden Palaces, radar stations)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 17 (bombard defense cap 75%, no Fort/Radar mine yield on features, Fort/Radar go to master or teammate, AI captures Forts and Radar Stations, AI invasion fleets sail with escorts toward victory cities)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}

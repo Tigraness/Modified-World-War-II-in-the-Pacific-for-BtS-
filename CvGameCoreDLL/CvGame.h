@@ -569,6 +569,7 @@ protected:
 	int m_iInitWonders;
 	int m_iAIAutoPlay;
 	int m_iWW2AutoPlayTurn;	// WW2 build 16, not saved: loading a game turns autoplay off
+	bool m_bWW2ClaimPassPending;	// WW2 build 17, not saved: fix Fort/Radar owners at the first turn after a load
 
 	unsigned int m_uiInitialTime;
 

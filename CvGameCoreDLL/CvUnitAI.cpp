@@ -1803,6 +1803,12 @@ void CvUnitAI::AI_attackMove()
 				return;
 			}
 		}
+
+		// WWII in the Pacific+ (Tigranes, build 17): take an empty enemy Fort or Radar Station nearby
+		if (AI_ww2CaptureClaim(2))
+		{
+			return;
+		}
 		
 		if (!bDanger)
 		{
@@ -2675,6 +2681,12 @@ void CvUnitAI::AI_pillageMove()
 		}
 	}
 	
+	// WWII in the Pacific+ (Tigranes, build 17): take an empty enemy Fort or Radar Station nearby
+	if (AI_ww2CaptureClaim(2))
+	{
+		return;
+	}
+
 	if (AI_pillageRange(3, 11))
 	{
 		return;
@@ -2954,6 +2966,12 @@ void CvUnitAI::AI_counterMove()
 		{
 			return;
 		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 17): take an empty enemy Fort or Radar Station nearby
+	if (AI_ww2CaptureClaim(2))
+	{
+		return;
 	}
 
 	if (!noDefensiveBonus())
@@ -4956,9 +4974,14 @@ void CvUnitAI::AI_assaultSeaMove()
 	AreaAITypes eAreaAIType = area()->getAreaAIType(getTeam());
 	bLandWar = !isBarbarian() && ((eAreaAIType == AREAAI_OFFENSIVE) || (eAreaAIType == AREAAI_DEFENSIVE) || (eAreaAIType == AREAAI_MASSING));
 	
+	// WWII in the Pacific+ (Tigranes, build 17): a port on an island where the team has cities but not its
+	// main land (Johnston, Australia for the Commonwealth) is AREAAI_ASSAULT_ASSIST. Troops loaded there
+	// (AI_load accepts it) but the transports only sailed from AREAAI_ASSAULT, so they waited forever.
+	bool bAssaultArea = (eAreaAIType == AREAAI_ASSAULT || eAreaAIType == AREAAI_ASSAULT_ASSIST);
+
 	if (bIsCity)
 	{
-		if (eAreaAIType == AREAAI_ASSAULT)
+		if (bAssaultArea)
 		{
 			if (iCargo >= iTargetStackSize)
 			{
@@ -4967,7 +4990,7 @@ void CvUnitAI::AI_assaultSeaMove()
 		}
 		if (!bAttack)
 		{
-			if (eAreaAIType == AREAAI_ASSAULT && iCargo > 0)
+			if (bAssaultArea && iCargo > 0)
 			{
 				int iAttackers = GET_PLAYER(getOwnerINLINE()).AI_enemyTargetMissionAIs(MISSIONAI_ASSAULT, getGroup());
 				if (iAttackers >= iTargetStackSize)
@@ -5129,10 +5152,15 @@ void CvUnitAI::AI_assaultSeaMove()
 		if (bAttack)
 		{
 			FAssert(getGroup()->hasCargo());
+			// WWII in the Pacific+ (Tigranes, build 17): idle warships in the same port sail in one stack
+			// with the transports. If no target is found they leave the stack again at once.
+			std::vector<int> aiJoinedEscorts;
+			AI_ww2JoinInvasionEscorts(aiJoinedEscorts);
 			if (AI_assaultSeaTransport(bAttackBarbarian))
 			{
 				return;
 			}
+			AI_ww2ReleaseInvasionEscorts(aiJoinedEscorts);
 		}
 	}
 	
@@ -12650,9 +12678,16 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestAssaultPlot = NULL;
 
-	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	// WWII in the Pacific+ (Tigranes, build 17): stock BtS tried a path to every enemy coastal tile on the
+	// map (about 20,000 tiles on this map), which is too taxing once transports really sail. Now only the
+	// tiles at and next to enemy coastal cities within WW2_AI_ASSAULT_MAX_TURNS are tried: victory cities
+	// first, other cities only as stepping stones that bring the stack closer to an enemy victory city.
+	std::vector<CvPlot*> apCandidates;
+	std::vector<int> aiCandidateWeight;
+	AI_ww2AssaultCandidates(bBarbarian, apCandidates, aiCandidateWeight);
+	for (int iI = 0; iI < (int)apCandidates.size(); iI++)
 	{
-		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+		CvPlot* pLoopPlot = apCandidates[iI];
 
 		if (pLoopPlot->isCoastalLand())
 		{
@@ -12808,6 +12843,9 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 									}
 
 									iValue /= (iPathTurns + 1);
+
+									// WW2 build 17: victory city first (weight 4), stepping stone 1; capped so it cannot overflow
+									iValue = (iValue > MAX_INT / std::max(1, aiCandidateWeight[iI])) ? MAX_INT : iValue * aiCandidateWeight[iI];
 
 									if (iValue > iBestValue)
 									{
@@ -16720,6 +16758,8 @@ bool CvUnitAI::AI_moveToStagingCity()
 	return false;
 }
 
+/* Build 17: any AI nation, and only while its warships on the tile outnumber the enemy warships it   */
+/* can see within 3 tiles.                                                                            */
 /* WWII in the Pacific+ (Tigranes, build 15): the British naval AI used to run from every threat to   */
 /* the safest port (Addu Atoll, far west and out of Japanese range) and then never came back, because */
 /* attack ships only look 1-6 tiles for targets and patrol inside their own waters. When the British */
@@ -16736,11 +16776,7 @@ bool CvUnitAI::AI_isWW2BoldFleet() const
 	{
 		return false;
 	}
-	CivilizationTypes eEngland = getWW2EnglandCiv();
-	if (eEngland == NO_CIVILIZATION || GET_PLAYER(getOwnerINLINE()).getCivilizationType() != eEngland)
-	{
-		return false;
-	}
+	// Build 17: any AI nation, not only the British (the England-only test is gone).
 	int iNeeded = GC.getDefineINT("WW2_AI_BOLD_FLEET_SHIPS");
 	if (iNeeded <= 0)
 	{
@@ -16755,13 +16791,36 @@ bool CvUnitAI::AI_isWW2BoldFleet() const
 		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->canAttack())
 		{
 			iCount++;
-			if (iCount >= iNeeded)
+		}
+	}
+	if (iCount < iNeeded)
+	{
+		return false;
+	}
+	// Build 17: and more warships here than the enemy warships it can see within 3 tiles (49 tiles).
+	int iEnemy = 0;
+	for (int iDX = -3; iDX <= 3; iDX++)
+	{
+		for (int iDY = -3; iDY <= 3; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isWater() || !pLoopPlot->isVisible(getTeam(), false))
 			{
-				return true;
+				continue;
+			}
+			pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->canAttack() && isEnemy(pLoopUnit->getTeam()) && !pLoopUnit->isInvisible(getTeam(), false))
+				{
+					iEnemy++;
+				}
 			}
 		}
 	}
-	return false;
+	return (iCount > iEnemy);
 }
 
 bool CvUnitAI::AI_ww2FleetSortie()
@@ -17121,6 +17180,13 @@ int CvUnitAI::AI_pillageValue(CvPlot* pPlot, int iBonusValueThreshold)
 	FAssert(canPillage(pPlot) || canAirBombAt(plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) || (getGroup()->getCargo() > 0));
 
 	if (!(pPlot->isOwned()))
+	{
+		return 0;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 17): land units capture enemy Forts and Radar Stations
+	// (AI_ww2CaptureClaim) instead of pillaging them.
+	if (getDomainType() == DOMAIN_LAND && isWW2ClaimImprovement(pPlot->getImprovementType()))
 	{
 		return 0;
 	}
@@ -19201,5 +19267,226 @@ bool CvUnitAI::AI_ww2Airlift()
 		return false;
 	}
 	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+/* WWII in the Pacific+ (Tigranes, build 17): invasion targets. Stock AI_assaultSeaTransport tried a  */
+/* path to every enemy coastal tile of the map. Now it gets this short list: the city tile and its   */
+/* coastal neighbours for each enemy coastal city within WW2_AI_ASSAULT_MAX_TURNS of the stack.      */
+/* Victory cities (isWW2Objective) get weight 4. Another city gets weight 1, and only when it is    */
+/* closer to an enemy victory city than the stack is now (a stepping stone), so the AI hops from    */
+/* island to island toward the objectives instead of sweeping every island. When the enemy holds no */
+/* victory city any more, every city in range counts with weight 1. One pass over enemy cities.     */
+void CvUnitAI::AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& apCandidates, std::vector<int>& aiWeights)
+{
+	int iMaxDist = std::max(1, GC.getDefineINT("WW2_AI_ASSAULT_MAX_TURNS")) * std::max(1, getGroup()->baseMoves());
+	int iVictoryWeight = std::max(1, GC.getDefineINT("WW2_AI_ASSAULT_VICTORY_WEIGHT"));
+	int iI, iJ, iLoop;
+	CvCity* pLoopCity;
+
+	// enemy victory cities, for the stepping-stone test
+	std::vector<CvPlot*> apObjectives;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive() || (kPlayer.isBarbarian() && !bBarbarian))
+		{
+			continue;
+		}
+		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->isWW2Objective() && isPotentialEnemy(pLoopCity->getTeam(), pLoopCity->plot()))
+			{
+				apObjectives.push_back(pLoopCity->plot());
+			}
+		}
+	}
+	int iHereToObjective = MAX_INT;
+	for (iJ = 0; iJ < (int)apObjectives.size(); iJ++)
+	{
+		iHereToObjective = std::min(iHereToObjective, stepDistance(getX_INLINE(), getY_INLINE(), apObjectives[iJ]->getX_INLINE(), apObjectives[iJ]->getY_INLINE()));
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive() || (kPlayer.isBarbarian() && !bBarbarian))
+		{
+			continue;
+		}
+		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			CvPlot* pCityPlot = pLoopCity->plot();
+			if (!pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()) || !isPotentialEnemy(pLoopCity->getTeam(), pCityPlot))
+			{
+				continue;
+			}
+			if (stepDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE()) > iMaxDist)
+			{
+				continue;
+			}
+			int iWeight = 1;
+			if (pLoopCity->isWW2Objective())
+			{
+				iWeight = iVictoryWeight;
+			}
+			else if (!apObjectives.empty())
+			{
+				int iCityToObjective = MAX_INT;
+				for (iJ = 0; iJ < (int)apObjectives.size(); iJ++)
+				{
+					iCityToObjective = std::min(iCityToObjective, stepDistance(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), apObjectives[iJ]->getX_INLINE(), apObjectives[iJ]->getY_INLINE()));
+				}
+				if (iCityToObjective >= iHereToObjective)
+				{
+					continue; // not on the way to a victory city
+				}
+			}
+			for (iJ = -1; iJ < NUM_DIRECTION_TYPES; iJ++)
+			{
+				CvPlot* pLoopPlot = (iJ < 0) ? pCityPlot : plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iJ);
+				if (pLoopPlot == NULL || !pLoopPlot->isCoastalLand())
+				{
+					continue;
+				}
+				if (std::find(apCandidates.begin(), apCandidates.end(), pLoopPlot) != apCandidates.end())
+				{
+					continue;
+				}
+				apCandidates.push_back(pLoopPlot);
+				aiWeights.push_back(iWeight);
+			}
+		}
+	}
+}
+
+/* WWII in the Pacific+ (Tigranes, build 17): when loaded transports sail, idle warships in the same */
+/* port join their stack (escorts, attack and reserve ships), at least 2, or 1 for every 2           */
+/* transports. Only ships with full moves and at least 70% health; never a carrier group's ship or a */
+/* ship with cargo. The ships joined are noted so they can leave again if no target is found. After  */
+/* a landing the stock code already releases attack and reserve ships to bombard, and an empty stack */
+/* back in its own waters splits up, so a stack joins only at a launch: no join-split loop.          */
+void CvUnitAI::AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined)
+{
+	if (isHuman() || isBarbarian() || !plot()->isCity())
+	{
+		return;
+	}
+	CvSelectionGroup* pGroup = getGroup();
+	int iTransports = pGroup->countNumUnitAIType(UNITAI_ASSAULT_SEA);
+	int iHave = pGroup->countNumUnitAIType(UNITAI_ATTACK_SEA) + pGroup->countNumUnitAIType(UNITAI_RESERVE_SEA) + pGroup->countNumUnitAIType(UNITAI_ESCORT_SEA);
+	int iWant = std::max(2, (iTransports + 1) / 2) - iHave;
+	if (iWant <= 0)
+	{
+		return;
+	}
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL && iWant > 0)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getGroup() == pGroup)
+		{
+			continue;
+		}
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || !pLoopUnit->canAttack() || pLoopUnit->isCargo() || pLoopUnit->hasCargo())
+		{
+			continue;
+		}
+		UnitAITypes eAI = pLoopUnit->AI_getUnitAIType();
+		if (eAI != UNITAI_ATTACK_SEA && eAI != UNITAI_RESERVE_SEA && eAI != UNITAI_ESCORT_SEA)
+		{
+			continue;
+		}
+		if (pLoopUnit->getGroup()->getHeadUnitAI() == UNITAI_CARRIER_SEA || pLoopUnit->getGroup()->getHeadUnitAI() == UNITAI_ASSAULT_SEA)
+		{
+			continue;
+		}
+		if (pLoopUnit->hasMoved() || !pLoopUnit->canMove() || pLoopUnit->getDamage() * 100 > pLoopUnit->maxHitPoints() * 30)
+		{
+			continue;
+		}
+		pLoopUnit->joinGroup(pGroup);
+		if (pLoopUnit->getGroup() == pGroup)
+		{
+			aiJoined.push_back(pLoopUnit->getID());
+			iWant--;
+		}
+	}
+}
+
+void CvUnitAI::AI_ww2ReleaseInvasionEscorts(const std::vector<int>& aiJoined)
+{
+	for (int iI = 0; iI < (int)aiJoined.size(); iI++)
+	{
+		CvUnit* pLoopUnit = GET_PLAYER(getOwnerINLINE()).getUnit(aiJoined[iI]);
+		if (pLoopUnit != NULL && pLoopUnit->getGroup() == getGroup() && pLoopUnit != this)
+		{
+			pLoopUnit->joinGroup(NULL);
+		}
+	}
+}
+
+/* WWII in the Pacific+ (Tigranes, build 17): the AI never walked a unit onto an empty enemy or      */
+/* unowned Fort or Radar Station to capture it, and pillaged them instead. A lone attack, counter or */
+/* pillage unit now looks within iMaxTurns for such a tile with no visible enemy on it and little    */
+/* danger around, not already picked by another of its units, and goes there. The tile search is a  */
+/* square of about 13x13 tiles of plain compares; a path is generated only for Fort/Radar tiles.     */
+bool CvUnitAI::AI_ww2CaptureClaim(int iMaxTurns)
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || !canFight() || isNoCapture())
+	{
+		return false;
+	}
+	if (getGroup()->getNumUnits() > 1)
+	{
+		return false; // one unit per tile; stacks keep their own plans
+	}
+	int iSearchRange = AI_searchRange(iMaxTurns);
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvPlot* pBestPlot = NULL;
+	int iBestTurns = MAX_INT;
+	for (int iDX = -iSearchRange; iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -iSearchRange; iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !isWW2ClaimImprovement(pLoopPlot->getImprovementType()) || pLoopPlot->isCity())
+			{
+				continue;
+			}
+			if (pLoopPlot->area() != area() || pLoopPlot->getOwnerINLINE() == getOwnerINLINE())
+			{
+				continue;
+			}
+			if (pLoopPlot->isOwned() && !GET_TEAM(getTeam()).isAtWar(pLoopPlot->getTeam()))
+			{
+				continue;
+			}
+			if (!pLoopPlot->isRevealed(getTeam(), false) || pLoopPlot->isVisibleEnemyUnit(this))
+			{
+				continue;
+			}
+			if (kOwner.AI_getPlotDanger(pLoopPlot, 1, false) > 1)
+			{
+				continue;
+			}
+			if (kOwner.AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_PILLAGE, getGroup()) > 0)
+			{
+				continue; // another of our units is already on its way
+			}
+			int iPathTurns;
+			if (!atPlot(pLoopPlot) && generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= iMaxTurns && iPathTurns < iBestTurns)
+			{
+				iBestTurns = iPathTurns;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_PILLAGE, pBestPlot);
 	return true;
 }

@@ -2881,9 +2881,13 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 
 	// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): a Radar Station or Fort keeps
 	// its tile with the nation that holds it, whatever the culture around it, until it is pillaged or destroyed.
+	// Build 17: that protects it only from other teams. If the holder's teammate or master wins the tile by
+	// culture, it goes to them, and getWW2ClaimHandover then gives it to the nearest city of the holder's
+	// team or master (a US-held Fort inside a British city's radius goes to Britain; Siam's go to Japan).
+	PlayerTypes eClaimHolder = NO_PLAYER;
 	if (isOwned() && isWW2ClaimImprovement(getImprovementType()))
 	{
-		return getOwnerINLINE();
+		eClaimHolder = getOwnerINLINE();
 	}
 
 	iBestCulture = 0;
@@ -2907,6 +2911,21 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 				}
 			}
 		}
+	}
+
+	if (eClaimHolder != NO_PLAYER)
+	{
+		PlayerTypes eClaimOwner = eClaimHolder;
+		if (eBestPlayer != NO_PLAYER && eBestPlayer != eClaimHolder)
+		{
+			TeamTypes eHolderTeam = GET_PLAYER(eClaimHolder).getTeam();
+			TeamTypes eBestTeam = GET_PLAYER(eBestPlayer).getTeam();
+			if (eBestTeam == eHolderTeam || GET_TEAM(eHolderTeam).isVassal(eBestTeam))
+			{
+				eClaimOwner = eBestPlayer;
+			}
+		}
+		return getWW2ClaimHandover(this, eClaimOwner);
 	}
 
 	if (!isCity())
@@ -5837,6 +5856,13 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 	int iBestYield;
 	int iYield;
 	int iI;
+
+	// WWII in the Pacific+ (Tigranes, build 17): Forts and Radar Stations give their Mine-like
+	// yield only on a tile with no feature (jungle, forest, swamp...). One compare, no loop.
+	if (isWW2ClaimImprovement(eImprovement) && getFeatureType() != NO_FEATURE)
+	{
+		return 0;
+	}
 
 	iYield = GC.getImprovementInfo(eImprovement).getYieldChange(eYield);
 

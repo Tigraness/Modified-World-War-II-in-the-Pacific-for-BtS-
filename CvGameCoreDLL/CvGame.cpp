@@ -439,6 +439,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iInitWonders = 0;
 	m_iAIAutoPlay = 0;
 	m_iWW2AutoPlayTurn = 0;
+	m_bWW2ClaimPassPending = false;
 
 	m_uiInitialTime = 0;
 
@@ -5639,6 +5640,13 @@ void CvGame::doTurn()
 
 	doUpdateCacheOnTurn();
 
+	// WWII in the Pacific+ (Tigranes, build 17): one map pass after a load, see doWW2ClaimOwnerPass
+	if (m_bWW2ClaimPassPending)
+	{
+		m_bWW2ClaimPassPending = false;
+		doWW2ClaimOwnerPass();
+	}
+
 	updateScore();
 
 	doDeals();
@@ -7808,6 +7816,10 @@ void CvGame::read(FDataStreamBase* pStream)
 	{
 		clearWW2RadarContacts();
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 17): give vassal and teammate Forts/Radar Stations to their
+	// master or teammate at the next turn (the map is not read yet here)
+	m_bWW2ClaimPassPending = true;
 }
 
 

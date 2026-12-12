@@ -9968,7 +9968,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			&& (!pNewPlot->isOwned() || GET_TEAM(getTeam()).isAtWar(pNewPlot->getTeam())))
 		{
 			PlayerTypes eOldRadarOwner = pNewPlot->getOwnerINLINE();
-			pNewPlot->setOwner(getOwnerINLINE(), false, true);
+			// Build 17: inside the radius of a teammate's or master's city, the capture goes to that city's owner.
+			pNewPlot->setOwner(getWW2ClaimHandover(pNewPlot, getOwnerINLINE()), false, true);
 			if (eOldRadarOwner != NO_PLAYER)
 			{
 				gDLL->getInterfaceIFace()->addMessage(eOldRadarOwner, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(pNewPlot->getImprovementType() == getWW2RadarImprovement() ? "TXT_KEY_WW2_RADAR_LOST" : "TXT_KEY_WW2_FORT_LOST"), "AS2D_CULTUREFLIP", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pNewPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);

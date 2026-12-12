@@ -6798,6 +6798,13 @@ void CvCity::changeBuildingDefense(int iChange)
 
 int CvCity::getBuildingBombardDefense() const
 {
+	// WWII in the Pacific+ (Tigranes, build 17): buildings' combined bombard defense is capped at
+	// WW2_MAX_BOMBARD_DEFENSE (75%), so a city can always be bombarded down, if slowly.
+	int iMax = GC.getDefineINT("WW2_MAX_BOMBARD_DEFENSE");
+	if (iMax > 0)
+	{
+		return std::min(iMax, m_iBuildingBombardDefense);
+	}
 	return m_iBuildingBombardDefense;
 }
 

@@ -258,7 +258,7 @@
 		<DefineName>WW2_SHIP_ESCAPE_MIN_HEALTH</DefineName>
 		<iDefineIntVal>34</iDefineIntVal>
 	</Define>
-	<!-- build 15: when the British AI has at least this many warships on one tile, its attack and reserve ships stay to fight instead of retreating, and an idle fleet sails (at most WW2_AI_FLEET_SORTIE_TURNS turns away) to guard the most threatened Allied port, or to raid the nearest enemy port. 0 turns this off. -->
+	<!-- build 15, any AI nation since build 17 (and only while it has more warships there than the enemy warships it sees within 3 tiles): when the AI has at least this many warships on one tile, its attack and reserve ships stay to fight instead of retreating, and an idle fleet sails (at most WW2_AI_FLEET_SORTIE_TURNS turns away) to guard the most threatened Allied port, or to raid the nearest enemy port. 0 turns this off. -->
 	<Define>
 		<DefineName>WW2_AI_BOLD_FLEET_SHIPS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
@@ -293,5 +293,20 @@
 	<Define>
 		<DefineName>WW2_ROUTE_BOMB_ROAD_PERCENT</DefineName>
 		<iDefineIntVal>41</iDefineIntVal>
+	</Define>
+	<!-- build 17: a city's buildings give at most this much bombard defense together (percent), so every city can be bombarded down, if slowly. 0 turns the cap off. -->
+	<Define>
+		<DefineName>WW2_MAX_BOMBARD_DEFENSE</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- build 17: AI invasion fleets only consider enemy coastal cities within this many turns of sailing (the stock AI tried every enemy coast on the map, which is too slow). -->
+	<Define>
+		<DefineName>WW2_AI_ASSAULT_MAX_TURNS</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<!-- build 17: an AI invasion values a victory city (WW2_GIFT_NEVER_CITIES) this many times more than another city; other cities are only chosen as stepping stones closer to an enemy victory city. -->
+	<Define>
+		<DefineName>WW2_AI_ASSAULT_VICTORY_WEIGHT</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
 </Civ4Defines>
