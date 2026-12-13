@@ -3,10 +3,11 @@
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
 Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
-WW2_Objectives.log and WW2_Captures.log, and from build 23 WW2_AirRaids.log) and the game's PythonDbg.log / PythonErr.log, and prints a
+WW2_Objectives.log and WW2_Captures.log, and from build 23 WW2_AirRaids.log) and the game's PythonDbg.log (from build 23 also
+each nation's economy every turn) / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
-transports that sailed empty, losses and kills, nations eliminated, and any Python errors. Missing logs
+transports that sailed empty, losses and kills, gold, research and production, nations eliminated, and any Python errors. Missing logs
 are skipped. Nothing is written except the optional output file.
 """
 
@@ -31,6 +32,10 @@ RE_DECISION = re.compile(r"turn (\d+) transport (\d+) at (-?\d+),(-?\d+) decisio
 RE_PLAN = re.compile(r"turn (\d+) plan (\d+) target (.+?) at (\d+),(\d+) owner (\d+)")
 RE_TRAINED = re.compile(r"turn (\d+) player (\d+) city (.+?) trained (.+?) \| unitAI (-?\d+) \| of this type on the tile (\d+)")
 RE_AIRRAID = re.compile(r"turn (\d+) player (\d+) (hangar|port) raid by (.+?) from \((-?\d+),(-?\d+)\) on (.+?) \((-?\d+),(-?\d+)\) owner (-?\d+): (intercepted|no target|destroyed|sunk|damaged|miss) (.+?) (-?\d+)%")
+RE_ECONOMY = re.compile(r"^PY:WW2 economy turn (\d+) player (\d+) (.+?) \|(.*)$")
+RE_FIELD = re.compile(r"([a-z]+) (-?\d+)")
+ECONOMY_STEP = 10           # turns between rows of the economy trend tables
+ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 
@@ -222,6 +227,49 @@ def main():
     if dead:
         w("Nations eliminated: %s." % ", ".join(who(p) for p in dead))
         w("")
+
+    w("## Economy (PythonDbg.log, build 23)")
+    economy = collections.defaultdict(dict)  # player -> turn -> fields
+    for line in dbg:
+        m = RE_ECONOMY.match(line)
+        if m:
+            names.setdefault(m.group(2), m.group(3))
+            economy[m.group(2)][int(m.group(1))] = dict((k, int(v)) for k, v in RE_FIELD.findall(m.group(4)))
+    if not economy:
+        w("No economy lines logged (they start with the build 23 Python of 12 Dec 2026).")
+    else:
+        w("End-of-turn figures: gold in the treasury, net gold per turn, beakers per turn, production of all cities.")
+        w("")
+        w("| Nation | Turns | Gold | Lowest gold | Net gold/turn | Turns losing gold | Tax / science | Beakers | Production | Cities | Units | Turns on strike |")
+        w("|---|---|---|---|---|---:|---|---|---|---|---|---:|")
+        for p in sorted(economy, key=lambda x: int(x)):
+            t = economy[p]
+            a, b = t[min(t)], t[max(t)]
+            low = min(t, key=lambda k: t[k].get("gold", 0))
+            arrow = lambda k: "%d -> %d" % (a.get(k, 0), b.get(k, 0))
+            w("| %s | %d-%d | %s | %d (T%d) | %s | %d | %d%% / %d%% | %s | %s | %s | %s | %d |" % (
+                who(p), min(t), max(t), arrow("gold"), t[low].get("gold", 0), low, arrow("net"),
+                sum(1 for k in t if t[k].get("net", 0) < 0), b.get("tax", 0), b.get("science", 0),
+                arrow("beakers"), arrow("production"), arrow("cities"), arrow("units"),
+                sum(t[k].get("strike", 0) for k in t)))
+        for p in ECONOMY_TREND:
+            t = economy.get(p)
+            if not t:
+                continue
+            w("")
+            w("%s by turn:" % who(p))
+            w("")
+            w("| Turn | Gold | Net | Income | Costs (units, cities) | Tax / science | Beakers | Commerce | Production | Cities | Pop | Units |")
+            w("|---:|---:|---:|---:|---|---|---:|---:|---:|---:|---:|---:|")
+            first, last = min(t), max(t)
+            for turn in sorted(k for k in t if (k - first) % ECONOMY_STEP == 0 or k == last):
+                e = t[turn]
+                g = lambda k: e.get(k, 0)
+                w("| %d | %d | %+d | %d | %d (%d, %d) | %d%% / %d%% | %d | %d | %d | %d | %d | %d |" % (
+                    turn, g("gold"), g("net"), g("income"), g("costs"), g("unitcost"), g("citycost"),
+                    g("tax"), g("science"), g("beakers"), g("commerce"), g("production"),
+                    g("cities"), g("pop"), g("units")))
+    w("")
 
     w("## Production (WW2_Production.log)")
     if prod is None:

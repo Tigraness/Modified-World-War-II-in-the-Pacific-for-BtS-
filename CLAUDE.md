@@ -72,6 +72,9 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - `Run Autorun.cmd` (mod root): double-click; asks for a number of turns and a save, runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
+- Economy data (build 23): ww2LogEconomy in CvWWIIEventManager.py prints a "PY:WW2 economy turn ..." line per
+  living nation each game turn into PythonDbg.log; the summary's Economy section reads it. The WW2_*.log
+  files come from the DLL and cover only the AI Allies (WW2_Production.log has no Japan lines).
 
 ## Working rules
 - Commit the unmodified original before changing anything; one fix per commit, with a

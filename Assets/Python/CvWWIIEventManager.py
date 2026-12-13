@@ -1276,6 +1276,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called at the end of each game turn, before the turn number goes up'
 		self.parent.onEndGameTurn(self, argsList)
 		iGameTurn = argsList[0]
+		self.ww2LogEconomy(iGameTurn)
 		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
 		# that turn right after this event, so say "done" now. A Ctrl+A or Pause stop lowers the target,
 		# so this also catches an autorun stopped by hand.
@@ -1285,6 +1286,31 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				ww2AutorunWriteStatus(self.szAutorunFolder, "done %d" % (iGameTurn + 1))
 				self.iAutorunTarget = 0
 				self.szAutorunFolder = None
+
+	def ww2LogEconomy(self, iGameTurn):
+		'Build 23 (Tigran: "we will need data in the future"): one line per living nation at the end of each game turn in PythonDbg.log (logging on in the ini), read by tools/autorun/summarize_logs.py. Gold in the treasury and net gold per turn, gold income, total costs with the unit and city parts, the tax and science sliders, beakers per turn, commerce and production of all cities, cities, population, units, and whether the nation is on strike (out of gold). Read only; an error never stops the turn.'
+		try:
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.isBarbarian():
+					continue
+				iStrike = 0
+				if pPlayer.isStrike():
+					iStrike = 1
+				CvUtil.pyPrint("WW2 economy turn %d player %d %s | gold %d net %d | income %d costs %d unitcost %d citycost %d | tax %d%% science %d%% beakers %d | commerce %d production %d | cities %d pop %d units %d | strike %d" % (
+					iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0),
+					pPlayer.getGold(), pPlayer.calculateGoldRate(),
+					pPlayer.getCommerceRate(CommerceTypes.COMMERCE_GOLD), pPlayer.calculateInflatedCosts(),
+					pPlayer.calculateUnitCost(), pPlayer.getTotalMaintenance(),
+					pPlayer.getCommercePercent(CommerceTypes.COMMERCE_GOLD),
+					pPlayer.getCommercePercent(CommerceTypes.COMMERCE_RESEARCH),
+					pPlayer.calculateResearchRate(TechTypes.NO_TECH),
+					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
+					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
+					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike))
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def ww2LuzonRecon(self, bOn):
 		'Build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): reconnaissance over northern Luzon. AI Japan sees every tile from Aparri (49,60) down to Manila (49,55), Lingayen Gulf and the coast around them (x 46-52, y 53-61), so its attack on Manila is planned from what is there. 63 tiles, changed once when turned on and once when turned off. The tag in the game script data keeps the two paired, also across saves, so the sight is never taken away twice.'
