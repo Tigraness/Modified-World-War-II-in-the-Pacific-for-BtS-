@@ -592,6 +592,10 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	std::vector<std::pair<CvPlot*, int> > aCover; // (base, range)
 	std::vector<int> aiCarrierAreas; // water areas with a carrier that carries a fighter
 	std::vector<std::pair<CvPlot*, int> > aPool; // (plot, class) ships free to join
+	// build 25: a free carrier near the port counts as air cover when one of our land-based fighters can fly
+	// to the port in one move (ww2BringFighters puts it aboard while the task force forms). In build 24 the
+	// Allied carriers sat in port with no fighter aboard, so no Allied task force formed before turn 86.
+	std::vector<CvPlot*> apPoolCarriers;
 	CvUnit* pLoopUnit;
 	for (pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
 	{
@@ -620,6 +624,10 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				if (iClass != WW2SHIP_TRANSPORT || pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA)
 				{
 					aPool.push_back(std::make_pair(pLoopUnit->plot(), iClass));
+				}
+				if (iClass == WW2SHIP_CARRIER)
+				{
+					apPoolCarriers.push_back(pLoopUnit->plot());
 				}
 			}
 		}
@@ -655,6 +663,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 
 	int iMinWarships = ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4);
 	std::vector<WW2TargetChoice> aChoices;
+	int iEnemyCities = 0, iNoPort = 0, iTooFar = 0, iNoPool = 0, iNoCover = 0; // build 25: why no new task force
 	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
 	{
 		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
@@ -670,6 +679,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			{
 				continue;
 			}
+			iEnemyCities++;
 			// nearest port in the same sea (from sea: the stack's position and its own port's sea)
 			CvCity* pBestPort = NULL;
 			int iBestDistance = MAX_INT;
@@ -704,6 +714,14 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			}
 			if (pBestPort == NULL || iBestDistance > iMaxRange)
 			{
+				if (pBestPort == NULL)
+				{
+					iNoPort++;
+				}
+				else
+				{
+					iTooFar++;
+				}
 				continue;
 			}
 			int iTargetIndex = ww2PlotIndex(pCityPlot);
@@ -733,6 +751,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				}
 				if (iWarships < iMinWarships || iTransports < 2)
 				{
+					iNoPool++;
 					continue;
 				}
 			}
@@ -746,8 +765,23 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				}
 			}
 			bool bCarrierCover = (std::find(aiCarrierAreas.begin(), aiCarrierAreas.end(), iBestArea) != aiCarrierAreas.end());
+			if (!bCarrierCover && bNeedPool)
+			{
+				// build 25: a free carrier near the port, and a land-based fighter that can fly to the port
+				bool bPoolCarrier = false;
+				for (size_t k = 0; k < apPoolCarriers.size() && !bPoolCarrier; k++)
+				{
+					bPoolCarrier = (apPoolCarriers[k]->getArea() == iBestArea
+						&& plotDistance(apPoolCarriers[k]->getX_INLINE(), apPoolCarriers[k]->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= iRecruitRange);
+				}
+				for (size_t k = 0; k < aCover.size() && bPoolCarrier && !bCarrierCover; k++)
+				{
+					bCarrierCover = (plotDistance(aCover[k].first->getX_INLINE(), aCover[k].first->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= aCover[k].second);
+				}
+			}
 			if (!bLandCover && !bCarrierCover)
 			{
+				iNoCover++;
 				continue;
 			}
 			int iScore = 1000;
@@ -795,6 +829,15 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	}
 	if (aChoices.empty())
 	{
+		if (bNeedPool)
+		{
+			// build 25: one line each try (every 3 turns) on why no new task force formed
+			CvString szLine;
+			szLine.Format("Turn %d (%s) %S: no new task force: %d ports, %d enemy coastal cities seen; %d in no port's sea, %d too far, %d short of free ships near the port (%d warships, 2 assault transports), %d without air cover\n",
+				GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+				kPlayer.getCivilizationShortDescription(), (int)apPorts.size(), iEnemyCities, iNoPort, iTooFar, iNoPool, iMinWarships, iNoCover);
+			gDLL->logMsg("WW2_TaskForce.log", szLine);
+		}
 		return false;
 	}
 	std::sort(aChoices.begin(), aChoices.end());
@@ -1126,6 +1169,100 @@ static void ww2LoadFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	}
 }
 
+// build 25: a forming task force with a carrier in its staging port calls up to two land-based fighters per
+// carrier from own cities within one flight of the port (they land there and ww2LoadFighters puts them aboard).
+// A city under threat keeps its last fighter. Cost: one pass over the nation's units per forming task force
+// with a carrier short of fighters in port.
+static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL || pStaging->getPlotCity() == NULL)
+	{
+		return;
+	}
+	int iWanted = 0;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pCarrier = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pCarrier == NULL || pCarrier->plot() != pStaging || ww2ShipClass(pCarrier) != WW2SHIP_CARRIER)
+		{
+			continue;
+		}
+		iWanted += 2;
+		std::vector<CvUnit*> aCargo;
+		pCarrier->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (ww2IsInterceptor(aCargo[j]))
+			{
+				iWanted--;
+			}
+		}
+	}
+	if (iWanted <= 0)
+	{
+		return;
+	}
+	CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pPlane = ::getUnit(pNode->m_data);
+		pNode = pStaging->nextUnitNode(pNode);
+		if (pPlane != NULL && pPlane->getOwnerINLINE() == kPlayer.getID() && !pPlane->isCargo() && ww2IsInterceptor(pPlane))
+		{
+			iWanted--; // already in port: ww2LoadFighters takes it
+		}
+	}
+	int iLoop;
+	for (CvUnit* pPlane = kPlayer.firstUnit(&iLoop); pPlane != NULL && iWanted > 0; pPlane = kPlayer.nextUnit(&iLoop))
+	{
+		if (!ww2IsInterceptor(pPlane) || pPlane->isCargo() || !pPlane->canMove() || pPlane->plot() == pStaging || !pPlane->plot()->isCity())
+		{
+			continue;
+		}
+		if (plotDistance(pPlane->getX_INLINE(), pPlane->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > pPlane->airRange())
+		{
+			continue;
+		}
+		CvCity* pBase = pPlane->plot()->getPlotCity();
+		if (pBase->AI_isDanger())
+		{
+			int iOthers = 0;
+			CLLNode<IDInfo>* pBaseNode = pPlane->plot()->headUnitNode();
+			while (pBaseNode != NULL)
+			{
+				CvUnit* pOther = ::getUnit(pBaseNode->m_data);
+				pBaseNode = pPlane->plot()->nextUnitNode(pBaseNode);
+				if (pOther != NULL && pOther != pPlane && pOther->getOwnerINLINE() == kPlayer.getID() && ww2IsInterceptor(pOther))
+				{
+					iOthers++;
+				}
+			}
+			if (iOthers == 0)
+			{
+				continue; // a threatened city keeps its last fighter
+			}
+		}
+		if (!pPlane->canMoveInto(pStaging))
+		{
+			continue;
+		}
+		if (pPlane->getGroup()->getNumUnits() > 1)
+		{
+			pPlane->joinGroup(NULL);
+		}
+		pPlane->getGroup()->clearMissionQueue();
+		pPlane->getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		if (pPlane->plot() == pStaging)
+		{
+			iWanted--;
+			CvString szText;
+			szText.Format("%S flies to %s for the carriers", pPlane->getName().GetCString(), ww2CityText(pStaging).GetCString());
+			kPlayer.AI_ww2TaskForceLog(kTF, szText);
+		}
+	}
+}
+
 static void ww2SetState(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, int iState, const char* szWhy)
 {
 	kTF.iState = iState;
@@ -1287,6 +1424,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				}
 				ww2Recruit(*this, kTF);
 				ww2LoadTroops(*this, kTF);
+				ww2BringFighters(*this, kTF);
 				ww2LoadFighters(*this, kTF);
 				pFlag = ww2Flagship(*this, kTF);
 				if (pFlag == NULL)
