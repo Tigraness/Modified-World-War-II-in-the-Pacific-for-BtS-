@@ -320,7 +320,54 @@ static int ww2SeenDefenders(const CvPlot* pPlot, TeamTypes eTeam)
 	return iCount;
 }
 
+// build 26: the strength of the troops aboard the task force's transports, and of the defenders the team sees in
+// the target (with the city's and the tile's defense bonuses, so the bombardment counts); -1 when not seen
+static int ww2TroopStrength(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF)
+{
+	int iStrength = 0;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT || !pUnit->hasCargo())
+		{
+			continue;
+		}
+		std::vector<CvUnit*> aCargo;
+		pUnit->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (aCargo[j]->getDomainType() == DOMAIN_LAND && aCargo[j]->canAttack())
+			{
+				iStrength += aCargo[j]->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+	return iStrength;
+}
+
+static int ww2DefenderStrength(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (!pPlot->isVisible(eTeam, false))
+	{
+		return -1;
+	}
+	int iStrength = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canDefend()
+			&& atWar(pLoopUnit->getTeam(), eTeam) && !pLoopUnit->isInvisible(eTeam, false))
+		{
+			iStrength += pLoopUnit->currCombatStr(pPlot, NULL);
+		}
+	}
+	return iStrength;
+}
+
 static bool ww2HasEnemyUnit(const CvPlot* pPlot, PlayerTypes ePlayer)
+
 {
 	return pPlot->isVisibleEnemyUnit(ePlayer);
 }
@@ -2118,14 +2165,45 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 						ww2SetState(*this, kTF, WW2TF_RETURNING, "no troops aboard to land, back to port");
 						break;
 					}
+					// build 26 (Tigran: build 25 task forces landed at Palembang, Calcutta and Singapore while the
+					// defenses still stood, and lost the troops): the troops land only once the bombardment has
+					// brought the city's defense down to 0 and they are strong enough for the defenders seen
+					// (WW2_AI_TF_LANDING_RATIO percent). If the defenses hold for WW2_AI_TF_SOFTEN_MAX turns, the
+					// task force picks a nearer target (within WW2_AI_TF_RETARGET_RANGE tiles, not this one); a
+					// second time, it goes home.
 					int iDefense = pTargetCity->getDefenseModifier(false);
 					int iMin = ww2Define("WW2_AI_TF_SOFTEN_TURNS", 2);
-					if (kTF.iSoftenTurns >= iMin + 1 || (kTF.iSoftenTurns >= iMin && iDefense == 0))
+					int iTroopStr = ww2TroopStrength(*this, kTF);
+					int iDefenderStr = ww2DefenderStrength(pTarget, getTeam());
+					int iRatio = ww2Define("WW2_AI_TF_LANDING_RATIO", 100);
+					bool bStrongEnough = (iDefenderStr < 0 || iTroopStr * 100 >= iDefenderStr * iRatio);
+					if (kTF.iSoftenTurns >= iMin && iDefense == 0 && bStrongEnough)
 					{
 						CvString szText;
-						szText.Format("bombarded %d turns, defense now %d, defenders seen %d: LANDING", kTF.iSoftenTurns, iDefense, ww2SeenDefenders(pTarget, getTeam()));
+						szText.Format("bombarded %d turns, defense now %d, defenders seen %d (strength %d, troops %d): LANDING", kTF.iSoftenTurns, iDefense,
+							ww2SeenDefenders(pTarget, getTeam()), iDefenderStr, iTroopStr);
 						ww2SetState(*this, kTF, WW2TF_LANDING, szText);
 					}
+					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5))
+					{
+						CvString szText;
+						szText.Format("bombarded %d turns, defenses hold (defense %d, defenders' strength %d, troops %d, %d%% needed)", kTF.iSoftenTurns, iDefense,
+							iDefenderStr, iTroopStr, iRatio);
+						AI_ww2TaskForceLog(kTF, szText);
+						int iOldTarget = kTF.iTargetPlot;
+						if (!(kTF.iFlags & WW2TF_FLAG_RETARGETED) && pFlag != NULL
+							&& ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, iOldTarget, ww2Define("WW2_AI_TF_RETARGET_RANGE", 12)))
+						{
+							kTF.iFlags |= WW2TF_FLAG_RETARGETED;
+							kTF.iLaunchTurn = iTurn;
+							ww2SetState(*this, kTF, WW2TF_SAILING, "a nearer target instead");
+						}
+						else
+						{
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "no nearer target, back to port");
+						}
+					}
+
 				}
 				else if (kTF.iState == WW2TF_LANDING)
 				{
@@ -2143,6 +2221,8 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			{
 				ww2SetState(*this, kTF, WW2TF_FORMING, "in port, forming again");
 				kTF.iIdleTurns = 0;
+				kTF.iFlags &= ~WW2TF_FLAG_RETARGETED;
+
 			}
 			break;
 

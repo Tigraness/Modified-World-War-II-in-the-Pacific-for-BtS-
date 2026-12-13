@@ -522,11 +522,27 @@
 		<DefineName>WW2_AI_TF_GOAL_TURNS</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
-	<!-- build 24: turns of bombardment and air strikes before the troops land (one more if the city still has defense). -->
+	<!-- build 24: turns of bombardment and air strikes before the troops land. Build 26: at least this many, and the troops land only once the city's defense is 0. -->
 	<Define>
 		<DefineName>WW2_AI_TF_SOFTEN_TURNS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 26: the troops aboard must have this percent of the strength of the defenders seen in the target before they land. -->
+	<Define>
+		<DefineName>WW2_AI_TF_LANDING_RATIO</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<!-- build 26: if the defenses still hold after this many turns of bombardment, the task force picks a nearer target (once), else goes home. -->
+	<Define>
+		<DefineName>WW2_AI_TF_SOFTEN_MAX</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- build 26: the nearer target is at most this many tiles from where the task force is. -->
+	<Define>
+		<DefineName>WW2_AI_TF_RETARGET_RANGE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+
 	<!-- build 24: turns the landing may take before the task force goes home. -->
 	<Define>
 		<DefineName>WW2_AI_TF_LANDING_TURNS</DefineName>
