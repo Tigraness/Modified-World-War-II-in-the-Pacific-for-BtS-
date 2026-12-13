@@ -31,11 +31,12 @@ RE_CAPTURE = re.compile(r"turn (\d+) \((.+?)\) city (.+?) at (\d+),(\d+) from (\
 RE_DECISION = re.compile(r"turn (\d+) transport (\d+) at (-?\d+),(-?\d+) decision (.+?) \| city (.+?) \((-?\d+),(-?\d+)\) \| (.*)$")
 RE_PLAN = re.compile(r"turn (\d+) plan (\d+) target (.+?) at (\d+),(\d+) owner (\d+)")
 RE_TRAINED = re.compile(r"turn (\d+) player (\d+) city (.+?) trained (.+?) \| unitAI (-?\d+) \| of this type on the tile (\d+)")
-RE_AIRRAID = re.compile(r"turn (\d+) player (\d+) (hangar|port) raid by (.+?) from \((-?\d+),(-?\d+)\) on (.+?) \((-?\d+),(-?\d+)\) owner (-?\d+): (intercepted|no target|destroyed|sunk|damaged|miss) (.+?) (-?\d+)%")
+RE_AIRRAID = re.compile(r"turn (\d+) player (\d+) (hangar|port) raid by (.+?) from \((-?\d+),(-?\d+)\) on (.+?) \((-?\d+),(-?\d+)\) owner (-?\d+): (intercepted|no target|destroyed|sunk|damaged|miss) (.+?) (-?\d+)%?\s*$")
 RE_ECONOMY = re.compile(r"^PY:WW2 economy turn (\d+) player (\d+) (.+?) \|(.*)$")
 RE_FIELD = re.compile(r"([a-z]+) (-?\d+)")
 ECONOMY_STEP = 10           # turns between rows of the economy trend tables
 ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
+RE_AIRRAID_LOOSE = re.compile(r"turn\s+(\d+)\s+player\s+(\d+)\s+(hangar|port)\s+raid(?:.*?\bon\s+(.+?)\s+\()?(?:.*?:\s+(intercepted|no target|destroyed|sunk|damaged|miss)\b)?", re.I)
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 
@@ -406,22 +407,62 @@ def main():
         outcomes = collections.defaultdict(collections.Counter)   # (player, kind) -> outcome counts
         targets = collections.defaultdict(collections.Counter)    # (player, kind) -> target city counts
         first = {}
+        unread = []
         for line in raids:
             m = RE_AIRRAID.search(line)
-            if not m:
+            if m:
+                key = (m.group(2), m.group(3))
+                outcomes[key][m.group(11)] += 1
+                targets[key][m.group(7).strip()] += 1
+                first.setdefault(key, int(m.group(1)))
                 continue
-            key = (m.group(2), m.group(3))
-            outcomes[key][m.group(11)] += 1
-            targets[key][m.group(7).strip()] += 1
-            first.setdefault(key, int(m.group(1)))
+            # build 24: the build 23 runs said "No raids logged" though Japan flew 85-113 raids a game. A looser
+            # reading counts any raid line the full pattern misses (names with odd characters, a cut line).
+            m = RE_AIRRAID_LOOSE.search(line)
+            if m:
+                key = (m.group(2), m.group(3))
+                outcomes[key][m.group(5) or "unread"] += 1
+                targets[key][(m.group(4) or "?").strip()] += 1
+                first.setdefault(key, int(m.group(1)))
+            elif line.strip():
+                unread.append(line)
         if not outcomes:
-            w("No raids logged.")
+            w("No raids logged (%d lines in the file)." % len(raids))
+        if unread:
+            w("- %d lines not read as raids; the first: %s" % (len(unread), unread[0][:200]))
         for key in sorted(outcomes, key=lambda k: (int(k[0]), k[1])):
             c = outcomes[key]
             w("- %s, %s raids: %d (first on turn %d): %s. Main targets: %s." % (
                 who(key[0]), key[1], sum(c.values()), first[key],
                 ", ".join("%s %d" % kv for kv in c.most_common()),
                 ", ".join("%s %d" % kv for kv in targets[key].most_common(5))))
+    w("")
+
+    tf = read_lines(folder, "WW2_TaskForce.log")
+    w("## Task forces (WW2_TaskForce.log, build 24)")
+    if tf is None:
+        w("WW2_TaskForce.log not found (no task force formed, or a build before 24).")
+    else:
+        counts = collections.defaultdict(collections.Counter)  # nation -> event counts
+        taken = []
+        for line in tf:
+            m = re.search(r"Turn (\d+) \(([^)]*)\) (.+?) TF(\d+) \[(\w+)\]: (.*)", line)
+            if not m:
+                continue
+            nation, text_ = m.group(3), m.group(6)
+            for word, label in (("new task force", "formed"), ("SAILS", "sailed"), ("arrived at", "arrived"),
+                                ("LANDING", "landed"), ("TAKEN", "took a city"), ("back to port", "turned home"),
+                                ("disbanded", "disbanded"), ("lost", "ships lost")):
+                if word in text_:
+                    counts[nation][label] += 1
+            if "TAKEN" in text_:
+                taken.append("%s TF%s turn %s (%s): %s" % (nation, m.group(4), m.group(1), m.group(2), text_))
+        if not counts:
+            w("No task force lines (%d lines in the file)." % len(tf))
+        for nation in sorted(counts):
+            w("- %s: %s." % (nation, ", ".join("%s %d" % kv for kv in counts[nation].most_common())))
+        for t in taken:
+            w("- " + t)
     w("")
 
     text = "\n".join(out)
