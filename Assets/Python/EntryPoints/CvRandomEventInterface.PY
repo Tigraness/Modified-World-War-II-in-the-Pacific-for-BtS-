@@ -8042,7 +8042,8 @@ def applyMusashi(argsList):
 ###### Ko-hyoteki midget submarine raids (build 26) ######
 # Midget submarines are built by human players only (CvCity::canTrain), so when Japan is AI the three historical
 # raids come as events for the nation that was hit: Pearl Harbor (flavour only, as none of the five did harm),
-# and Sydney and Diego Suarez in Late May 1942. One-off checks on a single turn: no cost over the game.
+# and Sydney in Late May 1942. One-off checks on a single turn: no cost over the game. (The Diego Suarez raid
+# was dropped in the build 26 patch: Madagascar is not on the map.)
 
 def ww2JapanIsAI():
 	pJapan = gc.getPlayer(0)
@@ -8074,26 +8075,6 @@ def applyMidgetSydney(argsList):
 				pTarget = unit
 	if pTarget != None:
 		pTarget.setDamage(max(pTarget.getDamage(), 70), 0)
-
-def canTriggerMidgetDiego(argsList):
-	kTriggeredData = argsList[0]
-	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer != 2 or not ww2JapanIsAI():
-		return false
-	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(2).getTeam())
-
-def applyMidgetDiego(argsList):
-	kTriggeredData = argsList[1]
-	player = gc.getPlayer(kTriggeredData.ePlayer)
-	lClasses = [gc.getInfoTypeForString(szClass) for szClass in ("UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")]
-	pTarget = None
-	(unit, iter) = player.firstUnit(false)
-	while unit:
-		if unit.getUnitClassType() in lClasses and unit.plot().isCity():
-			if pTarget == None or unit.baseCombatStr() > pTarget.baseCombatStr():
-				pTarget = unit
-		(unit, iter) = player.nextUnit(iter, false)
-	if pTarget != None:
-		pTarget.setDamage(max(pTarget.getDamage(), 50), 0)
 
 
 ###### Japanese Carrier Commissioned - Shinano, 19 November 1944 (build 26) ######
