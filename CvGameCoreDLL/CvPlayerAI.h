@@ -10,6 +10,42 @@
 
 class CvEventTriggerInfo;
 
+// WWII in the Pacific+ (Tigranes, build 24): an AI task force. A few warships of each class sail with assault
+// transports as one stack, from a staging port to one target after another (see CvWW2TaskForce.cpp). Saved.
+enum WW2TaskForceStates
+{
+	WW2TF_FORMING = 0,		// members gather in the staging port, transports load troops
+	WW2TF_SAILING,			// the stack sails to the water tile next to the target
+	WW2TF_SOFTENING,		// ships bombard and carrier planes strike; the troops stay aboard
+	WW2TF_LANDING,			// troops land next to the target (Marines attack from the ships), ships keep firing
+	WW2TF_RETURNING,		// back to the staging port, then forming again
+};
+
+struct CvWW2TaskForce
+{
+	int iID;
+	int iState;
+	int iTargetPlot;		// plot index of the target city, -1 none
+	int iStagingPlot;		// plot index of the staging port
+	int iBombardPlot;		// water tile next to the target the stack sails to
+	int iLandingPlot;		// land tile next to the target and the bombard tile, -1 none
+	int iFormTurn;			// turn the current forming (or the whole cycle) began
+	int iStateTurn;			// turn the current state began
+	int iLaunchTurn;		// turn it sailed
+	int iSoftenTurns;		// turns of bombardment done at this target
+	int iLastSoftenTurn;
+	int iLaunchWarships;	// warships when it sailed (it turns back below half)
+	int iFlagID;			// unit id of the flagship, -1 none
+	int iIdleTurns;			// turns with no target or no path
+	int iAttackTurn;		// turn of the attacks counted in iAttacks
+	int iAttacks;
+	std::vector<int> aiMembers;	// unit ids of all its ships (submarines included, they sail ahead on their own)
+
+	CvWW2TaskForce() : iID(-1), iState(WW2TF_FORMING), iTargetPlot(-1), iStagingPlot(-1), iBombardPlot(-1), iLandingPlot(-1),
+		iFormTurn(0), iStateTurn(0), iLaunchTurn(-1), iSoftenTurns(0), iLastSoftenTurn(-1), iLaunchWarships(0), iFlagID(-1),
+		iIdleTurns(0), iAttackTurn(-1), iAttacks(0) {}
+};
+
 class CvPlayerAI : public CvPlayer
 {
 
@@ -101,6 +137,18 @@ public:
 	int AI_ww2WantedEscorts(int iHulls) const;
 	// WWII in the Pacific+ (Tigranes, build 18): an AI with no Oil starts the Synthetic Oil Plant as soon as it can
 	void AI_ww2SyntheticFuel();
+	// WWII in the Pacific+ (Tigranes, build 24): task forces (CvWW2TaskForce.cpp)
+	bool AI_ww2UsesTaskForces() const;
+	void AI_ww2DoTaskForces();
+	int AI_ww2TaskForceIndex(const CvUnit* pUnit) const;	// index of the task force the ship belongs to, -1 none
+	CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex);
+	const CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex) const;
+	int AI_ww2NumTaskForces() const;
+	CvCity* AI_ww2TaskForceTroopPort(const CvArea* pWaterArea = NULL) const;	// staging port of a forming task force short of troops
+	CvCity* AI_ww2TroopFront() const;	// where landing troops are flown (task force port, Japan's New Guinea front, US front port)
+	void AI_ww2TaskForceLog(const CvWW2TaskForce& kTF, const char* szText) const;
+	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR
+	void AI_ww2AlliedSupply();
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bIgnoreCost = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 	void AI_chooseFreeTech();
@@ -377,6 +425,10 @@ protected:
 	mutable int m_iWW2NavalThreatTurn;	// build 21: enemy warships seen near the front target, once per turn
 	mutable int m_iWW2NavalThreat;
 	mutable int m_iStrategyHashCacheTurn;
+	// build 24: task forces (saved, uiFlag 1)
+	std::vector<CvWW2TaskForce> m_aWW2TaskForces;
+	int m_iWW2NextTaskForceID;
+	int m_iWW2TaskForceTryTurn;	// last turn a new task force was looked for (not saved)
 	
 	
 	mutable int m_iAveragesCacheTurn;

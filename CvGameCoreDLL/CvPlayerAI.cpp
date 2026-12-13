@@ -184,6 +184,9 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iWW2NavalThreat = 0;
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();
+	m_aWW2TaskForces.clear(); // build 24
+	m_iWW2NextTaskForceID = 0;
+	m_iWW2TaskForceTryTurn = -100;
 
 	for (iI = 0; iI < NUM_UNITAI_TYPES; iI++)
 	{
@@ -372,6 +375,8 @@ void CvPlayerAI::AI_doTurnPost()
 
 	AI_doDiplo();
 
+	AI_ww2AlliedSupply(); // build 24: Allied resource gifts and trade with the USSR
+
 	AI_doSplit();
 
 
@@ -402,6 +407,9 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	{
 		return;
 	}
+
+	// WW2 build 24: task forces (CvWW2TaskForce.cpp) update their rosters, targets and states before any unit moves
+	AI_ww2DoTaskForces();
 
 	// WW2 build 23: before any unit moves, the AI US notes what it sees in its first invasion target. A scout
 	// that reached the target last turn is still next to it now, so its reading is kept even if the ship's own
@@ -11369,71 +11377,9 @@ void CvPlayerAI::AI_doDiplo()
 							}
 						}
 
-						// WW2 build 20: an AI Britain sends an AI America its spare food and its spare
-						// iron, coal, aluminum and oil (the resources General Mills and Ford use),
-						// the way human UK players feed the US. Britain always keeps one copy, and
-						// each export lowers its spare count, so this stops by itself. One deal per turn.
-						{
-							static int s_iWW2CivEngland = -2;
-							static int s_iWW2CivAmerica = -2;
-							static int s_aiWW2GiftCorps[2] = {-1, -1};
-							if (s_iWW2CivEngland == -2)
-							{
-								s_iWW2CivEngland = GC.getInfoTypeForString("CIVILIZATION_ENGLAND");
-								s_iWW2CivAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA");
-								s_aiWW2GiftCorps[0] = GC.getInfoTypeForString("CORPORATION_1"); // General Mills
-								s_aiWW2GiftCorps[1] = GC.getInfoTypeForString("CORPORATION_4"); // Ford
-							}
-							CvPlayerAI& kWW2US = GET_PLAYER((PlayerTypes)iI);
-							if ((s_iWW2CivEngland >= 0) && (s_iWW2CivAmerica >= 0)
-								&& (getCivilizationType() == (CivilizationTypes)s_iWW2CivEngland)
-								&& (kWW2US.getCivilizationType() == (CivilizationTypes)s_iWW2CivAmerica)
-								&& !kWW2US.isHuman()
-								&& (kWW2US.getTeam() != getTeam())
-								&& !GET_TEAM(getTeam()).isAtWar(kWW2US.getTeam())
-								&& canContact((PlayerTypes)iI))
-							{
-								ourList.clear();
-								theirList.clear();
-								for (int iCorpPick = 0; iCorpPick < 2; iCorpPick++)
-								{
-									if (s_aiWW2GiftCorps[iCorpPick] < 0)
-									{
-										continue;
-									}
-									CvCorporationInfo& kCorp = GC.getCorporationInfo((CorporationTypes)s_aiWW2GiftCorps[iCorpPick]);
-									for (int iReq = 0; iReq < GC.getNUM_CORPORATION_PREREQ_BONUSES(); iReq++)
-									{
-										BonusTypes eWW2Bonus = (BonusTypes)kCorp.getPrereqBonus(iReq);
-										if (eWW2Bonus == NO_BONUS || getNumTradeableBonuses(eWW2Bonus) <= 1)
-										{
-											continue;
-										}
-										bool bWW2Listed = false;
-										for (pNode = ourList.head(); pNode; pNode = ourList.next(pNode))
-										{
-											if (pNode->m_data.m_iData == eWW2Bonus)
-											{
-												bWW2Listed = true;
-											}
-										}
-										if (bWW2Listed)
-										{
-											continue;
-										}
-										setTradeItem(&item, TRADE_RESOURCES, eWW2Bonus);
-										if (canTradeItem((PlayerTypes)iI, item, false))
-										{
-											ourList.insertAtEnd(item);
-										}
-									}
-								}
-								if (ourList.getLength() > 0)
-								{
-									GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
-								}
-							}
-						}
+						// WW2 build 20 put an AI Britain -> AI America resource gift here. It never ran: this branch is for
+						// other teams, and the US, the Commonwealth and the Dutch share one team. Build 24 moved it to
+						// AI_ww2AlliedSupply (called from AI_doTurnPost).
 
 						if (canContact((PlayerTypes)iI) && AI_isWillingToTalk((PlayerTypes)iI))
 						{
@@ -12876,6 +12822,44 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
 	pStream->Read(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
+
+	// WWII in the Pacific+ (Tigranes, build 24): AI task forces. Saves from build 23 and older (flag 0) have
+	// none; their task forces form anew.
+	m_aWW2TaskForces.clear();
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iWW2NextTaskForceID);
+		pStream->Read(&m_iWW2TaskForceTryTurn);
+		int iNum = 0;
+		pStream->Read(&iNum);
+		for (int iT = 0; iT < iNum; iT++)
+		{
+			CvWW2TaskForce kTF;
+			pStream->Read(&kTF.iID);
+			pStream->Read(&kTF.iState);
+			pStream->Read(&kTF.iTargetPlot);
+			pStream->Read(&kTF.iStagingPlot);
+			pStream->Read(&kTF.iBombardPlot);
+			pStream->Read(&kTF.iLandingPlot);
+			pStream->Read(&kTF.iFormTurn);
+			pStream->Read(&kTF.iStateTurn);
+			pStream->Read(&kTF.iLaunchTurn);
+			pStream->Read(&kTF.iSoftenTurns);
+			pStream->Read(&kTF.iLastSoftenTurn);
+			pStream->Read(&kTF.iLaunchWarships);
+			pStream->Read(&kTF.iFlagID);
+			pStream->Read(&kTF.iIdleTurns);
+			int iMembers = 0;
+			pStream->Read(&iMembers);
+			for (int iM = 0; iM < iMembers; iM++)
+			{
+				int iUnit = -1;
+				pStream->Read(&iUnit);
+				kTF.aiMembers.push_back(iUnit);
+			}
+			m_aWW2TaskForces.push_back(kTF);
+		}
+	}
 }
 
 
@@ -12887,7 +12871,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 {
 	CvPlayer::write(pStream);	// write base class data first
 
-	uint uiFlag=0;
+	uint uiFlag=1; // build 24: 1 = task forces saved
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iPeaceWeight);
@@ -12949,6 +12933,34 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
 	pStream->Write(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
+
+	// build 24: AI task forces (flag 1)
+	pStream->Write(m_iWW2NextTaskForceID);
+	pStream->Write(m_iWW2TaskForceTryTurn);
+	pStream->Write((int)m_aWW2TaskForces.size());
+	for (size_t iT = 0; iT < m_aWW2TaskForces.size(); iT++)
+	{
+		const CvWW2TaskForce& kTF = m_aWW2TaskForces[iT];
+		pStream->Write(kTF.iID);
+		pStream->Write(kTF.iState);
+		pStream->Write(kTF.iTargetPlot);
+		pStream->Write(kTF.iStagingPlot);
+		pStream->Write(kTF.iBombardPlot);
+		pStream->Write(kTF.iLandingPlot);
+		pStream->Write(kTF.iFormTurn);
+		pStream->Write(kTF.iStateTurn);
+		pStream->Write(kTF.iLaunchTurn);
+		pStream->Write(kTF.iSoftenTurns);
+		pStream->Write(kTF.iLastSoftenTurn);
+		pStream->Write(kTF.iLaunchWarships);
+		pStream->Write(kTF.iFlagID);
+		pStream->Write(kTF.iIdleTurns);
+		pStream->Write((int)kTF.aiMembers.size());
+		for (size_t iM = 0; iM < kTF.aiMembers.size(); iM++)
+		{
+			pStream->Write(kTF.aiMembers[iM]);
+		}
+	}
 }
 
 
@@ -17710,6 +17722,238 @@ bool CvPlayerAI::AI_isWW2America() const
 		s_iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
 	}
 	return (s_iAmerica >= 0 && !isHuman() && !isBarbarian() && getCivilizationType() == (CivilizationTypes)s_iAmerica);
+}
+
+/* WWII in the Pacific+ (Tigranes, build 24, Tigran: "mimic what humans do for US"). Human Commonwealth   */
+/* and Dutch players feed the US resources; the AI never did (the build 20 gift sat in the other-team    */
+/* branch of AI_doDiplo, and the US, the Commonwealth and the Dutch are one team). Now, AI players only:  */
+/*  - the Commonwealth keeps two of each grain (wheat, corn, rice: General Mills) and sends the rest to  */
+/*    the US, with its spare iron, coal, aluminum and oil (Ford) beyond one copy;                         */
+/*  - the US sends the Commonwealth one Corn when it has none;                                           */
+/*  - the Dutch send the US every copy of every corporation resource, and their spare luxuries;          */
+/*  - the US and the Commonwealth swap one spare resource each with the USSR when Stalin would agree.    */
+/* One deal per giver per turn; deals between teammates are never cancelled by the AI. Logged in          */
+/* WW2_AlliedSupply.log. Cost: one pass over the resource types per AI player of these four nations.      */
+void CvPlayerAI::AI_ww2AlliedSupply()
+{
+	if (isHuman() || isBarbarian() || !isAlive())
+	{
+		return;
+	}
+	static int s_iEngland = -2, s_iAmerica = -2, s_iDutch = -2, s_iRussia = -2;
+	static int s_iWheat = -1, s_iCorn = -1, s_iRice = -1;
+	static std::vector<int> s_aiCorpBonuses;
+	static std::vector<int> s_aiFordBonuses;
+	if (s_iEngland == -2)
+	{
+		s_iEngland = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+		s_iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		s_iDutch = GC.getInfoTypeForString("CIVILIZATION_NETHERLANDS", true);
+		s_iRussia = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+		s_iWheat = GC.getInfoTypeForString("BONUS_WHEAT", true);
+		s_iCorn = GC.getInfoTypeForString("BONUS_CORN", true);
+		s_iRice = GC.getInfoTypeForString("BONUS_RICE", true);
+		for (int iCorp = 0; iCorp < GC.getNumCorporationInfos(); iCorp++)
+		{
+			CvCorporationInfo& kCorp = GC.getCorporationInfo((CorporationTypes)iCorp);
+			bool bFord = (CvString(kCorp.getType()) == CvString("CORPORATION_4"));
+			for (int iReq = 0; iReq < GC.getNUM_CORPORATION_PREREQ_BONUSES(); iReq++)
+			{
+				int iBonus = kCorp.getPrereqBonus(iReq);
+				if (iBonus < 0)
+				{
+					continue;
+				}
+				if (std::find(s_aiCorpBonuses.begin(), s_aiCorpBonuses.end(), iBonus) == s_aiCorpBonuses.end())
+				{
+					s_aiCorpBonuses.push_back(iBonus);
+				}
+				if (bFord && std::find(s_aiFordBonuses.begin(), s_aiFordBonuses.end(), iBonus) == s_aiFordBonuses.end())
+				{
+					s_aiFordBonuses.push_back(iBonus);
+				}
+			}
+		}
+	}
+	CivilizationTypes eCiv = getCivilizationType();
+	bool bEngland = (s_iEngland >= 0 && eCiv == (CivilizationTypes)s_iEngland);
+	bool bAmerica = (s_iAmerica >= 0 && eCiv == (CivilizationTypes)s_iAmerica);
+	bool bDutch = (s_iDutch >= 0 && eCiv == (CivilizationTypes)s_iDutch);
+	if (!bEngland && !bAmerica && !bDutch)
+	{
+		return;
+	}
+
+	// Tigran: "Pearl Harbor is the closest frontline American manpower city for Marine upgrades, so we need
+	// Academy there". The scenario file now starts it there (it was in San Francisco). Games already started
+	// from the old file (the turn 22 autorun save): in the first two turns the AI US moves it to Pearl Harbor.
+	if (bAmerica && GC.getGameINLINE().getGameTurn() <= 23)
+	{
+		static int s_iAcademy = -2;
+		if (s_iAcademy == -2)
+		{
+			s_iAcademy = GC.getInfoTypeForString("BUILDING_MILITARY_ACADEMY", true);
+		}
+		CvPlot* pPearl = GC.getMapINLINE().plot(125, 63);
+		CvCity* pPearlCity = (pPearl != NULL) ? pPearl->getPlotCity() : NULL;
+		if (s_iAcademy >= 0 && pPearlCity != NULL && pPearlCity->getOwnerINLINE() == getID() && pPearlCity->getNumRealBuilding((BuildingTypes)s_iAcademy) == 0)
+		{
+			int iCityLoop;
+			for (CvCity* pLoopCity = firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = nextCity(&iCityLoop))
+			{
+				if (pLoopCity != pPearlCity && pLoopCity->getNumRealBuilding((BuildingTypes)s_iAcademy) > 0)
+				{
+					pLoopCity->setNumRealBuilding((BuildingTypes)s_iAcademy, 0);
+					pPearlCity->setNumRealBuilding((BuildingTypes)s_iAcademy, 1);
+					CvString szLine;
+					szLine.Format("Turn %d: AI US Military Academy moved from %S to Pearl Harbor\n", GC.getGameINLINE().getGameTurn(), CvWString(pLoopCity->getName()).GetCString());
+					gDLL->logMsg("WW2_AlliedSupply.log", szLine);
+					break;
+				}
+			}
+		}
+	}
+
+	PlayerTypes eUS = NO_PLAYER;
+	PlayerTypes eUK = NO_PLAYER;
+	PlayerTypes eUSSR = NO_PLAYER;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoop.isAlive() || kLoop.isHuman() || iI == getID())
+		{
+			continue;
+		}
+		CivilizationTypes eLoopCiv = kLoop.getCivilizationType();
+		if (s_iAmerica >= 0 && eLoopCiv == (CivilizationTypes)s_iAmerica)
+		{
+			eUS = (PlayerTypes)iI;
+		}
+		else if (s_iEngland >= 0 && eLoopCiv == (CivilizationTypes)s_iEngland)
+		{
+			eUK = (PlayerTypes)iI;
+		}
+		else if (s_iRussia >= 0 && eLoopCiv == (CivilizationTypes)s_iRussia)
+		{
+			eUSSR = (PlayerTypes)iI;
+		}
+	}
+
+	CLinkList<TradeData> ourList;
+	CLinkList<TradeData> theirList;
+	TradeData item;
+	PlayerTypes eTo = NO_PLAYER;
+	CvWString szGiven;
+
+	if ((bEngland || bDutch) && eUS != NO_PLAYER && !atWar(getTeam(), GET_PLAYER(eUS).getTeam()))
+	{
+		eTo = eUS;
+		for (int iBonus = 0; iBonus < GC.getNumBonusInfos(); iBonus++)
+		{
+			int iSpare = getNumTradeableBonuses((BonusTypes)iBonus);
+			bool bGrain = (iBonus == s_iWheat || iBonus == s_iCorn || iBonus == s_iRice);
+			int iKeep = MAX_INT;
+			if (bEngland)
+			{
+				if (bGrain)
+				{
+					iKeep = 2;
+				}
+				else if (std::find(s_aiFordBonuses.begin(), s_aiFordBonuses.end(), iBonus) != s_aiFordBonuses.end())
+				{
+					iKeep = 1;
+				}
+			}
+			else // Dutch
+			{
+				if (std::find(s_aiCorpBonuses.begin(), s_aiCorpBonuses.end(), iBonus) != s_aiCorpBonuses.end())
+				{
+					iKeep = 0;
+				}
+				else if (GC.getBonusInfo((BonusTypes)iBonus).getHappiness() > 0)
+				{
+					iKeep = 1;
+				}
+			}
+			if (iSpare <= iKeep)
+			{
+				continue;
+			}
+			setTradeItem(&item, TRADE_RESOURCES, iBonus);
+			if (canTradeItem(eUS, item, false))
+			{
+				ourList.insertAtEnd(item);
+				szGiven += CvWString::format(L" %s", GC.getBonusInfo((BonusTypes)iBonus).getDescription());
+			}
+		}
+	}
+	else if (bAmerica && eUK != NO_PLAYER && s_iCorn >= 0)
+	{
+		// Tigran: "Commonwealth needs that Corn"
+		if (GET_PLAYER(eUK).getNumAvailableBonuses((BonusTypes)s_iCorn) == 0 && getNumTradeableBonuses((BonusTypes)s_iCorn) > 1
+			&& !atWar(getTeam(), GET_PLAYER(eUK).getTeam()))
+		{
+			setTradeItem(&item, TRADE_RESOURCES, s_iCorn);
+			if (canTradeItem(eUK, item, false))
+			{
+				eTo = eUK;
+				ourList.insertAtEnd(item);
+				szGiven += CvWString::format(L" %s", GC.getBonusInfo((BonusTypes)s_iCorn).getDescription());
+			}
+		}
+	}
+	if (eTo != NO_PLAYER && ourList.getLength() > 0)
+	{
+		GC.getGameINLINE().implementDeal(getID(), eTo, &ourList, &theirList);
+		CvString szLine;
+		szLine.Format("Turn %d (%s): %S gives %S:%S\n", GC.getGameINLINE().getGameTurn(),
+			GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+			getCivilizationShortDescription(), GET_PLAYER(eTo).getCivilizationShortDescription(), szGiven.GetCString());
+		gDLL->logMsg("WW2_AlliedSupply.log", szLine);
+		return;
+	}
+
+	// trade with Stalin: one even swap of spare resources, when the USSR would agree to its side
+	if ((bAmerica || bEngland) && eUSSR != NO_PLAYER && !atWar(getTeam(), GET_PLAYER(eUSSR).getTeam())
+		&& canContact(eUSSR) && GET_PLAYER(eUSSR).canContact(getID()) && GC.getGameINLINE().getGameTurn() % 5 == (int)getID() % 5)
+	{
+		CvPlayerAI& kUSSR = GET_PLAYER(eUSSR);
+		int iGive = -1;
+		int iGet = -1;
+		for (int iBonus = 0; iBonus < GC.getNumBonusInfos() && (iGive < 0 || iGet < 0); iBonus++)
+		{
+			if (iGive < 0 && getNumTradeableBonuses((BonusTypes)iBonus) > 1 && kUSSR.getNumAvailableBonuses((BonusTypes)iBonus) == 0)
+			{
+				setTradeItem(&item, TRADE_RESOURCES, iBonus);
+				if (canTradeItem(eUSSR, item, false))
+				{
+					iGive = iBonus;
+				}
+			}
+			if (iGet < 0 && kUSSR.getNumTradeableBonuses((BonusTypes)iBonus) > 1 && getNumAvailableBonuses((BonusTypes)iBonus) == 0)
+			{
+				setTradeItem(&item, TRADE_RESOURCES, iBonus);
+				if (kUSSR.canTradeItem(getID(), item, false) && kUSSR.getTradeDenial(getID(), item) == NO_DENIAL)
+				{
+					iGet = iBonus;
+				}
+			}
+		}
+		if (iGive >= 0 && iGet >= 0)
+		{
+			setTradeItem(&item, TRADE_RESOURCES, iGive);
+			ourList.insertAtEnd(item);
+			setTradeItem(&item, TRADE_RESOURCES, iGet);
+			theirList.insertAtEnd(item);
+			GC.getGameINLINE().implementDeal(getID(), eUSSR, &ourList, &theirList);
+			CvString szLine;
+			szLine.Format("Turn %d (%s): %S trades %S to %S for %S\n", GC.getGameINLINE().getGameTurn(),
+				GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+				getCivilizationShortDescription(), GC.getBonusInfo((BonusTypes)iGive).getDescription(),
+				kUSSR.getCivilizationShortDescription(), GC.getBonusInfo((BonusTypes)iGet).getDescription());
+			gDLL->logMsg("WW2_AlliedSupply.log", szLine);
+		}
+	}
 }
 
 /* build 21 (Tigran: "Scouting the island each game will determine the stack and air/naval support    */

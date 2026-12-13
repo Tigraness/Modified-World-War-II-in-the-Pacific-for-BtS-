@@ -1720,6 +1720,24 @@ void CvCityAI::AI_chooseProduction()
 	}
 	s_iWW2ProdSeats = iWW2EmptySeats;
 	int iWW2InvaderLimit = iMaxUnitSpending + ((iWW2EmptySeats > 0) ? 10 : 0);
+
+	// WWII in the Pacific+ (Tigranes, build 24): a nation with task forces keeps WW2_AI_TF_TOTAL_TRANSPORTS (16)
+	// assault transports (Tigran: "AI must be absolutely prioritizing keeping max transports (16) at all
+	// times"): 8 on ferry duty, 4 in each of two task forces. A safe port on a real sea builds one while the
+	// count (built and in production) is short, more likely the shorter it is. Cost: one stored count.
+	if (!bDanger && !bFinancialTrouble && pWaterArea != NULL && pWaterArea->getNumTiles() >= 40 && kPlayer.AI_ww2UsesTaskForces())
+	{
+		int iWW2WantTransports = GC.getDefineINT("WW2_AI_TF_TOTAL_TRANSPORTS");
+		int iWW2HaveTransports = kPlayer.AI_totalUnitAIs(UNITAI_ASSAULT_SEA);
+		if (iWW2HaveTransports < iWW2WantTransports
+			&& GC.getGameINLINE().getSorenRandNum(100, "WW2 task force transports") < 10 + 5 * (iWW2WantTransports - iWW2HaveTransports))
+		{
+			if (AI_chooseUnit(UNITAI_ASSAULT_SEA))
+			{
+				return;
+			}
+		}
+	}
     if (iInvasionUnitCostPercentage < (iMaxUnitSpending + 10)) // WW2 build 19: without capital-ship upkeep
 	{
 		int iBestSeaAssaultCapacity = 0;
@@ -2651,7 +2669,9 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 		}
 		if (s_iGarrisonClass >= 0)
 		{
-			int iCap = isWW2Objective() ? 2 : 1;
+			// build 24 (Tigran: "nerf American obsession with Garrisons. Better flaks, they are also draftable"):
+			// a Garrison only in a victory city, or in any city while enemies are near; Flak takes the rest (below)
+			int iCap = isWW2Objective() ? 1 : 0;
 			if (AI_isDanger())
 			{
 				iCap++;
@@ -2663,7 +2683,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 			// build 22: a whole-nation cap too, in case Garrisons walk or sail off and the city keeps refilling
 			// (the build 21 run still logged 155 Garrison picks). At most 3 Garrisons for every 2 cities.
 			// Cost: one stored count.
-			else if (GET_PLAYER(getOwnerINLINE()).getUnitClassCount((UnitClassTypes)s_iGarrisonClass) * 2 >= GET_PLAYER(getOwnerINLINE()).getNumCities() * 3)
+			else if (GET_PLAYER(getOwnerINLINE()).getUnitClassCount((UnitClassTypes)s_iGarrisonClass) * 2 >= GET_PLAYER(getOwnerINLINE()).getNumCities()) // build 24: 1 per 2 cities
 			{
 				iSkipUnitClass = s_iGarrisonClass;
 			}
@@ -2707,6 +2727,18 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 	iBestValue = 0;
 	eBestUnit = NO_UNIT;
 
+	int iWW2FlakClass = -1; // build 24: Flak over Garrisons for the AI US (see above)
+	if (!isHuman() && GET_PLAYER(getOwnerINLINE()).AI_isWW2America()
+		&& (eUnitAI == UNITAI_CITY_DEFENSE || eUnitAI == UNITAI_CITY_COUNTER || eUnitAI == UNITAI_CITY_SPECIAL))
+	{
+		static int s_iFlakClass = -2;
+		if (s_iFlakClass == -2)
+		{
+			s_iFlakClass = GC.getInfoTypeForString("UNITCLASS_FLAK", true);
+		}
+		iWW2FlakClass = s_iFlakClass;
+	}
+
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
 		if (iI == iSkipUnitClass)
@@ -2727,6 +2759,17 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 						if (canTrain(eLoopUnit))
 						{
 							iValue = GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area());
+
+							// build 24: the AI US prefers Flak for city defense (it can be drafted, and it shoots at planes).
+							// Flak is valued as a city counter unit where the city asks for a defender, then by half more.
+							if (iI == iWW2FlakClass)
+							{
+								if (iValue <= 0 && eUnitAI == UNITAI_CITY_DEFENSE)
+								{
+									iValue = GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, UNITAI_CITY_COUNTER, area());
+								}
+								iValue = (iValue * 3) / 2;
+							}
 
 							if ((iValue > ((iBestOriginalValue * 2) / 3)) && ((eUnitAI != UNITAI_EXPLORE) || (iValue >= iBestOriginalValue)))
 							{
@@ -6539,11 +6582,13 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 							iWW2Alive++;
 						}
 					}
-					if (iWW2Alive >= 2)
+					// build 24 (Tigran: "Spread Ford and General Mills by 2 civs aggressively"): 3 executives of each
+					// alive per player (was 2), nearly always considered (was 60%), and valued three times (was twice)
+					if (iWW2Alive >= 3)
 					{
 						continue;
 					}
-					iRoll = std::max(iRoll, 60);
+					iRoll = std::max(iRoll, 90);
 				}
 				else if (!kTeam.hasHeadquarters(eCorporation))
 				{
@@ -6555,7 +6600,7 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 					int iCorporationValue = kPlayer.AI_executiveValue(area(), eCorporation);
 					if (bWW2PushCorp)
 					{
-						iCorporationValue *= 2;
+						iCorporationValue *= 3;
 					}
 					if (iCorporationValue > 0)
 					{

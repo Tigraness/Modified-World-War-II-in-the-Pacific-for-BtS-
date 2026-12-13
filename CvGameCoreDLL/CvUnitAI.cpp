@@ -113,6 +113,20 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 24): AI task forces (CvWW2TaskForce.cpp). Members, their cargo and
+	// planes, ferries and troops for them get their orders there; 0 = not concerned, 1 = done, 2 = group changed.
+	{
+		int iTaskForce = AI_ww2TaskForceUpdate();
+		if (iTaskForce == 2)
+		{
+			return true;
+		}
+		if (iTaskForce == 1)
+		{
+			return false;
+		}
+	}
+
 	if (getDomainType() == DOMAIN_LAND)
 	{
 		if (plot()->isWater() && !canMoveAllTerrain())
@@ -11910,6 +11924,15 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack, bool 
 							{
 								iValue = getGroup()->AI_attackOdds(pLoopPlot, true);
 
+								// WWII in the Pacific+ (Tigranes, build 24): no suicide attacks on a fleet. In the opening the
+								// Commonwealth cruisers threw themselves one by one at Japanese stacks at low odds, counting on
+								// the damage. An AI ship now attacks two or more enemy ships only with 60% odds or better.
+								if (getDomainType() == DOMAIN_SEA && pLoopPlot->isWater() && iValue < 60 && !isHuman()
+									&& pLoopPlot->getNumVisibleEnemyDefenders(this) >= 2)
+								{
+									continue;
+								}
+
 								if (iValue >= AI_finalOddsThreshold(pLoopPlot, iOddsThreshold))
 								{
 									if (iValue > iBestValue)
@@ -19785,29 +19808,36 @@ bool CvUnitAI::AI_ww2Airlift()
 	// troops there, so it can land paired with them. These units no longer get the undefended-city bonus;
 	// a threatened city still draws them. Other nations and the other unit types keep the old rule.
 	// Cost: one count of the units on the front port tile per unit that can be airlifted, about one per turn.
+	// build 24: artillery no longer flies to the front (island warfare: ships and planes are the artillery), and
+	// every nation with task forces (Japan from turn 32, the US, the Commonwealth) flies its landing troops to
+	// AI_ww2TroopFront: a forming task force's port short of troops, Japan's New Guinea front, the US front port.
 	CvCity* pFront = NULL;
 	bool bUSLander = false;
-	if (kOwner.AI_isWW2America())
+	if (kOwner.AI_isWW2America() || kOwner.AI_ww2UsesTaskForces())
 	{
 		UnitAITypes eAI = AI_getUnitAIType();
-		bUSLander = (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER || eAI == UNITAI_COLLATERAL);
+		bUSLander = (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER);
 		if (bUSLander)
 		{
-			pFront = kOwner.AI_ww2FrontStaging();
+			pFront = kOwner.AI_ww2TroopFront();
 			if (pFront != NULL)
 			{
 				int iAssault, iCollateral;
 				countWW2LandingTroops(pFront->plot(), getOwnerINLINE(), iAssault, iCollateral);
 				int iCap = std::max(1, GC.getDefineINT("WW2_AI_AIRLIFT_FRONT_CAP"));
-				if (iAssault + iCollateral >= iCap || (eAI == UNITAI_COLLATERAL && iCollateral >= iAssault))
+				if (iAssault >= iCap)
 				{
-					pFront = NULL; // full (or no assault troops yet for this gun to pair with)
+					pFront = NULL; // full
 				}
+			}
+			if (pFront == NULL && !kOwner.AI_isWW2America())
+			{
+				bUSLander = false; // Japan and the Commonwealth with no front to fill: the old rule (threatened cities)
 			}
 			// build 23: AI US landing troops fly only to the front port. In the build 22 runs a threatened city drew
 			// them (Manila: 3 to 16 airlifts a game, against 9 to 18 to Samoa), and the convoys at Samoa never filled.
 			// With the front port full or no target, they stay where they are and go by sea or walk.
-			if (pFront == NULL || pFront == pSource || !canAirliftAt(plot(), pFront->getX_INLINE(), pFront->getY_INLINE()))
+			if (bUSLander && (pFront == NULL || pFront == pSource || !canAirliftAt(plot(), pFront->getX_INLINE(), pFront->getY_INLINE())))
 			{
 				return false;
 			}
@@ -19819,7 +19849,7 @@ bool CvUnitAI::AI_ww2Airlift()
 	int iLoop;
 	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
 	{
-		if (pLoopCity == pSource || pLoopCity->getMaxAirlift() > 0)
+		if (pLoopCity == pSource || (pLoopCity->getMaxAirlift() > 0 && pLoopCity != pFront))
 		{
 			continue;
 		}
@@ -20468,9 +20498,12 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 	// autorun left 9 Artillery idle in Pearl Harbor from turn 22, and 19 artillery in Bora Bora, because
 	// collateral units never boarded. US troops also board in a port whose island has no land war going on
 	// (a small island like Bora Bora may not count as an assault area).
+	// build 24: artillery boards no more (Tigran: ships and planes are the artillery in island warfare). The
+	// pairing code below stays for reference but never runs (bBoardArtillery is false).
 	bool bUS = GET_PLAYER(getOwnerINLINE()).AI_isWW2America();
+	const bool bBoardArtillery = false;
 	UnitAITypes eAI = AI_getUnitAIType();
-	if (eAI != UNITAI_ATTACK_CITY && eAI != UNITAI_ATTACK && eAI != UNITAI_COUNTER && !(bUS && eAI == UNITAI_COLLATERAL))
+	if (eAI != UNITAI_ATTACK_CITY && eAI != UNITAI_ATTACK && eAI != UNITAI_COUNTER && !(bBoardArtillery && eAI == UNITAI_COLLATERAL))
 	{
 		return false;
 	}
@@ -20531,7 +20564,7 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 				continue;
 			}
 			UnitAITypes eCheckAI = pCheckUnit->AI_getUnitAIType();
-			if (bUS && eCheckAI == UNITAI_COLLATERAL)
+			if (bBoardArtillery && eCheckAI == UNITAI_COLLATERAL)
 			{
 				iGroupCollateral++;
 				continue;
@@ -20652,7 +20685,11 @@ bool CvUnitAI::AI_ww2BuildAcademy()
 		return false;
 	}
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-	if (kOwner.getBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eAcademy).getBuildingClassType()) >= 3)
+	// build 24 (Tigran: "insure at least first 3 great generals of any nations build Military Academy. Too many
+	// units depend on that building to leave it to chance"): each of a nation's first 3 Great Generals settles
+	// an Academy, whatever the nation already has, and with or without amphibious units. AI players only.
+	bool bFirstGenerals = (kOwner.getGreatGeneralsCreated() <= 3);
+	if (!bFirstGenerals && kOwner.getBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo(eAcademy).getBuildingClassType()) >= 3)
 	{
 		return false;
 	}
@@ -20686,9 +20723,14 @@ bool CvUnitAI::AI_ww2BuildAcademy()
 			aiNeedReligion.push_back(kInfo.getPrereqReligion());
 		}
 	}
+	bool bAnyCity = false;
 	if (aiNeedReligion.empty())
 	{
-		return false;
+		if (!bFirstGenerals)
+		{
+			return false;
+		}
+		bAnyCity = true; // no amphibious unit needs it: any city, coastal or not
 	}
 
 	CvCity* pBestCity = NULL;
@@ -20696,7 +20738,7 @@ bool CvUnitAI::AI_ww2BuildAcademy()
 	int iLoop;
 	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
 	{
-		if (pLoopCity->area() != area() || !pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		if (pLoopCity->area() != area() || (!bAnyCity && !pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())))
 		{
 			continue;
 		}
@@ -20704,7 +20746,7 @@ bool CvUnitAI::AI_ww2BuildAcademy()
 		{
 			continue;
 		}
-		bool bManpower = false;
+		bool bManpower = bAnyCity;
 		for (size_t i = 0; i < aiNeedReligion.size(); i++)
 		{
 			if (aiNeedReligion[i] < 0 || pLoopCity->isHasReligion((ReligionTypes)aiNeedReligion[i]))

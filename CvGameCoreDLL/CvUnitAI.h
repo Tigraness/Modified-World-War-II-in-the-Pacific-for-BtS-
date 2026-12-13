@@ -8,6 +8,7 @@
 #include "CvUnit.h"
 
 class CvCity;
+struct CvWW2TaskForce;
 
 class CvUnitAI : public CvUnit
 {
@@ -244,6 +245,12 @@ protected:
 	bool AI_ww2MoveToStaging(CvCity* pTarget, CvCity* pStaging, bool bAtSea);	// WW2 build 18
 	void AI_ww2LogDecision(const char* szWhat, const CvCity* pCity, int iA, int iB, int iC) const;	// WW2 build 21
 	bool AI_ww2EscortToStaging();	// WW2 build 21
+	int AI_ww2TaskForceUpdate();	// WW2 build 24: 0 not handled, 1 handled (go on), 2 handled (stop this group's loop)
+	int AI_ww2TaskForceShipMove(CvWW2TaskForce& kTF);	// WW2 build 24
+	bool AI_ww2TaskForceLand(CvWW2TaskForce& kTF);	// WW2 build 24
+	bool AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF);	// WW2 build 24
+	bool AI_ww2FerryToTaskForce();	// WW2 build 24
+	bool AI_ww2TaskForceTroopMove();	// WW2 build 24
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 
