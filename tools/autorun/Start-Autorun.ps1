@@ -35,6 +35,9 @@ HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
 .\Start-Autorun.ps1 -Turns 20 -Save "Gandhi AD-1946-Early February"
 
 .EXAMPLE
+.\Start-Autorun.ps1 -TargetTurn 194 -NewGame
+
+.EXAMPLE
 .\Start-Autorun.ps1 -TargetTurn 60 -LeaveGameOpen
 #>
 [CmdletBinding()]
@@ -52,7 +55,10 @@ param(
     # Leave the game running at the end instead of closing it
     [switch]$LeaveGameOpen,
     # Save to load with nobody at the PC: a full path, or a name in Saves\single (extension optional)
-    [string]$Save = ''
+    [string]$Save = '',
+    # Or: start the scenario from its first turn (Dec 1941), hands-free. The person's seat is then always
+    # Japan (player 0): PLAY NOW! ignores PlayableCiv (tried with only India playable, 12 Dec 2026)
+    [switch]$NewGame
 )
 
 $ErrorActionPreference = 'Stop'
@@ -91,8 +97,9 @@ if ($Turns -le 0 -and $TargetTurn -le 0) {
     if ($answer) {
         if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
     } else { $Turns = 10 }
-    if (-not $Save) {
-        $Save = Read-Host 'Name of the save in Saves\single to load (Enter to load it yourself in the game)'
+    if (-not $Save -and -not $NewGame) {
+        $Save = Read-Host "Save in Saves\single to load, NEW for the scenario start (seat: Japan), or Enter to load it yourself"
+        if ($Save -eq 'new') { $Save = ''; $NewGame = $true }
     }
 }
 if ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" } else { $Request = "turns=$Turns" }
@@ -105,6 +112,8 @@ if ($Save) {
     }
     if (-not $SavePath) { throw "Save not found: $Save (looked in $SingleDir too)" }
 }
+if ($SavePath -and $NewGame) { throw 'Give -Save or -NewGame, not both' }
+$HandsFree = [bool]$SavePath -or $NewGame
 
 # --- hands-free start (-Save): the mod ini and a map copy, always put back ---------------------
 $ModIni = Join-Path $ModDir ($ModName + '.ini')
@@ -146,7 +155,7 @@ if ($SavePath) { $Request = @($Request, "load=$SavePath") }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 
-if ($SavePath) {
+if ($HandsFree) {
     if (Test-Path -LiteralPath $PublicMaps) { throw "$PublicMaps already exists; the hands-free start needs it for itself" }
     Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
     $text = [IO.File]::ReadAllText($ModIni)
@@ -154,7 +163,8 @@ if ($SavePath) {
     [IO.File]::WriteAllText($ModIni, $new)
     New-Item -ItemType Directory -Path $PublicMaps | Out-Null
     Set-Content -LiteralPath $PublicMapsMarker -Value 'Made by Start-Autorun.ps1 for one run; removed when it ends.' -Encoding Ascii
-    Copy-Item -LiteralPath (Join-Path $ModDir ('PrivateMaps\' + $ScenarioName)) -Destination $PublicMaps
+    $map = [IO.File]::ReadAllText((Join-Path $ModDir ('PrivateMaps\' + $ScenarioName)))
+    [IO.File]::WriteAllText((Join-Path $PublicMaps $ScenarioName), $map)
     Write-Step 'Mod ini set to start the scenario from a one-button menu (put back once the save loads)'
 }
 
@@ -172,6 +182,8 @@ Write-Step "Starting the game with the mod: $($psi.Arguments)"
 
 if ($SavePath) {
     Write-Step "Nobody needs to touch the game: it will press PLAY NOW! and load $(Split-Path $SavePath -Leaf)"
+} elseif ($NewGame) {
+    Write-Step "Nobody needs to touch the game: it will press PLAY NOW! and start the scenario (seat: Japan)"
 } else {
     Write-Host ''
     Write-Host '  >>> In the game: SINGLE PLAYER, then LOAD GAME, and pick your save. <<<' -ForegroundColor Yellow
@@ -208,7 +220,7 @@ while ($true) {
     Start-Sleep -Seconds 5
     # -Save: press Enter (PLAY NOW!) in the game window until the mod answers; the game restarts
     # itself once at start-up, so only a window whose init.log has reached the menu is used
-    if ($SavePath -and (Test-Path -LiteralPath $ModIniBackup)) {
+    if ($HandsFree -and (Test-Path -LiteralPath $ModIniBackup)) {
         if (@(Get-Status).Count) {
             Restore-ModStart
         } elseif (((Get-Date) - $lastEnter).TotalSeconds -ge 10) {
