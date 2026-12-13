@@ -36,6 +36,8 @@ known before it loads, so autosaves stay as set (AutoSaveInterval = 1 is then ne
 Neither AutoSaveInterval = 0 nor Quick Save gives a final save: Python's doControl(CONTROL_QUICK_SAVE)
 and a Shift+F5 keypress both wrote nothing during a run with autosaves off (tried 12 Dec 2026).
 HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
+The game plays in a window during a run (FullScreen = 0 in CivilizationIV.ini, build 25b): a full-screen game
+that loses the focus minimizes itself. The full-screen setting comes back with the rest of the ini.
 
 .EXAMPLE
 .\Start-Autorun.ps1 -Turns 10
@@ -180,7 +182,7 @@ function Restore-UserIni {
     if (Test-Path -LiteralPath $UserIniBackup) {
         Copy-Item -LiteralPath $UserIniBackup -Destination $UserIni -Force
         Remove-Item -LiteralPath $UserIniBackup
-        Write-Step 'CivilizationIV.ini put back (autosave setting as before)'
+        Write-Step 'CivilizationIV.ini put back (autosave and full-screen settings as before)'
     }
 }
 Restore-UserIni   # a run that was cut off may have left it changed
@@ -222,12 +224,23 @@ if ($oldLogs.Count) { Write-Step "Emptied $($oldLogs.Count) WW2 log(s) from earl
 
 $knownTarget = if ($TargetTurn -gt 0) { $TargetTurn } elseif ($NewGame) { 22 + $Turns } else { 0 }
 $iniText = [IO.File]::ReadAllText($UserIni)
+$newIni = $iniText
 if ($knownTarget -gt 0 -and $iniText -match '(?m)^[ \t]*AutoSaveInterval[ \t]*=') {
-    Copy-Item -LiteralPath $UserIni -Destination $UserIniBackup
-    [IO.File]::WriteAllText($UserIni, ($iniText -replace '(?m)^([ \t]*AutoSaveInterval[ \t]*=)[^\r\n]*', ('${1} ' + $knownTarget)))
+    $newIni = $newIni -replace '(?m)^([ \t]*AutoSaveInterval[ \t]*=)[^\r\n]*', ('${1} ' + $knownTarget)
     Write-Step "Only turn $knownTarget is autosaved this run (AutoSaveInterval = $knownTarget; put back when the game has closed)"
 } else {
     if ((Get-IniValue 'AutoSaveInterval') -ne '1') { Write-Warning "AutoSaveInterval is not 1 and the target turn is not known in advance (-Turns from a save): the final turn may not be autosaved." }
+}
+# build 25b (Tigran, 13 Dec 2026: "switch to window mode each time you autorun but once done revert back to full
+# screen for me to play"): a full-screen game that loses the focus minimizes itself and can stall while the save
+# loads (game 2 of build 25 may have been this). The run plays in a window; FullScreen is put back with the rest of the ini.
+if ($newIni -match '(?m)^[ \t]*FullScreen[ \t]*=[ \t]*(-?\d+)' -and $Matches[1] -ne '0') {
+    $newIni = $newIni -replace '(?m)^([ \t]*FullScreen[ \t]*=)[^\r\n]*', '${1} 0'
+    Write-Step 'The game plays in a window this run (FullScreen = 0; put back when the game has closed)'
+}
+if ($newIni -ne $iniText) {
+    Copy-Item -LiteralPath $UserIni -Destination $UserIniBackup
+    [IO.File]::WriteAllText($UserIni, $newIni)
 }
 
 $t0 = Get-Date
@@ -380,7 +393,7 @@ Start-Sleep -Seconds 2
     Set-KeepAwake $false
     # only once the game has closed: the game may write its ini as it exits
     if (-not (Get-OurGame).Count) { Restore-UserIni }
-    else { Write-Warning "The game is still running, so CivilizationIV.ini keeps the run's AutoSaveInterval until the next run puts it back ($UserIniBackup)." }
+    else { Write-Warning "The game is still running, so CivilizationIV.ini keeps the run's AutoSaveInterval and window mode until the next run puts it back ($UserIniBackup)." }
 }
 
 # --- collect -----------------------------------------------------------------------------------
