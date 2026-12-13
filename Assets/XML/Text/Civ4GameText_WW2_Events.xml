@@ -1029,6 +1029,22 @@
 		<Spanish>Commission the Musashi.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_SHINANO</Tag>
+		<English>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</English>
+		<French>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</French>
+		<German>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</German>
+		<Italian>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</Italian>
+		<Spanish>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_SHINANO_1</Tag>
+		<English>Commission the Shinano.</English>
+		<French>Commission the Shinano.</French>
+		<German>Commission the Shinano.</German>
+		<Italian>Commission the Shinano.</Italian>
+		<Spanish>Commission the Shinano.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPAN_CVL_CONVERSION_2</Tag>
 		<English>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</English>
 		<French>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</French>

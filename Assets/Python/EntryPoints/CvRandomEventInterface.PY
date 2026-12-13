@@ -8039,6 +8039,47 @@ def applyMusashi(argsList):
 	unit.setExperience(10,10)
 
 
+###### Japanese Carrier Commissioned - Shinano, 19 November 1944 (build 26) ######
+# Tigran: "Shinano is the most iconic story to me": what if she had not been sunk on her way to Kure.
+# A Carrier II with only the red Heavy Carrier (+1 cargo), Medic 1 and Medic 2 promotions and no free
+# experience, unlike the other event ships, and one squadron aboard: one A6M5 Zero. In Tokyo, else Osaka,
+# else Nagasaki, whichever Japan still holds; no event if none.
+
+tWW2ShinanoPorts = ((66, 78), (63, 76), (57, 75)) # Tokyo, Osaka, Nagasaki
+
+def canTriggerShinano(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 93 or kTriggeredData.ePlayer != 0:
+		return false
+	for tPort in tWW2ShinanoPorts:
+		if ww2OwnsCity(0, tPort):
+			return true
+	return false
+
+def applyShinano(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	plot = None
+	for tPort in tWW2ShinanoPorts:
+		if ww2OwnsCity(0, tPort):
+			plot = gc.getMap().plot(tPort[0], tPort[1])
+			break
+	if plot == None:
+		return
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CARRIER_2')
+	carrier = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_CARRIER_SEA, DirectionTypes.DIRECTION_SOUTH)
+	carrier.setName("IJN Shinano")
+	lKeep = [gc.getInfoTypeForString(szPromo) for szPromo in ("PROMOTION_HEAVY_CARRIER", "PROMOTION_MEDIC1", "PROMOTION_MEDIC2")]
+	for iPromo in range(gc.getNumPromotionInfos()):
+		carrier.setHasPromotion(iPromo, iPromo in lKeep)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_A6M5_ZERO')
+	plane = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_DEFENSE_AIR, DirectionTypes.DIRECTION_SOUTH)
+	plane.setMoves(0)
+	if carrier.cargoSpaceAvailable(plane.getSpecialUnitType(), plane.getDomainType()) > 0:
+		plane.setTransportUnit(carrier)
+
+
 ###### Japanese Carriers Commissioned - Junyo, 3 May 1942 ######
 
 def canTriggerJunyo(argsList):
