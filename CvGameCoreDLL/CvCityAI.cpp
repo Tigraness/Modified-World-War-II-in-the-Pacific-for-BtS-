@@ -9926,7 +9926,7 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 		return false;
 	}
 	CvCity* pCapital = kPlayer.getCapitalCity();
-	if (pCapital == NULL || pCapital->area() == area())
+	if (pCapital == NULL)
 	{
 		return false;
 	}
@@ -9935,7 +9935,43 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 	{
 		return false;
 	}
-	int iRoom = 0;
+	// build 25 (US assault-assist landing troops, AI US only): a port on the capital's land in an assault-assist
+	// area also trains landing troops when it is a staging port of the invasion plan (a front port) or of a
+	// forming task force. The seats of that task force's transports still on their way count as waiting seats.
+	// (Build 19b: 660 of 1,094 US build choices were made in non-assault areas, and none were landing troops.)
+	// Cost: the invasion plan is kept once per turn; one pass over the task forces and their member ids.
+	bool bWW2US = kPlayer.AI_isWW2America();
+	bool bFrontPort = false;
+	int iTaskForceSeats = 0;
+	if (bWW2US && eAreaAI == AREAAI_ASSAULT_ASSIST)
+	{
+		std::vector<CvCity*> apTargets, apStaging;
+		kPlayer.AI_ww2InvasionTargets(apTargets, apStaging);
+		bFrontPort = (std::find(apStaging.begin(), apStaging.end(), (CvCity*)this) != apStaging.end());
+		int iHere = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+		for (int iTF = 0; iTF < kPlayer.AI_ww2NumTaskForces(); iTF++)
+		{
+			const CvWW2TaskForce* pTF = kPlayer.AI_ww2TaskForceAt(iTF);
+			if (pTF == NULL || pTF->iState != WW2TF_FORMING || pTF->iStagingPlot != iHere)
+			{
+				continue;
+			}
+			for (size_t iM = 0; iM < pTF->aiMembers.size(); iM++)
+			{
+				CvUnit* pMember = kPlayer.getUnit(pTF->aiMembers[iM]);
+				if (pMember != NULL && pMember->AI_getUnitAIType() == UNITAI_ASSAULT_SEA && !pMember->atPlot(plot()))
+				{
+					iTaskForceSeats += std::max(0, pMember->cargoSpace() - pMember->getCargo());
+				}
+			}
+			bFrontPort = true;
+		}
+	}
+	if (pCapital->area() == area() && !bFrontPort)
+	{
+		return false;
+	}
+	int iRoom = iTaskForceSeats;
 	int iWaiting = 0;
 	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
 	while (pUnitNode != NULL)
@@ -9990,14 +10026,30 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 			iBestCombat = kUnit.getCombat();
 		}
 	}
+	bool bChosen = false;
 	if (eBestMarine != NO_UNIT)
 	{
 		pushOrder(ORDER_TRAIN, eBestMarine, UNITAI_ATTACK, false, false, false);
-		return true;
+		bChosen = true;
 	}
-	if (AI_chooseUnit(UNITAI_ATTACK_CITY))
+	else if (AI_chooseUnit(UNITAI_ATTACK_CITY))
 	{
-		return true;
+		bChosen = true;
 	}
-	return AI_chooseUnit(UNITAI_ATTACK);
+	else
+	{
+		bChosen = AI_chooseUnit(UNITAI_ATTACK);
+	}
+	// build 25: one line per landing-troop choice of the AI US, in WW2_Production.log
+	if (bChosen && bWW2US)
+	{
+		CvWString szCity = getName();
+		CvWString szBuild = (getProductionName() != NULL) ? CvWString(getProductionName()) : CvWString(L"nothing");
+		CvString szLine;
+		szLine.Format("turn %d player %d city %S landing troops %S for %d empty seats (%d of them on task force transports still coming), %d troops waiting%s\n",
+			GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), szCity.GetCString(), szBuild.GetCString(), iRoom, iTaskForceSeats, iWaiting,
+			(pCapital->area() == area()) ? " (assault-assist port)" : "");
+		gDLL->logMsg("WW2_Production.log", szLine);
+	}
+	return bChosen;
 }

@@ -152,6 +152,28 @@ public:
 	CvCity* AI_ww2TaskForceTroopPort(const CvArea* pWaterArea = NULL) const;	// staging port of a forming task force short of troops
 	CvCity* AI_ww2TroopFront() const;	// where landing troops are flown (task force port, Japan's New Guinea front, US front port)
 	void AI_ww2TaskForceLog(const CvWW2TaskForce& kTF, const char* szText) const;
+	int AI_ww2KidoButaiState() const { return m_iWW2KidoButaiState; }	// build 25: 0 not yet, 1 TF1 on Batavia, 2 done
+	void AI_ww2SetKidoButaiState(int iState) { m_iWW2KidoButaiState = iState; }
+	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;	// build 25: TF1 is landing at this target
+	int AI_ww2NewTaskForceID() { return ++m_iWW2NextTaskForceID; }
+	// build 25: AI Japan's opening draft (turns 22-32): the newest draftee walks to Tokyo, the one before flies out
+	void AI_ww2JapanOpeningDraft();
+	bool AI_ww2IsJapanAI() const;
+	int AI_ww2LastDraftee() const { return m_iWW2LastDraftee; }
+	int AI_ww2DraftFlyer() const { return m_iWW2DraftFlyer; }
+	void AI_ww2SetDraftFlyer(int iID) { m_iWW2DraftFlyer = iID; }
+	bool AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) const;
+	CvCity* AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const;
+	// build 25: a far-off city-attack stack's nearby target (group id -> plot index, turn chosen); kept in memory only
+	int AI_ww2NearbyTarget(int iGroup) const { std::map<int, std::pair<int, int> >::const_iterator it = m_mapWW2NearbyTarget.find(iGroup); return (it == m_mapWW2NearbyTarget.end()) ? -1 : it->second.first; }
+	void AI_ww2SetNearbyTarget(int iGroup, int iPlot);
+	// build 25: AI Japan's veterans going home to upgrade
+	int AI_ww2VeteranTrip(int iUnitID) const { std::map<int, int>::const_iterator it = m_mapWW2VeteranHome.find(iUnitID); return (it == m_mapWW2VeteranHome.end()) ? -1 : it->second; }
+	void AI_ww2SetVeteranTrip(int iUnitID, int iValue);
+	int AI_ww2VeteranRetryTurn(int iUnitID) const { std::map<int, int>::const_iterator it = m_mapWW2VeteranRetry.find(iUnitID); return (it == m_mapWW2VeteranRetry.end()) ? -1 : it->second; }
+	void AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn);
+	void AI_ww2LogVeterans();
+	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR
 	void AI_ww2AlliedSupply();
 
@@ -439,6 +461,7 @@ protected:
 	std::map<int, int> m_mapWW2VeteranRetry;	// unit id -> first turn it may try again
 	std::vector<int> m_aiWW2DraftedCities;		// city ids that drafted in this round of the opening (AI Japan)
 	int m_iWW2LastDraftee;						// unit id of the last opening draftee, -1 none
+	int m_iWW2DraftFlyer;						// unit id of the draftee to fly out of Tokyo, -1 none
 	int m_iWW2KidoButaiState;					// 0 not yet, 1 TF1 formed, 2 done (released or failed)
 	// build 25 (in memory only): sticky nearby target of a land stack, group id -> (target plot, turn set)
 	std::map<int, std::pair<int, int> > m_mapWW2NearbyTarget;

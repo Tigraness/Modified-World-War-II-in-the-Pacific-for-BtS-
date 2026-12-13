@@ -113,6 +113,18 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (build 25): AI Japan's opening draftees walk to Tokyo and fly to cities without a defender
+	if (AI_ww2OpeningDraftee())
+	{
+		return false;
+	}
+
+	// WWII in the Pacific+ (build 25): AI Japan's veterans go home to upgrade
+	if (AI_ww2VeteranHome())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 24): AI task forces (CvWW2TaskForce.cpp). Members, their cargo and
 	// planes, ferries and troops for them get their orders there; 0 = not concerned, 1 = done, 2 = group changed.
 	{
@@ -125,6 +137,12 @@ bool CvUnitAI::AI_update()
 		{
 			return false;
 		}
+	}
+
+	// WWII in the Pacific+ (build 25): AI Japan's land stacks next to Manila or Batavia attack when strong enough
+	if (AI_ww2OpeningAssault())
+	{
+		return false;
 	}
 
 	if (getDomainType() == DOMAIN_LAND)
@@ -2235,6 +2253,117 @@ void CvUnitAI::AI_ww2FinishIdleStackLog()
 	gDLL->logMsg("WW2_IdleStacks.log", szLine);
 }
 
+// WW2 build 25: set only around one AI_targetCity call in AI_attackCityMove
+static CvCity* s_pWW2TargetOverride = NULL;
+
+/* WWII in the Pacific+ (build 25), all AI players: a city-attack stack ready to attack that is more than      */
+/* WW2_AI_NEARBY_TARGET_RANGE (8) tiles from its area's target city attacks an enemy city within 8 tiles of    */
+/* itself first: one of the 20 objectives (WW2_GIFT_NEVER_CITIES) first, then the one with fewest defenders    */
+/* seen. Only when the stack has at least twice as many units as the defenders seen. The choice is kept until  */
+/* the city is taken, lost from sight of the rule (too far, another area) or the stack shrinks below 4 units,  */
+/* so the stack does not turn back and forth. (Build 19: a Soviet stack of 163 walked past Harbin.)          */
+/* One line in WW2_NearbyTarget.log for each new choice. Cost: one pass over the enemy cities per such stack  */
+/* per turn; the path search that follows replaces the one to the far target, it is not an extra one.        */
+CvCity* CvUnitAI::AI_ww2NearbyTarget()
+{
+	if (isHuman() || getDomainType() != DOMAIN_LAND || isCargo() || getGroup()->getNumUnits() < 4)
+	{
+		return NULL;
+	}
+	CvCity* pAreaTarget = area()->getTargetCity(getOwnerINLINE());
+	int iRange = GC.getDefineINT("WW2_AI_NEARBY_TARGET_RANGE");
+	if (iRange <= 0)
+	{
+		iRange = 8;
+	}
+	if (pAreaTarget == NULL || stepDistance(getX_INLINE(), getY_INLINE(), pAreaTarget->getX_INLINE(), pAreaTarget->getY_INLINE()) <= iRange)
+	{
+		return NULL;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iGroup = getGroup()->getID();
+	int iUnits = getGroup()->getNumUnits();
+	// the target chosen earlier, while it still holds
+	int iKept = kOwner.AI_ww2NearbyTarget(iGroup);
+	if (iKept >= 0)
+	{
+		CvPlot* pKept = GC.getMapINLINE().plotByIndexINLINE(iKept);
+		CvCity* pKeptCity = (pKept != NULL) ? pKept->getPlotCity() : NULL;
+		if (pKeptCity != NULL && pKeptCity->area() == area() && atWar(pKeptCity->getTeam(), getTeam())
+			&& plotDistance(getX_INLINE(), getY_INLINE(), pKeptCity->getX_INLINE(), pKeptCity->getY_INLINE()) <= iRange + 4)
+		{
+			return pKeptCity;
+		}
+		kOwner.AI_ww2SetNearbyTarget(iGroup, -1);
+	}
+	static std::vector<int> s_aiObjectives;
+	static bool s_bObjectivesRead = false;
+	if (!s_bObjectivesRead)
+	{
+		s_bObjectivesRead = true;
+		const char* szList = GC.getDefineSTRING("WW2_GIFT_NEVER_CITIES");
+		while (szList != NULL && *szList != 0)
+		{
+			int iX = -1, iY = -1;
+			if (sscanf(szList, "%d,%d", &iX, &iY) == 2 && GC.getMapINLINE().plot(iX, iY) != NULL)
+			{
+				s_aiObjectives.push_back(GC.getMapINLINE().plotNumINLINE(iX, iY));
+			}
+			szList = strchr(szList, ';');
+			if (szList != NULL)
+			{
+				szList++;
+			}
+		}
+	}
+	CvCity* pBest = NULL;
+	int iBestValue = MIN_INT;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+			if (iDistance > iRange || pCity == pAreaTarget || pCity->area() != area() || !pCity->isRevealed(getTeam(), false))
+			{
+				continue;
+			}
+			int iDefenders = pCity->plot()->getNumVisibleEnemyDefenders(this);
+			if (iUnits < 2 * iDefenders)
+			{
+				continue;
+			}
+			int iValue = -100 * iDefenders - iDistance;
+			if (std::find(s_aiObjectives.begin(), s_aiObjectives.end(), GC.getMapINLINE().plotNumINLINE(pCity->getX_INLINE(), pCity->getY_INLINE())) != s_aiObjectives.end())
+			{
+				iValue += 100000;
+			}
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBest = pCity;
+			}
+		}
+	}
+	if (pBest != NULL)
+	{
+		kOwner.AI_ww2SetNearbyTarget(iGroup, GC.getMapINLINE().plotNumINLINE(pBest->getX_INLINE(), pBest->getY_INLINE()));
+		CvWString szOwner = kOwner.getCivilizationShortDescription();
+		CvString szLine;
+		szLine.Format("Turn %d (%S): stack of %d at (%d,%d) turns to %S, %d tiles away (area target %S is %d tiles away)\n",
+			GC.getGameINLINE().getGameTurn(), szOwner.GetCString(), iUnits, getX_INLINE(), getY_INLINE(), CvWString(pBest->getName()).GetCString(),
+			plotDistance(getX_INLINE(), getY_INLINE(), pBest->getX_INLINE(), pBest->getY_INLINE()), CvWString(pAreaTarget->getName()).GetCString(),
+			stepDistance(getX_INLINE(), getY_INLINE(), pAreaTarget->getX_INLINE(), pAreaTarget->getY_INLINE()));
+		gDLL->logMsg("WW2_NearbyTarget.log", szLine);
+	}
+	return pBest;
+}
+
 void CvUnitAI::AI_attackCityMove()
 {
 	PROFILE_FUNC();
@@ -2539,7 +2668,11 @@ void CvUnitAI::AI_attackCityMove()
 		}
 		else if (bLandWar)
 		{
-			if (AI_targetCity())
+			// WW2 build 25: a stack far from its area target takes an enemy city close by first
+			s_pWW2TargetOverride = AI_ww2NearbyTarget();
+			bool bTargeted = AI_targetCity();
+			s_pWW2TargetOverride = NULL;
+			if (bTargeted)
 			{
 				return;
 			}
@@ -11499,6 +11632,10 @@ bool CvUnitAI::AI_targetCity(int iFlags)
 	pBestCity = NULL;
 
 	pTargetCity = area()->getTargetCity(getOwnerINLINE());
+	if (s_pWW2TargetOverride != NULL) // WW2 build 25: the nearby target of AI_ww2NearbyTarget
+	{
+		pTargetCity = s_pWW2TargetOverride;
+	}
 
 	if (pTargetCity != NULL)
 	{
@@ -19722,6 +19859,337 @@ static void countWW2LandingTroops(const CvPlot* pPlot, PlayerTypes eOwner, int& 
 			break;
 		}
 	}
+}
+
+/* WWII in the Pacific+ (build 25): AI Japan's veterans go home to upgrade. A land unit of level 2 or more in */
+/* an own city, where no upgrade is possible but a better type exists that some Japanese city can train, goes  */
+/* to that city when Japan has at least twice the upgrade's price in gold, another defender stays behind and  */
+/* no enemy is within 3 tiles: by airlift when it can, else on foot on the same land; overseas it stays. The  */
+/* usual end-of-turn AI upgrade does the upgrade there. At most 3 leave per turn; a trip that takes more than */
+/* 10 turns ends, and the unit waits 20 turns before it tries again (also after a failed check). Lines in    */
+/* WW2_Veterans.log. Cost: cheap checks for level 2+ units in cities; one city search and one path search    */
+/* when a unit qualifies, then once per turn per traveling unit.                                             */
+bool CvUnitAI::AI_ww2VeteranHome()
+{
+	if (getDomainType() != DOMAIN_LAND || isCargo() || getLevel() < 2 || !canFight())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (!kOwner.AI_ww2IsJapanAI())
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iTrip = kOwner.AI_ww2VeteranTrip(getID());
+	CvString szLine;
+	if (iTrip >= 0)
+	{
+		int iStart = iTrip / 65536;
+		CvPlot* pHome = GC.getMapINLINE().plotByIndexINLINE(iTrip % 65536);
+		CvCity* pHomeCity = (pHome != NULL) ? pHome->getPlotCity() : NULL;
+		bool bStop = (pHomeCity == NULL || pHomeCity->getOwnerINLINE() != getOwnerINLINE());
+		if (!bStop && iTurn - iStart > 10)
+		{
+			bStop = true;
+			szLine.Format("Turn %d: veteran %S did not reach %S in 10 turns, tries again in 20 turns\n", iTurn, getName().GetCString(),
+				CvWString(pHomeCity->getName()).GetCString());
+			gDLL->logMsg("WW2_Veterans.log", szLine);
+		}
+		if (!bStop && atPlot(pHome))
+		{
+			getGroup()->pushMission(MISSION_SKIP); // the end-of-turn AI upgrade happens here
+			return true;
+		}
+		if (!bStop && plot()->isCity() && canAirliftAt(plot(), pHome->getX_INLINE(), pHome->getY_INLINE()))
+		{
+			if (getGroup()->getNumUnits() > 1)
+			{
+				joinGroup(NULL);
+			}
+			getGroup()->pushMission(MISSION_AIRLIFT, pHome->getX_INLINE(), pHome->getY_INLINE());
+			return true;
+		}
+		if (!bStop && pHome->area() == area() && generatePath(pHome, 0, true))
+		{
+			if (getGroup()->getNumUnits() > 1)
+			{
+				joinGroup(NULL);
+			}
+			getGroup()->pushMission(MISSION_MOVE_TO, pHome->getX_INLINE(), pHome->getY_INLINE());
+			return true;
+		}
+		kOwner.AI_ww2SetVeteranTrip(getID(), -1);
+		kOwner.AI_ww2SetVeteranRetryTurn(getID(), iTurn + 20);
+		return false;
+	}
+	// a new trip?
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE() || kOwner.AI_ww2VeteranRetryTurn(getID()) > iTurn)
+	{
+		return false;
+	}
+	static int s_iTurn = -1;
+	static int s_iLeft = 0;
+	if (s_iTurn != iTurn)
+	{
+		s_iTurn = iTurn;
+		s_iLeft = 0;
+	}
+	if (s_iLeft >= 3)
+	{
+		return false;
+	}
+	UnitTypes eUp = NO_UNIT;
+	int iCurrentValue = kOwner.AI_unitValue(getUnitType(), AI_getUnitAIType(), area());
+	for (int iClass = 0; iClass < GC.getNumUnitClassInfos() && eUp == NO_UNIT; iClass++)
+	{
+		if (!GC.getUnitInfo(getUnitType()).getUpgradeUnitClass(iClass))
+		{
+			continue;
+		}
+		UnitTypes eLoop = (UnitTypes)GC.getCivilizationInfo(kOwner.getCivilizationType()).getCivilizationUnits(iClass);
+		if (eLoop != NO_UNIT && kOwner.canTrain(eLoop) && kOwner.AI_unitValue(eLoop, AI_getUnitAIType(), area()) > iCurrentValue
+			&& kOwner.getGold() >= 2 * upgradePrice(eLoop))
+		{
+			eUp = eLoop;
+		}
+	}
+	if (eUp == NO_UNIT || hasUpgrade(eUp, false))
+	{
+		return false; // nothing better, no spare gold, or it can upgrade where it stands
+	}
+	// another defender stays, and no enemy close by
+	int iOtherDefenders = 0;
+	CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+	while (pNode != NULL && iOtherDefenders == 0)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = plot()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_LAND
+			&& !pLoopUnit->isCargo() && pLoopUnit->canDefend(plot()) && kOwner.AI_ww2VeteranTrip(pLoopUnit->getID()) < 0)
+		{
+			iOtherDefenders++;
+		}
+	}
+	if (iOtherDefenders == 0 || kOwner.AI_getPlotDanger(plot(), 3, false) > 0)
+	{
+		return false;
+	}
+	kOwner.AI_ww2SetVeteranRetryTurn(getID(), iTurn + 20); // whatever happens next, one search per 20 turns
+	CvCity* pHomeCity = getUpgradeCity(eUp, true);
+	if (pHomeCity == NULL || pHomeCity == pCity)
+	{
+		return false;
+	}
+	bool bAirlift = canAirliftAt(plot(), pHomeCity->getX_INLINE(), pHomeCity->getY_INLINE());
+	if (!bAirlift && (pHomeCity->area() != area() || !generatePath(pHomeCity->plot(), 0, true)))
+	{
+		return false; // overseas without an airlift: it stays
+	}
+	s_iLeft++;
+	kOwner.AI_ww2SetVeteranRetryTurn(getID(), -1);
+	kOwner.AI_ww2SetVeteranTrip(getID(), iTurn * 65536 + GC.getMapINLINE().plotNumINLINE(pHomeCity->getX_INLINE(), pHomeCity->getY_INLINE()));
+	szLine.Format("Turn %d: veteran %S (level %d) leaves %S for %S to become %S (%d gold), %s\n", iTurn, getName().GetCString(), getLevel(),
+		CvWString(pCity->getName()).GetCString(), CvWString(pHomeCity->getName()).GetCString(),
+		CvWString(GC.getUnitInfo(eUp).getDescription()).GetCString(), upgradePrice(eUp), bAirlift ? "by airlift" : "on foot");
+	gDLL->logMsg("WW2_Veterans.log", szLine);
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	if (bAirlift)
+	{
+		getGroup()->pushMission(MISSION_AIRLIFT, pHomeCity->getX_INLINE(), pHomeCity->getY_INLINE());
+	}
+	else
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pHomeCity->getX_INLINE(), pHomeCity->getY_INLINE());
+	}
+	return true;
+}
+
+/* WWII in the Pacific+ (build 25): AI Japan's opening draftees (CvPlayerAI::AI_ww2JapanOpeningDraft). The */
+/* newest draftee walks to Tokyo and waits there; the one before it flies from Tokyo to the Japanese city   */
+/* without a defender (Palembang first, then the old Dutch cities, then the city nearest the enemy).       */
+/* Cost: two id compares per AI Japanese unit update, turns 22-33.                                         */
+bool CvUnitAI::AI_ww2OpeningDraftee()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < 22 || iTurn > 33 || getDomainType() != DOMAIN_LAND || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	bool bWaiting = (getID() == kOwner.AI_ww2LastDraftee());
+	bool bFlyer = (getID() == kOwner.AI_ww2DraftFlyer());
+	if ((!bWaiting && !bFlyer) || !kOwner.AI_ww2IsJapanAI())
+	{
+		return false;
+	}
+	CvPlot* pTokyoPlot = GC.getMapINLINE().plot(66, 78);
+	if (pTokyoPlot == NULL || !pTokyoPlot->isCity() || pTokyoPlot->getOwnerINLINE() != getOwnerINLINE() || pTokyoPlot->area() != area())
+	{
+		if (bFlyer)
+		{
+			kOwner.AI_ww2SetDraftFlyer(-1);
+		}
+		return false;
+	}
+	if (plot() != pTokyoPlot)
+	{
+		if (!generatePath(pTokyoPlot, 0, true))
+		{
+			if (bFlyer)
+			{
+				kOwner.AI_ww2SetDraftFlyer(-1); // no way to Tokyo: an ordinary unit again
+			}
+			return false;
+		}
+		if (getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+		}
+		getGroup()->pushMission(MISSION_MOVE_TO, pTokyoPlot->getX_INLINE(), pTokyoPlot->getY_INLINE());
+		return true;
+	}
+	if (bFlyer)
+	{
+		if (canAirlift(plot()))
+		{
+			CvCity* pTarget = kOwner.AI_ww2DraftFlyerTarget(this);
+			if (pTarget == NULL)
+			{
+				kOwner.AI_ww2SetDraftFlyer(-1); // nowhere to go: an ordinary unit again
+				return false;
+			}
+			if (getGroup()->getNumUnits() > 1)
+			{
+				joinGroup(NULL);
+			}
+			CvString szLine;
+			szLine.Format("Turn %d: draftee %S flies from Tokyo to %S, which had no defender\n", iTurn, getName().GetCString(),
+				CvWString(pTarget->getName()).GetCString());
+			gDLL->logMsg("WW2_JapanOpening.log", szLine);
+			kOwner.AI_ww2SetDraftFlyer(-1);
+			getGroup()->pushMission(MISSION_AIRLIFT, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			return true;
+		}
+		// no airlift left in Tokyo this turn: try next turn
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+/* WWII in the Pacific+ (build 25): AI Japan's opening assaults.                                            */
+/* Manila (49,55), turns 22-40 (Tigran: Manila should fall in 4 games of 5): the Japanese land units next to  */
+/* Manila attack once their attack strength is at least WW2_AI_JAPAN_ASSAULT_RATIO percent (150) of the      */
+/* defenders' strength (Python bombs Manila's defenses to 0 each turn while they are there). In build 24     */
+/* they stood two tiles away and never attacked.                                                            */
+/* Batavia (WW2_AI_KIDO_BUTAI_TARGET): while the Kido Butai task force is on it, the troops next to Batavia  */
+/* (the Java landing) wait for its bombardment and attack the turn it lands (ratio 100); with no Kido Butai  */
+/* task force, the Manila rule applies until turn 60.                                                       */
+/* A unit attacks with its whole group when its odds are at least 20% or it does collateral damage. One     */
+/* line each in WW2_JapanOpening.log. Cost: AI Japanese land units only, before turn 61: a look at the 8     */
+/* tiles around the two cities when the unit stands next to one of them.                                    */
+bool CvUnitAI::AI_ww2OpeningAssault()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (getOwnerINLINE() != 0 || isHuman() || iTurn > 60 || getDomainType() != DOMAIN_LAND || isCargo() || !canAttack() || !canMove())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	if (s_iJapan < 0 || kOwner.getCivilizationType() != (CivilizationTypes)s_iJapan)
+	{
+		return false;
+	}
+	CvPlot* apTargets[2];
+	apTargets[0] = (iTurn <= 40) ? GC.getMapINLINE().plot(49, 55) : NULL;
+	apTargets[1] = NULL;
+	{
+		const char* szBatavia = GC.getDefineSTRING("WW2_AI_KIDO_BUTAI_TARGET");
+		int iX = -1, iY = -1;
+		if (szBatavia != NULL && sscanf(szBatavia, "%d,%d", &iX, &iY) == 2)
+		{
+			apTargets[1] = GC.getMapINLINE().plot(iX, iY);
+		}
+	}
+	for (int iT = 0; iT < 2; iT++)
+	{
+		CvPlot* pTarget = apTargets[iT];
+		if (pTarget == NULL || !pTarget->isCity() || !atWar(pTarget->getTeam(), getTeam())
+			|| stepDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) != 1)
+		{
+			continue;
+		}
+		int iRatio = std::max(100, GC.getDefineINT("WW2_AI_JAPAN_ASSAULT_RATIO"));
+		if (iT == 1)
+		{
+			if (kOwner.AI_ww2KidoButaiState() == 1)
+			{
+				if (!kOwner.AI_ww2KidoButaiLanding(pTarget))
+				{
+					continue; // wait for the Kido Butai's bombardment
+				}
+				iRatio = 100;
+			}
+		}
+		// strength next to the city against the defenders' strength in it
+		int iOurs = 0;
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+		{
+			CvPlot* pAdjacent = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iDir);
+			if (pAdjacent == NULL || pAdjacent->isWater())
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pNode = pAdjacent->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = pAdjacent->nextUnitNode(pNode);
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_LAND
+					&& pLoopUnit->canAttack() && pLoopUnit->canMove())
+				{
+					iOurs += pLoopUnit->currCombatStr(NULL, NULL);
+				}
+			}
+		}
+		int iTheirs = 0;
+		CLLNode<IDInfo>* pNode = pTarget->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pTarget->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && atWar(pLoopUnit->getTeam(), getTeam()) && pLoopUnit->canDefend(pTarget))
+			{
+				iTheirs += pLoopUnit->currCombatStr(pTarget, this);
+			}
+		}
+		if (iOurs * 100 < iTheirs * iRatio || !canMoveInto(pTarget, true))
+		{
+			continue;
+		}
+		int iOdds = AI_attackOdds(pTarget, true);
+		if (iOdds < 20 && collateralDamage() <= 0 && iTheirs > 0)
+		{
+			continue;
+		}
+		CvString szLine;
+		szLine.Format("Turn %d: %S (%d units) attacks %S from (%d,%d), odds %d%%, Japanese strength %d against %d (needs %d%%)\n",
+			iTurn, getName().GetCString(), getGroup()->getNumUnits(), CvWString(pTarget->getPlotCity()->getName()).GetCString(),
+			getX_INLINE(), getY_INLINE(), iOdds, iOurs / 100, iTheirs / 100, iRatio);
+		gDLL->logMsg("WW2_JapanOpening.log", szLine);
+		getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
+		return true;
+	}
+	return false;
 }
 
 // WW2 build 21: the city on this tile or next to it (the target of a landing), for the log

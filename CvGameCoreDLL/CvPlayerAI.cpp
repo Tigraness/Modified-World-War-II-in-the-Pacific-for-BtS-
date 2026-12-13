@@ -191,6 +191,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_mapWW2VeteranRetry.clear();
 	m_aiWW2DraftedCities.clear();
 	m_iWW2LastDraftee = -1;
+	m_iWW2DraftFlyer = -1;
 	m_iWW2KidoButaiState = 0;
 	m_mapWW2NearbyTarget.clear();
 
@@ -416,6 +417,10 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 
 	// WW2 build 24: task forces (CvWW2TaskForce.cpp) update their rosters, targets and states before any unit moves
 	AI_ww2DoTaskForces();
+
+	// WW2 build 25: AI Japan's opening draft, turns 22-32
+	AI_ww2JapanOpeningDraft();
+	AI_ww2LogVeterans();
 
 	// WW2 build 23: before any unit moves, the AI US notes what it sees in its first invasion target. A scout
 	// that reached the target last turn is still next to it now, so its reading is kept even if the ship's own
@@ -12872,6 +12877,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	m_mapWW2VeteranRetry.clear();
 	m_aiWW2DraftedCities.clear();
 	m_iWW2LastDraftee = -1;
+	m_iWW2DraftFlyer = -1;
 	m_iWW2KidoButaiState = 0;
 	m_mapWW2NearbyTarget.clear();
 	if (uiFlag >= 2)
@@ -12907,6 +12913,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 			m_aiWW2DraftedCities.push_back(iCity);
 		}
 		pStream->Read(&m_iWW2LastDraftee);
+		pStream->Read(&m_iWW2DraftFlyer);
 		pStream->Read(&m_iWW2KidoButaiState);
 	}
 }
@@ -13033,6 +13040,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 		pStream->Write(m_aiWW2DraftedCities[i]);
 	}
 	pStream->Write(m_iWW2LastDraftee);
+	pStream->Write(m_iWW2DraftFlyer);
 	pStream->Write(m_iWW2KidoButaiState);
 }
 
@@ -18220,4 +18228,304 @@ int CvPlayerAI::AI_ww2TargetPowerTurn(const CvCity* pTarget) const
 	int iPlot = GC.getMapINLINE().plotNumINLINE(pTarget->getX_INLINE(), pTarget->getY_INLINE());
 	std::map<int, std::pair<int, int> >::const_iterator it = m_mapWW2TargetPower.find(iPlot);
 	return (it != m_mapWW2TargetPower.end()) ? it->second.first : -1;
+}
+
+
+/******************************************************************************************************/
+/* WWII in the Pacific+ (build 25): AI Japan's opening draft and airlift, turns 22-32.                 */
+/* Tigran: "One draft per turn, from the city which didn't draft before, and it goes to Tokyo, and the */
+/* previous draftee should fly to the exposed cities"; every open Japanese city gets at least one      */
+/* defender, Indonesia first (Palembang kept falling back to the Dutch). Drafting pauses when no       */
+/* Japanese city is left without a defender. The civics' draft limit is not used (one draft a turn,    */
+/* AI Japan only); the city still loses its population and gets the usual draft anger.                */
+/* One line each in WW2_JapanOpening.log. Cost: once a turn, a look at Japan's cities and their tiles. */
+/******************************************************************************************************/
+bool CvPlayerAI::AI_ww2IsJapanAI() const
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	return !isHuman() && isAlive() && s_iJapan >= 0 && getCivilizationType() == (CivilizationTypes)s_iJapan;
+}
+
+bool CvPlayerAI::AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) const
+{
+	CvPlot* pPlot = pCity->plot();
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit != pIgnore && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_LAND
+			&& !pLoopUnit->isCargo() && pLoopUnit->canDefend(pPlot))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+// the defenderless Japanese city the flyer should go to: Palembang, then the other cities taken from the
+// Dutch, then the city nearest an enemy city; NULL when none can be reached by airlift from here
+CvCity* CvPlayerAI::AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const
+{
+	CvCity* pBest = NULL;
+	int iBestValue = MIN_INT;
+	int iLoop;
+	for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
+	{
+		if (pCity->plot() == pUnit->plot() || !AI_ww2IsEmptyCity(pCity, pUnit)
+			|| !pUnit->canAirliftAt(pUnit->plot(), pCity->getX_INLINE(), pCity->getY_INLINE()))
+		{
+			continue;
+		}
+		int iNearestEnemy = MAX_INT;
+		for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+		{
+			CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+			if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
+			{
+				continue;
+			}
+			int iEnemyLoop;
+			for (CvCity* pEnemyCity = kEnemy.firstCity(&iEnemyLoop); pEnemyCity != NULL; pEnemyCity = kEnemy.nextCity(&iEnemyLoop))
+			{
+				iNearestEnemy = std::min(iNearestEnemy, plotDistance(pCity->getX_INLINE(), pCity->getY_INLINE(), pEnemyCity->getX_INLINE(), pEnemyCity->getY_INLINE()));
+			}
+		}
+		int iValue = -std::min(iNearestEnemy, 100);
+		if (pCity->getOriginalOwner() == 4) // the Netherlands: Indonesia first
+		{
+			iValue += 1000;
+		}
+		if (pCity->plot() == GC.getMapINLINE().plot(33, 40)) // Palembang
+		{
+			iValue += 2000;
+		}
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBest = pCity;
+		}
+	}
+	return pBest;
+}
+
+void CvPlayerAI::AI_ww2JapanOpeningDraft()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < 22 || iTurn > 32 || !AI_ww2IsJapanAI())
+	{
+		return;
+	}
+	CvPlot* pTokyoPlot = GC.getMapINLINE().plot(66, 78);
+	CvCity* pTokyo = (pTokyoPlot != NULL) ? pTokyoPlot->getPlotCity() : NULL;
+	if (pTokyo == NULL || pTokyo->getOwnerINLINE() != getID())
+	{
+		return;
+	}
+	// last turn's draftee is the one to fly out now (a flyer that has not flown yet keeps its turn)
+	if (getUnit(m_iWW2DraftFlyer) == NULL)
+	{
+		m_iWW2DraftFlyer = (getUnit(m_iWW2LastDraftee) != NULL) ? m_iWW2LastDraftee : -1;
+		m_iWW2LastDraftee = -1;
+	}
+	else if (getUnit(m_iWW2LastDraftee) == NULL)
+	{
+		m_iWW2LastDraftee = -1;
+	}
+	if (m_iWW2LastDraftee != -1)
+	{
+		return; // the earlier flyer has not flown yet and a draftee already waits in Tokyo
+	}
+	int iEmpty = 0;
+	int iLoop;
+	for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
+	{
+		if (AI_ww2IsEmptyCity(pCity, NULL))
+		{
+			iEmpty++;
+		}
+	}
+	if (m_iWW2DraftFlyer != -1)
+	{
+		iEmpty--;
+	}
+	if (iEmpty <= 0)
+	{
+		CvString szLine;
+		szLine.Format("Turn %d: no Japanese city without a defender, no draft this turn\n", iTurn);
+		gDLL->logMsg("WW2_JapanOpening.log", szLine);
+		return;
+	}
+	// one draft, from a city in Tokyo's land that has not drafted in this round, nearest Tokyo first
+	CvCity* pDraft = NULL;
+	for (int iPass = 0; iPass < 2 && pDraft == NULL; iPass++)
+	{
+		int iBestDistance = MAX_INT;
+		for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
+		{
+			if (pCity->area() != pTokyo->area() || pCity->isDisorder() || pCity->isDrafted() || pCity->getConscriptUnit() == NO_UNIT
+				|| pCity->getPopulation() <= pCity->getConscriptPopulation() || pCity->getPopulation() < pCity->conscriptMinCityPopulation())
+			{
+				continue;
+			}
+			if (std::find(m_aiWW2DraftedCities.begin(), m_aiWW2DraftedCities.end(), pCity->getID()) != m_aiWW2DraftedCities.end())
+			{
+				continue;
+			}
+			int iDistance = plotDistance(pCity->getX_INLINE(), pCity->getY_INLINE(), pTokyo->getX_INLINE(), pTokyo->getY_INLINE());
+			if (iDistance < iBestDistance)
+			{
+				iBestDistance = iDistance;
+				pDraft = pCity;
+			}
+		}
+		if (pDraft == NULL && iPass == 0 && !m_aiWW2DraftedCities.empty())
+		{
+			m_aiWW2DraftedCities.clear(); // every city has drafted once: a new round
+		}
+	}
+	CvString szLine;
+	if (pDraft == NULL)
+	{
+		szLine.Format("Turn %d: %d Japanese cities without a defender, but no home city can draft\n", iTurn, iEmpty);
+		gDLL->logMsg("WW2_JapanOpening.log", szLine);
+		return;
+	}
+	pDraft->changePopulation(-(pDraft->getConscriptPopulation()));
+	pDraft->changeConscriptAngerTimer(pDraft->flatConscriptAngerLength());
+	pDraft->setDrafted(true);
+	changeConscriptCount(1);
+	CvUnit* pUnit = pDraft->initConscriptedUnit();
+	m_aiWW2DraftedCities.push_back(pDraft->getID());
+	if (pUnit == NULL)
+	{
+		return;
+	}
+	m_iWW2LastDraftee = pUnit->getID();
+	szLine.Format("Turn %d: drafted %S in %S for the cities without a defender (%d left), it goes to Tokyo\n", iTurn,
+		pUnit->getName().GetCString(), CvWString(pDraft->getName()).GetCString(), iEmpty);
+	gDLL->logMsg("WW2_JapanOpening.log", szLine);
+}
+
+
+// build 25: a far-off city-attack stack's nearby target (CvUnitAI::AI_ww2NearbyTarget); in memory only
+void CvPlayerAI::AI_ww2SetNearbyTarget(int iGroup, int iPlot)
+{
+	if (iPlot < 0)
+	{
+		m_mapWW2NearbyTarget.erase(iGroup);
+		return;
+	}
+	if (m_mapWW2NearbyTarget.size() > 500)
+	{
+		m_mapWW2NearbyTarget.clear(); // old groups are gone; the live ones choose again
+	}
+	m_mapWW2NearbyTarget[iGroup] = std::make_pair(iPlot, GC.getGameINLINE().getGameTurn());
+}
+
+// build 25: veterans going home to upgrade (CvUnitAI::AI_ww2VeteranHome). Trip value = start turn * 65536 + home plot index.
+void CvPlayerAI::AI_ww2SetVeteranTrip(int iUnitID, int iValue)
+{
+	if (iValue < 0)
+	{
+		m_mapWW2VeteranHome.erase(iUnitID);
+		return;
+	}
+	if (m_mapWW2VeteranHome.size() > 60)
+	{
+		// drop units that no longer exist (an upgraded unit gets a new id)
+		for (std::map<int, int>::iterator it = m_mapWW2VeteranHome.begin(); it != m_mapWW2VeteranHome.end();)
+		{
+			if (getUnit(it->first) == NULL)
+			{
+				m_mapWW2VeteranHome.erase(it++);
+			}
+			else
+			{
+				++it;
+			}
+		}
+	}
+	m_mapWW2VeteranHome[iUnitID] = iValue;
+}
+
+void CvPlayerAI::AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn)
+{
+	if (iTurn < 0)
+	{
+		m_mapWW2VeteranRetry.erase(iUnitID);
+		return;
+	}
+	if (m_mapWW2VeteranRetry.size() > 200)
+	{
+		int iNow = GC.getGameINLINE().getGameTurn();
+		for (std::map<int, int>::iterator it = m_mapWW2VeteranRetry.begin(); it != m_mapWW2VeteranRetry.end();)
+		{
+			if (it->second <= iNow || getUnit(it->first) == NULL)
+			{
+				m_mapWW2VeteranRetry.erase(it++);
+			}
+			else
+			{
+				++it;
+			}
+		}
+	}
+	m_mapWW2VeteranRetry[iUnitID] = iTurn;
+}
+
+// build 25: every 6 turns, one line in WW2_Veterans.log: AI Japan's level 2+ land units in conquered cities that
+// could be upgraded somewhere but not where they stand (stranded), and how many are on their way home.
+// Cost: one pass over Japan's units every 6 turns.
+void CvPlayerAI::AI_ww2LogVeterans()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn % 6 != 0 || !AI_ww2IsJapanAI())
+	{
+		return;
+	}
+	int iStranded = 0, iVeterans = 0;
+	int iLoop;
+	for (CvUnit* pUnit = firstUnit(&iLoop); pUnit != NULL; pUnit = nextUnit(&iLoop))
+	{
+		if (pUnit->getDomainType() != DOMAIN_LAND || pUnit->getLevel() < 2 || !pUnit->canFight())
+		{
+			continue;
+		}
+		iVeterans++;
+		CvCity* pCity = pUnit->plot()->getPlotCity();
+		if (pCity == NULL || pCity->getOwnerINLINE() != getID() || pCity->getOriginalOwner() == getID())
+		{
+			continue;
+		}
+		for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+		{
+			if (!GC.getUnitInfo(pUnit->getUnitType()).getUpgradeUnitClass(iClass))
+			{
+				continue;
+			}
+			UnitTypes eUp = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iClass);
+			if (eUp != NO_UNIT && canTrain(eUp) && !pUnit->hasUpgrade(eUp, false))
+			{
+				iStranded++;
+				break;
+			}
+		}
+	}
+	int iTraveling = 0;
+	for (std::map<int, int>::const_iterator it = m_mapWW2VeteranHome.begin(); it != m_mapWW2VeteranHome.end(); ++it)
+	{
+		if (getUnit(it->first) != NULL)
+		{
+			iTraveling++;
+		}
+	}
+	CvString szLine;
+	szLine.Format("Turn %d: %d Japanese land veterans (level 2+); %d of them stranded in conquered cities (an upgrade exists but not where they stand); %d on their way home to upgrade\n",
+		iTurn, iVeterans, iStranded, iTraveling);
+	gDLL->logMsg("WW2_Veterans.log", szLine);
 }

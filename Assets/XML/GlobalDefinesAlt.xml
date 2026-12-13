@@ -438,6 +438,48 @@
 		<DefineName>WW2_AI_TF_MAX_WAIT</DefineName>
 		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
+	<!-- build 25: AI Japan's first task force, the Kido Butai to Batavia. Ships by name (';' between names), the
+	     transports with this promotion, the target city tile, the home port where it forms (if it can reach the target),
+	     how many transports, the last turn it can start, and the turn it becomes a normal task force if Batavia still stands. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_SHIPS</DefineName>
+		<DefineTextVal>IJN Hiei;IJN Kirishima;IJN Abukuma;IJN Tone;IJN Chikuma;17 Kuchikukantai;18 Kuchikukantai;IJN Shokaku;IJN Zuikaku;IJN Akagi;IJN Soryu;IJN Hiryu;IJN Kaga</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_TRANSPORT_PROMOTION</DefineName>
+		<DefineTextVal>PROMOTION_NAVIGATION1</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_TARGET</DefineName>
+		<DefineTextVal>35,36</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_PORT</DefineName>
+		<DefineTextVal>66,78</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_TRANSPORTS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_START_LAST</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_LAST_TURN</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<!-- build 25: AI Japan's land units next to Manila (turns 22-40) or Batavia attack when their strength is at least this
+	     percent of the defenders' (100 while the Kido Butai lands at Batavia). -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_ASSAULT_RATIO</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- build 25: an AI city-attack stack more than this many tiles from its area's target attacks an enemy city within this range first. -->
+	<Define>
+		<DefineName>WW2_AI_NEARBY_TARGET_RANGE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
 	<!-- build 24: the most of each ship class in one task force: carriers, battleships, cruisers, destroyers, submarines (vanguard). -->
 	<Define>
 		<DefineName>WW2_AI_TF_MAX_CARRIERS</DefineName>

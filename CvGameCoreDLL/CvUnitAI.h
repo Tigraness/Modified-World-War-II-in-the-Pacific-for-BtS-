@@ -129,6 +129,10 @@ protected:
 	bool AI_afterAttack();
 	bool AI_ww2Airlift(); // WWII in the Pacific+ (build 12)
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
+	bool AI_ww2OpeningAssault(); // WWII in the Pacific+ (build 25): AI Japan attacks Manila and Batavia
+	bool AI_ww2OpeningDraftee(); // WWII in the Pacific+ (build 25): AI Japan's opening draftees
+	CvCity* AI_ww2NearbyTarget(); // WWII in the Pacific+ (build 25): a far-off stack's nearby target
+	bool AI_ww2VeteranHome(); // WWII in the Pacific+ (build 25): AI Japan's veterans go home to upgrade
 	bool AI_ww2SweepMines(); // WWII in the Pacific+ (build 14)
 	bool AI_goldenAge();
 	bool AI_spreadReligion();
