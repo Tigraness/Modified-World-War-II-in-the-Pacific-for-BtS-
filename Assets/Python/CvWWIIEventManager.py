@@ -1415,6 +1415,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onEndGameTurn(self, argsList)
 		iGameTurn = argsList[0]
 		self.ww2LogEconomy(iGameTurn)
+		self.ww2LogAtomic(iGameTurn)
 		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
 		# that turn right after this event, so say "done" now. A Ctrl+A or Pause stop lowers the target,
 		# so this also catches an autorun stopped by hand.
@@ -1446,6 +1447,65 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
 					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike))
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def ww2LogAtomic(self, iGameTurn):
+		'Build 26 (Tigran: "check if anyone try to build nuclear bomb"): a "WW2 atomic" line in PythonDbg.log at the end of each game turn for each nation that researches one of the four atomic techs, has any of them, or has or builds an Atomic Research building, the Manhattan Project or an Atomic Bomb. Nations with none of it get no line. A bomb that goes off is already logged by the base event manager ("Nuke detonated at x, y"). Read only; an error never stops the turn.'
+		try:
+			lTechs = []
+			for szTech in ["TECH_ATOMIC_RESEARCH_INITIATIVE", "TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_ATOMIC_BOMB"]:
+				iTech = gc.getInfoTypeForString(szTech)
+				if iTech >= 0:
+					lTechs.append((szTech[5:].lower(), iTech))
+			iLabClass = gc.getInfoTypeForString("BUILDINGCLASS_ATOMIC_RESEARCH")
+			iLab = gc.getInfoTypeForString("BUILDING_ATOMIC_RESEARCH")
+			iProject = gc.getInfoTypeForString("PROJECT_MANHATTAN_PROJECT")
+			iBombClass = gc.getInfoTypeForString("UNITCLASS_ATOMIC")
+			iBomb = gc.getInfoTypeForString("UNIT_ATOMIC")
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.isBarbarian():
+					continue
+				pTeam = gc.getTeam(pPlayer.getTeam())
+				szResearch = "-"
+				iResearch = pPlayer.getCurrentResearch()
+				lHas = []
+				for (szName, iTech) in lTechs:
+					if pTeam.isHasTech(iTech):
+						lHas.append(szName)
+					if iTech == iResearch:
+						szResearch = "%s (%d/%d)" % (szName, pTeam.getResearchProgress(iTech), pTeam.getResearchCost(iTech))
+				iLabs = 0
+				if iLabClass >= 0:
+					iLabs = pPlayer.getBuildingClassCount(iLabClass)
+				iManhattan = 0
+				if iProject >= 0:
+					iManhattan = pTeam.getProjectCount(iProject)
+				iBombs = 0
+				if iBombClass >= 0:
+					iBombs = pPlayer.getUnitClassCount(iBombClass)
+				lBuilding = []
+				(loopCity, iter) = pPlayer.firstCity(False)
+				while loopCity:
+					if iProject >= 0 and loopCity.getProductionProject() == iProject:
+						lBuilding.append("Manhattan Project in %s (%d/%d)" % (loopCity.getName(), loopCity.getProjectProduction(iProject), loopCity.getProductionNeeded()))
+					elif iLab >= 0 and loopCity.getProductionBuilding() == iLab:
+						lBuilding.append("Atomic Research in %s (%d/%d)" % (loopCity.getName(), loopCity.getBuildingProduction(iLab), loopCity.getProductionNeeded()))
+					elif iBomb >= 0 and loopCity.getProductionUnit() == iBomb:
+						lBuilding.append("Atomic Bomb in %s (%d/%d)" % (loopCity.getName(), loopCity.getUnitProduction(iBomb), loopCity.getProductionNeeded()))
+					(loopCity, iter) = pPlayer.nextCity(iter, False)
+				if szResearch == "-" and len(lHas) == 0 and iLabs == 0 and iManhattan == 0 and iBombs == 0 and len(lBuilding) == 0:
+					continue
+				szHas = "none"
+				if len(lHas) > 0:
+					szHas = ", ".join(lHas)
+				szBuilding = "nothing"
+				if len(lBuilding) > 0:
+					szBuilding = "; ".join(lBuilding)
+				CvUtil.pyPrint("WW2 atomic turn %d player %d %s | researching %s | has %s | atomic research buildings %d | Manhattan Project %d | atomic bombs %d | building %s" % (
+					iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0), szResearch, szHas, iLabs, iManhattan, iBombs, szBuilding))
 		except:
 			import traceback
 			traceback.print_exc()
