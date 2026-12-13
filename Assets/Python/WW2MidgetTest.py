@@ -92,7 +92,9 @@ class MidgetTest:
 		szCargo = "not aboard"
 		if pMidget.isCargo() and pTransport != None and not pTransport.isNone():
 			szCargo = "aboard " + name(pTransport)
-		log("%s: %s at (%d,%d) %s, canAttack %d, moves %d" % (szLabel, name(pMidget), pMidget.getX(), pMidget.getY(), szCargo, pMidget.canAttack(), pMidget.getMoves()))
+		# build 26 patch: midgets are hidden like submarines; "hidden from USA 1" means the US team cannot see it there
+		iUSTeam = gc.getPlayer(1).getTeam()
+		log("%s: %s at (%d,%d) %s, canAttack %d, moves %d, hidden from USA %d" % (szLabel, name(pMidget), pMidget.getX(), pMidget.getY(), szCargo, pMidget.canAttack(), pMidget.getMoves(), pMidget.isInvisible(iUSTeam, False)))
 
 	def canHit(self, szLabel, pMidget, t, szExpect):
 		bCan = pMidget.canMoveInto(plot(t), True, False, False)

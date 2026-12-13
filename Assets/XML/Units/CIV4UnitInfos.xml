@@ -16520,7 +16520,7 @@
 			<Combat>UNITCOMBAT_RECON</Combat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
-			<Invisible>NONE</Invisible>
+			<Invisible>INVISIBLE_SUBMARINE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_KO_HYOTEKI</Description>
 			<Civilopedia>TXT_KEY_UNIT_KO_HYOTEKI_PEDIA</Civilopedia>
