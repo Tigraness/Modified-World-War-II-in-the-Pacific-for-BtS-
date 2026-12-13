@@ -198,6 +198,9 @@ static int getWW2PopLossAmount(const CvUnit* pPlane, const CvCity* pCity)
 // WWII in the Pacific+ (build 23): one line per Hangar or Port raid in WW2_AirRaids.log, for the autorun summary.
 // szKind is "hangar" or "port". pTarget is the plane or ship hit (NULL when the raid was intercepted or found no
 // target); iNewDamage is its damage after the raid, compared with its damage before.
+// Build 24: no percent sign in the line. logMsg reads the line as a printf format, so "45%" followed by the
+// newline was read as a format code; that is why the autorun summary said "No raids logged" (the PC session
+// found the same bug in the Python economy log, a4882ba). The last number is the damage done, in percent.
 static void logWW2AirRaid(const CvUnit* pRaider, const CvPlot* pPlot, const char* szKind, const char* szResult, const CvUnit* pTarget, int iNewDamage)
 {
 	CvWString szRaider = pRaider->getName();
@@ -223,7 +226,7 @@ static void logWW2AirRaid(const CvUnit* pRaider, const CvPlot* pPlot, const char
 		}
 	}
 	CvString szLine;
-	szLine.Format("turn %d player %d %s raid by %S from (%d,%d) on %S (%d,%d) owner %d: %s %S %d%%\n",
+	szLine.Format("turn %d player %d %s raid by %S from (%d,%d) on %S (%d,%d) owner %d: %s %S %d\n",
 		GC.getGameINLINE().getGameTurn(), (int)pRaider->getOwnerINLINE(), szKind, szRaider.GetCString(),
 		pRaider->getX_INLINE(), pRaider->getY_INLINE(), szPlace.GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE(),
 		(int)pPlot->getOwnerINLINE(), szOutcome, szTarget.GetCString(), iPercent);
@@ -9584,6 +9587,17 @@ bool CvUnit::canJoinGroup(const CvPlot* pPlot, CvSelectionGroup* pSelectionGroup
 		if (pSelectionGroup->getDomainType() != getDomainType())
 		{
 			return false;
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 24): an AI task force keeps its roster. Its ships only group
+		// with ships of the same task force, and other ships never join its stack (CvWW2TaskForce.cpp).
+		if (getDomainType() == DOMAIN_SEA && !isHuman() && GET_PLAYER(getOwnerINLINE()).AI_ww2NumTaskForces() > 0)
+		{
+			CvUnit* pGroupHead = pSelectionGroup->getHeadUnit();
+			if (pGroupHead != NULL && GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) != GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(pGroupHead))
+			{
+				return false;
+			}
 		}
 	}
 
