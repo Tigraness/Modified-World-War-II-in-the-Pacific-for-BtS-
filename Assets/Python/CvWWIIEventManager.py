@@ -270,6 +270,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if unit.getNameKey() == "7th Destroyer Division":
 					unit.setDamage(10, PlayerTypes.NO_PLAYER) # Bagley, Henley, Helm
 
+			# build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): Japan sees northern Luzon
+			self.ww2LuzonRecon(True)
+
 			# move the Kido Butai out of harm's way
 			pPlot = CyMap().plot(123, 70)
 			for i in range(pPlot.getNumUnits()):
@@ -462,6 +465,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				loopUnit.setHasPromotion(promo, False)
 				(loopUnit, iter) = player.nextUnit(iter, false)
 
+
+		# build 23: AI Japan keeps seeing northern Luzon (Aparri, Lingayen Gulf, the road to Manila) through
+		# turn 32, until Manila falls; then the extra sight is taken away again
+		self.ww2LuzonRecon(iGameTurn >= 22 and iGameTurn < 32 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0)
 
 		# AI follow-up movements
 		if iGameTurn == 22 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0:
@@ -1278,6 +1285,27 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				ww2AutorunWriteStatus(self.szAutorunFolder, "done %d" % (iGameTurn + 1))
 				self.iAutorunTarget = 0
 				self.szAutorunFolder = None
+
+	def ww2LuzonRecon(self, bOn):
+		'Build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): reconnaissance over northern Luzon. AI Japan sees every tile from Aparri (49,60) down to Manila (49,55), Lingayen Gulf and the coast around them (x 46-52, y 53-61), so its attack on Manila is planned from what is there. 63 tiles, changed once when turned on and once when turned off. The tag in the game script data keeps the two paired, also across saves, so the sight is never taken away twice.'
+		szTag = "<WW2_LUZON_RECON>"
+		szData = gc.getGame().getScriptData()
+		bSet = szData.find(szTag) != -1
+		if bOn == bSet:
+			return
+		iTeam = gc.getPlayer(0).getTeam()
+		iChange = -1
+		if bOn:
+			iChange = 1
+		for x in range(46, 53):
+			for y in range(53, 62):
+				pPlot = gc.getMap().plot(x, y)
+				if not pPlot.isNone():
+					pPlot.changeVisibilityCount(iTeam, iChange, -1)
+		if bOn:
+			gc.getGame().setScriptData(szData + szTag)
+		else:
+			gc.getGame().setScriptData(szData.replace(szTag, ""))
 
 	def ww2JapanOpeningDone(self):
 		'Build 19: the opening sinks the USS Arizona at Pearl Harbor (125,63); while she is still there it has not run.'
