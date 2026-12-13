@@ -22,6 +22,7 @@ import os
 
 
 import CivSpecificNameUtils
+import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 	
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -190,6 +191,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.iAutorunTarget = 0
 		self.szAutorunLoad = "" # a save to load as soon as this throwaway game runs (autorun.txt "load=")
 		self.bAutorunLeaving = False # that save is being loaded: the throwaway game does nothing more
+		self.ww2Test = None # build 26 patch: a test from autorun.txt "test=", run before the autoplay starts
+		self.tWW2AutorunAfterTest = None # (folder, turn, target, seed text): the autoplay to start after it
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		
@@ -1120,6 +1123,24 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				self.bAutorunChecked = True
 				self.ww2CheckAutorun()
 
+		# build 26 patch: autorun.txt "test=": the test plays its moves first, a frame at a time, then the
+		# autoplay starts. Nothing else runs here meanwhile.
+		if self.ww2Test != None:
+			try:
+				bOver = self.ww2Test.update()
+			except:
+				import traceback
+				traceback.print_exc()
+				CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
+				bOver = True
+			if bOver:
+				self.ww2Test = None
+				tAfter = self.tWW2AutorunAfterTest
+				self.tWW2AutorunAfterTest = None
+				if tAfter != None:
+					self.ww2AutorunBegin(tAfter[0], tAfter[1], tAfter[2], tAfter[3])
+			return
+
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
 		# Done once per game start or load, so a reloaded first turn gets it again.
@@ -1274,8 +1295,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iTurn = gc.getGame().getGameTurn()
 		iTarget = 0
 		iSeed = -1
+		szTest = ""
 		for szLine in szText.splitlines():
 			szLine = szLine.strip().lower().replace(" ", "")
+			if szLine.startswith("test="): # build 26 patch: a test to run before the autoplay (-Test)
+				szTest = szLine[5:]
+				continue
 			try:
 				if szLine.startswith("turns="):
 					iTarget = iTurn + int(szLine[6:])
@@ -1299,6 +1324,27 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getGame().getMapRand().init(iSeed)
 			szSeed = " seed %d" % iSeed
 
+		# build 26 patch: -Test midget runs the Ko-hyoteki test (WW2MidgetTest.py) first, in the person's
+		# seat, and the autoplay starts once it is over (onGameUpdate)
+		if szTest == "midget":
+			ww2AutorunWriteStatus(szFolder, "testing midget")
+			self.ww2Test = WW2MidgetTest.MidgetTest()
+			self.tWW2AutorunAfterTest = (szFolder, iTurn, iTarget, szSeed)
+			try:
+				self.ww2Test.start()
+			except:
+				import traceback
+				traceback.print_exc()
+				CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
+				self.ww2Test.bDone = True
+			return
+		elif szTest:
+			CvUtil.pyPrint("WW2 test: unknown test %s, ignored" % szTest)
+
+		self.ww2AutorunBegin(szFolder, iTurn, iTarget, szSeed)
+
+	def ww2AutorunBegin(self, szFolder, iTurn, iTarget, szSeed):
+		'Starts the autoplay that autorun.txt asked for (split out of ww2CheckAutorun in the build 26 patch, so a test can run first).'
 		iSet = self.ww2StartAutoPlay(iTarget)
 		if iSet <= 0:
 			ww2AutorunWriteStatus(szFolder, "failed autoplay did not start (cheat mode off? set CheatCode = chipotle in CivilizationIV.ini)")
@@ -1308,6 +1354,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# the nation in the person's seat, which the autoplay plays too (the launcher reads only the turns)
 		ww2AutorunWriteStatus(szFolder, "started %d %d as %s%s" % (iTurn, iSet,
 			gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0), szSeed))
+
+	def onCombatResult(self, argsList):
+		'Combat result. Build 26 patch: while the midget test runs, its fights are logged.'
+		self.parent.onCombatResult(self, argsList)
+		if self.ww2Test != None:
+			try:
+				WW2MidgetTest.onCombatResult(argsList)
+			except:
+				pass
 
 	def onEndGameTurn(self, argsList):
 		'Called at the end of each game turn, before the turn number goes up'

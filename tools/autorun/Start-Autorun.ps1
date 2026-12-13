@@ -73,7 +73,10 @@ param(
     # Seed for the game's random numbers: a save keeps them, so without a new seed every run from one save
     # plays out the same. Left out: a new random seed each run (kept in run.txt); the same number repeats
     # a run; -1 keeps the save's own
-    [long]$Seed = -2
+    [long]$Seed = -2,
+    # Build 26 patch: a test the mod runs in the person's seat before the autoplay starts, its results in
+    # PythonDbg.log ("WW2 midget test" lines). midget: the Ko-hyoteki test (use with -NewGame -Turns 1)
+    [string]$Test = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -199,6 +202,7 @@ if ((Get-IniValue 'HidePythonExceptions') -eq '0') { Write-Warning 'HidePythonEx
 # --- start -------------------------------------------------------------------------------------
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
 if ($SavePath) { $Request = @($Request) + "load=$SavePath" }
+if ($Test) { $Request = @($Request) + "test=$Test" }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 
