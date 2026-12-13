@@ -69,6 +69,9 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   Shift+F5) gave no final save. -Turns from a save still needs AutoSaveInterval = 1.
 - Needs CheatCode set in CivilizationIV.ini; HidePythonExceptions = 1 keeps
   error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
+- `-StartSave` (build 26): no autoplay; starts the scenario as Japan and keeps the game's own first-turn save
+  (AutoSave_Initial) as `Saves\single\Japan T22 seed <seed> <time>`. Two start saves with the same seed still
+  differ (the start-up draws random numbers before the mod can seed it); one save replays exactly with -Seed -1.
 - `Run Autorun.cmd` (mod root): double-click; asks for a number of turns and a save, runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.

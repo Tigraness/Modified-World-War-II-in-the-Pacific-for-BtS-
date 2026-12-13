@@ -154,6 +154,23 @@ def ww2AutorunLoadLine(szText):
 			return szLine[5:].strip()
 	return ""
 
+def ww2AutorunStartSave(szText):
+	'Build 26 (-StartSave): (True, seed) when autorun.txt asks for a new game that is only saved on its first turn ("start=save"), with seed -1 when it has no "seed=" line; else (False, -1).'
+	bStartSave = False
+	iSeed = -1
+	for szLine in szText.splitlines():
+		szLine = szLine.strip().lower().replace(" ", "")
+		if szLine == "start=save":
+			bStartSave = True
+		elif szLine.startswith("seed="):
+			try:
+				iSeed = int(szLine[5:])
+			except:
+				iSeed = -1
+	if not bStartSave:
+		return (False, -1)
+	return (True, iSeed)
+
 def ww2AutorunFolders():
 	'Folders that may be the mod folder: the game runs from the Beyond the Sword folder.'
 	lFolders = []
@@ -210,6 +227,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.szAutorunLoad = ww2AutorunLoadLine(szText)
 		if self.szAutorunLoad:
 			return
+
+		# build 26 (-StartSave): a new game that is only saved on its first turn. The game writes that save
+		# itself (AutoSave_Initial) on its first update, before the turn is up, so the new seed goes in now,
+		# before the scenario start-up below
+		bStartSave, iSeed = ww2AutorunStartSave(szText)
+		if bStartSave and iSeed >= 0:
+			gc.getGame().getSorenRand().init(iSeed)
+			gc.getGame().getMapRand().init(iSeed)
+			CvUtil.pyPrint("WW2 autorun: start save, seed %d put in at game start, turn %d" % (iSeed, gc.getGame().getGameTurn()))
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
@@ -1300,6 +1326,19 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 
 		iTurn = gc.getGame().getGameTurn()
+
+		# build 26 (-StartSave): the seed went in at game start (onGameStart) and the game has saved the first
+		# turn by itself (AutoSave_Initial); the launcher copies that save and closes the game. No autoplay.
+		bStartSave, iSeed = ww2AutorunStartSave(szText)
+		if bStartSave:
+			szSeed = ""
+			if iSeed >= 0:
+				szSeed = " seed %d" % iSeed
+			szCiv = gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0)
+			CvUtil.pyPrint("WW2 autorun: start save, turn %d as %s%s" % (iTurn, szCiv, szSeed))
+			ww2AutorunWriteStatus(szFolder, "saved %d as %s%s" % (iTurn, szCiv, szSeed))
+			return
+
 		iTarget = 0
 		iSeed = -1
 		szTest = ""

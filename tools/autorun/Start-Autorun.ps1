@@ -50,6 +50,14 @@ that loses the focus minimizes itself. The full-screen setting comes back with t
 
 .EXAMPLE
 .\Start-Autorun.ps1 -TargetTurn 60 -LeaveGameOpen
+
+.EXAMPLE
+.\Start-Autorun.ps1 -StartSave
+Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in Saves\single as
+"Japan T22 seed <seed> <time>" and closes the game. No turns are played.
+Tested 13 Dec 2026: two start saves made with the same -Seed still differ (the scenario start-up draws
+random numbers before the mod can put a seed in), so the seed in the name is a record, not a way to
+make the same save again. Runs from one save repeat exactly with -Seed -1 (also tested).
 #>
 [CmdletBinding()]
 param(
@@ -76,7 +84,10 @@ param(
     [long]$Seed = -2,
     # Build 26 patch: a test the mod runs in the person's seat before the autoplay starts, its results in
     # PythonDbg.log ("WW2 midget test" lines). midget: the Ko-hyoteki test (use with -NewGame -Turns 1)
-    [string]$Test = ''
+    [string]$Test = '',
+    # Build 26: no autoplay. Start the scenario as Japan (as -NewGame), put in the seed at game start, and
+    # keep the game's own first-turn save (AutoSave_Initial) in Saves\single as "Japan T22 seed <seed> <time>"
+    [switch]$StartSave
 )
 
 $ErrorActionPreference = 'Stop'
@@ -129,8 +140,12 @@ $RequestFile = Join-Path $ModDir 'autorun.txt'
 $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualModDir 'autorun_status.txt'))
 
 # --- how far -----------------------------------------------------------------------------------
+if ($StartSave) {
+    if ($Turns -gt 0 -or $TargetTurn -gt 0 -or $Save -or $Test) { throw '-StartSave plays no turns: give it without -Turns, -TargetTurn, -Save or -Test' }
+    $NewGame = $true
+}
 if ($Turns -gt 0 -and $TargetTurn -gt 0) { throw 'Give -Turns or -TargetTurn, not both' }
-if ($Turns -le 0 -and $TargetTurn -le 0) {
+if ($Turns -le 0 -and $TargetTurn -le 0 -and -not $StartSave) {
     $answer = Read-Host 'How many turns should the AI play? (Enter for 10)'
     if ($answer) {
         if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
@@ -140,7 +155,8 @@ if ($Turns -le 0 -and $TargetTurn -le 0) {
         if ($Save -eq 'new') { $Save = ''; $NewGame = $true }
     }
 }
-if ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" } else { $Request = "turns=$Turns" }
+if ($StartSave) { $Request = 'start=save' }
+elseif ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" } else { $Request = "turns=$Turns" }
 if ($Seed -eq -2) { $Seed = Get-Random -Minimum 1 -Maximum 2147483647 }
 if ($Seed -ge 0) { $Request = @($Request, "seed=$Seed") }
 
@@ -336,6 +352,7 @@ while ($true) {
     foreach ($line in $status) { if ($line -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] } }
     if ($last -like 'failed*') { $result = 'failed'; break }
     if ($last -match '^done (\d+)') { $result = 'done'; $doneTurn = [int]$Matches[1]; break }
+    if ($last -match '^saved (\d+)') { $result = 'saved'; $fromTurn = [int]$Matches[1]; break }
 
     $newest = Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
         Where-Object { $_.LastWriteTime -ge $t0 } | Sort-Object LastWriteTime | Select-Object -Last 1
@@ -375,9 +392,24 @@ if ($result -eq 'done') {
     }
     if (-not $finalSave) { Write-Warning 'No autosave of the target turn appeared (is AutoSaveInterval = 1?).' }
 }
+# -StartSave: the game saves its first turn by itself as AutoSave_Initial_<date> (CvGame::update)
+if ($result -eq 'saved') {
+    $waitUntil = (Get-Date).AddMinutes(2)
+    $prevSize = -1
+    while ((Get-Date) -lt $waitUntil) {
+        $cand = Get-ChildItem -LiteralPath $AutoDir -Filter 'AutoSave_Initial_*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
+            Where-Object { $_.LastWriteTime -ge $t0 } | Sort-Object LastWriteTime | Select-Object -Last 1
+        if ($cand) {
+            if ($cand.Length -eq $prevSize -and $cand.Length -gt 0) { $finalSave = $cand; break }
+            $prevSize = $cand.Length
+        }
+        Start-Sleep -Seconds 3
+    }
+    if (-not $finalSave) { Write-Warning 'The game wrote no AutoSave_Initial save of its first turn.'; $result = 'no first-turn save' }
+}
 
 # --- close the game --------------------------------------------------------------------------
-$keepOpen = $LeaveGameOpen -or ($result -ne 'done' -and $result -notlike 'game*')
+$keepOpen = $LeaveGameOpen -or ($result -ne 'done' -and $result -ne 'saved' -and $result -notlike 'game*')
 if ($keepOpen) {
     $open = Get-OurGame
     if ($open.Count) {
@@ -406,7 +438,7 @@ if (Test-Path -LiteralPath $RequestFile) {
     Write-Step 'autorun.txt was never read by the game; removed it.'
 }
 
-$label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } else { 'unfinished' }
+$label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } elseif ($result -eq 'saved') { "T$fromTurn start" } else { 'unfinished' }
 $runDir = Join-Path $UserDir ('Autoruns\{0:yyyy-MM-dd HHmm} {1}' -f $t0, $label)
 New-Item -ItemType Directory -Path $runDir -Force | Out-Null
 Copy-Item -Path (Join-Path $LogsDir '*') -Destination (New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force) -Recurse -ErrorAction SilentlyContinue
@@ -416,7 +448,8 @@ Set-Content -LiteralPath (Join-Path $runDir 'run.txt') -Encoding Ascii -Value @(
     "started=$($t0.ToString('s'))", "ended=$((Get-Date).ToString('s'))")
 if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination $runDir
-    $named = Join-Path $SingleDir ('Autorun {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $label, $t0)
+    if ($result -eq 'saved') { $named = Join-Path $SingleDir ('Japan T{0} seed {1} {2:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $fromTurn, $Seed, $t0) }
+    else { $named = Join-Path $SingleDir ('Autorun {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $label, $t0) }
     Copy-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
 }
@@ -432,4 +465,4 @@ if ($py) {
 }
 
 Write-Step "Result: $result. Run folder: $runDir"
-if ($result -ne 'done') { exit 1 }
+if ($result -ne 'done' -and $result -ne 'saved') { exit 1 }
