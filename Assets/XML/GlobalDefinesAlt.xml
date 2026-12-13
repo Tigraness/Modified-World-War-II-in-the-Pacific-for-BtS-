@@ -368,6 +368,11 @@
 		<DefineName>WW2_AI_SCOUT_AGE</DefineName>
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
+	<!-- build 23: an AI attack plane raids an enemy airfield (Hangar Airbomb) ahead of bombing city defenses only when that airfield holds at least this many parked enemy planes; otherwise the raid waits until after the defenses and fighter sweeps. -->
+	<Define>
+		<DefineName>WW2_AI_HANGAR_FIRST_PLANES</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 	<!-- build 21: the AI United States always puts these enemy-held cities (x,y;x,y) first among its invasion targets, in this order. Guadalcanal (87,34): Tigran's test goal is the AI liberating it before January 1944. -->
 	<Define>
 		<DefineName>WW2_AI_US_FIRST_TARGETS</DefineName>

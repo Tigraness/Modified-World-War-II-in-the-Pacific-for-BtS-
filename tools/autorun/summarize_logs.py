@@ -2,8 +2,8 @@
 
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
-Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, and from build 21
-WW2_Objectives.log and WW2_Captures.log) and the game's PythonDbg.log / PythonErr.log, and prints a
+Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
+WW2_Objectives.log and WW2_Captures.log, and from build 23 WW2_AirRaids.log) and the game's PythonDbg.log / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
 transports that sailed empty, losses and kills, nations eliminated, and any Python errors. Missing logs
@@ -30,6 +30,7 @@ RE_CAPTURE = re.compile(r"turn (\d+) \((.+?)\) city (.+?) at (\d+),(\d+) from (\
 RE_DECISION = re.compile(r"turn (\d+) transport (\d+) at (-?\d+),(-?\d+) decision (.+?) \| city (.+?) \((-?\d+),(-?\d+)\) \| (.*)$")
 RE_PLAN = re.compile(r"turn (\d+) plan (\d+) target (.+?) at (\d+),(\d+) owner (\d+)")
 RE_TRAINED = re.compile(r"turn (\d+) player (\d+) city (.+?) trained (.+?) \| unitAI (-?\d+) \| of this type on the tile (\d+)")
+RE_AIRRAID = re.compile(r"turn (\d+) player (\d+) (hangar|port) raid by (.+?) from \((-?\d+),(-?\d+)\) on (.+?) \((-?\d+),(-?\d+)\) owner (-?\d+): (intercepted|no target|destroyed|sunk|damaged|miss) (.+?) (-?\d+)%")
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 
@@ -347,6 +348,32 @@ def main():
             w("")
             for tid, ts in sorted(listed, key=lambda x: -len(x[1]))[:20]:
                 w("- %s (id %s): empty on %d turns, %d-%d" % (seen[tid], tid, len(ts), min(ts), max(ts)))
+    w("")
+
+    raids = read_lines(folder, "WW2_AirRaids.log")
+    w("## Hangar and Port raids (WW2_AirRaids.log, build 23)")
+    if raids is None:
+        w("WW2_AirRaids.log not found (no raid flown, or a build before 23).")
+    else:
+        outcomes = collections.defaultdict(collections.Counter)   # (player, kind) -> outcome counts
+        targets = collections.defaultdict(collections.Counter)    # (player, kind) -> target city counts
+        first = {}
+        for line in raids:
+            m = RE_AIRRAID.search(line)
+            if not m:
+                continue
+            key = (m.group(2), m.group(3))
+            outcomes[key][m.group(11)] += 1
+            targets[key][m.group(7).strip()] += 1
+            first.setdefault(key, int(m.group(1)))
+        if not outcomes:
+            w("No raids logged.")
+        for key in sorted(outcomes, key=lambda k: (int(k[0]), k[1])):
+            c = outcomes[key]
+            w("- %s, %s raids: %d (first on turn %d): %s. Main targets: %s." % (
+                who(key[0]), key[1], sum(c.values()), first[key],
+                ", ".join("%s %d" % kv for kv in c.most_common()),
+                ", ".join("%s %d" % kv for kv in targets[key].most_common(5))))
     w("")
 
     text = "\n".join(out)

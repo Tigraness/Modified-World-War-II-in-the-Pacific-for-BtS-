@@ -195,6 +195,40 @@ static int getWW2PopLossAmount(const CvUnit* pPlane, const CvCity* pCity)
 	return std::max(0, std::min(iLoss, pCity->getPopulation() - 1));
 }
 
+// WWII in the Pacific+ (build 23): one line per Hangar or Port raid in WW2_AirRaids.log, for the autorun summary.
+// szKind is "hangar" or "port". pTarget is the plane or ship hit (NULL when the raid was intercepted or found no
+// target); iNewDamage is its damage after the raid, compared with its damage before.
+static void logWW2AirRaid(const CvUnit* pRaider, const CvPlot* pPlot, const char* szKind, const char* szResult, const CvUnit* pTarget, int iNewDamage)
+{
+	CvWString szRaider = pRaider->getName();
+	CvWString szPlace = (pPlot->getPlotCity() != NULL) ? pPlot->getPlotCity()->getName() : CvWString(L"base");
+	CvWString szTarget = (pTarget != NULL) ? pTarget->getName() : CvWString(L"none");
+	const char* szOutcome = szResult;
+	int iPercent = 0;
+	if (pTarget != NULL)
+	{
+		int iMax = std::max(1, pTarget->maxHitPoints());
+		iPercent = ((iNewDamage - pTarget->getDamage()) * 100) / iMax;
+		if (iNewDamage >= pTarget->maxHitPoints())
+		{
+			szOutcome = (pTarget->getDomainType() == DOMAIN_SEA) ? "sunk" : "destroyed";
+		}
+		else if (iNewDamage > pTarget->getDamage())
+		{
+			szOutcome = "damaged";
+		}
+		else
+		{
+			szOutcome = "miss";
+		}
+	}
+	CvString szLine;
+	szLine.Format("turn %d player %d %s raid by %S from (%d,%d) on %S (%d,%d) owner %d: %s %S %d%%\n",
+		GC.getGameINLINE().getGameTurn(), (int)pRaider->getOwnerINLINE(), szKind, szRaider.GetCString(),
+		pRaider->getX_INLINE(), pRaider->getY_INLINE(), szPlace.GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE(),
+		(int)pPlot->getOwnerINLINE(), szOutcome, szTarget.GetCString(), iPercent);
+	gDLL->logMsg("WW2_AirRaids.log", szLine);
+}
 // Port Airbomb target weight (Tigranes): WW2_PORT_TARGET_BY_SIZE 0 gives every ship the same chance (DCM 2.6),
 // 1 weights by strength, 2 (default) by strength squared, so battleships draw more bombs than cruisers.
 static int getWW2PortTargetWeight(const CvUnit* pShip)
@@ -14344,6 +14378,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 	recordWW2RadarContact(this, pPlot);
 	if (interceptTest(pPlot))
 	{
+		logWW2AirRaid(this, pPlot, "port", "intercepted", NULL, 0); // build 23
 		return true;
 	}
 
@@ -14425,6 +14460,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB4SUCCESS", pUnit->getNameKey(), getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
+			logWW2AirRaid(this, pPlot, "port", "", pUnit, iUnitDamage); // build 23
 			pUnit->setDamage(iUnitDamage, getOwnerINLINE());
 			giveWW2SinkExperience(this, pPlot);
 		}
@@ -14436,11 +14472,13 @@ bool CvUnit::airBomb4(int iX, int iY)
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pUnit->getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
+			logWW2AirRaid(this, pPlot, "port", "", pUnit, iUnitDamage); // build 23
 			pUnit->setDamage(iUnitDamage, getOwnerINLINE());
 		}
 	}
 	else if (pCity != NULL)
 	{
+		logWW2AirRaid(this, pPlot, "port", "no target", NULL, 0); // build 23
 		// No ship left to hit (it sailed away or sank before the bombs fell).
 		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB4FAIL", pCity->getNameKey());
 		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
@@ -15098,6 +15136,7 @@ bool CvUnit::airBomb6(int iX, int iY)
 	
 	if (interceptTest(pPlot))
 	{
+		logWW2AirRaid(this, pPlot, "hangar", "intercepted", NULL, 0); // build 23
 		return true;
 	}
 	pCity = pPlot->getPlotCity();
@@ -15195,7 +15234,12 @@ bool CvUnit::airBomb6(int iX, int iY)
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB6FAIL", getNameKey(), pUnit->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
+		logWW2AirRaid(this, pPlot, "hangar", "", pUnit, iUnitDamage); // build 23
 		pUnit->setDamage(iUnitDamage, getOwnerINLINE());
+	}
+	else
+	{
+		logWW2AirRaid(this, pPlot, "hangar", "no target", NULL, 0); // build 23
 	}
 
 	if (pCity != NULL && pCity->getPopulation() > 1)

@@ -6089,7 +6089,9 @@ void CvUnitAI::AI_attackAirMove()
 		}
 	}
 
-	if (AI_hangarAirbomb(iRange))
+	// WWII in the Pacific+ (build 23): this raid comes before bombing city defenses, so here only a busy airfield
+	// counts; the call further down takes any airfield after the defenses and fighter sweeps.
+	if (AI_hangarAirbomb(iRange, GC.getDefineINT("WW2_AI_HANGAR_FIRST_PLANES")))
 	{
 		return;
 	}
@@ -19341,68 +19343,82 @@ bool CvUnitAI::AI_portAirbomb(int iRange)
 {
 	PROFILE_FUNC();
 
-	CvUnit* pDefender;
 	FAssert(canMove());
-	CvPlot* pBestPlot = NULL;
-	CvUnit* pLoopUnit;
 	if (!canAirBomb4(plot()))
 	{
 		return false;
 	}
 
-	int iSearchRange = AI_searchRange(iRange);
+	// WWII in the Pacific+ (build 23): every caller passes range 0, which AI_searchRange turns into a search
+	// radius of 0, so the AI never found a port to raid. Look at the enemy cities within the plane's air range
+	// instead (a few hundred cities at most, cheaper than a square of map tiles). The interception odds are
+	// worked out only for a port that could beat the best one so far, and canAirBomb4At (which walks every
+	// enemy unit) only for the final pick.
+	(void)iRange;
+	int iAirRange = airRange();
+	if (iAirRange <= 0)
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
 	int iBestValue = 0;
 
-	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 	{
-		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
 		{
-			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-
-			if (pLoopPlot != NULL)
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+		{
+			CvPlot* pLoopPlot = pLoopCity->plot();
+			if (atPlot(pLoopPlot) || plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > iAirRange)
 			{
-				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				continue;
+			}
+			if (!pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			// WWII in the Pacific+ (Tigran): the raid hits one ship picked with weight strength squared, so value
+			// a port by the strength-squared-weighted mean strength of its healthy ships (big ships attract the
+			// bombs), times the chance to get past the interceptors.
+			int iWeightSum = 0;
+			int iWeightedStr = 0;
+			int iCount = 0;
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isDead() && isEnemy(pLoopUnit->getTeam()))
 				{
-					if (!atPlot(pLoopPlot) && canAirBomb4At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
-					{
-						// WWII in the Pacific+ (Tigranes): the raid hits one ship picked with weight strength squared, so value
-						// a port by the strength-squared-weighted mean strength of its healthy ships (big ships attract the
-						// bombs), times the chance to get past the interceptors.
-						CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
-						int iWeightSum = 0;
-						int iWeightedStr = 0;
-						int iCount = 0;
-						while (pUnitNode != NULL)
-						{
-							pDefender = ::getUnit(pUnitNode->m_data);
-							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							pLoopUnit = pDefender;
-							if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isDead() && isEnemy(pLoopUnit->getTeam()))
-							{
-								int iStr = std::max(1, GC.getUnitInfo(pLoopUnit->getUnitType()).getCombat());
-								iWeightSum += iStr * iStr;
-								iWeightedStr += iStr * iStr * iStr * (100 - (pLoopUnit->getDamage() * 100) / std::max(1, pLoopUnit->maxHitPoints())) / 100;
-								iCount++;
-							}
-						}
-						int iValue = 0;
-						if (iCount > 0)
-						{
-							iValue = (10 * iWeightedStr) / std::max(1, iWeightSum) + iCount;
-							iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
-						}
-						if (iValue > iBestValue)
-						{
-							iBestValue = iValue;
-							pBestPlot = pLoopPlot;
-							FAssert(!atPlot(pBestPlot));
-						}
-					}
+					int iStr = std::max(1, GC.getUnitInfo(pLoopUnit->getUnitType()).getCombat());
+					iWeightSum += iStr * iStr;
+					iWeightedStr += iStr * iStr * iStr * (100 - (pLoopUnit->getDamage() * 100) / std::max(1, pLoopUnit->maxHitPoints())) / 100;
+					iCount++;
 				}
+			}
+			if (iCount == 0)
+			{
+				continue;
+			}
+			int iValue = (10 * iWeightedStr) / std::max(1, iWeightSum) + iCount;
+			if (iValue <= iBestValue)
+			{
+				continue; // the interception odds can only lower it
+			}
+			iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pLoopPlot;
 			}
 		}
 	}
-	if (pBestPlot != NULL)
+	if (pBestPlot != NULL && canAirBomb4At(plot(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE()))
 	{
 		FAssert(!atPlot(pBestPlot));
 		getGroup()->pushMission(MISSION_PORT_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
@@ -19412,69 +19428,84 @@ bool CvUnitAI::AI_portAirbomb(int iRange)
 }
 // Stolenrays - PA: Port Airbomb END
 // Stolenrays - HA: Hangar Airbomb START
-bool CvUnitAI::AI_hangarAirbomb(int iRange)
+bool CvUnitAI::AI_hangarAirbomb(int iRange, int iMinPlanes)
 {
 	PROFILE_FUNC();
 
-	CvUnit* pDefender;
 	FAssert(canMove());
-	CvPlot* pBestPlot = NULL;
-	CvUnit* pLoopUnit;
 	if (!canAirBomb6(plot()))
 	{
 		return false;
 	}
 
-	int iSearchRange = AI_searchRange(iRange);
+	// WWII in the Pacific+ (build 23): every caller passes range 0, which AI_searchRange turns into a search
+	// radius of 0, so the AI never found an airfield to raid. Look at the enemy cities within the plane's air
+	// range instead, as AI_portAirbomb does. iMinPlanes: the airfield must hold at least this many parked enemy
+	// planes (the early call in AI_attackAirMove asks for WW2_AI_HANGAR_FIRST_PLANES, so bombers still hit city
+	// defenses before a landing unless an airfield is busy).
+	(void)iRange;
+	iMinPlanes = std::max(1, iMinPlanes);
+	int iAirRange = airRange();
+	if (iAirRange <= 0)
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
 	int iBestValue = 0;
 
-	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 	{
-		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
 		{
-			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-
-			if (pLoopPlot != NULL)
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+		{
+			CvPlot* pLoopPlot = pLoopCity->plot();
+			if (atPlot(pLoopPlot) || plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > iAirRange)
 			{
-				if ((pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getTeam())))
+				continue;
+			}
+			if (!pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			// WWII in the Pacific+ (Tigran): a hit destroys or damages one random parked plane (not those on
+			// intercept duty), so value an airfield by the mean cost of its parked planes plus their number, times
+			// the chance to get past the interceptors.
+			int iCostSum = 0;
+			int iCount = 0;
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isDead() && isEnemy(pLoopUnit->getTeam()) && pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
 				{
-					if (!atPlot(pLoopPlot) && canAirBomb6At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
-					{
-						// WWII in the Pacific+ (Tigranes): a hit destroys or damages one random parked plane (not those on
-						// intercept duty), so value an airfield by the mean cost of its parked planes plus their number, times
-						// the chance to get past the interceptors.
-						CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
-						int iCostSum = 0;
-						int iCount = 0;
-						while (pUnitNode != NULL)
-						{
-							pDefender = ::getUnit(pUnitNode->m_data);
-							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
-							pLoopUnit = pDefender;
-							if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isDead() && isEnemy(pLoopUnit->getTeam()) && pLoopUnit->getGroup()->getActivityType() != ACTIVITY_INTERCEPT)
-							{
-								iCostSum += std::max(10, GC.getUnitInfo(pLoopUnit->getUnitType()).getProductionCost());
-								iCount++;
-							}
-						}
-						int iValue = 0;
-						if (iCount > 0)
-						{
-							iValue = iCostSum / (10 * iCount) + iCount;
-							iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
-						}
-						if (iValue > iBestValue)
-						{
-							iBestValue = iValue;
-							pBestPlot = pLoopPlot;
-							FAssert(!atPlot(pBestPlot));
-						}
-					}
+					iCostSum += std::max(10, GC.getUnitInfo(pLoopUnit->getUnitType()).getProductionCost());
+					iCount++;
 				}
+			}
+			if (iCount < iMinPlanes)
+			{
+				continue;
+			}
+			int iValue = iCostSum / (10 * iCount) + iCount;
+			if (iValue <= iBestValue)
+			{
+				continue; // the interception odds can only lower it
+			}
+			iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pLoopPlot;
 			}
 		}
 	}
-	if (pBestPlot != NULL)
+	if (pBestPlot != NULL && canAirBomb6At(plot(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE()))
 	{
 		FAssert(!atPlot(pBestPlot));
 		getGroup()->pushMission(MISSION_HANGAR_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
