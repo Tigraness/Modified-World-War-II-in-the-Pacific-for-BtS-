@@ -4026,6 +4026,20 @@ bool CvUnit::airlift(int iX, int iY)
 			szWW2To.GetCString(), iX, iY);
 		gDLL->logMsg("WW2_Transports.log", szWW2Line);
 	}
+	// build 25: every AI airlift of Japan and the US also goes into WW2_Airlifts.log, with the nation
+	// (player 0 Japan, 1 US), so the autorun summary can count Japanese airlifts too. One line each.
+	if (!isHuman() && (getOwnerINLINE() == 0 || getOwnerINLINE() == 1))
+	{
+		CvWString szWW2Unit = getName();
+		CvWString szWW2From = pCity->getName();
+		CvWString szWW2To = pTargetCity->getName();
+		CvString szWW2Line;
+		szWW2Line.Format("turn %d player %d airlift %S unitAI %d level %d from %S (%d,%d) to %S (%d,%d)\n",
+			GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), szWW2Unit.GetCString(), (int)AI_getUnitAIType(),
+			getLevel(), szWW2From.GetCString(), pCity->getX_INLINE(), pCity->getY_INLINE(),
+			szWW2To.GetCString(), iX, iY);
+		gDLL->logMsg("WW2_Airlifts.log", szWW2Line);
+	}
 
 	finishMoves();
 
