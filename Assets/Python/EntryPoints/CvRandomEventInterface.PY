@@ -8043,7 +8043,7 @@ def applyMusashi(argsList):
 # Midget submarines are built by human players only (CvCity::canTrain), so when Japan is AI the three historical
 # raids come as events for the nation that was hit: Pearl Harbor (flavour only, as none of the five did harm),
 # and Sydney in Late May 1942. One-off checks on a single turn: no cost over the game. (The Diego Suarez raid
-# was dropped in the build 26 patch: Madagascar is not on the map.)
+# was dropped in the build 26 patch: Madagascar is not on the map. Tokyo's defence below took its place.)
 
 def ww2JapanIsAI():
 	pJapan = gc.getPlayer(0)
@@ -8075,6 +8075,50 @@ def applyMidgetSydney(argsList):
 				pTarget = unit
 	if pTarget != None:
 		pTarget.setDamage(max(pTarget.getDamage(), 70), 0)
+
+
+###### Midgets defend Tokyo (build 26 patch) ######
+# Tigran: "We can replace Madagascar with Tokyo in the event of any surface ship blocking Tokyo harbor -- 3 midgets
+# can spawn to protect, like in 1945". Once a game, for Japan (human or AI), while Tokyo is Japanese: when an
+# enemy surface ship (not a submarine) is on a water tile next to Tokyo, 3 Ko-hyoteki appear in Tokyo. The check
+# looks at Tokyo's 8 neighbouring tiles once a turn, for Japan only: no cost to speak of, and nothing can loop.
+
+tWW2Tokyo = (66, 78)
+
+def ww2EnemySurfaceShipNextTo(iPlayer, tCity):
+	pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			pPlot = gc.getMap().plot(tCity[0] + dx, tCity[1] + dy)
+			if pPlot.isNone() or not pPlot.isWater():
+				continue
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getDomainType() != DomainTypes.DOMAIN_SEA or unit.isCargo():
+					continue
+				if gc.getUnitInfo(unit.getUnitType()).getInvisibleType() != -1:
+					continue # a submarine
+				if pTeam.isAtWar(unit.getTeam()):
+					return True
+	return False
+
+def canTriggerMidgetTokyo(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 0:
+		return False
+	if not ww2OwnsCity(0, tWW2Tokyo):
+		return False
+	return ww2EnemySurfaceShipNextTo(0, tWW2Tokyo)
+
+def applyMidgetTokyo(argsList):
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iType = gc.getInfoTypeForString("UNIT_KO_HYOTEKI")
+	for i in range(3):
+		player.initUnit(iType, tWW2Tokyo[0], tWW2Tokyo[1], UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	CvUtil.pyPrint("WW2 event: midgets defend Tokyo, turn %d, 3 Ko-hyoteki for player %d" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer))
 
 
 ###### Japanese Carrier Commissioned - Shinano, 19 November 1944 (build 26) ######

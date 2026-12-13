@@ -1077,6 +1077,22 @@
 		<Spanish>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_TOKYO</Tag>
+		<English>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</English>
+		<French>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</French>
+		<German>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</German>
+		<Italian>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</Italian>
+		<Spanish>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_TOKYO_1</Tag>
+		<English>Into the bay. (3 midget submarines in Tokyo.)</English>
+		<French>Into the bay. (3 midget submarines in Tokyo.)</French>
+		<German>Into the bay. (3 midget submarines in Tokyo.)</German>
+		<Italian>Into the bay. (3 midget submarines in Tokyo.)</Italian>
+		<Spanish>Into the bay. (3 midget submarines in Tokyo.)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPAN_CVL_CONVERSION_2</Tag>
 		<English>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</English>
 		<French>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</French>
