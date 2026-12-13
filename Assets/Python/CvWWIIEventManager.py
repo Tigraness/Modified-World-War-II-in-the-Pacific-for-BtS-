@@ -693,12 +693,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
 			# if Aparri captured, throw everything at Manila (build 25: through turn 40, was 32)
-				pPlot = CyMap().plot(49, 60)
-				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
-					if unit.isNone(): continue
-					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
-						unit.setXY(49, 57, false, true, true)
-						unit.finishMoves()
+			# build 26: to (50,56), the free tile next to Manila (the DLL's attack rule only counts units next to
+			# it; (49,57) was 2 tiles away), or (49,57) if foreign units hold (50,56); 16 Hoheishidan, landed at
+			# (51,55), also 2 tiles away, joins them
+				tTarget = None
+				for (x, y) in ((50, 56), (49, 57)):
+					if not self.ww2ForeignUnitOn(x, y, 0):
+						tTarget = (x, y)
+						break
+				if tTarget != None:
+					for (x, y) in ((49, 60), (51, 55)):
+						pPlot = CyMap().plot(x, y)
+						for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+							if unit.isNone(): continue
+							if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
+								unit.setXY(tTarget[0], tTarget[1], false, true, true)
+								unit.finishMoves()
 
 		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
@@ -1345,6 +1355,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getGame().setScriptData(szData + szTag)
 		else:
 			gc.getGame().setScriptData(szData.replace(szTag, ""))
+
+	def ww2ForeignUnitOn(self, x, y, iPlayer):
+		'Build 26: True when a unit not owned by iPlayer stands on tile (x, y).'
+		pPlot = gc.getMap().plot(x, y)
+		for j in range(pPlot.getNumUnits()):
+			if pPlot.getUnit(j).getOwner() != iPlayer:
+				return True
+		return False
 
 	def ww2ManilaPush(self, iGameTurn):
 		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'
