@@ -1216,8 +1216,17 @@ static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	int iLoop;
 	for (CvUnit* pPlane = kPlayer.firstUnit(&iLoop); pPlane != NULL && iWanted > 0; pPlane = kPlayer.nextUnit(&iLoop))
 	{
-		if (!ww2IsInterceptor(pPlane) || pPlane->isCargo() || !pPlane->canMove() || pPlane->plot() == pStaging || !pPlane->plot()->isCity())
+		if (!ww2IsInterceptor(pPlane) || pPlane->isCargo() || pPlane->plot() == pStaging || !pPlane->plot()->isCity())
 		{
+			continue;
+		}
+		CLLNode<MissionData>* pMission = pPlane->getGroup()->headMissionQueueNode();
+		if (pMission != NULL)
+		{
+			if (pMission->m_data.eMissionType == MISSION_MOVE_TO && pMission->m_data.iData1 == pStaging->getX_INLINE() && pMission->m_data.iData2 == pStaging->getY_INLINE())
+			{
+				iWanted--; // already called, on its way
+			}
 			continue;
 		}
 		if (plotDistance(pPlane->getX_INLINE(), pPlane->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > pPlane->airRange())
@@ -1252,14 +1261,13 @@ static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 			pPlane->joinGroup(NULL);
 		}
 		pPlane->getGroup()->clearMissionQueue();
+		// the turn's moves are spent when this runs (end of the nation's turn): the plane flies at the start of
+		// the next turn, and ww2LoadFighters puts it aboard the turn after
 		pPlane->getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
-		if (pPlane->plot() == pStaging)
-		{
-			iWanted--;
-			CvString szText;
-			szText.Format("%S flies to %s for the carriers", pPlane->getName().GetCString(), ww2CityText(pStaging).GetCString());
-			kPlayer.AI_ww2TaskForceLog(kTF, szText);
-		}
+		iWanted--;
+		CvString szText;
+		szText.Format("%S called to %s for the carriers", pPlane->getName().GetCString(), ww2CityText(pStaging).GetCString());
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
 	}
 }
 
