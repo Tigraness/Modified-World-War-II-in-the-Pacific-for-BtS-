@@ -1767,6 +1767,19 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 26): Ko-hyoteki midget submarines are for human players only. The AI
+	// would not know how to use a unit that must ride a submarine to a port and attack from it, so AI Japan
+	// gets the historical raids from events instead (Pearl Harbor, Sydney, Diego Suarez).
+	static int iWW2KoHyoteki = -2;
+	if (iWW2KoHyoteki == -2)
+	{
+		iWW2KoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
+	}
+	if (eUnit == iWW2KoHyoteki && !GET_PLAYER(getOwnerINLINE()).isHuman())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 18): America's own cities with American Manpower train Seabees,
 	// not Workers. Workers stay available everywhere else (other American cities, every other nation).
 	static int iWW2WorkerClass = -2;

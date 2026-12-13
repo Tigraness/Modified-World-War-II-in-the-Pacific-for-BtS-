@@ -8674,6 +8674,18 @@ bool CvUnit::canAttack() const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 26): a Ko-hyoteki midget submarine attacks only from the submarine
+	// that carries it or from a city. Beached on open land it is a wreck that can neither fight well nor strike.
+	static int iWW2KoHyoteki = -2;
+	if (iWW2KoHyoteki == -2)
+	{
+		iWW2KoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
+	}
+	if (getUnitType() == iWW2KoHyoteki && !plot()->isWater() && !plot()->isCity(true))
+	{
+		return false;
+	}
+
 	return true;
 }
 bool CvUnit::canAttack(const CvUnit& defender) const

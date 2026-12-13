@@ -8039,6 +8039,63 @@ def applyMusashi(argsList):
 	unit.setExperience(10,10)
 
 
+###### Ko-hyoteki midget submarine raids (build 26) ######
+# Midget submarines are built by human players only (CvCity::canTrain), so when Japan is AI the three historical
+# raids come as events for the nation that was hit: Pearl Harbor (flavour only, as none of the five did harm),
+# and Sydney and Diego Suarez in Late May 1942. One-off checks on a single turn: no cost over the game.
+
+def ww2JapanIsAI():
+	pJapan = gc.getPlayer(0)
+	return pJapan.isAlive() and not pJapan.isHuman()
+
+def canTriggerMidgetPearl(argsList):
+	kTriggeredData = argsList[0]
+	return gc.getGame().getGameTurn() <= 23 and kTriggeredData.ePlayer == 1 and ww2JapanIsAI()
+
+def applyMidgetPearl(argsList):
+	return
+
+def canTriggerMidgetSydney(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer == 0 or not ww2JapanIsAI():
+		return false
+	if not ww2OwnsCity(kTriggeredData.ePlayer, (77, 9)):
+		return false
+	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(kTriggeredData.ePlayer).getTeam())
+
+def applyMidgetSydney(argsList):
+	kTriggeredData = argsList[1]
+	plot = gc.getMap().plot(77, 9)
+	pTarget = None
+	for i in range(plot.getNumUnits()):
+		unit = plot.getUnit(i)
+		if unit.getOwner() == kTriggeredData.ePlayer and unit.getDomainType() == DomainTypes.DOMAIN_SEA:
+			if pTarget == None or unit.baseCombatStr() < pTarget.baseCombatStr():
+				pTarget = unit
+	if pTarget != None:
+		pTarget.setDamage(max(pTarget.getDamage(), 70), 0)
+
+def canTriggerMidgetDiego(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer != 2 or not ww2JapanIsAI():
+		return false
+	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(2).getTeam())
+
+def applyMidgetDiego(argsList):
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	lClasses = [gc.getInfoTypeForString(szClass) for szClass in ("UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")]
+	pTarget = None
+	(unit, iter) = player.firstUnit(false)
+	while unit:
+		if unit.getUnitClassType() in lClasses and unit.plot().isCity():
+			if pTarget == None or unit.baseCombatStr() > pTarget.baseCombatStr():
+				pTarget = unit
+		(unit, iter) = player.nextUnit(iter, false)
+	if pTarget != None:
+		pTarget.setDamage(max(pTarget.getDamage(), 50), 0)
+
+
 ###### Japanese Carrier Commissioned - Shinano, 19 November 1944 (build 26) ######
 # Tigran: "Shinano is the most iconic story to me": what if she had not been sunk on her way to Kure.
 # A Carrier II with only the red Heavy Carrier (+1 cargo), Medic 1 and Medic 2 promotions and no free

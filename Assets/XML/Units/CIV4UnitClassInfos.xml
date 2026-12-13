@@ -395,6 +395,16 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_SUBMARINE</DefaultUnit>
 		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 26): Japan's Ko-hyoteki midget submarines, at most 5 at a time -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_KO_HYOTEKI</Type>
+			<Description>TXT_KEY_UNIT_KO_HYOTEKI</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>5</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_KO_HYOTEKI</DefaultUnit>
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SUBMARINE_2</Type>
 			<Description>Submarine II</Description>
