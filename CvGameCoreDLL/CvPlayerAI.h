@@ -89,6 +89,14 @@ public:
 	int AI_goldTarget() const;
 	// WWII in the Pacific+ (Tigranes, build 18): this turn's invasion targets and the own port nearest each one
 	void AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vector<CvCity*>& apStaging) const;
+	// WWII in the Pacific+ (Tigranes, build 21): the AI United States (the US invasion fixes apply to it only)
+	bool AI_isWW2America() const;
+	// WWII in the Pacific+ (Tigranes, build 21): the staging port of the best invasion target (NULL if none)
+	CvCity* AI_ww2FrontStaging() const;
+	// WWII in the Pacific+ (Tigranes, build 21): defensive power of a target city as last seen (-1 never seen)
+	int AI_ww2TargetPower(const CvCity* pTarget) const;
+	// WWII in the Pacific+ (Tigranes, build 21): warships an AI US invasion of iHulls loaded transports wants as escort
+	int AI_ww2WantedEscorts(int iHulls) const;
 	// WWII in the Pacific+ (Tigranes, build 18): an AI with no Oil starts the Synthetic Oil Plant as soon as it can
 	void AI_ww2SyntheticFuel();
 
@@ -362,6 +370,10 @@ protected:
 	mutable int m_iWW2InvasionTurn;
 	mutable std::vector<IDInfo> m_aWW2InvasionTargets;
 	mutable std::vector<IDInfo> m_aWW2InvasionStaging;
+	// build 21: plot index -> (turn last computed, defensive power seen); in memory only, not saved
+	mutable std::map<int, std::pair<int, int> > m_mapWW2TargetPower;
+	mutable int m_iWW2NavalThreatTurn;	// build 21: enemy warships seen near the front target, once per turn
+	mutable int m_iWW2NavalThreat;
 	mutable int m_iStrategyHashCacheTurn;
 	
 	

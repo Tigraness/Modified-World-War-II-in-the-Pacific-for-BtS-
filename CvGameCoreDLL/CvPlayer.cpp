@@ -1301,6 +1301,21 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	pCityPlot = pOldCity->plot();
 
+	// WWII in the Pacific+ (Tigranes, build 21): Logs/WW2_Captures.log (logging on in the ini only), one line per
+	// city that changes hands, with the turn and date, so an autorun shows when it happened. Log only.
+	{
+		int iWW2Turn = GC.getGameINLINE().getGameTurn();
+		PlayerTypes eWW2Old = pOldCity->getOwnerINLINE();
+		CvString szWW2Line;
+		szWW2Line.Format("turn %d (%s) city %S at %d,%d from %d %S to %d %S by %s%s\n", iWW2Turn, GC.getGameINLINE().ww2DateText(iWW2Turn).GetCString(),
+			CvWString(pOldCity->getName()).GetCString(), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(),
+			(int)eWW2Old, CvWString(GET_PLAYER(eWW2Old).getCivilizationShortDescription()).GetCString(),
+			(int)getID(), CvWString(getCivilizationShortDescription()).GetCString(),
+			bConquest ? "conquest" : (bTrade ? "trade" : "other (gift, culture flip or event)"),
+			pOldCity->isWW2Objective() ? " [victory city]" : "");
+		gDLL->logMsg("WW2_Captures.log", szWW2Line);
+	}
+
 	pUnitNode = pCityPlot->headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -9940,7 +9955,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 19 (inflation from turn 22, island hopping phases 1-3, Fort capture around cities, Merchant Ship fix, production log)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 21 (AI US invasions: airlift to the front port, pickups, groups of 6, escorts, Garrison cap; India on Paternal Autocrat; capture and objective logs)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}

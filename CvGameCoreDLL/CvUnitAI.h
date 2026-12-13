@@ -237,10 +237,13 @@ protected:
 	bool AI_ww2CaptureClaim(int iMaxTurns);	// WW2 build 17
 	bool AI_ww2InvasionPlan(CvCity*& pTarget, CvCity*& pStaging);	// WW2 build 18
 	int AI_ww2PortCargo() const;	// WW2 build 18
+	void AI_ww2PortCargoMix(int& iMarines, int& iTanks, int& iArtillery, int& iPower) const;	// WW2 build 21
 	bool AI_ww2BoardWaitingTransport();	// WW2 build 20
 	bool AI_ww2BuildAcademy();	// WW2 build 20
 	void AI_ww2JoinInvasionTransports(std::vector<int>& aiJoined);	// WW2 build 18
 	bool AI_ww2MoveToStaging(CvCity* pTarget, CvCity* pStaging, bool bAtSea);	// WW2 build 18
+	void AI_ww2LogDecision(const char* szWhat, const CvCity* pCity, int iA, int iB, int iC) const;	// WW2 build 21
+	bool AI_ww2EscortToStaging();	// WW2 build 21
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 

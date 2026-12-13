@@ -3958,6 +3958,53 @@ void CvGame::setWW2AutoPlayTurn(int iTurn)
 // 2026: "cancel your deals with the vile Japanese" from the USA on turn 131 of an autorun as India). Such
 // a popup is dropped, as if the person had closed it, and logged in Logs/WW2_Diplomacy.log with the
 // target's isHuman() at that moment, which isHuman() should already have prevented.
+/* WWII in the Pacific+ (Tigranes, build 21): the game date of a turn as the map's calendar shows it:  */
+/* two turns a month, turn 22 = Early December 1941 (checked against the build 20 saves), so turn 72 */
+/* = Early January 1944. Only for the logs.                                                           */
+CvString CvGame::ww2DateText(int iGameTurn) const
+{
+	static const char* s_aszMonths[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+	int iHalfMonths = (1941 * 12 + 11) * 2 + (iGameTurn - 22); // half-months since year 0, Early Dec 1941 at turn 22
+	if (iHalfMonths < 0)
+	{
+		iHalfMonths = 0;
+	}
+	int iMonths = iHalfMonths / 2;
+	CvString szDate;
+	szDate.Format("%s %s %d", (iHalfMonths % 2 == 0) ? "Early" : "Late", s_aszMonths[iMonths % 12], iMonths / 12);
+	return szDate;
+}
+
+/* build 21: Logs/WW2_Objectives.log (only when logging is on in the ini): one line per victory city at */
+/* the end of each game turn with its owner, so an autorun shows when Guadalcanal and the others       */
+/* changed hands. One pass over all cities, once per turn.                                              */
+void CvGame::ww2LogObjectives()
+{
+	int iTurn = getGameTurn();
+	CvString szDate = ww2DateText(iTurn);
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (!pLoopCity->isWW2Objective())
+			{
+				continue;
+			}
+			CvString szLine;
+			szLine.Format("turn %d (%s) objective %S at %d,%d owner %d %S\n", iTurn, szDate.GetCString(),
+				CvWString(pLoopCity->getName()).GetCString(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(),
+				iPlayer, CvWString(kPlayer.getCivilizationShortDescription()).GetCString());
+			gDLL->logMsg("WW2_Objectives.log", szLine);
+		}
+	}
+}
+
 void CvGame::ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer)
 {
 	if (pDiplo != NULL && getWW2AutoPlayTurn() > 0 && ePlayer != NO_PLAYER && GC.getInitCore().getHuman(ePlayer))
@@ -5663,6 +5710,9 @@ void CvGame::doTurn()
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
 
 	doUpdateCacheOnTurn();
+
+	// WWII in the Pacific+ (Tigranes, build 21): who holds each victory city at the end of this turn (log only)
+	ww2LogObjectives();
 
 	// WWII in the Pacific+ (Tigranes, build 17): one map pass after a load, see doWW2ClaimOwnerPass
 	if (m_bWW2ClaimPassPending)

@@ -353,6 +353,26 @@
 		<DefineName>WW2_AI_INVASION_GATHER_TURNS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- build 21: the AI United States sails with this many loaded land units, or with WW2_AI_INVASION_SIZE_US - 2 (or half of what the target needs, if more) once its transports have waited WW2_AI_INVASION_GATHER_TURNS_US turns. -->
+	<Define>
+		<DefineName>WW2_AI_INVASION_SIZE_US</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<!-- build 21: turns loaded AI US transports wait in port to gather; after twice this many turns with too few troops they unload them (the hard cap on waiting). -->
+	<Define>
+		<DefineName>WW2_AI_INVASION_GATHER_TURNS_US</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<!-- build 21: the AI United States always puts these enemy-held cities (x,y;x,y) first among its invasion targets, in this order. Guadalcanal (87,34): Tigran's test goal is the AI liberating it before January 1944. -->
+	<Define>
+		<DefineName>WW2_AI_US_FIRST_TARGETS</DefineName>
+		<DefineTextVal>87,34</DefineTextVal>
+	</Define>
+	<!-- build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them. -->
+	<Define>
+		<DefineName>WW2_AI_AIRLIFT_FRONT_CAP</DefineName>
+		<iDefineIntVal>16</iDefineIntVal>
+	</Define>
 	<!-- build 18: each AI nation picks this many invasion targets per turn (enemy victory cities, and Japan's oil cities for Japan), ranked by distance to its nearest port and by the defenders seen there. Its transports gather in that nearest port and sail only for these targets while one is in range. -->
 	<Define>
 		<DefineName>WW2_AI_INVASION_TARGETS</DefineName>

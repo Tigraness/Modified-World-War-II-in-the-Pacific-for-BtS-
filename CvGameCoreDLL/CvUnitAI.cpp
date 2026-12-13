@@ -4648,6 +4648,12 @@ void CvUnitAI::AI_attackSeaMove()
 	{
 		return;
 	}
+
+	// WW2 build 21 (US assist 4): a lone AI US warship joins the loaded Liberty ships at the front port
+	if (AI_ww2EscortToStaging())
+	{
+		return;
+	}
 	
 	if (AI_anyAttack(2, 40))
 	{
@@ -4779,6 +4785,12 @@ void CvUnitAI::AI_reserveSeaMove()
 	{
 		return;
 	}
+
+	// WW2 build 21 (US assist 4): a lone AI US warship joins the loaded Liberty ships at the front port
+	if (AI_ww2EscortToStaging())
+	{
+		return;
+	}
 	
 	if (AI_seaBombardRange(6))
 	{
@@ -4897,6 +4909,12 @@ void CvUnitAI::AI_escortSeaMove()
 	}
 
 	if (AI_anyAttack(1, 55))
+	{
+		return;
+	}
+
+	// WW2 build 21 (US assist 4): a lone AI US warship joins the loaded Liberty ships at the front port
+	if (AI_ww2EscortToStaging())
 	{
 		return;
 	}
@@ -5114,6 +5132,8 @@ void CvUnitAI::AI_exploreSeaMove()
 }
 
 
+static CvCity* ww2CityOnOrNextTo(const CvPlot* pPlot);	// WW2 build 21, defined near AI_ww2Airlift
+
 void CvUnitAI::AI_assaultSeaMove()
 {
 	PROFILE_FUNC();
@@ -5155,13 +5175,22 @@ void CvUnitAI::AI_assaultSeaMove()
 	// no longer lands alone (one Transport carries one unit, so it always counted as full): it goes back to
 	// the staging port. Once a stack has sailed for a target it keeps going (no gather/strike bouncing).
 	bool bWW2 = !isBarbarian() && !isHuman();
+	// WW2 build 21 (US assist 3): the AI US gathers WW2_AI_INVASION_SIZE_US (6) troops in WW2_AI_INVASION_GATHER_TURNS_US
+	// (6) turns instead of 4 in 10; see the gather block below. Other nations keep the build 18 numbers.
+	bool bWW2US = bWW2 && GET_PLAYER(getOwnerINLINE()).AI_isWW2America();
+	if (bWW2US && !bLandWar)
+	{
+		// build 21 (US assist 2): a US port on an island with no land war gathers and sails like an assault port,
+		// so troops picked up on a small island such as Bora Bora (maybe a neutral area) are taken to the front
+		bAssaultArea = true;
+	}
 	int iWW2Size = 0;
 	CvCity* pWW2Target = NULL;
 	CvCity* pWW2Staging = NULL;
 	bool bWW2JoinTransports = false;
 	if (bWW2)
 	{
-		iWW2Size = std::max(2, GC.getDefineINT("WW2_AI_INVASION_SIZE"));
+		iWW2Size = std::max(2, GC.getDefineINT(bWW2US ? "WW2_AI_INVASION_SIZE_US" : "WW2_AI_INVASION_SIZE"));
 		iTargetStackSize = iWW2Size;
 		if (iCargo == 0)
 		{
@@ -5194,6 +5223,11 @@ void CvUnitAI::AI_assaultSeaMove()
 			{
 				CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 				int iTroopsHere = plot()->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getOwnerINLINE()) + plot()->plotCount(PUF_isUnitAIType, UNITAI_ATTACK, -1, getOwnerINLINE());
+				if (bWW2US)
+				{
+					// build 21 (US assist 2): counter units and artillery wait for hulls too (artillery at half weight)
+					iTroopsHere += plot()->plotCount(PUF_isUnitAIType, UNITAI_COUNTER, -1, getOwnerINLINE()) + plot()->plotCount(PUF_isUnitAIType, UNITAI_COLLATERAL, -1, getOwnerINLINE()) / 2;
+				}
 				int iHullsHere = plot()->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE());
 				if (iTroopsHere < iHullsHere)
 				{
@@ -5208,6 +5242,10 @@ void CvUnitAI::AI_assaultSeaMove()
 						}
 						CvPlot* pPortPlot = pLoopCity->plot();
 						int iWaiting = pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getOwnerINLINE()) + pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK, -1, getOwnerINLINE());
+						if (bWW2US)
+						{
+							iWaiting += pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_COUNTER, -1, getOwnerINLINE()) + pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_COLLATERAL, -1, getOwnerINLINE()) / 2;
+						}
 						int iSurplus = iWaiting - pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE()) - kOwner.AI_plotTargetMissionAIs(pPortPlot, MISSIONAI_ASSAULT);
 						if (iSurplus < 2)
 						{
@@ -5223,6 +5261,10 @@ void CvUnitAI::AI_assaultSeaMove()
 					m_iWW2IdleSince = iTurnNow; // look again only after another wait, found or not
 					if (pBestPort != NULL && generatePath(pBestPort->plot(), 0, true))
 					{
+						if (bWW2US)
+						{
+							AI_ww2LogDecision("empty hull sent", pBestPort, iTroopsHere, iHullsHere, iBestValue);
+						}
 						m_iWW2IdlePlot = -1;
 						getGroup()->pushMission(MISSION_MOVE_TO, pBestPort->getX_INLINE(), pBestPort->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pBestPort->plot());
 						return;
@@ -5245,21 +5287,61 @@ void CvUnitAI::AI_assaultSeaMove()
 			{
 				int iPortCargo = AI_ww2PortCargo();
 				int iWaited = (m_iWW2GatherTurn < 0) ? 0 : (GC.getGameINLINE().getGameTurn() - m_iWW2GatherTurn);
-				int iGatherTurns = std::max(1, GC.getDefineINT("WW2_AI_INVASION_GATHER_TURNS"));
+				int iGatherTurns = std::max(1, GC.getDefineINT(bWW2US ? "WW2_AI_INVASION_GATHER_TURNS_US" : "WW2_AI_INVASION_GATHER_TURNS"));
 				int iNeed = iWW2Size;
 				if (pWW2Target != NULL && pWW2Target->plot()->isVisible(getTeam(), false))
 				{
 					int iRatio = std::max(1, GC.getDefineINT("WW2_AI_INVASION_DEFENDER_RATIO"));
 					iNeed = std::max(iNeed, std::min(16, iRatio * pWW2Target->plot()->getNumDefenders(pWW2Target->getOwnerINLINE())));
 				}
-				if (iCargo > 0 && (iPortCargo >= iNeed || (iWaited >= iGatherTurns && iPortCargo >= iWW2Size - 1)))
+				// after the gather time a smaller group sails: 3 of 4 for most nations; for the AI US (build 21)
+				// size - 2 (4 of 6), or half of what the target needs if that is more
+				int iLate = bWW2US ? std::max(iWW2Size - 2, (iNeed + 1) / 2) : (iWW2Size - 1);
+				// build 21 (Tigran: "Scouting the island each game will determine the stack ... needed"): the AI US
+				// sizes the group from what it has seen in the target. Once it has seen the defenders, the group sails
+				// when the attack power aboard in this port reaches WW2_AI_INVASION_DEFENDER_RATIO (2) times their
+				// defensive power, with at least WW2_AI_INVASION_SIZE_US - 2 (4) units; after the gather time it sails
+				// once it at least matches their power. Never seen: the build 18 rule with 6 units (4 after the
+				// gather time). The target's power is computed once per turn per target (CvPlayerAI::AI_ww2TargetPower).
+				int iMixMarines = 0, iMixTanks = 0, iMixArtillery = 0, iMixPower = 0;
+				int iTargetPower = -1;
+				bool bEarly = (iPortCargo >= iNeed);
+				bool bLate = (iWaited >= iGatherTurns && iPortCargo >= iLate);
+				CvString szMix;
+				if (bWW2US && iCargo > 0)
+				{
+					AI_ww2PortCargoMix(iMixMarines, iMixTanks, iMixArtillery, iMixPower);
+					iTargetPower = GET_PLAYER(getOwnerINLINE()).AI_ww2TargetPower(pWW2Target);
+					if (iTargetPower >= 0)
+					{
+						int iRatio = std::max(1, GC.getDefineINT("WW2_AI_INVASION_DEFENDER_RATIO"));
+						int iMinUnits = std::max(2, iWW2Size - 2);
+						bEarly = (iPortCargo >= iMinUnits && iMixPower >= iRatio * iTargetPower);
+						bLate = (iWaited >= iGatherTurns && iPortCargo >= iMinUnits && iMixPower >= iTargetPower);
+					}
+					szMix.Format(" (marines %d tanks %d artillery %d | power aboard %d target power %d)", iMixMarines, iMixTanks, iMixArtillery, iMixPower / 100, (iTargetPower < 0) ? -1 : iTargetPower / 100);
+				}
+				if (iCargo > 0 && (bEarly || bLate))
 				{
 					bAttack = true;
 					bWW2JoinTransports = true;
+					if (bWW2US)
+					{
+						std::string szWhat(bEarly ? "strike, strong enough" : "strike, gather time up");
+						szWhat += szMix;
+						AI_ww2LogDecision(szWhat.c_str(), pWW2Target, iPortCargo, iNeed, iWaited);
+					}
 				}
 				else if (iCargo > 0 && iWaited >= 2 * iGatherTurns)
 				{
-					// too few troops came in twice the gather time: free them and start over
+					// too few troops came in twice the gather time: free them and start over (the hard cap: a
+					// transport never waits longer than this, so the gather cannot loop)
+					if (bWW2US)
+					{
+						std::string szWhat("give up, unload");
+						szWhat += szMix;
+						AI_ww2LogDecision(szWhat.c_str(), pWW2Target, iPortCargo, iNeed, iWaited);
+					}
 					m_iWW2GatherTurn = -1;
 					getGroup()->unloadAll();
 					getGroup()->pushMission(MISSION_SKIP);
@@ -5267,7 +5349,17 @@ void CvUnitAI::AI_assaultSeaMove()
 				}
 				else if (iCargo > 0 && AI_ww2MoveToStaging(pWW2Target, pWW2Staging, false))
 				{
+					if (bWW2US)
+					{
+						AI_ww2LogDecision("to staging", pWW2Target, iPortCargo, iNeed, iWaited);
+					}
 					return;
+				}
+				else if (iCargo > 0 && bWW2US)
+				{
+					std::string szWhat("gather");
+					szWhat += szMix;
+					AI_ww2LogDecision(szWhat.c_str(), pWW2Target, iPortCargo, iNeed, iWaited);
 				}
 			}
 			else if (iCargo >= iTargetStackSize)
@@ -5462,7 +5554,16 @@ void CvUnitAI::AI_assaultSeaMove()
 			AI_ww2JoinInvasionEscorts(aiJoinedEscorts);
 			if (AI_assaultSeaTransport(bAttackBarbarian))
 			{
+				if (bWW2US)
+				{
+					CvPlot* pAssaultPlot = getGroup()->AI_getMissionAIPlot();
+					AI_ww2LogDecision("assault sails", ww2CityOnOrNextTo(pAssaultPlot), iCargo, getGroup()->getNumUnits(), getGroup()->countNumUnitAIType(UNITAI_ATTACK_SEA) + getGroup()->countNumUnitAIType(UNITAI_RESERVE_SEA) + getGroup()->countNumUnitAIType(UNITAI_ESCORT_SEA));
+				}
 				return;
+			}
+			if (bWW2US)
+			{
+				AI_ww2LogDecision("no assault target", pWW2Target, iCargo, getGroup()->getNumUnits(), (int)aiJoinedEscorts.size());
 			}
 			AI_ww2ReleaseInvasionEscorts(aiJoinedEscorts);
 		}
@@ -5506,6 +5607,10 @@ void CvUnitAI::AI_assaultSeaMove()
 	{
 		if (AI_ww2MoveToStaging(pWW2Target, pWW2Staging, true))
 		{
+			if (bWW2US)
+			{
+				AI_ww2LogDecision("back to staging", pWW2Target, iCargo, iWW2Size, -1);
+			}
 			return;
 		}
 	}
@@ -15615,13 +15720,18 @@ bool CvUnitAI::AI_pickup(UnitAITypes eUnitAI)
 
 	pCity = plot()->getPlotCity();
 
+	// WW2 build 21 (US assist 2): a transport took troops only from a city that keeps enough defenders without
+	// them. Bora Bora had no Garrison, so no US transport ever came for the 24 units flown there. An AI US
+	// transport now also picks up in an undefended city that sees no enemy within 2 tiles.
+	bool bUSPickup = (AI_getUnitAIType() == UNITAI_ASSAULT_SEA && GET_PLAYER(getOwnerINLINE()).AI_isWW2America());
+
 	if (pCity != NULL)
 	{
 		if (pCity->getOwnerINLINE() == getOwnerINLINE())
 		{
 			if (pCity->plot()->plotCount(PUF_isUnitAIType, eUnitAI, -1, getOwnerINLINE()) > 0)
 			{
-				if ((AI_getUnitAIType() != UNITAI_ASSAULT_SEA) || pCity->AI_isDefended(-1))
+				if ((AI_getUnitAIType() != UNITAI_ASSAULT_SEA) || pCity->AI_isDefended(-1) || (bUSPickup && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pCity->plot(), 2) == 0))
 				{
 					getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_PICKUP, pCity->plot());
 					return true;
@@ -15639,7 +15749,7 @@ bool CvUnitAI::AI_pickup(UnitAITypes eUnitAI)
 		if (AI_plotValid(pLoopCity->plot()))
 		{
 			
-			if ((AI_getUnitAIType() != UNITAI_ASSAULT_SEA) || pLoopCity->AI_isDefended(-1))
+			if ((AI_getUnitAIType() != UNITAI_ASSAULT_SEA) || pLoopCity->AI_isDefended(-1) || (bUSPickup && pLoopCity->plot()->plotCount(PUF_isUnitAIType, eUnitAI, -1, getOwnerINLINE()) > 0 && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pLoopCity->plot(), 2) == 0))
 			{
 				int iCount = pLoopCity->plot()->plotCount(PUF_isUnitAIType, eUnitAI, -1, getOwnerINLINE(), NO_TEAM, PUF_isFiniteRange);
 				iValue = iCount * 10;
@@ -19507,6 +19617,72 @@ bool CvUnitAI::AI_ww2SweepMines()
 	return true;
 }
 
+// WWII in the Pacific+ (Tigranes, build 21): own land units of the landing types on a tile (cargo included).
+// Collateral units (artillery) are counted apart: they only land paired with assault troops.
+static void countWW2LandingTroops(const CvPlot* pPlot, PlayerTypes eOwner, int& iAssault, int& iCollateral)
+{
+	iAssault = 0;
+	iCollateral = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != eOwner || pLoopUnit->getDomainType() != DOMAIN_LAND)
+		{
+			continue;
+		}
+		switch (pLoopUnit->AI_getUnitAIType())
+		{
+		case UNITAI_ATTACK:
+		case UNITAI_ATTACK_CITY:
+		case UNITAI_COUNTER:
+			iAssault++;
+			break;
+		case UNITAI_COLLATERAL:
+			iCollateral++;
+			break;
+		default:
+			break;
+		}
+	}
+}
+
+// WW2 build 21: the city on this tile or next to it (the target of a landing), for the log
+static CvCity* ww2CityOnOrNextTo(const CvPlot* pPlot)
+{
+	if (pPlot == NULL)
+	{
+		return NULL;
+	}
+	if (pPlot->getPlotCity() != NULL)
+	{
+		return pPlot->getPlotCity();
+	}
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacent = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacent != NULL && pAdjacent->getPlotCity() != NULL)
+		{
+			return pAdjacent->getPlotCity();
+		}
+	}
+	return NULL;
+}
+
+// WW2 build 21: one line in Logs/WW2_Transports.log for a decision of an AI US transport (logging on in the ini
+// only). The three numbers depend on the decision; the summary script and the build 21 notes explain them.
+void CvUnitAI::AI_ww2LogDecision(const char* szWhat, const CvCity* pCity, int iA, int iB, int iC) const
+{
+	CvString szLine;
+	szLine.Format("turn %d transport %d at %d,%d decision %s | city %S (%d,%d) | %d %d %d\n",
+		GC.getGameINLINE().getGameTurn(), getID(), getX_INLINE(), getY_INLINE(), szWhat,
+		(pCity != NULL) ? CvWString(pCity->getName()).GetCString() : L"none",
+		(pCity != NULL) ? pCity->getX_INLINE() : -1, (pCity != NULL) ? pCity->getY_INLINE() : -1,
+		iA, iB, iC);
+	gDLL->logMsg("WW2_Transports.log", szLine);
+}
+
 bool CvUnitAI::AI_ww2Airlift()
 {
 	PROFILE_FUNC();
@@ -19547,6 +19723,37 @@ bool CvUnitAI::AI_ww2Airlift()
 	}
 
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// WW2 build 21 (US assist 1): in the build 20 autorun the AI US flew 24 attack units and artillery to Bora
+	// Bora, the one US island with no Garrison (+40 for an undefended city), where no transport ever came. The
+	// AI US now flies its landing troops (attack, city attack, counter, artillery) to the front port, the staging
+	// port of its best invasion target, where the Liberty ships gather, until that port holds
+	// WW2_AI_AIRLIFT_FRONT_CAP (16) of them. Artillery goes there only while it is no more than the assault
+	// troops there, so it can land paired with them. These units no longer get the undefended-city bonus;
+	// a threatened city still draws them. Other nations and the other unit types keep the old rule.
+	// Cost: one count of the units on the front port tile per unit that can be airlifted, about one per turn.
+	CvCity* pFront = NULL;
+	bool bUSLander = false;
+	if (kOwner.AI_isWW2America())
+	{
+		UnitAITypes eAI = AI_getUnitAIType();
+		bUSLander = (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER || eAI == UNITAI_COLLATERAL);
+		if (bUSLander)
+		{
+			pFront = kOwner.AI_ww2FrontStaging();
+			if (pFront != NULL)
+			{
+				int iAssault, iCollateral;
+				countWW2LandingTroops(pFront->plot(), getOwnerINLINE(), iAssault, iCollateral);
+				int iCap = std::max(1, GC.getDefineINT("WW2_AI_AIRLIFT_FRONT_CAP"));
+				if (iAssault + iCollateral >= iCap || (eAI == UNITAI_COLLATERAL && iCollateral >= iAssault))
+				{
+					pFront = NULL; // full (or no assault troops yet for this gun to pair with)
+				}
+			}
+		}
+	}
+
 	CvCity* pBestCity = NULL;
 	int iBestValue = 0;
 	int iLoop;
@@ -19567,7 +19774,14 @@ bool CvUnitAI::AI_ww2Airlift()
 		{
 			iValue += 20 + 10 * std::min(iDanger, 6);
 		}
-		if (!pLoopCity->AI_isDefended())
+		if (bUSLander)
+		{
+			if (pLoopCity == pFront)
+			{
+				iValue += 60;
+			}
+		}
+		else if (!pLoopCity->AI_isDefended())
 		{
 			iValue += 40;
 		}
@@ -19644,7 +19858,8 @@ void CvUnitAI::AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& ap
 					continue;
 				}
 				apCandidates.push_back(pLoopPlot);
-				aiWeights.push_back(iVictoryWeight * 2);
+				// build 21: the AI US weighs its first target (Guadalcanal while Japan holds it) twice as much again
+				aiWeights.push_back((iI == 0 && GET_PLAYER(getOwnerINLINE()).AI_isWW2America()) ? iVictoryWeight * 4 : iVictoryWeight * 2);
 			}
 		}
 	}
@@ -19741,6 +19956,10 @@ void CvUnitAI::AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined)
 	int iTransports = pGroup->countNumUnitAIType(UNITAI_ASSAULT_SEA);
 	int iHave = pGroup->countNumUnitAIType(UNITAI_ATTACK_SEA) + pGroup->countNumUnitAIType(UNITAI_RESERVE_SEA) + pGroup->countNumUnitAIType(UNITAI_ESCORT_SEA);
 	int iWant = std::max(2, (iTransports + 1) / 2) - iHave;
+	if (GET_PLAYER(getOwnerINLINE()).AI_isWW2America())
+	{
+		iWant = GET_PLAYER(getOwnerINLINE()).AI_ww2WantedEscorts(iTransports) - iHave; // build 21: sized from enemy ships seen
+	}
 	if (iWant <= 0)
 	{
 		return;
@@ -19778,6 +19997,101 @@ void CvUnitAI::AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined)
 			iWant--;
 		}
 	}
+}
+
+/* WWII in the Pacific+ (Tigranes, build 21): US assist 4, escorts. In the build 20 autorun loaded US */
+/* transports sailed alone in 137 of 196 ship-turns at sea and 9 were sunk while loaded, because the */
+/* warships that join an invasion (AI_ww2JoinInvasionEscorts) must already be in the same port. Now a */
+/* lone, healthy AI US destroyer or cruiser in an own port on the same sea sails to the front port   */
+/* while loaded transports wait there with fewer warships than they want: (transports + 1) / 2, at   */
+/* least 2 and at most 4, counting warships already on their way. A warship that is there stays     */
+/* (skips its turn) while it is needed, so it is in port when the invasion sails and joins it. The    */
+/* stay ends when the transports leave, and they never wait longer than twice the gather time (12   */
+/* turns), so it cannot hold a warship for good. Cost: one count of the front port tile per lone     */
+/* warship turn; the scan of all groups for ships on their way runs only when one more is wanted.     */
+/* How many are wanted comes from CvPlayerAI::AI_ww2WantedEscorts (more when enemy ships are seen).  */
+bool CvUnitAI::AI_ww2EscortToStaging()
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_SEA || !canAttack() || isCargo() || hasCargo())
+	{
+		return false;
+	}
+	if (getGroup()->getNumUnits() > 1 || getDamage() * 100 > maxHitPoints() * 30)
+	{
+		return false;
+	}
+	UnitAITypes eAI = AI_getUnitAIType();
+	if (eAI != UNITAI_ATTACK_SEA && eAI != UNITAI_RESERVE_SEA && eAI != UNITAI_ESCORT_SEA)
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (!kOwner.AI_isWW2America())
+	{
+		return false;
+	}
+	CvCity* pFront = kOwner.AI_ww2FrontStaging();
+	if (pFront == NULL)
+	{
+		return false;
+	}
+	CvPlot* pFrontPlot = pFront->plot();
+	int iHulls = 0;
+	int iWarships = 0;
+	CLLNode<IDInfo>* pUnitNode = pFrontPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pFrontPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit == this || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo())
+		{
+			continue;
+		}
+		UnitAITypes eLoopAI = pLoopUnit->AI_getUnitAIType();
+		if (eLoopAI == UNITAI_ASSAULT_SEA)
+		{
+			if (pLoopUnit->hasCargo())
+			{
+				iHulls++;
+			}
+		}
+		else if ((eLoopAI == UNITAI_ATTACK_SEA || eLoopAI == UNITAI_RESERVE_SEA || eLoopAI == UNITAI_ESCORT_SEA) && pLoopUnit->canAttack())
+		{
+			iWarships++;
+		}
+	}
+	if (iHulls == 0)
+	{
+		return false;
+	}
+	int iWant = kOwner.AI_ww2WantedEscorts(iHulls);
+	if (atPlot(pFrontPlot))
+	{
+		if (iWarships < iWant) // this ship is not counted above: it is one of the wanted ones
+		{
+			getGroup()->pushMission(MISSION_SKIP); // no mission plot: only ships still on their way count as en route
+			return true;
+		}
+		return false;
+	}
+	if (!plot()->isCity() || plot()->getOwnerINLINE() != getOwnerINLINE() || !pFrontPlot->isAdjacentToArea(area()))
+	{
+		return false;
+	}
+	if (iWarships >= iWant)
+	{
+		return false;
+	}
+	if (iWarships + kOwner.AI_plotTargetMissionAIs(pFrontPlot, MISSIONAI_SHADOW, getGroup()) >= iWant)
+	{
+		return false;
+	}
+	if (!generatePath(pFrontPlot, 0, true))
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pFrontPlot->getX_INLINE(), pFrontPlot->getY_INLINE(), 0, false, false, MISSIONAI_SHADOW, pFrontPlot);
+	return true;
 }
 
 /* WWII in the Pacific+ (Tigranes, build 18): the team invasion target this transport works for: the  */
@@ -19826,6 +20140,53 @@ int CvUnitAI::AI_ww2PortCargo() const
 		}
 	}
 	return iCount;
+}
+
+/* build 21: what the loaded transports on this tile carry: Marines (amphibious), tanks (armor) and */
+/* artillery (collateral units), and their summed attack power (same scale as AI_ww2TargetPower).   */
+/* One pass over the tile.                                                                          */
+void CvUnitAI::AI_ww2PortCargoMix(int& iMarines, int& iTanks, int& iArtillery, int& iPower) const
+{
+	static int s_iArmor = -2;
+	if (s_iArmor == -2)
+	{
+		s_iArmor = GC.getInfoTypeForString("UNITCOMBAT_ARMOR", true);
+	}
+	iMarines = 0;
+	iTanks = 0;
+	iArtillery = 0;
+	iPower = 0;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND)
+		{
+			continue;
+		}
+		CvUnit* pTransport = pLoopUnit->getTransportUnit();
+		if (pTransport == NULL || pTransport->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+		{
+			continue;
+		}
+		if (pLoopUnit->canAttack())
+		{
+			iPower += pLoopUnit->currEffectiveStr(NULL, NULL);
+		}
+		if (pLoopUnit->AI_getUnitAIType() == UNITAI_COLLATERAL)
+		{
+			iArtillery++;
+		}
+		else if (pLoopUnit->isAmphib())
+		{
+			iMarines++;
+		}
+		else if (s_iArmor >= 0 && pLoopUnit->getUnitCombatType() == (UnitCombatTypes)s_iArmor)
+		{
+			iTanks++;
+		}
+	}
 }
 
 /* build 18: when a gathered invasion strikes, the other loaded transports in the port (full moves, */
@@ -19982,8 +20343,14 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 	{
 		return false;
 	}
+	// WW2 build 21 (US assist 2): the AI US also boards its artillery (collateral units), but only paired: the
+	// artillery aboard transports in this port stays no more than the assault troops aboard them. The build 20
+	// autorun left 9 Artillery idle in Pearl Harbor from turn 22, and 19 artillery in Bora Bora, because
+	// collateral units never boarded. US troops also board in a port whose island has no land war going on
+	// (a small island like Bora Bora may not count as an assault area).
+	bool bUS = GET_PLAYER(getOwnerINLINE()).AI_isWW2America();
 	UnitAITypes eAI = AI_getUnitAIType();
-	if (eAI != UNITAI_ATTACK_CITY && eAI != UNITAI_ATTACK && eAI != UNITAI_COUNTER)
+	if (eAI != UNITAI_ATTACK_CITY && eAI != UNITAI_ATTACK && eAI != UNITAI_COUNTER && !(bUS && eAI == UNITAI_COLLATERAL))
 	{
 		return false;
 	}
@@ -19993,7 +20360,14 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 		return false;
 	}
 	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
-	if (eAreaAI != AREAAI_ASSAULT && eAreaAI != AREAAI_ASSAULT_MASSING && eAreaAI != AREAAI_ASSAULT_ASSIST)
+	if (bUS)
+	{
+		if (eAreaAI == AREAAI_OFFENSIVE || eAreaAI == AREAAI_DEFENSIVE || eAreaAI == AREAAI_MASSING)
+		{
+			return false; // a land war on this island: the troops are needed here
+		}
+	}
+	else if (eAreaAI != AREAAI_ASSAULT && eAreaAI != AREAAI_ASSAULT_MASSING && eAreaAI != AREAAI_ASSAULT_ASSIST)
 	{
 		return false;
 	}
@@ -20024,6 +20398,7 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 	}
 
 	int iGroupSize = getGroup()->getNumUnits();
+	int iGroupCollateral = 0;
 	{
 		// only landing troops board: never take a city defender or a worker along
 		CLLNode<IDInfo>* pCheckNode = getGroup()->headUnitNode();
@@ -20036,10 +20411,48 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 				continue;
 			}
 			UnitAITypes eCheckAI = pCheckUnit->AI_getUnitAIType();
+			if (bUS && eCheckAI == UNITAI_COLLATERAL)
+			{
+				iGroupCollateral++;
+				continue;
+			}
 			if (eCheckAI != UNITAI_ATTACK_CITY && eCheckAI != UNITAI_ATTACK && eCheckAI != UNITAI_COUNTER)
 			{
 				return false;
 			}
+		}
+	}
+	if (iGroupCollateral > 0)
+	{
+		// artillery boards only while the artillery aboard in this port stays no more than the assault troops aboard
+		int iAboardAssault = 0;
+		int iAboardCollateral = 0;
+		CLLNode<IDInfo>* pAboardNode = pPlot->headUnitNode();
+		while (pAboardNode != NULL)
+		{
+			CvUnit* pAboard = ::getUnit(pAboardNode->m_data);
+			pAboardNode = pPlot->nextUnitNode(pAboardNode);
+			if (pAboard == NULL || pAboard->getOwnerINLINE() != getOwnerINLINE() || pAboard->getDomainType() != DOMAIN_LAND)
+			{
+				continue;
+			}
+			CvUnit* pHull = pAboard->getTransportUnit();
+			if (pHull == NULL || pHull->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+			{
+				continue;
+			}
+			if (pAboard->AI_getUnitAIType() == UNITAI_COLLATERAL)
+			{
+				iAboardCollateral++;
+			}
+			else
+			{
+				iAboardAssault++;
+			}
+		}
+		if (iAboardCollateral + iGroupCollateral > iAboardAssault + (iGroupSize - iGroupCollateral))
+		{
+			return false;
 		}
 	}
 	CvUnit* pBestTransport = NULL;

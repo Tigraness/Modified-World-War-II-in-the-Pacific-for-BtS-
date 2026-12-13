@@ -2,10 +2,12 @@
 
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
-Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log) and the
-game's PythonDbg.log / PythonErr.log, and prints a Markdown report: what each nation built, stacks
-that sat idle, transports that sailed empty, losses and kills, cities taken, nations eliminated,
-and any Python errors. Missing logs are skipped. Nothing is written except the optional output file.
+Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, and from build 21
+WW2_Objectives.log and WW2_Captures.log) and the game's PythonDbg.log / PythonErr.log, and prints a
+Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
+hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
+transports that sailed empty, losses and kills, nations eliminated, and any Python errors. Missing logs
+are skipped. Nothing is written except the optional output file.
 """
 
 import collections
@@ -23,6 +25,11 @@ RE_ACQUIRED = re.compile(r"^PY:City Acquired and Kept Event: (.+)")
 RE_BUILD = re.compile(r"turn (\d+) player (\d+) city (.+?) builds (.+?) \|")
 RE_IDLE = re.compile(r"turn (\d+) player (\d+) city (.+?) units (\d+) .*?target (\S+) .*?\| did (\w+)")
 RE_TRANSPORT = re.compile(r"turn (\d+) transport (\d+) (.+?) at (-?\d+),(-?\d+) \((.*?)\) cargo (\d+) of (\d+)")
+RE_OBJECTIVE = re.compile(r"turn (\d+) \((.+?)\) objective (.+?) at (\d+),(\d+) owner (\d+) (.*)$")
+RE_CAPTURE = re.compile(r"turn (\d+) \((.+?)\) city (.+?) at (\d+),(\d+) from (\d+) (.+?) to (\d+) (.+?) by (.*)$")
+RE_DECISION = re.compile(r"turn (\d+) transport (\d+) at (-?\d+),(-?\d+) decision (.+?) \| city (.+?) \((-?\d+),(-?\d+)\) \| (.*)$")
+RE_PLAN = re.compile(r"turn (\d+) plan (\d+) target (.+?) at (\d+),(\d+) owner (\d+)")
+GUADALCANAL = (87, 34)
 
 
 def scenario_names():
@@ -112,6 +119,68 @@ def main():
         w("Turns in the production log: %d to %d." % (min(turns), max(turns)))
         w("")
 
+    # build 21: victory cities and Guadalcanal (WW2_Objectives.log, one line per victory city per turn)
+    obj = read_lines(folder, "WW2_Objectives.log")
+    owners = collections.defaultdict(dict)  # (x, y) -> {turn: (owner, name, date, city)}
+    for line in obj or []:
+        m = RE_OBJECTIVE.search(line)
+        if m:
+            t = int(m.group(1))
+            owners[(int(m.group(4)), int(m.group(5)))][t] = (m.group(6), m.group(7).strip(), m.group(2), m.group(3))
+    if obj is None:
+        w("Guadalcanal at the end: unknown (WW2_Objectives.log not found; it needs the build 21 DLL and logging on).")
+    elif GUADALCANAL not in owners:
+        w("Guadalcanal at the end: not in WW2_Objectives.log (razed, or no city at 87,34).")
+    else:
+        hist = owners[GUADALCANAL]
+        last = max(hist)
+        owner, oname, date = hist[last][0], hist[last][1], hist[last][2]
+        since = last
+        for t in sorted(hist, reverse=True):
+            if hist[t][0] != owner:
+                break
+            since = t
+        w("Guadalcanal at the end (turn %d, %s): owner %s (%s), since turn %d (%s)." % (
+            last, date, oname, owner, since, hist[since][2]))
+    w("")
+    if owners:
+        w("## Victory cities at the end (WW2_Objectives.log)")
+        w("")
+        w("| City | Plot | Owner at the end | Since turn | Owners during the run |")
+        w("|---|---|---|---:|---|")
+        for xy in sorted(owners):
+            hist = owners[xy]
+            last = max(hist)
+            owner = hist[last][0]
+            since = last
+            for t in sorted(hist, reverse=True):
+                if hist[t][0] != owner:
+                    break
+                since = t
+            seq = []
+            for t in sorted(hist):
+                if not seq or seq[-1] != hist[t][1]:
+                    seq.append(hist[t][1])
+            w("| %s | %d,%d | %s | %d | %s |" % (hist[last][3], xy[0], xy[1], hist[last][1], since, " > ".join(seq)))
+        w("")
+
+    # build 21: every city that changed hands (WW2_Captures.log)
+    cap = read_lines(folder, "WW2_Captures.log")
+    if cap is not None:
+        w("## Cities that changed hands (WW2_Captures.log)")
+        rows = [RE_CAPTURE.search(l) for l in cap]
+        rows = [m for m in rows if m]
+        if not rows:
+            w("None.")
+        else:
+            w("")
+            w("| Turn | Date | City | Plot | From | To | How |")
+            w("|---:|---|---|---|---|---|---|")
+            for m in rows:
+                w("| %s | %s | %s | %s,%s | %s | %s | %s |" % (m.group(1), m.group(2), m.group(3), m.group(4), m.group(5),
+                  m.group(7).strip(), m.group(9).strip(), m.group(10).strip()))
+        w("")
+
     # Python errors first: they matter most
     err = read_lines(folder, "PythonErr.log")
     w("## Python errors")
@@ -188,6 +257,39 @@ def main():
                 w("| %s | %s | %d | %d-%d | %d | %s | %s |" % (who(p), city, len(s["turns"]),
                   s["first"], s["last"], s["max"], did, tgt))
     w("")
+
+    # build 21: the AI US invasion plan and transport decisions
+    if trans is not None:
+        plans = collections.Counter()
+        first_plan = {}
+        decisions = collections.Counter()
+        strikes = []
+        for line in trans:
+            m = RE_PLAN.search(line)
+            if m:
+                if m.group(2) == "0":
+                    plans[m.group(3)] += 1
+                    first_plan.setdefault(m.group(3), int(m.group(1)))
+                continue
+            m = RE_DECISION.search(line)
+            if m:
+                kind = m.group(5).split(" (")[0]
+                decisions[kind] += 1
+                if kind.startswith("strike") or kind.startswith("assault sails"):
+                    strikes.append("turn %s: %s | %s | %s" % (m.group(1), m.group(5), m.group(6), m.group(9)))
+        if plans or decisions:
+            w("## AI US invasions (WW2_Transports.log, build 21)")
+            if plans:
+                w("First target, by number of turns: %s." % ", ".join("%s %d (from turn %d)" % (c, n, first_plan[c]) for c, n in plans.most_common(5)))
+            if decisions:
+                w("Transport decisions: %s." % ", ".join("%s %d" % kv for kv in decisions.most_common()))
+            if strikes:
+                w("")
+                w("Groups that sailed (first 25; strike numbers: loaded units in port, units wanted, turns waited; assault numbers: cargo, ships in the stack, warships):")
+                w("")
+                for s in strikes[:25]:
+                    w("- " + s)
+            w("")
 
     w("## Transports (WW2_Transports.log)")
     if trans is None:

@@ -2632,10 +2632,40 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 		}
 	}
 	}
+	// WWII in the Pacific+ (Tigranes, build 21): US assist 5. The AI US built 250 Garrisons in the build 20
+	// autorun, 2-3 on every island, and its unit costs reached 55% of its spending. An AI US city with
+	// enough Garrisons no longer picks one: 1 per city, 2 in a victory city, 1 more while enemies are near.
+	// Cost: one count of the city tile, only for the AI US.
+	int iSkipUnitClass = -1;
+	if (!isHuman() && GET_PLAYER(getOwnerINLINE()).AI_isWW2America())
+	{
+		static int s_iGarrisonClass = -2;
+		if (s_iGarrisonClass == -2)
+		{
+			s_iGarrisonClass = GC.getInfoTypeForString("UNITCLASS_MACHINE_GUN", true);
+		}
+		if (s_iGarrisonClass >= 0)
+		{
+			int iCap = isWW2Objective() ? 2 : 1;
+			if (AI_isDanger())
+			{
+				iCap++;
+			}
+			if (plot()->plotCount(PUF_isUnitType, GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(s_iGarrisonClass), -1, getOwnerINLINE()) >= iCap)
+			{
+				iSkipUnitClass = s_iGarrisonClass;
+			}
+		}
+	}
+
 	iBestOriginalValue = 0;
 
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
+		if (iI == iSkipUnitClass)
+		{
+			continue;
+		}
 		eLoopUnit = ((UnitTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)));
 
 		if (eLoopUnit != NO_UNIT)
@@ -2667,6 +2697,10 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
+		if (iI == iSkipUnitClass)
+		{
+			continue;
+		}
 		eLoopUnit = ((UnitTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)));
 
 		if (eLoopUnit != NO_UNIT)

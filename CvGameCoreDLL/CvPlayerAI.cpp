@@ -179,6 +179,9 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iExtraGoldTarget = 0;
 
 	m_iWW2InvasionTurn = -1;
+	m_mapWW2TargetPower.clear();
+	m_iWW2NavalThreatTurn = -1;
+	m_iWW2NavalThreat = 0;
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();
 
@@ -435,6 +438,69 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 	// what it carries, its orders and the plan for its area. Nothing is decided from it. Cost: one pass over US units.
 	if (getID() == 1)
 	{
+		// WW2 build 21: first the US invasion plan of this turn, one line per target: the target and who holds it,
+		// the staging port and its distance, the defenders seen there (-1 unseen), and what waits in the staging
+		// port: loaded transports, assault troops, artillery, warships. One pass over each staging port tile.
+		{
+			std::vector<CvCity*> apWW2Targets;
+			std::vector<CvCity*> apWW2Staging;
+			AI_ww2InvasionTargets(apWW2Targets, apWW2Staging);
+			if (apWW2Targets.empty())
+			{
+				CvString szWW2Plan;
+				szWW2Plan.Format("turn %d plan none (no invasion target with an own staging port in an assault area)\n", GC.getGameINLINE().getGameTurn());
+				gDLL->logMsg("WW2_Transports.log", szWW2Plan);
+			}
+			for (uint iT = 0; iT < apWW2Targets.size(); ++iT)
+			{
+				CvCity* pT = apWW2Targets[iT];
+				CvCity* pS = apWW2Staging[iT];
+				int iHulls = 0, iAssault = 0, iArtillery = 0, iWarships = 0;
+				CLLNode<IDInfo>* pWW2Node = pS->plot()->headUnitNode();
+				while (pWW2Node != NULL)
+				{
+					CvUnit* pWW2Unit = ::getUnit(pWW2Node->m_data);
+					pWW2Node = pS->plot()->nextUnitNode(pWW2Node);
+					if (pWW2Unit == NULL || pWW2Unit->getOwnerINLINE() != getID())
+					{
+						continue;
+					}
+					UnitAITypes eWW2AI = pWW2Unit->AI_getUnitAIType();
+					if (pWW2Unit->getDomainType() == DOMAIN_SEA)
+					{
+						if (eWW2AI == UNITAI_ASSAULT_SEA && pWW2Unit->hasCargo())
+						{
+							iHulls++;
+						}
+						else if ((eWW2AI == UNITAI_ATTACK_SEA || eWW2AI == UNITAI_RESERVE_SEA || eWW2AI == UNITAI_ESCORT_SEA) && pWW2Unit->canAttack())
+						{
+							iWarships++;
+						}
+					}
+					else if (pWW2Unit->getDomainType() == DOMAIN_LAND)
+					{
+						if (eWW2AI == UNITAI_ATTACK || eWW2AI == UNITAI_ATTACK_CITY || eWW2AI == UNITAI_COUNTER)
+						{
+							iAssault++;
+						}
+						else if (eWW2AI == UNITAI_COLLATERAL)
+						{
+							iArtillery++;
+						}
+					}
+				}
+				int iSeen = pT->plot()->isVisible(getTeam(), false) ? pT->plot()->getNumDefenders(pT->getOwnerINLINE()) : -1;
+				CvString szWW2Plan;
+				szWW2Plan.Format("turn %d plan %d target %S at %d,%d owner %d%s | staging %S at %d,%d dist %d | defenders seen %d | in staging: loaded transports %d assault troops %d artillery %d warships %d\n",
+					GC.getGameINLINE().getGameTurn(), iT, CvWString(pT->getName()).GetCString(), pT->getX_INLINE(), pT->getY_INLINE(), (int)pT->getOwnerINLINE(),
+					pT->isWW2Objective() ? " victory" : " stepping stone",
+					CvWString(pS->getName()).GetCString(), pS->getX_INLINE(), pS->getY_INLINE(),
+					stepDistance(pS->getX_INLINE(), pS->getY_INLINE(), pT->getX_INLINE(), pT->getY_INLINE()),
+					iSeen, iHulls, iAssault, iArtillery, iWarships);
+				gDLL->logMsg("WW2_Transports.log", szWW2Plan);
+			}
+		}
+
 		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 		{
 			if (pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
@@ -17525,6 +17591,75 @@ void CvPlayerAI::AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vec
 					}
 				}
 			}
+
+			// WW2 build 21 (Tigran: "send marines to Guadalcanal with a tank and Artillery support"): the AI US
+			// puts the cities in WW2_AI_US_FIRST_TARGETS (Guadalcanal) first, in the listed order, while an enemy
+			// holds them, whatever their score, with the own port nearest each as staging port. So its front port
+			// (where airlifted troops and escorts go) is the one for Guadalcanal. Known positions, so they count
+			// even unseen. A few plot lookups per turn.
+			if (AI_isWW2America())
+			{
+				const char* szP = NULL;
+				if (!GC.getDefinesVarSystem()->GetValue("WW2_AI_US_FIRST_TARGETS", szP))
+				{
+					szP = NULL; // define missing: no first targets
+				}
+				std::vector<CvCity*> apFirst;
+				while (szP != NULL && *szP != '\0')
+				{
+					int iX = -1;
+					int iY = -1;
+					if (sscanf(szP, "%d,%d", &iX, &iY) == 2)
+					{
+						CvPlot* pFirstPlot = GC.getMapINLINE().plot(iX, iY);
+						CvCity* pFirstCity = (pFirstPlot != NULL) ? pFirstPlot->getPlotCity() : NULL;
+						if (pFirstCity != NULL && GET_TEAM(getTeam()).isAtWar(pFirstCity->getTeam()) && pFirstCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+						{
+							apFirst.push_back(pFirstCity);
+						}
+					}
+					szP = strchr(szP, ';');
+					if (szP != NULL)
+					{
+						szP++;
+					}
+				}
+				for (int iF = (int)apFirst.size() - 1; iF >= 0; iF--) // last first, so the list order ends up at the front
+				{
+					CvCity* pFirstCity = apFirst[iF];
+					int iBestDist = MAX_INT;
+					CvCity* pBestPort = NULL;
+					for (uint i = 0; i < apPorts.size(); ++i)
+					{
+						int iDist = stepDistance(apPorts[i]->getX_INLINE(), apPorts[i]->getY_INLINE(), pFirstCity->getX_INLINE(), pFirstCity->getY_INLINE());
+						if (iDist < iBestDist)
+						{
+							iBestDist = iDist;
+							pBestPort = apPorts[i];
+						}
+					}
+					if (pBestPort == NULL)
+					{
+						continue;
+					}
+					for (uint i = 0; i < m_aWW2InvasionTargets.size(); ++i)
+					{
+						if (::getCity(m_aWW2InvasionTargets[i]) == pFirstCity)
+						{
+							m_aWW2InvasionTargets.erase(m_aWW2InvasionTargets.begin() + i);
+							m_aWW2InvasionStaging.erase(m_aWW2InvasionStaging.begin() + i);
+							break;
+						}
+					}
+					m_aWW2InvasionTargets.insert(m_aWW2InvasionTargets.begin(), pFirstCity->getIDInfo());
+					m_aWW2InvasionStaging.insert(m_aWW2InvasionStaging.begin(), pBestPort->getIDInfo());
+				}
+				while ((int)m_aWW2InvasionTargets.size() > std::max(iMaxTargets, (int)apFirst.size()))
+				{
+					m_aWW2InvasionTargets.pop_back();
+					m_aWW2InvasionStaging.pop_back();
+				}
+			}
 		}
 	}
 
@@ -17539,4 +17674,116 @@ void CvPlayerAI::AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vec
 		apTargets.push_back(pTarget);
 		apStaging.push_back(pStaging);
 	}
+}
+
+/* WWII in the Pacific+ (Tigranes, build 21): the five US invasion fixes apply to the AI United States */
+/* only, so Japan, the Commonwealth and the human players keep the build 20 behaviour.                */
+bool CvPlayerAI::AI_isWW2America() const
+{
+	static int s_iAmerica = -2;
+	if (s_iAmerica == -2)
+	{
+		s_iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+	}
+	return (s_iAmerica >= 0 && !isHuman() && !isBarbarian() && getCivilizationType() == (CivilizationTypes)s_iAmerica);
+}
+
+/* build 21 (Tigran: "Scouting the island each game will determine the stack and air/naval support    */
+/* needed"): the defensive power of the units in a target city as this player last saw them: the sum */
+/* of their combat strength there, with the city's and terrain defence bonuses. Recomputed at most    */
+/* once per turn per city, and only while the city tile is visible; otherwise the last value seen is  */
+/* kept (-1 if never seen). Kept in memory only, so after a load it is unknown until seen again.      */
+int CvPlayerAI::AI_ww2TargetPower(const CvCity* pTarget) const
+{
+	if (pTarget == NULL)
+	{
+		return -1;
+	}
+	CvPlot* pPlot = pTarget->plot();
+	int iPlot = GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	std::map<int, std::pair<int, int> >::iterator it = m_mapWW2TargetPower.find(iPlot);
+	if (it != m_mapWW2TargetPower.end() && it->second.first == iTurn)
+	{
+		return it->second.second;
+	}
+	if (!pPlot->isVisible(getTeam(), false))
+	{
+		return (it != m_mapWW2TargetPower.end()) ? it->second.second : -1;
+	}
+	int iPower = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || !atWar(pLoopUnit->getTeam(), getTeam()) || !pLoopUnit->canDefend(pPlot) || pLoopUnit->isInvisible(getTeam(), false))
+		{
+			continue;
+		}
+		iPower += pLoopUnit->currEffectiveStr(pPlot, NULL);
+	}
+	m_mapWW2TargetPower[iPlot] = std::make_pair(iTurn, iPower);
+	return iPower;
+}
+
+/* build 21: naval support sized from what the AI sees. An invasion wants (transports + 1) / 2 warships, */
+/* at least 2, plus 1 when enemy warships are seen within 3 tiles of the first target and 1 more when   */
+/* 3 or more are, at most 4. The look around the target (7x7 tiles) runs once per turn.                 */
+int CvPlayerAI::AI_ww2WantedEscorts(int iHulls) const
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2NavalThreatTurn != iTurn)
+	{
+		m_iWW2NavalThreatTurn = iTurn;
+		m_iWW2NavalThreat = 0;
+		std::vector<CvCity*> apTargets;
+		std::vector<CvCity*> apStaging;
+		AI_ww2InvasionTargets(apTargets, apStaging);
+		if (!apTargets.empty())
+		{
+			CvPlot* pCenter = apTargets[0]->plot();
+			for (int iDX = -3; iDX <= 3; iDX++)
+			{
+				for (int iDY = -3; iDY <= 3; iDY++)
+				{
+					CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+					if (pLoopPlot == NULL || !pLoopPlot->isWater() || !pLoopPlot->isVisible(getTeam(), false))
+					{
+						continue;
+					}
+					CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+					while (pUnitNode != NULL)
+					{
+						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+						pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+						if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->canAttack() && atWar(pLoopUnit->getTeam(), getTeam()) && !pLoopUnit->isInvisible(getTeam(), false))
+						{
+							m_iWW2NavalThreat++;
+						}
+					}
+				}
+			}
+		}
+	}
+	int iWant = std::max(2, (iHulls + 1) / 2);
+	if (m_iWW2NavalThreat > 0)
+	{
+		iWant++;
+	}
+	if (m_iWW2NavalThreat >= 3)
+	{
+		iWant++;
+	}
+	return std::min(4, iWant);
+}
+
+/* build 21: the front port, where the US Liberty ships gather for the best-ranked invasion target.  */
+/* Uses the per-turn target cache, so it costs a vector copy after the first call of the turn.       */
+CvCity* CvPlayerAI::AI_ww2FrontStaging() const
+{
+	std::vector<CvCity*> apTargets;
+	std::vector<CvCity*> apStaging;
+	AI_ww2InvasionTargets(apTargets, apStaging);
+	return apStaging.empty() ? NULL : apStaging[0];
 }
