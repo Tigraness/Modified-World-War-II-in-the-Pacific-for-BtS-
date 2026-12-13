@@ -2313,7 +2313,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5))
 					{
 						CvString szText;
-						szText.Format("bombarded %d turns, defenses hold (defense %d, defenders' strength %d, troops %d, %d%% needed)", kTF.iSoftenTurns, iDefense,
+						szText.Format("bombarded %d turns, defenses hold (defense %d, defenders' strength %d, troops %d, needs %d pc)", kTF.iSoftenTurns, iDefense,
 							iDefenderStr, iTroopStr, iRatio);
 						AI_ww2TaskForceLog(kTF, szText);
 						int iOldTarget = kTF.iTargetPlot;
