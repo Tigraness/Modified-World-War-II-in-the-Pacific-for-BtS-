@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): text for rules added in the rebuilt DLL -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LUCKY_HIT_YOU</Tag>
+		<English>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LUCKY_HIT_ENEMY</Tag>
+		<English>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_YOU</Tag>
+		<English>Your %s1_PlaneName sank the %s2_ShipName!</English>
+		<French>Your %s1_PlaneName sank the %s2_ShipName!</French>
+		<German>Your %s1_PlaneName sank the %s2_ShipName!</German>
+		<Italian>Your %s1_PlaneName sank the %s2_ShipName!</Italian>
+		<Spanish>Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY</Tag>
+		<English>An enemy %s1_PlaneName sank your %s2_ShipName!</English>
+		<French>An enemy %s1_PlaneName sank your %s2_ShipName!</French>
+		<German>An enemy %s1_PlaneName sank your %s2_ShipName!</German>
+		<Italian>An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
+		<Spanish>An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_CITYBOMB_MISS</Tag>
+		<English>Your bombs missed every target in %s1_CityName.</English>
+		<French>Your bombs missed every target in %s1_CityName.</French>
+		<German>Your bombs missed every target in %s1_CityName.</German>
+		<Italian>Your bombs missed every target in %s1_CityName.</Italian>
+		<Spanish>Your bombs missed every target in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_CITYBOMB_MISS</Tag>
+		<English>Enemy bombs missed every target in %s1_CityName.</English>
+		<French>Enemy bombs missed every target in %s1_CityName.</French>
+		<German>Enemy bombs missed every target in %s1_CityName.</German>
+		<Italian>Enemy bombs missed every target in %s1_CityName.</Italian>
+		<Spanish>Enemy bombs missed every target in %s1_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD</Tag>
+		<English>Biohazard</English>
+		<French>Biohazard</French>
+		<German>Biohazard</German>
+		<Italian>Biohazard</Italian>
+		<Spanish>Biohazard</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING</Tag>
+		<English>Firebombing</English>
+		<French>Firebombing</French>
+		<German>Firebombing</German>
+		<Italian>Firebombing</Italian>
+		<Spanish>Firebombing</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_TARPON_PEDIA</Tag>
+		<English>[TAB]The Grumman TBF Avenger entered Royal Navy service in 1943 under the Lend-Lease programme. The Fleet Air Arm first named it the Tarpon, then adopted the American name Avenger in January 1944. It replaced the Swordfish and Albacore biplanes in the front-line squadrons and flew from British carriers in the Indian Ocean and with the British Pacific Fleet, striking the Palembang oil refineries in Sumatra in January 1945 and the Sakishima Islands during the Okinawa campaign.</English>
+		<French>[TAB]The Grumman TBF Avenger entered Royal Navy service in 1943 under the Lend-Lease programme. The Fleet Air Arm first named it the Tarpon, then adopted the American name Avenger in January 1944. It replaced the Swordfish and Albacore biplanes in the front-line squadrons and flew from British carriers in the Indian Ocean and with the British Pacific Fleet, striking the Palembang oil refineries in Sumatra in January 1945 and the Sakishima Islands during the Okinawa campaign.</French>
+		<German>[TAB]The Grumman TBF Avenger entered Royal Navy service in 1943 under the Lend-Lease programme. The Fleet Air Arm first named it the Tarpon, then adopted the American name Avenger in January 1944. It replaced the Swordfish and Albacore biplanes in the front-line squadrons and flew from British carriers in the Indian Ocean and with the British Pacific Fleet, striking the Palembang oil refineries in Sumatra in January 1945 and the Sakishima Islands during the Okinawa campaign.</German>
+		<Italian>[TAB]The Grumman TBF Avenger entered Royal Navy service in 1943 under the Lend-Lease programme. The Fleet Air Arm first named it the Tarpon, then adopted the American name Avenger in January 1944. It replaced the Swordfish and Albacore biplanes in the front-line squadrons and flew from British carriers in the Indian Ocean and with the British Pacific Fleet, striking the Palembang oil refineries in Sumatra in January 1945 and the Sakishima Islands during the Okinawa campaign.</Italian>
+		<Spanish>[TAB]The Grumman TBF Avenger entered Royal Navy service in 1943 under the Lend-Lease programme. The Fleet Air Arm first named it the Tarpon, then adopted the American name Avenger in January 1944. It replaced the Swordfish and Albacore biplanes in the front-line squadrons and flew from British carriers in the Indian Ocean and with the British Pacific Fleet, striking the Palembang oil refineries in Sumatra in January 1945 and the Sakishima Islands during the Okinawa campaign.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_PB4Y_PEDIA</Tag>
+		<English>[TAB]The PB4Y-1 was the US Navy's version of the Consolidated B-24 Liberator bomber. From 1942 the Navy took nearly a thousand of them for long-range maritime patrol, because no flying boat could match their range, speed and defensive guns. Navy Liberator squadrons such as VB-104 and VB-106 flew 1,000 km search sectors from Guadalcanal, Munda, the Admiralties, the Marianas and the Philippines, attacking shipping and enemy patrol planes, hunting submarines, photographing Japanese bases and bombing airfields on Wake, Truk and the Bonins.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in US Navy sea blue for this mod.</English>
+		<French>[TAB]The PB4Y-1 was the US Navy's version of the Consolidated B-24 Liberator bomber. From 1942 the Navy took nearly a thousand of them for long-range maritime patrol, because no flying boat could match their range, speed and defensive guns. Navy Liberator squadrons such as VB-104 and VB-106 flew 1,000 km search sectors from Guadalcanal, Munda, the Admiralties, the Marianas and the Philippines, attacking shipping and enemy patrol planes, hunting submarines, photographing Japanese bases and bombing airfields on Wake, Truk and the Bonins.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in US Navy sea blue for this mod.</French>
+		<German>[TAB]The PB4Y-1 was the US Navy's version of the Consolidated B-24 Liberator bomber. From 1942 the Navy took nearly a thousand of them for long-range maritime patrol, because no flying boat could match their range, speed and defensive guns. Navy Liberator squadrons such as VB-104 and VB-106 flew 1,000 km search sectors from Guadalcanal, Munda, the Admiralties, the Marianas and the Philippines, attacking shipping and enemy patrol planes, hunting submarines, photographing Japanese bases and bombing airfields on Wake, Truk and the Bonins.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in US Navy sea blue for this mod.</German>
+		<Italian>[TAB]The PB4Y-1 was the US Navy's version of the Consolidated B-24 Liberator bomber. From 1942 the Navy took nearly a thousand of them for long-range maritime patrol, because no flying boat could match their range, speed and defensive guns. Navy Liberator squadrons such as VB-104 and VB-106 flew 1,000 km search sectors from Guadalcanal, Munda, the Admiralties, the Marianas and the Philippines, attacking shipping and enemy patrol planes, hunting submarines, photographing Japanese bases and bombing airfields on Wake, Truk and the Bonins.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in US Navy sea blue for this mod.</Italian>
+		<Spanish>[TAB]The PB4Y-1 was the US Navy's version of the Consolidated B-24 Liberator bomber. From 1942 the Navy took nearly a thousand of them for long-range maritime patrol, because no flying boat could match their range, speed and defensive guns. Navy Liberator squadrons such as VB-104 and VB-106 flew 1,000 km search sectors from Guadalcanal, Munda, the Admiralties, the Marianas and the Philippines, attacking shipping and enemy patrol planes, hunting submarines, photographing Japanese bases and bombing airfields on Wake, Truk and the Bonins.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in US Navy sea blue for this mod.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_LIBERATOR_GR_PEDIA</Tag>
+		<English>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</English>
+		<French>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</French>
+		<German>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</German>
+		<Italian>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</Italian>
+		<Spanish>[TAB]The Royal Air Force received Consolidated Liberators under Lend-Lease from 1941. Very-long-range Liberators of Coastal Command closed the mid-Atlantic air gap against the U-boats, and in South-East Asia RAF Liberator squadrons based in India and Ceylon flew maritime patrols over the Bay of Bengal and the Indian Ocean, laid mines and bombed Japanese shipping, railways and ports in Burma, Thailand and Malaya, flying some of the longest missions of the war.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in Coastal Command grey and white with South-East Asia roundels for this mod.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BANZAI_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only: planes and infantry.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_PE2_PEDIA</Tag>
+		<English>[TAB]The Petlyakov Pe-2 was the Soviet Union's most important light bomber of the war: a fast, twin-engined plane first designed as a high-altitude fighter and rebuilt as a dive bomber, carrying about 1,000 kg of bombs. More than 11,000 were built. It flew in the August 1945 invasion of Manchuria against the Japanese Kwantung Army.</English>
+		<French>[TAB]The Petlyakov Pe-2 was the Soviet Union's most important light bomber of the war: a fast, twin-engined plane first designed as a high-altitude fighter and rebuilt as a dive bomber, carrying about 1,000 kg of bombs. More than 11,000 were built. It flew in the August 1945 invasion of Manchuria against the Japanese Kwantung Army.</French>
+		<German>[TAB]The Petlyakov Pe-2 was the Soviet Union's most important light bomber of the war: a fast, twin-engined plane first designed as a high-altitude fighter and rebuilt as a dive bomber, carrying about 1,000 kg of bombs. More than 11,000 were built. It flew in the August 1945 invasion of Manchuria against the Japanese Kwantung Army.</German>
+		<Italian>[TAB]The Petlyakov Pe-2 was the Soviet Union's most important light bomber of the war: a fast, twin-engined plane first designed as a high-altitude fighter and rebuilt as a dive bomber, carrying about 1,000 kg of bombs. More than 11,000 were built. It flew in the August 1945 invasion of Manchuria against the Japanese Kwantung Army.</Italian>
+		<Spanish>[TAB]The Petlyakov Pe-2 was the Soviet Union's most important light bomber of the war: a fast, twin-engined plane first designed as a high-altitude fighter and rebuilt as a dive bomber, carrying about 1,000 kg of bombs. More than 11,000 were built. It flew in the August 1945 invasion of Manchuria against the Japanese Kwantung Army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_IL2_PEDIA</Tag>
+		<English>[TAB]The Ilyushin Il-2 Sturmovik was an armoured ground-attack plane, built in larger numbers than any other military aircraft in history (about 36,000). It flew low over the battlefield with cannon, rockets and small bombs, and supported the Red Army's advance into Manchuria in August 1945.</English>
+		<French>[TAB]The Ilyushin Il-2 Sturmovik was an armoured ground-attack plane, built in larger numbers than any other military aircraft in history (about 36,000). It flew low over the battlefield with cannon, rockets and small bombs, and supported the Red Army's advance into Manchuria in August 1945.</French>
+		<German>[TAB]The Ilyushin Il-2 Sturmovik was an armoured ground-attack plane, built in larger numbers than any other military aircraft in history (about 36,000). It flew low over the battlefield with cannon, rockets and small bombs, and supported the Red Army's advance into Manchuria in August 1945.</German>
+		<Italian>[TAB]The Ilyushin Il-2 Sturmovik was an armoured ground-attack plane, built in larger numbers than any other military aircraft in history (about 36,000). It flew low over the battlefield with cannon, rockets and small bombs, and supported the Red Army's advance into Manchuria in August 1945.</Italian>
+		<Spanish>[TAB]The Ilyushin Il-2 Sturmovik was an armoured ground-attack plane, built in larger numbers than any other military aircraft in history (about 36,000). It flew low over the battlefield with cannon, rockets and small bombs, and supported the Red Army's advance into Manchuria in August 1945.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_B24_PEDIA</Tag>
+		<English>[TAB]The Consolidated B-24 Liberator was built in greater numbers than any other American military aircraft: more than 18,000 rolled out of five factories, including Ford's giant Willow Run plant. Its slender Davis wing gave it more range and bomb load than the B-17, and from 1943 it replaced the Flying Fortress as the main American heavy bomber in the Pacific. Fifth, Seventh and Thirteenth Air Force Liberators bombed Rabaul, Truk, Balikpapan, the Philippines and Formosa from island bases thousands of kilometres apart.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in USAAF olive drab for this mod.</English>
+		<French>[TAB]The Consolidated B-24 Liberator was built in greater numbers than any other American military aircraft: more than 18,000 rolled out of five factories, including Ford's giant Willow Run plant. Its slender Davis wing gave it more range and bomb load than the B-17, and from 1943 it replaced the Flying Fortress as the main American heavy bomber in the Pacific. Fifth, Seventh and Thirteenth Air Force Liberators bombed Rabaul, Truk, Balikpapan, the Philippines and Formosa from island bases thousands of kilometres apart.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in USAAF olive drab for this mod.</French>
+		<German>[TAB]The Consolidated B-24 Liberator was built in greater numbers than any other American military aircraft: more than 18,000 rolled out of five factories, including Ford's giant Willow Run plant. Its slender Davis wing gave it more range and bomb load than the B-17, and from 1943 it replaced the Flying Fortress as the main American heavy bomber in the Pacific. Fifth, Seventh and Thirteenth Air Force Liberators bombed Rabaul, Truk, Balikpapan, the Philippines and Formosa from island bases thousands of kilometres apart.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in USAAF olive drab for this mod.</German>
+		<Italian>[TAB]The Consolidated B-24 Liberator was built in greater numbers than any other American military aircraft: more than 18,000 rolled out of five factories, including Ford's giant Willow Run plant. Its slender Davis wing gave it more range and bomb load than the B-17, and from 1943 it replaced the Flying Fortress as the main American heavy bomber in the Pacific. Fifth, Seventh and Thirteenth Air Force Liberators bombed Rabaul, Truk, Balikpapan, the Philippines and Formosa from island bases thousands of kilometres apart.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in USAAF olive drab for this mod.</Italian>
+		<Spanish>[TAB]The Consolidated B-24 Liberator was built in greater numbers than any other American military aircraft: more than 18,000 rolled out of five factories, including Ford's giant Willow Run plant. Its slender Davis wing gave it more range and bomb load than the B-17, and from 1943 it replaced the Flying Fortress as the main American heavy bomber in the Pacific. Fifth, Seventh and Thirteenth Air Force Liberators bombed Rabaul, Truk, Balikpapan, the Philippines and Formosa from island bases thousands of kilometres apart.[PARAGRAPH:2]Model: 'B-24 Liberator' by asioasioasio (CivFanatics), repainted in USAAF olive drab for this mod.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_H8K_PEDIA</Tag>
+		<English>[TAB]The Kawanishi H8K, code-named 'Emily' by the Allies, was the finest flying boat of the Second World War. Fast for its size, heavily armed with 20 mm cannon and protected by self-sealing tanks, it could fly patrols of over 7,000 km, further than any other flying boat of the war. Emilys flew the second raid on Pearl Harbor (Operation K, March 1942), shadowed Allied fleets across the Pacific, hunted submarines and carried troops and supplies to isolated island garrisons. Only 167 were built.[PARAGRAPH:2]Model: Short S.25 Sunderland by Snake_B (CivFanatics, 'Seaplanes' pack), repainted in Imperial Japanese Navy colours for this mod.</English>
+		<French>[TAB]The Kawanishi H8K, code-named 'Emily' by the Allies, was the finest flying boat of the Second World War. Fast for its size, heavily armed with 20 mm cannon and protected by self-sealing tanks, it could fly patrols of over 7,000 km, further than any other flying boat of the war. Emilys flew the second raid on Pearl Harbor (Operation K, March 1942), shadowed Allied fleets across the Pacific, hunted submarines and carried troops and supplies to isolated island garrisons. Only 167 were built.[PARAGRAPH:2]Model: Short S.25 Sunderland by Snake_B (CivFanatics, 'Seaplanes' pack), repainted in Imperial Japanese Navy colours for this mod.</French>
+		<German>[TAB]The Kawanishi H8K, code-named 'Emily' by the Allies, was the finest flying boat of the Second World War. Fast for its size, heavily armed with 20 mm cannon and protected by self-sealing tanks, it could fly patrols of over 7,000 km, further than any other flying boat of the war. Emilys flew the second raid on Pearl Harbor (Operation K, March 1942), shadowed Allied fleets across the Pacific, hunted submarines and carried troops and supplies to isolated island garrisons. Only 167 were built.[PARAGRAPH:2]Model: Short S.25 Sunderland by Snake_B (CivFanatics, 'Seaplanes' pack), repainted in Imperial Japanese Navy colours for this mod.</German>
+		<Italian>[TAB]The Kawanishi H8K, code-named 'Emily' by the Allies, was the finest flying boat of the Second World War. Fast for its size, heavily armed with 20 mm cannon and protected by self-sealing tanks, it could fly patrols of over 7,000 km, further than any other flying boat of the war. Emilys flew the second raid on Pearl Harbor (Operation K, March 1942), shadowed Allied fleets across the Pacific, hunted submarines and carried troops and supplies to isolated island garrisons. Only 167 were built.[PARAGRAPH:2]Model: Short S.25 Sunderland by Snake_B (CivFanatics, 'Seaplanes' pack), repainted in Imperial Japanese Navy colours for this mod.</Italian>
+		<Spanish>[TAB]The Kawanishi H8K, code-named 'Emily' by the Allies, was the finest flying boat of the Second World War. Fast for its size, heavily armed with 20 mm cannon and protected by self-sealing tanks, it could fly patrols of over 7,000 km, further than any other flying boat of the war. Emilys flew the second raid on Pearl Harbor (Operation K, March 1942), shadowed Allied fleets across the Pacific, hunted submarines and carried troops and supplies to isolated island garrisons. Only 167 were built.[PARAGRAPH:2]Model: Short S.25 Sunderland by Snake_B (CivFanatics, 'Seaplanes' pack), repainted in Imperial Japanese Navy colours for this mod.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_HELLCAT_STRATEGY</Tag>
+		<English>America's best carrier fighter (Carrier Fighter III, American only), with air strength 16 and a range of 10. It needs Supercharged Engines, Oil and an Aircraft Plant. Like any fighter it can intercept, escort and strafe: it flies attacks, Airbomb Defenses, Port Airbomb and Hangar Airbomb, and it can damage ships but never sinks one with a lucky shot. US carriers arriving in events from mid-1943 bring Hellcats, sometimes before you can build them. It never upgrades.</English>
+		<French>America's best carrier fighter (Carrier Fighter III, American only), with air strength 16 and a range of 10. It needs Supercharged Engines, Oil and an Aircraft Plant. Like any fighter it can intercept, escort and strafe: it flies attacks, Airbomb Defenses, Port Airbomb and Hangar Airbomb, and it can damage ships but never sinks one with a lucky shot. US carriers arriving in events from mid-1943 bring Hellcats, sometimes before you can build them. It never upgrades.</French>
+		<German>America's best carrier fighter (Carrier Fighter III, American only), with air strength 16 and a range of 10. It needs Supercharged Engines, Oil and an Aircraft Plant. Like any fighter it can intercept, escort and strafe: it flies attacks, Airbomb Defenses, Port Airbomb and Hangar Airbomb, and it can damage ships but never sinks one with a lucky shot. US carriers arriving in events from mid-1943 bring Hellcats, sometimes before you can build them. It never upgrades.</German>
+		<Italian>America's best carrier fighter (Carrier Fighter III, American only), with air strength 16 and a range of 10. It needs Supercharged Engines, Oil and an Aircraft Plant. Like any fighter it can intercept, escort and strafe: it flies attacks, Airbomb Defenses, Port Airbomb and Hangar Airbomb, and it can damage ships but never sinks one with a lucky shot. US carriers arriving in events from mid-1943 bring Hellcats, sometimes before you can build them. It never upgrades.</Italian>
+		<Spanish>America's best carrier fighter (Carrier Fighter III, American only), with air strength 16 and a range of 10. It needs Supercharged Engines, Oil and an Aircraft Plant. Like any fighter it can intercept, escort and strafe: it flies attacks, Airbomb Defenses, Port Airbomb and Hangar Airbomb, and it can damage ships but never sinks one with a lucky shot. US carriers arriving in events from mid-1943 bring Hellcats, sometimes before you can build them. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_H8K_STRATEGY</Tag>
+		<English>Japan's Patrol Bomber. Very long range (22), +50% against ships and able to see submarines, but only air strength 9, so keep it away from enemy fighters. It flies attacks, Airbomb Defenses and Port Airbomb; it does not raid airfields (no Hangar Airbomb) and it is no strategic bomber. Like the Catalina it can be based on carriers and Naval Air Stations. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</English>
+		<French>Japan's Patrol Bomber. Very long range (22), +50% against ships and able to see submarines, but only air strength 9, so keep it away from enemy fighters. It flies attacks, Airbomb Defenses and Port Airbomb; it does not raid airfields (no Hangar Airbomb) and it is no strategic bomber. Like the Catalina it can be based on carriers and Naval Air Stations. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</French>
+		<German>Japan's Patrol Bomber. Very long range (22), +50% against ships and able to see submarines, but only air strength 9, so keep it away from enemy fighters. It flies attacks, Airbomb Defenses and Port Airbomb; it does not raid airfields (no Hangar Airbomb) and it is no strategic bomber. Like the Catalina it can be based on carriers and Naval Air Stations. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</German>
+		<Italian>Japan's Patrol Bomber. Very long range (22), +50% against ships and able to see submarines, but only air strength 9, so keep it away from enemy fighters. It flies attacks, Airbomb Defenses and Port Airbomb; it does not raid airfields (no Hangar Airbomb) and it is no strategic bomber. Like the Catalina it can be based on carriers and Naval Air Stations. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</Italian>
+		<Spanish>Japan's Patrol Bomber. Very long range (22), +50% against ships and able to see submarines, but only air strength 9, so keep it away from enemy fighters. It flies attacks, Airbomb Defenses and Port Airbomb; it does not raid airfields (no Hangar Airbomb) and it is no strategic bomber. Like the Catalina it can be based on carriers and Naval Air Stations. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_B24_STRATEGY</Tag>
+		<English>America's buildable Bomber II (American only), between the B-25 Mitchell and the B-29 Superfortress: air strength 13, range 22, bomb rate 12, -25% against ships. Use it for Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb against distant bases. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It flies from land bases only and never upgrades.</English>
+		<French>America's buildable Bomber II (American only), between the B-25 Mitchell and the B-29 Superfortress: air strength 13, range 22, bomb rate 12, -25% against ships. Use it for Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb against distant bases. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It flies from land bases only and never upgrades.</French>
+		<German>America's buildable Bomber II (American only), between the B-25 Mitchell and the B-29 Superfortress: air strength 13, range 22, bomb rate 12, -25% against ships. Use it for Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb against distant bases. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It flies from land bases only and never upgrades.</German>
+		<Italian>America's buildable Bomber II (American only), between the B-25 Mitchell and the B-29 Superfortress: air strength 13, range 22, bomb rate 12, -25% against ships. Use it for Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb against distant bases. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It flies from land bases only and never upgrades.</Italian>
+		<Spanish>America's buildable Bomber II (American only), between the B-25 Mitchell and the B-29 Superfortress: air strength 13, range 22, bomb rate 12, -25% against ships. Use it for Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb against distant bases. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It flies from land bases only and never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_PB4Y_STRATEGY</Tag>
+		<English>America's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</English>
+		<French>America's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</French>
+		<German>America's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</German>
+		<Italian>America's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</Italian>
+		<Spanish>America's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_LIBERATOR_GR_STRATEGY</Tag>
+		<English>Britain's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines in the Bay of Bengal and the Indian Ocean, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</English>
+		<French>Britain's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines in the Bay of Bengal and the Indian Ocean, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</French>
+		<German>Britain's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines in the Bay of Bengal and the Indian Ocean, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</German>
+		<Italian>Britain's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines in the Bay of Bengal and the Indian Ocean, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</Italian>
+		<Spanish>Britain's Patrol Bomber: range 18, +50% against ships and able to see submarines, air strength 10. Hunt shipping and submarines in the Bay of Bengal and the Indian Ocean, and raid ports and airfields with Port and Hangar Airbomb. It is no strategic bomber and flies from land bases only. Needs Mechanical Bombsights, Oil and an Aircraft Plant. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_IL2_STRATEGY</Tag>
+		<English>The Soviet Ground Attack Aircraft (its own class, Soviet only): air strength 11, short range (6), evasion 15. Use it close to the front against troops, defenses and airfields: it flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. Needs Flight, Oil and an Aircraft Plant. It never upgrades.</English>
+		<French>The Soviet Ground Attack Aircraft (its own class, Soviet only): air strength 11, short range (6), evasion 15. Use it close to the front against troops, defenses and airfields: it flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. Needs Flight, Oil and an Aircraft Plant. It never upgrades.</French>
+		<German>The Soviet Ground Attack Aircraft (its own class, Soviet only): air strength 11, short range (6), evasion 15. Use it close to the front against troops, defenses and airfields: it flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. Needs Flight, Oil and an Aircraft Plant. It never upgrades.</German>
+		<Italian>The Soviet Ground Attack Aircraft (its own class, Soviet only): air strength 11, short range (6), evasion 15. Use it close to the front against troops, defenses and airfields: it flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. Needs Flight, Oil and an Aircraft Plant. It never upgrades.</Italian>
+		<Spanish>The Soviet Ground Attack Aircraft (its own class, Soviet only): air strength 11, short range (6), evasion 15. Use it close to the front against troops, defenses and airfields: it flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. Needs Flight, Oil and an Aircraft Plant. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_PE2_STRATEGY</Tag>
+		<English>The Soviet Light Bomber (Bomber I): air strength 9, range 8, bomb rate 8, -50% against ships. It flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. The Soviet Bomber II slot uses the generic bomber, standing in for the Il-4 or Tu-2. Needs Oil and an Aircraft Plant. It never upgrades.</English>
+		<French>The Soviet Light Bomber (Bomber I): air strength 9, range 8, bomb rate 8, -50% against ships. It flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. The Soviet Bomber II slot uses the generic bomber, standing in for the Il-4 or Tu-2. Needs Oil and an Aircraft Plant. It never upgrades.</French>
+		<German>The Soviet Light Bomber (Bomber I): air strength 9, range 8, bomb rate 8, -50% against ships. It flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. The Soviet Bomber II slot uses the generic bomber, standing in for the Il-4 or Tu-2. Needs Oil and an Aircraft Plant. It never upgrades.</German>
+		<Italian>The Soviet Light Bomber (Bomber I): air strength 9, range 8, bomb rate 8, -50% against ships. It flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. The Soviet Bomber II slot uses the generic bomber, standing in for the Il-4 or Tu-2. Needs Oil and an Aircraft Plant. It never upgrades.</Italian>
+		<Spanish>The Soviet Light Bomber (Bomber I): air strength 9, range 8, bomb rate 8, -50% against ships. It flies attacks, Airbomb Defenses, Strategic Airbomb, Port Airbomb and Hangar Airbomb. The Soviet Bomber II slot uses the generic bomber, standing in for the Il-4 or Tu-2. Needs Oil and an Aircraft Plant. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_B17_STRATEGY</Tag>
+		<English>The B-17 cannot be built: by mid-1943 the longer-ranged B-24 Liberator had replaced it in the Pacific. B-17s come only with the starting forces and in events. Air strength 14, range 20, bomb rate 12, -50% against ships; it flies Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb. It never upgrades.</English>
+		<French>The B-17 cannot be built: by mid-1943 the longer-ranged B-24 Liberator had replaced it in the Pacific. B-17s come only with the starting forces and in events. Air strength 14, range 20, bomb rate 12, -50% against ships; it flies Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb. It never upgrades.</French>
+		<German>The B-17 cannot be built: by mid-1943 the longer-ranged B-24 Liberator had replaced it in the Pacific. B-17s come only with the starting forces and in events. Air strength 14, range 20, bomb rate 12, -50% against ships; it flies Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb. It never upgrades.</German>
+		<Italian>The B-17 cannot be built: by mid-1943 the longer-ranged B-24 Liberator had replaced it in the Pacific. B-17s come only with the starting forces and in events. Air strength 14, range 20, bomb rate 12, -50% against ships; it flies Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb. It never upgrades.</Italian>
+		<Spanish>The B-17 cannot be built: by mid-1943 the longer-ranged B-24 Liberator had replaced it in the Pacific. B-17s come only with the starting forces and in events. Air strength 14, range 20, bomb rate 12, -50% against ships; it flies Strategic Airbomb, Airbomb Defenses, Port Airbomb and Hangar Airbomb. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_B25_SPECIAL_STRATEGY</Tag>
+		<English>Cannot be built. Four Modified B-25s with the Ace promotion arrive aboard USS Hornet in the Doolittle Raid event (March 1942). They are the only bombers that can fly from a carrier: air strength 11, range 14, evasion 25. Strike the Japanese home islands with Strategic Airbomb, Airbomb Defenses, Port or Hangar Airbomb, then land in China or on a friendly base, because they cannot be replaced.</English>
+		<French>Cannot be built. Four Modified B-25s with the Ace promotion arrive aboard USS Hornet in the Doolittle Raid event (March 1942). They are the only bombers that can fly from a carrier: air strength 11, range 14, evasion 25. Strike the Japanese home islands with Strategic Airbomb, Airbomb Defenses, Port or Hangar Airbomb, then land in China or on a friendly base, because they cannot be replaced.</French>
+		<German>Cannot be built. Four Modified B-25s with the Ace promotion arrive aboard USS Hornet in the Doolittle Raid event (March 1942). They are the only bombers that can fly from a carrier: air strength 11, range 14, evasion 25. Strike the Japanese home islands with Strategic Airbomb, Airbomb Defenses, Port or Hangar Airbomb, then land in China or on a friendly base, because they cannot be replaced.</German>
+		<Italian>Cannot be built. Four Modified B-25s with the Ace promotion arrive aboard USS Hornet in the Doolittle Raid event (March 1942). They are the only bombers that can fly from a carrier: air strength 11, range 14, evasion 25. Strike the Japanese home islands with Strategic Airbomb, Airbomb Defenses, Port or Hangar Airbomb, then land in China or on a friendly base, because they cannot be replaced.</Italian>
+		<Spanish>Cannot be built. Four Modified B-25s with the Ace promotion arrive aboard USS Hornet in the Doolittle Raid event (March 1942). They are the only bombers that can fly from a carrier: air strength 11, range 14, evasion 25. Strike the Japanese home islands with Strategic Airbomb, Airbomb Defenses, Port or Hangar Airbomb, then land in China or on a friendly base, because they cannot be replaced.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_B25_SPECIAL_PEDIA</Tag>
+		<English>[TAB]On 18 April 1942 sixteen B-25B Mitchells, stripped of their belly turret and fitted with extra fuel tanks and dummy tail guns, took off from the deck of USS Hornet, some 1,200 km from Japan. Led by Lieutenant Colonel James Doolittle, they bombed Tokyo, Yokohama, Nagoya, Kobe and Osaka, then flew on to China or the Soviet Union, where every plane was lost. The damage was slight, but the raid lifted American morale and pushed the Japanese navy into the Midway operation.</English>
+		<French>[TAB]On 18 April 1942 sixteen B-25B Mitchells, stripped of their belly turret and fitted with extra fuel tanks and dummy tail guns, took off from the deck of USS Hornet, some 1,200 km from Japan. Led by Lieutenant Colonel James Doolittle, they bombed Tokyo, Yokohama, Nagoya, Kobe and Osaka, then flew on to China or the Soviet Union, where every plane was lost. The damage was slight, but the raid lifted American morale and pushed the Japanese navy into the Midway operation.</French>
+		<German>[TAB]On 18 April 1942 sixteen B-25B Mitchells, stripped of their belly turret and fitted with extra fuel tanks and dummy tail guns, took off from the deck of USS Hornet, some 1,200 km from Japan. Led by Lieutenant Colonel James Doolittle, they bombed Tokyo, Yokohama, Nagoya, Kobe and Osaka, then flew on to China or the Soviet Union, where every plane was lost. The damage was slight, but the raid lifted American morale and pushed the Japanese navy into the Midway operation.</German>
+		<Italian>[TAB]On 18 April 1942 sixteen B-25B Mitchells, stripped of their belly turret and fitted with extra fuel tanks and dummy tail guns, took off from the deck of USS Hornet, some 1,200 km from Japan. Led by Lieutenant Colonel James Doolittle, they bombed Tokyo, Yokohama, Nagoya, Kobe and Osaka, then flew on to China or the Soviet Union, where every plane was lost. The damage was slight, but the raid lifted American morale and pushed the Japanese navy into the Midway operation.</Italian>
+		<Spanish>[TAB]On 18 April 1942 sixteen B-25B Mitchells, stripped of their belly turret and fitted with extra fuel tanks and dummy tail guns, took off from the deck of USS Hornet, some 1,200 km from Japan. Led by Lieutenant Colonel James Doolittle, they bombed Tokyo, Yokohama, Nagoya, Kobe and Osaka, then flew on to China or the Soviet Union, where every plane was lost. The damage was slight, but the raid lifted American morale and pushed the Japanese navy into the Midway operation.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_TARPON_STRATEGY</Tag>
+		<English>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</English>
+		<French>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</French>
+		<German>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</German>
+		<Italian>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</Italian>
+		<Spanish>Britain's Torpedo Bomber II, a carrier plane with the same strength as the American Avenger: air strength 10, range 10, +100% against ships, -50% against land units. It needs Reinforced Carrier Decks. Use it to sink ships at sea; it can also fly Airbomb Defenses and Port Airbomb, but it does not raid airfields. It never upgrades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNITS_INTERNED</Tag>
+		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNITS_INTERNED_DESTROYED</Tag>
+		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_PEDIA</Tag>
+		<English>[TAB]In 1944 the Japanese Army stopped trying to throw invaders back at the water's edge. Policy statements began to speak of fukkaku positions: underground, honeycombed defensive positions. On Peleliu in September 1944 the landing beaches had only a token defence, and the Marines met heavily fortified bunkers, caves and other subterranean positions, all interlocked in a honeycomb system that the preliminary bombardment had barely touched. American troops met the same kind of defences again on Iwo Jima and Okinawa, where the garrisons had to be dug out position by position.</English>
+		<French>[TAB]In 1944 the Japanese Army stopped trying to throw invaders back at the water's edge. Policy statements began to speak of fukkaku positions: underground, honeycombed defensive positions. On Peleliu in September 1944 the landing beaches had only a token defence, and the Marines met heavily fortified bunkers, caves and other subterranean positions, all interlocked in a honeycomb system that the preliminary bombardment had barely touched. American troops met the same kind of defences again on Iwo Jima and Okinawa, where the garrisons had to be dug out position by position.</French>
+		<German>[TAB]In 1944 the Japanese Army stopped trying to throw invaders back at the water's edge. Policy statements began to speak of fukkaku positions: underground, honeycombed defensive positions. On Peleliu in September 1944 the landing beaches had only a token defence, and the Marines met heavily fortified bunkers, caves and other subterranean positions, all interlocked in a honeycomb system that the preliminary bombardment had barely touched. American troops met the same kind of defences again on Iwo Jima and Okinawa, where the garrisons had to be dug out position by position.</German>
+		<Italian>[TAB]In 1944 the Japanese Army stopped trying to throw invaders back at the water's edge. Policy statements began to speak of fukkaku positions: underground, honeycombed defensive positions. On Peleliu in September 1944 the landing beaches had only a token defence, and the Marines met heavily fortified bunkers, caves and other subterranean positions, all interlocked in a honeycomb system that the preliminary bombardment had barely touched. American troops met the same kind of defences again on Iwo Jima and Okinawa, where the garrisons had to be dug out position by position.</Italian>
+		<Spanish>[TAB]In 1944 the Japanese Army stopped trying to throw invaders back at the water's edge. Policy statements began to speak of fukkaku positions: underground, honeycombed defensive positions. On Peleliu in September 1944 the landing beaches had only a token defence, and the Marines met heavily fortified bunkers, caves and other subterranean positions, all interlocked in a honeycomb system that the preliminary bombardment had barely touched. American troops met the same kind of defences again on Iwo Jima and Okinawa, where the garrisons had to be dug out position by position.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_STRATEGY</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only[COLOR_REVERT]: available with Assault Rifles, only in cities with Japanese Manpower. Garrisons do not upgrade to it.[NEWLINE][ICON_BULLET]Defensive only: strength 22, +25% city defense, a first strike and +50% against mounted units.[NEWLINE][ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take it below 75% health. Only a direct assault can dig it out, so soften the other defenders from the air and bring the strongest attackers you have.</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only[COLOR_REVERT]: available with Assault Rifles, only in cities with Japanese Manpower. Garrisons do not upgrade to it.[NEWLINE][ICON_BULLET]Defensive only: strength 22, +25% city defense, a first strike and +50% against mounted units.[NEWLINE][ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take it below 75% health. Only a direct assault can dig it out, so soften the other defenders from the air and bring the strongest attackers you have.</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only[COLOR_REVERT]: available with Assault Rifles, only in cities with Japanese Manpower. Garrisons do not upgrade to it.[NEWLINE][ICON_BULLET]Defensive only: strength 22, +25% city defense, a first strike and +50% against mounted units.[NEWLINE][ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take it below 75% health. Only a direct assault can dig it out, so soften the other defenders from the air and bring the strongest attackers you have.</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only[COLOR_REVERT]: available with Assault Rifles, only in cities with Japanese Manpower. Garrisons do not upgrade to it.[NEWLINE][ICON_BULLET]Defensive only: strength 22, +25% city defense, a first strike and +50% against mounted units.[NEWLINE][ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take it below 75% health. Only a direct assault can dig it out, so soften the other defenders from the air and bring the strongest attackers you have.</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only[COLOR_REVERT]: available with Assault Rifles, only in cities with Japanese Manpower. Garrisons do not upgrade to it.[NEWLINE][ICON_BULLET]Defensive only: strength 22, +25% city defense, a first strike and +50% against mounted units.[NEWLINE][ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take it below 75% health. Only a direct assault can dig it out, so soften the other defenders from the air and bring the strongest attackers you have.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FUKKAKU_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</English>
+		<French>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</French>
+		<German>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</German>
+		<Italian>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</Italian>
+		<Spanish>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HURRY_POPULATION</Tag>
+		<English>War Requisition (sacrifice population)</English>
+		<French>War Requisition (sacrifice population)</French>
+		<German>War Requisition (sacrifice population)</German>
+		<Italian>War Requisition (sacrifice population)</Italian>
+		<Spanish>War Requisition (sacrifice population)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_NEVER_DIE</Tag>
+		<English>Nations Never Die</English>
+		<French>Nations Never Die</French>
+		<German>Nations Never Die</German>
+		<Italian>Nations Never Die</Italian>
+		<Spanish>Nations Never Die</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_NEVER_DIE_PEDIA</Tag>
+		<English>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</English>
+		<French>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</French>
+		<German>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</German>
+		<Italian>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</Italian>
+		<Spanish>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CITY_CUT_OFF</Tag>
+		<English>%s1 is cut off from the capital.</English>
+		<French>%s1 is cut off from the capital.</French>
+		<German>%s1 is cut off from the capital.</German>
+		<Italian>%s1 is cut off from the capital.</Italian>
+		<Spanish>%s1 is cut off from the capital.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CITY_STARVING</Tag>
+		<English>Lack of supplies decreased units' health in %s1 by another %d1%%.</English>
+		<French>Lack of supplies decreased units' health in %s1 by another %d1%%.</French>
+		<German>Lack of supplies decreased units' health in %s1 by another %d1%%.</German>
+		<Italian>Lack of supplies decreased units' health in %s1 by another %d1%%.</Italian>
+		<Spanish>Lack of supplies decreased units' health in %s1 by another %d1%%.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CITY_BAR_CUT_OFF</Tag>
+		<English>[COLOR_WARNING_TEXT]Cut off: %d1 [NUM1:turn:turns][COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Cut off: %d1 [NUM1:turn:turns][COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Cut off: %d1 [NUM1:turn:turns][COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Cut off: %d1 [NUM1:turn:turns][COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Cut off: %d1 [NUM1:turn:turns][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_SUPPLY</Tag>
+		<English>Supply</English>
+		<French>Supply</French>
+		<German>Supply</German>
+		<Italian>Supply</Italian>
+		<Spanish>Supply</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_SUPPLY_PEDIA</Tag>
+		<English>[H1]Supply[\H1][NEWLINE][TAB]Armies need food, ammunition and fuel. A city that is not connected to its capital is [BOLD]cut off[\BOLD]: the connection is the normal trade network of roads, railroads, rivers, coasts and oceans. Enemy land, enemy coastal waters and blockades break it. A warship or submarine on a Blockade order outside its own waters blocks every water tile within 3 tiles of it. Transports and Liberty Ships cannot blockade, and ships only sailing past do not blockade either.[PARAGRAPH:1][ICON_BULLET]The capital, and a city with the Air Transport wonder (supplied by air), are never cut off.[NEWLINE][ICON_BULLET]After 2 turns cut off, the city starves: every land combat unit of its side inside loses 5% health each turn, down to 50% at worst. Starvation never kills.[NEWLINE][ICON_BULLET]Land units in a starving city do not heal.[NEWLINE][ICON_BULLET]Ships and planes are not affected, and neither are armies in the field.[NEWLINE][ICON_BULLET]Hover over a city to see how long it has been cut off. The event log tells you when a city is cut off and each turn it starves.[PARAGRAPH:1][TAB]To save a cut-off city, sink the blockading ships, retake the land between it and the capital, or rebuild the missing road. To take an enemy island, blockade it first and land once its garrison is weakened.</English>
+		<French>[H1]Supply[\H1][NEWLINE][TAB]Armies need food, ammunition and fuel. A city that is not connected to its capital is [BOLD]cut off[\BOLD]: the connection is the normal trade network of roads, railroads, rivers, coasts and oceans. Enemy land, enemy coastal waters and blockades break it. A warship or submarine on a Blockade order outside its own waters blocks every water tile within 3 tiles of it. Transports and Liberty Ships cannot blockade, and ships only sailing past do not blockade either.[PARAGRAPH:1][ICON_BULLET]The capital, and a city with the Air Transport wonder (supplied by air), are never cut off.[NEWLINE][ICON_BULLET]After 2 turns cut off, the city starves: every land combat unit of its side inside loses 5% health each turn, down to 50% at worst. Starvation never kills.[NEWLINE][ICON_BULLET]Land units in a starving city do not heal.[NEWLINE][ICON_BULLET]Ships and planes are not affected, and neither are armies in the field.[NEWLINE][ICON_BULLET]Hover over a city to see how long it has been cut off. The event log tells you when a city is cut off and each turn it starves.[PARAGRAPH:1][TAB]To save a cut-off city, sink the blockading ships, retake the land between it and the capital, or rebuild the missing road. To take an enemy island, blockade it first and land once its garrison is weakened.</French>
+		<German>[H1]Supply[\H1][NEWLINE][TAB]Armies need food, ammunition and fuel. A city that is not connected to its capital is [BOLD]cut off[\BOLD]: the connection is the normal trade network of roads, railroads, rivers, coasts and oceans. Enemy land, enemy coastal waters and blockades break it. A warship or submarine on a Blockade order outside its own waters blocks every water tile within 3 tiles of it. Transports and Liberty Ships cannot blockade, and ships only sailing past do not blockade either.[PARAGRAPH:1][ICON_BULLET]The capital, and a city with the Air Transport wonder (supplied by air), are never cut off.[NEWLINE][ICON_BULLET]After 2 turns cut off, the city starves: every land combat unit of its side inside loses 5% health each turn, down to 50% at worst. Starvation never kills.[NEWLINE][ICON_BULLET]Land units in a starving city do not heal.[NEWLINE][ICON_BULLET]Ships and planes are not affected, and neither are armies in the field.[NEWLINE][ICON_BULLET]Hover over a city to see how long it has been cut off. The event log tells you when a city is cut off and each turn it starves.[PARAGRAPH:1][TAB]To save a cut-off city, sink the blockading ships, retake the land between it and the capital, or rebuild the missing road. To take an enemy island, blockade it first and land once its garrison is weakened.</German>
+		<Italian>[H1]Supply[\H1][NEWLINE][TAB]Armies need food, ammunition and fuel. A city that is not connected to its capital is [BOLD]cut off[\BOLD]: the connection is the normal trade network of roads, railroads, rivers, coasts and oceans. Enemy land, enemy coastal waters and blockades break it. A warship or submarine on a Blockade order outside its own waters blocks every water tile within 3 tiles of it. Transports and Liberty Ships cannot blockade, and ships only sailing past do not blockade either.[PARAGRAPH:1][ICON_BULLET]The capital, and a city with the Air Transport wonder (supplied by air), are never cut off.[NEWLINE][ICON_BULLET]After 2 turns cut off, the city starves: every land combat unit of its side inside loses 5% health each turn, down to 50% at worst. Starvation never kills.[NEWLINE][ICON_BULLET]Land units in a starving city do not heal.[NEWLINE][ICON_BULLET]Ships and planes are not affected, and neither are armies in the field.[NEWLINE][ICON_BULLET]Hover over a city to see how long it has been cut off. The event log tells you when a city is cut off and each turn it starves.[PARAGRAPH:1][TAB]To save a cut-off city, sink the blockading ships, retake the land between it and the capital, or rebuild the missing road. To take an enemy island, blockade it first and land once its garrison is weakened.</Italian>
+		<Spanish>[H1]Supply[\H1][NEWLINE][TAB]Armies need food, ammunition and fuel. A city that is not connected to its capital is [BOLD]cut off[\BOLD]: the connection is the normal trade network of roads, railroads, rivers, coasts and oceans. Enemy land, enemy coastal waters and blockades break it. A warship or submarine on a Blockade order outside its own waters blocks every water tile within 3 tiles of it. Transports and Liberty Ships cannot blockade, and ships only sailing past do not blockade either.[PARAGRAPH:1][ICON_BULLET]The capital, and a city with the Air Transport wonder (supplied by air), are never cut off.[NEWLINE][ICON_BULLET]After 2 turns cut off, the city starves: every land combat unit of its side inside loses 5% health each turn, down to 50% at worst. Starvation never kills.[NEWLINE][ICON_BULLET]Land units in a starving city do not heal.[NEWLINE][ICON_BULLET]Ships and planes are not affected, and neither are armies in the field.[NEWLINE][ICON_BULLET]Hover over a city to see how long it has been cut off. The event log tells you when a city is cut off and each turn it starves.[PARAGRAPH:1][TAB]To save a cut-off city, sink the blockading ships, retake the land between it and the capital, or rebuild the missing road. To take an enemy island, blockade it first and land once its garrison is weakened.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_FORBIDDEN_PALACE_STRATEGY</Tag>
+		<English>The Forbidden Palace marks the capital of a dominion, colony or puppet state. It cannot be built: the 10 on the map are all there will ever be. It cuts maintenance in nearby cities like a second Palace, gives +50% city defense and halves bombardment damage, and it survives when the city is captured, so the new owner rules the region from it.</English>
+		<French>The Forbidden Palace marks the capital of a dominion, colony or puppet state. It cannot be built: the 10 on the map are all there will ever be. It cuts maintenance in nearby cities like a second Palace, gives +50% city defense and halves bombardment damage, and it survives when the city is captured, so the new owner rules the region from it.</French>
+		<German>The Forbidden Palace marks the capital of a dominion, colony or puppet state. It cannot be built: the 10 on the map are all there will ever be. It cuts maintenance in nearby cities like a second Palace, gives +50% city defense and halves bombardment damage, and it survives when the city is captured, so the new owner rules the region from it.</German>
+		<Italian>The Forbidden Palace marks the capital of a dominion, colony or puppet state. It cannot be built: the 10 on the map are all there will ever be. It cuts maintenance in nearby cities like a second Palace, gives +50% city defense and halves bombardment damage, and it survives when the city is captured, so the new owner rules the region from it.</Italian>
+		<Spanish>The Forbidden Palace marks the capital of a dominion, colony or puppet state. It cannot be built: the 10 on the map are all there will ever be. It cuts maintenance in nearby cities like a second Palace, gives +50% city defense and halves bombardment damage, and it survives when the city is captured, so the new owner rules the region from it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_FORBIDDEN_PALACE_PEDIA</Tag>
+		<English>[TAB]In this mod the Forbidden Palace stands for the seat of government of a dominion, colony or puppet state: Peking (named for the real Forbidden City), Hsinking (Manchukuo), Nanking (Wang Jingwei's regime) and Kalgan (Mengjiang) for Japan; Manila (the Commonwealth of the Philippines) for the United States; Delhi (India), Rangoon (British Burma), Vancouver (Canada) and Auckland (New Zealand) for Britain; and Ulan Bator (the Mongolian People's Republic) for the Soviet Union.[PARAGRAPH:2]It is a world wonder that only the map places, so no one can found a new dominion in a random city. Its +50% defense never drops below +25% under bombardment, which makes these capitals hard to take. When a city with a Forbidden Palace falls, the palace stays and serves its new owner, as Manila did for the Japanese-sponsored Second Philippine Republic.</English>
+		<French>[TAB]In this mod the Forbidden Palace stands for the seat of government of a dominion, colony or puppet state: Peking (named for the real Forbidden City), Hsinking (Manchukuo), Nanking (Wang Jingwei's regime) and Kalgan (Mengjiang) for Japan; Manila (the Commonwealth of the Philippines) for the United States; Delhi (India), Rangoon (British Burma), Vancouver (Canada) and Auckland (New Zealand) for Britain; and Ulan Bator (the Mongolian People's Republic) for the Soviet Union.[PARAGRAPH:2]It is a world wonder that only the map places, so no one can found a new dominion in a random city. Its +50% defense never drops below +25% under bombardment, which makes these capitals hard to take. When a city with a Forbidden Palace falls, the palace stays and serves its new owner, as Manila did for the Japanese-sponsored Second Philippine Republic.</French>
+		<German>[TAB]In this mod the Forbidden Palace stands for the seat of government of a dominion, colony or puppet state: Peking (named for the real Forbidden City), Hsinking (Manchukuo), Nanking (Wang Jingwei's regime) and Kalgan (Mengjiang) for Japan; Manila (the Commonwealth of the Philippines) for the United States; Delhi (India), Rangoon (British Burma), Vancouver (Canada) and Auckland (New Zealand) for Britain; and Ulan Bator (the Mongolian People's Republic) for the Soviet Union.[PARAGRAPH:2]It is a world wonder that only the map places, so no one can found a new dominion in a random city. Its +50% defense never drops below +25% under bombardment, which makes these capitals hard to take. When a city with a Forbidden Palace falls, the palace stays and serves its new owner, as Manila did for the Japanese-sponsored Second Philippine Republic.</German>
+		<Italian>[TAB]In this mod the Forbidden Palace stands for the seat of government of a dominion, colony or puppet state: Peking (named for the real Forbidden City), Hsinking (Manchukuo), Nanking (Wang Jingwei's regime) and Kalgan (Mengjiang) for Japan; Manila (the Commonwealth of the Philippines) for the United States; Delhi (India), Rangoon (British Burma), Vancouver (Canada) and Auckland (New Zealand) for Britain; and Ulan Bator (the Mongolian People's Republic) for the Soviet Union.[PARAGRAPH:2]It is a world wonder that only the map places, so no one can found a new dominion in a random city. Its +50% defense never drops below +25% under bombardment, which makes these capitals hard to take. When a city with a Forbidden Palace falls, the palace stays and serves its new owner, as Manila did for the Japanese-sponsored Second Philippine Republic.</Italian>
+		<Spanish>[TAB]In this mod the Forbidden Palace stands for the seat of government of a dominion, colony or puppet state: Peking (named for the real Forbidden City), Hsinking (Manchukuo), Nanking (Wang Jingwei's regime) and Kalgan (Mengjiang) for Japan; Manila (the Commonwealth of the Philippines) for the United States; Delhi (India), Rangoon (British Burma), Vancouver (Canada) and Auckland (New Zealand) for Britain; and Ulan Bator (the Mongolian People's Republic) for the Soviet Union.[PARAGRAPH:2]It is a world wonder that only the map places, so no one can found a new dominion in a random city. Its +50% defense never drops below +25% under bombardment, which makes these capitals hard to take. When a city with a Forbidden Palace falls, the palace stays and serves its new owner, as Manila did for the Japanese-sponsored Second Philippine Republic.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THEATRE</Tag>
+		<English>Cinema</English>
+		<French>Cinema</French>
+		<German>Cinema</German>
+		<Italian>Cinema</Italian>
+		<Spanish>Cinema</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THEATRE_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</English>
+		<French>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</French>
+		<German>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] keeps a city content: +1 happy face for every 10% of espionage (propaganda) spending, and +1 more with Movies from Hollywood. It also lets the city employ 2 Artists. Build it in cities that are growing unhappy from war weariness or drafting.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THEATRE_PEDIA</Tag>
+		<English>[TAB]By the 1940s the cinema was where most people saw the war. Before the feature, audiences in Tokyo, Sydney or Chicago watched a newsreel of the latest battles, carefully shaped by each government's censors, and both sides made propaganda films to keep their people working and hopeful. Hollywood stars toured the bases for the USO, from Bob Hope's troupe to Marlene Dietrich, while Japan sent imon-dan comfort troupes of comedians, singers and Takarazuka revue performers to entertain its soldiers in China and the South Seas. In this game the Cinema stands for all of it: the picture house, the newsreel and the touring show that kept a nation at war in good spirits.</English>
+		<French>[TAB]By the 1940s the cinema was where most people saw the war. Before the feature, audiences in Tokyo, Sydney or Chicago watched a newsreel of the latest battles, carefully shaped by each government's censors, and both sides made propaganda films to keep their people working and hopeful. Hollywood stars toured the bases for the USO, from Bob Hope's troupe to Marlene Dietrich, while Japan sent imon-dan comfort troupes of comedians, singers and Takarazuka revue performers to entertain its soldiers in China and the South Seas. In this game the Cinema stands for all of it: the picture house, the newsreel and the touring show that kept a nation at war in good spirits.</French>
+		<German>[TAB]By the 1940s the cinema was where most people saw the war. Before the feature, audiences in Tokyo, Sydney or Chicago watched a newsreel of the latest battles, carefully shaped by each government's censors, and both sides made propaganda films to keep their people working and hopeful. Hollywood stars toured the bases for the USO, from Bob Hope's troupe to Marlene Dietrich, while Japan sent imon-dan comfort troupes of comedians, singers and Takarazuka revue performers to entertain its soldiers in China and the South Seas. In this game the Cinema stands for all of it: the picture house, the newsreel and the touring show that kept a nation at war in good spirits.</German>
+		<Italian>[TAB]By the 1940s the cinema was where most people saw the war. Before the feature, audiences in Tokyo, Sydney or Chicago watched a newsreel of the latest battles, carefully shaped by each government's censors, and both sides made propaganda films to keep their people working and hopeful. Hollywood stars toured the bases for the USO, from Bob Hope's troupe to Marlene Dietrich, while Japan sent imon-dan comfort troupes of comedians, singers and Takarazuka revue performers to entertain its soldiers in China and the South Seas. In this game the Cinema stands for all of it: the picture house, the newsreel and the touring show that kept a nation at war in good spirits.</Italian>
+		<Spanish>[TAB]By the 1940s the cinema was where most people saw the war. Before the feature, audiences in Tokyo, Sydney or Chicago watched a newsreel of the latest battles, carefully shaped by each government's censors, and both sides made propaganda films to keep their people working and hopeful. Hollywood stars toured the bases for the USO, from Bob Hope's troupe to Marlene Dietrich, while Japan sent imon-dan comfort troupes of comedians, singers and Takarazuka revue performers to entertain its soldiers in China and the South Seas. In this game the Cinema stands for all of it: the picture house, the newsreel and the touring show that kept a nation at war in good spirits.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_RADAR_STATION</Tag>
+		<English>Radar Station</English>
+		<French>Radar Station</French>
+		<German>Radar Station</German>
+		<Italian>Radar Station</Italian>
+		<Spanish>Radar Station</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_RADAR_STATION</Tag>
+		<English>Build Radar Station</English>
+		<French>Build Radar Station</French>
+		<German>Build Radar Station</German>
+		<Italian>Build Radar Station</Italian>
+		<Spanish>Build Radar Station</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_RADAR_STATION_PEDIA</Tag>
+		<English>[TAB]Radar turned the war in the Pacific into a contest of who saw first. Before dawn on 7 December 1941 two privates at the Opana Point station on Oahu, running a mobile SCR-270 set, tracked a large formation of aircraft 130 miles out; their report was dismissed as the B-17s expected from California. Later in the war American, British and Australian stations guarded the major island bases, giving fighters time to climb before raids arrived. Japan, whose engineers Yagi and Uda had invented an antenna the Allies used in their own radars, fielded far fewer sets.[NEWLINE][NEWLINE][TAB]In this game a Radar Station can be built by Workers, Seabees and Korean Laborers once Basic Computers is known, on its own land or on a neutral tile, and the tile then belongs to the builder until the station is pillaged or captured. A land combat unit that enters an enemy station captures it with its tile, and pillaging a station destroys it for the same loot as a Mine. Like a Fort, a station gives a worked tile the same production as a Mine, on any tile without a feature such as jungle or forest. A station cannot be built next to another station, and a Fort cannot be built next to another Fort. Like the real early-warning sets, a new station must stand on coastal land, next to ocean or coast (a small lake does not count); stations already built inland stay. On the December 1941 map stations already stand at Katsuura, Truk, Saipan, Rabaul, Guadalcanal, Singapore, Wake, Kiska, Midway, Oahu, Milne Bay, Darwin and the Klamath River in California. While the enemy moves, it notes every enemy ship (*) and plane (.) that passes through or stops on its own tile or the eight around it, and at the start of your turn it leaves a sign on each of those tiles with the number of different ships and planes seen there, up to three of each, but never what they are. Planes flying air strikes, bombing raids or reconnaissance against a tile it covers are marked on the tile they hit, as the game never moves them off their base; planes changing base are seen along their route. Submarines it cannot see are not reported. The signs are replaced every turn.</English>
+		<French>[TAB]Radar turned the war in the Pacific into a contest of who saw first. Before dawn on 7 December 1941 two privates at the Opana Point station on Oahu, running a mobile SCR-270 set, tracked a large formation of aircraft 130 miles out; their report was dismissed as the B-17s expected from California. Later in the war American, British and Australian stations guarded the major island bases, giving fighters time to climb before raids arrived. Japan, whose engineers Yagi and Uda had invented an antenna the Allies used in their own radars, fielded far fewer sets.[NEWLINE][NEWLINE][TAB]In this game a Radar Station can be built by Workers, Seabees and Korean Laborers once Basic Computers is known, on its own land or on a neutral tile, and the tile then belongs to the builder until the station is pillaged or captured. A land combat unit that enters an enemy station captures it with its tile, and pillaging a station destroys it for the same loot as a Mine. Like a Fort, a station gives a worked tile the same production as a Mine, on any tile without a feature such as jungle or forest. A station cannot be built next to another station, and a Fort cannot be built next to another Fort. Like the real early-warning sets, a new station must stand on coastal land, next to ocean or coast (a small lake does not count); stations already built inland stay. On the December 1941 map stations already stand at Katsuura, Truk, Saipan, Rabaul, Guadalcanal, Singapore, Wake, Kiska, Midway, Oahu, Milne Bay, Darwin and the Klamath River in California. While the enemy moves, it notes every enemy ship (*) and plane (.) that passes through or stops on its own tile or the eight around it, and at the start of your turn it leaves a sign on each of those tiles with the number of different ships and planes seen there, up to three of each, but never what they are. Planes flying air strikes, bombing raids or reconnaissance against a tile it covers are marked on the tile they hit, as the game never moves them off their base; planes changing base are seen along their route. Submarines it cannot see are not reported. The signs are replaced every turn.</French>
+		<German>[TAB]Radar turned the war in the Pacific into a contest of who saw first. Before dawn on 7 December 1941 two privates at the Opana Point station on Oahu, running a mobile SCR-270 set, tracked a large formation of aircraft 130 miles out; their report was dismissed as the B-17s expected from California. Later in the war American, British and Australian stations guarded the major island bases, giving fighters time to climb before raids arrived. Japan, whose engineers Yagi and Uda had invented an antenna the Allies used in their own radars, fielded far fewer sets.[NEWLINE][NEWLINE][TAB]In this game a Radar Station can be built by Workers, Seabees and Korean Laborers once Basic Computers is known, on its own land or on a neutral tile, and the tile then belongs to the builder until the station is pillaged or captured. A land combat unit that enters an enemy station captures it with its tile, and pillaging a station destroys it for the same loot as a Mine. Like a Fort, a station gives a worked tile the same production as a Mine, on any tile without a feature such as jungle or forest. A station cannot be built next to another station, and a Fort cannot be built next to another Fort. Like the real early-warning sets, a new station must stand on coastal land, next to ocean or coast (a small lake does not count); stations already built inland stay. On the December 1941 map stations already stand at Katsuura, Truk, Saipan, Rabaul, Guadalcanal, Singapore, Wake, Kiska, Midway, Oahu, Milne Bay, Darwin and the Klamath River in California. While the enemy moves, it notes every enemy ship (*) and plane (.) that passes through or stops on its own tile or the eight around it, and at the start of your turn it leaves a sign on each of those tiles with the number of different ships and planes seen there, up to three of each, but never what they are. Planes flying air strikes, bombing raids or reconnaissance against a tile it covers are marked on the tile they hit, as the game never moves them off their base; planes changing base are seen along their route. Submarines it cannot see are not reported. The signs are replaced every turn.</German>
+		<Italian>[TAB]Radar turned the war in the Pacific into a contest of who saw first. Before dawn on 7 December 1941 two privates at the Opana Point station on Oahu, running a mobile SCR-270 set, tracked a large formation of aircraft 130 miles out; their report was dismissed as the B-17s expected from California. Later in the war American, British and Australian stations guarded the major island bases, giving fighters time to climb before raids arrived. Japan, whose engineers Yagi and Uda had invented an antenna the Allies used in their own radars, fielded far fewer sets.[NEWLINE][NEWLINE][TAB]In this game a Radar Station can be built by Workers, Seabees and Korean Laborers once Basic Computers is known, on its own land or on a neutral tile, and the tile then belongs to the builder until the station is pillaged or captured. A land combat unit that enters an enemy station captures it with its tile, and pillaging a station destroys it for the same loot as a Mine. Like a Fort, a station gives a worked tile the same production as a Mine, on any tile without a feature such as jungle or forest. A station cannot be built next to another station, and a Fort cannot be built next to another Fort. Like the real early-warning sets, a new station must stand on coastal land, next to ocean or coast (a small lake does not count); stations already built inland stay. On the December 1941 map stations already stand at Katsuura, Truk, Saipan, Rabaul, Guadalcanal, Singapore, Wake, Kiska, Midway, Oahu, Milne Bay, Darwin and the Klamath River in California. While the enemy moves, it notes every enemy ship (*) and plane (.) that passes through or stops on its own tile or the eight around it, and at the start of your turn it leaves a sign on each of those tiles with the number of different ships and planes seen there, up to three of each, but never what they are. Planes flying air strikes, bombing raids or reconnaissance against a tile it covers are marked on the tile they hit, as the game never moves them off their base; planes changing base are seen along their route. Submarines it cannot see are not reported. The signs are replaced every turn.</Italian>
+		<Spanish>[TAB]Radar turned the war in the Pacific into a contest of who saw first. Before dawn on 7 December 1941 two privates at the Opana Point station on Oahu, running a mobile SCR-270 set, tracked a large formation of aircraft 130 miles out; their report was dismissed as the B-17s expected from California. Later in the war American, British and Australian stations guarded the major island bases, giving fighters time to climb before raids arrived. Japan, whose engineers Yagi and Uda had invented an antenna the Allies used in their own radars, fielded far fewer sets.[NEWLINE][NEWLINE][TAB]In this game a Radar Station can be built by Workers, Seabees and Korean Laborers once Basic Computers is known, on its own land or on a neutral tile, and the tile then belongs to the builder until the station is pillaged or captured. A land combat unit that enters an enemy station captures it with its tile, and pillaging a station destroys it for the same loot as a Mine. Like a Fort, a station gives a worked tile the same production as a Mine, on any tile without a feature such as jungle or forest. A station cannot be built next to another station, and a Fort cannot be built next to another Fort. Like the real early-warning sets, a new station must stand on coastal land, next to ocean or coast (a small lake does not count); stations already built inland stay. On the December 1941 map stations already stand at Katsuura, Truk, Saipan, Rabaul, Guadalcanal, Singapore, Wake, Kiska, Midway, Oahu, Milne Bay, Darwin and the Klamath River in California. While the enemy moves, it notes every enemy ship (*) and plane (.) that passes through or stops on its own tile or the eight around it, and at the start of your turn it leaves a sign on each of those tiles with the number of different ships and planes seen there, up to three of each, but never what they are. Planes flying air strikes, bombing raids or reconnaissance against a tile it covers are marked on the tile they hit, as the game never moves them off their base; planes changing base are seen along their route. Submarines it cannot see are not reported. The signs are replaced every turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RADAR_CONTACT</Tag>
+		<English>Radar contact near %s1: %s2 (* ship, . plane)</English>
+		<French>Radar contact near %s1: %s2 (* ship, . plane)</French>
+		<German>Radar contact near %s1: %s2 (* ship, . plane)</German>
+		<Italian>Radar contact near %s1: %s2 (* ship, . plane)</Italian>
+		<Spanish>Radar contact near %s1: %s2 (* ship, . plane)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RADAR_CONTACT_SEA</Tag>
+		<English>Radar contact: %s1 (* ship, . plane)</English>
+		<French>Radar contact: %s1 (* ship, . plane)</French>
+		<German>Radar contact: %s1 (* ship, . plane)</German>
+		<Italian>Radar contact: %s1 (* ship, . plane)</Italian>
+		<Spanish>Radar contact: %s1 (* ship, . plane)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RADAR_UNDER_SIGN</Tag>
+		<English>Radar contact under your own sign: %s1 (* ship, . plane)</English>
+		<French>Radar contact under your own sign: %s1 (* ship, . plane)</French>
+		<German>Radar contact under your own sign: %s1 (* ship, . plane)</German>
+		<Italian>Radar contact under your own sign: %s1 (* ship, . plane)</Italian>
+		<Spanish>Radar contact under your own sign: %s1 (* ship, . plane)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RADAR_LOST</Tag>
+		<English>Enemy troops have captured one of your Radar Stations!</English>
+		<French>Enemy troops have captured one of your Radar Stations!</French>
+		<German>Enemy troops have captured one of your Radar Stations!</German>
+		<Italian>Enemy troops have captured one of your Radar Stations!</Italian>
+		<Spanish>Enemy troops have captured one of your Radar Stations!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FORT_LOST</Tag>
+		<English>Enemy troops have captured one of your Forts!</English>
+		<French>Enemy troops have captured one of your Forts!</French>
+		<German>Enemy troops have captured one of your Forts!</German>
+		<Italian>Enemy troops have captured one of your Forts!</Italian>
+		<Spanish>Enemy troops have captured one of your Forts!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING</Tag>
+		<English>Aerial Mining</English>
+		<French>Aerial Mining</French>
+		<German>Aerial Mining</German>
+		<Italian>Aerial Mining</Italian>
+		<Spanish>Aerial Mining</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_HELP</Tag>
+		<English>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</English>
+		<French>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</French>
+		<German>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</German>
+		<Italian>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</Italian>
+		<Spanish>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_STRATEGY</Tag>
+		<English>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</English>
+		<French>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</French>
+		<German>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</German>
+		<Italian>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</Italian>
+		<Spanish>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_QUOTE</Tag>
+		<English>[TAB]"The results of the aerial mining campaign were so effective against shipping that it eventually starved Japan."[NEWLINE][TAB]- United States Strategic Bombing Survey, 1946</English>
+		<French>[TAB]"The results of the aerial mining campaign were so effective against shipping that it eventually starved Japan."[NEWLINE][TAB]- United States Strategic Bombing Survey, 1946</French>
+		<German>[TAB]"The results of the aerial mining campaign were so effective against shipping that it eventually starved Japan."[NEWLINE][TAB]- United States Strategic Bombing Survey, 1946</German>
+		<Italian>[TAB]"The results of the aerial mining campaign were so effective against shipping that it eventually starved Japan."[NEWLINE][TAB]- United States Strategic Bombing Survey, 1946</Italian>
+		<Spanish>[TAB]"The results of the aerial mining campaign were so effective against shipping that it eventually starved Japan."[NEWLINE][TAB]- United States Strategic Bombing Survey, 1946</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_PEDIA</Tag>
+		<English>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</English>
+		<French>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</French>
+		<German>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</German>
+		<Italian>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</Italian>
+		<Spanish>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_MINESWEEPING</Tag>
+		<English>Minesweeping</English>
+		<French>Minesweeping</French>
+		<German>Minesweeping</German>
+		<Italian>Minesweeping</Italian>
+		<Spanish>Minesweeping</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_MINESWEEPING_HELP</Tag>
+		<English>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</English>
+		<French>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</French>
+		<German>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</German>
+		<Italian>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</Italian>
+		<Spanish>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_WW2_MINES_1</Tag>
+		<English>Minefield (1 mine)</English>
+		<French>Minefield (1 mine)</French>
+		<German>Minefield (1 mine)</German>
+		<Italian>Minefield (1 mine)</Italian>
+		<Spanish>Minefield (1 mine)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_WW2_MINES_2</Tag>
+		<English>Minefield (2 mines)</English>
+		<French>Minefield (2 mines)</French>
+		<German>Minefield (2 mines)</German>
+		<Italian>Minefield (2 mines)</Italian>
+		<Spanish>Minefield (2 mines)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_WW2_MINES_3</Tag>
+		<English>Minefield (3 mines)</English>
+		<French>Minefield (3 mines)</French>
+		<German>Minefield (3 mines)</German>
+		<Italian>Minefield (3 mines)</Italian>
+		<Spanish>Minefield (3 mines)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_WW2_MINES_4</Tag>
+		<English>Minefield (4 mines)</English>
+		<French>Minefield (4 mines)</French>
+		<German>Minefield (4 mines)</German>
+		<Italian>Minefield (4 mines)</Italian>
+		<Spanish>Minefield (4 mines)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_WW2_MINES_5</Tag>
+		<English>Minefield (5 mines)</English>
+		<French>Minefield (5 mines)</French>
+		<German>Minefield (5 mines)</German>
+		<Italian>Minefield (5 mines)</Italian>
+		<Spanish>Minefield (5 mines)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_WW2_MINES_PEDIA</Tag>
+		<English>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</English>
+		<French>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</French>
+		<German>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</German>
+		<Italian>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</Italian>
+		<Spanish>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_WW2_LAY_MINES</Tag>
+		<English>Lay Mines</English>
+		<French>Lay Mines</French>
+		<German>Lay Mines</German>
+		<Italian>Lay Mines</Italian>
+		<Spanish>Lay Mines</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_WW2_LAY_MINES_HELP</Tag>
+		<English>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</English>
+		<French>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</French>
+		<German>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</German>
+		<Italian>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</Italian>
+		<Spanish>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_WW2_SWEEP_MINES</Tag>
+		<English>Sweep Mines</English>
+		<French>Sweep Mines</French>
+		<German>Sweep Mines</German>
+		<Italian>Sweep Mines</Italian>
+		<Spanish>Sweep Mines</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_WW2_SWEEP_MINES_HELP</Tag>
+		<English>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</English>
+		<French>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</French>
+		<German>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</German>
+		<Italian>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</Italian>
+		<Spanish>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINES_LAID</Tag>
+		<English>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</English>
+		<French>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</French>
+		<German>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</German>
+		<Italian>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</Italian>
+		<Spanish>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINES_LAID_ENEMY</Tag>
+		<English>Enemy aircraft have dropped mines off your coast!</English>
+		<French>Enemy aircraft have dropped mines off your coast!</French>
+		<German>Enemy aircraft have dropped mines off your coast!</German>
+		<Italian>Enemy aircraft have dropped mines off your coast!</Italian>
+		<Spanish>Enemy aircraft have dropped mines off your coast!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINES_SWEPT</Tag>
+		<English>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</English>
+		<French>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</French>
+		<German>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</German>
+		<Italian>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</Italian>
+		<Spanish>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINES_LAID_BY</Tag>
+		<English>Laid by the %s1_CivAdj</English>
+		<French>Laid by the %s1_CivAdj</French>
+		<German>Laid by the %s1_CivAdj</German>
+		<Italian>Laid by the %s1_CivAdj</Italian>
+		<Spanish>Laid by the %s1_CivAdj</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINES_BLOCKADE</Tag>
+		<English>Mined against you: no trade routes, cannot be worked, damages your ships</English>
+		<French>Mined against you: no trade routes, cannot be worked, damages your ships</French>
+		<German>Mined against you: no trade routes, cannot be worked, damages your ships</German>
+		<Italian>Mined against you: no trade routes, cannot be worked, damages your ships</Italian>
+		<Spanish>Mined against you: no trade routes, cannot be worked, damages your ships</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINE_SUNK</Tag>
+		<English>Your %s1_UnitName struck a mine and sank!</English>
+		<French>Your %s1_UnitName struck a mine and sank!</French>
+		<German>Your %s1_UnitName struck a mine and sank!</German>
+		<Italian>Your %s1_UnitName struck a mine and sank!</Italian>
+		<Spanish>Your %s1_UnitName struck a mine and sank!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINE_SUNK_ENEMY</Tag>
+		<English>An enemy %s1_UnitName struck one of your mines and sank!</English>
+		<French>An enemy %s1_UnitName struck one of your mines and sank!</French>
+		<German>An enemy %s1_UnitName struck one of your mines and sank!</German>
+		<Italian>An enemy %s1_UnitName struck one of your mines and sank!</Italian>
+		<Spanish>An enemy %s1_UnitName struck one of your mines and sank!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINE_HIT</Tag>
+		<English>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</English>
+		<French>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</French>
+		<German>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</German>
+		<Italian>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</Italian>
+		<Spanish>Your %s1_UnitName struck a mine and took %d2 damage (of 100 hit points).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION</Tag>
+		<English>Total Mobilization</English>
+		<French>Total Mobilization</French>
+		<German>Total Mobilization</German>
+		<Italian>Total Mobilization</Italian>
+		<Spanish>Total Mobilization</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_STRATEGY</Tag>
+		<English>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</English>
+		<French>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</French>
+		<German>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</German>
+		<Italian>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</Italian>
+		<Spanish>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_QUOTE</Tag>
+		<English>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</English>
+		<French>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</French>
+		<German>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</German>
+		<Italian>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</Italian>
+		<Spanish>[TAB]"We must be the great arsenal of democracy."[NEWLINE][TAB]- Franklin D. Roosevelt, 29 December 1940</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_PEDIA</Tag>
+		<English>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. Japan's Metal Collection Ordinance, issued in August 1941, called in metal for the war from homes, schools and temples alike, and Buddhist temple bells were among the first to go: by the end of the war an estimated nine in ten of Japan's temple bells had been given up and melted down. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</English>
+		<French>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. Japan's Metal Collection Ordinance, issued in August 1941, called in metal for the war from homes, schools and temples alike, and Buddhist temple bells were among the first to go: by the end of the war an estimated nine in ten of Japan's temple bells had been given up and melted down. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</French>
+		<German>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. Japan's Metal Collection Ordinance, issued in August 1941, called in metal for the war from homes, schools and temples alike, and Buddhist temple bells were among the first to go: by the end of the war an estimated nine in ten of Japan's temple bells had been given up and melted down. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</German>
+		<Italian>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. Japan's Metal Collection Ordinance, issued in August 1941, called in metal for the war from homes, schools and temples alike, and Buddhist temple bells were among the first to go: by the end of the war an estimated nine in ten of Japan's temple bells had been given up and melted down. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</Italian>
+		<Spanish>Total war asked a nation for everything: its factories, its raw materials and its workers. Japan passed the National Mobilization Law in 1938, during the war in China, giving the government power over labour, materials, prices and industry. The United States set up the War Production Board in January 1942, a month after Pearl Harbor, to turn civilian industry over to war production: car plants built tanks, aircraft engines and bombers instead of cars. Britain, the Soviet Union and the other powers at war put their own economies on the same footing. Japan's Metal Collection Ordinance, issued in August 1941, called in metal for the war from homes, schools and temples alike, and Buddhist temple bells were among the first to go: by the end of the war an estimated nine in ten of Japan's temple bells had been given up and melted down. In the Pacific, steel, ships and aircraft from the factories weighed as heavily as the battles at sea.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_YAWATA</Tag>
+		<English>Yawata Steel Works</English>
+		<French>Yawata Steel Works</French>
+		<German>Yawata Steel Works</German>
+		<Italian>Yawata Steel Works</Italian>
+		<Spanish>Yawata Steel Works</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_YAWATA_STRATEGY</Tag>
+		<English>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</English>
+		<French>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</French>
+		<German>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</German>
+		<Italian>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Italian>
+		<Spanish>Yawata Steel Works gives +15% production in every city of its owner and of its team. Only one can be built in the world, and any nation can build it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_YAWATA_PEDIA</Tag>
+		<English>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</English>
+		<French>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</French>
+		<German>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</German>
+		<Italian>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</Italian>
+		<Spanish>The Imperial Steel Works at Yawata (Yahata), on the north coast of Kyushu, was founded by the Japanese government in 1896 and lit its first blast furnace in 1901. It was the cradle of Japan's modern steel industry: in 1912 it made 80 to 90 percent of the country's steel. By 1944, with many newer mills at work in Japan and Manchuria, it still made about a quarter of Japan's rolled steel, the steel of warships, tanks and guns. On the night of 15-16 June 1944, 75 B-29 Superfortresses flying from bases in China set out to strike it, in the first American raid on the Japanese home islands since the Doolittle Raid of April 1942. Only one bomb fell inside the works, but the raid showed Japan that its heavy industry was now within reach of American bombers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PENTAGON</Tag>
+		<English>Makalapa</English>
+		<French>Makalapa</French>
+		<German>Makalapa</German>
+		<Italian>Makalapa</Italian>
+		<Spanish>Makalapa</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PENTAGON_STRATEGY</Tag>
+		<English>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</English>
+		<French>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</French>
+		<German>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</German>
+		<Italian>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</Italian>
+		<Spanish>Makalapa gives +2 experience to new units built in every city of its owner and of its team, and Great Spy points in its own city. Only one can be built in the world.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PENTAGON_PEDIA</Tag>
+		<English>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</English>
+		<French>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</French>
+		<German>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</German>
+		<Italian>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</Italian>
+		<Spanish>In 1942 the US Navy built a new headquarters for the Commander in Chief, Pacific Fleet (CINCPAC) at Makalapa, next to Pearl Harbor on Oahu. Its lower floor was bombproof by design. From here Admiral Chester W. Nimitz, who commanded the Pacific Fleet and all Allied forces in the Pacific Ocean Areas, directed the war against Japan from 1942 into 1945, including the seizure of Saipan and Tinian and the liberation of Guam. Early in 1945 he moved forward to a new headquarters on Guam to run the last campaigns. The Makalapa building still stands and was made a National Historic Landmark in 1987.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BOX_DEFENSE</Tag>
+		<English>Box Defense</English>
+		<French>Box Defense</French>
+		<German>Box Defense</German>
+		<Italian>Box Defense</Italian>
+		<Spanish>Box Defense</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WW2_BOX_DEFENSE_HELP</Tag>
+		<English>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</English>
+		<French>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</French>
+		<German>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</German>
+		<Italian>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</Italian>
+		<Spanish>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SHIP_ESCAPED_CITY</Tag>
+		<English>Your %s1_UnitName escaped to sea as the city fell.</English>
+		<French>Your %s1_UnitName escaped to sea as the city fell.</French>
+		<German>Your %s1_UnitName escaped to sea as the city fell.</German>
+		<Italian>Your %s1_UnitName escaped to sea as the city fell.</Italian>
+		<Spanish>Your %s1_UnitName escaped to sea as the city fell.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_WW2_ENCOURAGE_EMIGRATION</Tag>
+		<English>Encourage Emigration</English>
+		<French>Encourage Emigration</French>
+		<German>Encourage Emigration</German>
+		<Italian>Encourage Emigration</Italian>
+		<Spanish>Encourage Emigration</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_WW2_ENCOURAGE_EMIGRATION_HELP</Tag>
+		<English>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</English>
+		<French>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</French>
+		<German>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</German>
+		<Italian>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</Italian>
+		<Spanish>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EMIGRATION_DONE</Tag>
+		<English>Your %s1_UnitName spread %s2 to %d3 cities.</English>
+		<French>Your %s1_UnitName spread %s2 to %d3 cities.</French>
+		<German>Your %s1_UnitName spread %s2 to %d3 cities.</German>
+		<Italian>Your %s1_UnitName spread %s2 to %d3 cities.</Italian>
+		<Spanish>Your %s1_UnitName spread %s2 to %d3 cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_INDIA_INDEPENDENCE</Tag>
+		<English>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</English>
+		<French>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</French>
+		<German>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</German>
+		<Italian>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</Italian>
+		<Spanish>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_PEDIA</Tag>
+		<English>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</English>
+		<French>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</French>
+		<German>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</German>
+		<Italian>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</Italian>
+		<Spanish>[TAB]William Temple, then Archbishop of York, set the &quot;Welfare-State&quot; against the &quot;Power-State&quot; in his book Citizen and Churchman (1941), and the name stuck. At the end of 1942 the Beveridge Report, Social Insurance and Allied Services, named &quot;five giants on the road of reconstruction&quot;: Want, Disease, Ignorance, Squalor and Idleness. Labour won the 1945 election promising to deal with them, and the National Health Service Act followed in 1946.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_STRATEGY</Tag>
+		<English>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</English>
+		<French>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</French>
+		<German>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</German>
+		<Italian>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</Italian>
+		<Spanish>Welfare State raises the Great People rate by 50% but costs a lot to run, and corporations cost 25% more to maintain. Foreign corporations are no longer shut out by it: that effect moved to Militarism.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CATALINA_PEDIA</Tag>
+		<English>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen. From October 1941 Consolidated also built the PBY-5A, an amphibian with retractable tricycle landing gear that could use runways as well as water.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</English>
+		<French>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen. From October 1941 Consolidated also built the PBY-5A, an amphibian with retractable tricycle landing gear that could use runways as well as water.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</French>
+		<German>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen. From October 1941 Consolidated also built the PBY-5A, an amphibian with retractable tricycle landing gear that could use runways as well as water.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</German>
+		<Italian>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen. From October 1941 Consolidated also built the PBY-5A, an amphibian with retractable tricycle landing gear that could use runways as well as water.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</Italian>
+		<Spanish>[TAB]The Consolidated PBY was an American patrol flying boat. The name &quot;Catalina&quot;, after Santa Catalina Island in California, was coined in November 1941 when Britain ordered its first 30 aircraft. With a crew of eight and a range of about 4,000 km, Catalinas hunted submarines, searched for enemy fleets and rescued downed airmen. From October 1941 Consolidated also built the PBY-5A, an amphibian with retractable tricycle landing gear that could use runways as well as water.[PARAGRAPH:2]In June 1942 patrolling Catalinas found the Japanese fleet approaching Midway. On the night of 3-4 June four PBYs made a torpedo attack that damaged the oiler Akebono Maru, the only successful American torpedo attack of the battle. From December 1942 the matte-black &quot;Black Cat&quot; squadrons, starting with VP-12, flew night raids on Japanese supply ships and warships during the Guadalcanal campaign. The Soviet Navy flew Catalinas too: it received PBN-1 Nomads under Lend-Lease and built its own transport version, the GST.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JAKE_PEDIA</Tag>
+		<English>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</English>
+		<French>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</French>
+		<German>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</German>
+		<Italian>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</Italian>
+		<Spanish>[TAB]The Aichi E13A was a long-range reconnaissance floatplane of the Imperial Japanese Navy. It entered service in 1941, carried a crew of three and had a range of about 2,090 km, and 1,418 were built. The Allies code-named it &quot;Jake&quot;.[PARAGRAPH:2]Cruiser-based Jakes flew reconnaissance for the attack on Pearl Harbor, and at Midway the cruisers Tone and Chikuma each carried three of them. The Royal Thai Navy also flew the type.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RECON_PLANE_HIT</Tag>
+		<English>Your %s1_unit was hit while scouting and comes back damaged.</English>
+		<French>Your %s1_unit was hit while scouting and comes back damaged.</French>
+		<German>Your %s1_unit was hit while scouting and comes back damaged.</German>
+		<Italian>Your %s1_unit was hit while scouting and comes back damaged.</Italian>
+		<Spanish>Your %s1_unit was hit while scouting and comes back damaged.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RECON_PLANE_LOST</Tag>
+		<English>Your damaged %s1_unit was shot down while scouting.</English>
+		<French>Your damaged %s1_unit was shot down while scouting.</French>
+		<German>Your damaged %s1_unit was shot down while scouting.</German>
+		<Italian>Your damaged %s1_unit was shot down while scouting.</Italian>
+		<Spanish>Your damaged %s1_unit was shot down while scouting.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BLACK_CATS</Tag>
+		<English>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</English>
+		<French>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</French>
+		<German>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</German>
+		<Italian>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</Italian>
+		<Spanish>Black Cats: the Allies held Guadalcanal, and every PBY Catalina now carries radar (+1 sight).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BLACK_CATS_NO_QUEST</Tag>
+		<English>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</English>
+		<French>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</French>
+		<German>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</German>
+		<Italian>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</Italian>
+		<Spanish>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_TITLE</Tag>
+		<English>Autoplay</English>
+		<French>Autoplay</French>
+		<German>Autoplay</German>
+		<Italian>Autoplay</Italian>
+		<Spanish>Autoplay</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_BODY</Tag>
+		<English>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</English>
+		<French>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</French>
+		<German>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</German>
+		<Italian>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</Italian>
+		<Spanish>It is turn %d1. The AI will play every human nation until the turn you type. Type a turn (like 60) or a number of turns (like +10). Ctrl+A or Pause stops it at the end of the turn being played.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_STARTED</Tag>
+		<English>Autoplay is on until turn %d1.</English>
+		<French>Autoplay is on until turn %d1.</French>
+		<German>Autoplay is on until turn %d1.</German>
+		<Italian>Autoplay is on until turn %d1.</Italian>
+		<Spanish>Autoplay is on until turn %d1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_STOPPING</Tag>
+		<English>Autoplay stops at the end of this turn.</English>
+		<French>Autoplay stops at the end of this turn.</French>
+		<German>Autoplay stops at the end of this turn.</German>
+		<Italian>Autoplay stops at the end of this turn.</Italian>
+		<Spanish>Autoplay stops at the end of this turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS</Tag>
+		<English>Autoplay works only with cheat mode on.</English>
+		<French>Autoplay works only with cheat mode on.</French>
+		<German>Autoplay works only with cheat mode on.</German>
+		<Italian>Autoplay works only with cheat mode on.</Italian>
+		<Spanish>Autoplay works only with cheat mode on.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AUTOPLAY_DONE</Tag>
+		<English>Autoplay is over: it is turn %d1 and your nation is yours again.</English>
+		<French>Autoplay is over: it is turn %d1 and your nation is yours again.</French>
+		<German>Autoplay is over: it is turn %d1 and your nation is yours again.</German>
+		<Italian>Autoplay is over: it is turn %d1 and your nation is yours again.</Italian>
+		<Spanish>Autoplay is over: it is turn %d1 and your nation is yours again.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARISM_PEDIA</Tag>
+		<English>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</English>
+		<French>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</French>
+		<German>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</German>
+		<Italian>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</Italian>
+		<Spanish>[TAB]In 1936 the Hirota cabinet brought back the rule that the army and navy ministers had to be serving officers. From then on either service could bring down a cabinet by withdrawing its minister, or stop one forming by refusing to name one. The National Mobilization Law of 1938 put labour, industry and the press at the state's disposal for the war in China, and in 1940 the political parties dissolved themselves into the Imperial Rule Assistance Association.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARISM_STRATEGY</Tag>
+		<English>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</English>
+		<French>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</French>
+		<German>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</German>
+		<Italian>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Italian>
+		<Spanish>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Spanish>
+	</TEXT>
+</Civ4GameText>

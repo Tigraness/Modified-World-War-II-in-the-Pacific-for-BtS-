@@ -88,6 +88,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_GI</UnitType>
 				</Unit>
@@ -192,6 +196,10 @@
 					<UnitType>UNIT_CORSAIR</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>UNIT_HELLCAT</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>UNIT_DAUNTLESS</UnitType>
 				</Unit>
@@ -213,7 +221,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
-					<UnitType>UNIT_B17</UnitType>
+					<UnitType>UNIT_B24</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_HEAVY_BOMBER</UnitClassType>
@@ -222,6 +230,14 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<UnitType>UNIT_CARRIER</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -450,6 +466,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -467,6 +487,26 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KAMIKAZE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -680,6 +720,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -697,6 +741,26 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KAMIKAZE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -791,6 +855,10 @@
 				</Building>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_BRITISH_INFANTRY</UnitType>
@@ -888,6 +956,10 @@
 					<UnitType>UNIT_SEAFIRE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -901,6 +973,26 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_TORPEDO_BOMBER_II</UnitClassType>
+					<UnitType>UNIT_TARPON</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>UNIT_LIBERATOR_GR</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1071,6 +1163,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1135,6 +1231,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1148,6 +1248,26 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_TORPEDO_BOMBER_II</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1248,6 +1368,14 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_RECON_PLANE</UnitClassType>
+					<UnitType>UNIT_JAKE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_NIPPONESE</UnitType>
 				</Unit>
@@ -1324,6 +1452,10 @@
 					<UnitType>UNIT_A6M5_ZERO</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>UNIT_D3A1_VAL</UnitType>
 				</Unit>
@@ -1354,6 +1486,18 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_SPECIAL_BOMBER</UnitClassType>
 					<UnitType>UNIT_I400</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>UNIT_H8K</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -1471,6 +1615,14 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_RECON_PLANE</UnitClassType>
+					<UnitType>UNIT_JAKE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1543,6 +1695,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1573,6 +1729,26 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_FIGHTER_3</UnitClassType>
 					<UnitType>UNIT_FRANK</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -1674,6 +1850,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_COLONIAL_INFANTRY</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1734,6 +1914,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1751,6 +1935,30 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KAMIKAZE</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_BOMBER</UnitClassType>
+					<UnitType>UNIT_B25</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1846,6 +2054,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_RED_INFANTRY</UnitType>
 				</Unit>
@@ -1938,6 +2150,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -1955,11 +2171,23 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_BOMBER</UnitClassType>
-					<UnitType>UNIT_STURMOVIK</UnitType>
+					<UnitType>UNIT_PE2</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
-					<UnitType>UNIT_PE2</UnitType>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -2073,7 +2301,36 @@
 				<City>TXT_KEY_CITY_NAME_TARTAR</City>
 			</Cities>
 			<Buildings/>
-			<Units/>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
@@ -2188,6 +2445,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_MACHINE_GUN_2</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
@@ -2209,6 +2470,30 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_COLONIAL_INFANTRY_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+			<Unit>
+					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_KOREAN_LABORERS</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SEABEES</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

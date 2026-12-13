@@ -534,7 +534,7 @@
 		<EspionageMissionInfo>
 			<Type>ESPIONAGEMISSION_SWITCH_CIVIC</Type>
 			<Description>TXT_KEY_ESPIONAGE_SWITCH_CIVIC</Description>
-			<iCost>0</iCost>
+			<iCost>-1</iCost>
 			<bIsPassive>0</bIsPassive>
 			<bIsTwoPhases>1</bIsTwoPhases>
 			<bTargetsCity>1</bTargetsCity>
@@ -560,7 +560,7 @@
 			<iCityUnhappinessCounter>0</iCityUnhappinessCounter>
 			<iCityRevoltCounter>0</iCityRevoltCounter>
 			<iBuyTechCostFactor>0</iBuyTechCostFactor>
-			<iSwitchCivicCostFactor>60000</iSwitchCivicCostFactor>
+			<iSwitchCivicCostFactor>0</iSwitchCivicCostFactor>
 			<iSwitchReligionCostFactor>0</iSwitchReligionCostFactor>
 			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
 			<iCounterespionageNumTurns>0</iCounterespionageNumTurns>

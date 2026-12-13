@@ -13,6 +13,9 @@ import CvUtil
 
 from CvPythonExtensions import *
 
+gc = CyGlobalContext()
+localText = CyTranslator()
+
 import CvWWIIEventManager
 
 normalEventManager = CvWWIIEventManager.CvWWIIEventManager()
@@ -30,3 +33,86 @@ def applyEvent(argsList):
 
 def beginEvent(context, argsList=-1):
 	return getEventManager().beginEvent(context, argsList)
+
+
+# WWII in the Pacific+ (Tigranes, build 13): radar contact signs.
+# Called by the DLL when a human nation's turn begins. lContacts holds one number per tile where its
+# Radar Stations saw enemies: plot index * 16 + ships * 4 + planes (each 0 to 3). The nation's old radar
+# signs are removed first; its own signs are never touched (a radar sign is made only of * and .).
+# Where the nation's own sign stands on a contact tile, the contact goes to the message log instead.
+RADAR_SHIP = "*"
+RADAR_PLANE = "."
+RADAR_DATA = "WW2RADAR|"	# start of a nation's script data that lists its current radar signs
+
+def isRadarCaption(szCaption):
+	if len(szCaption) == 0:
+		return False
+	for c in szCaption:
+		if c not in "*. ":
+			return False
+	return ("*" in szCaption) or ("." in szCaption)
+
+def radarSigns(argsList):
+	try:
+		iPlayer, iCount, lContacts = argsList
+		engine = CyEngine()
+		cmap = CyMap()
+		lOld = []
+		lOwn = []
+		lShown = []
+		for i in range(engine.getNumSigns()):
+			pSign = engine.getSignByIndex(i)
+			if int(pSign.getPlayerType()) != iPlayer:
+				continue
+			pPlot = pSign.getPlot()
+			if isRadarCaption(pSign.getCaption()):
+				lOld.append((pPlot.getX(), pPlot.getY()))
+			else:
+				lOwn.append((pPlot.getX(), pPlot.getY()))
+		for (iX, iY) in lOld:
+			engine.removeSign(cmap.plot(iX, iY), iPlayer)
+		pPlayer = gc.getPlayer(iPlayer)
+		szIcon = ""
+		iRadar = gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION")
+		if iRadar >= 0:
+			szIcon = gc.getImprovementInfo(iRadar).getButton()
+		for i in range(iCount):
+			iCode = lContacts[i]
+			pPlot = cmap.plotByIndex(iCode / 16)
+			iShips = (iCode / 4) % 4
+			iPlanes = iCode % 4
+			lParts = []
+			if iShips > 0:
+				lParts.append(" ".join([RADAR_SHIP] * iShips))
+			if iPlanes > 0:
+				lParts.append(" ".join([RADAR_PLANE] * iPlanes))
+			szRadar = "  ".join(lParts)
+			# Build 14 fix: every contact also gets a line in the event log, naming the nearest own city,
+			# with an arrow to the tile (one line per tile with contacts; a loop over the nation's cities).
+			szCity = ""
+			iBest = 999
+			(pCity, iIter) = pPlayer.firstCity(False)
+			while pCity:
+				iDist = plotDistance(pCity.getX(), pCity.getY(), pPlot.getX(), pPlot.getY())
+				if iDist < iBest:
+					iBest = iDist
+					szCity = pCity.getName()
+				(pCity, iIter) = pPlayer.nextCity(iIter, False)
+			if szCity and iBest <= 4:
+				szMsg = localText.getText("TXT_KEY_WW2_RADAR_CONTACT", (szCity, szRadar))
+			else:
+				szMsg = localText.getText("TXT_KEY_WW2_RADAR_CONTACT_SEA", (szRadar,))
+			CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, szIcon, gc.getInfoTypeForString("COLOR_YELLOW"), pPlot.getX(), pPlot.getY(), True, True)
+			if (pPlot.getX(), pPlot.getY()) in lOwn:
+				# The nation's own sign stands on this tile and only one sign per nation fits there, so the
+				# contact is only in the message log. The own sign stays.
+				continue
+			engine.addSign(pPlot, iPlayer, szRadar)
+			lShown.append("%d=%s" % (iCode / 16, szRadar))
+		# Build 14: the signs just made are also kept in the nation's script data (saved with the game),
+		# so a load that comes back without them can put them back (CvWWIIEventManager.restoreRadarSigns).
+		gc.getPlayer(iPlayer).setScriptData(RADAR_DATA + ";".join(lShown))
+	except:
+		import traceback
+		traceback.print_exc()
+	return 0

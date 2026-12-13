@@ -18,6 +18,7 @@ import CvCameraControls
 import CvTopCivs
 import CvEventManager
 import sys
+import os
 
 
 import CivSpecificNameUtils
@@ -75,18 +76,137 @@ tObjectivesList =       [       tCalcutta,
 
 # globals
 ###################################################
+
+# *Tigranes (build 14): radar signs after a load. The DLL makes a human nation's radar signs at the start
+# of its turn (CvEventInterface.radarSigns), which also lists them in the nation's script data. In a PBEM
+# game that turn start can run on the previous player's computer before the turn file is saved, so if a
+# load comes back without a listed sign, it is put back here. A tile that already has a sign of that
+# nation is left alone. Runs once per load: one pass over the signs and the short lists, no loop that
+# can run on.
+def restoreRadarSigns():
+	try:
+		szStart = "WW2RADAR|"
+		engine = CyEngine()
+		cmap = CyMap()
+		dSigned = {}
+		for i in range(engine.getNumSigns()):
+			pSign = engine.getSignByIndex(i)
+			pPlot = pSign.getPlot()
+			dSigned[(int(pSign.getPlayerType()), pPlot.getX(), pPlot.getY())] = True
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive() or not pPlayer.isHuman():
+				continue
+			szData = pPlayer.getScriptData()
+			if not szData.startswith(szStart):
+				continue
+			for szEntry in szData[len(szStart):].split(";"):
+				if "=" not in szEntry:
+					continue
+				szIndex, szCaption = szEntry.split("=", 1)
+				pPlot = cmap.plotByIndex(int(szIndex))
+				if pPlot.isNone() or dSigned.has_key((iPlayer, pPlot.getX(), pPlot.getY())):
+					continue
+				engine.addSign(pPlot, iPlayer, szCaption)
+	except:
+		import traceback
+		traceback.print_exc()
+
+# WWII in the Pacific+ (Tigranes, build 16): the popup event of the Ctrl+A autoplay tool
+WW2_AUTOPLAY_EVENT = 7616
+
+# WWII in the Pacific+: unattended autorun for testing (tools/autorun/Start-Autorun.ps1).
+# If autorun.txt sits in the mod folder when a game starts or loads, the Ctrl+A autoplay starts by
+# itself, with no keypress or popup. The file holds one line, "turns=10" (that many turns from now)
+# or "turn=60" (until that turn), and may hold "seed=12345": a new seed for the random numbers. It is deleted once read, so the next ordinary game is not affected.
+# Progress goes to autorun_status.txt in the same folder: "started <from> <to> as <nation>", then "done <turn>"
+# at the end of the last autoplayed turn (the game autosaves the target turn right after that),
+# or "failed <reason>". Autoplay needs cheat mode, as with Ctrl+A.
+# A line "load=<full path of a save>" makes it hands-off from the start: the game cannot be told to load
+# a save when it starts, so the launcher starts a throwaway QuickStart game instead; when that game
+# starts, the scenario start-up is skipped (it expects the Pacific map), the load line is taken out of
+# autorun.txt and the save is loaded (CyInterface().exitingToMainMenu(<save>, False)); the status gets
+# "loading <save>", and the turns line then starts autoplay when the save has loaded, as above.
+WW2_AUTORUN_REQUEST = "autorun.txt"
+WW2_AUTORUN_STATUS = "autorun_status.txt"
+
+def ww2AutorunReadRequest():
+	'Returns (mod folder, text of autorun.txt), or (None, "") when there is no autorun.txt.'
+	for szFolder in ww2AutorunFolders():
+		szPath = os.path.join(szFolder, WW2_AUTORUN_REQUEST)
+		if os.path.isfile(szPath):
+			try:
+				f = open(szPath, "r")
+				try:
+					return (szFolder, f.read())
+				finally:
+					f.close()
+			except:
+				return (szFolder, "")
+	return (None, "")
+
+def ww2AutorunLoadLine(szText):
+	'The save path of a "load=" line in autorun.txt, as written (case and spaces kept), or "".'
+	for szLine in szText.splitlines():
+		szLine = szLine.strip()
+		if szLine.lower().startswith("load="):
+			return szLine[5:].strip()
+	return ""
+
+def ww2AutorunFolders():
+	'Folders that may be the mod folder: the game runs from the Beyond the Sword folder.'
+	lFolders = []
+	try:
+		lFolders.append(os.path.join(os.getcwd(), "Mods", "WWII in the Pacific+"))
+	except:
+		pass
+	try:
+		lFolders.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+	except:
+		pass
+	return lFolders
+
+def ww2AutorunWriteStatus(szFolder, szLine):
+	try:
+		f = open(os.path.join(szFolder, WW2_AUTORUN_STATUS), "a")
+		try:
+			f.write(szLine + "\n")
+		finally:
+			f.close()
+	except:
+		import traceback
+		traceback.print_exc()
+
 class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def __init__(self):
 		# initialize base class
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
+		self.bKidoButaiSelected = False
+		self.bRadarSignsChecked = True
+		self.bAutorunChecked = False # autorun.txt is looked for once per game start or load
+		self.szAutorunFolder = None # set while an autorun is going
+		self.iAutorunTarget = 0
+		self.szAutorunLoad = "" # a save to load as soon as this throwaway game runs (autorun.txt "load=")
+		self.bAutorunLeaving = False # that save is being loaded: the throwaway game does nothing more
+		# Ctrl+A autoplay popup (build 16)
+		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		
 		
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
 		self.parent.onGameStart(self, argsList)
+		self.bKidoButaiSelected = False
+		self.bAutorunChecked = False
+
+		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
+		# exists to load that save, likely not on the Pacific map, so none of the scenario start-up runs
+		szFolder, szText = ww2AutorunReadRequest()
+		self.szAutorunLoad = ww2AutorunLoadLine(szText)
+		if self.szAutorunLoad:
+			return
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
@@ -98,6 +218,18 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
 		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
+			self.ww2JapanOpening() # build 19: moved into its own function so Ctrl+A autoplay can run it too
+
+
+		# total war plans
+		for i in range(gc.getMAX_CIV_PLAYERS()):
+			self.doAIWarPlans(i)
+
+
+
+	def ww2JapanOpening(self):
+		'Build 19: the historical Dec. 1941 opening moves of AI Japan. Runs at game start when Japan is AI, or once when Ctrl+A autoplay takes over a human Japan before turn 23.'
+		if True:
 
 			# attack on Pearl Harbor
 			pPlot = CyMap().plot(125, 63)
@@ -138,6 +270,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if unit.getNameKey() == "7th Destroyer Division":
 					unit.setDamage(10, PlayerTypes.NO_PLAYER) # Bagley, Henley, Helm
 
+			# build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): Japan sees northern Luzon
+			self.ww2LuzonRecon(True)
+
 			# move the Kido Butai out of harm's way
 			pPlot = CyMap().plot(123, 70)
 			for i in range(pPlot.getNumUnits()):
@@ -152,13 +287,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setDamage(100, PlayerTypes.NO_PLAYER)
 
 			pPlot = CyMap().plot(66, 58)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(71, 55, false, true, true)
 					unit.finishMoves()
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_SEA:
 					unit.setXY(70, 55, false, true, true)
 					unit.finishMoves()
@@ -170,8 +305,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setXY(32, 46, false, true, true)
 				unit.finishMoves()
 			pPlot = CyMap().plot(42, 67)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "18 Hoheishidan":
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
@@ -197,8 +332,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setDamage(100, PlayerTypes.NO_PLAYER)
 
 			pPlot = CyMap().plot(50, 66)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "48 Hoheishidan" or unit.getNameKey() == "65 Infantry Brigade" or unit.getNameKey() == "4 Armored Regiment" or unit.getNameKey() == "7 Armored Regiment" or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_FLAK"):
 					unit.setXY(49, 60, false, true, true)
 					unit.finishMoves()
@@ -206,101 +341,95 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(51, 55, false, true, true)
 					unit.finishMoves()
 
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(62, 50)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "56 Infantry Brigade":
 					unit.setXY(53, 49, false, true, true)
 					unit.finishMoves()
 
 			# subsequent landings on Borneo (adjusted for city locations)
 			pPlot = CyMap().plot(52, 87)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "9 Hoheishidan":
 					unit.setXY(46, 44, false, true, true)
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(36, 53)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 2 SNLF":
 					unit.setXY(41, 45, false, true, true)
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(50, 66)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Kure 2 SNLF":
 					unit.setXY(45, 48, false, true, true)
 					unit.finishMoves()
 
 			# Japanese paratroops prepare for attack on Palembang
 			pPlot = CyMap().plot(39, 61)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Dash Forward":
 					unit.setXY(34, 50, false, true, true)
 					unit.finishMoves()
 
 			# landing on Tarawa 10 December 1941 (Japanese withdrew shortly thereafter)
 			pPlot = CyMap().plot(93, 50) # Kwajalein
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(98, 44, false, true, true) # Tarawa
 					unit.finishMoves()
 
-                        # Amboina
-                        pPlot = CyMap().plot(39, 61) # Hainan
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			# Amboina
+			pPlot = CyMap().plot(39, 61) # Hainan
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(56, 39, false, true, true) # Amboina
 					unit.finishMoves()
-  
-                        # Sansapor
-                        pPlot = CyMap().plot(62, 50) # Palau
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+
+			# Sansapor
+			pPlot = CyMap().plot(62, 50) # Palau
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
-					unit.setXY(60, 42, false, true, true) # Sansapor	
-                                        unit.finishMoves()
-                        # Sibu
-                        pPlot = CyMap().plot(36, 53) # Saigon
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+					unit.setXY(60, 42, false, true, true) # Sansapor
+					unit.finishMoves()
+			# Sibu
+			pPlot = CyMap().plot(36, 53) # Saigon
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(41, 45, false, true, true) # Sibu
 					unit.finishMoves()
 
-                      # Ternate
-                        pPlot = CyMap().plot(62, 50) # Palau
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			# Ternate
+			pPlot = CyMap().plot(62, 50) # Palau
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MACHINE_GUN"):
 					unit.setXY(56, 43, false, true, true) # Ternate
-			                unit.finishMoves()
+					unit.finishMoves()
 
 			# sinking of the Prince of Wales and Repulse
 			pPlot = CyMap().plot(34, 43)
-			for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "HMS Prince of Wales":
 					unit.setDamage(100, PlayerTypes.NO_PLAYER)
 				if unit.getNameKey() == "HMS Repulse":
 					unit.setDamage(100, PlayerTypes.NO_PLAYER)
-
-
-		# total war plans
-		for i in range(gc.getMAX_CIV_PLAYERS()):
-			self.doAIWarPlans(i)
-
 
 
 	def onBeginGameTurn(self, argsList):
@@ -317,7 +446,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 0 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 8:
 				iJapScore += 1
                         # count the number of Allied objectives
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 1 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 2 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 3 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 4:
+			# Allies: America, Britain, Nationalist China, Netherlands, Russia, Communist China
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in (1, 2, 3, 4, 5, 7):
 				iAlliedScore += 1
 
 		if iJapScore == 20:
@@ -336,25 +466,29 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				(loopUnit, iter) = player.nextUnit(iter, false)
 
 
+		# build 23: AI Japan keeps seeing northern Luzon (Aparri, Lingayen Gulf, the road to Manila) through
+		# turn 32, until Manila falls; then the extra sight is taken away again
+		self.ww2LuzonRecon(iGameTurn >= 22 and iGameTurn < 32 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0)
+
 		# AI follow-up movements
 		if iGameTurn == 22 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0:
 
 			pPlot = CyMap().plot(34, 50)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Dash Forward":
 					unit.setXY(33, 40, false, true, true)
 					unit.finishMoves()
 
 			pPlot = CyMap().plot(49, 65) # landings in the Philippines
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(48, 58, false, true, true) # Lingayen Gulf
 					unit.finishMoves()
 			pPlot = CyMap().plot(39, 61)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(48, 58, false, true, true) # Lingayen Gulf
 					unit.finishMoves()
@@ -363,8 +497,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 			# invasion of Rabaul
 			pPlot = CyMap().plot(71, 55) # 144th Infantry Regiment on Guam
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(78, 38, false, true, true)
 					unit.finishMoves()
@@ -381,30 +515,30 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setXY(93, 61, false, true, true)
 				unit.finishMoves()
 			pPlot = CyMap().plot(72, 58)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(93, 61, false, true, true)
 					unit.finishMoves()
 
 			# Celebes operation
 			pPlot = CyMap().plot(50, 66)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.setXY(48, 39, false, true, true)
 					unit.finishMoves()
-                        # Hollandia
-                        pPlot = CyMap().plot(56, 39) # Amboina
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			# Hollandia
+			pPlot = CyMap().plot(56, 39) # Amboina
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(67, 40, false, true, true) # Hollandia
 					unit.finishMoves()
-                        # Waingapoe
-                        pPlot = CyMap().plot(41, 45) # Sibu
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			# Waingapoe
+			pPlot = CyMap().plot(41, 45) # Sibu
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE"):
 					unit.setXY(47, 34, false, true, true) # Waingapoe
 					unit.finishMoves()
@@ -412,48 +546,48 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 			# advance through Borneo
 			pPlot = CyMap().plot(41, 55)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(46, 44, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(45, 48)
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 					unit.setXY(45, 44, false, true, true)
 					unit.finishMoves()
 
 			# landings in Malaya
 			pPlot = CyMap().plot(36, 53) # Saigon
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(33, 53) # Phnom-Penh
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(39, 61) # Hainan
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(32, 46, false, true, true)
 					unit.finishMoves()
 
 			# landings in Java
 			pPlot = CyMap().plot(43, 64) # Hong Kong
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(43, 64) # Hong Kong
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
@@ -461,30 +595,30 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		if iGameTurn == 23 and not gc.getPlayer(0).isHuman():
 			pPlot = CyMap().plot(33, 40)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(i)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Dash Forward":
 					unit.setXY(27, 46, false, true, true)
 					unit.finishMoves()
 
 			# Timor operation
 			pPlot = CyMap().plot(48, 38)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.setXY(52, 33, false, true, true)
 					unit.finishMoves()
 
 			# landings in Java
 			pPlot = CyMap().plot(54, 90) # Harbin
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_INFANTRY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
 			pPlot = CyMap().plot(54, 90) # Harbin
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_ARTILLERY") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_MARINE") or unit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_LIGHT_TANK"):
 					unit.setXY(35, 35, false, true, true)
 					unit.finishMoves()
@@ -492,64 +626,64 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		if iGameTurn == 24 and not gc.getPlayer(0).isHuman():
 			pPlot = CyMap().plot(52, 33)
-			for i in range(pPlot.getNumUnits(),0,-1):
-				unit = pPlot.getUnit(0)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Yokosuka 1 SNLF" or unit.getNameKey() == "Yokosuka 3 SNLF":
 					unit.setXY(47, 34, false, true, true)
 					unit.finishMoves()
-                        # Rangoon
-                        pPlot = CyMap().plot(35, 62) # Saigon
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			# Rangoon
+			pPlot = CyMap().plot(35, 62) # Saigon
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "55 Hoheishidan":
-                                        unit.setXY(26, 58, false, true, true) # Rangoon
+					unit.setXY(26, 58, false, true, true) # Rangoon
 					unit.finishMoves()
-                        pPlot = CyMap().plot(66, 78) # Tokyo
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			pPlot = CyMap().plot(66, 78) # Tokyo
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "55 Hoheishidan (Depot)":
-                                        unit.setXY(26, 58, false, true, true) # Rangoon
+					unit.setXY(26, 58, false, true, true) # Rangoon
 					unit.finishMoves()
-                        # Akyab
-                        pPlot = CyMap().plot(66, 78) # Tokyo
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			# Akyab
+			pPlot = CyMap().plot(66, 78) # Tokyo
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "33 Hoheishidan":
-                                        unit.setXY(22, 62, false, true, true) # Akyab
+					unit.setXY(22, 62, false, true, true) # Akyab
 					unit.finishMoves()
-                        pPlot = CyMap().plot(57, 75) # Nagasaki
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			pPlot = CyMap().plot(57, 75) # Nagasaki
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "18 Hoheishidan":
-                                        unit.setXY(22, 62, false, true, true) # Akyab
+					unit.setXY(22, 62, false, true, true) # Akyab
 					unit.finishMoves()
-                        pPlot = CyMap().plot(57, 75) # Nagasaki
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			pPlot = CyMap().plot(57, 75) # Nagasaki
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "56 Hoheishidan (Depot)":
-                                        unit.setXY(22, 62, false, true, true) # Akyab
+					unit.setXY(22, 62, false, true, true) # Akyab
 					unit.finishMoves()
-                        # Mandalay
-                        pPlot = CyMap().plot(57, 75) # Nagasaki
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			# Mandalay
+			pPlot = CyMap().plot(57, 75) # Nagasaki
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "56 Hoheishidan":
-                                        unit.setXY(27, 63, false, true, true) # Mandalay
+					unit.setXY(27, 63, false, true, true) # Mandalay
 					unit.finishMoves()
-                        # Cebu
-                        pPlot = CyMap().plot(47, 34) # Waingapoe
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			# Cebu
+			pPlot = CyMap().plot(47, 34) # Waingapoe
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "Kawaguchi Detachment":
-                                        unit.setXY(53, 53, false, true, true) # Cebu
+					unit.setXY(53, 53, false, true, true) # Cebu
 					unit.finishMoves()
 
 		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
 			# if Aparri captured, throw everything at Manila
 				pPlot = CyMap().plot(49, 60)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(49, 57, false, true, true)
 						unit.finishMoves()
@@ -557,8 +691,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
 			# if Kuala Lumpur captured, throw everything at Singapore
 				pPlot = CyMap().plot(31, 45)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(33, 44, false, true, true)
 						unit.finishMoves()
@@ -566,23 +700,23 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() == 0:
 			# if the Philippines are secure, move into Borneo
 				pPlot = CyMap().plot(49, 55)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(39, 42, false, true, true)
 						unit.finishMoves()
 				pPlot = CyMap().plot(49, 60)
-				for i in range(pPlot.getNumUnits(),0,-1):
-					unit = pPlot.getUnit(i)
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(42, 39, false, true, true)
 						unit.finishMoves()
 
-                        pPlot = CyMap().plot(68, 82) # Sendai
-                        for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
+			pPlot = CyMap().plot(68, 82) # Sendai
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
 				if unit.getNameKey() == "2 Hoheishidan":
-                                        unit.setXY(87, 34, false, true, true) # Guadalcanal
+					unit.setXY(87, 34, false, true, true) # Guadalcanal
 					unit.finishMoves()
 
 
@@ -595,10 +729,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(2) # Akyab
 
 		if iGameTurn == 47:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -608,10 +740,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(2) # Akyab
 
 		if iGameTurn == 51:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -621,10 +751,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(1) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 55:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -634,10 +762,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(1) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 59:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -647,10 +773,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 63:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -660,10 +784,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
-			gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(2) # Trincomalee
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
 			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
-			gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(1) # Akyab
 
 		if iGameTurn == 67:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(1) # Delhi
@@ -674,6 +796,580 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 
+		# Indian independence (build 15): late August 1947
+		if iGameTurn == 159:
+			self.ww2IndianIndependence()
+
+		# Black Cats (build 16): decided once, when the Guadalcanal quest ends
+		if iGameTurn == 49:
+			self.ww2BlackCats()
+
+
+
+	# WWII in the Pacific+ (Tigranes, build 16): the Black Cats. On turn 49, when the Guadalcanal quest
+	# ends, every PBY Catalina on the map gets the Radar promotion (+1 sight, also on its missions), and so
+	# does every Catalina built later (onUnitBuilt), unless the quest was fought and Japan or Siam holds
+	# Guadalcanal (87,34). If the quest never started, the Catalinas get it anyway. Jakes never do. The
+	# result is kept in the game's script data, so it survives save and load. Looks at every unit once,
+	# on that one turn only; nothing runs on other turns.
+	def ww2BlackCats(self):
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_BLACK_CATS>") != -1 or szData.find("<WW2_NO_BLACK_CATS>") != -1:
+			return
+		bQuest = szData.find("<WW2_GUADALCANAL_QUEST>") != -1
+		pPlot = gc.getMap().plot(87, 34)
+		bJapanHolds = pPlot.isCity() and pPlot.getPlotCity().getOwner() in (0, 8)
+		if bQuest and bJapanHolds:
+			gc.getGame().setScriptData(szData + "<WW2_NO_BLACK_CATS>")
+			return
+		gc.getGame().setScriptData(szData + "<WW2_BLACK_CATS>")
+		iCatalina = gc.getInfoTypeForString("UNIT_RECON_PLANE")
+		iRadar = gc.getInfoTypeForString("PROMOTION_RADAR")
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive():
+				continue
+			(loopUnit, iter) = pPlayer.firstUnit(False)
+			while (loopUnit):
+				if loopUnit.getUnitType() == iCatalina:
+					loopUnit.setHasPromotion(iRadar, True)
+				(loopUnit, iter) = pPlayer.nextUnit(iter, False)
+		# build 18: only claim the Allies held Guadalcanal when the quest was actually fought
+		if bQuest:
+			szText = localText.getText("TXT_KEY_WW2_BLACK_CATS", ())
+		else:
+			szText = localText.getText("TXT_KEY_WW2_BLACK_CATS_NO_QUEST", ())
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), 87, 34, True, True)
+
+	# WWII in the Pacific+ (Tigranes, build 15): Indian independence, as in the last PBEM house rule.
+	# These cities go to the computer's India (player 6), whoever holds them. Calcutta, Trincomalee,
+	# Addu and Akyab stay. The land of each city (its 21 tiles that the old holder owned) becomes Indian.
+	# Every foreign unit on Indian land moves to the nearest tile outside it, except the three levels
+	# of Indian Infantry: those stay and join India's army. Runs once; it looks at the map once and
+	# at up to 15 tiles around each unit it moves, so expect a short pause on that turn.
+	def ww2IndianIndependence(self):
+		iIndia = 6
+		pIndia = gc.getPlayer(iIndia)
+		if pIndia.isHuman():
+			return
+		lCities = [(6,70), (3,59), (6,53), (6,64), (9,55), (11,67), (12,60), (21,67), (22,53), (23,68)] # Delhi first
+		lIndianInfantry = []
+		for szType in ("UNIT_COLONIAL_INFANTRY", "UNIT_COLONIAL_INFANTRY_2", "UNIT_COLONIAL_INFANTRY_3"):
+			iType = gc.getInfoTypeForString(szType)
+			if iType >= 0:
+				lIndianInfantry.append(iType)
+
+		# 1. The cities and their land
+		bAny = False
+		for (iX, iY) in lCities:
+			pPlot = gc.getMap().plot(iX, iY)
+			if not pPlot.isCity():
+				continue
+			pCity = pPlot.getPlotCity()
+			iOld = pCity.getOwner()
+			if iOld == iIndia:
+				continue
+			pIndia.acquireCity(pCity, False, True)
+			bAny = True
+			pNew = pPlot.getPlotCity()
+			if pNew.isNone():
+				continue
+			for i in range(21):
+				pLand = pNew.getCityIndexPlot(i)
+				if pLand is None or pLand.isNone() or pLand.isCity() or pLand.getOwner() != iOld:
+					continue
+				iCulture = pLand.getCulture(iOld)
+				pLand.setCulture(iIndia, pLand.getCulture(iIndia) + iCulture + 1, False)
+				pLand.setCulture(iOld, 0, True)
+		if not bAny:
+			return
+
+		# 1b. Forts and Radar Stations (build 18). They keep their tile whatever the culture, so the land
+		# handover above left every one of them with its old holder (the build 17 autorun: Britain kept
+		# all of them). A Fort or Radar Station of another nation now goes to India when an Indian city
+		# is its nearest city, at most 5 tiles away and strictly nearer than any other nation's city. A
+		# tie stays as it is (the Dhaka Fort, 2 tiles from both Calcutta and Cherrapunji, stays British).
+		# Done before the units move, so troops standing in those Forts leave India too. One pass over
+		# the map; only Fort and Radar tiles do any work, against a list of city positions.
+		lClaimTypes = [gc.getInfoTypeForString("IMPROVEMENT_FORT"), gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION")]
+		lIndianXY = []
+		lOtherXY = []
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive():
+				continue
+			(pCity, iter) = pPlayer.firstCity(False)
+			while pCity:
+				if iPlayer == iIndia:
+					lIndianXY.append((pCity.getX(), pCity.getY()))
+				else:
+					lOtherXY.append((pCity.getX(), pCity.getY()))
+				(pCity, iter) = pPlayer.nextCity(iter, False)
+		pMap = gc.getMap()
+		for iPlot in range(pMap.numPlots()):
+			pPlot = pMap.plotByIndex(iPlot)
+			if pPlot.getImprovementType() not in lClaimTypes:
+				continue
+			iHolder = pPlot.getOwner()
+			if iHolder < 0 or iHolder == iIndia or pPlot.isCity():
+				continue
+			iX = pPlot.getX()
+			iY = pPlot.getY()
+			iIndianDist = 99
+			for (iCX, iCY) in lIndianXY:
+				iIndianDist = min(iIndianDist, max(abs(iCX - iX), abs(iCY - iY)))
+			if iIndianDist > 5:
+				continue
+			bNearer = True
+			for (iCX, iCY) in lOtherXY:
+				if max(abs(iCX - iX), abs(iCY - iY)) <= iIndianDist:
+					bNearer = False
+					break
+			if bNearer:
+				pPlot.setOwnerNoUnitCheck(iIndia)
+
+		# India starts with Britain's techs (build 18). One pass over the tech list, once.
+		pBritain = gc.getPlayer(2)
+		if pBritain.isAlive():
+			pBritishTeam = gc.getTeam(pBritain.getTeam())
+			pIndianTeam = gc.getTeam(pIndia.getTeam())
+			for iTech in range(gc.getNumTechInfos()):
+				if pBritishTeam.isHasTech(iTech) and not pIndianTeam.isHasTech(iTech):
+					pIndianTeam.setHasTech(iTech, True, iIndia, False, False)
+
+		# India is on Democracy, Gandhi's favourite civic (build 22, Tigran: "Whatever it is the answer is yes just not Militarism for Ghandi").
+		# The map starts India there too; this covers games that began from an older map or save.
+		iGovOption = gc.getInfoTypeForString("CIVICOPTION_GOVERNMENT")
+		iDemocracy = gc.getInfoTypeForString("CIVIC_UNIVERSAL_SUFFRAGE")
+		if iGovOption >= 0 and iDemocracy >= 0 and pIndia.getCivics(iGovOption) != iDemocracy and pIndia.canDoCivics(iDemocracy):
+			pIndia.setCivics(iGovOption, iDemocracy)
+
+		# Delhi is the capital
+		pDelhi = gc.getMap().plot(6,70)
+		iPalace = gc.getInfoTypeForString("BUILDING_PALACE")
+		if pDelhi.isCity() and pDelhi.getOwner() == iIndia and iPalace >= 0 and pDelhi.getPlotCity().getNumRealBuilding(iPalace) == 0:
+			pDelhi.getPlotCity().setNumRealBuilding(iPalace, 1)
+
+		# 2. Foreign units on Indian land
+		lMove = []
+		lJoin = []
+		for iPlot in range(pMap.numPlots()):
+			pPlot = pMap.plotByIndex(iPlot)
+			if pPlot.getOwner() != iIndia:
+				continue
+			for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getOwner() == iIndia or pUnit.isCargo():
+					continue
+				if pUnit.getUnitType() in lIndianInfantry:
+					lJoin.append(pUnit)
+				else:
+					lMove.append(pUnit)
+		for pUnit in lMove:
+			if pUnit.isNone() or pUnit.isDead():
+				continue
+			pTarget = self.ww2FindTileOutsideIndia(pUnit, iIndia)
+			if pTarget is None:
+				pUnit.kill(False, -1)
+			else:
+				pUnit.setXY(pTarget.getX(), pTarget.getY(), False, True, False)
+		iJoined = 0
+		for pUnit in lJoin:
+			if pUnit.isNone() or pUnit.isDead():
+				continue
+			pNewUnit = pIndia.initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes(pUnit.getUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
+			pNewUnit.convert(pUnit)
+			iJoined += 1
+
+		szText = localText.getText("TXT_KEY_WW2_INDIA_INDEPENDENCE", (iJoined, ))
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WARNING_TEXT")), 6, 70, True, True)
+
+	def ww2FindTileOutsideIndia(self, pUnit, iIndia):
+		iOwner = pUnit.getOwner()
+		iTeam = pUnit.getTeam()
+		iDomain = pUnit.getDomainType()
+		iX = pUnit.getX()
+		iY = pUnit.getY()
+		pMap = gc.getMap()
+		if iDomain == DomainTypes.DOMAIN_AIR:
+			# nearest city of its own team outside India
+			pBest = None
+			iBest = 9999
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.getTeam() != iTeam:
+					continue
+				(pCity, iter) = pPlayer.firstCity(False)
+				while pCity:
+					iDist = plotDistance(iX, iY, pCity.getX(), pCity.getY())
+					if iDist < iBest:
+						iBest = iDist
+						pBest = pCity.plot()
+					(pCity, iter) = pPlayer.nextCity(iter, False)
+			return pBest
+		# Build 18: a land unit goes to the nearest city of its own team outside India on the same
+		# landmass (Calcutta for the British), so it can still fight or sail. In the build 17 autorun,
+		# 42 British units from Delhi were left on one empty tile in a strip of unclaimed land west of
+		# Indore. No such city: the nearest free tile outside India, as before.
+		if iDomain == DomainTypes.DOMAIN_LAND:
+			iArea = pUnit.plot().getArea()
+			pBest = None
+			iBest = 9999
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.getTeam() != iTeam:
+					continue
+				(pCity, iter) = pPlayer.firstCity(False)
+				while pCity:
+					if pCity.getOwner() != iIndia and pCity.plot().getArea() == iArea:
+						iDist = plotDistance(iX, iY, pCity.getX(), pCity.getY())
+						if iDist < iBest:
+							iBest = iDist
+							pBest = pCity.plot()
+					(pCity, iter) = pPlayer.nextCity(iter, False)
+			if pBest is not None:
+				return pBest
+		for iRange in range(1, 16):
+			for iDX in range(-iRange, iRange + 1):
+				for iDY in range(-iRange, iRange + 1):
+					if max(abs(iDX), abs(iDY)) != iRange:
+						continue
+					pPlot = pMap.plot(iX + iDX, iY + iDY)
+					if pPlot is None or pPlot.isNone() or pPlot.getOwner() == iIndia:
+						continue
+					if iDomain == DomainTypes.DOMAIN_SEA:
+						if not pPlot.isWater() and not (pPlot.isCity() and pPlot.getTeam() == iTeam and pPlot.getPlotCity().isCoastal(10)):
+							continue
+					else:
+						if pPlot.isWater() or pPlot.isImpassable() or pPlot.isPeak():
+							continue
+						if pPlot.isCity() and pPlot.getTeam() != iTeam:
+							continue
+					if pPlot.isVisibleEnemyUnit(iOwner):
+						continue
+					return pPlot
+		return None
+
+	def onGameUpdate(self, argsList):
+		'Called many times a second while the game runs'
+		self.parent.onGameUpdate(self, argsList)
+
+		# autorun.txt "load=": this throwaway game only exists to load the save (see WW2_AUTORUN_REQUEST).
+		# Until the save has loaded (onLoadGame), nothing else runs here, so the turns line is kept for it.
+		if self.bAutorunLeaving:
+			return
+		if self.szAutorunLoad:
+			szLoad = self.szAutorunLoad
+			self.szAutorunLoad = ""
+			self.bAutorunLeaving = True
+			self.ww2AutorunLoadSave(szLoad)
+			return
+
+		# *Tigranes (build 14): once, on the first update after a load, put back any radar signs
+		# the load came back without (see restoreRadarSigns).
+		if not self.bRadarSignsChecked:
+			self.bRadarSignsChecked = True
+			restoreRadarSigns()
+
+		# autorun.txt (see WW2_AUTORUN_REQUEST): once per start or load, when a person's turn is up,
+		# which is when Ctrl+A would be pressed
+		if not self.bAutorunChecked:
+			iActive = gc.getGame().getActivePlayer()
+			if iActive >= 0 and gc.getPlayer(iActive).isTurnActive():
+				self.bAutorunChecked = True
+				self.ww2CheckAutorun()
+
+		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
+		# selected and the camera on the carriers, instead of a tank in Malaya.
+		# Done once per game start or load, so a reloaded first turn gets it again.
+		if self.bKidoButaiSelected:
+			return
+		game = gc.getGame()
+		if game.getGameTurn() != 22: # scenario start, early December 1941
+			self.bKidoButaiSelected = True
+			return
+		if game.getActivePlayer() != 0:
+			return
+		pJapan = gc.getPlayer(0)
+		if not pJapan.isHuman() or not pJapan.isTurnActive():
+			return
+		self.bKidoButaiSelected = True
+
+		pPlot = CyMap().plot(123, 70)
+		for szType in ("UNIT_KATE", "UNIT_D3A1_VAL", "UNIT_A6M2_ZERO"):
+			iType = gc.getInfoTypeForString(szType)
+			for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getOwner() == 0 and pUnit.getUnitType() == iType and pUnit.canMove():
+					CyInterface().selectUnit(pUnit, True, False, False)
+					CyCamera().JustLookAtPlot(pPlot)
+					return
+
+
+	# WWII in the Pacific+ (Tigranes, build 16): Ctrl+A autoplay, for testing. With cheat mode on, Ctrl+A
+	# opens a popup with the current turn: type a turn (60) or a count (+10). Every nation a person plays
+	# goes to the AI until that turn starts, then comes back with a message (CvGame::setWW2AutoPlayTurn).
+	# While it runs, Ctrl+A or Pause stops it at the end of the turn being played. Loading a game stops it.
+	def onKbdEvent(self, argsList):
+		'keypress handler - return 1 if the event was consumed'
+		eventType, key, mx, my, px, py = argsList
+		if eventType == self.EventKeyDown:
+			theKey = int(key)
+			bRunning = gc.getGame().getWW2AutoPlayTurn() > 0
+			if theKey == int(InputTypes.KB_A) and self.bCtrl and not self.bAlt and not self.bShift:
+				if bRunning:
+					self.ww2StopAutoPlay()
+					return 1
+				if getattr(self, "bAllowCheats", True):
+					self.beginEvent(WW2_AUTOPLAY_EVENT)
+					return 1
+			iPause = getattr(InputTypes, "KB_PAUSE", None)
+			if bRunning and iPause != None and theKey == int(iPause):
+				self.ww2StopAutoPlay()
+				return 1
+		return self.parent.onKbdEvent(self, argsList)
+
+	def ww2StopAutoPlay(self):
+		iNext = gc.getGame().getGameTurn() + 1
+		if gc.getGame().getWW2AutoPlayTurn() > iNext:
+			gc.getGame().setWW2AutoPlayTurn(iNext)
+		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STOPPING", ()), "")
+
+	def ww2AutoPlayBegin(self, argsList):
+		popup = PyPopup.PyPopup(WW2_AUTOPLAY_EVENT, EventContextTypes.EVENTCONTEXT_SELF)
+		popup.setHeaderString(localText.getText("TXT_KEY_WW2_AUTOPLAY_TITLE", ()))
+		popup.setBodyString(localText.getText("TXT_KEY_WW2_AUTOPLAY_BODY", (gc.getGame().getGameTurn(), )))
+		popup.createEditBox("+10")
+		popup.setEditBoxMaxCharCount(5)
+		popup.launch()
+
+	def ww2AutoPlayApply(self, playerID, userData, popupReturn):
+		szText = str(popupReturn.getEditBoxString(0)).strip()
+		iTurn = gc.getGame().getGameTurn()
+		try:
+			if szText.startswith("+"):
+				iTarget = iTurn + int(szText[1:])
+			else:
+				iTarget = int(szText)
+		except:
+			return
+		if iTarget <= iTurn:
+			return
+		self.ww2StartAutoPlay(iTarget)
+
+	def ww2StartAutoPlay(self, iTarget):
+		'Starts the Ctrl+A autoplay until iTarget; returns the target the DLL accepted, 0 if none (no cheat mode).'
+		iTurn = gc.getGame().getGameTurn()
+		bJapanWasHuman = gc.getPlayer(0).isHuman() # build 19
+		gc.getGame().setWW2AutoPlayTurn(iTarget)
+		iSet = gc.getGame().getWW2AutoPlayTurn()
+		if iSet > 0:
+			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STARTED", (iSet, )), "")
+			# build 19: the AI Japan opening (Pearl Harbor, the first landings, Rabaul on turn 22) used to run
+			# only when Japan was AI at game start. If autoplay takes over a human Japan before turn 23,
+			# run it now, once. The turn-22 follow-up checks isHuman() itself, so autoplay covers it.
+			if bJapanWasHuman and not gc.getPlayer(0).isHuman() and iTurn < 23 and not self.ww2JapanOpeningDone():
+				self.ww2JapanOpening()
+				self.doAIWarPlans(0)
+		else:
+			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS", ()), "")
+		return iSet
+
+	def ww2AutorunLoadSave(self, szLoad):
+		'Takes the load line out of autorun.txt, so the loaded game does not load again, and loads szLoad.'
+		szFolder, szText = ww2AutorunReadRequest()
+		if szFolder == None:
+			return
+		if not os.path.isfile(szLoad):
+			ww2AutorunWriteStatus(szFolder, "failed save not found: " + szLoad)
+			return
+		lKeep = []
+		for szLine in szText.splitlines():
+			if not szLine.strip().lower().startswith("load="):
+				lKeep.append(szLine)
+		try:
+			f = open(os.path.join(szFolder, WW2_AUTORUN_REQUEST), "w")
+			try:
+				f.write("\n".join(lKeep) + "\n")
+			finally:
+				f.close()
+		except:
+			ww2AutorunWriteStatus(szFolder, "failed could not rewrite " + WW2_AUTORUN_REQUEST)
+			return
+		ww2AutorunWriteStatus(szFolder, "loading " + szLoad)
+		try:
+			# (save file, False): as the Afterworld mod calls it for a plain exit to the menu
+			CyInterface().exitingToMainMenu(szLoad, False)
+		except:
+			import traceback
+			traceback.print_exc()
+			ww2AutorunWriteStatus(szFolder, "failed the save could not be loaded (see PythonErr.log)")
+
+	def ww2CheckAutorun(self):
+		'Starts autoplay from autorun.txt in the mod folder, if it is there (see WW2_AUTORUN_REQUEST).'
+		szFolder = None
+		for szCandidate in ww2AutorunFolders():
+			if os.path.isfile(os.path.join(szCandidate, WW2_AUTORUN_REQUEST)):
+				szFolder = szCandidate
+				break
+		if szFolder == None:
+			return
+		szPath = os.path.join(szFolder, WW2_AUTORUN_REQUEST)
+		szText = ""
+		try:
+			f = open(szPath, "r")
+			try:
+				szText = f.read()
+			finally:
+				f.close()
+		except:
+			pass
+		try:
+			os.remove(szPath)
+		except:
+			ww2AutorunWriteStatus(szFolder, "failed could not delete " + WW2_AUTORUN_REQUEST)
+			return
+
+		iTurn = gc.getGame().getGameTurn()
+		iTarget = 0
+		iSeed = -1
+		for szLine in szText.splitlines():
+			szLine = szLine.strip().lower().replace(" ", "")
+			try:
+				if szLine.startswith("turns="):
+					iTarget = iTurn + int(szLine[6:])
+				elif szLine.startswith("turn="):
+					iTarget = int(szLine[5:])
+				elif szLine.startswith("seed="):
+					iSeed = int(szLine[5:])
+			except:
+				if not szLine.startswith("seed="):
+					iTarget = 0
+		if iTarget <= iTurn:
+			ww2AutorunWriteStatus(szFolder, "failed no turn after %d in %s: %s" % (iTurn, WW2_AUTORUN_REQUEST, szText.strip()))
+			return
+
+		# seed=N: a save holds the state of the game's random numbers, so every run from one save would
+		# play out the same; a new seed for the game's (combat, AI) and map random numbers gives a new war,
+		# and the same seed again repeats a run
+		szSeed = ""
+		if iSeed >= 0:
+			gc.getGame().getSorenRand().init(iSeed)
+			gc.getGame().getMapRand().init(iSeed)
+			szSeed = " seed %d" % iSeed
+
+		iSet = self.ww2StartAutoPlay(iTarget)
+		if iSet <= 0:
+			ww2AutorunWriteStatus(szFolder, "failed autoplay did not start (cheat mode off? set CheatCode = chipotle in CivilizationIV.ini)")
+			return
+		self.szAutorunFolder = szFolder
+		self.iAutorunTarget = iSet
+		# the nation in the person's seat, which the autoplay plays too (the launcher reads only the turns)
+		ww2AutorunWriteStatus(szFolder, "started %d %d as %s%s" % (iTurn, iSet,
+			gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0), szSeed))
+
+	def onEndGameTurn(self, argsList):
+		'Called at the end of each game turn, before the turn number goes up'
+		self.parent.onEndGameTurn(self, argsList)
+		iGameTurn = argsList[0]
+		self.ww2LogEconomy(iGameTurn)
+		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
+		# that turn right after this event, so say "done" now. A Ctrl+A or Pause stop lowers the target,
+		# so this also catches an autorun stopped by hand.
+		if self.iAutorunTarget > 0:
+			iPlayTurn = gc.getGame().getWW2AutoPlayTurn()
+			if iPlayTurn <= iGameTurn + 1:
+				ww2AutorunWriteStatus(self.szAutorunFolder, "done %d" % (iGameTurn + 1))
+				self.iAutorunTarget = 0
+				self.szAutorunFolder = None
+
+	def ww2LogEconomy(self, iGameTurn):
+		'Build 23 (Tigran: "we will need data in the future"): one line per living nation at the end of each game turn in PythonDbg.log (logging on in the ini), read by tools/autorun/summarize_logs.py. Gold in the treasury and net gold per turn, gold income, total costs with the unit and city parts, the tax and science sliders, beakers per turn, commerce and production of all cities, cities, population, units, and whether the nation is on strike (out of gold). Read only; an error never stops the turn. Sliders are plain numbers: a percent sign in the line is read as a format code on its way to PythonDbg.log ("40% science" came out as "40Pcience").'
+		try:
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.isBarbarian():
+					continue
+				iStrike = 0
+				if pPlayer.isStrike():
+					iStrike = 1
+				CvUtil.pyPrint("WW2 economy turn %d player %d %s | gold %d net %d | income %d costs %d unitcost %d citycost %d | tax %d science %d beakers %d | commerce %d production %d | cities %d pop %d units %d | strike %d" % (
+					iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0),
+					pPlayer.getGold(), pPlayer.calculateGoldRate(),
+					pPlayer.getCommerceRate(CommerceTypes.COMMERCE_GOLD), pPlayer.calculateInflatedCosts(),
+					pPlayer.calculateUnitCost(), pPlayer.getTotalMaintenance(),
+					pPlayer.getCommercePercent(CommerceTypes.COMMERCE_GOLD),
+					pPlayer.getCommercePercent(CommerceTypes.COMMERCE_RESEARCH),
+					pPlayer.calculateResearchRate(TechTypes.NO_TECH),
+					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
+					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
+					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike))
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def ww2LuzonRecon(self, bOn):
+		'Build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): reconnaissance over northern Luzon. AI Japan sees every tile from Aparri (49,60) down to Manila (49,55), Lingayen Gulf and the coast around them (x 46-52, y 53-61), so its attack on Manila is planned from what is there. 63 tiles, changed once when turned on and once when turned off. The tag in the game script data keeps the two paired, also across saves, so the sight is never taken away twice.'
+		szTag = "<WW2_LUZON_RECON>"
+		szData = gc.getGame().getScriptData()
+		bSet = szData.find(szTag) != -1
+		if bOn == bSet:
+			return
+		iTeam = gc.getPlayer(0).getTeam()
+		iChange = -1
+		if bOn:
+			iChange = 1
+		for x in range(46, 53):
+			for y in range(53, 62):
+				pPlot = gc.getMap().plot(x, y)
+				if not pPlot.isNone():
+					pPlot.changeVisibilityCount(iTeam, iChange, -1)
+		if bOn:
+			gc.getGame().setScriptData(szData + szTag)
+		else:
+			gc.getGame().setScriptData(szData.replace(szTag, ""))
+
+	def ww2JapanOpeningDone(self):
+		'Build 19: the opening sinks the USS Arizona at Pearl Harbor (125,63); while she is still there it has not run.'
+		pPlot = CyMap().plot(125, 63)
+		for z in range(pPlot.getNumUnits()):
+			if pPlot.getUnit(z).getNameKey() == "USS Arizona":
+				return False
+		return True
+
+	def onLoadGame(self, argsList):
+		'Called when a saved game is loaded'
+		self.parent.onLoadGame(self, argsList)
+		self.bKidoButaiSelected = False
+		self.bRadarSignsChecked = False
+		# loading turns autoplay off, so an autorun going on stops here
+		if self.iAutorunTarget > 0:
+			ww2AutorunWriteStatus(self.szAutorunFolder, "failed a game was loaded during the autorun")
+			self.iAutorunTarget = 0
+			self.szAutorunFolder = None
+		self.bAutorunChecked = False
+		self.szAutorunLoad = ""
+		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
+
+	def onCityAcquired(self, argsList):
+		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
+		self.parent.onCityAcquired(self, argsList)
+		iPreviousOwner, iNewOwner, pCity, bConquest, bTrade = argsList
+		tPlot = (pCity.getX(), pCity.getY())
+		lTriggers = []
+		if tPlot == (70, 49):
+			lTriggers = [(1, 'EVENTTRIGGER_ULITHI_USA'), (2, 'EVENTTRIGGER_ULITHI_UK')]
+		elif tPlot == (78, 38):
+			lTriggers = [(0, 'EVENTTRIGGER_RABAUL')]
+		for iPlayer, szTrigger in lTriggers:
+			if iPlayer == iNewOwner:
+				eTrigger = gc.getInfoTypeForString(szTrigger)
+				if eTrigger >= 0:
+					gc.getPlayer(iNewOwner).trigger(eTrigger)
 
 
 ##	def onBeginPlayerTurn(self, argsList):
@@ -693,6 +1389,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		infoUnit = unit.getUnitClassType()
 		iCivilizationType = player.player.getCivilizationType()
 		iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, unit.getUnitType())
+
+		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
+		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_RECON_PLANE") and gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:
+			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
 
 		# Override for certain units, helps to consolidate naming (optimize ?)
 		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_CARRIER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_CARRIER_2") or infoUnit == gc.getInfoTypeForString("UNITCLASS_SUPERCARRIER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_LIGHT_CARRIER")):
@@ -764,7 +1464,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		if(len(unit.getNameNoDesc()) == 0): # Rename units with no names
 			# Pass the civilization, unit type and counter along to the renamer
-			unit.setName(CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount))
+			szName = CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount)
+			if len(szName) > 0: # an empty name keeps the stock name (build 13)
+				unit.setName(szName)
 		
 
 
@@ -782,7 +1484,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		
 		if(len(pUnit.getNameNoDesc()) == 0):
 			# Pass the civilization and unit type along to the renamer
-			pUnit.setName(CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount))
+			szName = CivSpecificNameUtils.generateCivilizationName(iCivilizationType, infoUnit, iCount)
+			if len(szName) > 0: # an empty name keeps the stock name (build 13)
+				pUnit.setName(szName)
 
 
 

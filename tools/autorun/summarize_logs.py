@@ -1,0 +1,436 @@
+"""Summarise the logs of a WWII in the Pacific+ game run (read-only).
+
+Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
+
+Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
+WW2_Objectives.log and WW2_Captures.log, and from build 23 WW2_AirRaids.log) and the game's PythonDbg.log (from build 23 also
+each nation's economy every turn) / PythonErr.log, and prints a
+Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
+hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
+transports that sailed empty, losses and kills, gold, research and production, nations eliminated, and any Python errors. Missing logs
+are skipped. Nothing is written except the optional output file.
+"""
+
+import collections
+import os
+import re
+import sys
+
+TOP = 8            # items shown per nation in the production table
+IDLE_TURNS = 5     # a stack seen idle on this many turns or more is listed
+EMPTY_TURNS = 5    # a transport seen empty on this many turns or more is listed
+
+RE_KILL = re.compile(r"^PY:Player (\d+) Civilization (.+?) Unit (.+?) was killed by Player (\d+)")
+RE_ALIVE = re.compile(r"^PY:Player (\d+)'s alive status set to: (\d+)")
+RE_ACQUIRED = re.compile(r"^PY:City Acquired and Kept Event: (.+)")
+RE_BUILD = re.compile(r"turn (\d+) player (\d+) city (.+?) builds (.+?) \|")
+RE_IDLE = re.compile(r"turn (\d+) player (\d+) city (.+?) units (\d+) .*?target (\S+) .*?\| did (\w+)")
+RE_TRANSPORT = re.compile(r"turn (\d+) transport (\d+) (.+?) at (-?\d+),(-?\d+) \((.*?)\) cargo (\d+) of (\d+)")
+RE_OBJECTIVE = re.compile(r"turn (\d+) \((.+?)\) objective (.+?) at (\d+),(\d+) owner (\d+) (.*)$")
+RE_CAPTURE = re.compile(r"turn (\d+) \((.+?)\) city (.+?) at (\d+),(\d+) from (\d+) (.+?) to (\d+) (.+?) by (.*)$")
+RE_DECISION = re.compile(r"turn (\d+) transport (\d+) at (-?\d+),(-?\d+) decision (.+?) \| city (.+?) \((-?\d+),(-?\d+)\) \| (.*)$")
+RE_PLAN = re.compile(r"turn (\d+) plan (\d+) target (.+?) at (\d+),(\d+) owner (\d+)")
+RE_TRAINED = re.compile(r"turn (\d+) player (\d+) city (.+?) trained (.+?) \| unitAI (-?\d+) \| of this type on the tile (\d+)")
+RE_AIRRAID = re.compile(r"turn (\d+) player (\d+) (hangar|port) raid by (.+?) from \((-?\d+),(-?\d+)\) on (.+?) \((-?\d+),(-?\d+)\) owner (-?\d+): (intercepted|no target|destroyed|sunk|damaged|miss) (.+?) (-?\d+)%")
+RE_ECONOMY = re.compile(r"^PY:WW2 economy turn (\d+) player (\d+) (.+?) \|(.*)$")
+RE_FIELD = re.compile(r"([a-z]+) (-?\d+)")
+ECONOMY_STEP = 10           # turns between rows of the economy trend tables
+ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
+RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
+GUADALCANAL = (87, 34)
+
+
+def scenario_names():
+    """Player number -> nation name (CivDesc), from the mod's scenario map in PrivateMaps.
+
+    The map lists its players in order, one BeginPlayer block each, so the n-th block is player n.
+    Used so every nation has a name, not only those PythonDbg.log names because they lost a unit.
+    """
+    names = {"18": "Barbarians"}
+    maps = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "PrivateMaps")
+    try:
+        files = sorted(f for f in os.listdir(maps) if f.endswith(".CivBeyondSwordWBSave"))
+    except OSError:
+        return names
+    if not files:
+        return names
+    player = -1
+    with open(os.path.join(maps, files[0]), encoding="latin-1") as f:
+        for line in f:
+            line = line.strip()
+            if line == "BeginPlayer":
+                player += 1
+            elif line.startswith("CivDesc=") and player >= 0:
+                names[str(player)] = line[len("CivDesc="):]
+    return names
+
+
+def read_lines(folder, name):
+    path = os.path.join(folder, name)
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="latin-1") as f:
+        return f.read().splitlines()
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    folder = sys.argv[1]
+    out = []
+    w = out.append
+
+    names = scenario_names()  # player number -> nation name; PythonDbg.log can correct it below
+
+    def who(p):
+        return "%s (%s)" % (names.get(p, "player"), p) if p in names else "player %s" % p
+
+    dbg = read_lines(folder, "PythonDbg.log") or []
+    losses = collections.Counter()
+    kills = collections.Counter()
+    lost_types = collections.defaultdict(collections.Counter)
+    acquired = []
+    dead = []
+    for line in dbg:
+        m = RE_KILL.match(line)
+        if m:
+            loser, civ, unit, killer = m.group(1), m.group(2), m.group(3), m.group(4)
+            names[loser] = civ
+            losses[loser] += 1
+            kills[killer] += 1
+            lost_types[loser][unit] += 1
+            continue
+        m = RE_ALIVE.match(line)
+        if m and m.group(2) == "0":
+            dead.append(m.group(1))
+            continue
+        m = RE_ACQUIRED.match(line)
+        if m:
+            acquired.append(m.group(1).strip())
+
+    prod = read_lines(folder, "WW2_Production.log")
+    idle = read_lines(folder, "WW2_IdleStacks.log")
+    trans = read_lines(folder, "WW2_Transports.log")
+
+    turns = set()
+    builds = collections.defaultdict(collections.Counter)
+    trained = collections.defaultdict(collections.Counter)  # build 22: units that actually came out
+    trained_where = collections.defaultdict(collections.Counter)  # (player, unit) -> city
+    for line in prod or []:
+        m = RE_BUILD.search(line)
+        if m:
+            turns.add(int(m.group(1)))
+            builds[m.group(2)][m.group(4).strip()] += 1
+            continue
+        m = RE_TRAINED.search(line)
+        if m:
+            turns.add(int(m.group(1)))
+            trained[m.group(2)][m.group(4).strip()] += 1
+            trained_where[(m.group(2), m.group(4).strip())][m.group(3).strip()] += 1
+
+    w("# Run summary: %s" % os.path.abspath(folder))
+    w("")
+    if turns:
+        w("Turns in the production log: %d to %d." % (min(turns), max(turns)))
+        w("")
+
+    # build 21: victory cities and Guadalcanal (WW2_Objectives.log, one line per victory city per turn)
+    obj = read_lines(folder, "WW2_Objectives.log")
+    owners = collections.defaultdict(dict)  # (x, y) -> {turn: (owner, name, date, city)}
+    for line in obj or []:
+        m = RE_OBJECTIVE.search(line)
+        if m:
+            t = int(m.group(1))
+            owners[(int(m.group(4)), int(m.group(5)))][t] = (m.group(6), m.group(7).strip(), m.group(2), m.group(3))
+    if obj is None:
+        w("Guadalcanal at the end: unknown (WW2_Objectives.log not found; it needs the build 21 DLL and logging on).")
+    elif GUADALCANAL not in owners:
+        w("Guadalcanal at the end: not in WW2_Objectives.log (razed, or no city at 87,34).")
+    else:
+        hist = owners[GUADALCANAL]
+        last = max(hist)
+        owner, oname, date = hist[last][0], hist[last][1], hist[last][2]
+        since = last
+        for t in sorted(hist, reverse=True):
+            if hist[t][0] != owner:
+                break
+            since = t
+        w("Guadalcanal at the end (turn %d, %s): owner %s (%s), since turn %d (%s)." % (
+            last, date, oname, owner, since, hist[since][2]))
+    w("")
+    if owners:
+        w("## Victory cities at the end (WW2_Objectives.log)")
+        w("")
+        w("| City | Plot | Owner at the end | Since turn | Owners during the run |")
+        w("|---|---|---|---:|---|")
+        for xy in sorted(owners):
+            hist = owners[xy]
+            last = max(hist)
+            owner = hist[last][0]
+            since = last
+            for t in sorted(hist, reverse=True):
+                if hist[t][0] != owner:
+                    break
+                since = t
+            seq = []
+            for t in sorted(hist):
+                if not seq or seq[-1] != hist[t][1]:
+                    seq.append(hist[t][1])
+            w("| %s | %d,%d | %s | %d | %s |" % (hist[last][3], xy[0], xy[1], hist[last][1], since, " > ".join(seq)))
+        w("")
+
+    # build 21: every city that changed hands (WW2_Captures.log)
+    cap = read_lines(folder, "WW2_Captures.log")
+    if cap is not None:
+        w("## Cities that changed hands (WW2_Captures.log)")
+        rows = [RE_CAPTURE.search(l) for l in cap]
+        rows = [m for m in rows if m]
+        if not rows:
+            w("None.")
+        else:
+            w("")
+            w("| Turn | Date | City | Plot | From | To | How |")
+            w("|---:|---|---|---|---|---|---|")
+            for m in rows:
+                w("| %s | %s | %s | %s,%s | %s | %s | %s |" % (m.group(1), m.group(2), m.group(3), m.group(4), m.group(5),
+                  m.group(7).strip(), m.group(9).strip(), m.group(10).strip()))
+        w("")
+
+    # Python errors first: they matter most
+    err = read_lines(folder, "PythonErr.log")
+    w("## Python errors")
+    if err is None:
+        w("PythonErr.log not found.")
+    elif not any(l.strip() for l in err):
+        w("None (PythonErr.log is empty).")
+    else:
+        w("PythonErr.log has %d lines. First 40:" % len(err))
+        w("```")
+        out.extend(err[:40])
+        w("```")
+    w("")
+
+    w("## Losses and kills (PythonDbg.log)")
+    if not losses and not kills:
+        w("No unit losses logged.")
+    else:
+        w("| Nation | Units lost | Units killed | Most lost |")
+        w("|---|---:|---:|---|")
+        for p in sorted(set(losses) | set(kills), key=lambda x: int(x)):
+            top = ", ".join("%s %d" % (u, n) for u, n in lost_types[p].most_common(3))
+            w("| %s | %d | %d | %s |" % (who(p), losses[p], kills[p], top))
+    w("")
+    if acquired:
+        w("Cities taken and kept (%d): %s." % (len(acquired), ", ".join(acquired)))
+        w("")
+    if dead:
+        w("Nations eliminated: %s." % ", ".join(who(p) for p in dead))
+        w("")
+
+    w("## Economy (PythonDbg.log, build 23)")
+    economy = collections.defaultdict(dict)  # player -> turn -> fields
+    for line in dbg:
+        m = RE_ECONOMY.match(line)
+        if m:
+            names.setdefault(m.group(2), m.group(3))
+            economy[m.group(2)][int(m.group(1))] = dict((k, int(v)) for k, v in RE_FIELD.findall(m.group(4)))
+    if not economy:
+        w("No economy lines logged (they start with the build 23 Python of 12 Dec 2026).")
+    else:
+        w("End-of-turn figures: gold in the treasury, net gold per turn, beakers per turn, production of all cities.")
+        w("")
+        w("| Nation | Turns | Gold | Lowest gold | Net gold/turn | Turns losing gold | Tax / science | Beakers | Production | Cities | Units | Turns on strike |")
+        w("|---|---|---|---|---|---:|---|---|---|---|---|---:|")
+        for p in sorted(economy, key=lambda x: int(x)):
+            t = economy[p]
+            a, b = t[min(t)], t[max(t)]
+            low = min(t, key=lambda k: t[k].get("gold", 0))
+            arrow = lambda k: "%d -> %d" % (a.get(k, 0), b.get(k, 0))
+            w("| %s | %d-%d | %s | %d (T%d) | %s | %d | %d%% / %d%% | %s | %s | %s | %s | %d |" % (
+                who(p), min(t), max(t), arrow("gold"), t[low].get("gold", 0), low, arrow("net"),
+                sum(1 for k in t if t[k].get("net", 0) < 0), b.get("tax", 0), b.get("science", 0),
+                arrow("beakers"), arrow("production"), arrow("cities"), arrow("units"),
+                sum(t[k].get("strike", 0) for k in t)))
+        for p in ECONOMY_TREND:
+            t = economy.get(p)
+            if not t:
+                continue
+            w("")
+            w("%s by turn:" % who(p))
+            w("")
+            w("| Turn | Gold | Net | Income | Costs (units, cities) | Tax / science | Beakers | Commerce | Production | Cities | Pop | Units |")
+            w("|---:|---:|---:|---:|---|---|---:|---:|---:|---:|---:|---:|")
+            first, last = min(t), max(t)
+            for turn in sorted(k for k in t if (k - first) % ECONOMY_STEP == 0 or k == last):
+                e = t[turn]
+                g = lambda k: e.get(k, 0)
+                w("| %d | %d | %+d | %d | %d (%d, %d) | %d%% / %d%% | %d | %d | %d | %d | %d | %d |" % (
+                    turn, g("gold"), g("net"), g("income"), g("costs"), g("unitcost"), g("citycost"),
+                    g("tax"), g("science"), g("beakers"), g("commerce"), g("production"),
+                    g("cities"), g("pop"), g("units")))
+    w("")
+
+    w("## Production (WW2_Production.log)")
+    if prod is None:
+        w("WW2_Production.log not found.")
+    elif not builds:
+        w("No production choices logged.")
+    else:
+        for p in sorted(builds, key=lambda x: int(x)):
+            total = sum(builds[p].values())
+            top = ", ".join("%s %d" % (b, n) for b, n in builds[p].most_common(TOP))
+            w("- **%s**: %d choices. %s" % (who(p), total, top))
+        w("")
+        w("New choices only: a city that keeps building the same item logs \"keeps\" (build 22) and is not counted.")
+    if trained:
+        w("")
+        w("Units actually finished (build 22 \"trained\" lines):")
+        w("")
+        for p in sorted(trained, key=lambda x: int(x)):
+            total = sum(trained[p].values())
+            top = ", ".join("%s %d" % (b, n) for b, n in trained[p].most_common(TOP))
+            w("- **%s**: %d units. %s" % (who(p), total, top))
+        for (p, unit), cities in sorted(trained_where.items()):
+            if p == "1" and unit == "Garrison":
+                w("- AI USA Garrisons by city: %s" % ", ".join("%s %d" % kv for kv in cities.most_common(10)))
+    w("")
+
+    w("## Idle stacks (WW2_IdleStacks.log)")
+    if idle is None:
+        w("WW2_IdleStacks.log not found.")
+    else:
+        stacks = {}
+        for line in idle:
+            m = RE_IDLE.search(line)
+            if not m:
+                continue
+            key = (m.group(2), m.group(3))
+            s = stacks.setdefault(key, {"turns": set(), "max": 0, "first": None, "last": None,
+                                        "did": collections.Counter(), "target": collections.Counter()})
+            t = int(m.group(1))
+            s["turns"].add(t)
+            s["max"] = max(s["max"], int(m.group(4)))
+            s["first"] = t if s["first"] is None else min(s["first"], t)
+            s["last"] = t if s["last"] is None else max(s["last"], t)
+            s["did"][m.group(6)] += 1
+            s["target"][m.group(5)] += 1
+        listed = [(k, s) for k, s in stacks.items() if len(s["turns"]) >= IDLE_TURNS]
+        if not listed:
+            w("No stack was logged on %d or more turns." % IDLE_TURNS)
+        else:
+            w("Stacks logged on %d or more turns:" % IDLE_TURNS)
+            w("")
+            w("| Nation | City | Turns logged | First-last | Most units | Did | Target |")
+            w("|---|---|---:|---|---:|---|---|")
+            for (p, city), s in sorted(listed, key=lambda x: -len(x[1]["turns"])):
+                did = ", ".join("%s %d" % kv for kv in s["did"].most_common())
+                tgt = ", ".join("%s %d" % kv for kv in s["target"].most_common(2))
+                w("| %s | %s | %d | %d-%d | %d | %s | %s |" % (who(p), city, len(s["turns"]),
+                  s["first"], s["last"], s["max"], did, tgt))
+    w("")
+
+    # build 21: the AI US invasion plan and transport decisions
+    if trans is not None:
+        plans = collections.Counter()
+        first_plan = {}
+        decisions = collections.Counter()
+        strikes = []
+        for line in trans:
+            m = RE_PLAN.search(line)
+            if m:
+                if m.group(2) == "0":
+                    plans[m.group(3)] += 1
+                    first_plan.setdefault(m.group(3), int(m.group(1)))
+                continue
+            m = RE_DECISION.search(line)
+            if m:
+                kind = m.group(5).split(" (")[0]
+                decisions[kind] += 1
+                if kind.startswith("strike") or kind.startswith("assault sails"):
+                    strikes.append("turn %s: %s | %s | %s" % (m.group(1), m.group(5), m.group(6), m.group(9)))
+        if plans or decisions:
+            w("## AI US invasions (WW2_Transports.log)")
+            if plans:
+                w("First target, by number of turns: %s." % ", ".join("%s %d (from turn %d)" % (c, n, first_plan[c]) for c, n in plans.most_common(5)))
+            if decisions:
+                w("Transport decisions: %s." % ", ".join("%s %d" % kv for kv in decisions.most_common()))
+            airlifts = collections.Counter()
+            for line in trans:
+                m = RE_AIRLIFT.search(line)
+                if m:
+                    airlifts[m.group(7).strip()] += 1
+            if airlifts:
+                w("Airlifts by destination: %s." % ", ".join("%s %d" % kv for kv in airlifts.most_common(10)))
+            if strikes:
+                w("")
+                w("Groups that sailed (first 25; strike numbers: loaded units in port, units wanted, turns waited; assault numbers: cargo, ships in the stack, warships):")
+                w("")
+                for s in strikes[:25]:
+                    w("- " + s)
+            w("")
+
+    w("## Transports (WW2_Transports.log)")
+    if trans is None:
+        w("WW2_Transports.log not found.")
+    else:
+        empty_turns = collections.defaultdict(set)
+        seen = {}
+        n_empty = n_loaded = 0
+        for line in trans:
+            m = RE_TRANSPORT.search(line)
+            if not m:
+                continue
+            tid, name, cargo = m.group(2), m.group(3), int(m.group(7))
+            seen[tid] = name
+            if cargo == 0:
+                n_empty += 1
+                empty_turns[tid].add(int(m.group(1)))
+            else:
+                n_loaded += 1
+        w("%d transports logged; %d lines with cargo, %d empty." % (len(seen), n_loaded, n_empty))
+        listed = [(tid, ts) for tid, ts in empty_turns.items() if len(ts) >= EMPTY_TURNS]
+        if listed:
+            w("")
+            w("Empty on %d or more turns:" % EMPTY_TURNS)
+            w("")
+            for tid, ts in sorted(listed, key=lambda x: -len(x[1]))[:20]:
+                w("- %s (id %s): empty on %d turns, %d-%d" % (seen[tid], tid, len(ts), min(ts), max(ts)))
+    w("")
+
+    raids = read_lines(folder, "WW2_AirRaids.log")
+    w("## Hangar and Port raids (WW2_AirRaids.log, build 23)")
+    if raids is None:
+        w("WW2_AirRaids.log not found (no raid flown, or a build before 23).")
+    else:
+        outcomes = collections.defaultdict(collections.Counter)   # (player, kind) -> outcome counts
+        targets = collections.defaultdict(collections.Counter)    # (player, kind) -> target city counts
+        first = {}
+        for line in raids:
+            m = RE_AIRRAID.search(line)
+            if not m:
+                continue
+            key = (m.group(2), m.group(3))
+            outcomes[key][m.group(11)] += 1
+            targets[key][m.group(7).strip()] += 1
+            first.setdefault(key, int(m.group(1)))
+        if not outcomes:
+            w("No raids logged.")
+        for key in sorted(outcomes, key=lambda k: (int(k[0]), k[1])):
+            c = outcomes[key]
+            w("- %s, %s raids: %d (first on turn %d): %s. Main targets: %s." % (
+                who(key[0]), key[1], sum(c.values()), first[key],
+                ", ".join("%s %d" % kv for kv in c.most_common()),
+                ", ".join("%s %d" % kv for kv in targets[key].most_common(5))))
+    w("")
+
+    text = "\n".join(out)
+    if len(sys.argv) > 2:
+        with open(sys.argv[2], "w", encoding="utf-8", newline="\r\n") as f:
+            f.write(text + "\n")
+    sys.stdout.write(text + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

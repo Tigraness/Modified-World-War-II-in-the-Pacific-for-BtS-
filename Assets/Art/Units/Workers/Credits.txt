@@ -1,0 +1,5 @@
+Worker art for WWII in the Pacific+ (build 12)
+- ModernWorker.nif: Firaxis (stock Beyond the Sword modern worker), used for the UK, Grey and Seabees workers.
+- Asian.nif and modernworker_asian_128.dds: "Asian Worker (Modern)" by Chuggi (CivFanatics), used for Chinese and Siamese workers and, recoloured, for the Korean Laborers.
+- UK and Grey textures: reskins of the stock worker shipped in the "WW II December 1941" mod; original artist not named there.
+- Seabees (olive drab) and Korean Laborers (dirty grey) textures: recoloured for this mod (Claude, for Tigranes).

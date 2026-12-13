@@ -7,6 +7,9 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - `Assets/XML`, `Assets/Python`: game rules, units, events. Editable without compiling.
 - `Assets/CvGameCoreDLL.dll`: custom game DLL (see below).
 - `PrivateMaps/*.CivBeyondSwordWBSave`: scenario maps (WorldBuilder text format).
+- `MAP_REFERENCE.md`: map size, landmasses, every city and resource with coordinates, gold review.
+  Check it first whenever map positions come up, and regenerate it with
+  `tools/map-reference/make_map_reference.py` whenever the map changes.
 - `Resource/`: interface theme. `Readme.txt`: original mod readme.
 
 ## The DLL
@@ -24,10 +27,54 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   branch; keep `main` playable.
 
 ## Building (cloud, Linux)
-- `tools/setup-wine.sh` installs WineHQ stable (11.x). Ubuntu's own wine 9.0 package
-  crashes at startup in the cloud VM ("free(): invalid pointer"), so use WineHQ.
-- Still to add: VC++ Toolkit 2003 + Platform SDK under Wine, Boost 1.32 and Python 2.4
-  from the BtS SDK, and a makefile (Dawn of Civilization's is a reference).
+- `tools/setup-wine.sh`: Ubuntu's wine 9.0. It only crashed ("free(): invalid pointer")
+  because /run/user/<uid> was missing; the script creates it. dl.winehq.org and
+  forums.civfanatics.com are blocked from the cloud; SourceForge and GitHub clones work.
+- `tools/setup-toolchain.sh`: VC++ Toolkit 2003 + Windows SDK (unpacked from the
+  SourceForge Civ4 SDK installer), Boost 1.32 and Python 2.4, into ~/civ4sdk.
+- `tools/compat/sal.h`: empty SAL macros so VC 7.1 can read the newer SDK headers.
+- `tools/build-dll.sh CvGameCoreDLL <out>`: Release build, about 1-2 minutes.
+- `CvGameCoreDLL/` (branch dcm-2.6-rebuild): stock 3.19 source + DCM 2.6's 13 changed
+  files, each committed unmodified. Builds with 0 errors/warnings; the DLL is within
+  4 KB of DCM's own and imports the same libraries.
+
+## DCM 2.6 and the mod's XML
+- Missions, interface modes, game options and player options are matched to the DLL's enums by
+  position in the XML, not by name. After any enum change, diff the XML order against CvEnums.h.
+- The mod carries DCM 2.6's CIV4GameOptionInfos/CIV4PlayerOptionInfos; maps must list
+  Option=GAMEOPTION_DCM_AIRBOMBING and GAMEOPTION_DCM_RANGE_BOMBARD.
+- Bombing-rule percentages are WW2_* defines in Assets/XML/GlobalDefinesAlt.xml, read through
+  getWW2Define() at the top of CvUnit.cpp. Rule text lives in Civ4GameText_WW2_Plus.xml.
+- "Complete List of New Features.txt" (repo root) lists every rule; keep it current.
+
+## Autoruns (Windows, real game)
+- User folder is OneDrive: `%USERPROFILE%\OneDrive\Documents\My Games\Beyond the Sword` (ini, Logs, Saves).
+- `tools/autorun/Start-Autorun.ps1 -Turns 10 -Save "<name in Saves\single>"`: fully hands-free (tested
+  12 Dec 2026). It writes autorun.txt (`turns=N`, `load=<save>`), sets SkipMainMenu = 1 and
+  ForceScenario = Pacific War+.CivBeyondSwordWBSave in the mod ini (backup `*.ini.autorun-backup`) with
+  a map copy in a temporary `PublicMaps\`, starts the game with `mod="\WWII in the Pacific+"` and sends
+  Enter to the one-button menu (PLAY NOW!). The scenario starts, onGameStart sees the load line and skips
+  the scenario start-up, and the mod loads the save with `CyInterface().exitingToMainMenu(<save>, False)`;
+  the ini and map copy are put back as soon as the status file has a line, and again when the script
+  ends. Then it waits for "done <turn>", closes the game it started, and copies Logs, the final autosave
+  and summary.md into `My Games\Beyond the Sword\Autoruns\`. Without -Save the user loads the save from
+  the menu. Run it with `powershell -ExecutionPolicy Bypass -File ...` (execution policy is the default).
+- What failed (12 Dec 2026): a save path given at start-up is ignored, with or without the mod (also with
+  `Mod =` set in the ini); `/fxsload=` failed even on the scenario map; QuickStart = 1 still showed the
+  main menu; ForceScenario with a `PrivateMaps\` path read as "" (it must be a bare name in PublicMaps).
+  `mod=` takes "\<folder>": the game drops the value's first character.
+- Autosaves: with -TargetTurn (or -NewGame) the launcher sets AutoSaveInterval to the target turn for the
+  run (the game autosaves turns that are multiples of it), so the only autosave is the final turn; the ini
+  is put back byte for byte after the game closes. AutoSaveInterval = 0 or Quick Save (Python doControl,
+  Shift+F5) gave no final save. -Turns from a save still needs AutoSaveInterval = 1.
+- Needs CheatCode set in CivilizationIV.ini; HidePythonExceptions = 1 keeps
+  error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
+- `Run Autorun.cmd` (mod root): double-click; asks for a number of turns and a save, runs Start-Autorun.ps1.
+  The user does not use PowerShell directly.
+- `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
+- Economy data (build 23): ww2LogEconomy in CvWWIIEventManager.py prints a "PY:WW2 economy turn ..." line per
+  living nation each game turn into PythonDbg.log; the summary's Economy section reads it. The WW2_*.log
+  files come from the DLL and cover only the AI Allies (WW2_Production.log has no Japan lines).
 
 ## Working rules
 - Commit the unmodified original before changing anything; one fix per commit, with a

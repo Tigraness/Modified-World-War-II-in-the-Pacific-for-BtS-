@@ -134,6 +134,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_REMOVE_JUNGLE</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
@@ -402,6 +406,10 @@
 				</Build>
 				<Build>
 					<BuildType>BUILD_FORT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
@@ -6015,7 +6023,7 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
 				<FreePromotion>
-					<PromotionType>PROMOTION_MARCH</PromotionType>
+					<PromotionType>PROMOTION_WW2_BOX_DEFENSE</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -6209,7 +6217,7 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
 				<FreePromotion>
-					<PromotionType>PROMOTION_MARCH</PromotionType>
+					<PromotionType>PROMOTION_WW2_BOX_DEFENSE</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -6399,7 +6407,7 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
 				<FreePromotion>
-					<PromotionType>PROMOTION_MARCH</PromotionType>
+					<PromotionType>PROMOTION_WW2_BOX_DEFENSE</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -8808,7 +8816,7 @@
 			<bInvisible>0</bInvisible>
 			<bFirstStrikeImmune>0</bFirstStrikeImmune>
 			<bNoDefensiveBonus>0</bNoDefensiveBonus>
-			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bIgnoreBuildingDefense>0</bIgnoreBuildingDefense>
 			<bCanMoveImpassable>0</bCanMoveImpassable>
 			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
 			<bFlatMovementCost>0</bFlatMovementCost>
@@ -11833,7 +11841,7 @@
 			<DefaultUnitAI>UNITAI_CITY_SPECIAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>Garrison '41</Description>
+			<Description>Garrison</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -11871,11 +11879,8 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
+			<!-- WWII in the Pacific+ (Tigranes, build 18): no longer upgrades to the Fukkaku Garrison -->
 			<UnitClassUpgrades>
-				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_MACHINE_GUN_2</UnitClassUpgradeType>
-					<bUnitClassUpgrade>1</bUnitClassUpgrade>
-				</UnitClassUpgrade>
 			</UnitClassUpgrades>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
@@ -12028,9 +12033,9 @@
 			<DefaultUnitAI>UNITAI_CITY_SPECIAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>Garrison '44</Description>
-			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
+			<Description>Fukkaku Garrison</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -12093,7 +12098,7 @@
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<StateReligion>NONE</StateReligion>
-			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqReligion>RELIGION_JUDAISM</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
 			<PrereqTech>TECH_ASSAULT_RIFLES</PrereqTech>
@@ -12190,7 +12195,7 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_FUKKAKU</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -12220,7 +12225,7 @@
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_SIEGE</Combat>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_ATTACK_CITY</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COLLATERAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ARTILLERY</Description>
@@ -12271,7 +12276,7 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
-					<bUnitAI>1</bUnitAI>
+					<bUnitAI>0</bUnitAI>
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
@@ -12398,6 +12403,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MOBILE_ARTILLERY</Class>
@@ -12407,7 +12413,7 @@
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_SIEGE</Combat>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_ATTACK_CITY</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COLLATERAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Self-Propelled Artillery</Description>
@@ -12457,7 +12463,7 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
-					<bUnitAI>1</bUnitAI>
+					<bUnitAI>0</bUnitAI>
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
@@ -12589,6 +12595,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_WORKBOAT</Class>
@@ -12652,7 +12659,24 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
-			<NotUnitAIs/>
+			<NotUnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_SEA</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_RESERVE_SEA</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ESCORT_SEA</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_PIRATE_SEA</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</NotUnitAIs>
 			<Builds>
 				<Build>
 					<BuildType>BUILD_FISHING_BOATS</BuildType>
@@ -12807,7 +12831,7 @@
 			<bMilitaryHappiness>0</bMilitaryHappiness>
 			<bMilitarySupport>1</bMilitarySupport>
 			<bMilitaryProduction>1</bMilitaryProduction>
-			<bPillage>1</bPillage>
+			<bPillage>0</bPillage>
 			<bSpy>0</bSpy>
 			<bSabotage>0</bSabotage>
 			<bDestroy>0</bDestroy>
@@ -12985,7 +13009,7 @@
 			<bMilitaryHappiness>0</bMilitaryHappiness>
 			<bMilitarySupport>1</bMilitarySupport>
 			<bMilitaryProduction>1</bMilitaryProduction>
-			<bPillage>1</bPillage>
+			<bPillage>0</bPillage>
 			<bSpy>0</bSpy>
 			<bSabotage>0</bSabotage>
 			<bDestroy>0</bDestroy>
@@ -13351,6 +13375,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_DESTROYER_2</Class>
@@ -13561,6 +13586,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CRUISER</Class>
@@ -13749,6 +13775,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CRUISER_2</Class>
@@ -13938,6 +13965,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -14126,6 +14154,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -14314,6 +14343,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -14502,6 +14532,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -14690,6 +14721,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -14878,6 +14910,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -15071,6 +15104,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -15259,6 +15293,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -15452,6 +15487,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -15640,6 +15676,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -15833,6 +15870,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -16021,6 +16059,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -16214,6 +16253,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SUBMARINE</Class>
@@ -19144,12 +19184,7 @@
 			<bSuicide>0</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
-			<UnitClassUpgrades>
-				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_FIGHTER</UnitClassUpgradeType>
-					<bUnitClassUpgrade>1</bUnitClassUpgrade>
-				</UnitClassUpgrade>
-			</UnitClassUpgrades>
+			<UnitClassUpgrades/>
 			<UnitClassTargets/>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -19452,6 +19487,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -19629,6 +19665,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -19724,7 +19761,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>7</iAirRange>
+			<iAirRange>5</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -19806,6 +19843,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -19983,6 +20021,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -20078,7 +20117,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>7</iAirRange>
+			<iAirRange>5</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -20160,6 +20199,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -20337,6 +20377,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -20514,6 +20555,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -20691,6 +20733,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -20868,6 +20911,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -21045,6 +21089,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -21159,7 +21204,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>14</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -21222,6 +21267,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -21399,6 +21445,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -21494,7 +21541,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>15</iAirRange>
+			<iAirRange>9</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -21576,6 +21623,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -21671,7 +21719,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>20</iAirRange>
+			<iAirRange>12</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -21753,6 +21801,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -21848,7 +21897,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>13</iAirRange>
+			<iAirRange>10</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -21930,6 +21979,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -22025,7 +22075,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>15</iAirRange>
+			<iAirRange>9</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -22107,6 +22157,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -22284,6 +22335,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -22462,6 +22514,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -22639,6 +22692,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -22816,6 +22870,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -22993,6 +23048,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -23170,6 +23226,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -23269,7 +23326,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>16</iAirRange>
+			<iAirRange>13</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -23351,6 +23408,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -23465,7 +23523,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>9</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -23528,6 +23586,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -23709,6 +23768,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -23808,7 +23868,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>10</iAirRange>
+			<iAirRange>9</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -23827,7 +23887,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>16</iAirCombat>
+			<iAirCombat>14</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -23890,6 +23950,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -23989,7 +24050,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>19</iAirRange>
+			<iAirRange>11</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -24008,7 +24069,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>13</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24071,6 +24132,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -24189,7 +24251,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>13</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24252,6 +24314,371 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_CV_FIGHTER_3</Class>
+			<Type>UNIT_CV_FIGHTER_3</Type>
+			<UniqueNames/>
+			<Special>SPECIALUNIT_CV_FIGHTER</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_DEFENSE_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>NONE</SeeInvisible>
+			<Description>Carrier Fighter III</Description>
+			<Civilopedia>TXT_KEY_UNIT_FIGHTER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_DEFENSE_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CARRIER_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_SUPERCHARGED_ENGINES</PrereqTech>
+			<TechTypes>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>180</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>8</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>15</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>100</iInterceptionProbability>
+			<iEvasionProbability>0</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods/>
+			<BonusProductionModifiers/>
+			<iBombRate>2</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>3</iAsset>
+			<iPower>13</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_FIGHTER</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_CV_FIGHTER_3</Class>
+			<Type>UNIT_HELLCAT</Type>
+			<UniqueNames/>
+			<Special>SPECIALUNIT_CV_FIGHTER</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_DEFENSE_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>NONE</SeeInvisible>
+			<Description>F6F Hellcat</Description>
+			<Civilopedia>TXT_KEY_UNIT_HELLCAT_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_HELLCAT_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_DEFENSE_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CARRIER_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_SUPERCHARGED_ENGINES</PrereqTech>
+			<TechTypes>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>190</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>10</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>16</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>100</iInterceptionProbability>
+			<iEvasionProbability>0</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods/>
+			<BonusProductionModifiers/>
+			<iBombRate>6</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>3</iAsset>
+			<iPower>14</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HELLCAT</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -24264,7 +24691,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Dive Bomber I</Description>
 			<Civilopedia>TXT_KEY_UNIT_DIVE_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -24405,15 +24832,19 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER_2</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<UnitClassType>UNITCLASS_MODERN_CARRIER</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -24462,6 +24893,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER</Class>
@@ -24473,7 +24905,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>SBD Dauntless</Description>
 			<Civilopedia>TXT_KEY_UNIT_DAUNTLESS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -24614,15 +25046,19 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER_2</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<UnitClassType>UNITCLASS_MODERN_CARRIER</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -24671,6 +25107,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER</Class>
@@ -24682,7 +25119,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>D3A Val</Description>
 			<Civilopedia>TXT_KEY_UNIT_VAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -24827,15 +25264,19 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER_2</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<UnitClassType>UNITCLASS_MODERN_CARRIER</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -24884,6 +25325,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER_II</Class>
@@ -24895,7 +25337,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Dive Bomber II</Description>
 			<Civilopedia>TXT_KEY_UNIT_DIVE_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25040,15 +25482,19 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER_2</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<UnitClassType>UNITCLASS_MODERN_CARRIER</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -25097,6 +25543,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER_II</Class>
@@ -25108,7 +25555,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>SB2C Helldiver</Description>
 			<Civilopedia>TXT_KEY_UNIT_SB2C_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25253,15 +25700,19 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER_2</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<UnitClassType>UNITCLASS_MODERN_CARRIER</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -25310,6 +25761,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_NAVAL_BOMBER_II</Class>
@@ -25321,7 +25773,7 @@
 			<Domain>DOMAIN_AIR</Domain>
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>D4Y Judy</Description>
 			<Civilopedia>TXT_KEY_UNIT_JUDY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Strategy>
@@ -25466,15 +25918,19 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRIER_2</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<UnitClassType>UNITCLASS_MODERN_CARRIER</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
 					<iUnitClassMod>50</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -25523,6 +25979,7 @@
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_TORPEDO_BOMBER</Class>
@@ -26723,7 +27180,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>0</iCombatLimit>
-			<iAirCombat>8</iAirCombat>
+			<iAirCombat>10</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -26793,6 +27250,223 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_AVENGER</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_TORPEDO_BOMBER_II</Class>
+			<Type>UNIT_TARPON</Type>
+			<UniqueNames/>
+			<Special>SPECIALUNIT_CV_FIGHTER</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<Description>Tarpon</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_TARPON_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_TARPON_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_CARRIER_2</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+			</UnitClassTargets>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CARRIER_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs>
+			</NotUnitAIs>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_REINFORCED_CARRIER_DECKS</PrereqTech>
+			<TechTypes>
+				<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>130</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>10</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>10</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>15</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
+					<iUnitClassMod>50</iUnitClassMod>
+				</UnitClassAttackMod>
+			</UnitClassAttackMods>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods>
+				<DomainMod>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iDomainMod>100</iDomainMod>
+				</DomainMod>
+				<DomainMod>
+					<DomainType>DOMAIN_LAND</DomainType>
+					<iDomainMod>-50</iDomainMod>
+				</DomainMod>
+			</DomainMods>
+			<BonusProductionModifiers/>
+			<iBombRate>4</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>3</iAsset>
+			<iPower>15</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_TARPON</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
@@ -27031,6 +27705,189 @@
 			<Class>UNITCLASS_RECON_PLANE</Class>
 			<Type>UNIT_RECON_PLANE</Type>
 			<UniqueNames/>
+			<Special>NONE</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<Description>PBY Catalina</Description>
+			<Civilopedia>TXT_KEY_UNIT_CATALINA_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs>
+			</NotUnitAIs>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>NONE</PrereqBuilding>
+			<PrereqTech>TECH_FLIGHT</PrereqTech>
+			<TechTypes/>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>100</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>14</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>6</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>10</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods>
+				<DomainMod>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iDomainMod>50</iDomainMod>
+				</DomainMod>
+				<DomainMod>
+					<DomainType>DOMAIN_LAND</DomainType>
+					<iDomainMod>-90</iDomainMod>
+				</DomainMod>
+			</DomainMods>
+			<BonusProductionModifiers/>
+			<iBombRate>0</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>3</iAsset>
+			<iPower>15</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PBY_CATALINA</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>0</bDCMAirBomb4>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_RECON_PLANE</Class>
+			<Type>UNIT_JAKE</Type>
+			<UniqueNames/>
 			<Special>SPECIALUNIT_CV_FIGHTER</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_AIR</Combat>
@@ -27038,8 +27895,8 @@
 			<DefaultUnitAI>UNITAI_CARRIER_AIR</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
-			<Description>Maritime Patrol Aircraft</Description>
-			<Civilopedia>TXT_KEY_UNIT_PATROL_PLANE_PEDIA</Civilopedia>
+			<Description>E13A1 Jake</Description>
+			<Civilopedia>TXT_KEY_UNIT_JAKE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -27121,7 +27978,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>14</iAirRange>
+			<iAirRange>9</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -27400,6 +28257,7 @@
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
 		<UnitInfo>
@@ -27579,10 +28437,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -27726,7 +28585,7 @@
 			<DomainMods>
 				<DomainMod>
 					<DomainType>DOMAIN_SEA</DomainType>
-					<iDomainMod>-50</iDomainMod>
+					<iDomainMod>0</iDomainMod>
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
@@ -27761,10 +28620,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -27943,10 +28803,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_LIGHT_BOMBER</Class>
@@ -28125,13 +28986,14 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_LIGHT_BOMBER</Class>
+			<Class>UNITCLASS_GROUND_ATTACK</Class>
 			<Type>UNIT_STURMOVIK</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -28142,8 +29004,8 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Il-2 Sturmovik</Description>
-			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_UNIT_WW2_IL2_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_IL2_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -28303,10 +29165,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -28485,10 +29348,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -28503,7 +29367,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>B-17 Flying Fortress</Description>
 			<Civilopedia>TXT_KEY_UNIT_B17_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_B17_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -28667,10 +29531,194 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_BOMBER</Class>
+			<Type>UNIT_B24</Type>
+			<UniqueNames/>
+			<Special>NONE</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>NONE</SeeInvisible>
+			<Description>B-24 Liberator</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_B24_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_B24_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+			<TechTypes>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>225</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>22</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>13</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>10</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>50</iCollateralDamage>
+			<iCollateralDamageLimit>50</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>5</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods>
+				<DomainMod>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iDomainMod>-25</iDomainMod>
+				</DomainMod>
+			</DomainMods>
+			<BonusProductionModifiers/>
+			<iBombRate>12</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>4</iAsset>
+			<iPower>16</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_B24</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>1</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -28765,7 +29813,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>26</iAirRange>
+			<iAirRange>20</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -28814,11 +29862,11 @@
 			<DomainMods>
 				<DomainMod>
 					<DomainType>DOMAIN_SEA</DomainType>
-					<iDomainMod>-50</iDomainMod>
+					<iDomainMod>0</iDomainMod>
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
-			<iBombRate>12</iBombRate>
+			<iBombRate>8</iBombRate>
 			<iBombardRate>0</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
 			<DomainCargo>NONE</DomainCargo>
@@ -28849,10 +29897,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -29031,13 +30080,14 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_BOMBER</Class>
+			<Class>UNITCLASS_LIGHT_BOMBER</Class>
 			<Type>UNIT_PE2</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -29048,8 +30098,8 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Pe-2</Description>
-			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_UNIT_WW2_PE2_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_PE2_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -29111,7 +30161,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
-			<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes>
 				<PrereqTech>NONE</PrereqTech>
 				<PrereqTech>NONE</PrereqTech>
@@ -29122,7 +30172,7 @@
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
-			<iCost>200</iCost>
+			<iCost>160</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -29182,7 +30232,7 @@
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
-			<iBombRate>12</iBombRate>
+			<iBombRate>8</iBombRate>
 			<iBombardRate>0</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
 			<DomainCargo>NONE</DomainCargo>
@@ -29213,10 +30263,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29400,10 +30451,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29503,7 +30555,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>32</iAirRange>
+			<iAirRange>27</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -29529,7 +30581,7 @@
 			<iFirstStrikes>0</iFirstStrikes>
 			<iChanceFirstStrikes>0</iChanceFirstStrikes>
 			<iInterceptionProbability>0</iInterceptionProbability>
-			<iEvasionProbability>10</iEvasionProbability>
+			<iEvasionProbability>30</iEvasionProbability>
 			<iWithdrawalProb>0</iWithdrawalProb>
 			<iCollateralDamage>100</iCollateralDamage>
 			<iCollateralDamageLimit>50</iCollateralDamageLimit>
@@ -29587,10 +30639,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29774,10 +30827,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_BOMBER</Class>
@@ -29961,10 +31015,560 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_PATROL_BOMBER</Class>
+			<Type>UNIT_PB4Y</Type>
+			<UniqueNames/>
+			<Special>NONE</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<Description>PB4Y-1 Liberator</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_PB4Y_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_PB4Y_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+			<TechTypes>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>180</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>18</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>10</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>10</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>50</iCollateralDamage>
+			<iCollateralDamageLimit>50</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>5</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods>
+				<DomainMod>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iDomainMod>50</iDomainMod>
+				</DomainMod>
+			</DomainMods>
+			<BonusProductionModifiers/>
+			<iBombRate>6</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>4</iAsset>
+			<iPower>16</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PB4Y</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_PATROL_BOMBER</Class>
+			<Type>UNIT_LIBERATOR_GR</Type>
+			<UniqueNames/>
+			<Special>NONE</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<Description>Liberator</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_LIBERATOR_GR_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_LIBERATOR_GR_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+			<TechTypes>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>180</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>18</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>10</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>10</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>50</iCollateralDamage>
+			<iCollateralDamageLimit>50</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>5</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods>
+				<DomainMod>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iDomainMod>50</iDomainMod>
+				</DomainMod>
+			</DomainMods>
+			<BonusProductionModifiers/>
+			<iBombRate>6</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>4</iAsset>
+			<iPower>16</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIBERATOR_GR</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_PATROL_BOMBER</Class>
+			<Type>UNIT_H8K</Type>
+			<UniqueNames/>
+			<Special>SPECIALUNIT_CV_FIGHTER</Special>
+			<Capture>NONE</Capture>
+			<Combat>UNITCOMBAT_AIR</Combat>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK_AIR</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
+			<Description>H8K2 Emily</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_H8K_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_H8K_STRATEGY</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>0</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>1</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>1</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades>
+			</UnitClassUpgrades>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_AIR</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds/>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings/>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
+			<PrereqTech>TECH_MECHANICAL_BOMBSIGHTS</PrereqTech>
+			<TechTypes>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+				<PrereqTech>NONE</PrereqTech>
+			</TechTypes>
+			<BonusType>BONUS_OIL</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits/>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>190</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>1</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>22</iAirRange>
+			<iAirUnitCap>1</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>0</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>9</iAirCombat>
+			<iAirCombatLimit>50</iAirCombatLimit>
+			<iXPValueAttack>4</iXPValueAttack>
+			<iXPValueDefense>4</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>10</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>50</iCollateralDamage>
+			<iCollateralDamageLimit>50</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>5</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods>
+				<DomainMod>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iDomainMod>50</iDomainMod>
+				</DomainMod>
+			</DomainMods>
+			<BonusProductionModifiers/>
+			<iBombRate>4</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>4</iAsset>
+			<iPower>16</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>1</iGroupSize>
+				<fMaxSpeed>0.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>1</iMeleeWaveSize>
+				<iRangedWaveSize>1</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_H8K</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
+			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>0</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_KAMIKAZE</Class>
@@ -30102,18 +31706,6 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType>
-					<iUnitClassMod>200</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_2</UnitClassType>
-					<iUnitClassMod>200</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_BATTLESHIP_3</UnitClassType>
-					<iUnitClassMod>200</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
 					<iUnitClassMod>200</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -30127,6 +31719,14 @@
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_LIGHT_CARRIER</UnitClassType>
+					<iUnitClassMod>100</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_DESTROYER</UnitClassType>
+					<iUnitClassMod>100</iUnitClassMod>
+				</UnitClassAttackMod>
+				<UnitClassAttackMod>
+					<UnitClassType>UNITCLASS_DESTROYER_2</UnitClassType>
 					<iUnitClassMod>100</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
@@ -30170,8 +31770,8 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>0</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
-			<bDCMAirBomb3>1</bDCMAirBomb3>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
+			<bDCMAirBomb3>0</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
 		</UnitInfo>
@@ -30363,8 +31963,8 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Modified B-25 Mitchell</Description>
-			<Civilopedia>TXT_KEY_UNIT_BOMBER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_UNIT_WW2_B25_SPECIAL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_B25_SPECIAL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -30397,7 +31997,7 @@
 			<bPrereqBonuses>0</bPrereqBonuses>
 			<bPrereqReligion>0</bPrereqReligion>
 			<bMechanized>1</bMechanized>
-			<bGraphicalOnly>1</bGraphicalOnly>
+			<bGraphicalOnly>0</bGraphicalOnly>
 			<bSuicide>1</bSuicide>
 			<bHiddenNationality>0</bHiddenNationality>
 			<bAlwaysHostile>0</bAlwaysHostile>
@@ -30494,7 +32094,7 @@
 			<DomainMods>
 				<DomainMod>
 					<DomainType>DOMAIN_SEA</DomainType>
-					<iDomainMod>-50</iDomainMod>
+					<iDomainMod>0</iDomainMod>
 				</DomainMod>
 			</DomainMods>
 			<BonusProductionModifiers/>
@@ -30529,10 +32129,11 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<bDCMAirBomb1>1</bDCMAirBomb1>
-			<bDCMAirBomb2>1</bDCMAirBomb2>
+			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
 			<bDCMAirBomb4>1</bDCMAirBomb4>
-			<bDCMAirBomb5>1</bDCMAirBomb5>
+			<bDCMAirBomb5>0</bDCMAirBomb5>
+			<bDCMAirBomb6>1</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SPECIAL_BOMBER</Class>
@@ -31064,7 +32665,7 @@
 			<iHurryMultiplier>0</iHurryMultiplier>
 			<iBaseTrade>0</iBaseTrade>
 			<iTradeMultiplier>0</iTradeMultiplier>
-			<iGreatWorkCulture>4000</iGreatWorkCulture>
+			<iGreatWorkCulture>8000</iGreatWorkCulture>
 			<iEspionagePoints>0</iEspionagePoints>
 			<TerrainImpassables/>
 			<FeatureImpassables/>
@@ -32072,6 +33673,562 @@
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+		</UnitInfo>
+		<UnitInfo>
+			<!-- WWII in the Pacific+ (Tigranes, build 18): own unit class, needs American Manpower, strength 8, defensive only, still captured as a Worker (POWs); shown as a builder and a Marine -->
+			<Class>UNITCLASS_SEABEES</Class>
+			<Type>UNIT_SEABEES</Type>
+			<UniqueNames/>
+			<Special>NONE</Special>
+			<Capture>UNITCLASS_WORKER</Capture>
+			<Combat>NONE</Combat>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>NONE</SeeInvisible>
+			<Description>TXT_KEY_UNIT_SEABEES</Description>
+			<Civilopedia>TXT_KEY_UNIT_SEABEES_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_SEABEES_STRATEGY</Strategy>
+			<Advisor>ADVISOR_ECONOMY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>1</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>1</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>0</bMilitarySupport>
+			<bMilitaryProduction>0</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>0</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>0</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades/>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_WORKER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_ROAD</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RAILROAD</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_FARM</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_MINE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WORKSHOP</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_LUMBERMILL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WINDMILL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WATERMILL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_PLANTATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_QUARRY</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_PASTURE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_CAMP</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WELL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WINERY</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_COTTAGE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_FORT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_REMOVE_JUNGLE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_REMOVE_FOREST</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_FOREST_PRESERVE</BuildType>
+					<bBuild>0</bBuild>
+				</Build>
+			</Builds>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings>
+				<Building>
+					<BuildingType>BUILDING_AIRPORT</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_FORTIFICATIONS</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_BUNKER</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_HARBOR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+			</Buildings>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>RELIGION_CHRISTIANITY</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>NONE</PrereqBuilding>
+			<PrereqTech>NONE</PrereqTech>
+			<TechTypes/>
+			<BonusType>NONE</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_EXPANSIVE</ProductionTraitType>
+					<iProductionTrait>25</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>120</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>2</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>0</iAirRange>
+			<iAirUnitCap>0</iAirUnitCap>
+			<iDropRange>9</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>100</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>8</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>0</iAirCombat>
+			<iAirCombatLimit>0</iAirCombatLimit>
+			<iXPValueAttack>0</iXPValueAttack>
+			<iXPValueDefense>0</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>0</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods/>
+			<BonusProductionModifiers/>
+			<iBombRate>0</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>2</iAsset>
+			<iPower>0</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>2</iGroupSize>
+				<fMaxSpeed>1.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>2</iMeleeWaveSize>
+				<iRangedWaveSize>0</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SEABEES</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SEABEES</LateArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_US_MARINE</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_US_MARINE</LateArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+		</UnitInfo>
+		<UnitInfo>
+			<Class>UNITCLASS_KOREAN_LABORERS</Class>
+			<Type>UNIT_KOREAN_LABORERS</Type>
+			<UniqueNames/>
+			<Special>NONE</Special>
+			<Capture>UNITCLASS_WORKER</Capture>
+			<Combat>NONE</Combat>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>NONE</SeeInvisible>
+			<Description>TXT_KEY_UNIT_KOREAN_LABORERS</Description>
+			<Civilopedia>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_KOREAN_LABORERS_STRATEGY</Strategy>
+			<Advisor>ADVISOR_ECONOMY</Advisor>
+			<bAnimal>0</bAnimal>
+			<bFood>1</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>0</bMilitarySupport>
+			<bMilitaryProduction>0</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>0</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>0</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades/>
+			<UnitClassTargets/>
+			<UnitCombatTargets/>
+			<UnitClassDefenders/>
+			<UnitCombatDefenders/>
+			<FlankingStrikes/>
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_WORKER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs/>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_ROAD</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RAILROAD</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_FARM</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_MINE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WORKSHOP</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_LUMBERMILL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WINDMILL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WATERMILL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_PLANTATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_QUARRY</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_PASTURE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_CAMP</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WELL</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_WINERY</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_COTTAGE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_FORT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_RADAR_STATION</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_REMOVE_JUNGLE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_REMOVE_FOREST</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_SCRUB_FALLOUT</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_FOREST_PRESERVE</BuildType>
+					<bBuild>0</bBuild>
+				</Build>
+			</Builds>
+			<ReligionSpreads/>
+			<CorporationSpreads/>
+			<GreatPeoples/>
+			<Buildings>
+				<Building>
+					<BuildingType>BUILDING_AIRPORT</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_FORTIFICATIONS</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_BUNKER</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_HARBOR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+			</Buildings>
+			<ForceBuildings/>
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>NONE</PrereqBuilding>
+			<PrereqTech>NONE</PrereqTech>
+			<TechTypes/>
+			<BonusType>NONE</BonusType>
+			<PrereqBonuses/>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_EXPANSIVE</ProductionTraitType>
+					<iProductionTrait>25</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<Flavors/>
+			<iAIWeight>0</iAIWeight>
+			<iCost>80</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>2</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>0</iAirRange>
+			<iAirUnitCap>0</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>100</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables/>
+			<FeatureImpassables/>
+			<TerrainPassableTechs/>
+			<FeaturePassableTechs/>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
+			<iAirCombat>0</iAirCombat>
+			<iAirCombatLimit>0</iAirCombatLimit>
+			<iXPValueAttack>0</iXPValueAttack>
+			<iXPValueDefense>0</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>0</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives/>
+			<FeatureNatives/>
+			<TerrainAttacks/>
+			<TerrainDefenses/>
+			<FeatureAttacks/>
+			<FeatureDefenses/>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>
+			<UnitCombatMods/>
+			<UnitCombatCollateralImmunes/>
+			<DomainMods/>
+			<BonusProductionModifiers/>
+			<iBombRate>0</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>2</iAsset>
+			<iPower>0</iPower>
+			<UnitMeshGroups>
+				<iGroupSize>2</iGroupSize>
+				<fMaxSpeed>1.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>2</iMeleeWaveSize>
+				<iRangedWaveSize>0</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_KOREAN_LABORERS</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_KOREAN_LABORERS</LateArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
