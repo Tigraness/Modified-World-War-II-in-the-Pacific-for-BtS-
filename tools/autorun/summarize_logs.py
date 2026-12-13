@@ -463,7 +463,51 @@ def main():
             w("- %s: %s." % (nation, ", ".join("%s %d" % kv for kv in counts[nation].most_common())))
         for t in taken:
             w("- " + t)
+        # build 25: the Kido Butai task force and why no new task force formed
+        for line in tf:
+            if "KIDO BUTAI" in line or "Kido Butai:" in line:
+                w("- " + line.strip())
+        nonew = [line for line in tf if "no new task force" in line]
+        if nonew:
+            w("- No new task force: %d lines; last: %s" % (len(nonew), nonew[-1].strip()))
     w("")
+
+    # build 25: AI Japan's opening, airlifts, nearby targets, veterans
+    def show_log(name, title, keep_all=None, last=5):
+        lines = read_lines(folder, name)
+        w("## %s (%s, build 25)" % (title, name))
+        if lines is None:
+            w("%s not found." % name)
+            w("")
+            return
+        lines = [x.strip() for x in lines if x.strip()]
+        w("%d lines." % len(lines))
+        shown = [x for x in lines if keep_all and any(k in x for k in keep_all)]
+        for x in shown[:30]:
+            w("- " + x)
+        for x in lines[-last:]:
+            if x not in shown:
+                w("- " + x)
+        w("")
+
+    show_log("WW2_JapanOpening.log", "Japanese opening: Manila and Batavia attacks, drafts", ("attacks",))
+    airlifts = read_lines(folder, "WW2_Airlifts.log")
+    w("## Airlifts (WW2_Airlifts.log, build 25)")
+    if airlifts is None:
+        w("WW2_Airlifts.log not found.")
+    else:
+        per = collections.Counter()
+        dest = collections.defaultdict(collections.Counter)
+        for line in airlifts:
+            m = re.search(r"turn (\d+) player (\d+) airlift .*? to (.+?) \(", line)
+            if m:
+                per[m.group(2)] += 1
+                dest[m.group(2)][m.group(3)] += 1
+        for p_ in sorted(per):
+            w("- %s: %d airlifts; most to %s." % (who(p_), per[p_], ", ".join("%s %d" % kv for kv in dest[p_].most_common(5))))
+    w("")
+    show_log("WW2_NearbyTarget.log", "Stacks that took a nearby target")
+    show_log("WW2_Veterans.log", "Japanese veterans going home to upgrade", ("stranded",), last=3)
 
     text = "\n".join(out)
     if len(sys.argv) > 2:

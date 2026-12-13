@@ -20182,7 +20182,7 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 			continue;
 		}
 		CvString szLine;
-		szLine.Format("Turn %d: %S (%d units) attacks %S from (%d,%d), odds %d%%, Japanese strength %d against %d (needs %d%%)\n",
+		szLine.Format("Turn %d: %S (%d units) attacks %S from (%d,%d), odds %d pct, Japanese strength %d against %d (needs %d pct)\n",
 			iTurn, getName().GetCString(), getGroup()->getNumUnits(), CvWString(pTarget->getPlotCity()->getName()).GetCString(),
 			getX_INLINE(), getY_INLINE(), iOdds, iOurs / 100, iTheirs / 100, iRatio);
 		gDLL->logMsg("WW2_JapanOpening.log", szLine);
