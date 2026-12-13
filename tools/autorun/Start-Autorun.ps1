@@ -78,6 +78,22 @@ $ErrorActionPreference = 'Stop'
 
 function Write-Step($Text) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $Text) }
 
+# --- keep the PC awake while a game runs ---------------------------------------------------------
+# A run of 13 Dec 2026 stopped for an hour while the PC slept (sleep after 15 minutes, screen off after
+# 10) and only went on when it woke. SetThreadExecutionState asks Windows to keep the PC and the screen
+# on for as long as this script asks; the power settings themselves are not changed, and Windows drops
+# the request by itself if the script ends in any way.
+Add-Type -Namespace Autorun -Name Power -MemberDefinition @'
+[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);
+'@
+function Set-KeepAwake([bool]$On) {
+    # ES_CONTINUOUS 0x80000000, ES_SYSTEM_REQUIRED 0x1, ES_DISPLAY_REQUIRED 0x2
+    if ($On) { $flags = [uint32]'0x80000003' } else { $flags = [uint32]'0x80000000' }
+    if ([Autorun.Power]::SetThreadExecutionState($flags) -eq 0) { Write-Warning 'Windows refused the keep-awake request.' }
+    elseif ($On) { Write-Step 'Keeping the PC and screen awake until the game is done (power settings unchanged)' }
+    else { Write-Step 'PC may sleep again as set in Windows' }
+}
+
 # --- paths -------------------------------------------------------------------------------------
 $ModDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $ModName = Split-Path $ModDir -Leaf
@@ -211,6 +227,7 @@ if ($knownTarget -gt 0 -and $iniText -match '(?m)^[ \t]*AutoSaveInterval[ \t]*='
 }
 
 $t0 = Get-Date
+Set-KeepAwake $true
 try {
 # The game makes the folder "Mods\" + the value without its first character + "\", so the value is
 # "\<folder>" ("Mods\<folder>" gave "Mods\ods\<folder>\ is an invalid mod directory").
@@ -331,6 +348,7 @@ if ($keepOpen) {
     $open = Get-OurGame
     if ($open.Count) {
         Write-Step 'Leaving the game open so you can look. When you close it, this window collects the logs.'
+        Set-KeepAwake $false   # nobody knows how long that takes
         foreach ($p in $open) { $p.WaitForExit() }
     }
 } else {
@@ -342,6 +360,7 @@ if ($keepOpen) {
 }
 Start-Sleep -Seconds 2
 } finally {
+    Set-KeepAwake $false
     # only once the game has closed: the game may write its ini as it exits
     if (-not (Get-OurGame).Count) { Restore-UserIni }
     else { Write-Warning "The game is still running, so CivilizationIV.ini keeps the run's AutoSaveInterval until the next run puts it back ($UserIniBackup)." }
