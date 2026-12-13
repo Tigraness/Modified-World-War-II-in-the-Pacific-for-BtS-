@@ -221,7 +221,9 @@ struct WW2TaskForceCount
 	int iCapacity;		// land cargo room of its transports
 	int iFighters;		// interceptors aboard its carriers
 	int iPlanes;		// all planes aboard its carriers
+	std::vector<std::pair<int, int> > aiPlaneTypes; // build 26: (unit type, number) of the planes aboard, for the log
 	WW2TaskForceCount() : iTroops(0), iCapacity(0), iFighters(0), iPlanes(0)
+
 	{
 		for (int i = 0; i < NUM_WW2SHIP_CLASSES; i++)
 		{
@@ -265,6 +267,20 @@ static void ww2CountTaskForce(const CvPlayerAI& kPlayer, const CvWW2TaskForce& k
 				{
 					kCount.iFighters++;
 				}
+				bool bFound = false;
+				for (size_t k = 0; k < kCount.aiPlaneTypes.size() && !bFound; k++)
+				{
+					if (kCount.aiPlaneTypes[k].first == (int)aCargo[j]->getUnitType())
+					{
+						kCount.aiPlaneTypes[k].second++;
+						bFound = true;
+					}
+				}
+				if (!bFound)
+				{
+					kCount.aiPlaneTypes.push_back(std::make_pair((int)aCargo[j]->getUnitType(), 1));
+				}
+
 			}
 		}
 	}
@@ -277,7 +293,18 @@ static CvString ww2CountText(const WW2TaskForceCount& kCount)
 		kCount.warships(), kCount.aiClass[WW2SHIP_CARRIER], kCount.aiClass[WW2SHIP_BATTLESHIP], kCount.aiClass[WW2SHIP_CRUISER],
 		kCount.aiClass[WW2SHIP_DESTROYER], kCount.aiClass[WW2SHIP_SUB], kCount.aiClass[WW2SHIP_TRANSPORT], kCount.iTroops,
 		kCount.iCapacity, kCount.iPlanes, kCount.iFighters);
+	// build 26 (Tigran: the Kido Butai line said "0 fighters" with 18 planes): name the planes aboard, the
+	// fighters being those with an interception chance (the A6M Zeros), so the count can be checked
+	for (size_t k = 0; k < kCount.aiPlaneTypes.size(); k++)
+	{
+		const CvUnitInfo& kInfo = GC.getUnitInfo((UnitTypes)kCount.aiPlaneTypes[k].first);
+		CvString szType;
+		szType.Format("%s%d %S%s", (k == 0) ? ": " : ", ", kCount.aiPlaneTypes[k].second, kInfo.getDescription(),
+			(kInfo.getInterceptionProbability() > 0) ? " (fighter)" : "");
+		szText += szType;
+	}
 	return szText;
+
 }
 
 static CvString ww2CityText(const CvPlot* pPlot)
