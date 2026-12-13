@@ -17734,8 +17734,73 @@ bool CvPlayerAI::AI_isWW2America() const
 /*  - the US and the Commonwealth swap one spare resource each with the USSR when Stalin would agree.    */
 /* One deal per giver per turn; deals between teammates are never cancelled by the AI. Logged in          */
 /* WW2_AlliedSupply.log. Cost: one pass over the resource types per AI player of these four nations.      */
+/* build 25: every 24 turns from turn 48 (turn 72 = January 1944), one report line per corporation in     */
+/* WW2_AlliedSupply.log for the AI US (autoruns): how many   US cities have General Mills and Ford, how     */
+/* many of them have the corporation active (its resources present), and San Francisco's own count of   */
+/* each resource those two corporations use. Lets the autorun US be compared with a human US in PBEM.   */
+/* Cost: one pass over US cities four or five times a game.                                              */
+static void ww2LogUSCorporations(CvPlayerAI& kUS)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < 48 || iTurn % 24 != 0)
+	{
+		return;
+	}
+	CvPlot* pSFPlot = GC.getMapINLINE().plot(158, 80);
+	CvCity* pSF = (pSFPlot != NULL) ? pSFPlot->getPlotCity() : NULL;
+	if (pSF != NULL && pSF->getOwnerINLINE() != kUS.getID())
+	{
+		pSF = NULL;
+	}
+	const char* aszCorps[2] = { "CORPORATION_1", "CORPORATION_4" };
+	for (int iC = 0; iC < 2; iC++)
+	{
+		CorporationTypes eCorp = (CorporationTypes)GC.getInfoTypeForString(aszCorps[iC], true);
+		if (eCorp == NO_CORPORATION)
+		{
+			continue;
+		}
+		int iCities = 0, iActive = 0, iLoop;
+		CvWString szNames;
+		for (CvCity* pLoopCity = kUS.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kUS.nextCity(&iLoop))
+		{
+			if (pLoopCity->isHasCorporation(eCorp))
+			{
+				iCities++;
+				if (pLoopCity->isActiveCorporation(eCorp))
+				{
+					iActive++;
+				}
+				if (iCities <= 12)
+				{
+					szNames += CvWString::format(L" %s", pLoopCity->getName().GetCString());
+				}
+			}
+		}
+		CvWString szSF;
+		CvCorporationInfo& kCorp = GC.getCorporationInfo(eCorp);
+		for (int iReq = 0; iReq < GC.getNUM_CORPORATION_PREREQ_BONUSES(); iReq++)
+		{
+			BonusTypes eBonus = (BonusTypes)kCorp.getPrereqBonus(iReq);
+			if (eBonus != NO_BONUS)
+			{
+				szSF += CvWString::format(L" %s %d", GC.getBonusInfo(eBonus).getDescription(), (pSF != NULL) ? pSF->getNumBonuses(eBonus) : -1);
+			}
+		}
+		CvString szLine;
+		szLine.Format("Turn %d (%s): US %s report (%s): %d cities, %d active;%S | San Francisco:%S\n", iTurn,
+			GC.getGameINLINE().ww2DateText(iTurn).GetCString(), kUS.isHuman() ? "human" : "AI",
+			CvString(CvWString(kCorp.getDescription())).GetCString(), iCities, iActive, szNames.GetCString(), szSF.GetCString());
+		gDLL->logMsg("WW2_AlliedSupply.log", szLine);
+	}
+}
+
 void CvPlayerAI::AI_ww2AlliedSupply()
 {
+	if (isAlive() && AI_isWW2America())
+	{
+		ww2LogUSCorporations(*this);
+	}
 	if (isHuman() || isBarbarian() || !isAlive())
 	{
 		return;
@@ -17866,9 +17931,11 @@ void CvPlayerAI::AI_ww2AlliedSupply()
 			}
 			else // Dutch
 			{
+				// build 25 (Tigran's yes): the Dutch keep one copy of each corporation resource, so the
+				// corporations in Dutch cities still work; only the extra copies go to the US.
 				if (std::find(s_aiCorpBonuses.begin(), s_aiCorpBonuses.end(), iBonus) != s_aiCorpBonuses.end())
 				{
-					iKeep = 0;
+					iKeep = 1;
 				}
 				else if (GC.getBonusInfo((BonusTypes)iBonus).getHappiness() > 0)
 				{
@@ -17906,9 +17973,14 @@ void CvPlayerAI::AI_ww2AlliedSupply()
 	{
 		GC.getGameINLINE().implementDeal(getID(), eTo, &ourList, &theirList);
 		CvString szLine;
+		// build 25: each name is copied first. getCivilizationShortDescription() returns one shared buffer, so
+		// two calls in one Format printed the same name twice (the build 24 log said "giver gives giver").
+		// The deals themselves always went to the right player.
+		CvWString szFrom(getCivilizationShortDescription());
+		CvWString szTo(GET_PLAYER(eTo).getCivilizationShortDescription());
 		szLine.Format("Turn %d (%s): %S gives %S:%S\n", GC.getGameINLINE().getGameTurn(),
 			GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
-			getCivilizationShortDescription(), GET_PLAYER(eTo).getCivilizationShortDescription(), szGiven.GetCString());
+			szFrom.GetCString(), szTo.GetCString(), szGiven.GetCString());
 		gDLL->logMsg("WW2_AlliedSupply.log", szLine);
 		return;
 	}
@@ -17947,10 +18019,12 @@ void CvPlayerAI::AI_ww2AlliedSupply()
 			theirList.insertAtEnd(item);
 			GC.getGameINLINE().implementDeal(getID(), eUSSR, &ourList, &theirList);
 			CvString szLine;
+			CvWString szFrom(getCivilizationShortDescription()); // build 25: copied first (shared buffer)
+			CvWString szTo(kUSSR.getCivilizationShortDescription());
 			szLine.Format("Turn %d (%s): %S trades %S to %S for %S\n", GC.getGameINLINE().getGameTurn(),
 				GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
-				getCivilizationShortDescription(), GC.getBonusInfo((BonusTypes)iGive).getDescription(),
-				kUSSR.getCivilizationShortDescription(), GC.getBonusInfo((BonusTypes)iGet).getDescription());
+				szFrom.GetCString(), GC.getBonusInfo((BonusTypes)iGive).getDescription(),
+				szTo.GetCString(), GC.getBonusInfo((BonusTypes)iGet).getDescription());
 			gDLL->logMsg("WW2_AlliedSupply.log", szLine);
 		}
 	}
