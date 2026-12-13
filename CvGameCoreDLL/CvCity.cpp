@@ -10866,6 +10866,20 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			addProductionExperience(pUnit);
 
+			// WWII Pacific+ build 22: WW2_Production.log also says when a unit is actually finished (AI USA,
+			// Commonwealth, Netherlands), with how many of that type are on the city tile now. The "builds" lines
+			// are choices; these are the units that came out. One line per trained unit, nothing decided from it.
+			if (!isHuman() && (getOwnerINLINE() == 1 || getOwnerINLINE() == 2 || getOwnerINLINE() == 4))
+			{
+				CvWString szWW2City = getName();
+				CvWString szWW2Unit = GC.getUnitInfo(eTrainUnit).getDescription();
+				CvString szWW2Line;
+				szWW2Line.Format("turn %d player %d city %S trained %S | unitAI %d | of this type on the tile %d\n",
+					GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), szWW2City.GetCString(), szWW2Unit.GetCString(),
+					(int)eTrainAIUnit, plot()->plotCount(PUF_isUnitType, eTrainUnit, -1, getOwnerINLINE()));
+				gDLL->logMsg("WW2_Production.log", szWW2Line);
+			}
+
 			pRallyPlot = getRallyPlot();
 
 			if (pRallyPlot != NULL)

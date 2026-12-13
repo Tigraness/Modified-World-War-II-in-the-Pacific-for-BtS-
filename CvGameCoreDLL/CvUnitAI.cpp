@@ -5229,7 +5229,10 @@ void CvUnitAI::AI_assaultSeaMove()
 					iTroopsHere += plot()->plotCount(PUF_isUnitAIType, UNITAI_COUNTER, -1, getOwnerINLINE()) + plot()->plotCount(PUF_isUnitAIType, UNITAI_COLLATERAL, -1, getOwnerINLINE()) / 2;
 				}
 				int iHullsHere = plot()->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE());
-				if (iTroopsHere < iHullsHere)
+				// build 22: an AI US hull also looks for work when troops here have not boarded it for three
+				// waits (one Liberty Ship sat empty from turn 38 to 68 in the build 21 run)
+				bool bWW2Stuck = bWW2US && (iTurnNow - m_iWW2IdleSince >= 3 * std::max(1, GC.getDefineINT("WW2_AI_EMPTY_HULL_TURNS")));
+				if (iTroopsHere < iHullsHere || bWW2Stuck)
 				{
 					CvCity* pBestPort = NULL;
 					int iBestValue = 0;
@@ -5259,6 +5262,17 @@ void CvUnitAI::AI_assaultSeaMove()
 						}
 					}
 					m_iWW2IdleSince = iTurnNow; // look again only after another wait, found or not
+					if (pBestPort == NULL && bWW2US)
+					{
+						// build 22: no port with troops short of hulls: the AI US hull goes to the front port, where
+						// landing troops are airlifted to and the invasion gathers (unless it is there already)
+						CvCity* pFront = kOwner.AI_ww2FrontStaging();
+						if (pFront != NULL && pFront->plot() != plot() && pFront->plot()->isAdjacentToArea(area()))
+						{
+							pBestPort = pFront;
+							iBestValue = -1; // -1 in the log: sent to the front port
+						}
+					}
 					if (pBestPort != NULL && generatePath(pBestPort->plot(), 0, true))
 					{
 						if (bWW2US)
@@ -5320,6 +5334,14 @@ void CvUnitAI::AI_assaultSeaMove()
 						bLate = (iWaited >= iGatherTurns && iPortCargo >= iMinUnits && iMixPower >= iTargetPower);
 					}
 					szMix.Format(" (marines %d tanks %d artillery %d | power aboard %d target power %d)", iMixMarines, iMixTanks, iMixArtillery, iMixPower / 100, (iTargetPower < 0) ? -1 : iTargetPower / 100);
+					if (pWW2Target == NULL)
+					{
+						// build 22: no invasion target in reach (the build 21 run had a lone loaded ship sail with
+						// target "none" and find nothing). Do not sail blind: wait like a gathering transport, and
+						// after twice the gather time unload the troops below, so they can be used elsewhere.
+						bEarly = false;
+						bLate = false;
+					}
 				}
 				if (iCargo > 0 && (bEarly || bLate))
 				{
@@ -20036,6 +20058,29 @@ bool CvUnitAI::AI_ww2EscortToStaging()
 		return false;
 	}
 	CvPlot* pFrontPlot = pFront->plot();
+
+	// build 22: scouting (Tigran: "Scouting the island each game will determine the stack"). The build 21 run
+	// never saw Guadalcanal's defenders, so every convoy was sized blind. A ship sent to look ends next to the
+	// target, reads its defenders (AI_ww2TargetPower keeps what it saw) and goes back to the front port.
+	CvCity* pTarget = kOwner.AI_ww2FrontTarget();
+	if (pTarget != NULL && getGroup()->AI_getMissionAIType() == MISSIONAI_EXPLORE && getGroup()->AI_getMissionAIPlot() == pTarget->plot())
+	{
+		if (plotDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) <= 1)
+		{
+			int iSeen = kOwner.AI_ww2TargetPower(pTarget);
+			AI_ww2LogDecision("scout sees target", pTarget, iSeen, 0, 0);
+			if (iSeen >= 0 && generatePath(pFrontPlot, 0, true))
+			{
+				getGroup()->pushMission(MISSION_MOVE_TO, pFrontPlot->getX_INLINE(), pFrontPlot->getY_INLINE(), 0, false, false, MISSIONAI_SHADOW, pFrontPlot);
+				return true;
+			}
+		}
+		// stopped short (a fight, a blocked tile) or no way back: drop the scouting job (a skip clears the
+		// mission AI, so the ship no longer counts as a scout) and let the ship's own AI decide next turn
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
 	int iHulls = 0;
 	int iWarships = 0;
 	CLLNode<IDInfo>* pUnitNode = pFrontPlot->headUnitNode();
@@ -20067,6 +20112,40 @@ bool CvUnitAI::AI_ww2EscortToStaging()
 	int iWant = kOwner.AI_ww2WantedEscorts(iHulls);
 	if (atPlot(pFrontPlot))
 	{
+		// build 22: one ship looks at the target when its defenders were never seen or were last seen more than
+		// WW2_AI_SCOUT_AGE turns ago, while transports wait and another warship stays with them. At most one
+		// scout at a time; the look for a sea tile next to the target (8 tiles, a path each) runs only then.
+		if (pTarget != NULL && iWarships >= 1)
+		{
+			int iSeenTurn = kOwner.AI_ww2TargetPowerTurn(pTarget);
+			int iMaxAge = std::max(1, GC.getDefineINT("WW2_AI_SCOUT_AGE"));
+			if ((iSeenTurn < 0 || GC.getGameINLINE().getGameTurn() - iSeenTurn > iMaxAge)
+				&& kOwner.AI_plotTargetMissionAIs(pTarget->plot(), MISSIONAI_EXPLORE, getGroup()) == 0)
+			{
+				CvPlot* pBestLook = NULL;
+				int iBestTurns = MAX_INT;
+				for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+				{
+					CvPlot* pLook = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iDir);
+					if (pLook == NULL || !pLook->isWater() || pLook->area() != area() || pLook->isVisibleEnemyUnit(this))
+					{
+						continue;
+					}
+					int iPathTurns;
+					if (generatePath(pLook, 0, true, &iPathTurns) && iPathTurns < iBestTurns)
+					{
+						iBestTurns = iPathTurns;
+						pBestLook = pLook;
+					}
+				}
+				if (pBestLook != NULL && iBestTurns <= 6)
+				{
+					AI_ww2LogDecision("scout sent", pTarget, iSeenTurn, iBestTurns, iWarships);
+					getGroup()->pushMission(MISSION_MOVE_TO, pBestLook->getX_INLINE(), pBestLook->getY_INLINE(), 0, false, false, MISSIONAI_EXPLORE, pTarget->plot());
+					return true;
+				}
+			}
+		}
 		if (iWarships < iWant) // this ship is not counted above: it is one of the wanted ones
 		{
 			getGroup()->pushMission(MISSION_SKIP); // no mission plot: only ships still on their way count as en route

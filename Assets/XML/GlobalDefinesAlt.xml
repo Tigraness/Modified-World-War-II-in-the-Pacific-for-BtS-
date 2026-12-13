@@ -363,6 +363,11 @@
 		<DefineName>WW2_AI_INVASION_GATHER_TURNS_US</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
+	<!-- build 22: an AI US warship at the front port sails to look at the first invasion target when its defenders were never seen or were last seen more than this many turns ago (one scout at a time, only while loaded transports wait). -->
+	<Define>
+		<DefineName>WW2_AI_SCOUT_AGE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
 	<!-- build 21: the AI United States always puts these enemy-held cities (x,y;x,y) first among its invasion targets, in this order. Guadalcanal (87,34): Tigran's test goal is the AI liberating it before January 1944. -->
 	<Define>
 		<DefineName>WW2_AI_US_FIRST_TARGETS</DefineName>

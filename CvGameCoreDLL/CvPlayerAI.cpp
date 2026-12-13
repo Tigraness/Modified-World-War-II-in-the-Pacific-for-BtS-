@@ -17802,3 +17802,22 @@ CvCity* CvPlayerAI::AI_ww2FrontStaging() const
 	AI_ww2InvasionTargets(apTargets, apStaging);
 	return apStaging.empty() ? NULL : apStaging[0];
 }
+
+CvCity* CvPlayerAI::AI_ww2FrontTarget() const
+{
+	std::vector<CvCity*> apTargets;
+	std::vector<CvCity*> apStaging;
+	AI_ww2InvasionTargets(apTargets, apStaging);
+	return apTargets.empty() ? NULL : apTargets[0];
+}
+
+int CvPlayerAI::AI_ww2TargetPowerTurn(const CvCity* pTarget) const
+{
+	if (pTarget == NULL)
+	{
+		return -1;
+	}
+	int iPlot = GC.getMapINLINE().plotNumINLINE(pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	std::map<int, std::pair<int, int> >::const_iterator it = m_mapWW2TargetPower.find(iPlot);
+	return (it != m_mapWW2TargetPower.end()) ? it->second.first : -1;
+}

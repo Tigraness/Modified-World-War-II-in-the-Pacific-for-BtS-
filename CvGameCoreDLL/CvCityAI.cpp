@@ -651,7 +651,11 @@ static UnitTypes ww2BestAmphibUnit(const CvCity* pCity)
 struct CvWW2ProductionLog
 {
 	CvCityAI* m_pCity;
-	CvWW2ProductionLog(CvCityAI* pCity) : m_pCity(pCity)
+	// build 22: true once the choice really starts afresh. While it stays false the city kept the item it was
+	// already building (one of the early returns), and the line says "keeps" so a slow item is not counted as
+	// a new pick every turn (Bora Bora logged 38 Garrison lines in the build 21 run).
+	bool m_bNewChoice;
+	CvWW2ProductionLog(CvCityAI* pCity) : m_pCity(pCity), m_bNewChoice(false)
 	{
 		s_iWW2ProdCostPct = -1;
 		s_iWW2ProdInvasionPct = -1;
@@ -670,8 +674,8 @@ struct CvWW2ProductionLog
 		CvWString szBuild = (m_pCity->getProductionName() != NULL) ? CvWString(m_pCity->getProductionName()) : CvWString(L"nothing");
 		CvString szLine;
 		// build 19 patch: "pct" and not a percent sign, because logMsg formats the line a second time
-		szLine.Format("turn %d player %d city %S builds %S | unitCost %dpct withoutCapitalShips %dpct maxSpend %d emptySeats %d | areaAI %d water %d | warPlans %d gold %d\n",
-			GC.getGameINLINE().getGameTurn(), m_pCity->getOwnerINLINE(), szCity.GetCString(), szBuild.GetCString(),
+		szLine.Format("turn %d player %d city %S %s %S | unitCost %dpct withoutCapitalShips %dpct maxSpend %d emptySeats %d | areaAI %d water %d | warPlans %d gold %d\n",
+			GC.getGameINLINE().getGameTurn(), m_pCity->getOwnerINLINE(), szCity.GetCString(), (m_bNewChoice || !m_pCity->isProduction()) ? "builds" : "keeps", szBuild.GetCString(),
 			s_iWW2ProdCostPct, s_iWW2ProdInvasionPct, s_iWW2ProdMaxSpend, s_iWW2ProdSeats,
 			(pArea != NULL) ? (int)pArea->getAreaAIType(kOwner.getTeam()) : -1,
 			(m_pCity->waterArea() != NULL) ? (int)m_pCity->waterArea()->getAreaAIType(kOwner.getTeam()) : -1,
@@ -753,6 +757,7 @@ void CvCityAI::AI_chooseProduction()
 
 		clearOrderQueue();
 	}
+	kWW2ProductionLog.m_bNewChoice = true;
 	
 	if (GET_PLAYER(getOwner()).isAnarchy())
 	{
@@ -2632,7 +2637,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 		}
 	}
 	}
-	// WWII in the Pacific+ (Tigranes, build 21): US assist 5. The AI US built 250 Garrisons in the build 20
+	// WWII in the Pacific+ (Tigran, build 21): US assist 5. The AI US built 250 Garrisons in the build 20
 	// autorun, 2-3 on every island, and its unit costs reached 55% of its spending. An AI US city with
 	// enough Garrisons no longer picks one: 1 per city, 2 in a victory city, 1 more while enemies are near.
 	// Cost: one count of the city tile, only for the AI US.
@@ -2652,6 +2657,13 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 				iCap++;
 			}
 			if (plot()->plotCount(PUF_isUnitType, GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(s_iGarrisonClass), -1, getOwnerINLINE()) >= iCap)
+			{
+				iSkipUnitClass = s_iGarrisonClass;
+			}
+			// build 22: a whole-nation cap too, in case Garrisons walk or sail off and the city keeps refilling
+			// (the build 21 run still logged 155 Garrison picks). At most 3 Garrisons for every 2 cities.
+			// Cost: one stored count.
+			else if (GET_PLAYER(getOwnerINLINE()).getUnitClassCount((UnitClassTypes)s_iGarrisonClass) * 2 >= GET_PLAYER(getOwnerINLINE()).getNumCities() * 3)
 			{
 				iSkipUnitClass = s_iGarrisonClass;
 			}

@@ -29,6 +29,8 @@ RE_OBJECTIVE = re.compile(r"turn (\d+) \((.+?)\) objective (.+?) at (\d+),(\d+) 
 RE_CAPTURE = re.compile(r"turn (\d+) \((.+?)\) city (.+?) at (\d+),(\d+) from (\d+) (.+?) to (\d+) (.+?) by (.*)$")
 RE_DECISION = re.compile(r"turn (\d+) transport (\d+) at (-?\d+),(-?\d+) decision (.+?) \| city (.+?) \((-?\d+),(-?\d+)\) \| (.*)$")
 RE_PLAN = re.compile(r"turn (\d+) plan (\d+) target (.+?) at (\d+),(\d+) owner (\d+)")
+RE_TRAINED = re.compile(r"turn (\d+) player (\d+) city (.+?) trained (.+?) \| unitAI (-?\d+) \| of this type on the tile (\d+)")
+RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 
 
@@ -107,11 +109,19 @@ def main():
 
     turns = set()
     builds = collections.defaultdict(collections.Counter)
+    trained = collections.defaultdict(collections.Counter)  # build 22: units that actually came out
+    trained_where = collections.defaultdict(collections.Counter)  # (player, unit) -> city
     for line in prod or []:
         m = RE_BUILD.search(line)
         if m:
             turns.add(int(m.group(1)))
             builds[m.group(2)][m.group(4).strip()] += 1
+            continue
+        m = RE_TRAINED.search(line)
+        if m:
+            turns.add(int(m.group(1)))
+            trained[m.group(2)][m.group(4).strip()] += 1
+            trained_where[(m.group(2), m.group(4).strip())][m.group(3).strip()] += 1
 
     w("# Run summary: %s" % os.path.abspath(folder))
     w("")
@@ -222,6 +232,19 @@ def main():
             total = sum(builds[p].values())
             top = ", ".join("%s %d" % (b, n) for b, n in builds[p].most_common(TOP))
             w("- **%s**: %d choices. %s" % (who(p), total, top))
+        w("")
+        w("New choices only: a city that keeps building the same item logs \"keeps\" (build 22) and is not counted.")
+    if trained:
+        w("")
+        w("Units actually finished (build 22 \"trained\" lines):")
+        w("")
+        for p in sorted(trained, key=lambda x: int(x)):
+            total = sum(trained[p].values())
+            top = ", ".join("%s %d" % (b, n) for b, n in trained[p].most_common(TOP))
+            w("- **%s**: %d units. %s" % (who(p), total, top))
+        for (p, unit), cities in sorted(trained_where.items()):
+            if p == "1" and unit == "Garrison":
+                w("- AI USA Garrisons by city: %s" % ", ".join("%s %d" % kv for kv in cities.most_common(10)))
     w("")
 
     w("## Idle stacks (WW2_IdleStacks.log)")
@@ -283,6 +306,13 @@ def main():
                 w("First target, by number of turns: %s." % ", ".join("%s %d (from turn %d)" % (c, n, first_plan[c]) for c, n in plans.most_common(5)))
             if decisions:
                 w("Transport decisions: %s." % ", ".join("%s %d" % kv for kv in decisions.most_common()))
+            airlifts = collections.Counter()
+            for line in trans:
+                m = RE_AIRLIFT.search(line)
+                if m:
+                    airlifts[m.group(7).strip()] += 1
+            if airlifts:
+                w("Airlifts by destination (build 22): %s." % ", ".join("%s %d" % kv for kv in airlifts.most_common(10)))
             if strikes:
                 w("")
                 w("Groups that sailed (first 25; strike numbers: loaded units in port, units wanted, turns waited; assault numbers: cargo, ships in the stack, warships):")

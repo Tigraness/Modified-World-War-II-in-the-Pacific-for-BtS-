@@ -3975,6 +3975,21 @@ bool CvUnit::airlift(int iX, int iY)
 		pTargetCity->setAirliftTargeted(true);
 	}
 
+	// WWII Pacific+ build 22: every airlift by the AI USA goes into WW2_Transports.log (which unit, its AI,
+	// from where to where), so an autorun shows whether landing troops reach the front port. One line each.
+	if (!isHuman() && getOwnerINLINE() == 1)
+	{
+		CvWString szWW2Unit = getName();
+		CvWString szWW2From = pCity->getName();
+		CvWString szWW2To = pTargetCity->getName();
+		CvString szWW2Line;
+		szWW2Line.Format("turn %d airlift %S unitAI %d from %S (%d,%d) to %S (%d,%d)\n",
+			GC.getGameINLINE().getGameTurn(), szWW2Unit.GetCString(), (int)AI_getUnitAIType(),
+			szWW2From.GetCString(), pCity->getX_INLINE(), pCity->getY_INLINE(),
+			szWW2To.GetCString(), iX, iY);
+		gDLL->logMsg("WW2_Transports.log", szWW2Line);
+	}
+
 	finishMoves();
 
 	setXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE());

@@ -93,6 +93,8 @@ public:
 	bool AI_isWW2America() const;
 	// WWII in the Pacific+ (Tigranes, build 21): the staging port of the best invasion target (NULL if none)
 	CvCity* AI_ww2FrontStaging() const;
+	CvCity* AI_ww2FrontTarget() const;	// WW2 build 22: the target in slot 0
+	int AI_ww2TargetPowerTurn(const CvCity* pTarget) const;	// WW2 build 22: turn the target was last seen, -1 never
 	// WWII in the Pacific+ (Tigranes, build 21): defensive power of a target city as last seen (-1 never seen)
 	int AI_ww2TargetPower(const CvCity* pTarget) const;
 	// WWII in the Pacific+ (Tigranes, build 21): warships an AI US invasion of iHulls loaded transports wants as escort
