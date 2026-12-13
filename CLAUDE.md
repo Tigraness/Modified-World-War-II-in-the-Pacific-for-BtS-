@@ -63,7 +63,11 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   `Mod =` set in the ini); `/fxsload=` failed even on the scenario map; QuickStart = 1 still showed the
   main menu; ForceScenario with a `PrivateMaps\` path read as "" (it must be a bare name in PublicMaps).
   `mod=` takes "\<folder>": the game drops the value's first character.
-- Needs CheatCode set and AutoSaveInterval = 1 in CivilizationIV.ini; HidePythonExceptions = 1 keeps
+- Autosaves: with -TargetTurn (or -NewGame) the launcher sets AutoSaveInterval to the target turn for the
+  run (the game autosaves turns that are multiples of it), so the only autosave is the final turn; the ini
+  is put back byte for byte after the game closes. AutoSaveInterval = 0 or Quick Save (Python doControl,
+  Shift+F5) gave no final save. -Turns from a save still needs AutoSaveInterval = 1.
+- Needs CheatCode set in CivilizationIV.ini; HidePythonExceptions = 1 keeps
   error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
 - `Run Autorun.cmd` (mod root): double-click; asks for a number of turns and a save, runs Start-Autorun.ps1.
   The user does not use PowerShell directly.

@@ -25,7 +25,16 @@ still showed the main menu. A mod="\<folder>" argument does load the mod, and a 
 must be a bare file name found in the mod's PublicMaps (a PrivateMaps\ path gave "Failed to read
 worldbuilder file "\"").
 
-Needs cheat mode (CheatCode = chipotle in CivilizationIV.ini) and AutoSaveInterval = 1.
+Needs cheat mode (CheatCode = chipotle in CivilizationIV.ini).
+Autosaves slow a run down. With -TargetTurn (or -NewGame, which starts on turn 22) the target turn is known,
+so for the run AutoSaveInterval in CivilizationIV.ini is set to that turn: the game autosaves on turns that
+are a multiple of the interval (tested 12 Dec 2026: interval 4 saved turns 24 and 28 of a run from 22), so
+the only autosave of the run is the target turn, which is the final save. The ini is backed up as
+CivilizationIV.ini.autorun-backup and put back byte for byte once the game has closed, whatever the result,
+or at the start of the next run if this one was cut off. With -Turns from a save, the save's turn is not
+known before it loads, so autosaves stay as set (AutoSaveInterval = 1 is then needed for the final save).
+Neither AutoSaveInterval = 0 nor Quick Save gives a final save: Python's doControl(CONTROL_QUICK_SAVE)
+and a Shift+F5 keypress both wrote nothing during a run with autosaves off (tried 12 Dec 2026).
 HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
 
 .EXAMPLE
@@ -144,15 +153,25 @@ if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) {
     throw 'Civilization IV: Beyond the Sword is already running. Close it first; this script only closes a game it started.'
 }
 
-$ini = Get-Content -LiteralPath (Join-Path $UserDir 'CivilizationIV.ini')
+# --- autosaves: only the target turn, CivilizationIV.ini always put back --------------------------
+$UserIni = Join-Path $UserDir 'CivilizationIV.ini'
+$UserIniBackup = $UserIni + '.autorun-backup'
+function Restore-UserIni {
+    if (Test-Path -LiteralPath $UserIniBackup) {
+        Copy-Item -LiteralPath $UserIniBackup -Destination $UserIni -Force
+        Remove-Item -LiteralPath $UserIniBackup
+        Write-Step 'CivilizationIV.ini put back (autosave setting as before)'
+    }
+}
+Restore-UserIni   # a run that was cut off may have left it changed
+
+$ini = Get-Content -LiteralPath $UserIni
 function Get-IniValue($Key) {
     $line = $ini | Where-Object { $_ -match "^\s*$Key\s*=" } | Select-Object -First 1
     if ($line) { return ($line -split '=', 2)[1].Trim() } else { return $null }
 }
 $cheat = Get-IniValue 'CheatCode'
 if (-not $cheat -or $cheat -eq '0') { Write-Warning 'CheatCode is not set in CivilizationIV.ini; autoplay needs cheat mode (CheatCode = chipotle).' }
-$autoSave = Get-IniValue 'AutoSaveInterval'
-if ($autoSave -ne '1') { Write-Warning "AutoSaveInterval is '$autoSave'; with anything but 1 the target turn may not be autosaved, and no final save will be found." }
 if ((Get-IniValue 'HidePythonExceptions') -eq '0') { Write-Warning 'HidePythonExceptions = 0: a Python error popup would pause the run until someone clicks it.' }
 
 # --- start -------------------------------------------------------------------------------------
@@ -181,7 +200,18 @@ $oldLogs = @(Get-ChildItem -LiteralPath $LogsDir -Filter 'WW2*.log' -ErrorAction
 foreach ($f in $oldLogs) { Remove-Item -LiteralPath $f.FullName }
 if ($oldLogs.Count) { Write-Step "Emptied $($oldLogs.Count) WW2 log(s) from earlier runs" }
 
+$knownTarget = if ($TargetTurn -gt 0) { $TargetTurn } elseif ($NewGame) { 22 + $Turns } else { 0 }
+$iniText = [IO.File]::ReadAllText($UserIni)
+if ($knownTarget -gt 0 -and $iniText -match '(?m)^[ \t]*AutoSaveInterval[ \t]*=') {
+    Copy-Item -LiteralPath $UserIni -Destination $UserIniBackup
+    [IO.File]::WriteAllText($UserIni, ($iniText -replace '(?m)^([ \t]*AutoSaveInterval[ \t]*=)[^\r\n]*', ('${1} ' + $knownTarget)))
+    Write-Step "Only turn $knownTarget is autosaved this run (AutoSaveInterval = $knownTarget; put back when the game has closed)"
+} else {
+    if ((Get-IniValue 'AutoSaveInterval') -ne '1') { Write-Warning "AutoSaveInterval is not 1 and the target turn is not known in advance (-Turns from a save): the final turn may not be autosaved." }
+}
+
 $t0 = Get-Date
+try {
 # The game makes the folder "Mods\" + the value without its first character + "\", so the value is
 # "\<folder>" ("Mods\<folder>" gave "Mods\ods\<folder>\ is an invalid mod directory").
 # ProcessStartInfo passes the arguments exactly as written (Start-Process re-quotes them).
@@ -311,6 +341,11 @@ if ($keepOpen) {
     }
 }
 Start-Sleep -Seconds 2
+} finally {
+    # only once the game has closed: the game may write its ini as it exits
+    if (-not (Get-OurGame).Count) { Restore-UserIni }
+    else { Write-Warning "The game is still running, so CivilizationIV.ini keeps the run's AutoSaveInterval until the next run puts it back ($UserIniBackup)." }
+}
 
 # --- collect -----------------------------------------------------------------------------------
 if (Test-Path -LiteralPath $RequestFile) {
