@@ -21,6 +21,10 @@ enum WW2TaskForceStates
 	WW2TF_RETURNING,		// back to the staging port, then forming again
 };
 
+// build 25: CvWW2TaskForce::iFlags
+#define WW2TF_FLAG_PICKUP		1	// it already moved its staging port once to pick up troops
+#define WW2TF_FLAG_KIDO_BUTAI	2	// AI Japan's first task force: Kido Butai and the fast transports, for Batavia
+
 struct CvWW2TaskForce
 {
 	int iID;
@@ -39,11 +43,12 @@ struct CvWW2TaskForce
 	int iIdleTurns;			// turns with no target or no path
 	int iAttackTurn;		// turn of the attacks counted in iAttacks
 	int iAttacks;
+	int iFlags;				// build 25 (saved, uiFlag 2): WW2TF_FLAG_* below
 	std::vector<int> aiMembers;	// unit ids of all its ships (submarines included, they sail ahead on their own)
 
 	CvWW2TaskForce() : iID(-1), iState(WW2TF_FORMING), iTargetPlot(-1), iStagingPlot(-1), iBombardPlot(-1), iLandingPlot(-1),
 		iFormTurn(0), iStateTurn(0), iLaunchTurn(-1), iSoftenTurns(0), iLastSoftenTurn(-1), iLaunchWarships(0), iFlagID(-1),
-		iIdleTurns(0), iAttackTurn(-1), iAttacks(0) {}
+		iIdleTurns(0), iAttackTurn(-1), iAttacks(0), iFlags(0) {}
 };
 
 class CvPlayerAI : public CvPlayer
@@ -429,6 +434,14 @@ protected:
 	std::vector<CvWW2TaskForce> m_aWW2TaskForces;
 	int m_iWW2NextTaskForceID;
 	int m_iWW2TaskForceTryTurn;	// last turn a new task force was looked for (not saved)
+	// build 25 (saved, uiFlag 2)
+	std::map<int, int> m_mapWW2VeteranHome;		// unit id -> turn its trip home to upgrade began (AI Japan)
+	std::map<int, int> m_mapWW2VeteranRetry;	// unit id -> first turn it may try again
+	std::vector<int> m_aiWW2DraftedCities;		// city ids that drafted in this round of the opening (AI Japan)
+	int m_iWW2LastDraftee;						// unit id of the last opening draftee, -1 none
+	int m_iWW2KidoButaiState;					// 0 not yet, 1 TF1 formed, 2 done (released or failed)
+	// build 25 (in memory only): sticky nearby target of a land stack, group id -> (target plot, turn set)
+	std::map<int, std::pair<int, int> > m_mapWW2NearbyTarget;
 	
 	
 	mutable int m_iAveragesCacheTurn;

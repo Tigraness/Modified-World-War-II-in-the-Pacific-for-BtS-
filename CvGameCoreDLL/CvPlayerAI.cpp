@@ -187,6 +187,12 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_aWW2TaskForces.clear(); // build 24
 	m_iWW2NextTaskForceID = 0;
 	m_iWW2TaskForceTryTurn = -100;
+	m_mapWW2VeteranHome.clear(); // build 25
+	m_mapWW2VeteranRetry.clear();
+	m_aiWW2DraftedCities.clear();
+	m_iWW2LastDraftee = -1;
+	m_iWW2KidoButaiState = 0;
+	m_mapWW2NearbyTarget.clear();
 
 	for (iI = 0; iI < NUM_UNITAI_TYPES; iI++)
 	{
@@ -12860,6 +12866,49 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 			m_aWW2TaskForces.push_back(kTF);
 		}
 	}
+	// build 25 (flag 2): task force flags, Japanese veterans going home, the opening draft, Kido Butai.
+	// Build 24 saves (flag 1) load with all of these empty.
+	m_mapWW2VeteranHome.clear();
+	m_mapWW2VeteranRetry.clear();
+	m_aiWW2DraftedCities.clear();
+	m_iWW2LastDraftee = -1;
+	m_iWW2KidoButaiState = 0;
+	m_mapWW2NearbyTarget.clear();
+	if (uiFlag >= 2)
+	{
+		int iNum = 0;
+		pStream->Read(&iNum);
+		for (int iT = 0; iT < iNum; iT++)
+		{
+			int iFlags = 0;
+			pStream->Read(&iFlags);
+			if (iT < (int)m_aWW2TaskForces.size())
+			{
+				m_aWW2TaskForces[iT].iFlags = iFlags;
+			}
+		}
+		for (int iMap = 0; iMap < 2; iMap++)
+		{
+			std::map<int, int>& kMap = (iMap == 0) ? m_mapWW2VeteranHome : m_mapWW2VeteranRetry;
+			pStream->Read(&iNum);
+			for (int i = 0; i < iNum; i++)
+			{
+				int iKey = -1, iValue = 0;
+				pStream->Read(&iKey);
+				pStream->Read(&iValue);
+				kMap[iKey] = iValue;
+			}
+		}
+		pStream->Read(&iNum);
+		for (int i = 0; i < iNum; i++)
+		{
+			int iCity = -1;
+			pStream->Read(&iCity);
+			m_aiWW2DraftedCities.push_back(iCity);
+		}
+		pStream->Read(&m_iWW2LastDraftee);
+		pStream->Read(&m_iWW2KidoButaiState);
+	}
 }
 
 
@@ -12871,7 +12920,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 {
 	CvPlayer::write(pStream);	// write base class data first
 
-	uint uiFlag=1; // build 24: 1 = task forces saved
+	uint uiFlag=2; // build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iPeaceWeight);
@@ -12961,6 +13010,30 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 			pStream->Write(kTF.aiMembers[iM]);
 		}
 	}
+
+	// build 25 (flag 2)
+	pStream->Write((int)m_aWW2TaskForces.size());
+	for (size_t iT = 0; iT < m_aWW2TaskForces.size(); iT++)
+	{
+		pStream->Write(m_aWW2TaskForces[iT].iFlags);
+	}
+	for (int iMap = 0; iMap < 2; iMap++)
+	{
+		const std::map<int, int>& kMap = (iMap == 0) ? m_mapWW2VeteranHome : m_mapWW2VeteranRetry;
+		pStream->Write((int)kMap.size());
+		for (std::map<int, int>::const_iterator it = kMap.begin(); it != kMap.end(); ++it)
+		{
+			pStream->Write(it->first);
+			pStream->Write(it->second);
+		}
+	}
+	pStream->Write((int)m_aiWW2DraftedCities.size());
+	for (size_t i = 0; i < m_aiWW2DraftedCities.size(); i++)
+	{
+		pStream->Write(m_aiWW2DraftedCities[i]);
+	}
+	pStream->Write(m_iWW2LastDraftee);
+	pStream->Write(m_iWW2KidoButaiState);
 }
 
 
