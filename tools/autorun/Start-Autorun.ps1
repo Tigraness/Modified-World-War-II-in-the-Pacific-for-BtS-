@@ -39,6 +39,11 @@ HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
 The game plays in a window during a run (FullScreen = 0 in CivilizationIV.ini, build 25b): a full-screen game
 that loses the focus minimizes itself. The full-screen setting comes back with the rest of the ini.
 
+To stop a batch of runs without touching the game that is playing, create the file
+My Games\Beyond the Sword\Autoruns\STOP.txt (any content). A game already running finishes as usual;
+every later start of this script sees the file, changes nothing and quits with exit code 3, so a loop
+that calls it ends. Delete the file to allow runs again.
+
 .EXAMPLE
 .\Start-Autorun.ps1 -Turns 10
 
@@ -124,6 +129,15 @@ $AutoDir = Join-Path $SingleDir 'auto'
 $VirtualModDir = Join-Path $env:LOCALAPPDATA ('VirtualStore\' + $ModDir.Substring(3))
 $RequestFile = Join-Path $ModDir 'autorun.txt'
 $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualModDir 'autorun_status.txt'))
+
+# --- stop file: ends a batch of runs cleanly, before this run changes anything ---------------------
+# (13 Dec 2026 a batch was stopped by starting a renamed ping.exe as Civ4BeyondSword.exe, so that the
+# "already running" check below would quit; this is the proper way.)
+$StopFile = Join-Path $UserDir 'Autoruns\STOP.txt'
+if (Test-Path -LiteralPath $StopFile) {
+    Write-Step "Not starting: $StopFile exists (delete it to allow runs again)"
+    exit 3
+}
 
 # --- how far -----------------------------------------------------------------------------------
 if ($Turns -gt 0 -and $TargetTurn -gt 0) { throw 'Give -Turns or -TargetTurn, not both' }
