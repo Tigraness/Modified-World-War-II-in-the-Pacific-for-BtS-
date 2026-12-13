@@ -463,10 +463,24 @@ def main():
             w("- %s: %s." % (nation, ", ".join("%s %d" % kv for kv in counts[nation].most_common())))
         for t in taken:
             w("- " + t)
-        # build 25: the Kido Butai task force and why no new task force formed
+        # build 25: the Kido Butai task force and why no new task force formed. Build 25b: every line of the
+        # Kido Butai's own task force (fast transports joining, sailing, bombers put ashore), 40 at most
+        kb = None
         for line in tf:
-            if "KIDO BUTAI" in line or "Kido Butai:" in line:
-                w("- " + line.strip())
+            if "KIDO BUTAI" in line:
+                m = re.search(r"\) (.+?) TF(\d+) \[", line)
+                if m:
+                    kb = (m.group(1), m.group(2))
+        if kb:
+            mine = [line.strip() for line in tf if (") %s TF%s [" % kb) in line and "called to" not in line]
+            for line in mine[:40]:
+                w("- " + line)
+            if len(mine) > 40:
+                w("- ... %d more Kido Butai lines" % (len(mine) - 40))
+        else:
+            for line in tf:
+                if "KIDO BUTAI" in line or "Kido Butai:" in line:
+                    w("- " + line.strip())
         nonew = [line for line in tf if "no new task force" in line]
         if nonew:
             w("- No new task force: %d lines; last: %s" % (len(nonew), nonew[-1].strip()))
