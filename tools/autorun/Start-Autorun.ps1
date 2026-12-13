@@ -174,6 +174,13 @@ if ($HandsFree) {
     Write-Step 'Mod ini set to start the scenario from a one-button menu (put back once the save loads)'
 }
 
+# The mod's own WW2_*.log files are appended to, not started afresh like the game's logs, and a log a
+# run does not write would otherwise be copied from an earlier run (seen 12 Dec 2026: an idle-stack
+# table of turns 91-193 in a run that ended on turn 71). So they start empty for every run.
+$oldLogs = @(Get-ChildItem -LiteralPath $LogsDir -Filter 'WW2*.log' -ErrorAction SilentlyContinue)
+foreach ($f in $oldLogs) { Remove-Item -LiteralPath $f.FullName }
+if ($oldLogs.Count) { Write-Step "Emptied $($oldLogs.Count) WW2 log(s) from earlier runs" }
+
 $t0 = Get-Date
 # The game makes the folder "Mods\" + the value without its first character + "\", so the value is
 # "\<folder>" ("Mods\<folder>" gave "Mods\ods\<folder>\ is an invalid mod directory").
