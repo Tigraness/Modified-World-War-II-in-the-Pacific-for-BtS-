@@ -161,8 +161,7 @@ class MidgetTest:
 			log("7. Hiroshima: no submarine in port")
 		else:
 			log("7. Hiroshima: may load onto %s: %d (should say 1)" % (name(pTransport), pMidget.canLoadUnit(pTransport, pPort)))
-			pMidget.getGroup().pushMission(MissionTypes.MISSION_LOAD, -1, -1, 0, False, True, MissionAITypes.NO_MISSIONAI, pPort, pMidget)
-			self.describe("7. after Load", pMidget)
+			# (Python has no MISSION_LOAD to press Load with; the check above is the rule the Load button uses)
 
 		# 8. from a port: a midget in Hiroshima attacks a ship on the coast next to it
 		pMidget = self.make(0, "UNIT_KO_HYOTEKI", HIROSHIMA, UnitAITypes.UNITAI_ATTACK)
