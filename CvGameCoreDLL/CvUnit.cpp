@@ -3983,6 +3983,18 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
+	// WWII Pacific+ build 25 (Tigran: Manila should fall in 4 games of 5): through turn 40 the AI US flies
+	// nothing into Manila (49,55) while Japan holds Aparri (49,60). In build 24 it flew 1 to 3 units there in
+	// turns 24-27. Human players and other cities are not affected. Cost: a few compares per airlift test.
+	if (iX == 49 && iY == 55 && !isHuman() && GC.getGameINLINE().getGameTurn() <= 40 && GET_PLAYER(getOwnerINLINE()).AI_isWW2America())
+	{
+		CvPlot* pAparri = GC.getMapINLINE().plot(49, 60);
+		if (pAparri != NULL && pAparri->isCity() && atWar(pAparri->getTeam(), getTeam()))
+		{
+			return false;
+		}
+	}
+
 	return true;
 }
 

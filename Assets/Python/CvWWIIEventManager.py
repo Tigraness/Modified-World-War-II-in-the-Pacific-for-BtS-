@@ -468,10 +468,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# build 23: AI Japan keeps seeing northern Luzon (Aparri, Lingayen Gulf, the road to Manila) through
 		# turn 32, until Manila falls; then the extra sight is taken away again
-		self.ww2LuzonRecon(iGameTurn >= 22 and iGameTurn < 32 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0)
+		# build 25: through turn 40 (the Manila push now lasts until then)
+		self.ww2LuzonRecon(iGameTurn >= 22 and iGameTurn < 40 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0)
+
+		# build 25: AI Japan's Manila push, turns 22 to 40 (see the function)
+		if iGameTurn >= 22 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
+			self.ww2ManilaPush(iGameTurn)
 
 		# AI follow-up movements
-		if iGameTurn == 22 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0:
+		# build 25: this block needs Aparri (49,60) Japanese. It now runs on the first of turns 22 to 24 when it is,
+		# once (a tag in the game script data remembers it, also across saves), and PythonDbg.log says when it ran.
+		if iGameTurn == 22 and not gc.getPlayer(0).isHuman():
+			CvUtil.pyPrint("WW2 opening turn 22: Aparri owner %d, Manila owner %d, Lingayen follow-up %s" % (gc.getMap().plot(49, 60).getPlotCity().getOwner(), gc.getMap().plot(49, 55).getPlotCity().getOwner(), ("runs now", "waits for Aparri")[gc.getMap().plot(49, 60).getPlotCity().getOwner() != 0]))
+		if iGameTurn >= 22 and iGameTurn <= 24 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getGame().getScriptData().find("<WW2_T22_DONE>") == -1:
+			gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_T22_DONE>")
+			if iGameTurn > 22:
+				CvUtil.pyPrint("WW2 opening turn %d: Aparri is Japanese now, the turn 22 follow-up runs" % iGameTurn)
 
 			pPlot = CyMap().plot(34, 50)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
@@ -678,9 +690,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(53, 53, false, true, true) # Cebu
 					unit.finishMoves()
 
-		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
+		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
-			# if Aparri captured, throw everything at Manila
+			# if Aparri captured, throw everything at Manila (build 25: through turn 40, was 32)
 				pPlot = CyMap().plot(49, 60)
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 					if unit.isNone(): continue
@@ -688,6 +700,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						unit.setXY(49, 57, false, true, true)
 						unit.finishMoves()
 
+		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
 			# if Kuala Lumpur captured, throw everything at Singapore
 				pPlot = CyMap().plot(31, 45)
@@ -1332,6 +1345,28 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getGame().setScriptData(szData + szTag)
 		else:
 			gc.getGame().setScriptData(szData.replace(szTag, ""))
+
+	def ww2ManilaPush(self, iGameTurn):
+		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'
+		pCity = gc.getMap().plot(49, 55).getPlotCity()
+		if pCity.isNone() or pCity.getOwner() == 0:
+			return
+		bAdjacent = False
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				if dx == 0 and dy == 0: continue
+				pPlot = gc.getMap().plot(49 + dx, 55 + dy)
+				if pPlot.isNone(): continue
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getOwner() == 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+						bAdjacent = True
+						break
+				if bAdjacent: break
+			if bAdjacent: break
+		if bAdjacent and pCity.getDefenseModifier(False) > 0:
+			pCity.changeDefenseDamage(100)
+			CvUtil.pyPrint("WW2 opening turn %d: Japanese troops next to Manila, its defenses bombed to 0" % iGameTurn)
 
 	def ww2JapanOpeningDone(self):
 		'Build 19: the opening sinks the USS Arizona at Pearl Harbor (125,63); while she is still there it has not run.'
