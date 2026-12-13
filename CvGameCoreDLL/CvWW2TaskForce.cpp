@@ -1263,6 +1263,74 @@ static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	}
 }
 
+// build 25: a forming task force short of troops after WW2_AI_TF_FORM_TURNS may move its staging port once, to
+// an own port in the same sea where at least two landing troops wait (more than here), no more than ten tiles
+// further from the target, within recruit range. In build 24 a Japanese task force waited 31 turns for troops
+// that never came while other ports held some. Cost: one pass over the nation's cities, once per task force.
+static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvPlot* pFrom)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+	if (pStaging == NULL || pTarget == NULL || pFrom == NULL)
+	{
+		return NULL;
+	}
+	int iArea = pFrom->getArea();
+	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	int iStagingDistance = plotDistance(pStaging->getX_INLINE(), pStaging->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	int iHereTroops = 0;
+	CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pStaging->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kPlayer.getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+		{
+			iHereTroops++;
+		}
+	}
+	CvCity* pBest = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		CvPlot* pPlot = pLoopCity->plot();
+		if (pPlot == pStaging || !ww2CityOnWater(pLoopCity, iArea) || kPlayer.AI_getPlotDanger(pPlot, 2, false) > 0)
+		{
+			continue;
+		}
+		int iToTarget = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		if (iToTarget > iStagingDistance + 10
+			|| plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > iRecruitRange)
+		{
+			continue;
+		}
+		int iTroops = 0;
+		pNode = pPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pPlot->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kPlayer.getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+			{
+				iTroops++;
+			}
+		}
+		iTroops--; // ww2LoadTroops leaves one where the port would have no other defender
+		if (iTroops < 2 || iTroops <= iHereTroops)
+		{
+			continue;
+		}
+		int iValue = iTroops * 100 - iToTarget;
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
 static void ww2SetState(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, int iState, const char* szWhy)
 {
 	kTF.iState = iState;
@@ -1461,7 +1529,26 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
 					&& (kHere.aiClass[WW2SHIP_BATTLESHIP] + kHere.aiClass[WW2SHIP_CRUISER]) >= 1
 					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 2 && kHere.iTroops >= 3;
-				if (!bIdeal && !bMinimum)
+				// build 25: after WW2_AI_TF_MAX_WAIT turns it sails with what it has (one transport, two troops)
+				bool bWaitLimit = !bIdeal && !bMinimum && iWaited >= ww2Define("WW2_AI_TF_MAX_WAIT", 15)
+					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 1 && kHere.iTroops >= 2;
+				if (!bIdeal && !bMinimum && !bWaitLimit && iWaited >= iFormTurns && kHere.iTroops < kHere.iCapacity
+					&& !(kTF.iFlags & WW2TF_FLAG_PICKUP))
+				{
+					CvCity* pPickup = ww2PickupPort(*this, kTF, pFlag->plot());
+					if (pPickup != NULL)
+					{
+						kTF.iFlags |= WW2TF_FLAG_PICKUP;
+						CvString szText;
+						szText.Format("short of troops (%d of %d) after %d turns: moves its staging port from %s to %s to pick up troops waiting there",
+							kHere.iTroops, kHere.iCapacity, iWaited, ww2CityText(pStaging).GetCString(), ww2CityText(pPickup->plot()).GetCString());
+						AI_ww2TaskForceLog(kTF, szText);
+						kTF.iStagingPlot = ww2PlotIndex(pPickup->plot());
+						break;
+					}
+				}
+				if (!bIdeal && !bMinimum && !bWaitLimit)
 				{
 					if (iWaited > 0 && iWaited % 5 == 0)
 					{
@@ -1526,7 +1613,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				kTF.iLaunchWarships = kSail.warships();
 				CvString szText;
 				szText.Format("SAILS for %s after %d turns (%s): %s", ww2CityText(pTarget).GetCString(), iWaited,
-					bIdeal ? "full strength" : "waited long enough", ww2CountText(kSail).GetCString());
+					bIdeal ? "full strength" : (bMinimum ? "waited long enough" : "wait limit reached, sails with what it has"), ww2CountText(kSail).GetCString());
 				ww2SetState(*this, kTF, WW2TF_SAILING, szText);
 			}
 			break;
