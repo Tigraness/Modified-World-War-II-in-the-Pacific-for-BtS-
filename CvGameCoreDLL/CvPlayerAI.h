@@ -176,6 +176,7 @@ public:
 	int AI_ww2VeteranRetryTurn(int iUnitID) const { std::map<int, int>::const_iterator it = m_mapWW2VeteranRetry.find(iUnitID); return (it == m_mapWW2VeteranRetry.end()) ? -1 : it->second; }
 	void AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn);
 	void AI_ww2LogVeterans();
+	void AI_ww2LogManila();	// build 26: AI Japan's strength next to Manila against its defenders, turns 22-40
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR
 	void AI_ww2AlliedSupply();

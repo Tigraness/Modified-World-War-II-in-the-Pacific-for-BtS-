@@ -421,6 +421,7 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	// WW2 build 25: AI Japan's opening draft, turns 22-32
 	AI_ww2JapanOpeningDraft();
 	AI_ww2LogVeterans();
+	AI_ww2LogManila();
 
 	// WW2 build 23: before any unit moves, the AI US notes what it sees in its first invasion target. A scout
 	// that reached the target last turn is still next to it now, so its reading is kept even if the ship's own
@@ -18476,6 +18477,67 @@ void CvPlayerAI::AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn)
 		}
 	}
 	m_mapWW2VeteranRetry[iUnitID] = iTurn;
+}
+
+// build 26 (Tigran: Manila never fell in build 25; WW2_JapanOpening.log had no Manila line at all, since the line
+// was written only when the attack was ordered): once a turn, turns 22-40, while Manila (49,55) is an enemy city,
+// one line on Japan's land strength next to it (all of it, and the part that can attack this turn), the
+// defenders' strength and the ratio the attack needs (WW2_AI_JAPAN_ASSAULT_RATIO, CvUnitAI::AI_ww2OpeningAssault).
+// Cost: the units on 9 tiles once a turn for 19 turns.
+void CvPlayerAI::AI_ww2LogManila()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < 22 || iTurn > 40 || !AI_ww2IsJapanAI())
+	{
+		return;
+	}
+	CvPlot* pManila = GC.getMapINLINE().plot(49, 55);
+	if (pManila == NULL || !pManila->isCity() || !atWar(pManila->getTeam(), getTeam()))
+	{
+		return;
+	}
+	int iAll = 0, iReady = 0, iUnits = 0;
+	for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+	{
+		CvPlot* pAdjacent = plotDirection(pManila->getX_INLINE(), pManila->getY_INLINE(), (DirectionTypes)iDir);
+		if (pAdjacent == NULL || pAdjacent->isWater())
+		{
+			continue;
+		}
+		CLLNode<IDInfo>* pNode = pAdjacent->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pAdjacent->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canAttack())
+			{
+				iUnits++;
+				iAll += pLoopUnit->currCombatStr(NULL, NULL);
+				if (pLoopUnit->canMove())
+				{
+					iReady += pLoopUnit->currCombatStr(NULL, NULL);
+				}
+			}
+		}
+	}
+	int iTheirs = 0, iDefenders = 0;
+	CLLNode<IDInfo>* pNode = pManila->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pManila->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && atWar(pLoopUnit->getTeam(), getTeam()) && pLoopUnit->canDefend(pManila))
+		{
+			iDefenders++;
+			iTheirs += pLoopUnit->currCombatStr(pManila, NULL);
+		}
+	}
+	int iRatio = std::max(100, GC.getDefineINT("WW2_AI_JAPAN_ASSAULT_RATIO"));
+	CvString szLine;
+	szLine.Format("Turn %d: Manila check: %d Japanese land units next to it, strength %d (%d can attack this turn); %d defenders, strength %d, city defense %d; the attack needs %d pct (%s)\n",
+		iTurn, iUnits, iAll / 100, iReady / 100, iDefenders, iTheirs / 100, pManila->getPlotCity()->getDefenseModifier(false), iRatio,
+		(iReady * 100 >= iTheirs * iRatio && iReady > 0) ? "met" : "not met");
+	gDLL->logMsg("WW2_JapanOpening.log", szLine);
 }
 
 // build 25: every 6 turns, one line in WW2_Veterans.log: AI Japan's level 2+ land units in conquered cities that
