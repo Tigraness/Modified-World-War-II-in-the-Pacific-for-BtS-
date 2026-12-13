@@ -1029,6 +1029,70 @@
 		<Spanish>Commission the Musashi.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_SHINANO</Tag>
+		<English>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</English>
+		<French>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</French>
+		<German>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</German>
+		<Italian>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</Italian>
+		<Spanish>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_SHINANO_1</Tag>
+		<English>Commission the Shinano.</English>
+		<French>Commission the Shinano.</French>
+		<German>Commission the Shinano.</German>
+		<Italian>Commission the Shinano.</Italian>
+		<Spanish>Commission the Shinano.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_PEARL</Tag>
+		<English>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</English>
+		<French>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</French>
+		<German>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</German>
+		<Italian>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</Italian>
+		<Spanish>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_PEARL_1</Tag>
+		<English>Report the contact.</English>
+		<French>Report the contact.</French>
+		<German>Report the contact.</German>
+		<Italian>Report the contact.</Italian>
+		<Spanish>Report the contact.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_SYDNEY</Tag>
+		<English>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</English>
+		<French>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</French>
+		<German>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</German>
+		<Italian>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</Italian>
+		<Spanish>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_SYDNEY_1</Tag>
+		<English>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</English>
+		<French>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</French>
+		<German>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</German>
+		<Italian>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</Italian>
+		<Spanish>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_DIEGO</Tag>
+		<English>At the end of May 1942 the submarines I-16 and I-20 launched two midgets off Diego Suarez in Madagascar, which British forces had just taken. One got into the anchorage. Its first torpedo tore open the battleship HMS Ramillies, which had to leave for months of repairs, and its second sank the tanker British Loyalty. The two crewmen got ashore and were killed in a fight with British troops a few days later.</English>
+		<French>At the end of May 1942 the submarines I-16 and I-20 launched two midgets off Diego Suarez in Madagascar, which British forces had just taken. One got into the anchorage. Its first torpedo tore open the battleship HMS Ramillies, which had to leave for months of repairs, and its second sank the tanker British Loyalty. The two crewmen got ashore and were killed in a fight with British troops a few days later.</French>
+		<German>At the end of May 1942 the submarines I-16 and I-20 launched two midgets off Diego Suarez in Madagascar, which British forces had just taken. One got into the anchorage. Its first torpedo tore open the battleship HMS Ramillies, which had to leave for months of repairs, and its second sank the tanker British Loyalty. The two crewmen got ashore and were killed in a fight with British troops a few days later.</German>
+		<Italian>At the end of May 1942 the submarines I-16 and I-20 launched two midgets off Diego Suarez in Madagascar, which British forces had just taken. One got into the anchorage. Its first torpedo tore open the battleship HMS Ramillies, which had to leave for months of repairs, and its second sank the tanker British Loyalty. The two crewmen got ashore and were killed in a fight with British troops a few days later.</Italian>
+		<Spanish>At the end of May 1942 the submarines I-16 and I-20 launched two midgets off Diego Suarez in Madagascar, which British forces had just taken. One got into the anchorage. Its first torpedo tore open the battleship HMS Ramillies, which had to leave for months of repairs, and its second sank the tanker British Loyalty. The two crewmen got ashore and were killed in a fight with British troops a few days later.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_DIEGO_1</Tag>
+		<English>Send her for repairs. (Your strongest battleship in port is badly damaged.)</English>
+		<French>Send her for repairs. (Your strongest battleship in port is badly damaged.)</French>
+		<German>Send her for repairs. (Your strongest battleship in port is badly damaged.)</German>
+		<Italian>Send her for repairs. (Your strongest battleship in port is badly damaged.)</Italian>
+		<Spanish>Send her for repairs. (Your strongest battleship in port is badly damaged.)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPAN_CVL_CONVERSION_2</Tag>
 		<English>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</English>
 		<French>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</French>

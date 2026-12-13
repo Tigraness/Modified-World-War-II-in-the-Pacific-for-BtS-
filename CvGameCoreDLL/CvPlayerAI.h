@@ -25,6 +25,8 @@ enum WW2TaskForceStates
 #define WW2TF_FLAG_PICKUP		1	// it already moved its staging port once to pick up troops
 #define WW2TF_FLAG_KIDO_BUTAI	2	// AI Japan's first task force: Kido Butai and the fast transports, for Batavia
 #define WW2TF_FLAG_COMBINED		4	// build 25b: the same task force for good (Combined Fleet): it never disbands by waiting
+#define WW2TF_FLAG_RETARGETED	8	// build 26: the target's defenses held once, it took a nearer target
+#define WW2TF_FLAG_COLLECTING	16	// build 26: the Kido Butai sails from port to port to collect its fast transports
 
 struct CvWW2TaskForce
 {
@@ -174,6 +176,7 @@ public:
 	int AI_ww2VeteranRetryTurn(int iUnitID) const { std::map<int, int>::const_iterator it = m_mapWW2VeteranRetry.find(iUnitID); return (it == m_mapWW2VeteranRetry.end()) ? -1 : it->second; }
 	void AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn);
 	void AI_ww2LogVeterans();
+	void AI_ww2LogManila();	// build 26: AI Japan's strength next to Manila against its defenders, turns 22-40
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR
 	void AI_ww2AlliedSupply();

@@ -8039,6 +8039,104 @@ def applyMusashi(argsList):
 	unit.setExperience(10,10)
 
 
+###### Ko-hyoteki midget submarine raids (build 26) ######
+# Midget submarines are built by human players only (CvCity::canTrain), so when Japan is AI the three historical
+# raids come as events for the nation that was hit: Pearl Harbor (flavour only, as none of the five did harm),
+# and Sydney and Diego Suarez in Late May 1942. One-off checks on a single turn: no cost over the game.
+
+def ww2JapanIsAI():
+	pJapan = gc.getPlayer(0)
+	return pJapan.isAlive() and not pJapan.isHuman()
+
+def canTriggerMidgetPearl(argsList):
+	kTriggeredData = argsList[0]
+	return gc.getGame().getGameTurn() <= 23 and kTriggeredData.ePlayer == 1 and ww2JapanIsAI()
+
+def applyMidgetPearl(argsList):
+	return
+
+def canTriggerMidgetSydney(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer == 0 or not ww2JapanIsAI():
+		return false
+	if not ww2OwnsCity(kTriggeredData.ePlayer, (77, 9)):
+		return false
+	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(kTriggeredData.ePlayer).getTeam())
+
+def applyMidgetSydney(argsList):
+	kTriggeredData = argsList[1]
+	plot = gc.getMap().plot(77, 9)
+	pTarget = None
+	for i in range(plot.getNumUnits()):
+		unit = plot.getUnit(i)
+		if unit.getOwner() == kTriggeredData.ePlayer and unit.getDomainType() == DomainTypes.DOMAIN_SEA:
+			if pTarget == None or unit.baseCombatStr() < pTarget.baseCombatStr():
+				pTarget = unit
+	if pTarget != None:
+		pTarget.setDamage(max(pTarget.getDamage(), 70), 0)
+
+def canTriggerMidgetDiego(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer != 2 or not ww2JapanIsAI():
+		return false
+	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(2).getTeam())
+
+def applyMidgetDiego(argsList):
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	lClasses = [gc.getInfoTypeForString(szClass) for szClass in ("UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")]
+	pTarget = None
+	(unit, iter) = player.firstUnit(false)
+	while unit:
+		if unit.getUnitClassType() in lClasses and unit.plot().isCity():
+			if pTarget == None or unit.baseCombatStr() > pTarget.baseCombatStr():
+				pTarget = unit
+		(unit, iter) = player.nextUnit(iter, false)
+	if pTarget != None:
+		pTarget.setDamage(max(pTarget.getDamage(), 50), 0)
+
+
+###### Japanese Carrier Commissioned - Shinano, 19 November 1944 (build 26) ######
+# Tigran: "Shinano is the most iconic story to me": what if she had not been sunk on her way to Kure.
+# A Carrier II with only the red Heavy Carrier (+1 cargo), Medic 1 and Medic 2 promotions and no free
+# experience, unlike the other event ships, and one squadron aboard: one A6M5 Zero. In Tokyo, else Osaka,
+# else Nagasaki, whichever Japan still holds; no event if none.
+
+tWW2ShinanoPorts = ((66, 78), (63, 76), (57, 75)) # Tokyo, Osaka, Nagasaki
+
+def canTriggerShinano(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 93 or kTriggeredData.ePlayer != 0:
+		return false
+	for tPort in tWW2ShinanoPorts:
+		if ww2OwnsCity(0, tPort):
+			return true
+	return false
+
+def applyShinano(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	plot = None
+	for tPort in tWW2ShinanoPorts:
+		if ww2OwnsCity(0, tPort):
+			plot = gc.getMap().plot(tPort[0], tPort[1])
+			break
+	if plot == None:
+		return
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CARRIER_2')
+	carrier = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_CARRIER_SEA, DirectionTypes.DIRECTION_SOUTH)
+	carrier.setName("IJN Shinano")
+	lKeep = [gc.getInfoTypeForString(szPromo) for szPromo in ("PROMOTION_HEAVY_CARRIER", "PROMOTION_MEDIC1", "PROMOTION_MEDIC2")]
+	for iPromo in range(gc.getNumPromotionInfos()):
+		carrier.setHasPromotion(iPromo, iPromo in lKeep)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_A6M5_ZERO')
+	plane = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_DEFENSE_AIR, DirectionTypes.DIRECTION_SOUTH)
+	plane.setMoves(0)
+	if carrier.cargoSpaceAvailable(plane.getSpecialUnitType(), plane.getDomainType()) > 0:
+		plane.setTransportUnit(carrier)
+
+
 ###### Japanese Carriers Commissioned - Junyo, 3 May 1942 ######
 
 def canTriggerJunyo(argsList):

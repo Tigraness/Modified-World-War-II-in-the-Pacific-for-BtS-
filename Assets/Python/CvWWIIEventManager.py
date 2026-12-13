@@ -475,6 +475,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 22 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2ManilaPush(iGameTurn)
 
+		# build 26: Manila an open city, the Bataan pocket and its surrender (AI Japan and AI US only; see the function)
+		if iGameTurn >= 23 and iGameTurn <= 60:
+			self.ww2ManilaOpenCity(iGameTurn)
+
 		# AI follow-up movements
 		# build 25: this block needs Aparri (49,60) Japanese. It now runs on the first of turns 22 to 24 when it is,
 		# once (a tag in the game script data remembers it, also across saves), and PythonDbg.log says when it ran.
@@ -693,12 +697,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
 			# if Aparri captured, throw everything at Manila (build 25: through turn 40, was 32)
-				pPlot = CyMap().plot(49, 60)
-				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
-					if unit.isNone(): continue
-					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
-						unit.setXY(49, 57, false, true, true)
-						unit.finishMoves()
+			# build 26: to (50,56), the free tile next to Manila (the DLL's attack rule only counts units next to
+			# it; (49,57) was 2 tiles away), or (49,57) if foreign units hold (50,56); 16 Hoheishidan, landed at
+			# (51,55), also 2 tiles away, joins them
+				tTarget = None
+				for (x, y) in ((50, 56), (49, 57)):
+					if not self.ww2ForeignUnitOn(x, y, 0):
+						tTarget = (x, y)
+						break
+				if tTarget != None:
+					for (x, y) in ((49, 60), (51, 55)):
+						pPlot = CyMap().plot(x, y)
+						for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
+							if unit.isNone(): continue
+							if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
+								unit.setXY(tTarget[0], tTarget[1], false, true, true)
+								unit.finishMoves()
 
 		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
@@ -1345,6 +1359,78 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getGame().setScriptData(szData + szTag)
 		else:
 			gc.getGame().setScriptData(szData.replace(szTag, ""))
+
+	def ww2ForeignUnitOn(self, x, y, iPlayer):
+		'Build 26: True when a unit not owned by iPlayer stands on tile (x, y).'
+		pPlot = gc.getMap().plot(x, y)
+		for j in range(pPlot.getNumUnits()):
+			if pPlot.getUnit(j).getOwner() != iPlayer:
+				return True
+		return False
+
+	def ww2ManilaOpenCity(self, iGameTurn):
+		'Build 26 (Tigran: Manila never fell in build 25; its 7 Philippine reserve divisions made it about 1.5 times stronger than all of Japan on Luzon). History: MacArthur ordered the withdrawal to Bataan (WPO-3) on Dec 23 1941 and declared Manila an open city on Dec 26; the Japanese entered it on Jan 2 1942 and Bataan surrendered on Apr 9. Only when Japan (player 0) and the US (player 1) are both AI, so a human player\'s units are never moved. Once, on the first of turns 23-24 when Japan holds Aparri (49,60) and the US holds Manila (49,55): the 1st Philippine Infantry Division and the 7 reserve divisions leave Manila for Bataan (48,57), or (48,58) if Japanese units hold it; if Japanese units hold both, they stay. The artillery and flak stay as Manila\'s rearguard. Turns 24-29 the divisions still on the pocket tile end their moves each turn (they defend if attacked); on turn 30 (early April 1942) those left surrender (removed). Cost: one look at Manila once, up to 8 units a turn for 6 turns, one removal pass. The tags in the game script data keep it to once, also across saves.'
+		if gc.getPlayer(0).isHuman() or gc.getPlayer(1).isHuman():
+			return
+		lNames = ("1st Philippine Infantry Division", "21st Philippine Infantry Div. (Res.)", "31st Philippine Infantry Div. (Res.)", "11th Philippine Infantry Div. (Res.)", "41st Philippine Infantry Div. (Res.)", "51st Philippine Infantry Div. (Res.)", "71st Philippine Infantry Div. (Res.)", "Philippine Army Reserves")
+		szData = gc.getGame().getScriptData()
+		iTag = szData.find("<WW2_MANILA_OPEN_CITY ")
+		if iTag == -1:
+			if iGameTurn > 24:
+				return
+			pManila = gc.getMap().plot(49, 55).getPlotCity()
+			pAparri = gc.getMap().plot(49, 60).getPlotCity()
+			if pManila.isNone() or pAparri.isNone() or pAparri.getOwner() != 0 or pManila.getOwner() != 1:
+				return
+			tPocket = None
+			for (x, y) in ((48, 57), (48, 58)):
+				pPlot = gc.getMap().plot(x, y)
+				bJapanese = False
+				for j in range(pPlot.getNumUnits()):
+					if pPlot.getUnit(j).getOwner() == 0:
+						bJapanese = True
+				if not bJapanese and not pPlot.isWater():
+					tPocket = (x, y)
+					break
+			if tPocket == None:
+				gc.getGame().setScriptData(szData + "<WW2_MANILA_OPEN_CITY none>")
+				CvUtil.pyPrint("WW2 turn %d: Manila open city: Japanese units hold both Bataan tiles, the divisions stay in Manila" % iGameTurn)
+				return
+			pPlot = gc.getMap().plot(49, 55)
+			iMoved = 0
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if unit.isNone(): continue
+				if unit.getOwner() == 1 and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getNameKey() in lNames:
+					unit.setXY(tPocket[0], tPocket[1], False, True, True)
+					unit.finishMoves()
+					iMoved += 1
+			gc.getGame().setScriptData(szData + "<WW2_MANILA_OPEN_CITY %d,%d>" % tPocket)
+			CvUtil.pyPrint("WW2 turn %d: Manila open city: %d Philippine divisions withdraw to Bataan (%d,%d)" % (iGameTurn, iMoved, tPocket[0], tPocket[1]))
+			szText = localText.getText("TXT_KEY_WW2_MANILA_OPEN_CITY", ())
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				if gc.getPlayer(iPlayer).isAlive():
+					CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), tPocket[0], tPocket[1], True, True)
+			return
+		szPocket = szData[iTag + len("<WW2_MANILA_OPEN_CITY "):szData.find(">", iTag)]
+		if szPocket == "none" or szData.find("<WW2_BATAAN_SURRENDER>") != -1:
+			return
+		x, y = [int(s) for s in szPocket.split(",")]
+		pPlot = gc.getMap().plot(x, y)
+		lUnits = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
+		lUnits = [unit for unit in lUnits if not unit.isNone() and unit.getOwner() == 1 and unit.getNameKey() in lNames]
+		if iGameTurn < 30:
+			for unit in lUnits:
+				unit.finishMoves()
+			return
+		for unit in lUnits:
+			unit.kill(False, -1)
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_BATAAN_SURRENDER>")
+		CvUtil.pyPrint("WW2 turn %d: Bataan surrenders: %d Philippine divisions removed from (%d,%d)" % (iGameTurn, len(lUnits), x, y))
+		if len(lUnits) > 0:
+			szText = localText.getText("TXT_KEY_WW2_BATAAN_SURRENDER", ())
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				if gc.getPlayer(iPlayer).isAlive():
+					CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), x, y, True, True)
 
 	def ww2ManilaPush(self, iGameTurn):
 		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'

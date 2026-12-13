@@ -4867,6 +4867,38 @@
 			<SelectionSound>AS3D_UN_SUBMARINE_FORT</SelectionSound>
 			<ActionSound>AS3D_UN_SUBMARINE_FORT</ActionSound>
 		</UnitArtInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 26): Ko-hyoteki midget submarine. The Japanese Submarine I hull (I15.nif)
+		     with an all-black texture, at half the Submarine I scale (0.35). Button: HA-19 aground off Oahu, NHHC NH 91331. -->
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_KO_HYOTEKI</Type>
+			<Button>Art/Interface/Buttons/Units/Ko-hyoteki.dds</Button>
+			<fScale>0.175</fScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Japan/Ko-hyoteki/I15.nif</NIF>
+			<KFM>Art/Units/Russia/SC/SC.kfm</KFM>
+			<SHADERNIF>Art/Units/Japan/Ko-hyoteki/I15.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.001</fShadowScale>
+			</ShadowDef>
+			<iDamageStates>4</iDamageStates>
+			<fBattleDistance>0.55</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<fAngleInterpRate>720.0</fAngleInterpRate>
+			<fBankRate>.2</fBankRate>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop>LOOPSTEP_SUBMARINE</AudioRunTypeLoop>
+				<AudioRunTypeEnd>ENDSTEP_SUBMARINE</AudioRunTypeEnd>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_SUBMARINE_FORT</SelectionSound>
+			<ActionSound>AS3D_UN_SUBMARINE_FORT</ActionSound>
+		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B1B</Type>
 			<Button>Art/Interface/Buttons/Units/improved_submarine.dds</Button>
