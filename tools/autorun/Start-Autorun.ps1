@@ -5,23 +5,34 @@ Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
 .DESCRIPTION
 1. Writes autorun.txt into the mod folder.
 2. Starts Civ4BeyondSword.exe with this mod loaded (mod="\WWII in the Pacific+").
-3. You load a save from the game's menu (Single Player, Load Game). When the save is loaded, the mod
-   reads and deletes autorun.txt and starts the Ctrl+A autoplay by itself
-   (CvWWIIEventManager.ww2CheckAutorun). From here on nobody needs to touch anything.
+3. With -Save: nobody needs to be at the PC. For this start only, the mod's ini gets SkipMainMenu = 1
+   and ForceScenario = Pacific War+ (with a copy of the map in PublicMaps, where the game looks for it),
+   so the game opens on a short menu; the script presses Enter on its PLAY NOW! button. The scenario
+   starts, the mod skips its scenario start-up and loads the save named in autorun.txt
+   (CvWWIIEventManager.ww2AutorunLoadSave). The ini and the map copy are put back as soon as the mod
+   reports, and in any case when the script ends (or at the start of the next run, if it was cut off).
+   Without -Save: you load a save from the game's menu (Single Player, Load Game).
+   Either way, once the save is loaded the mod reads and deletes autorun.txt and starts the Ctrl+A
+   autoplay by itself (CvWWIIEventManager.ww2CheckAutorun).
 4. Waits for "done <turn>" in autorun_status.txt, then for the autosave of that turn.
 5. Closes the game it started (never one that was already running), copies the Logs folder, the
    final save and a log summary into My Games\Beyond the Sword\Autoruns\<time> T<from>-T<to>\,
    and puts the final save in Saves\single as "Autorun T<from>-T<to> <time>".
 
-Why the save is loaded by hand (tried 12 Dec 2026): the game ignores a save path given when it
-starts, with or without the mod loaded; /fxsload= only opens WorldBuilder scenarios ("Failed reading
-worldbuilder file" on a save). A mod="\<folder>" argument does load the mod.
+Why the detour (tried 12 Dec 2026): the game ignores a save path given when it starts, with or
+without the mod loaded; /fxsload= failed even on the scenario map; QuickStart = 1 in CivilizationIV.ini
+still showed the main menu. A mod="\<folder>" argument does load the mod, and a ForceScenario value
+must be a bare file name found in the mod's PublicMaps (a PrivateMaps\ path gave "Failed to read
+worldbuilder file "\"").
 
 Needs cheat mode (CheatCode = chipotle in CivilizationIV.ini) and AutoSaveInterval = 1.
 HidePythonExceptions = 1 is advised: a Python error popup would pause the run.
 
 .EXAMPLE
 .\Start-Autorun.ps1 -Turns 10
+
+.EXAMPLE
+.\Start-Autorun.ps1 -Turns 20 -Save "Gandhi AD-1946-Early February"
 
 .EXAMPLE
 .\Start-Autorun.ps1 -TargetTurn 60 -LeaveGameOpen
@@ -39,7 +50,9 @@ param(
     # My Games\Beyond the Sword; found automatically when left out
     [string]$UserDir = '',
     # Leave the game running at the end instead of closing it
-    [switch]$LeaveGameOpen
+    [switch]$LeaveGameOpen,
+    # Save to load with nobody at the PC: a full path, or a name in Saves\single (extension optional)
+    [string]$Save = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -78,8 +91,38 @@ if ($Turns -le 0 -and $TargetTurn -le 0) {
     if ($answer) {
         if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
     } else { $Turns = 10 }
+    if (-not $Save) {
+        $Save = Read-Host 'Name of the save in Saves\single to load (Enter to load it yourself in the game)'
+    }
 }
 if ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" } else { $Request = "turns=$Turns" }
+
+# --- which save --------------------------------------------------------------------------------
+$SavePath = $null
+if ($Save) {
+    foreach ($c in @($Save, (Join-Path $SingleDir $Save), (Join-Path $SingleDir ($Save + '.CivBeyondSwordSave')))) {
+        if (Test-Path -LiteralPath $c -PathType Leaf) { $SavePath = (Resolve-Path -LiteralPath $c).Path; break }
+    }
+    if (-not $SavePath) { throw "Save not found: $Save (looked in $SingleDir too)" }
+}
+
+# --- hands-free start (-Save): the mod ini and a map copy, always put back ---------------------
+$ModIni = Join-Path $ModDir ($ModName + '.ini')
+$ModIniBackup = Join-Path $ModDir ($ModName + '.ini.autorun-backup')
+$ScenarioName = 'Pacific War+.CivBeyondSwordWBSave'
+$PublicMaps = Join-Path $ModDir 'PublicMaps'
+$PublicMapsMarker = Join-Path $PublicMaps 'made-by-autorun.txt'
+function Restore-ModStart {
+    if (Test-Path -LiteralPath $ModIniBackup) {
+        Copy-Item -LiteralPath $ModIniBackup -Destination $ModIni -Force
+        Remove-Item -LiteralPath $ModIniBackup
+        Write-Step 'Mod ini put back'
+    }
+    if (Test-Path -LiteralPath $PublicMapsMarker) {
+        Remove-Item -LiteralPath $PublicMaps -Recurse -Force
+    }
+}
+Restore-ModStart   # a run that was cut off may have left them changed
 
 # --- checks ------------------------------------------------------------------------------------
 if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) {
@@ -99,8 +142,21 @@ if ((Get-IniValue 'HidePythonExceptions') -eq '0') { Write-Warning 'HidePythonEx
 
 # --- start -------------------------------------------------------------------------------------
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
+if ($SavePath) { $Request = @($Request, "load=$SavePath") }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
-Write-Step "Wrote $RequestFile ($Request)"
+Write-Step "Wrote $RequestFile ($($Request -join '; '))"
+
+if ($SavePath) {
+    if (Test-Path -LiteralPath $PublicMaps) { throw "$PublicMaps already exists; the hands-free start needs it for itself" }
+    Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
+    $text = [IO.File]::ReadAllText($ModIni)
+    $new = $text -replace '(?m)^(\s*SkipMainMenu\s*=).*?(\r?)$', '$1 1$2' -replace '(?m)^(\s*ForceScenario\s*=).*?(\r?)$', ('$1 ' + $ScenarioName + '$2')
+    [IO.File]::WriteAllText($ModIni, $new)
+    New-Item -ItemType Directory -Path $PublicMaps | Out-Null
+    Set-Content -LiteralPath $PublicMapsMarker -Value 'Made by Start-Autorun.ps1 for one run; removed when it ends.' -Encoding Ascii
+    Copy-Item -LiteralPath (Join-Path $ModDir ('PrivateMaps\' + $ScenarioName)) -Destination $PublicMaps
+    Write-Step 'Mod ini set to start the scenario from a one-button menu (put back once the save loads)'
+}
 
 $t0 = Get-Date
 # The game makes the folder "Mods\" + the value without its first character + "\", so the value is
@@ -114,10 +170,16 @@ $psi.UseShellExecute = $false
 Write-Step "Starting the game with the mod: $($psi.Arguments)"
 [void][System.Diagnostics.Process]::Start($psi)
 
-Write-Host ''
-Write-Host '  >>> In the game: SINGLE PLAYER, then LOAD GAME, and pick your save. <<<' -ForegroundColor Yellow
-Write-Host '  >>> Once it has loaded, the AI takes over by itself. Then leave it alone. <<<' -ForegroundColor Yellow
-Write-Host ''
+if ($SavePath) {
+    Write-Step "Nobody needs to touch the game: it will press PLAY NOW! and load $(Split-Path $SavePath -Leaf)"
+} else {
+    Write-Host ''
+    Write-Host '  >>> In the game: SINGLE PLAYER, then LOAD GAME, and pick your save. <<<' -ForegroundColor Yellow
+    Write-Host '  >>> Once it has loaded, the AI takes over by itself. Then leave it alone. <<<' -ForegroundColor Yellow
+    Write-Host ''
+}
+$wsh = New-Object -ComObject WScript.Shell
+$lastEnter = Get-Date
 
 # Only game processes started after this script started one
 function Get-OurGame {
@@ -141,14 +203,31 @@ $result = $null; $fromTurn = 0; $doneTurn = 0
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''
 $deadline = $t0.AddMinutes($TimeoutMinutes)
+try {
 while ($true) {
     Start-Sleep -Seconds 5
+    # -Save: press Enter (PLAY NOW!) in the game window until the mod answers; the game restarts
+    # itself once at start-up, so only a window whose init.log has reached the menu is used
+    if ($SavePath -and (Test-Path -LiteralPath $ModIniBackup)) {
+        if (@(Get-Status).Count) {
+            Restore-ModStart
+        } elseif (((Get-Date) - $lastEnter).TotalSeconds -ge 10) {
+            $g = Get-OurGame | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -Last 1
+            $initLog = Join-Path $LogsDir 'init.log'
+            if ($g -and (Test-Path $initLog) -and (Get-Item $initLog).LastWriteTime -ge $t0 -and
+                (Select-String -LiteralPath $initLog -Pattern 'Begin MenuManager' -Quiet)) {
+                if ($wsh.AppActivate($g.Id)) { Start-Sleep -Milliseconds 500; $wsh.SendKeys('{ENTER}'); Write-Step 'Pressed PLAY NOW!' }
+                $lastEnter = Get-Date
+            }
+        }
+    }
     # @() again here: a function returning a one-element array hands back the bare string, and
     # $status[-1] would then be its last character ("started 125 145" read as "5")
     $status = @(Get-Status)
     $last = if ($status.Count) { $status[-1] } else { '' }
     if ($last -ne $lastStatus) { Write-Step "Status: $last"; $lastStatus = $last }
-    if ($status.Count -and $status[0] -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] }
+    # the first line may be "loading <save>" (-Save), so look for the started line
+    foreach ($line in $status) { if ($line -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] } }
     if ($last -like 'failed*') { $result = 'failed'; break }
     if ($last -match '^done (\d+)') { $result = 'done'; $doneTurn = [int]$Matches[1]; break }
 
@@ -167,6 +246,9 @@ while ($true) {
         break
     }
     if ((Get-Date) -gt $deadline) { $result = 'timeout'; break }
+}
+} finally {
+    Restore-ModStart
 }
 
 # --- final save --------------------------------------------------------------------------------
