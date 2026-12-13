@@ -86,6 +86,10 @@ function Write-Step($Text) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $Te
 Add-Type -Namespace Autorun -Name Power -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);
 '@
+Add-Type -Namespace Autorun -Name Window -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr hWnd, int nCmdShow);
+'@
 function Set-KeepAwake([bool]$On) {
     # ES_CONTINUOUS 0x80000000, ES_SYSTEM_REQUIRED 0x1, ES_DISPLAY_REQUIRED 0x2
     if ($On) { $flags = [uint32]'0x80000003' } else { $flags = [uint32]'0x80000000' }
@@ -273,7 +277,7 @@ function Get-StatusTime {
 
 $result = $null; $fromTurn = 0; $doneTurn = 0
 $seenGame = $false; $goneSince = $null
-$lastStatus = ''; $lastAuto = ''
+$lastStatus = ''; $lastAuto = ''; $lastRestore = Get-Date
 $deadline = $t0.AddMinutes($TimeoutMinutes)
 try {
 while ($true) {
@@ -292,6 +296,19 @@ while ($true) {
                 $lastEnter = Get-Date
             }
         }
+    }
+    # A full-screen game that loses the focus minimizes itself, and a minimized game does not get on
+    # with loading the save (13 Dec 2026: two loads waited 50 minutes and more, and one went on within
+    # seconds of its window being brought back). Until autoplay has started, bring it back.
+    if ($HandsFree -and -not (@(Get-Status) -match '^started ') -and ((Get-Date) - $lastRestore).TotalSeconds -ge 10) {
+        foreach ($g in (Get-OurGame | Where-Object { $_.MainWindowHandle -ne 0 })) {
+            if ([Autorun.Window]::IsIconic($g.MainWindowHandle)) {
+                [void][Autorun.Window]::ShowWindow($g.MainWindowHandle, 9)   # SW_RESTORE
+                [void]$wsh.AppActivate($g.Id)
+                Write-Step 'The game window was minimized while loading; brought it back'
+            }
+        }
+        $lastRestore = Get-Date
     }
     # @() again here: a function returning a one-element array hands back the bare string, and
     # $status[-1] would then be its last character ("started 125 145" read as "5")
