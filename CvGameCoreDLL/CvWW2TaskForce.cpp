@@ -1792,6 +1792,7 @@ static void ww2KidoButaiRelease(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const 
 		return;
 	}
 	kTF.iFlags &= ~WW2TF_FLAG_KIDO_BUTAI;
+
 	kPlayer.AI_ww2SetKidoButaiState(2);
 	CvString szText;
 	szText.Format("Kido Butai: %s; now a normal task force", szWhy);
@@ -1986,8 +1987,11 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				pFlag = ww2Flagship(*this, kTF);
 				if (pFlag == NULL)
 				{
-					if (iTurn - kTF.iFormTurn > 3 * ww2Define("WW2_AI_TF_FORM_TURNS", 10))
+					// build 26: the Combined Fleet is never disbanded for this (its wait is no longer restarted, and it
+					// may be at sea between ports collecting its fast transports)
+					if (iTurn - kTF.iFormTurn > 3 * ww2Define("WW2_AI_TF_FORM_TURNS", 10) && !(kTF.iFlags & WW2TF_FLAG_COMBINED))
 					{
+
 						AI_ww2TaskForceLog(kTF, "no ship reached the staging port in time, disbanded");
 						m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
 						iIndex--;
@@ -1999,15 +2003,27 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				ww2CountTaskForce(*this, kTF, pFlag->getGroup(), kHere);
 				int iWaited = iTurn - kTF.iFormTurn;
 				int iFormTurns = ww2Define("WW2_AI_TF_FORM_TURNS", 10);
+				// build 26 (Tigran: in build 25b the Combined Fleet sat 45-50 turns in Tokyo with 1 of 4 troops): after
+				// 3 * WW2_AI_TF_FORM_TURNS turns it no longer restarts its wait. It sails with what it has (one loaded
+				// transport is enough), for a nearer target if one is within WW2_AI_TF_LATE_RANGE tiles, and with no
+				// troops at all it may move its port to pick some up again.
+				bool bCombinedLate = false;
 				if (iWaited > 3 * iFormTurns && (kTF.iFlags & WW2TF_FLAG_COMBINED))
 				{
-					// build 25b: the Combined Fleet stays together and starts waiting again
-					CvString szText;
-					szText.Format("Combined Fleet: not ready after %d turns (%s), stays together in port", iWaited, ww2CountText(kHere).GetCString());
-					AI_ww2TaskForceLog(kTF, szText);
-					kTF.iFormTurn = iTurn;
-					break;
+					bCombinedLate = true;
+					if ((iWaited - 3 * iFormTurns) % 10 == 1)
+					{
+						CvString szText;
+						szText.Format("Combined Fleet: not ready after %d turns (%s), stays together in port and sails once one transport is loaded",
+							iWaited, ww2CountText(kHere).GetCString());
+						AI_ww2TaskForceLog(kTF, szText);
+					}
+					if (kHere.iTroops == 0 && (kTF.iFlags & WW2TF_FLAG_PICKUP) && iWaited % iFormTurns == 0)
+					{
+						kTF.iFlags &= ~WW2TF_FLAG_PICKUP; // it may move its port once more for troops
+					}
 				}
+
 				if (iWaited > 3 * iFormTurns)
 				{
 					// never got ready: let go of its ships and troops, a new one forms where the ships are
@@ -2041,6 +2057,19 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					bWaitLimit = !bIdeal && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MAX_WAIT", 12) && kHere.aiClass[WW2SHIP_TRANSPORT] >= 1
 						&& kHere.iTroops >= 1 && kHere.aiClass[WW2SHIP_CARRIER] >= 2;
 				}
+				if (bCombinedLate && !bIdeal && !bMinimum && !bWaitLimit && kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 1 && kHere.iTroops >= 1)
+				{
+					bWaitLimit = true;
+					int iNear = ww2Define("WW2_AI_TF_LATE_RANGE", 20);
+					if (pTarget != NULL && plotDistance(pFlag->getX_INLINE(), pFlag->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) > iNear
+						&& ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, -1, iNear))
+					{
+						AI_ww2TaskForceLog(kTF, "Combined Fleet: waited too long, takes a nearer target");
+						pTarget = ww2Plot(kTF.iTargetPlot);
+					}
+				}
+
 				if (!bIdeal && !bMinimum && !bWaitLimit && iWaited >= iFormTurns && kHere.iTroops < kHere.iCapacity
 					&& !(kTF.iFlags & WW2TF_FLAG_PICKUP))
 				{
@@ -2090,13 +2119,23 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				}
 				if (!bCover)
 				{
-					if (iWaited % 5 == 0)
+					if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+					{
+						// build 26: the Kido Butai keeps Batavia as its target and waits for a fighter aboard. In build 25b it
+						// dropped the target here and was released as "Batavia is no longer an enemy city", which was not so.
+						if (iWaited % 5 == 0)
+						{
+							AI_ww2TaskForceLog(kTF, "Kido Butai ready but no fighter aboard and none in range of the target, waiting for one");
+						}
+					}
+					else if (iWaited % 5 == 0)
 					{
 						AI_ww2TaskForceLog(kTF, "ready but no air cover for the target, waiting (looks again for a target)");
 						kTF.iTargetPlot = -1; // next turn: a target in reach of its fighters
 					}
 					break;
 				}
+
 				// sail: every member in the port joins the flagship's stack; the others stay behind
 				std::vector<int> aiSailing;
 				for (size_t i = 0; i < kTF.aiMembers.size(); i++)
