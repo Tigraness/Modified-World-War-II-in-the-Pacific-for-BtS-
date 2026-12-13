@@ -9306,10 +9306,25 @@ CivicTypes CvPlayerAI::AI_bestCivic(CivicOptionTypes eCivicOption) const
 	iBestValue = MIN_INT;
 	eBestCivic = NO_CIVIC;
 
+	// WWII Pacific+ build 22: AI Gandhi never picks Militarism (Tigran: "just not Militarism for Ghandi").
+	// Types looked up once; one compare per civic.
+	static int s_iWW2GandhiLeader = -2;
+	static int s_iWW2MilitarismForGandhi = -2;
+	if (s_iWW2GandhiLeader == -2)
+	{
+		s_iWW2GandhiLeader = GC.getInfoTypeForString("LEADER_GANDHI");
+		s_iWW2MilitarismForGandhi = GC.getInfoTypeForString("CIVIC_POLICE_STATE");
+	}
+	const bool bWW2NoMilitarism = (s_iWW2GandhiLeader >= 0 && getLeaderType() == (LeaderHeadTypes)s_iWW2GandhiLeader);
+
 	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
 	{
 		if (GC.getCivicInfo((CivicTypes)iI).getCivicOptionType() == eCivicOption)
 		{
+			if (bWW2NoMilitarism && iI == s_iWW2MilitarismForGandhi)
+			{
+				continue;
+			}
 			if (canDoCivics((CivicTypes)iI))
 			{
 				iValue = AI_civicValue((CivicTypes)iI);

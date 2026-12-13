@@ -932,12 +932,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if pBritishTeam.isHasTech(iTech) and not pIndianTeam.isHasTech(iTech):
 					pIndianTeam.setHasTech(iTech, True, iIndia, False, False)
 
-		# India starts on Paternal Autocrat (build 21, Tigran: "make India start on Paternal Autocrat, not to anger Ghandi").
+		# India is on Democracy, Gandhi's favourite civic (build 22, Tigran: "Whatever it is the answer is yes just not Militarism for Ghandi").
 		# The map starts India there too; this covers games that began from an older map or save.
 		iGovOption = gc.getInfoTypeForString("CIVICOPTION_GOVERNMENT")
-		iPaternal = gc.getInfoTypeForString("CIVIC_HEREDITARY_RULE")
-		if iGovOption >= 0 and iPaternal >= 0 and pIndia.getCivics(iGovOption) != iPaternal:
-			pIndia.setCivics(iGovOption, iPaternal)
+		iDemocracy = gc.getInfoTypeForString("CIVIC_UNIVERSAL_SUFFRAGE")
+		if iGovOption >= 0 and iDemocracy >= 0 and pIndia.getCivics(iGovOption) != iDemocracy and pIndia.canDoCivics(iDemocracy):
+			pIndia.setCivics(iGovOption, iDemocracy)
 
 		# Delhi is the capital
 		pDelhi = gc.getMap().plot(6,70)
