@@ -1134,11 +1134,18 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
 				bOver = True
 			if bOver:
+				pTest = self.ww2Test
 				self.ww2Test = None
 				tAfter = self.tWW2AutorunAfterTest
 				self.tWW2AutorunAfterTest = None
 				if tAfter != None:
 					self.ww2AutorunBegin(tAfter[0], tAfter[1], tAfter[2], tAfter[3])
+					try:
+						pTest.afterAutoplayStarts()
+					except:
+						import traceback
+						traceback.print_exc()
+						CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
 			return
 
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane

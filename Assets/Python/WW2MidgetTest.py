@@ -175,14 +175,15 @@ class MidgetTest:
 		self.describe("9. beached midget (canAttack should be 0)", pMidget)
 
 		# 10. the Tokyo event: a US submarine next to Tokyo does not set it off, a US destroyer does. The
-		# destroyer stays, so the event fires in the autoplayed turn ("WW2 event: midgets defend Tokyo")
+		# event itself is fired in afterAutoplayStarts, once the AI plays Japan (Japan's own AI may sink a
+		# destroyer left here before its turn ends, so it can't be left to wait for the end of the turn).
 		try:
 			import CvRandomEventInterface
 			pUSSub = self.make(1, "UNIT_SUBMARINE", OFF_TOKYO, UnitAITypes.UNITAI_ATTACK_SEA)
 			log("10. Tokyo event, US submarine next to Tokyo: %d (should say 0)" % CvRandomEventInterface.ww2EnemySurfaceShipNextTo(0, TOKYO))
 			pUSSub.kill(False, PlayerTypes.NO_PLAYER)
-			gc.getPlayer(1).initUnit(unitType("UNIT_DESTROYER"), OFF_TOKYO[0], OFF_TOKYO[1], UnitAITypes.UNITAI_ATTACK_SEA, DirectionTypes.DIRECTION_SOUTH)
-			log("10. Tokyo event, US destroyer next to Tokyo: %d (should say 1; left there for the event)" % CvRandomEventInterface.ww2EnemySurfaceShipNextTo(0, TOKYO))
+			self.make(1, "UNIT_DESTROYER", OFF_TOKYO, UnitAITypes.UNITAI_ATTACK_SEA)
+			log("10. Tokyo event, US destroyer next to Tokyo: %d (should say 1)" % CvRandomEventInterface.ww2EnemySurfaceShipNextTo(0, TOKYO))
 		except:
 			log("10. Tokyo event check not there (old build)")
 
@@ -263,6 +264,37 @@ class MidgetTest:
 				iRemoved += 1
 		log("done, %d test units removed" % iRemoved)
 		self.bDone = True
+
+	def afterAutoplayStarts(self):
+		'''10b. With the AI now playing Japan: a US destroyer next to Tokyo, then the event is fired the way
+		the game fires it at the end of Japan's turn. The AI takes the event on the spot, so 3 midgets
+		should appear in Tokyo and "WW2 event: midgets defend Tokyo" should be logged. All are removed
+		again, and the event then counts as used for this test game.'''
+		iTrigger = unitType("EVENTTRIGGER_MIDGET_TOKYO")
+		if iTrigger < 0:
+			log("10b. Tokyo event not there (old build)")
+			return
+		pJapan = gc.getPlayer(0)
+		iMidget = unitType("UNIT_KO_HYOTEKI")
+		def midgetsInTokyo():
+			lIDs = []
+			pPlot = plot(TOKYO)
+			for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getUnitType() == iMidget and pUnit.getOwner() == 0:
+					lIDs.append(pUnit.getID())
+			return lIDs
+		lBefore = midgetsInTokyo()
+		pShip = gc.getPlayer(1).initUnit(unitType("UNIT_DESTROYER"), OFF_TOKYO[0], OFF_TOKYO[1], UnitAITypes.UNITAI_ATTACK_SEA, DirectionTypes.DIRECTION_SOUTH)
+		log("10b. Tokyo event: Japan human %d, trigger weight %d (should be -1)"  % (pJapan.isHuman(), pJapan.getEventTriggerWeight(iTrigger)))
+		pJapan.trigger(iTrigger)
+		lNew = [i for i in midgetsInTokyo() if i not in lBefore]
+		log("10b. Tokyo event fired: %d new midgets in Tokyo (should say 3)" % len(lNew))
+		for iID in lNew:
+			pJapan.getUnit(iID).kill(False, PlayerTypes.NO_PLAYER)
+		if not pShip.isNone() and not pShip.isDead():
+			pShip.kill(False, PlayerTypes.NO_PLAYER)
+		log("10b. done, the destroyer and %d midgets removed" % len(lNew))
 
 
 def onCombatResult(argsList):
