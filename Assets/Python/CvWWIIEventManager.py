@@ -119,7 +119,7 @@ WW2_AUTOPLAY_EVENT = 7616
 # If autorun.txt sits in the mod folder when a game starts or loads, the Ctrl+A autoplay starts by
 # itself, with no keypress or popup. The file holds one line, "turns=10" (that many turns from now)
 # or "turn=60" (until that turn). It is deleted once read, so the next ordinary game is not affected.
-# Progress goes to autorun_status.txt in the same folder: "started <from> <to>", then "done <turn>"
+# Progress goes to autorun_status.txt in the same folder: "started <from> <to> as <nation>", then "done <turn>"
 # at the end of the last autoplayed turn (the game autosaves the target turn right after that),
 # or "failed <reason>". Autoplay needs cheat mode, as with Ctrl+A.
 # A line "load=<full path of a save>" makes it hands-off from the start: the game cannot be told to load
@@ -1241,7 +1241,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		self.szAutorunFolder = szFolder
 		self.iAutorunTarget = iSet
-		ww2AutorunWriteStatus(szFolder, "started %d %d" % (iTurn, iSet))
+		# the nation in the person's seat, which the autoplay plays too (the launcher reads only the turns)
+		ww2AutorunWriteStatus(szFolder, "started %d %d as %s" % (iTurn, iSet,
+			gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0)))
 
 	def onEndGameTurn(self, argsList):
 		'Called at the end of each game turn, before the turn number goes up'
