@@ -402,6 +402,15 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	{
 		return;
 	}
+
+	// WW2 build 23: before any unit moves, the AI US notes what it sees in its first invasion target. A scout
+	// that reached the target last turn is still next to it now, so its reading is kept even if the ship's own
+	// AI then turns away (build 22's scout read only from its own move code, which other moves came before).
+	// Any other look counts too (a plane, a passing ship). One visibility test per turn when nothing is seen.
+	if (AI_isWW2America())
+	{
+		AI_ww2TargetPower(AI_ww2FrontTarget());
+	}
 	
 //	if (AI_isDoStrategy(AI_STRATEGY_CRUSH))
 //	{

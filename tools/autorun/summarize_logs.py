@@ -302,7 +302,7 @@ def main():
                 if kind.startswith("strike") or kind.startswith("assault sails"):
                     strikes.append("turn %s: %s | %s | %s" % (m.group(1), m.group(5), m.group(6), m.group(9)))
         if plans or decisions:
-            w("## AI US invasions (WW2_Transports.log, build 21)")
+            w("## AI US invasions (WW2_Transports.log)")
             if plans:
                 w("First target, by number of turns: %s." % ", ".join("%s %d (from turn %d)" % (c, n, first_plan[c]) for c, n in plans.most_common(5)))
             if decisions:
@@ -313,7 +313,7 @@ def main():
                 if m:
                     airlifts[m.group(7).strip()] += 1
             if airlifts:
-                w("Airlifts by destination (build 22): %s." % ", ".join("%s %d" % kv for kv in airlifts.most_common(10)))
+                w("Airlifts by destination: %s." % ", ".join("%s %d" % kv for kv in airlifts.most_common(10)))
             if strikes:
                 w("")
                 w("Groups that sailed (first 25; strike numbers: loaded units in port, units wanted, turns waited; assault numbers: cargo, ships in the stack, warships):")

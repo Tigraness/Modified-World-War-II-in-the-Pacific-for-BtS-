@@ -19804,6 +19804,13 @@ bool CvUnitAI::AI_ww2Airlift()
 					pFront = NULL; // full (or no assault troops yet for this gun to pair with)
 				}
 			}
+			// build 23: AI US landing troops fly only to the front port. In the build 22 runs a threatened city drew
+			// them (Manila: 3 to 16 airlifts a game, against 9 to 18 to Samoa), and the convoys at Samoa never filled.
+			// With the front port full or no target, they stay where they are and go by sea or walk.
+			if (pFront == NULL || pFront == pSource || !canAirliftAt(plot(), pFront->getX_INLINE(), pFront->getY_INLINE()))
+			{
+				return false;
+			}
 		}
 	}
 
@@ -19829,10 +19836,11 @@ bool CvUnitAI::AI_ww2Airlift()
 		}
 		if (bUSLander)
 		{
-			if (pLoopCity == pFront)
+			if (pLoopCity != pFront)
 			{
-				iValue += 60;
+				continue; // build 23: the front port only (see above)
 			}
+			iValue += 60;
 		}
 		else if (!pLoopCity->AI_isDefended())
 		{
@@ -20158,7 +20166,9 @@ bool CvUnitAI::AI_ww2EscortToStaging()
 				for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
 				{
 					CvPlot* pLook = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iDir);
-					if (pLook == NULL || !pLook->isWater() || pLook->area() != area() || pLook->isVisibleEnemyUnit(this))
+					// build 23: the ship sits in the front port, a land tile, so area() is the island; build 22 compared
+					// the sea tile with it, never matched, and no scout ever sailed. Now: a sea the front port touches.
+					if (pLook == NULL || !pLook->isWater() || !pFrontPlot->isAdjacentToArea(pLook->area()) || pLook->isVisibleEnemyUnit(this))
 					{
 						continue;
 					}
