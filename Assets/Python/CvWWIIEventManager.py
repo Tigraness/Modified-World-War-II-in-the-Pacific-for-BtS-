@@ -270,6 +270,16 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if unit.getNameKey() == "7th Destroyer Division":
 					unit.setDamage(10, PlayerTypes.NO_PLAYER) # Bagley, Henley, Helm
 
+			# build 26 patch: the two Ko-hyoteki midget submarines the map puts aboard the submarines south of
+			# Pearl Harbor did no harm and none came back (the US gets the story as an event), so AI Japan
+			# loses them here; a human Japan sends them in itself
+			iWW2Midget = gc.getInfoTypeForString("UNIT_KO_HYOTEKI")
+			pPlot = CyMap().plot(125, 62)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if unit.isNone(): continue
+				if unit.getOwner() == 0 and unit.getUnitType() == iWW2Midget:
+					unit.kill(False, PlayerTypes.NO_PLAYER)
+
 			# build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): Japan sees northern Luzon
 			self.ww2LuzonRecon(True)
 
