@@ -905,4 +905,20 @@
 		<Italian>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Italian>
 		<Spanish>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MANILA_OPEN_CITY</Tag>
+		<English>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</English>
+		<French>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</French>
+		<German>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</German>
+		<Italian>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</Italian>
+		<Spanish>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BATAAN_SURRENDER</Tag>
+		<English>Starving and short of ammunition, the defenders of Bataan surrender.</English>
+		<French>Starving and short of ammunition, the defenders of Bataan surrender.</French>
+		<German>Starving and short of ammunition, the defenders of Bataan surrender.</German>
+		<Italian>Starving and short of ammunition, the defenders of Bataan surrender.</Italian>
+		<Spanish>Starving and short of ammunition, the defenders of Bataan surrender.</Spanish>
+	</TEXT>
 </Civ4GameText>
