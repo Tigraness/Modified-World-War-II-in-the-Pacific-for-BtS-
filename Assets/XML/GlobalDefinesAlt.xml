@@ -443,7 +443,6 @@
 		<DefineName>WW2_AI_TF_LATE_RANGE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
-
 	<!-- build 25: AI Japan's first task force, the Kido Butai to Batavia. Ships by name (';' between names), the
 	     transports with this promotion, the target city tile, the home port where it forms (if it can reach the target),
 	     how many transports, the last turn it can start, and the turn it becomes a normal task force if Batavia still stands. -->
@@ -480,6 +479,11 @@
 	<Define>
 		<DefineName>WW2_AI_KIDO_BUTAI_MAX_WAIT</DefineName>
 		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<!-- build 26: a fast transport of the Kido Butai more than this many tiles from its port waits in the nearest safe own port, and the Kido Butai sails there to collect it. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_ESCORT_RANGE</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
 	<!-- build 25: AI Japan's land units next to Manila (turns 22-40) or Batavia attack when their strength is at least this
 	     percent of the defenders' (100 while the Kido Butai lands at Batavia). -->
@@ -548,7 +552,6 @@
 		<DefineName>WW2_AI_TF_RETARGET_RANGE</DefineName>
 		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
-
 	<!-- build 24: turns the landing may take before the task force goes home. -->
 	<Define>
 		<DefineName>WW2_AI_TF_LANDING_TURNS</DefineName>
