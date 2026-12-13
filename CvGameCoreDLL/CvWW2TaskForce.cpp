@@ -562,13 +562,21 @@ namespace
 
 // picks a target for task force iIndex. pFrom: the stack's position when it picks from sea (keeps its staging
 // port), NULL when it picks from port (the staging port is chosen with the target). Returns false if none.
-static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom, bool bNeedPool)
+// Build 26: iExclude, a target plot it must not pick (the one whose defenses held); iMaxRange, a shorter reach
+// than WW2_AI_TF_MAX_RANGE (a nearer target); bLogOnly, only the line on why no new task force could form
+// (the AI US's every turn, the task force itself is not changed).
+static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom, bool bNeedPool, int iExclude = -1, int iRangeLimit = -1, bool bLogOnly = false)
 {
 	PROFILE_FUNC();
 
 	CvWW2TaskForce& kTF = *kPlayer.AI_ww2TaskForceAt(iIndex);
 	TeamTypes eTeam = kPlayer.getTeam();
 	int iMaxRange = ww2Define("WW2_AI_TF_MAX_RANGE", 40);
+	if (iRangeLimit > 0)
+	{
+		iMaxRange = std::min(iMaxRange, iRangeLimit);
+	}
+
 	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
 
 	// own staging ports: coastal cities on a real sea, not threatened
@@ -664,6 +672,8 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	int iMinWarships = ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4);
 	std::vector<WW2TargetChoice> aChoices;
 	int iEnemyCities = 0, iNoPort = 0, iTooFar = 0, iNoPool = 0, iNoCover = 0; // build 25: why no new task force
+	int iBestPoolWarships = 0, iBestPoolTransports = 0; // build 26: the most free ships found near one port
+
 	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
 	{
 		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
@@ -725,10 +735,11 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				continue;
 			}
 			int iTargetIndex = ww2PlotIndex(pCityPlot);
-			if (std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end())
+			if (std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() || iTargetIndex == iExclude)
 			{
-				continue; // another task force of ours is on it
+				continue; // another task force of ours is on it (build 26: or its defenses just held)
 			}
+
 			// enough free ships near this port to form (new task forces only)
 			if (bNeedPool)
 			{
@@ -749,11 +760,17 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 						}
 					}
 				}
+				if (iWarships + iTransports > iBestPoolWarships + iBestPoolTransports)
+				{
+					iBestPoolWarships = iWarships;
+					iBestPoolTransports = iTransports;
+				}
 				if (iWarships < iMinWarships || iTransports < 2)
 				{
 					iNoPool++;
 					continue;
 				}
+
 			}
 			// air cover: a fighter on a carrier in this sea, or an own land-based fighter in range of the target
 			bool bLandCover = false;
@@ -827,10 +844,35 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			aChoices.push_back(kChoice);
 		}
 	}
+	if (bLogOnly)
+	{
+		// build 26 (Tigran: the US task force forms late or never): the AI US's reasons every turn, nothing changed
+		int iFreeWarships = 0, iFreeTransports = 0;
+		for (size_t k = 0; k < aPool.size(); k++)
+		{
+			if (aPool[k].second == WW2SHIP_TRANSPORT)
+			{
+				iFreeTransports++;
+			}
+			else
+			{
+				iFreeWarships++;
+			}
+		}
+		CvString szLine;
+		szLine.Format("Turn %d (%s) %S: US task force check: %d targets possible; %d ports, %d enemy coastal cities seen; %d in no port's sea, %d too far (over %d tiles), %d short of free ships near the port (needs %d warships and 2 assault transports; best port had %d and %d), %d without air cover (carrier fighters in %d seas, %d land fighters in cities, %d free carriers); free ships anywhere: %d warships, %d assault transports\n",
+			GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+			kPlayer.getCivilizationShortDescription(), (int)aChoices.size(), (int)apPorts.size(), iEnemyCities, iNoPort, iTooFar, iMaxRange,
+			iNoPool, iMinWarships, iBestPoolWarships, iBestPoolTransports, iNoCover, (int)aiCarrierAreas.size(), (int)aCover.size(),
+			(int)apPoolCarriers.size(), iFreeWarships, iFreeTransports);
+		gDLL->logMsg("WW2_TaskForce.log", szLine);
+		return false;
+	}
 	if (aChoices.empty())
 	{
 		if (bNeedPool)
 		{
+
 			// build 25: one line each try (every 3 turns) on why no new task force formed
 			CvString szLine;
 			szLine.Format("Turn %d (%s) %S: no new task force: %d ports, %d enemy coastal cities seen; %d in no port's sea, %d too far, %d short of free ships near the port (%d warships, 2 assault transports), %d without air cover\n",
@@ -1703,8 +1745,18 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 		}
 	}
 	bool bUses = AI_ww2UsesTaskForces();
+	if (!bUses && !isHuman() && isAlive() && AI_isWW2America())
+	{
+		// build 26: the AI US's task force check line every turn (log only)
+		CvString szLine;
+		szLine.Format("Turn %d (%s) %S: US task force check: not started yet (start turn %d)\n",
+			GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+			getCivilizationShortDescription(), ww2TaskForceStartTurn(getCivilizationType()));
+		gDLL->logMsg("WW2_TaskForce.log", szLine);
+	}
 	if (!bUses)
 	{
+
 		// before its start turn a nation keeps only the Kido Butai task force, also once it is a normal one (none for a human player)
 		for (int i = (int)m_aWW2TaskForces.size() - 1; i >= 0; i--)
 		{
@@ -2109,8 +2161,28 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			iNormal++;
 		}
 	}
+	if (bUses && AI_isWW2America())
+	{
+		// build 26 (Tigran: the first US task force came on turn 80, 110 or never): every turn one line on why
+		// no new US task force could form. Log only: a throwaway task force slot, nothing is changed.
+		if (iNormal >= iMax)
+		{
+			CvString szLine;
+			szLine.Format("Turn %d (%s) %S: US task force check: %d of %d task forces already out\n",
+				iTurn, GC.getGameINLINE().ww2DateText(iTurn).GetCString(), getCivilizationShortDescription(), iNormal, iMax);
+			gDLL->logMsg("WW2_TaskForce.log", szLine);
+		}
+		else
+		{
+			CvWW2TaskForce kCheck;
+			m_aWW2TaskForces.push_back(kCheck);
+			ww2ChooseTarget(*this, (int)m_aWW2TaskForces.size() - 1, NULL, true, -1, -1, true);
+			m_aWW2TaskForces.pop_back();
+		}
+	}
 	if (bUses && iNormal < iMax && iTurn - m_iWW2TaskForceTryTurn >= 3)
 	{
+
 		m_iWW2TaskForceTryTurn = iTurn;
 		CvWW2TaskForce kNew;
 		kNew.iID = ++m_iWW2NextTaskForceID;
