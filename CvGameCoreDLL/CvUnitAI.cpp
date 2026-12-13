@@ -145,6 +145,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (build 26 patch): an AI Ko-hyoteki midget submarine attacks a ship next to it, or waits
+	if (AI_ww2MidgetAttack())
+	{
+		return false;
+	}
+
 	if (getDomainType() == DOMAIN_LAND)
 	{
 		if (plot()->isWater() && !canMoveAllTerrain())
@@ -21254,5 +21260,57 @@ bool CvUnitAI::AI_ww2BuildAcademy()
 		return false;
 	}
 	getGroup()->pushMission(MISSION_MOVE_TO, pEndTurnPlot->getX_INLINE(), pEndTurnPlot->getY_INLINE(), 0, false, false, MISSIONAI_CONSTRUCT, pBestCity->plot());
+	return true;
+}
+
+/************************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 26 patch): AI Ko-hyoteki midget submarines.                        */
+/* The usual AI moves land units only within their own land area, so it would never send a midget at a      */
+/* ship and would walk it off inland, where it beaches. Here a midget attacks the most valuable enemy ship   */
+/* it may attack on the 8 tiles around it (canMoveInto with bAttack: coast tiles and ports, ships only);     */
+/* with none it stays where it is (in a port or aboard its submarine). AI Japan never builds midgets; it     */
+/* gets them only from events (Tokyo). Cost: a look at the 8 tiles around each AI midget, once a turn.      */
+/************************************************************************************************************/
+bool CvUnitAI::AI_ww2MidgetAttack()
+{
+	if (!isWW2KoHyoteki())
+	{
+		return false;
+	}
+
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = 0;
+
+	if (canAttack())
+	{
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pLoopPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+			if (pLoopPlot == NULL || !canMoveInto(pLoopPlot, true))
+			{
+				continue;
+			}
+			CvUnit* pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+			if (pDefender == NULL)
+			{
+				continue;
+			}
+			int iValue = 1 + pDefender->getUnitInfo().getProductionCost();
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_DIRECT_ATTACK);
+	}
+	else
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+	}
 	return true;
 }
