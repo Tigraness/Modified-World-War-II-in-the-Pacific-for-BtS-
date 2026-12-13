@@ -2498,6 +2498,13 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 
 	pBestUnit = NULL;
 
+	// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki midget submarine fights only a ship. Its
+	// target is the strongest ship on the tile, on the water or in port (ships in a port never defend it against
+	// land units, so the usual defender test would pass them over). Troops and planes in a port are never hit.
+	// One pass over the tile's units.
+	const bool bWW2Midget = (NULL != pAttacker && pAttacker->isWW2KoHyoteki());
+	int iWW2BestStr = -1;
+
 	pUnitNode = headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -2513,6 +2520,19 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 				{
 					if (!bTestPotentialEnemy || (eAttackingPlayer == NO_PLAYER) ||  pLoopUnit->isPotentialEnemy(GET_PLAYER(eAttackingPlayer).getTeam(), this) || (NULL != pAttacker && pAttacker->isPotentialEnemy(GET_PLAYER(pLoopUnit->getOwnerINLINE()).getTeam(), this)))
 					{
+						if (bWW2Midget)
+						{
+							if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo() && pLoopUnit->canFight() && pLoopUnit->getDamage() < pAttacker->combatLimit())
+							{
+								int iStr = pLoopUnit->currCombatStr(this, pAttacker);
+								if (iStr > iWW2BestStr)
+								{
+									iWW2BestStr = iStr;
+									pBestUnit = pLoopUnit;
+								}
+							}
+							continue;
+						}
 						if (!bTestCanMove || (pLoopUnit->canMove() && !(pLoopUnit->isCargo())))
 						{
 							// WW2 build 19: a plane also skips a Fukkaku Garrison already at its bombardment floor

@@ -1520,6 +1520,13 @@ void CvUnit::updateCombat(bool bQuick)
 		setAttackPlot(NULL, false);
 		setCombatUnit(NULL);
 
+		// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki whose ship target is gone stays where it is.
+		if (isWW2KoHyoteki())
+		{
+			getGroup()->clearMissionQueue();
+			return;
+		}
+
 		getGroup()->groupMove(pPlot, true, ((canAdvance(pPlot, 0)) ? this : NULL));
 
 		getGroup()->clearMissionQueue();
@@ -1777,7 +1784,9 @@ void CvUnit::updateCombat(bool bQuick)
 				}
 			}
 
-			if (pPlot->getNumVisibleEnemyDefenders(this) == 0)
+			// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki dies in its attack, win or lose, so it
+			// never moves into the tile (a port with no land defenders left would otherwise be captured).
+			if (!isWW2KoHyoteki() && pPlot->getNumVisibleEnemyDefenders(this) == 0)
 			{
 				getGroup()->groupMove(pPlot, true, ((bAdvance) ? this : NULL));
 			}
@@ -2666,7 +2675,9 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 		break;
 
 	case DOMAIN_LAND:
-		if (pPlot->isWater() && !canMoveAllTerrain())
+		// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki may attack the ships on a water tile next
+		// to it (only an attack; what it may attack is checked below). It never moves onto water.
+		if (pPlot->isWater() && !canMoveAllTerrain() && !(bAttack && isWW2KoHyoteki()))
 		{
 			if (!pPlot->isCity() || 0 == GC.getDefineINT("LAND_UNITS_CAN_ATTACK_WATER_CITIES"))
 			{
@@ -2764,6 +2775,25 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 			if (bAttack)
 			{
 				CvUnit* pDefender = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+				// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki attacks only ships, on a coast tile
+				// or in a port (never on open ocean). getBestDefender gives it only ships, so with no ship there is
+				// no attack, and it can never walk into a city or onto water when the ships are gone.
+				if (isWW2KoHyoteki())
+				{
+					if (NULL == pDefender)
+					{
+						return false;
+					}
+					static int iWW2Coast = -2;
+					if (iWW2Coast == -2)
+					{
+						iWW2Coast = GC.getInfoTypeForString("TERRAIN_COAST", true);
+					}
+					if (pPlot->isWater() && pPlot->getTerrainType() != iWW2Coast)
+					{
+						return false;
+					}
+				}
 				if (NULL != pDefender)
 				{
 					if (!canAttack(*pDefender))
@@ -8676,17 +8706,25 @@ bool CvUnit::canAttack() const
 
 	// WWII in the Pacific+ (Tigranes, build 26): a Ko-hyoteki midget submarine attacks only from the submarine
 	// that carries it or from a city. Beached on open land it is a wreck that can neither fight well nor strike.
-	static int iWW2KoHyoteki = -2;
-	if (iWW2KoHyoteki == -2)
-	{
-		iWW2KoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
-	}
-	if (getUnitType() == iWW2KoHyoteki && !plot()->isWater() && !plot()->isCity(true))
+	if (isWW2KoHyoteki() && !plot()->isWater() && !plot()->isCity(true))
 	{
 		return false;
 	}
 
 	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 26 patch): true for a Ko-hyoteki midget submarine. It is a land unit
+// (so it rides a submarine as cargo, like a spy) that attacks only ships: see canMoveInto, CvPlot::getBestDefender
+// and updateCombat.
+bool CvUnit::isWW2KoHyoteki() const
+{
+	static int iWW2KoHyoteki = -2;
+	if (iWW2KoHyoteki == -2)
+	{
+		iWW2KoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
+	}
+	return (iWW2KoHyoteki >= 0 && getUnitType() == iWW2KoHyoteki);
 }
 bool CvUnit::canAttack(const CvUnit& defender) const
 {
@@ -15871,6 +15909,13 @@ void CvUnit::updateStackCombat(bool bQuick)
 		setAttackPlot(NULL, false);
 		setCombatUnit(NULL);
 
+		// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki whose ship target is gone stays where it is.
+		if (isWW2KoHyoteki())
+		{
+			getGroup()->clearMissionQueue();
+			return;
+		}
+
 		getGroup()->groupMove(pPlot, true, ((canAdvance(pPlot, 0)) ? this : NULL));
 
 		getGroup()->clearMissionQueue();
@@ -16133,7 +16178,9 @@ void CvUnit::updateStackCombat(bool bQuick)
 				}
 			}
 
-			if (pPlot->getNumVisibleEnemyDefenders(this) == 0)
+			// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki dies in its attack, win or lose, so it
+			// never moves into the tile (a port with no land defenders left would otherwise be captured).
+			if (!isWW2KoHyoteki() && pPlot->getNumVisibleEnemyDefenders(this) == 0)
 			{
 				getGroup()->groupMove(pPlot, true, ((bAdvance) ? this : NULL));
 			}

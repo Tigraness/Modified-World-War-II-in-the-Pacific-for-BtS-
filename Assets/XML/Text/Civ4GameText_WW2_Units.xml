@@ -490,7 +490,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KO_HYOTEKI_STRATEGY</Tag>
-		<English>Japan only, at most 5 at a time. Needs a Drydock and Oil, like the Submarine I. A Submarine I or II carries one midget, in place of a spy. Strength 20 aboard a submarine or in a city, but on open land it is a beached boat with only 10 percent of that. It attacks once and is always lost, and it can attack only from the submarine carrying it or from a city. Only human players build it: AI Japan gets the historical raids as events instead.</English>
+		<English>Japan only, at most 5 at a time. Needs a Drydock and Oil, like the Submarine I. A Submarine I or II carries one midget, in place of a spy. Strength 20 aboard a submarine or in a city, but on open land it is a beached boat with only 10 percent of that. It attacks only ships, +100 percent against them: the strongest enemy ship on a coast tile next to it or in an enemy port next to it, never troops or planes, and never on open ocean. It attacks from the submarine carrying it or from a city, once, and is always lost, win or lose. Only human players build it: AI Japan gets the historical raids as events instead.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Tag>

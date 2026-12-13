@@ -457,6 +457,7 @@ public:
 #endif
 	void setXY(int iX, int iY, bool bGroup = false, bool bUpdate = true, bool bShow = false, bool bCheckPlotVisible = false);	// Exposed to Python
 	bool doWW2EscapeCapturedCity(CvPlot* pCityPlot);	// WW2 build 15
+	bool isWW2KoHyoteki() const;	// WW2 build 26: Ko-hyoteki midget submarine
 	bool at(int iX, int iY) const;																														// Exposed to Python
 	DllExport bool atPlot(const CvPlot* pPlot) const;																					// Exposed to Python
 	DllExport CvPlot* plot() const;																														// Exposed to Python
