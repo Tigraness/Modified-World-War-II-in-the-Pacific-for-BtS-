@@ -58,7 +58,11 @@ param(
     [string]$Save = '',
     # Or: start the scenario from its first turn (Dec 1941), hands-free. The person's seat is then always
     # Japan (player 0): PLAY NOW! ignores PlayableCiv (tried with only India playable, 12 Dec 2026)
-    [switch]$NewGame
+    [switch]$NewGame,
+    # Seed for the game's random numbers: a save keeps them, so without a new seed every run from one save
+    # plays out the same. Left out: a new random seed each run (kept in run.txt); the same number repeats
+    # a run; -1 keeps the save's own
+    [long]$Seed = -2
 )
 
 $ErrorActionPreference = 'Stop'
@@ -103,6 +107,8 @@ if ($Turns -le 0 -and $TargetTurn -le 0) {
     }
 }
 if ($TargetTurn -gt 0) { $Request = "turn=$TargetTurn" } else { $Request = "turns=$Turns" }
+if ($Seed -eq -2) { $Seed = Get-Random -Minimum 1 -Maximum 2147483647 }
+if ($Seed -ge 0) { $Request = @($Request, "seed=$Seed") }
 
 # --- which save --------------------------------------------------------------------------------
 $SavePath = $null
@@ -151,7 +157,7 @@ if ((Get-IniValue 'HidePythonExceptions') -eq '0') { Write-Warning 'HidePythonEx
 
 # --- start -------------------------------------------------------------------------------------
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
-if ($SavePath) { $Request = @($Request, "load=$SavePath") }
+if ($SavePath) { $Request = @($Request) + "load=$SavePath" }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 
@@ -311,7 +317,7 @@ New-Item -ItemType Directory -Path $runDir -Force | Out-Null
 Copy-Item -Path (Join-Path $LogsDir '*') -Destination (New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force) -Recurse -ErrorAction SilentlyContinue
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination $runDir } }
 Set-Content -LiteralPath (Join-Path $runDir 'run.txt') -Encoding Ascii -Value @(
-    "request=$Request", "result=$result", "fromTurn=$fromTurn", "doneTurn=$doneTurn",
+    "request=$($Request -join '; ')", "seed=$Seed", "result=$result", "fromTurn=$fromTurn", "doneTurn=$doneTurn",
     "started=$($t0.ToString('s'))", "ended=$((Get-Date).ToString('s'))")
 if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination $runDir

@@ -118,7 +118,7 @@ WW2_AUTOPLAY_EVENT = 7616
 # WWII in the Pacific+: unattended autorun for testing (tools/autorun/Start-Autorun.ps1).
 # If autorun.txt sits in the mod folder when a game starts or loads, the Ctrl+A autoplay starts by
 # itself, with no keypress or popup. The file holds one line, "turns=10" (that many turns from now)
-# or "turn=60" (until that turn). It is deleted once read, so the next ordinary game is not affected.
+# or "turn=60" (until that turn), and may hold "seed=12345": a new seed for the random numbers. It is deleted once read, so the next ordinary game is not affected.
 # Progress goes to autorun_status.txt in the same folder: "started <from> <to> as <nation>", then "done <turn>"
 # at the end of the last autoplayed turn (the game autosaves the target turn right after that),
 # or "failed <reason>". Autoplay needs cheat mode, as with Ctrl+A.
@@ -1222,6 +1222,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		iTurn = gc.getGame().getGameTurn()
 		iTarget = 0
+		iSeed = -1
 		for szLine in szText.splitlines():
 			szLine = szLine.strip().lower().replace(" ", "")
 			try:
@@ -1229,11 +1230,23 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					iTarget = iTurn + int(szLine[6:])
 				elif szLine.startswith("turn="):
 					iTarget = int(szLine[5:])
+				elif szLine.startswith("seed="):
+					iSeed = int(szLine[5:])
 			except:
-				iTarget = 0
+				if not szLine.startswith("seed="):
+					iTarget = 0
 		if iTarget <= iTurn:
 			ww2AutorunWriteStatus(szFolder, "failed no turn after %d in %s: %s" % (iTurn, WW2_AUTORUN_REQUEST, szText.strip()))
 			return
+
+		# seed=N: a save holds the state of the game's random numbers, so every run from one save would
+		# play out the same; a new seed for the game's (combat, AI) and map random numbers gives a new war,
+		# and the same seed again repeats a run
+		szSeed = ""
+		if iSeed >= 0:
+			gc.getGame().getSorenRand().init(iSeed)
+			gc.getGame().getMapRand().init(iSeed)
+			szSeed = " seed %d" % iSeed
 
 		iSet = self.ww2StartAutoPlay(iTarget)
 		if iSet <= 0:
@@ -1242,8 +1255,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.szAutorunFolder = szFolder
 		self.iAutorunTarget = iSet
 		# the nation in the person's seat, which the autoplay plays too (the launcher reads only the turns)
-		ww2AutorunWriteStatus(szFolder, "started %d %d as %s" % (iTurn, iSet,
-			gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0)))
+		ww2AutorunWriteStatus(szFolder, "started %d %d as %s%s" % (iTurn, iSet,
+			gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0), szSeed))
 
 	def onEndGameTurn(self, argsList):
 		'Called at the end of each game turn, before the turn number goes up'
