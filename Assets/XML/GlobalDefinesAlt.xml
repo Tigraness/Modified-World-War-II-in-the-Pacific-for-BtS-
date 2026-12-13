@@ -469,6 +469,12 @@
 		<DefineName>WW2_AI_KIDO_BUTAI_LAST_TURN</DefineName>
 		<iDefineIntVal>60</iDefineIntVal>
 	</Define>
+	<!-- build 25b: the fast transports join the Kido Butai once their opening troops are ashore. It waits in its home port
+	     for every one still afloat, at most this many turns, then sails with the loaded ones that are there. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MAX_WAIT</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 	<!-- build 25: AI Japan's land units next to Manila (turns 22-40) or Batavia attack when their strength is at least this
 	     percent of the defenders' (100 while the Kido Butai lands at Batavia). -->
 	<Define>

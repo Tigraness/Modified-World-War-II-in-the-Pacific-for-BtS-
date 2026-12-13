@@ -24,6 +24,7 @@ enum WW2TaskForceStates
 // build 25: CvWW2TaskForce::iFlags
 #define WW2TF_FLAG_PICKUP		1	// it already moved its staging port once to pick up troops
 #define WW2TF_FLAG_KIDO_BUTAI	2	// AI Japan's first task force: Kido Butai and the fast transports, for Batavia
+#define WW2TF_FLAG_COMBINED		4	// build 25b: the same task force for good (Combined Fleet): it never disbands by waiting
 
 struct CvWW2TaskForce
 {

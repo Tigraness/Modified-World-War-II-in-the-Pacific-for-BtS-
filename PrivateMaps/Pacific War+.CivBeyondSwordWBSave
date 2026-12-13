@@ -44771,6 +44771,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_TRANSPORT, UnitOwner=0
+		UnitName=Asama Maru
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_FLANKING1
@@ -44780,6 +44781,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_TRANSPORT, UnitOwner=0
+		UnitName=Tatsuta Maru
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_FLANKING1
@@ -60462,6 +60464,7 @@ BeginPlot
 	PlotType=2
 	BeginUnit
 		UnitType=UNIT_TRANSPORT, UnitOwner=0
+		UnitName=Brasil Maru
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_FLANKING1
@@ -73358,6 +73361,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_TRANSPORT, UnitOwner=0
+		UnitName=Argentina Maru
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_FLANKING1
@@ -84628,6 +84632,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_TRANSPORT, UnitOwner=0
+		UnitName=Kamakura Maru
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_FLANKING1
