@@ -685,4 +685,26 @@
 		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 27d): hard guard against endless AI loops. A unit that leads its group into the
+	     AI more than this many times in one turn ends its turn with its group; logged to Logs/WW2_Loops.log. -->
+	<Define>
+		<DefineName>WW2_AI_UNIT_UPDATE_CAP</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (build 27d): the AI US hub (Pearl Harbor). While the AI US holds it, its old Transports and
+	     WW2_AI_US_SHUTTLE_LIBERTY Liberty ships shuttle troops from the mainland ports to the hub (sailing when full, or
+	     WW2_AI_US_SHUTTLE_WAIT turns after troops first boarded); the other Liberty ships are based at the hub and never
+	     sail back to the mainland. Invasions and task forces stage at the hub or further west. -->
+	<Define>
+		<DefineName>WW2_AI_US_HUB</DefineName>
+		<DefineTextVal>125,63</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_US_SHUTTLE_LIBERTY</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_US_SHUTTLE_WAIT</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
 </Civ4Defines>

@@ -712,7 +712,8 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
 		CvArea* pWater = pLoopCity->waterArea();
-		if (pWater != NULL && pWater->getNumTiles() >= 40 && kPlayer.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0)
+		if (pWater != NULL && pWater->getNumTiles() >= 40 && kPlayer.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0
+			&& !kPlayer.AI_ww2IsUSMainland(pLoopCity)) // build 27d: AI US task forces form at the hub or further west
 		{
 			apPorts.push_back(pLoopCity);
 		}
@@ -756,7 +757,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			int iClass = ww2ShipClass(pLoopUnit);
 			if (iClass != WW2SHIP_NONE && iClass != WW2SHIP_SUB && kPlayer.AI_ww2TaskForceIndex(pLoopUnit) < 0)
 			{
-				if (iClass != WW2SHIP_TRANSPORT || pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA)
+				if (iClass != WW2SHIP_TRANSPORT || (pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA && kPlayer.AI_ww2USTransportRole(pLoopUnit) != 1)) // build 27d: no shuttles
 				{
 					aPool.push_back(std::make_pair(pLoopUnit->plot(), iClass));
 				}
@@ -1110,6 +1111,10 @@ static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		if (iClass == WW2SHIP_TRANSPORT && pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
 		{
 			continue;
+		}
+		if (iClass == WW2SHIP_TRANSPORT && kPlayer.AI_ww2USTransportRole(pLoopUnit) == 1)
+		{
+			continue; // build 27d: AI US shuttles stay on shuttle duty
 		}
 		if (pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints())
 		{
@@ -4503,4 +4508,343 @@ bool CvUnitAI::AI_ww2TaskForceTroopMove()
 		return true;
 	}
 	return false;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 27d): the AI US Pearl Harbor hub. Tigran: "Pacific is very big. We need to
+// somehow put in the mind of AI to clearly distinguish the space between Pearl Harbor and San Francisco and Pearl
+// Harbor and the rest ... some troops should never go from the Pearl Harbor all the way to Tokyo. They should only be
+// on the shuttle duty"; "Pearl Harbor is a good midpoint ... let's just settle on that"; "dedicate the transports to
+// the shuttle duty, and Liberty ships can be maybe a couple of them can be on the shuttle duty, but the rest need to be
+// kept in a task group"; "just keep those transports ... east of the Pearl Harbor".
+// While the AI US holds the hub WW2_AI_US_HUB (Pearl Harbor):
+// - shuttles: every UNIT_TRANSPORT (the older ships America starts with) and the WW2_AI_US_SHUTTLE_LIBERTY (2) Liberty
+//   ships with the lowest unit ids that are in no task force. A shuttle loads landing troops in a mainland port
+//   (the capital's landmass), leaving the city one land defender, sails to the hub when full or after
+//   WW2_AI_US_SHUTTLE_WAIT (2) turns with troops aboard, unloads them there and sails back to the mainland port with
+//   the most landing troops waiting. It never sails west of the hub, never joins a strike or a task force.
+// - front ships: every other Liberty ship. One in a mainland port (a new ship) sails to the hub; invasion staging
+//   ports, task force ports and pick-ups never use a mainland port, so they are based at the hub and further west.
+// If the hub is lost, all of this is off and the build 27 rules apply. Cost: one pass over the US units a turn to
+// count the Liberty ships; a shuttle looks at the units of the few mainland ports when it chooses one. Every
+// shuttle decision pushes a move or a skip, so it cannot loop (and the build 27d loop guard stays as the net).
+// ------------------------------------------------------------------------------------------------------------------
+
+CvCity* CvPlayerAI::AI_ww2USHub() const
+{
+	if (isHuman() || !AI_isWW2America())
+	{
+		return NULL;
+	}
+	static int s_iHubPlot = -2; // read once: the define does not change during a game
+	if (s_iHubPlot == -2)
+	{
+		s_iHubPlot = ww2DefinePlot("WW2_AI_US_HUB");
+	}
+	CvPlot* pHub = ww2Plot(s_iHubPlot);
+	CvCity* pCity = (pHub != NULL) ? pHub->getPlotCity() : NULL;
+	if (pCity == NULL || pCity->getOwnerINLINE() != getID())
+	{
+		return NULL;
+	}
+	return pCity;
+}
+
+bool CvPlayerAI::AI_ww2IsUSMainland(const CvCity* pCity) const
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() != getID())
+	{
+		return false;
+	}
+	CvCity* pHub = AI_ww2USHub();
+	CvCity* pCapital = getCapitalCity();
+	if (pHub == NULL || pCapital == NULL || pCity == pHub || pCapital->area() == pHub->area())
+	{
+		return false;
+	}
+	return (pCity->area() == pCapital->area());
+}
+
+int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
+{
+	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || pUnit->getDomainType() != DOMAIN_SEA
+		|| pUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT)
+	{
+		return 0;
+	}
+	if (AI_ww2USHub() == NULL || AI_ww2TaskForceIndex(pUnit) >= 0)
+	{
+		return 0;
+	}
+	static int s_iTransport = -2;
+	static int s_iLiberty = -2;
+	if (s_iTransport == -2)
+	{
+		s_iTransport = GC.getInfoTypeForString("UNIT_TRANSPORT", true);
+		s_iLiberty = GC.getInfoTypeForString("UNIT_LIBERTY_SHIP", true);
+	}
+	if (pUnit->getUnitType() == (UnitTypes)s_iTransport)
+	{
+		return 1;
+	}
+	if (pUnit->getUnitType() != (UnitTypes)s_iLiberty)
+	{
+		return 0;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2ShuttleTurn != iTurn)
+	{
+		m_iWW2ShuttleTurn = iTurn;
+		std::vector<int> aiLiberty;
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getUnitType() == (UnitTypes)s_iLiberty && pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA
+				&& AI_ww2TaskForceIndex(pLoopUnit) < 0)
+			{
+				aiLiberty.push_back(pLoopUnit->getID());
+			}
+		}
+		std::sort(aiLiberty.begin(), aiLiberty.end());
+		int iShuttles = GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY"); // 0 allowed: no Liberty ship shuttles
+		if ((int)aiLiberty.size() > iShuttles)
+		{
+			aiLiberty.resize(std::max(0, iShuttles));
+		}
+		m_aiWW2ShuttleLiberty = aiLiberty;
+	}
+	for (size_t i = 0; i < m_aiWW2ShuttleLiberty.size(); i++)
+	{
+		if (m_aiWW2ShuttleLiberty[i] == pUnit->getID())
+		{
+			return 1;
+		}
+	}
+	return 2;
+}
+
+// landing troops on a tile that are not aboard a ship
+static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == ePlayer && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// the mainland port on the hub's sea with the most landing troops waiting (ties: nearest to the hub)
+static CvCity* ww2ShuttleHomePort(const CvPlayerAI& kPlayer, const CvCity* pHub, const CvCity* pExclude, int& iTroops)
+{
+	iTroops = -1;
+	CvCity* pBest = NULL;
+	int iBestDistance = MAX_INT;
+	int iSea = (pHub->waterArea() != NULL) ? pHub->waterArea()->getID() : -1;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pLoopCity == pExclude || !kPlayer.AI_ww2IsUSMainland(pLoopCity) || !ww2CityOnWater(pLoopCity, iSea))
+		{
+			continue;
+		}
+		int iHere = ww2IdleLandingTroops(pLoopCity->plot(), kPlayer.getID());
+		int iDistance = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pHub->getX_INLINE(), pHub->getY_INLINE());
+		if (iHere > iTroops || (iHere == iTroops && iDistance < iBestDistance))
+		{
+			iTroops = iHere;
+			iBestDistance = iDistance;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
+static void ww2ShuttleLog(const CvUnit* pUnit, const char* szWhat, const CvCity* pCity, int iCargo)
+{
+	CvString szLine;
+	szLine.Format("turn %d shuttle %d (%S) at %d,%d %s %S, troops aboard %d\n", GC.getGameINLINE().getGameTurn(), pUnit->getID(),
+		pUnit->getName().GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE(), szWhat,
+		(pCity != NULL) ? CvWString(pCity->getName()).GetCString() : L"none", iCargo);
+	gDLL->logMsg("WW2_Transports.log", szLine);
+}
+
+bool CvUnitAI::AI_ww2USShuttleMove()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (kPlayer.AI_ww2USTransportRole(this) != 1)
+	{
+		return false;
+	}
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+
+	// repairs in port first
+	if (pHere != NULL && getDamage() * 4 >= maxHitPoints())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	if (pHere == pHub)
+	{
+		// unload the troops at the hub and sail straight back (so nobody boards the shuttle again at the hub)
+		std::vector<CvUnit*> aCargo;
+		getCargoUnits(aCargo);
+		int iUnloaded = 0;
+		for (size_t i = 0; i < aCargo.size(); i++)
+		{
+			if (aCargo[i]->getDomainType() == DOMAIN_LAND)
+			{
+				aCargo[i]->setTransportUnit(NULL);
+				aCargo[i]->getGroup()->pushMission(MISSION_SKIP);
+				iUnloaded++;
+			}
+		}
+		m_iWW2GatherTurn = -1;
+		int iTroops;
+		CvCity* pHome = ww2ShuttleHomePort(kPlayer, pHub, NULL, iTroops);
+		if (pHome != NULL && generatePath(pHome->plot(), 0, true))
+		{
+			ww2ShuttleLog(this, (iUnloaded > 0) ? "unloaded, back to" : "back to", pHome, iUnloaded);
+			getGroup()->pushMission(MISSION_MOVE_TO, pHome->getX_INLINE(), pHome->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	if (pHere != NULL && kPlayer.AI_ww2IsUSMainland(pHere))
+	{
+		// load landing troops here, leaving the city one land defender
+		int iDefenders = 0;
+		std::vector<CvUnit*> apTroops;
+		CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isCargo())
+			{
+				continue;
+			}
+			if (pLoopUnit->canDefend())
+			{
+				iDefenders++;
+			}
+			if (ww2IsLandingTroop(pLoopUnit))
+			{
+				apTroops.push_back(pLoopUnit);
+			}
+		}
+		for (size_t i = 0; i < apTroops.size() && iDefenders > 1; i++)
+		{
+			CvUnit* pTroop = apTroops[i];
+			if (cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
+			{
+				break;
+			}
+			if (!pTroop->canLoadUnit(this, plot()))
+			{
+				continue;
+			}
+			if (pTroop->getGroup()->getNumUnits() > 1)
+			{
+				pTroop->joinGroup(NULL);
+			}
+			pTroop->getGroup()->clearMissionQueue();
+			pTroop->setTransportUnit(this);
+			if (pTroop->canDefend())
+			{
+				iDefenders--;
+			}
+		}
+		if (m_iWW2GatherTurn < 0)
+		{
+			m_iWW2GatherTurn = iTurn;
+		}
+		int iAboard = getCargo();
+		bool bFull = (cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) <= 0);
+		int iWait = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_WAIT"));
+		if (iAboard > 0 && (bFull || iTurn - m_iWW2GatherTurn >= iWait))
+		{
+			if (generatePath(pHub->plot(), 0, true))
+			{
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "sails to", pHub, iAboard);
+				getGroup()->pushMission(MISSION_MOVE_TO, pHub->getX_INLINE(), pHub->getY_INLINE());
+				return true;
+			}
+		}
+		else if (iAboard == 0)
+		{
+			// nothing here: another mainland port with at least two more troops waiting
+			int iTroops;
+			CvCity* pOther = ww2ShuttleHomePort(kPlayer, pHub, pHere, iTroops);
+			if (pOther != NULL && iTroops >= ww2IdleLandingTroops(plot(), getOwnerINLINE()) + 2 && generatePath(pOther->plot(), 0, true))
+			{
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "to pick up in", pOther, 0);
+				getGroup()->pushMission(MISSION_MOVE_TO, pOther->getX_INLINE(), pOther->getY_INLINE());
+				return true;
+			}
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// at sea, or in a port that is neither the hub nor the mainland (also the two that start west of the hub):
+	// with troops to the hub, empty to the mainland
+	m_iWW2GatherTurn = -1;
+	CvCity* pGoal = NULL;
+	if (hasCargo())
+	{
+		pGoal = pHub;
+	}
+	else
+	{
+		int iTroops;
+		pGoal = ww2ShuttleHomePort(kPlayer, pHub, NULL, iTroops);
+	}
+	if (pGoal != NULL && generatePath(pGoal->plot(), 0, true))
+	{
+		ww2ShuttleLog(this, "heads for", pGoal, getCargo());
+		getGroup()->pushMission(MISSION_MOVE_TO, pGoal->getX_INLINE(), pGoal->getY_INLINE());
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+bool CvUnitAI::AI_ww2USFrontToHub()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (isHuman() || !plot()->isCity() || kPlayer.AI_ww2USTransportRole(this) != 2 || !kPlayer.AI_ww2IsUSMainland(plot()->getPlotCity()))
+	{
+		return false;
+	}
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	if (!generatePath(pHub->plot(), 0, true))
+	{
+		return false;
+	}
+	m_iWW2GatherTurn = -1;
+	ww2ShuttleLog(this, "front Liberty ship sails to", pHub, getCargo());
+	getGroup()->pushMission(MISSION_MOVE_TO, pHub->getX_INLINE(), pHub->getY_INLINE());
+	return true;
 }

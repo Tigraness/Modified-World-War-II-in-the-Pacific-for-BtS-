@@ -182,6 +182,8 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_mapWW2TargetPower.clear();
 	m_iWW2NavalThreatTurn = -1;
 	m_iWW2NavalThreat = 0;
+	m_iWW2ShuttleTurn = -1; // build 27d
+	m_aiWW2ShuttleLiberty.clear();
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();
 	m_aWW2TaskForces.clear(); // build 24
@@ -17547,6 +17549,10 @@ void CvPlayerAI::AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vec
 			if (eAreaAI != AREAAI_ASSAULT && eAreaAI != AREAAI_ASSAULT_ASSIST)
 			{
 				continue; // only ports that invasions sail from (a land-war port unloads its transports)
+			}
+			if (AI_ww2IsUSMainland(pLoopCity))
+			{
+				continue; // build 27d: AI US invasions stage at the Pearl Harbor hub or further west
 			}
 			apPorts.push_back(pLoopCity);
 		}
