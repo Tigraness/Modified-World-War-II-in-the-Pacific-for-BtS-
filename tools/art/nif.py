@@ -40,6 +40,7 @@ def p_NiZBufferProperty(r, b): obj_net(r, b); r.u16(); r.u32()
 def p_NiVertexColorProperty(r, b): obj_net(r, b); r.u16(); r.u32(); r.u32()
 def p_NiAlphaProperty(r, b): obj_net(r, b); r.u16(); r.u8()
 def p_NiSpecularProperty(r, b): obj_net(r, b); r.u16()
+def p_NiStencilProperty(r, b): obj_net(r, b); r.u8(); [r.u32() for _ in range(7)]  # 20.0.0.4: no flags field
 def p_NiStringExtraData(r, b): b['name'] = r.str(); b['value'] = r.str()
 def p_NiIntegerExtraData(r, b): b['name'] = r.str(); b['value'] = r.u32()
 def p_NiMultiTargetTransformController(r, b):
