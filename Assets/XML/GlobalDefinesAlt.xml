@@ -663,4 +663,26 @@
 		<DefineName>WW2_AI_YAMATO_ESCORT_SHIPS</DefineName>
 		<DefineTextVal>IJN Hosho;IJN Oi</DefineTextVal>
 	</Define>
+	<!-- build 27c (Tigran: Tokyo rendezvous): Yamato and these Home Waters ships join the Kido Butai in Tokyo as members when it forms (if within WW2_AI_KIDO_BUTAI_HOME_RANGE tiles of Tokyo). It leaves Tokyo for Saigon once they are there, or WW2_AI_KIDO_BUTAI_HOME_WAIT turns after WW2_AI_KIDO_BUTAI_RALLY_TURN; one not there by then stays home. Japan's older battleships (Nagato, Mutsu, Ise, Hyuga, Fuso, Yamashiro), Kinu, Shoho, Zuiho, Taiyo and the other destroyers stay home. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_HOME_SHIPS</DefineName>
+		<DefineTextVal>IJN Yamato;IJN Hosho;IJN Kitakami;IJN Oi;13 Kuchikukantai;27 Kuchikukantai</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_HOME_RANGE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_HOME_WAIT</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- build 27c: at its Saigon port the Kido Butai also takes up to this many of Japan's ordinary transports (empty ones within WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE tiles, or any already in port), so it has troops enough to land. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_TRANSPORTS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 </Civ4Defines>
