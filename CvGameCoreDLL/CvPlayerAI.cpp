@@ -7697,6 +7697,17 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		return 0;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 28): field artillery (land, range bombard) attacks only enemy guns
+	// now, so the AI no longer builds it to attack, take cities, counter-attack or pillage
+	if (GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND && GC.getUnitInfo(eUnit).getDCMBombRange() > 0 && GC.getUnitInfo(eUnit).getBombardRate() > 0 &&
+		GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		if (eUnitAI == UNITAI_ATTACK || eUnitAI == UNITAI_ATTACK_CITY || eUnitAI == UNITAI_COUNTER || eUnitAI == UNITAI_PILLAGE || eUnitAI == UNITAI_PARADROP)
+		{
+			return 0;
+		}
+	}
+
 	bValid = GC.getUnitInfo(eUnit).getUnitAIType(eUnitAI);
 
 	if (!bValid)
@@ -15551,6 +15562,25 @@ int CvPlayerAI::AI_getTotalFloatingDefendersNeeded(CvArea* pArea) const
 	}
 	
 	return iDefenders;
+}
+
+// WWII in the Pacific+ (Tigranes, build 28): with counter-battery fire, guns cannot take or hold ground. The AI
+// had armies of 17 guns and 3 troops at Chinese cities. It now keeps at most one gun (UNITAI_COLLATERAL) per
+// WW2_AI_TROOPS_PER_GUN (default 2) attack troops (ATTACK, ATTACK_CITY, COUNTER) in an area, plus one.
+bool CvPlayerAI::AI_ww2EnoughArtillery(CvArea* pArea) const
+{
+	if (pArea == NULL || !GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		return false;
+	}
+	int iTroopsPerGun = GC.getDefineINT("WW2_AI_TROOPS_PER_GUN");
+	if (iTroopsPerGun <= 0)
+	{
+		iTroopsPerGun = 2;
+	}
+	int iTroops = AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) + AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) + AI_totalAreaUnitAIs(pArea, UNITAI_COUNTER);
+	int iGuns = AI_totalAreaUnitAIs(pArea, UNITAI_COLLATERAL);
+	return (iGuns >= 1 + (iTroops / iTroopsPerGun));
 }
 
 int CvPlayerAI::AI_getTotalFloatingDefenders(CvArea* pArea) const

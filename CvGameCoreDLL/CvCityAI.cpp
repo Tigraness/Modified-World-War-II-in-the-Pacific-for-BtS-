@@ -2638,6 +2638,12 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 
 	FAssertMsg(eUnitAI != NO_UNITAI, "UnitAI is not assigned a valid value");
 
+	// WWII in the Pacific+ (build 28): no more guns once the area has one per two attack troops
+	if (eUnitAI == UNITAI_COLLATERAL && GET_PLAYER(getOwnerINLINE()).AI_ww2EnoughArtillery(area()))
+	{
+		return NO_UNIT;
+	}
+
 	bool bGrowMore = false;
 
 	if (foodDifference() > 0)

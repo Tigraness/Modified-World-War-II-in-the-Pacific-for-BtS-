@@ -408,6 +408,7 @@ public:
 	int AI_countNumAreaHostileUnits(CvArea* pArea, bool bPlayer, bool bTeam, bool bNeutral, bool bHostile) const;
 	int AI_getTotalFloatingDefendersNeeded(CvArea* pArea) const;
 	int AI_getTotalFloatingDefenders(CvArea* pArea) const;
+	bool AI_ww2EnoughArtillery(CvArea* pArea) const; // WWII in the Pacific+ (build 28): artillery cap per area
 
 	RouteTypes AI_bestAdvancedStartRoute(CvPlot* pPlot, int* piYieldValue = NULL) const;
 	UnitTypes AI_bestAdvancedStartUnitAI(CvPlot* pPlot, UnitAITypes eUnitAI) const;

@@ -229,6 +229,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (build 28): guns in this group fire counter-battery at enemy guns next to them
+	if (AI_ww2CounterBattery())
+	{
+		return true;
+	}
+
 	if (getDomainType() == DOMAIN_LAND)
 	{
 		if (plot()->isWater() && !canMoveAllTerrain())
@@ -21609,6 +21615,80 @@ bool CvUnitAI::AI_ww2BuildAcademy()
 /* with none it stays where it is (in a port or aboard its submarine). AI Japan never builds midgets; it     */
 /* gets them only from events (Tokyo). Cost: a look at the 8 tiles around each AI midget, once a turn.      */
 /************************************************************************************************************/
+/************************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 28): AI counter-battery fire.                                      */
+/* Field artillery may attack only enemy field artillery now (see CvPlot::getBestDefender). Each AI gun in   */
+/* this group that can still attack looks at the 8 tiles around it; where canMoveInto allows an attack and   */
+/* its odds against the gun it would meet are at least WW2_AI_COUNTER_BATTERY_ODDS (default 60), it leaves  */
+/* the group and attacks the tile with the best odds. Returns true when at least one gun fired: the group   */
+/* has changed, so its AI waits for the next slice. Cost: 8 tiles per gun, only for groups that hold a gun. */
+/************************************************************************************************************/
+bool CvUnitAI::AI_ww2CounterBattery()
+{
+	if (getDomainType() != DOMAIN_LAND || !GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+	{
+		return false;
+	}
+
+	int iMinOdds = GC.getDefineINT("WW2_AI_COUNTER_BATTERY_ODDS");
+	if (iMinOdds <= 0)
+	{
+		iMinOdds = 60;
+	}
+
+	std::vector<CvUnit*> aGuns;
+	CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = getGroup()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->isWW2CounterBattery() && pLoopUnit->canMove() && pLoopUnit->canAttack() && !pLoopUnit->isMadeAttack() && !pLoopUnit->isCargo())
+		{
+			aGuns.push_back(pLoopUnit);
+		}
+	}
+
+	bool bFired = false;
+	for (unsigned int iGun = 0; iGun < aGuns.size(); iGun++)
+	{
+		CvUnit* pGun = aGuns[iGun];
+		CvPlot* pBestPlot = NULL;
+		int iBestOdds = iMinOdds - 1;
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pLoopPlot = plotDirection(pGun->getX_INLINE(), pGun->getY_INLINE(), ((DirectionTypes)iI));
+			if (pLoopPlot == NULL || !pLoopPlot->isVisibleEnemyUnit(pGun) || !pGun->canMoveInto(pLoopPlot, true))
+			{
+				continue;
+			}
+			if (pLoopPlot->getBestDefender(NO_PLAYER, pGun->getOwnerINLINE(), pGun, true) == NULL)
+			{
+				continue;
+			}
+			int iOdds = pGun->AI_attackOdds(pLoopPlot, false);
+			if (iOdds > iBestOdds)
+			{
+				iBestOdds = iOdds;
+				pBestPlot = pLoopPlot;
+			}
+		}
+		if (pBestPlot != NULL)
+		{
+			if (pGun->getGroup()->getNumUnits() > 1)
+			{
+				pGun->joinGroup(NULL);
+			}
+			pGun->getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_DIRECT_ATTACK);
+			// only a shot that really started counts: a refused attack must not hold the group's AI every slice
+			if (pGun->isMadeAttack() || pGun->isFighting())
+			{
+				bFired = true;
+			}
+		}
+	}
+	return bFired;
+}
+
 bool CvUnitAI::AI_ww2MidgetAttack()
 {
 	if (!isWW2KoHyoteki())
