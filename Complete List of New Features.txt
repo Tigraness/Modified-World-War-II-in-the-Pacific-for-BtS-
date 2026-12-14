@@ -90,6 +90,9 @@ BOMBING MISSIONS
 - Ranged bombardment at range 1 for artillery, mobile artillery, destroyers, cruisers and battleships (DCM)
 - Shore bombardment: artillery can range-bombard enemy ships at sea, even in neutral waters (DCM refused any tile owned by a neutral nation); a neutral nation's cities and improvements stay off limits (build 11) [DLL] [*] [needs test]
 - Ranged bombard accuracy 50 for every bombarding unit: about half the shots hit at one tile, fewer at range or from a city. The mod never set DCM's accuracy, so only 1 shot in 100 hit units before build 11 [*] [needs test]
+- Counter-battery fire (build 28): field artillery (Artillery and Mobile Artillery: land units with range bombard; Garrisons are unchanged) no longer makes suicide attacks on stacks. It may attack a tile only if an enemy gun stands there; it then fights one of those guns, picked at random, one on one, and the loser can be destroyed (combat limit 100 instead of 85) and the winner gains experience. Without an enemy gun on the tile the attack is not allowed, so guns cannot take a defended city. Only counter-battery fire destroys guns. Needs the ranged bombard game option [DLL] [*] [needs test]
+- Collateral damage (build 28): counter-battery fights cause none, so field artillery does collateral damage only when it range-bombards; field artillery takes no collateral damage from any source (guns, bombers, ships, the Zippo) [DLL] [*] [needs test]
+- Damaged units bombard for less (build 28): every bombard by a land unit or ship (city defenses, range bombard of units, cities and improvements, opportunity fire and range-bombard collateral) is scaled by the firing unit's health: at half health, half the damage [DLL] [*] [needs test]
 
 NAVAL WAR
 - Damaged ships repair only in port [DLL, still to code]
@@ -277,6 +280,7 @@ AI
   - US nuclear project: from January 1944 AI America researches towards the nuclear bomber first (choosing its own research instead of following the Commonwealth's, build 28) and builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and one nuclear bomber at a time. The Uranium near Reno has a mine on the map. Log: WW2_Nuclear.log.
   - US forward shuttle (build 28): while the US holds Pearl Harbor, 3 Liberty ships carry troops from Pearl Harbor to the port where the next invasion gathers and sail back; they never join strikes or task forces. Log: WW2_Transports.log ("forward").
   - Stuck transports (build 28): an AI transport that stays loaded on the same sea tile for 5 turns sails to its nearest own port and unloads there.
+  - Artillery (build 28): an AI gun attacks an enemy gun next to it when its odds are 60% or better (WW2_AI_COUNTER_BATTERY_ODDS). The AI no longer values guns as attackers, city attackers, counter-attackers or pillagers, and builds no more guns in an area once it has one per 2 attack troops there, plus one (WW2_AI_TROOPS_PER_GUN); before, it sent stacks of 17 guns and 3 troops at Chinese cities.
 
 INTERFACE AND TEXT
 - Autoplay for testing (build 16): in cheat mode, Ctrl+A asks for a turn (60) or a number of turns (+10); every human nation is played by the AI until then and handed back with a message. Ctrl+A or Pause stops it at the end of the current turn; loading a save turns it off. No units or cities are deleted. While it runs, those nations count as AI for scripted events [DLL] [Python] [*] [needs test]
