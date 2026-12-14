@@ -89,6 +89,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2GatherTurn = -1;
 	m_iWW2IdlePlot = -1; // build 19
 	m_iWW2IdleSince = -1;
+	m_iWW2NoTargetTurn = -1; // build 27d
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
@@ -5751,6 +5752,17 @@ void CvUnitAI::AI_assaultSeaMove()
 			bAttackBarbarian = true;
 		}
 		
+		// build 27d: a WW2 transport that already found no assault target this turn does not try again. In
+		// build 27's long game (seed 6, turn 169) two loaded US transports in San Francisco each pulled the other
+		// into its stack, found no target, let it go again unmoved, and so handed the decision back and forth
+		// for two hours ("strike, strong enough" / "no assault target", 2,700 times each). Now it waits for the
+		// next turn, and AI_ww2JoinInvasionTransports leaves such a transport alone.
+		if (bAttack && bWW2 && m_iWW2NoTargetTurn == GC.getGameINLINE().getGameTurn())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+
 		if (bAttack)
 		{
 			FAssert(getGroup()->hasCargo());
@@ -5774,6 +5786,10 @@ void CvUnitAI::AI_assaultSeaMove()
 			if (bWW2US)
 			{
 				AI_ww2LogDecision("no assault target", pWW2Target, iCargo, getGroup()->getNumUnits(), (int)aiJoinedEscorts.size());
+			}
+			if (bWW2)
+			{
+				m_iWW2NoTargetTurn = GC.getGameINLINE().getGameTurn(); // build 27d: once per turn
 			}
 			AI_ww2ReleaseInvasionEscorts(aiJoinedEscorts);
 		}
@@ -18894,6 +18910,7 @@ void CvUnitAI::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iWW2IdlePlot); // build 19 (build 18 saves have no bit 2 and still load)
 		pStream->Read(&m_iWW2IdleSince);
 	}
+	m_iWW2NoTargetTurn = -1; // build 27d: not saved; at worst a loaded game tries once more that turn
 }
 
 
@@ -20906,6 +20923,11 @@ void CvUnitAI::AI_ww2JoinInvasionTransports(std::vector<int>& aiJoined)
 			continue;
 		}
 		if (pLoopUnit->hasMoved() || !pLoopUnit->canMove())
+		{
+			continue;
+		}
+		// build 27d: not one that already found no assault target this turn (every unit is a CvUnitAI)
+		if (static_cast<CvUnitAI*>(pLoopUnit)->AI_ww2NoTargetTurn() == GC.getGameINLINE().getGameTurn())
 		{
 			continue;
 		}
