@@ -252,6 +252,7 @@ protected:
 	void AI_ww2LogDecision(const char* szWhat, const CvCity* pCity, int iA, int iB, int iC) const;	// WW2 build 21
 	bool AI_ww2EscortToStaging();	// WW2 build 21
 	int AI_ww2TaskForceUpdate();	// WW2 build 24: 0 not handled, 1 handled (go on), 2 handled (stop this group's loop)
+	int AI_ww2YamatoHold();			// WW2 build 27: AI Japan's Yamato waits in Tokyo for the Kido Butai (same return values)
 	int AI_ww2TaskForceShipMove(CvWW2TaskForce& kTF);	// WW2 build 24
 	bool AI_ww2TaskForceLand(CvWW2TaskForce& kTF);	// WW2 build 24
 	bool AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF);	// WW2 build 24

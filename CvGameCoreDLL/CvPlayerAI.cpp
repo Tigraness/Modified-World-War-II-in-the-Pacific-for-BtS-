@@ -193,6 +193,10 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iWW2LastDraftee = -1;
 	m_iWW2DraftFlyer = -1;
 	m_iWW2KidoButaiState = 0;
+	m_iWW2KidoButaiPhase = 0;
+	m_iWW2KidoButaiSouthTurn = -1;
+	m_mapWW2KidoButaiEscort.clear();
+	m_mapWW2KidoButaiWait.clear();
 	m_mapWW2NearbyTarget.clear();
 	m_mapWW2FortTarget.clear();
 
@@ -12881,6 +12885,10 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	m_iWW2LastDraftee = -1;
 	m_iWW2DraftFlyer = -1;
 	m_iWW2KidoButaiState = 0;
+	m_iWW2KidoButaiPhase = 0;
+	m_iWW2KidoButaiSouthTurn = -1;
+	m_mapWW2KidoButaiEscort.clear();
+	m_mapWW2KidoButaiWait.clear();
 	m_mapWW2NearbyTarget.clear();
 	m_mapWW2FortTarget.clear();
 	if (uiFlag >= 2)
@@ -12919,6 +12927,12 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iWW2DraftFlyer);
 		pStream->Read(&m_iWW2KidoButaiState);
 	}
+	// build 27 (flag 3): the Kido Butai's phase. Build 26 saves (flag 2) load in the south phase, not yet sailed.
+	if (uiFlag >= 3)
+	{
+		pStream->Read(&m_iWW2KidoButaiPhase);
+		pStream->Read(&m_iWW2KidoButaiSouthTurn);
+	}
 }
 
 
@@ -12930,7 +12944,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 {
 	CvPlayer::write(pStream);	// write base class data first
 
-	uint uiFlag=2; // build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft
+	uint uiFlag=3; // build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft; build 27: 3 = Kido Butai phase
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iPeaceWeight);
@@ -13045,6 +13059,8 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWW2LastDraftee);
 	pStream->Write(m_iWW2DraftFlyer);
 	pStream->Write(m_iWW2KidoButaiState);
+	pStream->Write(m_iWW2KidoButaiPhase);	// build 27, flag 3
+	pStream->Write(m_iWW2KidoButaiSouthTurn);
 }
 
 

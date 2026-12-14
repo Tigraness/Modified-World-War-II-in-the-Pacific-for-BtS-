@@ -592,4 +592,40 @@
 		<DefineName>WW2_AI_PARADROP_FORT_VALUE</DefineName>
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
+	<!-- build 27: AI Japan's Kido Butai. It forms in Tokyo (WW2_AI_KIDO_BUTAI_PORT) on turn 22 and from WW2_AI_KIDO_BUTAI_RALLY_TURN sails as one stack to the rally port (Saigon). Targets: Batavia (WW2_AI_KIDO_BUTAI_TARGET) and Singapore (WW2_AI_KIDO_BUTAI_TARGET2), the nearer enemy one first. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_RALLY</DefineName>
+		<DefineTextVal>36,53</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_TURN</DefineName>
+		<iDefineIntVal>23</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_TARGET2</DefineName>
+		<DefineTextVal>34,43</DefineTextVal>
+	</Define>
+	<!-- build 27: free cruisers within WW2_AI_KIDO_BUTAI_CRUISER_RANGE tiles of the rally that join the Kido Butai there (once). -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_CRUISERS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_CRUISER_RANGE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<!-- build 27: a fast transport far from the Kido Butai's port waits in a safe own port for a destroyer of the Kido Butai to escort it; after this many turns with no destroyer free it sails only through Japanese or unowned waters. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_ESCORT_WAIT</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<!-- build 27: this many turns after the Kido Butai first sailed from the rally (or at WW2_AI_KIDO_BUTAI_LAST_TURN), or once Singapore and Batavia are both Japanese, it goes back to Tokyo, Yamato joins, and it sails for Midway. -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_SOUTH_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY</DefineName>
+		<DefineTextVal>107,70</DefineTextVal>
+	</Define>
 </Civ4Defines>

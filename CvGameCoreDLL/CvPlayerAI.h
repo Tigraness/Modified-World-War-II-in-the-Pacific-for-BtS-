@@ -26,7 +26,9 @@ enum WW2TaskForceStates
 #define WW2TF_FLAG_KIDO_BUTAI	2	// AI Japan's first task force: Kido Butai and the fast transports, for Batavia
 #define WW2TF_FLAG_COMBINED		4	// build 25b: the same task force for good (Combined Fleet): it never disbands by waiting
 #define WW2TF_FLAG_RETARGETED	8	// build 26: the target's defenses held once, it took a nearer target
-#define WW2TF_FLAG_COLLECTING	16	// build 26: the Kido Butai sails from port to port to collect its fast transports
+#define WW2TF_FLAG_COLLECTING	16	// build 26: the Kido Butai sails from port to port to collect its fast transports (build 27: no longer set)
+#define WW2TF_FLAG_CRUISERS		32	// build 27: the Kido Butai has taken its cruisers at the rally
+#define WW2TF_FLAG_MIDWAY_OUT	64	// build 27: the Kido Butai has sailed for Midway (back in port means Midway is over)
 
 struct CvWW2TaskForce
 {
@@ -157,6 +159,15 @@ public:
 	void AI_ww2TaskForceLog(const CvWW2TaskForce& kTF, const char* szText) const;
 	int AI_ww2KidoButaiState() const { return m_iWW2KidoButaiState; }	// build 25: 0 not yet, 1 TF1 on Batavia, 2 done
 	void AI_ww2SetKidoButaiState(int iState) { m_iWW2KidoButaiState = iState; }
+	// build 27: 0 = south (Saigon rally, Singapore and Batavia), 1 = Midway by way of Tokyo (Yamato joins there)
+	int AI_ww2KidoButaiPhase() const { return m_iWW2KidoButaiPhase; }
+	void AI_ww2SetKidoButaiPhase(int iPhase) { m_iWW2KidoButaiPhase = iPhase; }
+	int AI_ww2KidoButaiSouthTurn() const { return m_iWW2KidoButaiSouthTurn; }	// build 27: first sailed from the rally, -1 not yet
+	void AI_ww2SetKidoButaiSouthTurn(int iTurn) { m_iWW2KidoButaiSouthTurn = iTurn; }
+	// build 27: fast transport id -> destroyer id escorting it to the Kido Butai's port, and fast transport id ->
+	// turn it began to wait for an escort (not saved: after a load the escorts are given out again)
+	std::map<int, int>& AI_ww2KidoButaiEscorts() { return m_mapWW2KidoButaiEscort; }
+	std::map<int, int>& AI_ww2KidoButaiWaitTurns() { return m_mapWW2KidoButaiWait; }
 	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;	// build 25: TF1 is landing at this target
 	int AI_ww2NewTaskForceID() { return ++m_iWW2NextTaskForceID; }
 	// build 25: AI Japan's opening draft (turns 22-32): the newest draftee walks to Tokyo, the one before flies out
@@ -470,6 +481,10 @@ protected:
 	int m_iWW2LastDraftee;						// unit id of the last opening draftee, -1 none
 	int m_iWW2DraftFlyer;						// unit id of the draftee to fly out of Tokyo, -1 none
 	int m_iWW2KidoButaiState;					// 0 not yet, 1 TF1 formed, 2 done (released or failed)
+	int m_iWW2KidoButaiPhase;					// build 27 (saved, uiFlag 3): 0 south, 1 Midway
+	int m_iWW2KidoButaiSouthTurn;				// build 27 (saved, uiFlag 3): turn it first sailed from the Saigon rally, -1 not yet
+	std::map<int, int> m_mapWW2KidoButaiEscort;	// build 27 (not saved)
+	std::map<int, int> m_mapWW2KidoButaiWait;	// build 27 (not saved)
 	// build 25 (in memory only): sticky nearby target of a land stack, group id -> (target plot, turn set)
 	std::map<int, std::pair<int, int> > m_mapWW2NearbyTarget;
 	std::map<int, std::pair<int, int> > m_mapWW2FortTarget;	// build 27: group ID -> (Fort plot, turn chosen); not saved

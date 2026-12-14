@@ -139,6 +139,19 @@ bool CvUnitAI::AI_update()
 		}
 	}
 
+	// WWII in the Pacific+ (build 27): AI Japan's Yamato waits in Tokyo for the Kido Butai (CvWW2TaskForce.cpp)
+	{
+		int iYamato = AI_ww2YamatoHold();
+		if (iYamato == 2)
+		{
+			return true;
+		}
+		if (iYamato == 1)
+		{
+			return false;
+		}
+	}
+
 	// WWII in the Pacific+ (build 25): AI Japan's land stacks next to Manila or Batavia attack when strong enough
 	if (AI_ww2OpeningAssault())
 	{
