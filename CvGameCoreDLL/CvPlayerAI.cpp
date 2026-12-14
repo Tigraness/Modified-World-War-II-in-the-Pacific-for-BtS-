@@ -4789,7 +4789,11 @@ void CvPlayerAI::AI_chooseResearch()
 
 	clearResearchQueue();
 
-	if (getCurrentResearch() == NO_TECH)
+	// WWII in the Pacific+ (Tigranes, build 28): America, the Commonwealth and the Dutch are one team, and an AI
+	// normally takes over a teammate's current research. So the US mostly followed Commonwealth choices and the
+	// nuclear tech boost in AI_bestTech rarely counted (bomber techs only by turn 140-160 in build 27). While the
+	// US nuclear program runs, the US picks its own research.
+	if (getCurrentResearch() == NO_TECH && !AI_isWW2NuclearProgram())
 	{
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
