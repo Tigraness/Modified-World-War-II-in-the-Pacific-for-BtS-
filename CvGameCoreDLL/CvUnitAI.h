@@ -46,8 +46,6 @@ public:
 
 	int AI_sacrificeValue(const CvPlot* pPlot) const;
 
-	int AI_ww2NoTargetTurn() const { return m_iWW2NoTargetTurn; } // WW2 build 27d
-
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
@@ -62,7 +60,6 @@ protected:
 	int m_iWW2GatherTurn; // WWII in the Pacific+ (build 18): turn a loaded transport began waiting in port, -1 if none
 	int m_iWW2IdlePlot; // WWII in the Pacific+ (build 19): plot index of the own city a city-attack stack is idling in, -1 if none
 	int m_iWW2IdleSince; // WWII in the Pacific+ (build 19): turn that stack began idling there
-	int m_iWW2NoTargetTurn; // WWII in the Pacific+ (build 27d): turn this loaded transport last found no assault target, -1 if none (not saved)
 
 	void AI_animalMove();
 	void AI_settleMove();
