@@ -1485,9 +1485,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					CvUtil.pyPrint("WW2 event turn %d player %d %s | %s | trigger %s | quest %d | fired %s%s" % (
 						iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0), kEvent.getType(), szTrigger, kEvent.isQuest(), szWhen, szFor))
 			# The quests' own windows (CvRandomEventInterface.PY): Midway starts from turn 27, done on 35;
-			# Guadalcanal starts on 37-40, done on 49; Return to the Philippines starts on 71-80, done on 95.
-			if (27 <= iGameTurn <= 40) or iGameTurn in (48, 49, 50) or (70 <= iGameTurn <= 81) or iGameTurn in (94, 95, 96):
-				lCities = [("Manila", 49, 55), ("Singapore", 34, 43), ("Tokyo", 66, 78), ("Pearl Harbor", 125, 63), ("Hilo", 131, 61), ("Midway", 107, 70), ("Guadalcanal", 87, 34), ("Kwajalein", 93, 50), ("Saipan", 72, 58)]
+			# Guadalcanal starts on 37-44, done on 49; Return to the Philippines starts on 71-84, done on 95;
+			# build 27: The Road to Myitkyina starts on 50-60, done on 86.
+			if (27 <= iGameTurn <= 44) or (48 <= iGameTurn <= 60) or (70 <= iGameTurn <= 88) or iGameTurn in (94, 95, 96):
+				lCities = [("Manila", 49, 55), ("Singapore", 34, 43), ("Tokyo", 66, 78), ("Pearl Harbor", 125, 63), ("Hilo", 131, 61), ("Midway", 107, 70), ("Guadalcanal", 87, 34), ("Kwajalein", 93, 50), ("Saipan", 72, 58), ("Rangoon", 26, 58), ("Myitkyina", 27, 66)]
 				lOwners = []
 				for (szCity, iX, iY) in lCities:
 					pPlot = CyMap().plot(iX, iY)
@@ -1497,12 +1498,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						szOwner = "%d %s" % (iOwner, gc.getPlayer(iOwner).getCivilizationShortDescription(0))
 					lOwners.append("%s %s" % (szCity, szOwner))
 				lFired = []
-				for szEvent in ["EVENT_MIDWAY_1", "EVENT_MIDWAY_DONE_1", "EVENT_GUADALCANAL_1", "EVENT_GUADALCANAL_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_2"]:
+				for szEvent in ["EVENT_MIDWAY_1", "EVENT_MIDWAY_DONE_1", "EVENT_GUADALCANAL_1", "EVENT_GUADALCANAL_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_2", "EVENT_MYITKYINA_1", "EVENT_MYITKYINA_DONE_ALLIES_1", "EVENT_MYITKYINA_DONE_JAPAN_1", "EVENT_MYITKYINA_DONE_CHINA_1", "EVENT_MYITKYINA_DONE_CHINA_2"]:
 					iEvent = gc.getInfoTypeForString(szEvent)
 					if iEvent < 0:
 						continue
 					lWho = []
-					for iPlayer in range(3):
+					for iPlayer in range(4):
 						if gc.getPlayer(iPlayer).getEventOccured(iEvent) is not None:
 							lWho.append(str(iPlayer))
 					if len(lWho) == 0:

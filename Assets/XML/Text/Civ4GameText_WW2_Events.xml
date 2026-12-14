@@ -1204,4 +1204,133 @@
 		<Italian>Fortress Rabaul</Italian>
 		<Spanish>Fortress Rabaul</Spanish>
 	</TEXT>
+	<!-- WWII in the Pacific+ (Tigranes, build 27): quest "The Road to Myitkyina" -->
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_1</Tag>
+		<English>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</English>
+		<French>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</French>
+		<German>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</German>
+		<Italian>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</Italian>
+		<Spanish>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_1</Tag>
+		<English>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</English>
+		<French>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</French>
+		<German>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</German>
+		<Italian>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</Italian>
+		<Spanish>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_HELP_1</Tag>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_DONE_ALLIES_1</Tag>
+		<English>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</English>
+		<French>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</French>
+		<German>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</German>
+		<Italian>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</Italian>
+		<Spanish>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_1</Tag>
+		<English>Push the road through to China.</English>
+		<French>Push the road through to China.</French>
+		<German>Push the road through to China.</German>
+		<Italian>Push the road through to China.</Italian>
+		<Spanish>Push the road through to China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1</Tag>
+		<English>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</English>
+		<French>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</French>
+		<German>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_CHINA_1</Tag>
+		<English>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</English>
+		<French>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</French>
+		<German>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</German>
+		<Italian>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</Italian>
+		<Spanish>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_1</Tag>
+		<English>Bring X Force home.</English>
+		<French>Bring X Force home.</French>
+		<German>Bring X Force home.</German>
+		<Italian>Bring X Force home.</Italian>
+		<Spanish>Bring X Force home.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_1</Tag>
+		<English>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</English>
+		<French>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</French>
+		<German>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</German>
+		<Italian>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</Italian>
+		<Spanish>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_2</Tag>
+		<English>Strengthen the Fourteenth Air Force.</English>
+		<French>Strengthen the Fourteenth Air Force.</French>
+		<German>Strengthen the Fourteenth Air Force.</German>
+		<Italian>Strengthen the Fourteenth Air Force.</Italian>
+		<Spanish>Strengthen the Fourteenth Air Force.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_2</Tag>
+		<English>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</English>
+		<French>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</French>
+		<German>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</German>
+		<Italian>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</Italian>
+		<Spanish>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_DONE_JAPAN_1</Tag>
+		<English>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</English>
+		<French>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</French>
+		<German>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</German>
+		<Italian>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</Italian>
+		<Spanish>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_1</Tag>
+		<English>Strike while China reels.</English>
+		<French>Strike while China reels.</French>
+		<German>Strike while China reels.</German>
+		<Italian>Strike while China reels.</Italian>
+		<Spanish>Strike while China reels.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_HELP_1</Tag>
+		<English>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</English>
+		<French>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</French>
+		<German>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</German>
+		<Italian>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</Italian>
+		<Spanish>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_MYITKYINA_DONE</Tag>
+		<English>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</English>
+		<French>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</French>
+		<German>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</German>
+		<Italian>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</Italian>
+		<Spanish>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FAIL_MYITKYINA</Tag>
+		<English>You have lost "The Road to Myitkyina"!</English>
+		<French>You have lost "The Road to Myitkyina"!</French>
+		<German>You have lost "The Road to Myitkyina"!</German>
+		<Italian>You have lost "The Road to Myitkyina"!</Italian>
+		<Spanish>You have lost "The Road to Myitkyina"!</Spanish>
+	</TEXT>
 </Civ4GameText>

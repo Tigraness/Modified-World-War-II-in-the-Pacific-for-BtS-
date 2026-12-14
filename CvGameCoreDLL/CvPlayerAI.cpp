@@ -2783,7 +2783,8 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 	// WW2_AI_OBJECTIVE_TARGET_PERCENT (default 100) more as targets, the full bonus when they are
 	// close to our cities and shrinking to nothing at the far side of the map, so the AI goes for the
 	// reachable ones first. Build 18: Japan's oil cities count as victory cities for Japan.
-	if (pCity->isWW2InvasionObjective(getID()))
+	// Build 27: a quest city in its quest window (WW2_AI_QUEST_OBJECTIVES) counts the same.
+	if (pCity->isWW2InvasionObjective(getID()) || pCity->isWW2QuestObjective())
 	{
 		static int iObjPercent = -1;
 		if (iObjPercent < 0)

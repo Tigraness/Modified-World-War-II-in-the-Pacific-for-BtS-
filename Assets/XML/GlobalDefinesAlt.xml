@@ -258,6 +258,11 @@
 		<DefineName>WW2_AI_OBJECTIVE_DEFENDERS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only. -->
+	<Define>
+		<DefineName>WW2_AI_QUEST_OBJECTIVES</DefineName>
+		<DefineTextVal>107,70,27,35;87,34,37,49;49,55,71,95;27,66,50,86</DefineTextVal>
+	</Define>
 	<!-- build 15: when a city is captured, a ship inside with more than this percent of its hit points moves to a free water tile next to the city; any other ship is lost. 34 matches the red part of the health bar. -->
 	<Define>
 		<DefineName>WW2_SHIP_ESCAPE_MIN_HEALTH</DefineName>

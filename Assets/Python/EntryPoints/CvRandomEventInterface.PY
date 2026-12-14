@@ -6902,18 +6902,17 @@ def canTriggerGuadalcanal(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().getGameTurn() < 37 or gc.getGame().getGameTurn() > 40:
+	# WWII in the Pacific+ (Tigranes, build 27): turns 37-44 (was 37-40), so a late Manila still counts
+	if gc.getGame().getGameTurn() < 37 or gc.getGame().getGameTurn() > 44:
 		return false
 
         # Don't trigger this for players other than Japan, America, and England
 	if kTriggeredData.ePlayer > 2:
 		return false
 
-        # Don't trigger if Japan is still bogged down in the Philippines or Malaya
-	if (gc.getMap().plot(49,55).getPlotCity().getOwner() != 0):
-		return false
-
-	if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+	# WWII in the Pacific+ (Tigranes, build 27): Japan holds Manila OR Singapore (was AND: Singapore was
+	# Japanese by turn 40 in 0 of 5 build 26 games, so the quest almost never started)
+	if gc.getMap().plot(49,55).getOwner() != 0 and gc.getMap().plot(34,43).getOwner() != 0:
 		return false
 
 	return true
@@ -6948,6 +6947,16 @@ def canTriggerGuadalcanalDone(argsList):
 	return true
 
 
+# WWII in the Pacific+ (Tigranes, build 27): the Guadalcanal penalty hits a city only while the losing side
+# still owns it (it also hit cities the winner had captured)
+def ww2GuadalcanalPenalty(iX, iY, iCourthouse, iChange, bJapanLost):
+	pPlot = gc.getMap().plot(iX, iY)
+	if not pPlot.isCity():
+		return
+	if (pPlot.getOwner() == 0) == bJapanLost:
+		pPlot.getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, iChange)
+
+
 def applyGuadalcanalDone(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
@@ -6956,15 +6965,17 @@ def applyGuadalcanalDone(argsList):
 	team = gc.getTeam(player.getTeam())
 	iCourthouse = gc.getInfoTypeForString("BUILDINGCLASS_COURTHOUSE")
 
+	bJapanLost = (kTriggeredData.ePlayer != 0)
+
 	if kTriggeredData.ePlayer == 0:
 
-		gc.getMap().plot(66, 7).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Adelaide
-		gc.getMap().plot(66, 24).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Burketown
-		gc.getMap().plot(72, 5).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Melbourne
-		gc.getMap().plot(73, 24).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Townsville
-		gc.getMap().plot(77, 9).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Sydney
-		gc.getMap().plot(77, 20).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Rockhampton
-		gc.getMap().plot(79, 16).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Brisbane
+		ww2GuadalcanalPenalty(66, 7, iCourthouse, -1, bJapanLost) # Adelaide
+		ww2GuadalcanalPenalty(66, 24, iCourthouse, -1, bJapanLost) # Burketown
+		ww2GuadalcanalPenalty(72, 5, iCourthouse, -2, bJapanLost) # Melbourne
+		ww2GuadalcanalPenalty(73, 24, iCourthouse, -1, bJapanLost) # Townsville
+		ww2GuadalcanalPenalty(77, 9, iCourthouse, -2, bJapanLost) # Sydney
+		ww2GuadalcanalPenalty(77, 20, iCourthouse, -1, bJapanLost) # Rockhampton
+		ww2GuadalcanalPenalty(79, 16, iCourthouse, -1, bJapanLost) # Brisbane
 
 ##		the old penalties have been disabled for now due to an exploit
 ##		gc.getMap().plot(66, 7).getPlotCity().changeProduction(-gc.getMap().plot(66, 7).getPlotCity().getProduction() * 2 / 3) # Adelaide
@@ -6977,11 +6988,11 @@ def applyGuadalcanalDone(argsList):
 
 	elif kTriggeredData.ePlayer == 1 or kTriggeredData.ePlayer == 2:
 		
-		gc.getMap().plot(66, 78).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Tokyo
-		gc.getMap().plot(57, 75).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Nagasaki
-		gc.getMap().plot(59, 77).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Hiroshima
-		gc.getMap().plot(63, 76).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Osaka
-		gc.getMap().plot(68, 82).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Sendai
+		ww2GuadalcanalPenalty(66, 78, iCourthouse, -2, bJapanLost) # Tokyo
+		ww2GuadalcanalPenalty(57, 75, iCourthouse, -1, bJapanLost) # Nagasaki
+		ww2GuadalcanalPenalty(59, 77, iCourthouse, -1, bJapanLost) # Hiroshima
+		ww2GuadalcanalPenalty(63, 76, iCourthouse, -1, bJapanLost) # Osaka
+		ww2GuadalcanalPenalty(68, 82, iCourthouse, -2, bJapanLost) # Sendai
 
 ##		gc.getMap().plot(66, 78).getPlotCity().changeProduction(-gc.getMap().plot(66, 78).getPlotCity().getProduction() * 1 / 3) # Tokyo
 ##		gc.getMap().plot(57, 75).getPlotCity().changeProduction(-gc.getMap().plot(57, 75).getPlotCity().getProduction() * 1 / 3) # Nagasaki
@@ -7017,14 +7028,23 @@ def canTriggerMidway(argsList):
 	if kTriggeredData.ePlayer > 1:
 		return false
 
-        # Don't trigger if the war has reached Hawaii
-	if gc.getMap().plot(125,63).getPlotCity().getOwner() == 0:
-		return false
-
-	if gc.getMap().plot(131,61).getPlotCity().getOwner() == 0:
-		return false
+	# WWII in the Pacific+ (Tigranes, build 27): no longer kept off when Japan holds Pearl Harbor or Hilo
 
 	return true
+
+
+# WWII in the Pacific+ (Tigranes, build 27): where a quest reward appears: the usual city if the player still owns
+# it, else its current capital (a ship only if the capital is on the coast); None if neither
+def ww2QuestRewardPlot(iPlayer, iX, iY, bShip):
+	pPlot = gc.getMap().plot(iX, iY)
+	if pPlot.isCity() and pPlot.getOwner() == iPlayer:
+		return pPlot
+	pCapital = gc.getPlayer(iPlayer).getCapitalCity()
+	if pCapital is None or pCapital.isNone():
+		return None
+	if bShip and not pCapital.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()):
+		return None
+	return pCapital.plot()
 
 
 def getHelpMidway1(argsList):
@@ -7057,9 +7077,15 @@ def applyMidwayDone(argsList):
 	team = gc.getTeam(player.getTeam())
 
 
-	if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66,78).getPlotCity().getOwner() == 0:
+	# WWII in the Pacific+ (Tigranes, build 27): Tokyo or San Francisco, else the current capital if it is on the coast
+	plot = None
+	if kTriggeredData.ePlayer == 0:
+		plot = ww2QuestRewardPlot(0, 66, 78, True)
+	elif kTriggeredData.ePlayer == 1:
+		plot = ww2QuestRewardPlot(1, 158, 80, True)
+
+	if kTriggeredData.ePlayer == 0 and plot is not None:
 		
-		plot = gc.getMap().plot(66, 78) # Tokyo
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
@@ -7069,9 +7095,8 @@ def applyMidwayDone(argsList):
 		unit.setMoves(0)
 
 
-	elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158,80).getPlotCity().getOwner() == 1:
+	elif kTriggeredData.ePlayer == 1 and plot is not None:
 		
-		plot = gc.getMap().plot(158, 80) # SF
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
@@ -7097,7 +7122,8 @@ def canTriggerReturnToManila(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().getGameTurn() < 71 or gc.getGame().getGameTurn() > 80:
+	# WWII in the Pacific+ (Tigranes, build 27): turns 71-84 (was 71-80)
+	if gc.getGame().getGameTurn() < 71 or gc.getGame().getGameTurn() > 84:
 		return false
 
         # Japan must still own Manila
@@ -7108,17 +7134,13 @@ def canTriggerReturnToManila(argsList):
 	if (gc.getMap().plot(66,78).getPlotCity().getOwner() != 0):
 		return false
 
-        # Japan must not control Kwajalein, Midway, Saipan, and Guadalcanal
-	if (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0):
-		return false
-
-	if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0):
-		return false
-
-	if (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0):
-		return false
-
-	if (gc.getMap().plot(87,34).getPlotCity().getOwner() == 0):
+	# WWII in the Pacific+ (Tigranes, build 27): Japan has lost at least one of Kwajalein, Saipan, Midway and
+	# Guadalcanal (was: all four; Kwajalein stayed Japanese in 4 of 5 build 26 games, so it never started)
+	bLostOne = False
+	for (iX, iY) in ((93,50), (72,58), (107,70), (87,34)):
+		if gc.getMap().plot(iX, iY).getOwner() != 0:
+			bLostOne = True
+	if not bLostOne:
 		return false
 
         # Only Japan and America
@@ -7239,6 +7261,168 @@ def getHelpReturnToManilaDone2(argsList):
 	szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2", ())
 
 	return szHelp
+
+
+
+######## Quest - The Road to Myitkyina ###########
+# WWII in the Pacific+ (Tigranes, build 27, Tigran: "To show case your abilities to my friends"). Japan, America,
+# the Commonwealth and Nationalist China each race for Myitkyina (27,66), the north Burma railhead and airfield.
+# Starts on turns 50-60 while Japan holds Rangoon; whoever holds Myitkyina on turn 86 (August 1, 1944) wins.
+# Allied win: the Ledo Road is laid on 4 tiles from (22,67) to Myitkyina, linking Assam to the Burma Road, and
+# Nationalist China picks X Force or the 14th Air Force (EVENTTRIGGER_MYITKYINA_CHINA). Japanese win: every
+# Nationalist Chinese city falls into disorder for 3 turns and loses its defenses (Communist China is left out).
+# Cost: plot checks on turns 50-60 and 86 only; once, a pass over China's cities and 4 tiles.
+
+def canTriggerMyitkyina(argsList):
+	kTriggeredData = argsList[0]
+
+	if gc.getGame().getGameTurn() < 50 or gc.getGame().getGameTurn() > 60:
+		return False
+
+	# Japan, America, the Commonwealth and Nationalist China
+	if kTriggeredData.ePlayer > 3:
+		return False
+
+	# Japan holds Rangoon (Burma has fallen)
+	if gc.getMap().plot(26,58).getOwner() != 0:
+		return False
+
+	if not gc.getMap().plot(27,66).isCity():
+		return False
+
+	return True
+
+
+def getHelpMyitkyina1(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_HELP_1", ())
+
+
+def canTriggerMyitkyinaDoneAllies(argsList):
+	kTriggeredData = argsList[0]
+
+	if gc.getGame().getGameTurn() != 86:
+		return False
+
+	if kTriggeredData.ePlayer < 1 or kTriggeredData.ePlayer > 3:
+		return False
+
+	if gc.getMap().plot(27,66).getOwner() != kTriggeredData.ePlayer:
+		return False
+
+	return True
+
+
+def canTriggerMyitkyinaDoneJapan(argsList):
+	kTriggeredData = argsList[0]
+
+	if gc.getGame().getGameTurn() != 86:
+		return False
+
+	if kTriggeredData.ePlayer != 0:
+		return False
+
+	if gc.getMap().plot(27,66).getOwner() != 0:
+		return False
+
+	return True
+
+
+def applyMyitkyinaDoneAllies(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	# the Ledo Road: (22,67) already has a road to Cherrapunji and Dinjan; around the peak at (25,67) to Myitkyina
+	iRoad = gc.getInfoTypeForString("ROUTE_ROAD")
+	for (iX, iY) in ((23,67), (24,67), (25,66), (26,66)):
+		pPlot = gc.getMap().plot(iX, iY)
+		if pPlot.getRouteType() < iRoad:
+			pPlot.setRouteType(iRoad)
+
+	# Nationalist China chooses its reinforcements, also when America or the Commonwealth holds Myitkyina
+	pChina = gc.getPlayer(3)
+	if pChina.isAlive():
+		pChina.trigger(gc.getInfoTypeForString("EVENTTRIGGER_MYITKYINA_CHINA"))
+
+
+def getHelpMyitkyinaDoneAllies(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1", ())
+
+
+def applyMyitkyinaDoneJapan(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	# every Nationalist Chinese city: 3 turns of disorder, defenses down to 0
+	pChina = gc.getPlayer(3)
+	(pCity, iter) = pChina.firstCity(false)
+	while (pCity):
+		pCity.setOccupationTimer(3)
+		pCity.changeDefenseDamage(100)
+		(pCity, iter) = pChina.nextCity(iter, false)
+
+
+def getHelpMyitkyinaDoneJapan(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_HELP_1", ())
+
+
+# Nationalist China's units appear in Kunming, else in its capital
+def ww2MyitkyinaChinaPlot():
+	return ww2QuestRewardPlot(3, 34, 67, False)
+
+
+def ww2ChineseInfantryType(team):
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY')
+	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_2')
+	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_3')
+	return iUnitType
+
+
+# X Force: 4 veteran Chinese Infantry and 2 Artillery
+def applyMyitkyinaChina1(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	team = gc.getTeam(player.getTeam())
+	plot = ww2MyitkyinaChinaPlot()
+	if plot is None:
+		return
+
+	iUnitType = ww2ChineseInfantryType(team)
+	for i in range(4):
+		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setExperience(5,5)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_ARTILLERY')
+	for i in range(2):
+		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+
+
+# The 14th Air Force: 3 P-40s, and every Nationalist Chinese city's defenses restored
+def applyMyitkyinaChina2(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	plot = ww2MyitkyinaChinaPlot()
+	if plot is not None:
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_P40')
+		for i in range(3):
+			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+			unit.setMoves(0)
+
+	(pCity, iter) = player.firstCity(false)
+	while (pCity):
+		if pCity.getDefenseDamage() > 0:
+			pCity.changeDefenseDamage(-pCity.getDefenseDamage())
+		(pCity, iter) = player.nextCity(iter, false)
+
+
+def getHelpMyitkyinaChina1(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_1", ())
+
+
+def getHelpMyitkyinaChina2(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_2", ())
 
 
 

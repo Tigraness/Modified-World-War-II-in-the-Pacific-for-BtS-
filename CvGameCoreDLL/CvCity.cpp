@@ -13934,6 +13934,71 @@ bool CvCity::isWW2Objective() const
 	return isWW2CityInList(this, aiObjectives);
 }
 
+// Build 27: a quest city inside its quest window. WW2_AI_QUEST_OBJECTIVES is "x,y,first turn,last turn;..."
+// (Midway, Guadalcanal, Manila, Myitkyina). Parsed once; a few integer compares per call, no loops beyond the list.
+bool CvCity::isWW2QuestObjective() const
+{
+	static bool bInit = false;
+	static std::vector<int> aiQuest; // x, y, first, last, x, y, ...
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szList = NULL;
+		if (GC.getDefinesVarSystem()->GetValue("WW2_AI_QUEST_OBJECTIVES", szList) && szList != NULL)
+		{
+			int aiField[4] = {-1, -1, -1, -1};
+			int iField = 0;
+			int iNum = -1;
+			for (const char* p = szList; ; ++p)
+			{
+				char c = *p;
+				if (c >= '0' && c <= '9')
+				{
+					iNum = ((iNum < 0) ? 0 : iNum * 10) + (c - '0');
+				}
+				else if (c == ',' || c == ';' || c == '\0')
+				{
+					if (iField < 4)
+					{
+						aiField[iField] = iNum;
+					}
+					iField++;
+					iNum = -1;
+					if (c != ',')
+					{
+						if (iField == 4 && aiField[0] >= 0 && aiField[1] >= 0 && aiField[2] >= 0 && aiField[3] >= 0)
+						{
+							for (int i = 0; i < 4; ++i)
+							{
+								aiQuest.push_back(aiField[i]);
+							}
+						}
+						iField = 0;
+						aiField[0] = aiField[1] = aiField[2] = aiField[3] = -1;
+					}
+				}
+				if (c == '\0')
+				{
+					break;
+				}
+			}
+		}
+	}
+	if (aiQuest.empty())
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	for (uint i = 0; i + 3 < aiQuest.size(); i += 4)
+	{
+		if (aiQuest[i] == getX_INLINE() && aiQuest[i + 1] == getY_INLINE() && iTurn >= aiQuest[i + 2] && iTurn <= aiQuest[i + 3])
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 // Build 18: what the AI treats as a victory target. For Japan, its oil cities (WW2_AI_JAPAN_OIL_CITIES) count too.
 bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
 {

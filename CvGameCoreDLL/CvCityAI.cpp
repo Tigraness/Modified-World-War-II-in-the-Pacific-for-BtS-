@@ -4786,7 +4786,8 @@ int CvCityAI::AI_neededDefenders()
 	// WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities keep extra defenders,
 	// WW2_AI_OBJECTIVE_DEFENDERS (default 2) while enemies are near or the area is on the
 	// defensive, half of that (at least 1) otherwise.
-	if (isWW2Objective())
+	// Build 27: a quest city in its quest window (WW2_AI_QUEST_OBJECTIVES) too.
+	if (isWW2Objective() || isWW2QuestObjective())
 	{
 		static int iObjDefenders = -1;
 		if (iObjDefenders < 0)
