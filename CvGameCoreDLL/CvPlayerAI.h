@@ -150,6 +150,9 @@ public:
 	// WWII in the Pacific+ (Tigranes, build 24): task forces (CvWW2TaskForce.cpp)
 	bool AI_ww2UsesTaskForces() const;
 	void AI_ww2DoTaskForces();
+	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (AI America from WW2_AI_NUCLEAR_TURN)
+	bool AI_isWW2NuclearProgram() const;
+	void AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const;
 	int AI_ww2TaskForceIndex(const CvUnit* pUnit) const;	// index of the task force the ship belongs to, -1 none
 	CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex);
 	const CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex) const;

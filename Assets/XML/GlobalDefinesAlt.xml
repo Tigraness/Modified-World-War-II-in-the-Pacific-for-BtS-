@@ -263,6 +263,19 @@
 		<DefineName>WW2_AI_QUEST_OBJECTIVES</DefineName>
 		<DefineTextVal>107,70,27,35;87,34,37,49;49,55,71,95;27,66,50,86</DefineTextVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only. From turn WW2_AI_NUCLEAR_TURN (72, January 1944) every tech still missing on the way to the nuclear bomber (Atomic Bomb and Strategic Bombing and their prerequisites) is worth WW2_AI_NUCLEAR_TECH_PERCENT percent of its normal research value (1000 = ten times); the city with the most production builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and one nuclear bomber at a time; and if the Uranium tile WW2_AI_NUCLEAR_URANIUM (x,y) is American with no mine, it gets one. No free units. Turn 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_NUCLEAR_TURN</DefineName>
+		<iDefineIntVal>72</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_NUCLEAR_TECH_PERCENT</DefineName>
+		<iDefineIntVal>1000</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_NUCLEAR_URANIUM</DefineName>
+		<DefineTextVal>165,82</DefineTextVal>
+	</Define>
 	<!-- build 15: when a city is captured, a ship inside with more than this percent of its hit points moves to a free water tile next to the city; any other ship is lost. 34 matches the red part of the health bar. -->
 	<Define>
 		<DefineName>WW2_SHIP_ESCAPE_MIN_HEALTH</DefineName>

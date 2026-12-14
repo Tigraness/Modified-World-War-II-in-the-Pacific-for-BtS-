@@ -3327,6 +3327,16 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 
 	int iBestValue = 0;
 	TechTypes eBestTech = NO_TECH;
+
+	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project. Every tech still missing on the way to
+	// the nuclear bomber is worth WW2_AI_NUCLEAR_TECH_PERCENT percent (1000 = ten times) of its normal value.
+	std::vector<bool> abWW2Nuclear;
+	int iWW2NuclearPercent = 100;
+	if (AI_isWW2NuclearProgram())
+	{
+		AI_ww2NuclearTechs(abWW2Nuclear);
+		iWW2NuclearPercent = std::max(100, GC.getDefineINT("WW2_AI_NUCLEAR_TECH_PERCENT"));
+	}
 	
 	int* paiBonusClassRevealed;
 	int* paiBonusClassUnrevealed;
@@ -4710,6 +4720,13 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 									int iCVValue = AI_cultureVictoryTechValue((TechTypes)iI);
 									iValue *= (iCVValue + 10);
 									iValue /= ((iCVValue < 100) ? 400 : 100);
+								}
+
+								// WW2 build 27: the US nuclear project (see above). In 64 bits, so a large value cannot overflow.
+								if (!abWW2Nuclear.empty() && abWW2Nuclear[iI] && iValue > 0)
+								{
+									__int64 iBig = ((__int64)iValue * iWW2NuclearPercent) / 100;
+									iValue = (int)std::min((__int64)MAX_INT, iBig);
 								}
 
 								iValue = std::max(1, iValue);
@@ -18644,4 +18661,83 @@ void CvPlayerAI::AI_ww2LogVeterans()
 	szLine.Format("Turn %d: %d Japanese land veterans (level 2+); %d of them stranded in conquered cities (an upgrade exists but not where they stand); %d on their way home to upgrade\n",
 		iTurn, iVeterans, iStranded, iTraveling);
 	gDLL->logMsg("WW2_Veterans.log", szLine);
+}
+
+// WWII in the Pacific+ (Tigranes, build 27; Tigran: "make USA interested in nuclear project. Find the way to beline
+// for Nuclear Reactor from 1944 onwards even on experience of another tech. I don't want to give away nukes for free
+// via event"). AI America only, from turn WW2_AI_NUCLEAR_TURN (72, January 1944). A human America sees no change.
+bool CvPlayerAI::AI_isWW2NuclearProgram() const
+{
+	if (isHuman() || !isAlive())
+	{
+		return false;
+	}
+	static int iAmericaCiv = -2;
+	static int iTurn = -1;
+	if (iAmericaCiv == -2)
+	{
+		iAmericaCiv = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		iTurn = GC.getDefineINT("WW2_AI_NUCLEAR_TURN");
+	}
+	if (iAmericaCiv < 0 || iTurn <= 0 || getCivilizationType() != iAmericaCiv)
+	{
+		return false;
+	}
+	return (GC.getGameINLINE().getGameTurn() >= iTurn);
+}
+
+// The techs still missing on the way to the nuclear bomber: TECH_ATOMIC_BOMB and TECH_STRATEGIC_BOMBING (the
+// bomber's two techs) and, going back, every AND prerequisite and, where no OR prerequisite is known yet, every OR
+// prerequisite (the AI then takes the cheaper one). One pass over a small part of the tech tree; each tech is
+// visited once (abNeeded marks it), so it cannot loop.
+void CvPlayerAI::AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const
+{
+	abNeeded.assign(GC.getNumTechInfos(), false);
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	std::vector<int> aiStack;
+	const char* aszGoals[2] = {"TECH_ATOMIC_BOMB", "TECH_STRATEGIC_BOMBING"};
+	for (int iG = 0; iG < 2; iG++)
+	{
+		int iTech = GC.getInfoTypeForString(aszGoals[iG], true);
+		if (iTech >= 0)
+		{
+			aiStack.push_back(iTech);
+		}
+	}
+	while (!aiStack.empty())
+	{
+		int iTech = aiStack.back();
+		aiStack.pop_back();
+		if (iTech < 0 || iTech >= GC.getNumTechInfos() || abNeeded[iTech] || kTeam.isHasTech((TechTypes)iTech))
+		{
+			continue;
+		}
+		abNeeded[iTech] = true;
+		const CvTechInfo& kTech = GC.getTechInfo((TechTypes)iTech);
+		for (int iI = 0; iI < GC.getNUM_AND_TECH_PREREQS(); iI++)
+		{
+			if (kTech.getPrereqAndTechs(iI) != NO_TECH)
+			{
+				aiStack.push_back(kTech.getPrereqAndTechs(iI));
+			}
+		}
+		bool bOrKnown = false;
+		for (int iI = 0; iI < GC.getNUM_OR_TECH_PREREQS(); iI++)
+		{
+			if (kTech.getPrereqOrTechs(iI) != NO_TECH && kTeam.isHasTech((TechTypes)kTech.getPrereqOrTechs(iI)))
+			{
+				bOrKnown = true;
+			}
+		}
+		if (!bOrKnown)
+		{
+			for (int iI = 0; iI < GC.getNUM_OR_TECH_PREREQS(); iI++)
+			{
+				if (kTech.getPrereqOrTechs(iI) != NO_TECH)
+				{
+					aiStack.push_back(kTech.getPrereqOrTechs(iI));
+				}
+			}
+		}
+	}
 }

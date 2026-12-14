@@ -5718,6 +5718,12 @@ void CvGame::doTurn()
 	// WWII in the Pacific+ (Tigranes, build 27): cut-off Forts starve like cut-off cities
 	doWW2FortSupply();
 
+	// WWII in the Pacific+ (Tigranes, build 27): Allied Oil for Nationalist China
+	doWW2ChinaOil();
+
+	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (uranium mine, log)
+	doWW2NuclearProgram();
+
 	// WWII in the Pacific+ (Tigranes, build 17): one map pass after a load, see doWW2ClaimOwnerPass
 	if (m_bWW2ClaimPassPending)
 	{
@@ -8118,6 +8124,172 @@ int CvGame::getWW2FortTurnsCutOff(const CvPlot* pPlot) const
 bool CvGame::isWW2FortStarving(const CvPlot* pPlot) const
 {
 	return getWW2FortTurnsCutOff(pPlot) > std::max(0, ww2FortDefine("WW2_SUPPLY_GRACE_TURNS", 2));
+}
+
+// WWII in the Pacific+ (Tigranes, build 27; Tigran: "take care of Allies giving Nationalist China one Oil").
+// Once a game turn: when Nationalist China has no Oil, the first AI ally (America, then the Commonwealth)
+// that can trade it 1 Oil gives it as a gift, through the ordinary trade-deal code. canTradeItem already asks
+// that China is linked to the giver's trade network (Burma Road, a port, later the Ledo Road) and that an AI
+// giver keeps one Oil for itself, so nothing is given while China is cut off. If the giver later cancels the
+// deal (the ordinary AI rules), the gift is made again on a later turn if China still has none.
+// Cost: a few checks for 3 players once a turn; at most one deal a turn. No loops beyond the 9 players.
+void CvGame::doWW2ChinaOil()
+{
+	static int iChinaCiv = -2;
+	static int iAmericaCiv = -2;
+	static int iEnglandCiv = -2;
+	static BonusTypes eOil = NO_BONUS;
+	if (iChinaCiv == -2)
+	{
+		iChinaCiv = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+		iAmericaCiv = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		iEnglandCiv = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+		eOil = (BonusTypes)GC.getInfoTypeForString("BONUS_OIL", true);
+	}
+	if (iChinaCiv < 0 || eOil == NO_BONUS)
+	{
+		return;
+	}
+	PlayerTypes eChina = NO_PLAYER;
+	PlayerTypes aeGiver[2] = {NO_PLAYER, NO_PLAYER};
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoop.isAlive())
+		{
+			continue;
+		}
+		if (kLoop.getCivilizationType() == iChinaCiv)
+		{
+			eChina = (PlayerTypes)iI;
+		}
+		else if (kLoop.getCivilizationType() == iAmericaCiv && aeGiver[0] == NO_PLAYER)
+		{
+			aeGiver[0] = (PlayerTypes)iI;
+		}
+		else if (kLoop.getCivilizationType() == iEnglandCiv && aeGiver[1] == NO_PLAYER)
+		{
+			aeGiver[1] = (PlayerTypes)iI;
+		}
+	}
+	if (eChina == NO_PLAYER || GET_PLAYER(eChina).getNumAvailableBonuses(eOil) > 0)
+	{
+		return;
+	}
+	TradeData item;
+	item.m_eItemType = TRADE_RESOURCES;
+	item.m_iData = eOil;
+	item.m_bOffering = false;
+	item.m_bHidden = false;
+	for (int iG = 0; iG < 2; iG++)
+	{
+		PlayerTypes eGiver = aeGiver[iG];
+		if (eGiver == NO_PLAYER || GET_PLAYER(eGiver).isHuman())
+		{
+			continue;
+		}
+		if (atWar(GET_PLAYER(eGiver).getTeam(), GET_PLAYER(eChina).getTeam()))
+		{
+			continue;
+		}
+		if (!GET_PLAYER(eGiver).canTradeItem(eChina, item, false))
+		{
+			continue;
+		}
+		CLinkList<TradeData> ourList;
+		CLinkList<TradeData> theirList;
+		ourList.insertAtEnd(item);
+		implementDeal(eGiver, eChina, &ourList, &theirList);
+		CvString szLine;
+		szLine.Format("turn %d: player %d gives Nationalist China (player %d) 1 Oil, China had none\n", getGameTurn(), (int)eGiver, (int)eChina);
+		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+		return;
+	}
+}
+
+// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, game side. From WW2_AI_NUCLEAR_TURN, if AI
+// America owns the Uranium tile WW2_AI_NUCLEAR_URANIUM (165,82 near Reno) and it still has no mine (older saves;
+// the map now has one), a mine and a road are put there, as US workers would; no other help is given. Every 10
+// turns one WW2_Nuclear.log line says where the project stands. Cost: one plot check a turn.
+void CvGame::doWW2NuclearProgram()
+{
+	PlayerTypes eUS = NO_PLAYER;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).AI_isWW2NuclearProgram())
+		{
+			eUS = (PlayerTypes)iI;
+			break;
+		}
+	}
+	if (eUS == NO_PLAYER)
+	{
+		return;
+	}
+	CvPlayerAI& kUS = GET_PLAYER(eUS);
+	static int iX = -2;
+	static int iY = -1;
+	if (iX == -2)
+	{
+		iX = -1;
+		const char* szPlot = NULL;
+		if (GC.getDefinesVarSystem()->GetValue("WW2_AI_NUCLEAR_URANIUM", szPlot) && szPlot != NULL)
+		{
+			int iA = -1, iB = -1;
+			if (sscanf(szPlot, "%d,%d", &iA, &iB) == 2)
+			{
+				iX = iA;
+				iY = iB;
+			}
+		}
+	}
+	CvPlot* pUranium = (iX >= 0) ? GC.getMapINLINE().plot(iX, iY) : NULL;
+	ImprovementTypes eMine = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_MINE", true);
+	if (pUranium != NULL && eMine != NO_IMPROVEMENT && pUranium->getOwnerINLINE() == eUS && pUranium->getImprovementType() != eMine)
+	{
+		pUranium->setImprovementType(eMine);
+		if (!pUranium->isRoute())
+		{
+			RouteTypes eRoad = (RouteTypes)GC.getInfoTypeForString("ROUTE_ROAD", true);
+			if (eRoad != NO_ROUTE)
+			{
+				pUranium->setRouteType(eRoad, true);
+			}
+		}
+		CvString szLine;
+		szLine.Format("turn %d: mine put on the Uranium at %d,%d\n", getGameTurn(), iX, iY);
+		gDLL->logMsg("WW2_Nuclear.log", szLine);
+	}
+	if (getGameTurn() % 10 == 0)
+	{
+		const CvTeam& kTeam = GET_TEAM(kUS.getTeam());
+		const char* aszTechs[6] = {"TECH_ATOMIC_RESEARCH_INITIATIVE", "TECH_FISSION", "TECH_MECHANICAL_BOMBSIGHTS", "TECH_ATOMIC_BOMB_DESIGN", "TECH_ATOMIC_BOMB", "TECH_STRATEGIC_BOMBING"};
+		CvString szTechs;
+		for (int iT = 0; iT < 6; iT++)
+		{
+			int iTech = GC.getInfoTypeForString(aszTechs[iT], true);
+			szTechs += (iTech >= 0 && kTeam.isHasTech((TechTypes)iTech)) ? "1" : "0";
+		}
+		int iResearch = GC.getInfoTypeForString("BUILDINGCLASS_ATOMIC_RESEARCH", true);
+		int iReactor = GC.getInfoTypeForString("BUILDINGCLASS_ATOMIC_PLANT", true);
+		int iManhattan = GC.getInfoTypeForString("PROJECT_MANHATTAN_PROJECT", true);
+		int iBomber = GC.getInfoTypeForString("UNITCLASS_ATOMIC", true);
+		int iFuel = GC.getInfoTypeForString("BONUS_NUCLEAR_FUEL", true);
+		int iUranium = GC.getInfoTypeForString("BONUS_URANIUM", true);
+		TechTypes eResearching = kUS.getCurrentResearch();
+		CvString szLine;
+		szLine.Format("turn %d: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=%s researching %s | complex %d reactor %d Manhattan %d bombers %d | uranium %d fuel %d | uranium tile owner %d mine %d\n",
+			getGameTurn(), szTechs.GetCString(), (eResearching != NO_TECH) ? GC.getTechInfo(eResearching).getType() : "none",
+			(iResearch >= 0) ? kUS.getBuildingClassCount((BuildingClassTypes)iResearch) : -1,
+			(iReactor >= 0) ? kUS.getBuildingClassCount((BuildingClassTypes)iReactor) : -1,
+			(iManhattan >= 0) ? kTeam.getProjectCount((ProjectTypes)iManhattan) : -1,
+			(iBomber >= 0) ? kUS.getUnitClassCount((UnitClassTypes)iBomber) : -1,
+			(iUranium >= 0) ? kUS.getNumAvailableBonuses((BonusTypes)iUranium) : -1,
+			(iFuel >= 0) ? kUS.getNumAvailableBonuses((BonusTypes)iFuel) : -1,
+			(pUranium != NULL) ? (int)pUranium->getOwnerINLINE() : -2,
+			(pUranium != NULL && pUranium->getImprovementType() == eMine) ? 1 : 0);
+		gDLL->logMsg("WW2_Nuclear.log", szLine);
+	}
 }
 
 void CvGame::doWW2FortSupply()

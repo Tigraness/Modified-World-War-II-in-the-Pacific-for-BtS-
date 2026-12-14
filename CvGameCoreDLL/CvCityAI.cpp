@@ -784,6 +784,12 @@ void CvCityAI::AI_chooseProduction()
         AI_buildGovernorChooseProduction();
         return;
     }
+
+	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, one item at a time in the best city
+	if (AI_ww2ChooseNuclear())
+	{
+		return;
+	}
 	
 	CvArea* pArea = area();
 	pWaterArea = waterArea();
@@ -10053,4 +10059,117 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 		gDLL->logMsg("WW2_Production.log", szLine);
 	}
 	return bChosen;
+}
+
+// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only, from WW2_AI_NUCLEAR_TURN.
+// Each step still missing is built in the US city with the most production that can build it (or one with at
+// least three quarters of that), one city per step, so steps that are possible can run side by side:
+// the Atomic Research Complex (BUILDING_ATOMIC_RESEARCH, needs a University), the Nuclear Reactor
+// (BUILDING_ATOMIC_PLANT, needs a Laboratory and Uranium, gives Nuclear Fuel), the Manhattan Project, then one
+// nuclear bomber (UNIT_ATOMIC) at a time. Nothing is given for free; every step needs its techs and buildings.
+// Cost: only when an American city picks what to build, a pass over the US cities for the one missing step.
+bool CvCityAI::AI_ww2ChooseNuclear()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!kPlayer.AI_isWW2NuclearProgram())
+	{
+		return false;
+	}
+	static bool bInit = false;
+	static BuildingTypes eResearch = NO_BUILDING;
+	static BuildingTypes eReactor = NO_BUILDING;
+	static ProjectTypes eManhattan = NO_PROJECT;
+	static UnitTypes eBomber = NO_UNIT;
+	if (!bInit)
+	{
+		bInit = true;
+		eResearch = (BuildingTypes)GC.getInfoTypeForString("BUILDING_ATOMIC_RESEARCH", true);
+		eReactor = (BuildingTypes)GC.getInfoTypeForString("BUILDING_ATOMIC_PLANT", true);
+		eManhattan = (ProjectTypes)GC.getInfoTypeForString("PROJECT_MANHATTAN_PROJECT", true);
+		eBomber = (UnitTypes)GC.getInfoTypeForString("UNIT_ATOMIC", true);
+	}
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	// 0 research complex, 1 reactor, 2 Manhattan Project, 3 bomber
+	for (int iStep = 0; iStep < 4; iStep++)
+	{
+		bool bNeeded = false;
+		if (iStep == 0 && eResearch != NO_BUILDING)
+		{
+			BuildingClassTypes eClass = (BuildingClassTypes)GC.getBuildingInfo(eResearch).getBuildingClassType();
+			bNeeded = (kPlayer.getBuildingClassCount(eClass) + kPlayer.getBuildingClassMaking(eClass) == 0);
+		}
+		else if (iStep == 1 && eReactor != NO_BUILDING)
+		{
+			BuildingClassTypes eClass = (BuildingClassTypes)GC.getBuildingInfo(eReactor).getBuildingClassType();
+			bNeeded = (kPlayer.getBuildingClassCount(eClass) + kPlayer.getBuildingClassMaking(eClass) == 0);
+		}
+		else if (iStep == 2 && eManhattan != NO_PROJECT)
+		{
+			bNeeded = (kTeam.getProjectCount(eManhattan) + kTeam.getProjectMaking(eManhattan) == 0);
+		}
+		else if (iStep == 3 && eBomber != NO_UNIT)
+		{
+			UnitClassTypes eClass = (UnitClassTypes)GC.getUnitInfo(eBomber).getUnitClassType();
+			bNeeded = (kPlayer.getUnitClassCountPlusMaking(eClass) == 0);
+		}
+		if (!bNeeded)
+		{
+			continue;
+		}
+		// the US city with the most production that can do this step now
+		CvCity* pBest = NULL;
+		int iBestProduction = -1;
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			bool bCan = false;
+			switch (iStep)
+			{
+			case 0: bCan = pLoopCity->canConstruct(eResearch); break;
+			case 1: bCan = pLoopCity->canConstruct(eReactor); break;
+			case 2: bCan = pLoopCity->canCreate(eManhattan); break;
+			case 3: bCan = pLoopCity->canTrain(eBomber); break;
+			}
+			if (bCan && pLoopCity->getYieldRate(YIELD_PRODUCTION) > iBestProduction)
+			{
+				iBestProduction = pLoopCity->getYieldRate(YIELD_PRODUCTION);
+				pBest = pLoopCity;
+			}
+		}
+		if (pBest == NULL)
+		{
+			// no US city can do this step yet (techs or buildings missing): look at the next step
+			continue;
+		}
+		if (pBest != this)
+		{
+			// another city is the place for this step. This city takes it only if it can do it with at least
+			// three quarters of the best city's production (the best city may be busy for many turns).
+			bool bCanHere = false;
+			switch (iStep)
+			{
+			case 0: bCanHere = canConstruct(eResearch); break;
+			case 1: bCanHere = canConstruct(eReactor); break;
+			case 2: bCanHere = canCreate(eManhattan); break;
+			case 3: bCanHere = canTrain(eBomber); break;
+			}
+			if (!bCanHere || getYieldRate(YIELD_PRODUCTION) * 4 < iBestProduction * 3)
+			{
+				continue; // left for that city; this city may still take a later step
+			}
+		}
+		switch (iStep)
+		{
+		case 0: pushOrder(ORDER_CONSTRUCT, eResearch, -1, false, false, false); break;
+		case 1: pushOrder(ORDER_CONSTRUCT, eReactor, -1, false, false, false); break;
+		case 2: pushOrder(ORDER_CREATE, eManhattan, -1, false, false, false); break;
+		case 3: pushOrder(ORDER_TRAIN, eBomber, UNITAI_ICBM, false, false, false); break;
+		}
+		CvString szLine;
+		szLine.Format("turn %d: %S starts %s\n", GC.getGameINLINE().getGameTurn(), getName().GetCString(),
+			(iStep == 0) ? "the Atomic Research Complex" : (iStep == 1) ? "the Nuclear Reactor" : (iStep == 2) ? "the Manhattan Project" : "a nuclear bomber");
+		gDLL->logMsg("WW2_Nuclear.log", szLine);
+		return true;
+	}
+	return false;
 }
