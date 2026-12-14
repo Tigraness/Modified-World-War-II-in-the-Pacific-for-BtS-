@@ -260,6 +260,16 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_TANK</DefaultUnit>
 		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 28): America's Zippo flame tanks, at most 3 at a time -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_ZIPPO</Type>
+			<Description>TXT_KEY_UNIT_ZIPPO</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_ZIPPO</DefaultUnit>
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HEAVY_TANK</Type>
 			<Description>Heavy Tank</Description>

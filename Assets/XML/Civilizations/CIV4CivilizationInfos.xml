@@ -517,6 +517,10 @@
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -775,6 +779,10 @@
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1009,6 +1017,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -1290,6 +1302,10 @@
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1518,6 +1534,10 @@
 			<Unit>
 					<UnitClassType>UNITCLASS_PATROL_BOMBER</UnitClassType>
 					<UnitType>UNIT_H8K</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -1774,6 +1794,10 @@
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1987,6 +2011,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2221,6 +2249,10 @@
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2364,6 +2396,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>
@@ -2534,6 +2570,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

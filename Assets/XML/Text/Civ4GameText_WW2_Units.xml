@@ -481,6 +481,18 @@
 		<English>America's construction battalions. Seabees need American Manpower in the city that trains them, and America's own cities with American Manpower train Seabees instead of Workers (America builds ordinary Workers everywhere else). Seabees build roads, railroads, airfields and every other improvement exactly like a Worker. They have strength 8 and defend themselves, but never attack, and a beaten Seabee is still captured as a Worker. Unlike a Worker, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZIPPO</Tag>
+		<English>M4A3R5 Zippo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZIPPO_PEDIA</Tag>
+		<English>[TAB]The M4A3R5 was a Sherman with its 75 mm gun replaced by a flame thrower, built for the US Marine Corps in Hawaii in late 1944. The Army's Chemical Warfare Service and Seabees of the 117th Naval Construction Battalion fitted Ronson flame guns into the gun mount; the tank carried about 290 US gallons of thickened fuel and could throw it some 150 yards. Marines and crews called these tanks &quot;Zippos&quot;, after the lighter.[PARAGRAPH:2][TAB]The first went ashore on Iwo Jima in February 1945, where they burned out pillboxes and caves that guns and grenades could not reach, and Marine commanders rated them among the most useful weapons of the battle. More flame Shermans fought on Okinawa, with both the Marines and the Army.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZIPPO_STRATEGY</Tag>
+		<English>America only, at most 3 at a time. A Sherman with a flame gun: the same strength, moves and requirements, 50 hammers more, and it starts with the Amphibious promotion, so it attacks from a ship without the landing penalty. It takes every promotion a tank can take. Until a flame effect is added it fires with the Sherman's cannon animation.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_KO_HYOTEKI</Tag>
 		<English>Ko-hyoteki</English>
 	</TEXT>
