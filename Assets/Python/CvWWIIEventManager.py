@@ -1490,7 +1490,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				(loopCity, iter) = pPlayer.firstCity(False)
 				while loopCity:
 					if iProject >= 0 and loopCity.getProductionProject() == iProject:
-						lBuilding.append("Manhattan Project in %s (%d/%d)" % (loopCity.getName(), loopCity.getProjectProduction(iProject), loopCity.getProductionNeeded()))
+						lBuilding.append("Manhattan Project in %s (%d/%d)" % (loopCity.getName(), loopCity.getProduction(), loopCity.getProductionNeeded()))
 					elif iLab >= 0 and loopCity.getProductionBuilding() == iLab:
 						lBuilding.append("Atomic Research in %s (%d/%d)" % (loopCity.getName(), loopCity.getBuildingProduction(iLab), loopCity.getProductionNeeded()))
 					elif iBomb >= 0 and loopCity.getProductionUnit() == iBomb:
