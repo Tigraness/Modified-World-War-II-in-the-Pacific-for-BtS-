@@ -175,6 +175,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 27d): AI US shuttle transports, mainland ports <-> Pearl Harbor
+	if (AI_ww2USShuttleMove())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 24): AI task forces (CvWW2TaskForce.cpp). Members, their cargo and
 	// planes, ferries and troops for them get their orders there; 0 = not concerned, 1 = done, 2 = group changed.
 	{
@@ -5377,6 +5383,12 @@ void CvUnitAI::AI_assaultSeaMove()
 	PROFILE_FUNC();
 
 	FAssert(AI_getUnitAIType() == UNITAI_ASSAULT_SEA);
+
+	// WWII in the Pacific+ (build 27d): an AI US front Liberty ship in a mainland port sails to the Pearl Harbor hub
+	if (AI_ww2USFrontToHub())
+	{
+		return;
+	}
 
 	bool bEmpty = !getGroup()->hasCargo();
 	if (bEmpty)
@@ -16078,7 +16090,10 @@ bool CvUnitAI::AI_pickup(UnitAITypes eUnitAI)
 	{
 		if (AI_plotValid(pLoopCity->plot()))
 		{
-			
+			if (bUSPickup && GET_PLAYER(getOwnerINLINE()).AI_ww2IsUSMainland(pLoopCity) && GET_PLAYER(getOwnerINLINE()).AI_ww2USTransportRole(this) == 2)
+			{
+				continue; // build 27d: AI US front Liberty ships never sail back to the mainland; shuttles bring the troops
+			}
 			if ((AI_getUnitAIType() != UNITAI_ASSAULT_SEA) || pLoopCity->AI_isDefended(-1) || (bUSPickup && pLoopCity->plot()->plotCount(PUF_isUnitAIType, eUnitAI, -1, getOwnerINLINE()) > 0 && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pLoopCity->plot(), 2) == 0))
 			{
 				int iCount = pLoopCity->plot()->plotCount(PUF_isUnitAIType, eUnitAI, -1, getOwnerINLINE(), NO_TEAM, PUF_isFiniteRange);
@@ -20982,6 +20997,10 @@ void CvUnitAI::AI_ww2JoinInvasionTransports(std::vector<int>& aiJoined)
 		if (static_cast<CvUnitAI*>(pLoopUnit)->AI_ww2NoTargetThisTurn()) // build 27d: it found no landing target this turn (every unit is a CvUnitAI)
 		{
 			continue;
+		}
+		if (GET_PLAYER(getOwnerINLINE()).AI_ww2USTransportRole(pLoopUnit) == 1)
+		{
+			continue; // build 27d: AI US shuttles never join a strike
 		}
 		pLoopUnit->joinGroup(pGroup);
 		if (pLoopUnit->getGroup() == pGroup)

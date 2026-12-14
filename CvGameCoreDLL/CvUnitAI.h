@@ -264,6 +264,8 @@ protected:
 	bool AI_ww2TaskForceLand(CvWW2TaskForce& kTF);	// WW2 build 24
 	bool AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF);	// WW2 build 24
 	bool AI_ww2FerryToTaskForce();	// WW2 build 24
+	bool AI_ww2USShuttleMove();	// WW2 build 27d: AI US shuttle transports, mainland <-> Pearl Harbor
+	bool AI_ww2USFrontToHub();	// WW2 build 27d: an AI US front Liberty ship in a mainland port sails to Pearl Harbor
 	bool AI_ww2TaskForceTroopMove();	// WW2 build 24
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
