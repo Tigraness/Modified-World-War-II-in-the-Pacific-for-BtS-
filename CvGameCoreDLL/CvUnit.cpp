@@ -5172,7 +5172,7 @@ bool CvUnit::bombard()
 		// bIgnoreBuildingDefense, which also skipped the bombard defense, so it never applied.
 		int iBombardModifier = -pBombardCity->getBuildingBombardDefense();
 
-		pBombardCity->changeDefenseModifier(-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
+		pBombardCity->changeDefenseModifier(-(ww2HealthScaled(bombardRate()) * std::max(0, 100 + iBombardModifier)) / 100);	// WW2 build 28: health
 
 		setMadeAttack(true);
 		changeMoves(GC.getMOVE_DENOMINATOR());
@@ -8778,6 +8778,13 @@ bool CvUnit::isWW2FieldArtillery() const
 bool CvUnit::isWW2CounterBattery() const
 {
 	return (isWW2FieldArtillery() && GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD));
+}
+
+// WWII in the Pacific+ (Tigranes, build 28): a damaged gun or ship bombards with what it has left. At half
+// health it does half the damage, to units, to city defenses and as collateral damage.
+int CvUnit::ww2HealthScaled(int iValue) const
+{
+	return (iValue * currHitPoints()) / std::max(1, maxHitPoints());
 }
 bool CvUnit::canAttack(const CvUnit& defender) const
 {
@@ -12534,6 +12541,11 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 	std::map<CvUnit*, int>::iterator it;
 
 	int iCollateralStrength = (getDomainType() == DOMAIN_AIR ? airBaseCombatStr() : baseCombatStr()) * collateralDamage() / 100;
+	// WW2 build 28: the collateral damage of a bombardment also falls with the firing unit's health
+	if (CvWW2BombardFire::isActive())
+	{
+		iCollateralStrength = ww2HealthScaled(iCollateralStrength);
+	}
 	if (iCollateralStrength == 0)
 	{
 		return;
@@ -15631,6 +15643,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 	{
 		pLoopUnit = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
 		iUnitDamage = GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage");//(rand() % (bombardRate()));
+		iUnitDamage = ww2HealthScaled(iUnitDamage);	// WW2 build 28: a damaged unit does less damage
 	}
 	// Dale - Field Bombard: bombard a city
 	if (pCity != NULL)
@@ -15643,7 +15656,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 			// WWII in the Pacific+ (build 13): the city's bombard defense applies to every unit (see
 			// bombard()), and the -50% for firing from more than one tile away now comes on top of it
 			// instead of replacing it.
-			int iBombardDamage = (bombardRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100;
+			int iBombardDamage = (ww2HealthScaled(bombardRate()) * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100;	// WW2 build 28: health
 			// RevolutionDCM - only difference to standard city bombardment is to scale back 
 			// bombard damage according to distance from the city.
 			int distance = plotDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
@@ -15786,7 +15799,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 			// Plot bombardment
 			if (pPlot->getImprovementType() != NO_IMPROVEMENT) 
 			{
-				if (GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bomb - Offense") >=
+				if (ww2HealthScaled(GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bomb - Offense")) >=	// WW2 build 28: health
 						GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Bomb - Defense"))
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
@@ -16298,7 +16311,7 @@ void CvUnit::doOpportunityFire()
 					if (pDefender != NULL)
 					{
 
-						iUnitDamage = (GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage") * 5);
+						iUnitDamage = ww2HealthScaled(GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage") * 5);	// WW2 build 28: health
 						pDefender->changeDamage(capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage) - pDefender->getDamage(), getOwner());	// WW2: Fukkaku positions
 		
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));

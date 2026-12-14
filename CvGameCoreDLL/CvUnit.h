@@ -472,6 +472,7 @@ public:
 	bool isWW2KoHyoteki() const;	// WW2 build 26: Ko-hyoteki midget submarine
 	bool isWW2FieldArtillery() const;	// WW2 build 28: land unit with range bombard (Artillery, Mobile Artillery)
 	bool isWW2CounterBattery() const;	// WW2 build 28: field artillery under the counter-battery rule
+	int ww2HealthScaled(int iValue) const;	// WW2 build 28: bombard damage scaled by the firing unit's health
 	bool at(int iX, int iY) const;																														// Exposed to Python
 	DllExport bool atPlot(const CvPlot* pPlot) const;																					// Exposed to Python
 	DllExport CvPlot* plot() const;																														// Exposed to Python
