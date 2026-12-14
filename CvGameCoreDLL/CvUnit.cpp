@@ -12560,9 +12560,10 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 		pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
 
-		// WW2 build 28: field artillery (Artillery, Mobile Artillery) takes no collateral damage from anyone;
-		// it can be hurt only by a direct hit (counter-battery fire, a bombard aimed at it, or a normal fight)
-		if (pLoopUnit != pSkipUnit && !pLoopUnit->isWW2CounterBattery())
+		// WW2 build 28: field artillery (Artillery, Mobile Artillery) takes no collateral damage from other field
+		// artillery; against guns, guns must fire counter-battery or aim a bombard at them. Bombers, ships and
+		// the Zippo still do collateral damage to guns.
+		if (pLoopUnit != pSkipUnit && !(pLoopUnit->isWW2CounterBattery() && isWW2FieldArtillery()))
 		{
 			if (isEnemy(pLoopUnit->getTeam(), pPlot))
 			{
