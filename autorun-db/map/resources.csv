@@ -1,0 +1,529 @@
+resource,x,y,terrain,improvement,nearest_city,nearest_city_owner,distance
+FISH,0,62,COAST,FISHING_BOATS,Bombay,Commonwealth,3
+INCENSE,0,68,GRASS,,Indore,Commonwealth,6
+FISH,1,61,COAST,FISHING_BOATS,Bombay,Commonwealth,2
+OIL,1,71,GRASS,FORT,Delhi,Commonwealth,5
+FISH,2,56,COAST,,Bombay,Commonwealth,3
+FISH,2,58,COAST,FISHING_BOATS,Bombay,Commonwealth,1
+SILVER,2,95,GRASS,,Omsk,Russia,7
+CLAM,3,54,COAST,FISHING_BOATS,Bangalore,Commonwealth,3
+WHEAT,3,58,GRASS,FARM,Bombay,Commonwealth,1
+WHEAT,3,60,GRASS,FARM,Bombay,Commonwealth,1
+INCENSE,3,64,GRASS,PLANTATION,Indore,Commonwealth,3
+COPPER,3,72,GRASS,MINE,Delhi,Commonwealth,3
+INCENSE,3,74,GRASS,,Delhi,Commonwealth,4
+FISH,4,53,COAST,FISHING_BOATS,Bangalore,Commonwealth,2
+IRON,4,57,GRASS,MINE,Bombay,Commonwealth,2
+WHEAT,4,58,GRASS,FARM,Bombay,Commonwealth,1
+WHEAT,4,63,GRASS,FARM,Indore,Commonwealth,2
+INCENSE,4,69,GRASS,PLANTATION,Delhi,Commonwealth,2
+IRON,5,54,GRASS,MINE,Bangalore,Commonwealth,1
+WHEAT,5,62,GRASS,FARM,Indore,Commonwealth,2
+WHEAT,5,68,GRASS,FARM,Delhi,Commonwealth,2
+WHEAT,6,54,GRASS,FARM,Bangalore,Commonwealth,1
+WHEAT,6,63,GRASS,FARM,Indore,Commonwealth,1
+WHEAT,6,72,GRASS,FARM,Delhi,Commonwealth,2
+DEER,6,96,GRASS,,Omsk,Russia,6
+FISH,7,49,COAST,,Bangalore,Commonwealth,4
+WHEAT,7,52,GRASS,FARM,Bangalore,Commonwealth,1
+WHEAT,7,54,GRASS,FARM,Bangalore,Commonwealth,1
+WHEAT,7,65,GRASS,FARM,Indore,Commonwealth,1
+WHEAT,7,70,GRASS,FARM,Delhi,Commonwealth,1
+MARBLE,7,72,GRASS,,Delhi,Commonwealth,2
+WHEAT,8,55,GRASS,FARM,Madras,Commonwealth,1
+WHEAT,8,56,GRASS,FARM,Madras,Commonwealth,1
+WHEAT,8,57,GRASS,FARM,Madras,Commonwealth,2
+GOLD,8,59,GRASS,,Madras,Commonwealth,4
+IRON,8,102,TUNDRA,MINE,Omsk,Russia,1
+OIL,8,104,TUNDRA,WELL,Omsk,Russia,2
+STONE,9,71,GRASS,QUARRY,Delhi,Commonwealth,3
+RUBBER,10,50,GRASS,PLANTATION,Trincomalee,Commonwealth,1
+FISH,10,54,COAST,,Madras,Commonwealth,1
+FISH,10,55,COAST,FISHING_BOATS,Madras,Commonwealth,1
+COAL,10,59,GRASS,MINE,Visakhapatnam,Commonwealth,2
+IRON,10,62,GRASS,MINE,Visakhapatnam,Commonwealth,2
+WHEAT,10,68,GRASS,FARM,Kanpur,Commonwealth,1
+WHEAT,10,100,TUNDRA,FARM,Omsk,Russia,2
+WHEAT,11,58,GRASS,FARM,Visakhapatnam,Commonwealth,2
+WHEAT,11,60,GRASS,FARM,Visakhapatnam,Commonwealth,1
+ALUMINUM,11,65,GRASS,MINE,Kanpur,Commonwealth,2
+WHEAT,11,102,TUNDRA,FARM,Omsk,Russia,2
+FUR,11,104,TUNDRA,FORT,Omsk,Russia,2
+WHEAT,12,66,GRASS,FARM,Kanpur,Commonwealth,1
+ALUMINUM,12,68,GRASS,MINE,Kanpur,Commonwealth,1
+CLAM,13,59,COAST,FISHING_BOATS,Visakhapatnam,Commonwealth,1
+WHEAT,13,61,GRASS,FARM,Visakhapatnam,Commonwealth,1
+IRON,13,66,GRASS,MINE,Kanpur,Commonwealth,2
+STONE,13,95,GRASS,,Barnaul,Russia,3
+FISH,14,59,COAST,FISHING_BOATS,Visakhapatnam,Commonwealth,2
+COPPER,14,98,GRASS,MINE,Barnaul,Russia,2
+DEER,14,114,TUNDRA,,Tomsk,Russia,11
+WHEAT,15,62,GRASS,FARM,CALCUTTA,Commonwealth,2
+COAL,15,68,GRASS,,Kanpur,Commonwealth,4
+SHEEP,15,94,GRASS,PASTURE,Barnaul,Russia,2
+WHEAT,16,62,GRASS,FARM,CALCUTTA,Commonwealth,1
+SHEEP,16,74,GRASS,PASTURE,Lhasa,18,2
+OIL,16,106,TUNDRA,WELL,Tomsk,Russia,3
+CLAM,17,62,COAST,FISHING_BOATS,CALCUTTA,Commonwealth,1
+WHEAT,17,65,GRASS,FARM,CALCUTTA,Commonwealth,2
+INCENSE,17,72,GRASS,PLANTATION,Lhasa,18,1
+DEER,17,75,GRASS,CAMP,Lhasa,18,2
+WHEAT,17,96,GRASS,FARM,Barnaul,Russia,1
+WHEAT,17,102,TUNDRA,FARM,Novosibirsk,Russia,2
+DEER,17,103,TUNDRA,CAMP,Tomsk,Russia,2
+COPPER,18,66,GRASS,MINE,CALCUTTA,Commonwealth,3
+SHEEP,18,74,GRASS,PASTURE,Lhasa,18,1
+FUR,18,105,TUNDRA,CAMP,Tomsk,Russia,2
+FISH,19,62,COAST,FISHING_BOATS,CALCUTTA,Commonwealth,2
+FISH,20,62,COAST,FISHING_BOATS,Akyab,Commonwealth,2
+RICE,20,64,GRASS,FARM,Akyab,Commonwealth,2
+INCENSE,20,65,GRASS,,Cherrapunji,Commonwealth,2
+IVORY,20,67,GRASS,CAMP,Cherrapunji,Commonwealth,1
+RICE,21,63,GRASS,FARM,Akyab,Commonwealth,1
+IVORY,22,64,GRASS,CAMP,Akyab,Commonwealth,2
+COW,22,101,GRASS,PASTURE,Krasnoyarsk,Russia,2
+FUR,22,112,TUNDRA,,Tomsk,Russia,9
+FUR,23,105,TUNDRA,,Krasnoyarsk,Russia,3
+RICE,24,60,GRASS,FARM,Akyab,Commonwealth,2
+RICE,24,73,GRASS,FARM,Changdu,Nationalist China,1
+SILVER,24,98,GRASS,MINE,Darvi,Russia,2
+WHEAT,24,101,TUNDRA,FARM,Krasnoyarsk,Russia,1
+OIL,25,47,GRASS,,Medan,Netherlands,2
+FISH,25,56,COAST,FISHING_BOATS,RANGOON,Commonwealth,2
+RICE,25,61,GRASS,FARM,Mandalay,Commonwealth,2
+OIL,25,62,GRASS,WELL,Mandalay,Commonwealth,2
+RICE,25,66,GRASS,FARM,Dinjan,Nationalist China,2
+DEER,25,102,TUNDRA,CAMP,Krasnoyarsk,Russia,1
+DEER,25,107,TUNDRA,,Krasnoyarsk,Russia,5
+CLAM,26,56,COAST,FISHING_BOATS,RANGOON,Commonwealth,2
+RICE,26,59,GRASS,FARM,RANGOON,Commonwealth,1
+RICE,26,63,GRASS,FARM,Mandalay,Commonwealth,1
+RICE,26,74,GRASS,FARM,Changdu,Nationalist China,1
+HORSE,26,77,GRASS,PASTURE,Darlag,Nationalist China,1
+FISH,27,51,COAST,FISHING_BOATS,Phuket,Siam,1
+OIL,27,81,GRASS,WELL,Darlag,Nationalist China,3
+IRON,27,103,TUNDRA,,Krasnoyarsk,Russia,3
+PIG,28,52,GRASS,PASTURE,Phuket,Siam,2
+RICE,28,56,GRASS,FARM,RANGOON,Commonwealth,2
+STONE,28,64,GRASS,QUARRY,Mandalay,Commonwealth,1
+RICE,28,70,GRASS,FARM,Baiyu,Nationalist China,1
+COPPER,28,80,GRASS,MINE,Darlag,Nationalist China,2
+FISH,29,39,COAST,,Padang,Netherlands,3
+BANANA,29,44,GRASS,PLANTATION,Medan,Netherlands,2
+GOLD,29,49,GRASS,MINE,Phuket,Siam,1
+RICE,29,51,GRASS,FARM,Phuket,Siam,1
+SPICES,29,58,GRASS,PLANTATION,Bangkok,Siam,2
+IVORY,29,64,GRASS,CAMP,Kengtung,Commonwealth,1
+SHEEP,29,92,PLAINS,PASTURE,Biger,Russia,2
+DEER,29,110,TUNDRA,CAMP,Bratsk,Russia,2
+RUBBER,30,46,GRASS,PLANTATION,Kuala Lumpur,Commonwealth,1
+CLAM,30,54,COAST,FISHING_BOATS,Bangkok,Siam,2
+FISH,30,55,COAST,FISHING_BOATS,Bangkok,Siam,1
+COW,30,70,GRASS,PASTURE,Baiyu,Nationalist China,1
+SILK,30,76,GRASS,PLANTATION,Chengdu,Nationalist China,2
+COAL,30,95,GRASS,MINE,Biger,Russia,1
+COW,30,96,GRASS,PASTURE,Biger,Russia,2
+STONE,30,99,GRASS,,Irkutsk,Russia,3
+RUBBER,31,41,GRASS,PLANTATION,Padang,Netherlands,2
+FISH,31,53,COAST,FISHING_BOATS,Phnom-Penh,Japan,2
+RUBBER,31,54,GRASS,PLANTATION,Bangkok,Siam,2
+SPICES,31,56,GRASS,PLANTATION,Bangkok,Siam,1
+IVORY,31,58,GRASS,CAMP,Bangkok,Siam,2
+SILK,31,65,GRASS,PLANTATION,Kengtung,Commonwealth,1
+GEMS,31,83,GRASS,MINE,Ningsia,Nationalist China,2
+HORSE,31,90,PLAINS,PASTURE,Noyon,Russia,1
+ALUMINUM,31,110,TUNDRA,MINE,Bratsk,Russia,1
+OIL,32,42,GRASS,WELL,Palembang,Netherlands,2
+IRON,32,45,GRASS,MINE,Kuala Lumpur,Commonwealth,1
+RICE,32,73,GRASS,FARM,CHUNGKING,Nationalist China,2
+COPPER,32,97,GRASS,,Biger,Russia,3
+COW,32,98,GRASS,PASTURE,Irkutsk,Russia,2
+FUR,32,100,GRASS,CAMP,Irkutsk,Russia,1
+OIL,33,39,GRASS,WELL,Palembang,Netherlands,1
+RUBBER,33,45,GRASS,PLANTATION,Kuala Lumpur,Commonwealth,2
+IRON,33,60,GRASS,MINE,Hanoi,Japan,2
+PIG,33,62,GRASS,PASTURE,Hanoi,Japan,2
+MARBLE,33,63,GRASS,QUARRY,Hanoi,Japan,2
+COPPER,33,66,GRASS,MINE,Kunming,Nationalist China,1
+COAL,33,71,GRASS,MINE,CHUNGKING,Nationalist China,1
+RICE,33,80,GRASS,FARM,Lanchow,Nationalist China,1
+COAL,33,86,PLAINS,MINE,Ningsia,Nationalist China,2
+WHEAT,33,101,GRASS,FARM,Irkutsk,Russia,1
+FISH,34,36,COAST,FISHING_BOATS,BATAVIA,Netherlands,1
+OIL,34,40,GRASS,WELL,Palembang,Netherlands,1
+FISH,34,41,COAST,FISHING_BOATS,Palembang,Netherlands,1
+DYE,34,51,GRASS,PLANTATION,Phnom-Penh,Japan,2
+SPICES,34,53,GRASS,PLANTATION,Phnom-Penh,Japan,1
+COAL,34,60,GRASS,MINE,Hanoi,Japan,2
+ALUMINUM,34,62,GRASS,MINE,Hanoi,Japan,1
+RICE,34,68,GRASS,FARM,Kunming,Nationalist China,1
+COPPER,34,74,GRASS,,Chengdu,Nationalist China,2
+FISH,35,44,COAST,FISHING_BOATS,SINGAPORE,Commonwealth,1
+RICE,35,58,GRASS,FARM,Hue,Japan,2
+RICE,35,63,GRASS,FARM,Hanoi,Japan,1
+SILK,35,71,GRASS,PLANTATION,CHUNGKING,Nationalist China,1
+FUR,35,82,GRASS,CAMP,Ningsia,Nationalist China,2
+IRON,35,86,PLAINS,MINE,Ningsia,Nationalist China,2
+COPPER,35,95,GRASS,MINE,Ulan Bator,Russia,1
+RUBBER,36,36,GRASS,PLANTATION,BATAVIA,Netherlands,1
+FISH,36,50,COAST,FISHING_BOATS,Phnom-Penh,Japan,3
+RICE,36,55,GRASS,FARM,Saigon,Japan,2
+FISH,36,59,COAST,FISHING_BOATS,Hue,Japan,2
+CRAB,36,62,COAST,FISHING_BOATS,Hanoi,Japan,1
+WHEAT,36,99,GRASS,FARM,Ulan Ude,Russia,1
+RUBBER,37,36,GRASS,PLANTATION,BATAVIA,Netherlands,2
+FISH,37,41,COAST,FISHING_BOATS,Ketapang,Netherlands,2
+FISH,37,52,COAST,FISHING_BOATS,Saigon,Japan,1
+RICE,37,63,GRASS,FARM,Hanoi,Japan,2
+DYE,37,65,GRASS,PLANTATION,Nanning,Nationalist China,2
+SILK,37,73,GRASS,PLANTATION,Changde,Nationalist China,2
+SILK,37,78,GRASS,PLANTATION,Sian,Nationalist China,1
+RICE,37,82,GRASS,FARM,Yenan,Communist China,1
+COAL,37,93,GRASS,MINE,Ulan Bator,Russia,3
+SHEEP,37,94,GRASS,PASTURE,Ulan Bator,Russia,2
+RICE,38,54,GRASS,FARM,Saigon,Japan,2
+GOLD,38,55,GRASS,MINE,Saigon,Japan,2
+IRON,38,60,GRASS,MINE,Hainan,Japan,1
+WHEAT,38,68,GRASS,FARM,Nanning,Nationalist China,1
+COAL,38,77,GRASS,MINE,Sian,Nationalist China,1
+GOLD,38,98,GRASS,,Ulan Bator,Russia,2
+SHEEP,38,100,GRASS,PASTURE,Ulan Ude,Russia,1
+SPICES,39,35,GRASS,PLANTATION,Soerabaja,Netherlands,3
+OIL,39,42,GRASS,WELL,Ketapang,Netherlands,1
+OIL,39,44,GRASS,WELL,Sibu,Commonwealth,2
+FISH,39,54,COAST,FISHING_BOATS,Saigon,Japan,3
+WHEAT,39,76,GRASS,FARM,Sian,Nationalist China,2
+URANIUM,39,94,GRASS,,Barun Urt,Russia,2
+DYE,40,41,GRASS,PLANTATION,Ketapang,Netherlands,1
+FISH,40,46,COAST,FISHING_BOATS,Sibu,Commonwealth,1
+STONE,40,68,GRASS,FORT,Nanning,Nationalist China,2
+PIG,40,69,GRASS,PASTURE,Nanning,Nationalist China,2
+PIG,40,70,GRASS,PASTURE,Changde,Nationalist China,1
+COAL,40,80,GRASS,,Taiyuan,Japan,2
+IRON,40,96,GRASS,,Barun Urt,Russia,3
+OIL,41,36,GRASS,WELL,Soerabaja,Netherlands,1
+GEMS,41,42,GRASS,MINE,Ketapang,Netherlands,2
+RUBBER,41,44,GRASS,PLANTATION,Sibu,Commonwealth,1
+COW,41,65,GRASS,PASTURE,Canton,Japan,2
+RICE,41,67,GRASS,FARM,Canton,Japan,1
+IRON,41,73,GRASS,MINE,Wuhan,Japan,1
+COAL,41,76,GRASS,MINE,Kaifeng,Japan,1
+SHEEP,41,94,GRASS,PASTURE,Barun Urt,Russia,1
+CRAB,42,13,OCEAN,FISHING_BOATS,Geraldton,Commonwealth,2
+FISH,42,21,COAST,,Onslow,Commonwealth,3
+CLAM,42,34,COAST,FISHING_BOATS,Soerabaja,Netherlands,1
+FISH,42,63,COAST,FISHING_BOATS,Hong Kong,Commonwealth,1
+RICE,42,65,GRASS,FARM,Hong Kong,Commonwealth,1
+COPPER,42,71,GRASS,MINE,Wuhan,Japan,1
+WHEAT,42,82,GRASS,FARM,Taiyuan,Japan,2
+IRON,42,84,GRASS,MINE,Taiyuan,Japan,2
+FUR,42,86,GRASS,CAMP,Kalgan,Japan,1
+GOLD,42,99,GRASS,MINE,Chita,Russia,1
+COPPER,42,103,TUNDRA,,Chita,Russia,3
+FISH,43,11,COAST,FISHING_BOATS,Perth,Commonwealth,2
+RUBBER,43,40,GRASS,PLANTATION,Banjarmasin,Netherlands,1
+OIL,43,46,GRASS,WELL,Sibu,Commonwealth,2
+RICE,43,73,GRASS,FARM,Wuhan,Japan,2
+PIG,43,79,GRASS,PASTURE,Kaifeng,Japan,2
+PIG,43,84,GRASS,PASTURE,PEKING,Japan,1
+WHEAT,43,100,GRASS,FARM,Chita,Russia,1
+IRON,43,101,GRASS,MINE,Chita,Russia,1
+COPPER,44,17,PLAINS,MINE,Geraldton,Commonwealth,2
+DYE,44,47,GRASS,PLANTATION,Kudat,Commonwealth,1
+FISH,44,49,COAST,FISHING_BOATS,Kudat,Commonwealth,1
+SILK,44,66,GRASS,PLANTATION,Canton,Japan,2
+COAL,44,77,GRASS,MINE,Kaifeng,Japan,2
+COW,44,81,GRASS,PASTURE,PEKING,Japan,2
+ALUMINUM,45,12,PLAINS,MINE,Perth,Commonwealth,1
+SILVER,45,16,PLAINS,MINE,Geraldton,Commonwealth,1
+SPICES,45,41,GRASS,PLANTATION,Banjarmasin,Netherlands,2
+OIL,45,42,GRASS,WELL,Tarakan,Netherlands,2
+DYE,45,45,GRASS,PLANTATION,Tarakan,Netherlands,1
+FISH,46,7,COAST,,Perth,Commonwealth,4
+IRON,46,15,PLAINS,MINE,Geraldton,Commonwealth,2
+IRON,46,21,PLAINS,MINE,Onslow,Commonwealth,1
+SPICES,46,34,GRASS,PLANTATION,Waingapoe,Netherlands,1
+FISH,46,39,COAST,,Makassar,Netherlands,2
+IRON,46,74,GRASS,MINE,NANKING,Japan,1
+RICE,46,84,GRASS,FARM,PEKING,Japan,2
+GOLD,47,13,DESERT,MINE,Perth,Commonwealth,2
+GOLD,47,17,PLAINS,,Geraldton,Commonwealth,3
+SPICES,47,40,GRASS,PLANTATION,Makassar,Netherlands,2
+WHEAT,47,73,GRASS,FARM,NANKING,Japan,1
+FISH,47,81,COAST,FISHING_BOATS,PEKING,Japan,3
+COW,47,88,PLAINS,PASTURE,Rehe,Japan,2
+GOLD,48,39,GRASS,MINE,Makassar,Netherlands,1
+FISH,48,55,COAST,FISHING_BOATS,MANILA,America,1
+FISH,48,68,COAST,FISHING_BOATS,Foochow,Nationalist China,1
+SPICES,48,76,GRASS,,Tsingtao,Japan,2
+GOLD,49,22,PLAINS,,Broome,Commonwealth,3
+SPICES,49,43,GRASS,,Tarakan,Netherlands,4
+COAL,49,59,GRASS,MINE,Aparri,America,1
+FISH,49,61,COAST,FISHING_BOATS,Aparri,America,1
+COAL,49,66,GRASS,MINE,Formosa,Japan,1
+FISH,49,76,COAST,FISHING_BOATS,Tsingtao,Japan,2
+STONE,49,86,GRASS,QUARRY,Rehe,Japan,2
+MARBLE,50,53,GRASS,QUARRY,MANILA,America,2
+DYE,50,56,GRASS,PLANTATION,MANILA,America,1
+DYE,50,60,GRASS,PLANTATION,Aparri,America,1
+COPPER,50,66,GRASS,,Formosa,Japan,0
+FISH,50,73,COAST,FISHING_BOATS,SHANGHAI,Japan,1
+FISH,50,74,COAST,FISHING_BOATS,SHANGHAI,Japan,1
+PIG,50,86,GRASS,PASTURE,Hsinking,Japan,2
+COAL,50,88,PLAINS,MINE,Hsinking,Japan,2
+COW,50,93,PLAINS,PASTURE,Nunkiang,Japan,2
+SPICES,51,35,GRASS,PLANTATION,Koepang,Netherlands,2
+FISH,51,57,COAST,FISHING_BOATS,MANILA,America,2
+FISH,51,65,COAST,FISHING_BOATS,Formosa,Japan,1
+COAL,52,49,GRASS,MINE,Davao,America,1
+RICE,52,52,GRASS,FARM,Cebu,America,1
+FISH,52,81,COAST,FISHING_BOATS,Dairen,Japan,2
+IRON,52,85,GRASS,MINE,Hsinking,Japan,2
+WHEAT,52,98,GRASS,FARM,Blagoveshchensk,Russia,1
+SILVER,53,23,PLAINS,,Broome,Commonwealth,2
+CLAM,53,35,COAST,FISHING_BOATS,Koepang,Netherlands,2
+FISH,53,47,COAST,,Davao,America,2
+RICE,53,82,GRASS,FARM,Pyongyang,Japan,1
+HORSE,53,91,PLAINS,PASTURE,Harbin,Japan,1
+FISH,54,42,COAST,,Ternate,Netherlands,2
+RICE,54,78,GRASS,FARM,Seoul,Japan,2
+COAL,54,83,GRASS,MINE,Pyongyang,Japan,1
+COW,54,86,GRASS,PASTURE,Hsinking,Japan,2
+COW,54,89,PLAINS,PASTURE,Harbin,Japan,1
+GOLD,54,97,GRASS,,Blagoveshchensk,Russia,2
+FISH,55,48,COAST,,Davao,America,2
+IRON,55,86,GRASS,,Hsinking,Japan,3
+COPPER,56,24,PLAINS,,Alice Springs,Commonwealth,4
+SPICES,56,43,GRASS,,Ternate,Netherlands,0
+COAL,56,80,GRASS,MINE,Seoul,Japan,1
+HORSE,56,84,GRASS,PASTURE,Pyongyang,Japan,2
+COPPER,56,88,GRASS,MINE,Harbin,Japan,2
+COAL,56,91,PLAINS,MINE,Harbin,Japan,2
+WHEAT,57,28,GRASS,,Darwin,Commonwealth,3
+SPICES,57,39,GRASS,PLANTATION,Amboina,Netherlands,1
+FISH,57,74,COAST,FISHING_BOATS,Nagasaki,Japan,1
+CLAM,57,76,COAST,FISHING_BOATS,Nagasaki,Japan,1
+CRAB,57,80,COAST,FISHING_BOATS,Seoul,Japan,2
+DEER,57,103,TUNDRA,,Blagoveshchensk,Russia,5
+URANIUM,58,19,PLAINS,,Alice Springs,Commonwealth,1
+GOLD,58,22,PLAINS,,Alice Springs,Commonwealth,2
+CRAB,58,72,COAST,FISHING_BOATS,Nagasaki,Japan,3
+COAL,58,75,GRASS,MINE,Nagasaki,Japan,1
+FISH,58,78,COAST,FISHING_BOATS,Hiroshima,Japan,1
+GOLD,58,95,GRASS,,Khabarovsk,Russia,4
+DYE,59,42,GRASS,PLANTATION,Sansapor,Netherlands,1
+CRAB,59,76,COAST,FISHING_BOATS,Hiroshima,Japan,1
+FISH,59,86,COAST,FISHING_BOATS,Vladivostok,Russia,1
+WHEAT,59,88,GRASS,FARM,Vladivostok,Russia,1
+BANANA,60,39,GRASS,,Sansapor,Netherlands,3
+OIL,60,41,GRASS,,Sansapor,Netherlands,1
+FISH,60,74,COAST,FISHING_BOATS,Nagasaki,Japan,3
+WHEAT,60,77,GRASS,FARM,Hiroshima,Japan,1
+IRON,61,18,PLAINS,,Alice Springs,Commonwealth,2
+COW,61,28,PLAINS,,Darwin,Commonwealth,3
+CLAM,61,75,COAST,FISHING_BOATS,Hiroshima,Japan,2
+COPPER,61,77,GRASS,MINE,Hiroshima,Japan,2
+FISH,61,78,COAST,FISHING_BOATS,Hiroshima,Japan,2
+FISH,61,86,COAST,FISHING_BOATS,Vladivostok,Russia,1
+IRON,61,89,GRASS,MINE,Vladivostok,Russia,2
+GOLD,61,110,TUNDRA,,Nikolayevsk,Russia,8
+FISH,62,9,COAST,,Adelaide,Commonwealth,4
+FISH,62,37,COAST,,Sansapor,Netherlands,5
+WHALE,62,74,OCEAN,WHALING_BOATS,Osaka,Japan,2
+FISH,62,75,COAST,FISHING_BOATS,Osaka,Japan,1
+FISH,62,76,COAST,FISHING_BOATS,Osaka,Japan,1
+COAL,62,91,GRASS,,Vladivostok,Russia,4
+WHEAT,62,96,GRASS,FARM,Khabarovsk,Russia,1
+DEER,62,98,GRASS,,Khabarovsk,Russia,3
+IRON,63,28,PLAINS,,Darwin,Commonwealth,4
+CLAM,63,75,COAST,FISHING_BOATS,Osaka,Japan,1
+GEMS,63,77,GRASS,MINE,Osaka,Japan,1
+GOLD,63,95,GRASS,MINE,Khabarovsk,Russia,1
+GOLD,63,100,GRASS,,Nikolayevsk,Russia,4
+IRON,64,11,GRASS,,Adelaide,Commonwealth,4
+FISH,64,75,COAST,FISHING_BOATS,Osaka,Japan,1
+COPPER,64,94,GRASS,,Khabarovsk,Russia,2
+BANANA,65,37,GRASS,PLANTATION,Merauke,Netherlands,2
+FISH,65,76,COAST,FISHING_BOATS,Osaka,Japan,2
+RICE,65,77,GRASS,FARM,TOKYO,Japan,1
+STONE,65,79,GRASS,QUARRY,TOKYO,Japan,1
+FISH,65,80,COAST,FISHING_BOATS,TOKYO,Japan,2
+FISH,65,83,COAST,FISHING_BOATS,Hakodate,Japan,3
+GEMS,65,91,GRASS,,Sapporo,Japan,3
+SILVER,65,94,GRASS,,Khabarovsk,Russia,3
+FUR,65,98,GRASS,,Khabarovsk,Russia,3
+FISH,66,76,COAST,FISHING_BOATS,TOKYO,Japan,2
+MUSIC,66,78,GRASS,,TOKYO,Japan,0
+COPPER,67,8,GRASS,MINE,Adelaide,Commonwealth,1
+GEMS,67,37,GRASS,MINE,Merauke,Netherlands,2
+FISH,67,76,COAST,FISHING_BOATS,TOKYO,Japan,2
+FISH,67,77,COAST,FISHING_BOATS,TOKYO,Japan,1
+COPPER,67,80,GRASS,MINE,TOKYO,Japan,2
+GOLD,67,81,GRASS,MINE,Sendai,Japan,1
+RICE,67,82,GRASS,FARM,Sendai,Japan,1
+RICE,67,87,GRASS,FARM,Hakodate,Japan,1
+FISH,67,88,COAST,FISHING_BOATS,Sapporo,Japan,1
+GOLD,67,99,GRASS,MINE,Aleksandrovsk,Russia,2
+PIG,68,5,GRASS,PASTURE,Adelaide,Commonwealth,2
+BANANA,68,39,GRASS,PLANTATION,Hollandia,Netherlands,1
+FISH,68,77,COAST,FISHING_BOATS,TOKYO,Japan,2
+RICE,68,80,GRASS,FARM,TOKYO,Japan,2
+DEER,68,113,TUNDRA,CAMP,Okhotsk,Russia,1
+ALUMINUM,69,29,GRASS,MINE,Weipa,Commonwealth,1
+CLAM,69,81,COAST,FISHING_BOATS,Sendai,Japan,1
+FISH,69,83,COAST,FISHING_BOATS,Sendai,Japan,1
+STONE,69,89,GRASS,QUARRY,Sapporo,Japan,1
+COAL,69,93,GRASS,MINE,Toyohara,Japan,1
+FUR,69,96,GRASS,,Aleksandrovsk,Russia,2
+PIG,70,23,PLAINS,PASTURE,Townsville,Commonwealth,3
+COAL,70,87,GRASS,MINE,Kushiro,Japan,1
+RICE,70,88,GRASS,FARM,Kushiro,Japan,1
+FISH,70,111,COAST,FISHING_BOATS,Okhotsk,Russia,1
+WHALE,71,1,OCEAN,,Melbourne,Commonwealth,4
+SILVER,71,12,PLAINS,MINE,Broken Hill,Commonwealth,1
+FISH,71,31,COAST,,Weipa,Commonwealth,2
+CLAM,71,89,COAST,FISHING_BOATS,Kushiro,Japan,2
+FISH,72,3,COAST,FISHING_BOATS,Melbourne,Commonwealth,2
+GOLD,72,8,GRASS,MINE,Melbourne,Commonwealth,3
+RUBBER,72,35,GRASS,PLANTATION,PORT MORESBY,Commonwealth,2
+BANANA,72,37,GRASS,PLANTATION,Wewak,Commonwealth,1
+COAL,73,4,GRASS,MINE,Melbourne,Commonwealth,1
+HORSE,73,12,PLAINS,PASTURE,Broken Hill,Commonwealth,3
+COAL,73,23,GRASS,MINE,Townsville,Commonwealth,1
+FISH,73,39,COAST,,Wewak,Commonwealth,2
+WHALE,73,54,OCEAN,WHALING_BOATS,Guam,America,2
+WHALE,73,87,OCEAN,WHALING_BOATS,Kushiro,Japan,2
+IRON,74,7,GRASS,MINE,Canberra,Commonwealth,1
+COAL,74,20,GRASS,MINE,Rockhampton,Commonwealth,3
+FISH,74,26,OCEAN,,Townsville,Commonwealth,2
+GOLD,74,113,TUNDRA,MINE,Magadan,Russia,1
+WINE,75,6,GRASS,WINERY,Canberra,Commonwealth,1
+FISH,75,112,COAST,FISHING_BOATS,Magadan,Russia,1
+GOLD,76,9,GRASS,MINE,SYDNEY,Commonwealth,1
+SILVER,76,11,GRASS,MINE,SYDNEY,Commonwealth,2
+DEER,76,13,GRASS,,Brisbane,Commonwealth,3
+GEMS,76,15,GRASS,,Brisbane,Commonwealth,3
+GOLD,76,18,GRASS,MINE,Rockhampton,Commonwealth,2
+DYE,76,37,GRASS,PLANTATION,Lae,Commonwealth,2
+FISH,77,6,COAST,,Canberra,Commonwealth,2
+FISH,77,7,COAST,FISHING_BOATS,Canberra,Commonwealth,2
+COAL,78,11,GRASS,MINE,SYDNEY,Commonwealth,2
+COPPER,78,17,GRASS,MINE,Brisbane,Commonwealth,1
+FISH,78,21,COAST,,Rockhampton,Commonwealth,1
+CRAB,78,39,COAST,FISHING_BOATS,Rabaul,Commonwealth,1
+FISH,79,9,COAST,FISHING_BOATS,SYDNEY,Commonwealth,2
+FISH,80,13,COAST,,Brisbane,Commonwealth,3
+FISH,80,17,COAST,FISHING_BOATS,Brisbane,Commonwealth,1
+WHALE,82,95,OCEAN,,Paramushiro,Japan,2
+DEER,82,100,TUNDRA,CAMP,Petropavlovsk,Russia,1
+DEER,82,103,TUNDRA,,Petropavlovsk,Russia,2
+FISH,83,98,COAST,,Paramushiro,Japan,3
+DEER,83,102,TUNDRA,CAMP,Petropavlovsk,Russia,1
+FISH,84,100,COAST,FISHING_BOATS,Petropavlovsk,Russia,1
+WHALE,86,102,OCEAN,,Petropavlovsk,Russia,3
+DEER,86,106,TUNDRA,,Petropavlovsk,Russia,5
+FISH,96,25,OCEAN,,Noumea,Commonwealth,4
+WHALE,97,4,OCEAN,WHALING_BOATS,Auckland,Commonwealth,2
+SHEEP,98,7,GRASS,PASTURE,Auckland,Commonwealth,2
+SHEEP,98,8,PLAINS,PASTURE,Auckland,Commonwealth,3
+SHEEP,99,2,GRASS,PASTURE,Auckland,Commonwealth,3
+GOLD,99,7,GRASS,MINE,Auckland,Commonwealth,2
+GEMS,100,2,GRASS,MINE,Auckland,Commonwealth,3
+GOLD,100,4,GRASS,MINE,Auckland,Commonwealth,1
+FISH,100,6,COAST,FISHING_BOATS,Auckland,Commonwealth,1
+SHEEP,101,3,GRASS,PASTURE,Auckland,Commonwealth,2
+FISH,103,0,OCEAN,,Auckland,Commonwealth,5
+SHEEP,103,5,GRASS,PASTURE,Auckland,Commonwealth,4
+CLAM,128,63,COAST,FISHING_BOATS,PEARL HARBOR,America,3
+FISH,129,109,COAST,,Anchorage,America,7
+FUR,129,116,GRASS,,Anchorage,America,4
+WHALE,130,63,OCEAN,WHALING_BOATS,Hilo,America,2
+FISH,130,115,COAST,,Anchorage,America,3
+WHALE,132,58,OCEAN,WHALING_BOATS,Hilo,America,3
+COAL,133,115,GRASS,MINE,Anchorage,America,1
+FUR,135,116,GRASS,,Anchorage,America,2
+WHALE,143,109,OCEAN,,Juneau,America,3
+GOLD,143,115,TUNDRA,,Juneau,America,4
+FUR,145,112,TUNDRA,,Juneau,America,1
+GOLD,147,112,TUNDRA,MINE,Juneau,America,1
+COPPER,147,114,TUNDRA,,Juneau,America,3
+SILVER,149,115,TUNDRA,,Juneau,America,4
+GOLD,151,109,TUNDRA,,Juneau,America,5
+FISH,152,101,COAST,,Prince Rupert,Commonwealth,2
+MARBLE,152,103,GRASS,QUARRY,Prince Rupert,Commonwealth,1
+FUR,152,105,GRASS,,Prince Rupert,Commonwealth,2
+COPPER,153,105,TUNDRA,,Prince Rupert,Commonwealth,2
+SILVER,153,108,TUNDRA,,Prince Rupert,Commonwealth,5
+SILVER,154,105,TUNDRA,,Prince Rupert,Commonwealth,3
+FISH,155,84,COAST,FISHING_BOATS,SAN FRANCISCO,America,4
+COPPER,155,96,GRASS,MINE,Vancouver,Commonwealth,3
+CRAB,156,81,COAST,FISHING_BOATS,SAN FRANCISCO,America,2
+CRAB,156,90,COAST,FISHING_BOATS,Portland,America,1
+SILVER,156,103,TUNDRA,,Prince Rupert,Commonwealth,5
+IRON,157,86,GRASS,MINE,Sacramento,America,2
+WHEAT,157,92,GRASS,FARM,Seattle,America,2
+FISH,157,94,COAST,FISHING_BOATS,Vancouver,Commonwealth,2
+IRON,157,97,GRASS,MINE,Vancouver,Commonwealth,1
+FISH,158,78,COAST,FISHING_BOATS,SAN FRANCISCO,America,2
+STONE,158,88,GRASS,QUARRY,Portland,America,1
+WHEAT,159,81,GRASS,FARM,SAN FRANCISCO,America,1
+WINE,159,83,GRASS,WINERY,Sacramento,America,1
+COAL,159,85,GRASS,MINE,Sacramento,America,1
+WHEAT,159,86,GRASS,FARM,Sacramento,America,2
+COAL,159,92,GRASS,MINE,Seattle,America,1
+GOLD,159,97,GRASS,MINE,Vancouver,Commonwealth,1
+COPPER,159,98,GRASS,MINE,Vancouver,Commonwealth,2
+CORN,160,79,GRASS,FARM,SAN FRANCISCO,America,2
+GOLD,160,100,GRASS,,Vancouver,Commonwealth,4
+WHEAT,161,78,GRASS,FARM,Los Angeles,America,1
+WINE,161,80,GRASS,WINERY,SAN FRANCISCO,America,3
+DEER,161,81,GRASS,,SAN FRANCISCO,America,3
+SILVER,161,83,DESERT,MINE,Sacramento,America,2
+SHEEP,161,88,GRASS,PASTURE,Spokane,America,3
+DEER,161,91,GRASS,,Spokane,America,1
+CLAM,162,75,COAST,FISHING_BOATS,Los Angeles,America,2
+MUSIC,162,77,GRASS,,Los Angeles,America,0
+OIL,162,79,GRASS,WELL,Los Angeles,America,2
+GEMS,162,82,DESERT,MINE,Reno,America,2
+CORN,162,85,PLAINS,FARM,Reno,America,1
+IRON,162,89,GRASS,MINE,Spokane,America,2
+GOLD,162,94,GRASS,MINE,Seattle,America,3
+COPPER,162,97,GRASS,,Vancouver,Commonwealth,4
+SILVER,162,101,TUNDRA,,Vancouver,Commonwealth,5
+FISH,163,73,COAST,FISHING_BOATS,San Diego,America,1
+OIL,163,76,GRASS,WELL,Los Angeles,America,1
+OIL,163,77,GRASS,WELL,Los Angeles,America,1
+COW,163,78,GRASS,PASTURE,Los Angeles,America,1
+GOLD,163,80,PLAINS,MINE,Los Angeles,America,3
+CORN,164,76,GRASS,FARM,Los Angeles,America,2
+COW,164,87,PLAINS,PASTURE,Boise,America,2
+ALUMINUM,164,88,PLAINS,,Boise,America,2
+URANIUM,165,82,DESERT,MINE,Reno,America,2
+CORN,165,89,PLAINS,FARM,Boise,America,1
+MARBLE,165,96,GRASS,QUARRY,Calgary,Commonwealth,2
+CORN,166,75,PLAINS,FARM,San Diego,America,2
+MUSIC,166,79,PLAINS,,Las Vegas,America,0
+DEER,166,102,TUNDRA,CAMP,Edmonton,Commonwealth,2
+CORN,167,76,PLAINS,FARM,Phoenix,America,2
+HORSE,167,77,PLAINS,PASTURE,Las Vegas,America,2
+CORN,167,82,PLAINS,FARM,Salt Lake City,America,2
+HORSE,167,85,PLAINS,PASTURE,Salt Lake City,America,1
+IRON,167,89,GRASS,MINE,Boise,America,1
+COPPER,167,91,GRASS,MINE,Helena,America,1
+COW,167,92,GRASS,PASTURE,Helena,America,1
+OIL,167,95,GRASS,WELL,Calgary,Commonwealth,2
+IRON,167,98,GRASS,MINE,Calgary,Commonwealth,1
+FISH,167,102,COAST,,Edmonton,Commonwealth,1
+PIG,168,75,PLAINS,PASTURE,Phoenix,America,1
+STONE,168,82,PLAINS,QUARRY,Salt Lake City,America,2
+GOLD,168,94,GRASS,,Helena,America,2
+DEER,168,95,GRASS,CAMP,Calgary,Commonwealth,2
+COW,168,99,GRASS,PASTURE,Calgary,Commonwealth,2
+FUR,168,100,GRASS,CAMP,Edmonton,Commonwealth,1
+OIL,168,103,TUNDRA,,Edmonton,Commonwealth,2
+OIL,169,77,PLAINS,FORT,Las Vegas,America,3
+OIL,169,78,PLAINS,FORT,Las Vegas,America,3
+ALUMINUM,169,86,GRASS,MINE,Salt Lake City,America,2
+IRON,169,96,GRASS,MINE,Calgary,Commonwealth,2
+COPPER,169,97,GRASS,MINE,Calgary,Commonwealth,2
+OIL,169,99,GRASS,WELL,Calgary,Commonwealth,2

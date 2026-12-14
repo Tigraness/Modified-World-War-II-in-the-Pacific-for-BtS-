@@ -1,0 +1,18 @@
+# Trends by build
+
+| Build | Games | Guadalcanal back to Allies | Manila to Japan | Port Moresby to Japan | Lae to Japan | Batavia to Japan | Allied task forces | s/turn |
+|---|---|---|---|---|---|---|---|---|
+| 17 | 1 (T122) | no | ? | ? | ? | ? | n/a | ? |
+| 18 | 1 (T~163) | no (US took only Aparri) | ? | ? | ? | ? | n/a | ? |
+| 19 | 1 (T122) | no | no | yes T78 (first ever) | no | ? | n/a | ? |
+| 19b | 1 (T122) | no | ? | ? | ? | ? | n/a | ? |
+| 20 | 1 (T122) | no | yes | ? | ? | ? | n/a | ? |
+| 20+guard | 1 (T194) | ~T173 (Commonwealth) | ? | ? | ? | ? | n/a | ~13 |
+| 21 | 1 (T71) | yes T58 (US) | ? | yes T70 | ? | ? | n/a | ~7 |
+| 22 | 5 (T72) | 0/5 | 1/5 (T48) | ? | ? | ? | n/a | ? |
+| 23 | 5 (T72) | 0/5 | 3/5 | ? | ? | ? | n/a | ~7 |
+| 24 short | 4 (T72) | 2/4 (T66, T71) | 0/4 | 3/4 | 3/4 | 0/4 | none before T72 | 6.3-7.1 |
+| 24 full | 1 (T216) | ? | yes T32 | ? | ? | no | UK first T86, US first T137 | 11.7 |
+| 27 | 5 (T120) | 5/5 (US, T47-T102) | 5/5 (T24; US back T26 in 1) | 4/5 | ? | 0/5 (Singapore to Japan 2/5) | ? | ~15 |
+
+Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 12 : 8 (time victory).

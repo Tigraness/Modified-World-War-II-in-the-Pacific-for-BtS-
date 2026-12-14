@@ -1,0 +1,103 @@
+# 2026-12-14 0342 T22-T120
+# 2026-12-14 0342 T22-T120
+MANILA: T24 America>Japan
+SINGAPORE: never changed hands
+BATAVIA: never changed hands
+Kido Butai / Yamato (TF1 key lines):
+  Turn 23 (Late Dec 1941) Japan TF1 [forming]: KIDO BUTAI task force for SINGAPORE (34,43), home port TOKYO (66,78): 13 warships (6 CV, 2 BB, 3 CA, 2 DD), 0 SS, 0 transports with 0 of 0 troops, 18 planes (0 fighters): 7 B5N2 Kate, 1
+  Turn 23 (Late Dec 1941) Japan TF1 [forming]: Kido Butai sails from TOKYO (66,78) to the rally at Saigon (36,53) as one stack
+  Turn 26 (Early Feb 1942) Japan TF1 [forming]: cruiser IJN Kinu (Cruiser I) joins at the rally, 3 tiles away
+  Turn 39 (Late Aug 1942) Japan TF1 [sailing]: SAILS for SINGAPORE (34,43) after 16 turns (full strength): 14 warships (6 CV, 2 BB, 4 CA, 2 DD), 0 SS, 1 transports with 1 of 1 troops, 21 planes (4 fighters): 6 B5N2 Kate, 4 A6M2 Zero
+  Turn 39 (Late Aug 1942) Japan TF1 [softening]: arrived at SINGAPORE (34,43), 3 defenders seen, defense 50: bombardment starts, troops wait aboard
+  Turn 44 (Early Nov 1942) Japan TF1 [softening]: bombarded 5 turns, defenses hold (defense 29, defenders' strength 8947, troops 3640, needs 100 pc)
+  Turn 44 (Early Nov 1942) Japan TF1 [sailing]: the other of Singapore and Batavia instead
+  Turn 44 (Early Nov 1942) Japan TF1 [softening]: arrived at BATAVIA (35,36), 3 defenders seen, defense 60: bombardment starts, troops wait aboard
+  Turn 49 (Late Jan 1943) Japan TF1 [softening]: bombarded 5 turns, defenses hold (defense 0, defenders' strength 7056, troops 3640, needs 100 pc)
+  Turn 49 (Late Jan 1943) Japan TF1 [returning]: back to the rally
+  Turn 51 (Late Feb 1943) Japan TF1 [forming]: in port, forming again
+  Turn 52 (Early Mar 1943) Japan TF1 [sailing]: SAILS for SINGAPORE (34,43) after 1 turns (full strength): 14 warships (6 CV, 2 BB, 4 CA, 2 DD), 0 SS, 1 transports with 1 of 1 troops, 21 planes (4 fighters): 6 B5N2 Kate, 4 A6M2 Zero
+  Turn 52 (Early Mar 1943) Japan TF1 [softening]: arrived at SINGAPORE (34,43), 3 defenders seen, defense 50: bombardment starts, troops wait aboard
+  Turn 57 (Late May 1943) Japan TF1 [softening]: bombarded 5 turns, defenses hold (defense 25, defenders' strength 12036, troops 3640, needs 100 pc)
+  Turn 57 (Late May 1943) Japan TF1 [sailing]: the other of Singapore and Batavia instead
+  Turn 57 (Late May 1943) Japan TF1 [softening]: arrived at BATAVIA (35,36), 3 defenders seen, defense 48: bombardment starts, troops wait aboard
+  Turn 62 (Early Aug 1943) Japan TF1 [softening]: bombarded 5 turns, defenses hold (defense 6, defenders' strength 13296, troops 3640, needs 100 pc)
+  Turn 62 (Early Aug 1943) Japan TF1 [returning]: back to the rally
+  Turn 64 (Early Sep 1943) Japan TF1 [forming]: in port, forming again
+  Turn 65 (Late Sep 1943) Japan TF1 [forming]: Kido Butai: time is up for Singapore and Batavia; back to TOKYO (66,78), where Yamato joins, then MIDWAY
+  Turn 66 (Early Oct 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 66 (Early Oct 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 66 (Early Oct 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 66 (Early Oct 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 66 (Early Oct 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 68 (Early Nov 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 70 (Early Dec 1943) Japan TF1 [forming]: YAMATO joins the Kido Butai in TOKYO (66,78) for Midway
+  Turn 96 (Early Jan 1945) Japan TF1 [forming]: Kido Butai: not ready for Midway in time; now a normal task force
+  Turn 96 (Early Jan 1945) Japan TF1 [forming]: Combined Fleet: not ready after 31 turns (7 warships (0 CV, 7 BB, 0 CA, 0 DD), 0 SS, 0 transports with 0 of 0 troops, 0 planes (0 fighters)), stays together in port and sails once one 
+  Turn 100 (Early Mar 1945) Japan TF1 [sailing]: SAILS for MIDWAY (107,70) after 35 turns (full strength): 16 warships (6 CV, 7 BB, 2 CA, 1 DD), 0 SS, 4 transports with 4 of 4 troops, 21 planes (7 fighters): 4 E13A1 Jake, 4 B5N2 Kat
+  Turn 103 (Late Apr 1945) Japan TF1 [softening]: arrived at MIDWAY (107,70), 2 defenders seen, defense 50: bombardment starts, troops wait aboard
+  Turn 108 (Early Jul 1945) Japan TF1 [softening]: bombarded 5 turns, defenses hold (defense 25, defenders' strength 1829, troops 13300, needs 100 pc)
+  Turn 108 (Early Jul 1945) Japan TF1 [returning]: no nearer target, back to port
+  Turn 112 (Early Sep 1945) Japan TF1 [forming]: in port, forming again
+  Turn 113 (Late Sep 1945) Japan TF1 [forming]: target GUADALCANAL (87,34) (score 1368 of 53 choices, defenders seen -1), staging port Rabaul (78,38), landing tile (88,34)
+  Turn 116 (Early Nov 1945) Japan TF1 [sailing]: SAILS for GUADALCANAL (87,34) after 4 turns (full strength): 16 warships (6 CV, 7 BB, 2 CA, 1 DD), 0 SS, 4 transports with 4 of 4 troops, 21 planes (6 fighters): 6 E13A1 Jake, 4 B5N2 
+  Turn 116 (Early Nov 1945) Japan TF1 [softening]: arrived at GUADALCANAL (87,34), 3 defenders seen, defense 50: bombardment starts, troops wait aboard
+First turn TF1 transport/ships seen in Saigon port: 26
+Yamato "sails to Tokyo to wait" lines: 5 (turns 22,38,50,51,69)
+TF1 ships lost lines: 7
+Carrier-plane raids on Changsha: 1 (turns 62-62)
+Quests (events for the main players):
+  T27 Japan EVENT_MIDWAY_1
+  T27 America EVENT_MIDWAY_1
+  T35 America EVENT_MIDWAY_DONE_1
+  T35 Nationalist China EVENT_MIDWAY_DONE_1
+  T37 Japan EVENT_GUADALCANAL_1
+  T37 America EVENT_GUADALCANAL_1
+  T37 Commonwealth EVENT_GUADALCANAL_1
+  T37 Nationalist China EVENT_GUADALCANAL_1
+  T49 Japan EVENT_GUADALCANAL_DONE_1
+  T49 Nationalist China EVENT_GUADALCANAL_DONE_1
+  T50 Japan EVENT_MYITKYINA_1
+  T50 America EVENT_MYITKYINA_1
+  T50 Commonwealth EVENT_MYITKYINA_1
+  T50 Nationalist China EVENT_MYITKYINA_1
+  T71 Japan EVENT_RETURN_TO_PHILIPPINES_1
+  T71 America EVENT_RETURN_TO_PHILIPPINES_1
+  T86 Commonwealth EVENT_MYITKYINA_DONE_ALLIES_1
+  T86 Nationalist China EVENT_MYITKYINA_DONE_ALLIES_1
+  T86 Nationalist China EVENT_MYITKYINA_DONE_CHINA_1
+  T95 Japan EVENT_RETURN_TO_PHILIPPINES_DONE_1
+  T95 Nationalist China EVENT_RETURN_TO_PHILIPPINES_DONE_1
+China Oil gifts: 0 
+Fort target lines: 135 (empty 119, defended 16); by nation: Commonwealth 5, Japan 41, Nationalist China 13, Netherlands 5, Russia 59, Siam 12
+Nuclear:
+  turn 72: Sacramento starts the Atomic Research Complex
+  turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+  turn 86: Los Angeles starts the Nuclear Reactor
+  turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_WW2_TOTAL_MOBILIZATION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+  turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_REINFORCED_CARRIER_DECKS | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+  turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_SUPERCHARGED_ENGINES | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+Atomic/nuke lines in PythonDbg: 490; last: PY:WW2 atomic turn 119 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PythonErr.log lines: 0
+Victory cities at end: Japan 9, America 6, Commonwealth 3, Nationalist China 1, Netherlands 1
+Victory city table:
+  CALCUTTA: Commonwealth (since 22)
+  RANGOON: Japan (since 24)
+  SINGAPORE: Commonwealth (since 22)
+  CHUNGKING: Nationalist China (since 22)
+  BATAVIA: Netherlands (since 22)
+  PEKING: Japan (since 22)
+  NANKING: Japan (since 22)
+  MANILA: Japan (since 24)
+  SHANGHAI: Japan (since 22)
+  OKINAWA: Japan (since 22)
+  TOKYO: Japan (since 22)
+  IWO JIMA: America (since 88)
+  SAIPAN: America (since 81)
+  PORT MORESBY: Japan (since 97)
+  SYDNEY: Commonwealth (since 22)
+  GUADALCANAL: America (since 52)
+  KWAJALEIN: Japan (since 22)
+  MIDWAY: America (since 22)
+  PEARL HARBOR: America (since 22)
+  SAN FRANCISCO: America (since 22)
+
