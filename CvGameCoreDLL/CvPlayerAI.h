@@ -171,6 +171,9 @@ public:
 	// turn it began to wait for an escort (not saved: after a load the escorts are given out again)
 	std::map<int, int>& AI_ww2KidoButaiEscorts() { return m_mapWW2KidoButaiEscort; }
 	std::map<int, int>& AI_ww2KidoButaiWaitTurns() { return m_mapWW2KidoButaiWait; }
+	// build 27b: escorts on their way to Yamato (not saved: recruited again after a load)
+	std::vector<int>& AI_ww2YamatoEscortsOnWay() { return m_aiWW2YamatoEscortWay; }
+	const std::vector<int>& AI_ww2YamatoEscortsOnWay() const { return m_aiWW2YamatoEscortWay; }
 	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;	// build 25: TF1 is landing at this target
 	int AI_ww2NewTaskForceID() { return ++m_iWW2NextTaskForceID; }
 	// build 25: AI Japan's opening draft (turns 22-32): the newest draftee walks to Tokyo, the one before flies out
@@ -488,6 +491,7 @@ protected:
 	int m_iWW2KidoButaiSouthTurn;				// build 27 (saved, uiFlag 3): turn it first sailed from the Saigon rally, -1 not yet
 	std::map<int, int> m_mapWW2KidoButaiEscort;	// build 27 (not saved)
 	std::map<int, int> m_mapWW2KidoButaiWait;	// build 27 (not saved)
+	std::vector<int> m_aiWW2YamatoEscortWay;	// build 27b (not saved)
 	// build 25 (in memory only): sticky nearby target of a land stack, group id -> (target plot, turn set)
 	std::map<int, std::pair<int, int> > m_mapWW2NearbyTarget;
 	std::map<int, std::pair<int, int> > m_mapWW2FortTarget;	// build 27: group ID -> (Fort plot, turn chosen); not saved

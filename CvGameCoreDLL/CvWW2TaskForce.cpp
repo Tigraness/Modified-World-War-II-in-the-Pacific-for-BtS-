@@ -1053,6 +1053,9 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 
 // ships of this nation near the staging port join until each class is full
 static bool ww2IsYamato(const CvUnit* pUnit); // build 27
+static bool ww2IsYamatoEscort(const CvPlayerAI& kPlayer, const CvUnit* pUnit); // build 27b
+static int ww2YamatoEscortCount(const CvPlayerAI& kPlayer, const CvUnit* pYamato); // build 27b
+static void ww2YamatoJoinTaskForce(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pYamato, const char* szWhere); // build 27b
 
 static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 {
@@ -1112,9 +1115,16 @@ static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		{
 			continue; // repairs first, joins later
 		}
-		if (ww2IsYamato(pLoopUnit) && kPlayer.AI_ww2KidoButaiState() == 1)
+		if (ww2IsYamato(pLoopUnit) && (kPlayer.AI_ww2KidoButaiState() == 1 || !pLoopUnit->atPlot(pStaging)
+			|| ww2YamatoEscortCount(kPlayer, pLoopUnit) < ww2Define("WW2_AI_YAMATO_ESCORTS", 3)))
 		{
-			continue; // build 27: Yamato waits in Tokyo for the Kido Butai
+			// build 27: Yamato waits for the Kido Butai. Build 27b: a normal task force takes her only in its own
+			// port and only with her escorts (they join with her below), so she never sails to it alone.
+			continue;
+		}
+		if (ww2IsYamatoEscort(kPlayer, pLoopUnit))
+		{
+			continue; // build 27b: Yamato's escorts stay with her
 		}
 		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE());
 		if (iDistance > iRange || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
@@ -1134,8 +1144,13 @@ static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 			continue;
 		}
 		kCount.aiClass[iClass]++;
-		kTF.aiMembers.push_back(pUnit->getID());
 		iJoined++;
+		if (ww2IsYamato(pUnit))
+		{
+			ww2YamatoJoinTaskForce(kPlayer, kTF, pUnit, "its port"); // build 27b: with her escorts, as one stack
+			continue;
+		}
+		kTF.aiMembers.push_back(pUnit->getID());
 		// a ship leaving another job: drop any escort or gathering orders it had
 		if (pUnit->getGroup()->getNumUnits() > 1)
 		{
@@ -1747,8 +1762,8 @@ static void ww2KidoButaiRelease(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const 
 // to WW2_AI_KIDO_BUTAI_RALLY_CRUISERS free cruisers join. Targets: Singapore and Batavia, the nearer enemy one first;
 // its usual rules bombard until the defenses are down, then land. When one falls it goes for the other. When both
 // are Japanese, or WW2_AI_KIDO_BUTAI_SOUTH_TURNS turns after it first sailed from the rally, or at turn
-// WW2_AI_KIDO_BUTAI_LAST_TURN, it goes back to Tokyo, where Yamato joins (CvUnitAI::AI_ww2YamatoHold keeps her in
-// Tokyo until then), and sails for Midway (WW2_AI_KIDO_BUTAI_MIDWAY). After Midway it is a normal task force and
+// WW2_AI_KIDO_BUTAI_LAST_TURN, it goes back to the rally (build 27b: Saigon, not Tokyo; Tokyo only if Saigon is lost),
+// where Yamato joins with her escorts (she sails to the rally with them, ww2YamatoEscorts), and sails for Midway (WW2_AI_KIDO_BUTAI_MIDWAY). After Midway it is a normal task force and
 // picks the next victory city by the usual weighted choice. AI Japan only.
 // Cost: a pass over the Kido Butai's own members each turn (about 20 ships), and a pass over Japan's ships once
 // when it reaches the rally (cruisers). No pathfinding on the player side.
@@ -1760,7 +1775,377 @@ static bool ww2IsYamato(const CvUnit* pUnit)
 	{
 		s_iYamato = GC.getInfoTypeForString("UNIT_YAMATO", true);
 	}
-	return s_iYamato >= 0 && pUnit != NULL && pUnit->getUnitType() == (UnitTypes)s_iYamato;
+	if (s_iYamato < 0 || pUnit == NULL || pUnit->getUnitType() != (UnitTypes)s_iYamato)
+	{
+		return false;
+	}
+	// build 27b: the one ship named WW2_AI_YAMATO_NAME. Build 27 held every Yamato-class battleship AI Japan built
+	// (5 to 8 a game) in Tokyo, which is why the log showed "YAMATO joins" up to 5 times in one turn.
+	static CvWString s_szName;
+	static bool bInit = false;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szName = GC.getDefineSTRING("WW2_AI_YAMATO_NAME");
+		s_szName = CvWString((szName != NULL) ? szName : "IJN Yamato");
+	}
+	return CvWString(pUnit->getNameKey()) == s_szName;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 27b (Tigran: "keep at least 3 escorts with Yamato at all time. I would prefer cruiser, destroyer and escort
+// carrier ... It is world biggest batteship and cannot die in early 1942"). AI Japan's Yamato, while she is in no task
+// force, keeps WW2_AI_YAMATO_ESCORTS (3) escorts in her stack: a destroyer, a cruiser and a light carrier if there are
+// any (WW2_AI_YAMATO_ESCORT_SHIPS by name first: Hosho sailed with her at Midway), else other destroyers, cruisers and
+// light carriers, else an older battleship. Fleet carriers are never taken. She leaves port only with all of them.
+// Escorts are recruited only while she is in an own port, from Japan's free ships within WW2_AI_YAMATO_ESCORT_RANGE
+// tiles in her sea; those not in her tile sail to her and join her stack. If an escort is sunk or badly damaged at
+// sea, she goes to the nearest safe own port with the rest and waits there for a new escort. Her port is the Kido
+// Butai's rally (Saigon), else Tokyo, else the nearest own port. A task force takes her with her escorts, as members.
+// Cost: one pass over Japan's units a turn (as build 27), a second only on a turn she is short of escorts in port;
+// one path a turn for her stack while it sails. Waiting in port is a skip, so there is no loop.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static bool ww2IsYamatoEscortClass(const CvUnit* pUnit)
+{
+	int iClass = ww2ShipClass(pUnit);
+	if (iClass == WW2SHIP_DESTROYER || iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_BATTLESHIP)
+	{
+		return true;
+	}
+	if (iClass == WW2SHIP_CARRIER)
+	{
+		static int s_iLight = -2;
+		if (s_iLight == -2)
+		{
+			s_iLight = GC.getInfoTypeForString("UNIT_LIGHT_CARRIER", true);
+		}
+		return s_iLight >= 0 && pUnit->getUnitType() == (UnitTypes)s_iLight; // light (escort) carriers only
+	}
+	return false;
+}
+
+// Yamato in this unit's stack (AI Japan's, in no task force), NULL if none
+static CvUnit* ww2YamatoInGroup(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_SEA)
+	{
+		return NULL;
+	}
+	CLLNode<IDInfo>* pNode = pUnit->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pUnit->getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && ww2IsYamato(pLoop) && kPlayer.AI_ww2TaskForceIndex(pLoop) < 0)
+		{
+			return pLoop;
+		}
+	}
+	return NULL;
+}
+
+// her escorts: the other warships in her stack
+static int ww2YamatoEscortCount(const CvPlayerAI& kPlayer, const CvUnit* pYamato)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pYamato->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pYamato->getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && pLoop != pYamato && ww2IsYamatoEscortClass(pLoop))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+static bool ww2IsYamatoEscort(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
+{
+	if (pUnit == NULL || ww2IsYamato(pUnit) || kPlayer.isHuman())
+	{
+		return false;
+	}
+	const std::vector<int>& aiWay = kPlayer.AI_ww2YamatoEscortsOnWay();
+	if (std::find(aiWay.begin(), aiWay.end(), pUnit->getID()) != aiWay.end())
+	{
+		return true;
+	}
+	return ww2YamatoInGroup(kPlayer, pUnit) != NULL;
+}
+
+// Yamato's port: the Kido Butai's rally (Saigon), else Tokyo, else the nearest own port in her sea
+static CvPlot* ww2YamatoPort(CvPlayerAI& kPlayer, const CvUnit* pYamato)
+{
+	int iSea = ww2SeaArea(pYamato->plot());
+	const char* aszPorts[2] = { "WW2_AI_KIDO_BUTAI_RALLY", "WW2_AI_KIDO_BUTAI_PORT" };
+	for (int i = 0; i < 2; i++)
+	{
+		CvPlot* pPort = ww2Plot(ww2DefinePlot(aszPorts[i]));
+		if (pPort != NULL && pPort->getPlotCity() != NULL && pPort->getOwnerINLINE() == kPlayer.getID() && ww2CityOnWater(pPort->getPlotCity(), iSea))
+		{
+			return pPort;
+		}
+	}
+	return ww2Plot(ww2NearestPort(kPlayer, pYamato->plot()));
+}
+
+static void ww2YamatoLog(const char* szText)
+{
+	CvString szLine;
+	szLine.Format("Turn %d: Yamato: %s\n", GC.getGameINLINE().getGameTurn(), szText);
+	gDLL->logMsg("WW2_TaskForce.log", szLine);
+}
+
+// Yamato and the escorts in her stack join a task force as members (they keep sailing as one stack)
+static void ww2YamatoJoinTaskForce(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pYamato, const char* szWhere)
+{
+	std::vector<CvUnit*> apStack;
+	CLLNode<IDInfo>* pNode = pYamato->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pYamato->getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && (pLoop == pYamato || ww2IsYamatoEscortClass(pLoop)) && kPlayer.AI_ww2TaskForceIndex(pLoop) < 0)
+		{
+			apStack.push_back(pLoop);
+		}
+	}
+	CvWString szNames;
+	for (size_t i = 0; i < apStack.size(); i++)
+	{
+		kTF.aiMembers.push_back(apStack[i]->getID());
+		if (apStack[i] != pYamato)
+		{
+			if (!szNames.empty())
+			{
+				szNames += L", ";
+			}
+			szNames += apStack[i]->getName();
+		}
+	}
+	std::vector<int>& aiWay = kPlayer.AI_ww2YamatoEscortsOnWay();
+	aiWay.clear(); // escorts still on their way go back to their own jobs
+	CvString szText;
+	szText.Format("YAMATO joins in %s with her escorts (%S)", szWhere, szNames.GetCString());
+	kPlayer.AI_ww2TaskForceLog(kTF, szText);
+}
+
+// once a turn, before the units move: Yamato's stack holds only her escorts (up to WW2_AI_YAMATO_ESCORTS), and in
+// port she recruits the missing ones
+static void ww2YamatoEscorts(CvPlayerAI& kPlayer)
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	std::vector<int>& aiWay = kPlayer.AI_ww2YamatoEscortsOnWay();
+	if (kPlayer.isHuman() || s_iJapan < 0 || kPlayer.getCivilizationType() != (CivilizationTypes)s_iJapan)
+	{
+		aiWay.clear();
+		return;
+	}
+	CvUnit* pYamato = NULL;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (ww2IsYamato(pLoopUnit))
+		{
+			pYamato = pLoopUnit;
+			break;
+		}
+	}
+	if (pYamato == NULL || pYamato->isCargo() || kPlayer.AI_ww2TaskForceIndex(pYamato) >= 0)
+	{
+		aiWay.clear(); // gone, or in a task force (whose stack is her escort)
+		return;
+	}
+	int iWanted = ww2Define("WW2_AI_YAMATO_ESCORTS", 3);
+	int iRange = ww2Define("WW2_AI_YAMATO_ESCORT_RANGE", 6);
+	bool bInPort = pYamato->plot()->isCity() && pYamato->plot()->getOwnerINLINE() == kPlayer.getID();
+
+	// her stack: up to iWanted escorts stay (badly damaged ones leave in port to repair); anything else leaves
+	std::vector<CvUnit*> apLeave;
+	int iEscorts = 0;
+	bool abHave[NUM_WW2SHIP_CLASSES];
+	for (int i = 0; i < NUM_WW2SHIP_CLASSES; i++)
+	{
+		abHave[i] = false;
+	}
+	CLLNode<IDInfo>* pNode = pYamato->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pYamato->getGroup()->nextUnitNode(pNode);
+		if (pLoop == NULL || pLoop == pYamato)
+		{
+			continue;
+		}
+		bool bKeep = ww2IsYamatoEscortClass(pLoop) && kPlayer.AI_ww2TaskForceIndex(pLoop) < 0 && iEscorts < iWanted
+			&& (!bInPort || pLoop->getDamage() * 2 <= pLoop->maxHitPoints());
+		if (bKeep)
+		{
+			iEscorts++;
+			abHave[ww2ShipClass(pLoop)] = true;
+		}
+		else
+		{
+			apLeave.push_back(pLoop);
+		}
+	}
+	for (size_t i = 0; i < apLeave.size(); i++)
+	{
+		if (ww2IsYamatoEscortClass(apLeave[i]))
+		{
+			CvString szText;
+			szText.Format("%S leaves her stack%s", apLeave[i]->getName().GetCString(), bInPort ? " (to repair, or one too many)" : "");
+			ww2YamatoLog(szText);
+		}
+		apLeave[i]->joinGroup(NULL);
+	}
+
+	// escorts on their way: still free, afloat and not too far
+	for (int i = (int)aiWay.size() - 1; i >= 0; i--)
+	{
+		CvUnit* pWay = kPlayer.getUnit(aiWay[i]);
+		if (pWay == NULL || pWay->isCargo() || kPlayer.AI_ww2TaskForceIndex(pWay) >= 0 || pWay->getGroup() == pYamato->getGroup()
+			|| pWay->getDamage() * 2 > pWay->maxHitPoints()
+			|| plotDistance(pWay->getX_INLINE(), pWay->getY_INLINE(), pYamato->getX_INLINE(), pYamato->getY_INLINE()) > 2 * iRange)
+		{
+			aiWay.erase(aiWay.begin() + i);
+		}
+		else
+		{
+			abHave[ww2ShipClass(pWay)] = true;
+		}
+	}
+
+	if (!bInPort)
+	{
+		if (iEscorts < iWanted || pYamato->getDamage() * 100 > pYamato->maxHitPoints() * 30)
+		{
+			// an escort was lost (or she is hit) at sea: her stack drops its orders and makes for the nearest safe port
+			pYamato->getGroup()->setForceUpdate(true);
+		}
+		return;
+	}
+	if (iEscorts + (int)aiWay.size() >= iWanted)
+	{
+		return;
+	}
+
+	// recruit: the nearest free ships in range, a destroyer, a cruiser and a light carrier first (named ones first),
+	// then any of them, then an older battleship
+	static std::vector<CvWString> s_aszNames;
+	static bool bInit = false;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szList = GC.getDefineSTRING("WW2_AI_YAMATO_ESCORT_SHIPS");
+		std::string sAll((szList != NULL) ? szList : "");
+		size_t iPos = 0;
+		while (iPos < sAll.size())
+		{
+			size_t iEnd = sAll.find(';', iPos);
+			if (iEnd == std::string::npos)
+			{
+				iEnd = sAll.size();
+			}
+			if (iEnd > iPos)
+			{
+				s_aszNames.push_back(CvWString(sAll.substr(iPos, iEnd - iPos).c_str()));
+			}
+			iPos = iEnd + 1;
+		}
+	}
+	int iSea = ww2SeaArea(pYamato->plot());
+	std::vector<std::pair<int, CvUnit*> > aCandidates; // (score, unit): lower is better
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit == pYamato || pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || !ww2IsYamatoEscortClass(pLoopUnit)
+			|| pLoopUnit->getGroup() == pYamato->getGroup() || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0 || ww2IsKidoButaiShip(pLoopUnit)
+			|| ww2IsYamato(pLoopUnit) || pLoopUnit->getDamage() * 3 > pLoopUnit->maxHitPoints()
+			|| std::find(aiWay.begin(), aiWay.end(), pLoopUnit->getID()) != aiWay.end()
+			|| !ww2PlotOnSea(pLoopUnit->plot(), iSea))
+		{
+			continue;
+		}
+		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pYamato->getX_INLINE(), pYamato->getY_INLINE());
+		if (iDistance > iRange)
+		{
+			continue;
+		}
+		int iScore = iDistance;
+		if (ww2ShipClass(pLoopUnit) == WW2SHIP_BATTLESHIP)
+		{
+			iScore += 1000; // last resort
+		}
+		bool bNamed = false;
+		CvWString szName(pLoopUnit->getNameKey());
+		for (size_t i = 0; i < s_aszNames.size(); i++)
+		{
+			if (szName == s_aszNames[i])
+			{
+				bNamed = true;
+			}
+		}
+		if (!bNamed)
+		{
+			iScore += 100;
+		}
+		aCandidates.push_back(std::make_pair(iScore, pLoopUnit));
+	}
+	std::sort(aCandidates.begin(), aCandidates.end());
+	int iMissing = iWanted - iEscorts - (int)aiWay.size();
+	std::vector<CvUnit*> apPicked;
+	// first pass: a class she lacks; second pass: any
+	for (int iPass = 0; iPass < 2 && (int)apPicked.size() < iMissing; iPass++)
+	{
+		for (size_t i = 0; i < aCandidates.size() && (int)apPicked.size() < iMissing; i++)
+		{
+			CvUnit* pUnit = aCandidates[i].second;
+			int iClass = ww2ShipClass(pUnit);
+			if (std::find(apPicked.begin(), apPicked.end(), pUnit) != apPicked.end())
+			{
+				continue;
+			}
+			if (iPass == 0 && (abHave[iClass] || iClass == WW2SHIP_BATTLESHIP))
+			{
+				continue;
+			}
+			abHave[iClass] = true;
+			apPicked.push_back(pUnit);
+		}
+	}
+	for (size_t i = 0; i < apPicked.size(); i++)
+	{
+		CvUnit* pUnit = apPicked[i];
+		CvString szText;
+		if (pUnit->atPlot(pYamato->plot()))
+		{
+			pUnit->joinGroup(pYamato->getGroup());
+			szText.Format("%S joins her escort in %s", pUnit->getName().GetCString(), ww2CityText(pYamato->plot()).GetCString());
+		}
+		else
+		{
+			if (pUnit->getGroup()->getNumUnits() > 1)
+			{
+				pUnit->joinGroup(NULL);
+			}
+			aiWay.push_back(pUnit->getID());
+			szText.Format("%S at (%d,%d) sails to join her escort in %s", pUnit->getName().GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE(),
+				ww2CityText(pYamato->plot()).GetCString());
+		}
+		ww2YamatoLog(szText);
+	}
+	if (apPicked.empty() && GC.getGameINLINE().getGameTurn() % 10 == 0)
+	{
+		CvString szText;
+		szText.Format("waits in %s for escorts (%d of %d), no free ship within %d tiles", ww2CityText(pYamato->plot()).GetCString(), iEscorts, iWanted, iRange);
+		ww2YamatoLog(szText);
+	}
 }
 
 static bool ww2IsEnemyCity(const CvPlayerAI& kPlayer, const CvPlot* pPlot)
@@ -1834,7 +2219,14 @@ static bool ww2KidoButaiSetTarget(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvPl
 	return true;
 }
 
-// the Midway phase: back to Tokyo, where Yamato joins, then Midway
+// the Midway phase. Build 27b (Tigran: "the rally point must be Saigon not Tokyo"): it stays at the Saigon rally,
+// where Yamato and her escorts join, then Midway; Tokyo only if Saigon is lost.
+static CvPlot* ww2KidoButaiMidwayPort(const CvPlayerAI& kPlayer)
+{
+	CvPlot* pRally = ww2KidoButaiRally(kPlayer);
+	return (pRally != NULL) ? pRally : ww2KidoButaiHome(kPlayer);
+}
+
 static void ww2KidoButaiToMidway(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const char* szWhy)
 {
 	int iTurn = GC.getGameINLINE().getGameTurn();
@@ -1843,7 +2235,7 @@ static void ww2KidoButaiToMidway(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const
 	kTF.iStateTurn = iTurn;
 	kTF.iIdleTurns = 0;
 	kTF.iFlags &= ~WW2TF_FLAG_PICKUP;
-	CvPlot* pHome = ww2KidoButaiHome(kPlayer);
+	CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 27b: the Saigon rally
 	if (pHome != NULL)
 	{
 		kTF.iStagingPlot = ww2PlotIndex(pHome);
@@ -1852,7 +2244,7 @@ static void ww2KidoButaiToMidway(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const
 	CvString szText;
 	if (ww2IsEnemyCity(kPlayer, pMidway) && ww2KidoButaiSetTarget(kPlayer, kTF, pMidway, ww2Plot(kTF.iStagingPlot)))
 	{
-		szText.Format("Kido Butai: %s; back to %s, where Yamato joins, then MIDWAY", szWhy, ww2CityText(ww2Plot(kTF.iStagingPlot)).GetCString());
+		szText.Format("Kido Butai: %s; forms at %s, where Yamato joins, then MIDWAY", szWhy, ww2CityText(ww2Plot(kTF.iStagingPlot)).GetCString());
 	}
 	else
 	{
@@ -2002,7 +2394,7 @@ static void ww2KidoButaiCruisers(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const
 	{
 		if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || ww2ShipClass(pLoopUnit) != WW2SHIP_CRUISER
 			|| kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0 || pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints()
-			|| !ww2PlotOnSea(pLoopUnit->plot(), iArea))
+			|| !ww2PlotOnSea(pLoopUnit->plot(), iArea) || ww2IsYamatoEscort(kPlayer, pLoopUnit)) // build 27b
 		{
 			continue;
 		}
@@ -2118,7 +2510,7 @@ static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* p
 			ww2KidoButaiRelease(kPlayer, kTF, "not ready for Midway in time");
 			return false;
 		}
-		CvPlot* pHome = ww2KidoButaiHome(kPlayer);
+		CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 27b: the Saigon rally, Tokyo only if Saigon is lost
 		if (pHome != NULL && kTF.iStagingPlot != ww2PlotIndex(pHome))
 		{
 			kTF.iStagingPlot = ww2PlotIndex(pHome);
@@ -2133,10 +2525,11 @@ static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* p
 				return false;
 			}
 		}
-		// Yamato joins in Tokyo
+		// build 27b: Yamato joins at the rally with her escorts (they sail to Saigon together, ww2YamatoEscorts)
 		if (pStaging != NULL)
 		{
 			CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
+			CvUnit* pYamato = NULL;
 			while (pNode != NULL)
 			{
 				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
@@ -2144,51 +2537,25 @@ static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* p
 				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kPlayer.getID() && ww2IsYamato(pLoopUnit) && kPlayer.AI_ww2TaskForceIndex(pLoopUnit) < 0
 					&& pLoopUnit->getDamage() * 2 <= pLoopUnit->maxHitPoints())
 				{
-					kTF.aiMembers.push_back(pLoopUnit->getID());
-					if (pLoopUnit->getGroup()->getNumUnits() > 1)
-					{
-						pLoopUnit->joinGroup(NULL);
-					}
-					CvString szText;
-					szText.Format("YAMATO joins the Kido Butai in %s for Midway", ww2CityText(pStaging).GetCString());
-					kPlayer.AI_ww2TaskForceLog(kTF, szText);
+					pYamato = pLoopUnit;
 				}
+			}
+			if (pYamato != NULL)
+			{
+				ww2YamatoJoinTaskForce(kPlayer, kTF, pYamato, CvString(ww2CityText(pStaging) + " for Midway").GetCString());
 			}
 		}
 	}
 	return true;
 }
 
-// build 27 (Tigran: "make Yamato to wait for Kido Butai in Tokyo and join it. I was observing her dying in the
-// opening turns"): AI Japan's Yamato leaves any stack she is in (unless she is in a task force), so no other stack
-// takes her out. Cost: one pass over Japan's units a turn, no pathfinding.
-static void ww2YamatoLeaveStacks(CvPlayerAI& kPlayer)
-{
-	static int s_iJapan = -2;
-	if (s_iJapan == -2)
-	{
-		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
-	}
-	if (kPlayer.isHuman() || s_iJapan < 0 || kPlayer.getCivilizationType() != (CivilizationTypes)s_iJapan)
-	{
-		return;
-	}
-	int iLoop;
-	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
-	{
-		if (ww2IsYamato(pLoopUnit) && !pLoopUnit->isCargo() && pLoopUnit->getGroup()->getNumUnits() > 1 && kPlayer.AI_ww2TaskForceIndex(pLoopUnit) < 0)
-		{
-			pLoopUnit->joinGroup(NULL);
-		}
-	}
-}
-
-// build 27: AI Japan's Yamato, in no task force, sails to Tokyo (WW2_AI_KIDO_BUTAI_PORT; if it is not Japanese, the
-// nearest own port in her sea) and stays there. The Kido Butai takes her in Tokyo for Midway; once the Kido Butai is
-// gone (or never formed), a normal task force may take her there. 0 not concerned, 1 done, 2 group changed.
+// build 27b: AI Japan's Yamato stack (her and her escorts, in no task force), run by whichever ship leads the stack,
+// and an escort on its way to her. Waits in an own port until she has WW2_AI_YAMATO_ESCORTS escorts, then sails to her
+// port (the Saigon rally, else Tokyo) and stays there; at sea short of escorts, or hit, it makes for the nearest safe
+// own port. 0 not concerned, 1 done, 2 group changed.
 int CvUnitAI::AI_ww2YamatoHold()
 {
-	if (isHuman() || !ww2IsYamato(this) || getDomainType() != DOMAIN_SEA || isCargo())
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo())
 	{
 		return 0;
 	}
@@ -2202,33 +2569,123 @@ int CvUnitAI::AI_ww2YamatoHold()
 	{
 		return 0;
 	}
-	if (getGroup()->getNumUnits() > 1)
+	std::vector<int>& aiWay = kOwner.AI_ww2YamatoEscortsOnWay();
+	std::vector<int>::iterator itWay = std::find(aiWay.begin(), aiWay.end(), getID());
+	CvUnit* pYamato = ww2YamatoInGroup(kOwner, this);
+	if (itWay != aiWay.end() && pYamato == NULL)
 	{
-		joinGroup(NULL);
-		return 2;
+		// an escort on its way to her
+		pYamato = NULL;
+		int iLoop;
+		for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL && pYamato == NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+		{
+			if (ww2IsYamato(pLoopUnit))
+			{
+				pYamato = pLoopUnit;
+			}
+		}
+		if (pYamato == NULL || kOwner.AI_ww2TaskForceIndex(pYamato) >= 0 || pYamato->isCargo())
+		{
+			aiWay.erase(itWay);
+			return 0;
+		}
+		if (getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+			return 2;
+		}
+		if (atPlot(pYamato->plot()))
+		{
+			aiWay.erase(itWay);
+			joinGroup(pYamato->getGroup());
+			return 2;
+		}
+		if (generatePath(pYamato->plot(), 0, true))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pYamato->getX_INLINE(), pYamato->getY_INLINE());
+			return 1;
+		}
+		aiWay.erase(itWay); // no way to her: another escort next turn
+		return 0;
 	}
-	CvPlot* pHome = ww2KidoButaiHome(kOwner);
-	if (pHome == NULL || !ww2CityOnWater(pHome->getPlotCity(), ww2SeaArea(plot())))
+	if (pYamato == NULL)
 	{
-		pHome = ww2Plot(ww2NearestPort(kOwner, plot()));
+		return 0;
 	}
-	if (pHome == NULL || atPlot(pHome))
+	int iEscorts = ww2YamatoEscortCount(kOwner, pYamato);
+	int iWanted = ww2Define("WW2_AI_YAMATO_ESCORTS", 3);
+	bool bHit = false;
+	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+	while (pNode != NULL)
 	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && pLoop->getDamage() * 100 > pLoop->maxHitPoints() * 30)
+		{
+			bHit = (pLoop == pYamato) || bHit;
+		}
+	}
+	bool bInPort = plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE();
+	CvPlot* pPort = ww2YamatoPort(kOwner, pYamato);
+	if (bInPort)
+	{
+		if (bHit)
+		{
+			getGroup()->pushMission(MISSION_HEAL);
+			return 1;
+		}
+		if (iEscorts < iWanted || pPort == NULL || atPlot(pPort))
+		{
+			getGroup()->pushMission(MISSION_SKIP); // waits for her escorts (ww2YamatoEscorts recruits them), or is home
+			return 1;
+		}
+		if (generatePath(pPort, 0, true))
+		{
+			CvString szText;
+			szText.Format("sails from %s to %s with %d escorts", ww2CityText(plot()).GetCString(), ww2CityText(pPort).GetCString(), iEscorts);
+			ww2YamatoLog(szText);
+			getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+			return 1;
+		}
 		getGroup()->pushMission(MISSION_SKIP);
 		return 1;
 	}
-	if (getDamage() * 100 > maxHitPoints() * 30 && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
+	// at sea
+	if (iEscorts < iWanted || bHit || pPort == NULL)
 	{
-		getGroup()->pushMission(MISSION_HEAL);
-		return 1;
+		// the nearest safe own port in her sea; a path is looked for to the three nearest at most
+		std::vector<std::pair<int, CvCity*> > aPorts;
+		int iCityLoop;
+		for (CvCity* pLoopCity = kOwner.firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iCityLoop))
+		{
+			if (ww2CityOnWater(pLoopCity, ww2SeaArea(plot())) && kOwner.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0)
+			{
+				aPorts.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()), pLoopCity));
+			}
+		}
+		std::sort(aPorts.begin(), aPorts.end());
+		for (size_t k = 0; k < aPorts.size() && k < 3; k++)
+		{
+			CvPlot* pSafe = aPorts[k].second->plot();
+			if (generatePath(pSafe, 0, true))
+			{
+				CvString szText;
+				szText.Format("at (%d,%d) with %d of %d escorts%s: to the nearest safe port, %s", getX_INLINE(), getY_INLINE(), iEscorts, iWanted,
+					bHit ? ", hit" : "", ww2CityText(pSafe).GetCString());
+				ww2YamatoLog(szText);
+				getGroup()->pushMission(MISSION_MOVE_TO, pSafe->getX_INLINE(), pSafe->getY_INLINE());
+				return 1;
+			}
+		}
+		if (pPort == NULL)
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
 	}
-	if (generatePath(pHome, 0, true))
+	if (generatePath(pPort, 0, true))
 	{
-		CvString szLine;
-		szLine.Format("Turn %d: Yamato at (%d,%d) sails to %s to wait for the Kido Butai\n", GC.getGameINLINE().getGameTurn(),
-			getX_INLINE(), getY_INLINE(), ww2CityText(pHome).GetCString());
-		gDLL->logMsg("WW2_TaskForce.log", szLine);
-		getGroup()->pushMission(MISSION_MOVE_TO, pHome->getX_INLINE(), pHome->getY_INLINE());
+		getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
 		return 1;
 	}
 	getGroup()->pushMission(MISSION_SKIP);
@@ -2366,7 +2823,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 	PROFILE_FUNC();
 
 	ww2KidoButaiStart(*this); // build 25: AI Japan's Kido Butai task force forms before the others start (turn 32)
-	ww2YamatoLeaveStacks(*this); // build 27: Yamato sails with no other stack (CvUnitAI::AI_ww2YamatoHold)
+	ww2YamatoEscorts(*this); // build 27b: Yamato keeps her escorts and sails only with them (CvUnitAI::AI_ww2YamatoHold)
 	if (AI_ww2KidoButaiState() == 1)
 	{
 		bool bFound = false;
@@ -2501,7 +2958,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			{
 				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
 				{
-					// build 27: the rally at Saigon, Singapore and Batavia, then Midway by way of Tokyo
+					// build 27: the rally at Saigon, Singapore and Batavia, then Midway; build 27b: from Saigon, not Tokyo
 					ww2KidoButaiPlan(*this, kTF, pFlag);
 					pStaging = ww2Plot(kTF.iStagingPlot);
 					pTarget = ww2Plot(kTF.iTargetPlot);
@@ -2787,12 +3244,12 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0)
 					{
 						// build 27: Singapore or Batavia is done: the other next if troops are left aboard, else back to
-						// the rally; with both Japanese, Midway by way of Tokyo
+						// the rally; with both Japanese, Midway from the rally (build 27b: Saigon, not Tokyo)
 						CvPlot* pOther = (pFlag != NULL) ? ww2KidoButaiSouthTarget(*this, pFlag->plot(), -1) : NULL;
 						if (pOther == NULL)
 						{
 							ww2KidoButaiToMidway(*this, kTF, "Singapore and Batavia are Japanese");
-							ww2SetState(*this, kTF, WW2TF_RETURNING, "back to Tokyo for Midway");
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "back to the rally for Midway");
 						}
 						else if (kAll.iTroops >= 2 && ww2KidoButaiSetTarget(*this, kTF, pOther, pFlag->plot()))
 						{
@@ -2931,7 +3388,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			break;
 
 		case WW2TF_RETURNING:
-			// build 27: the Kido Butai goes back to the rally between Singapore and Batavia, and to Tokyo for Midway;
+			// build 27: the Kido Butai goes back to the rally between Singapore and Batavia, and for Midway (build 27b);
 			// back from Midway it is a normal task force
 			if (!(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) || (kTF.iFlags & WW2TF_FLAG_MIDWAY_OUT))
 			{
@@ -3072,6 +3529,26 @@ int CvUnitAI::AI_ww2TaskForceUpdate()
 	return AI_ww2TaskForceShipMove(*kOwner.AI_ww2TaskForceAt(iIndex));
 }
 
+// build 27b: true if a warship of a task force sails in this unit's stack. A fast transport in such a stack goes with
+// it: in build 27 the loaded Brasil Maru led the whole Kido Butai stack (a transport always leads its stack) and
+// waited in Saigon "for an escort" for 30 turns with the carriers beside it, while the port was Tokyo.
+static bool ww2GroupHasTaskForceWarship(const CvUnit* pUnit)
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(pUnit->getOwnerINLINE());
+	CLLNode<IDInfo>* pNode = pUnit->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+		pNode = pUnit->getGroup()->nextUnitNode(pNode);
+		if (pGroupUnit != NULL && pGroupUnit != pUnit && ww2ShipClass(pGroupUnit) != WW2SHIP_TRANSPORT
+			&& kOwner.AI_ww2TaskForceIndex(pGroupUnit) >= 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 // build 27: a destroyer of the Kido Butai escorting a fast transport to its port, and a fast transport far from the
 // port (waits for its escort, sails in with it, or after WW2_AI_KIDO_BUTAI_ESCORT_WAIT turns without one sails only
 // through Japanese or unowned waters). Returns -1 if not concerned (the usual orders), else as AI_ww2TaskForceShipMove.
@@ -3122,7 +3599,9 @@ static int ww2KidoButaiEscortMove(CvUnit* pUnit, CvWW2TaskForce& kTF)
 		kEscorts.erase(it); // no way to it: another destroyer may be given next turn
 		return -1;
 	}
-	if (!ww2IsFastTransport(pUnit) || pUnit->atPlot(pStaging) || pUnit->hasCargo()
+	// build 27b: loaded ones too (a loaded one far away used to wait in port with no escort sent to it), but not one
+	// that sails in a stack with warships of the task force
+	if (!ww2IsFastTransport(pUnit) || pUnit->atPlot(pStaging) || ww2GroupHasTaskForceWarship(pUnit)
 		|| plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) <= ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_RANGE", 4))
 	{
 		return -1;
@@ -3264,7 +3743,7 @@ int CvUnitAI::AI_ww2TaskForceShipMove(CvWW2TaskForce& kTF)
 				}
 				// build 26: a fast transport of the Kido Butai far from the port does not sail alone: it waits in the
 				// nearest safe own port until the Kido Butai comes for it (ww2KidoButaiWaitingPort)
-				if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && ww2IsFastTransport(this)
+				if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && ww2IsFastTransport(this) && !ww2GroupHasTaskForceWarship(this) // build 27b
 					&& plotDistance(getX_INLINE(), getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_RANGE", 4))
 				{
 					if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE() && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)

@@ -197,6 +197,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iWW2KidoButaiSouthTurn = -1;
 	m_mapWW2KidoButaiEscort.clear();
 	m_mapWW2KidoButaiWait.clear();
+	m_aiWW2YamatoEscortWay.clear(); // build 27b
 	m_mapWW2NearbyTarget.clear();
 	m_mapWW2FortTarget.clear();
 
@@ -12907,6 +12908,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	m_iWW2KidoButaiSouthTurn = -1;
 	m_mapWW2KidoButaiEscort.clear();
 	m_mapWW2KidoButaiWait.clear();
+	m_aiWW2YamatoEscortWay.clear(); // build 27b
 	m_mapWW2NearbyTarget.clear();
 	m_mapWW2FortTarget.clear();
 	if (uiFlag >= 2)

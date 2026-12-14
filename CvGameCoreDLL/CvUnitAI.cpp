@@ -139,7 +139,7 @@ bool CvUnitAI::AI_update()
 		}
 	}
 
-	// WWII in the Pacific+ (build 27): AI Japan's Yamato waits in Tokyo for the Kido Butai (CvWW2TaskForce.cpp)
+	// WWII in the Pacific+ (build 27b): AI Japan's Yamato and her escorts, and an escort on its way to her (CvWW2TaskForce.cpp)
 	{
 		int iYamato = AI_ww2YamatoHold();
 		if (iYamato == 2)
