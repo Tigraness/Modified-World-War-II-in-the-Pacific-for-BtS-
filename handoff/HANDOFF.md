@@ -36,7 +36,7 @@ Tigran (Dr. Tigran Abrahamyan) is moving work from Claude Duet to regular Claude
    - guard: any unit making 100 AI decisions in one turn ends its turn, logs to WW2_Loops.log;
    - AI US Pearl Harbor hub (his design): Pearl is the fixed hub all game. The 4 starting US transports + 2 Liberty ships only shuttle West Coast ports <-> Pearl, never west of Pearl (leave when full or after 2 turns; return to the coast port with most troops waiting). The two starting at sea (92,32) and (113,40) go to Pearl first (113,40 drops its Artillery there). Other Liberty ships sail to Pearl once and stay; invasions gather at Pearl or further west. If Pearl falls, back to build 27 behaviour. Gap: a badly damaged Liberty ship may still go back to a coast drydock.
    - Build 27 saves still load.
-   Next: push 27d (on his go), replay the T169 save to confirm the turn ends, run a short game to watch shuttles.
+   Next: merge build-27d into build-27 when he says so, replay the T169 save to confirm the turn ends, run a short game to watch shuttles.
 2. PAUSED until the bug fix is verified: build 28 counter-battery work; 2 test games (seeds 1-2, T22-T120) on build 27.
 3. Add the hung seed-6 long game and the aborted game 1 (09:04 PC time) to autorun-db. Logs on PC: Autoruns\2026-12-14 0904 unfinished, Autoruns\2026-12-14 0533 unfinished.
 4. Art previews (he asked 12:02 PM: "produce buttons and art and show me here before we do anything else"): M4A3R3 Zippo button + art, and 1945 landing art. Started in Duet; may not be finished.
