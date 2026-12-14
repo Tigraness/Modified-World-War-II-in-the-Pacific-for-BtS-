@@ -79,6 +79,59 @@ def p_NiTriShapeData(r, b):
     ntri = r.u16(); r.u32()
     b['tris'] = r.arr('<u2', 3 * ntri).reshape(ntri, 3).astype(int) if r.u8() else None
     for _ in range(r.u16()): r.arr('<u2', r.u16())
+def p_NiTriStripsData(r, b):  # same geometry header as NiTriShapeData, then strips turned into triangles
+    r.i32(); n = r.u16(); r.u8(); r.u8()
+    b['v'] = r.arr('<f4', 3 * n).reshape(n, 3) if r.u8() else None
+    flags = r.u16(); nuv = flags & 63
+    if r.u8():
+        r.arr('<f4', 3 * n)
+        if flags & 4096: r.arr('<f4', 6 * n)
+    r.f(4)
+    if r.u8(): r.arr('<f4', 4 * n)
+    uvs = [r.arr('<f4', 2 * n).reshape(n, 2) for _ in range(nuv)]
+    b['uv'] = uvs[0] if uvs else None
+    r.u16(); r.i32()
+    r.u16(); lens = [r.u16() for _ in range(r.u16())]
+    tris = []
+    if r.u8():
+        for L in lens:
+            st = r.arr('<u2', L).astype(int)
+            for k in range(L - 2):
+                t = (st[k], st[k + 1], st[k + 2]) if k % 2 == 0 else (st[k], st[k + 2], st[k + 1])
+                if len(set(t)) == 3: tris.append(t)
+    b['tris'] = np.array(tris, dtype=int).reshape(-1, 3) if tris else None
+p_NiTriStrips = p_NiTriShape
+def keys(r, nval):  # KeyGroup of nval floats per value
+    n = r.u32()
+    if n:
+        t = r.u32(); per = {1: 1 + nval, 2: 1 + 3 * nval, 3: 1 + nval + 3, 5: 1 + nval}[t]
+        r.f(per * n) if per * n > 1 else r.f()
+def bytekeys(r):
+    n = r.u32()
+    if n:
+        t = r.u32()
+        for _ in range(n): r.f(); r.u8()
+def p_NiBoolInterpolator(r, b): r.u8(); b['data'] = r.i32()
+def p_NiBoolData(r, b): bytekeys(r)
+def p_NiFloatInterpolator(r, b): r.f(); b['data'] = r.i32()
+def p_NiFloatData(r, b): keys(r, 1)
+def p_NiPoint3Interpolator(r, b): r.f(3); b['data'] = r.i32()
+def p_NiPosData(r, b): keys(r, 3)
+p_NiAlphaController = p_NiTransformController
+def p_NiMaterialColorController(r, b): time_ctrl(r, b); b['interp'] = r.i32(); r.u16()
+def p_NiTextureTransformController(r, b): time_ctrl(r, b); b['interp'] = r.i32(); r.u8(); r.u32(); r.u32()
+def p_NiTransformInterpolator(r, b): r.f(8); b['data'] = r.i32()
+def p_NiTransformData(r, b):  # = NiKeyframeData
+    n = r.u32()
+    if n:
+        t = r.u32()
+        if t == 4:
+            for _ in range(3): keys(r, 1)
+        else:
+            r.f(n * (5 if t != 3 else 8))
+    keys(r, 3); keys(r, 1)
+p_NiKeyframeData = p_NiTransformData
+def p_NiWireframeProperty(r, b): obj_net(r, b); r.u16()
 def p_NiSkinInstance(r, b):
     b['data'] = r.i32(); b['part'] = r.i32(); b['root'] = r.i32(); b['bones'] = r.refs()
 def xform(r):
@@ -89,7 +142,15 @@ def p_NiSkinData(r, b):
         x = xform(r); r.f(4); nv = r.u16()
         w = r.arr(np.dtype([('i', '<u2'), ('w', '<f4')]), nv) if hw else None
         b['bones'].append((x, w))
-def p_NiSkinPartition(r, b): r.i = len(r.d) - 8  # last block in Civ4 models; render data only, skipped
+def p_NiSkinPartition(r, b):  # render data only: read past it (it is not always the last block)
+    for _ in range(r.u32()):
+        nv, nt, nb, ns, nw = [r.u16() for _ in range(5)]
+        r.arr('<u2', nb)
+        if r.u8(): r.arr('<u2', nv)
+        if r.u8(): r.arr('<f4', nv * nw)
+        lens = [r.u16() for _ in range(ns)]
+        if r.u8(): r.arr('<u2', sum(lens) if ns else 3 * nt)
+        if r.u8(): r.arr('u1', nv * nw)
 
 def parse(path):
     d = open(path, 'rb').read()
@@ -125,7 +186,7 @@ def shapes(blocks):
     for root in blocks[0]['_roots']: walk(root, np.eye(4), [], False)
     out = []
     for k, b in enumerate(blocks):
-        if b['type'] != 'NiTriShape' or k not in world: continue
+        if b['type'] not in ('NiTriShape', 'NiTriStrips') or k not in world: continue
         dat = blocks[b['data']]; v = dat['v']
         if v is None: continue
         if b['skin'] >= 0:
