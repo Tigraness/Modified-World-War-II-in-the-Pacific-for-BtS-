@@ -719,6 +719,33 @@ void CvPlot::updateCenterUnit()
 	{
 		setCenterUnit(getBestDefender(NO_PLAYER, GC.getGameINLINE().getActivePlayer()));
 	}
+
+	// WWII in the Pacific+ (patch 28b): with Single Unit Graphics off the engine does not draw a land unit at sea
+	// (a Ko-hyoteki midget or troops riding in a ship), so selecting one left the tile looking empty. Show the
+	// ship that carries it instead, in both graphics modes. Runs only when the tile's display is refreshed.
+	CvUnit* pCenter = getCenterUnit();
+	if (pCenter != NULL && isWater() && pCenter->getDomainType() == DOMAIN_LAND)
+	{
+		CvUnit* pShip = pCenter->getTransportUnit();
+		if (pShip == NULL || !pShip->atPlot(this))
+		{
+			pShip = NULL;
+			CLLNode<IDInfo>* pUnitNode = headUnitNode();
+			while (pUnitNode != NULL && pShip == NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->getOwnerINLINE() == pCenter->getOwnerINLINE())
+				{
+					pShip = pLoopUnit;
+				}
+			}
+		}
+		if (pShip != NULL)
+		{
+			setCenterUnit(pShip);
+		}
+	}
 }
 
 
