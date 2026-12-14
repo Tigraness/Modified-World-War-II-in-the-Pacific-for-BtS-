@@ -1351,7 +1351,12 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		CvEventReporter::getInstance().genericEvent("combatLogCalc", pyArgsCD.makeFunctionArgs());
 	}
 
-	collateralCombat(pPlot, pDefender);
+	// WW2 build 28: a counter-battery fight is one gun against one gun, with no collateral damage; field
+	// artillery does collateral damage only when it fires a range bombard
+	if (!isWW2CounterBattery())
+	{
+		collateralCombat(pPlot, pDefender);
+	}
 
 	while (true)
 	{
@@ -12543,7 +12548,9 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 		pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
 
-		if (pLoopUnit != pSkipUnit)
+		// WW2 build 28: field artillery (Artillery, Mobile Artillery) takes no collateral damage from anyone;
+		// it can be hurt only by a direct hit (counter-battery fire, a bombard aimed at it, or a normal fight)
+		if (pLoopUnit != pSkipUnit && !pLoopUnit->isWW2CounterBattery())
 		{
 			if (isEnemy(pLoopUnit->getTeam(), pPlot))
 			{
