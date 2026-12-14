@@ -889,6 +889,11 @@ int CvUnitAI::AI_attackOdds(const CvPlot* pPlot, bool bPotentialEnemy) const
 
 	if (pDefender == NULL)
 	{
+		// WW2 build 28: field artillery may not attack a defended tile with no enemy gun on it
+		if (isWW2CounterBattery() && pPlot->getNumVisibleEnemyDefenders(this) > 0)
+		{
+			return 0;
+		}
 		return 100;
 	}
 
@@ -19101,6 +19106,7 @@ bool CvUnitAI::AI_RbombardUnit(int iRange, int iHighestOddsThreshold, int iMinSt
 	// iPowerThreshold = comparison of stack strengths as a percent ration with 100 being equality
 
 	PROFILE_FUNC();
+	CvWW2BombardFire kWW2Fire;	// WW2 build 28: weighing a bombardment, so the usual best defender
 
 	CvUnit* pDefender;
 	CvPlot* pLoopPlot;
@@ -19181,6 +19187,7 @@ bool CvUnitAI::AI_RbombardUnit(int iRange, int iHighestOddsThreshold, int iMinSt
 bool CvUnitAI::AI_RbombardCity(CvCity* pCity)
 {
 	PROFILE_FUNC();
+	CvWW2BombardFire kWW2Fire;	// WW2 build 28: weighing a bombardment, so the usual best defender
 
 	CvUnit* pDefender;
 	CvPlot* pPlot;

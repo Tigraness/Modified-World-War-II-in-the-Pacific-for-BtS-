@@ -2505,6 +2505,13 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 	const bool bWW2Midget = (NULL != pAttacker && pAttacker->isWW2KoHyoteki());
 	int iWW2BestStr = -1;
 
+	// WWII in the Pacific+ (Tigranes, build 28): counter-battery fire. Field artillery that attacks (not while it
+	// bombards: see CvWW2BombardFire) fights only enemy field artillery on the tile, one of them at random. The
+	// pick is a hash of the game turn, the attacker and the tile, so the odds shown, the AI's sums and the real
+	// fight all see the same gun; it changes each turn and between attackers.
+	const bool bWW2CounterBattery = (NULL != pAttacker && pAttacker->isWW2CounterBattery() && !CvWW2BombardFire::isActive());
+	std::vector<CvUnit*> aWW2Guns;
+
 	pUnitNode = headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -2533,6 +2540,14 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 							}
 							continue;
 						}
+						if (bWW2CounterBattery)
+						{
+							if (pLoopUnit->isWW2FieldArtillery() && !pLoopUnit->isCargo() && pLoopUnit->canDefend(this) && (!bTestCanMove || pLoopUnit->canMove()))
+							{
+								aWW2Guns.push_back(pLoopUnit);
+							}
+							continue;
+						}
 						if (!bTestCanMove || (pLoopUnit->canMove() && !(pLoopUnit->isCargo())))
 						{
 							// WW2 build 19: a plane also skips a Fukkaku Garrison already at its bombardment floor
@@ -2548,6 +2563,19 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 				}
 			}
 		}
+	}
+
+	if (bWW2CounterBattery)
+	{
+		if (aWW2Guns.empty())
+		{
+			return NULL;
+		}
+		unsigned int uHash = (unsigned int)GC.getGameINLINE().getGameTurn() * 2654435761u;
+		uHash ^= (unsigned int)pAttacker->getID() * 40503u;
+		uHash ^= (unsigned int)(getX_INLINE() * 1009 + getY_INLINE()) * 97u;
+		uHash ^= (uHash >> 13);
+		return aWW2Guns[uHash % aWW2Guns.size()];
 	}
 
 	return pBestUnit;

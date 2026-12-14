@@ -64,6 +64,18 @@ struct DllExport CombatDetails					// Exposed to Python
 	std::wstring sUnitName;
 };
 
+// WWII in the Pacific+ (Tigranes, build 28): alive while a unit fires a bombardment rather than attacks, so that
+// CvPlot::getBestDefender gives field artillery the usual best defender and not a counter-battery target.
+class CvWW2BombardFire
+{
+public:
+	CvWW2BombardFire();
+	~CvWW2BombardFire();
+	static bool isActive();
+private:
+	static int s_iDepth;
+};
+
 class CvUnit : public CvDLLEntity
 {
 
@@ -458,6 +470,8 @@ public:
 	void setXY(int iX, int iY, bool bGroup = false, bool bUpdate = true, bool bShow = false, bool bCheckPlotVisible = false);	// Exposed to Python
 	bool doWW2EscapeCapturedCity(CvPlot* pCityPlot);	// WW2 build 15
 	bool isWW2KoHyoteki() const;	// WW2 build 26: Ko-hyoteki midget submarine
+	bool isWW2FieldArtillery() const;	// WW2 build 28: land unit with range bombard (Artillery, Mobile Artillery)
+	bool isWW2CounterBattery() const;	// WW2 build 28: field artillery under the counter-battery rule
 	bool at(int iX, int iY) const;																														// Exposed to Python
 	DllExport bool atPlot(const CvPlot* pPlot) const;																					// Exposed to Python
 	DllExport CvPlot* plot() const;																														// Exposed to Python

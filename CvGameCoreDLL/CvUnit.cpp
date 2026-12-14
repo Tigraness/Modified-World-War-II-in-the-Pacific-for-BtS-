@@ -1521,7 +1521,8 @@ void CvUnit::updateCombat(bool bQuick)
 		setCombatUnit(NULL);
 
 		// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki whose ship target is gone stays where it is.
-		if (isWW2KoHyoteki())
+		// WW2 build 28: so does field artillery whose target gun is gone while other defenders remain.
+		if (isWW2KoHyoteki() || (isWW2CounterBattery() && pPlot->getNumVisibleEnemyDefenders(this) > 0))
 		{
 			getGroup()->clearMissionQueue();
 			return;
@@ -2793,6 +2794,12 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 					{
 						return false;
 					}
+				}
+				// WW2 build 28: field artillery attacks only enemy field artillery (counter-battery fire).
+				// getBestDefender gives it only those guns; with none on a tile that has defenders, no attack.
+				if (NULL == pDefender && isWW2CounterBattery() && pPlot->getNumVisibleEnemyDefenders(this) > 0)
+				{
+					return false;
 				}
 				if (NULL != pDefender)
 				{
@@ -5130,6 +5137,7 @@ bool CvUnit::canBombard(const CvPlot* pPlot) const
 
 bool CvUnit::bombard()
 {
+	CvWW2BombardFire kWW2Fire;	// WW2 build 28: a bombardment, not a counter-battery attack
 	CvPlot* pPlot = plot();
 	if (!canBombard(pPlot))
 	{
@@ -8741,6 +8749,31 @@ bool CvUnit::isWW2KoHyoteki() const
 	}
 	return (iWW2KoHyoteki >= 0 && getUnitType() == iWW2KoHyoteki);
 }
+
+/************************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 28): counter-battery fire.                                         */
+/* Field artillery (a land unit with range bombard: Artillery and Mobile Artillery; Garrisons have none) no */
+/* longer attacks a stack in the old suicidal way. It may attack a tile only if an enemy field artillery    */
+/* unit is there, and then it fights one of those guns, picked at random, one on one: normal combat, no     */
+/* collateral damage, and the loser can be destroyed (combat limit 100). Everything else it does with       */
+/* range bombard. See CvPlot::getBestDefender, canMoveInto, canAttack, combatLimit and updateCombat.        */
+/* While a unit fires a bombardment (range bombard, city bombard, opportunity fire, and the AI weighing one) */
+/* a CvWW2BombardFire object is alive, and getBestDefender gives the usual best defender instead.           */
+/************************************************************************************************************/
+int CvWW2BombardFire::s_iDepth = 0;
+CvWW2BombardFire::CvWW2BombardFire() { ++s_iDepth; }
+CvWW2BombardFire::~CvWW2BombardFire() { --s_iDepth; }
+bool CvWW2BombardFire::isActive() { return (s_iDepth > 0); }
+
+bool CvUnit::isWW2FieldArtillery() const
+{
+	return (getDomainType() == DOMAIN_LAND && getDCMBombRange() > 0 && bombardRate() > 0);
+}
+
+bool CvUnit::isWW2CounterBattery() const
+{
+	return (isWW2FieldArtillery() && GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD));
+}
 bool CvUnit::canAttack(const CvUnit& defender) const
 {
 	if (!canAttack())
@@ -8756,7 +8789,8 @@ bool CvUnit::canAttack(const CvUnit& defender) const
 	// Artillery can't amphibious attack
 	if (plot()->isWater() && !defender.plot()->isWater())
 	{
-		if (combatLimit() < 100)
+		// WW2 build 28: combatLimit() is 100 for field artillery now, so test it by name
+		if (combatLimit() < 100 || isWW2CounterBattery())
 		{
 			return false;
 		}
@@ -8886,6 +8920,11 @@ float CvUnit::airCurrCombatStrFloat(const CvUnit* pOther) const
 
 int CvUnit::combatLimit() const
 {
+	// WW2 build 28: a counter-battery fight can destroy the losing gun (Artillery has a combat limit of 85)
+	if (isWW2CounterBattery())
+	{
+		return GC.getMAX_HIT_POINTS();
+	}
 	return m_pUnitInfo->getCombatLimit();
 }
 
@@ -15553,6 +15592,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 	CvWString szBuffer;
 	CvUnit* pLoopUnit = NULL;
 	int iDefenderNum, iUnitDamage, iMinDefenders;
+	CvWW2BombardFire kWW2Fire;	// WW2 build 28: a bombardment, not a counter-battery attack
 	// Dale - Field Bombard: check valid to bombard
 	if (!canBombardAtRanged(plot(), iX, iY))
 	{
@@ -15925,7 +15965,8 @@ void CvUnit::updateStackCombat(bool bQuick)
 		setCombatUnit(NULL);
 
 		// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki whose ship target is gone stays where it is.
-		if (isWW2KoHyoteki())
+		// WW2 build 28: so does field artillery whose target gun is gone while other defenders remain.
+		if (isWW2KoHyoteki() || (isWW2CounterBattery() && pPlot->getNumVisibleEnemyDefenders(this) > 0))
 		{
 			getGroup()->clearMissionQueue();
 			return;
@@ -16227,6 +16268,7 @@ void CvUnit::doOpportunityFire()
 	CvPlot* pAttackPlot = NULL;
 	CvUnit* pDefender = NULL;
 	CvWString szBuffer;
+	CvWW2BombardFire kWW2Fire;	// WW2 build 28: a bombardment, not a counter-battery attack
 	//if (!GC.isDCM_OPP_FIRE())
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_DCM_OPP_FIRE))
 	{
