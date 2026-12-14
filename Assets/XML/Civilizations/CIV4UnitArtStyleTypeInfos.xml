@@ -49,6 +49,19 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MARINE_3</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_KASHI</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -484,6 +497,19 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_LANGLEY</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_LANGLEY</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LANGLEY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MARINE_3</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_KASHI</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
