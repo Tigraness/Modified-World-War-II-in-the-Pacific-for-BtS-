@@ -194,6 +194,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iWW2DraftFlyer = -1;
 	m_iWW2KidoButaiState = 0;
 	m_mapWW2NearbyTarget.clear();
+	m_mapWW2FortTarget.clear();
 
 	for (iI = 0; iI < NUM_UNITAI_TYPES; iI++)
 	{
@@ -12881,6 +12882,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	m_iWW2DraftFlyer = -1;
 	m_iWW2KidoButaiState = 0;
 	m_mapWW2NearbyTarget.clear();
+	m_mapWW2FortTarget.clear();
 	if (uiFlag >= 2)
 	{
 		int iNum = 0;
@@ -18426,6 +18428,41 @@ void CvPlayerAI::AI_ww2SetNearbyTarget(int iGroup, int iPlot)
 		m_mapWW2NearbyTarget.clear(); // old groups are gone; the live ones choose again
 	}
 	m_mapWW2NearbyTarget[iGroup] = std::make_pair(iPlot, GC.getGameINLINE().getGameTurn());
+}
+
+// build 27: a land stack's Fort target (CvUnitAI::AI_ww2FortTarget). Kept WW2_AI_FORT_TARGET_TURNS turns (4), then the stack
+// chooses again, so it neither turns back and forth every turn nor stays fixed on a Fort it cannot take.
+int CvPlayerAI::AI_ww2FortTarget(int iGroup) const
+{
+	std::map<int, std::pair<int, int> >::const_iterator it = m_mapWW2FortTarget.find(iGroup);
+	if (it == m_mapWW2FortTarget.end())
+	{
+		return -1;
+	}
+	int iKeep = GC.getDefineINT("WW2_AI_FORT_TARGET_TURNS");
+	if (iKeep <= 0)
+	{
+		iKeep = 4;
+	}
+	if (GC.getGameINLINE().getGameTurn() - it->second.second >= iKeep)
+	{
+		return -1;
+	}
+	return it->second.first;
+}
+
+void CvPlayerAI::AI_ww2SetFortTarget(int iGroup, int iPlot)
+{
+	if (iPlot < 0)
+	{
+		m_mapWW2FortTarget.erase(iGroup);
+		return;
+	}
+	if (m_mapWW2FortTarget.size() > 500)
+	{
+		m_mapWW2FortTarget.clear(); // old groups are gone; the live ones choose again
+	}
+	m_mapWW2FortTarget[iGroup] = std::make_pair(iPlot, GC.getGameINLINE().getGameTurn());
 }
 
 // build 25: veterans going home to upgrade (CvUnitAI::AI_ww2VeteranHome). Trip value = start turn * 65536 + home plot index.

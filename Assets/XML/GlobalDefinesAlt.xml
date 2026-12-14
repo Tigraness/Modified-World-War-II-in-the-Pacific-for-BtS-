@@ -571,4 +571,25 @@
 		<DefineName>WW2_AI_JAPAN_ARMY_FOCUS_RANGE</DefineName>
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
+	<!-- build 27: the supply rule (WW2_SUPPLY_GRACE_TURNS, WW2_STARVE_DAMAGE, WW2_STARVE_MAX_DAMAGE) also covers Forts with troops inside, map and player-built alike. -->
+	<!-- build 27: AI land units take an enemy Fort within this many tiles as a target, when no enemy city is as close: an empty one they walk into, a defended one they attack on good odds. -->
+	<Define>
+		<DefineName>WW2_AI_FORT_TARGET_RANGE</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- build 27: a defended enemy Fort is attacked when the best attacker's odds are at least this (percent), or the stack is at least 1.5 times as strong as its defenders. -->
+	<Define>
+		<DefineName>WW2_AI_FORT_ATTACK_ODDS</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<!-- build 27: turns a land stack keeps its Fort target before it chooses again. -->
+	<Define>
+		<DefineName>WW2_AI_FORT_TARGET_TURNS</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<!-- build 27: AI paratroopers value an enemy Fort that is empty or holds only planes this much (plus 50 a plane; doubled when the Fort brings an enemy city into drop range). -->
+	<Define>
+		<DefineName>WW2_AI_PARADROP_FORT_VALUE</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
 </Civ4Defines>

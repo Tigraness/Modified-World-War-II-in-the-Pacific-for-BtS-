@@ -241,6 +241,7 @@ protected:
 	void AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined);	// WW2 build 17
 	void AI_ww2ReleaseInvasionEscorts(const std::vector<int>& aiJoined);	// WW2 build 17
 	bool AI_ww2CaptureClaim(int iMaxTurns);	// WW2 build 17
+	bool AI_ww2FortTarget();	// WW2 build 27: an enemy Fort within 3 tiles as a target
 	bool AI_ww2InvasionPlan(CvCity*& pTarget, CvCity*& pStaging);	// WW2 build 18
 	int AI_ww2PortCargo() const;	// WW2 build 18
 	void AI_ww2PortCargoMix(int& iMarines, int& iTanks, int& iArtillery, int& iPower) const;	// WW2 build 21

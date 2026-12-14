@@ -1888,6 +1888,12 @@ void CvUnitAI::AI_attackMove()
 			}
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 27): an enemy Fort within 3 tiles, empty or on good odds
+		if (AI_ww2FortTarget())
+		{
+			return;
+		}
+
 		// WWII in the Pacific+ (Tigranes, build 17): take an empty enemy Fort or Radar Station nearby
 		if (AI_ww2CaptureClaim(2))
 		{
@@ -2672,6 +2678,10 @@ void CvUnitAI::AI_attackCityMove()
 		{
 			return;
 		}
+		else if (bLandWar && AI_ww2FortTarget()) // WW2 build 27: an enemy Fort nearer than any enemy city
+		{
+			return;
+		}
 		else if (bLandWar)
 		{
 			// WW2 build 25: a stack far from its area target takes an enemy city close by first
@@ -2987,6 +2997,12 @@ void CvUnitAI::AI_pillageMove()
 		}
 	}
 	
+	// WWII in the Pacific+ (Tigranes, build 27): an enemy Fort within 3 tiles, empty or on good odds
+	if (AI_ww2FortTarget())
+	{
+		return;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 17): take an empty enemy Fort or Radar Station nearby
 	if (AI_ww2CaptureClaim(2))
 	{
@@ -3272,6 +3288,12 @@ void CvUnitAI::AI_counterMove()
 		{
 			return;
 		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 27): an enemy Fort within 3 tiles, empty or on good odds
+	if (AI_ww2FortTarget())
+	{
+		return;
 	}
 
 	// WWII in the Pacific+ (Tigranes, build 17): take an empty enemy Fort or Radar Station nearby
@@ -10781,7 +10803,42 @@ bool CvUnitAI::AI_paradrop(int iRange)
 								}
 							}
 						}
-						
+
+						// WWII in the Pacific+ (Tigranes, build 27): an enemy Fort that is empty or holds only planes is a
+						// prize: the drop takes it (and destroys or captures the planes). Worth more if, once held, it
+						// brings an enemy city within the paratroopers' next drop. Cost: a square of drop range around
+						// each such Fort, only for Forts in reach; Forts are few.
+						if (!pLoopPlot->isCity() && pLoopPlot->getImprovementType() != NO_IMPROVEMENT
+							&& pLoopPlot->getImprovementType() == getWW2FortImprovement() && !pLoopPlot->isVisibleEnemyDefender(this))
+						{
+							int iFortValue = GC.getDefineINT("WW2_AI_PARADROP_FORT_VALUE");
+							if (iFortValue <= 0)
+							{
+								iFortValue = 200;
+							}
+							iFortValue += 50 * pLoopPlot->plotCount(PUF_isEnemy, getOwnerINLINE(), isAlwaysHostile(pLoopPlot), NO_PLAYER, NO_TEAM, PUF_isVisible, getOwnerINLINE());
+							int iDrop = getDropRange();
+							bool bNewCity = false;
+							for (int iFX = -iDrop; iFX <= iDrop && !bNewCity; iFX++)
+							{
+								for (int iFY = -iDrop; iFY <= iDrop && !bNewCity; iFY++)
+								{
+									CvPlot* pCityPlot = plotXY(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), iFX, iFY);
+									CvCity* pFortCity = (pCityPlot != NULL) ? pCityPlot->getPlotCity() : NULL;
+									if (pFortCity != NULL && pCityPlot->isRevealed(getTeam(), false) && GET_TEAM(getTeam()).isAtWar(pFortCity->getTeam())
+										&& plotDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE()) > iDrop)
+									{
+										bNewCity = true;
+									}
+								}
+							}
+							if (bNewCity)
+							{
+								iFortValue *= 2;
+							}
+							iValue += iFortValue;
+						}
+
 						if (iValue > 0)
 						{
 							iValue += pLoopPlot->defenseModifier(getTeam(), ignoreBuildingDefense());
@@ -20950,6 +21007,165 @@ bool CvUnitAI::AI_ww2CaptureClaim(int iMaxTurns)
 		return false;
 	}
 	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_PILLAGE, pBestPlot);
+	return true;
+}
+
+
+/* WWII in the Pacific+ (Tigranes, build 27): Forts as military targets. An AI land unit or stack (attack,  */
+/* city attack, counter or pillage AI) looks at enemy Forts within WW2_AI_FORT_TARGET_RANGE tiles (3):       */
+/* an empty one (no enemy unit that can defend; planes alone do not) it walks into and captures; a defended  */
+/* one it attacks only on good odds, judged like a city (best attacker's odds at least                       */
+/* WW2_AI_FORT_ATTACK_ODDS percent, or a stack at least 1.5 times as strong as the defenders). It picks a    */
+/* Fort only when no enemy city is as close, and keeps it WW2_AI_FORT_TARGET_TURNS turns (4) so it does not  */
+/* turn back and forth. Player-built and map Forts count the same. Cost: a 7x7 square of plain compares per  */
+/* unit or stack; a path is searched only for enemy Fort tiles in it (Forts are few). No loop.              */
+bool CvUnitAI::AI_ww2FortTarget()
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || isCargo() || !canAttack() || isNoCapture())
+	{
+		return false;
+	}
+	ImprovementTypes eFort = getWW2FortImprovement();
+	if (eFort == NO_IMPROVEMENT)
+	{
+		return false;
+	}
+	int iRange = GC.getDefineINT("WW2_AI_FORT_TARGET_RANGE");
+	if (iRange <= 0)
+	{
+		iRange = 3;
+	}
+	int iOddsNeeded = GC.getDefineINT("WW2_AI_FORT_ATTACK_ODDS");
+	if (iOddsNeeded <= 0)
+	{
+		iOddsNeeded = 60;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iGroup = getGroup()->getID();
+	int iUnits = getGroup()->getNumUnits();
+
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = 0;
+	bool bKept = false;
+	int iKept = kOwner.AI_ww2FortTarget(iGroup);
+	CvPlot* pKept = (iKept >= 0) ? GC.getMapINLINE().plotByIndexINLINE(iKept) : NULL;
+	if (pKept != NULL)
+	{
+		if (pKept->getImprovementType() == eFort && !pKept->isCity() && pKept->isOwned() && atWar(pKept->getTeam(), getTeam())
+			&& pKept->area() == area() && !atPlot(pKept) && stepDistance(getX_INLINE(), getY_INLINE(), pKept->getX_INLINE(), pKept->getY_INLINE()) <= iRange + 1)
+		{
+			pBestPlot = pKept;
+			bKept = true;
+		}
+		else
+		{
+			kOwner.AI_ww2SetFortTarget(iGroup, -1);
+		}
+	}
+
+	if (pBestPlot == NULL)
+	{
+		// the nearest enemy city in range: a Fort is chosen only if it is nearer
+		int iCityDistance = MAX_INT;
+		for (int iDX = -iRange; iDX <= iRange; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isCity() && pLoopPlot->area() == area() && pLoopPlot->isRevealed(getTeam(), false)
+					&& atWar(pLoopPlot->getTeam(), getTeam()))
+				{
+					iCityDistance = std::min(iCityDistance, stepDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()));
+				}
+			}
+		}
+		for (int iDX = -iRange; iDX <= iRange; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || pLoopPlot->getImprovementType() != eFort || pLoopPlot->isCity() || !pLoopPlot->isOwned()
+					|| pLoopPlot->area() != area() || atPlot(pLoopPlot) || !pLoopPlot->isRevealed(getTeam(), false) || !atWar(pLoopPlot->getTeam(), getTeam()))
+				{
+					continue;
+				}
+				int iDistance = stepDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				if (iDistance >= iCityDistance)
+				{
+					continue; // a city as close or closer: the city code decides
+				}
+				int iValue = 0;
+				if (!pLoopPlot->isVisibleEnemyDefender(this))
+				{
+					iValue = 1000; // empty, or planes only: walk in
+				}
+				else
+				{
+					int iOdds = getGroup()->AI_attackOdds(pLoopPlot, true);
+					int iPower = (iUnits > 1) ? getGroup()->AI_compareStacks(pLoopPlot, true, true, true) : 0;
+					if (iOdds < iOddsNeeded && iPower < 150)
+					{
+						continue;
+					}
+					iValue = 500 + iOdds;
+				}
+				iValue -= 50 * iDistance;
+				if (iValue <= iBestValue)
+				{
+					continue;
+				}
+				int iPathTurns;
+				if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= iRange)
+				{
+					iBestValue = iValue;
+					pBestPlot = pLoopPlot;
+				}
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	// a kept target that is defended is attacked only while the odds still hold
+	if (bKept && pBestPlot->isVisibleEnemyDefender(this))
+	{
+		int iOdds = getGroup()->AI_attackOdds(pBestPlot, true);
+		int iPower = (iUnits > 1) ? getGroup()->AI_compareStacks(pBestPlot, true, true, true) : 0;
+		if (iOdds < iOddsNeeded && iPower < 150)
+		{
+			kOwner.AI_ww2SetFortTarget(iGroup, -1);
+			return false;
+		}
+	}
+	int iPathTurns;
+	if (!generatePath(pBestPlot, 0, true, &iPathTurns))
+	{
+		kOwner.AI_ww2SetFortTarget(iGroup, -1);
+		return false;
+	}
+	if (!bKept)
+	{
+		kOwner.AI_ww2SetFortTarget(iGroup, GC.getMapINLINE().plotNumINLINE(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE()));
+		CvString szLine;
+		szLine.Format("Turn %d (%S): %d unit(s) at (%d,%d) target the %s enemy Fort at (%d,%d), %d tiles away\n", GC.getGameINLINE().getGameTurn(),
+			kOwner.getCivilizationShortDescription(), iUnits, getX_INLINE(), getY_INLINE(), pBestPlot->isVisibleEnemyDefender(this) ? "defended" : "empty",
+			pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), stepDistance(getX_INLINE(), getY_INLINE(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE()));
+		gDLL->logMsg("WW2_Forts.log", szLine);
+	}
+	if (iPathTurns <= 1)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_PILLAGE, pBestPlot);
+	}
+	else
+	{
+		CvPlot* pEndTurnPlot = getPathEndTurnPlot();
+		if (pEndTurnPlot == NULL || atPlot(pEndTurnPlot))
+		{
+			return false;
+		}
+		getGroup()->pushMission(MISSION_MOVE_TO, pEndTurnPlot->getX_INLINE(), pEndTurnPlot->getY_INLINE(), 0, false, false, MISSIONAI_PILLAGE, pBestPlot);
+	}
 	return true;
 }
 

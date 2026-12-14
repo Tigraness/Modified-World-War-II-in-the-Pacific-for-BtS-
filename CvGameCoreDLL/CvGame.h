@@ -244,6 +244,9 @@ public:
 	void ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer);	// WW2: AI diplomacy popups, held back during Ctrl+A autoplay
 	CvString ww2DateText(int iGameTurn) const;	// WW2 build 21: "Early Jan 1944" (2 turns a month, turn 22 = Early Dec 1941)
 	void ww2LogObjectives();	// WW2 build 21: Logs/WW2_Objectives.log, owner of each victory city once per turn
+	bool isWW2FortStarving(const CvPlot* pPlot) const;	// WW2 build 27: a cut-off Fort whose grace turns are over
+	int getWW2FortTurnsCutOff(const CvPlot* pPlot) const;	// WW2 build 27
+	void doWW2FortSupply();	// WW2 build 27: the supply rule for Forts, once a game turn
 
 	DllExport unsigned int getInitialTime();
 	DllExport void setInitialTime(unsigned int uiNewValue);
@@ -574,6 +577,7 @@ protected:
 	int m_iAIAutoPlay;
 	int m_iWW2AutoPlayTurn;	// WW2 build 16, not saved: loading a game turns autoplay off
 	bool m_bWW2ClaimPassPending;	// WW2 build 17, not saved: fix Fort/Radar owners at the first turn after a load
+	std::map<int, int> m_mapWW2FortCutOff;	// WW2 build 27, saved (flag 4): Fort plot index -> owner * 65536 + turns cut off
 
 	unsigned int m_uiInitialTime;
 

@@ -440,6 +440,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iAIAutoPlay = 0;
 	m_iWW2AutoPlayTurn = 0;
 	m_bWW2ClaimPassPending = false;
+	m_mapWW2FortCutOff.clear();
 
 	m_uiInitialTime = 0;
 
@@ -5714,6 +5715,9 @@ void CvGame::doTurn()
 	// WWII in the Pacific+ (Tigranes, build 21): who holds each victory city at the end of this turn (log only)
 	ww2LogObjectives();
 
+	// WWII in the Pacific+ (Tigranes, build 27): cut-off Forts starve like cut-off cities
+	doWW2FortSupply();
+
 	// WWII in the Pacific+ (Tigranes, build 17): one map pass after a load, see doWW2ClaimOwnerPass
 	if (m_bWW2ClaimPassPending)
 	{
@@ -7891,6 +7895,22 @@ void CvGame::read(FDataStreamBase* pStream)
 		clearWW2RadarContacts();
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 27): how long each Fort has been cut off (flag 4). Build 26 saves
+	// (flag 3) load with every Fort supplied; the count starts again at the next turn.
+	m_mapWW2FortCutOff.clear();
+	if (uiFlag >= 4)
+	{
+		int iNum = 0;
+		pStream->Read(&iNum);
+		for (int i = 0; i < iNum; i++)
+		{
+			int iPlot = -1, iValue = 0;
+			pStream->Read(&iPlot);
+			pStream->Read(&iValue);
+			m_mapWW2FortCutOff[iPlot] = iValue;
+		}
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 17): give vassal and teammate Forts/Radar Stations to their
 	// master or teammate at the next turn (the map is not read yet here)
 	m_bWW2ClaimPassPending = true;
@@ -7901,7 +7921,7 @@ void CvGame::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=3;	// WWII in the Pacific+ (build 14): 2 = minefields saved at the end, 3 = radar contacts after them
+	uint uiFlag=4;	// WWII in the Pacific+ (build 14): 2 = minefields saved at the end, 3 = radar contacts after them; build 27: 4 = Fort supply
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iElapsedGameTurns);
@@ -8053,6 +8073,133 @@ void CvGame::write(FDataStreamBase* pStream)
 
 	writeWW2Mines(pStream);	// WWII in the Pacific+ (Tigranes, build 14), save flag 2
 	writeWW2RadarContacts(pStream);	// save flag 3
+
+	// build 27, save flag 4: Fort supply
+	pStream->Write((int)m_mapWW2FortCutOff.size());
+	for (std::map<int, int>::const_iterator itFort = m_mapWW2FortCutOff.begin(); itFort != m_mapWW2FortCutOff.end(); ++itFort)
+	{
+		pStream->Write(itFort->first);
+		pStream->Write(itFort->second);
+	}
+}
+
+
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 27): the supply rule for Forts (Tigran: forts as         */
+/* military targets). A Fort with land combat units of its owner's team in it is cut off when it  */
+/* is not connected to the owner's capital by the trade network, the same check as for a city     */
+/* (CvCity::doWW2Supply). After WW2_SUPPLY_GRACE_TURNS turns cut off it starves: each such unit    */
+/* loses WW2_STARVE_DAMAGE hit points a turn, never past WW2_STARVE_MAX_DAMAGE percent damage;     */
+/* Box Defense units are exempt, and no land unit heals there except with March (CvUnit::healRate).*/
+/* Player-built Forts count the same as map Forts. Cost: one pass over the map plots once a game   */
+/* turn, with real work only on Fort tiles that hold units; no loops beyond the units on the tile. */
+/************************************************************************************************/
+static int ww2FortDefine(const char* szName, int iDefault)
+{
+	int iValue = iDefault;
+	GC.getDefinesVarSystem()->GetValue(szName, iValue);
+	return iValue;
+}
+
+int CvGame::getWW2FortTurnsCutOff(const CvPlot* pPlot) const
+{
+	if (pPlot == NULL)
+	{
+		return 0;
+	}
+	std::map<int, int>::const_iterator it = m_mapWW2FortCutOff.find(GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()));
+	if (it == m_mapWW2FortCutOff.end() || (it->second / 65536) != (int)pPlot->getOwnerINLINE())
+	{
+		return 0;
+	}
+	return it->second % 65536;
+}
+
+bool CvGame::isWW2FortStarving(const CvPlot* pPlot) const
+{
+	return getWW2FortTurnsCutOff(pPlot) > std::max(0, ww2FortDefine("WW2_SUPPLY_GRACE_TURNS", 2));
+}
+
+void CvGame::doWW2FortSupply()
+{
+	ImprovementTypes eFort = getWW2FortImprovement();
+	if (eFort == NO_IMPROVEMENT)
+	{
+		return;
+	}
+	int iGrace = std::max(0, ww2FortDefine("WW2_SUPPLY_GRACE_TURNS", 2));
+	int iStarve = std::max(0, ww2FortDefine("WW2_STARVE_DAMAGE", 5));
+	int iMaxPercent = std::max(0, std::min(99, ww2FortDefine("WW2_STARVE_MAX_DAMAGE", 50)));
+	PromotionTypes eBoxDefense = getWW2BoxDefensePromotion();
+	std::map<int, int> mapNew;
+	CvMap& kMap = GC.getMapINLINE();
+	for (int iI = 0; iI < kMap.numPlotsINLINE(); iI++)
+	{
+		CvPlot* pPlot = kMap.plotByIndexINLINE(iI);
+		if (pPlot->getImprovementType() != eFort || pPlot->isCity() || !pPlot->isOwned() || pPlot->getNumUnits() == 0)
+		{
+			continue;
+		}
+		PlayerTypes eOwner = pPlot->getOwnerINLINE();
+		CvPlayer& kOwner = GET_PLAYER(eOwner);
+		if (kOwner.isBarbarian() || !kOwner.isAlive() || kOwner.getCapitalCity() == NULL)
+		{
+			continue;
+		}
+		TeamTypes eTeam = kOwner.getTeam();
+		bool bTroops = false;
+		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL && !bTroops)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getTeam() == eTeam && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight())
+			{
+				bTroops = true;
+			}
+		}
+		if (!bTroops || pPlot->isConnectedTo(kOwner.getCapitalCity()))
+		{
+			continue; // supplied (or nobody to supply): the count starts again
+		}
+		int iTurns = getWW2FortTurnsCutOff(pPlot) + 1;
+		mapNew[iI] = ((int)eOwner) * 65536 + std::min(iTurns, 999);
+		if (iTurns == 1)
+		{
+			gDLL->getInterfaceIFace()->addMessage(eOwner, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_FORT_CUT_OFF"), NULL, MESSAGE_TYPE_MINOR_EVENT, GC.getImprovementInfo(eFort).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		if (iTurns <= iGrace)
+		{
+			continue;
+		}
+		bool bAnyHurt = false;
+		pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit == NULL || pLoopUnit->getTeam() != eTeam || pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->canFight())
+			{
+				continue;
+			}
+			if (eBoxDefense != NO_PROMOTION && pLoopUnit->isHasPromotion(eBoxDefense))
+			{
+				continue;
+			}
+			int iMaxDamage = (pLoopUnit->maxHitPoints() * iMaxPercent) / 100;
+			int iChange = std::min(iStarve, iMaxDamage - pLoopUnit->getDamage());
+			if (iChange > 0)
+			{
+				pLoopUnit->changeDamage(iChange, NO_PLAYER);
+				bAnyHurt = true;
+			}
+		}
+		if (bAnyHurt)
+		{
+			gDLL->getInterfaceIFace()->addMessage(eOwner, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_FORT_STARVING", iStarve), NULL, MESSAGE_TYPE_MINOR_EVENT, GC.getImprovementInfo(eFort).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+	}
+	m_mapWW2FortCutOff.swap(mapNew);
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)

@@ -3813,7 +3813,10 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	// WW2 supply rule (Tigranes, build 13): land units don't heal in a starving city of their team.
 	// Build 15: units with March heal there as normal (they still starve unless they have Box Defense).
-	if (pCity != NULL && getDomainType() == DOMAIN_LAND && pCity->getTeam() == getTeam() && pCity->isWW2Starving())
+	// Build 27: the same in a starving Fort of the unit's team (CvGame::doWW2FortSupply).
+	if ((pCity != NULL && getDomainType() == DOMAIN_LAND && pCity->getTeam() == getTeam() && pCity->isWW2Starving())
+		|| (pCity == NULL && getDomainType() == DOMAIN_LAND && pPlot->getTeam() == getTeam() && pPlot->getImprovementType() == getWW2FortImprovement()
+			&& pPlot->getImprovementType() != NO_IMPROVEMENT && GC.getGameINLINE().isWW2FortStarving(pPlot)))
 	{
 		PromotionTypes eMarch = getWW2MarchPromotion();
 		if (eMarch == NO_PROMOTION || !isHasPromotion(eMarch))
@@ -4554,7 +4557,19 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	if (!canMoveInto(pTargetPlot, false, false, true))
+	// WWII in the Pacific+ (Tigranes, build 27): paratroopers may drop on an enemy Fort that holds only planes
+	// (no unit there can defend). The planes are lost or captured as when a city falls (CvUnit::setXY), and the
+	// Fort changes hands. Any other tile with a visible enemy unit is still refused.
+	bool bWW2PlaneFort = false;
+	if (!canCoexistWithEnemyUnit(NO_TEAM) && getDomainType() == DOMAIN_LAND && !pTargetPlot->isCity()
+		&& pTargetPlot->getImprovementType() != NO_IMPROVEMENT && pTargetPlot->getImprovementType() == getWW2FortImprovement()
+		&& pTargetPlot->isOwned() && GET_TEAM(getTeam()).isAtWar(pTargetPlot->getTeam())
+		&& pTargetPlot->isVisibleEnemyUnit(this) && !pTargetPlot->isVisibleEnemyDefender(this))
+	{
+		bWW2PlaneFort = true;
+	}
+
+	if (!canMoveInto(pTargetPlot, bWW2PlaneFort, false, true))
 	{
 		return false;
 	}
@@ -4571,7 +4586,7 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 			return false;
 		}
 
-		if (pTargetPlot->isVisibleEnemyUnit(this))
+		if (pTargetPlot->isVisibleEnemyUnit(this) && !bWW2PlaneFort)
 		{
 			return false;
 		}

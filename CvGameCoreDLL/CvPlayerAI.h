@@ -170,6 +170,9 @@ public:
 	// build 25: a far-off city-attack stack's nearby target (group id -> plot index, turn chosen); kept in memory only
 	int AI_ww2NearbyTarget(int iGroup) const { std::map<int, std::pair<int, int> >::const_iterator it = m_mapWW2NearbyTarget.find(iGroup); return (it == m_mapWW2NearbyTarget.end()) ? -1 : it->second.first; }
 	void AI_ww2SetNearbyTarget(int iGroup, int iPlot);
+	// WW2 build 27: a land stack's Fort target (CvUnitAI::AI_ww2FortTarget), kept a few turns; in memory only
+	int AI_ww2FortTarget(int iGroup) const;
+	void AI_ww2SetFortTarget(int iGroup, int iPlot);
 	// build 25: AI Japan's veterans going home to upgrade
 	int AI_ww2VeteranTrip(int iUnitID) const { std::map<int, int>::const_iterator it = m_mapWW2VeteranHome.find(iUnitID); return (it == m_mapWW2VeteranHome.end()) ? -1 : it->second; }
 	void AI_ww2SetVeteranTrip(int iUnitID, int iValue);
@@ -469,6 +472,7 @@ protected:
 	int m_iWW2KidoButaiState;					// 0 not yet, 1 TF1 formed, 2 done (released or failed)
 	// build 25 (in memory only): sticky nearby target of a land stack, group id -> (target plot, turn set)
 	std::map<int, std::pair<int, int> > m_mapWW2NearbyTarget;
+	std::map<int, std::pair<int, int> > m_mapWW2FortTarget;	// build 27: group ID -> (Fort plot, turn chosen); not saved
 	
 	
 	mutable int m_iAveragesCacheTurn;
