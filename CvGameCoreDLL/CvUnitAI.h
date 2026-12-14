@@ -49,6 +49,8 @@ public:
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
+	bool AI_ww2NoTargetThisTurn() const; // build 27d
+
 protected:
 
 	int m_iBirthmark;
@@ -60,6 +62,11 @@ protected:
 	int m_iWW2GatherTurn; // WWII in the Pacific+ (build 18): turn a loaded transport began waiting in port, -1 if none
 	int m_iWW2IdlePlot; // WWII in the Pacific+ (build 19): plot index of the own city a city-attack stack is idling in, -1 if none
 	int m_iWW2IdleSince; // WWII in the Pacific+ (build 19): turn that stack began idling there
+	// WWII in the Pacific+ (build 27d): not saved. Turn this AI transport found no landing target, -1 if none;
+	// turn and count of this unit's AI updates as group head (hard guard against endless AI loops)
+	int m_iWW2NoTargetTurn;
+	int m_iWW2UpdateTurn;
+	int m_iWW2UpdateCount;
 
 	void AI_animalMove();
 	void AI_settleMove();

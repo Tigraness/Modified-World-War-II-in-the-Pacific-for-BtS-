@@ -685,4 +685,10 @@
 		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 27d): hard guard against endless AI loops. A unit that leads its group into the
+	     AI more than this many times in one turn ends its turn with its group; logged to Logs/WW2_Loops.log. -->
+	<Define>
+		<DefineName>WW2_AI_UNIT_UPDATE_CAP</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
 </Civ4Defines>

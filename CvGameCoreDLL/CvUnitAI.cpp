@@ -89,6 +89,15 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2GatherTurn = -1;
 	m_iWW2IdlePlot = -1; // build 19
 	m_iWW2IdleSince = -1;
+	m_iWW2NoTargetTurn = -1; // build 27d, not saved
+	m_iWW2UpdateTurn = -1;
+	m_iWW2UpdateCount = 0;
+}
+
+// WWII in the Pacific+ (build 27d): this AI transport found no landing target this turn
+bool CvUnitAI::AI_ww2NoTargetThisTurn() const
+{
+	return (m_iWW2NoTargetTurn == GC.getGameINLINE().getGameTurn());
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
@@ -100,6 +109,47 @@ bool CvUnitAI::AI_update()
 
 	FAssertMsg(canMove(), "canMove is expected to be true");
 	FAssertMsg(isGroupHead(), "isGroupHead is expected to be true"); // XXX is this a good idea???
+
+	// WWII in the Pacific+ (Tigranes, build 27d): hard guard against endless AI loops. The build 27 long game hung
+	// at turn 169: two AI US transports joined and released each other about 2,700 times in one turn, each time as
+	// a new group, so the stock 100-step guard in CvSelectionGroupAI::AI_update (one group only) never fired. Now a
+	// unit that leads its group into the AI more than WW2_AI_UNIT_UPDATE_CAP times in one turn ends its turn with
+	// its whole group, and one line goes to Logs/WW2_Loops.log. One counter per unit: no cost worth measuring.
+	{
+		int iTurnNow = GC.getGameINLINE().getGameTurn();
+		if (m_iWW2UpdateTurn != iTurnNow)
+		{
+			m_iWW2UpdateTurn = iTurnNow;
+			m_iWW2UpdateCount = 0;
+		}
+		m_iWW2UpdateCount++;
+		int iCap = GC.getDefineINT("WW2_AI_UNIT_UPDATE_CAP");
+		if (iCap <= 0)
+		{
+			iCap = 100;
+		}
+		if (m_iWW2UpdateCount > iCap)
+		{
+			CvWString szUnitAI;
+			getUnitAIString(szUnitAI, AI_getUnitAIType());
+			CvString szLine;
+			szLine.Format("turn %d loop stopped: %S (%S, id %d) of %S at %d,%d, group of %d, %d AI updates this turn\n",
+				iTurnNow, getName().GetCString(), szUnitAI.GetCString(), getID(), GET_PLAYER(getOwnerINLINE()).getName(),
+				getX_INLINE(), getY_INLINE(), getGroup()->getNumUnits(), m_iWW2UpdateCount);
+			gDLL->logMsg("WW2_Loops.log", szLine);
+			CLLNode<IDInfo>* pLoopNode = getGroup()->headUnitNode();
+			while (pLoopNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pLoopNode->m_data);
+				pLoopNode = getGroup()->nextUnitNode(pLoopNode);
+				if (pLoopUnit != NULL)
+				{
+					pLoopUnit->finishMoves();
+				}
+			}
+			return false;
+		}
+	}
 
 	// allow python to handle it
 	CyUnit* pyUnit = new CyUnit(this);
@@ -5531,7 +5581,7 @@ void CvUnitAI::AI_assaultSeaMove()
 						bLate = false;
 					}
 				}
-				if (iCargo > 0 && (bEarly || bLate))
+				if (iCargo > 0 && (bEarly || bLate) && m_iWW2NoTargetTurn != GC.getGameINLINE().getGameTurn()) // build 27d
 				{
 					bAttack = true;
 					bWW2JoinTransports = true;
@@ -5776,6 +5826,26 @@ void CvUnitAI::AI_assaultSeaMove()
 				AI_ww2LogDecision("no assault target", pWW2Target, iCargo, getGroup()->getNumUnits(), (int)aiJoinedEscorts.size());
 			}
 			AI_ww2ReleaseInvasionEscorts(aiJoinedEscorts);
+			// WWII in the Pacific+ (Tigranes, build 27d): the strike check measures power against the target city
+			// anywhere on the map, but the landing search only looks WW2_AI_ASSAULT_MAX_TURNS (12) turns of sailing
+			// ahead. Tokyo from San Francisco passed the first and failed the second, and the transport went on with
+			// its moves unspent, so it struck again at once (the build 27 turn 169 hang). Now it remembers the miss for
+			// this turn (no new strike, other transports do not pull it in), sails towards the staging port if it can,
+			// and otherwise ends its turn in port. At sea nothing changes.
+			if (bWW2 && bIsCity)
+			{
+				m_iWW2NoTargetTurn = GC.getGameINLINE().getGameTurn();
+				if (AI_ww2MoveToStaging(pWW2Target, pWW2Staging, false))
+				{
+					if (bWW2US)
+					{
+						AI_ww2LogDecision("no assault target, to staging", pWW2Target, iCargo, getGroup()->getNumUnits(), 0);
+					}
+					return;
+				}
+				getGroup()->pushMission(MISSION_SKIP);
+				return;
+			}
 		}
 	}
 	
@@ -20906,6 +20976,10 @@ void CvUnitAI::AI_ww2JoinInvasionTransports(std::vector<int>& aiJoined)
 			continue;
 		}
 		if (pLoopUnit->hasMoved() || !pLoopUnit->canMove())
+		{
+			continue;
+		}
+		if (static_cast<CvUnitAI*>(pLoopUnit)->AI_ww2NoTargetThisTurn()) // build 27d: it found no landing target this turn (every unit is a CvUnitAI)
 		{
 			continue;
 		}
