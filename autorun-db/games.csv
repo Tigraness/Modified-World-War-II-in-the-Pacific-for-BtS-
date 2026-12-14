@@ -29,4 +29,4 @@ build,commit,run_date,run,seed,start_turn,end_turn,result,guadalcanal,manila,lae
 27d,538e718,2026-12-14,crash check T22-T23,6,22,22,CRASH loading the save,?,?,?,?,?,?,?,?,?,?,run.txt + dump,"Folder 1227 unfinished; 27d DLL + 27d XML; same crash site exe+0x1BE2B"
 27c,7891d6d DLL,2026-12-14,crash check T22-T23,6,22,22,CRASH loading the save,?,?,?,?,?,?,?,?,?,?,run.txt + dump,"Folder 1229 unfinished; 27c DLL with 27d XML; same crash site"
 27,ebd9edc DLL,2026-12-14,crash check T22-T23,6,22,22,CRASH loading the save,?,?,?,?,?,?,?,?,?,?,run.txt + dump,"Folder 1230 unfinished; build 27 DLL with 27d XML; same crash site"
-27,ebd9edc,2026-12-14,crash check T22-T23,6,22,22,CRASH loading the save,?,?,?,?,?,?,?,?,?,?,run.txt + dump,"Folder 1235 unfinished; Assets exactly as build 27 (which played 6 games at 03:17-05:33); same crash site, so not caused by the mod files"
+27,ebd9edc,2026-12-14,crash check T22-T23,6,22,22,CRASH loading the save,?,?,?,?,?,?,?,?,?,?,run.txt + dump,"Folder 1235 unfinished; Assets exactly as build 27 (which played 6 games at 03:17-05:33); same crash site, cause: the Dec 12 save is unreadable by build 27 DLLs (good runs were -NewGame)"
