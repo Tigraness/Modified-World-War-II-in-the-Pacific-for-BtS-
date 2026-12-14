@@ -143,7 +143,8 @@ public:
 	// WWII in the Pacific+ (build 27d): the AI US Pearl Harbor hub (CvWW2TaskForce.cpp)
 	CvCity* AI_ww2USHub() const;	// Pearl Harbor while the AI US holds it, else NULL (hub rules off)
 	bool AI_ww2IsUSMainland(const CvCity* pCity) const;	// an AI US city on the capital's landmass, hub on
-	int AI_ww2USTransportRole(const CvUnit* pUnit) const;	// 0 none, 1 shuttle (mainland <-> hub), 2 front (based at the hub)
+	int AI_ww2USTransportRole(const CvUnit* pUnit) const;	// 0 none, 1 shuttle (mainland <-> hub), 2 front (based at the hub), 3 forward shuttle (hub <-> front port, build 28)
+	bool AI_ww2USIsShuttle(const CvUnit* pUnit) const;	// build 28: role 1 or 3, never in a strike or a task force
 	int AI_ww2TargetPowerTurn(const CvCity* pTarget) const;	// WW2 build 22: turn the target was last seen, -1 never
 	// WWII in the Pacific+ (Tigranes, build 21): defensive power of a target city as last seen (-1 never seen)
 	int AI_ww2TargetPower(const CvCity* pTarget) const;
@@ -481,6 +482,7 @@ protected:
 	mutable int m_iWW2NavalThreat;
 	mutable int m_iWW2ShuttleTurn;	// build 27d: the Liberty ships on shuttle duty, recounted once a turn; not saved
 	mutable std::vector<int> m_aiWW2ShuttleLiberty;
+	mutable std::vector<int> m_aiWW2ForwardLiberty;	// build 28: the Liberty ships on the forward shuttle; not saved
 	mutable int m_iStrategyHashCacheTurn;
 	// build 24: task forces (saved, uiFlag 1)
 	std::vector<CvWW2TaskForce> m_aWW2TaskForces;

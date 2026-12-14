@@ -184,6 +184,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iWW2NavalThreat = 0;
 	m_iWW2ShuttleTurn = -1; // build 27d
 	m_aiWW2ShuttleLiberty.clear();
+	m_aiWW2ForwardLiberty.clear(); // build 28
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();
 	m_aWW2TaskForces.clear(); // build 24

@@ -707,4 +707,17 @@
 		<DefineName>WW2_AI_US_SHUTTLE_WAIT</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 28): the AI US forward shuttle. While the AI US holds the hub, the WW2_AI_US_FORWARD_LIBERTY Liberty ships
+	     after the mainland shuttles carry landing troops from the hub to the front staging port (the staging port of the best invasion
+	     target) and sail back empty; they never join strikes or task forces. 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_US_FORWARD_LIBERTY</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (build 28): an AI transport that stays loaded on the same sea tile this many turns sails to its nearest own
+	     port on that sea and unloads there (3 US Liberty ships sat off Kwajalein for 33 turns in build 27d). 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_STUCK_TRANSPORT_TURNS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
 </Civ4Defines>

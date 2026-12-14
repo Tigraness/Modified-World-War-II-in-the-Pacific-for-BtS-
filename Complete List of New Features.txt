@@ -273,6 +273,8 @@ AI
   - Quest cities (WW2_AI_QUEST_OBJECTIVES): during a quest's window its city is a target and keeps 2 extra defenders, like a victory city.
   - Oil for China: when Nationalist China has no Oil and is linked to their trade network, AI America (else the AI Commonwealth) gives it 1 Oil.
   - US nuclear project: from January 1944 AI America researches towards the nuclear bomber first (choosing its own research instead of following the Commonwealth's, build 28) and builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and one nuclear bomber at a time. The Uranium near Reno has a mine on the map. Log: WW2_Nuclear.log.
+  - US forward shuttle (build 28): while the US holds Pearl Harbor, 3 Liberty ships carry troops from Pearl Harbor to the port where the next invasion gathers and sail back; they never join strikes or task forces. Log: WW2_Transports.log ("forward").
+  - Stuck transports (build 28): an AI transport that stays loaded on the same sea tile for 5 turns sails to its nearest own port and unloads there.
 
 INTERFACE AND TEXT
 - Autoplay for testing (build 16): in cheat mode, Ctrl+A asks for a turn (60) or a number of turns (+10); every human nation is played by the AI until then and handed back with a message. Ctrl+A or Pause stops it at the end of the current turn; loading a save turns it off. No units or cities are deleted. While it runs, those nations count as AI for scripted events [DLL] [Python] [*] [needs test]
