@@ -10310,7 +10310,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
-		<!-- WWII in the Pacific+ (Tigranes, build 28): M4A3R5 "Zippo" flame Sherman, America only, at most 3 -->
+		<!-- WWII in the Pacific+ (Tigranes, build 28): M4A3R3 "Zippo" flame Sherman, America only, at most 3; flame attack with collateral damage -->
 		<UnitInfo>
 			<Class>UNITCLASS_ZIPPO</Class>
 			<Type>UNIT_ZIPPO</Type>
@@ -10445,7 +10445,7 @@
 			<iInterceptionProbability>0</iInterceptionProbability>
 			<iEvasionProbability>0</iEvasionProbability>
 			<iWithdrawalProb>0</iWithdrawalProb>
-			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamage>50</iCollateralDamage>
 			<iCollateralDamageLimit>50</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>5</iCollateralDamageMaxUnits>
 			<iCityAttack>0</iCityAttack>

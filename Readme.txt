@@ -219,6 +219,7 @@ The Hearts of Iron 2 CORE Project
 The Pacific War Online Encyclopedia by Kent G. Budge
 WWII Orders of Battle by Dr. Leo Niehorster
 Civ 4 Desert War and Road to War teams
+seZereth (flame spray effect) and AlazkanAssassin (flamethrower unit and sound fix), CivFanatics flamethrower thread: Zippo flame tank, build 28
 
 
 ======================

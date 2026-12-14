@@ -4235,8 +4235,8 @@
 			<SelectionSound>AS3D_UN_TANK_FORT</SelectionSound>
 			<ActionSound>AS3D_UN_TANK_FORT</ActionSound>
 		</UnitArtInfo>
-		<!-- WWII in the Pacific+ (build 28): the USMC M4A3R5 "Zippo" flame Sherman. The Sherman model with a sooted barrel and a
-		     flame emblem on the turret; cannon fire is still the Sherman's until a flame effect is added. Not used by any unit yet. -->
+		<!-- WWII in the Pacific+ (build 28): the M4A3R3 "Zippo" flame Sherman (UNIT_ZIPPO). The Sherman model with a sooted barrel and a
+		     flame emblem on the turret; its own RangedStrike.kf fires EFFECT_ZIPPO_FLAME with AS3D_UN_FLAMETHROWER. -->
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ZIPPO</Type>
 			<Button>Art/Interface/Buttons/Units/WW2_Zippo.dds</Button>
