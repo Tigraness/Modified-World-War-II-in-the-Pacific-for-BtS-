@@ -3,6 +3,8 @@
 One place for what every autorun showed, build by build, so we can compare past and present.
 Started Dec 13 2026 from the build 17-24 analyses and reports. Read-only history; nothing here changes the mod.
 
+Also in git (Tigran's yes Dec 14): repo branch `autorun-db`, folder `autorun-db/` (orphan branch, never merged into the mod branches). After every build, copy this folder there (no .pyc or __pycache__), commit and push. First push fdcbb1e (Dec 14, through patch 27b).
+
 ## Files
 - `games.csv`: one row per game (or per batch where only totals were kept). Key cities: who held them and when they changed hands. `?` = not recorded at the time. `allied_recaptures` = cities the US/Allies took back.
 - `trends.md`: the headline numbers side by side, build after build.
