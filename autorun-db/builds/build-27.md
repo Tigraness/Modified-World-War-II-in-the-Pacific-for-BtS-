@@ -41,5 +41,15 @@ Patch 27c (build-27 at 7891d6d, Dec 14; saves load; map unchanged):
 - At Saigon (and for Midway) takes up to 3 ordinary transports within 10 tiles (empty, or already in port).
 - Yamato bombards Singapore/Batavia with it; leaving to repair at sea, up to 3 escort ships on her tile go with her. 27b escort rule when on her own.
 - New log lines: "Home Waters ships join in Tokyo", "Kido Butai waits in Tokyo for ...", "transport joins at Saigon", "YAMATO leaves to repair with ...". Not yet run.
-Long game seed 6 to T216: started 05:33 PC time, pending.
+Long game seed 6 to T216 (build 27, folder Autoruns\2026-12-14 0533 unfinished): HUNG on turn 169 (last logged turn 168, stopped 08:59 PC time). Extract: build-27-games/game6-seed6-0533-long-hung.md.
+- VC at T168 (Japan:US:CW:China:Dutch) 9:8:3:0:0. US took Guadalcanal T67, Iwo Jima T118, Tarawa T145, Kwajalein T147, Port Moresby T156, Saipan T163; Japan kept Manila (T24), Batavia (T63), Chungking (T84), took Lae T140. PythonErr 0.
+- Cause: two loaded AI US transports in San Francisco handed the Tokyo strike back and forth ("strike, strong enough" / "no assault target", ~2,700 times each). Strike check compares strength with Tokyo anywhere; the landing search looks only 12 turns ahead. Code from builds 18-22.
+- Fix: patch 27d (build-27d 15dd995 + 667cc7f Pearl Harbor hub). A second fix written in another session (62c73ff) was reverted on build-27 (bdc54d5) and 27d merged (538e718), local only, Dec 14.
+Aborted game 1 (folder 2026-12-14 0904 unfinished, seed 1 to T120): game closed about a minute after start, before the save loaded; no game data.
 What to check in the runs: WW2_TaskForce.log Kido Butai at Saigon/Singapore/Batavia/Midway and Yamato; WW2 quest lines in PythonDbg.log; WW2_Nuclear.log (any bomber?); WW2_Diplomacy.log China Oil; WW2_Forts.log.
+Fix check, Dec 14 12:25-12:36 PC time (27d merged locally, 538e718): BLOCKED by a crash while loading the test save.
+- Seed 6 to T175 crashed ~40 s into loading "Gandhi AD-1941-Early December" (folder 1225 unfinished). No turn played, so the T169 fix is untested.
+- app.log: "ERR: FDataStream readstring error" after a second graphics init; access violation at Civ4BeyondSword.exe+0x1BE2B reading address 0x64 (null pointer), identical in all 5 dumps. PythonErr 0. Python reached exitingToMainMenu (status "loading ...").
+- Same crash with the 27d DLL (1227), the 27c DLL (1229), the build 27 DLL (1230) and with Assets exactly as build 27 (1235). Build 27 loaded this save 6 times at 03:17-05:33, so the cause is outside the mod files.
+- The 09:04 aborted game came 10 s after build-27 moved to 27c and is probably the first case (its app.log has no readstring line and no dump, so unproven).
+- Unchanged since the good runs: the save (Dec 12, SHA1 CF3B5804), CivilizationIV.ini (Dec 13), mod ini, Python, exe (Jun 23). Only Windows change found: Defender signatures 08:32. GPU: RTX 2070 SUPER driver 32.0.16.1724 reports no resolution; the display (2560x1440) is on Intel UHD 630.

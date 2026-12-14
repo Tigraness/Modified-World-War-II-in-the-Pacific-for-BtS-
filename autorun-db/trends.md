@@ -14,5 +14,6 @@
 | 24 short | 4 (T72) | 2/4 (T66, T71) | 0/4 | 3/4 | 3/4 | 0/4 | none before T72 | 6.3-7.1 |
 | 24 full | 1 (T216) | ? | yes T32 | ? | ? | no | UK first T86, US first T137 | 11.7 |
 | 27 | 5 (T120) | 5/5 (US, T47-T102) | 5/5 (T24; US back T26 in 1) | 4/5 | ? | 0/5 (Singapore to Japan 2/5) | ? | ~15 |
+| 27 full | 1 (seed 6, HUNG T169) | yes T67 (US) | yes T24 | yes T55 (US back T156) | yes T140 | yes T63 | ? | ~85 incl. 2 h hang |
 
 Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 12 : 8 (time victory).
