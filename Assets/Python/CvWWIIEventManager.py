@@ -1416,6 +1416,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iGameTurn = argsList[0]
 		self.ww2LogEconomy(iGameTurn)
 		self.ww2LogAtomic(iGameTurn)
+		self.ww2LogEvents(iGameTurn)
 		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
 		# that turn right after this event, so say "done" now. A Ctrl+A or Pause stop lowers the target,
 		# so this also catches an autorun stopped by hand.
@@ -1447,6 +1448,67 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
 					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike))
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def ww2LogEvents(self, iGameTurn):
+		'Build 26 (Tigran: quests "never fire"): a "WW2 event" line in PythonDbg.log for every event a nation takes (the AI picks its choice itself, as a human would from the popup), with its trigger and whether it is a quest; and, on the turns the three WW2 quests can start or end, a "WW2 quest" line with the owners of the cities their conditions read and which of Japan, America and the Commonwealth have taken each quest event. Events that happened before a save was loaded are logged once as "before this session". Read only; an error never stops the turn.'
+		try:
+			bFirst = False
+			if getattr(self, "ww2EventSeen", None) is None:
+				self.ww2EventSeen = {}
+				bFirst = True
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.isBarbarian():
+					continue
+				for iEvent in range(gc.getNumEventInfos()):
+					kData = pPlayer.getEventOccured(iEvent)
+					if kData is None:
+						continue
+					tKey = (iPlayer, iEvent)
+					tSeen = (kData.iId, kData.iTurn)
+					if self.ww2EventSeen.get(tKey) == tSeen:
+						continue
+					self.ww2EventSeen[tKey] = tSeen
+					kEvent = gc.getEventInfo(iEvent)
+					szTrigger = "-"
+					if kData.eTrigger >= 0:
+						szTrigger = gc.getEventTriggerInfo(kData.eTrigger).getType()
+					szWhen = "turn %d" % kData.iTurn
+					if bFirst and kData.iTurn < iGameTurn:
+						szWhen = "turn %d, before this session" % kData.iTurn
+					szFor = ""
+					if kData.ePlayer != iPlayer and kData.ePlayer >= 0:
+						szFor = " | shared from player %d" % kData.ePlayer
+					CvUtil.pyPrint("WW2 event turn %d player %d %s | %s | trigger %s | quest %d | fired %s%s" % (
+						iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0), kEvent.getType(), szTrigger, kEvent.isQuest(), szWhen, szFor))
+			# The quests' own windows (CvRandomEventInterface.PY): Midway starts from turn 27, done on 35;
+			# Guadalcanal starts on 37-40, done on 49; Return to the Philippines starts on 71-80, done on 95.
+			if (27 <= iGameTurn <= 40) or iGameTurn in (48, 49, 50) or (70 <= iGameTurn <= 81) or iGameTurn in (94, 95, 96):
+				lCities = [("Manila", 49, 55), ("Singapore", 34, 43), ("Tokyo", 66, 78), ("Pearl Harbor", 125, 63), ("Hilo", 131, 61), ("Midway", 107, 70), ("Guadalcanal", 87, 34), ("Kwajalein", 93, 50), ("Saipan", 72, 58)]
+				lOwners = []
+				for (szCity, iX, iY) in lCities:
+					pPlot = CyMap().plot(iX, iY)
+					szOwner = "no city"
+					if pPlot.isCity():
+						iOwner = pPlot.getPlotCity().getOwner()
+						szOwner = "%d %s" % (iOwner, gc.getPlayer(iOwner).getCivilizationShortDescription(0))
+					lOwners.append("%s %s" % (szCity, szOwner))
+				lFired = []
+				for szEvent in ["EVENT_MIDWAY_1", "EVENT_MIDWAY_DONE_1", "EVENT_GUADALCANAL_1", "EVENT_GUADALCANAL_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_2"]:
+					iEvent = gc.getInfoTypeForString(szEvent)
+					if iEvent < 0:
+						continue
+					lWho = []
+					for iPlayer in range(3):
+						if gc.getPlayer(iPlayer).getEventOccured(iEvent) is not None:
+							lWho.append(str(iPlayer))
+					if len(lWho) == 0:
+						lWho.append("nobody")
+					lFired.append("%s %s" % (szEvent[6:].lower(), ",".join(lWho)))
+				CvUtil.pyPrint("WW2 quest turn %d | %s | taken: %s" % (iGameTurn, ", ".join(lOwners), "; ".join(lFired)))
 		except:
 			import traceback
 			traceback.print_exc()
