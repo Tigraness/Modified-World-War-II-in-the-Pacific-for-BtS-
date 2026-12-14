@@ -35,5 +35,11 @@ Patch 27b (build-27 at 88de702, Dec 14; build 27 saves load, nothing new saved; 
 - Yamato (only the ship named IJN Yamato) keeps 3 escorts: destroyer, cruiser, light carrier first (Hosho and Oi by name first), else other DD/CA/CVL, else an older battleship; no fleet carriers or Kido Butai ships. Leaves port only with all 3, sails to Saigon. At sea short of an escort or hit: nearest safe port, recruits within 6 tiles there. Defines WW2_AI_YAMATO_NAME, _ESCORTS (3), _ESCORT_RANGE (6), _ESCORT_SHIPS.
 - Expected start roster from Hiroshima: IJN Oi, IJN Hosho, a destroyer from 13 Kuchikukantai (3 tiles away). Log lines "Turn N: Yamato: ..." in WW2_TaskForce.log.
 - Not yet run in an autorun.
+Patch 27c (build-27 at 7891d6d, Dec 14; saves load; map unchanged):
+- Tigran 12:18Z: Kido Butai may pick up transports; Yamato joins as part of the task force; "Tokyo rondeau", Home Waters ships join there, no waiting for transports, the whole task force goes to Saigon.
+- Kido Butai forms in Tokyo with Yamato + WW2_AI_KIDO_BUTAI_HOME_SHIPS (Hosho, Kitakami, Oi, 13 and 27 Kuchikukantai) as members; waits up to 3 turns past T23 for them, then sails to Saigon. Stay home: Nagato, Mutsu, Ise, Hyuga, Fuso, Yamashiro, Kinu, Shoho, Zuiho, Taiyo, 32 Kuchikukantai.
+- At Saigon (and for Midway) takes up to 3 ordinary transports within 10 tiles (empty, or already in port).
+- Yamato bombards Singapore/Batavia with it; leaving to repair at sea, up to 3 escort ships on her tile go with her. 27b escort rule when on her own.
+- New log lines: "Home Waters ships join in Tokyo", "Kido Butai waits in Tokyo for ...", "transport joins at Saigon", "YAMATO leaves to repair with ...". Not yet run.
 Long game seed 6 to T216: started 05:33 PC time, pending.
 What to check in the runs: WW2_TaskForce.log Kido Butai at Saigon/Singapore/Batavia/Midway and Yamato; WW2 quest lines in PythonDbg.log; WW2_Nuclear.log (any bomber?); WW2_Diplomacy.log China Oil; WW2_Forts.log.
