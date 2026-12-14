@@ -52,3 +52,6 @@ Fix check, Dec 14 12:25-12:36 PC time (27d merged locally, 538e718): 5 runs cras
 - The good build 27 runs (03:17-05:33) never loaded that save: they were -NewGame runs (no load= line). The 12:30 and 12:35 tests used the build 27 DLL and still crashed, which fits.
 - Not a game bug in the mod; rule: autoruns of a new build start with -NewGame (or a start save made by that build). Old saves are not loaded.
 - Fix check rerun: seed 6 -NewGame to T175, started after this.
+- Fix check rerun, 12:47-14:05 (77 min): seed 6 -NewGame to T175 on 27d: DONE, passed T169, no hang. WW2_Loops.log never written (the 100-decision guard never fired). "strike strong enough" 0 lines, "no assault target" 3 (the hung game had ~2,700 each). Not the same game as the 05:33 one (Guadalcanal US T50 vs T67), so it shows the loop is gone in this game, not that the exact T169 position passes.
+- Pearl Harbor hub: shuttles ran all game (74 "sails to PEARL HARBOR", 48 "back to SAN FRANCISCO", 1 each Los Angeles/Anchorage). US stack idle at Pearl 82 turns (up to 61 units, no target).
+- VC at T174 Japan 9 : US 5 : CW 5 : China 0 : Dutch 1. Chungking Japan T109, CW T117. China Oil gifts 0. US nuclear bomber: all 6 techs by T170, Sacramento started one T169, none built.
