@@ -2538,6 +2538,11 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 	// fight all see the same gun; it changes each turn and between attackers.
 	const bool bWW2CounterBattery = (NULL != pAttacker && pAttacker->isWW2CounterBattery() && !CvWW2BombardFire::isActive());
 	std::vector<CvUnit*> aWW2Guns;
+	// build 29b: a tile with only enemy units that cannot fight (workers, for example) is still taken, as in stock:
+	// the gun moves in and captures them. Before, the gun found no target and the plain move was refused too, so
+	// the AI ordered the same move every update (Dutch artillery at 40,44 in the first build 29 test game).
+	CvUnit* pWW2Capture = NULL;
+	bool bWW2AnyDefender = false;
 
 	pUnitNode = headUnitNode();
 
@@ -2573,6 +2578,17 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 							{
 								aWW2Guns.push_back(pLoopUnit);
 							}
+							if (!pLoopUnit->isCargo())
+							{
+								if (pLoopUnit->canDefend(this))
+								{
+									bWW2AnyDefender = true;
+								}
+								else if (pWW2Capture == NULL)
+								{
+									pWW2Capture = pLoopUnit;
+								}
+							}
 							continue;
 						}
 						if (!bTestCanMove || (pLoopUnit->canMove() && !(pLoopUnit->isCargo())))
@@ -2596,7 +2612,7 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 	{
 		if (aWW2Guns.empty())
 		{
-			return NULL;
+			return bWW2AnyDefender ? NULL : pWW2Capture;
 		}
 		unsigned int uHash = (unsigned int)GC.getGameINLINE().getGameTurn() * 2654435761u;
 		uHash ^= (unsigned int)pAttacker->getID() * 40503u;
