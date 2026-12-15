@@ -288,7 +288,8 @@ public:
 	SpecialUnitTypes getSpecialUnitType() const;								// Exposed to Python								 
 	UnitTypes getCaptureUnitType(CivilizationTypes eCivilization) const;	// Exposed to Python								
 	UnitCombatTypes getUnitCombatType() const;									// Exposed to Python								
-	DllExport DomainTypes getDomainType() const;													// Exposed to Python								
+	DomainTypes getDomainType() const;	// WWII Pacific+ 28c: the engine gets getDrawDomainType under this name, see CvUnit.cpp
+	DomainTypes getDrawDomainType() const;													// Exposed to Python								
 	InvisibleTypes getInvisibleType() const;										// Exposed to Python								
 	int getNumSeeInvisibleTypes() const;									// Exposed to Python
 	InvisibleTypes getSeeInvisibleType(int i) const;									// Exposed to Python

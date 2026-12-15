@@ -7836,6 +7836,30 @@ DomainTypes CvUnit::getDomainType() const
 	return ((DomainTypes)(m_pUnitInfo->getDomainType()));
 }
 
+// WWII in the Pacific+ (patch 28c, experiment): the game engine draws units by their domain, and with Single Unit
+// Graphics off it does not draw a land unit at sea. The Ko-hyoteki midget is a land unit riding in a submarine, so it
+// was invisible there. The engine (only the engine) is given this function under the name getDomainType through the
+// linker line below: a land unit with submarine invisibility on a water tile is drawn as a sea unit. All game rules in
+// this DLL and in Python still call the real getDomainType above.
+#pragma comment(linker, "/EXPORT:?getDomainType@CvUnit@@QBE?AW4DomainTypes@@XZ=?getDrawDomainType@CvUnit@@QBE?AW4DomainTypes@@XZ")
+DomainTypes CvUnit::getDrawDomainType() const
+{
+	static int iSubInvisible = -2;
+	DomainTypes eDomain = getDomainType();
+	if (eDomain == DOMAIN_LAND && plot() != NULL && plot()->isWater())
+	{
+		if (iSubInvisible == -2)
+		{
+			iSubInvisible = GC.getInfoTypeForString("INVISIBLE_SUBMARINE");
+		}
+		if (iSubInvisible >= 0 && getInvisibleType() == (InvisibleTypes)iSubInvisible)
+		{
+			return DOMAIN_SEA;
+		}
+	}
+	return eDomain;
+}
+
 
 InvisibleTypes CvUnit::getInvisibleType() const
 {

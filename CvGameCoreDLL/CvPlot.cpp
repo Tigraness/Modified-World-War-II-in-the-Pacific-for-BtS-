@@ -724,7 +724,7 @@ void CvPlot::updateCenterUnit()
 	// (a Ko-hyoteki midget or troops riding in a ship), so selecting one left the tile looking empty. Show the
 	// ship that carries it instead, in both graphics modes. Runs only when the tile's display is refreshed.
 	CvUnit* pCenter = getCenterUnit();
-	if (pCenter != NULL && isWater() && pCenter->getDomainType() == DOMAIN_LAND)
+	if (pCenter != NULL && isWater() && pCenter->getDrawDomainType() == DOMAIN_LAND)
 	{
 		CvUnit* pShip = pCenter->getTransportUnit();
 		if (pShip == NULL || !pShip->atPlot(this))
