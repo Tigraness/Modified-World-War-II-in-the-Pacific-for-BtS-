@@ -20,9 +20,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -52,9 +52,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_MARINE_3</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_KASHI</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI_45</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_KASHI_45</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI_45</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
@@ -308,9 +308,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -377,33 +377,33 @@
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_CHINESE_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_CHINESE_INFANTRY_2</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_43</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_43</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_43</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_CHINESE_INFANTRY_3</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_45</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_45</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_45</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -502,9 +502,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_MARINE_3</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_KASHI</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI_45</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_KASHI_45</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI_45</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
@@ -706,9 +706,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
