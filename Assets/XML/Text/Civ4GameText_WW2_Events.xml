@@ -534,11 +534,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BENGAL_FAMINE_1</Tag>
-		<English>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</English>
-		<French>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</French>
-		<German>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</German>
-		<Italian>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</Italian>
-		<Spanish>Food shortages begin in Akyab, Cherrapunji, and Calcutta.</Spanish>
+		<English>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</English>
+		<French>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</French>
+		<German>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</German>
+		<Italian>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</Italian>
+		<Spanish>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_QUIT_INDIA</Tag>
@@ -814,11 +814,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_CHINESE_PARTISANS_HELP_1</Tag>
-		<English>Enemy infantry spawn near the city.</English>
-		<French>Enemy infantry spawn near the city.</French>
-		<German>Enemy infantry spawn near the city.</German>
-		<Italian>Enemy infantry spawn near the city.</Italian>
-		<Spanish>Enemy infantry spawn near the city.</Spanish>
+		<English>1 or 2 enemy guerrilla infantry appear near the city.</English>
+		<French>1 or 2 enemy guerrilla infantry appear near the city.</French>
+		<German>1 or 2 enemy guerrilla infantry appear near the city.</German>
+		<Italian>1 or 2 enemy guerrilla infantry appear near the city.</Italian>
+		<Spanish>1 or 2 enemy guerrilla infantry appear near the city.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_JAPANESE_SURRENDER</Tag>
@@ -1029,6 +1029,70 @@
 		<Spanish>Commission the Musashi.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_SHINANO</Tag>
+		<English>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</English>
+		<French>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</French>
+		<German>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</German>
+		<Italian>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</Italian>
+		<Spanish>Laid down at Yokosuka in 1940 as the third Yamato-class battleship, Shinano was ordered rebuilt as an aircraft carrier after the disaster at Midway. Her armored flight deck was designed to withstand 500 kg bombs, and she was meant to serve as a floating base, refuelling and rearming the planes of other carriers. Rushed into commission in November 1944, she sailed for Kure with unfinished watertight doors and a green crew. The largest carrier in the world has joined the fleet, with a single squadron aboard.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_SHINANO_1</Tag>
+		<English>Commission the Shinano.</English>
+		<French>Commission the Shinano.</French>
+		<German>Commission the Shinano.</German>
+		<Italian>Commission the Shinano.</Italian>
+		<Spanish>Commission the Shinano.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_PEARL</Tag>
+		<English>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</English>
+		<French>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</French>
+		<German>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</German>
+		<Italian>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</Italian>
+		<Spanish>At 06:37 on 7 December 1941, more than an hour before the first Japanese planes appeared over Oahu, the destroyer USS Ward fired on a small submarine near the entrance to Pearl Harbor and sank it. Five two-man Ko-hyoteki midgets had been launched from I-boats off the harbour that night. None of them came back. One, HA-19, ran aground off the east coast of Oahu, and its commander, Ensign Kazuo Sakamaki, became the first Japanese prisoner of the war.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_PEARL_1</Tag>
+		<English>Report the contact.</English>
+		<French>Report the contact.</French>
+		<German>Report the contact.</German>
+		<Italian>Report the contact.</Italian>
+		<Spanish>Report the contact.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_SYDNEY</Tag>
+		<English>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</English>
+		<French>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</French>
+		<German>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</German>
+		<Italian>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</Italian>
+		<Spanish>On the night of 31 May 1942 three Japanese midget submarines got into Sydney Harbour. One was caught in the anti-submarine net and its crew blew it up; another was sunk by depth charges. The third fired two torpedoes at the heavy cruiser USS Chicago. Both missed, and one exploded under the depot ship HMAS Kuttabul, sinking her and killing 21 sailors. An attack inside Australia's largest harbour shook the whole country.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_SYDNEY_1</Tag>
+		<English>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</English>
+		<French>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</French>
+		<German>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</German>
+		<Italian>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</Italian>
+		<Spanish>Hunt the raiders. (The weakest ship in Sydney is badly damaged.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDGET_TOKYO</Tag>
+		<English>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</English>
+		<French>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</French>
+		<German>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</German>
+		<Italian>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</Italian>
+		<Spanish>Enemy ships stand off Tokyo. In 1945 the Navy hid midget submarines and Kaiten manned torpedoes in coves and caves along the coast to meet the invasion of the home islands: by August more than 200 Kairyu midgets alone had been delivered, most of them built at Yokosuka, and most were fitted with a warhead for suicide attacks. The invasion never came, and they never sailed against it. Here, three midgets slip out into Tokyo Bay.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MIDGET_TOKYO_1</Tag>
+		<English>Into the bay. (3 midget submarines in Tokyo.)</English>
+		<French>Into the bay. (3 midget submarines in Tokyo.)</French>
+		<German>Into the bay. (3 midget submarines in Tokyo.)</German>
+		<Italian>Into the bay. (3 midget submarines in Tokyo.)</Italian>
+		<Spanish>Into the bay. (3 midget submarines in Tokyo.)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPAN_CVL_CONVERSION_2</Tag>
 		<English>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</English>
 		<French>The Hiyo-class aircraft carriers were originally luxury liners before being acquired by the Imperial Japanese Navy in 1940 for conversion. Following the loss of four fleet carriers in the battle of Midway, the Hiyo-class constituted half of the IJN's main striking force (along with Shokaku and Zuikaku). However, the ships were slower and had smaller air groups than the purpose-built fleet carriers, and consequently were never as useful.[NEWLINE][NEWLINE]Work on one of these vessels is now finished, and we can add it to our naval arsenal.</French>
@@ -1067,5 +1131,206 @@
 		<German>German submarines arrive.</German>
 		<Italian>German submarines arrive.</Italian>
 		<Spanish>German submarines arrive.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_ULITHI_USA</Tag>
+		<English>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</English>
+		<French>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</French>
+		<German>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</German>
+		<Italian>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Italian>
+		<Spanish>American forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_USA</Tag>
+		<English>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</English>
+		<French>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</French>
+		<German>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</German>
+		<Italian>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Italian>
+		<Spanish>[TAB]American troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_USA_1</Tag>
+		<English>Naval Base Ulithi</English>
+		<French>Naval Base Ulithi</French>
+		<German>Naval Base Ulithi</German>
+		<Italian>Naval Base Ulithi</Italian>
+		<Spanish>Naval Base Ulithi</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_ULITHI_UK</Tag>
+		<English>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</English>
+		<French>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</French>
+		<German>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</German>
+		<Italian>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Italian>
+		<Spanish>British forces have occupied Ulithi Atoll and turned its lagoon into a forward fleet base.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_UK</Tag>
+		<English>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</English>
+		<French>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</French>
+		<German>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</German>
+		<Italian>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Italian>
+		<Spanish>[TAB]British troops have landed on Ulithi Atoll in the western Carolines. Its huge lagoon would become the largest fleet anchorage in the world, where the fast carriers could refuel and rearm far from Pearl Harbor. From Ulithi the fleet sailed for Leyte, Iwo Jima and Okinawa.[NEWLINE][NEWLINE]A Naval Air Station with three carrier squadrons is now based at Ulithi.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_ULITHI_UK_1</Tag>
+		<English>Naval Base Ulithi</English>
+		<French>Naval Base Ulithi</French>
+		<German>Naval Base Ulithi</German>
+		<Italian>Naval Base Ulithi</Italian>
+		<Spanish>Naval Base Ulithi</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_RABAUL</Tag>
+		<English>Japanese forces have taken Rabaul and are turning it into a fortress.</English>
+		<French>Japanese forces have taken Rabaul and are turning it into a fortress.</French>
+		<German>Japanese forces have taken Rabaul and are turning it into a fortress.</German>
+		<Italian>Japanese forces have taken Rabaul and are turning it into a fortress.</Italian>
+		<Spanish>Japanese forces have taken Rabaul and are turning it into a fortress.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RABAUL</Tag>
+		<English>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</English>
+		<French>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</French>
+		<German>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</German>
+		<Italian>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</Italian>
+		<Spanish>[TAB]Japanese troops have landed at Rabaul on New Britain and driven out its Allied defenders. Its fine harbour and airfields would make Rabaul Japan's greatest base in the South Pacific, home to the Eighth Fleet and hundreds of aircraft. From here Japanese forces struck at New Guinea, the Solomons and Guadalcanal. In time its tunnels held nearly 100,000 men, and the Allies chose to bypass it rather than storm it.[NEWLINE][NEWLINE]A Naval Air Station and two garrison units are now based at Rabaul.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RABAUL_1</Tag>
+		<English>Fortress Rabaul</English>
+		<French>Fortress Rabaul</French>
+		<German>Fortress Rabaul</German>
+		<Italian>Fortress Rabaul</Italian>
+		<Spanish>Fortress Rabaul</Spanish>
+	</TEXT>
+	<!-- WWII in the Pacific+ (Tigranes, build 27): quest "The Road to Myitkyina" -->
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_1</Tag>
+		<English>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</English>
+		<French>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</French>
+		<German>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</German>
+		<Italian>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</Italian>
+		<Spanish>In 1942 the Japanese cut the Burma Road, and on May 8 they seized Myitkyina, the railhead and airfield of northern Burma. Its fighters drove the American transports flying "the Hump" from Assam to Kunming onto a higher and far more dangerous route over the mountains.[PARAGRAPH:1]In December 1942 American engineers began cutting a new road from Ledo in Assam toward Burma, and every mile of it leads to Myitkyina. Whoever holds the town decides whether China is supplied by road and by the low air route, or kept on the thin lifeline over the Himalayas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_1</Tag>
+		<English>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</English>
+		<French>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</French>
+		<German>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</German>
+		<Italian>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</Italian>
+		<Spanish>The Road to Myitkyina[PARAGRAPH:1]You are tasked to take control of Myitkyina.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_HELP_1</Tag>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_DONE_ALLIES_1</Tag>
+		<English>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</English>
+		<French>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</French>
+		<German>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</German>
+		<Italian>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</Italian>
+		<Spanish>Congratulations! With Myitkyina in our hands, the road from Ledo can be pushed through to the Burma Road, and transports can fly the low route to Kunming.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_1</Tag>
+		<English>Push the road through to China.</English>
+		<French>Push the road through to China.</French>
+		<German>Push the road through to China.</German>
+		<Italian>Push the road through to China.</Italian>
+		<Spanish>Push the road through to China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1</Tag>
+		<English>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</English>
+		<French>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</French>
+		<German>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_CHINA_1</Tag>
+		<English>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</English>
+		<French>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</French>
+		<German>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</German>
+		<Italian>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</Italian>
+		<Spanish>The road from Ledo is open, and help for China can come by land and by the low air route. How should it be used?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_1</Tag>
+		<English>Bring X Force home.</English>
+		<French>Bring X Force home.</French>
+		<German>Bring X Force home.</German>
+		<Italian>Bring X Force home.</Italian>
+		<Spanish>Bring X Force home.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_1</Tag>
+		<English>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</English>
+		<French>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</French>
+		<German>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</German>
+		<Italian>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</Italian>
+		<Spanish>Receive 4 veteran [COLOR_UNIT_TEXT]Chinese Infantry[COLOR_REVERT] and 2 [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] at Kunming.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_2</Tag>
+		<English>Strengthen the Fourteenth Air Force.</English>
+		<French>Strengthen the Fourteenth Air Force.</French>
+		<German>Strengthen the Fourteenth Air Force.</German>
+		<Italian>Strengthen the Fourteenth Air Force.</Italian>
+		<Spanish>Strengthen the Fourteenth Air Force.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_2</Tag>
+		<English>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</English>
+		<French>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</French>
+		<German>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</German>
+		<Italian>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</Italian>
+		<Spanish>Receive 3 [COLOR_UNIT_TEXT]P-40s[COLOR_REVERT] at Kunming. All Chinese city defenses are restored.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_DONE_JAPAN_1</Tag>
+		<English>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</English>
+		<French>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</French>
+		<German>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</German>
+		<Italian>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</Italian>
+		<Spanish>Congratulations! Myitkyina holds. The enemy's road from Ledo ends in the jungle, and China, cut off, falls into disorder.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_1</Tag>
+		<English>Strike while China reels.</English>
+		<French>Strike while China reels.</French>
+		<German>Strike while China reels.</German>
+		<Italian>Strike while China reels.</Italian>
+		<Spanish>Strike while China reels.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_HELP_1</Tag>
+		<English>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</English>
+		<French>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</French>
+		<German>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</German>
+		<Italian>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</Italian>
+		<Spanish>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_MYITKYINA_DONE</Tag>
+		<English>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</English>
+		<French>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</French>
+		<German>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</German>
+		<Italian>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</Italian>
+		<Spanish>%s1_civ_adjective forces hold Myitkyina, the key to the road and the air route into China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FAIL_MYITKYINA</Tag>
+		<English>You have lost "The Road to Myitkyina"!</English>
+		<French>You have lost "The Road to Myitkyina"!</French>
+		<German>You have lost "The Road to Myitkyina"!</German>
+		<Italian>You have lost "The Road to Myitkyina"!</Italian>
+		<Spanish>You have lost "The Road to Myitkyina"!</Spanish>
 	</TEXT>
 </Civ4GameText>

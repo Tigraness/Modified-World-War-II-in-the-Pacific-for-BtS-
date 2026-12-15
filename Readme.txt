@@ -1,4 +1,18 @@
 =======================================
+WWII in the Pacific+
+=======================================
+
+Credits
+- Gaius Octavius: original author of "World War II in the Pacific" (his readme follows below)
+- Tigranes: lead developer of WWII in the Pacific+, rules, maps and testing
+- Claude (Anthropic's AI): co-developer; new rules, the rebuilt game DLL and its cloud build
+- Dale: author of Dale's Combat Mod (DCM). DCM 2.6 is the base of the new DLL, and its air bombing missions and ranged bombardment are Dale's work
+- Chuggi: Asian Worker (Modern) model, used for Chinese, Siamese and Korean workers (build 12)
+
+See "Complete List of New Features.txt" for everything that differs from standard BtS 3.19.
+
+
+=======================================
 World War II in the Pacific
 Public Beta 2 for Beyond the Sword 3.19
 =======================================
@@ -183,6 +197,7 @@ Credits & Special Thanks
 GeneralMatt
 dutchking
 asioasioasio
+Snake_B (PBY Catalina and Short Sunderland models; the Sunderland is the base of the H8K Emily)
 Dale
 Snafusmith
 Wolfshanze
@@ -199,10 +214,13 @@ Shqype
 snipperrabbit
 fk2006
 SirLamphead
+Leoreth (rubber resource art from Dawn of Civilization)
 The Hearts of Iron 2 CORE Project
 The Pacific War Online Encyclopedia by Kent G. Budge
 WWII Orders of Battle by Dr. Leo Niehorster
 Civ 4 Desert War and Road to War teams
+seZereth (flame spray effect) and AlazkanAssassin (flamethrower unit and sound fix), CivFanatics flamethrower thread: Zippo flame tank, build 28
+Jarmrik (LVT(A)-1 and Type 3 Ka-Chi amphibious tank models), CivFanatics: 1945 marines, build 28
 
 
 ======================
@@ -251,3 +269,6 @@ Increased evasion chance of torpedo and dive bombers
 Submarines now do flank attacks against carriers and transports
 Kawasaki no longer provides free oil
 Removed an exploit where planes could conduct port strikes without first doing a recon of the target
+
+Event photos (WWII in the Pacific+): Naval Base Ulithi - "Murderers' Row", US Navy photo 80-G-294131, National Archives, public domain. Fortress Rabaul - Zeros at a Rabaul airfield, 1942, Japanese wartime photo, public domain.
+Event photos (build 26): Shinano - sea trials, 11 November 1944, photo by Hiroshi Arakawa, Kure Maritime History Science Museum (Yamato Museum) PG070856, public domain in Japan. Midget submarine raids - HA-19 aground off Oahu, U.S. Naval History and Heritage Command NH 91331; midget submarine raised from Sydney Harbour, June 1942, photo by R. N. Keam; HMS Ramillies off Diego Suarez, Imperial War Museum A 8858. All public domain. The Ko-hyoteki button uses the same HA-19 photo.

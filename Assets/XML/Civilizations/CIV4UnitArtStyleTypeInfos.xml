@@ -10,11 +10,19 @@
 			<Type>UNIT_ARTSTYLE_ASIAN</Type>
 			<StyleUnits>
 				<StyleUnit>
+					<UnitType>UNIT_WORKER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -41,6 +49,19 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MARINE_3</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI_45</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_KASHI_45</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI_45</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -49,9 +70,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKERMODERN</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKERMODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -62,9 +83,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKERMODERN</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKERMODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -75,9 +96,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_MIDDLE_EAST</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKERMODERN</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MIDDLE_EAST</MiddleArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKERMODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -88,9 +109,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_SOUTH_AMERICA</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKERMODERN</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_SOUTH_AMERICA</MiddleArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKERMODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -101,9 +122,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKERMODERN</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKERMODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -162,9 +183,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_UK</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_UK</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_UK</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -279,17 +300,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ROC_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -348,41 +369,41 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN_MODERN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_CHINESE_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_CHINESE_INFANTRY_2</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_43</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_43</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_43</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_CHINESE_INFANTRY_3</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_45</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_45</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_NEW_CHINESE_INFANTRY_45</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -425,9 +446,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_GREY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_GREY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_GREY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -441,9 +462,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_2</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_FUKKAKU</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_FUKKAKU</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_FUKKAKU</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -478,6 +499,19 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_LANGLEY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MARINE_3</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI_45</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_KASHI_45</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_KASHI_45</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -486,9 +520,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_GREY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_GREY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_GREY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -587,9 +621,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_UK</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_UK</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_UK</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -672,9 +706,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_INDIAN_INFANTRY_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>

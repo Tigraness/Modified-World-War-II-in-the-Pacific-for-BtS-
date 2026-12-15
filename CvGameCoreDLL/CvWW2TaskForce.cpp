@@ -1,0 +1,5133 @@
+// CvWW2TaskForce.cpp
+// WWII in the Pacific+ (Tigranes, build 24): AI task forces.
+//
+// A task force is a fixed group of ships of one AI nation: a few of each warship class (carrier, battleship,
+// cruiser, destroyer), submarines sailing ahead, and up to four assault transports with troops. It forms in a
+// staging port, sails as one stack to the water tile next to its target, bombards for two or three turns while
+// its carrier planes strike (the troops stay aboard), then lands: Marines (Amphibious promotion) attack from the
+// ships, the other troops land on the tile next to the target and attack from the shore. When the target falls
+// it picks the next one; when the troops are spent, the turn limit passes or half its warships are gone, it goes
+// back to the staging port and forms again. Badly damaged ships leave it to repair and join again later.
+//
+// Targets: enemy coastal cities in the same sea, scored by victory city, Japan's oil cities, distance, the
+// defenders seen there (an easy target close by is never passed by), the target of the US task force for its
+// Allies, and air cover (a carrier fighter aboard, or an own land-based fighter in range). Chosen by weighted
+// chance among the best three. Unseen targets are allowed (sailing blind).
+//
+// Cost: the nation's update loops its units once a turn per forming task force (recruiting and loading), and
+// scores the enemy cities only when a task force needs a target. Every ship move pushes a mission or a skip, so
+// the group loop cannot spin; the engine's 100-step guard stays as the last net.
+
+#include "CvGameCoreDLL.h"
+#include "CvPlayerAI.h"
+#include "CvUnitAI.h"
+#include "CvTeamAI.h"
+#include "CvMap.h"
+#include "CvArea.h"
+#include "CvPlot.h"
+#include "CvCity.h"
+#include "CvGlobals.h"
+#include "CvGameAI.h"
+#include "CvGameCoreUtils.h"
+#include "CvInfos.h"
+#include "CvSelectionGroup.h"
+#include "CvDLLInterfaceIFaceBase.h"
+#include "FProfiler.h"
+
+enum WW2ShipClass
+{
+	WW2SHIP_NONE = 0,
+	WW2SHIP_CARRIER,
+	WW2SHIP_BATTLESHIP,
+	WW2SHIP_CRUISER,
+	WW2SHIP_DESTROYER,
+	WW2SHIP_SUB,
+	WW2SHIP_TRANSPORT,
+	NUM_WW2SHIP_CLASSES
+};
+
+static const char* s_aszWW2ShipClass[NUM_WW2SHIP_CLASSES] = { "none", "CV", "BB", "CA", "DD", "SS", "AP" };
+
+static int ww2Define(const char* szName, int iDefault)
+{
+	int iValue = GC.getDefineINT(szName);
+	return (iValue > 0) ? iValue : iDefault;
+}
+
+// the class of a ship for task force purposes (NONE for work boats, mine ships and anything else)
+static int ww2ShipClass(const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_SEA)
+	{
+		return WW2SHIP_NONE;
+	}
+	switch (pUnit->getUnitInfo().getDefaultUnitAIType())
+	{
+	case UNITAI_ATTACK_SEA:
+	case UNITAI_RESERVE_SEA:
+	case UNITAI_ESCORT_SEA:
+	case UNITAI_CARRIER_SEA:
+	case UNITAI_ASSAULT_SEA:
+		break;
+	default:
+		return WW2SHIP_NONE;
+	}
+	bool bInvisible = (pUnit->getInvisibleType() != NO_INVISIBLE);
+	if (pUnit->cargoSpace() > 0 && pUnit->domainCargo() == DOMAIN_LAND && !bInvisible)
+	{
+		return WW2SHIP_TRANSPORT;
+	}
+	if (!pUnit->canFight())
+	{
+		return WW2SHIP_NONE;
+	}
+	if (bInvisible)
+	{
+		return WW2SHIP_SUB;
+	}
+	if (pUnit->cargoSpace() > 0 && pUnit->domainCargo() == DOMAIN_AIR)
+	{
+		return WW2SHIP_CARRIER;
+	}
+	int iBombard = pUnit->getUnitInfo().getBombardRate();
+	if (iBombard >= 14)
+	{
+		return WW2SHIP_BATTLESHIP;
+	}
+	if (iBombard >= 8)
+	{
+		return WW2SHIP_CRUISER;
+	}
+	return WW2SHIP_DESTROYER;
+}
+
+static bool ww2IsWarship(int iClass)
+{
+	return iClass == WW2SHIP_CARRIER || iClass == WW2SHIP_BATTLESHIP || iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_DESTROYER;
+}
+
+static bool ww2IsInterceptor(const CvUnit* pUnit)
+{
+	return pUnit->getDomainType() == DOMAIN_AIR && pUnit->getUnitInfo().getInterceptionProbability() > 0;
+}
+
+// the land units a task force carries: attack, city attack and counter units (no artillery, no garrison)
+static bool ww2IsLandingTroop(const CvUnit* pUnit)
+{
+	if (pUnit->getDomainType() != DOMAIN_LAND || !pUnit->canFight())
+	{
+		return false;
+	}
+	switch (pUnit->AI_getUnitAIType())
+	{
+	case UNITAI_ATTACK:
+	case UNITAI_ATTACK_CITY:
+	case UNITAI_COUNTER:
+		return true;
+	default:
+		return false;
+	}
+}
+
+static CvPlot* ww2Plot(int iIndex)
+{
+	return (iIndex >= 0) ? GC.getMapINLINE().plotByIndexINLINE(iIndex) : NULL;
+}
+
+static int ww2PlotIndex(const CvPlot* pPlot)
+{
+	return (pPlot != NULL) ? GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE()) : -1;
+}
+
+static const char* ww2StateName(int iState)
+{
+	switch (iState)
+	{
+	case WW2TF_FORMING: return "forming";
+	case WW2TF_SAILING: return "sailing";
+	case WW2TF_SOFTENING: return "softening";
+	case WW2TF_LANDING: return "landing";
+	case WW2TF_RETURNING: return "returning";
+	default: return "?";
+	}
+}
+
+// "CIVILIZATION_JAPAN:32;CIVILIZATION_AMERICA:0" -> the turn this civilization starts using task forces, -1 never
+static int ww2TaskForceStartTurn(CivilizationTypes eCiv)
+{
+	static bool bInit = false;
+	static std::vector<std::pair<int, int> > s_aCivTurns;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szList = GC.getDefineSTRING("WW2_AI_TASKFORCE_CIVS");
+		if (szList != NULL)
+		{
+			CvString szAll(szList);
+			std::string sAll(szAll.GetCString());
+			size_t iPos = 0;
+			while (iPos < sAll.size())
+			{
+				size_t iEnd = sAll.find(';', iPos);
+				if (iEnd == std::string::npos)
+				{
+					iEnd = sAll.size();
+				}
+				std::string sItem = sAll.substr(iPos, iEnd - iPos);
+				size_t iColon = sItem.find(':');
+				std::string sCiv = (iColon == std::string::npos) ? sItem : sItem.substr(0, iColon);
+				int iTurn = (iColon == std::string::npos) ? 0 : atoi(sItem.substr(iColon + 1).c_str());
+				int iCiv = GC.getInfoTypeForString(sCiv.c_str());
+				if (iCiv >= 0)
+				{
+					s_aCivTurns.push_back(std::make_pair(iCiv, iTurn));
+				}
+				iPos = iEnd + 1;
+			}
+		}
+	}
+	for (size_t i = 0; i < s_aCivTurns.size(); i++)
+	{
+		if (s_aCivTurns[i].first == (int)eCiv)
+		{
+			return s_aCivTurns[i].second;
+		}
+	}
+	return -1;
+}
+
+// "74,33" -> plot index, -1 if not set
+static int ww2DefinePlot(const char* szName)
+{
+	const char* szText = GC.getDefineSTRING(szName);
+	if (szText == NULL)
+	{
+		return -1;
+	}
+	int iX = -1, iY = -1;
+	if (sscanf(szText, "%d,%d", &iX, &iY) != 2)
+	{
+		return -1;
+	}
+	CvPlot* pPlot = GC.getMapINLINE().plot(iX, iY);
+	return (pPlot != NULL) ? ww2PlotIndex(pPlot) : -1;
+}
+
+// counts of a task force's ships in one place (pAt NULL: anywhere)
+struct WW2TaskForceCount
+{
+	int aiClass[NUM_WW2SHIP_CLASSES];
+	int iTroops;		// land units aboard its transports
+	int iCapacity;		// land cargo room of its transports
+	int iFighters;		// interceptors aboard its carriers
+	int iPlanes;		// all planes aboard its carriers
+	std::vector<std::pair<int, int> > aiPlaneTypes; // build 26: (unit type, number) of the planes aboard, for the log
+	WW2TaskForceCount() : iTroops(0), iCapacity(0), iFighters(0), iPlanes(0)
+
+	{
+		for (int i = 0; i < NUM_WW2SHIP_CLASSES; i++)
+		{
+			aiClass[i] = 0;
+		}
+	}
+	int warships() const
+	{
+		return aiClass[WW2SHIP_CARRIER] + aiClass[WW2SHIP_BATTLESHIP] + aiClass[WW2SHIP_CRUISER] + aiClass[WW2SHIP_DESTROYER];
+	}
+};
+
+static void ww2CountTaskForce(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvSelectionGroup* pOnlyGroup, WW2TaskForceCount& kCount)
+{
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL)
+		{
+			continue;
+		}
+		int iClass = ww2ShipClass(pUnit);
+		if (pOnlyGroup != NULL && pUnit->getGroup() != pOnlyGroup && iClass != WW2SHIP_SUB)
+		{
+			continue;
+		}
+		kCount.aiClass[iClass]++;
+		if (iClass == WW2SHIP_TRANSPORT)
+		{
+			kCount.iCapacity += pUnit->cargoSpace();
+			kCount.iTroops += pUnit->getCargo();
+		}
+		else if (iClass == WW2SHIP_CARRIER && pUnit->hasCargo())
+		{
+			std::vector<CvUnit*> aCargo;
+			pUnit->getCargoUnits(aCargo);
+			for (size_t j = 0; j < aCargo.size(); j++)
+			{
+				kCount.iPlanes++;
+				if (ww2IsInterceptor(aCargo[j]))
+				{
+					kCount.iFighters++;
+				}
+				bool bFound = false;
+				for (size_t k = 0; k < kCount.aiPlaneTypes.size() && !bFound; k++)
+				{
+					if (kCount.aiPlaneTypes[k].first == (int)aCargo[j]->getUnitType())
+					{
+						kCount.aiPlaneTypes[k].second++;
+						bFound = true;
+					}
+				}
+				if (!bFound)
+				{
+					kCount.aiPlaneTypes.push_back(std::make_pair((int)aCargo[j]->getUnitType(), 1));
+				}
+			}
+		}
+	}
+}
+
+static CvString ww2CountText(const WW2TaskForceCount& kCount)
+{
+	CvString szText;
+	szText.Format("%d warships (%d CV, %d BB, %d CA, %d DD), %d SS, %d transports with %d of %d troops, %d planes (%d fighters)",
+		kCount.warships(), kCount.aiClass[WW2SHIP_CARRIER], kCount.aiClass[WW2SHIP_BATTLESHIP], kCount.aiClass[WW2SHIP_CRUISER],
+		kCount.aiClass[WW2SHIP_DESTROYER], kCount.aiClass[WW2SHIP_SUB], kCount.aiClass[WW2SHIP_TRANSPORT], kCount.iTroops,
+		kCount.iCapacity, kCount.iPlanes, kCount.iFighters);
+	// build 26 (Tigran: the Kido Butai line said "0 fighters" with 18 planes): name the planes aboard, the
+	// fighters being those with an interception chance (the A6M Zeros), so the count can be checked
+	for (size_t k = 0; k < kCount.aiPlaneTypes.size(); k++)
+	{
+		const CvUnitInfo& kInfo = GC.getUnitInfo((UnitTypes)kCount.aiPlaneTypes[k].first);
+		CvString szType;
+		szType.Format("%s%d %S%s", (k == 0) ? ": " : ", ", kCount.aiPlaneTypes[k].second, kInfo.getDescription(),
+			(kInfo.getInterceptionProbability() > 0) ? " (fighter)" : "");
+		szText += szType;
+	}
+	return szText;
+
+}
+
+static CvString ww2CityText(const CvPlot* pPlot)
+{
+	CvString szText;
+	if (pPlot == NULL)
+	{
+		szText = "none";
+	}
+	else if (pPlot->getPlotCity() != NULL)
+	{
+		szText.Format("%S (%d,%d)", CvWString(pPlot->getPlotCity()->getName()).GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
+	else
+	{
+		szText.Format("(%d,%d)", pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
+	return szText;
+}
+
+// visible enemy defenders in a plot, -1 if the plot is not visible to this team
+static int ww2SeenDefenders(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (!pPlot->isVisible(eTeam, false))
+	{
+		return -1;
+	}
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canDefend()
+			&& atWar(pLoopUnit->getTeam(), eTeam) && !pLoopUnit->isInvisible(eTeam, false))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// build 26: the strength of the troops aboard the task force's transports, and of the defenders the team sees in
+// the target (with the city's and the tile's defense bonuses, so the bombardment counts); -1 when not seen
+static int ww2TroopStrength(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF)
+{
+	int iStrength = 0;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT || !pUnit->hasCargo())
+		{
+			continue;
+		}
+		std::vector<CvUnit*> aCargo;
+		pUnit->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (aCargo[j]->getDomainType() == DOMAIN_LAND && aCargo[j]->canAttack())
+			{
+				iStrength += aCargo[j]->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+	return iStrength;
+}
+
+static int ww2DefenderStrength(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (!pPlot->isVisible(eTeam, false))
+	{
+		return -1;
+	}
+	int iStrength = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canDefend()
+			&& atWar(pLoopUnit->getTeam(), eTeam) && !pLoopUnit->isInvisible(eTeam, false))
+		{
+			iStrength += pLoopUnit->currCombatStr(pPlot, NULL);
+		}
+	}
+	return iStrength;
+}
+
+static bool ww2HasEnemyUnit(const CvPlot* pPlot, PlayerTypes ePlayer)
+
+{
+	return pPlot->isVisibleEnemyUnit(ePlayer);
+}
+
+// the best water tile next to the target for the stack, and the land tile next to both for the troops
+static bool ww2PickApproach(const CvPlayerAI& kPlayer, const CvPlot* pTarget, int iWaterArea, const CvPlot* pFrom, int& iBombardPlot, int& iLandingPlot)
+{
+	iBombardPlot = -1;
+	iLandingPlot = -1;
+	int iBestValue = MIN_INT;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pWater = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		if (pWater == NULL || !pWater->isWater() || pWater->getArea() != iWaterArea || pWater->isImpassable())
+		{
+			continue;
+		}
+		if (ww2HasEnemyUnit(pWater, kPlayer.getID()))
+		{
+			continue;
+		}
+		int iValue = 0;
+		CvPlot* pBestLand = NULL;
+		int iBestLand = MIN_INT;
+		for (int iJ = 0; iJ < NUM_DIRECTION_TYPES; iJ++)
+		{
+			CvPlot* pLand = plotDirection(pWater->getX_INLINE(), pWater->getY_INLINE(), (DirectionTypes)iJ);
+			if (pLand == NULL || pLand->isWater() || pLand->isCity() || pLand->isImpassable() || pLand == pTarget)
+			{
+				continue;
+			}
+			if (stepDistance(pLand->getX_INLINE(), pLand->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) != 1)
+			{
+				continue;
+			}
+			if (ww2HasEnemyUnit(pLand, kPlayer.getID()))
+			{
+				continue;
+			}
+			int iLand = pLand->defenseModifier(kPlayer.getTeam(), false);
+			if (iLand > iBestLand)
+			{
+				iBestLand = iLand;
+				pBestLand = pLand;
+			}
+		}
+		if (pBestLand != NULL)
+		{
+			iValue += 1000 + iBestLand;
+		}
+		if (pFrom != NULL)
+		{
+			iValue -= 10 * plotDistance(pFrom->getX_INLINE(), pFrom->getY_INLINE(), pWater->getX_INLINE(), pWater->getY_INLINE());
+		}
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			iBombardPlot = ww2PlotIndex(pWater);
+			iLandingPlot = ww2PlotIndex(pBestLand);
+		}
+	}
+	return iBombardPlot >= 0;
+}
+
+// does the city touch this water area?
+static bool ww2CityOnWater(const CvCity* pCity, int iWaterArea)
+{
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacent = plotDirection(pCity->getX_INLINE(), pCity->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacent != NULL && pAdjacent->isWater() && pAdjacent->getArea() == iWaterArea)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// build 27: the sea a ship is on. A ship in port (or in a fort) stands on a land tile, whose area is the island or
+// continent, not the sea. Build 24-26 compared such areas with seas in a few places, so ships in port were left out:
+// the Kido Butai never collected its waiting fast transports (build 26, 5 of 5 games), and ships in port were not
+// counted or recruited for a task force. For a land tile this is its largest neighbouring sea (a city's waterArea).
+static int ww2SeaArea(const CvPlot* pPlot)
+{
+	if (pPlot == NULL)
+	{
+		return -1;
+	}
+	if (pPlot->isWater())
+	{
+		return pPlot->getArea();
+	}
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity != NULL)
+	{
+		return (pCity->waterArea() != NULL) ? pCity->waterArea()->getID() : -1;
+	}
+	int iBest = -1;
+	int iBestSize = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacent = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacent != NULL && pAdjacent->isWater() && pAdjacent->area() != NULL && pAdjacent->area()->getNumTiles() > iBestSize)
+		{
+			iBestSize = pAdjacent->area()->getNumTiles();
+			iBest = pAdjacent->getArea();
+		}
+	}
+	return iBest;
+}
+
+// build 27: is a ship on this plot on that sea (at sea in it, or in a port or fort touching it)?
+static bool ww2PlotOnSea(const CvPlot* pPlot, int iWaterArea)
+{
+	if (pPlot == NULL || iWaterArea < 0)
+	{
+		return false;
+	}
+	if (pPlot->isWater())
+	{
+		return pPlot->getArea() == iWaterArea;
+	}
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacent = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacent != NULL && pAdjacent->isWater() && pAdjacent->getArea() == iWaterArea)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// player side
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+bool CvPlayerAI::AI_ww2UsesTaskForces() const
+{
+	if (isHuman() || isBarbarian() || !isAlive())
+	{
+		return false;
+	}
+	int iStart = ww2TaskForceStartTurn(getCivilizationType());
+	return iStart >= 0 && GC.getGameINLINE().getGameTurn() >= iStart;
+}
+
+int CvPlayerAI::AI_ww2NumTaskForces() const
+{
+	return (int)m_aWW2TaskForces.size();
+}
+
+CvWW2TaskForce* CvPlayerAI::AI_ww2TaskForceAt(int iIndex)
+{
+	return (iIndex >= 0 && iIndex < (int)m_aWW2TaskForces.size()) ? &m_aWW2TaskForces[iIndex] : NULL;
+}
+
+const CvWW2TaskForce* CvPlayerAI::AI_ww2TaskForceAt(int iIndex) const
+{
+	return (iIndex >= 0 && iIndex < (int)m_aWW2TaskForces.size()) ? &m_aWW2TaskForces[iIndex] : NULL;
+}
+
+int CvPlayerAI::AI_ww2TaskForceIndex(const CvUnit* pUnit) const
+{
+	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || m_aWW2TaskForces.empty())
+	{
+		return -1;
+	}
+	int iID = pUnit->getID();
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		const std::vector<int>& aiMembers = m_aWW2TaskForces[i].aiMembers;
+		for (size_t j = 0; j < aiMembers.size(); j++)
+		{
+			if (aiMembers[j] == iID)
+			{
+				return (int)i;
+			}
+		}
+	}
+	return -1;
+}
+
+void CvPlayerAI::AI_ww2TaskForceLog(const CvWW2TaskForce& kTF, const char* szText) const
+{
+	CvString szLine;
+	szLine.Format("Turn %d (%s) %S TF%d [%s]: %s\n", GC.getGameINLINE().getGameTurn(),
+		GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+		getCivilizationShortDescription(), kTF.iID, ww2StateName(kTF.iState), szText);
+	gDLL->logMsg("WW2_TaskForce.log", szLine);
+}
+
+// a forming task force short of troops: its staging port (in this sea, if given)
+CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
+{
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		const CvWW2TaskForce& kTF = m_aWW2TaskForces[i];
+		if (kTF.iState != WW2TF_FORMING || kTF.iTargetPlot < 0)
+		{
+			continue;
+		}
+		CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+		CvCity* pPort = (pStaging != NULL) ? pStaging->getPlotCity() : NULL;
+		if (pPort == NULL || pPort->getOwnerINLINE() != getID())
+		{
+			continue;
+		}
+		if (pWaterArea != NULL && !ww2CityOnWater(pPort, pWaterArea->getID()))
+		{
+			continue;
+		}
+		WW2TaskForceCount kCount;
+		ww2CountTaskForce(*this, kTF, NULL, kCount);
+		int iWaiting = 0;
+		CLLNode<IDInfo>* pUnitNode = pStaging->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pStaging->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+			{
+				iWaiting++;
+			}
+		}
+		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * ww2Define("WW2_AI_TF_TRANSPORTS", 4);
+		if (kCount.iTroops + iWaiting < iWanted)
+		{
+			return pPort;
+		}
+	}
+	return NULL;
+}
+
+// where AI landing troops are flown: a forming task force's port, then (Japan) the city nearest the army focus
+// (Port Moresby), then (US) the build 21 front port
+CvCity* CvPlayerAI::AI_ww2TroopFront() const
+{
+	CvCity* pPort = AI_ww2TaskForceTroopPort();
+	if (pPort != NULL)
+	{
+		return pPort;
+	}
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN");
+	}
+	if (s_iJapan >= 0 && getCivilizationType() == (CivilizationTypes)s_iJapan && AI_ww2UsesTaskForces())
+	{
+		CvPlot* pFocus = ww2Plot(ww2DefinePlot("WW2_AI_JAPAN_ARMY_FOCUS"));
+		if (pFocus != NULL && pFocus->getPlotCity() != NULL && atWar(pFocus->getTeam(), getTeam()))
+		{
+			int iRange = ww2Define("WW2_AI_JAPAN_ARMY_FOCUS_RANGE", 8);
+			CvCity* pBest = NULL;
+			int iBestDistance = MAX_INT;
+			int iLoop;
+			for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+			{
+				int iDistance = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pFocus->getX_INLINE(), pFocus->getY_INLINE());
+				if (iDistance <= iRange && iDistance < iBestDistance)
+				{
+					iBestDistance = iDistance;
+					pBest = pLoopCity;
+				}
+			}
+			if (pBest != NULL)
+			{
+				return pBest;
+			}
+		}
+	}
+	if (AI_isWW2America())
+	{
+		return AI_ww2FrontStaging();
+	}
+	return NULL;
+}
+
+namespace
+{
+	struct WW2TargetChoice
+	{
+		int iScore;
+		int iTarget;
+		int iStaging;
+		int iWaterArea;
+	};
+	bool operator<(const WW2TargetChoice& a, const WW2TargetChoice& b)
+	{
+		return a.iScore > b.iScore; // best first
+	}
+}
+
+// picks a target for task force iIndex. pFrom: the stack's position when it picks from sea (keeps its staging
+// port), NULL when it picks from port (the staging port is chosen with the target). Returns false if none.
+// Build 26: iExclude, a target plot it must not pick (the one whose defenses held); iMaxRange, a shorter reach
+// than WW2_AI_TF_MAX_RANGE (a nearer target); bLogOnly, only the line on why no new task force could form
+// (the AI US's every turn, the task force itself is not changed).
+static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom, bool bNeedPool, int iExclude = -1, int iRangeLimit = -1, bool bLogOnly = false)
+{
+	PROFILE_FUNC();
+
+	CvWW2TaskForce& kTF = *kPlayer.AI_ww2TaskForceAt(iIndex);
+	TeamTypes eTeam = kPlayer.getTeam();
+	int iMaxRange = ww2Define("WW2_AI_TF_MAX_RANGE", 40);
+	if (iRangeLimit > 0)
+	{
+		iMaxRange = std::min(iMaxRange, iRangeLimit);
+	}
+	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+
+	// own staging ports: coastal cities on a real sea, not threatened
+	std::vector<CvCity*> apPorts;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		CvArea* pWater = pLoopCity->waterArea();
+		if (pWater != NULL && pWater->getNumTiles() >= 40 && kPlayer.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0
+			&& !kPlayer.AI_ww2IsUSMainland(pLoopCity)) // build 27d: AI US task forces form at the hub or further west
+		{
+			apPorts.push_back(pLoopCity);
+		}
+	}
+	CvPlot* pOldStaging = ww2Plot(kTF.iStagingPlot);
+	if (pFrom != NULL && (pOldStaging == NULL || pOldStaging->getPlotCity() == NULL || pOldStaging->getOwnerINLINE() != kPlayer.getID()))
+	{
+		return false;
+	}
+
+	// own planes that give air cover: interceptors in cities (land based), and fighters aboard carriers
+	std::vector<std::pair<CvPlot*, int> > aCover; // (base, range)
+	std::vector<int> aiCarrierAreas; // water areas with a carrier that carries a fighter
+	std::vector<std::pair<CvPlot*, int> > aPool; // (plot, class) ships free to join
+	// build 25: a free carrier near the port counts as air cover when one of our land-based fighters can fly
+	// to the port in one move (ww2BringFighters puts it aboard while the task force forms). In build 24 the
+	// Allied carriers sat in port with no fighter aboard, so no Allied task force formed before turn 86.
+	std::vector<CvPlot*> apPoolCarriers;
+	CvUnit* pLoopUnit;
+	for (pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (ww2IsInterceptor(pLoopUnit))
+		{
+			CvUnit* pCarrier = pLoopUnit->getTransportUnit();
+			if (pCarrier != NULL)
+			{
+				int iArea = ww2SeaArea(pCarrier->plot()); // build 27: its sea, also in port
+				if (std::find(aiCarrierAreas.begin(), aiCarrierAreas.end(), iArea) == aiCarrierAreas.end())
+				{
+					aiCarrierAreas.push_back(iArea);
+				}
+			}
+			else if (pLoopUnit->plot()->isCity())
+			{
+				aCover.push_back(std::make_pair(pLoopUnit->plot(), pLoopUnit->airRange()));
+			}
+			continue;
+		}
+		if (bNeedPool && pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo())
+		{
+			int iClass = ww2ShipClass(pLoopUnit);
+			if (iClass != WW2SHIP_NONE && iClass != WW2SHIP_SUB && kPlayer.AI_ww2TaskForceIndex(pLoopUnit) < 0)
+			{
+				if (iClass != WW2SHIP_TRANSPORT || (pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA && !kPlayer.AI_ww2USIsShuttle(pLoopUnit))) // build 27d: no shuttles (build 28: nor forward shuttles)
+				{
+					aPool.push_back(std::make_pair(pLoopUnit->plot(), iClass));
+				}
+				if (iClass == WW2SHIP_CARRIER)
+				{
+					apPoolCarriers.push_back(pLoopUnit->plot());
+				}
+			}
+		}
+	}
+
+	// targets the other task forces of this nation and its team's US task force are after
+	std::vector<int> aiOwnTargets;
+	for (int i = 0; i < kPlayer.AI_ww2NumTaskForces(); i++)
+	{
+		if (i != iIndex && kPlayer.AI_ww2TaskForceAt(i)->iTargetPlot >= 0)
+		{
+			aiOwnTargets.push_back(kPlayer.AI_ww2TaskForceAt(i)->iTargetPlot);
+		}
+	}
+	std::vector<int> aiLeaderTargets;
+	if (!kPlayer.AI_isWW2America())
+	{
+		for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+		{
+			CvPlayerAI& kAlly = GET_PLAYER((PlayerTypes)iP);
+			if (kAlly.isAlive() && kAlly.getTeam() == eTeam && kAlly.getID() != kPlayer.getID() && kAlly.AI_isWW2America())
+			{
+				for (int i = 0; i < kAlly.AI_ww2NumTaskForces(); i++)
+				{
+					if (kAlly.AI_ww2TaskForceAt(i)->iTargetPlot >= 0 && kAlly.AI_ww2TaskForceAt(i)->iState != WW2TF_RETURNING)
+					{
+						aiLeaderTargets.push_back(kAlly.AI_ww2TaskForceAt(i)->iTargetPlot);
+					}
+				}
+			}
+		}
+	}
+
+	int iMinWarships = ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4);
+	std::vector<WW2TargetChoice> aChoices;
+	int iEnemyCities = 0, iNoPort = 0, iTooFar = 0, iNoPool = 0, iNoCover = 0; // build 25: why no new task force
+	int iBestPoolWarships = 0, iBestPoolTransports = 0; // build 26: the most free ships found near one port
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), eTeam))
+		{
+			continue;
+		}
+		int iCityLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iCityLoop); pCity != NULL; pCity = kEnemy.nextCity(&iCityLoop))
+		{
+			CvPlot* pCityPlot = pCity->plot();
+			if (!pCityPlot->isRevealed(eTeam, false) || !pCityPlot->isCoastalLand())
+			{
+				continue;
+			}
+			iEnemyCities++;
+			// nearest port in the same sea (from sea: the stack's position and its own port's sea)
+			CvCity* pBestPort = NULL;
+			int iBestDistance = MAX_INT;
+			int iBestArea = -1;
+			if (pFrom != NULL)
+			{
+				int iArea = ww2SeaArea(pFrom); // build 27: its sea, also in port
+				if (ww2CityOnWater(pCity, iArea))
+				{
+					pBestPort = pOldStaging->getPlotCity();
+					iBestDistance = plotDistance(pFrom->getX_INLINE(), pFrom->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+					iBestArea = iArea;
+				}
+			}
+			else
+			{
+				for (size_t k = 0; k < apPorts.size(); k++)
+				{
+					int iArea = apPorts[k]->waterArea()->getID();
+					if (!ww2CityOnWater(pCity, iArea))
+					{
+						continue;
+					}
+					int iDistance = plotDistance(apPorts[k]->getX_INLINE(), apPorts[k]->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+					if (iDistance < iBestDistance)
+					{
+						iBestDistance = iDistance;
+						pBestPort = apPorts[k];
+						iBestArea = iArea;
+					}
+				}
+			}
+			if (pBestPort == NULL || iBestDistance > iMaxRange)
+			{
+				if (pBestPort == NULL)
+				{
+					iNoPort++;
+				}
+				else
+				{
+					iTooFar++;
+				}
+				continue;
+			}
+			int iTargetIndex = ww2PlotIndex(pCityPlot);
+			if (std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() || iTargetIndex == iExclude)
+			{
+				continue; // another task force of ours is on it (build 26: or its defenses just held)
+			}
+
+			// enough free ships near this port to form (new task forces only)
+			if (bNeedPool)
+			{
+				int iWarships = 0;
+				int iTransports = 0;
+				for (size_t k = 0; k < aPool.size(); k++)
+				{
+					if (ww2PlotOnSea(aPool[k].first, iBestArea)	// build 27: ships in port count too
+						&& plotDistance(aPool[k].first->getX_INLINE(), aPool[k].first->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= iRecruitRange)
+					{
+						if (aPool[k].second == WW2SHIP_TRANSPORT)
+						{
+							iTransports++;
+						}
+						else
+						{
+							iWarships++;
+						}
+					}
+				}
+				if (iWarships + iTransports > iBestPoolWarships + iBestPoolTransports)
+				{
+					iBestPoolWarships = iWarships;
+					iBestPoolTransports = iTransports;
+				}
+				if (iWarships < iMinWarships || iTransports < 2)
+				{
+					iNoPool++;
+					continue;
+				}
+
+			}
+			// air cover: a fighter on a carrier in this sea, or an own land-based fighter in range of the target
+			bool bLandCover = false;
+			for (size_t k = 0; k < aCover.size() && !bLandCover; k++)
+			{
+				if (plotDistance(aCover[k].first->getX_INLINE(), aCover[k].first->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) <= aCover[k].second)
+				{
+					bLandCover = true;
+				}
+			}
+			bool bCarrierCover = (std::find(aiCarrierAreas.begin(), aiCarrierAreas.end(), iBestArea) != aiCarrierAreas.end());
+			if (!bCarrierCover && bNeedPool)
+			{
+				// build 25: a free carrier near the port, and a land-based fighter that can fly to the port
+				bool bPoolCarrier = false;
+				for (size_t k = 0; k < apPoolCarriers.size() && !bPoolCarrier; k++)
+				{
+					bPoolCarrier = (ww2PlotOnSea(apPoolCarriers[k], iBestArea)
+						&& plotDistance(apPoolCarriers[k]->getX_INLINE(), apPoolCarriers[k]->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= iRecruitRange);
+				}
+				for (size_t k = 0; k < aCover.size() && bPoolCarrier && !bCarrierCover; k++)
+				{
+					bCarrierCover = (plotDistance(aCover[k].first->getX_INLINE(), aCover[k].first->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= aCover[k].second);
+				}
+			}
+			if (!bLandCover && !bCarrierCover)
+			{
+				iNoCover++;
+				continue;
+			}
+			int iScore = 1000;
+			if (pCity->isWW2Objective())
+			{
+				iScore += 600;
+			}
+			else if (pCity->isWW2InvasionObjective(kPlayer.getID()))
+			{
+				iScore += 300;
+			}
+			iScore -= 12 * iBestDistance;
+			int iSeen = ww2SeenDefenders(pCityPlot, eTeam);
+			if (iSeen < 0)
+			{
+				iScore -= 100; // unseen: sailing blind is allowed
+			}
+			else
+			{
+				iScore -= 80 * iSeen;
+				if (iSeen <= 1)
+				{
+					iScore += 250; // an easy target is never passed by
+				}
+			}
+			if (bLandCover)
+			{
+				iScore += 150;
+			}
+			if (std::find(aiLeaderTargets.begin(), aiLeaderTargets.end(), iTargetIndex) != aiLeaderTargets.end())
+			{
+				iScore += 700; // the US leads the Allies: join its target
+			}
+			if (iScore <= 0)
+			{
+				continue;
+			}
+			WW2TargetChoice kChoice;
+			kChoice.iScore = iScore;
+			kChoice.iTarget = iTargetIndex;
+			kChoice.iStaging = ww2PlotIndex(pBestPort->plot());
+			kChoice.iWaterArea = iBestArea;
+			aChoices.push_back(kChoice);
+		}
+	}
+	if (bLogOnly)
+	{
+		// build 26 (Tigran: the US task force forms late or never): the AI US's reasons every turn, nothing changed
+		int iFreeWarships = 0, iFreeTransports = 0;
+		for (size_t k = 0; k < aPool.size(); k++)
+		{
+			if (aPool[k].second == WW2SHIP_TRANSPORT)
+			{
+				iFreeTransports++;
+			}
+			else
+			{
+				iFreeWarships++;
+			}
+		}
+		CvString szLine;
+		szLine.Format("Turn %d (%s) %S: US task force check: %d targets possible; %d ports, %d enemy coastal cities seen; %d in no port's sea, %d too far (over %d tiles), %d short of free ships near the port (needs %d warships and 2 assault transports; best port had %d and %d), %d without air cover (carrier fighters in %d seas, %d land fighters in cities, %d free carriers); free ships anywhere: %d warships, %d assault transports\n",
+			GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+			kPlayer.getCivilizationShortDescription(), (int)aChoices.size(), (int)apPorts.size(), iEnemyCities, iNoPort, iTooFar, iMaxRange,
+			iNoPool, iMinWarships, iBestPoolWarships, iBestPoolTransports, iNoCover, (int)aiCarrierAreas.size(), (int)aCover.size(),
+			(int)apPoolCarriers.size(), iFreeWarships, iFreeTransports);
+		gDLL->logMsg("WW2_TaskForce.log", szLine);
+		return false;
+	}
+	if (aChoices.empty())
+	{
+		if (bNeedPool)
+		{
+
+			// build 25: one line each try (every 3 turns) on why no new task force formed
+			CvString szLine;
+			szLine.Format("Turn %d (%s) %S: no new task force: %d ports, %d enemy coastal cities seen; %d in no port's sea, %d too far, %d short of free ships near the port (%d warships, 2 assault transports), %d without air cover\n",
+				GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+				kPlayer.getCivilizationShortDescription(), (int)apPorts.size(), iEnemyCities, iNoPort, iTooFar, iNoPool, iMinWarships, iNoCover);
+			gDLL->logMsg("WW2_TaskForce.log", szLine);
+		}
+		return false;
+	}
+	std::sort(aChoices.begin(), aChoices.end());
+	int iTop = std::min(3, (int)aChoices.size());
+	int iFloor = aChoices[iTop - 1].iScore;
+	int iTotal = 0;
+	for (int i = 0; i < iTop; i++)
+	{
+		iTotal += aChoices[i].iScore - iFloor + 100;
+	}
+	int iRoll = GC.getGameINLINE().getSorenRandNum(iTotal, "WW2 task force target");
+	int iPick = 0;
+	for (int i = 0; i < iTop; i++)
+	{
+		iRoll -= aChoices[i].iScore - iFloor + 100;
+		if (iRoll < 0)
+		{
+			iPick = i;
+			break;
+		}
+	}
+	const WW2TargetChoice& kPick = aChoices[iPick];
+	CvPlot* pTargetPlot = ww2Plot(kPick.iTarget);
+	CvPlot* pStagingPlot = ww2Plot(kPick.iStaging);
+	int iBombard, iLanding;
+	if (!ww2PickApproach(kPlayer, pTargetPlot, kPick.iWaterArea, (pFrom != NULL) ? pFrom : pStagingPlot, iBombard, iLanding))
+	{
+		return false;
+	}
+	kTF.iTargetPlot = kPick.iTarget;
+	kTF.iStagingPlot = kPick.iStaging;
+	kTF.iBombardPlot = iBombard;
+	kTF.iLandingPlot = iLanding;
+	kTF.iSoftenTurns = 0;
+	kTF.iLastSoftenTurn = -1;
+	kTF.iIdleTurns = 0;
+
+	CvString szText;
+	szText.Format("target %s (score %d of %d choices, defenders seen %d), staging port %s, landing tile %s",
+		ww2CityText(pTargetPlot).GetCString(), kPick.iScore, (int)aChoices.size(), ww2SeenDefenders(pTargetPlot, eTeam),
+		ww2CityText(pStagingPlot).GetCString(), (iLanding >= 0) ? ww2CityText(ww2Plot(iLanding)).GetCString() : "none (all attack from the ships)");
+	kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	return true;
+}
+
+// ships of this nation near the staging port join until each class is full
+static bool ww2IsYamato(const CvUnit* pUnit); // build 27
+static bool ww2IsYamatoEscort(const CvPlayerAI& kPlayer, const CvUnit* pUnit); // build 27b
+static int ww2YamatoEscortCount(const CvPlayerAI& kPlayer, const CvUnit* pYamato); // build 27b
+static void ww2YamatoJoinTaskForce(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pYamato, const char* szWhere); // build 27b
+
+static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL || pStaging->getPlotCity() == NULL)
+	{
+		return;
+	}
+	CvArea* pWater = pStaging->getPlotCity()->waterArea();
+	if (pWater == NULL)
+	{
+		return;
+	}
+	int aiCap[NUM_WW2SHIP_CLASSES];
+	aiCap[WW2SHIP_NONE] = 0;
+	aiCap[WW2SHIP_CARRIER] = ww2Define("WW2_AI_TF_MAX_CARRIERS", 4);
+	aiCap[WW2SHIP_BATTLESHIP] = ww2Define("WW2_AI_TF_MAX_BATTLESHIPS", 3);
+	aiCap[WW2SHIP_CRUISER] = ww2Define("WW2_AI_TF_MAX_CRUISERS", 4);
+	aiCap[WW2SHIP_DESTROYER] = ww2Define("WW2_AI_TF_MAX_DESTROYERS", 5);
+	aiCap[WW2SHIP_SUB] = ww2Define("WW2_AI_TF_MAX_SUBS", 2);
+	aiCap[WW2SHIP_TRANSPORT] = ww2Define("WW2_AI_TF_TRANSPORTS", 4);
+
+	WW2TaskForceCount kCount;
+	ww2CountTaskForce(kPlayer, kTF, NULL, kCount);
+	bool bFull = true;
+	for (int i = 1; i < NUM_WW2SHIP_CLASSES; i++)
+	{
+		if (kCount.aiClass[i] < aiCap[i])
+		{
+			bFull = false;
+		}
+	}
+	if (bFull)
+	{
+		return;
+	}
+	int iRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	// candidates, nearest first
+	std::vector<std::pair<int, int> > aCandidates; // (distance, unit id)
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || !ww2PlotOnSea(pLoopUnit->plot(), pWater->getID()))
+		{
+			continue;
+		}
+		int iClass = ww2ShipClass(pLoopUnit);
+		if (iClass == WW2SHIP_NONE || kCount.aiClass[iClass] >= aiCap[iClass])
+		{
+			continue;
+		}
+		if (iClass == WW2SHIP_TRANSPORT && pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+		{
+			continue;
+		}
+		if (iClass == WW2SHIP_TRANSPORT && kPlayer.AI_ww2USIsShuttle(pLoopUnit))
+		{
+			continue; // build 27d: AI US shuttles stay on shuttle duty (build 28: forward shuttles too)
+		}
+		if (pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints())
+		{
+			continue; // repairs first, joins later
+		}
+		if (ww2IsYamato(pLoopUnit) && (kPlayer.AI_ww2KidoButaiState() == 1 || !pLoopUnit->atPlot(pStaging)
+			|| ww2YamatoEscortCount(kPlayer, pLoopUnit) < ww2Define("WW2_AI_YAMATO_ESCORTS", 3)))
+		{
+			// build 27: Yamato waits for the Kido Butai. Build 27b: a normal task force takes her only in its own
+			// port and only with her escorts (they join with her below), so she never sails to it alone.
+			continue;
+		}
+		if (ww2IsYamatoEscort(kPlayer, pLoopUnit))
+		{
+			continue; // build 27b: Yamato's escorts stay with her
+		}
+		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		if (iDistance > iRange || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
+		{
+			continue;
+		}
+		aCandidates.push_back(std::make_pair(iDistance, pLoopUnit->getID()));
+	}
+	std::sort(aCandidates.begin(), aCandidates.end());
+	int iJoined = 0;
+	for (size_t i = 0; i < aCandidates.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(aCandidates[i].second);
+		int iClass = ww2ShipClass(pUnit);
+		if (kCount.aiClass[iClass] >= aiCap[iClass])
+		{
+			continue;
+		}
+		kCount.aiClass[iClass]++;
+		iJoined++;
+		if (ww2IsYamato(pUnit))
+		{
+			ww2YamatoJoinTaskForce(kPlayer, kTF, pUnit, "its port"); // build 27b: with her escorts, as one stack
+			continue;
+		}
+		kTF.aiMembers.push_back(pUnit->getID());
+		// a ship leaving another job: drop any escort or gathering orders it had
+		if (pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+		}
+	}
+	if (iJoined > 0)
+	{
+		WW2TaskForceCount kNow;
+		ww2CountTaskForce(kPlayer, kTF, NULL, kNow);
+		CvString szText;
+		szText.Format("%d ships join; now %s", iJoined, ww2CountText(kNow).GetCString());
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+}
+
+// the flagship: a member in the staging port (forming) or the member whose group holds the most members
+static CvUnit* ww2Flagship(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvUnit* pFlag = (kTF.iFlagID >= 0) ? kPlayer.getUnit(kTF.iFlagID) : NULL;
+	if (pFlag != NULL && ww2ShipClass(pFlag) != WW2SHIP_SUB)
+	{
+		if (kTF.iState != WW2TF_FORMING || pFlag->plot() == ww2Plot(kTF.iStagingPlot))
+		{
+			return pFlag;
+		}
+	}
+	CvUnit* pBest = NULL;
+	int iBest = 0;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL || ww2ShipClass(pUnit) == WW2SHIP_SUB)
+		{
+			continue;
+		}
+		if (kTF.iState == WW2TF_FORMING && pUnit->plot() != ww2Plot(kTF.iStagingPlot))
+		{
+			continue;
+		}
+		int iInGroup = 0;
+		CLLNode<IDInfo>* pNode = pUnit->getGroup()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+			pNode = pUnit->getGroup()->nextUnitNode(pNode);
+			if (pGroupUnit != NULL && kPlayer.AI_ww2TaskForceIndex(pGroupUnit) >= 0)
+			{
+				iInGroup++;
+			}
+		}
+		if (iInGroup > iBest)
+		{
+			iBest = iInGroup;
+			pBest = pUnit;
+		}
+	}
+	kTF.iFlagID = (pBest != NULL) ? pBest->getID() : -1;
+	return pBest;
+}
+
+// load landing troops standing in the staging port onto the task force's transports there: Marines first
+static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL)
+	{
+		return;
+	}
+	std::vector<CvUnit*> apTransports;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit != NULL && pUnit->plot() == pStaging && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT)
+		{
+			// troops that are not landing troops (artillery, garrison) go ashore to make room
+			if (pUnit->hasCargo())
+			{
+				std::vector<CvUnit*> aCargo;
+				pUnit->getCargoUnits(aCargo);
+				for (size_t j = 0; j < aCargo.size(); j++)
+				{
+					if (!ww2IsLandingTroop(aCargo[j]))
+					{
+						aCargo[j]->setTransportUnit(NULL);
+					}
+				}
+			}
+			if (pUnit->cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) > 0)
+			{
+				apTransports.push_back(pUnit);
+			}
+		}
+	}
+	if (apTransports.empty())
+	{
+		return;
+	}
+	if (kPlayer.AI_getPlotDanger(pStaging, 2, false) > 0)
+	{
+		return; // the port needs every unit while the enemy is next to it
+	}
+	// candidates: Marines (Amphibious) first, then the strongest
+	std::vector<std::pair<int, int> > aCandidates; // (-value, unit id)
+	CLLNode<IDInfo>* pUnitNode = pStaging->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pStaging->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != kPlayer.getID() || pLoopUnit->isCargo() || !ww2IsLandingTroop(pLoopUnit))
+		{
+			continue;
+		}
+		int iValue = pLoopUnit->baseCombatStr() * 10 + (pLoopUnit->isAmphib() ? 10000 : 0) - pLoopUnit->getDamage();
+		aCandidates.push_back(std::make_pair(-iValue, pLoopUnit->getID()));
+	}
+	if (aCandidates.empty())
+	{
+		return;
+	}
+	// keep one defender in a port that would be left without one
+	CvCity* pPort = pStaging->getPlotCity();
+	std::sort(aCandidates.begin(), aCandidates.end());
+	int iLoaded = 0;
+	for (size_t i = 0; i < aCandidates.size(); i++)
+	{
+		CvUnit* pTroop = kPlayer.getUnit(aCandidates[i].second);
+		if (pTroop == NULL)
+		{
+			continue;
+		}
+		if (pPort != NULL && !pPort->AI_isDefended(-1))
+		{
+			break;
+		}
+		for (size_t t = 0; t < apTransports.size(); t++)
+		{
+			CvUnit* pTransport = apTransports[t];
+			if (pTransport->cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) > 0 && pTroop->canLoadUnit(pTransport, pStaging))
+			{
+				if (pTroop->getGroup()->getNumUnits() > 1)
+				{
+					pTroop->joinGroup(NULL);
+				}
+				pTroop->getGroup()->clearMissionQueue();
+				pTroop->setTransportUnit(pTransport);
+				iLoaded++;
+				break;
+			}
+		}
+	}
+	if (iLoaded > 0)
+	{
+		CvString szText;
+		szText.Format("%d troops board in %s", iLoaded, ww2CityText(pStaging).GetCString());
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+}
+
+// build 25b: can this plane fly from this carrier? (Nate and Oscar are land-based fighters; carriers take Zeros)
+static bool ww2FitsCarrier(const CvUnit* pPlane, const CvUnit* pCarrier)
+{
+	SpecialUnitTypes eCargo = (SpecialUnitTypes)pCarrier->getUnitInfo().getSpecialCargo();
+	return pPlane->getDomainType() == pCarrier->domainCargo() && (eCargo == NO_SPECIALUNIT || pPlane->getSpecialUnitType() == eCargo);
+}
+
+// put an idle fighter of the staging port aboard a carrier of the task force that has no fighter. Build 25b: a full
+// carrier with no fighter puts one of its other planes ashore in the port to make room for one (in build 25 the
+// Kido Butai sat in Tokyo with its carriers full of bombers and 0 fighters while a Zero waited ashore).
+static void ww2LoadFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL)
+	{
+		return;
+	}
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pCarrier = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pCarrier == NULL || pCarrier->plot() != pStaging || ww2ShipClass(pCarrier) != WW2SHIP_CARRIER)
+		{
+			continue;
+		}
+		int iFighters = 0;
+		std::vector<CvUnit*> aCargo;
+		pCarrier->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (ww2IsInterceptor(aCargo[j]))
+			{
+				iFighters++;
+			}
+		}
+		CLLNode<IDInfo>* pUnitNode = pStaging->headUnitNode();
+		while (pUnitNode != NULL && iFighters < 2)
+		{
+			CvUnit* pPlane = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pStaging->nextUnitNode(pUnitNode);
+			if (pPlane == NULL || pPlane->getOwnerINLINE() != kPlayer.getID() || pPlane->isCargo() || !ww2IsInterceptor(pPlane))
+			{
+				continue;
+			}
+			if (iFighters == 0 && pStaging->isCity() && ww2FitsCarrier(pPlane, pCarrier)
+				&& pCarrier->cargoSpaceAvailable(pPlane->getSpecialUnitType(), pPlane->getDomainType()) <= 0)
+			{
+				// full with no fighter: one bomber goes ashore (it stays in the port city)
+				for (size_t j = 0; j < aCargo.size(); j++)
+				{
+					if (!ww2IsInterceptor(aCargo[j]))
+					{
+						aCargo[j]->setTransportUnit(NULL);
+						CvString szText;
+						szText.Format("%S goes ashore in %s to make room for a fighter", aCargo[j]->getName().GetCString(), ww2CityText(pStaging).GetCString());
+						kPlayer.AI_ww2TaskForceLog(kTF, szText);
+						break;
+					}
+				}
+			}
+			if (pPlane->canLoadUnit(pCarrier, pStaging))
+			{
+				if (pPlane->getGroup()->getNumUnits() > 1)
+				{
+					pPlane->joinGroup(NULL);
+				}
+				pPlane->getGroup()->clearMissionQueue();
+				pPlane->setTransportUnit(pCarrier);
+				iFighters++;
+			}
+		}
+	}
+}
+
+// build 25: a forming task force with a carrier in its staging port calls up to two land-based fighters per
+// carrier from own cities within one flight of the port (they land there and ww2LoadFighters puts them aboard).
+// A city under threat keeps its last fighter. Cost: one pass over the nation's units per forming task force
+// with a carrier short of fighters in port.
+static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL || pStaging->getPlotCity() == NULL)
+	{
+		return;
+	}
+	int iWanted = 0;
+	CvUnit* pAnyCarrier = NULL;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pCarrier = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pCarrier == NULL || pCarrier->plot() != pStaging || ww2ShipClass(pCarrier) != WW2SHIP_CARRIER)
+		{
+			continue;
+		}
+		pAnyCarrier = pCarrier;
+		int iAboard = 0;
+		std::vector<CvUnit*> aCargo;
+		pCarrier->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (ww2IsInterceptor(aCargo[j]))
+			{
+				iAboard++;
+			}
+		}
+		// build 25b: a full carrier makes room for one fighter only (ww2LoadFighters)
+		int iCap = (pCarrier->getCargo() < pCarrier->cargoSpace()) ? 2 : 1;
+		iWanted += std::max(0, iCap - iAboard);
+	}
+	if (iWanted <= 0)
+	{
+		return;
+	}
+	CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pPlane = ::getUnit(pNode->m_data);
+		pNode = pStaging->nextUnitNode(pNode);
+		if (pPlane != NULL && pPlane->getOwnerINLINE() == kPlayer.getID() && !pPlane->isCargo() && ww2IsInterceptor(pPlane)
+			&& pAnyCarrier != NULL && ww2FitsCarrier(pPlane, pAnyCarrier))
+		{
+			iWanted--; // already in port: ww2LoadFighters takes it
+		}
+	}
+	int iLoop;
+	for (CvUnit* pPlane = kPlayer.firstUnit(&iLoop); pPlane != NULL && iWanted > 0; pPlane = kPlayer.nextUnit(&iLoop))
+	{
+		if (!ww2IsInterceptor(pPlane) || pPlane->isCargo() || pPlane->plot() == pStaging || !pPlane->plot()->isCity()
+			|| pAnyCarrier == NULL || !ww2FitsCarrier(pPlane, pAnyCarrier))
+		{
+			continue; // build 25b: land-based fighters (Nate, Oscar) cannot fly from a carrier
+		}
+		CLLNode<MissionData>* pMission = pPlane->getGroup()->headMissionQueueNode();
+		if (pMission != NULL)
+		{
+			if (pMission->m_data.eMissionType == MISSION_MOVE_TO && pMission->m_data.iData1 == pStaging->getX_INLINE() && pMission->m_data.iData2 == pStaging->getY_INLINE())
+			{
+				iWanted--; // already called, on its way
+			}
+			continue;
+		}
+		if (plotDistance(pPlane->getX_INLINE(), pPlane->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > pPlane->airRange())
+		{
+			continue;
+		}
+		CvCity* pBase = pPlane->plot()->getPlotCity();
+		if (pBase->AI_isDanger())
+		{
+			int iOthers = 0;
+			CLLNode<IDInfo>* pBaseNode = pPlane->plot()->headUnitNode();
+			while (pBaseNode != NULL)
+			{
+				CvUnit* pOther = ::getUnit(pBaseNode->m_data);
+				pBaseNode = pPlane->plot()->nextUnitNode(pBaseNode);
+				if (pOther != NULL && pOther != pPlane && pOther->getOwnerINLINE() == kPlayer.getID() && ww2IsInterceptor(pOther))
+				{
+					iOthers++;
+				}
+			}
+			if (iOthers == 0)
+			{
+				continue; // a threatened city keeps its last fighter
+			}
+		}
+		if (!pPlane->canMoveInto(pStaging))
+		{
+			continue;
+		}
+		if (pPlane->getGroup()->getNumUnits() > 1)
+		{
+			pPlane->joinGroup(NULL);
+		}
+		pPlane->getGroup()->clearMissionQueue();
+		// the turn's moves are spent when this runs (end of the nation's turn): the plane flies at the start of
+		// the next turn, and ww2LoadFighters puts it aboard the turn after
+		pPlane->getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		iWanted--;
+		CvString szText;
+		szText.Format("%S called to %s for the carriers", pPlane->getName().GetCString(), ww2CityText(pStaging).GetCString());
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+}
+
+// build 25: a forming task force short of troops after WW2_AI_TF_FORM_TURNS may move its staging port once, to
+// an own port in the same sea where at least two landing troops wait (more than here), no more than ten tiles
+// further from the target, within recruit range. In build 24 a Japanese task force waited 31 turns for troops
+// that never came while other ports held some. Cost: one pass over the nation's cities, once per task force.
+static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvPlot* pFrom)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+	if (pStaging == NULL || pTarget == NULL || pFrom == NULL)
+	{
+		return NULL;
+	}
+	int iArea = ww2SeaArea(pFrom); // build 27: its sea, also in port
+	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	int iStagingDistance = plotDistance(pStaging->getX_INLINE(), pStaging->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	int iHereTroops = 0;
+	CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pStaging->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kPlayer.getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+		{
+			iHereTroops++;
+		}
+	}
+	CvCity* pBest = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		CvPlot* pPlot = pLoopCity->plot();
+		if (pPlot == pStaging || !ww2CityOnWater(pLoopCity, iArea) || kPlayer.AI_getPlotDanger(pPlot, 2, false) > 0)
+		{
+			continue;
+		}
+		int iToTarget = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		if (iToTarget > iStagingDistance + 10
+			|| plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > iRecruitRange)
+		{
+			continue;
+		}
+		int iTroops = 0;
+		pNode = pPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pPlot->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kPlayer.getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+			{
+				iTroops++;
+			}
+		}
+		iTroops--; // ww2LoadTroops leaves one where the port would have no other defender
+		if (iTroops < 2 || iTroops <= iHereTroops)
+		{
+			continue;
+		}
+		int iValue = iTroops * 100 - iToTarget;
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
+static void ww2SetState(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, int iState, const char* szWhy)
+{
+	kTF.iState = iState;
+	kTF.iStateTurn = GC.getGameINLINE().getGameTurn();
+	if (iState == WW2TF_FORMING)
+	{
+		kTF.iFormTurn = kTF.iStateTurn;
+		kTF.iTargetPlot = -1;
+		kTF.iBombardPlot = -1;
+		kTF.iLandingPlot = -1;
+	}
+	if (szWhy != NULL)
+	{
+		kPlayer.AI_ww2TaskForceLog(kTF, szWhy);
+	}
+}
+
+// the nearest own port in the stack's sea (when the staging port is lost)
+static int ww2NearestPort(CvPlayerAI& kPlayer, const CvPlot* pFrom)
+{
+	int iBest = -1;
+	int iBestDistance = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (!ww2CityOnWater(pLoopCity, ww2SeaArea(pFrom))) // build 27: its sea, also in port
+		{
+			continue;
+		}
+		int iDistance = plotDistance(pFrom->getX_INLINE(), pFrom->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+		if (iDistance < iBestDistance)
+		{
+			iBestDistance = iDistance;
+			iBest = ww2PlotIndex(pLoopCity->plot());
+		}
+	}
+	return iBest;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 25: Kido Butai, AI Japan's first task force (Tigran: "Historically Combined Fleet was a single big task
+// force, unlike multiple Americans"). From turn 22 (the opening has sent the Kido Butai home) the ships named in
+// WW2_AI_KIDO_BUTAI_SHIPS form one task force in the home port WW2_AI_KIDO_BUTAI_PORT (Tokyo), aimed at Batavia
+// (WW2_AI_KIDO_BUTAI_TARGET). Build 25b (Tigran: "They only join during Batavia event"): the fast transports
+// (Navigation 1, up to WW2_AI_KIDO_BUTAI_TRANSPORTS) first do their opening landings; each joins once it is
+// empty and sails to the port, where troops board. The task force waits for every fast transport still afloat
+// (a lost one is not waited for), at most WW2_AI_KIDO_BUTAI_MAX_WAIT turns. In build 25 it took three loaded
+// transports off their opening landings at once; all three were sunk and it never sailed (game 1).
+// It takes no other ships. It sails as one stack at the slowest ship's speed, keeps
+// four fighters on patrol at the target, bombards until the defenses are down, then lands; Japanese troops
+// next to Batavia attack the same turn (CvUnitAI::AI_ww2OpeningAssault). Once Batavia falls, or by turn
+// WW2_AI_KIDO_BUTAI_LAST_TURN, it becomes a normal task force. AI Japan only.
+// Cost: one pass over Japan's units on the turn it forms, then one per turn while it waits in port.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static bool ww2IsKidoButaiShip(const CvUnit* pUnit)
+{
+	static std::vector<CvWString> s_aszNames;
+	static bool bInit = false;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szList = GC.getDefineSTRING("WW2_AI_KIDO_BUTAI_SHIPS");
+		if (szList != NULL)
+		{
+			std::string sAll(szList);
+			size_t iPos = 0;
+			while (iPos < sAll.size())
+			{
+				size_t iEnd = sAll.find(';', iPos);
+				if (iEnd == std::string::npos)
+				{
+					iEnd = sAll.size();
+				}
+				if (iEnd > iPos)
+				{
+					s_aszNames.push_back(CvWString(sAll.substr(iPos, iEnd - iPos).c_str()));
+				}
+				iPos = iEnd + 1;
+			}
+		}
+	}
+	CvWString szName(pUnit->getNameKey());
+	for (size_t i = 0; i < s_aszNames.size(); i++)
+	{
+		if (szName == s_aszNames[i])
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvPlayerAI::AI_ww2KidoButaiLanding(const CvPlot* pTarget) const
+{
+	if (m_iWW2KidoButaiState != 1 || pTarget == NULL)
+	{
+		return false;
+	}
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		const CvWW2TaskForce& kTF = m_aWW2TaskForces[i];
+		if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && kTF.iState == WW2TF_LANDING && ww2Plot(kTF.iTargetPlot) == pTarget)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// build 25b: the fast transports are Japan's transports with the Navigation 1 promotion
+static bool ww2IsFastTransport(const CvUnit* pUnit)
+{
+	static int s_iNav = -2;
+	if (s_iNav == -2)
+	{
+		const char* szNav = GC.getDefineSTRING("WW2_AI_KIDO_BUTAI_TRANSPORT_PROMOTION");
+		s_iNav = (szNav != NULL) ? GC.getInfoTypeForString(szNav, true) : -1;
+	}
+	return s_iNav >= 0 && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT && pUnit->isHasPromotion((PromotionTypes)s_iNav);
+}
+
+// build 25b: every empty fast transport in the port's sea that is in no task force joins the Kido Butai (it sails to
+// the port on its own); one still carrying its opening troops is left to land them. Returns how many fast
+// transports the Kido Butai still expects: its members and the ones still busy, at most WW2_AI_KIDO_BUTAI_TRANSPORTS.
+static int ww2KidoButaiGather(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, int iWaterArea)
+{
+	int iMax = ww2Define("WW2_AI_KIDO_BUTAI_TRANSPORTS", 5);
+	int iMembers = 0;
+	int iOrdinary = 0; // build 27c: ordinary transports taken at Saigon
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit != NULL && ww2IsFastTransport(pUnit))
+		{
+			iMembers++;
+		}
+		else if (pUnit != NULL && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT)
+		{
+			iOrdinary++;
+		}
+	}
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	std::vector<std::pair<int, CvUnit*> > aFree;
+	int iBusy = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || !ww2IsFastTransport(pLoopUnit) || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0
+			|| std::find(kTF.aiMembers.begin(), kTF.aiMembers.end(), pLoopUnit->getID()) != kTF.aiMembers.end()
+			|| (iWaterArea >= 0 && !ww2PlotOnSea(pLoopUnit->plot(), iWaterArea))) // build 27: also in port
+		{
+			continue;
+		}
+		if (pLoopUnit->hasCargo())
+		{
+			iBusy++;
+		}
+		else
+		{
+			int iDistance = (pStaging != NULL) ? plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) : 0;
+			aFree.push_back(std::make_pair(iDistance, pLoopUnit));
+		}
+	}
+	std::sort(aFree.begin(), aFree.end());
+	for (size_t i = 0; i < aFree.size() && iMembers < iMax; i++)
+	{
+		CvUnit* pUnit = aFree[i].second;
+		kTF.aiMembers.push_back(pUnit->getID());
+		iMembers++;
+		if (pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+		}
+		CvString szText;
+		szText.Format("fast transport %S joins, %d tiles from port", pUnit->getName().GetCString(), aFree[i].first);
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+	return std::min(iMax, iMembers + iBusy) + iOrdinary;
+}
+
+// build 25: the Kido Butai task force becomes a normal one
+static void ww2KidoButaiRelease(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const char* szWhy)
+{
+	if (!(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI))
+	{
+		return;
+	}
+	kTF.iFlags &= ~(WW2TF_FLAG_KIDO_BUTAI | WW2TF_FLAG_COLLECTING);
+	kPlayer.AI_ww2SetKidoButaiState(2);
+	kPlayer.AI_ww2KidoButaiEscorts().clear(); // build 27
+	kPlayer.AI_ww2KidoButaiWaitTurns().clear();
+	CvString szText;
+	szText.Format("Kido Butai: %s; now a normal task force", szWhy);
+	kPlayer.AI_ww2TaskForceLog(kTF, szText);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 27 (Tigran: "Instead of waiting for transports in Tokyo let them wait near Batavia pameling both Batavia and
+// Singapore. Tell 5 transports find Kido Butai near Batavia Singapore region. Some cruisers can join them there.
+// Once Batavia and Singapore are captured Midway becomes target. Then another Victory city. Yamato can join them for
+// Midway."). The Kido Butai forms in Tokyo on turn 22 as before; from turn WW2_AI_KIDO_BUTAI_RALLY_TURN (23) its
+// port is the rally WW2_AI_KIDO_BUTAI_RALLY (Saigon) and it sails there as one stack. The fast transports come to the
+// rally too: one far from the port waits in a safe own port for a destroyer of the Kido Butai to escort it, and after
+// WW2_AI_KIDO_BUTAI_ESCORT_WAIT turns without one it sails only through Japanese or unowned waters. At the rally up
+// to WW2_AI_KIDO_BUTAI_RALLY_CRUISERS free cruisers join. Targets: Singapore and Batavia, the nearer enemy one first;
+// its usual rules bombard until the defenses are down, then land. When one falls it goes for the other. When both
+// are Japanese, or WW2_AI_KIDO_BUTAI_SOUTH_TURNS turns after it first sailed from the rally, or at turn
+// WW2_AI_KIDO_BUTAI_LAST_TURN, it goes back to the rally (build 27b: Saigon, not Tokyo; Tokyo only if Saigon is lost),
+// where Yamato joins with her escorts (she sails to the rally with them, ww2YamatoEscorts), and sails for Midway (WW2_AI_KIDO_BUTAI_MIDWAY). After Midway it is a normal task force and
+// picks the next victory city by the usual weighted choice. AI Japan only.
+// Cost: a pass over the Kido Butai's own members each turn (about 20 ships), and a pass over Japan's ships once
+// when it reaches the rally (cruisers). No pathfinding on the player side.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static bool ww2IsYamato(const CvUnit* pUnit)
+{
+	static int s_iYamato = -2;
+	if (s_iYamato == -2)
+	{
+		s_iYamato = GC.getInfoTypeForString("UNIT_YAMATO", true);
+	}
+	if (s_iYamato < 0 || pUnit == NULL || pUnit->getUnitType() != (UnitTypes)s_iYamato)
+	{
+		return false;
+	}
+	// build 27b: the one ship named WW2_AI_YAMATO_NAME. Build 27 held every Yamato-class battleship AI Japan built
+	// (5 to 8 a game) in Tokyo, which is why the log showed "YAMATO joins" up to 5 times in one turn.
+	static CvWString s_szName;
+	static bool bInit = false;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szName = GC.getDefineSTRING("WW2_AI_YAMATO_NAME");
+		s_szName = CvWString((szName != NULL) ? szName : "IJN Yamato");
+	}
+	return CvWString(pUnit->getNameKey()) == s_szName;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 27b (Tigran: "keep at least 3 escorts with Yamato at all time. I would prefer cruiser, destroyer and escort
+// carrier ... It is world biggest batteship and cannot die in early 1942"). AI Japan's Yamato, while she is in no task
+// force, keeps WW2_AI_YAMATO_ESCORTS (3) escorts in her stack: a destroyer, a cruiser and a light carrier if there are
+// any (WW2_AI_YAMATO_ESCORT_SHIPS by name first: Hosho sailed with her at Midway), else other destroyers, cruisers and
+// light carriers, else an older battleship. Fleet carriers are never taken. She leaves port only with all of them.
+// Escorts are recruited only while she is in an own port, from Japan's free ships within WW2_AI_YAMATO_ESCORT_RANGE
+// tiles in her sea; those not in her tile sail to her and join her stack. If an escort is sunk or badly damaged at
+// sea, she goes to the nearest safe own port with the rest and waits there for a new escort. Her port is the Kido
+// Butai's rally (Saigon), else Tokyo, else the nearest own port. A task force takes her with her escorts, as members.
+// Cost: one pass over Japan's units a turn (as build 27), a second only on a turn she is short of escorts in port;
+// one path a turn for her stack while it sails. Waiting in port is a skip, so there is no loop.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static bool ww2IsYamatoEscortClass(const CvUnit* pUnit)
+{
+	int iClass = ww2ShipClass(pUnit);
+	if (iClass == WW2SHIP_DESTROYER || iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_BATTLESHIP)
+	{
+		return true;
+	}
+	if (iClass == WW2SHIP_CARRIER)
+	{
+		static int s_iLight = -2;
+		if (s_iLight == -2)
+		{
+			s_iLight = GC.getInfoTypeForString("UNIT_LIGHT_CARRIER", true);
+		}
+		return s_iLight >= 0 && pUnit->getUnitType() == (UnitTypes)s_iLight; // light (escort) carriers only
+	}
+	return false;
+}
+
+// Yamato in this unit's stack (AI Japan's, in no task force), NULL if none
+static CvUnit* ww2YamatoInGroup(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_SEA)
+	{
+		return NULL;
+	}
+	CLLNode<IDInfo>* pNode = pUnit->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pUnit->getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && ww2IsYamato(pLoop) && kPlayer.AI_ww2TaskForceIndex(pLoop) < 0)
+		{
+			return pLoop;
+		}
+	}
+	return NULL;
+}
+
+// her escorts: the other warships in her stack
+static int ww2YamatoEscortCount(const CvPlayerAI& kPlayer, const CvUnit* pYamato)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pYamato->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pYamato->getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && pLoop != pYamato && ww2IsYamatoEscortClass(pLoop))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+static bool ww2IsYamatoEscort(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
+{
+	if (pUnit == NULL || ww2IsYamato(pUnit) || kPlayer.isHuman())
+	{
+		return false;
+	}
+	const std::vector<int>& aiWay = kPlayer.AI_ww2YamatoEscortsOnWay();
+	if (std::find(aiWay.begin(), aiWay.end(), pUnit->getID()) != aiWay.end())
+	{
+		return true;
+	}
+	return ww2YamatoInGroup(kPlayer, pUnit) != NULL;
+}
+
+// Yamato's port: the Kido Butai's rally (Saigon), else Tokyo, else the nearest own port in her sea
+static CvPlot* ww2YamatoPort(CvPlayerAI& kPlayer, const CvUnit* pYamato)
+{
+	int iSea = ww2SeaArea(pYamato->plot());
+	const char* aszPorts[2] = { "WW2_AI_KIDO_BUTAI_RALLY", "WW2_AI_KIDO_BUTAI_PORT" };
+	for (int i = 0; i < 2; i++)
+	{
+		CvPlot* pPort = ww2Plot(ww2DefinePlot(aszPorts[i]));
+		if (pPort != NULL && pPort->getPlotCity() != NULL && pPort->getOwnerINLINE() == kPlayer.getID() && ww2CityOnWater(pPort->getPlotCity(), iSea))
+		{
+			return pPort;
+		}
+	}
+	return ww2Plot(ww2NearestPort(kPlayer, pYamato->plot()));
+}
+
+static void ww2YamatoLog(const char* szText)
+{
+	CvString szLine;
+	szLine.Format("Turn %d: Yamato: %s\n", GC.getGameINLINE().getGameTurn(), szText);
+	gDLL->logMsg("WW2_TaskForce.log", szLine);
+}
+
+// Yamato and the escorts in her stack join a task force as members (they keep sailing as one stack)
+static void ww2YamatoJoinTaskForce(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pYamato, const char* szWhere)
+{
+	std::vector<CvUnit*> apStack;
+	CLLNode<IDInfo>* pNode = pYamato->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pYamato->getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && (pLoop == pYamato || ww2IsYamatoEscortClass(pLoop)) && kPlayer.AI_ww2TaskForceIndex(pLoop) < 0)
+		{
+			apStack.push_back(pLoop);
+		}
+	}
+	CvWString szNames;
+	for (size_t i = 0; i < apStack.size(); i++)
+	{
+		kTF.aiMembers.push_back(apStack[i]->getID());
+		if (apStack[i] != pYamato)
+		{
+			if (!szNames.empty())
+			{
+				szNames += L", ";
+			}
+			szNames += apStack[i]->getName();
+		}
+	}
+	std::vector<int>& aiWay = kPlayer.AI_ww2YamatoEscortsOnWay();
+	aiWay.clear(); // escorts still on their way go back to their own jobs
+	CvString szText;
+	szText.Format("YAMATO joins in %s with her escorts (%S)", szWhere, szNames.GetCString());
+	kPlayer.AI_ww2TaskForceLog(kTF, szText);
+}
+
+// once a turn, before the units move: Yamato's stack holds only her escorts (up to WW2_AI_YAMATO_ESCORTS), and in
+// port she recruits the missing ones
+static void ww2YamatoEscorts(CvPlayerAI& kPlayer)
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	std::vector<int>& aiWay = kPlayer.AI_ww2YamatoEscortsOnWay();
+	if (kPlayer.isHuman() || s_iJapan < 0 || kPlayer.getCivilizationType() != (CivilizationTypes)s_iJapan)
+	{
+		aiWay.clear();
+		return;
+	}
+	CvUnit* pYamato = NULL;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (ww2IsYamato(pLoopUnit))
+		{
+			pYamato = pLoopUnit;
+			break;
+		}
+	}
+	if (pYamato == NULL || pYamato->isCargo() || kPlayer.AI_ww2TaskForceIndex(pYamato) >= 0)
+	{
+		aiWay.clear(); // gone, or in a task force (whose stack is her escort)
+		return;
+	}
+	int iWanted = ww2Define("WW2_AI_YAMATO_ESCORTS", 3);
+	int iRange = ww2Define("WW2_AI_YAMATO_ESCORT_RANGE", 6);
+	bool bInPort = pYamato->plot()->isCity() && pYamato->plot()->getOwnerINLINE() == kPlayer.getID();
+
+	// her stack: up to iWanted escorts stay (badly damaged ones leave in port to repair); anything else leaves
+	std::vector<CvUnit*> apLeave;
+	int iEscorts = 0;
+	bool abHave[NUM_WW2SHIP_CLASSES];
+	for (int i = 0; i < NUM_WW2SHIP_CLASSES; i++)
+	{
+		abHave[i] = false;
+	}
+	CLLNode<IDInfo>* pNode = pYamato->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pYamato->getGroup()->nextUnitNode(pNode);
+		if (pLoop == NULL || pLoop == pYamato)
+		{
+			continue;
+		}
+		bool bKeep = ww2IsYamatoEscortClass(pLoop) && kPlayer.AI_ww2TaskForceIndex(pLoop) < 0 && iEscorts < iWanted
+			&& (!bInPort || pLoop->getDamage() * 2 <= pLoop->maxHitPoints());
+		if (bKeep)
+		{
+			iEscorts++;
+			abHave[ww2ShipClass(pLoop)] = true;
+		}
+		else
+		{
+			apLeave.push_back(pLoop);
+		}
+	}
+	for (size_t i = 0; i < apLeave.size(); i++)
+	{
+		if (ww2IsYamatoEscortClass(apLeave[i]))
+		{
+			CvString szText;
+			szText.Format("%S leaves her stack%s", apLeave[i]->getName().GetCString(), bInPort ? " (to repair, or one too many)" : "");
+			ww2YamatoLog(szText);
+		}
+		apLeave[i]->joinGroup(NULL);
+	}
+
+	// escorts on their way: still free, afloat and not too far
+	for (int i = (int)aiWay.size() - 1; i >= 0; i--)
+	{
+		CvUnit* pWay = kPlayer.getUnit(aiWay[i]);
+		if (pWay == NULL || pWay->isCargo() || kPlayer.AI_ww2TaskForceIndex(pWay) >= 0 || pWay->getGroup() == pYamato->getGroup()
+			|| pWay->getDamage() * 2 > pWay->maxHitPoints()
+			|| plotDistance(pWay->getX_INLINE(), pWay->getY_INLINE(), pYamato->getX_INLINE(), pYamato->getY_INLINE()) > 2 * iRange)
+		{
+			aiWay.erase(aiWay.begin() + i);
+		}
+		else
+		{
+			abHave[ww2ShipClass(pWay)] = true;
+		}
+	}
+
+	if (!bInPort)
+	{
+		if (iEscorts < iWanted || pYamato->getDamage() * 100 > pYamato->maxHitPoints() * 30)
+		{
+			// an escort was lost (or she is hit) at sea: her stack drops its orders and makes for the nearest safe port
+			pYamato->getGroup()->setForceUpdate(true);
+		}
+		return;
+	}
+	if (iEscorts + (int)aiWay.size() >= iWanted)
+	{
+		return;
+	}
+
+	// recruit: the nearest free ships in range, a destroyer, a cruiser and a light carrier first (named ones first),
+	// then any of them, then an older battleship
+	static std::vector<CvWString> s_aszNames;
+	static bool bInit = false;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szList = GC.getDefineSTRING("WW2_AI_YAMATO_ESCORT_SHIPS");
+		std::string sAll((szList != NULL) ? szList : "");
+		size_t iPos = 0;
+		while (iPos < sAll.size())
+		{
+			size_t iEnd = sAll.find(';', iPos);
+			if (iEnd == std::string::npos)
+			{
+				iEnd = sAll.size();
+			}
+			if (iEnd > iPos)
+			{
+				s_aszNames.push_back(CvWString(sAll.substr(iPos, iEnd - iPos).c_str()));
+			}
+			iPos = iEnd + 1;
+		}
+	}
+	int iSea = ww2SeaArea(pYamato->plot());
+	std::vector<std::pair<int, CvUnit*> > aCandidates; // (score, unit): lower is better
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit == pYamato || pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || !ww2IsYamatoEscortClass(pLoopUnit)
+			|| pLoopUnit->getGroup() == pYamato->getGroup() || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0 || ww2IsKidoButaiShip(pLoopUnit)
+			|| ww2IsYamato(pLoopUnit) || pLoopUnit->getDamage() * 3 > pLoopUnit->maxHitPoints()
+			|| std::find(aiWay.begin(), aiWay.end(), pLoopUnit->getID()) != aiWay.end()
+			|| !ww2PlotOnSea(pLoopUnit->plot(), iSea))
+		{
+			continue;
+		}
+		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pYamato->getX_INLINE(), pYamato->getY_INLINE());
+		if (iDistance > iRange)
+		{
+			continue;
+		}
+		int iScore = iDistance;
+		if (ww2ShipClass(pLoopUnit) == WW2SHIP_BATTLESHIP)
+		{
+			iScore += 1000; // last resort
+		}
+		bool bNamed = false;
+		CvWString szName(pLoopUnit->getNameKey());
+		for (size_t i = 0; i < s_aszNames.size(); i++)
+		{
+			if (szName == s_aszNames[i])
+			{
+				bNamed = true;
+			}
+		}
+		if (!bNamed)
+		{
+			iScore += 100;
+		}
+		aCandidates.push_back(std::make_pair(iScore, pLoopUnit));
+	}
+	std::sort(aCandidates.begin(), aCandidates.end());
+	int iMissing = iWanted - iEscorts - (int)aiWay.size();
+	std::vector<CvUnit*> apPicked;
+	// first pass: a class she lacks; second pass: any
+	for (int iPass = 0; iPass < 2 && (int)apPicked.size() < iMissing; iPass++)
+	{
+		for (size_t i = 0; i < aCandidates.size() && (int)apPicked.size() < iMissing; i++)
+		{
+			CvUnit* pUnit = aCandidates[i].second;
+			int iClass = ww2ShipClass(pUnit);
+			if (std::find(apPicked.begin(), apPicked.end(), pUnit) != apPicked.end())
+			{
+				continue;
+			}
+			if (iPass == 0 && (abHave[iClass] || iClass == WW2SHIP_BATTLESHIP))
+			{
+				continue;
+			}
+			abHave[iClass] = true;
+			apPicked.push_back(pUnit);
+		}
+	}
+	for (size_t i = 0; i < apPicked.size(); i++)
+	{
+		CvUnit* pUnit = apPicked[i];
+		CvString szText;
+		if (pUnit->atPlot(pYamato->plot()))
+		{
+			pUnit->joinGroup(pYamato->getGroup());
+			szText.Format("%S joins her escort in %s", pUnit->getName().GetCString(), ww2CityText(pYamato->plot()).GetCString());
+		}
+		else
+		{
+			if (pUnit->getGroup()->getNumUnits() > 1)
+			{
+				pUnit->joinGroup(NULL);
+			}
+			aiWay.push_back(pUnit->getID());
+			szText.Format("%S at (%d,%d) sails to join her escort in %s", pUnit->getName().GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE(),
+				ww2CityText(pYamato->plot()).GetCString());
+		}
+		ww2YamatoLog(szText);
+	}
+	if (apPicked.empty() && GC.getGameINLINE().getGameTurn() % 10 == 0)
+	{
+		CvString szText;
+		szText.Format("waits in %s for escorts (%d of %d), no free ship within %d tiles", ww2CityText(pYamato->plot()).GetCString(), iEscorts, iWanted, iRange);
+		ww2YamatoLog(szText);
+	}
+}
+
+static bool ww2IsEnemyCity(const CvPlayerAI& kPlayer, const CvPlot* pPlot)
+{
+	return pPlot != NULL && pPlot->getPlotCity() != NULL && atWar(pPlot->getTeam(), kPlayer.getTeam());
+}
+
+// the rally port (Saigon), NULL if it is not Japan's
+static CvPlot* ww2KidoButaiRally(const CvPlayerAI& kPlayer)
+{
+	CvPlot* pRally = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_RALLY"));
+	if (pRally == NULL || pRally->getPlotCity() == NULL || pRally->getOwnerINLINE() != kPlayer.getID() || pRally->getPlotCity()->waterArea() == NULL)
+	{
+		return NULL;
+	}
+	return pRally;
+}
+
+// the home port (Tokyo), NULL if it is not Japan's
+static CvPlot* ww2KidoButaiHome(const CvPlayerAI& kPlayer)
+{
+	CvPlot* pHome = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_PORT"));
+	if (pHome == NULL || pHome->getPlotCity() == NULL || pHome->getOwnerINLINE() != kPlayer.getID() || pHome->getPlotCity()->waterArea() == NULL)
+	{
+		return NULL;
+	}
+	return pHome;
+}
+
+// the nearer of Singapore and Batavia that is still an enemy city (not iExclude), NULL if neither
+static CvPlot* ww2KidoButaiSouthTarget(const CvPlayerAI& kPlayer, const CvPlot* pFrom, int iExclude)
+{
+	CvPlot* apTargets[2];
+	apTargets[0] = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_TARGET"));		// Batavia
+	apTargets[1] = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_TARGET2"));	// Singapore
+	CvPlot* pBest = NULL;
+	int iBestDistance = MAX_INT;
+	for (int i = 0; i < 2; i++)
+	{
+		if (!ww2IsEnemyCity(kPlayer, apTargets[i]) || ww2PlotIndex(apTargets[i]) == iExclude)
+		{
+			continue;
+		}
+		int iDistance = (pFrom != NULL) ? plotDistance(pFrom->getX_INLINE(), pFrom->getY_INLINE(), apTargets[i]->getX_INLINE(), apTargets[i]->getY_INLINE()) : i;
+		if (iDistance < iBestDistance)
+		{
+			iBestDistance = iDistance;
+			pBest = apTargets[i];
+		}
+	}
+	return pBest;
+}
+
+// a new target and its approach from the port; false if there is no way to it
+static bool ww2KidoButaiSetTarget(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvPlot* pTarget, const CvPlot* pPort)
+{
+	if (pTarget == NULL || pPort == NULL)
+	{
+		return false;
+	}
+	int iBombard, iLanding;
+	if (!ww2PickApproach(kPlayer, pTarget, ww2SeaArea(pPort), pPort, iBombard, iLanding))
+	{
+		return false;
+	}
+	kTF.iTargetPlot = ww2PlotIndex(pTarget);
+	kTF.iBombardPlot = iBombard;
+	kTF.iLandingPlot = iLanding;
+	kTF.iSoftenTurns = 0;
+	kTF.iFlags &= ~WW2TF_FLAG_RETARGETED;
+	return true;
+}
+
+// the Midway phase. Build 27b (Tigran: "the rally point must be Saigon not Tokyo"): it stays at the Saigon rally,
+// where Yamato and her escorts join, then Midway; Tokyo only if Saigon is lost.
+static CvPlot* ww2KidoButaiMidwayPort(const CvPlayerAI& kPlayer)
+{
+	CvPlot* pRally = ww2KidoButaiRally(kPlayer);
+	return (pRally != NULL) ? pRally : ww2KidoButaiHome(kPlayer);
+}
+
+static void ww2KidoButaiToMidway(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const char* szWhy)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	kPlayer.AI_ww2SetKidoButaiPhase(1);
+	kTF.iFormTurn = iTurn;
+	kTF.iStateTurn = iTurn;
+	kTF.iIdleTurns = 0;
+	kTF.iFlags &= ~WW2TF_FLAG_PICKUP;
+	CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 27b: the Saigon rally
+	if (pHome != NULL)
+	{
+		kTF.iStagingPlot = ww2PlotIndex(pHome);
+	}
+	CvPlot* pMidway = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY"));
+	CvString szText;
+	if (ww2IsEnemyCity(kPlayer, pMidway) && ww2KidoButaiSetTarget(kPlayer, kTF, pMidway, ww2Plot(kTF.iStagingPlot)))
+	{
+		szText.Format("Kido Butai: %s; forms at %s, where Yamato joins, then MIDWAY", szWhy, ww2CityText(ww2Plot(kTF.iStagingPlot)).GetCString());
+	}
+	else
+	{
+		kTF.iTargetPlot = -1;
+		szText.Format("Kido Butai: %s; Midway is not an enemy city", szWhy);
+	}
+	kPlayer.AI_ww2TaskForceLog(kTF, szText);
+}
+
+// build 27: one line a turn on every fast transport of the Kido Butai: where it is and what it waits for. Gives out
+// the escorts: each waiting fast transport gets the nearest destroyer of the Kido Butai that escorts no other.
+static void ww2KidoButaiTransports(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL)
+	{
+		return;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iEscortRange = ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_RANGE", 4);
+	std::map<int, int>& kEscorts = kPlayer.AI_ww2KidoButaiEscorts();
+	std::map<int, int>& kWaits = kPlayer.AI_ww2KidoButaiWaitTurns();
+	// escorts of transports that are no longer members, or of escorts that are gone
+	for (std::map<int, int>::iterator it = kEscorts.begin(); it != kEscorts.end(); )
+	{
+		CvUnit* pTransport = kPlayer.getUnit(it->first);
+		CvUnit* pEscort = kPlayer.getUnit(it->second);
+		bool bKeep = pTransport != NULL && pEscort != NULL
+			&& std::find(kTF.aiMembers.begin(), kTF.aiMembers.end(), it->first) != kTF.aiMembers.end()
+			&& std::find(kTF.aiMembers.begin(), kTF.aiMembers.end(), it->second) != kTF.aiMembers.end()
+			&& plotDistance(pTransport->getX_INLINE(), pTransport->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > iEscortRange;
+		if (!bKeep)
+		{
+			kEscorts.erase(it++);
+		}
+		else
+		{
+			++it;
+		}
+	}
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL || !ww2IsFastTransport(pUnit))
+		{
+			continue;
+		}
+		int iDistance = plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		CvString szWhere;
+		szWhere.Format("(%d,%d)%s", pUnit->getX_INLINE(), pUnit->getY_INLINE(), pUnit->plot()->isCity() ? " in port" : " at sea");
+		if (pUnit->plot()->getPlotCity() != NULL)
+		{
+			szWhere = ww2CityText(pUnit->plot());
+		}
+		CvString szState;
+		if (pUnit->atPlot(pStaging))
+		{
+			kWaits.erase(pUnit->getID());
+			szState.Format("in port, %d of %d troops aboard", pUnit->getCargo(), pUnit->cargoSpace());
+		}
+		else if (iDistance <= iEscortRange)
+		{
+			kWaits.erase(pUnit->getID());
+			szState.Format("%d tiles from port, sails in", iDistance);
+		}
+		else
+		{
+			std::map<int, int>::iterator itEscort = kEscorts.find(pUnit->getID());
+			if (itEscort == kEscorts.end())
+			{
+				// the nearest destroyer of the Kido Butai that escorts no other fast transport
+				CvUnit* pBest = NULL;
+				int iBestDistance = MAX_INT;
+				for (size_t j = 0; j < kTF.aiMembers.size(); j++)
+				{
+					CvUnit* pLoop = kPlayer.getUnit(kTF.aiMembers[j]);
+					if (pLoop == NULL || ww2ShipClass(pLoop) != WW2SHIP_DESTROYER || pLoop->getDamage() * 3 > pLoop->maxHitPoints())
+					{
+						continue;
+					}
+					bool bBusy = false;
+					for (std::map<int, int>::const_iterator itBusy = kEscorts.begin(); itBusy != kEscorts.end(); ++itBusy)
+					{
+						if (itBusy->second == pLoop->getID())
+						{
+							bBusy = true;
+						}
+					}
+					int iLoopDistance = plotDistance(pLoop->getX_INLINE(), pLoop->getY_INLINE(), pUnit->getX_INLINE(), pUnit->getY_INLINE());
+					if (!bBusy && iLoopDistance < iBestDistance)
+					{
+						iBestDistance = iLoopDistance;
+						pBest = pLoop;
+					}
+				}
+				if (pBest != NULL)
+				{
+					kEscorts[pUnit->getID()] = pBest->getID();
+					if (pBest->getGroup()->getNumUnits() > 1 && !pBest->atPlot(pUnit->plot()))
+					{
+						pBest->joinGroup(NULL); // leaves the stack to fetch the transport
+					}
+					CvString szText;
+					szText.Format("destroyer %S leaves (%d,%d) to escort fast transport %S from %s", pBest->getName().GetCString(),
+						pBest->getX_INLINE(), pBest->getY_INLINE(), pUnit->getName().GetCString(), szWhere.GetCString());
+					kPlayer.AI_ww2TaskForceLog(kTF, szText);
+					itEscort = kEscorts.find(pUnit->getID());
+				}
+			}
+			if (kWaits.find(pUnit->getID()) == kWaits.end())
+			{
+				kWaits[pUnit->getID()] = iTurn;
+			}
+			if (itEscort != kEscorts.end())
+			{
+				CvUnit* pEscort = kPlayer.getUnit(itEscort->second);
+				szState.Format("%d tiles from port, escort %S %s", iDistance, pEscort->getName().GetCString(),
+					pEscort->getGroup() == pUnit->getGroup() ? "with it, sailing in" : "on its way to it");
+			}
+			else
+			{
+				int iWaited = iTurn - kWaits[pUnit->getID()];
+				szState.Format("%d tiles from port, no destroyer free to escort it, waited %d turns%s", iDistance, iWaited,
+					(iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_WAIT", 4)) ? ", sails through Japanese or unowned waters if it can" : "");
+			}
+		}
+		CvString szText;
+		szText.Format("fast transport %S: %s, %s", pUnit->getName().GetCString(), szWhere.GetCString(), szState.GetCString());
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+}
+
+// build 27: up to WW2_AI_KIDO_BUTAI_RALLY_CRUISERS free cruisers near the rally join (once)
+// build 27c (Tigran: "the easiest way is Tokyo rondeau. Script already sends Kido Butai there, some HOme Water ships
+// can join them there and no more waiting for transports -- the entire task force goes to Saigon where the action and
+// transports are"): Yamato and the Home Waters ships named in WW2_AI_KIDO_BUTAI_HOME_SHIPS join the Kido Butai in
+// Tokyo as members, so the task force is her escort. Japan's older battleships and the other light carriers stay home.
+static bool ww2IsKidoButaiHomeShip(const CvUnit* pUnit)
+{
+	if (ww2IsYamato(pUnit))
+	{
+		return true;
+	}
+	static std::vector<CvWString> s_aszNames;
+	static bool bInit = false;
+	if (!bInit)
+	{
+		bInit = true;
+		const char* szList = GC.getDefineSTRING("WW2_AI_KIDO_BUTAI_HOME_SHIPS");
+		std::string sAll((szList != NULL) ? szList : "");
+		size_t iPos = 0;
+		while (iPos < sAll.size())
+		{
+			size_t iEnd = sAll.find(';', iPos);
+			if (iEnd == std::string::npos)
+			{
+				iEnd = sAll.size();
+			}
+			if (iEnd > iPos)
+			{
+				s_aszNames.push_back(CvWString(sAll.substr(iPos, iEnd - iPos).c_str()));
+			}
+			iPos = iEnd + 1;
+		}
+	}
+	CvWString szName(pUnit->getNameKey());
+	for (size_t i = 0; i < s_aszNames.size(); i++)
+	{
+		if (szName == s_aszNames[i])
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// build 27c (Tigran: "yes it can pick up"): at its Saigon port the Kido Butai also takes Japan's ordinary transports,
+// so it has enough troops to land. Each turn it forms there with fewer than WW2_AI_KIDO_BUTAI_RALLY_TRANSPORTS of
+// them, the nearest free ones within WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE tiles join: empty ones, or any already
+// in the port (a loaded one elsewhere may be on its own landing). Troops board in the port and are ferried and flown
+// there as for any forming task force. Cost: one pass over Japan's units on a turn it is short of them.
+static void ww2KidoButaiRallyTransports(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const CvPlot* pPort)
+{
+	int iWanted = ww2Define("WW2_AI_KIDO_BUTAI_RALLY_TRANSPORTS", 3);
+	int iHave = 0;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit != NULL && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT && !ww2IsFastTransport(pUnit))
+		{
+			iHave++;
+		}
+	}
+	if (pPort == NULL || iHave >= iWanted)
+	{
+		return;
+	}
+	int iRange = ww2Define("WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE", 10);
+	int iArea = ww2SeaArea(pPort);
+	std::vector<std::pair<int, CvUnit*> > aFree;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || ww2ShipClass(pLoopUnit) != WW2SHIP_TRANSPORT
+			|| ww2IsFastTransport(pLoopUnit) || pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA
+			|| kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0 || pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints()
+			|| (pLoopUnit->hasCargo() && !pLoopUnit->atPlot(pPort)) || !ww2PlotOnSea(pLoopUnit->plot(), iArea))
+		{
+			continue;
+		}
+		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pPort->getX_INLINE(), pPort->getY_INLINE());
+		if (iDistance <= iRange)
+		{
+			aFree.push_back(std::make_pair(iDistance, pLoopUnit));
+		}
+	}
+	std::sort(aFree.begin(), aFree.end());
+	for (size_t i = 0; i < aFree.size() && iHave < iWanted; i++)
+	{
+		CvUnit* pUnit = aFree[i].second;
+		kTF.aiMembers.push_back(pUnit->getID());
+		iHave++;
+		if (pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+		}
+		CvString szText;
+		szText.Format("transport joins at %s, %d tiles away (%d of %d)", ww2CityText(pPort).GetCString(), aFree[i].first, iHave, iWanted);
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+}
+
+static void ww2KidoButaiCruisers(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const CvPlot* pRally)
+{
+	if (kTF.iFlags & WW2TF_FLAG_CRUISERS)
+	{
+		return;
+	}
+	kTF.iFlags |= WW2TF_FLAG_CRUISERS;
+	int iWanted = ww2Define("WW2_AI_KIDO_BUTAI_RALLY_CRUISERS", 2);
+	int iRange = ww2Define("WW2_AI_KIDO_BUTAI_CRUISER_RANGE", 8);
+	int iArea = ww2SeaArea(pRally);
+	std::vector<std::pair<int, CvUnit*> > aFree;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || ww2ShipClass(pLoopUnit) != WW2SHIP_CRUISER
+			|| kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0 || pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints()
+			|| !ww2PlotOnSea(pLoopUnit->plot(), iArea) || ww2IsYamatoEscort(kPlayer, pLoopUnit)) // build 27b
+		{
+			continue;
+		}
+		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pRally->getX_INLINE(), pRally->getY_INLINE());
+		if (iDistance <= iRange)
+		{
+			aFree.push_back(std::make_pair(iDistance, pLoopUnit));
+		}
+	}
+	std::sort(aFree.begin(), aFree.end());
+	for (size_t i = 0; i < aFree.size() && (int)i < iWanted; i++)
+	{
+		CvUnit* pUnit = aFree[i].second;
+		kTF.aiMembers.push_back(pUnit->getID());
+		if (pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+		}
+		CvString szText;
+		szText.Format("cruiser %S joins at the rally, %d tiles away", pUnit->getName().GetCString(), aFree[i].first);
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
+	}
+	if (aFree.empty())
+	{
+		kPlayer.AI_ww2TaskForceLog(kTF, "no free cruiser near the rally to join");
+	}
+}
+
+// build 27: the Kido Butai's port and target for its phase, each turn while it forms. Returns false once it is a
+// normal task force (released).
+static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pFlag)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (kPlayer.AI_ww2KidoButaiPhase() == 0)
+	{
+		CvPlot* pRally = ww2KidoButaiRally(kPlayer);
+		CvPlot* pPort = (pRally != NULL) ? pRally : pStaging;
+		int iSouth = kPlayer.AI_ww2KidoButaiSouthTurn();
+		CvPlot* pSouth = ww2KidoButaiSouthTarget(kPlayer, pPort, -1);
+		if (pSouth == NULL)
+		{
+			ww2KidoButaiToMidway(kPlayer, kTF, "Singapore and Batavia are Japanese");
+		}
+		else if (iSouth >= 0 && iTurn - iSouth > ww2Define("WW2_AI_KIDO_BUTAI_SOUTH_TURNS", 20))
+		{
+			ww2KidoButaiToMidway(kPlayer, kTF, "time is up for Singapore and Batavia");
+		}
+		else if (iTurn > ww2Define("WW2_AI_KIDO_BUTAI_LAST_TURN", 60))
+		{
+			ww2KidoButaiToMidway(kPlayer, kTF, "still in port at the last turn for Singapore and Batavia");
+		}
+		else
+		{
+			// to the rally, as one stack, from turn WW2_AI_KIDO_BUTAI_RALLY_TURN
+			// build 27c: it leaves Tokyo once Yamato and the Home Waters ships are there, or after
+			// WW2_AI_KIDO_BUTAI_HOME_WAIT turns; one not there by then stays home (Yamato then keeps her own escorts)
+			bool bLeave = (pRally != NULL && pStaging != pRally && iTurn >= ww2Define("WW2_AI_KIDO_BUTAI_RALLY_TURN", 23));
+			if (bLeave)
+			{
+				bool bLate = iTurn >= ww2Define("WW2_AI_KIDO_BUTAI_RALLY_TURN", 23) + ww2Define("WW2_AI_KIDO_BUTAI_HOME_WAIT", 3);
+				std::vector<int> aiKeep;
+				CvWString szAway;
+				for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+				{
+					CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+					if (pUnit != NULL && pStaging != NULL && ww2IsKidoButaiHomeShip(pUnit) && !pUnit->atPlot(pStaging))
+					{
+						if (!szAway.empty())
+						{
+							szAway += L", ";
+						}
+						szAway += pUnit->getName();
+						if (bLate)
+						{
+							if (pUnit->getGroup()->getNumUnits() > 1)
+							{
+								pUnit->joinGroup(NULL);
+							}
+							continue; // stays home
+						}
+					}
+					aiKeep.push_back(kTF.aiMembers[i]);
+				}
+				if (!szAway.empty())
+				{
+					CvString szText;
+					if (bLate)
+					{
+						kTF.aiMembers.swap(aiKeep);
+						szText.Format("Kido Butai leaves %s without %S (not there in time, they stay home)", ww2CityText(pStaging).GetCString(), szAway.GetCString());
+					}
+					else
+					{
+						szText.Format("Kido Butai waits in %s for %S", ww2CityText(pStaging).GetCString(), szAway.GetCString());
+						bLeave = false;
+					}
+					kPlayer.AI_ww2TaskForceLog(kTF, szText);
+				}
+			}
+			if (bLeave)
+			{
+				if (pFlag != NULL && pFlag->atPlot(pStaging))
+				{
+					for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+					{
+						CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+						if (pUnit != NULL && pUnit != pFlag && pUnit->atPlot(pStaging) && pUnit->getGroup() != pFlag->getGroup() && ww2ShipClass(pUnit) != WW2SHIP_SUB)
+						{
+							pUnit->joinGroup(pFlag->getGroup());
+						}
+					}
+				}
+				WW2TaskForceCount kCount;
+				ww2CountTaskForce(kPlayer, kTF, (pFlag != NULL) ? pFlag->getGroup() : NULL, kCount);
+				CvString szText;
+				szText.Format("Kido Butai sails from %s to the rally at %s as one stack: %s", ww2CityText(pStaging).GetCString(),
+					ww2CityText(pRally).GetCString(), ww2CountText(kCount).GetCString());
+				kPlayer.AI_ww2TaskForceLog(kTF, szText);
+				kTF.iStagingPlot = ww2PlotIndex(pRally);
+				kTF.iFormTurn = iTurn; // its waits count from here
+				pStaging = pRally;
+			}
+			if (pRally != NULL && pFlag != NULL && pFlag->atPlot(pRally))
+			{
+				ww2KidoButaiCruisers(kPlayer, kTF, pRally);
+				ww2KidoButaiRallyTransports(kPlayer, kTF, pRally); // build 27c
+			}
+			if (kTF.iTargetPlot != ww2PlotIndex(pSouth) || kTF.iBombardPlot < 0)
+			{
+				if (ww2KidoButaiSetTarget(kPlayer, kTF, pSouth, pStaging))
+				{
+					CvString szText;
+					szText.Format("Kido Butai target: %s", ww2CityText(pSouth).GetCString());
+					kPlayer.AI_ww2TaskForceLog(kTF, szText);
+				}
+				else
+				{
+					CvPlot* pOther = ww2KidoButaiSouthTarget(kPlayer, pPort, ww2PlotIndex(pSouth));
+					if (!ww2KidoButaiSetTarget(kPlayer, kTF, pOther, pStaging))
+					{
+						ww2KidoButaiToMidway(kPlayer, kTF, "no way to Singapore or Batavia");
+					}
+				}
+			}
+		}
+	}
+	if (kPlayer.AI_ww2KidoButaiPhase() == 1)
+	{
+		CvPlot* pMidway = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY"));
+		if (!ww2IsEnemyCity(kPlayer, pMidway))
+		{
+			ww2KidoButaiRelease(kPlayer, kTF, "Midway is not an enemy city");
+			kTF.iTargetPlot = -1;
+			return false;
+		}
+		if (iTurn - kTF.iFormTurn > 3 * ww2Define("WW2_AI_TF_FORM_TURNS", 10))
+		{
+			ww2KidoButaiRelease(kPlayer, kTF, "not ready for Midway in time");
+			return false;
+		}
+		CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 27b: the Saigon rally, Tokyo only if Saigon is lost
+		if (pHome != NULL && kTF.iStagingPlot != ww2PlotIndex(pHome))
+		{
+			kTF.iStagingPlot = ww2PlotIndex(pHome);
+			pStaging = pHome;
+		}
+		if (kTF.iTargetPlot != ww2PlotIndex(pMidway) || kTF.iBombardPlot < 0)
+		{
+			if (!ww2KidoButaiSetTarget(kPlayer, kTF, pMidway, pStaging))
+			{
+				ww2KidoButaiRelease(kPlayer, kTF, "no way to Midway");
+				kTF.iTargetPlot = -1;
+				return false;
+			}
+		}
+		if (pStaging != NULL && pFlag != NULL && pFlag->atPlot(pStaging))
+		{
+			ww2KidoButaiRallyTransports(kPlayer, kTF, pStaging); // build 27c: troops for Midway too
+		}
+		// build 27b: Yamato joins at the rally with her escorts (they sail to Saigon together, ww2YamatoEscorts); build 27c:
+		// only if she was not in the Kido Butai from Tokyo
+		if (pStaging != NULL)
+		{
+			CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
+			CvUnit* pYamato = NULL;
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = pStaging->nextUnitNode(pNode);
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == kPlayer.getID() && ww2IsYamato(pLoopUnit) && kPlayer.AI_ww2TaskForceIndex(pLoopUnit) < 0
+					&& pLoopUnit->getDamage() * 2 <= pLoopUnit->maxHitPoints())
+				{
+					pYamato = pLoopUnit;
+				}
+			}
+			if (pYamato != NULL)
+			{
+				ww2YamatoJoinTaskForce(kPlayer, kTF, pYamato, CvString(ww2CityText(pStaging) + " for Midway").GetCString());
+			}
+		}
+	}
+	return true;
+}
+
+// build 27b: AI Japan's Yamato stack (her and her escorts, in no task force), run by whichever ship leads the stack,
+// and an escort on its way to her. Waits in an own port until she has WW2_AI_YAMATO_ESCORTS escorts, then sails to her
+// port (the Saigon rally, else Tokyo) and stays there; at sea short of escorts, or hit, it makes for the nearest safe
+// own port. 0 not concerned, 1 done, 2 group changed.
+int CvUnitAI::AI_ww2YamatoHold()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return 0;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	if (s_iJapan < 0 || kOwner.getCivilizationType() != (CivilizationTypes)s_iJapan || kOwner.AI_ww2TaskForceIndex(this) >= 0)
+	{
+		return 0;
+	}
+	std::vector<int>& aiWay = kOwner.AI_ww2YamatoEscortsOnWay();
+	std::vector<int>::iterator itWay = std::find(aiWay.begin(), aiWay.end(), getID());
+	CvUnit* pYamato = ww2YamatoInGroup(kOwner, this);
+	if (itWay != aiWay.end() && pYamato == NULL)
+	{
+		// an escort on its way to her
+		pYamato = NULL;
+		int iLoop;
+		for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL && pYamato == NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+		{
+			if (ww2IsYamato(pLoopUnit))
+			{
+				pYamato = pLoopUnit;
+			}
+		}
+		if (pYamato == NULL || kOwner.AI_ww2TaskForceIndex(pYamato) >= 0 || pYamato->isCargo())
+		{
+			aiWay.erase(itWay);
+			return 0;
+		}
+		if (getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+			return 2;
+		}
+		if (atPlot(pYamato->plot()))
+		{
+			aiWay.erase(itWay);
+			joinGroup(pYamato->getGroup());
+			return 2;
+		}
+		if (generatePath(pYamato->plot(), 0, true))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pYamato->getX_INLINE(), pYamato->getY_INLINE());
+			return 1;
+		}
+		aiWay.erase(itWay); // no way to her: another escort next turn
+		return 0;
+	}
+	if (pYamato == NULL)
+	{
+		return 0;
+	}
+	int iEscorts = ww2YamatoEscortCount(kOwner, pYamato);
+	int iWanted = ww2Define("WW2_AI_YAMATO_ESCORTS", 3);
+	bool bHit = false;
+	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		if (pLoop != NULL && pLoop->getDamage() * 100 > pLoop->maxHitPoints() * 30)
+		{
+			bHit = (pLoop == pYamato) || bHit;
+		}
+	}
+	bool bInPort = plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE();
+	CvPlot* pPort = ww2YamatoPort(kOwner, pYamato);
+	if (bInPort)
+	{
+		if (bHit)
+		{
+			getGroup()->pushMission(MISSION_HEAL);
+			return 1;
+		}
+		if (iEscorts < iWanted || pPort == NULL || atPlot(pPort))
+		{
+			getGroup()->pushMission(MISSION_SKIP); // waits for her escorts (ww2YamatoEscorts recruits them), or is home
+			return 1;
+		}
+		if (generatePath(pPort, 0, true))
+		{
+			CvString szText;
+			szText.Format("sails from %s to %s with %d escorts", ww2CityText(plot()).GetCString(), ww2CityText(pPort).GetCString(), iEscorts);
+			ww2YamatoLog(szText);
+			getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+			return 1;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return 1;
+	}
+	// at sea
+	if (iEscorts < iWanted || bHit || pPort == NULL)
+	{
+		// the nearest safe own port in her sea; a path is looked for to the three nearest at most
+		std::vector<std::pair<int, CvCity*> > aPorts;
+		int iCityLoop;
+		for (CvCity* pLoopCity = kOwner.firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iCityLoop))
+		{
+			if (ww2CityOnWater(pLoopCity, ww2SeaArea(plot())) && kOwner.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0)
+			{
+				aPorts.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()), pLoopCity));
+			}
+		}
+		std::sort(aPorts.begin(), aPorts.end());
+		for (size_t k = 0; k < aPorts.size() && k < 3; k++)
+		{
+			CvPlot* pSafe = aPorts[k].second->plot();
+			if (generatePath(pSafe, 0, true))
+			{
+				CvString szText;
+				szText.Format("at (%d,%d) with %d of %d escorts%s: to the nearest safe port, %s", getX_INLINE(), getY_INLINE(), iEscorts, iWanted,
+					bHit ? ", hit" : "", ww2CityText(pSafe).GetCString());
+				ww2YamatoLog(szText);
+				getGroup()->pushMission(MISSION_MOVE_TO, pSafe->getX_INLINE(), pSafe->getY_INLINE());
+				return 1;
+			}
+		}
+		if (pPort == NULL)
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+	}
+	if (generatePath(pPort, 0, true))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+		return 1;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return 1;
+}
+
+static void ww2KidoButaiStart(CvPlayerAI& kPlayer)
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	if (kPlayer.AI_ww2KidoButaiState() != 0 || kPlayer.isHuman() || s_iJapan < 0 || kPlayer.getCivilizationType() != (CivilizationTypes)s_iJapan)
+	{
+		return;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < 22)
+	{
+		return;
+	}
+	// build 27: the nearer of Singapore and Batavia (from the Saigon rally) that is still an enemy city
+	CvPlot* pRally = ww2KidoButaiRally(kPlayer);
+	CvPlot* pTarget = ww2KidoButaiSouthTarget(kPlayer, (pRally != NULL) ? pRally : ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_PORT")), -1);
+	CvCity* pTargetCity = (pTarget != NULL) ? pTarget->getPlotCity() : NULL;
+	if (iTurn > ww2Define("WW2_AI_KIDO_BUTAI_START_LAST", 30) || pTargetCity == NULL || !atWar(pTargetCity->getTeam(), kPlayer.getTeam()))
+	{
+		kPlayer.AI_ww2SetKidoButaiState(2); // too late, or Singapore and Batavia already Japanese: the normal task forces only
+		return;
+	}
+	// the ships
+	std::vector<CvUnit*> apShips;
+	int iCarriers = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
+		{
+			continue;
+		}
+		int iClass = ww2ShipClass(pLoopUnit);
+		if (iClass != WW2SHIP_NONE && iClass != WW2SHIP_TRANSPORT && ww2IsKidoButaiShip(pLoopUnit))
+		{
+			apShips.push_back(pLoopUnit);
+			if (iClass == WW2SHIP_CARRIER)
+			{
+				iCarriers++;
+			}
+		}
+	}
+	if (iCarriers < 2)
+	{
+		kPlayer.AI_ww2SetKidoButaiState(2);
+		CvString szLine;
+		szLine.Format("Turn %d: Kido Butai task force not formed: %d of its carriers found\n", iTurn, iCarriers);
+		gDLL->logMsg("WW2_TaskForce.log", szLine);
+		return;
+	}
+	// the home port: WW2_AI_KIDO_BUTAI_PORT, else the own city nearest the carriers on a sea that reaches Batavia
+	CvCity* pPort = NULL;
+	CvPlot* pPortPlot = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_PORT"));
+	if (pPortPlot != NULL && pPortPlot->getPlotCity() != NULL && pPortPlot->getOwnerINLINE() == kPlayer.getID()
+		&& pPortPlot->getPlotCity()->waterArea() != NULL && ww2CityOnWater(pTargetCity, pPortPlot->getPlotCity()->waterArea()->getID()))
+	{
+		pPort = pPortPlot->getPlotCity();
+	}
+	if (pPort == NULL)
+	{
+		int iBest = MAX_INT;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->waterArea() == NULL || !ww2CityOnWater(pTargetCity, pLoopCity->waterArea()->getID()))
+			{
+				continue;
+			}
+			int iDistance = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), apShips[0]->getX_INLINE(), apShips[0]->getY_INLINE());
+			if (iDistance < iBest)
+			{
+				iBest = iDistance;
+				pPort = pLoopCity;
+			}
+		}
+	}
+	if (pPort == NULL)
+	{
+		kPlayer.AI_ww2SetKidoButaiState(2);
+		return;
+	}
+	int iBombard, iLanding;
+	if (!ww2PickApproach(kPlayer, pTarget, pPort->waterArea()->getID(), pPort->plot(), iBombard, iLanding))
+	{
+		kPlayer.AI_ww2SetKidoButaiState(2);
+		return;
+	}
+	CvWW2TaskForce kNew;
+	kNew.iID = kPlayer.AI_ww2NewTaskForceID();
+	kNew.iFormTurn = iTurn;
+	kNew.iStateTurn = iTurn;
+	kNew.iFlags = WW2TF_FLAG_KIDO_BUTAI | WW2TF_FLAG_COMBINED;
+	kNew.iTargetPlot = ww2PlotIndex(pTarget);
+	kNew.iStagingPlot = ww2PlotIndex(pPort->plot());
+	kNew.iBombardPlot = iBombard;
+	kNew.iLandingPlot = iLanding;
+	for (size_t i = 0; i < apShips.size(); i++)
+	{
+		kNew.aiMembers.push_back(apShips[i]->getID());
+	}
+	// every member leaves its old stack (the task force joins them again in port)
+	for (size_t i = 0; i < kNew.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kNew.aiMembers[i]);
+		if (pUnit != NULL && pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+		}
+	}
+	// build 27c: Yamato and the Home Waters ships join in Tokyo; those in Yamato's port sail to Tokyo in her stack
+	{
+		int iHomeRange = ww2Define("WW2_AI_KIDO_BUTAI_HOME_RANGE", 12);
+		int iPortSea = ww2SeaArea(pPort->plot());
+		CvUnit* pYamato = NULL;
+		std::vector<CvUnit*> apHome;
+		for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0
+				|| std::find(kNew.aiMembers.begin(), kNew.aiMembers.end(), pLoopUnit->getID()) != kNew.aiMembers.end()
+				|| ww2ShipClass(pLoopUnit) == WW2SHIP_NONE || ww2ShipClass(pLoopUnit) == WW2SHIP_TRANSPORT
+				|| !ww2IsKidoButaiHomeShip(pLoopUnit) || pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints()
+				|| !ww2PlotOnSea(pLoopUnit->plot(), iPortSea)
+				|| plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pPort->getX_INLINE(), pPort->getY_INLINE()) > iHomeRange)
+			{
+				continue;
+			}
+			apHome.push_back(pLoopUnit);
+			if (ww2IsYamato(pLoopUnit))
+			{
+				pYamato = pLoopUnit;
+			}
+		}
+		CvWString szNames;
+		for (size_t i = 0; i < apHome.size(); i++)
+		{
+			kNew.aiMembers.push_back(apHome[i]->getID());
+			if (apHome[i]->getGroup()->getNumUnits() > 1)
+			{
+				apHome[i]->joinGroup(NULL);
+			}
+			if (!szNames.empty())
+			{
+				szNames += L", ";
+			}
+			szNames += apHome[i]->getName();
+		}
+		if (pYamato != NULL)
+		{
+			kPlayer.AI_ww2YamatoEscortsOnWay().clear();
+			for (size_t i = 0; i < apHome.size(); i++)
+			{
+				if (apHome[i] != pYamato && apHome[i]->atPlot(pYamato->plot()))
+				{
+					apHome[i]->joinGroup(pYamato->getGroup());
+				}
+			}
+		}
+		CvString szHome;
+		szHome.Format("Home Waters ships join in %s: %S", ww2CityText(pPort->plot()).GetCString(), szNames.empty() ? L"none found" : szNames.GetCString());
+		kPlayer.AI_ww2TaskForceLog(kNew, szHome);
+	}
+	WW2TaskForceCount kCount;
+	ww2CountTaskForce(kPlayer, kNew, NULL, kCount);
+	CvString szText;
+	szText.Format("KIDO BUTAI task force for %s, home port %s: %s", ww2CityText(pTarget).GetCString(), ww2CityText(pPort->plot()).GetCString(), ww2CountText(kCount).GetCString());
+	kPlayer.AI_ww2TaskForceLog(kNew, szText);
+	// build 25b: the empty fast transports join now, the others once their opening troops are ashore
+	int iExpected = ww2KidoButaiGather(kPlayer, kNew, pPort->waterArea()->getID());
+	szText.Format("Kido Butai waits in port for %d fast transports", iExpected);
+	kPlayer.AI_ww2TaskForceLog(kNew, szText);
+	kPlayer.AI_ww2AddTaskForce(kNew);
+	kPlayer.AI_ww2SetKidoButaiState(1);
+	kPlayer.AI_ww2SetKidoButaiPhase(0); // build 27: Singapore and Batavia from the Saigon rally first
+	kPlayer.AI_ww2SetKidoButaiSouthTurn(-1);
+}
+
+// build 27c: Yamato left a task force to repair this turn (she is alone in her stack at sea, in no task force): up
+// to WW2_AI_YAMATO_ESCORTS of its escort ships on her tile leave with her, destroyers, cruisers and light carriers
+// before battleships, so she never sails to port alone. Fleet carriers stay with the task force.
+static void ww2YamatoLeavesWithEscorts(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pYamato)
+{
+	if (pYamato == NULL || pYamato->plot()->isCity())
+	{
+		return; // in port she waits for escorts there (ww2YamatoEscorts)
+	}
+	std::vector<std::pair<int, int> > aEscorts; // (battleship last, unit id)
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit != NULL && pUnit->atPlot(pYamato->plot()) && ww2IsYamatoEscortClass(pUnit))
+		{
+			aEscorts.push_back(std::make_pair((ww2ShipClass(pUnit) == WW2SHIP_BATTLESHIP) ? 1 : 0, pUnit->getID()));
+		}
+	}
+	std::sort(aEscorts.begin(), aEscorts.end());
+	int iWanted = ww2Define("WW2_AI_YAMATO_ESCORTS", 3);
+	CvWString szNames;
+	for (size_t i = 0; i < aEscorts.size() && (int)i < iWanted; i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(aEscorts[i].second);
+		kTF.aiMembers.erase(std::find(kTF.aiMembers.begin(), kTF.aiMembers.end(), pUnit->getID()));
+		pUnit->joinGroup(pYamato->getGroup());
+		if (!szNames.empty())
+		{
+			szNames += L", ";
+		}
+		szNames += pUnit->getName();
+	}
+	CvString szText;
+	szText.Format("YAMATO leaves to repair with %S", szNames.empty() ? L"no escort on her tile" : szNames.GetCString());
+	kPlayer.AI_ww2TaskForceLog(kTF, szText);
+}
+
+void CvPlayerAI::AI_ww2DoTaskForces()
+{
+	PROFILE_FUNC();
+
+	ww2KidoButaiStart(*this); // build 25: AI Japan's Kido Butai task force forms before the others start (turn 32)
+	ww2YamatoEscorts(*this); // build 27b: Yamato keeps her escorts and sails only with them (CvUnitAI::AI_ww2YamatoHold)
+	if (AI_ww2KidoButaiState() == 1)
+	{
+		bool bFound = false;
+		for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+		{
+			if (m_aWW2TaskForces[i].iFlags & WW2TF_FLAG_KIDO_BUTAI)
+			{
+				bFound = true;
+			}
+		}
+		if (!bFound)
+		{
+			AI_ww2SetKidoButaiState(2); // it was disbanded
+		}
+	}
+	bool bUses = AI_ww2UsesTaskForces();
+	if (!bUses && !isHuman() && isAlive() && AI_isWW2America())
+	{
+		// build 26: the AI US's task force check line every turn (log only)
+		CvString szLine;
+		szLine.Format("Turn %d (%s) %S: US task force check: not started yet (start turn %d)\n",
+			GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().ww2DateText(GC.getGameINLINE().getGameTurn()).GetCString(),
+			getCivilizationShortDescription(), ww2TaskForceStartTurn(getCivilizationType()));
+		gDLL->logMsg("WW2_TaskForce.log", szLine);
+	}
+	if (!bUses)
+	{
+
+		// before its start turn a nation keeps only the Kido Butai task force, also once it is a normal one (none for a human player)
+		for (int i = (int)m_aWW2TaskForces.size() - 1; i >= 0; i--)
+		{
+			if (isHuman() || !(m_aWW2TaskForces[i].iFlags & (WW2TF_FLAG_KIDO_BUTAI | WW2TF_FLAG_COMBINED)))
+			{
+				m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + i);
+			}
+		}
+		if (m_aWW2TaskForces.empty())
+		{
+			return;
+		}
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+
+	for (int iIndex = 0; iIndex < (int)m_aWW2TaskForces.size(); iIndex++)
+	{
+		CvWW2TaskForce& kTF = m_aWW2TaskForces[iIndex];
+
+		// members: the dead are gone, badly damaged ships at sea leave to repair (they join again later)
+		std::vector<int> aiKeep;
+		CvUnit* pYamatoOut = NULL; // build 27c
+		for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+		{
+			CvUnit* pUnit = getUnit(kTF.aiMembers[i]);
+			if (pUnit == NULL)
+			{
+				CvString szText;
+				szText.Format("ship %d lost", kTF.aiMembers[i]);
+				AI_ww2TaskForceLog(kTF, szText);
+				continue;
+			}
+			if (kTF.iState != WW2TF_FORMING && pUnit->getDamage() * 2 > pUnit->maxHitPoints())
+			{
+				CvString szText;
+				szText.Format("%S (%s) leaves to repair", pUnit->getName().GetCString(), s_aszWW2ShipClass[ww2ShipClass(pUnit)]);
+				AI_ww2TaskForceLog(kTF, szText);
+				if (pUnit->getGroup()->getNumUnits() > 1)
+				{
+					pUnit->joinGroup(NULL);
+				}
+				if (ww2IsYamato(pUnit))
+				{
+					pYamatoOut = pUnit;
+				}
+				continue;
+			}
+			aiKeep.push_back(kTF.aiMembers[i]);
+		}
+		kTF.aiMembers.swap(aiKeep);
+		ww2YamatoLeavesWithEscorts(*this, kTF, pYamatoOut); // build 27c
+
+		CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+		CvCity* pTargetCity = (pTarget != NULL) ? pTarget->getPlotCity() : NULL;
+		bool bTargetValid = (pTargetCity != NULL && atWar(pTargetCity->getTeam(), getTeam()));
+		CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+		CvUnit* pFlag = ww2Flagship(*this, kTF);
+
+		if (kTF.aiMembers.empty())
+		{
+			AI_ww2TaskForceLog(kTF, "no ships left, disbanded");
+			m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+			iIndex--;
+			continue;
+		}
+
+		// the staging port fell: the nearest own port in the stack's sea instead
+		if (pStaging == NULL || pStaging->getPlotCity() == NULL || pStaging->getOwnerINLINE() != getID())
+		{
+			int iPort = (pFlag != NULL) ? ww2NearestPort(*this, pFlag->plot()) : -1;
+			if (iPort < 0)
+			{
+				AI_ww2TaskForceLog(kTF, "no port left in its sea, disbanded");
+				m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+				iIndex--;
+				continue;
+			}
+			kTF.iStagingPlot = iPort;
+			pStaging = ww2Plot(iPort);
+			if (kTF.iState == WW2TF_FORMING)
+			{
+				kTF.iTargetPlot = -1;
+				bTargetValid = false;
+			}
+		}
+
+		WW2TaskForceCount kAll;
+		ww2CountTaskForce(*this, kTF, NULL, kAll);
+
+		if (kTF.iState != WW2TF_FORMING && kTF.iState != WW2TF_RETURNING)
+		{
+			int iTurnsOut = iTurn - kTF.iLaunchTurn;
+			if (kAll.warships() * 2 < kTF.iLaunchWarships)
+			{
+				ww2SetState(*this, kTF, WW2TF_RETURNING, "half of its warships are gone, back to port");
+			}
+			else if (iTurnsOut > ww2Define("WW2_AI_TF_GOAL_TURNS", 20))
+			{
+				ww2SetState(*this, kTF, WW2TF_RETURNING, "turn limit reached, back to port");
+			}
+			else if (pFlag == NULL)
+			{
+				ww2SetState(*this, kTF, WW2TF_RETURNING, "the stack broke up, back to port");
+			}
+		}
+
+		switch (kTF.iState)
+		{
+		case WW2TF_FORMING:
+			{
+				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+				{
+					// build 27: the rally at Saigon, Singapore and Batavia, then Midway; build 27b: from Saigon, not Tokyo
+					ww2KidoButaiPlan(*this, kTF, pFlag);
+					pStaging = ww2Plot(kTF.iStagingPlot);
+					pTarget = ww2Plot(kTF.iTargetPlot);
+					pTargetCity = (pTarget != NULL) ? pTarget->getPlotCity() : NULL;
+					bTargetValid = (pTargetCity != NULL && atWar(pTargetCity->getTeam(), getTeam()));
+					pFlag = ww2Flagship(*this, kTF);
+				}
+				if (!bTargetValid)
+				{
+					ww2KidoButaiRelease(*this, kTF, "its target is no longer an enemy city");
+					kTF.iTargetPlot = -1;
+					if (!ww2ChooseTarget(*this, iIndex, NULL, false))
+					{
+						kTF.iIdleTurns++;
+						if (kTF.iIdleTurns >= 5 && (kTF.iFlags & WW2TF_FLAG_COMBINED))
+						{
+							// build 25b (Tigran: "Ships in taskforce should stay together as much as possible"): the
+							// Combined Fleet waits in port as one stack instead of breaking up
+							AI_ww2TaskForceLog(kTF, "Combined Fleet: no target in reach for 5 turns, stays together in port");
+							kTF.iIdleTurns = 0;
+						}
+						else if (kTF.iIdleTurns >= 5)
+						{
+							AI_ww2TaskForceLog(kTF, "no target in reach for 5 turns, disbanded");
+							m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+							iIndex--;
+						}
+						continue;
+					}
+					pStaging = ww2Plot(kTF.iStagingPlot);
+					pTarget = ww2Plot(kTF.iTargetPlot);
+				}
+				int iKBExpected = 0;
+				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+				{
+					// build 25b: fast transports join once their opening troops are ashore
+					iKBExpected = ww2KidoButaiGather(*this, kTF, ww2SeaArea(pStaging)); // build 27: the port's sea
+					if (iKBExpected == 0)
+					{
+						ww2KidoButaiRelease(*this, kTF, "all its fast transports are lost");
+					}
+					else
+					{
+						ww2KidoButaiTransports(*this, kTF); // build 27: escorts, and a log line on each fast transport
+					}
+				}
+				if (!(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI))
+				{
+					ww2Recruit(*this, kTF); // build 25: the Kido Butai takes no other ships
+				}
+				ww2LoadTroops(*this, kTF);
+				ww2BringFighters(*this, kTF);
+				ww2LoadFighters(*this, kTF);
+				pFlag = ww2Flagship(*this, kTF);
+				if (pFlag == NULL)
+				{
+					// build 26: the Combined Fleet is never disbanded for this (its wait is no longer restarted, and it
+					// may be at sea between ports collecting its fast transports)
+					if (iTurn - kTF.iFormTurn > 3 * ww2Define("WW2_AI_TF_FORM_TURNS", 10) && !(kTF.iFlags & WW2TF_FLAG_COMBINED))
+					{
+
+						AI_ww2TaskForceLog(kTF, "no ship reached the staging port in time, disbanded");
+						m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+						iIndex--;
+						continue;
+					}
+					break;
+				}
+				WW2TaskForceCount kHere;
+				ww2CountTaskForce(*this, kTF, pFlag->getGroup(), kHere);
+				int iWaited = iTurn - kTF.iFormTurn;
+				int iFormTurns = ww2Define("WW2_AI_TF_FORM_TURNS", 10);
+				// build 27: the build 26 trips to collect fast transports from other ports are gone: they come to the rally
+				// with an escort instead (ww2KidoButaiTransports)
+				// build 26 (Tigran: in build 25b the Combined Fleet sat 45-50 turns in Tokyo with 1 of 4 troops): after
+				// 3 * WW2_AI_TF_FORM_TURNS turns it no longer restarts its wait. It sails with what it has (one loaded
+				// transport is enough), for a nearer target if one is within WW2_AI_TF_LATE_RANGE tiles, and with no
+				// troops at all it may move its port to pick some up again.
+				bool bCombinedLate = false;
+				if (iWaited > 3 * iFormTurns && (kTF.iFlags & WW2TF_FLAG_COMBINED) && !(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)) // build 27: the Kido Butai has its own limits
+				{
+					bCombinedLate = true;
+					if ((iWaited - 3 * iFormTurns) % 10 == 1)
+					{
+						CvString szText;
+						szText.Format("Combined Fleet: not ready after %d turns (%s), stays together in port and sails once one transport is loaded",
+							iWaited, ww2CountText(kHere).GetCString());
+						AI_ww2TaskForceLog(kTF, szText);
+					}
+					if (kHere.iTroops == 0 && (kTF.iFlags & WW2TF_FLAG_PICKUP) && iWaited % iFormTurns == 0)
+					{
+						kTF.iFlags &= ~WW2TF_FLAG_PICKUP; // it may move its port once more for troops
+					}
+				}
+
+				// build 27: not the Combined Fleet. Build 26 disbanded it here on turn 54 in 5 of 5 games, which the
+				// "stays together" rules above were meant to prevent.
+				if (iWaited > 3 * iFormTurns && !(kTF.iFlags & WW2TF_FLAG_COMBINED))
+				{
+					// never got ready: let go of its ships and troops, a new one forms where the ships are
+					CvString szText;
+					szText.Format("not ready after %d turns (%s), disbanded", iWaited, ww2CountText(kHere).GetCString());
+					AI_ww2TaskForceLog(kTF, szText);
+					m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+					iIndex--;
+					continue;
+				}
+				bool bIdeal = kHere.warships() >= ww2Define("WW2_AI_TF_IDEAL_WARSHIPS", 10)
+					&& kHere.aiClass[WW2SHIP_CARRIER] >= 1 && kHere.aiClass[WW2SHIP_BATTLESHIP] >= 1
+					&& kHere.aiClass[WW2SHIP_CRUISER] >= 1 && kHere.aiClass[WW2SHIP_DESTROYER] >= 1
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= ww2Define("WW2_AI_TF_TRANSPORTS", 4)
+					&& kHere.iTroops >= kHere.iCapacity;
+				bool bMinimum = iWaited >= iFormTurns
+					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
+					&& (kHere.aiClass[WW2SHIP_BATTLESHIP] + kHere.aiClass[WW2SHIP_CRUISER]) >= 1
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 2 && kHere.iTroops >= 3;
+				// build 25: after WW2_AI_TF_MAX_WAIT turns it sails with what it has (one transport, two troops)
+				bool bWaitLimit = !bIdeal && !bMinimum && iWaited >= ww2Define("WW2_AI_TF_MAX_WAIT", 15)
+					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 1 && kHere.iTroops >= 2;
+				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+				{
+					// build 25b: the Kido Butai sails when every fast transport still afloat is in port and loaded, or
+					// after WW2_AI_KIDO_BUTAI_MAX_WAIT turns with what is here (one loaded transport at least)
+					bIdeal = iKBExpected > 0 && kHere.aiClass[WW2SHIP_TRANSPORT] >= iKBExpected && kHere.iTroops >= kHere.iCapacity
+						&& kHere.aiClass[WW2SHIP_CARRIER] >= 2;
+					bMinimum = false;
+					bWaitLimit = !bIdeal && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MAX_WAIT", 12) && kHere.aiClass[WW2SHIP_TRANSPORT] >= 1
+						&& kHere.iTroops >= 1 && kHere.aiClass[WW2SHIP_CARRIER] >= 2;
+				}
+				if (bCombinedLate && !bIdeal && !bMinimum && !bWaitLimit && kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 1 && kHere.iTroops >= 1)
+				{
+					bWaitLimit = true;
+					int iNear = ww2Define("WW2_AI_TF_LATE_RANGE", 20);
+					if (pTarget != NULL && plotDistance(pFlag->getX_INLINE(), pFlag->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) > iNear
+						&& ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, -1, iNear))
+					{
+						AI_ww2TaskForceLog(kTF, "Combined Fleet: waited too long, takes a nearer target");
+						pTarget = ww2Plot(kTF.iTargetPlot);
+					}
+				}
+				if (!bIdeal && !bMinimum && !bWaitLimit && iWaited >= iFormTurns && kHere.iTroops < kHere.iCapacity
+					&& !(kTF.iFlags & (WW2TF_FLAG_PICKUP | WW2TF_FLAG_KIDO_BUTAI))) // build 27: the Kido Butai keeps its rally port
+				{
+					CvCity* pPickup = ww2PickupPort(*this, kTF, pFlag->plot());
+					if (pPickup != NULL)
+					{
+						kTF.iFlags |= WW2TF_FLAG_PICKUP;
+						CvString szText;
+						szText.Format("short of troops (%d of %d) after %d turns: moves its staging port from %s to %s to pick up troops waiting there",
+							kHere.iTroops, kHere.iCapacity, iWaited, ww2CityText(pStaging).GetCString(), ww2CityText(pPickup->plot()).GetCString());
+						AI_ww2TaskForceLog(kTF, szText);
+						kTF.iStagingPlot = ww2PlotIndex(pPickup->plot());
+						break;
+					}
+				}
+				if (!bIdeal && !bMinimum && !bWaitLimit)
+				{
+					if (iWaited > 0 && iWaited % 5 == 0)
+					{
+						CvString szText;
+						if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+						{
+							szText.Format("waiting %d turns in %s for its fast transports (%d of %d here): %s", iWaited, ww2CityText(pStaging).GetCString(),
+								kHere.aiClass[WW2SHIP_TRANSPORT], iKBExpected, ww2CountText(kHere).GetCString());
+						}
+						else
+						{
+							szText.Format("waiting %d turns in %s: %s", iWaited, ww2CityText(pStaging).GetCString(), ww2CountText(kHere).GetCString());
+						}
+						AI_ww2TaskForceLog(kTF, szText);
+					}
+					break;
+				}
+				// air cover is required: a fighter aboard, or an own land-based fighter in range of the target
+				bool bCover = (kHere.iFighters > 0);
+				if (!bCover)
+				{
+					int iLoop;
+					for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL && !bCover; pLoopUnit = nextUnit(&iLoop))
+					{
+						if (ww2IsInterceptor(pLoopUnit) && !pLoopUnit->isCargo() && pLoopUnit->plot()->isCity()
+							&& plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) <= pLoopUnit->airRange())
+						{
+							bCover = true;
+						}
+					}
+				}
+				if (!bCover)
+				{
+					if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+					{
+						// build 26: the Kido Butai keeps Batavia as its target and waits for a fighter aboard. In build 25b it
+						// dropped the target here and was released as "Batavia is no longer an enemy city", which was not so.
+						if (iWaited % 5 == 0)
+						{
+							AI_ww2TaskForceLog(kTF, "Kido Butai ready but no fighter aboard and none in range of the target, waiting for one");
+						}
+					}
+					else if (iWaited % 5 == 0)
+					{
+						AI_ww2TaskForceLog(kTF, "ready but no air cover for the target, waiting (looks again for a target)");
+						kTF.iTargetPlot = -1; // next turn: a target in reach of its fighters
+					}
+					break;
+				}
+
+				// sail: every member in the port joins the flagship's stack; the others stay behind
+				std::vector<int> aiSailing;
+				for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+				{
+					CvUnit* pUnit = getUnit(kTF.aiMembers[i]);
+					if (pUnit == NULL)
+					{
+						continue;
+					}
+					int iClass = ww2ShipClass(pUnit);
+					if (iClass == WW2SHIP_SUB)
+					{
+						aiSailing.push_back(pUnit->getID()); // submarines sail ahead from wherever they are
+						continue;
+					}
+					if (pUnit->plot() != pFlag->plot())
+					{
+						bool bEscort = false;
+						for (std::map<int, int>::const_iterator itEscort = AI_ww2KidoButaiEscorts().begin(); itEscort != AI_ww2KidoButaiEscorts().end(); ++itEscort)
+						{
+							if (itEscort->second == pUnit->getID())
+							{
+								bEscort = true;
+							}
+						}
+						if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && (ww2IsFastTransport(pUnit) || bEscort))
+						{
+							// build 27: a fast transport (or its escort) still on its way to the rally stays a member and waits there
+							aiSailing.push_back(pUnit->getID());
+						}
+						continue;
+					}
+					if (pUnit->getGroup() != pFlag->getGroup())
+					{
+						pUnit->joinGroup(pFlag->getGroup());
+					}
+					aiSailing.push_back(pUnit->getID());
+				}
+				kTF.aiMembers.swap(aiSailing);
+				kTF.iLaunchTurn = iTurn;
+				if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0 && AI_ww2KidoButaiSouthTurn() < 0)
+				{
+					AI_ww2SetKidoButaiSouthTurn(iTurn); // build 27: Singapore and Batavia's WW2_AI_KIDO_BUTAI_SOUTH_TURNS count from here
+				}
+				if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 1)
+				{
+					kTF.iFlags |= WW2TF_FLAG_MIDWAY_OUT;
+				}
+				WW2TaskForceCount kSail;
+				ww2CountTaskForce(*this, kTF, NULL, kSail);
+				kTF.iLaunchWarships = kSail.warships();
+				CvString szText;
+				szText.Format("SAILS for %s after %d turns (%s): %s", ww2CityText(pTarget).GetCString(), iWaited,
+					bIdeal ? "full strength" : (bMinimum ? "waited long enough" : "wait limit reached, sails with what it has"), ww2CountText(kSail).GetCString());
+				ww2SetState(*this, kTF, WW2TF_SAILING, szText);
+			}
+			break;
+
+		case WW2TF_SAILING:
+		case WW2TF_SOFTENING:
+		case WW2TF_LANDING:
+			{
+				if (!bTargetValid)
+				{
+					if (pTargetCity != NULL && pTargetCity->getTeam() == getTeam())
+					{
+						CvString szText;
+						szText.Format("%s TAKEN by %S", ww2CityText(pTarget).GetCString(), GET_PLAYER(pTargetCity->getOwnerINLINE()).getCivilizationShortDescription());
+						AI_ww2TaskForceLog(kTF, szText);
+					}
+					else
+					{
+						AI_ww2TaskForceLog(kTF, "target no longer an enemy city");
+					}
+					if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0)
+					{
+						// build 27: Singapore or Batavia is done: the other next if troops are left aboard, else back to
+						// the rally; with both Japanese, Midway from the rally (build 27b: Saigon, not Tokyo)
+						CvPlot* pOther = (pFlag != NULL) ? ww2KidoButaiSouthTarget(*this, pFlag->plot(), -1) : NULL;
+						if (pOther == NULL)
+						{
+							ww2KidoButaiToMidway(*this, kTF, "Singapore and Batavia are Japanese");
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "back to the rally for Midway");
+						}
+						else if (kAll.iTroops >= 2 && ww2KidoButaiSetTarget(*this, kTF, pOther, pFlag->plot()))
+						{
+							kTF.iLaunchTurn = iTurn;
+							CvString szText;
+							szText.Format("on to %s", ww2CityText(pOther).GetCString());
+							ww2SetState(*this, kTF, WW2TF_SAILING, szText);
+						}
+						else
+						{
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "too few troops left for the other one, back to the rally for more");
+						}
+						break;
+					}
+					ww2KidoButaiRelease(*this, kTF, "its first target is done");
+					// on to the next target if troops are left aboard, else home
+					if (pFlag != NULL && kAll.iTroops >= 2 && ww2ChooseTarget(*this, iIndex, pFlag->plot(), false))
+					{
+						kTF.iLaunchTurn = iTurn;
+						ww2SetState(*this, kTF, WW2TF_SAILING, "on to the next target");
+					}
+					else
+					{
+						ww2SetState(*this, kTF, WW2TF_RETURNING, "no troops left for another target, back to port");
+					}
+					break;
+				}
+				if (kTF.iState == WW2TF_SAILING)
+				{
+					if (kTF.iIdleTurns >= 2)
+					{
+						// no way to the approach tile: another tile, else another target, else home
+						int iBombard, iLanding;
+						if (pFlag != NULL && ww2PickApproach(*this, pTarget, ww2SeaArea(pFlag->plot()), pFlag->plot(), iBombard, iLanding) && iBombard != kTF.iBombardPlot)
+						{
+							kTF.iBombardPlot = iBombard;
+							kTF.iLandingPlot = iLanding;
+							kTF.iIdleTurns = 0;
+						}
+						else if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0)
+						{
+							// build 27: the Kido Butai keeps to Singapore and Batavia
+							CvPlot* pOther = (pFlag != NULL) ? ww2KidoButaiSouthTarget(*this, pFlag->plot(), kTF.iTargetPlot) : NULL;
+							if (pOther != NULL && ww2KidoButaiSetTarget(*this, kTF, pOther, pFlag->plot()))
+							{
+								kTF.iIdleTurns = 0;
+								AI_ww2TaskForceLog(kTF, "no way to the old target, the other of Singapore and Batavia instead");
+							}
+							else
+							{
+								ww2SetState(*this, kTF, WW2TF_RETURNING, "no way to the target, back to the rally");
+							}
+						}
+						else if (pFlag != NULL && ww2ChooseTarget(*this, iIndex, pFlag->plot(), false))
+						{
+							ww2KidoButaiRelease(*this, kTF, "no way to Midway"); // build 27: a new target is not Midway
+							AI_ww2TaskForceLog(kTF, "no way to the old target, new target picked");
+						}
+						else
+						{
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "no way to the target, back to port");
+						}
+					}
+				}
+				else if (kTF.iState == WW2TF_SOFTENING)
+				{
+					if (kAll.iTroops == 0)
+					{
+						ww2SetState(*this, kTF, WW2TF_RETURNING, "no troops aboard to land, back to port");
+						break;
+					}
+					// build 26 (Tigran: build 25 task forces landed at Palembang, Calcutta and Singapore while the
+					// defenses still stood, and lost the troops): the troops land only once the bombardment has
+					// brought the city's defense down to 0 and they are strong enough for the defenders seen
+					// (WW2_AI_TF_LANDING_RATIO percent). If the defenses hold for WW2_AI_TF_SOFTEN_MAX turns, the
+					// task force picks a nearer target (within WW2_AI_TF_RETARGET_RANGE tiles, not this one); a
+					// second time, it goes home.
+					int iDefense = pTargetCity->getDefenseModifier(false);
+					int iMin = ww2Define("WW2_AI_TF_SOFTEN_TURNS", 2);
+					int iTroopStr = ww2TroopStrength(*this, kTF);
+					int iDefenderStr = ww2DefenderStrength(pTarget, getTeam());
+					int iRatio = ww2Define("WW2_AI_TF_LANDING_RATIO", 100);
+					bool bStrongEnough = (iDefenderStr < 0 || iTroopStr * 100 >= iDefenderStr * iRatio);
+					if (kTF.iSoftenTurns >= iMin && iDefense == 0 && bStrongEnough)
+					{
+						CvString szText;
+						szText.Format("bombarded %d turns, defense now %d, defenders seen %d (strength %d, troops %d): LANDING", kTF.iSoftenTurns, iDefense,
+							ww2SeenDefenders(pTarget, getTeam()), iDefenderStr, iTroopStr);
+						ww2SetState(*this, kTF, WW2TF_LANDING, szText);
+					}
+					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5))
+					{
+						CvString szText;
+						szText.Format("bombarded %d turns, defenses hold (defense %d, defenders' strength %d, troops %d, needs %d pc)", kTF.iSoftenTurns, iDefense,
+							iDefenderStr, iTroopStr, iRatio);
+						AI_ww2TaskForceLog(kTF, szText);
+						int iOldTarget = kTF.iTargetPlot;
+						CvPlot* pOther = ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0 && pFlag != NULL)
+							? ww2KidoButaiSouthTarget(*this, pFlag->plot(), iOldTarget) : NULL;
+						if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0)
+						{
+							// build 27: the Kido Butai switches between Singapore and Batavia (whichever breaks first)
+							if (!(kTF.iFlags & WW2TF_FLAG_RETARGETED) && pOther != NULL && ww2KidoButaiSetTarget(*this, kTF, pOther, pFlag->plot()))
+							{
+								kTF.iFlags |= WW2TF_FLAG_RETARGETED;
+								kTF.iLaunchTurn = iTurn;
+								ww2SetState(*this, kTF, WW2TF_SAILING, "the other of Singapore and Batavia instead");
+							}
+							else
+							{
+								ww2SetState(*this, kTF, WW2TF_RETURNING, "back to the rally");
+							}
+						}
+						else if (!(kTF.iFlags & WW2TF_FLAG_RETARGETED) && pFlag != NULL
+							&& ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, iOldTarget, ww2Define("WW2_AI_TF_RETARGET_RANGE", 12)))
+						{
+							kTF.iFlags |= WW2TF_FLAG_RETARGETED;
+							kTF.iLaunchTurn = iTurn;
+							ww2KidoButaiRelease(*this, kTF, "Midway's defenses held"); // build 27: the nearer target is not Midway
+							ww2SetState(*this, kTF, WW2TF_SAILING, "a nearer target instead");
+						}
+						else
+						{
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "no nearer target, back to port");
+						}
+					}
+				}
+				else if (kTF.iState == WW2TF_LANDING)
+				{
+					if (iTurn - kTF.iStateTurn > ww2Define("WW2_AI_TF_LANDING_TURNS", 6))
+					{
+						ww2SetState(*this, kTF, WW2TF_RETURNING, "the landing did not take the target in time, back to port (landed troops stay)");
+					}
+				}
+			}
+			break;
+
+		case WW2TF_RETURNING:
+			// build 27: the Kido Butai goes back to the rally between Singapore and Batavia, and for Midway (build 27b);
+			// back from Midway it is a normal task force
+			if (!(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) || (kTF.iFlags & WW2TF_FLAG_MIDWAY_OUT))
+			{
+				ww2KidoButaiRelease(*this, kTF, "back from Midway");
+			}
+			if (pFlag == NULL || pFlag->plot() == pStaging)
+			{
+				ww2SetState(*this, kTF, WW2TF_FORMING, "in port, forming again");
+				kTF.iIdleTurns = 0;
+				kTF.iFlags &= ~WW2TF_FLAG_RETARGETED;
+			}
+			break;
+
+		default:
+			break;
+		}
+	}
+
+	// a new task force: one before the second year of the war, two after (turn WW2_AI_TF_SECOND_TURN)
+	int iMax = (iTurn >= ww2Define("WW2_AI_TF_SECOND_TURN", 48)) ? ww2Define("WW2_AI_TF_MAX", 2) : 1;
+	int iNormal = 0; // build 25b: the Combined Fleet does not take a place of the normal AI task forces
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		if (!(m_aWW2TaskForces[i].iFlags & WW2TF_FLAG_COMBINED))
+		{
+			iNormal++;
+		}
+	}
+	if (bUses && AI_isWW2America())
+	{
+		// build 26 (Tigran: the first US task force came on turn 80, 110 or never): every turn one line on why
+		// no new US task force could form. Log only: a throwaway task force slot, nothing is changed.
+		if (iNormal >= iMax)
+		{
+			CvString szLine;
+			szLine.Format("Turn %d (%s) %S: US task force check: %d of %d task forces already out\n",
+				iTurn, GC.getGameINLINE().ww2DateText(iTurn).GetCString(), getCivilizationShortDescription(), iNormal, iMax);
+			gDLL->logMsg("WW2_TaskForce.log", szLine);
+		}
+		else
+		{
+			CvWW2TaskForce kCheck;
+			m_aWW2TaskForces.push_back(kCheck);
+			ww2ChooseTarget(*this, (int)m_aWW2TaskForces.size() - 1, NULL, true, -1, -1, true);
+			m_aWW2TaskForces.pop_back();
+		}
+	}
+	if (bUses && iNormal < iMax && iTurn - m_iWW2TaskForceTryTurn >= 3)
+	{
+
+		m_iWW2TaskForceTryTurn = iTurn;
+		CvWW2TaskForce kNew;
+		kNew.iID = ++m_iWW2NextTaskForceID;
+		kNew.iFormTurn = iTurn;
+		kNew.iStateTurn = iTurn;
+		m_aWW2TaskForces.push_back(kNew);
+		int iNew = (int)m_aWW2TaskForces.size() - 1;
+		if (ww2ChooseTarget(*this, iNew, NULL, true))
+		{
+			AI_ww2TaskForceLog(m_aWW2TaskForces[iNew], "new task force");
+			ww2Recruit(*this, m_aWW2TaskForces[iNew]);
+			ww2LoadTroops(*this, m_aWW2TaskForces[iNew]);
+		}
+		else
+		{
+			m_aWW2TaskForces.pop_back();
+			m_iWW2NextTaskForceID--;
+		}
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// unit side
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// called first in CvUnitAI::AI_update for every AI group head
+int CvUnitAI::AI_ww2TaskForceUpdate()
+{
+	if (isHuman())
+	{
+		return 0;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.AI_ww2NumTaskForces() == 0)
+	{
+		return 0;
+	}
+	DomainTypes eDomain = getDomainType();
+
+	if (eDomain == DOMAIN_LAND)
+	{
+		CvUnit* pTransport = getTransportUnit();
+		if (pTransport != NULL)
+		{
+			// troops aboard a task force transport wait for the landing order (given by the task force itself)
+			if (kOwner.AI_ww2TaskForceIndex(pTransport) >= 0)
+			{
+				getGroup()->pushMission(MISSION_SKIP);
+				return 1;
+			}
+			return 0;
+		}
+		return AI_ww2TaskForceTroopMove() ? 1 : 0;
+	}
+
+	if (eDomain == DOMAIN_AIR)
+	{
+		CvUnit* pCarrier = getTransportUnit();
+		int iIndex = (pCarrier != NULL) ? kOwner.AI_ww2TaskForceIndex(pCarrier) : -1;
+		if (iIndex < 0)
+		{
+			return 0;
+		}
+		return AI_ww2TaskForceAirMove(*kOwner.AI_ww2TaskForceAt(iIndex)) ? 1 : 0;
+	}
+
+	if (eDomain != DOMAIN_SEA)
+	{
+		return 0;
+	}
+	int iIndex = kOwner.AI_ww2TaskForceIndex(this);
+	if (iIndex < 0)
+	{
+		// a ship that is not a member leading a group of members (another job merged with the stack): it leaves
+		CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+			pNode = getGroup()->nextUnitNode(pNode);
+			if (pGroupUnit != NULL && pGroupUnit != this && kOwner.AI_ww2TaskForceIndex(pGroupUnit) >= 0)
+			{
+				joinGroup(NULL);
+				return 2;
+			}
+		}
+		return AI_ww2FerryToTaskForce() ? 1 : 0;
+	}
+	return AI_ww2TaskForceShipMove(*kOwner.AI_ww2TaskForceAt(iIndex));
+}
+
+// build 27b: true if a warship of a task force sails in this unit's stack. A fast transport in such a stack goes with
+// it: in build 27 the loaded Brasil Maru led the whole Kido Butai stack (a transport always leads its stack) and
+// waited in Saigon "for an escort" for 30 turns with the carriers beside it, while the port was Tokyo.
+static bool ww2GroupHasTaskForceWarship(const CvUnit* pUnit)
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(pUnit->getOwnerINLINE());
+	CLLNode<IDInfo>* pNode = pUnit->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+		pNode = pUnit->getGroup()->nextUnitNode(pNode);
+		if (pGroupUnit != NULL && pGroupUnit != pUnit && ww2ShipClass(pGroupUnit) != WW2SHIP_TRANSPORT
+			&& kOwner.AI_ww2TaskForceIndex(pGroupUnit) >= 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// build 27: a destroyer of the Kido Butai escorting a fast transport to its port, and a fast transport far from the
+// port (waits for its escort, sails in with it, or after WW2_AI_KIDO_BUTAI_ESCORT_WAIT turns without one sails only
+// through Japanese or unowned waters). Returns -1 if not concerned (the usual orders), else as AI_ww2TaskForceShipMove.
+static int ww2KidoButaiEscortMove(CvUnit* pUnit, CvWW2TaskForce& kTF)
+{
+	CvPlayerAI& kOwner = GET_PLAYER(pUnit->getOwnerINLINE());
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL)
+	{
+		return -1;
+	}
+	std::map<int, int>& kEscorts = kOwner.AI_ww2KidoButaiEscorts();
+	for (std::map<int, int>::iterator it = kEscorts.begin(); it != kEscorts.end(); ++it)
+	{
+		if (it->second != pUnit->getID())
+		{
+			continue;
+		}
+		CvUnit* pTransport = kOwner.getUnit(it->first);
+		if (pTransport == NULL)
+		{
+			kEscorts.erase(it);
+			return -1;
+		}
+		if (pTransport->atPlot(pStaging))
+		{
+			kEscorts.erase(it); // brought in
+			return -1;
+		}
+		if (pTransport->atPlot(pUnit->plot()))
+		{
+			if (pTransport->getGroup() != pUnit->getGroup())
+			{
+				pTransport->joinGroup(pUnit->getGroup());
+			}
+			if (!pUnit->atPlot(pStaging) && pUnit->generatePath(pStaging, 0, true))
+			{
+				pUnit->getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+				return 1;
+			}
+			return -1;
+		}
+		if (pUnit->generatePath(pTransport->plot(), 0, true))
+		{
+			pUnit->getGroup()->pushMission(MISSION_MOVE_TO, pTransport->getX_INLINE(), pTransport->getY_INLINE());
+			return 1;
+		}
+		kEscorts.erase(it); // no way to it: another destroyer may be given next turn
+		return -1;
+	}
+	// build 27b: loaded ones too (a loaded one far away used to wait in port with no escort sent to it), but not one
+	// that sails in a stack with warships of the task force
+	if (!ww2IsFastTransport(pUnit) || pUnit->atPlot(pStaging) || ww2GroupHasTaskForceWarship(pUnit)
+		|| plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) <= ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_RANGE", 4))
+	{
+		return -1;
+	}
+	std::map<int, int>::iterator itMine = kEscorts.find(pUnit->getID());
+	if (itMine != kEscorts.end())
+	{
+		CvUnit* pEscort = kOwner.getUnit(itMine->second);
+		if (pEscort == NULL || kOwner.AI_ww2TaskForceIndex(pEscort) < 0)
+		{
+			kEscorts.erase(itMine);
+			return -1;
+		}
+		if (pEscort->atPlot(pUnit->plot()))
+		{
+			if (pEscort->getGroup() != pUnit->getGroup())
+			{
+				pUnit->joinGroup(pEscort->getGroup());
+				return 2;
+			}
+			if (pUnit->generatePath(pStaging, 0, true))
+			{
+				pUnit->getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+				return 1;
+			}
+			return -1;
+		}
+		if (pUnit->plot()->isCity() && pUnit->plot()->getOwnerINLINE() == pUnit->getOwnerINLINE())
+		{
+			pUnit->getGroup()->pushMission(MISSION_SKIP); // in port: the escort comes for it
+			return 1;
+		}
+		return -1; // at sea: to the nearest safe port first (the usual orders)
+	}
+	std::map<int, int>& kWaits = kOwner.AI_ww2KidoButaiWaitTurns();
+	std::map<int, int>::iterator itWait = kWaits.find(pUnit->getID());
+	if (itWait != kWaits.end() && GC.getGameINLINE().getGameTurn() - itWait->second >= ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_WAIT", 4)
+		&& pUnit->generatePath(pStaging, MOVE_SAFE_TERRITORY, true))
+	{
+		pUnit->getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE(), MOVE_SAFE_TERRITORY);
+		return 1;
+	}
+	return -1;
+}
+
+int CvUnitAI::AI_ww2TaskForceShipMove(CvWW2TaskForce& kTF)
+{
+	PROFILE_FUNC();
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+	CvPlot* pBombard = ww2Plot(kTF.iBombardPlot);
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	bool bSub = (ww2ShipClass(this) == WW2SHIP_SUB);
+
+	// non-members in the stack leave it
+	if (getGroup()->getNumUnits() > 1)
+	{
+		std::vector<CvUnit*> apLeave;
+		CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+			pNode = getGroup()->nextUnitNode(pNode);
+			if (pGroupUnit != NULL && pGroupUnit != this && kOwner.AI_ww2TaskForceIndex(pGroupUnit) < 0)
+			{
+				apLeave.push_back(pGroupUnit);
+			}
+		}
+		for (size_t i = 0; i < apLeave.size(); i++)
+		{
+			apLeave[i]->joinGroup(NULL);
+		}
+	}
+
+	if (bSub)
+	{
+		// submarines: the vanguard. They sail ahead to the target and attack what they can beat there.
+		if (kTF.iState == WW2TF_FORMING || kTF.iState == WW2TF_RETURNING || pTarget == NULL)
+		{
+			if (pStaging != NULL && !atPlot(pStaging) && generatePath(pStaging, 0, true))
+			{
+				getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+				return 1;
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+		if (plotDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) <= 2)
+		{
+			if (AI_anyAttack(1, 60))
+			{
+				return 1;
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+		if (pBombard != NULL && generatePath(pBombard, 0, true))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBombard->getX_INLINE(), pBombard->getY_INLINE());
+			return 1;
+		}
+		return 0; // no way there: its own orders this turn
+	}
+
+	CvUnit* pFlag = (kTF.iFlagID >= 0) ? kOwner.getUnit(kTF.iFlagID) : NULL;
+
+	// build 27: the Kido Butai's escorts, and its fast transports on their way to its port
+	int iState = kTF.iState;
+	if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
+	{
+		int iEscortMove = ww2KidoButaiEscortMove(this, kTF);
+		if (iEscortMove >= 0)
+		{
+			return iEscortMove;
+		}
+		if ((ww2IsFastTransport(this) || (pStaging != NULL && atPlot(pStaging))) && iState != WW2TF_FORMING && iState != WW2TF_RETURNING
+			&& (pFlag == NULL || pFlag->getGroup() != getGroup()))
+		{
+			iState = WW2TF_FORMING; // left behind when the stack sailed (or an escort back in port): to the port, it waits there
+		}
+	}
+
+	switch (iState)
+	{
+	case WW2TF_FORMING:
+		{
+			if (pStaging == NULL)
+			{
+				break;
+			}
+			if (!atPlot(pStaging))
+			{
+				if (getDamage() * 100 > maxHitPoints() * 30 && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
+				{
+					getGroup()->pushMission(MISSION_HEAL);
+					return 1;
+				}
+				// build 26: a fast transport of the Kido Butai far from the port does not sail alone: it waits in the
+				// nearest safe own port until the Kido Butai comes for it (ww2KidoButaiWaitingPort)
+				if ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && ww2IsFastTransport(this) && !ww2GroupHasTaskForceWarship(this) // build 27b
+					&& plotDistance(getX_INLINE(), getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > ww2Define("WW2_AI_KIDO_BUTAI_ESCORT_RANGE", 4))
+				{
+					if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE() && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
+					{
+						getGroup()->pushMission(MISSION_SKIP);
+						return 1;
+					}
+					// the nearest safe own port in its sea; a path is looked for to the three nearest at most
+					std::vector<std::pair<int, CvCity*> > aPorts;
+					int iCityLoop;
+					for (CvCity* pLoopCity = kOwner.firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iCityLoop))
+					{
+						if (ww2CityOnWater(pLoopCity, ww2SeaArea(plot())) && kOwner.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0)
+						{
+							aPorts.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()), pLoopCity));
+						}
+					}
+					std::sort(aPorts.begin(), aPorts.end());
+					for (size_t k = 0; k < aPorts.size() && k < 3; k++)
+					{
+						CvPlot* pPort = aPorts[k].second->plot();
+						if (generatePath(pPort, 0, true))
+						{
+							getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+							return 1;
+						}
+					}
+					// no safe port reachable: on to the staging port as before
+				}
+				if (generatePath(pStaging, 0, true))
+				{
+					getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+					return 1;
+				}
+				break;
+			}
+			if (pFlag != NULL && pFlag != this && pFlag->atPlot(pStaging) && pFlag->getGroup() != getGroup())
+			{
+				joinGroup(pFlag->getGroup());
+				return 2;
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+
+	case WW2TF_RETURNING:
+		{
+			if (pFlag != NULL && pFlag->getGroup() != getGroup())
+			{
+				// a straggler: on its own way home
+			}
+			if (pStaging != NULL && !atPlot(pStaging) && generatePath(pStaging, 0, true))
+			{
+				getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+				return 1;
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+
+	case WW2TF_SAILING:
+	case WW2TF_SOFTENING:
+	case WW2TF_LANDING:
+		{
+			if (pTarget == NULL || pBombard == NULL)
+			{
+				break;
+			}
+			if (pFlag != NULL && pFlag->getGroup() != getGroup())
+			{
+				// a ship cut off from the stack: it rejoins if it is in the same tile, else it leaves the task force
+				if (pFlag->atPlot(plot()))
+				{
+					joinGroup(pFlag->getGroup());
+					return 2;
+				}
+				std::vector<int>::iterator it = std::find(kTF.aiMembers.begin(), kTF.aiMembers.end(), getID());
+				if (it != kTF.aiMembers.end())
+				{
+					kTF.aiMembers.erase(it);
+				}
+				return 0;
+			}
+			bool bAtTarget = (stepDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) == 1);
+
+			// an enemy ship next to the stack that it can surely beat (two attacks a turn at most)
+			if (kTF.iAttackTurn != iTurn)
+			{
+				kTF.iAttackTurn = iTurn;
+				kTF.iAttacks = 0;
+			}
+			if (kTF.iAttacks < 2)
+			{
+				for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+				{
+					CvPlot* pAdjacent = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+					if (pAdjacent == NULL || !pAdjacent->isWater() || !pAdjacent->isVisibleEnemyUnit(getOwnerINLINE()))
+					{
+						continue;
+					}
+					if (getGroup()->AI_attackOdds(pAdjacent, true) >= ww2Define("WW2_AI_TF_ATTACK_ODDS", 70))
+					{
+						kTF.iAttacks++;
+						getGroup()->pushMission(MISSION_MOVE_TO, pAdjacent->getX_INLINE(), pAdjacent->getY_INLINE(), MOVE_DIRECT_ATTACK);
+						return 1;
+					}
+				}
+			}
+
+			if (!bAtTarget)
+			{
+				if (kTF.iState != WW2TF_SAILING)
+				{
+					kTF.iState = WW2TF_SAILING; // pushed away: sail back
+				}
+				if (ww2HasEnemyUnit(pBombard, getOwnerINLINE()))
+				{
+					int iBombard, iLanding;
+					if (ww2PickApproach(kOwner, pTarget, getArea(), plot(), iBombard, iLanding))
+					{
+						kTF.iBombardPlot = iBombard;
+						kTF.iLandingPlot = iLanding;
+						pBombard = ww2Plot(iBombard);
+					}
+				}
+				if (!atPlot(pBombard) && generatePath(pBombard, 0, true))
+				{
+					getGroup()->pushMission(MISSION_MOVE_TO, pBombard->getX_INLINE(), pBombard->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pTarget);
+					return 1;
+				}
+				kTF.iIdleTurns++;
+				getGroup()->pushMission(MISSION_SKIP);
+				return 1;
+			}
+
+			// next to the target
+			if (kTF.iState == WW2TF_SAILING)
+			{
+				kTF.iState = WW2TF_SOFTENING;
+				kTF.iStateTurn = iTurn;
+				kTF.iIdleTurns = 0;
+				CvString szText;
+				szText.Format("arrived at %s, %d defenders seen, defense %d: bombardment starts, troops wait aboard",
+					ww2CityText(pTarget).GetCString(), ww2SeenDefenders(pTarget, getTeam()), pTarget->getPlotCity()->getDefenseModifier(false));
+				kOwner.AI_ww2TaskForceLog(kTF, szText);
+				if (kTF.iLandingPlot >= 0)
+				{
+					CvPlot* pLanding = ww2Plot(kTF.iLandingPlot);
+					if (pLanding == NULL || stepDistance(getX_INLINE(), getY_INLINE(), pLanding->getX_INLINE(), pLanding->getY_INLINE()) != 1)
+					{
+						kTF.iLandingPlot = -1;
+					}
+				}
+				if (kTF.iLandingPlot < 0)
+				{
+					int iBombard, iLanding;
+					if (ww2PickApproach(kOwner, pTarget, getArea(), plot(), iBombard, iLanding) && iBombard == ww2PlotIndex(plot()))
+					{
+						kTF.iLandingPlot = iLanding;
+					}
+				}
+			}
+
+			// every ship that can fires at the target (city defense first, then the defenders)
+			CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+				pNode = getGroup()->nextUnitNode(pNode);
+				if (pGroupUnit != NULL && pGroupUnit->canMove() && pGroupUnit->canBombardAtRanged(pGroupUnit->plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+				{
+					if (kTF.iLastSoftenTurn != iTurn)
+					{
+						kTF.iLastSoftenTurn = iTurn;
+						kTF.iSoftenTurns++;
+					}
+					getGroup()->pushMission(MISSION_RBOMBARD, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+					if (getGroup()->readyToMove() && pGroupUnit->canMove() && pGroupUnit->canBombardAtRanged(pGroupUnit->plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+					{
+						break; // the mission fired nothing: fall through, no loop
+					}
+					return 1;
+				}
+			}
+			if (kTF.iState == WW2TF_SOFTENING && kTF.iLastSoftenTurn != iTurn)
+			{
+				// nothing could fire (no bombard ships left): the planes still count as softening
+				kTF.iLastSoftenTurn = iTurn;
+				kTF.iSoftenTurns++;
+			}
+
+			if (kTF.iState == WW2TF_LANDING)
+			{
+				AI_ww2TaskForceLand(kTF);
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+
+	default:
+		break;
+	}
+	return 0;
+}
+
+// the landing: Marines attack from the ships, the other troops go ashore next to the target. Run by the stack.
+bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
+{
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+	CvPlot* pLanding = ww2Plot(kTF.iLandingPlot);
+	if (pTarget == NULL || pTarget->getPlotCity() == NULL)
+	{
+		return false;
+	}
+	if (pLanding != NULL && (ww2HasEnemyUnit(pLanding, getOwnerINLINE()) || stepDistance(getX_INLINE(), getY_INLINE(), pLanding->getX_INLINE(), pLanding->getY_INLINE()) != 1))
+	{
+		pLanding = NULL;
+	}
+	int iDefenders = std::max(0, ww2SeenDefenders(pTarget, getTeam()));
+	std::vector<CvUnit*> apCargo;
+	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		if (pGroupUnit != NULL && pGroupUnit->hasCargo() && ww2ShipClass(pGroupUnit) == WW2SHIP_TRANSPORT)
+		{
+			std::vector<CvUnit*> aCargo;
+			pGroupUnit->getCargoUnits(aCargo);
+			apCargo.insert(apCargo.end(), aCargo.begin(), aCargo.end());
+		}
+	}
+	int iAttacked = 0;
+	int iLanded = 0;
+	int iAboard = (int)apCargo.size();
+	for (size_t i = 0; i < apCargo.size(); i++)
+	{
+		CvUnit* pTroop = apCargo[i];
+		if (pTroop == NULL || pTroop->getDomainType() != DOMAIN_LAND || !pTroop->canMove() || !pTroop->isCargo())
+		{
+			continue;
+		}
+		if (pTarget->getPlotCity() == NULL || !atWar(pTarget->getTeam(), getTeam()))
+		{
+			break; // taken
+		}
+		if (pTroop->getGroup()->getNumUnits() > 1)
+		{
+			pTroop->joinGroup(NULL);
+		}
+		bool bFromShip = pTroop->isAmphib() || pLanding == NULL;
+		if (bFromShip)
+		{
+			int iOdds = pTroop->AI_attackOdds(pTarget, true);
+			int iNeeded = (iDefenders <= 1) ? 25 : 50;
+			if (iOdds >= iNeeded && pTroop->canMoveInto(pTarget, true))
+			{
+				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
+				iAttacked++;
+			}
+		}
+		else if (pTroop->canMoveInto(pLanding))
+		{
+			pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pLanding->getX_INLINE(), pLanding->getY_INLINE());
+			iLanded++;
+		}
+	}
+	if (iAttacked + iLanded > 0)
+	{
+		CvString szText;
+		szText.Format("%d of %d troops land at %s, %d attack %s from the ships (defenders seen before: %d, defense %d)",
+			iLanded, iAboard, (pLanding != NULL) ? ww2CityText(pLanding).GetCString() : "-", iAttacked, ww2CityText(pTarget).GetCString(),
+			iDefenders, (pTarget->getPlotCity() != NULL) ? pTarget->getPlotCity()->getDefenseModifier(false) : 0);
+		kOwner.AI_ww2TaskForceLog(kTF, szText);
+	}
+	return iAttacked + iLanded > 0;
+}
+
+// carrier planes of a task force: 1-2 fighters patrol over the stack, the rest strike the target
+// build 25: fighters on patrol over a task force's stack
+static int ww2CountPatrolling(const CvUnit* pUnit)
+{
+	int iPatrolling = 0;
+	CLLNode<IDInfo>* pNode = pUnit->plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pUnit->plot()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == pUnit->getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_AIR
+			&& pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+		{
+			iPatrolling++;
+		}
+	}
+	return iPatrolling;
+}
+
+bool CvUnitAI::AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF)
+{
+	// build 25 (Tigran: "always keeping at least 4 zeros on intercept"): the Kido Butai keeps four fighters on
+	// patrol at the target and within 6 tiles of it; other task forces two
+	bool bKidoButai = (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) != 0;
+	int iPatrolWanted = bKidoButai ? 4 : 2;
+	if (kTF.iState != WW2TF_SOFTENING && kTF.iState != WW2TF_LANDING)
+	{
+		CvPlot* pGoal = ww2Plot(kTF.iTargetPlot);
+		if (bKidoButai && kTF.iState == WW2TF_SAILING && pGoal != NULL && ww2IsInterceptor(this) && canAirPatrol(plot())
+			&& getDamage() * 2 < maxHitPoints() && plotDistance(getX_INLINE(), getY_INLINE(), pGoal->getX_INLINE(), pGoal->getY_INLINE()) <= 6
+			&& ww2CountPatrolling(this) < iPatrolWanted)
+		{
+			getGroup()->pushMission(MISSION_AIRPATROL);
+			return true;
+		}
+		// at sea or in port: stay aboard, unless an enemy is in the air nearby (a fighter patrols)
+		if (kTF.iState == WW2TF_SAILING && ww2IsInterceptor(this) && canAirPatrol(plot()) && getDamage() * 2 < maxHitPoints()
+			&& GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 3, false) > 0)
+		{
+			getGroup()->pushMission(MISSION_AIRPATROL);
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+	CvUnit* pCarrier = getTransportUnit();
+	if (pTarget == NULL || pCarrier == NULL || stepDistance(pCarrier->getX_INLINE(), pCarrier->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) > 1)
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (getDamage() * 2 >= maxHitPoints())
+	{
+		getGroup()->pushMission(MISSION_SKIP); // repairs aboard
+		return true;
+	}
+	if (ww2IsInterceptor(this))
+	{
+		// two fighters per stack on patrol (build 25: four for the Kido Butai)
+		if (ww2CountPatrolling(this) < iPatrolWanted && canAirPatrol(plot()))
+		{
+			getGroup()->pushMission(MISSION_AIRPATROL);
+			return true;
+		}
+	}
+	if (canMoveInto(pTarget, true))
+	{
+		CvUnit* pDefender = pTarget->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+		if (pDefender != NULL && pDefender->getDamage() < airCombatLimit())
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			return true;
+		}
+	}
+	if (canAirBombAt(plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+	{
+		getGroup()->pushMission(MISSION_AIRBOMB, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+// a transport outside the task forces with troops aboard takes them to a forming task force that is short of troops
+bool CvUnitAI::AI_ww2FerryToTaskForce()
+{
+	if (AI_getUnitAIType() != UNITAI_ASSAULT_SEA || !hasCargo() || ww2ShipClass(this) != WW2SHIP_TRANSPORT)
+	{
+		return false;
+	}
+	CvCity* pPort = GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceTroopPort(area());
+	if (pPort == NULL)
+	{
+		return false;
+	}
+	// only landing troops are ferried
+	std::vector<CvUnit*> aCargo;
+	getCargoUnits(aCargo);
+	int iTroops = 0;
+	for (size_t i = 0; i < aCargo.size(); i++)
+	{
+		if (ww2IsLandingTroop(aCargo[i]))
+		{
+			iTroops++;
+		}
+	}
+	if (iTroops == 0)
+	{
+		return false;
+	}
+	if (atPlot(pPort->plot()))
+	{
+		for (size_t i = 0; i < aCargo.size(); i++)
+		{
+			if (ww2IsLandingTroop(aCargo[i]))
+			{
+				aCargo[i]->setTransportUnit(NULL);
+				aCargo[i]->getGroup()->pushMission(MISSION_SKIP);
+			}
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	int iPathTurns;
+	if (generatePath(pPort->plot(), 0, true, &iPathTurns) && iPathTurns <= 12)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
+// land troops: those ashore next to a task force's target attack when the odds allow; idle landing troops near a
+// forming task force's port walk there
+bool CvUnitAI::AI_ww2TaskForceTroopMove()
+{
+	if (!ww2IsLandingTroop(this) || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	for (int i = 0; i < kOwner.AI_ww2NumTaskForces(); i++)
+	{
+		const CvWW2TaskForce& kTF = *kOwner.AI_ww2TaskForceAt(i);
+		if (kTF.iState != WW2TF_LANDING && kTF.iState != WW2TF_SOFTENING)
+		{
+			continue;
+		}
+		CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+		if (pTarget == NULL || pTarget->getPlotCity() == NULL || !atWar(pTarget->getTeam(), getTeam()))
+		{
+			continue;
+		}
+		if (stepDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) != 1)
+		{
+			continue;
+		}
+		// ashore next to the target: attack with fair odds, or with lower odds when the landed troops outnumber
+		// the defenders two to one; else hold the beach
+		int iDefenders = std::max(1, ww2SeenDefenders(pTarget, getTeam()));
+		int iOurs = 0;
+		CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight())
+			{
+				iOurs++;
+			}
+		}
+		int iOdds = AI_attackOdds(pTarget, true);
+		int iNeeded = (iOurs >= 2 * iDefenders) ? 25 : 45;
+		if (iOdds >= iNeeded && canMoveInto(pTarget, true))
+		{
+			if (getGroup()->getNumUnits() > 1)
+			{
+				joinGroup(NULL);
+			}
+			getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
+			return true;
+		}
+		getGroup()->pushMission(isFortifyable() ? MISSION_FORTIFY : MISSION_SKIP);
+		return true;
+	}
+
+	// walk to a forming task force's port on the same land, if it is short of troops and close
+	CvCity* pPort = kOwner.AI_ww2TaskForceTroopPort();
+	if (pPort != NULL && atPlot(pPort->plot()) && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
+	{
+		// in the port: wait there to board the task force (it loads troops at the start of each turn)
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (pPort == NULL || pPort->getArea() != getArea() || atPlot(pPort->plot()))
+	{
+		return false;
+	}
+	if (plotDistance(getX_INLINE(), getY_INLINE(), pPort->getX_INLINE(), pPort->getY_INLINE()) > 10 || getGroup()->headMissionQueueNode() != NULL)
+	{
+		return false;
+	}
+	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
+	if (eAreaAI == AREAAI_OFFENSIVE || eAreaAI == AREAAI_DEFENSIVE || eAreaAI == AREAAI_MASSING)
+	{
+		return false; // a land war here: the troops are needed here
+	}
+	if (plot()->isCity() && (kOwner.AI_getPlotDanger(plot(), 2, false) > 0 || !plot()->getPlotCity()->AI_isDefended(-1)))
+	{
+		return false;
+	}
+	// only a group made of landing troops goes
+	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && !ww2IsLandingTroop(pLoopUnit))
+		{
+			return false;
+		}
+	}
+	int iPathTurns;
+	if (generatePath(pPort->plot(), 0, true, &iPathTurns) && iPathTurns <= 4)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 27d): the AI US Pearl Harbor hub. Tigran: "Pacific is very big. We need to
+// somehow put in the mind of AI to clearly distinguish the space between Pearl Harbor and San Francisco and Pearl
+// Harbor and the rest ... some troops should never go from the Pearl Harbor all the way to Tokyo. They should only be
+// on the shuttle duty"; "Pearl Harbor is a good midpoint ... let's just settle on that"; "dedicate the transports to
+// the shuttle duty, and Liberty ships can be maybe a couple of them can be on the shuttle duty, but the rest need to be
+// kept in a task group"; "just keep those transports ... east of the Pearl Harbor".
+// While the AI US holds the hub WW2_AI_US_HUB (Pearl Harbor):
+// - shuttles: every UNIT_TRANSPORT (the older ships America starts with) and the WW2_AI_US_SHUTTLE_LIBERTY (2) Liberty
+//   ships with the lowest unit ids that are in no task force. A shuttle loads landing troops in a mainland port
+//   (the capital's landmass), leaving the city one land defender, sails to the hub when full or after
+//   WW2_AI_US_SHUTTLE_WAIT (2) turns with troops aboard, unloads them there and sails back to the mainland port with
+//   the most landing troops waiting. It never sails west of the hub, never joins a strike or a task force.
+// - front ships: every other Liberty ship. One in a mainland port (a new ship) sails to the hub; invasion staging
+//   ports, task force ports and pick-ups never use a mainland port, so they are based at the hub and further west.
+// If the hub is lost, all of this is off and the build 27 rules apply. Cost: one pass over the US units a turn to
+// count the Liberty ships; a shuttle looks at the units of the few mainland ports when it chooses one. Every
+// shuttle decision pushes a move or a skip, so it cannot loop (and the build 27d loop guard stays as the net).
+// ------------------------------------------------------------------------------------------------------------------
+
+CvCity* CvPlayerAI::AI_ww2USHub() const
+{
+	if (isHuman() || !AI_isWW2America())
+	{
+		return NULL;
+	}
+	static int s_iHubPlot = -2; // read once: the define does not change during a game
+	if (s_iHubPlot == -2)
+	{
+		s_iHubPlot = ww2DefinePlot("WW2_AI_US_HUB");
+	}
+	CvPlot* pHub = ww2Plot(s_iHubPlot);
+	CvCity* pCity = (pHub != NULL) ? pHub->getPlotCity() : NULL;
+	if (pCity == NULL || pCity->getOwnerINLINE() != getID())
+	{
+		return NULL;
+	}
+	return pCity;
+}
+
+bool CvPlayerAI::AI_ww2IsUSMainland(const CvCity* pCity) const
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() != getID())
+	{
+		return false;
+	}
+	CvCity* pHub = AI_ww2USHub();
+	CvCity* pCapital = getCapitalCity();
+	if (pHub == NULL || pCapital == NULL || pCity == pHub || pCapital->area() == pHub->area())
+	{
+		return false;
+	}
+	return (pCity->area() == pCapital->area());
+}
+
+int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
+{
+	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || pUnit->getDomainType() != DOMAIN_SEA
+		|| pUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT)
+	{
+		return 0;
+	}
+	if (AI_ww2USHub() == NULL || AI_ww2TaskForceIndex(pUnit) >= 0)
+	{
+		return 0;
+	}
+	static int s_iTransport = -2;
+	static int s_iLiberty = -2;
+	if (s_iTransport == -2)
+	{
+		s_iTransport = GC.getInfoTypeForString("UNIT_TRANSPORT", true);
+		s_iLiberty = GC.getInfoTypeForString("UNIT_LIBERTY_SHIP", true);
+	}
+	if (pUnit->getUnitType() == (UnitTypes)s_iTransport)
+	{
+		return 1;
+	}
+	if (pUnit->getUnitType() != (UnitTypes)s_iLiberty)
+	{
+		return 0;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2ShuttleTurn != iTurn)
+	{
+		m_iWW2ShuttleTurn = iTurn;
+		std::vector<int> aiLiberty;
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getUnitType() == (UnitTypes)s_iLiberty && pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA
+				&& AI_ww2TaskForceIndex(pLoopUnit) < 0)
+			{
+				aiLiberty.push_back(pLoopUnit->getID());
+			}
+		}
+		std::sort(aiLiberty.begin(), aiLiberty.end());
+		int iShuttles = std::max(0, GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY")); // 0 allowed: no Liberty ship shuttles
+		// build 28: the next WW2_AI_US_FORWARD_LIBERTY (3) ids run the forward shuttle, hub <-> front staging port
+		int iForward = std::max(0, GC.getDefineINT("WW2_AI_US_FORWARD_LIBERTY"));
+		m_aiWW2ShuttleLiberty.clear();
+		m_aiWW2ForwardLiberty.clear();
+		for (size_t i = 0; i < aiLiberty.size(); i++)
+		{
+			if ((int)i < iShuttles)
+			{
+				m_aiWW2ShuttleLiberty.push_back(aiLiberty[i]);
+			}
+			else if ((int)i < iShuttles + iForward)
+			{
+				m_aiWW2ForwardLiberty.push_back(aiLiberty[i]);
+			}
+		}
+	}
+	for (size_t i = 0; i < m_aiWW2ShuttleLiberty.size(); i++)
+	{
+		if (m_aiWW2ShuttleLiberty[i] == pUnit->getID())
+		{
+			return 1;
+		}
+	}
+	for (size_t i = 0; i < m_aiWW2ForwardLiberty.size(); i++)
+	{
+		if (m_aiWW2ForwardLiberty[i] == pUnit->getID())
+		{
+			return 3;
+		}
+	}
+	return 2;
+}
+
+bool CvPlayerAI::AI_ww2USIsShuttle(const CvUnit* pUnit) const
+{
+	int iRole = AI_ww2USTransportRole(pUnit);
+	return (iRole == 1 || iRole == 3);
+}
+
+// landing troops on a tile that are not aboard a ship
+static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == ePlayer && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// the mainland port on the hub's sea with the most landing troops waiting (ties: nearest to the hub)
+static CvCity* ww2ShuttleHomePort(const CvPlayerAI& kPlayer, const CvCity* pHub, const CvCity* pExclude, int& iTroops)
+{
+	iTroops = -1;
+	CvCity* pBest = NULL;
+	int iBestDistance = MAX_INT;
+	int iSea = (pHub->waterArea() != NULL) ? pHub->waterArea()->getID() : -1;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pLoopCity == pExclude || !kPlayer.AI_ww2IsUSMainland(pLoopCity) || !ww2CityOnWater(pLoopCity, iSea))
+		{
+			continue;
+		}
+		int iHere = ww2IdleLandingTroops(pLoopCity->plot(), kPlayer.getID());
+		int iDistance = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pHub->getX_INLINE(), pHub->getY_INLINE());
+		if (iHere > iTroops || (iHere == iTroops && iDistance < iBestDistance))
+		{
+			iTroops = iHere;
+			iBestDistance = iDistance;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
+static void ww2ShuttleLog(const CvUnit* pUnit, const char* szWhat, const CvCity* pCity, int iCargo)
+{
+	CvString szLine;
+	szLine.Format("turn %d shuttle %d (%S) at %d,%d %s %S, troops aboard %d\n", GC.getGameINLINE().getGameTurn(), pUnit->getID(),
+		pUnit->getName().GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE(), szWhat,
+		(pCity != NULL) ? CvWString(pCity->getName()).GetCString() : L"none", iCargo);
+	gDLL->logMsg("WW2_Transports.log", szLine);
+}
+
+bool CvUnitAI::AI_ww2USShuttleMove()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	int iRole = kPlayer.AI_ww2USTransportRole(this);
+	if (iRole == 3)
+	{
+		return AI_ww2USForwardShuttleMove(); // build 28
+	}
+	if (iRole != 1)
+	{
+		return false;
+	}
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+
+	// repairs in port first
+	if (pHere != NULL && getDamage() * 4 >= maxHitPoints())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	if (pHere == pHub)
+	{
+		// unload the troops at the hub and sail straight back (so nobody boards the shuttle again at the hub)
+		std::vector<CvUnit*> aCargo;
+		getCargoUnits(aCargo);
+		int iUnloaded = 0;
+		for (size_t i = 0; i < aCargo.size(); i++)
+		{
+			if (aCargo[i]->getDomainType() == DOMAIN_LAND)
+			{
+				aCargo[i]->setTransportUnit(NULL);
+				aCargo[i]->getGroup()->pushMission(MISSION_SKIP);
+				iUnloaded++;
+			}
+		}
+		m_iWW2GatherTurn = -1;
+		int iTroops;
+		CvCity* pHome = ww2ShuttleHomePort(kPlayer, pHub, NULL, iTroops);
+		if (pHome != NULL && generatePath(pHome->plot(), 0, true))
+		{
+			ww2ShuttleLog(this, (iUnloaded > 0) ? "unloaded, back to" : "back to", pHome, iUnloaded);
+			getGroup()->pushMission(MISSION_MOVE_TO, pHome->getX_INLINE(), pHome->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	if (pHere != NULL && kPlayer.AI_ww2IsUSMainland(pHere))
+	{
+		// load landing troops here, leaving the city one land defender
+		int iDefenders = 0;
+		std::vector<CvUnit*> apTroops;
+		CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isCargo())
+			{
+				continue;
+			}
+			if (pLoopUnit->canDefend())
+			{
+				iDefenders++;
+			}
+			if (ww2IsLandingTroop(pLoopUnit))
+			{
+				apTroops.push_back(pLoopUnit);
+			}
+		}
+		for (size_t i = 0; i < apTroops.size() && iDefenders > 1; i++)
+		{
+			CvUnit* pTroop = apTroops[i];
+			if (cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
+			{
+				break;
+			}
+			if (!pTroop->canLoadUnit(this, plot()))
+			{
+				continue;
+			}
+			if (pTroop->getGroup()->getNumUnits() > 1)
+			{
+				pTroop->joinGroup(NULL);
+			}
+			pTroop->getGroup()->clearMissionQueue();
+			pTroop->setTransportUnit(this);
+			if (pTroop->canDefend())
+			{
+				iDefenders--;
+			}
+		}
+		if (m_iWW2GatherTurn < 0)
+		{
+			m_iWW2GatherTurn = iTurn;
+		}
+		int iAboard = getCargo();
+		bool bFull = (cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) <= 0);
+		int iWait = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_WAIT"));
+		if (iAboard > 0 && (bFull || iTurn - m_iWW2GatherTurn >= iWait))
+		{
+			if (generatePath(pHub->plot(), 0, true))
+			{
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "sails to", pHub, iAboard);
+				getGroup()->pushMission(MISSION_MOVE_TO, pHub->getX_INLINE(), pHub->getY_INLINE());
+				return true;
+			}
+		}
+		else if (iAboard == 0)
+		{
+			// nothing here: another mainland port with at least two more troops waiting
+			int iTroops;
+			CvCity* pOther = ww2ShuttleHomePort(kPlayer, pHub, pHere, iTroops);
+			if (pOther != NULL && iTroops >= ww2IdleLandingTroops(plot(), getOwnerINLINE()) + 2 && generatePath(pOther->plot(), 0, true))
+			{
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "to pick up in", pOther, 0);
+				getGroup()->pushMission(MISSION_MOVE_TO, pOther->getX_INLINE(), pOther->getY_INLINE());
+				return true;
+			}
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// at sea, or in a port that is neither the hub nor the mainland (also the two that start west of the hub):
+	// with troops to the hub, empty to the mainland
+	m_iWW2GatherTurn = -1;
+	CvCity* pGoal = NULL;
+	if (hasCargo())
+	{
+		pGoal = pHub;
+	}
+	else
+	{
+		int iTroops;
+		pGoal = ww2ShuttleHomePort(kPlayer, pHub, NULL, iTroops);
+	}
+	if (pGoal != NULL && generatePath(pGoal->plot(), 0, true))
+	{
+		ww2ShuttleLog(this, "heads for", pGoal, getCargo());
+		getGroup()->pushMission(MISSION_MOVE_TO, pGoal->getX_INLINE(), pGoal->getY_INLINE());
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+bool CvUnitAI::AI_ww2USFrontToHub()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (isHuman() || !plot()->isCity() || kPlayer.AI_ww2USTransportRole(this) != 2 || !kPlayer.AI_ww2IsUSMainland(plot()->getPlotCity()))
+	{
+		return false;
+	}
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	if (!generatePath(pHub->plot(), 0, true))
+	{
+		return false;
+	}
+	m_iWW2GatherTurn = -1;
+	ww2ShuttleLog(this, "front Liberty ship sails to", pHub, getCargo());
+	getGroup()->pushMission(MISSION_MOVE_TO, pHub->getX_INLINE(), pHub->getY_INLINE());
+	return true;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 28): the AI US forward shuttle. In the build 27d seed 6 game the shuttles
+// brought troops to Pearl Harbor, but nothing took them on: up to 61 units waited there for 82 turns while the front
+// Liberty ships sat at Ulithi. Tigran chose "a second shuttle". The WW2_AI_US_FORWARD_LIBERTY (3) Liberty ships with
+// the next lowest ids (after the mainland shuttles, none in a task force) load landing troops at the hub, leaving it
+// two land defenders, sail when full or WW2_AI_US_SHUTTLE_WAIT turns after the first troops boarded to the front
+// staging port (AI_ww2FrontStaging: the staging port of the best-ranked invasion target, a US port on the same sea),
+// unload there and sail back to the hub. They never join a strike or a task force. No front port: they wait at the
+// hub. Every decision pushes a move or a skip, so it cannot loop; the cost is the cached front port and a path check.
+// ------------------------------------------------------------------------------------------------------------------
+
+static int ww2UnloadLandCargo(CvUnit* pShip)
+{
+	std::vector<CvUnit*> aCargo;
+	pShip->getCargoUnits(aCargo);
+	int iUnloaded = 0;
+	for (size_t i = 0; i < aCargo.size(); i++)
+	{
+		if (aCargo[i]->getDomainType() == DOMAIN_LAND)
+		{
+			aCargo[i]->setTransportUnit(NULL);
+			aCargo[i]->getGroup()->pushMission(MISSION_SKIP);
+			iUnloaded++;
+		}
+	}
+	return iUnloaded;
+}
+
+bool CvUnitAI::AI_ww2USForwardShuttleMove()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	if (pHub == NULL)
+	{
+		return false;
+	}
+	CvCity* pFront = kPlayer.AI_ww2FrontStaging();
+	if (pFront != NULL && (pFront == pHub || pFront->getOwnerINLINE() != getOwnerINLINE() || kPlayer.AI_ww2IsUSMainland(pFront)
+		|| !pFront->plot()->isAdjacentToArea(area())))
+	{
+		pFront = NULL;
+	}
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+
+	// repairs in port first
+	if (pHere != NULL && getDamage() * 4 >= maxHitPoints())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	if (pHere != NULL && pHere == pFront)
+	{
+		// unload at the front port and sail straight back to the hub
+		int iUnloaded = ww2UnloadLandCargo(this);
+		m_iWW2GatherTurn = -1;
+		if (generatePath(pHub->plot(), 0, true))
+		{
+			ww2ShuttleLog(this, (iUnloaded > 0) ? "forward unloaded, back to" : "forward back to", pHub, iUnloaded);
+			getGroup()->pushMission(MISSION_MOVE_TO, pHub->getX_INLINE(), pHub->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	if (pHere == pHub)
+	{
+		if (pFront == NULL)
+		{
+			m_iWW2GatherTurn = -1;
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
+		// load landing troops here, leaving the hub two land defenders
+		int iDefenders = 0;
+		std::vector<CvUnit*> apTroops;
+		CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isCargo())
+			{
+				continue;
+			}
+			if (pLoopUnit->canDefend())
+			{
+				iDefenders++;
+			}
+			if (ww2IsLandingTroop(pLoopUnit))
+			{
+				apTroops.push_back(pLoopUnit);
+			}
+		}
+		for (size_t i = 0; i < apTroops.size() && iDefenders > 2; i++)
+		{
+			CvUnit* pTroop = apTroops[i];
+			if (cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
+			{
+				break;
+			}
+			if (!pTroop->canLoadUnit(this, plot()))
+			{
+				continue;
+			}
+			if (pTroop->getGroup()->getNumUnits() > 1)
+			{
+				pTroop->joinGroup(NULL);
+			}
+			pTroop->getGroup()->clearMissionQueue();
+			pTroop->setTransportUnit(this);
+			if (pTroop->canDefend())
+			{
+				iDefenders--;
+			}
+		}
+		int iAboard = getCargo();
+		if (iAboard > 0 && m_iWW2GatherTurn < 0)
+		{
+			m_iWW2GatherTurn = iTurn;
+		}
+		bool bFull = (cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) <= 0);
+		int iWait = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_WAIT"));
+		if (iAboard > 0 && (bFull || iTurn - m_iWW2GatherTurn >= iWait) && generatePath(pFront->plot(), 0, true))
+		{
+			m_iWW2GatherTurn = -1;
+			ww2ShuttleLog(this, "forward sails to", pFront, iAboard);
+			getGroup()->pushMission(MISSION_MOVE_TO, pFront->getX_INLINE(), pFront->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// at sea or in another port: with troops to the front port, otherwise to the hub
+	m_iWW2GatherTurn = -1;
+	CvCity* pGoal = (hasCargo() && pFront != NULL) ? pFront : pHub;
+	if (pGoal->plot() != plot() && generatePath(pGoal->plot(), 0, true))
+	{
+		ww2ShuttleLog(this, "forward heads for", pGoal, getCargo());
+		getGroup()->pushMission(MISSION_MOVE_TO, pGoal->getX_INLINE(), pGoal->getY_INLINE());
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 28): stuck loaded transports. In the build 27d seed 6 game three loaded US
+// Liberty ships sat on one sea tile next to Japanese Kwajalein from turn 141 to 174 and never landed. Tigran chose
+// "return after 5 turns": an AI transport (UNITAI_ASSAULT_SEA, any AI nation, not a shuttle, not in a task force)
+// that has stayed loaded on the same sea tile for WW2_AI_STUCK_TRANSPORT_TURNS (5) turns sails to the nearest own
+// port on its sea (path checked for the 3 nearest) and unloads its land units there. It then waits at least that
+// many turns again before it can be sent home again, so it cannot loop. Nothing is saved: after a load the count
+// starts again. Cost: a few integer checks a turn; the port search only after 5 idle turns.
+// ------------------------------------------------------------------------------------------------------------------
+
+bool CvUnitAI::AI_ww2StuckTransportHome()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo() || AI_getUnitAIType() != UNITAI_ASSAULT_SEA)
+	{
+		return false;
+	}
+	int iWait = GC.getDefineINT("WW2_AI_STUCK_TRANSPORT_TURNS");
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (iWait <= 0 || kPlayer.AI_ww2USIsShuttle(this) || kPlayer.AI_ww2TaskForceIndex(this) >= 0)
+	{
+		m_iWW2StuckPlot = -1;
+		m_iWW2StuckHome = -1;
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iPlot = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+
+	// sent home earlier: unload on arrival, or keep going
+	if (m_iWW2StuckHome >= 0)
+	{
+		CvPlot* pHome = GC.getMapINLINE().plotByIndexINLINE(m_iWW2StuckHome);
+		if (pHome != NULL && iPlot == m_iWW2StuckHome && pHome->isCity() && pHome->getOwnerINLINE() == getOwnerINLINE())
+		{
+			int iUnloaded = 0; // the whole group came home with it
+			CLLNode<IDInfo>* pGroupNode = getGroup()->headUnitNode();
+			while (pGroupNode != NULL)
+			{
+				CvUnit* pShip = ::getUnit(pGroupNode->m_data);
+				pGroupNode = getGroup()->nextUnitNode(pGroupNode);
+				if (pShip != NULL && pShip->getDomainType() == DOMAIN_SEA)
+				{
+					iUnloaded += ww2UnloadLandCargo(pShip);
+				}
+			}
+			ww2ShuttleLog(this, "stuck transport unloaded in", pHome->getPlotCity(), iUnloaded);
+			m_iWW2StuckHome = -1;
+			m_iWW2StuckPlot = -1;
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
+		if (pHome != NULL && hasCargo() && pHome->isCity() && pHome->getOwnerINLINE() == getOwnerINLINE() && generatePath(pHome, 0, true))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pHome->getX_INLINE(), pHome->getY_INLINE());
+			return true;
+		}
+		m_iWW2StuckHome = -1; // port lost, no path or nothing aboard: back to the normal rules
+	}
+
+	if (plot()->isCity() || !hasCargo())
+	{
+		m_iWW2StuckPlot = -1;
+		return false;
+	}
+	if (m_iWW2StuckPlot != iPlot || m_iWW2StuckSince < 0 || m_iWW2StuckSince > iTurn)
+	{
+		m_iWW2StuckPlot = iPlot;
+		m_iWW2StuckSince = iTurn;
+		return false;
+	}
+	if (iTurn - m_iWW2StuckSince < iWait)
+	{
+		return false;
+	}
+
+	// the nearest own ports on this sea, by distance; a path check for the 3 nearest
+	std::vector<std::pair<int, int> > aPorts; // (distance, plot index)
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pLoopCity->plot()->isAdjacentToArea(area()))
+		{
+			aPorts.push_back(std::make_pair(stepDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()),
+				GC.getMapINLINE().plotNumINLINE(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE())));
+		}
+	}
+	std::sort(aPorts.begin(), aPorts.end());
+	for (size_t i = 0; i < aPorts.size() && i < 3; i++)
+	{
+		CvPlot* pPort = GC.getMapINLINE().plotByIndexINLINE(aPorts[i].second);
+		if (pPort != NULL && generatePath(pPort, 0, true))
+		{
+			ww2ShuttleLog(this, "stuck transport (5 turns loaded on one tile) sails home to", pPort->getPlotCity(), getCargo());
+			m_iWW2StuckHome = aPorts[i].second;
+			m_iWW2StuckPlot = -1;
+			getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+			return true;
+		}
+	}
+	m_iWW2StuckSince = iTurn; // no port found: look again after another wait
+	return false;
+}

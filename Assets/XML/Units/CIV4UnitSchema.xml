@@ -511,11 +511,13 @@
 	<ElementType name="LeaderPromotion" content="textOnly"/>
 	<ElementType name="iLeaderExperience" content="textOnly" dt:type="int"/>
 	<ElementType name="iDCMBombRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iDCMBombAccuracy" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb1" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb2" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb3" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb4" content="textOnly" dt:type="int"/>
 	<ElementType name="bDCMAirBomb5" content="textOnly" dt:type="int"/>
+	<ElementType name="bDCMAirBomb6" content="textOnly" dt:type="int"/>
 	<ElementType name="UnitInfo" content="eltOnly">
 		<element type="Class"/>
 		<element type="Type"/>
@@ -674,11 +676,13 @@
 		<element type="iLeaderExperience"/>
 		<element type="iOrderPriority" minOccurs="0"/>
 		<element type="iDCMBombRange" minOccurs="0"/>
+		<element type="iDCMBombAccuracy" minOccurs="0"/>
 		<element type="bDCMAirBomb1" minOccurs="0"/>
 		<element type="bDCMAirBomb2" minOccurs="0"/>
 		<element type="bDCMAirBomb3" minOccurs="0"/>
 		<element type="bDCMAirBomb4" minOccurs="0"/>
 		<element type="bDCMAirBomb5" minOccurs="0"/>
+		<element type="bDCMAirBomb6" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="UnitInfos" content="eltOnly">
 		<element type="UnitInfo" maxOccurs="*"/>

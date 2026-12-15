@@ -1705,6 +1705,15 @@
 			<Path>Art/Effects/weapon_cannonfire_modern/fx_weapon_cannonfire_modern.nif</Path>
 			<bIsProjectile>0</bIsProjectile>
 		</EffectInfo>
+		<!-- WWII in the Pacific+ (build 28): flame spray for the Zippo tank. Effect model by seZereth, from the flamethrower unit on CivFanatics; texture made for this mod -->
+		<EffectInfo>
+			<Type>EFFECT_ZIPPO_FLAME</Type>
+			<Description>Zippo flame tank spray</Description>
+			<fScale>2.0</fScale>
+			<fUpdateRate>1.0</fUpdateRate>
+			<Path>Art/Effects/FlameThrower/firespray_sfx.nif</Path>
+			<bIsProjectile>0</bIsProjectile>
+		</EffectInfo>
 		<EffectInfo>
 			<Type>EFFECT_WEAPON_CANNON_FIRE</Type>
 			<Description>Cannon Fire</Description>

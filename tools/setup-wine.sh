@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
-# Installs WineHQ stable with 32-bit support on Ubuntu 24.04 (noble) cloud VMs.
-# Ubuntu's own wine 9.0 crashes at startup there, so this uses the WineHQ build.
+# Installs Wine with 32-bit support on Ubuntu 24.04 (noble) cloud VMs and makes it start.
+#
+# Ubuntu's own wine 9.0 used to crash at startup here with "free(): invalid pointer".
+# The cause: wineserver keeps its socket under /run/user/<uid>. The cloud VM has no such
+# folder, and wine 9.0's fallback code for that case frees memory it never allocated.
+# Creating the folder avoids the broken fallback. (WineHQ's own packages also work, but
+# dl.winehq.org is not always reachable from the cloud, while the Ubuntu archive is.)
 set -euo pipefail
 
-if wine --version 2>/dev/null | grep -q '^wine-1[1-9]'; then
-  echo "Wine already installed: $(wine --version)"; exit 0
+RUNDIR="/run/user/$(id -u)"
+if [ ! -d "$RUNDIR" ]; then
+  sudo mkdir -p "$RUNDIR" && sudo chown "$(id -u)" "$RUNDIR" && sudo chmod 700 "$RUNDIR"
 fi
 
-sudo dpkg --add-architecture i386
-sudo mkdir -pm755 /etc/apt/keyrings
-curl -fsSL https://dl.winehq.org/wine-builds/winehq.key \
-  | sudo gpg --dearmor --yes -o /etc/apt/keyrings/winehq-archive.key
-sudo curl -fsSL -o /etc/apt/sources.list.d/winehq-noble.sources \
-  https://dl.winehq.org/wine-builds/ubuntu/dists/noble/winehq-noble.sources
-sudo apt-get update -qq
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --install-recommends winehq-stable
+if ! command -v wine >/dev/null; then
+  sudo dpkg --add-architecture i386
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq wine wine32:i386 wine64
+fi
 
 export WINEPREFIX="${WINEPREFIX:-$HOME/.wine-civ4}" WINEDEBUG=-all
 wineboot -i >/dev/null 2>&1
