@@ -427,6 +427,14 @@ void CvSelectionGroup::pushMission(MissionTypes eMission, int iData1, int iData2
 
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 
+	// WWII in the Pacific+ (build 29b): an AI group told to heal where it cannot heal (a starving own city or Fort,
+	// heal rate 0 under the supply rule) dropped the mission, stayed awake and asked again, every update of the turn
+	// (Chinese artillery at 47,69 and a Japanese tank at 45,69 in the first build 29 test game). It now waits out the turn.
+	if (eMission == MISSION_HEAL && !isHuman() && !canStartMission(MISSION_HEAL, iData1, iData2, plot()))
+	{
+		eMission = MISSION_SKIP;
+	}
+
 	// WWII in the Pacific+ (build 29, loop protocol step 2): for a unit near the loop guard's limit, log each mission
 	// it is given and what came of it (see CvUnitAI::AI_ww2TraceStep).
 	CvUnit* pWW2TraceUnit = getHeadUnit();
