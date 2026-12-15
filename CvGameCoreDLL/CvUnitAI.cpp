@@ -127,7 +127,8 @@ int CvUnitAI::AI_ww2TraceStep() const
 	{
 		iTrace = 5;
 	}
-	return (m_iWW2UpdateCount > iCap - iTrace) ? m_iWW2UpdateCount : 0;
+	// build 29b: also while an update has changed nothing, so a "no progress" stop shows what was repeated
+	return (m_iWW2UpdateCount > iCap - iTrace || m_iWW2SameCount > 0) ? m_iWW2UpdateCount : 0;
 }
 
 // WWII in the Pacific+ (build 29b): end this unit's turn with its whole group, one line in Logs/WW2_Loops.log
