@@ -51,6 +51,7 @@ public:
 
 	bool AI_ww2NoTargetThisTurn() const; // build 27d
 	int AI_ww2TraceStep() const; // build 29: loop trace
+	void AI_ww2StopLoop(const char* szWhy); // build 29b
 
 protected:
 
@@ -71,6 +72,8 @@ protected:
 	int m_iWW2NoTargetTurn;
 	int m_iWW2UpdateTurn;
 	int m_iWW2UpdateCount;
+	int m_iWW2SameCount; // build 29b: no-progress stop
+	int m_aiWW2LastState[6];
 
 	void AI_animalMove();
 	void AI_settleMove();

@@ -95,6 +95,11 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2NoTargetTurn = -1; // build 27d, not saved
 	m_iWW2UpdateTurn = -1;
 	m_iWW2UpdateCount = 0;
+	m_iWW2SameCount = 0; // build 29b, not saved
+	for (int iI = 0; iI < 6; iI++)
+	{
+		m_aiWW2LastState[iI] = -1;
+	}
 }
 
 // WWII in the Pacific+ (build 27d): this AI transport found no landing target this turn
@@ -123,6 +128,28 @@ int CvUnitAI::AI_ww2TraceStep() const
 		iTrace = 5;
 	}
 	return (m_iWW2UpdateCount > iCap - iTrace) ? m_iWW2UpdateCount : 0;
+}
+
+// WWII in the Pacific+ (build 29b): end this unit's turn with its whole group, one line in Logs/WW2_Loops.log
+void CvUnitAI::AI_ww2StopLoop(const char* szWhy)
+{
+	CvWString szUnitAI;
+	getUnitAIString(szUnitAI, AI_getUnitAIType());
+	CvString szLine;
+	szLine.Format("turn %d %s: %S (%S, id %d) of %S at %d,%d, group of %d, %d AI updates this turn\n",
+		GC.getGameINLINE().getGameTurn(), szWhy, getName().GetCString(), szUnitAI.GetCString(), getID(),
+		GET_PLAYER(getOwnerINLINE()).getName(), getX_INLINE(), getY_INLINE(), getGroup()->getNumUnits(), m_iWW2UpdateCount);
+	gDLL->logMsg("WW2_Loops.log", szLine);
+	CLLNode<IDInfo>* pLoopNode = getGroup()->headUnitNode();
+	while (pLoopNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pLoopNode->m_data);
+		pLoopNode = getGroup()->nextUnitNode(pLoopNode);
+		if (pLoopUnit != NULL)
+		{
+			pLoopUnit->finishMoves();
+		}
+	}
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
@@ -164,25 +191,35 @@ bool CvUnitAI::AI_update()
 				(int)getGroup()->AI_getMissionAIType());
 			gDLL->logMsg("WW2_Loops.log", szTrace);
 		}
+		// WWII in the Pacific+ (build 29b): no-progress stop. Every loop of the first build 29 test game repeated one
+		// order that changed nothing (same plot, same moves, same health, no attack, same group and cargo).
+		// After WW2_AI_NO_PROGRESS (default 3) such updates in a row the unit's turn ends, whatever the cause.
+		// Units that do move (a destroyer crossing 25 tiles one tile per update) are not stopped by it.
+		int iState[6] = { getX_INLINE() * 1000 + getY_INLINE(), movesLeft(), getDamage(),
+			isMadeAttack() ? 1 : 0, getGroup()->getNumUnits(), getCargo() };
+		bool bSame = (m_iWW2UpdateCount > 1);
+		for (int iI = 0; iI < 6; iI++)
+		{
+			if (m_aiWW2LastState[iI] != iState[iI])
+			{
+				bSame = false;
+			}
+			m_aiWW2LastState[iI] = iState[iI];
+		}
+		m_iWW2SameCount = bSame ? m_iWW2SameCount + 1 : 0;
+		int iNoProgress = GC.getDefineINT("WW2_AI_NO_PROGRESS");
+		if (iNoProgress <= 0)
+		{
+			iNoProgress = 3;
+		}
+		if (m_iWW2SameCount >= iNoProgress)
+		{
+			AI_ww2StopLoop("no progress");
+			return false;
+		}
 		if (m_iWW2UpdateCount > iCap)
 		{
-			CvWString szUnitAI;
-			getUnitAIString(szUnitAI, AI_getUnitAIType());
-			CvString szLine;
-			szLine.Format("turn %d loop stopped: %S (%S, id %d) of %S at %d,%d, group of %d, %d AI updates this turn\n",
-				iTurnNow, getName().GetCString(), szUnitAI.GetCString(), getID(), GET_PLAYER(getOwnerINLINE()).getName(),
-				getX_INLINE(), getY_INLINE(), getGroup()->getNumUnits(), m_iWW2UpdateCount);
-			gDLL->logMsg("WW2_Loops.log", szLine);
-			CLLNode<IDInfo>* pLoopNode = getGroup()->headUnitNode();
-			while (pLoopNode != NULL)
-			{
-				CvUnit* pLoopUnit = ::getUnit(pLoopNode->m_data);
-				pLoopNode = getGroup()->nextUnitNode(pLoopNode);
-				if (pLoopUnit != NULL)
-				{
-					pLoopUnit->finishMoves();
-				}
-			}
+			AI_ww2StopLoop("loop stopped");
 			return false;
 		}
 	}
