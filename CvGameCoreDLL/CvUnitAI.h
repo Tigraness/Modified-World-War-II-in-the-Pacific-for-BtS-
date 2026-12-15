@@ -50,6 +50,7 @@ public:
 	void write(FDataStreamBase* pStream);
 
 	bool AI_ww2NoTargetThisTurn() const; // build 27d
+	int AI_ww2TraceStep() const; // build 29: loop trace
 
 protected:
 

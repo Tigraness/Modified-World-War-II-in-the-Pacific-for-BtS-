@@ -103,6 +103,28 @@ bool CvUnitAI::AI_ww2NoTargetThisTurn() const
 	return (m_iWW2NoTargetTurn == GC.getGameINLINE().getGameTurn());
 }
 
+// WWII in the Pacific+ (build 29, loop protocol step 2): this unit's AI update number this turn when it is one of the
+// last WW2_AI_LOOP_TRACE (default 5) updates before the loop guard stops it, else 0. While it is non-zero, the AI
+// update and every mission the group is given are written to Logs/WW2_Loops.log, so a loop shows what it repeats.
+int CvUnitAI::AI_ww2TraceStep() const
+{
+	if (m_iWW2UpdateTurn != GC.getGameINLINE().getGameTurn())
+	{
+		return 0;
+	}
+	int iCap = GC.getDefineINT("WW2_AI_UNIT_UPDATE_CAP");
+	if (iCap <= 0)
+	{
+		iCap = 100;
+	}
+	int iTrace = GC.getDefineINT("WW2_AI_LOOP_TRACE");
+	if (iTrace <= 0)
+	{
+		iTrace = 5;
+	}
+	return (m_iWW2UpdateCount > iCap - iTrace) ? m_iWW2UpdateCount : 0;
+}
+
 // AI_update returns true when we should abort the loop and wait until next slice
 bool CvUnitAI::AI_update()
 {
@@ -130,6 +152,17 @@ bool CvUnitAI::AI_update()
 		if (iCap <= 0)
 		{
 			iCap = 100;
+		}
+		if (AI_ww2TraceStep() > 0 && m_iWW2UpdateCount <= iCap)
+		{
+			CvWString szTraceAI;
+			getUnitAIString(szTraceAI, AI_getUnitAIType());
+			CvString szTrace;
+			szTrace.Format("turn %d trace id %d update %d: %S (%S) of %S at %d,%d, moves %d/%d, hp %d, group of %d, attacked %d, mission AI %d\n",
+				iTurnNow, getID(), m_iWW2UpdateCount, getName().GetCString(), szTraceAI.GetCString(), GET_PLAYER(getOwnerINLINE()).getName(),
+				getX_INLINE(), getY_INLINE(), movesLeft(), maxMoves(), currHitPoints(), getGroup()->getNumUnits(), isMadeAttack() ? 1 : 0,
+				(int)getGroup()->AI_getMissionAIType());
+			gDLL->logMsg("WW2_Loops.log", szTrace);
 		}
 		if (m_iWW2UpdateCount > iCap)
 		{

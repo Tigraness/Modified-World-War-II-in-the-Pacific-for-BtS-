@@ -427,6 +427,27 @@ void CvSelectionGroup::pushMission(MissionTypes eMission, int iData1, int iData2
 
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 
+	// WWII in the Pacific+ (build 29, loop protocol step 2): for a unit near the loop guard's limit, log each mission
+	// it is given and what came of it (see CvUnitAI::AI_ww2TraceStep).
+	CvUnit* pWW2TraceUnit = getHeadUnit();
+	int iWW2TraceStep = (pWW2TraceUnit != NULL && !isHuman()) ? static_cast<CvUnitAI*>(pWW2TraceUnit)->AI_ww2TraceStep() : 0;
+	if (iWW2TraceStep > 0)
+	{
+		CvString szTrace;
+		int iEnemies = -1;
+		int iCanAttack = -1;
+		if (eMission == MISSION_MOVE_TO && GC.getMapINLINE().isPlot(iData1, iData2))
+		{
+			CvPlot* pTarget = GC.getMapINLINE().plotINLINE(iData1, iData2);
+			iEnemies = pTarget->getNumVisibleEnemyDefenders(pWW2TraceUnit);
+			iCanAttack = pWW2TraceUnit->canMoveInto(pTarget, true) ? 1 : 0;
+		}
+		szTrace.Format("turn %d trace id %d update %d:   mission %s to %d,%d flags %d, mission AI %d, busy %d, enemies there %d, can attack there %d\n",
+			GC.getGameINLINE().getGameTurn(), pWW2TraceUnit->getID(), iWW2TraceStep, GC.getMissionInfo(eMission).getType(),
+			iData1, iData2, iFlags, (int)eMissionAI, isBusy() ? 1 : 0, iEnemies, iCanAttack);
+		gDLL->logMsg("WW2_Loops.log", szTrace);
+	}
+
 	if (!bAppend)
 	{
 		if (isBusy())
@@ -467,6 +488,23 @@ void CvSelectionGroup::pushMission(MissionTypes eMission, int iData1, int iData2
 		CvEventReporter::getInstance().selectionGroupPushMission(this, eMission);
 
 		doDelayedDeath();
+	}
+
+	if (iWW2TraceStep > 0)
+	{
+		CvUnit* pAfter = ::getUnit(IDInfo(getOwnerINLINE(), pWW2TraceUnit->getID()));
+		CvString szTrace;
+		if (pAfter == NULL)
+		{
+			szTrace.Format("turn %d trace id %d update %d:   -> unit gone\n", GC.getGameINLINE().getGameTurn(), pWW2TraceUnit->getID(), iWW2TraceStep);
+		}
+		else
+		{
+			szTrace.Format("turn %d trace id %d update %d:   -> now at %d,%d, moves %d, attacked %d, missions left %d\n",
+				GC.getGameINLINE().getGameTurn(), pAfter->getID(), iWW2TraceStep, pAfter->getX_INLINE(), pAfter->getY_INLINE(),
+				pAfter->movesLeft(), pAfter->isMadeAttack() ? 1 : 0, (pAfter->getGroup() != NULL) ? pAfter->getGroup()->getLengthMissionQueue() : -1);
+		}
+		gDLL->logMsg("WW2_Loops.log", szTrace);
 	}
 }
 

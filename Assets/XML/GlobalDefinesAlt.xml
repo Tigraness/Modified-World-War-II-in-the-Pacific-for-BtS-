@@ -689,7 +689,13 @@
 	     AI more than this many times in one turn ends its turn with its group; logged to Logs/WW2_Loops.log. -->
 	<Define>
 		<DefineName>WW2_AI_UNIT_UPDATE_CAP</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced
+	     into Logs/WW2_Loops.log (unit state, each mission given and its result). -->
+	<Define>
+		<DefineName>WW2_AI_LOOP_TRACE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its
 	     odds are at least this many percent. -->
