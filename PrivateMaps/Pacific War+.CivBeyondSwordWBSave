@@ -15983,7 +15983,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -15994,7 +15994,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -16005,7 +16005,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -16016,7 +16016,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -16027,7 +16027,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -16038,7 +16038,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -16049,7 +16049,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=18
+		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
