@@ -1142,12 +1142,18 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if self.bAutorunLeaving:
 			return
 		if self.szAutorunLoad:
-			# build 29 (Tigran, 16 Dec 2026): loading on the very first update left the throwaway game's
-			# "Finishing" loading box on screen over the loaded save. Wait 5 seconds for it to close first.
+			# build 29 (Tigran, 16 Dec 2026): the throwaway game's "Finishing" loading box stayed on the map
+			# over the loaded save, both when the save was asked for on the first update and 5 seconds later.
+			# The box closes when the person's first turn begins, so wait for that (and 2 seconds more);
+			# after 60 seconds the save is loaded anyway.
 			import time
+			fNow = time.time()
 			if self.fAutorunLoadAt == 0.0:
-				self.fAutorunLoadAt = time.time() + 5.0
-			if time.time() < self.fAutorunLoadAt:
+				self.fAutorunLoadAt = fNow + 60.0
+			iActive = gc.getGame().getActivePlayer()
+			if iActive >= 0 and gc.getPlayer(iActive).isTurnActive() and self.fAutorunLoadAt > fNow + 2.0:
+				self.fAutorunLoadAt = fNow + 2.0
+			if fNow < self.fAutorunLoadAt:
 				return
 			szLoad = self.szAutorunLoad
 			self.szAutorunLoad = ""
