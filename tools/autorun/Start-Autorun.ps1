@@ -67,8 +67,10 @@ param(
     [int]$TargetTurn = 0,
     # How long to wait for a save to be loaded in the game
     [int]$LoadMinutes = 30,
-    # Give up on the autoplay after this long (the game is then left open so you can look)
-    [int]$TimeoutMinutes = 180,
+    # Give up on the autoplay when the game has written no log line for this long (the game is then
+    # left open so you can look). Before build 29 this was the whole run's length, 180 minutes, and
+    # game 5 (16 Dec 2026, 194 turns in 3 h 35 min) hit it before its last turn and was never closed.
+    [int]$TimeoutMinutes = 30,
     # My Games\Beyond the Sword; found automatically when left out
     [string]$UserDir = '',
     # Leave the game running at the end instead of closing it
@@ -311,7 +313,6 @@ function Get-StatusTime {
 $result = $null; $fromTurn = 0; $doneTurn = 0
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''; $lastRestore = Get-Date
-$deadline = $t0.AddMinutes($TimeoutMinutes)
 try {
 while ($true) {
     Start-Sleep -Seconds 5
@@ -368,7 +369,12 @@ while ($true) {
         $result = "autoplay never started (no save loaded within $LoadMinutes minutes?)"
         break
     }
-    if ((Get-Date) -gt $deadline) { $result = 'timeout'; break }
+    # timeout = no progress: neither PythonDbg.log (a line per nation each turn) nor the status file changed
+    $progress = $t0
+    foreach ($f in @((Join-Path $LogsDir 'PythonDbg.log')) + $StatusFiles) {
+        if (Test-Path -LiteralPath $f) { $w = (Get-Item -LiteralPath $f).LastWriteTime; if ($w -gt $progress) { $progress = $w } }
+    }
+    if ($status.Count -and ((Get-Date) - $progress).TotalMinutes -gt $TimeoutMinutes) { $result = "timeout (no log line for $TimeoutMinutes minutes)"; break }
 }
 } finally {
     Restore-ModStart
