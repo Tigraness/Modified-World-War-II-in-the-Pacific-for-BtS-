@@ -76,6 +76,10 @@ param(
     # Where each run's folder (logs, summary, saves) is kept. 16 Dec 2026 (Tigran): runs no longer go in
     # OneDrive; they stay on this PC and their saves carry "Claude" in the name
     [string]$KeepDir = 'C:\Claude Autoruns',
+    # Keep the save of this one game turn instead of the last one (16 Dec 2026, Tigran: one save, the turn after
+    # Shinano, turn 93, so -SaveTurn 94). The game autosaves only that turn; it is moved to SaveTurnDir
+    [int]$SaveTurn = 0,
+    [string]$SaveTurnDir = '',
     # Leave the game running at the end instead of closing it
     [switch]$LeaveGameOpen,
     # Save to load with nobody at the PC: a full path, or a name in Saves\single or KeepDir (extension optional)
@@ -249,6 +253,7 @@ foreach ($f in $oldLogs) { Remove-Item -LiteralPath $f.FullName }
 if ($oldLogs.Count) { Write-Step "Emptied $($oldLogs.Count) WW2 log(s) from earlier runs" }
 
 $knownTarget = if ($TargetTurn -gt 0) { $TargetTurn } elseif ($NewGame) { 22 + $Turns } else { 0 }
+if ($SaveTurn -gt 0) { $knownTarget = $SaveTurn }   # the game autosaves turns that are multiples of the interval
 $iniText = [IO.File]::ReadAllText($UserIni)
 $newIni = $iniText
 if ($knownTarget -gt 0 -and $iniText -match '(?m)^[ \t]*AutoSaveInterval[ \t]*=') {
@@ -386,7 +391,7 @@ while ($true) {
 
 # --- final save --------------------------------------------------------------------------------
 $finalSave = $null
-if ($result -eq 'done') {
+if ($result -eq 'done' -and $SaveTurn -le 0) {
     $doneTime = Get-StatusTime
     Write-Step "Autoplay reached turn $doneTurn; waiting for its autosave"
     $waitUntil = (Get-Date).AddMinutes(3)
@@ -463,6 +468,18 @@ if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination (Join-Path $runDir ('Claude ' + $finalSave.Name))
     Move-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
+}
+
+if ($SaveTurn -gt 0) {
+    $turnSave = Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
+        Where-Object { $_.LastWriteTime -ge $t0 } | Sort-Object LastWriteTime | Select-Object -Last 1
+    if ($turnSave) {
+        $dir = if ($SaveTurnDir) { $SaveTurnDir } else { $KeepDir }
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+        $named = Join-Path $dir ('Claude T{0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $SaveTurn, $t0)
+        Move-Item -LiteralPath $turnSave.FullName -Destination $named
+        Write-Step "Turn $SaveTurn save: $named"
+    } else { Write-Warning "No autosave of turn $SaveTurn appeared." }
 }
 
 $py = Get-Command py -ErrorAction SilentlyContinue
