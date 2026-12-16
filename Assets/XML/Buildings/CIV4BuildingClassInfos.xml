@@ -428,6 +428,18 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_MORALE_DIRECTORATE</Type>
+			<Description>TXT_KEY_BUILDING_MORALE_DIRECTORATE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_MORALE_DIRECTORATE</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_LEVEE</Type>
 			<Description>TXT_KEY_BUILDING_LEVEE</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

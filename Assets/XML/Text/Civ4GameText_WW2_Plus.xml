@@ -962,4 +962,44 @@
 		<Italian>[COLOR_UNIT_TEXT]Mobile Artillery[COLOR_REVERT] is the fastest and most powerful field gun, with a bonus against other siege weapons that makes it the best counter-battery gun. Counter-battery: it can attack a tile only if an enemy Artillery or Mobile Artillery stands there, and then fights one of those guns, picked at random, one on one; the loser can be destroyed and the winner gains experience. Only counter-battery fire destroys enemy guns. Its collateral damage now comes from range bombard alone, and guns take no collateral damage from other guns. A damaged gun bombards for less: at half health it does half the damage.</Italian>
 		<Spanish>[COLOR_UNIT_TEXT]Mobile Artillery[COLOR_REVERT] is the fastest and most powerful field gun, with a bonus against other siege weapons that makes it the best counter-battery gun. Counter-battery: it can attack a tile only if an enemy Artillery or Mobile Artillery stands there, and then fights one of those guns, picked at random, one on one; the loser can be destroyed and the winner gains experience. Only counter-battery fire destroys enemy guns. Its collateral damage now comes from range bombard alone, and guns take no collateral damage from other guns. A damaged gun bombards for less: at half health it does half the damage.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MORALE_DIRECTORATE</Tag>
+		<English>Morale Directorate</English>
+		<French>Morale Directorate</French>
+		<German>Morale Directorate</German>
+		<Italian>Morale Directorate</Italian>
+		<Spanish>Morale Directorate</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MORALE_DIRECTORATE_PEDIA</Tag>
+		<English>The Morale Directorate brings the wartime work of keeping soldiers and civilians going under one roof: American chaplain sections, Japanese attached priests and State Shinto instruction, Soviet political commissars. It reduces war unhappiness by 25%, adds 25% defense against enemy spies and has one Morale Officer slot. Model: Workers' Council from the RFC Dawn of Civilization Cross Overhaul mod.</English>
+		<French>The Morale Directorate brings the wartime work of keeping soldiers and civilians going under one roof: American chaplain sections, Japanese attached priests and State Shinto instruction, Soviet political commissars. It reduces war unhappiness by 25%, adds 25% defense against enemy spies and has one Morale Officer slot. Model: Workers' Council from the RFC Dawn of Civilization Cross Overhaul mod.</French>
+		<German>The Morale Directorate brings the wartime work of keeping soldiers and civilians going under one roof: American chaplain sections, Japanese attached priests and State Shinto instruction, Soviet political commissars. It reduces war unhappiness by 25%, adds 25% defense against enemy spies and has one Morale Officer slot. Model: Workers' Council from the RFC Dawn of Civilization Cross Overhaul mod.</German>
+		<Italian>The Morale Directorate brings the wartime work of keeping soldiers and civilians going under one roof: American chaplain sections, Japanese attached priests and State Shinto instruction, Soviet political commissars. It reduces war unhappiness by 25%, adds 25% defense against enemy spies and has one Morale Officer slot. Model: Workers' Council from the RFC Dawn of Civilization Cross Overhaul mod.</Italian>
+		<Spanish>The Morale Directorate brings the wartime work of keeping soldiers and civilians going under one roof: American chaplain sections, Japanese attached priests and State Shinto instruction, Soviet political commissars. It reduces war unhappiness by 25%, adds 25% defense against enemy spies and has one Morale Officer slot. Model: Workers' Council from the RFC Dawn of Civilization Cross Overhaul mod.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MORALE_DIRECTORATE_STRATEGY</Tag>
+		<English>Build a Morale Directorate to cut war unhappiness by 25%, guard the city against enemy spies (+25%) and open a Morale Officer slot.</English>
+		<French>Build a Morale Directorate to cut war unhappiness by 25%, guard the city against enemy spies (+25%) and open a Morale Officer slot.</French>
+		<German>Build a Morale Directorate to cut war unhappiness by 25%, guard the city against enemy spies (+25%) and open a Morale Officer slot.</German>
+		<Italian>Build a Morale Directorate to cut war unhappiness by 25%, guard the city against enemy spies (+25%) and open a Morale Officer slot.</Italian>
+		<Spanish>Build a Morale Directorate to cut war unhappiness by 25%, guard the city against enemy spies (+25%) and open a Morale Officer slot.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_PRIEST</Tag>
+		<English>Morale Officer</English>
+		<French>Morale Officer</French>
+		<German>Morale Officer</German>
+		<Italian>Morale Officer</Italian>
+		<Spanish>Morale Officer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_PROPHET</Tag>
+		<English>Great Leader</English>
+		<French>Great Leader</French>
+		<German>Great Leader</German>
+		<Italian>Great Leader</Italian>
+		<Spanish>Great Leader</Spanish>
+	</TEXT>
 </Civ4GameText>
