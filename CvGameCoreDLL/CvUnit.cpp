@@ -7456,6 +7456,27 @@ int CvUnit::upgradePrice(UnitTypes eUnit) const
 		iPrice /= 100;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 29): Militarism (Police State) multiplies upgrade costs by
+	// WW2_MILITARISM_UPGRADE_PERCENT (200 = double), and each Future Tech the team has cuts them by
+	// WW2_FUTURE_TECH_UPGRADE_DISCOUNT percent, up to WW2_FUTURE_TECH_UPGRADE_DISCOUNT_MAX. Gold spent on
+	// upgrades costs more for a militarist state; research pays it back. AI_goldToUpgradeAllUnits uses this
+	// price too, so the AI's gold target follows the same rule.
+	{
+		static CivicTypes eMilitarism = (CivicTypes)GC.getInfoTypeForString("CIVIC_POLICE_STATE");
+		static TechTypes eFutureTech = (TechTypes)GC.getInfoTypeForString("TECH_FUTURE_TECH");
+		if (eMilitarism != NO_CIVIC && GET_PLAYER(getOwnerINLINE()).isCivic(eMilitarism))
+		{
+			iPrice *= std::max(0, getWW2Define("WW2_MILITARISM_UPGRADE_PERCENT", 200));
+			iPrice /= 100;
+		}
+		if (eFutureTech != NO_TECH)
+		{
+			int iFutureCut = GET_TEAM(getTeam()).getTechCount(eFutureTech) * getWW2Define("WW2_FUTURE_TECH_UPGRADE_DISCOUNT", 5);
+			iFutureCut = std::max(0, std::min(iFutureCut, getWW2Define("WW2_FUTURE_TECH_UPGRADE_DISCOUNT_MAX", 50)));
+			iPrice -= (iPrice * iFutureCut) / 100;
+		}
+	}
+
 	iPrice -= (iPrice * getUpgradeDiscount()) / 100;
 
 	return iPrice;
