@@ -237,6 +237,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getGame().getSorenRand().init(iSeed)
 			gc.getGame().getMapRand().init(iSeed)
 			CvUtil.pyPrint("WW2 autorun: start save, seed %d put in at game start, turn %d" % (iSeed, gc.getGame().getGameTurn()))
+		elif not szText.strip():
+			# build 29: the scenario map starts every new game with the same random seed, so the same battles
+			# came out the same way every game (a midget sank USS Maryland at Pearl Harbor each time). An
+			# ordinary new game (no autorun request) now takes its seed from the clock; autoruns are unchanged.
+			import time
+			iClockSeed = int(time.time() * 1000) % 2000000000
+			gc.getGame().getSorenRand().init(iClockSeed)
+			CvUtil.pyPrint("WW2: new game, seed %d from the clock" % iClockSeed)
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
