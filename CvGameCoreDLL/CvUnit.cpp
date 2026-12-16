@@ -4028,16 +4028,14 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	// WWII Pacific+ build 25 (Tigran: Manila should fall in 4 games of 5): through turn 40 the AI US flies
-	// nothing into Manila (49,55) while Japan holds Aparri (49,60). In build 24 it flew 1 to 3 units there in
-	// turns 24-27. Human players and other cities are not affected. Cost: a few compares per airlift test.
-	if (iX == 49 && iY == 55 && !isHuman() && GC.getGameINLINE().getGameTurn() <= 40 && GET_PLAYER(getOwnerINLINE()).AI_isWW2America())
+	// WWII Pacific+ build 29 (Tigran: "Yes block until recapture. We need our quests."): while AI Japan
+	// (player 0) has never held Manila (49,55), nobody flies units into it, human or AI. Build 25 blocked only
+	// the AI US through turn 40; the build 29b games then flew 22 and 3 units in from turn 43 on, and Manila
+	// never fell, so the Guadalcanal and Return to the Philippines quests never started. Once Japan has taken
+	// it (isEverOwned), airlifts to a recaptured Manila are normal. Cost: a few compares per airlift test.
+	if (iX == 49 && iY == 55 && !pTargetCity->isEverOwned((PlayerTypes)0) && GET_PLAYER((PlayerTypes)0).AI_ww2IsJapanAI())
 	{
-		CvPlot* pAparri = GC.getMapINLINE().plot(49, 60);
-		if (pAparri != NULL && pAparri->isCity() && atWar(pAparri->getTeam(), getTeam()))
-		{
-			return false;
-		}
+		return false;
 	}
 
 	return true;
