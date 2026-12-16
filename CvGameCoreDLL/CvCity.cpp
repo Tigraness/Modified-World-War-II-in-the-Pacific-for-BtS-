@@ -5429,7 +5429,9 @@ void CvCity::updateMaintenance()
 
 	iNewMaintenance = 0;
 
-	if (!isDisorder() && !isWeLoveTheKingDay() && (getPopulation() > 0))
+	// WWII in the Pacific+ (build 29): no upkeep holiday for occupied cities or anarchy. A city in
+	// resistance after a capture, and every city during anarchy, now pays its upkeep like any other (stock: none).
+	if (!isWeLoveTheKingDay() && (getPopulation() > 0))
 	{
 		iNewMaintenance = (calculateBaseMaintenanceTimes100() * std::max(0, (getMaintenanceModifier() + 100))) / 100;
 	}
