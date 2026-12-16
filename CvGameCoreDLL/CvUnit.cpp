@@ -8845,7 +8845,8 @@ bool CvUnit::canAttack(const CvUnit& defender) const
 	if (plot()->isWater() && !defender.plot()->isWater())
 	{
 		// WW2 build 28: combatLimit() is 100 for field artillery now, so test it by name
-		if (combatLimit() < 100 || isWW2CounterBattery())
+		// WW2 build 29: a Ko-hyoteki (combat limit 75) may still attack ships in a port city
+		if ((combatLimit() < 100 && !(isWW2KoHyoteki() && defender.getDomainType() == DOMAIN_SEA)) || isWW2CounterBattery())
 		{
 			return false;
 		}
