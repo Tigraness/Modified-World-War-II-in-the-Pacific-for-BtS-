@@ -224,6 +224,7 @@ TECHNOLOGIES AND CIVICS
 - Upkeep during resistance and anarchy (build 29): a captured city in resistance, and every city during anarchy, pays its city upkeep as usual; before, the game skipped it (a city celebrating "We Love the Great Leader Day" still pays none) [DLL] [needs test]
 - Great people log (build 29): every great person and Great General born is written to Logs\WW2_GreatPeople.log with turn, nation, unit, city or plot, and how it was earned [DLL]
 - Outdated units leave the build list (build 29): Marine '40, U.S. Marine '40 and Paratroopers drop out once the newer unit's tech is known, even in cities without the Military Academy that builds them, like Infantry '41 does [DLL]
+- Double-click a save (build 29): after running "Save Double-Click.cmd" once (1 = on, 2 = off), double-clicking a save of this mod starts the game with the mod and loads it, skipping the main menu (a short scenario start shows first; Civ4 must be closed). Other saves open as before [Python, tools]
 - Fewer starting Fukkaku (build 29, map): Japan starts with Fukkaku Garrisons only in Tokyo, Okinawa, Iwo Jima, Saipan and Palau (Peleliu); its other 18 start as Garrisons Tibet's 7 in Lhasa start as Garrison '44; the 9 starting stronghold Fukkaku have Immobile Garrison, so they stay dug in (Fukkaku built later can move) [map]
 - House rule in code (build 12): spies cannot force a civic change; the Switch Civic espionage mission is switched off for humans and AI [*]
 

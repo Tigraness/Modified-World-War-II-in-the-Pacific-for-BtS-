@@ -73,6 +73,10 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - `-StartSave` (build 26): no autoplay; starts the scenario as Japan and keeps the game's own first-turn save
   (AutoSave_Initial) as `Claude Autoruns\Claude Japan T22 seed <seed> <time>`. Two start saves with the same seed still
   differ (the start-up draws random numbers before the mod can seed it); one save replays exactly with -Seed -1.
+- `Save Double-Click.cmd` (mod root, build 29): the user runs it once (1 on, 2 off); it points HKCU\Software\Classes\CivBeyondSwordSave_auto_file\shell\open\command at
+  `tools/autorun/Open-Save.ps1`, which loads a save of this mod (header names Mods\<folder>\) the hands-free way with
+  `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.
+  HKCU changes made from Claude's own shell are virtualized, so the user has to run it.
 - `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 makes a start save
   (-StartSave); runs Start-Autorun.ps1.
   The user does not use PowerShell directly.

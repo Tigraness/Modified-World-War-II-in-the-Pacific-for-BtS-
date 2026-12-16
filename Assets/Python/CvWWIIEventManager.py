@@ -1339,6 +1339,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		iTurn = gc.getGame().getGameTurn()
 
+		# build 29 (Open-Save.ps1, double-clicking a save): "play=1" only loads the save for the person to play,
+		# no autoplay
+		for szLine in szText.splitlines():
+			if szLine.strip().lower().startswith("play="):
+				ww2AutorunWriteStatus(szFolder, "playing %d" % iTurn)
+				return
+
 		# build 26 (-StartSave): the seed went in at game start (onGameStart) and the game has saved the first
 		# turn by itself (AutoSave_Initial); the launcher copies that save and closes the game. No autoplay.
 		bStartSave, iSeed = ww2AutorunStartSave(szText)
