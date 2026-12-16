@@ -16691,6 +16691,18 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		return;
 	}
 
+	// build 29: every great person and Great General born, for the autorun reports
+	{
+		CvPlot* pBirthPlot = GC.getMapINLINE().plot(iX, iY);
+		CvCity* pBirthCity = (pBirthPlot != NULL) ? pBirthPlot->getPlotCity() : NULL;
+		CvString szLine;
+		szLine.Format("turn %d (year %d) player %d %S: %S born at %d,%d %S (%S)\n", GC.getGameINLINE().getGameTurn(), GC.getGameINLINE().getGameTurnYear(),
+			getID(), getCivilizationShortDescription(), pGreatPeopleUnit->getName().GetCString(), iX, iY,
+			(pBirthCity != NULL) ? CvWString(pBirthCity->getName()).GetCString() : L"in the field",
+			bIncrementExperience ? L"Great General, from combat" : (bIncrementThreshold ? L"great person points" : L"other"));
+		gDLL->logMsg("WW2_GreatPeople.log", szLine);
+	}
+
 	if (bIncrementThreshold)
 	{
 		incrementGreatPeopleCreated();
