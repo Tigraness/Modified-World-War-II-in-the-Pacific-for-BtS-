@@ -11010,6 +11010,32 @@ void CvPlayerAI::AI_doCommerce()
 				}
 			}
 
+			// WWII in the Pacific+ (Tigranes, build 29): from 1944 AI Japan kept science at 30% and spent the gold on
+			// upgrades while it still lacked the techs to win. From WW2_JAPAN_LATE_SCIENCE_YEAR it keeps at least
+			// WW2_JAPAN_LATE_SCIENCE_MIN % science, unless that would empty the treasury within iTargetTurns.
+			if (AI_ww2IsJapanAI() && !isNoResearchAvailable())
+			{
+				const int iMinScience = GC.getDefineINT("WW2_JAPAN_LATE_SCIENCE_MIN");
+				const int iStep = std::max(1, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+				if (iMinScience > 0 && GC.getGameINLINE().getGameTurnYear() >= GC.getDefineINT("WW2_JAPAN_LATE_SCIENCE_YEAR"))
+				{
+					while (getCommercePercent(COMMERCE_RESEARCH) < iMinScience)
+					{
+						const int iBefore = getCommercePercent(COMMERCE_RESEARCH);
+						changeCommercePercent(COMMERCE_RESEARCH, iStep);
+						if (getCommercePercent(COMMERCE_RESEARCH) == iBefore)
+						{
+							break;
+						}
+						if (getGold() + iTargetTurns * calculateGoldRate() < 0)
+						{
+							changeCommercePercent(COMMERCE_RESEARCH, -iStep);
+							break;
+						}
+					}
+				}
+			}
+
 			if ((getCommercePercent(COMMERCE_RESEARCH) == 0) && (calculateGoldRate() > 0))
 			{
 				setCommercePercent(COMMERCE_RESEARCH, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));

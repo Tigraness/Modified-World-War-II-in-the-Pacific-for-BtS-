@@ -216,6 +216,7 @@ TECHNOLOGIES AND CIVICS
 - Militarism doubles upgrade costs (build 29, WW2_MILITARISM_UPGRADE_PERCENT = 200): every nation in Militarism (Japan for good; Russia, Communist China and Siam while they keep it) pays twice the gold to upgrade a unit. The AI's savings for upgrades follow the same price. [needs test]
 - Future Tech pays back (build 29): each Future Tech cuts the team's upgrade costs by 5 pct, up to 50 pct after 10 (WW2_FUTURE_TECH_UPGRADE_DISCOUNT, _MAX), on top of its usual +1 health and +1 happy per city. [needs test]
 - AI keeps researching after the tech tree (build 29, WW2_AI_FUTURE_TECH_IS_RESEARCH = 1): the stock AI treated Future Tech as nothing left to learn, set science to about 10 pct and multiplied its gold target by 10. In game 5 AI Japan went from 2,400 to 17,000 gold (turns 142-192) and Russia to 17,000. Now Future Tech is ordinary research, so the build 18 rule (gold above twice the target goes to espionage and research) works again. [needs test]
+- AI Japan keeps researching late in the war (build 29): from 1944 (WW2_JAPAN_LATE_SCIENCE_YEAR) AI Japan keeps science at 60% or more (WW2_JAPAN_LATE_SCIENCE_MIN), unless that would empty its treasury within 8 turns. In game 6 it sat at 30% science through 1945 with +600 gold a turn, spent on upgrades, while it still lacked the techs to win. 0 switches it off [DLL] [XML] [needs test]
 - House rule in code (build 12): spies cannot force a civic change; the Switch Civic espionage mission is switched off for humans and AI [*]
 
 RESOURCES

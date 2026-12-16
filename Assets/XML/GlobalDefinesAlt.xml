@@ -763,4 +763,14 @@
 		<DefineName>WW2_AI_STUCK_TRANSPORT_TURNS</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 29): from this game year AI Japan keeps at least WW2_JAPAN_LATE_SCIENCE_MIN % science
+	     (game 6 sat at 30% through 1945, spending the gold on upgrades). 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_JAPAN_LATE_SCIENCE_YEAR</DefineName>
+		<iDefineIntVal>1944</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_JAPAN_LATE_SCIENCE_MIN</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
 </Civ4Defines>
