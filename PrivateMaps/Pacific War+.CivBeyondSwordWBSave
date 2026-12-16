@@ -48087,7 +48087,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -48326,7 +48326,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -50039,7 +50039,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -50319,7 +50319,7 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -52130,7 +52130,7 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -52277,7 +52277,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -53223,7 +53223,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -54953,7 +54953,7 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -56933,7 +56933,7 @@ BeginPlot
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -60492,7 +60492,7 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -64171,7 +64171,7 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -65077,7 +65077,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -65229,7 +65229,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -66075,7 +66075,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -67722,7 +67722,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -73410,7 +73410,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -73420,7 +73420,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
@@ -84461,7 +84461,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_GUERILLA1
