@@ -57,8 +57,8 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   the scenario start-up, and the mod loads the save with `CyInterface().exitingToMainMenu(<save>, False)`;
   the ini and map copy are put back as soon as the status file has a line, and again when the script
   ends. Then it waits for "done <turn>", closes the game it started, and copies Logs and summary.md into a run folder in
-  `C:\Claude Autoruns\` (-KeepDir); the final autosave is moved out of OneDrive into it and named "Claude Autorun ...".
-  Since 16 Dec 2026 no run save stays in OneDrive (Tigran's rule). Without -Save the user loads the save from
+  `Saves\single\Claude\Autoruns\` (-KeepDir; moved there from C:\ on 16 Dec 2026 to keep game files together); the final autosave is moved into it and named "Claude Autorun ...".
+  Since 16 Dec 2026 run folders and saves live in Saves\single\Claude\Autoruns, with the game files (Tigran's rule; nothing on C:\ outside the game). Without -Save the user loads the save from
   the menu. Run it with `powershell -ExecutionPolicy Bypass -File ...` (execution policy is the default).
 - What failed (12 Dec 2026): a save path given at start-up is ignored, with or without the mod (also with
   `Mod =` set in the ini); `/fxsload=` failed even on the scenario map; QuickStart = 1 still showed the
@@ -71,7 +71,7 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
 - Needs CheatCode set in CivilizationIV.ini; HidePythonExceptions = 1 keeps
   error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
 - `-StartSave` (build 26): no autoplay; starts the scenario as Japan and keeps the game's own first-turn save
-  (AutoSave_Initial) as `C:\Claude Autoruns\Claude Japan T22 seed <seed> <time>`. Two start saves with the same seed still
+  (AutoSave_Initial) as `Saves\single\Claude\Autoruns\Claude Japan T22 seed <seed> <time>`. Two start saves with the same seed still
   differ (the start-up draws random numbers before the mod can seed it); one save replays exactly with -Seed -1.
 - `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 makes a start save
   (-StartSave); runs Start-Autorun.ps1.
