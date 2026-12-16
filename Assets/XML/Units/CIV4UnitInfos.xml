@@ -17083,7 +17083,7 @@
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
 			<iCombat>20</iCombat>
-			<iCombatLimit>100</iCombatLimit>
+			<iCombatLimit>75</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
 			<iXPValueAttack>0</iXPValueAttack>
