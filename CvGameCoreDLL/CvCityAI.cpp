@@ -2672,12 +2672,18 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 	// enough Garrisons no longer picks one: 1 per city, 2 in a victory city, 1 more while enemies are near.
 	// Cost: one count of the city tile, only for the AI US.
 	int iSkipUnitClass = -1;
+	int iSkipUnitClass2 = -1; // build 29: Garrison '44 shares the Garrison cap
 	if (!isHuman() && GET_PLAYER(getOwnerINLINE()).AI_isWW2America())
 	{
 		static int s_iGarrisonClass = -2;
 		if (s_iGarrisonClass == -2)
 		{
 			s_iGarrisonClass = GC.getInfoTypeForString("UNITCLASS_MACHINE_GUN", true);
+		}
+		static int s_iGarrison44Class = -2;
+		if (s_iGarrison44Class == -2)
+		{
+			s_iGarrison44Class = GC.getInfoTypeForString("UNITCLASS_MACHINE_GUN_44", true);
 		}
 		if (s_iGarrisonClass >= 0)
 		{
@@ -2688,16 +2694,30 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 			{
 				iCap++;
 			}
-			if (plot()->plotCount(PUF_isUnitType, GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(s_iGarrisonClass), -1, getOwnerINLINE()) >= iCap)
+			// build 29: both Garrison classes count together and are skipped together
+			int iHere = plot()->plotCount(PUF_isUnitType, GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(s_iGarrisonClass), -1, getOwnerINLINE());
+			int iNation = GET_PLAYER(getOwnerINLINE()).getUnitClassCount((UnitClassTypes)s_iGarrisonClass);
+			if (s_iGarrison44Class >= 0)
+			{
+				UnitTypes eGarrison44 = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(s_iGarrison44Class);
+				if (eGarrison44 != NO_UNIT)
+				{
+					iHere += plot()->plotCount(PUF_isUnitType, eGarrison44, -1, getOwnerINLINE());
+				}
+				iNation += GET_PLAYER(getOwnerINLINE()).getUnitClassCount((UnitClassTypes)s_iGarrison44Class);
+			}
+			if (iHere >= iCap)
 			{
 				iSkipUnitClass = s_iGarrisonClass;
+				iSkipUnitClass2 = s_iGarrison44Class;
 			}
 			// build 22: a whole-nation cap too, in case Garrisons walk or sail off and the city keeps refilling
 			// (the build 21 run still logged 155 Garrison picks). At most 3 Garrisons for every 2 cities.
 			// Cost: one stored count.
-			else if (GET_PLAYER(getOwnerINLINE()).getUnitClassCount((UnitClassTypes)s_iGarrisonClass) * 2 >= GET_PLAYER(getOwnerINLINE()).getNumCities()) // build 24: 1 per 2 cities
+			else if (iNation * 2 >= GET_PLAYER(getOwnerINLINE()).getNumCities()) // build 24: 1 per 2 cities
 			{
 				iSkipUnitClass = s_iGarrisonClass;
+				iSkipUnitClass2 = s_iGarrison44Class;
 			}
 		}
 	}
@@ -2706,7 +2726,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
-		if (iI == iSkipUnitClass)
+		if (iI == iSkipUnitClass || iI == iSkipUnitClass2)
 		{
 			continue;
 		}
@@ -2753,7 +2773,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
-		if (iI == iSkipUnitClass)
+		if (iI == iSkipUnitClass || iI == iSkipUnitClass2)
 		{
 			continue;
 		}
