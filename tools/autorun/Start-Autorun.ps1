@@ -16,8 +16,8 @@ Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
    autoplay by itself (CvWWIIEventManager.ww2CheckAutorun).
 4. Waits for "done <turn>" in autorun_status.txt, then for the autosave of that turn.
 5. Closes the game it started (never one that was already running), copies the Logs folder, the
-   final save and a log summary into Saves\single\Claude\Autoruns\<time> T<from>-T<to>\ (-KeepDir),
-   and moves the final save from Saves\single\auto to Saves\single\Claude\Autoruns as "Claude Autorun T<from>-T<to> <time>".
+   final save and a log summary into the mod's Claude Autoruns folder\<time> T<from>-T<to>\ (-KeepDir),
+   and moves the final save from Saves\single\auto to the mod's Claude Autoruns folder as "Claude Autorun T<from>-T<to> <time>".
 
 Why the detour (tried 12 Dec 2026): the game ignores a save path given when it starts, with or
 without the mod loaded; /fxsload= failed even on the scenario map; QuickStart = 1 in CivilizationIV.ini
@@ -53,7 +53,7 @@ that loses the focus minimizes itself. The full-screen setting comes back with t
 
 .EXAMPLE
 .\Start-Autorun.ps1 -StartSave
-Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in Saves\single\Claude\Autoruns as
+Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in the mod's Claude Autoruns folder as
 "Claude Japan T22 seed <seed> <time>" and closes the game. No turns are played.
 Tested 13 Dec 2026: two start saves made with the same -Seed still differ (the scenario start-up draws
 random numbers before the mod can put a seed in), so the seed in the name is a record, not a way to
@@ -74,7 +74,7 @@ param(
     # My Games\Beyond the Sword; found automatically when left out
     [string]$UserDir = '',
     # Where each run's folder (logs, summary, saves) is kept; saves carry "Claude" in the name. 16 Dec 2026
-    # (Tigran): with the other game files in Saves\single\Claude\Autoruns, not a folder of its own on C:
+    # (Tigran): with the game files in the mod folder (Claude Autoruns, kept out of git), not on C:\ or OneDrive
     # (empty = that folder)
     [string]$KeepDir = '',
     # Keep the save of this one game turn instead of the last one (16 Dec 2026, Tigran: one save, the turn after
@@ -143,7 +143,7 @@ if (-not $UserDir) {
 $LogsDir = Join-Path $UserDir 'Logs'
 $SingleDir = Join-Path $UserDir 'Saves\single'
 $AutoDir = Join-Path $SingleDir 'auto'
-if (-not $KeepDir) { $KeepDir = Join-Path $SingleDir 'Claude\Autoruns' }
+if (-not $KeepDir) { $KeepDir = Join-Path $ModDir 'Claude Autoruns' }
 
 # The game is 32-bit and may have its writes to Program Files redirected to the VirtualStore
 $VirtualModDir = Join-Path $env:LOCALAPPDATA ('VirtualStore\' + $ModDir.Substring(3))
@@ -162,7 +162,7 @@ if ($Turns -le 0 -and $TargetTurn -le 0 -and -not $StartSave) {
         if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
     } else { $Turns = 10 }
     if (-not $Save -and -not $NewGame) {
-        $Save = Read-Host "Save in Saves\single or Saves\single\Claude\Autoruns to load, NEW for the scenario start (seat: Japan), or Enter to load it yourself"
+        $Save = Read-Host "Save in Saves\single or the mod's Claude Autoruns folder to load, NEW for the scenario start (seat: Japan), or Enter to load it yourself"
         if ($Save -eq 'new') { $Save = ''; $NewGame = $true }
     }
 }

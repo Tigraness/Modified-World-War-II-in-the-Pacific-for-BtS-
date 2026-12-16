@@ -7,3 +7,6 @@ autorun.txt
 autorun_status.txt
 WWII in the Pacific+.ini.autorun-backup
 PublicMaps/
+
+# Autorun run folders and saves (tools/autorun, -KeepDir)
+Claude Autoruns/
