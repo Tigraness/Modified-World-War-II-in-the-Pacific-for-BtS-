@@ -1613,7 +1613,10 @@ UnitTypes CvCity::allUpgradesAvailable(UnitTypes eUnit, int iUpgradeCount) const
 			return eUpgradeUnit;
 		}
 
-		if (canTrain(eUnit, false, false, false, true))
+		// WWII in the Pacific+ (build 29): a newer unit counts once its tech is known even where its building
+		// (Military Academy for Marines and Paratroopers) is missing, so Marine '40 leaves the build list like
+		// Infantry '41 does instead of staying next to Marine '42 in every city without an academy.
+		if (canTrain(eUnit, false, true, false, true))
 		{
 			return eUnit;
 		}
