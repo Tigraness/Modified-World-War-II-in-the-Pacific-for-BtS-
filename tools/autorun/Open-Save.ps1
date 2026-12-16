@@ -69,48 +69,6 @@ New-Item -ItemType Directory -Path $PublicMaps | Out-Null
 Set-Content -LiteralPath $PublicMapsMarker -Value 'Made by Open-Save.ps1 to open a save; removed once it loads.' -Encoding Ascii
 [IO.File]::WriteAllText((Join-Path $PublicMaps $ScenarioName), [IO.File]::ReadAllText((Join-Path $ModDir ('PrivateMaps\' + $ScenarioName))))
 
-# Tigran, 16 Dec 2026: the game's small start-up progress window ("Finishing") stayed on top of the loaded,
-# playable game. Once the mod says "playing", every other visible top-level window of the game that is much
-# smaller than the screen is hidden; the game window itself fills the screen. Each one is noted in
-# Logs\open-save.log.
-Add-Type -Namespace OpenSave -Name Win -MemberDefinition @'
-public delegate bool EnumProc(System.IntPtr h, System.IntPtr l);
-[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc f, System.IntPtr l);
-[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint pid);
-[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool IsWindowVisible(System.IntPtr h);
-[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n);
-[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr h);
-[System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool GetWindowRect(System.IntPtr h, out RECT r);
-[System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] public static extern int GetWindowText(System.IntPtr h, System.Text.StringBuilder s, int n);
-[System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] public static extern int GetClassName(System.IntPtr h, System.Text.StringBuilder s, int n);
-public struct RECT { public int Left, Top, Right, Bottom; }
-'@
-function Hide-ProgressWindow($Games) {
-    $ids = @($Games | ForEach-Object { [uint32]$_.Id })
-    $found = New-Object System.Collections.ArrayList
-    $cb = [OpenSave.Win+EnumProc]{ param($h, $l)
-        $procId = [uint32]0; [void][OpenSave.Win]::GetWindowThreadProcessId($h, [ref]$procId)
-        if ($ids -contains $procId -and [OpenSave.Win]::IsWindowVisible($h)) { [void]$found.Add($h) }
-        return $true }
-    Start-Sleep -Seconds 3
-    [void][OpenSave.Win]::EnumWindows($cb, [IntPtr]::Zero)
-    Add-Type -AssemblyName System.Windows.Forms
-    $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-    $log = @()
-    $big = $null
-    foreach ($h in $found) {
-        $r = New-Object OpenSave.Win+RECT; [void][OpenSave.Win]::GetWindowRect($h, [ref]$r)
-        $t = New-Object Text.StringBuilder 256; [void][OpenSave.Win]::GetWindowText($h, $t, 256)
-        $c = New-Object Text.StringBuilder 256; [void][OpenSave.Win]::GetClassName($h, $c, 256)
-        $w = $r.Right - $r.Left; $hgt = $r.Bottom - $r.Top
-        $small = ($w * $hgt) -lt (0.4 * $screen.Width * $screen.Height)
-        if ($small) { [void][OpenSave.Win]::ShowWindow($h, 0) } else { $big = $h }   # SW_HIDE
-        $log += "$(Get-Date -Format s) $(if ($small) {'hidden'} else {'kept  '}) ${w}x$hgt class=$c title=$t"
-    }
-    if ($big) { [void][OpenSave.Win]::SetForegroundWindow($big) }
-    if ($initLog) { Add-Content -LiteralPath (Join-Path (Split-Path $initLog) 'open-save.log') -Value $log -ErrorAction SilentlyContinue }
-}
-
 $t0 = Get-Date
 try {
     # the game makes the folder "Mods\" + the value without its first character, so the value is "\<folder>"
@@ -130,8 +88,7 @@ try {
         if ($games.Count) { $seen = $true } elseif ($seen -or ((Get-Date) - $t0).TotalMinutes -gt 2) { break }
         $status = @(Get-Status)
         if ($status.Count) { Restore-ModStart }
-        if ($status -match '^failed') { break }
-        if ($status -match '^playing') { Hide-ProgressWindow $games; break }
+        if ($status -match '^(playing|failed)') { break }
         # PLAY NOW!: the game restarts itself once at start-up, so wait for a window whose init.log reached the menu
         if (-not $status.Count -and ((Get-Date) - $lastEnter).TotalSeconds -ge 10) {
             $g = $games | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -Last 1
