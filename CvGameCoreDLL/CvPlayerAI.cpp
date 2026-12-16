@@ -3100,7 +3100,12 @@ bool CvPlayerAI::AI_avoidScience() const
     {
         return true;
     }
-	if (isCurrentResearchRepeat())
+	// WWII in the Pacific+ (Tigranes, build 29): stock AI treated Future Tech as "nothing left to research":
+	// it dropped science and multiplied its gold target by 10, so AI Japan and the US hoarded 15,000+ gold
+	// late in game 5. Future Tech now counts as real research (WW2_AI_FUTURE_TECH_IS_RESEARCH = 0 restores stock).
+	int iFutureIsResearch = 1;
+	GC.getDefinesVarSystem()->GetValue("WW2_AI_FUTURE_TECH_IS_RESEARCH", iFutureIsResearch);
+	if (iFutureIsResearch == 0 && isCurrentResearchRepeat())
 	{
 		return true;
 	}
