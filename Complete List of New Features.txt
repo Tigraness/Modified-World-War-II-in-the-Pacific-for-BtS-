@@ -221,7 +221,7 @@ TECHNOLOGIES AND CIVICS
 - Palembang held after the paratroop drop (build 29): AI Japan's opening airlift (turns 22-32) keeps flying draftees to Palembang until it has 3 defenders (WW2_JAPAN_PALEMBANG_DEFENDERS); before, one was enough and in game 6 the Dutch retook it on turn 37 [DLL] [XML] [needs test]
 - Upkeep during resistance and anarchy (build 29): a captured city in resistance, and every city during anarchy, pays its city upkeep as usual; before, the game skipped it (a city celebrating "We Love the Great Leader Day" still pays none) [DLL] [needs test]
 - Great people log (build 29): every great person and Great General born is written to Logs\WW2_GreatPeople.log with turn, nation, unit, city or plot, and how it was earned [DLL]
-- Fewer starting Fukkaku (build 29, map): Japan starts with Fukkaku Garrisons only in Tokyo, Okinawa, Iwo Jima, Saipan and Palau (Peleliu); its other 18 start as Garrisons Tibet's 7 in Lhasa start as Garrison '44 [map]
+- Fewer starting Fukkaku (build 29, map): Japan starts with Fukkaku Garrisons only in Tokyo, Okinawa, Iwo Jima, Saipan and Palau (Peleliu); its other 18 start as Garrisons Tibet's 7 in Lhasa start as Garrison '44; the 9 starting stronghold Fukkaku have Immobile Garrison, so they stay dug in (Fukkaku built later can move) [map]
 - House rule in code (build 12): spies cannot force a civic change; the Switch Civic espionage mission is switched off for humans and AI [*]
 
 RESOURCES

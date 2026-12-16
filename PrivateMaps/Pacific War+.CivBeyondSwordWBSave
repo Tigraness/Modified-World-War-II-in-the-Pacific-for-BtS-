@@ -53095,6 +53095,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -53105,6 +53106,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -59363,6 +59365,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -59373,6 +59376,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -63080,6 +63084,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -64932,6 +64937,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -64942,6 +64948,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -68482,6 +68489,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -68492,6 +68500,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_GUERILLA1
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
