@@ -6642,6 +6642,8 @@ def applyHI1(argsList):
 	team = gc.getTeam(player.getTeam())
 
 	plot = gc.getMap().plot(66, 78) # Tokyo
+	# build 29: without Assault Rifles iUnitType was never set and the event failed (game 5, turn 98)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE')
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE_2')
 
