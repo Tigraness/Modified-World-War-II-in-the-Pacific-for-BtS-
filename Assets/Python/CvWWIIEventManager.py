@@ -1657,14 +1657,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			for unit in lUnits:
 				unit.finishMoves()
 			return
-		# build 29 (Tigran: "Better replace them with workers", US, stays on Bataan): each division becomes an American worker on the tile; Japan can capture them like any worker
+		# build 29 (Tigran: "Better replace them with workers", US, stays on Bataan): every second division becomes an American worker on the tile (4 for 8, the rest died); Japan can capture them like any worker
 		iWorker = gc.getCivilizationInfo(gc.getPlayer(1).getCivilizationType()).getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_WORKER"))
-		for unit in lUnits:
-			unit.kill(False, -1)
-			if iWorker != -1:
+		for i in range(len(lUnits)):
+			lUnits[i].kill(False, -1)
+			if iWorker != -1 and i % 2 == 0: # Tigran: "give 4 workers for 8 Garrison: rest died"
 				gc.getPlayer(1).initUnit(iWorker, x, y, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_BATAAN_SURRENDER>")
-		CvUtil.pyPrint("WW2 turn %d: Bataan surrenders: %d Philippine divisions become workers at (%d,%d)" % (iGameTurn, len(lUnits), x, y))
+		CvUtil.pyPrint("WW2 turn %d: Bataan surrenders: %d Philippine divisions surrender, %d become workers at (%d,%d)" % (iGameTurn, len(lUnits), (len(lUnits) + 1) // 2, x, y))
 		if len(lUnits) > 0:
 			szText = localText.getText("TXT_KEY_WW2_BATAAN_SURRENDER", ())
 			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
