@@ -16,8 +16,8 @@ Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
    autoplay by itself (CvWWIIEventManager.ww2CheckAutorun).
 4. Waits for "done <turn>" in autorun_status.txt, then for the autosave of that turn.
 5. Closes the game it started (never one that was already running), copies the Logs folder, the
-   final save and a log summary into My Games\Beyond the Sword\Autoruns\<time> T<from>-T<to>\,
-   and puts the final save in Saves\single as "Autorun T<from>-T<to> <time>".
+   final save and a log summary into C:\Claude Autoruns\<time> T<from>-T<to>\ (-KeepDir; not OneDrive),
+   and moves the final save out of OneDrive to C:\Claude Autoruns as "Claude Autorun T<from>-T<to> <time>".
 
 Why the detour (tried 12 Dec 2026): the game ignores a save path given when it starts, with or
 without the mod loaded; /fxsload= failed even on the scenario map; QuickStart = 1 in CivilizationIV.ini
@@ -53,8 +53,8 @@ that loses the focus minimizes itself. The full-screen setting comes back with t
 
 .EXAMPLE
 .\Start-Autorun.ps1 -StartSave
-Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in Saves\single as
-"Japan T22 seed <seed> <time>" and closes the game. No turns are played.
+Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in C:\Claude Autoruns as
+"Claude Japan T22 seed <seed> <time>" and closes the game. No turns are played.
 Tested 13 Dec 2026: two start saves made with the same -Seed still differ (the scenario start-up draws
 random numbers before the mod can put a seed in), so the seed in the name is a record, not a way to
 make the same save again. Runs from one save repeat exactly with -Seed -1 (also tested).
@@ -73,9 +73,12 @@ param(
     [int]$TimeoutMinutes = 30,
     # My Games\Beyond the Sword; found automatically when left out
     [string]$UserDir = '',
+    # Where each run's folder (logs, summary, saves) is kept. 16 Dec 2026 (Tigran): runs no longer go in
+    # OneDrive; they stay on this PC and their saves carry "Claude" in the name
+    [string]$KeepDir = 'C:\Claude Autoruns',
     # Leave the game running at the end instead of closing it
     [switch]$LeaveGameOpen,
-    # Save to load with nobody at the PC: a full path, or a name in Saves\single (extension optional)
+    # Save to load with nobody at the PC: a full path, or a name in Saves\single or KeepDir (extension optional)
     [string]$Save = '',
     # Or: start the scenario from its first turn (Dec 1941), hands-free. The person's seat is then always
     # Japan (player 0): PLAY NOW! ignores PlayableCiv (tried with only India playable, 12 Dec 2026)
@@ -88,7 +91,7 @@ param(
     # PythonDbg.log ("WW2 midget test" lines). midget: the Ko-hyoteki test (use with -NewGame -Turns 1)
     [string]$Test = '',
     # Build 26: no autoplay. Start the scenario as Japan (as -NewGame), put in the seed at game start, and
-    # keep the game's own first-turn save (AutoSave_Initial) in Saves\single as "Japan T22 seed <seed> <time>"
+    # keep the game's own first-turn save (AutoSave_Initial) in KeepDir as "Claude Japan T22 seed <seed> <time>"
     [switch]$StartSave
 )
 
@@ -153,7 +156,7 @@ if ($Turns -le 0 -and $TargetTurn -le 0 -and -not $StartSave) {
         if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
     } else { $Turns = 10 }
     if (-not $Save -and -not $NewGame) {
-        $Save = Read-Host "Save in Saves\single to load, NEW for the scenario start (seat: Japan), or Enter to load it yourself"
+        $Save = Read-Host "Save in Saves\single or C:\Claude Autoruns to load, NEW for the scenario start (seat: Japan), or Enter to load it yourself"
         if ($Save -eq 'new') { $Save = ''; $NewGame = $true }
     }
 }
@@ -165,7 +168,8 @@ if ($Seed -ge 0) { $Request = @($Request, "seed=$Seed") }
 # --- which save --------------------------------------------------------------------------------
 $SavePath = $null
 if ($Save) {
-    foreach ($c in @($Save, (Join-Path $SingleDir $Save), (Join-Path $SingleDir ($Save + '.CivBeyondSwordSave')))) {
+    foreach ($c in @($Save, (Join-Path $SingleDir $Save), (Join-Path $SingleDir ($Save + '.CivBeyondSwordSave')),
+                     (Join-Path $KeepDir $Save), (Join-Path $KeepDir ($Save + '.CivBeyondSwordSave')))) {
         if (Test-Path -LiteralPath $c -PathType Leaf) { $SavePath = (Resolve-Path -LiteralPath $c).Path; break }
     }
     if (-not $SavePath) { throw "Save not found: $Save (looked in $SingleDir too)" }
@@ -445,7 +449,7 @@ if (Test-Path -LiteralPath $RequestFile) {
 }
 
 $label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } elseif ($result -eq 'saved') { "T$fromTurn start" } else { 'unfinished' }
-$runDir = Join-Path $UserDir ('Autoruns\{0:yyyy-MM-dd HHmm} {1}' -f $t0, $label)
+$runDir = Join-Path $KeepDir ('{0:yyyy-MM-dd HHmm} {1}' -f $t0, $label)
 New-Item -ItemType Directory -Path $runDir -Force | Out-Null
 Copy-Item -Path (Join-Path $LogsDir '*') -Destination (New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force) -Recurse -ErrorAction SilentlyContinue
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination $runDir } }
@@ -453,10 +457,11 @@ Set-Content -LiteralPath (Join-Path $runDir 'run.txt') -Encoding Ascii -Value @(
     "request=$($Request -join '; ')", "seed=$Seed", "result=$result", "fromTurn=$fromTurn", "doneTurn=$doneTurn",
     "started=$($t0.ToString('s'))", "ended=$((Get-Date).ToString('s'))")
 if ($finalSave) {
-    Copy-Item -LiteralPath $finalSave.FullName -Destination $runDir
-    if ($result -eq 'saved') { $named = Join-Path $SingleDir ('Japan T{0} seed {1} {2:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $fromTurn, $Seed, $t0) }
-    else { $named = Join-Path $SingleDir ('Autorun {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $label, $t0) }
-    Copy-Item -LiteralPath $finalSave.FullName -Destination $named
+    # the run's save leaves OneDrive: moved (not copied) into the run folder and KeepDir, "Claude" in its name
+    if ($result -eq 'saved') { $named = Join-Path $KeepDir ('Claude Japan T{0} seed {1} {2:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $fromTurn, $Seed, $t0) }
+    else { $named = Join-Path $KeepDir ('Claude Autorun {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $label, $t0) }
+    Copy-Item -LiteralPath $finalSave.FullName -Destination (Join-Path $runDir ('Claude ' + $finalSave.Name))
+    Move-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
 }
 
