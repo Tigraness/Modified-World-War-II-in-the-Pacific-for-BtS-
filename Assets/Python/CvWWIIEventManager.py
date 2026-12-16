@@ -514,7 +514,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 22 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2ManilaPush(iGameTurn)
 
-		# build 26: Manila an open city, the Bataan pocket and its surrender (AI Japan and AI US only; see the function)
+		# build 26: Manila an open city, the Bataan pocket and its surrender (AI Japan only since build 29; see the function)
 		if iGameTurn >= 23 and iGameTurn <= 60:
 			self.ww2ManilaOpenCity(iGameTurn)
 
@@ -1603,8 +1603,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return False
 
 	def ww2ManilaOpenCity(self, iGameTurn):
-		'Build 26 (Tigran: Manila never fell in build 25; its 7 Philippine reserve divisions made it about 1.5 times stronger than all of Japan on Luzon). History: MacArthur ordered the withdrawal to Bataan (WPO-3) on Dec 23 1941 and declared Manila an open city on Dec 26; the Japanese entered it on Jan 2 1942 and Bataan surrendered on Apr 9. Only when Japan (player 0) and the US (player 1) are both AI, so a human player\'s units are never moved. Once, on the first of turns 23-24 when Japan holds Aparri (49,60) and the US holds Manila (49,55): the 1st Philippine Infantry Division and the 7 reserve divisions leave Manila for Bataan (48,57), or (48,58) if Japanese units hold it; if Japanese units hold both, they stay. The artillery and flak stay as Manila\'s rearguard. Turns 24-29 the divisions still on the pocket tile end their moves each turn (they defend if attacked); on turn 30 (early April 1942) those left surrender (removed). Cost: one look at Manila once, up to 8 units a turn for 6 turns, one removal pass. The tags in the game script data keep it to once, also across saves.'
-		if gc.getPlayer(0).isHuman() or gc.getPlayer(1).isHuman():
+		'Build 26 (Tigran: Manila never fell in build 25; its 7 Philippine reserve divisions made it about 1.5 times stronger than all of Japan on Luzon). History: MacArthur ordered the withdrawal to Bataan (WPO-3) on Dec 23 1941 and declared Manila an open city on Dec 26; the Japanese entered it on Jan 2 1942 and Bataan surrendered on Apr 9. Only when Japan (player 0) is AI (build 29, Tigran: "Once America opted to defend peninsula they had no where to go and help never came. Might as well script it (AI Japan only)"); a human US player\'s divisions are moved too. The divisions get Immobile Garrison (PROMOTION_GARRISON) on Bataan, so they cannot walk back to Manila. Once, on the first of turns 23-24 when Japan holds Aparri (49,60) and the US holds Manila (49,55): the 1st Philippine Infantry Division and the 7 reserve divisions leave Manila for Bataan (48,57), or (48,58) if Japanese units hold it; if Japanese units hold both, they stay. The artillery and flak stay as Manila\'s rearguard. Turns 24-29 the divisions still on the pocket tile end their moves each turn (they defend if attacked); on turn 30 (early April 1942) those left surrender (removed). Cost: one look at Manila once, up to 8 units a turn for 6 turns, one removal pass. The tags in the game script data keep it to once, also across saves.'
+		if gc.getPlayer(0).isHuman():
 			return
 		lNames = ("1st Philippine Infantry Division", "21st Philippine Infantry Div. (Res.)", "31st Philippine Infantry Div. (Res.)", "11th Philippine Infantry Div. (Res.)", "41st Philippine Infantry Div. (Res.)", "51st Philippine Infantry Div. (Res.)", "71st Philippine Infantry Div. (Res.)", "Philippine Army Reserves")
 		szData = gc.getGame().getScriptData()
@@ -1636,6 +1636,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if unit.isNone(): continue
 				if unit.getOwner() == 1 and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getNameKey() in lNames:
 					unit.setXY(tPocket[0], tPocket[1], False, True, True)
+					unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True) # build 29 (Tigran): they marched back into Manila on turn 24-25 in build 29b, since finishMoves lasts only until the US turn gives fresh moves; Immobile Garrison (-1 move) pins them on Bataan for good
 					unit.finishMoves()
 					iMoved += 1
 			gc.getGame().setScriptData(szData + "<WW2_MANILA_OPEN_CITY %d,%d>" % tPocket)
