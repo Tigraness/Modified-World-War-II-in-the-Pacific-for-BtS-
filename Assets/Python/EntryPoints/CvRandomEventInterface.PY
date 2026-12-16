@@ -6720,7 +6720,8 @@ def canTriggerJapanXDay(argsList):
 		#return false
 
 	# if any home island city falls, trigger
-	if (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
+	# WWII in the Pacific+ (Tigran, build 29): Saipan (72,58) counts as a home island too
+	if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) and (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
 		return false
 
 	return true
