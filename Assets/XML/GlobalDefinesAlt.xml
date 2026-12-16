@@ -411,6 +411,25 @@
 		<DefineName>WW2_AI_HOARD_ESPIONAGE_PERCENT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- build 29: 1 = AI keeps researching when only Future Tech is left (stock 0: it stopped science and hoarded gold). -->
+	<Define>
+		<DefineName>WW2_AI_FUTURE_TECH_IS_RESEARCH</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- build 29: upgrade cost percent under Militarism (Police State); 100 = normal, 200 = double. -->
+	<Define>
+		<DefineName>WW2_MILITARISM_UPGRADE_PERCENT</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<!-- build 29: each Future Tech cuts upgrade costs by this percent, up to the _MAX percent. -->
+	<Define>
+		<DefineName>WW2_FUTURE_TECH_UPGRADE_DISCOUNT</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_FUTURE_TECH_UPGRADE_DISCOUNT_MAX</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 	<!-- build 24: AI task forces (CvWW2TaskForce.cpp). The nations that use them and the turn each starts (Japan after its scripted opening). -->
 	<Define>
 		<DefineName>WW2_AI_TASKFORCE_CIVS</DefineName>
