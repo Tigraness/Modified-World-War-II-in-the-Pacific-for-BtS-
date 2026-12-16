@@ -337,6 +337,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(70, 55, false, true, true)
 					unit.finishMoves()
 
+			# invasion of Sumatra (build 29, Tigran: "script Medan capture"): the 2nd Imperial Guards Division and the
+			# 14th Armored Regiment land next to Medan (27,46) from the Malaya force; Medan's defenses are down. Game 6: Medan fell
+			# on turn 23 unaided, but only by chance. History: the Imperial Guards landed at Medan on March 12, 1942.
+			pPlot = CyMap().plot(30, 48)
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if unit.isNone(): continue
+				if unit.getNameKey() in ("2 Imperial Guards Division", "14 Armored Regiment"):
+					unit.setXY(26, 47, false, true, true)
+					unit.finishMoves()
+			if gc.getMap().plot(27, 46).isCity():
+				gc.getMap().plot(27, 46).getPlotCity().changeDefenseDamage(100) # Medan
 			# invasion of Malaya
 			pPlot = CyMap().plot(30, 48)
 			for i in range(pPlot.getNumUnits()):
@@ -473,7 +484,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def onBeginGameTurn(self, argsList):
 		'Called at the beginning of a players turn'
-		self.parent.onBeginGameTurn(self, argsList)
+		if gc.getGame().getAIAutoPlay() == 0: # build 29 (Tigran approved): no Greatest Civilizations pop-up during AI autoplay
+			self.parent.onBeginGameTurn(self, argsList)
 		iGameTurn = argsList[0]
 
 		# check for victory
