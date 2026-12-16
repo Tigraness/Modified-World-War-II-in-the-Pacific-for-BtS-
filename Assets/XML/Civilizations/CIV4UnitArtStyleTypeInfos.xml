@@ -28,17 +28,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_44</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -239,17 +239,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_44</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH_44</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH_44</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_ENGLISH_44</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -332,17 +332,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_44</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -433,17 +433,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_44</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN_44</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -486,17 +486,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_44</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN_44</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN_44</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_JAPAN_44</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -584,17 +584,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN_41</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN_41</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN_41</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_MACHINE_GUN_44</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN_44</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN_44</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_RUSSIAN_MACHINE_GUN_44</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>

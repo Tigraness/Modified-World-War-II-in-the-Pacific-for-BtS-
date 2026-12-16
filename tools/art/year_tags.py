@@ -25,6 +25,7 @@ UNITS = {  # unit type: year shown on its button
     'UNIT_AMERICAN_NAVY_SEAL': '40', 'UNIT_AMERICAN_NAVY_SEAL_2': '42', 'UNIT_AMERICAN_NAVY_SEAL_3': '45',
     'UNIT_ANZAC': '40', 'UNIT_ANZAC_2': '42', 'UNIT_ANZAC_3': '45',
     'UNIT_PARATROOPER': '42', 'UNIT_PARATROOPER_2': '45',
+    # build 29 (run for these two only): 'UNIT_MACHINE_GUN': '41', 'UNIT_MACHINE_GUN_44': '44',
 }
 OUT_DIR = 'Art/Interface/Buttons/Units/Year'
 ATLAS_DIRS = {'Unit_Resource_Atlas.dds': None, 'Beyond_the_Sword_Atlas.dds': '../../Assets/Art/Interface/Buttons/'}
