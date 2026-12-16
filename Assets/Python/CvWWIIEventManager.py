@@ -1430,6 +1430,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def ww2LogEconomy(self, iGameTurn):
 		'Build 23 (Tigran: "we will need data in the future"): one line per living nation at the end of each game turn in PythonDbg.log (logging on in the ini), read by tools/autorun/summarize_logs.py. Gold in the treasury and net gold per turn, gold income, total costs with the unit and city parts, the tax and science sliders, beakers per turn, commerce and production of all cities, cities, population, units, and whether the nation is on strike (out of gold). Read only; an error never stops the turn. Sliders are plain numbers: a percent sign in the line is read as a format code on its way to PythonDbg.log ("40% science" came out as "40Pcience").'
 		try:
+			iFutureTech = gc.getInfoTypeForString("TECH_FUTURE_TECH")
 			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 				pPlayer = gc.getPlayer(iPlayer)
 				if not pPlayer.isAlive() or pPlayer.isBarbarian():
@@ -1437,7 +1438,16 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				iStrike = 0
 				if pPlayer.isStrike():
 					iStrike = 1
-				CvUtil.pyPrint("WW2 economy turn %d player %d %s | gold %d net %d | income %d costs %d unitcost %d citycost %d | tax %d science %d beakers %d | commerce %d production %d | cities %d pop %d units %d | strike %d" % (
+				# build 29: techs known and Future Techs, to see when each nation reaches Future Tech
+				pTeam = gc.getTeam(pPlayer.getTeam())
+				iTechs = 0
+				for iTech in range(gc.getNumTechInfos()):
+					if pTeam.isHasTech(iTech):
+						iTechs += 1
+				iFuture = 0
+				if iFutureTech >= 0:
+					iFuture = pTeam.getTechCount(iFutureTech)
+				CvUtil.pyPrint("WW2 economy turn %d player %d %s | gold %d net %d | income %d costs %d unitcost %d citycost %d | tax %d science %d beakers %d | commerce %d production %d | cities %d pop %d units %d | strike %d | techs %d future %d" % (
 					iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0),
 					pPlayer.getGold(), pPlayer.calculateGoldRate(),
 					pPlayer.getCommerceRate(CommerceTypes.COMMERCE_GOLD), pPlayer.calculateInflatedCosts(),
@@ -1447,7 +1457,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					pPlayer.calculateResearchRate(TechTypes.NO_TECH),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
-					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike))
+					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike, iTechs, iFuture))
 		except:
 			import traceback
 			traceback.print_exc()

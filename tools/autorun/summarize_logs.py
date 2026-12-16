@@ -269,6 +269,15 @@ def main():
                 sum(1 for k in t if t[k].get("net", 0) < 0), b.get("tax", 0), b.get("science", 0),
                 arrow("beakers"), arrow("production"), arrow("cities"), arrow("units"),
                 sum(t[k].get("strike", 0) for k in t)))
+        if any("techs" in e for t in economy.values() for e in t.values()):
+            w("")
+            w("Techs (build 29 lines): techs known at the last turn, and the turn of the first Future Tech.")
+            w("")
+            for p in sorted(economy, key=lambda x: int(x)):
+                t = economy[p]
+                ft = [k for k in sorted(t) if t[k].get("future", 0) > 0]
+                w("- %s: %d techs, %d Future Tech%s" % (who(p), t[max(t)].get("techs", 0), t[max(t)].get("future", 0),
+                    ", first on turn %d" % ft[0] if ft else ""))
         for p in ECONOMY_TREND:
             t = economy.get(p)
             if not t:
