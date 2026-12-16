@@ -1248,6 +1248,19 @@ static bool WW2_teamHasCiv(TeamTypes eTeam, const char* szCiv)
 	return false;
 }
 
+// WWII in the Pacific+ (build 29): true when the team is at war with a team holding a living player of this civilization.
+static bool WW2_teamAtWarWithCiv(TeamTypes eTeam, const char* szCiv)
+{
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != eTeam && GET_TEAM((TeamTypes)iI).isAlive() && GET_TEAM(eTeam).isAtWar((TeamTypes)iI) && WW2_teamHasCiv((TeamTypes)iI, szCiv))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 {
 	PROFILE_FUNC();
@@ -1295,8 +1308,10 @@ DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 
 	// WWII in the Pacific+ (Tigranes, build 29): Tigran: "Make Stalin more willing to trade anything. Japan is his worst
 	// enemy for the duration of game." AI Russia trades any tech with any team that has no Japanese player, whatever its
-	// attitude, rank or how much it has traded before. The no-tech-brokering check above still applies.
-	if (WW2_teamHasCiv(getID(), "CIVILIZATION_RUSSIA") && !WW2_teamHasCiv(eTeam, "CIVILIZATION_JAPAN"))
+	// attitude, rank or how much it has traded before. Tigran (also): "help the US": every AI team at war with Japan trades
+	// the same way with every other team at war with Japan. The no-tech-brokering check above still applies.
+	if (!WW2_teamHasCiv(getID(), "CIVILIZATION_JAPAN") && !WW2_teamHasCiv(eTeam, "CIVILIZATION_JAPAN")
+		&& (WW2_teamHasCiv(getID(), "CIVILIZATION_RUSSIA") || (WW2_teamAtWarWithCiv(getID(), "CIVILIZATION_JAPAN") && WW2_teamAtWarWithCiv(eTeam, "CIVILIZATION_JAPAN"))))
 	{
 		return NO_DENIAL;
 	}
