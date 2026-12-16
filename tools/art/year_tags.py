@@ -56,7 +56,8 @@ def tag(img, year):
     font = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 19)
     text = "'" + year
     l, t, r, b = d.textbbox((0, 0), text, font=font)
-    x, y = 62 - (r - l) - l, 62 - (b - t) - t
+    # build 29: 5 px up from the bottom edge, so the yellow frame of a selected unit no longer hides it
+    x, y = 62 - (r - l) - l, 57 - (b - t) - t
     d.text((x, y), text, font=font, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0, 255))
     return img
 
@@ -86,5 +87,14 @@ def main(atlas_path):
         print(art, y, btn)
     wr(p, s)
 
+def redraw(atlas_path):
+    """Redraw every Year button from its original art, after a change to tag(); the XML is not touched."""
+    s = rd('Assets/XML/Art/CIV4ArtDefines_Unit.xml')
+    for m in re.finditer(r'<Type>(\w+)_(\d\d)</Type>(?:(?!</UnitArtInfo>).)*?<Button>(%s/[^<]+)</Button>' % OUT_DIR, s, re.S):
+        art, y, btn = m.groups()
+        o = re.search(r'<Type>%s</Type>.*?<Button>(.*?)</Button>' % art, s, re.S)
+        ddswrite.save(tag(load_button(o.group(1), atlas_path), y), 'Assets/' + btn, 'DXT3')
+        print('redrawn', btn)
+
 if __name__ == '__main__':
-    main(sys.argv[1])
+    redraw(sys.argv[2]) if sys.argv[1] == '--redraw' else main(sys.argv[1])
