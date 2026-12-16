@@ -1229,6 +1229,25 @@ int CvTeamAI::AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const
 }
 
 
+// WWII in the Pacific+ (build 29): true when a living player of this civilization is on the team.
+static bool WW2_teamHasCiv(TeamTypes eTeam, const char* szCiv)
+{
+	const int iCiv = GC.getInfoTypeForString(szCiv, true);
+	if (iCiv < 0 || eTeam == NO_TEAM)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == eTeam && kPlayer.getCivilizationType() == (CivilizationTypes)iCiv)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 {
 	PROFILE_FUNC();
@@ -1270,6 +1289,14 @@ DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 	}
 
 	if (isAtWar(eTeam))
+	{
+		return NO_DENIAL;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 29): Tigran: "Make Stalin more willing to trade anything. Japan is his worst
+	// enemy for the duration of game." AI Russia trades any tech with any team that has no Japanese player, whatever its
+	// attitude, rank or how much it has traded before. The no-tech-brokering check above still applies.
+	if (WW2_teamHasCiv(getID(), "CIVILIZATION_RUSSIA") && !WW2_teamHasCiv(eTeam, "CIVILIZATION_JAPAN"))
 	{
 		return NO_DENIAL;
 	}
