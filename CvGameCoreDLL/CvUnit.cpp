@@ -15046,6 +15046,16 @@ bool CvUnit::encourageWW2Emigration()
 		apCities[iI]->setHasReligion(eReligion, true, true, true);
 	}
 	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_EMIGRATION_DONE", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), iFound);
+	// build 29 (Tigran: who will Encourage Emigration): one line per use in WW2_Emigration.log
+	{
+		CvWString szWW2Unit = getName();
+		CvWString szWW2Manpower = GC.getReligionInfo(eReligion).getDescription();
+		CvString szWW2Line;
+		szWW2Line.Format("turn %d player %d %s emigration %S at (%d,%d) manpower %S cities %d\n",
+			GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), isHuman() ? "human" : "AI", szWW2Unit.GetCString(),
+			getX_INLINE(), getY_INLINE(), szWW2Manpower.GetCString(), iFound);
+		gDLL->logMsg("WW2_Emigration.log", szWW2Line);
+	}
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOODY_SETTLER", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 	kill(true);
 	return true;

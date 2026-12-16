@@ -1834,6 +1834,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iCivilizationType = player.player.getCivilizationType()
 		iCount = CyStatistics().getPlayerNumUnitsBuilt(iPlayer, pUnit.getUnitType())
 
+		# build 29 (Tigran: how many Great Leaders the game makes): one line per great person, for the autorun summary
+		if not pUnit.isNone():
+			if pCity.isNone():
+				szWhere = "no city (%d,%d)" % (pUnit.getX(), pUnit.getY())
+			else:
+				szWhere = "%s (%d,%d)" % (pCity.getName(), pCity.getX(), pCity.getY())
+			CvUtil.pyPrint("WW2 great person turn %d player %d %s | %s | %s" % (gc.getGame().getGameTurn(), iPlayer, gc.getPlayer(iPlayer).getCivilizationShortDescription(0), gc.getUnitInfo(pUnit.getUnitType()).getType(), szWhere))
+
 		# Check if we should even show the popup:
 		if pUnit.isNone() or pCity.isNone():
 			return

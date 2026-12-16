@@ -229,6 +229,22 @@ def main():
         w("Nations eliminated: %s." % ", ".join(who(p) for p in dead))
         w("")
 
+    w("## Great people and emigration (build 29)")
+    born = [l for l in dbg if l.startswith("PY:WW2 great person turn ")]
+    emig = read_lines(folder, "WW2_Emigration.log") or []
+    emig = [l for l in emig if " emigration " in l]
+    if not born and not emig:
+        w("No great person or emigration lines (they start with build 29).")
+    else:
+        w("Great people born: %d." % len(born))
+        for l in born:
+            w("- " + l[len("PY:WW2 great person "):])
+        w("")
+        w("Encourage Emigration used: %d times." % len(emig))
+        for l in emig:
+            w("- " + l.split("] ", 1)[-1].strip())
+    w("")
+
     w("## Economy (PythonDbg.log, build 23)")
     economy = collections.defaultdict(dict)  # player -> turn -> fields
     for line in dbg:
