@@ -208,6 +208,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.iAutorunTarget = 0
 		self.szAutorunLoad = "" # a save to load as soon as this throwaway game runs (autorun.txt "load=")
 		self.bAutorunLeaving = False # that save is being loaded: the throwaway game does nothing more
+		self.fAutorunLoadAt = 0.0 # when the throwaway game may load it (its loading box has closed by then)
 		self.ww2Test = None # build 26 patch: a test from autorun.txt "test=", run before the autoplay starts
 		self.tWW2AutorunAfterTest = None # (folder, turn, target, seed text): the autoplay to start after it
 		# Ctrl+A autoplay popup (build 16)
@@ -1141,6 +1142,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if self.bAutorunLeaving:
 			return
 		if self.szAutorunLoad:
+			# build 29 (Tigran, 16 Dec 2026): loading on the very first update left the throwaway game's
+			# "Finishing" loading box on screen over the loaded save. Wait 5 seconds for it to close first.
+			import time
+			if self.fAutorunLoadAt == 0.0:
+				self.fAutorunLoadAt = time.time() + 5.0
+			if time.time() < self.fAutorunLoadAt:
+				return
 			szLoad = self.szAutorunLoad
 			self.szAutorunLoad = ""
 			self.bAutorunLeaving = True
