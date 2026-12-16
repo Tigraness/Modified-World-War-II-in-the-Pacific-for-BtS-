@@ -773,4 +773,10 @@
 		<DefineName>WW2_JAPAN_LATE_SCIENCE_MIN</DefineName>
 		<iDefineIntVal>60</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 29): AI Japan's opening airlift (turns 22-32) keeps flying draftees to Palembang until it
+	     holds this many defenders (game 6: one, and the Dutch retook it on turn 37). -->
+	<Define>
+		<DefineName>WW2_JAPAN_PALEMBANG_DEFENDERS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 </Civ4Defines>

@@ -18364,6 +18364,7 @@ bool CvPlayerAI::AI_ww2IsJapanAI() const
 bool CvPlayerAI::AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) const
 {
 	CvPlot* pPlot = pCity->plot();
+	int iDefenders = 0;
 	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
 	while (pNode != NULL)
 	{
@@ -18372,10 +18373,17 @@ bool CvPlayerAI::AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) c
 		if (pLoopUnit != NULL && pLoopUnit != pIgnore && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_LAND
 			&& !pLoopUnit->isCargo() && pLoopUnit->canDefend(pPlot))
 		{
-			return false;
+			iDefenders++;
 		}
 	}
-	return true;
+	// build 29: Palembang counts as without a defender until it has WW2_JAPAN_PALEMBANG_DEFENDERS (3) of them, so the opening
+	// airlift keeps flying there (game 6: one defender, and the Dutch took it back on turn 37)
+	int iWanted = 1;
+	if (pPlot == GC.getMapINLINE().plot(33, 40))
+	{
+		iWanted = std::max(1, GC.getDefineINT("WW2_JAPAN_PALEMBANG_DEFENDERS"));
+	}
+	return iDefenders < iWanted;
 }
 
 // the defenderless Japanese city the flyer should go to: Palembang, then the other cities taken from the
