@@ -12098,7 +12098,7 @@
 			<DefaultUnitAI>UNITAI_CITY_SPECIAL</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>Garrison</Description>
+			<Description>Garrison '41</Description>
 			<Civilopedia>TXT_KEY_UNIT_MACHINE_GUN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
