@@ -25017,15 +25017,6 @@ BeginPlot
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=4
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
 	BeginCity
 		CityOwner=4
 		CityName=Padang
