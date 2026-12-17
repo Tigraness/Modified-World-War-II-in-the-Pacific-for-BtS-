@@ -40941,6 +40941,14 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
 	BeginUnit
+		UnitType=UNIT_INFANTRY, UnitOwner=2
+		UnitName=C Force (Canada)
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=2
 		UnitName=22 Fortress Coy RE
 		Damage=0
