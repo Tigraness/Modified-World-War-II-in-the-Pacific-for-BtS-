@@ -1849,6 +1849,25 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlayer.changeAnarchyTurns(1)
 			CvUtil.pyPrint("WW2 turn %d: player %d changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtBegin[iPlayer] = iTimer
+		self.ww2DesertAttrition(iGameTurn, pPlayer)
+
+	def ww2DesertAttrition(self, iGameTurn, pPlayer):
+		'Build 29 (Tigran, 17 Dec 2026): desert has no feature, and the game\'s per-turn damage (Jungle 10%) only works on features. Once per player turn, each land combat unit of this player standing on desert outside a city, and not carried, loses 5% health (heat and thirst), like the Jungle damage; a unit can die of it. Units are listed first and damaged after, as one may die. Cost: one pass over the player\'s units.'
+		iDesert = gc.getInfoTypeForString("TERRAIN_DESERT")
+		if iDesert < 0 or pPlayer.isBarbarian():
+			return
+		lUnits = []
+		(pUnit, iter) = pPlayer.firstUnit(False)
+		while pUnit:
+			if pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and pUnit.baseCombatStr() > 0 and not pUnit.isCargo():
+				pPlot = pUnit.plot()
+				if pPlot.getTerrainType() == iDesert and not pPlot.isCity():
+					lUnits.append(pUnit)
+			(pUnit, iter) = pPlayer.nextUnit(iter, False)
+		for pUnit in lUnits:
+			pUnit.changeDamage(5, PlayerTypes.NO_PLAYER)
+		if lUnits:
+			CvUtil.pyPrint("WW2 turn %d: desert attrition: %d units of player %d lose 5%% health" % (iGameTurn, len(lUnits), pPlayer.getID()))
 
 	def onEndPlayerTurn(self, argsList):
 		'Called at the end of a players turn'

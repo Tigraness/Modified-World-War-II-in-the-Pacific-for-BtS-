@@ -343,3 +343,4 @@ PLANNED BY GAIUS, NEVER RELEASED
 
 - Build 29: changing civics costs at least 2 turns of anarchy (was usually 1); a change during a golden age (or for a Spiritual leader) is still free [needs test]
 - Build 29: a golden age from great people needs 2 of them for the first one (was 1); each later one still needs one more than the last (3, 4, ...) [needs test]
+- Build 29: desert attrition: land combat units standing on desert outside a city lose 5% health each turn, like the 10% in Jungle (a unit can die of it) [needs test]
