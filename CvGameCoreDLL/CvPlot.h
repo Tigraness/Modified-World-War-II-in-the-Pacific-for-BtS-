@@ -97,6 +97,7 @@ public:
 	DllExport bool isRiverMask() const;
 	DllExport bool isRiverCrossingFlowClockwise(DirectionTypes eDirection) const;
 	bool isRiverSide() const;																																		// Exposed to Python
+	bool isWW2ForestOrJungle() const; // WWII in the Pacific+ (Tigranes, build 29)
 	bool isRiver() const;																																				// Exposed to Python
 	bool isRiverConnection(DirectionTypes eDirection) const;																		// Exposed to Python
 

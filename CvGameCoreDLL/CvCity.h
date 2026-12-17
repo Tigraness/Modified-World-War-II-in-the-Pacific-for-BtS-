@@ -891,6 +891,8 @@ public:
 	virtual int AI_projectValue(ProjectTypes eProject) = 0;
 	virtual int AI_neededSeaWorkers() = 0;
 	bool isWW2GiftAllowedTo(PlayerTypes eTo) const; // WWII in the Pacific+ (Tigranes, build 12): house rule #4
+	static BuildingTypes getWW2PowBarracksType(); // WWII in the Pacific+ (Tigranes, build 29): the POW Barracks (BUILDING_JAIL)
+	bool hasWW2PowBarracks() const;
 	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
 	bool isWW2QuestObjective() const; // build 27: a quest city inside its quest window (WW2_AI_QUEST_OBJECTIVES)
 	bool isWW2InvasionObjective(PlayerTypes eAttacker) const; // build 18: a victory city, or one of Japan's oil cities when eAttacker is Japan

@@ -5,6 +5,18 @@
 <!-- -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_JAIL</Tag>
+		<English>POW Barracks</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_JAIL_STRATEGY</Tag>
+		<English>Built only by an Allied POW, which is used up; cities cannot build it. Even a city still in resistance can have one. Gives +1 [ICON_PRODUCTION] on every forest and jungle tile the city works and halves the time the city stays in resistance. Overcrowded and unsanitary: 1 unhappy and 2 unhealthy faces. Always destroyed when the city changes hands.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_JAIL_PEDIA</Tag>
+		<English>[TAB]Japan held its Allied prisoners in hundreds of camps across the occupied territories, from Changi on Singapore island and Cabanatuan on Luzon to the jungle camps along the Burma-Thailand Railway. Most were rows of bamboo and attap huts behind a wire fence. Prisoners were marched out each day to fell timber, clear jungle, cut rock and lay track, building roads, airfields and railways for the Japanese army with little more than hand tools.[PARAGRAPH:2][TAB]Rations were a few hundred grams of rice a day; medicine was almost non-existent. Malaria, dysentery, beriberi and, on the railway in 1943, cholera swept the crowded huts, and guards beat or killed prisoners who fell behind. Many camps were found by Allied troops only in August and September 1945.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NAVAL_ACADEMY_PEDIA</Tag>
 		<English>[TAB]Teaching a nation's aspiring young men the art of navigation and how to become a professional naval officer is the job of the Naval Academy. The US Naval Academy was established in 1845 in Annapolis, Maryland. The curriculum included mathematics and navigation, gunnery and steam, chemistry, English, natural philosophy, and French. In England, a Royal Naval Academy was established at Portsmouth in 1733. Upon opening, it intended to instruct 40 "young gentlemen" between ages thirteen and sixteen the ways of the Royal Navy. Another "Royal Naval Academy" was established in Fiume, along the Adriatic coast -- an important port of the Austro-Hungarian Empire. Istanbul, Turkey, is home to yet another Royal Naval Academy, this one established in 1776.</English>
 	</TEXT>

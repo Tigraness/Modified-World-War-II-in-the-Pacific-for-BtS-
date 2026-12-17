@@ -916,7 +916,8 @@ void CvCity::doTurn()
 
 	if (getOccupationTimer() > 0)
 	{
-		changeOccupationTimer(-1);
+		// WWII in the Pacific+ (Tigranes, build 29): a POW Barracks halves the resistance (occupation) time
+		changeOccupationTimer(-std::min(getOccupationTimer(), (hasWW2PowBarracks() ? 2 : 1)));
 	}
 
 	if (getHurryAngerTimer() > 0)
@@ -3769,6 +3770,12 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 			changeBaseYieldRate(((YieldTypes)iI), ((GC.getBuildingInfo(eBuilding).getYieldChange(iI) + getBuildingYieldChange((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType(), (YieldTypes)iI))* iChange));
 			changeYieldRateModifier(((YieldTypes)iI), (GC.getBuildingInfo(eBuilding).getYieldModifier(iI) * iChange));
 			changePowerYieldRateModifier(((YieldTypes)iI), (GC.getBuildingInfo(eBuilding).getPowerYieldModifier(iI) * iChange));
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 29): the POW Barracks adds 1 hammer to the city's forest and jungle tiles
+		if (eBuilding == getWW2PowBarracksType())
+		{
+			updateYield();
 		}
 
 		for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
@@ -13927,6 +13934,24 @@ static bool isWW2CityInList(const CvCity* pCity, const std::vector<int>& aiPlots
 }
 
 // The 20 objective cities are the WW2_GIFT_NEVER_CITIES list (used by the AI for the supply rule).
+// WWII in the Pacific+ (Tigranes, build 29): the POW Barracks (the former Jail, BUILDING_JAIL). Only a POW can build it
+// (iCost -1); it gives the city's forest and jungle tiles +1 hammer and halves resistance time.
+BuildingTypes CvCity::getWW2PowBarracksType()
+{
+	static int iWW2PowBarracks = -2;
+	if (iWW2PowBarracks == -2)
+	{
+		iWW2PowBarracks = GC.getInfoTypeForString("BUILDING_JAIL", true);
+	}
+	return (BuildingTypes)iWW2PowBarracks;
+}
+
+bool CvCity::hasWW2PowBarracks() const
+{
+	BuildingTypes eBarracks = getWW2PowBarracksType();
+	return (eBarracks != NO_BUILDING && getNumBuilding(eBarracks) > 0);
+}
+
 bool CvCity::isWW2Objective() const
 {
 	static bool bInit = false;

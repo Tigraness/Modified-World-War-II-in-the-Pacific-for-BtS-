@@ -1492,6 +1492,11 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
+	if (AI_ww2PowBarracks())
+	{
+		return;
+	}
+
 	if (!isHuman())
 	{
 		if (plot()->getOwnerINLINE() == getOwnerINLINE())
@@ -10609,6 +10614,81 @@ bool CvUnitAI::AI_construct(int iMaxCount, int iMaxSingleBuildingCount, int iThr
 	return false;
 }
 
+
+// WWII in the Pacific+ (Tigranes, build 29): an AI POW builds a POW Barracks (and is used up) in the nearest city of
+// its own, at most 8 turns away, that is in resistance or has 4 or more forest/jungle tiles. One POW per city.
+// Returns true if a mission was pushed...
+bool CvUnitAI::AI_ww2PowBarracks()
+{
+	BuildingTypes eBarracks = CvCity::getWW2PowBarracksType();
+	if (isHuman() || eBarracks == NO_BUILDING || !m_pUnitInfo->getBuildings(eBarracks))
+	{
+		return false;
+	}
+
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestCityPlot = NULL;
+	int iBestTurns = MAX_INT;
+	int iLoop;
+
+	for (CvCity* pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
+	{
+		if (pLoopCity->area() != area() || !canConstruct(pLoopCity->plot(), eBarracks))
+		{
+			continue;
+		}
+
+		if (!pLoopCity->isOccupation())
+		{
+			int iWoods = 0;
+			for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+			{
+				CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(iI);
+				if (pLoopPlot != NULL && pLoopPlot->getOwnerINLINE() == getOwnerINLINE() && pLoopPlot->isWW2ForestOrJungle())
+				{
+					iWoods++;
+				}
+			}
+			if (iWoods < 4)
+			{
+				continue;
+			}
+		}
+
+		if (pLoopCity->plot()->isVisibleEnemyUnit(this))
+		{
+			continue;
+		}
+
+		if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_CONSTRUCT, getGroup()) > 0)
+		{
+			continue;
+		}
+
+		int iPathTurns;
+		if (generatePath(pLoopCity->plot(), 0, true, &iPathTurns) && iPathTurns <= 8 && iPathTurns < iBestTurns)
+		{
+			iBestTurns = iPathTurns;
+			pBestPlot = getPathEndTurnPlot();
+			pBestCityPlot = pLoopCity->plot();
+		}
+	}
+
+	if (pBestCityPlot == NULL)
+	{
+		return false;
+	}
+
+	if (atPlot(pBestCityPlot))
+	{
+		getGroup()->pushMission(MISSION_CONSTRUCT, eBarracks);
+	}
+	else
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_CONSTRUCT, pBestCityPlot);
+	}
+	return true;
+}
 
 // Returns true if a mission was pushed...
 bool CvUnitAI::AI_switchHurry()

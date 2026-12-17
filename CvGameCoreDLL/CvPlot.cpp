@@ -1479,6 +1479,20 @@ bool CvPlot::isRiverSide() const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 29): forest or jungle, for the POW Barracks
+bool CvPlot::isWW2ForestOrJungle() const
+{
+	static int iWW2Forest = -2;
+	static int iWW2Jungle = -2;
+	if (iWW2Forest == -2)
+	{
+		iWW2Forest = GC.getInfoTypeForString("FEATURE_FOREST", true);
+		iWW2Jungle = GC.getInfoTypeForString("FEATURE_JUNGLE", true);
+	}
+	int iFeature = getFeatureType();
+	return (iFeature != NO_FEATURE && (iFeature == iWW2Forest || iFeature == iWW2Jungle));
+}
+
 bool CvPlot::isRiver() const
 {
 	return (getRiverCrossingCount() > 0);
@@ -6160,6 +6174,20 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 					{
 						iYield += pWorkingCity->getRiverPlotYield(eYield);
 					}
+				}
+			}
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 29): +1 hammer on forest and jungle worked by a city with a POW Barracks
+		if (eYield == YIELD_PRODUCTION && isWW2ForestOrJungle())
+		{
+			pWorkingCity = getWorkingCity();
+
+			if (NULL != pWorkingCity && pWorkingCity->hasWW2PowBarracks())
+			{
+				if (!bDisplay || pWorkingCity->isRevealed(GC.getGameINLINE().getActiveTeam(), false))
+				{
+					iYield += 1;
 				}
 			}
 		}
