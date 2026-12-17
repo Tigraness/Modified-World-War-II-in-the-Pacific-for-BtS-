@@ -342,3 +342,4 @@ PLANNED BY GAIUS, NEVER RELEASED
 - Build 29: the generic Infantry (built only by the Netherlands, Siam, barbarian Tibet and minors) has Chinese infantry strength and cost (14/18/24, cost 100/125/150; was 20/24/28, 140/170/200) and no free promotions; Padang starts with no units; Garrison renamed Garrison '41 [needs test]
 
 - Build 29: changing civics costs at least 2 turns of anarchy (was usually 1); a change during a golden age (or for a Spiritual leader) is still free [needs test]
+- Build 29: a golden age from great people needs 2 of them for the first one (was 1); each later one still needs one more than the last (3, 4, ...) [needs test]
