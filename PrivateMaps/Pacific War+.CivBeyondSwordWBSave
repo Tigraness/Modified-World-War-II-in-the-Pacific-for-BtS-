@@ -46664,14 +46664,6 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=1
-		UnitName=14 Engineers (PS)
-		Damage=0
-		Level=1, Experience=0
-		FacingDirection=5
-		UnitAIType=UNITAI_WORKER
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_WORKER, UnitOwner=1
 		UnitName=809th Engineer Co (Aviation)
 		Damage=0
 		Level=1, Experience=0
