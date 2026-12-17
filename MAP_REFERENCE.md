@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit bbaee1c, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit d82f250, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -84,10 +84,11 @@ Small islands without a city (82 groups, 117 tiles), by nearest city:
 - near Anchorage: (130,110)
 - near Attu: (92,104)
 - near BATAVIA: (34,32)
+- near Bethel: (109,112), (116,113) 2 tiles
 - near Bora Bora: (124,24), (126,23), (131,27), (135,28), (137,27), (137,29), (139,26) 2 tiles, (141,26)
 - near Canton Island: (110,38), (112,40)
 - near Darwin: (59,35)
-- near Dutch Harbor: (109,100) 2 tiles, (109,112), (115,102) 2 tiles, (116,113) 2 tiles, (118,103)
+- near Dutch Harbor: (109,100) 2 tiles, (115,102) 2 tiles, (118,103)
 - near Espiritu Santo: (92,30), (92,33), (94,25)
 - near Fiji: (104,34) 2 tiles, (106,24), (109,23)
 - near GUADALCANAL: (83,35) 2 tiles, (85,33), (86,31), (87,37) 2 tiles, (88,32)
@@ -126,8 +127,8 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
     0         0         0         0         0         0         0         0         0         0         1         1         1         1         1         1         1         
     0         1         2         3         4         5         6         7         8         9         0         1         2         3         4         5         6         
     01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
-116 ###############################################n#nn#n#n#nnn#n#nn##n##nnnn#n##nn##nn#nnnnnn########,..................,######nnn#nn#n#*nnn*^^^nnnnnnnnnnnnnnn#n######,,,,##
-115 ###########################################n##n#nnnnn#n#nnn#nnnnnnnnnn#nnnnnnnnn##,,,#,,n#nn#####,,..................,######nn#nn#,,,nnnnnn^^^^nn^nnnnnnnnnnnn#####,,,,###
+116 ###############################################n#nn#n#n#nnn#n#nn##n##nnnn#n##nn##nn#nnnnnn########,..................,######nnn#nn#n#*nnnn^^^nnnnnnnnnnnnnnn#n######,,,,##
+115 ###########################################n##n#nnnnn#n#nnn#nnnnnnnnnn#nnnnnnnnn##,,,#,,n#nn#####,,..................,#*####nn#nn#,,,nnnnnn^^^^nn^nnnnnnnnnnnn#####,,,,###
 114 #################################################n#nnn#nn#nnnn#n#nn#nn#n#nnn#n##,,,.,,,#########,,.................,,,,######nnn##,nnn,,#nnn^^n^^n^n^nnnnnnnn#############
 113 #####################################################n#nn#nn#nnnn#nnn##n#nn*n###,...,,#n##,#,,#,,...........,,,....,##,#######nnn#,n,,,,,,##nnnnn^^nn^^nnnnnnnn###########
 112 #################################################n#######n##nnnn#nn##*#####,#nn#,..,,#n#,,,,,,,,............,#,....,,,,,,########,,,,....,,,,,###n^nn^^nnnnnnnn###########
@@ -302,12 +303,12 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Anchorage | 133,116 | 2 |
 | Aparri | 49,60 | 3 |
 | Attu | 97,101 | 1 |
+| Bethel | 119,115 | 1 |
 | Boise | 166,89 | 4 |
 | Bora Bora | 134,26 | 1 |
 | Cebu | 53,53 | 2 |
 | Davao | 53,49 | 4 |
 | Dutch Harbor | 113,101 | 1 |
-| Fairbanks | 137,116 | 1 |
 | Guam | 71,55 | 1 |
 | Helena | 168,92 | 4 |
 | Hilo | 131,61 | 5 |

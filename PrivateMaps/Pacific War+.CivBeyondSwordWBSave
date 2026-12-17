@@ -103771,6 +103771,28 @@ BeginPlot
 	x=119,y=115
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=1
+		UnitName=Alaska Territorial Guard
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=Bethel
+		CityPopulation=1
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_MORALE_DIRECTORATE
+		ReligionType=RELIGION_CHRISTIANITY
+		Player1Culture=1000
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -117693,21 +117715,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=137,y=116
+	ImprovementType=IMPROVEMENT_FORT
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	BeginCity
-		CityOwner=1
-		CityName=Fairbanks
-		CityPopulation=1
-		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_AIRPORT
-		BuildingType=BUILDING_OBELISK
-		BuildingType=BUILDING_COURTHOUSE
-		BuildingType=BUILDING_MORALE_DIRECTORATE
-		ReligionType=RELIGION_CHRISTIANITY
-		Player1Culture=1000
-	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
