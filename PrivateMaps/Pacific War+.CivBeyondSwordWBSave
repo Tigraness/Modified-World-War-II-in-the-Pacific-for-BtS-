@@ -116981,6 +116981,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=136,y=115
+	RouteType=ROUTE_ROAD
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
