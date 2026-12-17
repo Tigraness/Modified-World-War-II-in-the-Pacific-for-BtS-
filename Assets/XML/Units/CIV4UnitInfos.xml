@@ -28435,7 +28435,7 @@
 			<StateReligion>NONE</StateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
-			<PrereqBuilding>NONE</PrereqBuilding>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
 			<PrereqTech>TECH_FLIGHT</PrereqTech>
 			<TechTypes/>
 			<BonusType>BONUS_OIL</BonusType>
@@ -28622,7 +28622,7 @@
 			<StateReligion>NONE</StateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
-			<PrereqBuilding>NONE</PrereqBuilding>
+			<PrereqBuilding>BUILDING_INDUSTRIAL_PARK</PrereqBuilding>
 			<PrereqTech>TECH_FLIGHT</PrereqTech>
 			<TechTypes/>
 			<BonusType>BONUS_OIL</BonusType>
