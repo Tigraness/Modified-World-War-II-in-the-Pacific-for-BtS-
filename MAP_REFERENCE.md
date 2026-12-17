@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit c09e475, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit bf167ac, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -175,8 +175,8 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  70 n#####*##nn^n^^^^^^^^n^nn^^n##nn^nn##nn###*#n##nn#,....,,,,...............................................,*,,......................................................,,n,,#
  69 #####n#####nnnn^^^n^^^n#nn^^n##^^n##n#nn##n##*#*#,,...,,n,................................................,,#,......................................................,##n,,
  68 ############n####nnnn#n*nn^^n###n^#####nnnnn#n##,,....,*,,.........,,,,....................................,,,......................................................,,,#n,
- 67 ####n######*#########*#nn^n^nn##n^*###*###*nnn##,,,,..,,,..........,*,.........,,,.................................,,,................................................,,#,
- 66 ###nn########nn######nnn^##*^n###nn####n###n###,,#*,...............,,,,........,*,.................................,#,.................................................,#,
+ 67 ####n######*#########*#nn^n^nn##n^*###*####nnn##,,,,..,,,..........,*,.........,,,.................................,,,................................................,,#,
+ 66 ###nn########nn######nnn^##*^n###nn####n##*n###,,#*,...............,,,,........,*,.................................,#,.................................................,#,
  65 ###n#######n##nn#####nnn^n#nnnn###nnn#########,,#n#,...........................,,,.................................,,,....,,,..........................................,,#
  64 ######*################n^n#nn#*###nnnnn###,*,,,,,#,,......................................................................,#,,,,........................................,,
  63 #######nn########*#,,#nn^n#*#n###nn######,,,,...,,,.......................................................................,,,*n,,,.......................................,
@@ -253,7 +253,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 
 | City | x,y | Pop |
 |---|---|---|
-| Canton | 42,67 | 12 |
+| Canton | 42,66 | 12 |
 | Dairen | 50,82 | 9 |
 | Formosa | 50,66 | 14 |
 | Hainan | 39,61 | 14 |
@@ -577,7 +577,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Rice (33)
 
-(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (25,66) Myitkyina [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Hong Kong [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
+(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (25,66) Myitkyina [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
 ### Rubber (10)
 
@@ -605,7 +605,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Uranium (3)
 
-(39,94) Barun Urt; (58,19) Alice Springs; (165,82) Reno
+(39,94) Barun Urt; (58,19) Alice Springs; (165,82) Reno [mine]
 
 ### Whale (10)
 

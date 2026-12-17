@@ -363,7 +363,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit = pPlot.getUnit(0)
 				unit.setXY(32, 46, false, true, true)
 				unit.finishMoves()
-			pPlot = CyMap().plot(42, 67)
+			pPlot = CyMap().plot(42, 66) # Canton (moved 1 south in build 29)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 				if unit.isNone(): continue
 				if unit.getNameKey() == "18 Hoheishidan":
