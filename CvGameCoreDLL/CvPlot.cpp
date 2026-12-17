@@ -2530,7 +2530,7 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 	// land units, so the usual defender test would pass them over). Troops and planes in a port are never hit.
 	// One pass over the tile's units.
 	const bool bWW2Midget = (NULL != pAttacker && pAttacker->isWW2KoHyoteki());
-	int iWW2BestStr = -1;
+	std::vector<CvUnit*> aWW2Battleships, aWW2Ships;	// build 29: the midget picks one at random
 
 	// WWII in the Pacific+ (Tigranes, build 28): counter-battery fire. Field artillery that attacks (not while it
 	// bombards: see CvWW2BombardFire) fights only enemy field artillery on the tile, one of them at random. The
@@ -2561,13 +2561,12 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 					{
 						if (bWW2Midget)
 						{
-							if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo() && pLoopUnit->canFight() && pLoopUnit->getDamage() < pAttacker->combatLimit())
+							if (pLoopUnit->getDomainType() == DOMAIN_SEA && !pLoopUnit->isCargo() && pLoopUnit->canFight() && pLoopUnit->getDamage() < pAttacker->ww2CombatLimitVs(pLoopUnit))
 							{
-								int iStr = pLoopUnit->currCombatStr(this, pAttacker);
-								if (iStr > iWW2BestStr)
+								aWW2Ships.push_back(pLoopUnit);
+								if (pLoopUnit->isWW2Battleship())
 								{
-									iWW2BestStr = iStr;
-									pBestUnit = pLoopUnit;
+									aWW2Battleships.push_back(pLoopUnit);
 								}
 							}
 							continue;
@@ -2606,6 +2605,32 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 				}
 			}
 		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 29): the midget's target is a battleship on the tile picked at random,
+	// else any ship picked at random (before, always the strongest: USS Maryland at Pearl Harbor every game). The
+	// pick is a hash of the game turn, the attacker and the tile, so the odds shown and the real fight agree.
+	if (bWW2Midget)
+	{
+		const std::vector<CvUnit*>& aWW2Pick = aWW2Battleships.empty() ? aWW2Ships : aWW2Battleships;
+		if (aWW2Pick.empty())
+		{
+			return NULL;
+		}
+		unsigned int uHash = (unsigned int)GC.getGameINLINE().getGameTurn() * 2654435761u;
+		uHash ^= (unsigned int)pAttacker->getID() * 40503u;
+		uHash ^= (unsigned int)(getX_INLINE() * 1009 + getY_INLINE()) * 97u;
+		// plus a number drawn once per game session from the unsynced random, so a new game picks another ship
+		static unsigned int uWW2Salt = 0;
+		if (uWW2Salt == 0)
+		{
+			uWW2Salt = 1u + GC.getASyncRand().get(65000, "WW2 midget target") * 65521u;
+		}
+		uHash ^= uWW2Salt;
+		uHash ^= (uHash >> 13);
+		uHash *= 2246822519u;
+		uHash ^= (uHash >> 16);
+		return aWW2Pick[uHash % aWW2Pick.size()];
 	}
 
 	if (bWW2CounterBattery)

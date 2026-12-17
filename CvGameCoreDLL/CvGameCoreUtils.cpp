@@ -714,7 +714,7 @@ int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender)
 	// Needed rounds = round_up(health/damage)
 	//////
 
-	iDefenderHitLimit = pDefender->maxHitPoints() - pAttacker->combatLimit();
+	iDefenderHitLimit = pDefender->maxHitPoints() - pAttacker->ww2CombatLimitVs(pDefender);
 
 	iNeededRoundsAttacker = (std::max(0, pDefender->currHitPoints() - iDefenderHitLimit) + iDamageToDefender - 1 ) / iDamageToDefender;
 	iNeededRoundsDefender = (pAttacker->currHitPoints() + iDamageToAttacker - 1 ) / iDamageToAttacker;

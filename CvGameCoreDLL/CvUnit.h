@@ -470,7 +470,11 @@ public:
 #endif
 	void setXY(int iX, int iY, bool bGroup = false, bool bUpdate = true, bool bShow = false, bool bCheckPlotVisible = false);	// Exposed to Python
 	bool doWW2EscapeCapturedCity(CvPlot* pCityPlot);	// WW2 build 15
-	bool isWW2KoHyoteki() const;	// WW2 build 26: Ko-hyoteki midget submarine
+	bool isWW2KoHyoteki() const;
+	bool isWW2CargoShip() const;	// WW2 build 29: Transport, Liberty Ship or Merchant Ship
+	bool isWW2Battleship() const;	// WW2 build 29: any battleship class
+	bool isWW2EscortedCargoShip() const;	// WW2 build 29: a cargo ship with a warship of its owner on its tile
+	int ww2CombatLimitVs(const CvUnit* pDefender) const;	// WW2 build 29: combat limit against this defender	// WW2 build 26: Ko-hyoteki midget submarine
 	bool isWW2FieldArtillery() const;	// WW2 build 28: land unit with range bombard (Artillery, Mobile Artillery)
 	bool isWW2CounterBattery() const;	// WW2 build 28: field artillery under the counter-battery rule
 	int ww2HealthScaled(int iValue) const;	// WW2 build 28: bombard damage scaled by the firing unit's health

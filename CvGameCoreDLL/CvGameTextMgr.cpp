@@ -1734,7 +1734,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			{
 				int iCombatOdds = getCombatOdds(pAttacker, pDefender);
 
-				if (pAttacker->combatLimit() >= GC.getMAX_HIT_POINTS())
+				if (pAttacker->ww2CombatLimitVs(pDefender) >= GC.getMAX_HIT_POINTS())
 				{
 					if (iCombatOdds > 999)
 					{
@@ -1754,14 +1754,14 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 				int iWithdrawal = 0;
 
-				if (pAttacker->combatLimit() < GC.getMAX_HIT_POINTS())
+				if (pAttacker->ww2CombatLimitVs(pDefender) < GC.getMAX_HIT_POINTS())
 				{
 					iWithdrawal += 100 * iCombatOdds;
 				}
 
 				iWithdrawal += std::min(100, pAttacker->withdrawalProbability()) * (1000 - iCombatOdds);
 
-				if (iWithdrawal > 0 || pAttacker->combatLimit() < GC.getMAX_HIT_POINTS())
+				if (iWithdrawal > 0 || pAttacker->ww2CombatLimitVs(pDefender) < GC.getMAX_HIT_POINTS())
 				{
 					if (iWithdrawal > 99900)
 					{

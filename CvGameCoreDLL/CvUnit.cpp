@@ -1397,10 +1397,10 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		{
 			if (pDefender->getCombatFirstStrikes() == 0)
 			{
-				if (std::min(GC.getMAX_HIT_POINTS(), pDefender->getDamage() + iDefenderDamage) > combatLimit())
+				if (std::min(GC.getMAX_HIT_POINTS(), pDefender->getDamage() + iDefenderDamage) > ww2CombatLimitVs(pDefender))
 				{
 					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
-					pDefender->setDamage(combatLimit(), getOwnerINLINE());
+					pDefender->setDamage(ww2CombatLimitVs(pDefender), getOwnerINLINE());
 					break;
 				}
 
@@ -1617,7 +1617,7 @@ void CvUnit::updateCombat(bool bQuick)
 		// WWII in the Pacific+ (Tigranes, build 29): a ship in port cannot defend against land units, so it used to
 		// 'surrender' here and die at once when a Ko-hyoteki picked it: no battle, so the combat limit never applied
 		// (USS Maryland sunk at Pearl Harbor every game). The midget now fights it normally.
-		if (!pDefender->canDefend() && !(isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA))
+		if (!pDefender->canDefend() && !(isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA && pDefender->canFight()))
 		{
 			if (!bVisible)
 			{
@@ -8459,7 +8459,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 	// add defensive bonuses (leaving these out for bAttackingUnknownDefender case)
 	if (pPlot != NULL)
 	{
-		if (!noDefensiveBonus())
+		// WW2 build 29: a ship hit by a Ko-hyoteki's torpedo gets no harbour or city defense bonus
+		if (!noDefensiveBonus() && !(pAttacker != NULL && pAttacker->isWW2KoHyoteki() && getDomainType() == DOMAIN_SEA))
 		{
 			iExtraModifier = pPlot->defenseModifier(getTeam(), (pAttacker != NULL) ? pAttacker->ignoreBuildingDefense() : true);
 			iModifier += iExtraModifier;
@@ -8801,6 +8802,59 @@ bool CvUnit::isWW2KoHyoteki() const
 	return (iWW2KoHyoteki >= 0 && getUnitType() == iWW2KoHyoteki);
 }
 
+// WWII in the Pacific+ (Tigranes, build 29): midget submarine targets. A cargo ship is a Transport or Liberty Ship
+// (UNITCLASS_TRANSPORT) or a Merchant Ship (UNITCLASS_WORKBOAT); a battleship is any UNITCLASS_BATTLESHIP* class.
+bool CvUnit::isWW2CargoShip() const
+{
+	static int iTransport = -2, iMerchant = -2;
+	if (iTransport == -2)
+	{
+		iTransport = GC.getInfoTypeForString("UNITCLASS_TRANSPORT", true);
+		iMerchant = GC.getInfoTypeForString("UNITCLASS_WORKBOAT", true);
+	}
+	const int iClass = getUnitClassType();
+	return (getDomainType() == DOMAIN_SEA && iClass >= 0 && (iClass == iTransport || iClass == iMerchant));
+}
+
+bool CvUnit::isWW2Battleship() const
+{
+	const int iClass = getUnitClassType();
+	return (getDomainType() == DOMAIN_SEA && iClass >= 0 && strncmp(GC.getUnitClassInfo((UnitClassTypes)iClass).getType(), "UNITCLASS_BATTLESHIP", 20) == 0);
+}
+
+// true when a warship (a ship that can fight and is not a cargo ship) of the same owner shares the tile
+bool CvUnit::isWW2EscortedCargoShip() const
+{
+	const CvPlot* pPlot = plot();
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		const CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_SEA
+			&& !pLoopUnit->isCargo() && pLoopUnit->canFight() && !pLoopUnit->isWW2CargoShip())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// The combat limit against one defender: a Ko-hyoteki can sink a cargo ship that has no warship with it
+// (Tigran, 17 Dec 2026); against every other ship it stops at its combat limit (75).
+int CvUnit::ww2CombatLimitVs(const CvUnit* pDefender) const
+{
+	if (pDefender != NULL && isWW2KoHyoteki() && pDefender->isWW2CargoShip() && !pDefender->isWW2EscortedCargoShip())
+	{
+		return GC.getMAX_HIT_POINTS();
+	}
+	return combatLimit();
+}
+
 /************************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 28): counter-battery fire.                                         */
 /* Field artillery (a land unit with range bombard: Artillery and Mobile Artillery; Garrisons have none) no */
@@ -8839,7 +8893,7 @@ bool CvUnit::canAttack(const CvUnit& defender) const
 		return false;
 	}
 
-	if (defender.getDamage() >= combatLimit())
+	if (defender.getDamage() >= ww2CombatLimitVs(&defender))
 	{
 		return false;
 	}
@@ -16134,7 +16188,7 @@ void CvUnit::updateStackCombat(bool bQuick)
 		// WWII in the Pacific+ (Tigranes, build 29): a ship in port cannot defend against land units, so it used to
 		// 'surrender' here and die at once when a Ko-hyoteki picked it: no battle, so the combat limit never applied
 		// (USS Maryland sunk at Pearl Harbor every game). The midget now fights it normally.
-		if (!pDefender->canDefend() && !(isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA))
+		if (!pDefender->canDefend() && !(isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA && pDefender->canFight()))
 		{
 			if (!bVisible)
 			{
