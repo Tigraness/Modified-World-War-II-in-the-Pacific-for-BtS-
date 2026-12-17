@@ -1614,7 +1614,10 @@ void CvUnit::updateCombat(bool bQuick)
 		FAssertMsg(plot()->isFighting(), "Current unit instance plot is not fighting as expected");
 		FAssertMsg(pPlot->isFighting(), "pPlot is not fighting as expected");
 
-		if (!pDefender->canDefend())
+		// WWII in the Pacific+ (Tigranes, build 29): a ship in port cannot defend against land units, so it used to
+		// 'surrender' here and die at once when a Ko-hyoteki picked it: no battle, so the combat limit never applied
+		// (USS Maryland sunk at Pearl Harbor every game). The midget now fights it normally.
+		if (!pDefender->canDefend() && !(isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA))
 		{
 			if (!bVisible)
 			{
@@ -16128,7 +16131,10 @@ void CvUnit::updateStackCombat(bool bQuick)
 		FAssertMsg(plot()->isFighting(), "Current unit instance plot is not fighting as expected");
 		FAssertMsg(pPlot->isFighting(), "pPlot is not fighting as expected");
 
-		if (!pDefender->canDefend())
+		// WWII in the Pacific+ (Tigranes, build 29): a ship in port cannot defend against land units, so it used to
+		// 'surrender' here and die at once when a Ko-hyoteki picked it: no battle, so the combat limit never applied
+		// (USS Maryland sunk at Pearl Harbor every game). The midget now fights it normally.
+		if (!pDefender->canDefend() && !(isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA))
 		{
 			if (!bVisible)
 			{
