@@ -40986,6 +40986,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=43,y=65
+	isNOfRiver
+	RiverWEDirection=1
 	ImprovementType=IMPROVEMENT_VILLAGE
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
@@ -41833,6 +41835,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=44,y=65
+	isNOfRiver
+	RiverWEDirection=1
 	ImprovementType=IMPROVEMENT_VILLAGE
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
