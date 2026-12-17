@@ -340,3 +340,5 @@ PLANNED BY GAIUS, NEVER RELEASED
 - National manpower pool for refilling damaged units
 - Worker cap (build 29): each nation may train Workers only while it has fewer than 16 (iMaxPlayerInstances 16, the Indian Fast Worker included); captured Workers still join and may take a nation over 16. Korean Laborers and Seabees have no cap. F9 Demographics log (build 29): every 50 turns and when the game ends, PythonDbg.log gets one 'WW2 demographics' line per nation with the nine F9 numbers and the Worker count [needs test]
 - Build 29: the generic Infantry (built only by the Netherlands, Siam, barbarian Tibet and minors) has Chinese infantry strength and cost (14/18/24, cost 100/125/150; was 20/24/28, 140/170/200) and no free promotions; Padang starts with no units; Garrison renamed Garrison '41 [needs test]
+
+- Build 29: changing civics costs at least 2 turns of anarchy (was usually 1); a change during a golden age (or for a Spiritual leader) is still free [needs test]

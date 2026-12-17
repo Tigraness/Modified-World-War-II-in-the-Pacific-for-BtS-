@@ -203,6 +203,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.__init__(self)
 		self.bKidoButaiSelected = False
 		self.bRadarSignsChecked = True
+		self.dWW2RevolutionTimerAtBegin = {} # build 29: minimum 2 turns of anarchy (onBeginPlayerTurn, onEndPlayerTurn)
+		self.dWW2RevolutionTimerAtEnd = {}
 		self.bAutorunChecked = False # autorun.txt is looked for once per game start or load
 		self.szAutorunFolder = None # set while an autorun is going
 		self.iAutorunTarget = 0
@@ -1829,10 +1831,38 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					gc.getPlayer(iNewOwner).trigger(eTrigger)
 
 
-##	def onBeginPlayerTurn(self, argsList):
-##		'Called at the beginning of a players turn'
-##		self.parent.onBeginPlayerTurn(self, argsList)
-##		iGameTurn, iPlayer = argsList
+	def ww2AnarchyBase(self, pPlayer):
+		'The revolution timer a civic change sets, before its anarchy turns are added (CvPlayer::revolution)'
+		return max(1, ((100 + pPlayer.getAnarchyModifier()) * gc.getDefineINT("MIN_REVOLUTION_TURNS")) / 100)
+
+	def onBeginPlayerTurn(self, argsList):
+		'Called at the beginning of a players turn'
+		self.parent.onBeginPlayerTurn(self, argsList)
+		iGameTurn, iPlayer = argsList
+		# Build 29 (Tigran, 17 Dec 2026: "minimum anarchy to change civic 2 turns"). The game gives 1 turn for most
+		# changes on this map (normal speed 50%, industrial era 34%). A human changes civics during the turn, so the
+		# fresh 1-turn anarchy is seen here, before the turn's processing counts it down: the revolution timer was 0
+		# at the end of the last turn and anarchy is exactly 1. Golden-age or Spiritual changes (no anarchy) stay free.
+		pPlayer = gc.getPlayer(iPlayer)
+		iTimer = pPlayer.getRevolutionTimer()
+		if self.dWW2RevolutionTimerAtEnd.get(iPlayer, -1) == 0 and iTimer > 0 and pPlayer.getAnarchyTurns() == 1:
+			pPlayer.changeAnarchyTurns(1)
+			CvUtil.pyPrint("WW2 turn %d: player %d changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
+		self.dWW2RevolutionTimerAtBegin[iPlayer] = iTimer
+
+	def onEndPlayerTurn(self, argsList):
+		'Called at the end of a players turn'
+		self.parent.onEndPlayerTurn(self, argsList)
+		iGameTurn, iPlayer = argsList
+		# Build 29: the AI changes civics inside its turn processing, before anarchy is counted down, so a
+		# 1-turn change has already used its turn here. The timer was 0 at the start and is now set: the
+		# anarchy length was timer + 1 - base; if that was 1, one more anarchy turn makes 2.
+		pPlayer = gc.getPlayer(iPlayer)
+		iTimer = pPlayer.getRevolutionTimer()
+		if self.dWW2RevolutionTimerAtBegin.get(iPlayer, -1) == 0 and iTimer > 0 and pPlayer.getAnarchyTurns() == 0 and iTimer + 1 - self.ww2AnarchyBase(pPlayer) == 1:
+			pPlayer.changeAnarchyTurns(1)
+			CvUtil.pyPrint("WW2 turn %d: player %d (AI) changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
+		self.dWW2RevolutionTimerAtEnd[iPlayer] = pPlayer.getRevolutionTimer()
 
 
 
