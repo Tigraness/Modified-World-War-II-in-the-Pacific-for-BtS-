@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit c7768ae, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 832a5a8, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -24,7 +24,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | Landmass | Tiles | x | y | Cities |
 |---|---|---|---|---|
 | Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3578 | 0-97 | 43-116 | 83 |
-| North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 19 |
+| North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 20 |
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
 | Japan home islands (Kyushu, Honshu, Hokkaido as one landmass) | 61 | 57-71 | 73-90 | 8 |
@@ -126,7 +126,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
     0         0         0         0         0         0         0         0         0         0         1         1         1         1         1         1         1         
     0         1         2         3         4         5         6         7         8         9         0         1         2         3         4         5         6         
     01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
-116 ###############################################n#nn#n#n#nnn#n#nn##n##nnnn#n##nn##nn#nnnnnn########,..................,######nnn#nn#n#*nnnn^^^nnnnnnnnnnnnnnn#n######,,,,##
+116 ###############################################n#nn#n#n#nnn#n#nn##n##nnnn#n##nn##nn#nnnnnn########,..................,######nnn#nn#n#*nnn*^^^nnnnnnnnnnnnnnn#n######,,,,##
 115 ###########################################n##n#nnnnn#n#nnn#nnnnnnnnnn#nnnnnnnnn##,,,#,,n#nn#####,,..................,######nn#nn#,,,nnnnnn^^^^nn^nnnnnnnnnnnn#####,,,,###
 114 #################################################n#nnn#nn#nnnn#n#nn#nn#n#nnn#n##,,,.,,,#########,,.................,,,,######nnn##,nnn,,#nnn^^n^^n^n^nnnnnnnn#############
 113 #####################################################n#nn#nn#nnnn#nnn##n#nn*n###,...,,#n##,#,,#,,...........,,,....,##,#######nnn#,n,,,,,,##nnnnn^^nn^^nnnnnnnn###########
@@ -245,7 +245,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
   0 ...................................................................................................,,#,...................................................................
 ```
 
-## Cities (189)
+## Cities (190)
 
 Capitalized names are victory objectives as named in the map. Pop is starting population.
 
@@ -295,7 +295,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Ulithi | 70,49 | 1 |
 | Wuhan | 41,72 | 11 |
 
-### 1 USA (31 cities)
+### 1 USA (32 cities)
 
 | City | x,y | Pop |
 |---|---|---|
@@ -307,6 +307,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Cebu | 53,53 | 2 |
 | Davao | 53,49 | 4 |
 | Dutch Harbor | 113,101 | 1 |
+| Fairbanks | 137,116 | 1 |
 | Guam | 71,55 | 1 |
 | Helena | 168,92 | 4 |
 | Hilo | 131,61 | 5 |
