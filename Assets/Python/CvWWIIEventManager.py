@@ -253,9 +253,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					if(gc.getPlayer(iPlayerLoop2).isAlive()):
 						gc.getTeam(gc.getPlayer(iPlayerLoop1).getTeam()).setPermanentWarPeace(iPlayerLoop2, true)
 
-		# build 29: Canton (moved to 42,66) starts with the two tiles south of it, so it reaches the sea and is not
-		# shut in by Chinese culture. Japan gets twice everyone else's culture there, plus 1000, and the tiles.
-		for (iX, iY) in ((41, 65), (42, 65)):
+		# build 29: Japan starts with the farm and the coast two tiles south of Canton (moved to 42,66), so its
+		# land reaches the sea and is not shut in by Chinese culture. Japan gets twice everyone else's culture there, plus 1000, and the tiles.
+		for (iX, iY) in ((41, 64), (42, 64)):
 			pPlot = CyMap().plot(iX, iY)
 			iOthers = 0
 			for iLoop in range(gc.getMAX_PLAYERS()):
