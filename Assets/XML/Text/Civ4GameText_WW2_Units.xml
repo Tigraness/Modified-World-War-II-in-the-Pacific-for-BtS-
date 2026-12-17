@@ -517,6 +517,18 @@
 		<English>A Japanese Worker that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities and speed as a regular Worker but costs a third less, as forced labour was cheap. In Seoul and Pyongyang Japan trains only Korean Laborers; everywhere else it trains regular Workers.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_POW</Tag>
+		<English>Allied POWs</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_POW_STRATEGY</Tag>
+		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Worker, with the same speed and the same builds, and does not count toward any Worker limit. If the Allies capture or free a POW, it becomes a Worker for them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_POW_PEDIA</Tag>
+		<English>[TAB]About 140,000 Allied servicemen fell into Japanese hands in the first months of the Pacific War: British, Indian and Australian troops at Singapore in February 1942, the Dutch colonial army on Java in March, Americans and Filipinos on Bataan in April and on Corregidor in May, and smaller garrisons on Hong Kong, Guam, Wake and the islands of the Indies. Japan had signed but never ratified the 1929 Geneva Convention on prisoners of war, and its army regarded surrender as a disgrace.[PARAGRAPH:2][TAB]Prisoners were put to work across the empire. About 60,000 Allied POWs, with some 200,000 Asian labourers, built the Burma-Thailand Railway in 1942-43; more than 12,000 of the prisoners died of disease, hunger and beatings. Others were shipped to Japan in crowded 'hell ships', many of which were sunk by Allied submarines, to work in mines, docks and factories. On average about one Allied prisoner in four held by Japan died in captivity, against about one in twenty-five held by Germany and Italy.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_PEDIA</Tag>
 		<English>[TAB]Every campaign of the Pacific War rested on work done far from the front line. Armies needed roads through jungle and mountains, airfields cut out of coral and rice paddies, rail lines, bridges, docks and fuel dumps, and they needed them quickly. Much of this was done by civilians: farmers, miners and townspeople hired, drafted or simply ordered to dig.[PARAGRAPH:1][TAB]China showed what masses of labourers could do. In 1937-38 some 200,000 workers, many of them women and children, built the Burma Road by hand across 1,100 kilometres of mountains, keeping China's last land link to the outside world open. Later, Allied engineers and tens of thousands of local workers pushed the Ledo Road through the jungles of northern Burma, while the Soviet Union and the British Empire drew on their own vast workforces to keep railways, factories and ports running.[PARAGRAPH:1][TAB]In the game, Workers build roads, railroads and improvements, and repair the damage left by bombing and fighting.</English>
 	</TEXT>
