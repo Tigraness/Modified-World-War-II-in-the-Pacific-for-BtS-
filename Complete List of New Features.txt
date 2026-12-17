@@ -338,3 +338,4 @@ PLANNED BY GAIUS, NEVER RELEASED
 - Brigade and regiment size promotions
 - Trinity test before atomic bomb production
 - National manpower pool for refilling damaged units
+- Worker cap (build 29): each nation may train Workers only while it has fewer than 16 (iMaxPlayerInstances 16, the Indian Fast Worker included); captured Workers still join and may take a nation over 16. Korean Laborers and Seabees have no cap. F9 Demographics log (build 29): every 50 turns and when the game ends, PythonDbg.log gets one 'WW2 demographics' line per nation with the nine F9 numbers and the Worker count [needs test]

@@ -1456,6 +1456,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onEndGameTurn(self, argsList)
 		iGameTurn = argsList[0]
 		self.ww2LogEconomy(iGameTurn)
+		if iGameTurn % 50 == 0:
+			self.ww2LogDemographics(iGameTurn, "every 50")
 		self.ww2LogAtomic(iGameTurn)
 		self.ww2LogEvents(iGameTurn)
 		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
@@ -1502,6 +1504,39 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			import traceback
 			traceback.print_exc()
+
+	def ww2LogDemographics(self, iGameTurn, szWhen):
+		'Build 29 (Tigran: log the F9 Demographics screen, "maybe every 50 turns and one in the end"): one "WW2 demographics" line per living nation in PythonDbg.log on turns that are multiples of 50 and when the game ends, with the nine numbers of the F9 Demographics screen worked out as that screen does (CvInfoScreen.py): GNP (total commerce), manufactured goods (production), crop yield (food), soldiers (power x 1000), land area (tiles x 1000), population, approval rate and life expectancy (happy and healthy share, in percent) and exports minus imports. Plus the number of Workers (capped at 16 in build 29). Read only; an error never stops the turn.'
+		try:
+			iWorker = gc.getInfoTypeForString("UNITCLASS_WORKER")
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.isBarbarian():
+					continue
+				iHappy = pPlayer.calculateTotalCityHappiness()
+				iUnhappy = pPlayer.calculateTotalCityUnhappiness()
+				iGood = pPlayer.calculateTotalCityHealthiness()
+				iBad = pPlayer.calculateTotalCityUnhealthiness()
+				iWorkers = 0
+				if iWorker >= 0:
+					iWorkers = pPlayer.getUnitClassCount(iWorker)
+				CvUtil.pyPrint("WW2 demographics turn %d (%s) player %d %s | gnp %d mfg %d crop %d | soldiers %d land %d population %d | approval %d life %d trade %d | workers %d" % (
+					iGameTurn, szWhen, iPlayer, pPlayer.getCivilizationShortDescription(0),
+					pPlayer.calculateTotalCommerce(),
+					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
+					pPlayer.calculateTotalYield(YieldTypes.YIELD_FOOD),
+					pPlayer.getPower() * 1000, pPlayer.getTotalLand() * 1000, pPlayer.getRealPopulation(),
+					(iHappy * 100) / max(1, iHappy + iUnhappy), (iGood * 100) / max(1, iGood + iBad),
+					pPlayer.calculateTotalExports(YieldTypes.YIELD_COMMERCE) - pPlayer.calculateTotalImports(YieldTypes.YIELD_COMMERCE),
+					iWorkers))
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def onGameEnd(self, argsList):
+		'Build 29: the F9 Demographics once more when the game ends (see ww2LogDemographics).'
+		self.parent.onGameEnd(self, argsList)
+		self.ww2LogDemographics(gc.getGame().getGameTurn(), "end")
 
 	def ww2LogEvents(self, iGameTurn):
 		'Build 26 (Tigran: quests "never fire"): a "WW2 event" line in PythonDbg.log for every event a nation takes (the AI picks its choice itself, as a human would from the popup), with its trigger and whether it is a quest; and, on the turns the three WW2 quests can start or end, a "WW2 quest" line with the owners of the cities their conditions read and which of Japan, America and the Commonwealth have taken each quest event. Events that happened before a save was loaded are logged once as "before this session". Read only; an error never stops the turn.'
