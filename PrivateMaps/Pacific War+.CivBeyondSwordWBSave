@@ -40941,7 +40941,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_INFANTRY, UnitOwner=2
+		UnitType=UNIT_BRITISH_INFANTRY, UnitOwner=2
 		UnitName=C Force (Canada)
 		Damage=0
 		Level=1, Experience=0
