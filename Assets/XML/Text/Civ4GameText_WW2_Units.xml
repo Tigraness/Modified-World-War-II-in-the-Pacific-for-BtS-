@@ -478,7 +478,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SEABEES_STRATEGY</Tag>
-		<English>America's construction battalions. Seabees need American Manpower in the city that trains them, and America's own cities with American Manpower train Seabees instead of Workers (America builds ordinary Workers everywhere else). Seabees build roads, railroads, airfields and every other improvement exactly like a Worker. They have strength 8 and defend themselves, but never attack, and a beaten Seabee is still captured as a Worker. Unlike a Worker, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
+		<English>America's construction battalions. Seabees need American Manpower in the city that trains them, and America's own cities with American Manpower train Seabees instead of Laborers (America builds Laborers everywhere else). Seabees build roads, railroads, airfields and every other improvement exactly like a Laborer, cost 150 and have no cap. They have strength 8 and defend themselves, but never attack. A beaten Seabee captured by Japan becomes an Allied POW; captured by anyone else it stays a Seabee. Unlike a Laborer, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ZIPPO</Tag>
@@ -514,7 +514,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_STRATEGY</Tag>
-		<English>A Japanese Worker that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities and speed as a regular Worker but costs a third less, as forced labour was cheap. In Seoul and Pyongyang Japan trains only Korean Laborers; everywhere else it trains regular Workers.</English>
+		<English>A Japanese worker unit that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities and speed as a Laborer but costs a third less, as forced labour was cheap, and it has no cap. In Seoul and Pyongyang Japan trains only Korean Laborers; everywhere else it trains Laborers. Captured, it stays a Korean Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW</Tag>
@@ -522,14 +522,26 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_STRATEGY</Tag>
-		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Worker, with the same speed and the same builds, and does not count toward any Worker limit. If the Allies capture or free a POW, it becomes a Worker for them.</English>
+		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Laborer, with the same speed and the same builds, and has no cap. Japan also gets a POW when it captures a Laborer or Seabees of America, the Commonwealth, the Netherlands or the USSR. Whoever captures or frees a POW gets a Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_PEDIA</Tag>
 		<English>[TAB]About 140,000 Allied servicemen fell into Japanese hands in the first months of the Pacific War: British, Indian and Australian troops at Singapore in February 1942, the Dutch colonial army on Java in March, Americans and Filipinos on Bataan in April and on Corregidor in May, and smaller garrisons on Hong Kong, Guam, Wake and the islands of the Indies. Japan had signed but never ratified the 1929 Geneva Convention on prisoners of war, and its army regarded surrender as a disgrace.[PARAGRAPH:2][TAB]Prisoners were put to work across the empire. About 60,000 Allied POWs, with some 200,000 Asian labourers, built the Burma-Thailand Railway in 1942-43; more than 12,000 of the prisoners died of disease, hunger and beatings. Others were shipped to Japan in crowded 'hell ships', many of which were sunk by Allied submarines, to work in mines, docks and factories. On average about one Allied prisoner in four held by Japan died in captivity, against about one in twenty-five held by Germany and Italy.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORKER</Tag>
+		<English>Laborer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORKER_STRATEGY</Tag>
+		<English>The basic worker unit: builds roads, railroads, airfields and improvements and repairs war damage. Every nation can train Laborers except India, which trains Fast Workers instead. A nation may train Laborers only while it has fewer than 16; captures can take it past 16. Japan capturing a Laborer of America, the Commonwealth, the Netherlands or the USSR gets an Allied POW; any other capture keeps it a Laborer.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INDIAN_FAST_WORKER_STRATEGY</Tag>
+		<English>India's worker unit, with 3 moves instead of 2. Any nation can train Fast Workers in a city with Indian Manpower; they cost 150 and have no cap. India cannot train Laborers. Captured, a Fast Worker stays a Fast Worker.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_PEDIA</Tag>
-		<English>[TAB]Every campaign of the Pacific War rested on work done far from the front line. Armies needed roads through jungle and mountains, airfields cut out of coral and rice paddies, rail lines, bridges, docks and fuel dumps, and they needed them quickly. Much of this was done by civilians: farmers, miners and townspeople hired, drafted or simply ordered to dig.[PARAGRAPH:1][TAB]China showed what masses of labourers could do. In 1937-38 some 200,000 workers, many of them women and children, built the Burma Road by hand across 1,100 kilometres of mountains, keeping China's last land link to the outside world open. Later, Allied engineers and tens of thousands of local workers pushed the Ledo Road through the jungles of northern Burma, while the Soviet Union and the British Empire drew on their own vast workforces to keep railways, factories and ports running.[PARAGRAPH:1][TAB]In the game, Workers build roads, railroads and improvements, and repair the damage left by bombing and fighting.</English>
+		<English>[TAB]Every campaign of the Pacific War rested on work done far from the front line. Armies needed roads through jungle and mountains, airfields cut out of coral and rice paddies, rail lines, bridges, docks and fuel dumps, and they needed them quickly. Much of this was done by civilians: farmers, miners and townspeople hired, drafted or simply ordered to dig.[PARAGRAPH:1][TAB]China showed what masses of labourers could do. In 1937-38 some 200,000 workers, many of them women and children, built the Burma Road by hand across 1,100 kilometres of mountains, keeping China's last land link to the outside world open. Later, Allied engineers and tens of thousands of local workers pushed the Ledo Road through the jungles of northern Burma, while the Soviet Union and the British Empire drew on their own vast workforces to keep railways, factories and ports running.[PARAGRAPH:1][TAB]In the game, Laborers build roads, railroads and improvements, and repair the damage left by bombing and fighting.</English>
 	</TEXT>
 </Civ4GameText>

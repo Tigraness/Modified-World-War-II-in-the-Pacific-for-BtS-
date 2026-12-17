@@ -7840,9 +7840,59 @@ SpecialUnitTypes CvUnit::getSpecialUnitType() const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 29): capture rules for the 5 worker units (Laborer, Seabees, Korean Laborers,
+// Allied POW, Fast Worker). Japan capturing a Laborer or Seabees of a Caucasian nation (America, the Commonwealth, the
+// Netherlands, the USSR) gets a POW; a POW captured by anyone becomes a Laborer; any other worker unit stays what it
+// is, whoever captures it (also where the capturer's civ could not build it). Returns NO_UNIT for any other unit.
+UnitTypes CvUnit::getWW2WorkerCaptureType(CivilizationTypes eCivilization) const
+{
+	static int aiWW2[11] = {-2};
+	if (aiWW2[0] == -2)
+	{
+		aiWW2[0] = GC.getInfoTypeForString("UNIT_WORKER", true);
+		aiWW2[1] = GC.getInfoTypeForString("UNIT_SEABEES", true);
+		aiWW2[2] = GC.getInfoTypeForString("UNIT_KOREAN_LABORERS", true);
+		aiWW2[3] = GC.getInfoTypeForString("UNIT_POW", true);
+		aiWW2[4] = GC.getInfoTypeForString("UNIT_INDIAN_FAST_WORKER", true);
+		aiWW2[5] = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		aiWW2[6] = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		aiWW2[7] = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+		aiWW2[8] = GC.getInfoTypeForString("CIVILIZATION_NETHERLANDS", true);
+		aiWW2[9] = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+		aiWW2[10] = 0;
+	}
+
+	int iType = getUnitType();
+	if (iType < 0 || (iType != aiWW2[0] && iType != aiWW2[1] && iType != aiWW2[2] && iType != aiWW2[3] && iType != aiWW2[4]))
+	{
+		return NO_UNIT;
+	}
+
+	if (iType == aiWW2[3])
+	{
+		return (UnitTypes)aiWW2[0];
+	}
+
+	if ((iType == aiWW2[0] || iType == aiWW2[1]) && aiWW2[3] >= 0 && aiWW2[5] >= 0 && eCivilization == aiWW2[5])
+	{
+		int iOwnerCiv = getCivilizationType();
+		if (iOwnerCiv == aiWW2[6] || iOwnerCiv == aiWW2[7] || iOwnerCiv == aiWW2[8] || iOwnerCiv == aiWW2[9])
+		{
+			return (UnitTypes)aiWW2[3];
+		}
+	}
+
+	return (UnitTypes)iType;
+}
+
 UnitTypes CvUnit::getCaptureUnitType(CivilizationTypes eCivilization) const
 {
 	FAssert(eCivilization != NO_CIVILIZATION);
+	UnitTypes eWW2Worker = getWW2WorkerCaptureType(eCivilization);
+	if (eWW2Worker != NO_UNIT)
+	{
+		return eWW2Worker;
+	}
 	return ((m_pUnitInfo->getUnitCaptureClassType() == NO_UNITCLASS) ? NO_UNIT : (UnitTypes)GC.getCivilizationInfo(eCivilization).getCivilizationUnits(m_pUnitInfo->getUnitCaptureClassType()));
 }
 

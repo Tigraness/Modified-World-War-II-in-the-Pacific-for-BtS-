@@ -286,6 +286,7 @@ public:
 	CivilizationTypes getCivilizationType() const;							// Exposed to Python								
 	const wchar* getVisualCivAdjective(TeamTypes eForTeam) const;
 	SpecialUnitTypes getSpecialUnitType() const;								// Exposed to Python								 
+	UnitTypes getWW2WorkerCaptureType(CivilizationTypes eCivilization) const; // WWII in the Pacific+ (Tigranes, build 29)
 	UnitTypes getCaptureUnitType(CivilizationTypes eCivilization) const;	// Exposed to Python								
 	UnitCombatTypes getUnitCombatType() const;									// Exposed to Python								
 	DomainTypes getDomainType() const;	// WWII Pacific+ 28c: the engine gets getDrawDomainType under this name, see CvUnit.cpp
