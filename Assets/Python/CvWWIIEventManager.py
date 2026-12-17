@@ -253,6 +253,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					if(gc.getPlayer(iPlayerLoop2).isAlive()):
 						gc.getTeam(gc.getPlayer(iPlayerLoop1).getTeam()).setPermanentWarPeace(iPlayerLoop2, true)
 
+		# build 29: Canton (moved to 42,66) starts with the two tiles south of it, so it reaches the sea and is not
+		# shut in by Chinese culture. Japan gets twice everyone else's culture there, plus 1000, and the tiles.
+		for (iX, iY) in ((41, 65), (42, 65)):
+			pPlot = CyMap().plot(iX, iY)
+			iOthers = 0
+			for iLoop in range(gc.getMAX_PLAYERS()):
+				if iLoop != 0:
+					iOthers += pPlot.getCulture(iLoop)
+			pPlot.setCulture(0, 2 * iOthers + 1000, True)
+			pPlot.setOwner(0, True, True)
+
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
 		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
