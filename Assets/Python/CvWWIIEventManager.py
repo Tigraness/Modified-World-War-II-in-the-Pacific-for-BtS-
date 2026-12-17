@@ -262,7 +262,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if iLoop != 0:
 					iOthers += pPlot.getCulture(iLoop)
 			pPlot.setCulture(0, 2 * iOthers + 1000, True)
-			pPlot.setOwner(0, True, True)
+			pPlot.setOwner(0)
 
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
