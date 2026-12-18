@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 43b32ac, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 54b7859, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -33,8 +33,8 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | New Zealand (North Island only) | 19 | 98-103 | 0-8 | Auckland |
 | Celebes (Sulawesi) | 18 | 47-53 | 38-44 | Makassar |
 | Sakhalin | 18 | 69-71 | 92-103 | Toyohara, Aleksandrovsk |
+| Luzon | 14 | 48-51 | 55-60 | MANILA, Aparri |
 | Java | 13 | 35-42 | 35-36 | BATAVIA, Soerabaja |
-| Luzon | 13 | 48-51 | 55-60 | MANILA, Aparri |
 | Mindanao | 11 | 50-54 | 48-51 | Davao |
 | Ceylon | 6 | 10-11 | 48-50 | Trincomalee |
 | Formosa (Taiwan) | 6 | 48-50 | 64-66 | Formosa |
@@ -187,7 +187,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  59 .,,*nn#nn####,,........,,####n#n##n#,,,,,......,,nn,...................,,,.......................................,,,.............,,,,.....................................
  58 ..,#########,,.........,##*###nn##n##,,........,#n#,...................,*,.......................................,*,......................................................
  57 ..,#n#####,,,..........,##,##nnnn####*,,.......,##,,...................,n,.......................................,,,......................................................
- 56 ..,,#n#n##,..........,,,,,,,#n*n#####nn,.......,,##,,.................,,,,................................................................................................
+ 56 ..,,#n#n##,..........,,,,,,,#n*n#####nn,.......,###,,.................,,,,................................................................................................
  55 ...,#nn##*,..........,#,...,#n,n######n,........,*,#,,,..............,,*,................,,,..............................................................................
  54 ...,#n####,..........,#,...,#n,#n######,.......,,,,,,n,..............,#,,................,#,,,............................................................................
  53 ...,,#*##,,..........,*,...,nn,,,*##*##,......,,#,n#,*,...........,,,,,,.................,#,#,............................................................................
@@ -485,7 +485,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (528)
+## Resources (529)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -577,9 +577,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (28,52) Phuket [pasture]; (33,62) Hanoi [pasture]; (40,69) Changde [pasture]; (40,70) Changde [pasture]; (43,79) Kaifeng [pasture]; (43,84) PEKING [pasture]; (50,86) Hsinking [pasture]; (68,5) Adelaide [pasture]; (70,23) Townsville [pasture]; (168,75) Phoenix [pasture]
 
-### Rice (33)
+### Rice (34)
 
-(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (25,66) Myitkyina [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
+(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (25,66) Myitkyina [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
 ### Rubber (10)
 

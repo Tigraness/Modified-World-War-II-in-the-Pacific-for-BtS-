@@ -45642,8 +45642,53 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=48,y=56
-	TerrainType=TERRAIN_COAST
-	PlotType=3
+	ImprovementType=IMPROVEMENT_FORT
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_B17, UnitOwner=1
+		UnitName=19th Heavy Bombardment Group
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_P40, UnitOwner=1
+		UnitName=24th Interceptor Group
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_P40, UnitOwner=1
+		UnitName=35th Interceptor Group
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=1
+		UnitName=Clark Field Garrison
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		UnitName=803rd Engineer Bn (Aviation)
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -46641,53 +46686,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=49,y=56
-	ImprovementType=IMPROVEMENT_FORT
+	BonusType=BONUS_RICE
+	ImprovementType=IMPROVEMENT_FARM
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_B17, UnitOwner=1
-		UnitName=19th Heavy Bombardment Group
-		Damage=0
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_P40, UnitOwner=1
-		UnitName=24th Interceptor Group
-		Damage=0
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_P40, UnitOwner=1
-		UnitName=35th Interceptor Group
-		Damage=0
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=1
-		UnitName=Clark Field Garrison
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_WORKER, UnitOwner=1
-		UnitName=803rd Engineer Bn (Aviation)
-		Damage=0
-		Level=1, Experience=0
-		FacingDirection=5
-		UnitAIType=UNITAI_WORKER
-	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
