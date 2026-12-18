@@ -237,6 +237,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 29): any AI land unit takes an empty enemy city it can reach in 3 turns
+	if (AI_ww2GrabEmptyCity())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (build 25): AI Japan's opening draftees walk to Tokyo and fly to cities without a defender
 	if (AI_ww2OpeningDraftee())
 	{
@@ -10618,6 +10624,53 @@ bool CvUnitAI::AI_construct(int iMaxCount, int iMaxSingleBuildingCount, int iThr
 // WWII in the Pacific+ (Tigranes, build 29): an AI POW builds a POW Barracks (and is used up) in the nearest city of
 // its own, at most 8 turns away, that is in resistance or has 4 or more forest/jungle tiles. One POW per city.
 // Returns true if a mission was pushed...
+// WWII in the Pacific+ (Tigranes, build 29, his words: "teach AI that ALL cities on the map are targets. some
+// cities sit empty and never captured"). The stock AI only sends attackers to the cities its area plan picks, and
+// most unit roles (city defense, reserve, counter, explore) never look at an enemy city next door. Now any AI land
+// unit that can capture (not barbarian, not defensive-only, not in a boat) looks for a visible enemy city with no
+// visible defender within 6 tiles on its own landmass, reachable in 3 turns, and goes to take it, unless it is the
+// last defender of its own city. Cost: a look at the 13x13 tiles around each such unit, a path only to cities.
+bool CvUnitAI::AI_ww2GrabEmptyCity()
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || isCargo() || !canMove() || !canAttack() || isOnlyDefensive())
+	{
+		return false;
+	}
+	if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE() && plot()->getNumDefenders(getOwnerINLINE()) <= 1)
+	{
+		return false;
+	}
+	CvPlot* pBest = NULL;
+	int iBestTurns = MAX_INT;
+	for (int iDX = -6; iDX <= 6; iDX++)
+	{
+		for (int iDY = -6; iDY <= 6; iDY++)
+		{
+			CvPlot* pLoop = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoop == NULL || !pLoop->isCity() || pLoop->area() != area() || !pLoop->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			if (!isEnemy(pLoop->getTeam(), pLoop) || pLoop->getNumVisibleEnemyDefenders(this) > 0)
+			{
+				continue;
+			}
+			int iTurns;
+			if (generatePath(pLoop, 0, true, &iTurns) && iTurns <= 3 && iTurns < iBestTurns)
+			{
+				iBestTurns = iTurns;
+				pBest = pLoop;
+			}
+		}
+	}
+	if (pBest == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pBest);
+	return true;
+}
+
 bool CvUnitAI::AI_ww2PowBarracks()
 {
 	BuildingTypes eBarracks = CvCity::getWW2PowBarracksType();
