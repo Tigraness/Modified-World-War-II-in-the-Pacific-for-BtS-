@@ -2647,7 +2647,9 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 	case DOMAIN_SEA:
 		if (!pPlot->isWater() && !canMoveAllTerrain())
 		{
-			if (!pPlot->isFriendlyCity(*this, true) || !pPlot->isCoastalLand()) 
+			// WWII in the Pacific+ (Tigranes, build 29): ships enter real cities only, never a Fort (stock BtS let them sail
+			// through a friendly coastal Fort as if it were a canal)
+			if (!pPlot->isFriendlyCity(*this, true) || !pPlot->isCoastalLand() || pPlot->getPlotCity() == NULL)
 			{
 				return false;
 			}
