@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit d0e02a2, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit dd08623, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -23,7 +23,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 
 | Landmass | Tiles | x | y | Cities |
 |---|---|---|---|---|
-| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3578 | 0-97 | 43-116 | 83 |
+| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 83 |
 | North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 20 |
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
@@ -162,7 +162,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  84 nn^^n*^nn########nnn#n^nnn^nnn###*######nnn######,,#nnn##,,......,,n#,.....................................................................................,nnn*^##*###n*n
  83 n^nn^nnn########nn###nnn^nnn^^nnn#######nn##*###,,#n#nn#,,.......,#n#,.....................................................................................,,####n##n###nn
  82 ^n^nn#########nnnn######n^^nnnnnn##n###n*n####,#,,*,,#*n,,.......,n#*,......................................................................................,#n#n^n###n#n^
- 81 ^n^^^########n#n########nnnnnn,nn#nn#*#nn#####,,,,,,,##n#,.....,,,nn#,......................................................................................,,###n^^###n#n
+ 81 ^n^^^########n#n########nnnnn,,nn#nn#*#nn#####,,,,,,,##n#,.....,,,nn#,......................................................................................,,###n^^###n#n
  80 n^^^^^#####nnn^n#####*###nnnnn##*###n###n######,,##,,,,*n,.....,#,nn#,.......................................................................................,*###nn^n#n#n
  79 ^^^^^^^#nn#n^^n^^#n#n#nn########################n#,,.,#nn,...,,,nnn##,.......................................................................................,,n##nn#n*###
  78 ^^^^^^^^^nn#^nnnn#nnnn^nn##*#################n#n*,,..,#n#,,,,,nnn^*##,........................................................................................,nn###nn###n
