@@ -552,6 +552,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 23 and iGameTurn <= 60:
 			self.ww2ManilaOpenCity(iGameTurn)
 
+		# build 29: Singapore's water cut and surrender, and Java's surrender (AI Japan only; see the functions)
+		if iGameTurn >= 23 and iGameTurn <= 36 and not gc.getPlayer(0).isHuman():
+			self.ww2SingaporeSiege(iGameTurn)
+		if iGameTurn >= 28 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
+			self.ww2JavaSurrender(iGameTurn)
+
 		# AI follow-up movements
 		# build 25: this block needs Aparri (49,60) Japanese. It now runs on the first of turns 22 to 24 when it is,
 		# once (a tag in the game script data remembers it, also across saves), and PythonDbg.log says when it ran.
@@ -1702,7 +1708,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return False
 
 	def ww2ManilaOpenCity(self, iGameTurn):
-		'Build 26 (Tigran: Manila never fell in build 25; its 7 Philippine reserve divisions made it about 1.5 times stronger than all of Japan on Luzon). History: MacArthur ordered the withdrawal to Bataan (WPO-3) on Dec 23 1941 and declared Manila an open city on Dec 26; the Japanese entered it on Jan 2 1942 and Bataan surrendered on Apr 9. Only when Japan (player 0) is AI (build 29, Tigran: "Once America opted to defend peninsula they had no where to go and help never came. Might as well script it (AI Japan only)"); a human US player\'s divisions are moved too. The divisions get Immobile Garrison (PROMOTION_GARRISON) on Bataan, so they cannot walk back to Manila. Once, on the first of turns 23-24 when Japan holds Aparri (49,60) and the US holds Manila (49,55): the 1st Philippine Infantry Division and the 7 reserve divisions leave Manila for Bataan (48,57), or (48,58) if Japanese units hold it; if Japanese units hold both, they stay. The artillery and flak stay as Manila\'s rearguard. Turns 24-29 the divisions still on the pocket tile end their moves each turn (they defend if attacked); on turn 30 (early April 1942) those left surrender (removed). Cost: one look at Manila once, up to 8 units a turn for 6 turns, one removal pass. The tags in the game script data keep it to once, also across saves.'
+		'Build 26 (Tigran: Manila never fell in build 25; its 7 Philippine reserve divisions made it about 1.5 times stronger than all of Japan on Luzon). History: MacArthur ordered the withdrawal to Bataan (WPO-3) on Dec 23 1941 and declared Manila an open city on Dec 26; the Japanese entered it on Jan 2 1942 and Bataan surrendered on Apr 9. Only when Japan (player 0) is AI (build 29, Tigran: "Once America opted to defend peninsula they had no where to go and help never came. Might as well script it (AI Japan only)"); a human US player\'s divisions are moved too. The divisions get Immobile Garrison (PROMOTION_GARRISON) on Bataan, so they cannot walk back to Manila. Once, on the first of turns 23-24 when Japan holds Aparri (49,60) and the US holds Manila (49,55): the 1st Philippine Infantry Division and the 7 reserve divisions leave Manila for Bataan: the Bataan fort (48,56; build 29 map, it is also Clark Field), else (48,57), else (48,58), the first without Japanese units; if Japanese units hold all three, they stay. The artillery and flak stay as Manila\'s rearguard. Turns 24-29 the divisions still on the pocket tile end their moves each turn (they defend if attacked); on turn 30 (early April 1942) those left surrender: each becomes an Allied POW for Japan (build 29, Tigran: Bataan about 76,000 men = 8 POWs). Cost: one look at Manila once, up to 8 units a turn for 6 turns, one removal pass. The tags in the game script data keep it to once, also across saves.'
 		if gc.getPlayer(0).isHuman():
 			return
 		lNames = ("1st Philippine Infantry Division", "21st Philippine Infantry Div. (Res.)", "31st Philippine Infantry Div. (Res.)", "11th Philippine Infantry Div. (Res.)", "41st Philippine Infantry Div. (Res.)", "51st Philippine Infantry Div. (Res.)", "71st Philippine Infantry Div. (Res.)", "Philippine Army Reserves")
@@ -1716,7 +1722,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if pManila.isNone() or pAparri.isNone() or pAparri.getOwner() != 0 or pManila.getOwner() != 1:
 				return
 			tPocket = None
-			for (x, y) in ((48, 57), (48, 58)):
+			for (x, y) in ((48, 56), (48, 57), (48, 58)):
 				pPlot = gc.getMap().plot(x, y)
 				bJapanese = False
 				for j in range(pPlot.getNumUnits()):
@@ -1727,7 +1733,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					break
 			if tPocket == None:
 				gc.getGame().setScriptData(szData + "<WW2_MANILA_OPEN_CITY none>")
-				CvUtil.pyPrint("WW2 turn %d: Manila open city: Japanese units hold both Bataan tiles, the divisions stay in Manila" % iGameTurn)
+				CvUtil.pyPrint("WW2 turn %d: Manila open city: Japanese units hold all three Bataan tiles, the divisions stay in Manila" % iGameTurn)
 				return
 			pPlot = gc.getMap().plot(49, 55)
 			iMoved = 0
@@ -1756,19 +1762,151 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			for unit in lUnits:
 				unit.finishMoves()
 			return
-		# build 29 (Tigran: "Better replace them with workers", US, stays on Bataan): every second division becomes an American worker on the tile (4 for 8, the rest died); Japan can capture them like any worker
-		iWorker = gc.getCivilizationInfo(gc.getPlayer(1).getCivilizationType()).getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_WORKER"))
-		for i in range(len(lUnits)):
-			lUnits[i].kill(False, -1)
-			if iWorker != -1 and i % 2 == 0: # Tigran: "give 4 workers for 8 Garrison: rest died"
-				gc.getPlayer(1).initUnit(iWorker, x, y, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		# build 29 (Tigran, 17 Dec: 1 POW = about 10,000 prisoners; Bataan about 76,000 = 8 POWs): each surrendering division becomes an Allied POW owned by Japan, placed in Japan's city nearest to Bataan
+		for unit in lUnits:
+			unit.kill(False, -1)
+		szWhere = self.ww2GiveJapanPOWs(len(lUnits), x, y)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_BATAAN_SURRENDER>")
-		CvUtil.pyPrint("WW2 turn %d: Bataan surrenders: %d Philippine divisions surrender, %d become workers at (%d,%d)" % (iGameTurn, len(lUnits), (len(lUnits) + 1) // 2, x, y))
+		CvUtil.pyPrint("WW2 turn %d: Bataan surrenders: %d Philippine divisions surrender at (%d,%d), %d POWs for Japan in %s" % (iGameTurn, len(lUnits), x, y, len(lUnits), szWhere))
 		if len(lUnits) > 0:
 			szText = localText.getText("TXT_KEY_WW2_BATAAN_SURRENDER", ())
 			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 				if gc.getPlayer(iPlayer).isAlive():
 					CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), x, y, True, True)
+
+	def ww2GiveJapanPOWs(self, iNum, x, y):
+		'Build 29: puts iNum Allied POWs (UNIT_POW) for Japan in the Japanese city nearest to (x, y). Returns the city name for the log, or "nowhere" when Japan has no city or iNum is 0.'
+		iPOW = gc.getInfoTypeForString("UNIT_POW")
+		pJapan = gc.getPlayer(0)
+		if iNum <= 0 or iPOW == -1 or pJapan.getNumCities() == 0:
+			return "nowhere"
+		pBest = None
+		iBest = 10000
+		(loopCity, iter) = pJapan.firstCity(False)
+		while loopCity:
+			iDist = plotDistance(x, y, loopCity.getX(), loopCity.getY())
+			if iDist < iBest:
+				iBest = iDist
+				pBest = loopCity
+			(loopCity, iter) = pJapan.nextCity(iter, False)
+		if pBest == None:
+			return "nowhere"
+		for i in range(iNum):
+			pJapan.initUnit(iPOW, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_WORKER, DirectionTypes.DIRECTION_SOUTH)
+		return pBest.getName()
+
+	def ww2JapaneseLandNear(self, x, y):
+		'Build 29: True when a Japanese land unit stands on one of the 8 tiles around (x, y).'
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				if dx == 0 and dy == 0: continue
+				pPlot = gc.getMap().plot(x + dx, y + dy)
+				if pPlot.isNone(): continue
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getOwner() == 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+						return True
+		return False
+
+	def ww2SurrenderPlot(self, pPlot, lPorts):
+		'Build 29: clears one tile for a surrender. Ships and planes of nations at war with Japan sail or fly to the first city in lPorts (x, y) held by their owner or a nation at peace with it and at war with Japan; with none, they are lost. Their land units surrender (removed). Returns the number of land units removed.'
+		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
+		iLand = 0
+		for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+			if unit.isNone() or unit.getOwner() == 0: continue
+			if not pJapanTeam.isAtWar(unit.getTeam()): continue
+			if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+				unit.kill(False, -1)
+				iLand += 1
+				continue
+			tPort = None
+			for (px, py) in lPorts:
+				pPort = gc.getMap().plot(px, py).getPlotCity()
+				if pPort.isNone() or pPort.getOwner() == 0: continue
+				if pJapanTeam.isAtWar(pPort.getTeam()) and not gc.getTeam(pPort.getTeam()).isAtWar(unit.getTeam()):
+					tPort = (px, py)
+					break
+			if tPort == None:
+				unit.kill(False, -1)
+			else:
+				unit.setXY(tPort[0], tPort[1], False, True, True)
+				unit.finishMoves()
+		return iLand
+
+	def ww2MessageAll(self, szKey, x, y):
+		szText = localText.getText(szKey, ())
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), x, y, True, True)
+
+	def ww2SingaporeSiege(self, iGameTurn):
+		'Build 29 (Tigran, 16 Dec, all four: water cut, Percival surrenders, POWs, ships escape; AI Japan only). History: Singapore surrendered on 15 Feb 1942, a week after the Japanese crossed from Johor and took the reservoirs; about 80,000 British, Indian and Australian troops went into captivity (Tigran: 8 POWs). Turns 23-36, while Singapore (34,43) is not Japanese. (1) Water cut: while Japan holds Kuala Lumpur (31,45), Singapore loses 25% defense each turn and each Allied land unit in it takes 10 damage, up to 50. (2) From turn 27 (late Feb 1942), when a Japanese land unit stands next to Singapore: ships and planes in Singapore leave for Batavia (35,36) or Trincomalee (11,49), whichever an Ally holds; the land units surrender (removed); Singapore goes to Japan (as by trade: no razing); Japan gets 8 POWs in Singapore. Once, kept in the game script data.'
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_SINGAPORE_SURRENDER>") != -1:
+			return
+		pCity = gc.getMap().plot(34, 43).getPlotCity()
+		if pCity.isNone() or pCity.getOwner() == 0:
+			return
+		pKL = gc.getMap().plot(31, 45).getPlotCity()
+		if not pKL.isNone() and pKL.getOwner() == 0:
+			pCity.changeDefenseDamage(25)
+			pPlot = pCity.plot()
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if unit.isNone() or unit.getOwner() == 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
+				if unit.getDamage() < 50:
+					unit.setDamage(min(50, unit.getDamage() + 10), PlayerTypes.NO_PLAYER)
+			if szData.find("<WW2_SINGAPORE_WATER>") == -1:
+				gc.getGame().setScriptData(szData + "<WW2_SINGAPORE_WATER>")
+				szData = gc.getGame().getScriptData()
+				CvUtil.pyPrint("WW2 turn %d: Singapore's water supply cut (Japan holds Kuala Lumpur)" % iGameTurn)
+				self.ww2MessageAll("TXT_KEY_WW2_SINGAPORE_WATER", 34, 43)
+		if iGameTurn < 27 or not self.ww2JapaneseLandNear(34, 43):
+			return
+		iLand = self.ww2SurrenderPlot(pCity.plot(), ((35, 36), (11, 49)))
+		gc.getPlayer(0).acquireCity(pCity, False, True)
+		szWhere = self.ww2GiveJapanPOWs(8, 34, 43)
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_SINGAPORE_SURRENDER>")
+		CvUtil.pyPrint("WW2 turn %d: Singapore surrenders: %d Allied land units surrender, city to Japan, 8 POWs for Japan in %s" % (iGameTurn, iLand, szWhere))
+		self.ww2MessageAll("TXT_KEY_WW2_SINGAPORE_SURRENDER", 34, 43)
+
+	def ww2JavaSurrender(self, iGameTurn):
+		'Build 29 (Tigran, 17 Dec; AI Japan only). History: the KNIL surrendered at Kalijati on 8 Mar 1942, about 52,000 men (42,000 KNIL plus British, Australian and US troops; Tigran: 5 POWs). Turns 28-40 (early March 1942 on), once a Japanese land unit stands on Java (the land area of Batavia, 35,36) while the Netherlands still hold a city there: ships and planes in those cities leave for Darwin (59,31), Broome (51,25) or Perth (45,11), whichever an Ally holds; every Allied land unit on Java surrenders (removed); the Dutch cities on Java go to Japan (as by trade: no razing); Japan gets 5 POWs in its city nearest Batavia. Cost: a look at about 80 tiles a turn until it fires. Once, kept in the game script data.'
+		if gc.getGame().getScriptData().find("<WW2_JAVA_SURRENDER>") != -1:
+			return
+		iArea = gc.getMap().plot(35, 36).getArea()
+		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
+		lPlots = []
+		bJapanese = False
+		for x in range(31, 47):
+			for y in range(31, 39):
+				pPlot = gc.getMap().plot(x, y)
+				if pPlot.isNone() or pPlot.isWater() or pPlot.getArea() != iArea: continue
+				lPlots.append(pPlot)
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getOwner() == 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+						bJapanese = True
+		lCities = [pPlot.getPlotCity() for pPlot in lPlots if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 4]
+		if not bJapanese or len(lCities) == 0:
+			return
+		iLand = 0
+		for pPlot in lPlots:
+			if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 4:
+				iLand += self.ww2SurrenderPlot(pPlot, ((59, 31), (51, 25), (45, 11)))
+			else:
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+					if unit.isNone() or unit.getOwner() == 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
+					if pJapanTeam.isAtWar(unit.getTeam()):
+						unit.kill(False, -1)
+						iLand += 1
+		lNames = []
+		for pCity in lCities:
+			lNames.append(pCity.getName())
+			gc.getPlayer(0).acquireCity(pCity, False, True)
+		szWhere = self.ww2GiveJapanPOWs(5, 35, 36)
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_JAVA_SURRENDER>")
+		CvUtil.pyPrint("WW2 turn %d: Java surrenders: %d Allied land units surrender, %s to Japan, 5 POWs for Japan in %s" % (iGameTurn, iLand, ", ".join(lNames), szWhere))
+		self.ww2MessageAll("TXT_KEY_WW2_JAVA_SURRENDER", 35, 36)
 
 	def ww2ManilaPush(self, iGameTurn):
 		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'

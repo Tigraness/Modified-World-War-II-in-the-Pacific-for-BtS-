@@ -939,11 +939,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_BATAAN_SURRENDER</Tag>
-		<English>Starving and short of ammunition, the defenders of Bataan surrender.</English>
-		<French>Starving and short of ammunition, the defenders of Bataan surrender.</French>
-		<German>Starving and short of ammunition, the defenders of Bataan surrender.</German>
-		<Italian>Starving and short of ammunition, the defenders of Bataan surrender.</Italian>
-		<Spanish>Starving and short of ammunition, the defenders of Bataan surrender.</Spanish>
+		<English>Starving and short of ammunition, the defenders of Bataan surrender. Japan marches them off as prisoners of war.</English>
+		<French>Starving and short of ammunition, the defenders of Bataan surrender. Japan marches them off as prisoners of war.</French>
+		<German>Starving and short of ammunition, the defenders of Bataan surrender. Japan marches them off as prisoners of war.</German>
+		<Italian>Starving and short of ammunition, the defenders of Bataan surrender. Japan marches them off as prisoners of war.</Italian>
+		<Spanish>Starving and short of ammunition, the defenders of Bataan surrender. Japan marches them off as prisoners of war.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SINGAPORE_WATER</Tag>
+		<English>Japan holds Kuala Lumpur and the reservoirs in Johor: Singapore's water supply is cut. Its garrison weakens every turn.</English>
+		<French>Japan holds Kuala Lumpur and the reservoirs in Johor: Singapore's water supply is cut. Its garrison weakens every turn.</French>
+		<German>Japan holds Kuala Lumpur and the reservoirs in Johor: Singapore's water supply is cut. Its garrison weakens every turn.</German>
+		<Italian>Japan holds Kuala Lumpur and the reservoirs in Johor: Singapore's water supply is cut. Its garrison weakens every turn.</Italian>
+		<Spanish>Japan holds Kuala Lumpur and the reservoirs in Johor: Singapore's water supply is cut. Its garrison weakens every turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SINGAPORE_SURRENDER</Tag>
+		<English>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</English>
+		<French>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</French>
+		<German>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</German>
+		<Italian>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</Italian>
+		<Spanish>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_JAVA_SURRENDER</Tag>
+		<English>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan, and Dutch, British, Australian and American troops go into captivity.</English>
+		<French>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan, and Dutch, British, Australian and American troops go into captivity.</French>
+		<German>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan, and Dutch, British, Australian and American troops go into captivity.</German>
+		<Italian>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan, and Dutch, British, Australian and American troops go into captivity.</Italian>
+		<Spanish>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan, and Dutch, British, Australian and American troops go into captivity.</Spanish>
 	</TEXT>
 	<!-- WWII in the Pacific+ (build 28): counter-battery rules for field artillery (Garrisons unchanged) -->
 	<TEXT>
