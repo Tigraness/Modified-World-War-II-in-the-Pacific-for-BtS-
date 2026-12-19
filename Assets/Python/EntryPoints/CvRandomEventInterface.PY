@@ -8336,12 +8336,17 @@ def canTriggerPips(argsList):
 		if iTurn < 62 and gc.getGame().getSorenRandNum(63 - iTurn, "Pips turn") != 0:
 			return False
 		gc.getGame().setScriptData(szData + szTag)
+	# Build 29 (Tigran, 19 Dec): on a water tile right next to the radar tile, as a radar contact would be
+	# (WW2_RADAR_RANGE 1); 2 tiles away only if no water touches it.
 	lWater = []
-	for iDX in range(-2, 3):
-		for iDY in range(-2, 3):
-			pPlot = plotXY(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1], iDX, iDY)
-			if not pPlot.isNone() and pPlot.isWater():
-				lWater.append(pPlot)
+	for iRange in (1, 2):
+		if lWater:
+			break
+		for iDX in range(-iRange, iRange + 1):
+			for iDY in range(-iRange, iRange + 1):
+				pPlot = plotXY(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1], iDX, iDY)
+				if not pPlot.isNone() and pPlot.isWater():
+					lWater.append(pPlot)
 	if lWater:
 		pPlot = lWater[gc.getGame().getSorenRandNum(len(lWater), "Pips sign")]
 		CyEngine().addSign(pPlot, kTriggeredData.ePlayer, WW2_PIPS_SIGN)

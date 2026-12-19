@@ -1054,19 +1054,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PIPS_1</Tag>
-		<English>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</English>
-		<French>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</French>
-		<German>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</German>
-		<Italian>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</Italian>
-		<Spanish>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</Spanish>
+		<English>A fluke. Keep watching. (If they are ghosts, Kiska gets a Garrison with Medic I. If real, the enemy takes Kiska.)</English>
+		<French>A fluke. Keep watching. (If they are ghosts, Kiska gets a Garrison with Medic I. If real, the enemy takes Kiska.)</French>
+		<German>A fluke. Keep watching. (If they are ghosts, Kiska gets a Garrison with Medic I. If real, the enemy takes Kiska.)</German>
+		<Italian>A fluke. Keep watching. (If they are ghosts, Kiska gets a Garrison with Medic I. If real, the enemy takes Kiska.)</Italian>
+		<Spanish>A fluke. Keep watching. (If they are ghosts, Kiska gets a Garrison with Medic I. If real, the enemy takes Kiska.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PIPS_2</Tag>
-		<English>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</English>
-		<French>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</French>
-		<German>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</German>
-		<Italian>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</Italian>
-		<Spanish>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</Spanish>
+		<English>Open fire! (If real, an enemy transport sinks with its cargo and 2 enemy ships are hit. If ghosts, the same happens to your own.)</English>
+		<French>Open fire! (If real, an enemy transport sinks with its cargo and 2 enemy ships are hit. If ghosts, the same happens to your own.)</French>
+		<German>Open fire! (If real, an enemy transport sinks with its cargo and 2 enemy ships are hit. If ghosts, the same happens to your own.)</German>
+		<Italian>Open fire! (If real, an enemy transport sinks with its cargo and 2 enemy ships are hit. If ghosts, the same happens to your own.)</Italian>
+		<Spanish>Open fire! (If real, an enemy transport sinks with its cargo and 2 enemy ships are hit. If ghosts, the same happens to your own.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_PIPS_IGNORE_RIGHT</Tag>
