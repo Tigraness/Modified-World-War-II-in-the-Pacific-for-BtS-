@@ -593,6 +593,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.ww2SingaporeSiege(iGameTurn)
 		if iGameTurn >= 28 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2JavaSurrender(iGameTurn)
+		# build 29: Padang joins the Centrifugal Offensive once Medan has fallen (AI Japan only; see the function)
+		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
+			self.ww2PadangPush(iGameTurn)
 
 		# AI follow-up movements
 		# build 25: this block needs Aparri (49,60) Japanese. It now runs on the first of turns 22 to 24 when it is,
@@ -2105,6 +2108,66 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			tJungle = (-1, -1)
 		CvUtil.pyPrint("WW2 turn %d: Java surrenders: %d Allied land units surrender, %d Dutch units withdraw into the jungle at (%d,%d), %s to Japan, 5 POWs for Japan in %s" % (iGameTurn, iLand, iWithdrawn, tJungle[0], tJungle[1], ", ".join(lNames), szWhere))
 		self.ww2MessageAll("TXT_KEY_WW2_JAVA_SURRENDER", 35, 36)
+
+	def ww2PadangPush(self, iGameTurn):
+		'Build 29 (Tigran, 19 Dec: add Padang to the Centrifugal Offensive; AI Japan only). Padang (29,42) fell in only 1 of 3 build 29 games (turn 94), since the Medan force stayed in Medan as its garrison. History: the Imperial Guards went on from Medan down Sumatra in March 1942, and the Dutch on Sumatra surrendered on 28 March. Turns 23-40, once, on the first turn Japan holds Medan (27,46) while Padang is not Japanese: (1) up to 2 Japanese Garrison \'41 (UNIT_MACHINE_GUN) move into Medan from the Japanese cities nearest it that hold at least 2 of them (each such city keeps one); (2) if Medan then still has a Japanese defender, the Japanese land units in Medan that can attack march to the hills next to Padang (28,43; else the jungle at 29,43, the first without Allied units) and Padang\'s defenses go to 0. Cost: one look at Japan\'s cities, once. Kept in the game script data.'
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_PADANG_PUSH>") != -1:
+			return
+		pMedan = gc.getMap().plot(27, 46).getPlotCity()
+		pPadang = gc.getMap().plot(29, 42).getPlotCity()
+		if pMedan.isNone() or pMedan.getOwner() != 0 or pPadang.isNone() or pPadang.getOwner() == 0:
+			return
+		pJapan = gc.getPlayer(0)
+		iGarrison = gc.getInfoTypeForString("UNIT_MACHINE_GUN")
+		lSources = []
+		(loopCity, iter) = pJapan.firstCity(False)
+		while loopCity:
+			if not (loopCity.getX() == 27 and loopCity.getY() == 46):
+				pPlot = loopCity.plot()
+				lG = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
+				lG = [u for u in lG if not u.isNone() and u.getOwner() == 0 and u.getUnitType() == iGarrison]
+				if len(lG) >= 2:
+					lSources.append((plotDistance(27, 46, loopCity.getX(), loopCity.getY()), loopCity.getName(), lG))
+			(loopCity, iter) = pJapan.nextCity(iter, False)
+		lSources.sort()
+		lFrom = []
+		iMoved = 0
+		for (iDist, szName, lG) in lSources:
+			for unit in lG[:len(lG) - 1]:
+				if iMoved >= 2: break
+				unit.setXY(27, 46, False, True, True)
+				unit.finishMoves()
+				iMoved += 1
+				lFrom.append(szName)
+			if iMoved >= 2: break
+		pPlot = pMedan.plot()
+		lUnits = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
+		lUnits = [u for u in lUnits if not u.isNone() and u.getOwner() == 0 and u.getDomainType() == DomainTypes.DOMAIN_LAND]
+		lAttack = [u for u in lUnits if u.canAttack() and u.getUnitType() != iGarrison]
+		pJapanTeam = gc.getTeam(pJapan.getTeam())
+		tStage = None
+		for (x, y) in ((28, 43), (29, 43)):
+			pStage = gc.getMap().plot(x, y)
+			if pStage.isNone() or pStage.isWater() or pStage.isCity(): continue
+			bEnemy = False
+			for j in range(pStage.getNumUnits()):
+				if pJapanTeam.isAtWar(pStage.getUnit(j).getTeam()):
+					bEnemy = True
+			if not bEnemy:
+				tStage = (x, y)
+				break
+		iMarched = 0
+		if tStage != None and len(lAttack) > 0 and len(lUnits) > len(lAttack):
+			for unit in lAttack:
+				unit.setXY(tStage[0], tStage[1], False, True, True)
+				unit.finishMoves()
+				iMarched += 1
+			pPadang.changeDefenseDamage(100)
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_PADANG_PUSH>")
+		if tStage == None:
+			tStage = (-1, -1)
+		CvUtil.pyPrint("WW2 turn %d: Padang push: %d Garrisons to Medan (from %s), %d units march from Medan to (%d,%d) next to Padang" % (iGameTurn, iMoved, ", ".join(lFrom), iMarched, tStage[0], tStage[1]))
 
 	def ww2ManilaPush(self, iGameTurn):
 		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'
