@@ -8282,7 +8282,12 @@ def applyInternment(argsList):
 WW2_PIPS_RADAR = (100, 100)
 WW2_PIPS_KISKA = (101, 100)
 WW2_PIPS_TAG = "<WW2_PIPS="
-WW2_PIPS_SIGN = "* * * ?"
+# Build 29 (Tigran, 19 Dec): plain "* * *", like a radar sign of 3 ships, so it shows nothing of whether the
+# pips are real. The radar refresh that runs right after the event (CvEventInterface.radarSigns) leaves the
+# tile listed in the game script data as <WW2_PIPS_SIGN=x,y,player> alone; the choice clears the listing, so
+# the sign stays on the map until the next turn's radar refresh removes it like any old radar sign.
+WW2_PIPS_SIGN = "* * *"
+WW2_PIPS_SIGN_TAG = "<WW2_PIPS_SIGN="
 # Test only (Tigran, 19 Dec): set by ww2TestPips from the Python console, never by the game. (bReal, iChoice):
 # the 50/50 roll forced, and for an AI owner the choice forced (0 = the AI picks at random as usual).
 WW2_PIPS_TEST = None
@@ -8300,6 +8305,13 @@ def ww2TestPips(iReal, iChoice=0):
 	WW2_PIPS_TEST = (iReal != 0, iChoice)
 	gc.getPlayer(iOwner).trigger(iTrigger)
 	return "Pips test fired for player %d (%s)" % (iOwner, gc.getPlayer(iOwner).getCivilizationShortDescription(0))
+
+def ww2PipsClearSignTag(szData):
+	i = szData.find(WW2_PIPS_SIGN_TAG)
+	if i == -1:
+		return szData
+	j = szData.find(">", i)
+	return szData[:i] + szData[j + 1:]
 
 def canTriggerPips(argsList):
 	kTriggeredData = argsList[0]
@@ -8333,6 +8345,7 @@ def canTriggerPips(argsList):
 	if lWater:
 		pPlot = lWater[gc.getGame().getSorenRandNum(len(lWater), "Pips sign")]
 		CyEngine().addSign(pPlot, kTriggeredData.ePlayer, WW2_PIPS_SIGN)
+		gc.getGame().setScriptData(ww2PipsClearSignTag(gc.getGame().getScriptData()) + "%s%d,%d,%d>" % (WW2_PIPS_SIGN_TAG, pPlot.getX(), pPlot.getY(), kTriggeredData.ePlayer))
 	return True
 
 def applyPips1(argsList):
@@ -8479,11 +8492,8 @@ def ww2PipsSinkTransport(iTeam, bEnemy):
 def ww2ResolvePips(iPlayer, iChoice):
 	pPlayer = gc.getPlayer(iPlayer)
 	iTeam = pPlayer.getTeam()
-	engine = CyEngine()
-	for i in range(engine.getNumSigns() - 1, -1, -1):
-		pSign = engine.getSignByIndex(i)
-		if int(pSign.getPlayerType()) == iPlayer and pSign.getCaption() == WW2_PIPS_SIGN:
-			engine.removeSign(pSign.getPlot(), iPlayer)
+	# The sign stays for the player to look at; from now on the radar refresh treats it as an old radar sign.
+	gc.getGame().setScriptData(ww2PipsClearSignTag(gc.getGame().getScriptData()))
 	global WW2_PIPS_TEST
 	bReal = gc.getGame().getSorenRandNum(2, "Pips real") == 0
 	if WW2_PIPS_TEST is not None:

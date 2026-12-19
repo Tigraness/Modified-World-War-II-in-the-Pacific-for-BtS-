@@ -60,12 +60,20 @@ def radarSigns(argsList):
 		lOld = []
 		lOwn = []
 		lShown = []
+		# Build 29: the Battle of the Pips sign (CvRandomEventInterface) is placed just before this refresh and
+		# its tile is listed in the game script data until the choice is made; it is kept like an own sign.
+		szGame = gc.getGame().getScriptData()
+		iPips = szGame.find("<WW2_PIPS_SIGN=")
+		if iPips != -1:
+			lPips = szGame[iPips + 15:szGame.find(">", iPips)].split(",")
+			if len(lPips) == 3 and int(lPips[2]) == iPlayer:
+				lOwn.append((int(lPips[0]), int(lPips[1])))
 		for i in range(engine.getNumSigns()):
 			pSign = engine.getSignByIndex(i)
 			if int(pSign.getPlayerType()) != iPlayer:
 				continue
 			pPlot = pSign.getPlot()
-			if isRadarCaption(pSign.getCaption()):
+			if isRadarCaption(pSign.getCaption()) and (pPlot.getX(), pPlot.getY()) not in lOwn:
 				lOld.append((pPlot.getX(), pPlot.getY()))
 			else:
 				lOwn.append((pPlot.getX(), pPlot.getY()))
