@@ -14,8 +14,16 @@ Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
    Without -Save: you load a save from the game's menu (Single Player, Load Game).
    Either way, once the save is loaded the mod reads and deletes autorun.txt and starts the Ctrl+A
    autoplay by itself (CvWWIIEventManager.ww2CheckAutorun).
-4. Waits for "done <turn>" in autorun_status.txt, then for the autosave of that turn.
-5. Closes the game it started (never one that was already running), copies the Logs folder, the
+4. Waits for the run to end: "done <turn>" in autorun_status.txt (target turn reached, or a Ctrl+A or
+   Pause stop), "over <turn>" (a victory or the time limit), the game closing, or a timeout.
+5. Final save (Dec 2026, Tigran: "the autorun must always end with the save"): the mod saves the game
+   itself to Saves\single\autorun-work\ (the "final=" line of autorun.txt, CyGame.ww2SaveGame in the
+   DLL) when the run is done or over, every 10 turns on the way, and whenever this script asks
+   (autorun_save.txt, written when the run ends any other way while the game still runs). The script
+   waits for that save before it closes the game. If the mod could not save (an older DLL, a frozen
+   or closed game), the newest save of the run is kept instead: the mod's last 10-turn save or the
+   game's own autosave.
+6. Closes the game it started (never one that was already running), copies the Logs folder, the
    final save and a log summary into My Games\Beyond the Sword\Autoruns\<time> T<from>-T<to>\,
    and puts the final save in Saves\single as "Autorun T<from>-T<to> <time>".
 
@@ -73,6 +81,8 @@ param(
     [int]$TimeoutMinutes = 30,
     # My Games\Beyond the Sword; found automatically when left out
     [string]$UserDir = '',
+    # How long to wait for the mod's final save once the run has ended (a late game saves in seconds)
+    [int]$SaveMinutes = 10,
     # Leave the game running at the end instead of closing it
     [switch]$LeaveGameOpen,
     # Save to load with nobody at the PC: a full path, or a name in Saves\single (extension optional)
@@ -140,6 +150,10 @@ $AutoDir = Join-Path $SingleDir 'auto'
 $VirtualModDir = Join-Path $env:LOCALAPPDATA ('VirtualStore\' + $ModDir.Substring(3))
 $RequestFile = Join-Path $ModDir 'autorun.txt'
 $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualModDir 'autorun_status.txt'))
+# Dec 2026, final save: the mod saves the run to $ModSave; this file asks it for a save now
+$AskFiles = @((Join-Path $ModDir 'autorun_save.txt'), (Join-Path $VirtualModDir 'autorun_save.txt'))
+$WorkDir = Join-Path $SingleDir 'autorun-work'
+$ModSave = $null
 
 # --- how far -----------------------------------------------------------------------------------
 if ($StartSave) {
@@ -218,8 +232,13 @@ if (-not $cheat -or $cheat -eq '0') { Write-Warning 'CheatCode is not set in Civ
 if ((Get-IniValue 'HidePythonExceptions') -eq '0') { Write-Warning 'HidePythonExceptions = 0: a Python error popup would pause the run until someone clicks it.' }
 
 # --- start -------------------------------------------------------------------------------------
-foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
+foreach ($f in $StatusFiles + $AskFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
 if ($SavePath) { $Request = @($Request) + "load=$SavePath" }
+if (-not $StartSave) {
+    if (-not (Test-Path -LiteralPath $WorkDir)) { New-Item -ItemType Directory -Path $WorkDir | Out-Null }
+    $ModSave = Join-Path $WorkDir ('Autorun {0:yyyy-MM-dd HHmmss}.CivBeyondSwordSave' -f (Get-Date))
+    $Request = @($Request) + "final=$ModSave"
+}
 if ($Test) { $Request = @($Request) + "test=$Test" }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
@@ -245,6 +264,18 @@ foreach ($f in $oldLogs) { Remove-Item -LiteralPath $f.FullName }
 if ($oldLogs.Count) { Write-Step "Emptied $($oldLogs.Count) WW2 log(s) from earlier runs" }
 
 $knownTarget = if ($TargetTurn -gt 0) { $TargetTurn } elseif ($NewGame) { 22 + $Turns } else { 0 }
+# Dec 2026: the game ends at the scenario's last turn (GameTurn + MaxTurns in its map, 22 + 194 = 216, the
+# Jan 1950 time limit) and the autoplay target is cut to it (CvGame::setWW2AutoPlayTurn). The run of
+# 18 Dec 2026 asked for turn 240, so AutoSaveInterval was 240 and the game, over at 216, never autosaved.
+$mapText = [IO.File]::ReadAllText((Join-Path $ModDir ('PrivateMaps\' + $ScenarioName)))
+if ($mapText -match '(?m)^\s*GameTurn=(\d+)' ) { $mapStart = [int]$Matches[1] } else { $mapStart = 0 }
+if ($mapStart -gt 0 -and $mapText -match '(?m)^\s*MaxTurns=(\d+)' -and [int]$Matches[1] -gt 0) {
+    $lastTurn = $mapStart + [int]$Matches[1]
+    if ($knownTarget -gt $lastTurn) {
+        Write-Step "The game ends at turn $lastTurn, so the run ends there (asked for turn $knownTarget)"
+        $knownTarget = $lastTurn
+    }
+}
 $iniText = [IO.File]::ReadAllText($UserIni)
 $newIni = $iniText
 if ($knownTarget -gt 0 -and $iniText -match '(?m)^[ \t]*AutoSaveInterval[ \t]*=') {
@@ -310,7 +341,7 @@ function Get-StatusTime {
     return Get-Date
 }
 
-$result = $null; $fromTurn = 0; $doneTurn = 0
+$result = $null; $fromTurn = 0; $doneTurn = 0; $endSeen = Get-Date
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''; $lastRestore = Get-Date
 try {
@@ -352,7 +383,9 @@ while ($true) {
     # the first line may be "loading <save>" (-Save), so look for the started line
     foreach ($line in $status) { if ($line -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] } }
     if ($last -like 'failed*') { $result = 'failed'; break }
-    if ($last -match '^done (\d+)') { $result = 'done'; $doneTurn = [int]$Matches[1]; break }
+    # any line, not only the last: the mod's "save <turn> end" can follow "done" within a frame
+    $endLine = @($status -match '^(done|over) \d+') | Select-Object -Last 1
+    if ($endLine -match '^(done|over) (\d+)') { $result = $Matches[1]; $doneTurn = [int]$Matches[2]; $endSeen = Get-Date; break }
     if ($last -match '^saved (\d+)') { $result = 'saved'; $fromTurn = [int]$Matches[1]; break }
 
     $newest = Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
@@ -381,9 +414,53 @@ while ($true) {
 }
 
 # --- final save --------------------------------------------------------------------------------
-$finalSave = $null
-if ($result -eq 'done') {
-    $doneTime = Get-StatusTime
+$finalSave = $null; $finalTurn = 0; $finalFrom = ''
+# The mod's own save of the file named by "final=" (the engine may add the extension once more, or
+# put a bare name in Saves; a file is only taken once it was written during this run)
+function Find-ModSave {
+    if (-not $ModSave) { return $null }
+    $base = [IO.Path]::GetFileNameWithoutExtension($ModSave)
+    $c = @(foreach ($p in @($ModSave, ($ModSave + '.CivBeyondSwordSave'))) {
+        if (Test-Path -LiteralPath $p -PathType Leaf) { Get-Item -LiteralPath $p } })
+    if (-not $c.Count) {
+        $c = @(Get-ChildItem -LiteralPath (Join-Path $UserDir 'Saves') -Recurse -File -Filter ($base + '*') -ErrorAction SilentlyContinue)
+    }
+    $c | Where-Object { $_.LastWriteTime -ge $t0 } | Sort-Object LastWriteTime | Select-Object -Last 1
+}
+if ($ModSave -and $fromTurn -gt 0 -and $result -ne 'failed') {
+    Write-Step "Run ended ($result); waiting for the mod's final save"
+    $waitUntil = (Get-Date).AddMinutes($SaveMinutes)
+    $asked = $false; $prevSize = -1
+    while ((Get-Date) -lt $waitUntil) {
+        $st = @(Get-Status)
+        if (@($st -match '^over \d+').Count) { if ($result -eq 'done') { $result = 'over' } }
+        $fin = @($st -match '^save \d+ (end|over|asked)') | Select-Object -Last 1
+        if ($fin) {
+            $file = Find-ModSave
+            if ($file -and $file.Length -eq $prevSize -and $file.Length -gt 0) {
+                $finalSave = $file; $finalFrom = 'mod'
+                if ($fin -match '^save (\d+) (\S+)') { $finalTurn = [int]$Matches[1]; Write-Step "The mod saved turn $finalTurn ($($Matches[2]))" }
+                break
+            }
+            if ($file) { $prevSize = $file.Length }
+        } else {
+            if (@($st -match '^nosave \d+ \S+ the DLL').Count) { Write-Warning 'The DLL has no ww2SaveGame (an older CvGameCoreDLL.dll): no save from the mod.'; break }
+            if (-not (Get-OurGame).Count) { Write-Warning 'The game is no longer running, so it cannot save now.'; break }
+            # done or over: the mod saves on its next frame by itself; any other ending: ask it,
+            # and ask after a minute in any case
+            if (-not $asked -and (($result -ne 'done' -and $result -ne 'over') -or ((Get-Date) - $endSeen).TotalSeconds -gt 60)) {
+                Set-Content -LiteralPath $AskFiles[0] -Value ('save ' + (Get-Date).Ticks) -Encoding Ascii
+                $asked = $true
+                Write-Step 'Asked the mod for a save of the game as it is now'
+            }
+        }
+        Start-Sleep -Seconds 3
+    }
+    foreach ($f in $AskFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
+    if (-not $finalSave) { Write-Warning "The mod's final save did not come within $SaveMinutes minutes." }
+}
+if (-not $finalSave -and $result -eq 'done') {
+    $doneTime = $endSeen.AddSeconds(-60)
     Write-Step "Autoplay reached turn $doneTurn; waiting for its autosave"
     $waitUntil = (Get-Date).AddMinutes(3)
     $prevSize = -1
@@ -396,7 +473,24 @@ if ($result -eq 'done') {
         }
         Start-Sleep -Seconds 3
     }
-    if (-not $finalSave) { Write-Warning 'No autosave of the target turn appeared (is AutoSaveInterval = 1?).' }
+    if ($finalSave) { $finalFrom = 'autosave'; $finalTurn = $doneTurn }
+    else { Write-Warning 'No autosave of the target turn appeared (is AutoSaveInterval = 1?).' }
+}
+# Last resort, whatever ended the run: the newest save written during it, the mod's last 10-turn save
+# or one of the game's autosaves, so a run never ends without a save
+if (-not $finalSave -and $fromTurn -gt 0 -and $result -ne 'saved') {
+    $cands = @(@(Find-ModSave) + @(Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -ErrorAction SilentlyContinue |
+        Where-Object { $_.LastWriteTime -ge $t0 })) | Where-Object { $_ }
+    $finalSave = $cands | Sort-Object LastWriteTime | Select-Object -Last 1
+    if ($finalSave) {
+        $mine = Find-ModSave
+        if ($mine -and $mine.FullName -eq $finalSave.FullName) {
+            $finalFrom = 'mod (last 10-turn save)'
+            $s = @(@(Get-Status) -match '^save \d+') | Select-Object -Last 1
+            if ($s -match '^save (\d+)') { $finalTurn = [int]$Matches[1] }
+        } else { $finalFrom = 'autosave' }
+        Write-Warning "Kept the newest save of the run instead: $($finalSave.Name) ($finalFrom$(if ($finalTurn) { ", turn $finalTurn" }))"
+    } else { Write-Warning 'No save at all was written during this run.' }
 }
 # -StartSave: the game saves its first turn by itself as AutoSave_Initial_<date> (CvGame::update)
 if ($result -eq 'saved') {
@@ -415,7 +509,7 @@ if ($result -eq 'saved') {
 }
 
 # --- close the game --------------------------------------------------------------------------
-$keepOpen = $LeaveGameOpen -or ($result -ne 'done' -and $result -ne 'saved' -and $result -notlike 'game*')
+$keepOpen = $LeaveGameOpen -or ($result -ne 'done' -and $result -ne 'over' -and $result -ne 'saved' -and $result -notlike 'game*')
 if ($keepOpen) {
     $open = Get-OurGame
     if ($open.Count) {
@@ -444,13 +538,14 @@ if (Test-Path -LiteralPath $RequestFile) {
     Write-Step 'autorun.txt was never read by the game; removed it.'
 }
 
-$label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } elseif ($result -eq 'saved') { "T$fromTurn start" } else { 'unfinished' }
+$label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } elseif ($result -eq 'saved') { "T$fromTurn start" } elseif ($finalTurn) { "T$fromTurn-T$finalTurn unfinished" } else { 'unfinished' }
 $runDir = Join-Path $UserDir ('Autoruns\{0:yyyy-MM-dd HHmm} {1}' -f $t0, $label)
 New-Item -ItemType Directory -Path $runDir -Force | Out-Null
 Copy-Item -Path (Join-Path $LogsDir '*') -Destination (New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force) -Recurse -ErrorAction SilentlyContinue
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination $runDir } }
 Set-Content -LiteralPath (Join-Path $runDir 'run.txt') -Encoding Ascii -Value @(
     "request=$($Request -join '; ')", "seed=$Seed", "result=$result", "fromTurn=$fromTurn", "doneTurn=$doneTurn",
+    "finalSave=$(if ($finalSave) { $finalSave.Name } else { 'none' })", "finalTurn=$finalTurn", "finalFrom=$finalFrom",
     "started=$($t0.ToString('s'))", "ended=$((Get-Date).ToString('s'))")
 if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination $runDir
@@ -459,6 +554,10 @@ if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
 }
+# the mod's working save has been copied (or there was none): the work folder is emptied of this run's file
+$mine = Find-ModSave
+if ($mine) { Remove-Item -LiteralPath $mine.FullName -ErrorAction SilentlyContinue }
+if ((Test-Path -LiteralPath $WorkDir) -and -not @(Get-ChildItem -LiteralPath $WorkDir -Force).Count) { Remove-Item -LiteralPath $WorkDir }
 
 $py = Get-Command py -ErrorAction SilentlyContinue
 $pyArgs = @('-3', '-I')
@@ -471,4 +570,4 @@ if ($py) {
 }
 
 Write-Step "Result: $result. Run folder: $runDir"
-if ($result -ne 'done' -and $result -ne 'saved') { exit 1 }
+if ($result -ne 'done' -and $result -ne 'over' -and $result -ne 'saved') { exit 1 }

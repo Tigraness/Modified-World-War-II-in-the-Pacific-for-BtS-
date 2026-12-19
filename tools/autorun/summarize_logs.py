@@ -39,6 +39,93 @@ ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the Unit
 RE_AIRRAID_LOOSE = re.compile(r"turn\s+(\d+)\s+player\s+(\d+)\s+(hangar|port)\s+raid(?:.*?\bon\s+(.+?)\s+\()?(?:.*?:\s+(intercepted|no target|destroyed|sunk|damaged|miss)\b)?", re.I)
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
+# Dec 2026: the victory report at the top. The mod writes one "WW2 game over" line to PythonDbg.log when the
+# game ends (CvWWIIEventManager.ww2LogGameOver); without it, the victory cities of the last logged turn are counted.
+RE_VICTORY = re.compile(r"Victory!\s+Team (\d+) achieves an? (.+?) [Vv]ictory")  # the game's own line (CvEventManager.onVictory)
+RE_GAMEOVER = re.compile(r"WW2 game over turn (\d+) \| winner (-?\d+) (.*?) \| victory (\S+) \| victory cities Japan side (\d+) Allied side (\d+) India (\d+) of (\d+)")
+JAPANESE_SIDE = ("0", "8")                      # Japan and Siam, as the mod's victory checks count them
+ALLIED_SIDE = ("1", "2", "3", "4", "5", "7")    # America, Commonwealth, Nationalist China, Netherlands, Russia, Communist China
+INDIA = "6"
+TIME_LIMIT_TURN = 216                           # January 1950
+WINNER_TEAMS = {"0": "Japan", "1": "the Allies (the United States team)", "6": "India"}
+
+
+def turn_date(turn):
+    """Game date of a turn as the map shows it (two turns a month, turn 22 = Early Dec 1941), as CvGame::ww2DateText."""
+    half = (1941 * 12 + 11) * 2 + (turn - 22)
+    months = max(half, 0) // 2
+    return "%s %s %d" % ("Early" if half % 2 == 0 else "Late",
+                         "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[months % 12], months // 12)
+
+
+def victory_report(dbg, owners):
+    """The lines that open the summary: who won and how, or that nobody won, with the victory-city tally.
+
+    From the mod's "WW2 game over" line (Dec 2026); for older runs from the game's own "Victory! Team N
+    achieves a <kind> victory" line, with the tally of the last turn in WW2_Objectives.log.
+    """
+    over = victory = None
+    for line in dbg:
+        m = RE_GAMEOVER.search(line)
+        if m:
+            over = m
+        m = RE_VICTORY.search(line)
+        if m:
+            victory = m
+    tally = None  # (turn, japan, allies, india, others, total)
+    if over:
+        jap, ally, india, total = int(over.group(5)), int(over.group(6)), int(over.group(7)), int(over.group(8))
+        tally = (int(over.group(1)), jap, ally, india, total - jap - ally - india, total)
+    elif owners:
+        last = max(max(hist) for hist in owners.values())
+        count = collections.Counter()
+        for hist in owners.values():
+            if last in hist:
+                o = hist[last][0]
+                count["j" if o in JAPANESE_SIDE else "a" if o in ALLIED_SIDE else "i" if o == INDIA else "o"] += 1
+        tally = (last, count["j"], count["a"], count["i"], count["o"], sum(count.values()))
+
+    if over:
+        winner, kind = over.group(2), {"VICTORY_TIME": "Time", "VICTORY_CONQUEST": "Conquest", "NO_VICTORY": ""}.get(over.group(4), over.group(4))
+        turn = int(over.group(1))
+    elif victory:
+        winner, kind, turn = victory.group(1), victory.group(2).strip(), None
+    else:
+        winner, kind, turn = None, None, None
+    if turn is None and tally and kind is not None:
+        turn = tally[0] + 1  # the game ends at the start of the turn after the last logged one
+    held = {"0": 1, "1": 2, "6": 3}  # winner team -> its place in tally
+
+    lines = []
+    if kind is None:
+        if tally and tally[0] >= TIME_LIMIT_TURN - 1:
+            lines.append("**No victory recorded: the run reached the time limit (turn %d), but its logs name no winner.**" % TIME_LIMIT_TURN)
+        elif tally:
+            lines.append("**No victory: the game was still going when the run ended (last logged turn %d, %s).**" % (tally[0], turn_date(tally[0])))
+        else:
+            lines.append("**Victory: unknown.** No victory line in PythonDbg.log and no WW2_Objectives.log (logging off?).")
+            return lines
+    elif kind == "":
+        lines.append("**No victory: the time limit was reached at turn %d (%s) with no winner, a tie on victory cities.**" % (turn, turn_date(turn)))
+    else:
+        name = WINNER_TEAMS.get(winner, "Team %s" % winner)
+        when = "at turn %d (%s)" % (turn, turn_date(turn))
+        n = tally[held[winner]] if tally and winner in held else None
+        of = tally[5] if tally else 20
+        if kind == "Conquest":
+            lines.append("**%s won by capturing all %d victory cities %s.**" % (name, of, when))
+        elif kind == "Time":
+            if n is not None:
+                lines.append("**%s won a Time victory %s, holding %d of %d victory cities.**" % (name, when, n, of))
+            else:
+                lines.append("**%s won a Time victory %s.**" % (name, when))
+        else:
+            lines.append("**%s won a %s victory %s.**" % (name, kind, when))
+    if tally:
+        lines.append("")
+        src = "at the end of the game" if over else "at the last logged turn, %d (%s)" % (tally[0], turn_date(tally[0]))
+        lines.append("Victory cities %s: Japan side %d, Allied side %d, India %d, others %d (of %d)." % ((src,) + tally[1:]))
+    return lines
 
 
 def scenario_names():
@@ -132,11 +219,7 @@ def main():
 
     w("# Run summary: %s" % os.path.abspath(folder))
     w("")
-    if turns:
-        w("Turns in the production log: %d to %d." % (min(turns), max(turns)))
-        w("")
-
-    # build 21: victory cities and Guadalcanal (WW2_Objectives.log, one line per victory city per turn)
+    # Dec 2026 (Tigran: the file should start with a victory report): who won and how, or the tally
     obj = read_lines(folder, "WW2_Objectives.log")
     owners = collections.defaultdict(dict)  # (x, y) -> {turn: (owner, name, date, city)}
     for line in obj or []:
@@ -144,6 +227,14 @@ def main():
         if m:
             t = int(m.group(1))
             owners[(int(m.group(4)), int(m.group(5)))][t] = (m.group(6), m.group(7).strip(), m.group(2), m.group(3))
+    for line in victory_report(dbg, owners):
+        w(line)
+    w("")
+    if turns:
+        w("Turns in the production log: %d to %d." % (min(turns), max(turns)))
+        w("")
+
+    # build 21: victory cities and Guadalcanal (WW2_Objectives.log, one line per victory city per turn; read above)
     if obj is None:
         w("Guadalcanal at the end: unknown (WW2_Objectives.log not found; it needs the build 21 DLL and logging on).")
     elif GUADALCANAL not in owners:

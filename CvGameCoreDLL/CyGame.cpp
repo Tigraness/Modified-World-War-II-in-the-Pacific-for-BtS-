@@ -557,6 +557,17 @@ void CyGame::setWW2AutoPlayTurn(int iTurn)
 		m_pGame->setWW2AutoPlayTurn(iTurn);
 }
 
+// WW2 autorun: saves the game to szFile (a full path) through the engine, as the game's own saves do
+bool CyGame::ww2SaveGame(std::string szFile)
+{
+	if (m_pGame == NULL || szFile.empty())
+	{
+		return false;
+	}
+	m_pGame->ww2SaveGame(CvString(szFile));
+	return true;
+}
+
 bool CyGame::isScoreDirty() const
 {
 	return m_pGame ? m_pGame->isScoreDirty() : false;
