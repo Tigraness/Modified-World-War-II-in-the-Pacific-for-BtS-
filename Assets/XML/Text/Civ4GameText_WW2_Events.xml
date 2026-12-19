@@ -1045,6 +1045,70 @@
 		<Spanish>Commission the Shinano.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_PIPS</Tag>
+		<English>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</English>
+		<French>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</French>
+		<German>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</German>
+		<Italian>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</Italian>
+		<Spanish>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PIPS_1</Tag>
+		<English>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</English>
+		<French>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</French>
+		<German>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</German>
+		<Italian>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</Italian>
+		<Spanish>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PIPS_2</Tag>
+		<English>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</English>
+		<French>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</French>
+		<German>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</German>
+		<Italian>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</Italian>
+		<Spanish>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PIPS_IGNORE_RIGHT</Tag>
+		<English>Battle of the Pips: the radar contacts off Kiska were ghosts. %s1 kept calm, and Kiska gets a Garrison with Medic I.</English>
+		<French>Battle of the Pips: the radar contacts off Kiska were ghosts. %s1 kept calm, and Kiska gets a Garrison with Medic I.</French>
+		<German>Battle of the Pips: the radar contacts off Kiska were ghosts. %s1 kept calm, and Kiska gets a Garrison with Medic I.</German>
+		<Italian>Battle of the Pips: the radar contacts off Kiska were ghosts. %s1 kept calm, and Kiska gets a Garrison with Medic I.</Italian>
+		<Spanish>Battle of the Pips: the radar contacts off Kiska were ghosts. %s1 kept calm, and Kiska gets a Garrison with Medic I.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY</Tag>
+		<English>Battle of the Pips: %s1 ignored the radar contacts off Kiska, and nothing came of them.</English>
+		<French>Battle of the Pips: %s1 ignored the radar contacts off Kiska, and nothing came of them.</French>
+		<German>Battle of the Pips: %s1 ignored the radar contacts off Kiska, and nothing came of them.</German>
+		<Italian>Battle of the Pips: %s1 ignored the radar contacts off Kiska, and nothing came of them.</Italian>
+		<Spanish>Battle of the Pips: %s1 ignored the radar contacts off Kiska, and nothing came of them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PIPS_IGNORE_WRONG</Tag>
+		<English>Battle of the Pips: the radar contacts off Kiska were real! %s1 ignored them, and %s2 landed and took Kiska.</English>
+		<French>Battle of the Pips: the radar contacts off Kiska were real! %s1 ignored them, and %s2 landed and took Kiska.</French>
+		<German>Battle of the Pips: the radar contacts off Kiska were real! %s1 ignored them, and %s2 landed and took Kiska.</German>
+		<Italian>Battle of the Pips: the radar contacts off Kiska were real! %s1 ignored them, and %s2 landed and took Kiska.</Italian>
+		<Spanish>Battle of the Pips: the radar contacts off Kiska were real! %s1 ignored them, and %s2 landed and took Kiska.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PIPS_FIRE_RIGHT</Tag>
+		<English>Battle of the Pips: the radar contacts off Kiska were real! %s1 opened fire in the fog and hit %d2 enemy ships.</English>
+		<French>Battle of the Pips: the radar contacts off Kiska were real! %s1 opened fire in the fog and hit %d2 enemy ships.</French>
+		<German>Battle of the Pips: the radar contacts off Kiska were real! %s1 opened fire in the fog and hit %d2 enemy ships.</German>
+		<Italian>Battle of the Pips: the radar contacts off Kiska were real! %s1 opened fire in the fog and hit %d2 enemy ships.</Italian>
+		<Spanish>Battle of the Pips: the radar contacts off Kiska were real! %s1 opened fire in the fog and hit %d2 enemy ships.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PIPS_FIRE_WRONG</Tag>
+		<English>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</English>
+		<French>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</French>
+		<German>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</German>
+		<Italian>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</Italian>
+		<Spanish>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_INTERNMENT</Tag>
 		<English>On 19 February 1942 President Roosevelt signed Executive Order 9066, letting the Army bar &quot;any or all persons&quot; from military areas on the West Coast. It was used against one group: about 120,000 people of Japanese ancestry, most of them American citizens, were ordered from their homes. While inland camps were built, they were held in makeshift assembly centers; at the Tanforan racetrack near San Francisco, families slept in horse stalls. Five days later Canada ordered everyone of Japanese origin away from the coast of British Columbia, and Australia had already interned almost every Japanese resident. No act of espionage or sabotage by a Japanese American on the West Coast was ever documented.</English>
 		<French>On 19 February 1942 President Roosevelt signed Executive Order 9066, letting the Army bar &quot;any or all persons&quot; from military areas on the West Coast. It was used against one group: about 120,000 people of Japanese ancestry, most of them American citizens, were ordered from their homes. While inland camps were built, they were held in makeshift assembly centers; at the Tanforan racetrack near San Francisco, families slept in horse stalls. Five days later Canada ordered everyone of Japanese origin away from the coast of British Columbia, and Australia had already interned almost every Japanese resident. No act of espionage or sabotage by a Japanese American on the West Coast was ever documented.</French>

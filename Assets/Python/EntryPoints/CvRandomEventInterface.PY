@@ -8273,6 +8273,172 @@ def applyInternment(argsList):
 				lNames.append(city.getName())
 	CvUtil.pyPrint("WW2 turn %d: Internment: player %d gets a POW Barracks in %s" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer, ", ".join(lNames)))
 
+# Build 29: Battle of the Pips (Tigran, 19 Dec; the US fleet off Kiska fired on radar ghosts on 26 July 1943).
+# Once per game, on one random turn from Early June 1942 (turn 34) to Early August 1943 (turn 62), the owner
+# of the Kiska radar tile (100,100), human or AI, pillaged or not, gets the popup, and a "* * * ?" sign
+# appears on a random water tile within 2 of the radar. Option 1 ignores the pips, option 2 opens fire; a
+# 50/50 roll decides whether the contacts were real. The AI picks either option at random. Cost: one
+# ownership check per player per turn in the window; the outcome runs one pass over the units once.
+WW2_PIPS_RADAR = (100, 100)
+WW2_PIPS_KISKA = (101, 100)
+WW2_PIPS_TAG = "<WW2_PIPS="
+WW2_PIPS_SIGN = "* * * ?"
+
+def canTriggerPips(argsList):
+	kTriggeredData = argsList[0]
+	iTurn = gc.getGame().getGameTurn()
+	if iTurn < 34 or iTurn > 62:
+		return False
+	pRadar = gc.getMap().plot(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1])
+	if pRadar.getOwner() != kTriggeredData.ePlayer:
+		return False
+	szTag = "<WW2_PIPS=%d,%d>" % (iTurn, kTriggeredData.ePlayer)
+	szData = gc.getGame().getScriptData()
+	if szData.find(szTag) != -1:
+		# Asked again on the turn it fired (the game may check a trigger more than once): same answer.
+		return True
+	if szData.find(WW2_PIPS_TAG) != -1:
+		return False
+	# One turn in the window, each equally likely: 1 in (turns left), so turn 62 always fires.
+	if iTurn < 62 and gc.getGame().getSorenRandNum(63 - iTurn, "Pips turn") != 0:
+		return False
+	gc.getGame().setScriptData(szData + szTag)
+	lWater = []
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			pPlot = plotXY(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1], iDX, iDY)
+			if not pPlot.isNone() and pPlot.isWater():
+				lWater.append(pPlot)
+	if lWater:
+		pPlot = lWater[gc.getGame().getSorenRandNum(len(lWater), "Pips sign")]
+		CyEngine().addSign(pPlot, kTriggeredData.ePlayer, WW2_PIPS_SIGN)
+	return True
+
+def applyPips1(argsList):
+	kTriggeredData = argsList[1]
+	iChoice = 1
+	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+		iChoice = 1 + gc.getGame().getSorenRandNum(2, "Pips AI choice")
+	ww2ResolvePips(kTriggeredData.ePlayer, iChoice)
+
+def applyPips2(argsList):
+	kTriggeredData = argsList[1]
+	iChoice = 2
+	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+		iChoice = 1 + gc.getGame().getSorenRandNum(2, "Pips AI choice")
+	ww2ResolvePips(kTriggeredData.ePlayer, iChoice)
+
+def ww2PipsGarrison(iPlayer, pPlot):
+	# Garrison '41 (Fukkaku Garrison for Japan) with Medic I.
+	szUnit = 'UNIT_MACHINE_GUN'
+	if iPlayer == 0:
+		szUnit = 'UNIT_MACHINE_GUN_2'
+	unit = ww2GiveUnit(gc.getPlayer(iPlayer), szUnit, pPlot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	iMedic = gc.getInfoTypeForString('PROMOTION_MEDIC1')
+	if iMedic >= 0:
+		unit.setHasPromotion(iMedic, True)
+
+def ww2PipsEnemy(iPlayer):
+	# The living nation at war with the radar owner whose nearest city is closest to Kiska.
+	pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	iBest = -1
+	iBestDist = 9999
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		pLoop = gc.getPlayer(iLoop)
+		if not pLoop.isAlive() or not pTeam.isAtWar(pLoop.getTeam()):
+			continue
+		(pCity, iIter) = pLoop.firstCity(False)
+		while pCity:
+			iDist = plotDistance(pCity.getX(), pCity.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
+			if iDist < iBestDist:
+				iBestDist = iDist
+				iBest = iLoop
+			(pCity, iIter) = pLoop.nextCity(iIter, False)
+	return iBest
+
+def ww2PipsDamageShips(iTeam, bEnemy):
+	# The 3 full-health ships closest to Kiska of the team (bEnemy False) or of its enemies (bEnemy True)
+	# drop to half health.
+	pTeam = gc.getTeam(iTeam)
+	lShips = []
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		pLoop = gc.getPlayer(iLoop)
+		if not pLoop.isAlive():
+			continue
+		if bEnemy and not pTeam.isAtWar(pLoop.getTeam()):
+			continue
+		if not bEnemy and pLoop.getTeam() != iTeam:
+			continue
+		(unit, iIter) = pLoop.firstUnit(False)
+		while unit:
+			if unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.getDamage() == 0:
+				lShips.append((plotDistance(unit.getX(), unit.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1]), iLoop, unit.getID()))
+			(unit, iIter) = pLoop.nextUnit(iIter, False)
+	lShips.sort()
+	for (iDist, iOwner, iID) in lShips[:3]:
+		unit = gc.getPlayer(iOwner).getUnit(iID)
+		unit.setDamage(unit.maxHitPoints() / 2, PlayerTypes.NO_PLAYER)
+	return min(3, len(lShips))
+
+def ww2ResolvePips(iPlayer, iChoice):
+	pPlayer = gc.getPlayer(iPlayer)
+	iTeam = pPlayer.getTeam()
+	engine = CyEngine()
+	for i in range(engine.getNumSigns() - 1, -1, -1):
+		pSign = engine.getSignByIndex(i)
+		if int(pSign.getPlayerType()) == iPlayer and pSign.getCaption() == WW2_PIPS_SIGN:
+			engine.removeSign(pSign.getPlot(), iPlayer)
+	bReal = gc.getGame().getSorenRandNum(2, "Pips real") == 0
+	pKiska = gc.getMap().plot(WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
+	szName = pPlayer.getCivilizationShortDescription(0)
+	if iChoice == 1 and not bReal:
+		# Right call: the pips were ghosts; Kiska gets a Garrison with Medic I.
+		if pKiska.isCity() and gc.getPlayer(pKiska.getOwner()).getTeam() == iTeam:
+			ww2PipsGarrison(pKiska.getOwner(), pKiska)
+			szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT", (szName,))
+		else:
+			szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
+	elif iChoice == 1:
+		# Wrong call: the contacts were real and the nearest enemy lands on Kiska.
+		iEnemy = ww2PipsEnemy(iPlayer)
+		if iEnemy < 0 or not pKiska.isCity():
+			szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
+		else:
+			pEnemy = gc.getPlayer(iEnemy)
+			pEnemyTeam = gc.getTeam(pEnemy.getTeam())
+			if pEnemyTeam.isAtWar(gc.getPlayer(pKiska.getOwner()).getTeam()):
+				# Land units in the city are taken prisoner; ships and planes leave for the nearest valid tile.
+				lUnits = []
+				for i in range(pKiska.getNumUnits()):
+					lUnits.append(pKiska.getUnit(i))
+				for unit in lUnits:
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and pEnemyTeam.isAtWar(unit.getTeam()):
+						unit.kill(False, iEnemy)
+				pEnemy.acquireCity(pKiska.getPlotCity(), False, True)
+				lUnits = []
+				for i in range(pKiska.getNumUnits()):
+					lUnits.append(pKiska.getUnit(i))
+				for unit in lUnits:
+					if pEnemyTeam.isAtWar(unit.getTeam()):
+						unit.jumpToNearestValidPlot()
+			if pKiska.isCity() and pKiska.getOwner() == iEnemy:
+				ww2PipsGarrison(iEnemy, pKiska)
+				szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_WRONG", (szName, pEnemy.getCivilizationShortDescription(0)))
+			else:
+				szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
+	elif bReal:
+		# Right call: the 3 closest unhurt enemy ships are hit.
+		iCount = ww2PipsDamageShips(iTeam, True)
+		szMsg = localText.getText("TXT_KEY_WW2_PIPS_FIRE_RIGHT", (szName, iCount))
+	else:
+		# Wrong call: shooting at ghosts in the fog, 3 of its own side's closest ships are hit.
+		iCount = ww2PipsDamageShips(iTeam, False)
+		szMsg = localText.getText("TXT_KEY_WW2_PIPS_FIRE_WRONG", (szName, iCount))
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iLoop).isAlive() and gc.getPlayer(iLoop).isHuman():
+			CyInterface().addMessage(iLoop, True, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_YELLOW"), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1], True, True)
+	CvUtil.pyPrint("WW2 turn %d: Pips: player %d choice %d real %d: %s" % (gc.getGame().getGameTurn(), iPlayer, iChoice, int(bReal), szMsg))
+
 def canTriggerMidgetSydney(argsList):
 	kTriggeredData = argsList[0]
 	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer == 0 or not ww2JapanIsAI():
