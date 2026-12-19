@@ -973,6 +973,70 @@
 		<Spanish>Fighter Planes</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_USSR_1</Tag>
+		<English>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</English>
+		<French>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</French>
+		<German>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</German>
+		<Italian>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</Italian>
+		<Spanish>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_1</Tag>
+		<English>Send more supplies to the Soviet Union.</English>
+		<French>Send more supplies to the Soviet Union.</French>
+		<German>Send more supplies to the Soviet Union.</German>
+		<Italian>Send more supplies to the Soviet Union.</Italian>
+		<Spanish>Send more supplies to the Soviet Union.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_2</Tag>
+		<English>Not this time.</English>
+		<French>Not this time.</French>
+		<German>Not this time.</German>
+		<Italian>Not this time.</Italian>
+		<Spanish>Not this time.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_USSR_ARRIVES</Tag>
+		<English>New Lend-Lease supplies have arrived in the Soviet Union.</English>
+		<French>New Lend-Lease supplies have arrived in the Soviet Union.</French>
+		<German>New Lend-Lease supplies have arrived in the Soviet Union.</German>
+		<Italian>New Lend-Lease supplies have arrived in the Soviet Union.</Italian>
+		<Spanish>New Lend-Lease supplies have arrived in the Soviet Union.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_TRIGGER_LEND_LEASE_USSR_ARRIVES_1</Tag>
+		<English>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</English>
+		<French>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</French>
+		<German>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</German>
+		<Italian>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</Italian>
+		<Spanish>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_ARRIVES_1</Tag>
+		<English>Fighter Planes</English>
+		<French>Fighter Planes</French>
+		<German>Fighter Planes</German>
+		<Italian>Fighter Planes</Italian>
+		<Spanish>Fighter Planes</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_ARRIVES_2</Tag>
+		<English>Jeeps and Trucks</English>
+		<French>Jeeps and Trucks</French>
+		<German>Jeeps and Trucks</German>
+		<Italian>Jeeps and Trucks</Italian>
+		<Spanish>Jeeps and Trucks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MEMORY_REFUSED_HELP</Tag>
+		<English>"You refused to help us during wartime!"</English>
+		<French>"You refused to help us during wartime!"</French>
+		<German>"You refused to help us during wartime!"</German>
+		<Italian>"You refused to help us during wartime!"</Italian>
+		<Spanish>"You refused to help us during wartime!"</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_MAGIC</Tag>
 		<English>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</English>
 		<French>[TAB]Although U.S. cryptologists had succeeded in breaking the Japanese diplomatic ciphers prior to Pearl Harbor, little progress had been made on the most important Japanese Navy code, JN-25. The decryption effort suffered a major setback in December 1941 when Japan introduced an entirely new system just before launching its Centrifugal Offensive.[PARAGRAPH:1]By the end of April 1942, enough new progress had been made that the Americans were decoding IJN messages within six hours of their original transmission. This gave U.S. commanders priceless intelligence on Japanese carrier movements and provided sufficient warning to mount a defense at Coral Sea and Midway.</French>

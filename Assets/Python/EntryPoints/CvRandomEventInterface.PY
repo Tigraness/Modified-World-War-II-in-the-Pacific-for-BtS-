@@ -8093,8 +8093,91 @@ def canTriggerLendLeaseChina(argsList):
 def applyLendLeaseChina(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
-	
+	ww2LendLeaseMemory(3, kTriggeredData.ePlayer, True)
 	gc.getPlayer(3).trigger(gc.getInfoTypeForString("EVENTTRIGGER_LEND_LEASE_CHINA_ARRIVES"))
+
+def applyLendLeaseChinaRefused(argsList):
+	ww2LendLeaseMemory(3, argsList[1].ePlayer, False)
+
+
+###### Lend Lease to the Soviet Union (build 29) ######
+# A copy of Lend Lease to China: America's player is asked, 500 gold sends a shipment, and the USSR picks
+# fighters (flown in over Alaska and Siberia: they appear in the Soviet city nearest Alaska) or jeeps and trucks
+# (Motorized Infantry, shipped to Vladivostok). For China and the USSR alike, sending gives the receiver a
+# "You gave us help." memory of America and refusing a "You refused to help us during wartime!" memory
+# (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at WW2_LEND_LEASE_MEMORY_MAX.
+# How often it comes: iWeight of EVENTTRIGGER_LEND_LEASE_USSR in CIV4EventTriggerInfos.xml (200, like China).
+
+WW2_LEND_LEASE_MEMORY_MAX = 3
+WW2_LEND_LEASE_PLANE_CITIES = ((75, 113), (83, 101))	# Magadan, Petropavlovsk
+WW2_LEND_LEASE_TRUCK_CITIES = ((60, 87), (62, 95))	# Vladivostok, Khabarovsk
+
+def ww2LendLeaseMemory(iReceiver, iGiver, bHelped):
+	pReceiver = gc.getPlayer(iReceiver)
+	if iGiver < 0 or not pReceiver.isAlive():
+		return
+	if bHelped:
+		eMemory = MemoryTypes.MEMORY_GIVE_HELP
+	else:
+		eMemory = MemoryTypes.MEMORY_REFUSED_HELP
+	if pReceiver.AI_getMemoryCount(iGiver, eMemory) < WW2_LEND_LEASE_MEMORY_MAX:
+		pReceiver.AI_changeMemoryCount(iGiver, eMemory, 1)
+	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: player %d %s player %d" % (gc.getGame().getGameTurn(), iGiver, ("helped", "refused")[not bHelped], iReceiver))
+
+def canTriggerLendLeaseUSSR(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 1:
+		return False
+	if not gc.getPlayer(5).isAlive() or not gc.getPlayer(kTriggeredData.ePlayer).canTradeNetworkWith(5):
+		return False
+	return True
+
+def applyLendLeaseUSSR(argsList):
+	kTriggeredData = argsList[1]
+	ww2LendLeaseMemory(5, kTriggeredData.ePlayer, True)
+	gc.getPlayer(5).trigger(gc.getInfoTypeForString("EVENTTRIGGER_LEND_LEASE_USSR_ARRIVES"))
+
+def applyLendLeaseUSSRRefused(argsList):
+	ww2LendLeaseMemory(5, argsList[1].ePlayer, False)
+
+def ww2LendLeaseUSSRUnit(szClass, lCities, eAI):
+	pPlayer = gc.getPlayer(5)
+	iUnit = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(gc.getInfoTypeForString(szClass))
+	if iUnit < 0:
+		return
+	pCity = None
+	for (iX, iY) in lCities:
+		pPlot = gc.getMap().plot(iX, iY)
+		if pPlot.isCity() and pPlot.getOwner() == 5:
+			pCity = pPlot.getPlotCity()
+			break
+	if pCity is None:
+		pCity = pPlayer.getCapitalCity()
+	if pCity is None or pCity.isNone():
+		return
+	pPlayer.initUnit(iUnit, pCity.getX(), pCity.getY(), eAI, DirectionTypes.DIRECTION_SOUTH)
+	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: USSR gets %s at %s" % (gc.getGame().getGameTurn(), gc.getUnitInfo(iUnit).getType(), pCity.getName()))
+
+def applyLendLeaseUSSRPlanes(argsList):
+	ww2LendLeaseUSSRUnit("UNITCLASS_FIGHTER", WW2_LEND_LEASE_PLANE_CITIES, UnitAITypes.UNITAI_DEFENSE_AIR)
+
+def applyLendLeaseUSSRTrucks(argsList):
+	ww2LendLeaseUSSRUnit("UNITCLASS_MOTORIZED_INFANTRY", WW2_LEND_LEASE_TRUCK_CITIES, UnitAITypes.UNITAI_ATTACK)
+
+def ww2TestLendLease(iReceiver=5):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestLendLease(5)   (3 = China)
+	Asks America's player now. An AI America answers at once; a human America gets the popup.
+	Returns the receiver's memories of America. Does nothing unless typed by hand."""
+	if iReceiver == 5:
+		szTrigger = "EVENTTRIGGER_LEND_LEASE_USSR"
+	else:
+		iReceiver = 3
+		szTrigger = "EVENTTRIGGER_LEND_LEASE_CHINA"
+	pReceiver = gc.getPlayer(iReceiver)
+	if not gc.getPlayer(1).canTradeNetworkWith(iReceiver):
+		return "Lend-Lease test: America and player %d have no trade connection, so the event cannot fire" % iReceiver
+	gc.getPlayer(1).trigger(gc.getInfoTypeForString(szTrigger))
+	return "Lend-Lease test for player %d: gave help %d, refused help %d (see PythonDbg.log)" % (iReceiver, pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_GIVE_HELP), pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_REFUSED_HELP))
 
 
 
