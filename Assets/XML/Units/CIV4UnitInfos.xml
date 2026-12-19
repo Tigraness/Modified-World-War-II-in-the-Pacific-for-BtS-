@@ -13629,7 +13629,7 @@
 			<Combat>UNITCOMBAT_NAVAL</Combat>
 			<Domain>DOMAIN_SEA</Domain>
 			<DefaultUnitAI>UNITAI_ASSAULT_SEA</DefaultUnitAI>
-			<Invisible>NONE</Invisible>
+			<Invisible>INVISIBLE_SUBMARINE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>German Transport</Description>
 			<Civilopedia>TXT_KEY_UNIT_GERMAN_TRANSPORT_PEDIA</Civilopedia>
@@ -13772,7 +13772,7 @@
 			<DomainMods/>
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
-			<iBombardRate>0</iBombardRate>
+			<iBombardRate>4</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
 			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>2</iCargo>
@@ -13801,6 +13801,8 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_DESTROYER</Class>
