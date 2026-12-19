@@ -9972,7 +9972,9 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 
 // WWII Pacific+ (Tigranes) - pipeline test START
 				// Shows which test build is running, so a test in the game can confirm the new DLL loaded.
-				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()))
+				// Build 30 (Tigran: "make it appear just 1 time in the begining of the game"): only on the game's
+				// first turn; loading a save never calls this, so it does not come back on reload.
+				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()) && GC.getGameINLINE().getElapsedGameTurns() == 0)
 				{
 					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 30 (Hilfskreuzer Komet; Transports and Hilfskreuzer lay mines; Monuments need Marble; USS Ward event on the first turn)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
