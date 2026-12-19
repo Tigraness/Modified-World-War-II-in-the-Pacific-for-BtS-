@@ -204,7 +204,7 @@
 	<!-- WWII in the Pacific+ (Tigranes, build 29): bombardment kills only broken units in the open. Air strikes, naval and artillery ranged fire and opportunity fire can kill a land unit only when it is outside a city and a Fort and its health is already below WW2_BOMBARD_KILL_HEALTH (percent). Every other land unit stops at WW2_BOMBARD_MAX_DAMAGE (percent damage). Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH. Ships keep their own rules. Kills are written to WW2_BombardKills.log. -->
 	<Define>
 		<DefineName>WW2_BOMBARD_KILL_HEALTH</DefineName>
-		<iDefineIntVal>25</iDefineIntVal>
+		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_BOMBARD_MAX_DAMAGE</DefineName>
