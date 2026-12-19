@@ -387,7 +387,7 @@ bool isWW2MinedAgainst(const CvPlot* pPlot, TeamTypes eTeam);
 void setWW2Mines(CvPlot* pPlot, int iCount, TeamTypes eTeam);
 bool isWW2MineSweeper(UnitTypes eUnit);
 TechTypes getWW2AerialMiningTech();
-PromotionTypes getWW2MinesweepingPromotion();
+bool isWW2NavalMineLayer(UnitTypes eUnit); // build 30
 int getWW2MinesPerMission(UnitTypes eUnit);
 void noteWW2MineStrike(const CvUnit* pUnit);
 void applyWW2MineStrikes();

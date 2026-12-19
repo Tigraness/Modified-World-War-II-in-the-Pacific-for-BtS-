@@ -236,11 +236,6 @@ bool isWW2NationalPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit)
 {
 	const CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
 	CvString szType = kPromotion.getType();
-	if (szType == "PROMOTION_WW2_MINESWEEPING")
-	{
-		// WWII in the Pacific+ (build 14): only destroyers sweep mines
-		return isWW2MineSweeper(eUnit);
-	}
 	if (szType == "PROMOTION_BIOHAZARD")
 	{
 		// Japanese level bombers (planes that can fly Strategic Airbomb)
@@ -2807,19 +2802,25 @@ TechTypes getWW2AerialMiningTech()
 	return eTech;
 }
 
-PromotionTypes getWW2MinesweepingPromotion()
+// WWII in the Pacific+ (Tigranes, build 30): the Transport and the German transport (Hilfskreuzer) lay mines
+// from the start, one a turn on their own tile while carrying nothing. The Liberty Ship shares the Transport's
+// unit class, so the test is by unit type.
+bool isWW2NavalMineLayer(UnitTypes eUnit)
 {
-	static PromotionTypes ePromotion = NO_PROMOTION;
+	static UnitTypes eTransport = NO_UNIT;
+	static UnitTypes eGermanTransport = NO_UNIT;
 	static bool bLookedUp = false;
 	if (!bLookedUp)
 	{
-		ePromotion = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_WW2_MINESWEEPING", true);
+		eTransport = (UnitTypes)GC.getInfoTypeForString("UNIT_TRANSPORT", true);
+		eGermanTransport = (UnitTypes)GC.getInfoTypeForString("UNIT_GERMAN_TRANSPORT", true);
 		bLookedUp = true;
 	}
-	return ePromotion;
+	return (eUnit != NO_UNIT && (eUnit == eTransport || eUnit == eGermanTransport));
 }
 
-// Mines one mission drops: heavy bombers 5, bombers 3, torpedo bombers 2, every other plane 0.
+// Mines one mission drops: heavy bombers 5, bombers 3, torpedo bombers 2, every other plane 0;
+// a naval mine layer (build 30) 1.
 int getWW2MinesPerMission(UnitTypes eUnit)
 {
 	static UnitClassTypes eHeavy = NO_UNITCLASS, eBomber = NO_UNITCLASS, eTorpedo = NO_UNITCLASS, eTorpedo2 = NO_UNITCLASS;
@@ -2835,6 +2836,10 @@ int getWW2MinesPerMission(UnitTypes eUnit)
 	if (eUnit == NO_UNIT)
 	{
 		return 0;
+	}
+	if (isWW2NavalMineLayer(eUnit))
+	{
+		return getWW2MineDefine("WW2_MINES_SHIP", 1);
 	}
 	UnitClassTypes eClass = (UnitClassTypes)GC.getUnitInfo(eUnit).getUnitClassType();
 	if (eClass == NO_UNITCLASS)

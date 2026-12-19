@@ -250,6 +250,11 @@
 		<DefineName>WW2_MINES_TORPEDO_BOMBER</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 30: mines an empty Transport or German transport lays on its own tile in one turn -->
+	<Define>
+		<DefineName>WW2_MINES_SHIP</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_MINE_DAMAGE</DefineName>
 		<iDefineIntVal>15</iDefineIntVal>

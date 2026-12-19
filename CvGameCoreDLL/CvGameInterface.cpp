@@ -1244,6 +1244,12 @@ void CvGame::handleAction(int iAction)
 				bFiredAtOnce = true;
 			}
 		}
+		// WWII in the Pacific+ (Tigranes, build 30): a ship lays its mine on its own tile at once, with no target pointer
+		if (GC.getActionInfo(iAction).getInterfaceModeType() == INTERFACEMODE_WW2_LAY_MINES && pHeadSelectedUnit != NULL && pHeadSelectedUnit->getDomainType() == DOMAIN_SEA)
+		{
+			selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, MISSION_WW2_LAY_MINES, pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), 0, false, bShift);
+			bFiredAtOnce = true;
+		}
 
 		if (!bFiredAtOnce)
 		{

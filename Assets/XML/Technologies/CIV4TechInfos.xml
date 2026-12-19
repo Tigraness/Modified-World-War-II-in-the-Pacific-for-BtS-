@@ -2351,7 +2351,7 @@
 			<SoundMP>AS2D_TECH_MP_MONARCHY</SoundMP>
 			<Button>Art/Interface/Buttons/TechTree/Neutral.dds</Button>
 		</TechInfo>
-		<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining, a dead end that unlocks the Lay Mines air mission and the Minesweeping promotion -->
+		<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining unlocks the Lay Mines air mission and doubles destroyer sweeping (build 30; it was the Minesweeping promotion) -->
 		<TechInfo>
 			<Type>TECH_WW2_AERIAL_MINING</Type>
 			<Description>TXT_KEY_TECH_WW2_AERIAL_MINING</Description>

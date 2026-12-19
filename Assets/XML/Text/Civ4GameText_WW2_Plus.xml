@@ -491,11 +491,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_HELP</Tag>
-		<English>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</English>
-		<French>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</French>
-		<German>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</German>
-		<Italian>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</Italian>
-		<Spanish>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers can earn the Minesweeping promotion</Spanish>
+		<English>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers sweep 2 mines instead of 1</English>
+		<French>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers sweep 2 mines instead of 1</French>
+		<German>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers sweep 2 mines instead of 1</German>
+		<Italian>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers sweep 2 mines instead of 1</Italian>
+		<Spanish>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers sweep 2 mines instead of 1</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_STRATEGY</Tag>
@@ -520,22 +520,6 @@
 		<German>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</German>
 		<Italian>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</Italian>
 		<Spanish>In 1945 B-29 bombers of the US XXI Bomber Command flew Operation Starvation, dropping more than 12,000 parachute-retarded influence mines into the harbours and straits of Japan. Magnetic and acoustic mines fired under a passing ship without being touched, and pressure mines were almost impossible to sweep. The campaign sank or damaged some 670 ships and closed the Shimonoseki Strait, cutting the Japanese home islands off from the food and raw materials of the empire. Allied and Japanese aircraft also mined each other's harbours across the South West Pacific, the Netherlands East Indies and the coast of China.[PARAGRAPH]In the game, the horned contact mine is only a symbol for these minefields.</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_WW2_MINESWEEPING</Tag>
-		<English>Minesweeping</English>
-		<French>Minesweeping</French>
-		<German>Minesweeping</German>
-		<Italian>Minesweeping</Italian>
-		<Spanish>Minesweeping</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_WW2_MINESWEEPING_HELP</Tag>
-		<English>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</English>
-		<French>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</French>
-		<German>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</German>
-		<Italian>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</Italian>
-		<Spanish>[ICON_BULLET]Destroyers only[NEWLINE][ICON_BULLET]Sweep Mines removes 2 mines instead of 1</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_WW2_MINES_1</Tag>
@@ -595,11 +579,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WW2_LAY_MINES_HELP</Tag>
-		<English>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</English>
-		<French>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</French>
-		<German>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</German>
-		<Italian>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</Italian>
-		<Spanish>Drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2). Each mine has a 20% chance to be a dud. A tile holds up to 5 mines. Uses the plane's attack for this turn and it can be intercepted.</Spanish>
+		<English>Planes (after Aerial Mining): drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2); uses the plane's attack for this turn and it can be intercepted. An empty Transport or German transport: lay 1 mine on its own Coast tile; ends the ship's turn. Each mine has a 20% chance to be a dud. A tile holds up to 5 mines.</English>
+		<French>Planes (after Aerial Mining): drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2); uses the plane's attack for this turn and it can be intercepted. An empty Transport or German transport: lay 1 mine on its own Coast tile; ends the ship's turn. Each mine has a 20% chance to be a dud. A tile holds up to 5 mines.</French>
+		<German>Planes (after Aerial Mining): drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2); uses the plane's attack for this turn and it can be intercepted. An empty Transport or German transport: lay 1 mine on its own Coast tile; ends the ship's turn. Each mine has a 20% chance to be a dud. A tile holds up to 5 mines.</German>
+		<Italian>Planes (after Aerial Mining): drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2); uses the plane's attack for this turn and it can be intercepted. An empty Transport or German transport: lay 1 mine on its own Coast tile; ends the ship's turn. Each mine has a 20% chance to be a dud. A tile holds up to 5 mines.</Italian>
+		<Spanish>Planes (after Aerial Mining): drop mines on a Coast tile in range (heavy bombers 5, bombers 3, torpedo bombers 2); uses the plane's attack for this turn and it can be intercepted. An empty Transport or German transport: lay 1 mine on its own Coast tile; ends the ship's turn. Each mine has a 20% chance to be a dud. A tile holds up to 5 mines.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WW2_SWEEP_MINES</Tag>
@@ -611,11 +595,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WW2_SWEEP_MINES_HELP</Tag>
-		<English>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</English>
-		<French>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</French>
-		<German>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</German>
-		<Italian>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</Italian>
-		<Spanish>Remove 1 mine from this tile (2 with the Minesweeping promotion). Ends the destroyer's turn.</Spanish>
+		<English>Remove 1 mine from this tile (2 once you have Aerial Mining). Ends the destroyer's turn.</English>
+		<French>Remove 1 mine from this tile (2 once you have Aerial Mining). Ends the destroyer's turn.</French>
+		<German>Remove 1 mine from this tile (2 once you have Aerial Mining). Ends the destroyer's turn.</German>
+		<Italian>Remove 1 mine from this tile (2 once you have Aerial Mining). Ends the destroyer's turn.</Italian>
+		<Spanish>Remove 1 mine from this tile (2 once you have Aerial Mining). Ends the destroyer's turn.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINES_LAID</Tag>

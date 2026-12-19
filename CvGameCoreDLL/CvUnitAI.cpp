@@ -20364,6 +20364,10 @@ bool CvUnitAI::AI_hangarAirbomb(int iRange, int iMinPlanes)
 /************************************************************************************************/
 bool CvUnitAI::AI_ww2LayMines()
 {
+	if (getDomainType() == DOMAIN_SEA)
+	{
+		return AI_ww2NavalLayMines();
+	}
 	if (getDomainType() != DOMAIN_AIR || isCargo() || !canMove() || !canWW2LayMines(plot()))
 	{
 		return false;
@@ -20426,6 +20430,49 @@ bool CvUnitAI::AI_ww2LayMines()
 		return false;
 	}
 	getGroup()->pushMission(MISSION_WW2_LAY_MINES, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 30): an empty Transport or the Hilfskreuzer lays one mine when it
+// already stands on an empty Coast tile in an enemy's waters, sailing alone, not badly hurt, with no enemy
+// unit in sight next to it. It never sails anywhere to mine, and it never adds to a minefield (each tile gets
+// one AI ship mine, then the ship carries on with its normal orders next turn), so it cannot stay on one tile
+// or loop. Half the time it skips the chance. Cost: one tile test, plus 9 tiles only when that passes.
+bool CvUnitAI::AI_ww2NavalLayMines()
+{
+	if (!isWW2NavalMineLayer(getUnitType()) || !canMove() || hasCargo())
+	{
+		return false;
+	}
+	CvPlot* pPlot = plot();
+	if (!pPlot->isOwned() || !atWar(pPlot->getTeam(), getTeam()) || getWW2MineCount(pPlot) > 0)
+	{
+		return false;
+	}
+	if (getGroup()->getNumUnits() != 1 || getDamage() * 3 > maxHitPoints())
+	{
+		return false;
+	}
+	if (!canWW2LayMinesAt(pPlot, getX_INLINE(), getY_INLINE()))
+	{
+		return false;
+	}
+	for (int iDX = -1; iDX <= 1; iDX++)
+	{
+		for (int iDY = -1; iDY <= 1; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && pLoopPlot->isVisibleEnemyUnit(this))
+			{
+				return false;
+			}
+		}
+	}
+	if (GC.getGameINLINE().getSorenRandNum(2, "AI ship lay mine") != 0)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_WW2_LAY_MINES, getX_INLINE(), getY_INLINE());
 	return true;
 }
 

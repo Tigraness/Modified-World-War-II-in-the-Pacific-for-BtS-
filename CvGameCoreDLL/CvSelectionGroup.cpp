@@ -2351,7 +2351,8 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 
 		// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
 		case INTERFACEMODE_WW2_LAY_MINES:
-			if (pLoopUnit->canWW2LayMines(pLoopUnit->plot()))
+			// build 30: a ship shows the button only where it can lay a mine on its own tile
+			if (pLoopUnit->getDomainType() == DOMAIN_SEA ? pLoopUnit->canWW2LayMinesAt(pLoopUnit->plot(), pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE()) : pLoopUnit->canWW2LayMines(pLoopUnit->plot()))
 			{
 				return true;
 			}

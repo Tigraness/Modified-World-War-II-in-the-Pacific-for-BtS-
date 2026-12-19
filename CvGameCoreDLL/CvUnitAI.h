@@ -145,6 +145,7 @@ protected:
 	bool AI_afterAttack();
 	bool AI_ww2Airlift(); // WWII in the Pacific+ (build 12)
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
+	bool AI_ww2NavalLayMines(); // build 30
 	bool AI_ww2OpeningAssault(); // WWII in the Pacific+ (build 25): AI Japan attacks Manila and Batavia
 	bool AI_ww2MidgetAttack(); // WWII in the Pacific+ (build 26 patch): an AI Ko-hyoteki attacks a ship next to it or waits
 	bool AI_ww2MidgetCarrierRaid(); // WWII in the Pacific+ (build 29): an AI submarine with a Ko-hyoteki aboard raids within 4 tiles

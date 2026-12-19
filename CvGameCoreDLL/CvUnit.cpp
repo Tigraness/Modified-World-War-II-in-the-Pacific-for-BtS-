@@ -14984,8 +14984,11 @@ bool CvUnit::airBomb4(int iX, int iY)
 /* (3) and torpedo bombers (2), on one Coast tile in range. Each mine is a dud with              */
 /* WW2_MINE_DUD_CHANCE (20%). A tile holds at most 5 mines, and only the team that laid them can */
 /* add more. Interceptors can stop the mission, as with bombing.                                */
-/* Sweep Mines: a destroyer on a tile mined by another team removes 1 mine (2 with the          */
-/* Minesweeping promotion) and ends its turn.                                                   */
+/* Build 30: an empty Transport or Hilfskreuzer (not the Liberty Ship) lays 1 mine on its own   */
+/* Coast tile, from the start, with the same dud chance; it is not intercepted and it ends the  */
+/* ship's turn.                                                                                  */
+/* Sweep Mines: a destroyer on a tile mined by another team removes 1 mine (2 once its team has */
+/* Aerial Mining; before build 30 the 2 came from a Minesweeping promotion) and ends its turn.  */
 /************************************************************************************************/
 static TerrainTypes getWW2CoastTerrain()
 {
@@ -15001,6 +15004,11 @@ static TerrainTypes getWW2CoastTerrain()
 
 bool CvUnit::canWW2LayMines(const CvPlot* pPlot) const
 {
+	if (getDomainType() == DOMAIN_SEA)
+	{
+		// build 30: no tech needed; nothing aboard (a Hilfskreuzer with a civilian cannot lay)
+		return (isWW2NavalMineLayer(getUnitType()) && !hasCargo() && canMove());
+	}
 	if (getDomainType() != DOMAIN_AIR)
 	{
 		return false;
@@ -15032,7 +15040,9 @@ bool CvUnit::canWW2LayMinesAt(const CvPlot* pPlot, int iX, int iY) const
 	{
 		return false;
 	}
-	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	// Planes reach any tile in range; a ship mines only the tile it is on (build 30)
+	int iRange = (getDomainType() == DOMAIN_SEA) ? 0 : airRange();
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > iRange)
 	{
 		return false;
 	}
@@ -15068,10 +15078,14 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 		return false;
 	}
 	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
-	recordWW2RadarContact(this, pPlot);
-	if (interceptTest(pPlot))
+	bool bShip = (getDomainType() == DOMAIN_SEA);
+	if (!bShip)
 	{
-		return true;
+		recordWW2RadarContact(this, pPlot);
+		if (interceptTest(pPlot))
+		{
+			return true;
+		}
 	}
 
 	int iDropped = getWW2MinesPerMission(getUnitType());
@@ -15103,6 +15117,12 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
 		}
+	}
+
+	if (bShip)
+	{
+		finishMoves(); // build 30: one mine a turn
+		return true;
 	}
 
 	setMadeAttack(true);
@@ -15155,9 +15175,10 @@ bool CvUnit::sweepWW2Mines()
 	{
 		return false;
 	}
+	// build 30: 1 mine from the start, 2 once the team has Aerial Mining (no more Minesweeping promotion)
 	int iSwept = 1;
-	PromotionTypes ePromotion = getWW2MinesweepingPromotion();
-	if (ePromotion != NO_PROMOTION && isHasPromotion(ePromotion))
+	TechTypes eTech = getWW2AerialMiningTech();
+	if (eTech != NO_TECH && GET_TEAM(getTeam()).isHasTech(eTech))
 	{
 		iSwept = 2;
 	}
