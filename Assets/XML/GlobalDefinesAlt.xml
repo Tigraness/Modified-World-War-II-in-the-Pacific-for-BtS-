@@ -356,6 +356,13 @@
 		<DefineName>WW2_AI_JAPAN_OIL_CITIES</DefineName>
 		<DefineTextVal>27,46;33,40;39,41;41,45;42,35;45,44;78,38;74,36</DefineTextVal>
 	</Define>
+	<!-- build 29: America's extra invasion targets, x,y separated by semicolons. For the AI USA only they count as victory cities when
+	     it picks invasion targets (not a victory city for anyone). Tarawa (98,44): in the Dec 16 game it stayed Japanese into 1946
+	     (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943. -->
+	<Define>
+		<DefineName>WW2_AI_USA_TARGET_CITIES</DefineName>
+		<DefineTextVal>98,44</DefineTextVal>
+	</Define>
 	<!-- build 18: an AI invasion sails from port with this many loaded land units (the stock AI waited for 5 to 10), or WW2_AI_INVASION_SIZE - 1 once its transports have waited WW2_AI_INVASION_GATHER_TURNS turns. -->
 	<Define>
 		<DefineName>WW2_AI_INVASION_SIZE</DefineName>

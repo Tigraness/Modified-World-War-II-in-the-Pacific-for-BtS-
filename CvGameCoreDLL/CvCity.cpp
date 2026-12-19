@@ -14076,22 +14076,31 @@ bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
 	}
 	static bool bInit = false;
 	static std::vector<int> aiJapanOil;
+	static std::vector<int> aiUSA; // build 29: America's extra targets (Tarawa)
 	static int iJapan = -1;
+	static int iAmerica = -1;
 	if (!bInit)
 	{
 		parseWW2CityList("WW2_AI_JAPAN_OIL_CITIES", aiJapanOil);
+		parseWW2CityList("WW2_AI_USA_TARGET_CITIES", aiUSA);
 		iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
 		bInit = true;
 	}
-	if (eAttacker == NO_PLAYER || iJapan < 0 || aiJapanOil.empty())
+	if (eAttacker == NO_PLAYER)
 	{
 		return false;
 	}
-	if (GET_PLAYER(eAttacker).getCivilizationType() != iJapan)
+	int iCiv = GET_PLAYER(eAttacker).getCivilizationType();
+	if (iCiv == iJapan && iJapan >= 0)
 	{
-		return false;
+		return isWW2CityInList(this, aiJapanOil);
 	}
-	return isWW2CityInList(this, aiJapanOil);
+	if (iCiv == iAmerica && iAmerica >= 0)
+	{
+		return isWW2CityInList(this, aiUSA);
+	}
+	return false;
 }
 
 bool CvCity::isWW2GiftAllowedTo(PlayerTypes eTo) const
