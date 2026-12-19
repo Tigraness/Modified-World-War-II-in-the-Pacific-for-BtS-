@@ -241,6 +241,31 @@ bool CvUnitAI::AI_update()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 30): a ship or plane with a land unit's AI gets its own AI back. In the
+	// build 29 test games two carriers (IJN Hiyo, game 2 turn 95; HMS Indefatigable, game 4 turn 94) had the land
+	// AI "attack", which has nothing to do at sea: the carrier got no order, the loop guard stopped it, and it sat
+	// idle for the rest of the game. The unit returns to its XML default AI (carrier sea for carriers) and one line
+	// goes to Logs/WW2_Loops.log, with the AI it had, so the source can still be found. Plain integer checks.
+	if (getDomainType() != DOMAIN_LAND && AI_getUnitAIType() != UNITAI_ICBM && !m_pUnitInfo->getUnitAIType(AI_getUnitAIType()) &&
+		GET_PLAYER(getOwnerINLINE()).AI_unitAIDomainType(AI_getUnitAIType()) != getDomainType())
+	{
+		UnitAITypes eWW2DefaultAI = (UnitAITypes)m_pUnitInfo->getDefaultUnitAIType();
+		if (eWW2DefaultAI != NO_UNITAI && eWW2DefaultAI != AI_getUnitAIType())
+		{
+			CvWString szOldAI;
+			CvWString szNewAI;
+			getUnitAIString(szOldAI, AI_getUnitAIType());
+			getUnitAIString(szNewAI, eWW2DefaultAI);
+			CvString szLine;
+			szLine.Format("turn %d wrong-domain AI fixed: %S (%S -> %S, id %d) of %S at %d,%d, group of %d\n",
+				GC.getGameINLINE().getGameTurn(), getName().GetCString(), szOldAI.GetCString(), szNewAI.GetCString(), getID(),
+				GET_PLAYER(getOwnerINLINE()).getName(), getX_INLINE(), getY_INLINE(), getGroup()->getNumUnits());
+			gDLL->logMsg("WW2_Loops.log", szLine);
+			AI_setUnitAIType(eWW2DefaultAI);
+			return false;
+		}
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 29): Soviet sleep in autoruns. The Soviet army (the biggest of the game,
 	// 160+ units near Hsinking) sits at peace until the USSR goes to war with Japan, yet its AI searched for targets and
 	// paths every turn, which made autorun turns slow. Only in a light autorun (WW2_AUTORUN_ACTIVE, set by the autorun
