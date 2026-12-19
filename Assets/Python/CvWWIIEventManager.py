@@ -274,6 +274,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if gc.getGame().getScriptData().find("<WW2_SALT=") == -1:
 			iSalt = 1 + gc.getGame().getSorenRandNum(60000, "WW2 midget target salt")
 			gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_SALT=%d>" % iSalt)
+		# build 29: mark the Forts and Radar Stations the map places, so the AI does not build over them
+		# (CvPlayer::canBuild); later ones, and human players, are not affected
+		iFort = gc.getInfoTypeForString("IMPROVEMENT_FORT")
+		iRadar = gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION")
+		iMarked = 0
+		for iPlot in range(CyMap().numPlots()):
+			pPlot = CyMap().plotByIndex(iPlot)
+			if pPlot.getImprovementType() in (iFort, iRadar) and pPlot.getScriptData().find("WW2_START") == -1:
+				pPlot.setScriptData(pPlot.getScriptData() + "WW2_START")
+				iMarked += 1
+		CvUtil.pyPrint("WW2: %d starting Forts and Radar Stations kept from AI builds" % iMarked)
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):

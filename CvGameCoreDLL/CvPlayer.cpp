@@ -6032,6 +6032,25 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 29): the AI does not build over a Fort or Radar Station the map
+	// placed at the start (Python marks those tiles "WW2_START" in onGameStart). Tigran: "AI should not replace
+	// initial forts and radars, but no across the board rule. Humans can chose, and later forts/RS are fair game"
+	if (!isHuman() && GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT && pPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		static int iWW2Fort = -2;
+		static int iWW2Radar = -2;
+		if (iWW2Fort == -2)
+		{
+			iWW2Fort = GC.getInfoTypeForString("IMPROVEMENT_FORT");
+			iWW2Radar = GC.getInfoTypeForString("IMPROVEMENT_RADAR_STATION");
+		}
+		int iWW2Improvement = pPlot->getImprovementType();
+		if ((iWW2Improvement == iWW2Fort || iWW2Improvement == iWW2Radar) && strstr(pPlot->getScriptData().c_str(), "WW2_START") != NULL)
+		{
+			return false;
+		}
+	}
+
 	if (GC.getBuildInfo(eBuild).getTechPrereq() != NO_TECH)
 	{
 		if (!(GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getBuildInfo(eBuild).getTechPrereq())))
