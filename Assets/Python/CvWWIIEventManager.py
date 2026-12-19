@@ -2039,33 +2039,71 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.ww2MessageAll("TXT_KEY_WW2_SINGAPORE_SURRENDER", 34, 43)
 
 	def ww2JavaSurrender(self, iGameTurn):
-		'Build 29 (Tigran, 17 Dec; AI Japan only). History: the KNIL surrendered at Kalijati on 8 Mar 1942, Japan counted 82,618 prisoners on Java (KNIL 66,219, British 10,626, Australian 4,890, US 883; Tigran, 19 Dec: 8 POWs, like Singapore and Bataan). Turns 28-40 (early March 1942 on), once Japan holds Batavia and the Netherlands no longer hold any city on Java (the land area of Batavia, 35,36) (Tigran, 18 Dec: Japan takes the cities in battle, none is handed over): every Allied land unit left on Java outside a city surrenders (removed) and Japan gets 8 POWs in its city nearest Batavia. Cost: a look at about 80 tiles a turn until it fires. Once, kept in the game script data.'
+		'Build 29 (Tigran, 17 and 19 Dec; AI Japan only; works like Singapore and Bataan). History: the KNIL surrendered at Kalijati on 8 Mar 1942; Japan kept about 42,000 European KNIL and navy men in camps (Tigran, 19 Dec: 5 POWs), and small KNIL bands fought on in the hills and jungle. Turns 28-40 (early March 1942 on), once a Japanese land unit stands on Java (the land area of Batavia, 35,36) while the Netherlands still hold a city there: ships and planes in those cities leave for Darwin (59,31), Broome (51,25) or Perth (45,11), whichever an Ally holds; the two strongest Dutch land units on Java withdraw into the jungle of central Java (38,35, else 40,35, the first without Japanese units; with neither free, they surrender too) and get Immobile Garrison (PROMOTION_GARRISON) so they hold out there; every other Allied land unit on Java surrenders (removed); the Dutch cities on Java go to Japan (as by trade: no razing); Japan gets 5 POWs in its city nearest Batavia. Cost: a look at about 80 tiles a turn until it fires. Once, kept in the game script data.'
 		if gc.getGame().getScriptData().find("<WW2_JAVA_SURRENDER>") != -1:
 			return
 		iArea = gc.getMap().plot(35, 36).getArea()
 		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
-		pBatavia = gc.getMap().plot(35, 36).getPlotCity()
-		if pBatavia.isNone() or pBatavia.getOwner() != 0:
-			return
 		lPlots = []
+		bJapanese = False
 		for x in range(31, 47):
 			for y in range(31, 39):
 				pPlot = gc.getMap().plot(x, y)
 				if pPlot.isNone() or pPlot.isWater() or pPlot.getArea() != iArea: continue
-				if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 4:
-					return
 				lPlots.append(pPlot)
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getOwner() == 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+						bJapanese = True
+		lCities = [pPlot.getPlotCity() for pPlot in lPlots if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 4]
+		if not bJapanese or len(lCities) == 0:
+			return
+		# the jungle tile the holdouts withdraw to
+		tJungle = None
+		for (x, y) in ((38, 35), (40, 35)):
+			pPlot = gc.getMap().plot(x, y)
+			if pPlot.isNone() or pPlot.isWater() or pPlot.isCity(): continue
+			bTaken = False
+			for j in range(pPlot.getNumUnits()):
+				if pPlot.getUnit(j).getOwner() == 0:
+					bTaken = True
+			if not bTaken:
+				tJungle = (x, y)
+				break
+		lDutch = []
+		for pPlot in lPlots:
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if unit.isNone() or unit.getOwner() != 4 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
+				if unit.getUnitType() == gc.getInfoTypeForString("UNIT_POW") or unit.baseCombatStr() <= 0: continue
+				lDutch.append((unit.baseCombatStr(), unit))
+		lDutch.sort(lambda a, b: cmp(b[0], a[0]))
+		iWithdrawn = 0
+		if tJungle != None:
+			for (iStr, unit) in lDutch[:2]:
+				unit.setXY(tJungle[0], tJungle[1], False, True, True)
+				unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
+				unit.finishMoves()
+				iWithdrawn += 1
 		iLand = 0
 		for pPlot in lPlots:
-			if pPlot.isCity(): continue
-			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
-				if unit.isNone() or unit.getOwner() == 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
-				if pJapanTeam.isAtWar(unit.getTeam()):
-					unit.kill(False, -1)
-					iLand += 1
-		szWhere = self.ww2GiveJapanPOWs(8, 35, 36)
+			if tJungle != None and pPlot.getX() == tJungle[0] and pPlot.getY() == tJungle[1]: continue
+			if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 4:
+				iLand += self.ww2SurrenderPlot(pPlot, ((59, 31), (51, 25), (45, 11)))
+			else:
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+					if unit.isNone() or unit.getOwner() == 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
+					if pJapanTeam.isAtWar(unit.getTeam()):
+						unit.kill(False, -1)
+						iLand += 1
+		lNames = []
+		for pCity in lCities:
+			lNames.append(pCity.getName())
+			gc.getPlayer(0).acquireCity(pCity, False, True)
+		szWhere = self.ww2GiveJapanPOWs(5, 35, 36)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_JAVA_SURRENDER>")
-		CvUtil.pyPrint("WW2 turn %d: Java surrenders: %d Allied land units surrender in the field, 8 POWs for Japan in %s" % (iGameTurn, iLand, szWhere))
+		if tJungle == None:
+			tJungle = (-1, -1)
+		CvUtil.pyPrint("WW2 turn %d: Java surrenders: %d Allied land units surrender, %d Dutch units withdraw into the jungle at (%d,%d), %s to Japan, 5 POWs for Japan in %s" % (iGameTurn, iLand, iWithdrawn, tJungle[0], tJungle[1], ", ".join(lNames), szWhere))
 		self.ww2MessageAll("TXT_KEY_WW2_JAVA_SURRENDER", 35, 36)
 
 	def ww2ManilaPush(self, iGameTurn):
