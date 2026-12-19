@@ -77,6 +77,7 @@ itself, so it can be cloned straight into `Beyond the Sword\Mods\WWII in the Pac
   `tools/autorun/Open-Save.ps1`, which loads a save of this mod (header names Mods\<folder>\) the hands-free way with
   `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.
   HKCU changes made from Claude's own shell are virtualized, so the user has to run it.
+- `Mod At Start.cmd` (mod root, build 29): 1 sets `Mod = Mods\WWII in the Pacific+\` in My Games\Beyond the Sword\CivilizationIV.ini so the game starts straight into the mod; 2 sets `Mod = 0`. Same trick as We The People (Colonization).
 - `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 makes a start save
   (-StartSave); runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
