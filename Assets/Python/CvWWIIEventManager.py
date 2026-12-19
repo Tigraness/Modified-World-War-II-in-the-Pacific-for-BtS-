@@ -30,6 +30,10 @@ localText = CyTranslator()
 PyPlayer = PyHelpers.PyPlayer
 PyInfo = PyHelpers.PyInfo
 
+# Build 29 (Tigran, 19 Dec 2026): the Greatest Civilizations pop-up never shows, in human and autorun games alike.
+# Set to True to bring it back (it is the only thing the base onBeginGameTurn does).
+WW2_SHOW_TOP_CIVS = False
+
 
 # City coords
 tCalcutta = (17, 63)
@@ -538,7 +542,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def onBeginGameTurn(self, argsList):
 		'Called at the beginning of a players turn'
-		if gc.getGame().getAIAutoPlay() == 0: # build 29 (Tigran approved): no Greatest Civilizations pop-up during AI autoplay
+		if WW2_SHOW_TOP_CIVS and gc.getGame().getAIAutoPlay() == 0: # build 29: Greatest Civilizations pop-up only if WW2_SHOW_TOP_CIVS (off) and never during AI autoplay
 			self.parent.onBeginGameTurn(self, argsList)
 		iGameTurn = argsList[0]
 
