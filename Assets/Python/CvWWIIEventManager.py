@@ -1445,8 +1445,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iTarget = 0
 		iSeed = -1
 		szTest = ""
+		self.bWW2AutorunLight = False # build 29: light=1 (-Light): a light autorun, speed-ups allowed (Soviet sleep)
 		for szLine in szText.splitlines():
 			szLine = szLine.strip().lower().replace(" ", "")
+			if szLine == "light=1":
+				self.bWW2AutorunLight = True
+				continue
 			if szLine.startswith("test="): # build 26 patch: a test to run before the autoplay (-Test)
 				szTest = szLine[5:]
 				continue
@@ -1500,7 +1504,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		self.szAutorunFolder = szFolder
 		self.iAutorunTarget = iSet
-		gc.setDefineINT("WW2_AUTORUN_ACTIVE", 1) # build 29: lets the DLL tell an autorun from a human game (Soviet sleep, WW2_AUTORUN_SOVIET_SLEEP)
+		# build 29: only a light autorun (-Light) may play faster than the real game: WW2_AUTORUN_ACTIVE lets the DLL
+		# use its speed-ups (Soviet sleep, WW2_AUTORUN_SOVIET_SLEEP). Normal autoruns and human games play unchanged.
+		if getattr(self, "bWW2AutorunLight", False):
+			gc.setDefineINT("WW2_AUTORUN_ACTIVE", 1)
+			CvUtil.pyPrint("WW2 autorun: light autorun, speed-ups on (Soviet sleep)")
 		# autorun final save: from now on the run is saved however it ends
 		if self.szAutorunSaveNext:
 			self.szAutorunSaveFile = self.szAutorunSaveNext

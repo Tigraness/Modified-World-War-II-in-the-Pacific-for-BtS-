@@ -228,8 +228,8 @@ bool CvUnitAI::AI_update()
 
 	// WWII in the Pacific+ (Tigranes, build 29): Soviet sleep in autoruns. The Soviet army (the biggest of the game,
 	// 160+ units near Hsinking) sits at peace until the USSR goes to war with Japan, yet its AI searched for targets and
-	// paths every turn, which made autorun turns slow. Only in an autorun (WW2_AUTORUN_ACTIVE, set by the autorun Python
-	// when its autoplay starts; never in human games or Ctrl+A) and only while WW2_AUTORUN_SOVIET_SLEEP is 1, a Soviet
+	// paths every turn, which made autorun turns slow. Only in a light autorun (WW2_AUTORUN_ACTIVE, set by the autorun
+	// Python for Start-Autorun.ps1 -Light; never in normal autoruns, human games or Ctrl+A) and only while WW2_AUTORUN_SOVIET_SLEEP is 1, a Soviet
 	// land unit with no enemy within 2 tiles ends its turn here until the USSR is at war with Japan. Cities still build
 	// and research. Plain integer checks per group; it ends by itself on the war declaration (logged once).
 	if (AI_ww2SovietSleep())

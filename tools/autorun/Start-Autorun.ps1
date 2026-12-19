@@ -60,6 +60,11 @@ that loses the focus minimizes itself. The full-screen setting comes back with t
 .\Start-Autorun.ps1 -TargetTurn 60 -LeaveGameOpen
 
 .EXAMPLE
+.\Start-Autorun.ps1 -TargetTurn 122 -NewGame -Light
+A light autorun: faster, with speed-ups that change the game (the Soviet army sleeps until it is at war with
+Japan). Without -Light an autorun plays the game unchanged.
+
+.EXAMPLE
 .\Start-Autorun.ps1 -StartSave
 Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in Saves\single\Claude\Autoruns as
 "Claude Japan T22 seed <seed> <time>" and closes the game. No turns are played.
@@ -107,7 +112,11 @@ param(
     [string]$Test = '',
     # Build 26: no autoplay. Start the scenario as Japan (as -NewGame), put in the seed at game start, and
     # keep the game's own first-turn save (AutoSave_Initial) in KeepDir as "Claude Japan T22 seed <seed> <time>"
-    [switch]$StartSave
+    [switch]$StartSave,
+    # Build 29 (19 Dec 2026, Tigran: "run light autorun"): a light autorun, which may play faster than the real
+    # game. Now: the Soviet army skips its turns until the USSR is at war with Japan (Soviet sleep). Without
+    # -Light an autorun plays the game unchanged.
+    [switch]$Light
 )
 
 $ErrorActionPreference = 'Stop'
@@ -250,6 +259,7 @@ if (-not $StartSave) {
     $Request = @($Request) + "final=$ModSave"
 }
 if ($Test) { $Request = @($Request) + "test=$Test" }
+if ($Light) { $Request = @($Request) + 'light=1' }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 

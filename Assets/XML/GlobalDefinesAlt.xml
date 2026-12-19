@@ -742,9 +742,9 @@
 		<DefineName>WW2_AI_NO_PROGRESS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (build 29): Soviet sleep, autoruns only. 1: in an autorun, Soviet land units with no enemy
+	<!-- WWII in the Pacific+ (build 29): Soviet sleep, light autoruns only (Start-Autorun.ps1 -Light). 1: in a light autorun, Soviet land units with no enemy
 	     within 2 tiles skip their turn until the USSR is at war with Japan (faster autorun turns; logged in
-	     Logs/WW2_SovietSleep.log). 0 switches it off. Human games and Ctrl+A autoplay are never affected. -->
+	     Logs/WW2_SovietSleep.log). 0 switches it off. Normal autoruns, human games and Ctrl+A autoplay are never affected. -->
 	<Define>
 		<DefineName>WW2_AUTORUN_SOVIET_SLEEP</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
@@ -755,7 +755,7 @@
 		<DefineName>WW2_USSR_BUILD_UP_TURN</DefineName>
 		<iDefineIntVal>96</iDefineIntVal>
 	</Define>
-	<!-- Set to 1 by the autorun Python when an autorun's autoplay starts. Leave it at 0 here. -->
+	<!-- Set to 1 by the autorun Python when a light autorun's autoplay starts. Leave it at 0 here. -->
 	<Define>
 		<DefineName>WW2_AUTORUN_ACTIVE</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
