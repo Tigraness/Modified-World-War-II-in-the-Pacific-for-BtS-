@@ -8982,6 +8982,101 @@ def applyGermanSubs(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
+######## WWII in the Pacific+ (Tigranes, build 30): German raiders for Japan, each fires once per game ########
+# Tigran's spec (19 Dec 2026): Thor enters at the west edge south of Addu at Early July 1942 (turn 36); Michel at
+# the same edge at Early November 1942 (turn 44), its second cruise being the Hilfskreuzer's one return; the
+# Monsun U-boats reach the Malacca Strait near Medan at Early October 1943 (turn 66), or Singapore if Japan has
+# lost Medan, as Submarine II with Commerce Raiding, else Submarine I. Japan (player 0) owns every unit. Each one
+# goes on the nearest water tile to its spot that is not a city and holds no other team's unit. The triggers are
+# not recurring, so each fires once; the turn checks cost one comparison per player per turn.
+
+WW2_THOR_SPOT = (0, 25)
+WW2_MICHEL_SPOT = (0, 20)
+WW2_MEDAN = (27, 46)
+WW2_SINGAPORE = (34, 43)
+WW2_MONSUN_NAMES = ("U-168", "U-183", "U-188")
+
+def ww2RaiderSpot(iX, iY, iTeam):
+	'Nearest water plot to (iX, iY), up to 7 tiles away, that is not a city and holds no other team unit; None if none.'
+	pMap = gc.getMap()
+	for iRange in range(8):
+		for iDX in range(-iRange, iRange + 1):
+			for iDY in range(-iRange, iRange + 1):
+				if max(abs(iDX), abs(iDY)) != iRange:
+					continue
+				x = iX + iDX
+				y = iY + iDY
+				if x < 0 or y < 0 or x >= pMap.getGridWidth() or y >= pMap.getGridHeight():
+					continue
+				pPlot = pMap.plot(x, y)
+				if not pPlot.isWater() or pPlot.isCity() or pPlot.isImpassable():
+					continue
+				bClear = True
+				for i in range(pPlot.getNumUnits()):
+					if pPlot.getUnit(i).getTeam() != iTeam:
+						bClear = False
+						break
+				if bClear:
+					return pPlot
+	return None
+
+def ww2RaiderJapanTurn(kTriggeredData, iTurn):
+	return kTriggeredData.ePlayer == 0 and gc.getGame().getGameTurn() == iTurn and gc.getPlayer(0).isAlive()
+
+def ww2RaiderHilfskreuzer(kTriggeredData, tSpot, szName):
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iType = gc.getInfoTypeForString("UNIT_GERMAN_TRANSPORT")
+	pPlot = ww2RaiderSpot(tSpot[0], tSpot[1], player.getTeam())
+	if iType < 0 or pPlot == None:
+		print "PY:WW2 raider %s: no unit type or no free water" % szName
+		return
+	unit = player.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_EAST)
+	unit.setName(szName)
+	unit.setExperience(5, -1)
+	print "PY:WW2 raider %s arrives at %d,%d" % (szName, pPlot.getX(), pPlot.getY())
+
+def canTriggerThor(argsList):
+	return ww2RaiderJapanTurn(argsList[0], 36)
+
+def applyThor(argsList):
+	ww2RaiderHilfskreuzer(argsList[1], WW2_THOR_SPOT, "Thor")
+
+def canTriggerMichel(argsList):
+	return ww2RaiderJapanTurn(argsList[0], 44)
+
+def applyMichel(argsList):
+	ww2RaiderHilfskreuzer(argsList[1], WW2_MICHEL_SPOT, "Michel")
+
+def ww2MonsunBase():
+	'Medan if Japan holds it, else Singapore if Japan holds it, else None (no base: the boats do not come).'
+	for (x, y) in (WW2_MEDAN, WW2_SINGAPORE):
+		pPlot = gc.getMap().plot(x, y)
+		if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 0:
+			return (x, y)
+	return None
+
+def canTriggerMonsun(argsList):
+	return ww2RaiderJapanTurn(argsList[0], 66) and ww2MonsunBase() != None
+
+def applyMonsun(argsList):
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	tBase = ww2MonsunBase()
+	if tBase == None:
+		return
+	iType = gc.getInfoTypeForString("UNIT_SUBMARINE")
+	if gc.getTeam(player.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_RAIDER_PATROL")):
+		iType = gc.getInfoTypeForString("UNIT_SUBMARINE_2")
+	for szName in WW2_MONSUN_NAMES:
+		pPlot = ww2RaiderSpot(tBase[0], tBase[1], player.getTeam())
+		if pPlot == None:
+			print "PY:WW2 raider %s: no free water" % szName
+			continue
+		unit = player.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		unit.setName(szName)
+		unit.setExperience(5, -1)
+		print "PY:WW2 raider %s (%s) arrives at %d,%d" % (szName, gc.getUnitInfo(iType).getType(), pPlot.getX(), pPlot.getY())
+
 ######## WWII in the Pacific+ (Tigranes, build 11): capture events, each fires once per game ########
 # Ulithi (70,49) starts Japanese; the first time America or Britain takes it, the captor gets a Naval Air
 # Station with three carrier planes. Rabaul (78,38) starts British; the first time Japan takes it, Japan gets

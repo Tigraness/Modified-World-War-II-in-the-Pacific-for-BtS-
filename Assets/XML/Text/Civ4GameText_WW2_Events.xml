@@ -1477,4 +1477,53 @@
 		<Italian>You have lost "The Road to Myitkyina"!</Italian>
 		<Spanish>You have lost "The Road to Myitkyina"!</Spanish>
 	</TEXT>
+	<!-- WWII in the Pacific+ (Tigranes, build 30): German raiders for Japan -->
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_THOR</Tag>
+		<English>The German auxiliary cruiser Thor, a freighter with hidden guns under a false flag, has crossed the Indian Ocean after months of raiding in the South Atlantic, where she sank or captured ten Allied ships. Her course is set for Yokohama, where she will refit under the Rising Sun.</English>
+		<French>The German auxiliary cruiser Thor, a freighter with hidden guns under a false flag, has crossed the Indian Ocean after months of raiding in the South Atlantic, where she sank or captured ten Allied ships. Her course is set for Yokohama, where she will refit under the Rising Sun.</French>
+		<German>The German auxiliary cruiser Thor, a freighter with hidden guns under a false flag, has crossed the Indian Ocean after months of raiding in the South Atlantic, where she sank or captured ten Allied ships. Her course is set for Yokohama, where she will refit under the Rising Sun.</German>
+		<Italian>The German auxiliary cruiser Thor, a freighter with hidden guns under a false flag, has crossed the Indian Ocean after months of raiding in the South Atlantic, where she sank or captured ten Allied ships. Her course is set for Yokohama, where she will refit under the Rising Sun.</Italian>
+		<Spanish>The German auxiliary cruiser Thor, a freighter with hidden guns under a false flag, has crossed the Indian Ocean after months of raiding in the South Atlantic, where she sank or captured ten Allied ships. Her course is set for Yokohama, where she will refit under the Rising Sun.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_THOR_1</Tag>
+		<English>The raider Thor joins the fleet.</English>
+		<French>The raider Thor joins the fleet.</French>
+		<German>The raider Thor joins the fleet.</German>
+		<Italian>The raider Thor joins the fleet.</Italian>
+		<Spanish>The raider Thor joins the fleet.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MICHEL</Tag>
+		<English>The German auxiliary cruiser Michel, the last of Germany's surface raiders at sea, enters the Indian Ocean after hunting Allied merchantmen in the South Atlantic. She will make for Batavia and Japan, and from there sail on a second cruise toward Australia.</English>
+		<French>The German auxiliary cruiser Michel, the last of Germany's surface raiders at sea, enters the Indian Ocean after hunting Allied merchantmen in the South Atlantic. She will make for Batavia and Japan, and from there sail on a second cruise toward Australia.</French>
+		<German>The German auxiliary cruiser Michel, the last of Germany's surface raiders at sea, enters the Indian Ocean after hunting Allied merchantmen in the South Atlantic. She will make for Batavia and Japan, and from there sail on a second cruise toward Australia.</German>
+		<Italian>The German auxiliary cruiser Michel, the last of Germany's surface raiders at sea, enters the Indian Ocean after hunting Allied merchantmen in the South Atlantic. She will make for Batavia and Japan, and from there sail on a second cruise toward Australia.</Italian>
+		<Spanish>The German auxiliary cruiser Michel, the last of Germany's surface raiders at sea, enters the Indian Ocean after hunting Allied merchantmen in the South Atlantic. She will make for Batavia and Japan, and from there sail on a second cruise toward Australia.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MICHEL_1</Tag>
+		<English>The raider Michel joins the fleet.</English>
+		<French>The raider Michel joins the fleet.</French>
+		<German>The raider Michel joins the fleet.</German>
+		<Italian>The raider Michel joins the fleet.</Italian>
+		<Spanish>The raider Michel joins the fleet.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MONSUN</Tag>
+		<English>The Monsun group: of the eleven U-boats Germany sent to the Indian Ocean in 1943, only a few reached the base Japan lent them in Malaya. U-168, U-183 and U-188 arrive in the Malacca Strait to strike at Allied shipping from India to Australia.</English>
+		<French>The Monsun group: of the eleven U-boats Germany sent to the Indian Ocean in 1943, only a few reached the base Japan lent them in Malaya. U-168, U-183 and U-188 arrive in the Malacca Strait to strike at Allied shipping from India to Australia.</French>
+		<German>The Monsun group: of the eleven U-boats Germany sent to the Indian Ocean in 1943, only a few reached the base Japan lent them in Malaya. U-168, U-183 and U-188 arrive in the Malacca Strait to strike at Allied shipping from India to Australia.</German>
+		<Italian>The Monsun group: of the eleven U-boats Germany sent to the Indian Ocean in 1943, only a few reached the base Japan lent them in Malaya. U-168, U-183 and U-188 arrive in the Malacca Strait to strike at Allied shipping from India to Australia.</Italian>
+		<Spanish>The Monsun group: of the eleven U-boats Germany sent to the Indian Ocean in 1943, only a few reached the base Japan lent them in Malaya. U-168, U-183 and U-188 arrive in the Malacca Strait to strike at Allied shipping from India to Australia.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MONSUN_1</Tag>
+		<English>The Monsun U-boats join the fleet.</English>
+		<French>The Monsun U-boats join the fleet.</French>
+		<German>The Monsun U-boats join the fleet.</German>
+		<Italian>The Monsun U-boats join the fleet.</Italian>
+		<Spanish>The Monsun U-boats join the fleet.</Spanish>
+	</TEXT>
 </Civ4GameText>
