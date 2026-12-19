@@ -1062,11 +1062,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PIPS_2</Tag>
-		<English>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</English>
-		<French>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</French>
-		<German>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</German>
-		<Italian>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</Italian>
-		<Spanish>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</Spanish>
+		<English>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</English>
+		<French>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</French>
+		<German>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</German>
+		<Italian>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</Italian>
+		<Spanish>Open fire! (Real: an enemy transport sinks with its cargo, 2 enemy ships are hit. Ghosts: the same to your own.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_PIPS_IGNORE_RIGHT</Tag>
@@ -1107,6 +1107,14 @@
 		<German>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</German>
 		<Italian>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</Italian>
 		<Spanish>Battle of the Pips: %s1 fired at empty sea off Kiska. The contacts were ghosts, and %d2 of its own ships were hit in the confusion.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PIPS_TRANSPORT_SUNK</Tag>
+		<English>A transport, %s1, went down with %d2 units aboard.</English>
+		<French>A transport, %s1, went down with %d2 units aboard.</French>
+		<German>A transport, %s1, went down with %d2 units aboard.</German>
+		<Italian>A transport, %s1, went down with %d2 units aboard.</Italian>
+		<Spanish>A transport, %s1, went down with %d2 units aboard.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_INTERNMENT</Tag>

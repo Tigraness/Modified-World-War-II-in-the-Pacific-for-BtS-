@@ -8409,7 +8409,7 @@ def ww2PipsEnemy(iPlayer):
 			(pCity, iIter) = pLoop.nextCity(iIter, False)
 	return iBest
 
-def ww2PipsDamageShips(iTeam, bEnemy):
+def ww2PipsDamageShips(iTeam, bEnemy, iMax=3):
 	# The 3 full-health ships closest to Kiska of the team (bEnemy False) or of its enemies (bEnemy True)
 	# drop to half health.
 	pTeam = gc.getTeam(iTeam)
@@ -8428,10 +8428,53 @@ def ww2PipsDamageShips(iTeam, bEnemy):
 				lShips.append((plotDistance(unit.getX(), unit.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1]), iLoop, unit.getID()))
 			(unit, iIter) = pLoop.nextUnit(iIter, False)
 	lShips.sort()
-	for (iDist, iOwner, iID) in lShips[:3]:
+	for (iDist, iOwner, iID) in lShips[:iMax]:
 		unit = gc.getPlayer(iOwner).getUnit(iID)
 		unit.setDamage(unit.maxHitPoints() / 2, PlayerTypes.NO_PLAYER)
-	return min(3, len(lShips))
+	return min(iMax, len(lShips))
+
+def ww2PipsSinkTransport(iTeam, bEnemy):
+	# Tigran, 19 Dec: Open fire also costs a transport. The Transport or Liberty Ship (UNITCLASS_TRANSPORT) closest
+	# to Kiska of the team (bEnemy False) or of its enemies (bEnemy True) is sunk with all it carries; a random one
+	# of those equally close. Returns the sunk ship's name and the number of units lost with it, or None.
+	pTeam = gc.getTeam(iTeam)
+	iClass = gc.getInfoTypeForString('UNITCLASS_TRANSPORT')
+	lBest = []
+	iBestDist = 9999
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		pLoop = gc.getPlayer(iLoop)
+		if not pLoop.isAlive():
+			continue
+		if bEnemy and not pTeam.isAtWar(pLoop.getTeam()):
+			continue
+		if not bEnemy and pLoop.getTeam() != iTeam:
+			continue
+		(unit, iIter) = pLoop.firstUnit(False)
+		while unit:
+			if unit.getUnitClassType() == iClass:
+				iDist = plotDistance(unit.getX(), unit.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
+				if iDist < iBestDist:
+					iBestDist = iDist
+					lBest = []
+				if iDist == iBestDist:
+					lBest.append((iLoop, unit.getID()))
+			(unit, iIter) = pLoop.nextUnit(iIter, False)
+	if not lBest:
+		return None
+	(iOwner, iID) = lBest[gc.getGame().getSorenRandNum(len(lBest), 'Pips transport')]
+	pShip = gc.getPlayer(iOwner).getUnit(iID)
+	szShip = pShip.getName()
+	pPlot = pShip.plot()
+	lCargo = []
+	for i in range(pPlot.getNumUnits()):
+		pCargo = pPlot.getUnit(i)
+		pCarrier = pCargo.getTransportUnit()
+		if not pCarrier.isNone() and pCarrier.getOwner() == iOwner and pCarrier.getID() == iID:
+			lCargo.append(pCargo)
+	for pCargo in lCargo:
+		pCargo.kill(False, PlayerTypes.NO_PLAYER)
+	pShip.kill(False, PlayerTypes.NO_PLAYER)
+	return (szShip, len(lCargo))
 
 def ww2ResolvePips(iPlayer, iChoice):
 	pPlayer = gc.getPlayer(iPlayer)
@@ -8486,13 +8529,20 @@ def ww2ResolvePips(iPlayer, iChoice):
 			else:
 				szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
 	elif bReal:
-		# Right call: the 3 closest unhurt enemy ships are hit.
-		iCount = ww2PipsDamageShips(iTeam, True)
+		# Right call: a transport of the enemy goes down with its cargo and the next 2 closest unhurt enemy ships are hit.
+		tSunk = ww2PipsSinkTransport(iTeam, True)
+		iCount = ww2PipsDamageShips(iTeam, True, 2)
 		szMsg = localText.getText("TXT_KEY_WW2_PIPS_FIRE_RIGHT", (szName, iCount))
+		if tSunk:
+			szMsg += " " + localText.getText("TXT_KEY_WW2_PIPS_TRANSPORT_SUNK", (tSunk[0], tSunk[1]))
 	else:
-		# Wrong call: shooting at ghosts in the fog, 3 of its own side's closest ships are hit.
-		iCount = ww2PipsDamageShips(iTeam, False)
+		# Wrong call: shooting at ghosts in the fog hits its own side.
+		# Build 29 (Tigran, 19 Dec): also one of its own transports, with its cargo, and only 2 damaged ships.
+		tSunk = ww2PipsSinkTransport(iTeam, False)
+		iCount = ww2PipsDamageShips(iTeam, False, 2)
 		szMsg = localText.getText("TXT_KEY_WW2_PIPS_FIRE_WRONG", (szName, iCount))
+		if tSunk:
+			szMsg += " " + localText.getText("TXT_KEY_WW2_PIPS_TRANSPORT_SUNK", (tSunk[0], tSunk[1]))
 	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
 		if gc.getPlayer(iLoop).isAlive() and gc.getPlayer(iLoop).isHuman():
 			CyInterface().addMessage(iLoop, True, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_YELLOW"), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1], True, True)
