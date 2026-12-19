@@ -785,4 +785,12 @@
 		<DefineName>WW2_MIDGET_TORPEDO_DAMAGE</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 29): war weariness. Stock Civ IV counts a battle on a nation's own land as nothing for that
+	     nation's weariness (it is scaled by the enemy's share of the tile's culture), so China fighting at home for years, or
+	     Japan defending its islands, felt no war at all (Tigran, Rehe in 1946: "savage casualties must have make people very
+	     war heavy"). A battle now counts at least this percent wherever it is fought. 0 = stock. -->
+	<Define>
+		<DefineName>WW2_WAR_WEARINESS_MIN_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 </Civ4Defines>

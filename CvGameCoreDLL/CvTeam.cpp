@@ -3212,6 +3212,8 @@ void CvTeam::changeWarWeariness(TeamTypes eOtherTeam, const CvPlot& kPlot, int i
 	{
 		iRatio = (100 * iTheirCulture) / (iOurCulture + iTheirCulture);
 	}
+	// WWII in the Pacific+ (Tigranes, build 29): a battle on our own land still wears us down (stock: not at all)
+	iRatio = std::max(iRatio, std::min(100, GC.getDefineINT("WW2_WAR_WEARINESS_MIN_PERCENT")));
 
 	changeWarWeariness(eOtherTeam, iRatio * iFactor);
 }

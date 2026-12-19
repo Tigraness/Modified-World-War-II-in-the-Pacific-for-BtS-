@@ -1665,7 +1665,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				iFuture = 0
 				if iFutureTech >= 0:
 					iFuture = pTeam.getTechCount(iFutureTech)
-				CvUtil.pyPrint("WW2 economy turn %d player %d %s | gold %d net %d | income %d costs %d unitcost %d citycost %d | tax %d science %d beakers %d | commerce %d production %d | cities %d pop %d units %d | strike %d | techs %d future %d" % (
+				CvUtil.pyPrint("WW2 economy turn %d player %d %s | gold %d net %d | income %d costs %d unitcost %d citycost %d | tax %d science %d beakers %d | commerce %d production %d | cities %d pop %d units %d | strike %d | techs %d future %d | weariness %d" % (
 					iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0),
 					pPlayer.getGold(), pPlayer.calculateGoldRate(),
 					pPlayer.getCommerceRate(CommerceTypes.COMMERCE_GOLD), pPlayer.calculateInflatedCosts(),
@@ -1675,7 +1675,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					pPlayer.calculateResearchRate(TechTypes.NO_TECH),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
-					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike, iTechs, iFuture))
+					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike, iTechs, iFuture, pPlayer.getWarWearinessPercentAnger()))
 		except:
 			import traceback
 			traceback.print_exc()

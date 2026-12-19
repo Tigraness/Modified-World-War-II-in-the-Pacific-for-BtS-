@@ -864,7 +864,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_WAR_WEARINESS_MULTIPLIER</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>FORCED_WAR_WAR_WEARINESS_MODIFIER</DefineName>
