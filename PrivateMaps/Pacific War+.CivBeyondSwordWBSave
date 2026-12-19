@@ -388,7 +388,7 @@ BeginPlayer
 	AttitudePlayer=4, AttitudeExtra=-25
 	AttitudePlayer=5, AttitudeExtra=-10
 	AttitudePlayer=7, AttitudeExtra=-10
-	Handicap=HANDICAP_NOBLE
+	Handicap=HANDICAP_PRINCE
 EndPlayer
 BeginPlayer
 	Team=1
