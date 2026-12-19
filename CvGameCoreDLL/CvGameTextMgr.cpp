@@ -6171,7 +6171,24 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 	UnitClassTypes eUnitClass = (UnitClassTypes)GC.getUnitInfo(eUnit).getUnitClassType();
 	UnitTypes eDefaultUnit = (UnitTypes)GC.getUnitClassInfo(eUnitClass).getDefaultUnitIndex();
 
-	if (NO_UNIT != eDefaultUnit && eDefaultUnit != eUnit)
+	// WWII in the Pacific+ (Tigranes, build 30): a unit that cannot be built (cost -1) and that no nation has in
+	// place of its class default (the Hilfskreuzer) comes only from the map or events. Its help no longer says
+	// "Replaces Transport" or shows the class's build limits, which read as if it could be trained.
+	bool bWW2EventOnlyUnit = false;
+	if (GC.getUnitInfo(eUnit).getProductionCost() < 0 && NO_UNIT != eDefaultUnit && eDefaultUnit != eUnit)
+	{
+		bWW2EventOnlyUnit = true;
+		for (iI = 0; iI < GC.getNumCivilizationInfos(); ++iI)
+		{
+			if ((UnitTypes)GC.getCivilizationInfo((CivilizationTypes)iI).getCivilizationUnits((int)eUnitClass) == eUnit)
+			{
+				bWW2EventOnlyUnit = false;
+				break;
+			}
+		}
+	}
+
+	if (NO_UNIT != eDefaultUnit && eDefaultUnit != eUnit && !bWW2EventOnlyUnit)
 	{
 		for (iI  = 0; iI < GC.getNumCivilizationInfos(); ++iI)
 		{
@@ -6187,7 +6204,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		szBuffer.append(gDLL->getText("TXT_KEY_REPLACES_UNIT", GC.getUnitInfo(eDefaultUnit).getTextKeyWide()));
 	}
 
-	if (isWorldUnitClass(eUnitClass))
+	if (isWorldUnitClass(eUnitClass) && !bWW2EventOnlyUnit)
 	{
 		if (pCity == NULL)
 		{
@@ -6200,7 +6217,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		}
 	}
 
-	if (isTeamUnitClass(eUnitClass))
+	if (isTeamUnitClass(eUnitClass) && !bWW2EventOnlyUnit)
 	{
 		if (pCity == NULL)
 		{
@@ -6213,7 +6230,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		}
 	}
 
-	if (isNationalUnitClass(eUnitClass))
+	if (isNationalUnitClass(eUnitClass) && !bWW2EventOnlyUnit)
 	{
 		if (pCity == NULL)
 		{
