@@ -269,6 +269,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iClockSeed = int(time.time() * 1000) % 2000000000
 			gc.getGame().getSorenRand().init(iClockSeed)
 			CvUtil.pyPrint("WW2: new game, seed %d from the clock" % iClockSeed)
+		# build 29: a number for this game, kept in the save, that varies the midget's target ship (CvPlot::getBestDefender
+		# reads it); before, the pick was the same at Pearl Harbor in every new game
+		if gc.getGame().getScriptData().find("<WW2_SALT=") == -1:
+			iSalt = 1 + gc.getGame().getSorenRandNum(60000, "WW2 midget target salt")
+			gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_SALT=%d>" % iSalt)
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):

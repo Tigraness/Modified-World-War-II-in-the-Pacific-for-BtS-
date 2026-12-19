@@ -2634,11 +2634,16 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 		unsigned int uHash = (unsigned int)GC.getGameINLINE().getGameTurn() * 2654435761u;
 		uHash ^= (unsigned int)pAttacker->getID() * 40503u;
 		uHash ^= (unsigned int)(getX_INLINE() * 1009 + getY_INLINE()) * 97u;
-		// plus a number drawn once per game session from the unsynced random, so a new game picks another ship
-		static unsigned int uWW2Salt = 0;
-		if (uWW2Salt == 0)
+		// plus a number for this game, drawn at game start and kept in the game's script data (so it is in the save,
+		// the same all game, and the odds shown are against the ship that is hit); old saves without it use 0
+		unsigned int uWW2Salt = 0;
 		{
-			uWW2Salt = 1u + GC.getASyncRand().get(65000, "WW2 midget target") * 65521u;
+			const std::string szWW2Data = GC.getGameINLINE().getScriptData();
+			std::string::size_type iWW2Pos = szWW2Data.find("<WW2_SALT=");
+			if (iWW2Pos != std::string::npos)
+			{
+				uWW2Salt = (unsigned int)atoi(szWW2Data.c_str() + iWW2Pos + 10) * 65521u;
+			}
 		}
 		uHash ^= uWW2Salt;
 		uHash ^= (uHash >> 13);
