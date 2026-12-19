@@ -16892,7 +16892,20 @@ bool CvUnitAI::AI_airStrike()
 
 						iDamage = airCombatDamage(pDefender);
 
-						iValue = std::max(0, (std::min((pDefender->getDamage() + iDamage), airCombatLimit()) - pDefender->getDamage()));
+						// WW2 build 29: a broken land unit in the open (under 25% health, not in a city or Fort) can be
+						// killed by an air strike; value the kill like a full hit plus a bonus, so the AI finishes it off.
+						if (isWW2BombardKillable(pDefender))
+						{
+							iValue = std::min(pDefender->getDamage() + iDamage, pDefender->maxHitPoints()) - pDefender->getDamage();
+							if (pDefender->getDamage() + iDamage >= pDefender->maxHitPoints())
+							{
+								iValue += 50;
+							}
+						}
+						else
+						{
+							iValue = std::max(0, (std::min((pDefender->getDamage() + iDamage), airCombatLimit()) - pDefender->getDamage()));
+						}
 
 						iValue += ((((iDamage * collateralDamage()) / 100) * std::min((pLoopPlot->getNumVisibleEnemyDefenders(this) - 1), collateralDamageMaxUnits())) / 2);
 

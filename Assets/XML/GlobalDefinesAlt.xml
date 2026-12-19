@@ -201,6 +201,15 @@
 		<DefineName>WW2_FUKKAKU_MIN_HEALTH</DefineName>
 		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 29): bombardment kills only broken units in the open. Air strikes, naval and artillery ranged fire and opportunity fire can kill a land unit only when it is outside a city and a Fort and its health is already below WW2_BOMBARD_KILL_HEALTH (percent). Every other land unit stops at WW2_BOMBARD_MAX_DAMAGE (percent damage). Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH. Ships keep their own rules. Kills are written to WW2_BombardKills.log. -->
+	<Define>
+		<DefineName>WW2_BOMBARD_KILL_HEALTH</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_BOMBARD_MAX_DAMAGE</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 13): nations never die. 1 = a nation that loses every city and unit stays in the game (its culture keeps counting in the cities it lost); 0 = stock rule. Barbarians always use the stock rule. -->
 	<Define>
 		<DefineName>WW2_NATIONS_NEVER_DIE</DefineName>
