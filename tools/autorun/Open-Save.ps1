@@ -8,8 +8,10 @@ way: autorun.txt "load=<save>" and "play=1", the mod ini set to start the scenar
 Enter pressed on PLAY NOW!, then the mod loads the save and leaves it to the player (no autoplay). The mod ini
 and the PublicMaps copy are put back as soon as the mod answers. CivilizationIV.ini is not touched.
 Any other save is opened as before: Civ4BeyondSword.exe "<save>".
+-NewGame (desktop icon "WWII in the Pacific+ New Game", 19 Dec 2026): no save, the same way into a new
+game of the scenario as Japan (PLAY NOW! always seats Japan), turn 22.
 #>
-param([Parameter(Mandatory = $true)][string]$Save)
+param([string]$Save = '', [switch]$NewGame)
 $ErrorActionPreference = 'Stop'
 $ModDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $ModName = Split-Path $ModDir -Leaf
@@ -21,10 +23,14 @@ function Show-Message($Text) {
     [void][System.Windows.Forms.MessageBox]::Show($Text, 'WWII in the Pacific+')
 }
 
+if (-not $NewGame -and -not $Save) { throw 'Give -Save <file> or -NewGame' }
 # Which mod made the save: its first bytes hold "Mods\<folder>\" (nothing for a save of the plain game)
-$head = New-Object byte[] 300
-$fs = [IO.File]::OpenRead($Save); try { [void]$fs.Read($head, 0, 300) } finally { $fs.Close() }
-$ours = [Text.Encoding]::GetEncoding(28591).GetString($head).Contains('Mods\' + $ModName + '\')
+$ours = $true
+if (-not $NewGame) {
+    $head = New-Object byte[] 300
+    $fs = [IO.File]::OpenRead($Save); try { [void]$fs.Read($head, 0, 300) } finally { $fs.Close() }
+    $ours = [Text.Encoding]::GetEncoding(28591).GetString($head).Contains('Mods\' + $ModName + '\')
+}
 if (-not $ours) {
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $Exe; $psi.Arguments = '"' + $Save + '"'; $psi.WorkingDirectory = $BtsDir; $psi.UseShellExecute = $false
@@ -32,7 +38,7 @@ if (-not $ours) {
     return
 }
 if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) {
-    Show-Message 'Civilization IV is already running. Close it first, then double-click the save again.'
+    Show-Message 'Civilization IV is already running. Close it first, then try again.'
     return
 }
 
@@ -60,7 +66,8 @@ Restore-ModStart   # left over from a run that was cut off
 if (Test-Path -LiteralPath $PublicMaps) { Show-Message "$PublicMaps is in the way; the save cannot be opened this way."; return }
 foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
 
-Set-Content -LiteralPath $RequestFile -Value @("load=$((Resolve-Path -LiteralPath $Save).Path)", 'play=1') -Encoding Ascii
+if ($NewGame) { $request = @('play=1') } else { $request = @("load=$((Resolve-Path -LiteralPath $Save).Path)", 'play=1') }
+Set-Content -LiteralPath $RequestFile -Value $request -Encoding Ascii
 Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
 $text = [IO.File]::ReadAllText($ModIni)
 $new = $text -replace '(?m)^(\s*SkipMainMenu\s*=).*?(\r?)$', '$1 1$2' -replace '(?m)^(\s*ForceScenario\s*=).*?(\r?)$', ('$1 ' + $ScenarioName + '$2')
@@ -99,7 +106,7 @@ try {
             }
         }
     }
-    if (@(Get-Status) -match '^failed') { Show-Message ("The save did not load: " + ((@(Get-Status) -match '^failed') -join ' ')) }
+    if (@(Get-Status) -match '^failed') { Show-Message ("The game did not start: " + ((@(Get-Status) -match '^failed') -join ' ')) }
 } finally {
     Restore-ModStart
     foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
