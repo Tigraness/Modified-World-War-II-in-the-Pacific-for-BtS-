@@ -272,6 +272,16 @@
 		<DefineName>WW2_AI_NUCLEAR_TECH_PERCENT</DefineName>
 		<iDefineIntVal>1000</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 29): 1 = during the nuclear project, each time AI America picks research it goes straight for Fission, then Atomic Bomb Design, then Strategic Bombing (and what they need). 0 = only the WW2_AI_NUCLEAR_TECH_PERCENT boost. -->
+	<Define>
+		<DefineName>WW2_AI_NUCLEAR_BEELINE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 29): an AI America atomic bomb with nothing to hit moves to the team city whose range reaches the most enemy cities worth a bomb; each enemy city within this many tiles of a base counts against it (26 = the G8N Rita, the longest-ranged Japanese bomber). 0 = no safety check. -->
+	<Define>
+		<DefineName>WW2_AI_NUKE_DANGER_RANGE</DefineName>
+		<iDefineIntVal>26</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_NUCLEAR_URANIUM</DefineName>
 		<DefineTextVal>165,82</DefineTextVal>
