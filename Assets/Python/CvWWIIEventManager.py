@@ -313,6 +313,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
 			self.ww2JapanOpening() # build 19: moved into its own function so Ctrl+A autoplay can run it too
 
+		# build 30 (Tigranes): "Make this event fire for Americans the moment they start the game (like it was in
+		# real life)." The USS Ward midget submarine event used to wait for the end of the first US turn (T24).
+		# Fired here it shows on the first turn; it is not recurring, so doEvents never fires it again.
+		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
+			eTrigger = gc.getInfoTypeForString("EVENTTRIGGER_MIDGET_PEARL")
+			if eTrigger >= 0 and gc.getPlayer(1).isAlive():
+				gc.getPlayer(1).trigger(eTrigger)
+
 
 		# total war plans
 		for i in range(gc.getMAX_CIV_PLAYERS()):
