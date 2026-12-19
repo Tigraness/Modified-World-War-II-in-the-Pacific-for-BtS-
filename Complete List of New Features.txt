@@ -297,6 +297,11 @@ AI
   - Kido Butai no longer waits for ever: after its wait limit it sails with what it has (a nearer target if Batavia is far) and never restarts the wait. Before it sails it collects its fast transports, which stay in a safe port, or wait close to the fleet, instead of sailing alone.
   - Task forces land only once the bombardment has brought the defenses to 0 and the troops are at least as strong as the defenders; after 5 turns of bombardment that fails, they turn to a nearer target or go home.
   - Logs: WW2_TaskForce.log has one line every turn on why no US task force formed, and names the planes aboard each carrier; WW2_JapanOpening.log has Japan's strength next to Manila every turn from 22 to 40.
+- Build 29 AI changes (computer players only) [DLL] [needs test]:
+  - The map's 48 starting Forts and Radar Stations are never replaced by AI workers (marked WW2_START at game start; forts built later and human workers are unaffected) [Python]
+  - AI America treats Tarawa as a victory city when it picks invasion targets (WW2_AI_USA_TARGET_CITIES)
+  - Great Generals spread out: a city's value for settling one rises with its production and is divided by 1 + the generals already settled there
+- War weariness (build 29) [DLL] [needs test]: a battle counts at least half (WW2_WAR_WEARINESS_MIN_PERCENT 50) for both sides wherever it is fought (stock: nothing on your own land), and BASE_WAR_WEARINESS_MULTIPLIER is 3 (was 2). The economy log shows each nation's weariness
 - Build 27 AI changes (computer players only) [DLL] [*] [needs test]:
   - Forts are military targets: land units take an empty enemy Fort within 3 tiles and attack a defended one at good odds when no closer city is a target; paratroopers value enemy Forts, more so when one brings an enemy city into drop range.
   - Kido Butai: gathers at Saigon from turn 23, with up to 2 cruisers; each fast transport sails to Saigon with a destroyer escort (or by Japanese waters after 4 turns); the fleet strikes Singapore and Batavia, then sails for Midway once both are Japanese, after 20 turns in the south or from turn 60. Ships waiting in port now count for every task force.
