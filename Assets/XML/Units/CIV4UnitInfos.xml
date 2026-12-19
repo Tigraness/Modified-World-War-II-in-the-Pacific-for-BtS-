@@ -13773,7 +13773,7 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>4</iBombardRate>
-			<SpecialCargo>NONE</SpecialCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
 			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>2</iCargo>
 			<iConscription>0</iConscription>
