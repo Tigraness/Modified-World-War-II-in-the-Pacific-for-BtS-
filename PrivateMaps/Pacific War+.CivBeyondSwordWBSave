@@ -84189,6 +84189,14 @@ BeginPlot
 	x=93,y=43
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	BeginUnit
+		UnitType=UNIT_GERMAN_TRANSPORT, UnitOwner=0
+		UnitName=Komet
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
