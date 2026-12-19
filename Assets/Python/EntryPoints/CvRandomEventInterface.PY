@@ -8426,8 +8426,32 @@ def canTriggerMidgetPearl(argsList):
 	kTriggeredData = argsList[0]
 	return gc.getGame().getGameTurn() <= 23 and kTriggeredData.ePlayer == 1 and ww2JapanIsAI()
 
+# Build 30 (Tigran, 19 Dec): "Report the contact" centres a human America's map on Pearl Harbor, which the
+# player should look at anyway to see the damage. Pearl Harbor is the city at 125,63 in the map file; if that
+# plot is no longer a city, the city named PEARL HARBOR is looked up instead. The AI gets nothing.
+WW2_PEARL_HARBOR = (125, 63)
+
+def ww2PearlHarborPlot():
+	pPlot = gc.getMap().plot(WW2_PEARL_HARBOR[0], WW2_PEARL_HARBOR[1])
+	if pPlot.isCity():
+		return pPlot
+	for iPlayer in range(gc.getMAX_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive():
+			continue
+		(pCity, iter) = pPlayer.firstCity(False)
+		while pCity:
+			if pCity.getName().upper() == "PEARL HARBOR":
+				return pCity.plot()
+			(pCity, iter) = pPlayer.nextCity(iter, False)
+	return pPlot
+
 def applyMidgetPearl(argsList):
-	return
+	kTriggeredData = argsList[1]
+	iPlayer = kTriggeredData.ePlayer
+	if not gc.getPlayer(iPlayer).isHuman() or iPlayer != gc.getGame().getActivePlayer():
+		return
+	CyCamera().JustLookAtPlot(ww2PearlHarborPlot())
 
 # Build 29: Internment (Executive Order 9066, 19 Feb 1942), turn 27, every game (human or AI Japan).
 # America (1) and the Commonwealth (2) each get the popup if they hold one of their cities; each held city
