@@ -8363,6 +8363,34 @@ def ww2PipsGarrison(iPlayer, pPlot):
 	if iMedic >= 0:
 		unit.setHasPromotion(iMedic, True)
 
+def ww2PipsClaims(pCityPlot, iNewOwner, iOldOwner):
+	# Tigran's test, 19 Dec: the Kiska radar tile stayed American after the landing. A unit marching into a city
+	# hands over the empty Forts and Radar Stations in its 21 tiles (DLL, build 19, doWW2CityCaptureClaims), but
+	# acquireCity from Python skips that, so the same rule runs here: a Fort or Radar Station held by the old
+	# owner's side, at war with the new owner, with none of the holder's units on it, goes to the new owner.
+	iNewTeam = gc.getPlayer(iNewOwner).getTeam()
+	pNewTeam = gc.getTeam(iNewTeam)
+	lClaim = [gc.getInfoTypeForString('IMPROVEMENT_FORT'), gc.getInfoTypeForString('IMPROVEMENT_RADAR_STATION')]
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			if abs(iDX) == 2 and abs(iDY) == 2:
+				continue
+			pPlot = plotXY(pCityPlot.getX(), pCityPlot.getY(), iDX, iDY)
+			if pPlot.isNone() or pPlot.isCity() or not pPlot.isOwned() or pPlot.getImprovementType() not in lClaim:
+				continue
+			iHolder = pPlot.getOwner()
+			iHolderTeam = pPlot.getTeam()
+			if iHolderTeam == iNewTeam or not pNewTeam.isAtWar(iHolderTeam):
+				continue
+			bOccupied = False
+			for i in range(pPlot.getNumUnits()):
+				if pPlot.getUnit(i).getTeam() == iHolderTeam:
+					bOccupied = True
+			if bOccupied:
+				continue
+			pPlot.setOwner(iNewOwner)
+			CvUtil.pyPrint("WW2 turn %d: Pips: tile %d,%d goes from player %d to player %d with Kiska" % (gc.getGame().getGameTurn(), pPlot.getX(), pPlot.getY(), iHolder, iNewOwner))
+
 def ww2PipsEnemy(iPlayer):
 	# The living nation at war with the radar owner whose nearest city is closest to Kiska.
 	pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
@@ -8443,7 +8471,9 @@ def ww2ResolvePips(iPlayer, iChoice):
 				for unit in lUnits:
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and pEnemyTeam.isAtWar(unit.getTeam()):
 						unit.kill(False, iEnemy)
+				iOldOwner = pKiska.getOwner()
 				pEnemy.acquireCity(pKiska.getPlotCity(), False, True)
+				ww2PipsClaims(pKiska, iEnemy, iOldOwner)
 				lUnits = []
 				for i in range(pKiska.getNumUnits()):
 					lUnits.append(pKiska.getUnit(i))
