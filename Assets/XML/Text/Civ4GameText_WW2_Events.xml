@@ -1262,19 +1262,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_GERMAN_SUBS</Tag>
-		<English>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</English>
-		<French>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</French>
-		<German>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</German>
-		<Italian>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</Italian>
-		<Spanish>In late 1944 a small group of German U-boats arrived in the Indian Ocean. Aside from a few auxiliary cruisers and blockade runners, these ships represented virtually the entire naval contribution of Hitler's Third Reich to the Pacific War. Several were withdrawn by 1945, but the rest were eventually taken over by the Japanese Navy.</Spanish>
+		<English>Taiho, new flagship of the First Mobile Fleet, commissioned. On 7 March 1944 the Navy commissioned IJN Taiho, its first carrier with an armored flight deck, built to fight on after the bomb hits that had sunk four carriers at Midway. She became the flagship of Vice Admiral Jisaburo Ozawa's First Mobile Fleet, the carrier force that would meet the Americans in the Philippine Sea. In the same weeks a German U-boat reached the Japanese base in Sumatra.</English>
+		<French>Taiho, new flagship of the First Mobile Fleet, commissioned. On 7 March 1944 the Navy commissioned IJN Taiho, its first carrier with an armored flight deck, built to fight on after the bomb hits that had sunk four carriers at Midway. She became the flagship of Vice Admiral Jisaburo Ozawa's First Mobile Fleet, the carrier force that would meet the Americans in the Philippine Sea. In the same weeks a German U-boat reached the Japanese base in Sumatra.</French>
+		<German>Taiho, new flagship of the First Mobile Fleet, commissioned. On 7 March 1944 the Navy commissioned IJN Taiho, its first carrier with an armored flight deck, built to fight on after the bomb hits that had sunk four carriers at Midway. She became the flagship of Vice Admiral Jisaburo Ozawa's First Mobile Fleet, the carrier force that would meet the Americans in the Philippine Sea. In the same weeks a German U-boat reached the Japanese base in Sumatra.</German>
+		<Italian>Taiho, new flagship of the First Mobile Fleet, commissioned. On 7 March 1944 the Navy commissioned IJN Taiho, its first carrier with an armored flight deck, built to fight on after the bomb hits that had sunk four carriers at Midway. She became the flagship of Vice Admiral Jisaburo Ozawa's First Mobile Fleet, the carrier force that would meet the Americans in the Philippine Sea. In the same weeks a German U-boat reached the Japanese base in Sumatra.</Italian>
+		<Spanish>Taiho, new flagship of the First Mobile Fleet, commissioned. On 7 March 1944 the Navy commissioned IJN Taiho, its first carrier with an armored flight deck, built to fight on after the bomb hits that had sunk four carriers at Midway. She became the flagship of Vice Admiral Jisaburo Ozawa's First Mobile Fleet, the carrier force that would meet the Americans in the Philippine Sea. In the same weeks a German U-boat reached the Japanese base in Sumatra.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GERMAN_SUBS_1</Tag>
-		<English>German submarines arrive.</English>
-		<French>German submarines arrive.</French>
-		<German>German submarines arrive.</German>
-		<Italian>German submarines arrive.</Italian>
-		<Spanish>German submarines arrive.</Spanish>
+		<English>IJN Taiho joins the fleet.</English>
+		<French>IJN Taiho joins the fleet.</French>
+		<German>IJN Taiho joins the fleet.</German>
+		<Italian>IJN Taiho joins the fleet.</Italian>
+		<Spanish>IJN Taiho joins the fleet.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_ULITHI_USA</Tag>
