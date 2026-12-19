@@ -1046,27 +1046,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_PIPS</Tag>
-		<English>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</English>
-		<French>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</French>
-		<German>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</German>
-		<Italian>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</Italian>
-		<Spanish>Fog again over the Aleutians, the kind where a lookout cannot see his own bow. But the scope of the Kiska radar station has come alive: three pips, then more, closing from the sea. No ship has signaled, no plane has seen a thing. A fleet groping its way toward Kiska, or echoes off the mountains, the fog banks and the seabirds? The operator wants orders.</Spanish>
+		<English>Fog over the Aleutians. The Kiska radar shows pips closing from the sea, yet no ship or plane has seen a thing. A fleet, or echoes off the fog and the mountains?</English>
+		<French>Fog over the Aleutians. The Kiska radar shows pips closing from the sea, yet no ship or plane has seen a thing. A fleet, or echoes off the fog and the mountains?</French>
+		<German>Fog over the Aleutians. The Kiska radar shows pips closing from the sea, yet no ship or plane has seen a thing. A fleet, or echoes off the fog and the mountains?</German>
+		<Italian>Fog over the Aleutians. The Kiska radar shows pips closing from the sea, yet no ship or plane has seen a thing. A fleet, or echoes off the fog and the mountains?</Italian>
+		<Spanish>Fog over the Aleutians. The Kiska radar shows pips closing from the sea, yet no ship or plane has seen a thing. A fleet, or echoes off the fog and the mountains?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PIPS_1</Tag>
-		<English>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</English>
-		<French>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</French>
-		<German>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</German>
-		<Italian>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</Italian>
-		<Spanish>It is a fluke. Ignore it and keep watching. (If the pips are ghosts, Kiska gets a Garrison with Medic I. If they are real, the enemy lands and takes Kiska.)</Spanish>
+		<English>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</English>
+		<French>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</French>
+		<German>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</German>
+		<Italian>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</Italian>
+		<Spanish>A fluke. Keep watching. (Ghosts: Kiska gets a Garrison with Medic I. Real: the enemy takes Kiska.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PIPS_2</Tag>
-		<English>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</English>
-		<French>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</French>
-		<German>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</German>
-		<Italian>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</Italian>
-		<Spanish>Open fire! (If the pips are real, the 3 closest unhurt enemy ships are left at half strength. If they are ghosts, your own 3 closest unhurt ships are hit in the confusion.)</Spanish>
+		<English>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</English>
+		<French>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</French>
+		<German>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</German>
+		<Italian>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</Italian>
+		<Spanish>Open fire! (Real: the 3 nearest unhurt enemy ships drop to half strength. Ghosts: 3 of your own do.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_PIPS_IGNORE_RIGHT</Tag>
