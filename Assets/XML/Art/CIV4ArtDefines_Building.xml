@@ -127,6 +127,16 @@
 			<Button>,Art/Interface/Buttons/Buildings/Bunker.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,11</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_TUNNEL_COMPLEX</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.10</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/TunnelComplex/TunnelComplex.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/TunnelComplex.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BOMB_SHELTER</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
