@@ -1532,6 +1532,67 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			except:
 				pass
 
+	def onUnitLost(self, argsList):
+		'Unit lost. Build 30: a Hilfskreuzer that is sunk comes back once.'
+		self.parent.onUnitLost(self, argsList)
+		try:
+			self.ww2HilfskreuzerReturn(argsList[0])
+		except:
+			pass
+
+	def ww2HilfskreuzerReturn(self, pUnit):
+		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'
+		iType = gc.getInfoTypeForString("UNIT_GERMAN_TRANSPORT")
+		if iType < 0 or pUnit.isNone() or pUnit.getUnitType() != iType:
+			return
+		# only a ship sunk by damage (battle, bombard, air strike, mine); not one disbanded or removed with its nation
+		if pUnit.getDamage() < pUnit.maxHitPoints():
+			return
+		# one return only: the returned ship is marked, so sinking it again is final
+		if pUnit.getScriptData() == "WW2 HSK returned":
+			return
+		pPlayer = gc.getPlayer(pUnit.getOwner())
+		if not pPlayer.isAlive():
+			return
+		iTeam = pPlayer.getTeam()
+		pMap = CyMap()
+		# the corner tile, or the nearest open water within 3 tiles that holds no other team's unit
+		pBest = None
+		for iRange in range(4):
+			for iX in range(iRange + 1):
+				for iY in range(iRange + 1):
+					if max(iX, iY) != iRange:
+						continue
+					pPlot = pMap.plot(iX, iY)
+					if pPlot.isNone() or not pPlot.isWater() or pPlot.isCity():
+						continue
+					bClear = True
+					for i in range(pPlot.getNumUnits()):
+						if pPlot.getUnit(i).getTeam() != iTeam:
+							bClear = False
+							break
+					if bClear:
+						pBest = pPlot
+						break
+				if pBest != None:
+					break
+			if pBest != None:
+				break
+		if pBest == None:
+			return
+		szName = pUnit.getNameNoDesc()
+		pNew = pPlayer.initUnit(iType, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_NORTH)
+		if pNew.isNone():
+			return
+		if szName:
+			pNew.setName(szName)
+		pNew.setDamage(pNew.maxHitPoints() / 2, PlayerTypes.NO_PLAYER)
+		pNew.setExperience(5, -1)
+		pNew.setScriptData("WW2 HSK returned")
+		szText = localText.getText("TXT_KEY_WW2_HILFSKREUZER_RETURNS", (pNew.getName(),))
+		CyInterface().addMessage(pUnit.getOwner(), True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), pBest.getX(), pBest.getY(), True, True)
+		print "PY:WW2 Hilfskreuzer %s returns at %d,%d" % (szName, pBest.getX(), pBest.getY())
+
 	def onEndGameTurn(self, argsList):
 		'Called at the end of each game turn, before the turn number goes up'
 		self.parent.onEndGameTurn(self, argsList)

@@ -84195,7 +84195,7 @@ BeginPlot
 		UnitType=UNIT_GERMAN_TRANSPORT, UnitOwner=0
 		UnitName=Komet
 		Damage=0
-		Level=1, Experience=0
+		Level=1, Experience=5
 		FacingDirection=4
 		UnitAIType=UNITAI_RESERVE_SEA
 	EndUnit

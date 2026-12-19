@@ -1084,10 +1084,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GERMAN_TRANSPORT_PEDIA</Tag>
-		<English>German blockade runners carried rubber, tin and other raw materials from Japanese-held Asia to Europe, and machinery, weapons and technical drawings back, slipping past Allied patrols. Most were sunk or scuttled before the end of 1944.</English>
-		<French>German blockade runners carried rubber, tin and other raw materials from Japanese-held Asia to Europe, and machinery, weapons and technical drawings back, slipping past Allied patrols. Most were sunk or scuttled before the end of 1944.</French>
-		<German>German blockade runners carried rubber, tin and other raw materials from Japanese-held Asia to Europe, and machinery, weapons and technical drawings back, slipping past Allied patrols. Most were sunk or scuttled before the end of 1944.</German>
-		<Italian>German blockade runners carried rubber, tin and other raw materials from Japanese-held Asia to Europe, and machinery, weapons and technical drawings back, slipping past Allied patrols. Most were sunk or scuttled before the end of 1944.</Italian>
-		<Spanish>German blockade runners carried rubber, tin and other raw materials from Japanese-held Asia to Europe, and machinery, weapons and technical drawings back, slipping past Allied patrols. Most were sunk or scuttled before the end of 1944.</Spanish>
+		<English>A Hilfskreuzer (HSK, auxiliary cruiser) was a German merchant ship fitted with hidden guns and torpedo tubes that sailed under false flags, sinking or capturing Allied merchant ships far from home. Komet (HSK 7) reached the Pacific in 1940 by the Northern Sea Route and raided with Orion off Nauru; Thor and Michel ended their cruises in Japanese ports, and Michel sailed again from Yokohama for a second cruise. Blockade runners did the same run with rubber and tin for Germany, carrying agents and engineers as passengers.</English>
+		<French>A Hilfskreuzer (HSK, auxiliary cruiser) was a German merchant ship fitted with hidden guns and torpedo tubes that sailed under false flags, sinking or capturing Allied merchant ships far from home. Komet (HSK 7) reached the Pacific in 1940 by the Northern Sea Route and raided with Orion off Nauru; Thor and Michel ended their cruises in Japanese ports, and Michel sailed again from Yokohama for a second cruise. Blockade runners did the same run with rubber and tin for Germany, carrying agents and engineers as passengers.</French>
+		<German>A Hilfskreuzer (HSK, auxiliary cruiser) was a German merchant ship fitted with hidden guns and torpedo tubes that sailed under false flags, sinking or capturing Allied merchant ships far from home. Komet (HSK 7) reached the Pacific in 1940 by the Northern Sea Route and raided with Orion off Nauru; Thor and Michel ended their cruises in Japanese ports, and Michel sailed again from Yokohama for a second cruise. Blockade runners did the same run with rubber and tin for Germany, carrying agents and engineers as passengers.</German>
+		<Italian>A Hilfskreuzer (HSK, auxiliary cruiser) was a German merchant ship fitted with hidden guns and torpedo tubes that sailed under false flags, sinking or capturing Allied merchant ships far from home. Komet (HSK 7) reached the Pacific in 1940 by the Northern Sea Route and raided with Orion off Nauru; Thor and Michel ended their cruises in Japanese ports, and Michel sailed again from Yokohama for a second cruise. Blockade runners did the same run with rubber and tin for Germany, carrying agents and engineers as passengers.</Italian>
+		<Spanish>A Hilfskreuzer (HSK, auxiliary cruiser) was a German merchant ship fitted with hidden guns and torpedo tubes that sailed under false flags, sinking or capturing Allied merchant ships far from home. Komet (HSK 7) reached the Pacific in 1940 by the Northern Sea Route and raided with Orion off Nauru; Thor and Michel ended their cruises in Japanese ports, and Michel sailed again from Yokohama for a second cruise. Blockade runners did the same run with rubber and tin for Germany, carrying agents and engineers as passengers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_HILFSKREUZER_RETURNS</Tag>
+		<English>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</English>
+		<French>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</French>
+		<German>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</German>
+		<Italian>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</Italian>
+		<Spanish>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</Spanish>
 	</TEXT>
 </Civ4GameText>
