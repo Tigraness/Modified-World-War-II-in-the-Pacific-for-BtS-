@@ -19657,11 +19657,13 @@ bool CvUnitAI::AI_RbombardNaval()
 				}
 			}
 		}
-		if (pBestPlot != NULL)
-		{
-			getGroup()->pushMission(MISSION_RBOMBARD, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
-			return true;
-		}
+	}
+	// WW2 build 29: choose only after every tile in range was scored. DCM pushed the mission inside the
+	// column loop, so a ship fired at the first (westernmost) column holding any target, not the best one.
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_RBOMBARD, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
 	}
 	return false;
 }
