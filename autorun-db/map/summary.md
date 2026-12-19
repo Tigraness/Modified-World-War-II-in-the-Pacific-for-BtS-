@@ -1,7 +1,7 @@
 # Scenario map summary
 
 Grid 170 x 117. Start turn 22, max turns 194, start year 1941.
-Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-29 at ed00206 (build 29: Bunkers only in 7 cities, each with Fortifications; 31 cities with Fortifications). Manpower = renamed religions.
+Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-29 at 8be3751 (build 29: Bunkers only in 7 cities, each with Fortifications; 30 cities with Fortifications, none at Wake). Manpower = renamed religions.
 Options: NO_CITY_RAZING NO_CITY_FLIPPING NO_BARBARIANS AGGRESSIVE_AI NO_VASSAL_STATES NO_GOODY_HUTS DCM_AIRBOMBING DCM_RANGE_BOMBARD NO_TECH_BROKERING COMPLETE_KILLS
 
 ## Cities and starting units per nation
