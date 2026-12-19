@@ -8986,7 +8986,7 @@ def applyGermanSubs(argsList):
 # Tigran's spec (19 Dec 2026): Thor enters at the west edge south of Addu at Early July 1942 (turn 36); Michel at
 # the same edge at Early November 1942 (turn 44), its second cruise being the Hilfskreuzer's one return; the
 # Monsun U-boats reach the Malacca Strait near Medan at Early October 1943 (turn 66), or Singapore if Japan has
-# lost Medan, as Submarine II with Commerce Raiding, else Submarine I. Japan (player 0) owns every unit. Each one
+# lost Medan, or Tokyo if Japan has lost both, as Submarine II with Commerce Raiding, else Submarine I. Japan (player 0) owns every unit. Each one
 # goes on the nearest water tile to its spot that is not a city and holds no other team's unit. The triggers are
 # not recurring, so each fires once; the turn checks cost one comparison per player per turn.
 
@@ -8994,6 +8994,7 @@ WW2_THOR_SPOT = (0, 25)
 WW2_MICHEL_SPOT = (0, 20)
 WW2_MEDAN = (27, 46)
 WW2_SINGAPORE = (34, 43)
+WW2_TOKYO = (66, 78)
 WW2_MONSUN_NAMES = ("U-168", "U-183", "U-188")
 
 def ww2RaiderSpot(iX, iY, iTeam):
@@ -9048,8 +9049,8 @@ def applyMichel(argsList):
 	ww2RaiderHilfskreuzer(argsList[1], WW2_MICHEL_SPOT, "Michel")
 
 def ww2MonsunBase():
-	'Medan if Japan holds it, else Singapore if Japan holds it, else None (no base: the boats do not come).'
-	for (x, y) in (WW2_MEDAN, WW2_SINGAPORE):
+	'Medan if Japan holds it, else Singapore, else Tokyo (Tigran, 19 Dec), else None (no base: the boats do not come).'
+	for (x, y) in (WW2_MEDAN, WW2_SINGAPORE, WW2_TOKYO):
 		pPlot = gc.getMap().plot(x, y)
 		if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 0:
 			return (x, y)
