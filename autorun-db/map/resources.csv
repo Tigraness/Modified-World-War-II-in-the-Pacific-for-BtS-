@@ -204,7 +204,7 @@ IRON,40,96,GRASS,,Barun Urt,Russia,3
 OIL,41,36,GRASS,WELL,Soerabaja,Netherlands,1
 GEMS,41,42,GRASS,MINE,Ketapang,Netherlands,2
 RUBBER,41,44,GRASS,PLANTATION,Sibu,Commonwealth,1
-COW,41,65,GRASS,PASTURE,Canton,Japan,2
+COW,41,65,GRASS,PASTURE,Canton,Japan,1
 RICE,41,67,GRASS,FARM,Canton,Japan,1
 IRON,41,73,GRASS,MINE,Wuhan,Japan,1
 COAL,41,76,GRASS,MINE,Kaifeng,Japan,1
@@ -213,7 +213,7 @@ CRAB,42,13,OCEAN,FISHING_BOATS,Geraldton,Commonwealth,2
 FISH,42,21,COAST,,Onslow,Commonwealth,3
 CLAM,42,34,COAST,FISHING_BOATS,Soerabaja,Netherlands,1
 FISH,42,63,COAST,FISHING_BOATS,Hong Kong,Commonwealth,1
-RICE,42,65,GRASS,FARM,Hong Kong,Commonwealth,1
+RICE,42,65,GRASS,FARM,Canton,Japan,1
 COPPER,42,71,GRASS,MINE,Wuhan,Japan,1
 WHEAT,42,82,GRASS,FARM,Taiyuan,Japan,2
 IRON,42,84,GRASS,MINE,Taiyuan,Japan,2
@@ -258,6 +258,7 @@ FISH,48,68,COAST,FISHING_BOATS,Foochow,Nationalist China,1
 SPICES,48,76,GRASS,,Tsingtao,Japan,2
 GOLD,49,22,PLAINS,,Broome,Commonwealth,3
 SPICES,49,43,GRASS,,Tarakan,Netherlands,4
+RICE,49,56,GRASS,FARM,MANILA,America,1
 COAL,49,59,GRASS,MINE,Aparri,America,1
 FISH,49,61,COAST,FISHING_BOATS,Aparri,America,1
 COAL,49,66,GRASS,MINE,Formosa,Japan,1

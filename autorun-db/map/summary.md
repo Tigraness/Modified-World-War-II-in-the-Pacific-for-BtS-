@@ -1,7 +1,7 @@
 # Scenario map summary
 
 Grid 170 x 117. Start turn 22, max turns 194, start year 1941.
-Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-27 at ebd9edc (build 27: mine and railroad on the Uranium at (165,82), Reno culture 500). Manpower = renamed religions.
+Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-29 at ed00206 (build 29: Bunkers only in 7 cities, each with Fortifications; 31 cities with Fortifications). Manpower = renamed religions.
 Options: NO_CITY_RAZING NO_CITY_FLIPPING NO_BARBARIANS AGGRESSIVE_AI NO_VASSAL_STATES NO_GOODY_HUTS DCM_AIRBOMBING DCM_RANGE_BOMBARD NO_TECH_BROKERING COMPLETE_KILLS
 
 ## Cities and starting units per nation
@@ -9,10 +9,10 @@ Options: NO_CITY_RAZING NO_CITY_FLIPPING NO_BARBARIANS AGGRESSIVE_AI NO_VASSAL_S
 | Nation | Cities | Units |
 |---|---|---|
 | Japan | 41 | 485 |
-| America | 31 | 178 |
-| Commonwealth | 54 | 133 |
+| America | 32 | 177 |
+| Commonwealth | 54 | 134 |
 | Nationalist China | 19 | 144 |
-| Netherlands | 16 | 38 |
+| Netherlands | 16 | 37 |
 | Russia | 23 | 68 |
 | India | 0 | 11 |
 | Communist China | 1 | 25 |
