@@ -8283,26 +8283,47 @@ WW2_PIPS_RADAR = (100, 100)
 WW2_PIPS_KISKA = (101, 100)
 WW2_PIPS_TAG = "<WW2_PIPS="
 WW2_PIPS_SIGN = "* * * ?"
+# Test only (Tigran, 19 Dec): set by ww2TestPips from the Python console, never by the game. (bReal, iChoice):
+# the 50/50 roll forced, and for an AI owner the choice forced (0 = the AI picks at random as usual).
+WW2_PIPS_TEST = None
+
+def ww2TestPips(iReal, iChoice=0):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestPips(1, 1)
+	Fires Battle of the Pips now for the owner of the Kiska radar tile, outside the turn window and even if it
+	fired before. iReal 1 = the pips are real, 0 = ghosts. iChoice 1 = ignore, 2 = open fire (only used when
+	the owner is an AI; a human owner gets the popup and chooses). Does nothing unless typed by hand."""
+	global WW2_PIPS_TEST
+	iOwner = gc.getMap().plot(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1]).getOwner()
+	iTrigger = gc.getInfoTypeForString('EVENTTRIGGER_PIPS')
+	if iOwner < 0 or iTrigger < 0:
+		return "Pips test: nobody owns the Kiska radar tile"
+	WW2_PIPS_TEST = (iReal != 0, iChoice)
+	gc.getPlayer(iOwner).trigger(iTrigger)
+	return "Pips test fired for player %d (%s)" % (iOwner, gc.getPlayer(iOwner).getCivilizationShortDescription(0))
 
 def canTriggerPips(argsList):
 	kTriggeredData = argsList[0]
 	iTurn = gc.getGame().getGameTurn()
-	if iTurn < 34 or iTurn > 62:
+	if (iTurn < 34 or iTurn > 62) and WW2_PIPS_TEST is None:
 		return False
 	pRadar = gc.getMap().plot(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1])
 	if pRadar.getOwner() != kTriggeredData.ePlayer:
 		return False
 	szTag = "<WW2_PIPS=%d,%d>" % (iTurn, kTriggeredData.ePlayer)
 	szData = gc.getGame().getScriptData()
-	if szData.find(szTag) != -1:
+	if WW2_PIPS_TEST is not None:
+		szData = ""
+		szTag = ""
+	elif szData.find(szTag) != -1:
 		# Asked again on the turn it fired (the game may check a trigger more than once): same answer.
 		return True
-	if szData.find(WW2_PIPS_TAG) != -1:
+	elif szData.find(WW2_PIPS_TAG) != -1:
 		return False
 	# One turn in the window, each equally likely: 1 in (turns left), so turn 62 always fires.
-	if iTurn < 62 and gc.getGame().getSorenRandNum(63 - iTurn, "Pips turn") != 0:
-		return False
-	gc.getGame().setScriptData(szData + szTag)
+	if WW2_PIPS_TEST is None:
+		if iTurn < 62 and gc.getGame().getSorenRandNum(63 - iTurn, "Pips turn") != 0:
+			return False
+		gc.getGame().setScriptData(szData + szTag)
 	lWater = []
 	for iDX in range(-2, 3):
 		for iDY in range(-2, 3):
@@ -8319,6 +8340,8 @@ def applyPips1(argsList):
 	iChoice = 1
 	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
 		iChoice = 1 + gc.getGame().getSorenRandNum(2, "Pips AI choice")
+		if WW2_PIPS_TEST is not None and WW2_PIPS_TEST[1] in (1, 2):
+			iChoice = WW2_PIPS_TEST[1]
 	ww2ResolvePips(kTriggeredData.ePlayer, iChoice)
 
 def applyPips2(argsList):
@@ -8326,6 +8349,8 @@ def applyPips2(argsList):
 	iChoice = 2
 	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
 		iChoice = 1 + gc.getGame().getSorenRandNum(2, "Pips AI choice")
+		if WW2_PIPS_TEST is not None and WW2_PIPS_TEST[1] in (1, 2):
+			iChoice = WW2_PIPS_TEST[1]
 	ww2ResolvePips(kTriggeredData.ePlayer, iChoice)
 
 def ww2PipsGarrison(iPlayer, pPlot):
@@ -8388,7 +8413,11 @@ def ww2ResolvePips(iPlayer, iChoice):
 		pSign = engine.getSignByIndex(i)
 		if int(pSign.getPlayerType()) == iPlayer and pSign.getCaption() == WW2_PIPS_SIGN:
 			engine.removeSign(pSign.getPlot(), iPlayer)
+	global WW2_PIPS_TEST
 	bReal = gc.getGame().getSorenRandNum(2, "Pips real") == 0
+	if WW2_PIPS_TEST is not None:
+		bReal = WW2_PIPS_TEST[0]
+		WW2_PIPS_TEST = None
 	pKiska = gc.getMap().plot(WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
 	szName = pPlayer.getCivilizationShortDescription(0)
 	if iChoice == 1 and not bReal:
