@@ -612,6 +612,7 @@ def main():
         stat = collections.defaultdict(collections.Counter)   # player -> counts
         first = {}
         sunk_list = []
+        teams = {}   # "team N" -> its players, for mines laid by a team of several nations
         unread = 0
         for line in mines:
             m = RE_MINE.search(line)
@@ -642,12 +643,19 @@ def main():
                 if f:
                     s["damage taken"] += int(f.group(1))
                     layer = f.group(5) or "?"
+                    # build 30b: "laid by team N: player A X, player B Y" (mines belong to a team, not a nation)
+                    tm = re.match(r"team (\d+):(.*)", f.group(6) or "")
+                    if tm:
+                        members = re.findall(r"player (\d+)", tm.group(2))
+                        layer = members[0] if len(members) == 1 else "team " + tm.group(1)
+                        if len(members) > 1:
+                            teams[layer] = members
                     stat[layer]["hits inflicted"] += 1
                     stat[layer]["damage inflicted"] += int(f.group(1))
                     if f.group(4) == "1":
                         s["ships sunk by mines"] += 1
                         stat[layer]["ships sunk with mines"] += 1
-                        sunk_list.append("turn %d: %s %s \"%s\" at %s,%s, mines of %s" % (t, who(p_), unit, name, x, y, who(layer)))
+                        sunk_list.append("turn %d: %s %s \"%s\" at %s,%s, mines of %s" % (t, who(p_), unit, name, x, y, who(layer) if layer not in teams else layer))
         if not stat:
             w("No mine lines (%d lines in the file)." % len(mines))
         if unread:
@@ -657,7 +665,8 @@ def main():
                  "hits inflicted", "damage inflicted", "ships sunk with mines")
         for p_ in sorted(stat, key=lambda k: int(k) if k.isdigit() else 99):
             s = stat[p_]
-            w("- %s: %s." % (who(p_), ", ".join("%s %d" % (k, s[k]) for k in order if s[k])))
+            name_ = who(p_) if p_ not in teams else "%s (%s; mines of any of them)" % (p_, ", ".join(who(m) for m in teams[p_]))
+            w("- %s: %s." % (name_, ", ".join("%s %d" % (k, s[k]) for k in order if s[k])))
             starts = ", ".join("%s turn %d" % (a, first[(p_, a)]) for a in ("lay", "sweep", "hit") if (p_, a) in first)
             if starts:
                 w("  - first: %s" % starts)

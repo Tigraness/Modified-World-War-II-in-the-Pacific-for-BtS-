@@ -2985,7 +2985,21 @@ CvString getWW2MineLogTeam(TeamTypes eTeam)
 	{
 		return CvString("World Builder");
 	}
-	return getWW2MineLogPlayer(GET_TEAM(eTeam).getLeaderID());
+	// mines remember the team, not the nation (England's mines are on the Allied team with America's), so the line
+	// names the team and every nation in it: "team 1: player 1 AMERICA, player 2 ENGLAND, ..."
+	CvString szText;
+	szText.Format("team %d:", (int)eTeam);
+	bool bFirst = true;
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isEverAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
+		{
+			szText += bFirst ? " " : ", ";
+			szText += getWW2MineLogPlayer((PlayerTypes)iI);
+			bFirst = false;
+		}
+	}
+	return szText;
 }
 
 CvString getWW2MineLogHead(const char* szAction, const CvUnit* pUnit, const CvPlot* pPlot)
