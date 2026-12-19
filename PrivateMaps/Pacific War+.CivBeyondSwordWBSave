@@ -2496,7 +2496,6 @@ BeginPlot
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -3484,8 +3483,8 @@ BeginPlot
 		CityName=Bombay
 		CityPopulation=14
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -6078,7 +6077,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -10160,8 +10158,8 @@ BeginPlot
 		CityName=Trincomalee
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -14528,7 +14526,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -16055,7 +16052,6 @@ BeginPlot
 		BuildingType=BUILDING_PALACE
 		BuildingType=BUILDING_TRAINING_GROUNDS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -18379,7 +18375,6 @@ BeginPlot
 		CityName=Cherrapunji
 		CityPopulation=6
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_OBELISK
@@ -21029,7 +21024,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -23613,7 +23607,6 @@ BeginPlot
 		CityPopulation=9
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
@@ -24231,7 +24224,6 @@ BeginPlot
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_KHMER_BARAY
 		BuildingType=BUILDING_HOSPITAL
@@ -26182,7 +26174,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_PALACE
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_KHMER_BARAY
 		BuildingType=BUILDING_HOSPITAL
@@ -26290,7 +26281,6 @@ BeginPlot
 		CityPopulation=9
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_KHMER_BARAY
 		BuildingType=BUILDING_HOSPITAL
@@ -28323,7 +28313,6 @@ BeginPlot
 		CityPopulation=11
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_FORGE
@@ -28471,7 +28460,6 @@ BeginPlot
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_AIRPORT
@@ -29761,7 +29749,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -30835,7 +30822,6 @@ BeginPlot
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
@@ -32038,7 +32024,6 @@ BeginPlot
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -32908,7 +32893,6 @@ BeginPlot
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -33296,7 +33280,6 @@ BeginPlot
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -33856,7 +33839,6 @@ BeginPlot
 		CityPopulation=4
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -34157,7 +34139,6 @@ BeginPlot
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
@@ -34509,7 +34490,6 @@ BeginPlot
 		BuildingType=BUILDING_PALACE
 		BuildingType=BUILDING_TRAINING_GROUNDS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -35419,7 +35399,6 @@ BeginPlot
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
@@ -36311,7 +36290,6 @@ BeginPlot
 		CityName=Hainan
 		CityPopulation=14
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -36546,7 +36524,6 @@ BeginPlot
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_FORGE
@@ -38813,7 +38790,6 @@ BeginPlot
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -39662,7 +39638,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -39876,8 +39851,8 @@ BeginPlot
 		CityName=Changsha
 		CityPopulation=11
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_TRAINING_GROUNDS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_OBELISK
@@ -40901,6 +40876,7 @@ BeginPlot
 		CityName=Hong Kong
 		CityPopulation=14
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
@@ -42034,7 +42010,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -43043,7 +43018,6 @@ BeginPlot
 		CityPopulation=2
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_COURTHOUSE
@@ -45013,7 +44987,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -48095,8 +48068,8 @@ BeginPlot
 		CityName=Formosa
 		CityPopulation=14
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -49544,7 +49517,6 @@ BeginPlot
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -52361,7 +52333,6 @@ BeginPlot
 		CityName=Harbin
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -53021,7 +52992,6 @@ BeginPlot
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -56876,8 +56846,8 @@ BeginPlot
 		CityName=Hiroshima
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -59311,7 +59281,6 @@ BeginPlot
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -60463,8 +60432,8 @@ BeginPlot
 		CityName=Osaka
 		CityPopulation=18
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -64845,7 +64814,6 @@ BeginPlot
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -65976,7 +65944,6 @@ BeginPlot
 		CityPopulation=4
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_LIGHTHOUSE
 		BuildingType=BUILDING_HARBOR
@@ -67633,7 +67600,6 @@ BeginPlot
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -68405,7 +68371,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_HARBOR
@@ -73337,7 +73302,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
@@ -79840,7 +79804,6 @@ BeginPlot
 		CityPopulation=2
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
@@ -83622,6 +83585,7 @@ BeginPlot
 		CityName=Wake
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
@@ -84382,7 +84346,6 @@ BeginPlot
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_HARBOR
@@ -88560,9 +88523,9 @@ BeginPlot
 		CityName=Auckland
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -132798,9 +132761,9 @@ BeginPlot
 		CityName=Vancouver
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_BUNKER
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
