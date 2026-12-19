@@ -74,9 +74,9 @@
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_GOVERNMENT</CivicOptionType>
 			<Type>CIVIC_POLICE_STATE</Type>
-			<Description>Police State</Description>
-			<Civilopedia>TXT_KEY_CIVIC_POLICE_STATE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_POLICE_STATE_STRATEGY</Strategy>
+			<Description>Militarism</Description>
+			<Civilopedia>TXT_KEY_CIVIC_MILITARISM_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_MILITARISM_STRATEGY</Strategy>
 			<Button>Art/Interface/Buttons/Civics/Police State.dds</Button>
 			<TechPrereq>TECH_AXIS</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
@@ -112,7 +112,7 @@
 			<iTradeRoutes>0</iTradeRoutes>
 			<bNoForeignTrade>0</bNoForeignTrade>
 			<bNoCorporations>0</bNoCorporations>
-			<bNoForeignCorporations>0</bNoForeignCorporations>
+			<bNoForeignCorporations>1</bNoForeignCorporations>
 			<iCivicPercentAnger>0</iCivicPercentAnger>
 			<bStateReligion>0</bStateReligion>
 			<bNoNonStateReligionSpread>0</bNoNonStateReligionSpread>
@@ -125,7 +125,7 @@
 			<CapitalYieldModifiers/>
 			<TradeYieldModifiers/>
 			<CommerceModifiers>
-				<iCommerce>0</iCommerce>
+				<iCommerce>-25</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>25</iCommerce>
@@ -135,7 +135,7 @@
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_POPULATION</HurryType>
-					<bHurry>0</bHurry>
+					<bHurry>1</bHurry>
 				</Hurry>
 			</Hurrys>
 			<SpecialBuildingNotRequireds/>
@@ -205,7 +205,7 @@
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_GOLD</HurryType>
-					<bHurry>0</bHurry>
+					<bHurry>1</bHurry>
 				</Hurry>
 			</Hurrys>
 			<SpecialBuildingNotRequireds/>
@@ -513,13 +513,13 @@
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_LABOR</CivicOptionType>
 			<Type>CIVIC_SLAVERY</Type>
-			<Description>Socialism</Description>
-			<Civilopedia>TXT_KEY_CIVIC_SOCIALISM_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_PACIFISM_STRATEGY</Strategy>
+			<Description>Welfare State</Description>
+			<Civilopedia>TXT_KEY_CIVIC_WELFARE_STATE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_WELFARE_STATE_STRATEGY</Strategy>
 			<Button>,Art/Interface/Buttons/Civics/Pacifism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,3,2</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
-			<Upkeep>UPKEEP_MEDIUM</Upkeep>
+			<Upkeep>UPKEEP_HIGH</Upkeep>
 			<iAIWeight>0</iAIWeight>
 			<iGreatPeopleRateModifier>50</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
@@ -551,7 +551,7 @@
 			<iTradeRoutes>0</iTradeRoutes>
 			<bNoForeignTrade>0</bNoForeignTrade>
 			<bNoCorporations>0</bNoCorporations>
-			<bNoForeignCorporations>1</bNoForeignCorporations>
+			<bNoForeignCorporations>0</bNoForeignCorporations>
 			<iCivicPercentAnger>0</iCivicPercentAnger>
 			<bStateReligion>0</bStateReligion>
 			<bNoNonStateReligionSpread>0</bNoNonStateReligionSpread>

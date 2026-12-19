@@ -11,9 +11,39 @@
 			<Description>TXT_KEY_UNIT_WORKER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>16</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_WORKER</DefaultUnit>
+		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 13): listed right after the Worker in the city build list -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_KOREAN_LABORERS</Type>
+			<Description>TXT_KEY_UNIT_KOREAN_LABORERS</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_KOREAN_LABORERS</DefaultUnit>
+		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 29): the Fast Worker, trained by any nation in a city with Indian Manpower; no cap -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_FAST_WORKER</Type>
+			<Description>TXT_KEY_UNIT_INDIAN_FAST_WORKER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_INDIAN_FAST_WORKER</DefaultUnit>
+		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 18): America's Seabees, their own class since America builds Workers too -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_SEABEES</Type>
+			<Description>TXT_KEY_UNIT_SEABEES</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_SEABEES</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SPY</Type>
@@ -240,6 +270,16 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_TANK</DefaultUnit>
 		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 28): America's Zippo flame tanks, at most 3 at a time -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_ZIPPO</Type>
+			<Description>TXT_KEY_UNIT_ZIPPO</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_ZIPPO</DefaultUnit>
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HEAVY_TANK</Type>
 			<Description>Heavy Tank</Description>
@@ -251,7 +291,7 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_MACHINE_GUN</Type>
-			<Description>Garrison '41</Description>
+			<Description>Garrison</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
@@ -260,12 +300,21 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_MACHINE_GUN_2</Type>
-			<Description>Garrison '44</Description>
+			<Description>Fukkaku Garrison</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_MACHINE_GUN_2</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_MACHINE_GUN_44</Type>
+			<Description>Garrison '44</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_MACHINE_GUN_44</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_ARTILLERY</Type>
@@ -374,6 +423,16 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_SUBMARINE</DefaultUnit>
+		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 26): Japan's Ko-hyoteki midget submarines, at most 5 at a time -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_KO_HYOTEKI</Type>
+			<Description>TXT_KEY_UNIT_KO_HYOTEKI</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>5</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_KO_HYOTEKI</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SUBMARINE_2</Type>
@@ -493,6 +552,15 @@
 			<DefaultUnit>UNIT_CV_FIGHTER_2</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_CV_FIGHTER_3</Type>
+			<Description>Advanced Carrier Fighter</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_CV_FIGHTER_3</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_NAVAL_BOMBER</Type>
 			<Description>Dive Bomber</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -530,7 +598,7 @@
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_RECON_PLANE</Type>
-			<Description>Maritime Patrol Craft</Description>
+			<Description>PBY Catalina</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
@@ -556,6 +624,15 @@
 			<DefaultUnit>UNIT_LIGHT_BOMBER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_GROUND_ATTACK</Type>
+			<Description>Ground Attack Aircraft</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_STURMOVIK</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_BOMBER</Type>
 			<Description>Bomber II</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -563,6 +640,15 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_BOMBER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_PATROL_BOMBER</Type>
+			<Description>Patrol Bomber</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_PB4Y</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HEAVY_BOMBER</Type>
@@ -671,6 +757,16 @@
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_B25_SPECIAL</DefaultUnit>
+		</UnitClassInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 29): Allied POWs working for Japan; never trained -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_POW</Type>
+			<Description>TXT_KEY_UNIT_POW</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_POW</DefaultUnit>
 		</UnitClassInfo>
 	</UnitClassInfos>
 </Civ4UnitClassInfos>

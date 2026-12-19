@@ -275,7 +275,7 @@
 			<fInterfaceScale>0.42</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Airport.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,1</Button>
+			<Button>Art/Interface/Buttons/WW2/AirTransport.dds</Button><!-- build 18: own button (Air Transport), no longer the Airbase one -->
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FORGE</Type>
@@ -705,7 +705,17 @@
 			<fInterfaceScale>0.67</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/PoliceStation.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,9</Button>
+			<Button>Art/Interface/Buttons/Buildings/POWBarracks.dds</Button><!-- build 29: own POW Barracks button, no longer the Jail one -->
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_MORALE_DIRECTORATE</Type>
+			<LSystem>LSYSTEM_1x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/MoraleDirectorate/east_admiralty.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/MoraleDirectorate.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_INTELLIGENCE_AGENCY</Type>
@@ -1376,6 +1386,16 @@
 			<NIF>Art/Structures/Buildings/Pentagon/Pentagon.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Pentagon.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,5</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_YAWATA</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Yawata/foundry.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/WW2/Yawata.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_UNITED_NATIONS</Type>

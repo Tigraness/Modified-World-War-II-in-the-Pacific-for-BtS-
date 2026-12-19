@@ -4757,6 +4757,25 @@ def applyUSCV2(argsList):
 
 
 
+###### WWII in the Pacific+ (Tigranes): Independence-class light carriers ######
+# The Independence-class CVLs (Independence, Princeton, Belleau Wood, Cowpens, Monterey, Langley, Cabot,
+# Bataan, San Jacinto) were cruiser hulls with a full air group of about 33 planes, twice an escort
+# carrier's. They get the red Heavy Carrier promotion (one extra plane slot) plus a fighter and a torpedo
+# bomber. Fighter and torpedo bomber follow the same rule as the Essex/Yorktown events: Hellcat and
+# Avenger once America has Reinforced Carrier Decks and Mechanical Bombsights, else Wildcat and Devastator.
+# Escort carriers keep their single fighter.
+def giveIndependenceAirGroup(player, plot, carrier):
+	carrier.setHasPromotion(gc.getInfoTypeForString("PROMOTION_HEAVY_CARRIER"), True)
+	team = gc.getTeam(player.getTeam())
+	if team.isHasTech(gc.getInfoTypeForString('TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(gc.getInfoTypeForString('TECH_MECHANICAL_BOMBSIGHTS')):
+		lPlanes = ['UNIT_HELLCAT', 'UNIT_AVENGER']
+	else:
+		lPlanes = ['UNIT_WILDCAT', 'UNIT_DEVASTATOR']
+	for szPlane in lPlanes:
+		unit = player.initUnit(gc.getInfoTypeForString(szPlane), plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setExperience(5,5)
+		unit.setMoves(0)
+
 ###### US Carriers Arrive 3 - Yorktown, July '43 ######
 
 def canTriggerUSCV3(argsList):
@@ -4786,7 +4805,7 @@ def applyUSCV3(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -4826,21 +4845,13 @@ def applyUSCV3(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Independence")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Belleau Wood")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')	
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
@@ -4878,7 +4889,7 @@ def applyUSCV4(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -4918,11 +4929,7 @@ def applyUSCV4(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Princeton")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
 
 
@@ -4955,7 +4962,7 @@ def applyUSCV5(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -4996,11 +5003,7 @@ def applyUSCV5(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Cowpens")
 	unit.setExperience(2,2)
-
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_WILDCAT')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(5,5)
-	unit.setMoves(0)
+	giveIndependenceAirGroup(player, plot, unit)
 
         # arrived San Diego 4 October
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER_2')	
@@ -5040,7 +5043,7 @@ def applyUSCV6(argsList):
 	team = gc.getTeam(player.getTeam())
 	
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_REINFORCED_CARRIER_DECKS')) and team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANICAL_BOMBSIGHTS')):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(5,5)
 		unit.setMoves(0)
@@ -5125,7 +5128,7 @@ def applyUSCV7(argsList):
 	unit.setName("USS Wasp")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5142,7 +5145,7 @@ def applyUSCV7(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5193,7 +5196,7 @@ def applyUSCV8(argsList):
 	unit.setName("USS Franklin")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5247,7 +5250,7 @@ def applyUSCV9(argsList):
 	unit.setName("USS Hancock")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5264,7 +5267,7 @@ def applyUSCV9(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -5319,7 +5322,7 @@ def applyUSCV10(argsList):
 	unit.setName("USS Bennington")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CORSAIR')
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_HELLCAT')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(5,5)
 	unit.setMoves(0)
@@ -6064,6 +6067,7 @@ def applyUKships8(argsList):
 	unit.setName("HMS Nigeria")
 	unit.setExperience(4,4)
 
+	namedict = ["HMS Tally-Ho", "HMS Templar", "HMS Taurus"] # build 19: was never defined, the event stopped after the first submarine
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
 	for i in range(3):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
@@ -6145,6 +6149,33 @@ def applyUKships8b(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(10,10)
 
+###### WWII in the Pacific+ (Tigranes): Hellcats for HMS Indomitable, British Pacific Fleet ######
+# In 1945 HMS Indomitable flew Hellcats (1839 and 1844 Squadrons) with the British Pacific Fleet at
+# Palembang and Okinawa. Britain cannot build the Hellcat (it is America's unique unit), so this event
+# hands over two. They go aboard Indomitable if she is still afloat and has room; any left over are
+# based in the British city nearest to Ceylon.
+def giveIndomitableHellcats(player, fallbackPlot):
+	iHellcat = gc.getInfoTypeForString('UNIT_HELLCAT')
+	iLeft = 2
+	(loopUnit, iter) = player.firstUnit(False)
+	while (loopUnit):
+		if not loopUnit.isDead() and loopUnit.getNameNoDesc() == "HMS Indomitable" and loopUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+			iSpace = loopUnit.cargoSpaceAvailable(gc.getInfoTypeForString('SPECIALUNIT_CV_FIGHTER'), DomainTypes.DOMAIN_AIR)
+			for i in range(min(iLeft, iSpace)):
+				unit = player.initUnit(iHellcat, loopUnit.getX(), loopUnit.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+				unit.setExperience(4,4)
+				unit.setMoves(0)
+				iLeft -= 1
+			break
+		(loopUnit, iter) = player.nextUnit(iter, False)
+	if iLeft > 0:
+		city = gc.getMap().findCity(fallbackPlot.getX(), fallbackPlot.getY(), player.getID(), TeamTypes.NO_TEAM, False, False, TeamTypes.NO_TEAM, DirectionTypes.NO_DIRECTION, CyCity())
+		if city and not city.isNone():
+			for i in range(iLeft):
+				unit = player.initUnit(iHellcat, city.getX(), city.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+				unit.setExperience(4,4)
+				unit.setMoves(0)
+
 ###### British Ships Arrive 8c - Dec '44 ######
 
 def canTriggerUKships8c(argsList):
@@ -6180,6 +6211,8 @@ def applyUKships8c(argsList):
 	unit.setExperience(4,4)
 	unit.setMoves(0)
 
+	giveIndomitableHellcats(player, plot)
+
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_KING_GEORGE_V')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("HMS King George V")
@@ -6191,7 +6224,7 @@ def applyUKships8c(argsList):
 	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_INTERCEPTION1"), True)
 	unit.setExperience(2,2)
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setName("HMS Euryales")
+	unit.setName("HMS Euryalus")
 	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_INTERCEPTION1"), True)
 	unit.setExperience(2,2)
 
@@ -6256,6 +6289,7 @@ def applyUKships9(argsList):
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_DESTROYER')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 
+	namedict = ["HMS Shakespeare", "HMS Strongbow", "HMS Stygian"] # build 19: was never defined, the event stopped after the first submarine
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
 	for i in range(3):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
@@ -6608,6 +6642,8 @@ def applyHI1(argsList):
 	team = gc.getTeam(player.getTeam())
 
 	plot = gc.getMap().plot(66, 78) # Tokyo
+	# build 29: without Assault Rifles iUnitType was never set and the event failed (game 5, turn 98)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE')
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE_2')
 
@@ -6652,6 +6688,8 @@ def applyHI2(argsList):
 
 	team = gc.getTeam(player.getTeam())
 	plot = gc.getMap().plot(66, 78) # Tokyo
+	# build 29: game 7 hit this event before Assault Rifles, iUnitType was unset and the event failed (no units, no Divine Wind)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE')
 
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE_2')
@@ -6684,7 +6722,8 @@ def canTriggerJapanXDay(argsList):
 		#return false
 
 	# if any home island city falls, trigger
-	if (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
+	# WWII in the Pacific+ (Tigran, build 29): Saipan (72,58) counts as a home island too
+	if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) and (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
 		return false
 
 	return true
@@ -6868,18 +6907,17 @@ def canTriggerGuadalcanal(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().getGameTurn() < 37 or gc.getGame().getGameTurn() > 40:
+	# WWII in the Pacific+ (Tigranes, build 27): turns 37-44 (was 37-40), so a late Manila still counts
+	if gc.getGame().getGameTurn() < 37 or gc.getGame().getGameTurn() > 44:
 		return false
 
         # Don't trigger this for players other than Japan, America, and England
 	if kTriggeredData.ePlayer > 2:
 		return false
 
-        # Don't trigger if Japan is still bogged down in the Philippines or Malaya
-	if (gc.getMap().plot(49,55).getPlotCity().getOwner() != 0):
-		return false
-
-	if (gc.getMap().plot(34,43).getPlotCity().getOwner() != 0):
+	# WWII in the Pacific+ (Tigranes, build 27): Japan holds Manila OR Singapore (was AND: Singapore was
+	# Japanese by turn 40 in 0 of 5 build 26 games, so the quest almost never started)
+	if gc.getMap().plot(49,55).getOwner() != 0 and gc.getMap().plot(34,43).getOwner() != 0:
 		return false
 
 	return true
@@ -6892,6 +6930,13 @@ def getHelpGuadalcanal1(argsList):
 	szHelp = localText.getText("TXT_KEY_EVENT_GUADALCANAL_HELP_1", ())
 
 	return szHelp
+
+
+# WWII in the Pacific+ (Tigranes, build 16): note in the game's script data that the Guadalcanal quest
+# started, so the Black Cats rule (CvWWIIEventManager.ww2BlackCats, turn 49) knows the quest was fought.
+def applyGuadalcanal1(argsList):
+	if not ww2EventDone("WW2_GUADALCANAL_QUEST"):
+		ww2SetEventDone("WW2_GUADALCANAL_QUEST")
 
 
 def canTriggerGuadalcanalDone(argsList):
@@ -6907,6 +6952,16 @@ def canTriggerGuadalcanalDone(argsList):
 	return true
 
 
+# WWII in the Pacific+ (Tigranes, build 27): the Guadalcanal penalty hits a city only while the losing side
+# still owns it (it also hit cities the winner had captured)
+def ww2GuadalcanalPenalty(iX, iY, iCourthouse, iChange, bJapanLost):
+	pPlot = gc.getMap().plot(iX, iY)
+	if not pPlot.isCity():
+		return
+	if (pPlot.getOwner() == 0) == bJapanLost:
+		pPlot.getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, iChange)
+
+
 def applyGuadalcanalDone(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
@@ -6915,15 +6970,17 @@ def applyGuadalcanalDone(argsList):
 	team = gc.getTeam(player.getTeam())
 	iCourthouse = gc.getInfoTypeForString("BUILDINGCLASS_COURTHOUSE")
 
+	bJapanLost = (kTriggeredData.ePlayer != 0)
+
 	if kTriggeredData.ePlayer == 0:
 
-		gc.getMap().plot(66, 7).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Adelaide
-		gc.getMap().plot(66, 24).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Burketown
-		gc.getMap().plot(72, 5).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Melbourne
-		gc.getMap().plot(73, 24).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Townsville
-		gc.getMap().plot(77, 9).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Sydney
-		gc.getMap().plot(77, 20).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Rockhampton
-		gc.getMap().plot(79, 16).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Brisbane
+		ww2GuadalcanalPenalty(66, 7, iCourthouse, -1, bJapanLost) # Adelaide
+		ww2GuadalcanalPenalty(66, 24, iCourthouse, -1, bJapanLost) # Burketown
+		ww2GuadalcanalPenalty(72, 5, iCourthouse, -2, bJapanLost) # Melbourne
+		ww2GuadalcanalPenalty(73, 24, iCourthouse, -1, bJapanLost) # Townsville
+		ww2GuadalcanalPenalty(77, 9, iCourthouse, -2, bJapanLost) # Sydney
+		ww2GuadalcanalPenalty(77, 20, iCourthouse, -1, bJapanLost) # Rockhampton
+		ww2GuadalcanalPenalty(79, 16, iCourthouse, -1, bJapanLost) # Brisbane
 
 ##		the old penalties have been disabled for now due to an exploit
 ##		gc.getMap().plot(66, 7).getPlotCity().changeProduction(-gc.getMap().plot(66, 7).getPlotCity().getProduction() * 2 / 3) # Adelaide
@@ -6936,11 +6993,11 @@ def applyGuadalcanalDone(argsList):
 
 	elif kTriggeredData.ePlayer == 1 or kTriggeredData.ePlayer == 2:
 		
-		gc.getMap().plot(66, 78).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Tokyo
-		gc.getMap().plot(57, 75).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Nagasaki
-		gc.getMap().plot(59, 77).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Hiroshima
-		gc.getMap().plot(63, 76).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -1) # Osaka
-		gc.getMap().plot(68, 82).getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, -2) # Sendai
+		ww2GuadalcanalPenalty(66, 78, iCourthouse, -2, bJapanLost) # Tokyo
+		ww2GuadalcanalPenalty(57, 75, iCourthouse, -1, bJapanLost) # Nagasaki
+		ww2GuadalcanalPenalty(59, 77, iCourthouse, -1, bJapanLost) # Hiroshima
+		ww2GuadalcanalPenalty(63, 76, iCourthouse, -1, bJapanLost) # Osaka
+		ww2GuadalcanalPenalty(68, 82, iCourthouse, -2, bJapanLost) # Sendai
 
 ##		gc.getMap().plot(66, 78).getPlotCity().changeProduction(-gc.getMap().plot(66, 78).getPlotCity().getProduction() * 1 / 3) # Tokyo
 ##		gc.getMap().plot(57, 75).getPlotCity().changeProduction(-gc.getMap().plot(57, 75).getPlotCity().getProduction() * 1 / 3) # Nagasaki
@@ -6976,14 +7033,23 @@ def canTriggerMidway(argsList):
 	if kTriggeredData.ePlayer > 1:
 		return false
 
-        # Don't trigger if the war has reached Hawaii
-	if gc.getMap().plot(125,63).getPlotCity().getOwner() == 0:
-		return false
-
-	if gc.getMap().plot(131,61).getPlotCity().getOwner() == 0:
-		return false
+	# WWII in the Pacific+ (Tigranes, build 27): no longer kept off when Japan holds Pearl Harbor or Hilo
 
 	return true
+
+
+# WWII in the Pacific+ (Tigranes, build 27): where a quest reward appears: the usual city if the player still owns
+# it, else its current capital (a ship only if the capital is on the coast); None if neither
+def ww2QuestRewardPlot(iPlayer, iX, iY, bShip):
+	pPlot = gc.getMap().plot(iX, iY)
+	if pPlot.isCity() and pPlot.getOwner() == iPlayer:
+		return pPlot
+	pCapital = gc.getPlayer(iPlayer).getCapitalCity()
+	if pCapital is None or pCapital.isNone():
+		return None
+	if bShip and not pCapital.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()):
+		return None
+	return pCapital.plot()
 
 
 def getHelpMidway1(argsList):
@@ -7016,9 +7082,15 @@ def applyMidwayDone(argsList):
 	team = gc.getTeam(player.getTeam())
 
 
-	if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66,78).getPlotCity().getOwner() == 0:
+	# WWII in the Pacific+ (Tigranes, build 27): Tokyo or San Francisco, else the current capital if it is on the coast
+	plot = None
+	if kTriggeredData.ePlayer == 0:
+		plot = ww2QuestRewardPlot(0, 66, 78, True)
+	elif kTriggeredData.ePlayer == 1:
+		plot = ww2QuestRewardPlot(1, 158, 80, True)
+
+	if kTriggeredData.ePlayer == 0 and plot is not None:
 		
-		plot = gc.getMap().plot(66, 78) # Tokyo
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
@@ -7028,9 +7100,8 @@ def applyMidwayDone(argsList):
 		unit.setMoves(0)
 
 
-	elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158,80).getPlotCity().getOwner() == 1:
+	elif kTriggeredData.ePlayer == 1 and plot is not None:
 		
-		plot = gc.getMap().plot(158, 80) # SF
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
@@ -7056,7 +7127,8 @@ def canTriggerReturnToManila(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().getGameTurn() < 71 or gc.getGame().getGameTurn() > 80:
+	# WWII in the Pacific+ (Tigranes, build 27): turns 71-84 (was 71-80)
+	if gc.getGame().getGameTurn() < 71 or gc.getGame().getGameTurn() > 84:
 		return false
 
         # Japan must still own Manila
@@ -7067,17 +7139,13 @@ def canTriggerReturnToManila(argsList):
 	if (gc.getMap().plot(66,78).getPlotCity().getOwner() != 0):
 		return false
 
-        # Japan must not control Kwajalein, Midway, Saipan, and Guadalcanal
-	if (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0):
-		return false
-
-	if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0):
-		return false
-
-	if (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0):
-		return false
-
-	if (gc.getMap().plot(87,34).getPlotCity().getOwner() == 0):
+	# WWII in the Pacific+ (Tigranes, build 27): Japan has lost at least one of Kwajalein, Saipan, Midway and
+	# Guadalcanal (was: all four; Kwajalein stayed Japanese in 4 of 5 build 26 games, so it never started)
+	bLostOne = False
+	for (iX, iY) in ((93,50), (72,58), (107,70), (87,34)):
+		if gc.getMap().plot(iX, iY).getOwner() != 0:
+			bLostOne = True
+	if not bLostOne:
 		return false
 
         # Only Japan and America
@@ -7198,6 +7266,168 @@ def getHelpReturnToManilaDone2(argsList):
 	szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2", ())
 
 	return szHelp
+
+
+
+######## Quest - The Road to Myitkyina ###########
+# WWII in the Pacific+ (Tigranes, build 27, Tigran: "To show case your abilities to my friends"). Japan, America,
+# the Commonwealth and Nationalist China each race for Myitkyina (27,66), the north Burma railhead and airfield.
+# Starts on turns 50-60 while Japan holds Rangoon; whoever holds Myitkyina on turn 86 (August 1, 1944) wins.
+# Allied win: the Ledo Road is laid on 4 tiles from (22,67) to Myitkyina, linking Assam to the Burma Road, and
+# Nationalist China picks X Force or the 14th Air Force (EVENTTRIGGER_MYITKYINA_CHINA). Japanese win: every
+# Nationalist Chinese city falls into disorder for 3 turns and loses its defenses (Communist China is left out).
+# Cost: plot checks on turns 50-60 and 86 only; once, a pass over China's cities and 4 tiles.
+
+def canTriggerMyitkyina(argsList):
+	kTriggeredData = argsList[0]
+
+	if gc.getGame().getGameTurn() < 50 or gc.getGame().getGameTurn() > 60:
+		return False
+
+	# Japan, America, the Commonwealth and Nationalist China
+	if kTriggeredData.ePlayer > 3:
+		return False
+
+	# Japan holds Rangoon (Burma has fallen)
+	if gc.getMap().plot(26,58).getOwner() != 0:
+		return False
+
+	if not gc.getMap().plot(27,66).isCity():
+		return False
+
+	return True
+
+
+def getHelpMyitkyina1(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_HELP_1", ())
+
+
+def canTriggerMyitkyinaDoneAllies(argsList):
+	kTriggeredData = argsList[0]
+
+	if gc.getGame().getGameTurn() != 86:
+		return False
+
+	if kTriggeredData.ePlayer < 1 or kTriggeredData.ePlayer > 3:
+		return False
+
+	if gc.getMap().plot(27,66).getOwner() != kTriggeredData.ePlayer:
+		return False
+
+	return True
+
+
+def canTriggerMyitkyinaDoneJapan(argsList):
+	kTriggeredData = argsList[0]
+
+	if gc.getGame().getGameTurn() != 86:
+		return False
+
+	if kTriggeredData.ePlayer != 0:
+		return False
+
+	if gc.getMap().plot(27,66).getOwner() != 0:
+		return False
+
+	return True
+
+
+def applyMyitkyinaDoneAllies(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	# the Ledo Road: (22,67) already has a road to Cherrapunji and Dinjan; around the peak at (25,67) to Myitkyina
+	iRoad = gc.getInfoTypeForString("ROUTE_ROAD")
+	for (iX, iY) in ((23,67), (24,67), (25,66), (26,66)):
+		pPlot = gc.getMap().plot(iX, iY)
+		if pPlot.getRouteType() < iRoad:
+			pPlot.setRouteType(iRoad)
+
+	# Nationalist China chooses its reinforcements, also when America or the Commonwealth holds Myitkyina
+	pChina = gc.getPlayer(3)
+	if pChina.isAlive():
+		pChina.trigger(gc.getInfoTypeForString("EVENTTRIGGER_MYITKYINA_CHINA"))
+
+
+def getHelpMyitkyinaDoneAllies(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1", ())
+
+
+def applyMyitkyinaDoneJapan(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	# every Nationalist Chinese city: 3 turns of disorder, defenses down to 0
+	pChina = gc.getPlayer(3)
+	(pCity, iter) = pChina.firstCity(false)
+	while (pCity):
+		pCity.setOccupationTimer(3)
+		pCity.changeDefenseDamage(100)
+		(pCity, iter) = pChina.nextCity(iter, false)
+
+
+def getHelpMyitkyinaDoneJapan(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_HELP_1", ())
+
+
+# Nationalist China's units appear in Kunming, else in its capital
+def ww2MyitkyinaChinaPlot():
+	return ww2QuestRewardPlot(3, 34, 67, False)
+
+
+def ww2ChineseInfantryType(team):
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY')
+	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_2')
+	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_3')
+	return iUnitType
+
+
+# X Force: 4 veteran Chinese Infantry and 2 Artillery
+def applyMyitkyinaChina1(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	team = gc.getTeam(player.getTeam())
+	plot = ww2MyitkyinaChinaPlot()
+	if plot is None:
+		return
+
+	iUnitType = ww2ChineseInfantryType(team)
+	for i in range(4):
+		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setExperience(5,5)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_ARTILLERY')
+	for i in range(2):
+		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+
+
+# The 14th Air Force: 3 P-40s, and every Nationalist Chinese city's defenses restored
+def applyMyitkyinaChina2(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	plot = ww2MyitkyinaChinaPlot()
+	if plot is not None:
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_P40')
+		for i in range(3):
+			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+			unit.setMoves(0)
+
+	(pCity, iter) = player.firstCity(false)
+	while (pCity):
+		if pCity.getDefenseDamage() > 0:
+			pCity.changeDefenseDamage(-pCity.getDefenseDamage())
+		(pCity, iter) = player.nextCity(iter, false)
+
+
+def getHelpMyitkyinaChina1(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_1", ())
+
+
+def getHelpMyitkyinaChina2(argsList):
+	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_CHINA_HELP_2", ())
 
 
 
@@ -7433,7 +7663,7 @@ def applyBengal(argsList):
 
 	gc.getMap().plot(17,63).getPlotCity().changeExtraHealth(-25) # Calcutta
 	gc.getMap().plot(21,67).getPlotCity().changeExtraHealth(-15) # Cherrapunji
-	gc.getMap().plot(22,62).getPlotCity().changeExtraHealth(-15) # Akyab
+	gc.getMap().plot(12,60).getPlotCity().changeExtraHealth(-15) # Visakhapatnam (build 15; Akyab dropped)
 
 
 
@@ -7464,10 +7694,8 @@ def applyQuitIndia(argsList):
 	gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(-15) # Madras
 	gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(-15) # Visakhapatnam
 	gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(-15) # Kanpur
-	gc.getMap().plot(11,49).getPlotCity().changeExtraHappiness(-12) # Trincomalee
 	gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(-15) # Calcutta
 	gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(-10) # Cherrapunji
-	gc.getMap().plot(22,62).getPlotCity().changeExtraHappiness(-8) # Akyab
 
 	gc.getMap().plot(11,67).getPlotCity().setOccupationTimer(3) # Kanpur
 
@@ -7484,11 +7712,99 @@ def getHelpQuitIndia(argsList):
 
 ###### Chinese Partisans ######
 
+def listChinesePartisanPlots(city):
+	# Tigranes: empty land tiles within two tiles of the city, on the same
+	# landmass. Partisans never appear on top of Japanese units.
+	listPlots = []
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			plot = gc.getMap().plot(city.getX() + iDX, city.getY() + iDY)
+			if plot is None or plot.isNone():
+				continue
+			if plot.isWater() or plot.isPeak() or plot.isCity() or plot.isImpassable():
+				continue
+			if plot.getArea() != city.plot().getArea():
+				continue
+			if plot.getNumUnits() > 0:
+				continue
+			listPlots.append(plot)
+	return listPlots
+
+
+def isChinesePartisanFaction(iPlayer):
+	# A Chinese faction can raise partisans while it is alive and at war with Japan.
+	player = gc.getPlayer(iPlayer)
+	if not player.isAlive():
+		return false
+	return gc.getTeam(player.getTeam()).isAtWar(gc.getPlayer(0).getTeam())
+
+
+def pickChinesePartisanFaction(city):
+	# Tigranes: guerrillas come from Nationalist China (player 3) or Communist
+	# China (player 7) in rough historical proportion for the region and year.
+	# Communist share of risings:
+	#   North China, y >= 76 (Peking, Taiyuan, Tsingtao, Kaifeng): 75%.
+	#     Eighth Route Army base areas; most Nationalist guerrillas there had
+	#     been destroyed or gone over to the puppets by 1942.
+	#   Central China, y 70-75 (Nanking, Shanghai, Wuhan): 55%.
+	#     New Fourth Army against sizeable Nationalist guerrilla forces.
+	#   South China, y < 70 (Canton): 25%.
+	#     Mostly Nationalist guerrillas; the Communist East River Column was small.
+	# From 1944 (turn 72) the Communist share rises by 10 points as their base
+	# areas grew and Nationalist guerrilla forces withered.
+	# Returns -1 when neither faction can raise partisans.
+	iNationalist = 3
+	iCommunist = 7
+	bNationalist = isChinesePartisanFaction(iNationalist)
+	bCommunist = isChinesePartisanFaction(iCommunist)
+	if not bNationalist and not bCommunist:
+		return -1
+	if not bCommunist:
+		return iNationalist
+	if not bNationalist:
+		return iCommunist
+
+	if city.getY() >= 76:
+		iCommunistShare = 75
+	elif city.getY() >= 70:
+		iCommunistShare = 55
+	else:
+		iCommunistShare = 25
+	if gc.getGame().getGameTurn() >= 72:
+		iCommunistShare += 10
+
+	if gc.getGame().getSorenRandNum(100, "Chinese partisans faction") < iCommunistShare:
+		return iCommunist
+	return iNationalist
+
+
 def canTriggerChinesePartisans(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if kTriggeredData.ePlayer != 0:
+		return false
+
+	city = player.getCity(kTriggeredData.iCityId)
+	if city is None or city.isNone():
+		return false
+
+	if len(listChinesePartisanPlots(city)) == 0:
+		return false
+
+	if not isChinesePartisanFaction(3) and not isChinesePartisanFaction(7):
+		return false
+
+	# Tigranes: the trigger is checked every turn (weight -1), so the chance
+	# of a partisan rising is set here rather than left to the random-event
+	# lottery. Rarer in 1942-43 (Japanese "Three Alls" reprisals), more
+	# frequent from 1944 (garrisons stripped for Ichi-Go). Turn 72 = Early Jan 1944.
+	if gc.getGame().getGameTurn() < 72:
+		iChance = 7
+	else:
+		iChance = 11
+
+	if gc.getGame().getSorenRandNum(100, "Chinese partisans chance") >= iChance:
 		return false
 
 	return true
@@ -7520,8 +7836,15 @@ def applyChinesePartisans(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	otherPlayer = gc.getPlayer(3)
-	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
+	city = player.getCity(kTriggeredData.iCityId)
+	if city is None or city.isNone():
+		return
+
+	# Tigranes: Nationalist or Communist partisans, see pickChinesePartisanFaction.
+	iFaction = pickChinesePartisanFaction(city)
+	if iFaction < 0:
+		return
+	otherPlayer = gc.getPlayer(iFaction)
 	
 	team = gc.getTeam(otherPlayer.getTeam())
 
@@ -7533,7 +7856,15 @@ def applyChinesePartisans(argsList):
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_3')
 
-	for i in range(4):
+	# Tigranes: a small band of 1 or 2 units on an empty tile near the city,
+	# instead of 4 units dropped on the event tile (which could hold Japanese units).
+	listPlots = listChinesePartisanPlots(city)
+	if len(listPlots) == 0:
+		return
+	plot = listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Chinese partisans placement")]
+
+	iNumUnits = 1 + gc.getGame().getSorenRandNum(2, "Chinese partisans number of units")
+	for i in range(iNumUnits):
 		unit = otherPlayer.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
 		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GUERILLA3"), True)
@@ -7897,6 +8228,447 @@ def applyMusashi(argsList):
 	unit.setExperience(10,10)
 
 
+###### Ko-hyoteki midget submarine raids (build 26) ######
+# Midget submarines are built by human players only (CvCity::canTrain), so when Japan is AI the three historical
+# raids come as events for the nation that was hit: Pearl Harbor (flavour only, as none of the five did harm),
+# and Sydney in Late May 1942. One-off checks on a single turn: no cost over the game. (The Diego Suarez raid
+# was dropped in the build 26 patch: Madagascar is not on the map. Tokyo's defence below took its place.)
+
+def ww2JapanIsAI():
+	pJapan = gc.getPlayer(0)
+	return pJapan.isAlive() and not pJapan.isHuman()
+
+def canTriggerMidgetPearl(argsList):
+	kTriggeredData = argsList[0]
+	return gc.getGame().getGameTurn() <= 23 and kTriggeredData.ePlayer == 1 and ww2JapanIsAI()
+
+def applyMidgetPearl(argsList):
+	return
+
+# Build 29: Internment (Executive Order 9066, 19 Feb 1942), turn 27, every game (human or AI Japan).
+# America (1) and the Commonwealth (2) each get the popup if they hold one of their cities; each held city
+# gets a POW Barracks standing in for the camp (Tanforan, Walerga, Hastings Park, Loveday). Fires once.
+WW2_INTERNMENT_CITIES = {1: ((158, 80), (159, 84)), 2: ((158, 96), (66, 7))}
+
+def canTriggerInternment(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 27 or kTriggeredData.ePlayer not in WW2_INTERNMENT_CITIES:
+		return false
+	for tCoords in WW2_INTERNMENT_CITIES[kTriggeredData.ePlayer]:
+		if ww2OwnsCity(kTriggeredData.ePlayer, tCoords):
+			return true
+	return false
+
+def applyInternment(argsList):
+	kTriggeredData = argsList[1]
+	iJail = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_JAIL')
+	if iJail < 0:
+		return
+	lNames = []
+	for tCoords in WW2_INTERNMENT_CITIES.get(kTriggeredData.ePlayer, ()):
+		if ww2OwnsCity(kTriggeredData.ePlayer, tCoords):
+			city = gc.getMap().plot(tCoords[0], tCoords[1]).getPlotCity()
+			if city.getNumRealBuilding(iJail) == 0:
+				city.setNumRealBuilding(iJail, 1)
+				lNames.append(city.getName())
+	CvUtil.pyPrint("WW2 turn %d: Internment: player %d gets a POW Barracks in %s" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer, ", ".join(lNames)))
+
+# Build 29: Battle of the Pips (Tigran, 19 Dec; the US fleet off Kiska fired on radar ghosts on 26 July 1943).
+# Once per game, on one random turn from Early June 1942 (turn 34) to Early August 1943 (turn 62), the owner
+# of the Kiska radar tile (100,100), human or AI, pillaged or not, gets the popup, and a "* * * ?" sign
+# appears on a random water tile within 2 of the radar. Option 1 ignores the pips, option 2 opens fire; a
+# 50/50 roll decides whether the contacts were real. The AI picks either option at random. Cost: one
+# ownership check per player per turn in the window; the outcome runs one pass over the units once.
+WW2_PIPS_RADAR = (100, 100)
+WW2_PIPS_KISKA = (101, 100)
+WW2_PIPS_TAG = "<WW2_PIPS="
+# Build 29 (Tigran, 19 Dec): plain "* * *", like a radar sign of 3 ships, so it shows nothing of whether the
+# pips are real. The radar refresh that runs right after the event (CvEventInterface.radarSigns) leaves the
+# tile listed in the game script data as <WW2_PIPS_SIGN=x,y,player> alone; the choice clears the listing, so
+# the sign stays on the map until the next turn's radar refresh removes it like any old radar sign.
+WW2_PIPS_SIGN = "* * *"
+WW2_PIPS_SIGN_TAG = "<WW2_PIPS_SIGN="
+# Test only (Tigran, 19 Dec): set by ww2TestPips from the Python console, never by the game. (bReal, iChoice):
+# the 50/50 roll forced, and for an AI owner the choice forced (0 = the AI picks at random as usual).
+WW2_PIPS_TEST = None
+
+def ww2TestPips(iReal, iChoice=0):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestPips(1, 1)
+	Fires Battle of the Pips now for the owner of the Kiska radar tile, outside the turn window and even if it
+	fired before. iReal 1 = the pips are real, 0 = ghosts. iChoice 1 = ignore, 2 = open fire (only used when
+	the owner is an AI; a human owner gets the popup and chooses). Does nothing unless typed by hand."""
+	global WW2_PIPS_TEST
+	iOwner = gc.getMap().plot(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1]).getOwner()
+	iTrigger = gc.getInfoTypeForString('EVENTTRIGGER_PIPS')
+	if iOwner < 0 or iTrigger < 0:
+		return "Pips test: nobody owns the Kiska radar tile"
+	WW2_PIPS_TEST = (iReal != 0, iChoice)
+	gc.getPlayer(iOwner).trigger(iTrigger)
+	return "Pips test fired for player %d (%s)" % (iOwner, gc.getPlayer(iOwner).getCivilizationShortDescription(0))
+
+def ww2PipsClearSignTag(szData):
+	i = szData.find(WW2_PIPS_SIGN_TAG)
+	if i == -1:
+		return szData
+	j = szData.find(">", i)
+	return szData[:i] + szData[j + 1:]
+
+def canTriggerPips(argsList):
+	kTriggeredData = argsList[0]
+	iTurn = gc.getGame().getGameTurn()
+	if (iTurn < 34 or iTurn > 62) and WW2_PIPS_TEST is None:
+		return False
+	pRadar = gc.getMap().plot(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1])
+	if pRadar.getOwner() != kTriggeredData.ePlayer:
+		return False
+	szTag = "<WW2_PIPS=%d,%d>" % (iTurn, kTriggeredData.ePlayer)
+	szData = gc.getGame().getScriptData()
+	if WW2_PIPS_TEST is not None:
+		szData = ""
+		szTag = ""
+	elif szData.find(szTag) != -1:
+		# Asked again on the turn it fired (the game may check a trigger more than once): same answer.
+		return True
+	elif szData.find(WW2_PIPS_TAG) != -1:
+		return False
+	# One turn in the window, each equally likely: 1 in (turns left), so turn 62 always fires.
+	if WW2_PIPS_TEST is None:
+		if iTurn < 62 and gc.getGame().getSorenRandNum(63 - iTurn, "Pips turn") != 0:
+			return False
+		gc.getGame().setScriptData(szData + szTag)
+	# Build 29 (Tigran, 19 Dec): on a water tile right next to the radar tile, as a radar contact would be
+	# (WW2_RADAR_RANGE 1); 2 tiles away only if no water touches it.
+	lWater = []
+	for iRange in (1, 2):
+		if lWater:
+			break
+		for iDX in range(-iRange, iRange + 1):
+			for iDY in range(-iRange, iRange + 1):
+				pPlot = plotXY(WW2_PIPS_RADAR[0], WW2_PIPS_RADAR[1], iDX, iDY)
+				if not pPlot.isNone() and pPlot.isWater():
+					lWater.append(pPlot)
+	if lWater:
+		pPlot = lWater[gc.getGame().getSorenRandNum(len(lWater), "Pips sign")]
+		CyEngine().addSign(pPlot, kTriggeredData.ePlayer, WW2_PIPS_SIGN)
+		gc.getGame().setScriptData(ww2PipsClearSignTag(gc.getGame().getScriptData()) + "%s%d,%d,%d>" % (WW2_PIPS_SIGN_TAG, pPlot.getX(), pPlot.getY(), kTriggeredData.ePlayer))
+	return True
+
+def applyPips1(argsList):
+	kTriggeredData = argsList[1]
+	iChoice = 1
+	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+		iChoice = 1 + gc.getGame().getSorenRandNum(2, "Pips AI choice")
+		if WW2_PIPS_TEST is not None and WW2_PIPS_TEST[1] in (1, 2):
+			iChoice = WW2_PIPS_TEST[1]
+	ww2ResolvePips(kTriggeredData.ePlayer, iChoice)
+
+def applyPips2(argsList):
+	kTriggeredData = argsList[1]
+	iChoice = 2
+	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+		iChoice = 1 + gc.getGame().getSorenRandNum(2, "Pips AI choice")
+		if WW2_PIPS_TEST is not None and WW2_PIPS_TEST[1] in (1, 2):
+			iChoice = WW2_PIPS_TEST[1]
+	ww2ResolvePips(kTriggeredData.ePlayer, iChoice)
+
+def ww2PipsGarrison(iPlayer, pPlot):
+	# Garrison '41 (Fukkaku Garrison for Japan) with Medic I.
+	szUnit = 'UNIT_MACHINE_GUN'
+	if iPlayer == 0:
+		szUnit = 'UNIT_MACHINE_GUN_2'
+	unit = ww2GiveUnit(gc.getPlayer(iPlayer), szUnit, pPlot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	iMedic = gc.getInfoTypeForString('PROMOTION_MEDIC1')
+	if iMedic >= 0:
+		unit.setHasPromotion(iMedic, True)
+
+def ww2PipsClaims(pCityPlot, iNewOwner, iOldOwner):
+	# Tigran's test, 19 Dec: the Kiska radar tile stayed American after the landing. A unit marching into a city
+	# hands over the empty Forts and Radar Stations in its 21 tiles (DLL, build 19, doWW2CityCaptureClaims), but
+	# acquireCity from Python skips that, so the same rule runs here: a Fort or Radar Station held by the old
+	# owner's side, at war with the new owner, with none of the holder's units on it, goes to the new owner.
+	iNewTeam = gc.getPlayer(iNewOwner).getTeam()
+	pNewTeam = gc.getTeam(iNewTeam)
+	lClaim = [gc.getInfoTypeForString('IMPROVEMENT_FORT'), gc.getInfoTypeForString('IMPROVEMENT_RADAR_STATION')]
+	for iDX in range(-2, 3):
+		for iDY in range(-2, 3):
+			if abs(iDX) == 2 and abs(iDY) == 2:
+				continue
+			pPlot = plotXY(pCityPlot.getX(), pCityPlot.getY(), iDX, iDY)
+			if pPlot.isNone() or pPlot.isCity() or not pPlot.isOwned() or pPlot.getImprovementType() not in lClaim:
+				continue
+			iHolder = pPlot.getOwner()
+			iHolderTeam = pPlot.getTeam()
+			if iHolderTeam == iNewTeam or not pNewTeam.isAtWar(iHolderTeam):
+				continue
+			bOccupied = False
+			for i in range(pPlot.getNumUnits()):
+				if pPlot.getUnit(i).getTeam() == iHolderTeam:
+					bOccupied = True
+			if bOccupied:
+				continue
+			pPlot.setOwner(iNewOwner)
+			CvUtil.pyPrint("WW2 turn %d: Pips: tile %d,%d goes from player %d to player %d with Kiska" % (gc.getGame().getGameTurn(), pPlot.getX(), pPlot.getY(), iHolder, iNewOwner))
+
+def ww2PipsEnemy(iPlayer):
+	# The living nation at war with the radar owner whose nearest city is closest to Kiska.
+	pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	iBest = -1
+	iBestDist = 9999
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		pLoop = gc.getPlayer(iLoop)
+		if not pLoop.isAlive() or not pTeam.isAtWar(pLoop.getTeam()):
+			continue
+		(pCity, iIter) = pLoop.firstCity(False)
+		while pCity:
+			iDist = plotDistance(pCity.getX(), pCity.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
+			if iDist < iBestDist:
+				iBestDist = iDist
+				iBest = iLoop
+			(pCity, iIter) = pLoop.nextCity(iIter, False)
+	return iBest
+
+def ww2PipsDamageShips(iTeam, bEnemy, iMax=3):
+	# The 3 full-health ships closest to Kiska of the team (bEnemy False) or of its enemies (bEnemy True)
+	# drop to half health.
+	pTeam = gc.getTeam(iTeam)
+	lShips = []
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		pLoop = gc.getPlayer(iLoop)
+		if not pLoop.isAlive():
+			continue
+		if bEnemy and not pTeam.isAtWar(pLoop.getTeam()):
+			continue
+		if not bEnemy and pLoop.getTeam() != iTeam:
+			continue
+		(unit, iIter) = pLoop.firstUnit(False)
+		while unit:
+			if unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.getDamage() == 0:
+				lShips.append((plotDistance(unit.getX(), unit.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1]), iLoop, unit.getID()))
+			(unit, iIter) = pLoop.nextUnit(iIter, False)
+	lShips.sort()
+	for (iDist, iOwner, iID) in lShips[:iMax]:
+		unit = gc.getPlayer(iOwner).getUnit(iID)
+		unit.setDamage(unit.maxHitPoints() / 2, PlayerTypes.NO_PLAYER)
+	return min(iMax, len(lShips))
+
+def ww2PipsSinkTransport(iTeam, bEnemy):
+	# Tigran, 19 Dec: Open fire also costs a transport. The Transport or Liberty Ship (UNITCLASS_TRANSPORT) closest
+	# to Kiska of the team (bEnemy False) or of its enemies (bEnemy True) is sunk with all it carries; a random one
+	# of those equally close. Returns the sunk ship's name and the number of units lost with it, or None.
+	pTeam = gc.getTeam(iTeam)
+	iClass = gc.getInfoTypeForString('UNITCLASS_TRANSPORT')
+	lBest = []
+	iBestDist = 9999
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		pLoop = gc.getPlayer(iLoop)
+		if not pLoop.isAlive():
+			continue
+		if bEnemy and not pTeam.isAtWar(pLoop.getTeam()):
+			continue
+		if not bEnemy and pLoop.getTeam() != iTeam:
+			continue
+		(unit, iIter) = pLoop.firstUnit(False)
+		while unit:
+			if unit.getUnitClassType() == iClass:
+				iDist = plotDistance(unit.getX(), unit.getY(), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
+				if iDist < iBestDist:
+					iBestDist = iDist
+					lBest = []
+				if iDist == iBestDist:
+					lBest.append((iLoop, unit.getID()))
+			(unit, iIter) = pLoop.nextUnit(iIter, False)
+	if not lBest:
+		return None
+	(iOwner, iID) = lBest[gc.getGame().getSorenRandNum(len(lBest), 'Pips transport')]
+	pShip = gc.getPlayer(iOwner).getUnit(iID)
+	szShip = pShip.getName()
+	pPlot = pShip.plot()
+	lCargo = []
+	for i in range(pPlot.getNumUnits()):
+		pCargo = pPlot.getUnit(i)
+		pCarrier = pCargo.getTransportUnit()
+		if not pCarrier.isNone() and pCarrier.getOwner() == iOwner and pCarrier.getID() == iID:
+			lCargo.append(pCargo)
+	for pCargo in lCargo:
+		pCargo.kill(False, PlayerTypes.NO_PLAYER)
+	pShip.kill(False, PlayerTypes.NO_PLAYER)
+	return (szShip, len(lCargo))
+
+def ww2ResolvePips(iPlayer, iChoice):
+	pPlayer = gc.getPlayer(iPlayer)
+	iTeam = pPlayer.getTeam()
+	# The sign stays for the player to look at; from now on the radar refresh treats it as an old radar sign.
+	gc.getGame().setScriptData(ww2PipsClearSignTag(gc.getGame().getScriptData()))
+	global WW2_PIPS_TEST
+	bReal = gc.getGame().getSorenRandNum(2, "Pips real") == 0
+	if WW2_PIPS_TEST is not None:
+		bReal = WW2_PIPS_TEST[0]
+		WW2_PIPS_TEST = None
+	pKiska = gc.getMap().plot(WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1])
+	szName = pPlayer.getCivilizationShortDescription(0)
+	if iChoice == 1 and not bReal:
+		# Right call: the pips were ghosts; Kiska gets a Garrison with Medic I.
+		if pKiska.isCity() and gc.getPlayer(pKiska.getOwner()).getTeam() == iTeam:
+			ww2PipsGarrison(pKiska.getOwner(), pKiska)
+			szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT", (szName,))
+		else:
+			szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
+	elif iChoice == 1:
+		# Wrong call: the contacts were real and the nearest enemy lands on Kiska.
+		iEnemy = ww2PipsEnemy(iPlayer)
+		if iEnemy < 0 or not pKiska.isCity():
+			szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
+		else:
+			pEnemy = gc.getPlayer(iEnemy)
+			pEnemyTeam = gc.getTeam(pEnemy.getTeam())
+			if pEnemyTeam.isAtWar(gc.getPlayer(pKiska.getOwner()).getTeam()):
+				# Land units in the city are taken prisoner; ships and planes leave for the nearest valid tile.
+				lUnits = []
+				for i in range(pKiska.getNumUnits()):
+					lUnits.append(pKiska.getUnit(i))
+				for unit in lUnits:
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and pEnemyTeam.isAtWar(unit.getTeam()):
+						unit.kill(False, iEnemy)
+				iOldOwner = pKiska.getOwner()
+				pEnemy.acquireCity(pKiska.getPlotCity(), False, True)
+				ww2PipsClaims(pKiska, iEnemy, iOldOwner)
+				lUnits = []
+				for i in range(pKiska.getNumUnits()):
+					lUnits.append(pKiska.getUnit(i))
+				for unit in lUnits:
+					if pEnemyTeam.isAtWar(unit.getTeam()):
+						unit.jumpToNearestValidPlot()
+			if pKiska.isCity() and pKiska.getOwner() == iEnemy:
+				ww2PipsGarrison(iEnemy, pKiska)
+				szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_WRONG", (szName, pEnemy.getCivilizationShortDescription(0)))
+			else:
+				szMsg = localText.getText("TXT_KEY_WW2_PIPS_IGNORE_RIGHT_NO_CITY", (szName,))
+	elif bReal:
+		# Right call: a transport of the enemy goes down with its cargo and the next 2 closest unhurt enemy ships are hit.
+		tSunk = ww2PipsSinkTransport(iTeam, True)
+		iCount = ww2PipsDamageShips(iTeam, True, 2)
+		szMsg = localText.getText("TXT_KEY_WW2_PIPS_FIRE_RIGHT", (szName, iCount))
+		if tSunk:
+			szMsg += " " + localText.getText("TXT_KEY_WW2_PIPS_TRANSPORT_SUNK", (tSunk[0], tSunk[1]))
+	else:
+		# Wrong call: shooting at ghosts in the fog hits its own side.
+		# Build 29 (Tigran, 19 Dec): also one of its own transports, with its cargo, and only 2 damaged ships.
+		tSunk = ww2PipsSinkTransport(iTeam, False)
+		iCount = ww2PipsDamageShips(iTeam, False, 2)
+		szMsg = localText.getText("TXT_KEY_WW2_PIPS_FIRE_WRONG", (szName, iCount))
+		if tSunk:
+			szMsg += " " + localText.getText("TXT_KEY_WW2_PIPS_TRANSPORT_SUNK", (tSunk[0], tSunk[1]))
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iLoop).isAlive() and gc.getPlayer(iLoop).isHuman():
+			CyInterface().addMessage(iLoop, True, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_YELLOW"), WW2_PIPS_KISKA[0], WW2_PIPS_KISKA[1], True, True)
+	CvUtil.pyPrint("WW2 turn %d: Pips: player %d choice %d real %d: %s" % (gc.getGame().getGameTurn(), iPlayer, iChoice, int(bReal), szMsg))
+
+def canTriggerMidgetSydney(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer == 0 or not ww2JapanIsAI():
+		return false
+	if not ww2OwnsCity(kTriggeredData.ePlayer, (77, 9)):
+		return false
+	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(kTriggeredData.ePlayer).getTeam())
+
+def applyMidgetSydney(argsList):
+	kTriggeredData = argsList[1]
+	plot = gc.getMap().plot(77, 9)
+	pTarget = None
+	for i in range(plot.getNumUnits()):
+		unit = plot.getUnit(i)
+		if unit.getOwner() == kTriggeredData.ePlayer and unit.getDomainType() == DomainTypes.DOMAIN_SEA:
+			if pTarget == None or unit.baseCombatStr() < pTarget.baseCombatStr():
+				pTarget = unit
+	if pTarget != None:
+		pTarget.setDamage(max(pTarget.getDamage(), 70), 0)
+
+
+###### Midgets defend Tokyo (build 26 patch) ######
+# Tigran: "We can replace Madagascar with Tokyo in the event of any surface ship blocking Tokyo harbor -- 3 midgets
+# can spawn to protect, like in 1945". Once a game, for Japan (human or AI), while Tokyo is Japanese: when an
+# enemy surface ship (not a submarine) is on a water tile next to Tokyo, 3 Ko-hyoteki appear in Tokyo. The check
+# looks at Tokyo's 8 neighbouring tiles once a turn, for Japan only: no cost to speak of, and nothing can loop.
+
+tWW2Tokyo = (66, 78)
+
+def ww2EnemySurfaceShipNextTo(iPlayer, tCity):
+	pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			pPlot = gc.getMap().plot(tCity[0] + dx, tCity[1] + dy)
+			if pPlot.isNone() or not pPlot.isWater():
+				continue
+			for i in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(i)
+				if unit.getDomainType() != DomainTypes.DOMAIN_SEA or unit.isCargo():
+					continue
+				if gc.getUnitInfo(unit.getUnitType()).getInvisibleType() != -1:
+					continue # a submarine
+				if pTeam.isAtWar(unit.getTeam()):
+					return True
+	return False
+
+def canTriggerMidgetTokyo(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 0:
+		return False
+	if not ww2OwnsCity(0, tWW2Tokyo):
+		return False
+	return ww2EnemySurfaceShipNextTo(0, tWW2Tokyo)
+
+def applyMidgetTokyo(argsList):
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iType = gc.getInfoTypeForString("UNIT_KO_HYOTEKI")
+	for i in range(3):
+		player.initUnit(iType, tWW2Tokyo[0], tWW2Tokyo[1], UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	CvUtil.pyPrint("WW2 event: midgets defend Tokyo, turn %d, 3 Ko-hyoteki for player %d" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer))
+
+
+###### Japanese Carrier Commissioned - Shinano, 19 November 1944 (build 26) ######
+# Tigran: "Shinano is the most iconic story to me": what if she had not been sunk on her way to Kure.
+# A Carrier II with only the red Heavy Carrier (+1 cargo), Medic 1 and Medic 2 promotions and no free
+# experience, unlike the other event ships, and one squadron aboard: one A6M5 Zero. In Tokyo, else Osaka,
+# else Nagasaki, whichever Japan still holds; no event if none.
+
+tWW2ShinanoPorts = ((66, 78), (63, 76), (57, 75)) # Tokyo, Osaka, Nagasaki
+
+def canTriggerShinano(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 93 or kTriggeredData.ePlayer != 0:
+		return false
+	for tPort in tWW2ShinanoPorts:
+		if ww2OwnsCity(0, tPort):
+			return true
+	return false
+
+def applyShinano(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	plot = None
+	for tPort in tWW2ShinanoPorts:
+		if ww2OwnsCity(0, tPort):
+			plot = gc.getMap().plot(tPort[0], tPort[1])
+			break
+	if plot == None:
+		return
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CARRIER_2')
+	carrier = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_CARRIER_SEA, DirectionTypes.DIRECTION_SOUTH)
+	carrier.setName("IJN Shinano")
+	lKeep = [gc.getInfoTypeForString(szPromo) for szPromo in ("PROMOTION_HEAVY_CARRIER", "PROMOTION_MEDIC1", "PROMOTION_MEDIC2")]
+	for iPromo in range(gc.getNumPromotionInfos()):
+		carrier.setHasPromotion(iPromo, iPromo in lKeep)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_A6M5_ZERO')
+	plane = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_DEFENSE_AIR, DirectionTypes.DIRECTION_SOUTH)
+	plane.setMoves(0)
+	if carrier.cargoSpaceAvailable(plane.getSpecialUnitType(), plane.getDomainType()) > 0:
+		plane.setTransportUnit(carrier)
+
+
 ###### Japanese Carriers Commissioned - Junyo, 3 May 1942 ######
 
 def canTriggerJunyo(argsList):
@@ -8026,5 +8798,89 @@ def applyGermanSubs(argsList):
 	unit.setExperience(5,5)
 	unit.setMoves(0)
 
+######## WWII in the Pacific+ (Tigranes, build 11): capture events, each fires once per game ########
+# Ulithi (70,49) starts Japanese; the first time America or Britain takes it, the captor gets a Naval Air
+# Station with three carrier planes. Rabaul (78,38) starts British; the first time Japan takes it, Japan gets
+# two Garrison '41, a Naval Air Station with a Zero, and two H8K Emily flying boats.
+# "Once per game" is kept in the game's script data, so it survives save and load.
 
+tWW2Ulithi = (70, 49)
+tWW2Rabaul = (78, 38)
 
+def ww2EventDone(szFlag):
+	return gc.getGame().getScriptData().find("<" + szFlag + ">") != -1
+
+def ww2SetEventDone(szFlag):
+	gc.getGame().setScriptData(gc.getGame().getScriptData() + "<" + szFlag + ">")
+
+def ww2OwnsCity(iPlayer, tCoords):
+	plot = gc.getMap().plot(tCoords[0], tCoords[1])
+	return plot.isCity() and plot.getPlotCity().getOwner() == iPlayer
+
+def ww2GiveUnit(player, szUnit, plot, eUnitAI):
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), szUnit)
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), eUnitAI, DirectionTypes.DIRECTION_SOUTH)
+	unit.setExperience(5,5)
+	# The events fire the moment the city is taken: new units act from next turn.
+	unit.finishMoves()
+	return unit
+
+def ww2GiveAirStation(player, plot, lPlanes):
+	# Naval Air Station with its planes on board (three carrier planes fit on it).
+	nas = ww2GiveUnit(player, 'UNIT_CARRIER', plot, UnitAITypes.UNITAI_CARRIER_SEA)
+	nas.setName("NAS " + plot.getPlotCity().getName())
+	for szPlane, eUnitAI in lPlanes:
+		unit = ww2GiveUnit(player, szPlane, plot, eUnitAI)
+		unit.setMoves(0)
+		if nas.cargoSpaceAvailable(unit.getSpecialUnitType(), unit.getDomainType()) > 0:
+			unit.setTransportUnit(nas)
+
+def canTriggerUlithiUSA(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 1 or ww2EventDone("ULITHI"):
+		return false
+	return ww2OwnsCity(1, tWW2Ulithi)
+
+def canTriggerUlithiUK(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 2 or ww2EventDone("ULITHI"):
+		return false
+	return ww2OwnsCity(2, tWW2Ulithi)
+
+def applyUlithi(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	if ww2EventDone("ULITHI") or not ww2OwnsCity(kTriggeredData.ePlayer, tWW2Ulithi):
+		return
+	ww2SetEventDone("ULITHI")
+	plot = gc.getMap().plot(tWW2Ulithi[0], tWW2Ulithi[1])
+	if kTriggeredData.ePlayer == 1:
+		# A late-1944 fast-carrier air group
+		lPlanes = [('UNIT_HELLCAT', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_AVENGER', UnitAITypes.UNITAI_CARRIER_AIR), ('UNIT_HELLDIVER', UnitAITypes.UNITAI_CARRIER_AIR)]
+	else:
+		# The British Pacific Fleet's air groups, which staged at Ulithi in March 1945
+		lPlanes = [('UNIT_CORSAIR', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_SEAFIRE', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_TARPON', UnitAITypes.UNITAI_CARRIER_AIR)]
+	ww2GiveAirStation(player, plot, lPlanes)
+	# Anti-aircraft guns for the anchorage
+	ww2GiveUnit(player, 'UNIT_FLAK', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+
+def canTriggerRabaul(argsList):
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != 0 or ww2EventDone("RABAUL"):
+		return false
+	return ww2OwnsCity(0, tWW2Rabaul)
+
+def applyRabaul(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	if ww2EventDone("RABAUL") or not ww2OwnsCity(kTriggeredData.ePlayer, tWW2Rabaul):
+		return
+	ww2SetEventDone("RABAUL")
+	plot = gc.getMap().plot(tWW2Rabaul[0], tWW2Rabaul[1])
+	# The garrisons are city defenders, so the AI keeps them in the fortress.
+	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	# The Emily is a flying boat like the Catalina, so it rides the Naval Air Station too.
+	ww2GiveAirStation(player, plot, [('UNIT_A6M2_ZERO', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_H8K', UnitAITypes.UNITAI_ATTACK_AIR), ('UNIT_H8K', UnitAITypes.UNITAI_ATTACK_AIR)])

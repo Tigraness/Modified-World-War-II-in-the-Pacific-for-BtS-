@@ -25,7 +25,7 @@
 			<iMaxColonyMaintenance>200</iMaxColonyMaintenance>
 			<iCorporationMaintenancePercent>90</iCorporationMaintenancePercent>
 			<iCivicUpkeepPercent>70</iCivicUpkeepPercent>
-			<iInflationPercent>80</iInflationPercent>
+			<iInflationPercent>90</iInflationPercent>
 			<iHealthBonus>2</iHealthBonus>
 			<iHappyBonus>4</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
