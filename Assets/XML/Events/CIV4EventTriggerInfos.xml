@@ -8371,7 +8371,7 @@
 					<Era>NONE</Era>
 				</TriggerText>
 			</TriggerTexts>
-			<EventArt>Art/Events/Midway.dds</EventArt>
+			<EventArt>Art/Events/BattleOfThePips.dds</EventArt>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>100</iPercentGamesActive>
 			<iWeight>-1</iWeight>
