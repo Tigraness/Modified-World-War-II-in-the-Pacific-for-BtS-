@@ -167,6 +167,7 @@ protected:
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
 	
 	bool AI_chooseDefender();
+	bool AI_ww2SovietNoBuildUp(bool bDanger); // build 29: AI USSR trains no army before Jan 1945
 	bool AI_chooseLeastRepresentedUnit(UnitTypeWeightArray &allowedTypes);
 	bool AI_chooseBuilding(int iFocusFlags = 0, int iMaxTurns = MAX_INT, int iMinThreshold = 0);
 	bool AI_chooseProject();

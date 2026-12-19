@@ -742,6 +742,12 @@
 		<DefineName>WW2_AI_NO_PROGRESS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 29): before this game turn (96 = Early Jan 1945) an AI Soviet city with a defender and
+	     no danger builds buildings, research or wealth instead of units (August Storm brings the attack army). 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_USSR_BUILD_UP_TURN</DefineName>
+		<iDefineIntVal>96</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced
 	     into Logs/WW2_Loops.log (unit state, each mission given and its result). -->
 	<Define>

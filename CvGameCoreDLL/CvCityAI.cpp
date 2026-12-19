@@ -684,6 +684,33 @@ struct CvWW2ProductionLog
 	}
 };
 
+// WWII in the Pacific+ (Tigranes, build 29): see the note in AI_chooseProduction. True when it chose something.
+bool CvCityAI::AI_ww2SovietNoBuildUp(bool bDanger)
+{
+	static int s_iRussia = -2;
+	if (s_iRussia == -2)
+	{
+		s_iRussia = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+	}
+	if (s_iRussia < 0 || isHuman() || bDanger || getCivilizationType() != (CivilizationTypes)s_iRussia)
+	{
+		return false;
+	}
+	if (GC.getGameINLINE().getGameTurn() >= GC.getDefineINT("WW2_USSR_BUILD_UP_TURN"))
+	{
+		return false;
+	}
+	if (plot()->getNumDefenders(getOwnerINLINE()) < 1)
+	{
+		return false;
+	}
+	if (AI_chooseBuilding())
+	{
+		return true;
+	}
+	return AI_chooseProcess();
+}
+
 void CvCityAI::AI_chooseProduction()
 {
 	PROFILE_FUNC();
@@ -787,6 +814,17 @@ void CvCityAI::AI_chooseProduction()
 
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, one item at a time in the best city
 	if (AI_ww2ChooseNuclear())
+	{
+		return;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 29): the AI USSR trains no army before January 1945. At game start the mod
+	// gives every AI at peace a "preparing total war" plan against everyone (doAIWarPlans), and the USSR, held at peace
+	// with Japan until August Storm (turn 109), spent the whole war building attack units for it: 68 units at turn 22,
+	// 254 at turn 108, with a stack of 160+ by Hsinking. August Storm brings the attack army itself, so before turn
+	// WW2_USSR_BUILD_UP_TURN (96, Early Jan 1945) a Soviet city that has a defender and is not in danger builds a
+	// building, or else research or wealth, instead of a unit. A city with no defender, or in danger, chooses as before.
+	if (AI_ww2SovietNoBuildUp(bDanger))
 	{
 		return;
 	}
