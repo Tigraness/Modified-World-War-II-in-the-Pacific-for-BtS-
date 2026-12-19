@@ -8869,7 +8869,7 @@
 					<Era>NONE</Era>
 				</TriggerText>
 			</TriggerTexts>
-			<EventArt>Art/Events/Shinano.dds</EventArt>
+			<EventArt>Art/Events/Taiho.dds</EventArt>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>100</iPercentGamesActive>
 			<iWeight>-1</iWeight>
@@ -9271,7 +9271,7 @@
 			<PythonCanDoUnit/>
 			<PythonCallback/>
 		</EventTriggerInfo>
-		<!-- WWII in the Pacific+ (Tigranes, build 30): German raiders for Japan (CvRandomEventInterface.PY); art is a placeholder -->
+		<!-- WWII in the Pacific+ (Tigranes, build 30): German raiders for Japan (CvRandomEventInterface.PY) -->
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_THOR</Type>
 			<WorldNewsTexts/>
@@ -9281,7 +9281,7 @@
 					<Era>NONE</Era>
 				</TriggerText>
 			</TriggerTexts>
-			<EventArt>Art/Events/Midway.dds</EventArt>
+			<EventArt>Art/Events/HilfskreuzerThor.dds</EventArt>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>100</iPercentGamesActive>
 			<iWeight>-1</iWeight>
@@ -9364,7 +9364,7 @@
 					<Era>NONE</Era>
 				</TriggerText>
 			</TriggerTexts>
-			<EventArt>Art/Events/Midway.dds</EventArt>
+			<EventArt>Art/Events/HilfskreuzerMichel.dds</EventArt>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>100</iPercentGamesActive>
 			<iWeight>-1</iWeight>
@@ -9447,7 +9447,7 @@
 					<Era>NONE</Era>
 				</TriggerText>
 			</TriggerTexts>
-			<EventArt>Art/Events/Midway.dds</EventArt>
+			<EventArt>Art/Events/MonsunGruppe.dds</EventArt>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>100</iPercentGamesActive>
 			<iWeight>-1</iWeight>
