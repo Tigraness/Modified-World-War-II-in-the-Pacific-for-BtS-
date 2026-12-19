@@ -969,6 +969,14 @@
 		<Italian>With its cities lost, the Netherlands East Indies army surrenders at Kalijati, and the Dutch, British, Australian and American troops still in the field go into captivity.</Italian>
 		<Spanish>With its cities lost, the Netherlands East Indies army surrenders at Kalijati, and the Dutch, British, Australian and American troops still in the field go into captivity.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_TORPEDO_ODDS</Tag>
+		<English>If the midget is sunk, its torpedoes still do %d1 more damage (never past %d2%%)</English>
+		<French>If the midget is sunk, its torpedoes still do %d1 more damage (never past %d2%%)</French>
+		<German>If the midget is sunk, its torpedoes still do %d1 more damage (never past %d2%%)</German>
+		<Italian>If the midget is sunk, its torpedoes still do %d1 more damage (never past %d2%%)</Italian>
+		<Spanish>If the midget is sunk, its torpedoes still do %d1 more damage (never past %d2%%)</Spanish>
+	</TEXT>
 	<!-- WWII in the Pacific+ (build 28): counter-battery rules for field artillery (Garrisons unchanged) -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_STRATEGY</Tag>

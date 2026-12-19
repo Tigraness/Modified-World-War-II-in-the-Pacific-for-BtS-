@@ -779,4 +779,10 @@
 		<DefineName>WW2_JAPAN_PALEMBANG_DEFENDERS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 29): when a Ko-hyoteki midget submarine is sunk attacking a ship, its torpedoes still hit:
+	     the ship takes this much more damage, never past the midget's combat limit against it (75 for a warship). -->
+	<Define>
+		<DefineName>WW2_MIDGET_TORPEDO_DAMAGE</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
 </Civ4Defines>

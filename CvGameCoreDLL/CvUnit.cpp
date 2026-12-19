@@ -1440,6 +1440,18 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		{
 			if (isDead())
 			{
+				// WWII in the Pacific+ (Tigranes, build 29): a Ko-hyoteki that is sunk has already fired its torpedoes:
+				// the ship takes WW2_MIDGET_TORPEDO_DAMAGE more, never past the midget's combat limit against it (75
+				// for a warship) and never sinking it here. The rounds of the fight, and so the odds, are unchanged.
+				if (isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA)
+				{
+					int iWW2Cap = std::min(ww2CombatLimitVs(pDefender), GC.getMAX_HIT_POINTS() - 1);
+					if (pDefender->getDamage() < iWW2Cap)
+					{
+						pDefender->setDamage(std::min(iWW2Cap, pDefender->getDamage() + std::max(0, getWW2Define("WW2_MIDGET_TORPEDO_DAMAGE", 25))), getOwnerINLINE());
+					}
+				}
+
 				int iExperience = defenseXPValue();
 				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
 				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));

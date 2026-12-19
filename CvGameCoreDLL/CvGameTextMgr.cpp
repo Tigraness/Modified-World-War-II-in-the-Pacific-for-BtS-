@@ -1793,6 +1793,14 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_ODDS_RETREAT", szTempBuffer.GetCString()));
 				}
 
+				// WW2 build 29: the midget's last torpedo hit (CvUnit::resolveCombat)
+				if (pAttacker->isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA)
+				{
+					int iWW2Torpedo = GC.getDefineINT("WW2_MIDGET_TORPEDO_DAMAGE");	// 0 when the define is missing
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText("TXT_KEY_WW2_MIDGET_TORPEDO_ODDS", std::max(0, iWW2Torpedo), std::min(pAttacker->ww2CombatLimitVs(pDefender), GC.getMAX_HIT_POINTS() - 1)));
+				}
+
 				//szTempBuffer.Format(L"AI odds: %d%%", iOdds);
 				//szString += NEWLINE + szTempBuffer;
 			}
