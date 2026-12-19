@@ -1540,22 +1540,24 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			except:
 				pass
 
-	def onUnitLost(self, argsList):
-		'Unit lost. Build 30: a Hilfskreuzer that is sunk comes back once.'
-		self.parent.onUnitLost(self, argsList)
+	def onUnitKilled(self, argsList):
+		'Unit killed by another player. Build 30: a Hilfskreuzer that is sunk comes back once.'
+		# build 30 fix: this used to hang on onUnitLost, but BtS sends unitLost only with USE_ON_UNIT_LOST_CALLBACK = 1
+		# (it is 0 in PythonCallbackDefines.xml), so Komet never came back. unitKilled always fires, once, when an
+		# enemy sinks a unit (battle, bombard, air strike, mine); a disbanded unit or one lost with its nation has no
+		# killer and does not fire it.
+		self.parent.onUnitKilled(self, argsList)
 		try:
 			self.ww2HilfskreuzerReturn(argsList[0])
 		except:
-			pass
+			print "PY:WW2 Hilfskreuzer return failed"
 
 	def ww2HilfskreuzerReturn(self, pUnit):
 		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'
 		iType = gc.getInfoTypeForString("UNIT_GERMAN_TRANSPORT")
 		if iType < 0 or pUnit.isNone() or pUnit.getUnitType() != iType:
 			return
-		# only a ship sunk by damage (battle, bombard, air strike, mine); not one disbanded or removed with its nation
-		if pUnit.getDamage() < pUnit.maxHitPoints():
-			return
+		# only a ship sunk by an enemy (onUnitKilled); not one disbanded or removed with its nation
 		# one return only: the returned ship is marked, so sinking it again is final
 		if pUnit.getScriptData() == "WW2 HSK returned":
 			return
