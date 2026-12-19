@@ -603,11 +603,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINES_LAID</Tag>
-		<English>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</English>
-		<French>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</French>
-		<German>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</German>
-		<Italian>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</Italian>
-		<Spanish>Your %s1_UnitName laid %d2 of %d3 mines; the minefield now holds %d4.</Spanish>
+		<English>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</English>
+		<French>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</French>
+		<German>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</German>
+		<Italian>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</Italian>
+		<Spanish>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINES_LAID_ENEMY</Tag>
@@ -619,11 +619,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINES_SWEPT</Tag>
-		<English>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</English>
-		<French>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</French>
-		<German>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</German>
-		<Italian>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</Italian>
-		<Spanish>Your %s1_UnitName swept %d2 mines; %d3 left on this tile.</Spanish>
+		<English>Your %s1_UnitName swept %d2 [NUM2:mine:mines]; %d3 left on this tile.</English>
+		<French>Your %s1_UnitName swept %d2 [NUM2:mine:mines]; %d3 left on this tile.</French>
+		<German>Your %s1_UnitName swept %d2 [NUM2:mine:mines]; %d3 left on this tile.</German>
+		<Italian>Your %s1_UnitName swept %d2 [NUM2:mine:mines]; %d3 left on this tile.</Italian>
+		<Spanish>Your %s1_UnitName swept %d2 [NUM2:mine:mines]; %d3 left on this tile.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINES_LAID_BY</Tag>
