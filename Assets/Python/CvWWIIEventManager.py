@@ -1682,6 +1682,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			ww2AutorunWriteStatus(szFolder, "nosave %d %s the DLL has no ww2SaveGame (older CvGameCoreDLL.dll)" % (iTurn, szWhy))
 			self.szAutorunSaveFile = "" # said once; the launcher falls back to the game's autosaves
 			return
+		# Dec 19 2026 (Tigran: a popup asked to overwrite an existing save during autoruns): every checkpoint
+		# saves to the same file, and the engine's save asks before replacing one, which stopped the run.
+		# The old save is removed first, so the newest one replaces it without a question.
+		for szOld in (szFile, szFile + ".CivBeyondSwordSave"):
+			try:
+				if os.path.isfile(szOld):
+					os.remove(szOld)
+			except:
+				pass
 		try:
 			pGame.ww2SaveGame(szFile)
 		except:
