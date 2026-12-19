@@ -1771,17 +1771,55 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		}
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 26): Ko-hyoteki midget submarines are for human players only. The AI
-	// would not know how to use a unit that must ride a submarine to a port and attack from it, so AI Japan
-	// gets the historical raids from events instead (Pearl Harbor, Sydney, Diego Suarez).
+	// WWII in the Pacific+ (Tigranes, build 29): Ko-hyoteki midget submarines, for the AI too (build 26 kept them
+	// for human players only). An AI city starts one only where it can be used: a coastal city with no midget in
+	// it yet, and one of our submarines in port with room for it or an enemy ship seen within 3 tiles. The cap of
+	// 5 (iMaxPlayerInstances) and Japan only (the other civs have no such unit) stay as they were.
 	static int iWW2KoHyoteki = -2;
 	if (iWW2KoHyoteki == -2)
 	{
 		iWW2KoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
 	}
-	if (eUnit == iWW2KoHyoteki && !GET_PLAYER(getOwnerINLINE()).isHuman())
+	if (eUnit == iWW2KoHyoteki && !bContinue && !bTestVisible && !isHuman())
 	{
-		return false;
+		if (!isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			return false;
+		}
+		bool bUseful = false;
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE())
+			{
+				continue;
+			}
+			if (pLoopUnit->getUnitType() == eUnit)
+			{
+				return false;
+			}
+			if (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->getInvisibleType() != NO_INVISIBLE && pLoopUnit->cargoSpaceAvailable((SpecialUnitTypes)GC.getUnitInfo(eUnit).getSpecialUnitType(), DOMAIN_LAND) > 0)
+			{
+				bUseful = true;
+			}
+		}
+		for (int iDX = -3; iDX <= 3 && !bUseful; iDX++)
+		{
+			for (int iDY = -3; iDY <= 3 && !bUseful; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isWater() && pLoopPlot->isVisibleEnemyUnit(getOwnerINLINE()))
+				{
+					bUseful = true;
+				}
+			}
+		}
+		if (!bUseful)
+		{
+			return false;
+		}
 	}
 
 	// WWII in the Pacific+ (Tigranes, build 18): America's own cities with American Manpower train Seabees,

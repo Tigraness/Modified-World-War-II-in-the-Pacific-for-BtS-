@@ -96,6 +96,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2UpdateTurn = -1;
 	m_iWW2UpdateCount = 0;
 	m_iWW2SameCount = 0; // build 29b, not saved
+	m_iWW2RaidTurn = -1; // build 29, not saved
 	for (int iI = 0; iI < 6; iI++)
 	{
 		m_aiWW2LastState[iI] = -1;
@@ -237,6 +238,18 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 29): AI Ko-hyoteki midget submarines come first, before any other AI
+	// code can take them (the three midgets of the Tokyo event never attacked): a midget strikes a ship next to it,
+	// boards a submarine in port, or waits. A submarine with a midget aboard takes it to a ship or port near by.
+	if (AI_ww2MidgetAttack())
+	{
+		return false;
+	}
+	if (AI_ww2MidgetCarrierRaid())
+	{
+		return true;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 29): any AI land unit takes an empty enemy city it can reach in 3 turns
 	if (AI_ww2GrabEmptyCity())
 	{
@@ -296,12 +309,6 @@ bool CvUnitAI::AI_update()
 
 	// WWII in the Pacific+ (build 25): AI Japan's land stacks next to Manila or Batavia attack when strong enough
 	if (AI_ww2OpeningAssault())
-	{
-		return false;
-	}
-
-	// WWII in the Pacific+ (build 26 patch): an AI Ko-hyoteki midget submarine attacks a ship next to it, or waits
-	if (AI_ww2MidgetAttack())
 	{
 		return false;
 	}
@@ -21893,46 +21900,216 @@ bool CvUnitAI::AI_ww2CounterBattery()
 	return bFired;
 }
 
+// WWII in the Pacific+ (Tigranes, build 29): AI Ko-hyoteki midget submarines. Tigran: "lets make it a proper unit".
+// One line per decision in Logs/WW2_Midget.log. Nothing here loops: a midget strikes at most once (it is always
+// lost), a refused strike ends its turn, and a submarine looks for a raid target at most once a turn, with at
+// most 3 path searches of at most 2 turns, and only when it sails alone.
+static void ww2MidgetLog(const char* szWhat, const CvUnit* pUnit, const CvPlot* pPlot)
+{
+	CvString szLine;
+	szLine.Format("turn %d %s: %S of %S at %d,%d -> %d,%d\n", GC.getGameINLINE().getGameTurn(), szWhat,
+		pUnit->getName().GetCString(), GET_PLAYER(pUnit->getOwnerINLINE()).getName(), pUnit->getX_INLINE(), pUnit->getY_INLINE(),
+		pPlot != NULL ? pPlot->getX_INLINE() : -1, pPlot != NULL ? pPlot->getY_INLINE() : -1);
+	gDLL->logMsg("WW2_Midget.log", szLine);
+}
+
+// the best ship a midget at pCenter could strike on a tile next to it (a battleship or carrier first: production cost)
+static CvPlot* ww2MidgetTarget(const CvUnit* pMidget, const CvPlot* pCenter, int* piValue)
+{
+	CvPlot* pBest = NULL;
+	int iBest = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pCenter->getX_INLINE(), pCenter->getY_INLINE(), ((DirectionTypes)iI));
+		if (pLoopPlot == NULL || !pLoopPlot->isVisibleEnemyUnit(pMidget) || !pMidget->canMoveInto(pLoopPlot, true))
+		{
+			continue;
+		}
+		CvUnit* pDefender = pLoopPlot->getBestDefender(NO_PLAYER, pMidget->getOwnerINLINE(), pMidget, true);
+		if (pDefender == NULL || pDefender->getDomainType() != DOMAIN_SEA)
+		{
+			continue;
+		}
+		int iValue = 1 + pDefender->getUnitInfo().getProductionCost();
+		if (iValue > iBest)
+		{
+			iBest = iValue;
+			pBest = pLoopPlot;
+		}
+	}
+	if (piValue != NULL)
+	{
+		*piValue = iBest;
+	}
+	return pBest;
+}
+
+// the midget strikes the best ship next to it; true if it had a target (struck, or refused and its turn ended)
+static bool ww2MidgetStrike(CvUnit* pMidget)
+{
+	if (!pMidget->canMove() || pMidget->isMadeAttack() || !pMidget->canAttack())
+	{
+		return false;
+	}
+	CvPlot* pTarget = ww2MidgetTarget(pMidget, pMidget->plot(), NULL);
+	if (pTarget == NULL)
+	{
+		return false;
+	}
+	pMidget->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
+	if (pMidget->isMadeAttack() || pMidget->isFighting())
+	{
+		ww2MidgetLog("midget strikes", pMidget, pTarget);
+		return true;
+	}
+	// refused: no second try this turn
+	pMidget->getGroup()->clearMissionQueue();
+	pMidget->finishMoves();
+	ww2MidgetLog("midget strike refused", pMidget, pTarget);
+	return true;
+}
+
+// an AI midget: strikes a ship next to it, else boards one of our submarines in port, else waits
 bool CvUnitAI::AI_ww2MidgetAttack()
 {
-	if (!isWW2KoHyoteki())
+	if (!isWW2KoHyoteki() || isHuman())
 	{
 		return false;
 	}
 
-	CvPlot* pBestPlot = NULL;
-	int iBestValue = 0;
-
-	if (canAttack())
+	if (ww2MidgetStrike(this))
 	{
-		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		return true;
+	}
+
+	if (!isCargo() && plot()->isCity())
+	{
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL)
 		{
-			CvPlot* pLoopPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-			if (pLoopPlot == NULL || !canMoveInto(pLoopPlot, true))
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE()
+				&& pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->getInvisibleType() != NO_INVISIBLE && canLoadUnit(pLoopUnit, plot()))
 			{
-				continue;
-			}
-			CvUnit* pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-			if (pDefender == NULL)
-			{
-				continue;
-			}
-			int iValue = 1 + pDefender->getUnitInfo().getProductionCost();
-			if (iValue > iBestValue)
-			{
-				iBestValue = iValue;
-				pBestPlot = pLoopPlot;
+				setTransportUnit(pLoopUnit); // the midget sleeps aboard; its submarine takes it to a target
+				ww2MidgetLog("midget boards", pLoopUnit, plot());
+				return true;
 			}
 		}
 	}
 
-	if (pBestPlot != NULL)
-	{
-		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_DIRECT_ATTACK);
-	}
-	else
-	{
-		getGroup()->pushMission(MISSION_SKIP);
-	}
+	getGroup()->pushMission(MISSION_SKIP);
 	return true;
+}
+
+// an AI submarine (any ship) with a midget aboard: the midget strikes a ship next to us, or once a turn the ship
+// sails, alone, to a water tile next to the best ship or port the midget could strike within 4 tiles, at most
+// 2 turns away. Ships of a task force take no detour. false: nothing done here, the ship's own AI goes on.
+bool CvUnitAI::AI_ww2MidgetCarrierRaid()
+{
+	if (getDomainType() != DOMAIN_SEA || getCargo() <= 0 || isHuman())
+	{
+		return false;
+	}
+
+	CvUnit* pMidget = NULL;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getTransportUnit() == this && pLoopUnit->isWW2KoHyoteki()
+			&& pLoopUnit->canMove() && !pLoopUnit->isMadeAttack())
+		{
+			pMidget = pLoopUnit;
+			break;
+		}
+	}
+	if (pMidget == NULL)
+	{
+		return false;
+	}
+
+	if (ww2MidgetStrike(pMidget))
+	{
+		return true;
+	}
+
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2RaidTurn == iTurn || !canMove() || getGroup()->getNumUnits() > 1)
+	{
+		return false;
+	}
+	m_iWW2RaidTurn = iTurn;
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) >= 0)
+	{
+		return false;
+	}
+
+	const int iRange = 4;
+	CvPlot* pBestTarget = NULL;
+	int iBestValue = 0;
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot == plot() || !pLoopPlot->isVisibleEnemyUnit(pMidget) || !pMidget->canMoveInto(pLoopPlot, true))
+			{
+				continue;
+			}
+			CvUnit* pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), pMidget, true);
+			if (pDefender == NULL || pDefender->getDomainType() != DOMAIN_SEA)
+			{
+				continue;
+			}
+			int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			int iValue = (1 + pDefender->getUnitInfo().getProductionCost()) * 10 / (1 + iDist);
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestTarget = pLoopPlot;
+			}
+		}
+	}
+	if (pBestTarget == NULL)
+	{
+		return false;
+	}
+
+	// the water tiles next to the target, nearest first; at most 3 path searches
+	CvPlot* apNext[NUM_DIRECTION_TYPES];
+	int aiDist[NUM_DIRECTION_TYPES];
+	int iNumNext = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE(), ((DirectionTypes)iI));
+		if (pLoopPlot == NULL || pLoopPlot == plot() || !pLoopPlot->isWater() || pLoopPlot->isVisibleEnemyUnit(this) || !canMoveInto(pLoopPlot))
+		{
+			continue;
+		}
+		int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+		int iPos = iNumNext;
+		while (iPos > 0 && aiDist[iPos - 1] > iDist)
+		{
+			apNext[iPos] = apNext[iPos - 1];
+			aiDist[iPos] = aiDist[iPos - 1];
+			iPos--;
+		}
+		apNext[iPos] = pLoopPlot;
+		aiDist[iPos] = iDist;
+		iNumNext++;
+	}
+	for (int iI = 0; iI < iNumNext && iI < 3; iI++)
+	{
+		int iPathTurns = MAX_INT;
+		if (generatePath(apNext[iI], 0, false, &iPathTurns) && iPathTurns <= 2)
+		{
+			ww2MidgetLog("midget raid", this, pBestTarget);
+			getGroup()->pushMission(MISSION_MOVE_TO, apNext[iI]->getX_INLINE(), apNext[iI]->getY_INLINE());
+			return true;
+		}
+	}
+	return false;
 }

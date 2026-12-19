@@ -1439,6 +1439,21 @@ void CvCityAI::AI_chooseProduction()
 	{
 		return;
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 29): AI Japan builds a Ko-hyoteki midget submarine, half the time, where
+	// canTrain says one can be used (a coastal city with a submarine in port or enemy ships near; at most 5 in all)
+	{
+		static int iWW2KoHyoteki = -2;
+		if (iWW2KoHyoteki == -2)
+		{
+			iWW2KoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
+		}
+		if (iWW2KoHyoteki >= 0 && canTrain((UnitTypes)iWW2KoHyoteki) && GC.getGameINLINE().getSorenRandNum(2, "WW2 midget build") == 0)
+		{
+			pushOrder(ORDER_TRAIN, (UnitTypes)iWW2KoHyoteki, UNITAI_ATTACK, false, false, false);
+			return;
+		}
+	}
 	
 	
 	if ((iAreaBestFoundValue > iMinFoundValue) || (iWaterAreaBestFoundValue > iMinFoundValue))

@@ -73,6 +73,7 @@ protected:
 	int m_iWW2UpdateTurn;
 	int m_iWW2UpdateCount;
 	int m_iWW2SameCount; // build 29b: no-progress stop
+	int m_iWW2RaidTurn; // build 29: turn this submarine last looked for a midget raid target (not saved)
 	int m_aiWW2LastState[6];
 
 	void AI_animalMove();
@@ -145,6 +146,7 @@ protected:
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
 	bool AI_ww2OpeningAssault(); // WWII in the Pacific+ (build 25): AI Japan attacks Manila and Batavia
 	bool AI_ww2MidgetAttack(); // WWII in the Pacific+ (build 26 patch): an AI Ko-hyoteki attacks a ship next to it or waits
+	bool AI_ww2MidgetCarrierRaid(); // WWII in the Pacific+ (build 29): an AI submarine with a Ko-hyoteki aboard raids within 4 tiles
 	bool AI_ww2CounterBattery(); // WWII in the Pacific+ (build 28): AI guns in this group fire on enemy guns next to them
 	bool AI_ww2OpeningDraftee(); // WWII in the Pacific+ (build 25): AI Japan's opening draftees
 	CvCity* AI_ww2NearbyTarget(); // WWII in the Pacific+ (build 25): a far-off stack's nearby target
