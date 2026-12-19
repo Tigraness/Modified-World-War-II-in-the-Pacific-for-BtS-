@@ -24,6 +24,7 @@ public:
 
 	bool AI_update();
 	bool AI_follow();
+	bool AI_ww2SovietSleep(); // build 29: autorun only, Soviet land units sleep until war with Japan
 
 	void AI_upgrade();
 

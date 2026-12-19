@@ -226,6 +226,17 @@ bool CvUnitAI::AI_update()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 29): Soviet sleep in autoruns. The Soviet army (the biggest of the game,
+	// 160+ units near Hsinking) sits at peace until the USSR goes to war with Japan, yet its AI searched for targets and
+	// paths every turn, which made autorun turns slow. Only in an autorun (WW2_AUTORUN_ACTIVE, set by the autorun Python
+	// when its autoplay starts; never in human games or Ctrl+A) and only while WW2_AUTORUN_SOVIET_SLEEP is 1, a Soviet
+	// land unit with no enemy within 2 tiles ends its turn here until the USSR is at war with Japan. Cities still build
+	// and research. Plain integer checks per group; it ends by itself on the war declaration (logged once).
+	if (AI_ww2SovietSleep())
+	{
+		return false;
+	}
+
 	// allow python to handle it
 	CyUnit* pyUnit = new CyUnit(this);
 	CyArgsList argsList;
@@ -652,6 +663,77 @@ bool CvUnitAI::AI_update()
 
 
 // Returns true if took an action or should wait to move later...
+// WWII in the Pacific+ (Tigranes, build 29): see the Soviet sleep note in AI_update. True when the unit's group ends its turn.
+bool CvUnitAI::AI_ww2SovietSleep()
+{
+	if (GC.getDefineINT("WW2_AUTORUN_ACTIVE") <= 0 || GC.getDefineINT("WW2_AUTORUN_SOVIET_SLEEP") <= 0)
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_LAND || isCargo())
+	{
+		return false;
+	}
+	static int s_iRussia = -2, s_iJapan = -2;
+	if (s_iRussia == -2)
+	{
+		s_iRussia = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	if (s_iRussia < 0 || s_iJapan < 0 || GET_PLAYER(getOwnerINLINE()).getCivilizationType() != (CivilizationTypes)s_iRussia)
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	bool bJapanAlive = false;
+	bool bAtWar = false;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (kLoop.isAlive() && kLoop.getCivilizationType() == (CivilizationTypes)s_iJapan)
+		{
+			bJapanAlive = true;
+			if (atWar(getTeam(), kLoop.getTeam()))
+			{
+				bAtWar = true;
+			}
+		}
+	}
+	// one log line per turn with the number of groups put to sleep, and one when the army wakes
+	static int s_iLogTurn = -1, s_iAsleep = 0;
+	static bool s_bWokeLogged = false;
+	if (s_iLogTurn != iTurn)
+	{
+		if (s_iLogTurn >= 0 && s_iAsleep > 0)
+		{
+			CvString szLine;
+			szLine.Format("turn %d: %d Soviet groups slept (autorun Soviet sleep, at peace with Japan)\n", s_iLogTurn, s_iAsleep);
+			gDLL->logMsg("WW2_SovietSleep.log", szLine);
+		}
+		s_iLogTurn = iTurn;
+		s_iAsleep = 0;
+	}
+	if (!bJapanAlive || bAtWar)
+	{
+		if (!s_bWokeLogged)
+		{
+			s_bWokeLogged = true;
+			CvString szLine;
+			szLine.Format("turn %d: the Soviet army wakes: %s\n", iTurn, bAtWar ? "the USSR is at war with Japan" : "Japan is gone");
+			gDLL->logMsg("WW2_SovietSleep.log", szLine);
+		}
+		return false;
+	}
+	if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0)
+	{
+		return false;
+	}
+	s_iAsleep++;
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+
 bool CvUnitAI::AI_follow()
 {
 	if (AI_followBombard())

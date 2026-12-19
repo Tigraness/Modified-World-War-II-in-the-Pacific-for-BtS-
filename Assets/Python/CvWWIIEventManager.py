@@ -1500,6 +1500,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		self.szAutorunFolder = szFolder
 		self.iAutorunTarget = iSet
+		gc.setDefineINT("WW2_AUTORUN_ACTIVE", 1) # build 29: lets the DLL tell an autorun from a human game (Soviet sleep, WW2_AUTORUN_SOVIET_SLEEP)
 		# autorun final save: from now on the run is saved however it ends
 		if self.szAutorunSaveNext:
 			self.szAutorunSaveFile = self.szAutorunSaveNext
