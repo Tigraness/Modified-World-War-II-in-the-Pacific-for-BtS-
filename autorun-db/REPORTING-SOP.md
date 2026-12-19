@@ -5,7 +5,7 @@
 - Bug first (his words 14:02Z: "Bugs always ... our first priorities. They supersede any other tasks or wishes I have"; "Don't even start a new game if we discover a bug"): any hang, crash, Python error or endless loop stops the queue. No new game starts; logs are backed up; report the bug at once.
 
 ## Steps
-1. PC session copies each game's logs and extracts (WW2_TaskForce, WW2_Transports, WW2_Captures, PythonDbg, WW2_Nuclear, WW2_Diplomacy, WW2_Forts) to the autorun folder.
+1. PC session copies each game's logs and extracts (WW2_TaskForce, WW2_Transports, WW2_Captures, PythonDbg, WW2_Nuclear, WW2_Diplomacy, WW2_Forts, WW2_Mines from build 30) to the autorun folder.
 2. Add every result to autorun-db (games.csv, builds/build-NN.md, trends.md, builds/build-NN-games/), then the autorun-db git branch.
 3. Post the report in the main chat, same layout every time (below).
 
@@ -16,5 +16,6 @@
 4. Key cities: Manila, Singapore, Batavia, Port Moresby, Guadalcanal, Midway, Lae (who, which turn).
 5. Features in this build: one line each, worked / didn't / untested (e.g. Kido Butai, quests, China Oil, nuclear, forts).
 6. Quests: each quest, outcome count.
-7. Compared with the previous build (trends.md).
-8. Suggested next fixes, bugs first; decisions he needs to make.
+7. Mines (from build 30; Tigran Dec 19 2026: "we need to know who when and how laid down mines, sweped them and mine damage"): per nation and game, from the summary's Mines section (WW2_Mines.log): mines laid (by aircraft / by ship, planes intercepted), swept, hits, damage, ships sunk by mines, and whose mines sank them. 0 is said out loud. Also the `mines` column in games.csv.
+8. Compared with the previous build (trends.md).
+9. Suggested next fixes, bugs first; decisions he needs to make.

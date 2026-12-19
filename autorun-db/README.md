@@ -6,7 +6,7 @@ Started Dec 13 2026 from the build 17-24 analyses and reports. Read-only history
 Also in git (Tigran's yes Dec 14): repo branch `autorun-db`, folder `autorun-db/` (orphan branch, never merged into the mod branches). After every build, copy this folder there (no .pyc or __pycache__), commit and push. First push fdcbb1e (Dec 14, through patch 27b).
 
 ## Files
-- `games.csv`: one row per game (or per batch where only totals were kept). Key cities: who held them and when they changed hands. `?` = not recorded at the time. `allied_recaptures` = cities the US/Allies took back.
+- `games.csv`: one row per game (or per batch where only totals were kept). Key cities: who held them and when they changed hands. `?` = not recorded at the time. `allied_recaptures` = cities the US/Allies took back. `mines` (from build 30, WW2_Mines.log) = per nation, mines laid/swept/hits/damage/ships sunk, e.g. `JP 14/0/3/45/1; US 2/6/1/15/0`; `?` before build 30.
 - `trends.md`: the headline numbers side by side, build after build.
 - `builds/build-NN.md`: what that build changed, the runs, findings, and what we decided because of them.
 - `map/`: the scenario map as it starts (turn 22), read from the repo's world builder file. `summary.md` (cities and units per nation, which cities have each manpower), `cities.csv` (every city: owner, x/y, size, manpower, corporations, buildings, units inside, top culture), `units.csv` (every starting unit with owner, place, level, promotions), `resources.csv` (every resource with the nearest city), `players.csv` (nations, teams, gold, civics). Rebuild with `python3 -I map/parsemap.py <WBSave> map` after any map change, and note the build here.
