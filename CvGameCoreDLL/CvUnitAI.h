@@ -148,6 +148,7 @@ protected:
 	bool AI_ww2MidgetAttack(); // WWII in the Pacific+ (build 26 patch): an AI Ko-hyoteki attacks a ship next to it or waits
 	bool AI_ww2MidgetCarrierRaid(); // WWII in the Pacific+ (build 29): an AI submarine with a Ko-hyoteki aboard raids within 4 tiles
 	bool AI_ww2CounterBattery(); // WWII in the Pacific+ (build 28): AI guns in this group fire on enemy guns next to them
+	bool AI_ww2NukeForwardBase(); // WWII in the Pacific+ (build 29): an AI America atomic bomb with no target picks a forward base
 	bool AI_ww2OpeningDraftee(); // WWII in the Pacific+ (build 25): AI Japan's opening draftees
 	CvCity* AI_ww2NearbyTarget(); // WWII in the Pacific+ (build 25): a far-off stack's nearby target
 	bool AI_ww2VeteranHome(); // WWII in the Pacific+ (build 25): AI Japan's veterans go home to upgrade

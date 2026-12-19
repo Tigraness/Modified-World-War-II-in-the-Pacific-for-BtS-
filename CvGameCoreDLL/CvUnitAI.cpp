@@ -4681,6 +4681,15 @@ void CvUnitAI::AI_ICBMMove()
 		getGroup()->pushMission(MISSION_SKIP);
 		return;
 	}
+
+	// WWII in the Pacific+ (build 29): AI America's atomic bomb with nothing to hit picks a forward base.
+	if (airRange() > 0 && GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram())
+	{
+		if (AI_ww2NukeForwardBase())
+		{
+			return;
+		}
+	}
 	
 	if (airRange() > 0)
 	{
@@ -4709,6 +4718,128 @@ void CvUnitAI::AI_ICBMMove()
 	}
 
 	getGroup()->pushMission(MISSION_SKIP);
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 29; Tigran: "Do both"). In the 18 Dec 2026 autorun the US bombs were used
+// a turn after they were built until turn 188; after that one sat at Guam for four turns until a Japanese bomber
+// raid destroyed it on the ground, and another sat for five turns. The stock choice (AI_airOffensiveCity) only
+// looks for the base closest to an enemy city. Now an AI America atomic bomb that found no target (AI_nukeRange
+// came first) goes to the team city, with 2 or more defenders, whose range reaches the most enemy cities worth a
+// bomb: a city is worth one where AI_nukeRange itself would drop it (size 8 or more; its value -99 + 15 x size
+// - 20, more with a resource). Each enemy city within WW2_AI_NUKE_DANGER_RANGE tiles of a base makes that base
+// count as riskier (value x 100 / (100 + 50 per city)), so a base a little farther back that reaches the same
+// targets wins over the front line. The bomb stays put if its own base scores at least 90 percent of the best.
+// Returns false when no base reaches any target; the stock moves then run. Cost: one pass over the cities of
+// the team and the enemy, only for a bomb that had nothing to hit (one or two units), and one path search to the
+// chosen base; if there is no path, the bomb waits. It ends every time in one MISSION_MOVE_TO or MISSION_SKIP, so
+// it cannot loop.
+bool CvUnitAI::AI_ww2NukeForwardBase()
+{
+	static int iDanger = -1;
+	if (iDanger < 0)
+	{
+		iDanger = std::max(0, GC.getDefineINT("WW2_AI_NUKE_DANGER_RANGE"));
+	}
+	std::vector<CvCity*> apEnemy;
+	std::vector<int> aiValue;
+	bool bAnyTarget = false;
+	int iLoop;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !isEnemy(kEnemy.getTeam()))
+		{
+			continue;
+		}
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			int iValue = -99 + std::max(0, 15 * pCity->getPopulation() - 20);
+			if (pCity->plot()->getBonusType() != NO_BONUS)
+			{
+				iValue += 20;
+			}
+			apEnemy.push_back(pCity);
+			aiValue.push_back(std::max(0, iValue));
+			if (iValue > 0)
+			{
+				bAnyTarget = true;
+			}
+		}
+	}
+	if (!bAnyTarget)
+	{
+		return false;
+	}
+
+	int iRange = airRange();
+	CvPlot* pBestPlot = NULL;
+	int iBestScore = 0;
+	int iHereScore = 0;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kFriend = GET_PLAYER((PlayerTypes)iP);
+		if (!kFriend.isAlive() || kFriend.getTeam() != getTeam())
+		{
+			continue;
+		}
+		for (CvCity* pCity = kFriend.firstCity(&iLoop); pCity != NULL; pCity = kFriend.nextCity(&iLoop))
+		{
+			CvPlot* pPlot = pCity->plot();
+			bool bHere = atPlot(pPlot);
+			if (!bHere && !canMoveInto(pPlot))
+			{
+				continue;
+			}
+			if (pPlot->plotCount(PUF_canDefend, -1, -1, NO_PLAYER, getTeam()) < 2)
+			{
+				continue;
+			}
+			int iReach = 0;
+			int iRisk = 0;
+			for (int iE = 0; iE < (int)apEnemy.size(); iE++)
+			{
+				int iDist = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), apEnemy[iE]->getX_INLINE(), apEnemy[iE]->getY_INLINE());
+				if (iDist <= iRange)
+				{
+					iReach += aiValue[iE];
+				}
+				if (iDist <= iDanger)
+				{
+					iRisk++;
+				}
+			}
+			if (iReach <= 0)
+			{
+				continue;
+			}
+			int iScore = (int)(((__int64)iReach * 100) / (100 + 50 * iRisk));
+			if (bHere)
+			{
+				iHereScore = iScore;
+			}
+			if (iScore > iBestScore)
+			{
+				iBestScore = iScore;
+				pBestPlot = pPlot;
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	if (atPlot(pBestPlot) || iHereScore * 10 >= iBestScore * 9 || !generatePath(pBestPlot, 0, true))
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	CvString szLine;
+	szLine.Format("turn %d: atomic bomb %d at %d,%d rebases to %S (%d,%d), score %d (here %d)\n", GC.getGameINLINE().getGameTurn(), getID(),
+		getX_INLINE(), getY_INLINE(), pBestPlot->getPlotCity()->getName().GetCString(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), iBestScore, iHereScore);
+	gDLL->logMsg("WW2_Nuclear.log", szLine);
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
 }
 
 
