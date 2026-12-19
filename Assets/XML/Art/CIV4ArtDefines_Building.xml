@@ -705,7 +705,7 @@
 			<fInterfaceScale>0.67</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/PoliceStation.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,9</Button>
+			<Button>Art/Interface/Buttons/Buildings/POWBarracks.dds</Button><!-- build 29: own POW Barracks button, no longer the Jail one -->
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_MORALE_DIRECTORATE</Type>
