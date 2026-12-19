@@ -8245,6 +8245,34 @@ def canTriggerMidgetPearl(argsList):
 def applyMidgetPearl(argsList):
 	return
 
+# Build 29: Internment (Executive Order 9066, 19 Feb 1942), turn 27, every game (human or AI Japan).
+# America (1) and the Commonwealth (2) each get the popup if they hold one of their cities; each held city
+# gets a POW Barracks standing in for the camp (Tanforan, Walerga, Hastings Park, Loveday). Fires once.
+WW2_INTERNMENT_CITIES = {1: ((158, 80), (159, 84)), 2: ((158, 96), (66, 7))}
+
+def canTriggerInternment(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 27 or kTriggeredData.ePlayer not in WW2_INTERNMENT_CITIES:
+		return false
+	for tCoords in WW2_INTERNMENT_CITIES[kTriggeredData.ePlayer]:
+		if ww2OwnsCity(kTriggeredData.ePlayer, tCoords):
+			return true
+	return false
+
+def applyInternment(argsList):
+	kTriggeredData = argsList[1]
+	iJail = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_JAIL')
+	if iJail < 0:
+		return
+	lNames = []
+	for tCoords in WW2_INTERNMENT_CITIES.get(kTriggeredData.ePlayer, ()):
+		if ww2OwnsCity(kTriggeredData.ePlayer, tCoords):
+			city = gc.getMap().plot(tCoords[0], tCoords[1]).getPlotCity()
+			if city.getNumRealBuilding(iJail) == 0:
+				city.setNumRealBuilding(iJail, 1)
+				lNames.append(city.getName())
+	CvUtil.pyPrint("WW2 turn %d: Internment: player %d gets a POW Barracks in %s" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer, ", ".join(lNames)))
+
 def canTriggerMidgetSydney(argsList):
 	kTriggeredData = argsList[0]
 	if gc.getGame().getGameTurn() != 33 or kTriggeredData.ePlayer == 0 or not ww2JapanIsAI():
