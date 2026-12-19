@@ -4819,6 +4819,34 @@ void CvPlayerAI::AI_chooseResearch()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 29; Tigran: "Do both"): the 10x nuclear tech value in AI_bestTech was
+	// not enough. In the 18 Dec 2026 autorun the US took carrier decks, hulls and others first and began Fission
+	// only on turn 126, so the first bomb came on turn 160. While the US nuclear program runs (AI America from
+	// WW2_AI_NUCLEAR_TURN), each time the US picks new research it now goes straight for Fission, then Atomic
+	// Bomb Design, then Strategic Bombing; pushResearch queues the missing prerequisites itself (the cheaper one
+	// where either of two will do). The Atomic Bomb tech itself comes from the Atomic Bomb Test, not research.
+	// Research speed is unchanged; only the order. Cost: three lookups each time a tech is finished.
+	if (getCurrentResearch() == NO_TECH && AI_isWW2NuclearProgram() && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
+	{
+		const char* aszGoals[3] = {"TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_STRATEGIC_BOMBING"};
+		for (int iG = 0; iG < 3 && getCurrentResearch() == NO_TECH; iG++)
+		{
+			TechTypes eGoal = (TechTypes)GC.getInfoTypeForString(aszGoals[iG], true);
+			if (eGoal == NO_TECH || GET_TEAM(getTeam()).isHasTech(eGoal) || !canEverResearch(eGoal))
+			{
+				continue;
+			}
+			if (!pushResearch(eGoal) || getCurrentResearch() == NO_TECH)
+			{
+				clearResearchQueue();
+				continue;
+			}
+			CvString szLine;
+			szLine.Format("turn %d: US research goes straight for %s, now %s\n", GC.getGameINLINE().getGameTurn(), aszGoals[iG], GC.getTechInfo(getCurrentResearch()).getType());
+			gDLL->logMsg("WW2_Nuclear.log", szLine);
+		}
+	}
+
 	if (getCurrentResearch() == NO_TECH)
 	{
 		CyArgsList argsList;
