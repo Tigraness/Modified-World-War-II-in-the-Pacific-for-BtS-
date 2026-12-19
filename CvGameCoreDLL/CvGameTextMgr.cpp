@@ -1701,6 +1701,18 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 	case DOMAIN_LAND:
 		bValid = !(pPlot->isWater());
+		// WWII in the Pacific+ (Tigranes, build 29): a Ko-hyoteki midget submarine is a land unit that attacks
+		// ships at sea too, so its odds are shown over water (before, no odds at all on a sea tile)
+		if (!bValid)
+		{
+			CLLNode<IDInfo>* pWW2Node = gDLL->getInterfaceIFace()->getSelectionList()->headUnitNode();
+			while (pWW2Node != NULL && !bValid)
+			{
+				CvUnit* pWW2Unit = ::getUnit(pWW2Node->m_data);
+				pWW2Node = gDLL->getInterfaceIFace()->getSelectionList()->nextUnitNode(pWW2Node);
+				bValid = (pWW2Unit != NULL && pWW2Unit->isWW2KoHyoteki());
+			}
+		}
 		break;
 
 	case DOMAIN_IMMOBILE:
@@ -1728,7 +1740,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 	{
 		pDefender = pPlot->getBestDefender(NO_PLAYER, pAttacker->getOwnerINLINE(), pAttacker, false, NO_TEAM == pAttacker->getDeclareWarMove(pPlot));
 
-		if (pDefender != NULL && pDefender != pAttacker && pDefender->canDefend(pPlot) && pAttacker->canAttack(*pDefender))
+		// WW2 build 29: a ship in port cannot defend against land units, but the midget fights it (CvUnit::updateCombat)
+		if (pDefender != NULL && pDefender != pAttacker && (pDefender->canDefend(pPlot) || (pAttacker->isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA && pDefender->canFight())) && pAttacker->canAttack(*pDefender))
 		{
 			if (pAttacker->getDomainType() != DOMAIN_AIR)
 			{
