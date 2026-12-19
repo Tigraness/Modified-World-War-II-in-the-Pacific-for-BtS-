@@ -13465,7 +13465,8 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 	}
 	else if (kMission.isDestroyImprovement())
 	{
-		if (NULL != pPlot && !pPlot->isCity())
+		// WW2 build 29 (Tigran): spies may not sabotage a Fort (an improvement that acts as a city)
+		if (NULL != pPlot && !pPlot->isCity() && (pPlot->getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(pPlot->getImprovementType()).isActsAsCity()))
 		{
 			if (pPlot->getImprovementType() != NO_IMPROVEMENT || pPlot->getRouteType() != NO_ROUTE)
 			{
@@ -20578,6 +20579,19 @@ bool CvPlayer::canSpyDestroyBuilding(PlayerTypes eTarget, BuildingTypes eBuildin
 	}
 	
 	if (::isLimitedWonderClass((BuildingClassTypes)kBuilding.getBuildingClassType()))
+	{
+		return false;
+	}
+
+	// WW2 build 29 (Tigran): spies may not sabotage Fortifications or a Bunker
+	static int iFortificationsClass = -2;
+	static int iBunkerClass = -2;
+	if (iFortificationsClass == -2)
+	{
+		iFortificationsClass = GC.getInfoTypeForString("BUILDINGCLASS_FORTIFICATIONS");
+		iBunkerClass = GC.getInfoTypeForString("BUILDINGCLASS_BUNKER");
+	}
+	if (kBuilding.getBuildingClassType() == iFortificationsClass || kBuilding.getBuildingClassType() == iBunkerClass)
 	{
 		return false;
 	}

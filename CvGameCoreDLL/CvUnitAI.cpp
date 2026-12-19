@@ -16976,7 +16976,7 @@ bool CvUnitAI::AI_airStrike()
 
 						// WW2 build 29: a broken land unit in the open (under 25% health, not in a city or Fort) can be
 						// killed by an air strike; value the kill like a full hit plus a bonus, so the AI finishes it off.
-						if (isWW2BombardKillable(pDefender))
+						if (isWW2BombardKillable(pDefender, this))
 						{
 							iValue = std::min(pDefender->getDamage() + iDamage, pDefender->maxHitPoints()) - pDefender->getDamage();
 							if (pDefender->getDamage() + iDamage >= pDefender->maxHitPoints())

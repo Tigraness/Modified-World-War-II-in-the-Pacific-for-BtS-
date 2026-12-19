@@ -2609,7 +2609,7 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 							// WW2 build 19: a plane also skips a Fukkaku Garrison already at its bombardment floor
 							// build 29: and any land unit at the 75% floor, but it may target a broken unit in the open
 							// (under 25% health, not in a city or Fort) past its air combat limit, to finish it off
-							if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || (((pLoopUnit->getDamage() < pAttacker->airCombatLimit()) || isWW2BombardKillable(pLoopUnit)) && !isWW2FukkakuAtFloor(pLoopUnit)))
+							if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || (((pLoopUnit->getDamage() < pAttacker->airCombatLimit()) || isWW2BombardKillable(pLoopUnit, pAttacker)) && !isWW2FukkakuAtFloor(pLoopUnit, pAttacker)))
 							{
 								if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker))
 								{

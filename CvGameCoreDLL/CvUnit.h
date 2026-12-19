@@ -1008,7 +1008,7 @@ protected:
 
 // WWII in the Pacific+ (Tigranes, build 13): true for Japan's Fukkaku Garrison (bombardment floor at 75% health)
 bool isWW2FukkakuUnit(UnitTypes eUnit);
-bool isWW2FukkakuAtFloor(const CvUnit* pUnit);	// WW2 build 19; build 29: any land unit at the bombardment floor
-bool isWW2BombardKillable(const CvUnit* pVictim);	// WW2 build 29: bombardment may kill it (broken, in the open)
+bool isWW2FukkakuAtFloor(const CvUnit* pUnit, const CvUnit* pAttacker = NULL);	// WW2 build 19; build 29: any land unit at the bombardment floor
+bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker);	// WW2 build 29: bombardment by pAttacker may kill it (broken, open to that fire)
 
 #endif

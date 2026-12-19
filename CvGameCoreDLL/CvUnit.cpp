@@ -88,21 +88,54 @@ static bool hasWW2Fukkaku(const CvUnit* pUnit)
 	return isWW2FukkakuUnit(pUnit->getUnitType());
 }
 
-// WW2 build 29 (Tigran): bombardment kills only broken units in the open. True if an air strike, range bombard
-// or opportunity fire may finish pVictim off: a land unit that is not in a city (Fortifications, Bunker) or on a
-// Fort, is not a Fukkaku Garrison, and whose health is already below WW2_BOMBARD_KILL_HEALTH percent (25).
-bool isWW2BombardKillable(const CvUnit* pVictim)
+// WW2 build 29 (Tigran): bombardment kills only broken units in the open. "Open" depends on who fires:
+// - a city without Fortifications is open to every bombardment (planes, artillery, ships, opportunity fire);
+// - a city with Fortifications is open to planes only; a city with a Bunker is not open at all;
+// - a Fort (an improvement that acts as a city) is never open; any other plot is open.
+// bAir: the fire comes from a plane.
+static bool isWW2OpenToBombard(const CvPlot* pPlot, bool bAir)
+{
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+	if (pPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pPlot->getImprovementType()).isActsAsCity())
+	{
+		return false;
+	}
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL)
+	{
+		return true;
+	}
+	static int iBunker = -2;
+	static int iFortifications = -2;
+	if (iBunker == -2)
+	{
+		iBunker = GC.getInfoTypeForString("BUILDING_BUNKER");
+		iFortifications = GC.getInfoTypeForString("BUILDING_FORTIFICATIONS");
+	}
+	if (iBunker >= 0 && pCity->getNumBuilding((BuildingTypes)iBunker) > 0)
+	{
+		return false;
+	}
+	if (iFortifications >= 0 && pCity->getNumBuilding((BuildingTypes)iFortifications) > 0)
+	{
+		return bAir;
+	}
+	return true;
+}
+
+// True if fire from pAttacker (an air strike, range bombard or opportunity fire) may finish pVictim off: a land unit
+// that is open to that fire (isWW2OpenToBombard), is not a Fukkaku Garrison, and whose health is already below
+// WW2_BOMBARD_KILL_HEALTH percent (25). pAttacker NULL counts as ground fire.
+bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker)
 {
 	if (pVictim == NULL || pVictim->getDomainType() != DOMAIN_LAND || hasWW2Fukkaku(pVictim))
 	{
 		return false;
 	}
-	const CvPlot* pPlot = pVictim->plot();
-	if (pPlot == NULL || pPlot->isCity())
-	{
-		return false;
-	}
-	if (pPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pPlot->getImprovementType()).isActsAsCity())
+	if (!isWW2OpenToBombard(pVictim->plot(), pAttacker != NULL && pAttacker->getDomainType() == DOMAIN_AIR))
 	{
 		return false;
 	}
@@ -113,7 +146,7 @@ bool isWW2BombardKillable(const CvUnit* pVictim)
 // Returns the damage pVictim may end up with from bombardment, given the damage it would get.
 // Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH (75%). Build 29: any other land unit stops at
 // WW2_BOMBARD_MAX_DAMAGE (75%) unless isWW2BombardKillable; ships keep their own rules (they can be sunk).
-static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage)
+static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage, const CvUnit* pAttacker)
 {
 	if (iNewDamage <= pVictim->getDamage())
 	{
@@ -125,7 +158,7 @@ static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage)
 		int iMinHealth = std::max(0, std::min(100, getWW2Define("WW2_FUKKAKU_MIN_HEALTH", 75)));
 		iMaxDamage = (pVictim->maxHitPoints() * (100 - iMinHealth)) / 100;
 	}
-	else if (pVictim->getDomainType() == DOMAIN_LAND && !isWW2BombardKillable(pVictim))
+	else if (pVictim->getDomainType() == DOMAIN_LAND && !isWW2BombardKillable(pVictim, pAttacker))
 	{
 		iMaxDamage = (pVictim->maxHitPoints() * std::max(0, std::min(100, getWW2Define("WW2_BOMBARD_MAX_DAMAGE", 75)))) / 100;
 	}
@@ -153,17 +186,48 @@ static void logWW2BombardKill(const CvUnit* pAttacker, const CvUnit* pVictim, in
 	gDLL->logMsg("WW2_BombardKills.log", szLine);
 }
 
+// WW2 build 29: a unit killed by range bombard (in the open or in an open city): wins, war weariness, war success,
+// messages and the combatResult event, as DCM's RevolutionDCM bombard fix meant to do. Call before the damage is set.
+static void reportWW2RangedKill(CvUnit* pAttacker, CvUnit* pLoopUnit, CvPlot* pPlot)
+{
+	CvWString szBuffer;
+	if (pLoopUnit->isBarbarian())
+	{
+		GET_PLAYER(pAttacker->getOwnerINLINE()).changeWinsVsBarbs(1);
+	}
+	if (!pAttacker->getUnitInfo().isHiddenNationality() && !pLoopUnit->getUnitInfo().isHiddenNationality())
+	{
+		GET_TEAM(pLoopUnit->getTeam()).changeWarWeariness(pAttacker->getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_DEFENDING"));
+		GET_TEAM(pAttacker->getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
+		GET_TEAM(pAttacker->getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
+	}
+	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pAttacker->getNameKey(), pLoopUnit->getNameKey());
+	gDLL->getInterfaceIFace()->addMessage(pAttacker->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			
+	if (pAttacker->getVisualOwner(pLoopUnit->getTeam()) != pAttacker->getOwnerINLINE())
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit->getNameKey(), pAttacker->getNameKey());
+	}
+	else
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit->getNameKey(), pAttacker->getNameKey(), pAttacker->getVisualCivAdjective(pLoopUnit->getTeam()));
+	}
+	gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	// report event to Python, along with some other key state
+	CvEventReporter::getInstance().combatResult(pAttacker, pLoopUnit);
+}
+
 // WW2 build 19: true for a Fukkaku Garrison already at its bombardment floor, which no air strike can hurt.
 // Build 29: also any land unit at the 75% bombardment floor (WW2_BOMBARD_MAX_DAMAGE) that may not be killed.
 // CvPlot::getBestDefender skips such a unit for a plane, the same way it skips a unit at the plane's air combat
 // limit, so the AI stops sending strikes that do nothing (12 wasted Catalina strikes in the build 18 autorun).
-bool isWW2FukkakuAtFloor(const CvUnit* pUnit)
+bool isWW2FukkakuAtFloor(const CvUnit* pUnit, const CvUnit* pAttacker)
 {
 	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_LAND)
 	{
 		return false;
 	}
-	return (capWW2BombardDamage(pUnit, pUnit->maxHitPoints()) <= pUnit->getDamage());
+	return (capWW2BombardDamage(pUnit, pUnit->maxHitPoints(), pAttacker) <= pUnit->getDamage());
 }
 
 // Rolls a percentage chance: returns true iChance times out of 100.
@@ -12853,7 +12917,7 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 
 				int iMaxDamage = std::min(collateralDamageLimit(), (collateralDamageLimit() * (iCollateralStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor));
 				iUnitDamage = std::max(pBestUnit->getDamage(), std::min(pBestUnit->getDamage() + iCollateralDamage, iMaxDamage));
-				iUnitDamage = capWW2BombardDamage(pBestUnit, iUnitDamage);	// WW2: Fukkaku positions
+				iUnitDamage = capWW2BombardDamage(pBestUnit, iUnitDamage, this);	// WW2: Fukkaku positions
 
 				if (pBestUnit->getDamage() != iUnitDamage)
 				{
@@ -13102,12 +13166,12 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 		}
 	}
 
-	if (isWW2BombardKillable(pDefender))
+	if (isWW2BombardKillable(pDefender, this))
 	{
 		iAirLimit = pDefender->maxHitPoints();	// WW2 build 29: a broken unit in the open can be finished off
 	}
 	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), iAirLimit));
-	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage);	// WW2: Fukkaku positions, build 29 kill rule
+	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
 	logWW2BombardKill(this, pDefender, iUnitDamage, "air strike");
 	if (bLuckyHit)
 	{
@@ -13253,8 +13317,8 @@ bool CvUnit::rangeStrike(int iX, int iY)
 
 	iDamage = rangeCombatDamage(pDefender);
 
-	iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), isWW2BombardKillable(pDefender) ? pDefender->maxHitPoints() : airCombatLimit()));	// WW2 build 29
-	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage);	// WW2: Fukkaku positions, build 29 kill rule
+	iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), isWW2BombardKillable(pDefender, this) ? pDefender->maxHitPoints() : airCombatLimit()));	// WW2 build 29
+	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
 	logWW2BombardKill(this, pDefender, iUnitDamage, "range strike");
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
@@ -15936,7 +16000,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 				
 					if (GC.getGameINLINE().getSorenRandNum(odds, "Bombard Accuracy") <= getDCMBombAccuracy())
 					{
-						int iWW2NewDamage = capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage);	// WW2 build 29: never a kill in a city
+						int iWW2NewDamage = capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage, this);	// WW2 build 29: a kill only in a city without Fortifications
 						int iWW2Percent = ((iWW2NewDamage - pLoopUnit->getDamage()) * 100) / std::max(1, pLoopUnit->maxHitPoints());
 						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_CITY_ATTACKED", getNameKey(), pLoopUnit->getNameKey(), -iWW2Percent, pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
@@ -15944,6 +16008,11 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_CITY_ATTACKED", pLoopUnit->getNameKey(), getNameKey(), -iWW2Percent, pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 						
+						if (iWW2NewDamage >= pLoopUnit->maxHitPoints())
+						{
+							logWW2BombardKill(this, pLoopUnit, iWW2NewDamage, "range bombard (city)");
+							reportWW2RangedKill(this, pLoopUnit, pPlot);	// WW2 build 29: a city without Fortifications is open
+						}
 						collateralCombat(pPlot, pLoopUnit);
 						pLoopUnit->setDamage(iWW2NewDamage, getOwnerINLINE());	// WW2: Fukkaku positions, build 29 kill rule
 					} 
@@ -15984,36 +16053,13 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 				{		
 					// WW2 build 29: DCM tested isDead() before the damage was set, so a unit killed here gave no message and
 					// no war weariness or war success. Now the damage is worked out first (with the build 29 kill rule).
-					int iWW2NewDamage = capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage);
+					int iWW2NewDamage = capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage, this);
 					int iWW2Percent = ((iWW2NewDamage - pLoopUnit->getDamage()) * 100) / std::max(1, pLoopUnit->maxHitPoints());
 					//RevolutionDCM - Bombard fix - report killed units
 					if (iWW2NewDamage >= pLoopUnit->maxHitPoints())
 					{
 						logWW2BombardKill(this, pLoopUnit, iWW2NewDamage, "range bombard");
-						if (pLoopUnit->isBarbarian())
-						{
-							GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
-						}
-						if (!m_pUnitInfo->isHiddenNationality() && !pLoopUnit->getUnitInfo().isHiddenNationality())
-						{
-							GET_TEAM(pLoopUnit->getTeam()).changeWarWeariness(getTeam(), *pPlot, GC.getDefineINT("WW_UNIT_KILLED_DEFENDING"));
-							GET_TEAM(getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
-							GET_TEAM(getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
-						}
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pLoopUnit->getNameKey());
-						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			
-						if (getVisualOwner(pLoopUnit->getTeam()) != getOwnerINLINE())
-						{
-							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit->getNameKey(), getNameKey());
-						}
-						else
-						{
-							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit->getNameKey(), getNameKey(), getVisualCivAdjective(pLoopUnit->getTeam()));
-						}
-						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-						// report event to Python, along with some other key state
-						CvEventReporter::getInstance().combatResult(this, pLoopUnit);
+						reportWW2RangedKill(this, pLoopUnit, pPlot);
 						collateralCombat(pPlot, pLoopUnit);
 						pLoopUnit->setDamage(iWW2NewDamage, getOwnerINLINE());
 					}
@@ -16560,8 +16606,8 @@ void CvUnit::doOpportunityFire()
 					{
 
 						iUnitDamage = ww2HealthScaled(GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bombard damage") * 5);	// WW2 build 28: health
-						logWW2BombardKill(this, pDefender, capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage), "opportunity fire");	// WW2 build 29
-						pDefender->changeDamage(capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage) - pDefender->getDamage(), getOwner());	// WW2: Fukkaku positions, build 29 kill rule
+						logWW2BombardKill(this, pDefender, capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage, this), "opportunity fire");	// WW2 build 29
+						pDefender->changeDamage(capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage, this) - pDefender->getDamage(), getOwner());	// WW2: Fukkaku positions, build 29 kill rule
 		
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);				
@@ -16617,8 +16663,8 @@ void CvUnit::doActiveDefense()
 					if (pDefender != NULL)
 					{
 						iDamage = airCombatDamage(pDefender);
-						iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), isWW2BombardKillable(pDefender) ? pDefender->maxHitPoints() : airCombatLimit()));	// WW2 build 29
-						iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage);	// WW2: Fukkaku positions, build 29 kill rule
+						iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), isWW2BombardKillable(pDefender, this) ? pDefender->maxHitPoints() : airCombatLimit()));	// WW2 build 29
+						iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
 						logWW2BombardKill(this, pDefender, iUnitDamage, "active defense");
 						
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_ACTIVE_DEFENSE", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
