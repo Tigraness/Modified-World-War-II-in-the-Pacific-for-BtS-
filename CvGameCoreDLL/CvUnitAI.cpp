@@ -197,8 +197,23 @@ bool CvUnitAI::AI_update()
 		// order that changed nothing (same plot, same moves, same health, no attack, same group and cargo).
 		// After WW2_AI_NO_PROGRESS (default 3) such updates in a row the unit's turn ends, whatever the cause.
 		// Units that do move (a destroyer crossing 25 tiles one tile per update) are not stopped by it.
+		// build 29c: cargo counts for the whole group, not the head unit only. In the second build 29 test game (turn 95)
+		// a Japanese task force forming in Palembang, led by the light carrier Hiyo, was stopped as "no progress":
+		// troops boarding its transports woke the group each time (CvUnit::setTransportUnit), but the Hiyo's own cargo
+		// did not change, so three boardings looked like three useless updates. One loop over the group per update.
+		int iGroupCargo = 0;
+		CLLNode<IDInfo>* pCargoNode = getGroup()->headUnitNode();
+		while (pCargoNode != NULL)
+		{
+			CvUnit* pCargoLoopUnit = ::getUnit(pCargoNode->m_data);
+			pCargoNode = getGroup()->nextUnitNode(pCargoNode);
+			if (pCargoLoopUnit != NULL)
+			{
+				iGroupCargo += pCargoLoopUnit->getCargo();
+			}
+		}
 		int iState[6] = { getX_INLINE() * 1000 + getY_INLINE(), movesLeft(), getDamage(),
-			isMadeAttack() ? 1 : 0, getGroup()->getNumUnits(), getCargo() };
+			isMadeAttack() ? 1 : 0, getGroup()->getNumUnits(), iGroupCargo };
 		bool bSame = (m_iWW2UpdateCount > 1);
 		for (int iI = 0; iI < 6; iI++)
 		{
