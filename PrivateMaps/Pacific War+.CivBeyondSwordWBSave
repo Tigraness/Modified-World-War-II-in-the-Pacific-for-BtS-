@@ -83585,7 +83585,6 @@ BeginPlot
 		CityName=Wake
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
