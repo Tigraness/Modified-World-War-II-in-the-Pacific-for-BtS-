@@ -918,19 +918,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_CHINA_1</Tag>
-		<English>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</English>
-		<French>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</French>
-		<German>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</German>
-		<Italian>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</Italian>
-		<Spanish>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.</Spanish>
+		<English>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.[NEWLINE][NEWLINE]China asks for artillery or fighter planes. Whatever we send comes out of our own forces and is handed over in the Chinese capital. China will remember the answer.</English>
+		<French>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.[NEWLINE][NEWLINE]China asks for artillery or fighter planes. Whatever we send comes out of our own forces and is handed over in the Chinese capital. China will remember the answer.</French>
+		<German>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.[NEWLINE][NEWLINE]China asks for artillery or fighter planes. Whatever we send comes out of our own forces and is handed over in the Chinese capital. China will remember the answer.</German>
+		<Italian>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.[NEWLINE][NEWLINE]China asks for artillery or fighter planes. Whatever we send comes out of our own forces and is handed over in the Chinese capital. China will remember the answer.</Italian>
+		<Spanish>[TAB]The Lend-Lease Agreements were arrangements for the transfer of war supplies, including food, machinery, and services, to nations whose defense was considered vital to the defense of the United States in World War II. The Lend-Lease Act, passed (1941) by the U.S. Congress, gave the President power to sell, transfer, lend, or lease such war materials. Lend-Lease was originally intended for China and countries of the British Empire. In November, 1941, the USSR was included, and by the end of the war practically all the allies of the United States had been declared eligible for lend-lease aid.[NEWLINE][NEWLINE]China asks for artillery or fighter planes. Whatever we send comes out of our own forces and is handed over in the Chinese capital. China will remember the answer.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_1</Tag>
-		<English>Send more supplies to China.</English>
-		<French>Send more supplies to China.</French>
-		<German>Send more supplies to China.</German>
-		<Italian>Send more supplies to China.</Italian>
-		<Spanish>Send more supplies to China.</Spanish>
+		<English>Send one of our artillery units.</English>
+		<French>Send one of our artillery units.</French>
+		<German>Send one of our artillery units.</German>
+		<Italian>Send one of our artillery units.</Italian>
+		<Spanish>Send one of our artillery units.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_3</Tag>
+		<English>Send one of our fighters.</English>
+		<French>Send one of our fighters.</French>
+		<German>Send one of our fighters.</German>
+		<Italian>Send one of our fighters.</Italian>
+		<Spanish>Send one of our fighters.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LEND_LEASE_CHINA_2</Tag>
@@ -974,19 +982,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_USSR_1</Tag>
-		<English>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</English>
-		<French>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</French>
-		<German>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</German>
-		<Italian>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</Italian>
-		<Spanish>[TAB]The Soviet Union asks for more Lend-Lease. Fighters can be flown in over Alaska and Siberia; jeeps and trucks can sail to Vladivostok under the Soviet flag. Moscow will remember the answer.</Spanish>
+		<English>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</English>
+		<French>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</French>
+		<German>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</German>
+		<Italian>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</Italian>
+		<Spanish>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_1</Tag>
-		<English>Send more supplies to the Soviet Union.</English>
-		<French>Send more supplies to the Soviet Union.</French>
-		<German>Send more supplies to the Soviet Union.</German>
-		<Italian>Send more supplies to the Soviet Union.</Italian>
-		<Spanish>Send more supplies to the Soviet Union.</Spanish>
+		<English>Send one of our bombers.</English>
+		<French>Send one of our bombers.</French>
+		<German>Send one of our bombers.</German>
+		<Italian>Send one of our bombers.</Italian>
+		<Spanish>Send one of our bombers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_3</Tag>
+		<English>Send one of our tanks or motorized units.</English>
+		<French>Send one of our tanks or motorized units.</French>
+		<German>Send one of our tanks or motorized units.</German>
+		<Italian>Send one of our tanks or motorized units.</Italian>
+		<Spanish>Send one of our tanks or motorized units.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_2</Tag>
@@ -997,36 +1013,12 @@
 		<Spanish>Not this time.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_USSR_ARRIVES</Tag>
-		<English>New Lend-Lease supplies have arrived in the Soviet Union.</English>
-		<French>New Lend-Lease supplies have arrived in the Soviet Union.</French>
-		<German>New Lend-Lease supplies have arrived in the Soviet Union.</German>
-		<Italian>New Lend-Lease supplies have arrived in the Soviet Union.</Italian>
-		<Spanish>New Lend-Lease supplies have arrived in the Soviet Union.</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_EVENT_TRIGGER_LEND_LEASE_USSR_ARRIVES_1</Tag>
-		<English>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</English>
-		<French>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</French>
-		<German>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</German>
-		<Italian>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</Italian>
-		<Spanish>A new Lend-Lease shipment is being organized by the United States. What type of equipment should we request?</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_ARRIVES_1</Tag>
-		<English>Fighter Planes</English>
-		<French>Fighter Planes</French>
-		<German>Fighter Planes</German>
-		<Italian>Fighter Planes</Italian>
-		<Spanish>Fighter Planes</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_ARRIVES_2</Tag>
-		<English>Jeeps and Trucks</English>
-		<French>Jeeps and Trucks</French>
-		<German>Jeeps and Trucks</German>
-		<Italian>Jeeps and Trucks</Italian>
-		<Spanish>Jeeps and Trucks</Spanish>
+		<Tag>TXT_KEY_WW2_LEND_LEASE_SENT</Tag>
+		<English>Lend-Lease: an American %s1 has been handed over to %s2 in %s3.</English>
+		<French>Lend-Lease: an American %s1 has been handed over to %s2 in %s3.</French>
+		<German>Lend-Lease: an American %s1 has been handed over to %s2 in %s3.</German>
+		<Italian>Lend-Lease: an American %s1 has been handed over to %s2 in %s3.</Italian>
+		<Spanish>Lend-Lease: an American %s1 has been handed over to %s2 in %s3.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REFUSED_HELP</Tag>

@@ -8076,41 +8076,36 @@ def getHelpConvoySunk(argsList):
 
 
 
-###### Lend Lease to China ######
-
-def canTriggerLendLeaseChina(argsList):
-	kTriggeredData = argsList[0]
-
-	if kTriggeredData.ePlayer != 1:
-		return false
-
-	if not gc.getPlayer(kTriggeredData.ePlayer).canTradeNetworkWith(3):
-		return false
-
-	return true
-
-
-def applyLendLeaseChina(argsList):
-	iEvent = argsList[0]
-	kTriggeredData = argsList[1]
-	ww2LendLeaseMemory(3, kTriggeredData.ePlayer, True)
-	gc.getPlayer(3).trigger(gc.getInfoTypeForString("EVENTTRIGGER_LEND_LEASE_CHINA_ARRIVES"))
-
-def applyLendLeaseChinaRefused(argsList):
-	ww2LendLeaseMemory(3, argsList[1].ePlayer, False)
-
-
-###### Lend Lease to the Soviet Union (build 29) ######
-# A copy of Lend Lease to China: America's player is asked, 500 gold sends a shipment, and the USSR picks
-# fighters (flown in over Alaska and Siberia: they appear in the Soviet city nearest Alaska) or jeeps and trucks
-# (Motorized Infantry, shipped to Vladivostok). For China and the USSR alike, sending gives the receiver a
-# "You gave us help." memory of America and refusing a "You refused to help us during wartime!" memory
-# (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at WW2_LEND_LEASE_MEMORY_MAX.
-# How often it comes: iWeight of EVENTTRIGGER_LEND_LEASE_USSR in CIV4EventTriggerInfos.xml (200, like China).
+###### Lend Lease to China and the Soviet Union (redesigned in build 29) ######
+# Lend-Lease costs America a real unit, not gold. When China (player 3) or the USSR (player 5) asks, America's
+# player has three answers:
+#   China: send an artillery unit, send a fighter, or refuse.
+#   USSR:  send a bomber (B-25 or Liberator class), send a land unit with 2 moves (tanks, motorized infantry,
+#          mobile artillery, cavalry), or refuse.
+# The unit sent is one of America's own: first one standing on the North American landmass (continental USA,
+# with Alaska) on an American plot, else one anywhere on the map. The least experienced one goes. It is moved
+# to the receiver's capital and changes owner there, keeping its promotions, damage and experience.
+# A human America picks the answer himself (a give answer is shown only if he has such a unit). An AI America
+# picks at random among refuse and the give answers it has a unit for.
+# At most WW2_LEND_LEASE_PER_YEAR requests per receiver per game year (refusals count). The trigger does not
+# come at all while America has no unit to give that receiver.
+# Sending gives the receiver a "You gave us help." memory of America and refusing a "You refused to help us
+# during wartime!" memory (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at
+# WW2_LEND_LEASE_MEMORY_MAX. How often it comes: iWeight of EVENTTRIGGER_LEND_LEASE_CHINA / _USSR in
+# CIV4EventTriggerInfos.xml (200 each).
 
 WW2_LEND_LEASE_MEMORY_MAX = 3
-WW2_LEND_LEASE_PLANE_CITIES = ((75, 113), (83, 101))	# Magadan, Petropavlovsk
-WW2_LEND_LEASE_TRUCK_CITIES = ((60, 87), (62, 95))	# Vladivostok, Khabarovsk
+WW2_LEND_LEASE_PER_YEAR = 2
+WW2_LEND_LEASE_GIVER = 1	# America
+WW2_LEND_LEASE_USA_PLOT = (158, 80)	# San Francisco: its landmass is continental USA (with Alaska and Canada)
+WW2_LEND_LEASE_TAG = "<WW2_LL "
+WW2_LEND_LEASE_CHINA_ARTILLERY = ("UNITCLASS_ARTILLERY", "UNITCLASS_MOBILE_ARTILLERY")
+WW2_LEND_LEASE_CHINA_FIGHTERS = ("UNITCLASS_EARLY_FIGHTER", "UNITCLASS_FIGHTER", "UNITCLASS_FIGHTER_2", "UNITCLASS_FIGHTER_3")
+WW2_LEND_LEASE_USSR_BOMBERS = ("UNITCLASS_LIGHT_BOMBER", "UNITCLASS_BOMBER")	# never the B-29 (atomic) or the Doolittle B-25
+
+# The AI's random answer, rolled when the trigger is set up: {receiver: (triggered data id, answer)}.
+# Answers: 0 = refuse, 1 = first give option, 2 = second give option.
+g_dWW2LendLeaseChoice = {}
 
 def ww2LendLeaseMemory(iReceiver, iGiver, bHelped):
 	pReceiver = gc.getPlayer(iReceiver)
@@ -8124,60 +8119,166 @@ def ww2LendLeaseMemory(iReceiver, iGiver, bHelped):
 		pReceiver.AI_changeMemoryCount(iGiver, eMemory, 1)
 	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: player %d %s player %d" % (gc.getGame().getGameTurn(), iGiver, ("helped", "refused")[not bHelped], iReceiver))
 
-def canTriggerLendLeaseUSSR(argsList):
-	kTriggeredData = argsList[0]
-	if kTriggeredData.ePlayer != 1:
+def ww2LendLeaseRequestsThisYear(iReceiver):
+	szTag = "%s%d %d>" % (WW2_LEND_LEASE_TAG, iReceiver, gc.getGame().getGameTurnYear())
+	return gc.getGame().getScriptData().count(szTag)
+
+def ww2LendLeaseCountRequest(iReceiver):
+	szTag = "%s%d %d>" % (WW2_LEND_LEASE_TAG, iReceiver, gc.getGame().getGameTurnYear())
+	gc.getGame().setScriptData(gc.getGame().getScriptData() + szTag)
+
+def ww2LendLeaseIsKind(pUnit, iReceiver, iOption):
+	"""Whether this unit fits give option 1 or 2 for this receiver."""
+	kInfo = gc.getUnitInfo(pUnit.getUnitType())
+	szClass = gc.getUnitClassInfo(pUnit.getUnitClassType()).getType()
+	if iReceiver == 3:
+		if iOption == 1:
+			return szClass in WW2_LEND_LEASE_CHINA_ARTILLERY
+		return szClass in WW2_LEND_LEASE_CHINA_FIGHTERS
+	if iOption == 1:
+		return szClass in WW2_LEND_LEASE_USSR_BOMBERS
+	return kInfo.getDomainType() == DomainTypes.DOMAIN_LAND and kInfo.getMoves() == 2 and kInfo.getCombat() > 0 and kInfo.getUnitCombatType() != -1
+
+def ww2LendLeaseFindUnit(iReceiver, iOption):
+	"""America's unit to send for this option, or None: continental USA first, then the whole map; least experience."""
+	pGiver = gc.getPlayer(WW2_LEND_LEASE_GIVER)
+	iUSArea = gc.getMap().plot(WW2_LEND_LEASE_USA_PLOT[0], WW2_LEND_LEASE_USA_PLOT[1]).getArea()
+	pBestHome = None
+	pBestAway = None
+	(pUnit, iter) = pGiver.firstUnit(False)
+	while pUnit:
+		if not pUnit.isDead() and not pUnit.isCargo() and not pUnit.hasCargo() and ww2LendLeaseIsKind(pUnit, iReceiver, iOption):
+			pPlot = pUnit.plot()
+			if pPlot.getArea() == iUSArea and pPlot.getOwner() == WW2_LEND_LEASE_GIVER:
+				if pBestHome is None or pUnit.getExperience() < pBestHome.getExperience():
+					pBestHome = pUnit
+			elif pBestAway is None or pUnit.getExperience() < pBestAway.getExperience():
+				pBestAway = pUnit
+		(pUnit, iter) = pGiver.nextUnit(iter, False)
+	if pBestHome is not None:
+		return pBestHome
+	return pBestAway
+
+def ww2LendLeaseCanTrigger(kTriggeredData, iReceiver):
+	if kTriggeredData.ePlayer != WW2_LEND_LEASE_GIVER:
 		return False
-	if not gc.getPlayer(5).isAlive() or not gc.getPlayer(kTriggeredData.ePlayer).canTradeNetworkWith(5):
+	pReceiver = gc.getPlayer(iReceiver)
+	if not pReceiver.isAlive() or pReceiver.getCapitalCity().isNone():
 		return False
+	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).canTradeNetworkWith(iReceiver):
+		return False
+	if ww2LendLeaseRequestsThisYear(iReceiver) >= WW2_LEND_LEASE_PER_YEAR:
+		return False
+	lOptions = [0]
+	for iOption in (1, 2):
+		if ww2LendLeaseFindUnit(iReceiver, iOption) is not None:
+			lOptions.append(iOption)
+	if len(lOptions) == 1:
+		return False	# nothing to send: no request this time
+	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).isHuman():
+		g_dWW2LendLeaseChoice[iReceiver] = (kTriggeredData.iId, lOptions[gc.getGame().getSorenRandNum(len(lOptions), "WW2 Lend-Lease answer")])
 	return True
 
-def applyLendLeaseUSSR(argsList):
-	kTriggeredData = argsList[1]
-	ww2LendLeaseMemory(5, kTriggeredData.ePlayer, True)
-	gc.getPlayer(5).trigger(gc.getInfoTypeForString("EVENTTRIGGER_LEND_LEASE_USSR_ARRIVES"))
+def ww2LendLeaseCanDo(kTriggeredData, iReceiver, iOption):
+	if not gc.getPlayer(kTriggeredData.ePlayer).isHuman():
+		(iId, iChoice) = g_dWW2LendLeaseChoice.get(iReceiver, (-1, 0))
+		if iId != kTriggeredData.iId:
+			iChoice = 0	# the roll was lost (Python reloaded): refuse
+		return iChoice == iOption
+	if iOption == 0:
+		return True
+	return ww2LendLeaseFindUnit(iReceiver, iOption) is not None
+
+def ww2LendLeaseSend(kTriggeredData, iReceiver, iOption):
+	ww2LendLeaseCountRequest(iReceiver)
+	pOld = ww2LendLeaseFindUnit(iReceiver, iOption)
+	pCity = gc.getPlayer(iReceiver).getCapitalCity()
+	if pOld is None or pCity.isNone():
+		CvUtil.pyPrint("WW2 turn %d: Lend-Lease: nothing could be sent to player %d" % (gc.getGame().getGameTurn(), iReceiver))
+		return
+	iUnit = pOld.getUnitType()
+	szFrom = "%d,%d" % (pOld.getX(), pOld.getY())
+	pNew = gc.getPlayer(iReceiver).initUnit(iUnit, pCity.getX(), pCity.getY(), UnitAITypes(gc.getUnitInfo(iUnit).getDefaultUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
+	pNew.convert(pOld)	# copies promotions, damage and experience, then removes America's unit
+	pNew.finishMoves()
+	ww2LendLeaseMemory(iReceiver, kTriggeredData.ePlayer, True)
+	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: %s from %s sent to player %d at %s" % (gc.getGame().getGameTurn(), gc.getUnitInfo(iUnit).getType(), szFrom, iReceiver, pCity.getName()))
+	szText = localText.getText("TXT_KEY_WW2_LEND_LEASE_SENT", (gc.getUnitInfo(iUnit).getTextKey(), gc.getPlayer(iReceiver).getCivilizationShortDescriptionKey(), pCity.getNameKey()))
+	for iPlayer in (kTriggeredData.ePlayer, iReceiver):
+		if gc.getPlayer(iPlayer).isHuman():
+			CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), szText, None, InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnit).getButton(), gc.getInfoTypeForString("COLOR_WHITE"), pCity.getX(), pCity.getY(), True, True)
+
+def ww2LendLeaseRefuse(kTriggeredData, iReceiver):
+	ww2LendLeaseCountRequest(iReceiver)
+	ww2LendLeaseMemory(iReceiver, kTriggeredData.ePlayer, False)
+
+# China (player 3): EVENT_LEND_LEASE_CHINA_1 artillery, _3 fighter, _2 refuse
+def canTriggerLendLeaseChina(argsList):
+	return ww2LendLeaseCanTrigger(argsList[0], 3)
+
+def canDoLendLeaseChinaArtillery(argsList):
+	return ww2LendLeaseCanDo(argsList[1], 3, 1)
+
+def canDoLendLeaseChinaFighter(argsList):
+	return ww2LendLeaseCanDo(argsList[1], 3, 2)
+
+def canDoLendLeaseChinaRefuse(argsList):
+	return ww2LendLeaseCanDo(argsList[1], 3, 0)
+
+def applyLendLeaseChinaArtillery(argsList):
+	ww2LendLeaseSend(argsList[1], 3, 1)
+
+def applyLendLeaseChinaFighter(argsList):
+	ww2LendLeaseSend(argsList[1], 3, 2)
+
+def applyLendLeaseChinaRefused(argsList):
+	ww2LendLeaseRefuse(argsList[1], 3)
+
+# Soviet Union (player 5): EVENT_LEND_LEASE_USSR_1 bomber, _3 land unit with 2 moves, _2 refuse
+def canTriggerLendLeaseUSSR(argsList):
+	return ww2LendLeaseCanTrigger(argsList[0], 5)
+
+def canDoLendLeaseUSSRBomber(argsList):
+	return ww2LendLeaseCanDo(argsList[1], 5, 1)
+
+def canDoLendLeaseUSSRLand(argsList):
+	return ww2LendLeaseCanDo(argsList[1], 5, 2)
+
+def canDoLendLeaseUSSRRefuse(argsList):
+	return ww2LendLeaseCanDo(argsList[1], 5, 0)
+
+def applyLendLeaseUSSRBomber(argsList):
+	ww2LendLeaseSend(argsList[1], 5, 1)
+
+def applyLendLeaseUSSRLand(argsList):
+	ww2LendLeaseSend(argsList[1], 5, 2)
 
 def applyLendLeaseUSSRRefused(argsList):
-	ww2LendLeaseMemory(5, argsList[1].ePlayer, False)
-
-def ww2LendLeaseUSSRUnit(szClass, lCities, eAI):
-	pPlayer = gc.getPlayer(5)
-	iUnit = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(gc.getInfoTypeForString(szClass))
-	if iUnit < 0:
-		return
-	pCity = None
-	for (iX, iY) in lCities:
-		pPlot = gc.getMap().plot(iX, iY)
-		if pPlot.isCity() and pPlot.getOwner() == 5:
-			pCity = pPlot.getPlotCity()
-			break
-	if pCity is None:
-		pCity = pPlayer.getCapitalCity()
-	if pCity is None or pCity.isNone():
-		return
-	pPlayer.initUnit(iUnit, pCity.getX(), pCity.getY(), eAI, DirectionTypes.DIRECTION_SOUTH)
-	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: USSR gets %s at %s" % (gc.getGame().getGameTurn(), gc.getUnitInfo(iUnit).getType(), pCity.getName()))
-
-def applyLendLeaseUSSRPlanes(argsList):
-	ww2LendLeaseUSSRUnit("UNITCLASS_FIGHTER", WW2_LEND_LEASE_PLANE_CITIES, UnitAITypes.UNITAI_DEFENSE_AIR)
-
-def applyLendLeaseUSSRTrucks(argsList):
-	ww2LendLeaseUSSRUnit("UNITCLASS_MOTORIZED_INFANTRY", WW2_LEND_LEASE_TRUCK_CITIES, UnitAITypes.UNITAI_ATTACK)
+	ww2LendLeaseRefuse(argsList[1], 5)
 
 def ww2TestLendLease(iReceiver=5):
 	"""Console test: import CvRandomEventInterface as P; P.ww2TestLendLease(5)   (3 = China)
-	Asks America's player now. An AI America answers at once; a human America gets the popup.
-	Returns the receiver's memories of America. Does nothing unless typed by hand."""
+	Asks America's player now (counts toward the 2 a year). An AI America answers at once; a human America
+	gets the popup. Shows what America could send and the receiver's memories of America. Does nothing unless
+	typed by hand."""
 	if iReceiver == 5:
 		szTrigger = "EVENTTRIGGER_LEND_LEASE_USSR"
 	else:
 		iReceiver = 3
 		szTrigger = "EVENTTRIGGER_LEND_LEASE_CHINA"
 	pReceiver = gc.getPlayer(iReceiver)
-	if not gc.getPlayer(1).canTradeNetworkWith(iReceiver):
-		return "Lend-Lease test: America and player %d have no trade connection, so the event cannot fire" % iReceiver
-	gc.getPlayer(1).trigger(gc.getInfoTypeForString(szTrigger))
-	return "Lend-Lease test for player %d: gave help %d, refused help %d (see PythonDbg.log)" % (iReceiver, pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_GIVE_HELP), pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_REFUSED_HELP))
+	lFound = []
+	for iOption in (1, 2):
+		pUnit = ww2LendLeaseFindUnit(iReceiver, iOption)
+		if pUnit is None:
+			lFound.append("none")
+		else:
+			lFound.append("%s at %d,%d" % (gc.getUnitInfo(pUnit.getUnitType()).getType(), pUnit.getX(), pUnit.getY()))
+	szInfo = "options %s / %s; requests this year %d of %d" % (lFound[0], lFound[1], ww2LendLeaseRequestsThisYear(iReceiver), WW2_LEND_LEASE_PER_YEAR)
+	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).canTradeNetworkWith(iReceiver):
+		return "Lend-Lease test: America and player %d have no trade connection, so the event cannot fire (%s)" % (iReceiver, szInfo)
+	gc.getPlayer(WW2_LEND_LEASE_GIVER).trigger(gc.getInfoTypeForString(szTrigger))
+	return "Lend-Lease test for player %d: %s; gave help %d, refused help %d (see PythonDbg.log)" % (iReceiver, szInfo, pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_GIVE_HELP), pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_REFUSED_HELP))
 
 
 

@@ -9115,7 +9115,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>-500</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -9176,12 +9176,12 @@
 			<AdditionalEvents/>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback>applyLendLeaseChina</PythonCallback>
+			<PythonCallback>applyLendLeaseChinaArtillery</PythonCallback>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canDoLendLeaseChinaArtillery</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>3000</iAIValue>
+			<iAIValue>1000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_LEND_LEASE_CHINA_2</Type>
@@ -9259,10 +9259,91 @@
 			<ClearEvents/>
 			<PythonCallback>applyLendLeaseChinaRefused</PythonCallback>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canDoLendLeaseChinaRefuse</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>500</iAIValue>
+			<iAIValue>1000</iAIValue>
+		</EventInfo>
+		<EventInfo>
+			<Type>EVENT_LEND_LEASE_CHINA_3</Type>
+			<Description>TXT_KEY_EVENT_LEND_LEASE_CHINA_3</Description>
+			<LocalInfoText/>
+			<WorldNewsTexts/>
+			<OtherPlayerPopup/>
+			<QuestFailText/>
+			<bQuest>0</bQuest>
+			<bGlobal>0</bGlobal>
+			<bTeam>0</bTeam>
+			<bPickCity>0</bPickCity>
+			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
+			<bDeclareWar>0</bDeclareWar>
+			<iGold>0</iGold>
+			<bGoldToPlayer>0</bGoldToPlayer>
+			<iRandomGold>0</iRandomGold>
+			<iCulture>0</iCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<bGoldenAge>0</bGoldenAge>
+			<iFreeUnitSupport>0</iFreeUnitSupport>
+			<iInflationMod>0</iInflationMod>
+			<iSpaceProductionMod>0</iSpaceProductionMod>
+			<Tech>NONE</Tech>
+			<TechFlavors/>
+			<iTechPercent>0</iTechPercent>
+			<iTechCostPercent>0</iTechCostPercent>
+			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
+			<PrereqTech>NONE</PrereqTech>
+			<UnitClass>NONE</UnitClass>
+			<iNumFreeUnits>0</iNumFreeUnits>
+			<bDisbandUnit>0</bDisbandUnit>
+			<iUnitExperience>0</iUnitExperience>
+			<iUnitImmobileTurns>0</iUnitImmobileTurns>
+			<UnitPromotion/>
+			<UnitName/>
+			<UnitCombatPromotions/>
+			<UnitClassPromotions/>
+			<BuildingClass/>
+			<iBuildingChange>0</iBuildingChange>
+			<BuildingExtraYields/>
+			<BuildingExtraCommerces/>
+			<BuildingExtraHappies/>
+			<BuildingExtraHealths/>
+			<iHappy>0</iHappy>
+			<iHealth>0</iHealth>
+			<iHurryAnger>0</iHurryAnger>
+			<iHappyTurns>0</iHappyTurns>
+			<iRevoltTurns>0</iRevoltTurns>
+			<iMinPillage>0</iMinPillage>
+			<iMaxPillage>0</iMaxPillage>
+			<iFood>0</iFood>
+			<iFoodPercent>0</iFoodPercent>
+			<FreeSpecialistCounts/>
+			<FeatureType>NONE</FeatureType>
+			<iFeatureChange>0</iFeatureChange>
+			<ImprovementType>NONE</ImprovementType>
+			<iImprovementChange>0</iImprovementChange>
+			<BonusType>NONE</BonusType>
+			<iBonusChange>0</iBonusChange>
+			<RouteType>NONE</RouteType>
+			<iRouteChange>0</iRouteChange>
+			<BonusRevealed>NONE</BonusRevealed>
+			<BonusGift>NONE</BonusGift>
+			<PlotExtraYields/>
+			<iConvertOwnCities>0</iConvertOwnCities>
+			<iConvertOtherCities>0</iConvertOtherCities>
+			<iMaxNumReligions>-1</iMaxNumReligions>
+			<iOurAttitudeModifier>0</iOurAttitudeModifier>
+			<iAttitudeModifier>0</iAttitudeModifier>
+			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
+			<iPopulationChange>0</iPopulationChange>
+			<AdditionalEvents/>
+			<EventTimes/>
+			<ClearEvents/>
+			<PythonCallback>applyLendLeaseChinaFighter</PythonCallback>
+			<PythonExpireCheck/>
+			<PythonCanDo>canDoLendLeaseChinaFighter</PythonCanDo>
+			<PythonHelp/>
+			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
+			<iAIValue>1000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_LEND_LEASE_CHINA_ARRIVES_1</Type>
@@ -9439,7 +9520,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>-500</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -9500,12 +9581,12 @@
 			<AdditionalEvents/>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback>applyLendLeaseUSSR</PythonCallback>
+			<PythonCallback>applyLendLeaseUSSRBomber</PythonCallback>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canDoLendLeaseUSSRBomber</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>3000</iAIValue>
+			<iAIValue>1000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_LEND_LEASE_USSR_2</Type>
@@ -9583,95 +9664,14 @@
 			<ClearEvents/>
 			<PythonCallback>applyLendLeaseUSSRRefused</PythonCallback>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
-			<PythonHelp/>
-			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>500</iAIValue>
-		</EventInfo>
-		<EventInfo>
-			<Type>EVENT_LEND_LEASE_USSR_ARRIVES_1</Type>
-			<Description>TXT_KEY_EVENT_LEND_LEASE_USSR_ARRIVES_1</Description>
-			<LocalInfoText/>
-			<WorldNewsTexts/>
-			<OtherPlayerPopup/>
-			<QuestFailText/>
-			<bQuest>0</bQuest>
-			<bGlobal>0</bGlobal>
-			<bTeam>0</bTeam>
-			<bPickCity>0</bPickCity>
-			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
-			<bDeclareWar>0</bDeclareWar>
-			<iGold>0</iGold>
-			<bGoldToPlayer>0</bGoldToPlayer>
-			<iRandomGold>0</iRandomGold>
-			<iCulture>0</iCulture>
-			<iEspionagePoints>0</iEspionagePoints>
-			<bGoldenAge>0</bGoldenAge>
-			<iFreeUnitSupport>0</iFreeUnitSupport>
-			<iInflationMod>0</iInflationMod>
-			<iSpaceProductionMod>0</iSpaceProductionMod>
-			<Tech>NONE</Tech>
-			<TechFlavors/>
-			<iTechPercent>0</iTechPercent>
-			<iTechCostPercent>0</iTechCostPercent>
-			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
-			<PrereqTech>NONE</PrereqTech>
-			<UnitClass>NONE</UnitClass>
-			<iNumFreeUnits>0</iNumFreeUnits>
-			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>0</iUnitExperience>
-			<iUnitImmobileTurns>0</iUnitImmobileTurns>
-			<UnitPromotion/>
-			<UnitName/>
-			<UnitCombatPromotions/>
-			<UnitClassPromotions/>
-			<BuildingClass/>
-			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields/>
-			<BuildingExtraCommerces/>
-			<BuildingExtraHappies/>
-			<BuildingExtraHealths/>
-			<iHappy>0</iHappy>
-			<iHealth>0</iHealth>
-			<iHurryAnger>0</iHurryAnger>
-			<iHappyTurns>0</iHappyTurns>
-			<iRevoltTurns>0</iRevoltTurns>
-			<iMinPillage>0</iMinPillage>
-			<iMaxPillage>0</iMaxPillage>
-			<iFood>0</iFood>
-			<iFoodPercent>0</iFoodPercent>
-			<FreeSpecialistCounts/>
-			<FeatureType>NONE</FeatureType>
-			<iFeatureChange>0</iFeatureChange>
-			<ImprovementType>NONE</ImprovementType>
-			<iImprovementChange>0</iImprovementChange>
-			<BonusType>NONE</BonusType>
-			<iBonusChange>0</iBonusChange>
-			<RouteType>NONE</RouteType>
-			<iRouteChange>0</iRouteChange>
-			<BonusRevealed>NONE</BonusRevealed>
-			<BonusGift>NONE</BonusGift>
-			<PlotExtraYields/>
-			<iConvertOwnCities>0</iConvertOwnCities>
-			<iConvertOtherCities>0</iConvertOtherCities>
-			<iMaxNumReligions>-1</iMaxNumReligions>
-			<iOurAttitudeModifier>0</iOurAttitudeModifier>
-			<iAttitudeModifier>0</iAttitudeModifier>
-			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
-			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents/>
-			<EventTimes/>
-			<ClearEvents/>
-			<PythonCallback>applyLendLeaseUSSRPlanes</PythonCallback>
-			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canDoLendLeaseUSSRRefuse</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
 		<EventInfo>
-			<Type>EVENT_LEND_LEASE_USSR_ARRIVES_2</Type>
-			<Description>TXT_KEY_EVENT_LEND_LEASE_USSR_ARRIVES_2</Description>
+			<Type>EVENT_LEND_LEASE_USSR_3</Type>
+			<Description>TXT_KEY_EVENT_LEND_LEASE_USSR_3</Description>
 			<LocalInfoText/>
 			<WorldNewsTexts/>
 			<OtherPlayerPopup/>
@@ -9743,9 +9743,9 @@
 			<AdditionalEvents/>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback>applyLendLeaseUSSRTrucks</PythonCallback>
+			<PythonCallback>applyLendLeaseUSSRLand</PythonCallback>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canDoLendLeaseUSSRLand</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
