@@ -3953,6 +3953,22 @@ void CvGame::setWW2AutoPlayTurn(int iTurn)
 }
 
 
+// WWII in the Pacific+ (autorun final save, Dec 2026): tools/autorun/Start-Autorun.ps1 needs a save of
+// the game as it is when a run ends, however it ends (target reached, stopped by hand, a victory, the
+// launcher asking). The game's own autosave depends on AutoSaveInterval and did not always come, and
+// Python has no save call, so CvWWIIEventManager.py calls this through CyGame::ww2SaveGame. It is the
+// engine's ordinary save (as the Save Game screen makes) to the given file: one save per call, no loop.
+void CvGame::ww2SaveGame(const CvString& szFile)
+{
+	if (szFile.empty())
+	{
+		return;
+	}
+	CvString szCopy(szFile);	// SaveGame takes a non-const reference
+	gDLL->getEngineIFace()->SaveGame(szCopy, SAVEGAME_NORMAL);
+}
+
+
 // WW2: every AI diplomacy popup (demands, offers, declarations, first contact) goes through here
 // instead of straight to gDLL->beginDiplomacy. While the Ctrl+A autoplay or an autorun plays a nation a
 // person plays, a popup to that nation would stop the run until someone answers it (seen on 12 Dec

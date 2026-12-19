@@ -241,6 +241,7 @@ public:
 	// WWII in the Pacific+ (build 16): Ctrl+A autoplay to a turn
 	int getWW2AutoPlayTurn() const;
 	void setWW2AutoPlayTurn(int iTurn);
+	void ww2SaveGame(const CvString& szFile);	// WW2 autorun final save (tools/autorun)
 	void ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer);	// WW2: AI diplomacy popups, held back during Ctrl+A autoplay
 	CvString ww2DateText(int iGameTurn) const;	// WW2 build 21: "Early Jan 1944" (2 turns a month, turn 22 = Early Dec 1941)
 	void ww2LogObjectives();	// WW2 build 21: Logs/WW2_Objectives.log, owner of each victory city once per turn

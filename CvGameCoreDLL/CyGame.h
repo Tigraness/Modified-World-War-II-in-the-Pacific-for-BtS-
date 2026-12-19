@@ -142,6 +142,7 @@ public:
 	void setAIAutoPlay(int iNewValue);
 	int getWW2AutoPlayTurn() const;
 	void setWW2AutoPlayTurn(int iTurn);
+	bool ww2SaveGame(std::string szFile);	// WW2 autorun final save
 
 	bool isScoreDirty() const;
 	void setScoreDirty(bool bNewValue);

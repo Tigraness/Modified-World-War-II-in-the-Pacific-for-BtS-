@@ -19,6 +19,7 @@ import CvTopCivs
 import CvEventManager
 import sys
 import os
+import time # autorun final save: how often autorun_save.txt is looked for
 
 
 import CivSpecificNameUtils
@@ -146,6 +147,26 @@ def ww2AutorunReadRequest():
 				return (szFolder, "")
 	return (None, "")
 
+# Autorun final save (Dec 2026, Tigran: "the autorun must always end with the save"): a line
+# "final=<full path of a save file>" in autorun.txt makes the mod save the game to that file itself
+# (CyGame.ww2SaveGame in the DLL), whatever ends the run: the target turn reached or a Ctrl+A/Pause stop
+# ("done"), a victory or other game over ("over"), the launcher asking for a save by writing
+# autorun_save.txt into the mod folder (on a timeout, "asked"), and every 10 turns on the way
+# ("checkpoint", the same file, so a crash or a closed game loses at most 10 turns; also on the turn before the
+# target). Each save adds
+# "save <turn> <why>" to autorun_status.txt, or "nosave <turn> <why> <reason>" if it could not be made.
+# One save per event, never in a loop; autorun_save.txt is looked for once every 5 seconds.
+WW2_AUTORUN_SAVE_ASK = "autorun_save.txt"
+WW2_AUTORUN_CHECKPOINT_TURNS = 10
+
+def ww2AutorunFinalLine(szText):
+	'The save file of a "final=" line in autorun.txt, as written (case and spaces kept), or "".'
+	for szLine in szText.splitlines():
+		szLine = szLine.strip()
+		if szLine.lower().startswith("final="):
+			return szLine[6:].strip()
+	return ""
+
 def ww2AutorunLoadLine(szText):
 	'The save path of a "load=" line in autorun.txt, as written (case and spaces kept), or "".'
 	for szLine in szText.splitlines():
@@ -213,6 +234,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.fAutorunLoadAt = 0.0 # when the throwaway game may load it (its loading box has closed by then)
 		self.ww2Test = None # build 26 patch: a test from autorun.txt "test=", run before the autoplay starts
 		self.tWW2AutorunAfterTest = None # (folder, turn, target, seed text): the autoplay to start after it
+		self.ww2AutorunSaveReset() # autorun final save (see WW2_AUTORUN_SAVE_ASK)
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		
@@ -1202,6 +1224,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				self.bAutorunChecked = True
 				self.ww2CheckAutorun()
 
+		# autorun final save (see WW2_AUTORUN_SAVE_ASK): a save that is due is made here, between frames
+		if self.szAutorunSaveFile:
+			self.ww2AutorunSaveUpdate()
+
 		# build 26 patch: autorun.txt "test=": the test plays its moves first, a frame at a time, then the
 		# autoplay starts. Nothing else runs here meanwhile.
 		if self.ww2Test != None:
@@ -1399,6 +1425,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			ww2AutorunWriteStatus(szFolder, "saved %d as %s%s" % (iTurn, szCiv, szSeed))
 			return
 
+		self.ww2AutorunSaveReset()
+		self.szAutorunSaveNext = ww2AutorunFinalLine(szText) # kept until the autoplay has started
+
 		iTarget = 0
 		iSeed = -1
 		szTest = ""
@@ -1457,6 +1486,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		self.szAutorunFolder = szFolder
 		self.iAutorunTarget = iSet
+		# autorun final save: from now on the run is saved however it ends
+		if self.szAutorunSaveNext:
+			self.szAutorunSaveFile = self.szAutorunSaveNext
+			self.szAutorunSaveFolder = szFolder
+			self.iAutorunSaveFrom = iTurn
+			self.iAutorunSaveTurnSeen = iTurn
+			self.szAutorunSaveNext = ""
 		# the nation in the person's seat, which the autoplay plays too (the launcher reads only the turns)
 		ww2AutorunWriteStatus(szFolder, "started %d %d as %s%s" % (iTurn, iSet,
 			gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationDescription(0), szSeed))
@@ -1488,6 +1524,116 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				ww2AutorunWriteStatus(self.szAutorunFolder, "done %d" % (iGameTurn + 1))
 				self.iAutorunTarget = 0
 				self.szAutorunFolder = None
+				# autorun final save: made on the next update, once the turn is over and the nations are back
+				if self.szAutorunSaveFile:
+					self.szAutorunSaveDue = "end"
+
+	def ww2AutorunSaveReset(self):
+		'Autorun final save (see WW2_AUTORUN_SAVE_ASK): nothing to save yet.'
+		self.szAutorunSaveFile = "" # the file this autorun is saved to; "" when no autorun asked for it
+		self.szAutorunSaveNext = "" # the "final=" file read from autorun.txt, until the autoplay has started
+		self.szAutorunSaveFolder = None # the mod folder: autorun_status.txt and autorun_save.txt
+		self.szAutorunSaveDue = "" # "end" or "over": a save to make on the next update
+		self.iAutorunSaveFrom = 0 # the turn the autoplay started on, for the checkpoints
+		self.iAutorunSaveTurnSeen = -1
+		self.fAutorunSaveNextLook = 0.0 # when to look for autorun_save.txt next
+		self.fAutorunSaveAskTime = -1.0 # the time stamp of the last autorun_save.txt answered
+
+	def ww2AutorunSaveUpdate(self):
+		'Autorun final save: makes the save that is due (run over, checkpoint turn, or the launcher asks), at most one per call.'
+		szWhy = self.szAutorunSaveDue
+		iTurn = gc.getGame().getGameTurn()
+		if not szWhy and self.iAutorunTarget > 0 and iTurn != self.iAutorunSaveTurnSeen:
+			self.iAutorunSaveTurnSeen = iTurn
+			if iTurn > self.iAutorunSaveFrom and (iTurn - self.iAutorunSaveFrom) % WW2_AUTORUN_CHECKPOINT_TURNS == 0:
+				szWhy = "checkpoint"
+			# and the last turn before the target, so a save exists even if the game-over at the target
+			# turn (the Jan 1950 time victory, turn 216) stops anything from running after it
+			elif iTurn == self.iAutorunTarget - 1:
+				szWhy = "checkpoint"
+		if not szWhy:
+			fNow = time.time()
+			if fNow < self.fAutorunSaveNextLook:
+				return
+			self.fAutorunSaveNextLook = fNow + 5.0
+			szAsk = os.path.join(self.szAutorunSaveFolder, WW2_AUTORUN_SAVE_ASK)
+			if not os.path.isfile(szAsk):
+				return
+			try:
+				fAsk = os.path.getmtime(szAsk)
+			except:
+				return
+			# a file the game may not delete (Program Files) is answered once, not every 5 seconds
+			if fAsk == self.fAutorunSaveAskTime:
+				return
+			self.fAutorunSaveAskTime = fAsk
+			try:
+				os.remove(szAsk)
+			except:
+				pass
+			szWhy = "asked"
+		self.szAutorunSaveDue = ""
+		self.ww2AutorunSaveNow(szWhy)
+
+	def ww2AutorunSaveNow(self, szWhy):
+		'Autorun final save: saves the game to the "final=" file and says so in autorun_status.txt.'
+		pGame = gc.getGame()
+		iTurn = pGame.getGameTurn()
+		szFile = self.szAutorunSaveFile
+		szFolder = self.szAutorunSaveFolder
+		if getattr(pGame, "ww2SaveGame", None) == None:
+			ww2AutorunWriteStatus(szFolder, "nosave %d %s the DLL has no ww2SaveGame (older CvGameCoreDLL.dll)" % (iTurn, szWhy))
+			self.szAutorunSaveFile = "" # said once; the launcher falls back to the game's autosaves
+			return
+		try:
+			pGame.ww2SaveGame(szFile)
+		except:
+			import traceback
+			traceback.print_exc()
+			ww2AutorunWriteStatus(szFolder, "nosave %d %s Python error (see PythonErr.log)" % (iTurn, szWhy))
+			return
+		szSeen = ""
+		if not os.path.isfile(szFile) and not os.path.isfile(szFile + ".CivBeyondSwordSave"):
+			szSeen = " unconfirmed" # not on disk yet; the launcher waits for it
+		ww2AutorunWriteStatus(szFolder, "save %d %s%s" % (iTurn, szWhy, szSeen))
+		CvUtil.pyPrint("WW2 autorun: saved turn %d (%s)%s" % (iTurn, szWhy, szSeen))
+
+	def onGameEnd(self, argsList):
+		'Called when the game is over (a victory, or the time limit with no winner). Autorun final save: the run is saved before the launcher closes the game.'
+		self.parent.onGameEnd(self, argsList)
+		self.ww2LogGameOver()
+		if self.szAutorunSaveFile:
+			ww2AutorunWriteStatus(self.szAutorunSaveFolder, "over %d" % gc.getGame().getGameTurn())
+			self.szAutorunSaveDue = "over"
+
+	def ww2LogGameOver(self):
+		'Dec 2026 (Tigran: the run summary should start with who won and how): one "WW2 game over" line in PythonDbg.log when the game ends, with the winner, the kind of victory (VICTORY_CONQUEST is the mod\'s 20-victory-city win, set in onBeginGameTurn; VICTORY_TIME the time limit, decided by CvGameUtils.calculateScore) and the victory cities each side holds, counted as those two count them. Read by tools/autorun/summarize_logs.py. Runs once per game; an error never stops the game.'
+		try:
+			pGame = gc.getGame()
+			iWinner = pGame.getWinner()
+			iVictory = pGame.getVictory()
+			szWinner = "none"
+			if iWinner >= 0:
+				szWinner = gc.getTeam(iWinner).getName()
+			szVictory = "NO_VICTORY"
+			if iVictory >= 0:
+				szVictory = gc.getVictoryInfo(iVictory).getType()
+			iJapan = 0
+			iAllies = 0
+			iIndia = 0
+			for x in tObjectivesList:
+				iOwner = gc.getMap().plot(x[0], x[1]).getPlotCity().getOwner()
+				if iOwner in (0, 8):
+					iJapan += 1
+				elif iOwner in (1, 2, 3, 4, 5, 7):
+					iAllies += 1
+				elif iOwner == 6:
+					iIndia += 1
+			CvUtil.pyPrint("WW2 game over turn %d | winner %d %s | victory %s | victory cities Japan side %d Allied side %d India %d of %d" % (
+				pGame.getGameTurn(), iWinner, szWinner, szVictory, iJapan, iAllies, iIndia, len(tObjectivesList)))
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def ww2LogEconomy(self, iGameTurn):
 		'Build 23 (Tigran: "we will need data in the future"): one line per living nation at the end of each game turn in PythonDbg.log (logging on in the ini), read by tools/autorun/summarize_logs.py. Gold in the treasury and net gold per turn, gold income, total costs with the unit and city parts, the tax and science sliders, beakers per turn, commerce and production of all cities, cities, population, units, and whether the nation is on strike (out of gold). Read only; an error never stops the turn. Sliders are plain numbers: a percent sign in the line is read as a format code on its way to PythonDbg.log ("40% science" came out as "40Pcience").'
@@ -1942,6 +2088,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.bAutorunChecked = False
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
+		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it
 
 	def onCityAcquired(self, argsList):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
