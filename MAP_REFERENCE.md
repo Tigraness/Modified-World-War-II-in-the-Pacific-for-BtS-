@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 6f24454, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 2b19bd8, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -485,7 +485,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (530)
+## Resources (538)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -561,9 +561,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (20,67) Cherrapunji [camp]; (22,64) Akyab [camp]; (29,64) Kengtung [camp]; (31,58) Bangkok [camp]
 
-### Marble (6)
+### Marble (14)
 
-(7,72) Delhi; (33,63) Hanoi [quarry]; (50,53) MANILA [quarry]; (92,42) Tarawa [city_ruins]; (152,103) Prince Rupert [quarry]; (165,96) Calgary [quarry]
+(7,72) Delhi; (29,56) Bangkok [quarry]; (33,63) Hanoi [quarry]; (33,70) CHUNGKING [quarry]; (36,80) Yenan [quarry]; (37,35) BATAVIA [quarry]; (50,53) MANILA [quarry]; (60,88) Vladivostok [quarry]; (64,79) TOKYO [quarry]; (76,8) Canberra [quarry]; (92,42) Tarawa [city_ruins]; (152,103) Prince Rupert [quarry]; (159,79) SAN FRANCISCO [quarry]; (165,96) Calgary [quarry]
 
 ### Music (3)
 

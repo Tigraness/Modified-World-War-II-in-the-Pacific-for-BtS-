@@ -4421,7 +4421,7 @@
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
-			<Bonus>NONE</Bonus>
+			<Bonus>BONUS_MARBLE</Bonus>
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<HappinessTraits>

@@ -25094,7 +25094,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=56
-	ImprovementType=IMPROVEMENT_MINE
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -29404,7 +29405,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=33,y=70
-	ImprovementType=IMPROVEMENT_MINE
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -33145,7 +33147,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=36,y=80
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -33660,7 +33663,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=37,y=35
-	ImprovementType=IMPROVEMENT_WINDMILL
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -57938,7 +57942,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=60,y=88
-	ImprovementType=IMPROVEMENT_MINE
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -61230,7 +61235,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=64,y=79
-	ImprovementType=IMPROVEMENT_MINE
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -71222,7 +71228,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=76,y=8
-	ImprovementType=IMPROVEMENT_MINE
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -133424,7 +133431,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=159,y=79
-	ImprovementType=IMPROVEMENT_MINE
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
