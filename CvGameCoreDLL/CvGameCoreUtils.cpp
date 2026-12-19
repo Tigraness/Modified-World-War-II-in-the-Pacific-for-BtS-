@@ -2925,6 +2925,14 @@ void applyWW2MineStrikes()
 			continue;
 		}
 
+		{
+			CvString szDetail;
+			szDetail.Format("damage %d | health %d of %d | sunk %d | laid by %s", iNewDamage - pUnit->getDamage(),
+				pUnit->maxHitPoints() - iNewDamage, pUnit->maxHitPoints(), (iNewDamage >= pUnit->maxHitPoints()) ? 1 : 0,
+				getWW2MineLogTeam(eLayer).GetCString());
+			logWW2Mines(getWW2MineLogHead("hit", pUnit, pPlot), szDetail);
+		}
+
 		if (iNewDamage >= pUnit->maxHitPoints())
 		{
 			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK", pUnit->getNameKey());
@@ -2946,6 +2954,55 @@ void applyWW2MineStrikes()
 
 		pUnit->setDamage(iNewDamage, eLayerPlayer);	// at full damage this sinks the ship (delayed death, safe here)
 	}
+}
+
+// WWII in the Pacific+ (Tigranes, build 30): Logs/WW2_Mines.log (only when logging is on in the ini), one line
+// each time mines are laid (or the plane is intercepted on the way), swept, or hit a ship. Nothing is scanned:
+// the line is written where the event happens. Tigran (19 Dec 2026): "we need to know who when and how laid down
+// mines, sweped them and mine damage".
+static CvString getWW2MineLogPlayer(PlayerTypes ePlayer)
+{
+	CvString szText;
+	if (ePlayer == NO_PLAYER)
+	{
+		szText = "none";
+	}
+	else
+	{
+		const char* szCiv = GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getType();
+		if (strncmp(szCiv, "CIVILIZATION_", 13) == 0)
+		{
+			szCiv += 13;
+		}
+		szText.Format("player %d %s", (int)ePlayer, szCiv);
+	}
+	return szText;
+}
+
+CvString getWW2MineLogTeam(TeamTypes eTeam)
+{
+	if (eTeam == NO_TEAM)
+	{
+		return CvString("World Builder");
+	}
+	return getWW2MineLogPlayer(GET_TEAM(eTeam).getLeaderID());
+}
+
+CvString getWW2MineLogHead(const char* szAction, const CvUnit* pUnit, const CvPlot* pPlot)
+{
+	CvString szHead;
+	szHead.Format("turn %d %s %s: %s \"%S\" at %d,%d waters %s", GC.getGameINLINE().getGameTurn(), szAction,
+		getWW2MineLogPlayer(pUnit->getOwnerINLINE()).GetCString(), GC.getUnitInfo(pUnit->getUnitType()).getType(),
+		pUnit->getName().GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE(),
+		getWW2MineLogPlayer(pPlot->getOwnerINLINE()).GetCString());
+	return szHead;
+}
+
+void logWW2Mines(const CvString& szHead, const CvString& szDetail)
+{
+	CvString szLine;
+	szLine.Format("%s | %s\n", szHead.GetCString(), szDetail.GetCString());
+	gDLL->logMsg("WW2_Mines.log", szLine);
 }
 
 void clearWW2Mines()

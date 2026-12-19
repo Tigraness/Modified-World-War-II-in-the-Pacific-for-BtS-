@@ -391,6 +391,9 @@ bool isWW2NavalMineLayer(UnitTypes eUnit); // build 30
 int getWW2MinesPerMission(UnitTypes eUnit);
 void noteWW2MineStrike(const CvUnit* pUnit);
 void applyWW2MineStrikes();
+CvString getWW2MineLogHead(const char* szAction, const CvUnit* pUnit, const CvPlot* pPlot); // build 30: WW2_Mines.log
+void logWW2Mines(const CvString& szHead, const CvString& szDetail);
+CvString getWW2MineLogTeam(TeamTypes eTeam);
 void clearWW2Mines();
 void readWW2Mines(FDataStreamBase* pStream);
 void writeWW2Mines(FDataStreamBase* pStream);

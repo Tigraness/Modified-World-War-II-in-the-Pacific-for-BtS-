@@ -15079,11 +15079,13 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 	}
 	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	bool bShip = (getDomainType() == DOMAIN_SEA);
+	CvString szMineLog = getWW2MineLogHead("lay", this, pPlot);	// build 30: WW2_Mines.log
 	if (!bShip)
 	{
 		recordWW2RadarContact(this, pPlot);
 		if (interceptTest(pPlot))
 		{
+			logWW2Mines(szMineLog, CvString("by aircraft | intercepted"));
 			return true;
 		}
 	}
@@ -15103,6 +15105,11 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 	if (iNewCount > iOldCount)
 	{
 		setWW2Mines(pPlot, iNewCount, getTeam());
+	}
+	{
+		CvString szDetail;
+		szDetail.Format("by %s | dropped %d armed %d | mines %d -> %d", bShip ? "ship" : "aircraft", iDropped, iArmed, iOldCount, iNewCount);
+		logWW2Mines(szMineLog, szDetail);
 	}
 
 	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_LAID", getNameKey(), iArmed, iDropped, iNewCount);
@@ -15186,6 +15193,11 @@ bool CvUnit::sweepWW2Mines()
 	int iOldCount = getWW2MineCount(pPlot);
 	int iNewCount = std::max(0, iOldCount - iSwept);
 	setWW2Mines(pPlot, iNewCount, eLayer);
+	{
+		CvString szDetail;	// build 30: WW2_Mines.log
+		szDetail.Format("removed %d | mines %d -> %d | laid by %s", iOldCount - iNewCount, iOldCount, iNewCount, getWW2MineLogTeam(eLayer).GetCString());
+		logWW2Mines(getWW2MineLogHead("sweep", this, pPlot), szDetail);
+	}
 
 	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_SWEPT", getNameKey(), iOldCount - iNewCount, iNewCount);
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
