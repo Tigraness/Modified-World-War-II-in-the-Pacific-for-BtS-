@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit ff3d1d1, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 6f24454, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -76,7 +76,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | Johnston | 1 | 114-114 | 58-58 | Johnston |
 | Palmyra | 1 | 121-121 | 48-48 | Palmyra |
 
-Small islands without a city (82 groups, 117 tiles), by nearest city:
+Small islands without a city (83 groups, 118 tiles), by nearest city:
 
 - near Addu: (2,45), (2,47)
 - near Adelaide: (64,6)
@@ -113,7 +113,7 @@ Small islands without a city (82 groups, 117 tiles), by nearest city:
 - near SAIPAN: (71,61) 2 tiles
 - near Samoa: (108,30), (110,25), (114,29), (118,32), (120,25), (120,30)
 - near Soerabaja: (44,34)
-- near Tarawa: (100,41) 3 tiles, (101,37) 2 tiles, (97,48), (98,46)
+- near Tarawa: (100,41) 3 tiles, (101,37) 2 tiles, (92,42), (97,48), (98,46)
 - near Truk: (76,50) 2 tiles, (83,50) 2 tiles
 - near Ulithi: (67,52), (73,49) 2 tiles
 - near Waingapoe: (48,32), (49,34) 3 tiles
@@ -200,9 +200,9 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  46 .,,,....................,nn*,,#nn,,.....,,,nnn#,,............................................,,,.,#,.......................,#,............................................
  45 .,#,....................,,nn#,,*##,..,,,,*nn^#,,....,,,,,,.......................................,,,.......................,,,,,..........................................
  44 .,,,.....................,,n##,,,n,,.,####n^^*#,,,,,,#,,n,.......................................,*,,........................,#,..........................................
- 43 .,,,......................,,n###,,*,.,###n^^n##,#nnn#,,#*,,,,,...................................,,#,,,......................,,,..........................................
- 42 .,*,.......................,,*###,,,.,#nnnnn###,n,,,,,,,,,,n*,,.,,,.....,,,.......................,,,#,...................................................................
- 41 .,,,........................,,n###,,,,,*####n#,,nnn#,#,#,.,#nn,,,n,,,...,n,..,,,...................,#,,........,,,........................................................
+ 43 .,,,......................,,n###,,*,.,###n^^n##,#nnn#,,#*,,,,,.............................,,,...,,#,,,......................,,,..........................................
+ 42 .,*,.......................,,*###,,,.,#nnnnn###,n,,,,,,,,,,n*,,.,,,.....,,,................,n,....,,,#,...................................................................
+ 41 .,,,........................,,n###,,,,,*####n#,,nnn#,#,#,.,#nn,,,n,,,...,n,..,,,...........,,,.....,#,,........,,,........................................................
  40 .............................,nn#*#,,#,#####n,,#^nn,,,,,,,,,,n,,n#n*,,,,,,,..,#,,..................,,#,........,#,........................................................
  39 .............................,,nn##,,,,,,##*#,,,n,n,.,n,*##,##nn^nnnnnn,,,,,,,,#,,,.................,,,......,,,,,,.......................................................
  38 ..............................,,n##,....,,,,,,.,*,,,.,,,,,n,,,,nnn^^^nn*#,,#,,*,,#,...,,,...........,,,......,#,,*,.......................................................
@@ -485,7 +485,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (529)
+## Resources (530)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -561,9 +561,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (20,67) Cherrapunji [camp]; (22,64) Akyab [camp]; (29,64) Kengtung [camp]; (31,58) Bangkok [camp]
 
-### Marble (5)
+### Marble (6)
 
-(7,72) Delhi; (33,63) Hanoi [quarry]; (50,53) MANILA [quarry]; (152,103) Prince Rupert [quarry]; (165,96) Calgary [quarry]
+(7,72) Delhi; (33,63) Hanoi [quarry]; (50,53) MANILA [quarry]; (92,42) Tarawa [city_ruins]; (152,103) Prince Rupert [quarry]; (165,96) Calgary [quarry]
 
 ### Music (3)
 
