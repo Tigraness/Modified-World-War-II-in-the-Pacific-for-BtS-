@@ -16318,7 +16318,7 @@
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombRange>2</iDCMBombRange>
 			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
@@ -16507,7 +16507,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombRange>2</iDCMBombRange>
 			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
@@ -16701,7 +16701,7 @@
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-			<iDCMBombRange>1</iDCMBombRange>
+			<iDCMBombRange>2</iDCMBombRange>
 			<iDCMBombAccuracy>50</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
