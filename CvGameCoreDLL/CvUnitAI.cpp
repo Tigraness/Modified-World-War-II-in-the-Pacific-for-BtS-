@@ -10499,6 +10499,14 @@ bool CvUnitAI::AI_join(int iMaxCount)
 							if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pLoopCity->plot(), 2) == 0)
 							{
 								iValue = pLoopCity->AI_specialistValue(((SpecialistTypes)iI), pLoopCity->AI_avoidGrowth(), false);
+								// WWII in the Pacific+ (Tigranes, build 29): Great Generals spread out (Japan had settled 6 in Tokyo by
+								// 1946): a city is worth more the more it produces (+2% per hammer, up to +100%) and half, a third...
+								// as much for each general already settled there. A nudge: the AI still picks the best city by value.
+								if (m_pUnitInfo->getLeaderPromotion() != NO_PROMOTION && !isHuman())
+								{
+									iValue = (iValue * (100 + 2 * std::min(50, pLoopCity->getYieldRate(YIELD_PRODUCTION)))) / 100;
+									iValue /= (1 + pLoopCity->getSpecialistCount((SpecialistTypes)iI) + pLoopCity->getFreeSpecialistCount((SpecialistTypes)iI));
+								}
 								if (iValue > iBestValue)
 								{
 									iBestValue = iValue;
