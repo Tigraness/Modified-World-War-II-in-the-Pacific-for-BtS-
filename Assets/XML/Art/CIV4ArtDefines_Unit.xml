@@ -5461,7 +5461,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KASHI_45</Type>
 			<Button>Art/Interface/Buttons/Units/Year/Kashi_45.dds</Button>
-			<fScale>0.358</fScale>
+			<fScale>0.295</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
