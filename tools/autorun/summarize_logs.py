@@ -3,7 +3,7 @@
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
 Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
-WW2_Objectives.log and WW2_Captures.log, and from build 23 WW2_AirRaids.log) and the game's PythonDbg.log (from build 23 also
+WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log) and the game's PythonDbg.log (from build 23 also
 each nation's economy every turn) / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
@@ -37,6 +37,7 @@ RE_FIELD = re.compile(r"([a-z]+) (-?\d+)")
 ECONOMY_STEP = 10           # turns between rows of the economy trend tables
 ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
 RE_AIRRAID_LOOSE = re.compile(r"turn\s+(\d+)\s+player\s+(\d+)\s+(hangar|port)\s+raid(?:.*?\bon\s+(.+?)\s+\()?(?:.*?:\s+(intercepted|no target|destroyed|sunk|damaged|miss)\b)?", re.I)
+RE_MINE = re.compile(r'turn (\d+) (lay|sweep|hit) player (\d+) (\S+): (\S+) "(.*?)" at (-?\d+),(-?\d+) waters (.+?) \| (.*)$')  # build 30
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 # Dec 2026: the victory report at the top. The mod writes one "WW2 game over" line to PythonDbg.log when the
@@ -600,6 +601,70 @@ def main():
         nonew = [line for line in tf if "no new task force" in line]
         if nonew:
             w("- No new task force: %d lines; last: %s" % (len(nonew), nonew[-1].strip()))
+    w("")
+
+    # build 30: mine warfare (Tigran 19 Dec 2026: "who when and how laid down mines, sweped them and mine damage")
+    mines = read_lines(folder, "WW2_Mines.log")
+    w("## Mines (WW2_Mines.log, build 30)")
+    if mines is None:
+        w("WW2_Mines.log not found (no mine laid, swept or hit, or a build before 30).")
+    else:
+        stat = collections.defaultdict(collections.Counter)   # player -> counts
+        first = {}
+        sunk_list = []
+        unread = 0
+        for line in mines:
+            m = RE_MINE.search(line)
+            if not m:
+                unread += 1 if line.strip() else 0
+                continue
+            t, act, p_, unit, name, x, y, rest = int(m.group(1)), m.group(2), m.group(3), m.group(5), m.group(6), m.group(7), m.group(8), m.group(10)
+            s = stat[p_]
+            first.setdefault((p_, act), t)
+            if act == "lay":
+                how = "aircraft" if "by aircraft" in rest else "ship"
+                if "intercepted" in rest:
+                    s["lay intercepted"] += 1
+                    continue
+                f = re.search(r"dropped (\d+) armed (\d+) \| mines (\d+) -> (\d+)", rest)
+                s["lay missions by " + how] += 1
+                if f:
+                    s["mines dropped"] += int(f.group(1))
+                    s["mines armed"] += int(f.group(2))
+                    s["mines added"] += int(f.group(4)) - int(f.group(3))
+            elif act == "sweep":
+                f = re.search(r"removed (\d+)", rest)
+                s["sweeps"] += 1
+                s["mines swept"] += int(f.group(1)) if f else 0
+            elif act == "hit":
+                f = re.search(r"damage (\d+) \| health (-?\d+) of (\d+) \| sunk (\d) \| laid by (?:player (\d+)|(.+))", rest)
+                s["hits taken"] += 1
+                if f:
+                    s["damage taken"] += int(f.group(1))
+                    layer = f.group(5) or "?"
+                    stat[layer]["hits inflicted"] += 1
+                    stat[layer]["damage inflicted"] += int(f.group(1))
+                    if f.group(4) == "1":
+                        s["ships sunk by mines"] += 1
+                        stat[layer]["ships sunk with mines"] += 1
+                        sunk_list.append("turn %d: %s %s \"%s\" at %s,%s, mines of %s" % (t, who(p_), unit, name, x, y, who(layer)))
+        if not stat:
+            w("No mine lines (%d lines in the file)." % len(mines))
+        if unread:
+            w("- %d lines not read." % unread)
+        order = ("lay missions by aircraft", "lay missions by ship", "lay intercepted", "mines dropped", "mines armed",
+                 "mines added", "sweeps", "mines swept", "hits taken", "damage taken", "ships sunk by mines",
+                 "hits inflicted", "damage inflicted", "ships sunk with mines")
+        for p_ in sorted(stat, key=lambda k: int(k) if k.isdigit() else 99):
+            s = stat[p_]
+            w("- %s: %s." % (who(p_), ", ".join("%s %d" % (k, s[k]) for k in order if s[k])))
+            starts = ", ".join("%s turn %d" % (a, first[(p_, a)]) for a in ("lay", "sweep", "hit") if (p_, a) in first)
+            if starts:
+                w("  - first: %s" % starts)
+        for x in sunk_list[:20]:
+            w("- sunk " + x)
+        if len(sunk_list) > 20:
+            w("- ... %d more ships sunk by mines" % (len(sunk_list) - 20))
     w("")
 
     # build 25: AI Japan's opening, airlifts, nearby targets, veterans
