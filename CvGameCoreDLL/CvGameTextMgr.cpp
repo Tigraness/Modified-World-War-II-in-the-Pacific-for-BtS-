@@ -4606,6 +4606,13 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	{
 		szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_CONSCRIPTION", getWorldSizeMaxConscript(eCivic)));
+		// build 30: the Total Mobilization bonus
+		TechTypes eDraftTech = getWW2DraftTech();
+		if (eDraftTech != NO_TECH && GC.getDefineINT("WW2_DRAFT_TECH_BONUS") > 0)
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_DRAFT_TECH", GC.getDefineINT("WW2_DRAFT_TECH_BONUS"), GC.getTechInfo(eDraftTech).getDescription()));
+		}
 	}
 
 	//	Population Unhealthiness

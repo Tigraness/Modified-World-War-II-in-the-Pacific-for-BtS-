@@ -243,6 +243,8 @@ int getWonderScore(BuildingClassTypes eWonderClass);		// Exposed to Python
 ImprovementTypes finalImprovementUpgrade(ImprovementTypes eImprovement, int iCount = 0);		// Exposed to Python
 
 int getWorldSizeMaxConscript(CivicTypes eCivic);								// Exposed to Python
+int getWW2DraftTechBonus(TeamTypes eTeam);	// build 30
+TechTypes getWW2DraftTech();	// build 30
 
 bool isReligionTech(TechTypes eTech);														// Exposed to Python
 

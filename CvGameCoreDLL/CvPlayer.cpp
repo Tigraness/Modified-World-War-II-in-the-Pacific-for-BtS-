@@ -8533,9 +8533,28 @@ void CvPlayer::setHighestUnitLevel(int iNewValue)
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 30; Tigran, 20 Dec: "Make that 7 into 4 instead somehow, with 2 more unlocked
+// with Total Mobilization tech (with the Draft Army civic still required)"). Drafts a turn = the iMaxConscript of the
+// civics in force (Drafted Army 4; the world-size modifier no longer applies, see getWorldSizeMaxConscript), plus
+// WW2_DRAFT_TECH_BONUS (2) once the team has TECH_WW2_TOTAL_MOBILIZATION, only while some civic allows drafting.
+// Worked out from the civics each time instead of m_iMaxConscript, so a save made while Huge maps gave 7 counts 4
+// at once. Cost: a look at the 5 civic options.
 int CvPlayer::getMaxConscript() const
 {
-	return m_iMaxConscript;
+	int iMax = 0;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes)iI);
+		if (eCivic != NO_CIVIC)
+		{
+			iMax += GC.getCivicInfo(eCivic).getMaxConscript();
+		}
+	}
+	if (iMax > 0)
+	{
+		iMax += getWW2DraftTechBonus(getTeam());
+	}
+	return iMax;
 }
 
 

@@ -208,6 +208,12 @@
 		<DefineName>WW2_PX_LAST_TURN</DefineName>
 		<iDefineIntVal>109</iDefineIntVal>
 	</Define>
+	<!-- Build 30 (Tigran, 20 Dec): drafts a turn are the civic's own number (Drafted Army 4; the Huge world-size bonus no
+	     longer applies), plus this many with TECH_WW2_TOTAL_MOBILIZATION while Drafted Army is in force -->
+	<Define>
+		<DefineName>WW2_DRAFT_TECH_BONUS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
 	<!-- PX Sakusen: the AI flies Biological Attack only on a target worth at least this (2 per population, 1 per unit up to 10, doubled plus 5 for its most dangerous enemy). -->
 	<Define>
 		<DefineName>WW2_AI_BIO_ATTACK_MIN_VALUE</DefineName>

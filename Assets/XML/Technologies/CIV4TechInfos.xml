@@ -2428,7 +2428,7 @@
 			<Type>TECH_WW2_TOTAL_MOBILIZATION</Type>
 			<Description>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION</Description>
 			<Civilopedia>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_HELP</Help>
 			<Strategy>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>

@@ -440,10 +440,33 @@ int getWorldSizeMaxConscript(CivicTypes eCivic)
 
 	iMaxConscript = GC.getCivicInfo(eCivic).getMaxConscript();
 
-	iMaxConscript *= std::max(0, (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getMaxConscriptModifier() + 100));
-	iMaxConscript /= 100;
+	// WWII in the Pacific+ (build 30): the mod has one map, and the stock Huge world size (iMaxConscriptModifier 75)
+	// turned Drafted Army's 4 drafts a turn into 7. The civic's own number now counts as it is.
 
 	return iMaxConscript;
+}
+
+// WWII in the Pacific+ (build 30): extra drafts a turn for a team with TECH_WW2_TOTAL_MOBILIZATION
+// (WW2_DRAFT_TECH_BONUS, 2); only counted while a civic allows drafting (CvPlayer::getMaxConscript).
+int getWW2DraftTechBonus(TeamTypes eTeam)
+{
+	static int iTech = -2;
+	static int iBonus = 0;
+	if (iTech == -2)
+	{
+		iTech = GC.getInfoTypeForString("TECH_WW2_TOTAL_MOBILIZATION", true);
+		iBonus = std::max(0, GC.getDefineINT("WW2_DRAFT_TECH_BONUS"));
+	}
+	if (iTech < 0 || eTeam == NO_TEAM || !GET_TEAM(eTeam).isHasTech((TechTypes)iTech))
+	{
+		return 0;
+	}
+	return iBonus;
+}
+
+TechTypes getWW2DraftTech()
+{
+	return (TechTypes)GC.getInfoTypeForString("TECH_WW2_TOTAL_MOBILIZATION", true);
 }
 
 bool isReligionTech(TechTypes eTech)

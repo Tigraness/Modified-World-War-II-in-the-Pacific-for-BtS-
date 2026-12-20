@@ -690,12 +690,28 @@
 		<Spanish>Total Mobilization</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_HELP</Tag>
+		<English>[ICON_BULLET]+2 drafts per turn with Drafted Army</English>
+		<French>[ICON_BULLET]+2 drafts per turn with Drafted Army</French>
+		<German>[ICON_BULLET]+2 drafts per turn with Drafted Army</German>
+		<Italian>[ICON_BULLET]+2 drafts per turn with Drafted Army</Italian>
+		<Spanish>[ICON_BULLET]+2 drafts per turn with Drafted Army</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIC_DRAFT_TECH</Tag>
+		<English>[ICON_BULLET]+%d1 drafts per turn with %s2</English>
+		<French>[ICON_BULLET]+%d1 drafts per turn with %s2</French>
+		<German>[ICON_BULLET]+%d1 drafts per turn with %s2</German>
+		<Italian>[ICON_BULLET]+%d1 drafts per turn with %s2</Italian>
+		<Spanish>[ICON_BULLET]+%d1 drafts per turn with %s2</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_STRATEGY</Tag>
-		<English>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</English>
-		<French>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</French>
-		<German>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</German>
-		<Italian>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</Italian>
-		<Spanish>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience.</Spanish>
+		<English>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience, and to draft 2 more units a turn under Drafted Army.</English>
+		<French>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience, and to draft 2 more units a turn under Drafted Army.</French>
+		<German>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience, and to draft 2 more units a turn under Drafted Army.</German>
+		<Italian>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience, and to draft 2 more units a turn under Drafted Army.</Italian>
+		<Spanish>Research Total Mobilization to build Makalapa, the headquarters wonder that gives new units in all your cities more experience, and to draft 2 more units a turn under Drafted Army.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_TOTAL_MOBILIZATION_QUOTE</Tag>
