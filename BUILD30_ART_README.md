@@ -93,7 +93,8 @@ The project and its hidden BUILDING_PLAGUE are not in the XML yet; this is the a
   fScale 7, fInterfaceScale 0.07). Give the hidden BUILDING_PLAGUE that ArtDefineTag and the skull shows over the city.
 - Assets/Art/Interface/Buttons/Buildings/Plague.dds - button (64x64 DXT3, 7 mipmaps): a big yellow biohazard sign in
   the center on a dark green glow, with DoC's skull (lgskull2.dds) small in each corner (his pick). Use it for the project's
-  <Button> and for BUILDING_PLAGUE. The biohazard trefoil is drawn from scratch (a standard public symbol).
+  <Button> and for BUILDING_PLAGUE. The biohazard sign is Wikimedia Commons "Biohazard symbol.svg" (public domain),
+  recoloured yellow.
 - Sound: AS2D_PLAGUE is already defined in Audio2DScripts.xml (SND_PLAGUE -> Sounds/Plague); the file is not in this
   repo, so it comes from the base game. Check it plays on the PC.
 - Credits: Leoreth's Dawn of Civilization (Plague setup and these files). The NIF's node names (towerofnecromancy,
