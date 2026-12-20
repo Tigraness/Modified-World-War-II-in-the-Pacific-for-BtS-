@@ -8448,7 +8448,9 @@ def getHelpMagic1(argsList):
 
 ###### Japanese Conversion of Seaplane Tenders ######
 
-# not active
+# Build 30 (Tigran, 20 Dec 2026: "Switch it on"): the trigger had weight 0 since the original mod and never fired; now
+# weight -1, once per game, from turn 71 (Late December 1943) while Japan has 4 carriers or fewer and holds Tokyo,
+# where the two ships appear (the Tokyo check is new: the ships were placed at Tokyo without one).
 def canTriggerJapanCVLConversion1(argsList):
 	kTriggeredData = argsList[0]
 	if ww2RivalryTestTrigger(kTriggeredData, "CVL"): # build 30 console test (Army-Navy rivalry)
@@ -8459,6 +8461,9 @@ def canTriggerJapanCVLConversion1(argsList):
 		return false
 
 	if gc.getGame().getGameTurn() < 71:
+		return false
+
+	if not ww2OwnsCity(0, tWW2Tokyo):
 		return false
 
 	# Carrier shortage
