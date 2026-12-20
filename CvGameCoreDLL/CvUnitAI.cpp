@@ -3850,11 +3850,57 @@ void CvUnitAI::AI_cityDefenseMove()
 }
 
 
+// WWII in the Pacific+ (build 30): Cave Fire for an AI Fukkaku Garrison in a Tunnel Complex city. Looks at the 8 tiles
+// around, fires at the one where it would hurt the most enemy land units (cargo offshore included). Returns true when
+// it fired (the turn is spent). Cost: 8 tiles' unit lists, only for a Fukkaku in such a city.
+bool CvUnitAI::AI_ww2CaveFire()
+{
+	if (!canWW2CaveFire(plot()))
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
+	int iBest = 0;
+	for (int iDX = -1; iDX <= 1; iDX++)
+	{
+		for (int iDY = -1; iDY <= 1; iDY++)
+		{
+			if (iDX == 0 && iDY == 0)
+			{
+				continue;
+			}
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			int iCount = getWW2CaveFireTargets(pLoopPlot);
+			if (iCount > iBest)
+			{
+				iBest = iCount;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_WW2_CAVE_FIRE, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
 void CvUnitAI::AI_cityDefenseExtraMove()
 {
 	PROFILE_FUNC();
 
 	CvCity* pCity;
+
+	// build 30: a Fukkaku Garrison in a Tunnel Complex city fires on the biggest adjacent enemy stack first
+	if (AI_ww2CaveFire())
+	{
+		return;
+	}
 
 	if (AI_leaveAttack(2, 55, 150))
 	{

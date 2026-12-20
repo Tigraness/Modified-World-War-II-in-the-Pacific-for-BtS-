@@ -828,6 +828,10 @@ public:
 	bool canWW2BioAttack(const CvPlot* pPlot) const;	// WW2 build 30: Biological Attack (PX Sakusen)
 	bool canWW2BioAttackAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool ww2BioAttack(int iX, int iY);
+	bool canWW2CaveFire(const CvPlot* pPlot) const;	// WW2 build 30: Cave Fire (Fukkaku Garrison in a Tunnel Complex city)
+	bool canWW2CaveFireAt(const CvPlot* pPlot, int iX, int iY) const;
+	int getWW2CaveFireTargets(const CvPlot* pTargetPlot) const;
+	bool ww2CaveFire(int iX, int iY);
 	bool canAirBomb6At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb6(int iX, int iY);
 	//Hangar Airbomb END//
@@ -1017,6 +1021,7 @@ protected:
 
 // WWII in the Pacific+ (Tigranes, build 13): true for Japan's Fukkaku Garrison (bombardment floor at 75% health)
 bool isWW2FukkakuUnit(UnitTypes eUnit);
+void logWW2Fukkaku(const CvUnit* pUnit, const char* szWhat);	// WW2 build 30: Logs/WW2_Fukkaku.log
 bool isWW2FukkakuAtFloor(const CvUnit* pUnit, const CvUnit* pAttacker = NULL);	// WW2 build 19; build 29: any land unit at the bombardment floor
 bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker);	// WW2 build 29: bombardment by pAttacker may kill it (broken, open to that fire)
 

@@ -2516,6 +2516,32 @@ void CvPlayer::doTurn()
 	FAssertMsg(isAlive(), "isAlive is expected to be true");
 	FAssertMsg(!hasBusyUnit() || GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS)  || GC.getGameINLINE().isSimultaneousTeamTurns(), "End of turn with busy units in a sequential-turn game");
 
+	// build 30: WW2_Fukkaku.log, this player's Fukkaku Garrison count when it changed (the unit class count is kept by
+	// the game, so this is one lookup; the last count is not saved, so the first turn after a load logs it again)
+	{
+		static int iWW2FukkakuClass = -2;
+		static int aiWW2LastFukkaku[MAX_PLAYERS];
+		if (iWW2FukkakuClass == -2)
+		{
+			iWW2FukkakuClass = GC.getInfoTypeForString("UNITCLASS_MACHINE_GUN_2", true);
+			for (int iP = 0; iP < MAX_PLAYERS; iP++)
+			{
+				aiWW2LastFukkaku[iP] = -1;
+			}
+		}
+		if (iWW2FukkakuClass >= 0)
+		{
+			const int iCount = getUnitClassCount((UnitClassTypes)iWW2FukkakuClass);
+			if (iCount != aiWW2LastFukkaku[getID()] && (iCount > 0 || aiWW2LastFukkaku[getID()] > 0))
+			{
+				CvString szLine;
+				szLine.Format("turn %d: player %d %S has %d Fukkaku Garrisons\n", GC.getGameINLINE().getGameTurn(), (int)getID(), getCivilizationShortDescription(), iCount);
+				gDLL->logMsg("WW2_Fukkaku.log", szLine);
+			}
+			aiWW2LastFukkaku[getID()] = iCount;
+		}
+	}
+
 	CvEventReporter::getInstance().beginPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
 
 	// WWII in the Pacific+ (Tigranes, build 12): units left in neutral territory at the end of the turn are interned

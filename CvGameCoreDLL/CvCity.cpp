@@ -11998,6 +11998,11 @@ void CvCity::doWW2Supply()
 	int iMaxPercent = std::max(0, std::min(99, getWW2CityDefine("WW2_STARVE_MAX_DAMAGE", 50)));
 	bool bAnyHurt = false;
 	PromotionTypes eBoxDefense = getWW2BoxDefensePromotion();
+	static int iWW2TunnelBuilding = -2;
+	if (iWW2TunnelBuilding == -2)
+	{
+		iWW2TunnelBuilding = GC.getInfoTypeForString("BUILDING_TUNNEL_COMPLEX", true);
+	}
 
 	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
 	while (pUnitNode != NULL)
@@ -12016,6 +12021,12 @@ void CvCity::doWW2Supply()
 		// Build 15: Box Defense (Indian Infantry) units are supplied by air and don't starve
 		if (eBoxDefense != NO_PROMOTION && pLoopUnit->isHasPromotion(eBoxDefense))
 		{
+			continue;
+		}
+		// Build 30 (the Cave Fire package): a Fukkaku Garrison in a Tunnel Complex city lives on the tunnels' stores
+		if (isWW2FukkakuUnit(pLoopUnit->getUnitType()) && iWW2TunnelBuilding >= 0 && getNumBuilding((BuildingTypes)iWW2TunnelBuilding) > 0)
+		{
+			logWW2Fukkaku(pLoopUnit, "cut off, does not starve (Tunnel Complex)");
 			continue;
 		}
 

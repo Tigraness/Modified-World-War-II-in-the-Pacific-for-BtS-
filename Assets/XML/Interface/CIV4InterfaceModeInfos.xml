@@ -608,5 +608,29 @@
 			<bSelectAll>0</bSelectAll>
 			<Button>Art/Interface/Buttons/Actions/BioAttack.dds</Button>
 		</InterfaceModeInfo>
+		<!-- WWII in the Pacific+ (build 30): Cave Fire, pick the adjacent tile. Must stay last, same order as InterfaceModeTypes -->
+		<InterfaceModeInfo>
+			<Type>INTERFACEMODE_WW2_CAVE_FIRE</Type>
+			<Description>TXT_KEY_MISSION_WW2_CAVE_FIRE</Description>
+			<Help>TXT_KEY_MISSION_WW2_CAVE_FIRE_HELP</Help>
+			<CursorType>CURSOR_AIRBOMB</CursorType>
+			<Mission>MISSION_WW2_CAVE_FIRE</Mission>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<bGotoPlot>0</bGotoPlot>
+			<bHighlightPlot>1</bHighlightPlot>
+			<bSelectType>0</bSelectType>
+			<bSelectAll>0</bSelectAll>
+			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+		</InterfaceModeInfo>
 	</InterfaceModeInfos>
 </Civ4InterfaceModeInfos>

@@ -267,6 +267,8 @@ enum InterfaceModeTypes			// Exposed to Python
 	INTERFACEMODE_WW2_LAY_MINES,
 	// WWII in the Pacific+ (build 30): Biological Attack, PX Sakusen (keep last; CIV4InterfaceModeInfos.xml matches)
 	INTERFACEMODE_WW2_BIO_ATTACK,
+	// WWII in the Pacific+ (build 30): Cave Fire, a Fukkaku Garrison in a Tunnel Complex city (keep last)
+	INTERFACEMODE_WW2_CAVE_FIRE,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
@@ -1484,6 +1486,8 @@ enum MissionTypes				// Exposed to Python
 	MISSION_WW2_RUSH_PRODUCTION,
 	// WWII in the Pacific+ (build 30): Biological Attack, PX Sakusen (keep last; CIV4MissionInfos.xml matches this order)
 	MISSION_WW2_BIO_ATTACK,
+	// WWII in the Pacific+ (build 30): Cave Fire (keep last; CIV4MissionInfos.xml matches this order)
+	MISSION_WW2_CAVE_FIRE,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

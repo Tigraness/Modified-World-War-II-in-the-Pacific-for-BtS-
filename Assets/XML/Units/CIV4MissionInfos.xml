@@ -969,5 +969,19 @@
 			<bSound>1</bSound>
 			<Button>Art/Interface/Buttons/Actions/BioAttack.dds</Button>
 		</MissionInfo>
+		<!-- WWII in the Pacific+ (build 30): Cave Fire, a Fukkaku Garrison in a Tunnel Complex city fires at one adjacent
+			tile (CvUnit::ww2CaveFire). Must stay last, same order as MissionTypes in CvEnums.h. Button: the stock
+			Bombard action (it fires from the city at a tile next to it). -->
+		<MissionInfo>
+			<Type>MISSION_WW2_CAVE_FIRE</Type>
+			<Description>TXT_KEY_MISSION_WW2_CAVE_FIRE</Description>
+			<Help>TXT_KEY_MISSION_WW2_CAVE_FIRE_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<iTime>20</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+		</MissionInfo>
 	</MissionInfos>
 </Civ4MissionInfos>

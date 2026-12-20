@@ -232,6 +232,20 @@
 		<DefineName>WW2_CARGO_DAMAGE_LEAK</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- Build 30, Cave Fire (Fukkaku Garrison in a Tunnel Complex city): units hit on the adjacent tile, damage percent each
+	     at the shooter's full health (scaled by its health), and the health a target keeps at least -->
+	<Define>
+		<DefineName>WW2_CAVE_FIRE_TARGETS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_CAVE_FIRE_DAMAGE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_CAVE_FIRE_MIN_HEALTH</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 	<!-- PX Sakusen: the AI flies Biological Attack only on a target worth at least this (2 per population, 1 per unit up to 10, doubled plus 5 for its most dangerous enemy). -->
 	<Define>
 		<DefineName>WW2_AI_BIO_ATTACK_MIN_VALUE</DefineName>

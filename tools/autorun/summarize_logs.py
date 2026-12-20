@@ -3,7 +3,7 @@
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
 Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
-WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log and WW2_Paranoid.log) and the game's PythonDbg.log (from build 23 also
+WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log, WW2_Paranoid.log and WW2_Fukkaku.log) and the game's PythonDbg.log (from build 23 also
 each nation's economy every turn) / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
@@ -349,6 +349,32 @@ def main():
         caught = [l for l in para if "steal-tech mission" in l and l.endswith("spy caught")]
         w("Trades made %d, offers refused or deals cancelled %d, techs stolen %d, spies caught %d." % (len(deals), len(refused), len(stolen), len(caught)))
         for l in para:
+            w("- " + l)
+    w("")
+    w("## Fukkaku Garrisons (WW2_Fukkaku.log, build 30)")
+    fuk = read_lines(folder, "WW2_Fukkaku.log") or []
+    fuk = [l.split("] ", 1)[-1].strip() for l in fuk if l.strip()]
+    if not fuk:
+        w("No WW2_Fukkaku.log lines (it starts with build 30).")
+    else:
+        built = [l for l in fuk if "appears (" in l]
+        lost = [l for l in fuk if ": killed by player " in l]
+        tunnels = [l for l in fuk if "builds BUILDING_TUNNEL_COMPLEX" in l]
+        fires = [l for l in fuk if " cave fire at " in l]
+        floors = [l for l in fuk if "stopped at the floor" in l]
+        nostarve = [l for l in fuk if "does not starve" in l]
+        defs = [l for l in fuk if " defends against " in l]
+        held = [l for l in defs if l.endswith("attacker killed") or l.endswith("attacker withdrew")]
+        hit = sum(int(m.group(1)) for m in (re.search(r": (\d+) units hit", l) for l in fires) if m)
+        dmg = sum(int(m.group(1)) for m in (re.search(r"units hit, (\d+) damage", l) for l in fires) if m)
+        odds = [int(m.group(1)) + int(m.group(2)) / 10.0 for m in (re.search(r"attacker win odds (\d+)\.(\d)%", l) for l in defs) if m]
+        w("Appeared %d, killed %d, Tunnel Complexes built %d; defended %d times (held %d, lost %d, attackers killed %d), average attacker win odds %s; cave fires %d (%d units hit, %d damage); bombardment stopped at the floor %d times; starvation skipped %d times." % (
+            len(built), len(lost), len(tunnels), len(defs), len(held), len(defs) - len(held), len([l for l in defs if l.endswith("attacker killed")]),
+            ("%.1f%%" % (sum(odds) / len(odds))) if odds else "n/a", len(fires), hit, dmg, len(floors), len(nostarve)))
+        counts = [l for l in fuk if " Fukkaku Garrisons" in l and " has " in l]
+        if counts:
+            w("Counts per nation (when they changed): " + "; ".join(counts[-12:]))
+        for l in tunnels + fires + lost:
             w("- " + l)
     w("")
     w("## Economy (PythonDbg.log, build 23)")

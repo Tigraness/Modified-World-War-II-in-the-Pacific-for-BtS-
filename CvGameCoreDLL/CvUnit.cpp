@@ -89,6 +89,22 @@ static bool hasWW2Fukkaku(const CvUnit* pUnit)
 	return isWW2FukkakuUnit(pUnit->getUnitType());
 }
 
+// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Start special log on Fukkaku. We need to balance it from game
+// results"): one line per Fukkaku Garrison event in Logs/WW2_Fukkaku.log. Called only for Fukkaku units.
+void logWW2Fukkaku(const CvUnit* pUnit, const char* szWhat)
+{
+	if (pUnit == NULL)
+	{
+		return;
+	}
+	CvPlot* pPlot = pUnit->plot();
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	CvString szLine;
+	szLine.Format("turn %d: player %d Fukkaku %d at (%d,%d) %S: %s\n", GC.getGameINLINE().getGameTurn(), (int)pUnit->getOwnerINLINE(), pUnit->getID(),
+		pUnit->getX_INLINE(), pUnit->getY_INLINE(), (pCity != NULL) ? pCity->getName().GetCString() : L"(no city)", szWhat);
+	gDLL->logMsg("WW2_Fukkaku.log", szLine);
+}
+
 // WW2 build 29 (Tigran): bombardment kills only broken units in the open. "Open" depends on who fires:
 // - a city without Fortifications is open to every bombardment (planes, artillery, ships, opportunity fire);
 // - a city with Fortifications is open to planes only; a city with a Bunker is not open at all;
@@ -147,7 +163,7 @@ bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker)
 // Returns the damage pVictim may end up with from bombardment, given the damage it would get.
 // Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH (75%). Build 29: any other land unit stops at
 // WW2_BOMBARD_MAX_DAMAGE (75%) unless isWW2BombardKillable; ships keep their own rules (they can be sunk).
-static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage, const CvUnit* pAttacker)
+static int capWW2BombardDamageImpl(const CvUnit* pVictim, int iNewDamage, const CvUnit* pAttacker, bool bLog)
 {
 	if (iNewDamage <= pVictim->getDamage())
 	{
@@ -158,6 +174,13 @@ static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage, const CvUn
 	{
 		int iMinHealth = std::max(0, std::min(100, getWW2Define("WW2_FUKKAKU_MIN_HEALTH", 75)));
 		iMaxDamage = (pVictim->maxHitPoints() * (100 - iMinHealth)) / 100;
+		// build 30: WW2_Fukkaku.log, fire that the 75% floor stopped (not the AI's look-ahead checks)
+		if (bLog && iNewDamage > iMaxDamage)
+		{
+			logWW2Fukkaku(pVictim, CvString::format("bombardment by player %d %S stopped at the floor: would have taken %d, took %d",
+				(pAttacker != NULL) ? (int)pAttacker->getOwnerINLINE() : -1, (pAttacker != NULL) ? pAttacker->getName().GetCString() : L"(unknown)",
+				iNewDamage - pVictim->getDamage(), std::max(0, iMaxDamage - pVictim->getDamage())).GetCString());
+		}
 	}
 	else if (pVictim->getDomainType() == DOMAIN_LAND && !isWW2BombardKillable(pVictim, pAttacker))
 	{
@@ -168,6 +191,11 @@ static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage, const CvUn
 		return iNewDamage;
 	}
 	return std::max(pVictim->getDamage(), std::min(iNewDamage, iMaxDamage));
+}
+
+static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage, const CvUnit* pAttacker)
+{
+	return capWW2BombardDamageImpl(pVictim, iNewDamage, pAttacker, true);
 }
 
 // WW2 build 29: one line per unit killed by bombardment in WW2_BombardKills.log (call before the damage is set).
@@ -228,7 +256,7 @@ bool isWW2FukkakuAtFloor(const CvUnit* pUnit, const CvUnit* pAttacker)
 	{
 		return false;
 	}
-	return (capWW2BombardDamage(pUnit, pUnit->maxHitPoints(), pAttacker) <= pUnit->getDamage());
+	return (capWW2BombardDamageImpl(pUnit, pUnit->maxHitPoints(), pAttacker, false) <= pUnit->getDamage());
 }
 
 // Rolls a percentage chance: returns true iChance times out of 100.
@@ -610,6 +638,12 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 
 	AI_init(eUnitAI);
 
+	// build 30: WW2_Fukkaku.log
+	if (isWW2FukkakuUnit(getUnitType()) && GC.getGameINLINE().isFinalInitialized())
+	{
+		logWW2Fukkaku(this, "appears (trained, drafted, upgraded or given)");
+	}
+
 	CvEventReporter::getInstance().unitCreated(this);
 }
 
@@ -888,6 +922,10 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 
 	if (ePlayer != NO_PLAYER)
 	{
+		if (isWW2FukkakuUnit(getUnitType())) // build 30: WW2_Fukkaku.log
+		{
+			logWW2Fukkaku(this, CvString::format("killed by player %d%s, health %d of %d", (int)ePlayer, isCargo() ? " (aboard a ship)" : "", currHitPoints(), maxHitPoints()).GetCString());
+		}
 		CvEventReporter::getInstance().unitKilled(this, ePlayer);
 
 		if (NO_UNIT != getLeaderUnitType())
@@ -1455,6 +1493,11 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	int iDefenderDamage;
 	int iDefenderOdds;
 
+	// build 30: WW2_Fukkaku.log (odds worked out only when a Fukkaku Garrison defends)
+	const bool bWW2FukkakuDefends = isWW2FukkakuUnit(pDefender->getUnitType());
+	const int iWW2AttackerOdds = bWW2FukkakuDefends ? getCombatOdds(this, pDefender) : 0;
+	const int iWW2HealthBefore = pDefender->currHitPoints();
+
 	getDefenderCombatValues(*pDefender, pPlot, iAttackerStrength, iAttackerFirepower, iDefenderOdds, iDefenderStrength, iAttackerDamage, iDefenderDamage, &cdDefenderDetails);
 	int iAttackerKillOdds = iDefenderOdds * (100 - withdrawalProbability()) / 100;
 
@@ -1586,6 +1629,13 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 
 			break;
 		}
+	}
+	// build 30: WW2_Fukkaku.log, a Fukkaku Garrison defending (attacker, its win odds, result, health before and after)
+	if (bWW2FukkakuDefends)
+	{
+		logWW2Fukkaku(pDefender, CvString::format("defends against player %d %S at (%d,%d): attacker win odds %d.%d%%, health %d -> %d of %d, %s",
+			(int)getOwnerINLINE(), getName().GetCString(), getX_INLINE(), getY_INLINE(), iWW2AttackerOdds / 10, iWW2AttackerOdds % 10, iWW2HealthBefore,
+			pDefender->currHitPoints(), pDefender->maxHitPoints(), pDefender->isDead() ? "Fukkaku killed" : (isDead() ? "attacker killed" : "attacker withdrew")).GetCString());
 	}
 }
 
@@ -4216,6 +4266,11 @@ bool CvUnit::airlift(int iX, int iY)
 		pTargetCity->setAirliftTargeted(true);
 	}
 
+	if (isWW2FukkakuUnit(getUnitType())) // build 30: WW2_Fukkaku.log
+	{
+		logWW2Fukkaku(this, CvString::format("airlifted to %S (%d,%d)", pTargetCity->getName().GetCString(), pTargetCity->getX_INLINE(), pTargetCity->getY_INLINE()).GetCString());
+	}
+
 	// WWII Pacific+ build 22: every airlift by the AI USA goes into WW2_Transports.log (which unit, its AI,
 	// from where to where), so an autorun shows whether landing troops reach the front port. One line each.
 	if (!isHuman() && getOwnerINLINE() == 1)
@@ -6576,6 +6631,11 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 		CvEventReporter::getInstance().buildingBuilt(pCity, eBuilding);
 	}
 
+	if (isWW2FukkakuUnit(getUnitType())) // build 30: WW2_Fukkaku.log
+	{
+		logWW2Fukkaku(this, CvString::format("builds %s and is used up", GC.getBuildingInfo(eBuilding).getType()).GetCString());
+	}
+
 	if (plot()->isActiveVisible(false))
 	{
 		NotifyEntity(MISSION_CONSTRUCT);
@@ -8411,6 +8471,7 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		case MISSION_WW2_RUSH_PRODUCTION: // build 30
 		case MISSION_WW2_BIO_ATTACK: // build 30
+		case MISSION_WW2_CAVE_FIRE: // build 30
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -12210,6 +12271,11 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 	CvUnit* pOldTransportUnit;
 
 	pOldTransportUnit = getTransportUnit();
+
+	if (pOldTransportUnit != pTransportUnit && isWW2FukkakuUnit(getUnitType()) && GC.getGameINLINE().isFinalInitialized()) // build 30: WW2_Fukkaku.log
+	{
+		logWW2Fukkaku(this, (pTransportUnit != NULL) ? CvString::format("boards %S %d", pTransportUnit->getName().GetCString(), pTransportUnit->getID()).GetCString() : "leaves its ship");
+	}
 
 	if (pOldTransportUnit != pTransportUnit)
 	{
@@ -17293,6 +17359,143 @@ bool CvUnit::canWW2BioAttackAt(const CvPlot* pPlot, int iX, int iY) const
 	{
 		return false; // the Yozakura's first strike must hit the continental United States
 	}
+	return true;
+}
+
+// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "build everything", the Cave Fire package). A Fukkaku Garrison in a
+// city of its team with a Tunnel Complex fires from the caves at one adjacent tile, spending its turn: up to
+// WW2_CAVE_FIRE_TARGETS (3) enemy land units there, troops aboard transports on a water tile included, each lose
+// WW2_CAVE_FIRE_DAMAGE (20) percent of their health, scaled by the Fukkaku's own health (half health, half damage),
+// but never below WW2_CAVE_FIRE_MIN_HEALTH (50) percent: it softens a landing, it never kills. Firing resets the
+// Fukkaku's fortify bonus. One line per fire in WW2_Fukkaku.log. Cost: one tile's units per check.
+static bool isWW2TunnelCity(const CvCity* pCity)
+{
+	static int iTunnel = -2;
+	if (iTunnel == -2)
+	{
+		iTunnel = GC.getInfoTypeForString("BUILDING_TUNNEL_COMPLEX", true);
+	}
+	return (pCity != NULL && iTunnel >= 0 && pCity->getNumBuilding((BuildingTypes)iTunnel) > 0);
+}
+
+bool CvUnit::canWW2CaveFire(const CvPlot* pPlot) const
+{
+	if (!isWW2FukkakuUnit(getUnitType()) || pPlot == NULL || isCargo() || !canMove() || isMadeAttack())
+	{
+		return false;
+	}
+	CvCity* pCity = pPlot->getPlotCity();
+	return (pCity != NULL && pCity->getTeam() == getTeam() && isWW2TunnelCity(pCity));
+}
+
+// How many units on pTargetPlot cave fire would hurt: visible enemy land units above the health floor, up to the cap.
+int CvUnit::getWW2CaveFireTargets(const CvPlot* pTargetPlot) const
+{
+	if (pTargetPlot == NULL)
+	{
+		return 0;
+	}
+	const int iMinHealth = std::max(0, std::min(100, getWW2Define("WW2_CAVE_FIRE_MIN_HEALTH", 50)));
+	const int iCap = std::max(0, getWW2Define("WW2_CAVE_FIRE_TARGETS", 3));
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pTargetPlot->headUnitNode();
+	while (pNode != NULL && iCount < iCap)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pTargetPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && isEnemy(pLoopUnit->getTeam(), pTargetPlot)
+			&& !pLoopUnit->isInvisible(getTeam(), false) && pLoopUnit->currHitPoints() * 100 > pLoopUnit->maxHitPoints() * iMinHealth)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+bool CvUnit::canWW2CaveFireAt(const CvPlot* pPlot, int iX, int iY) const
+{
+	if (!canWW2CaveFire(pPlot))
+	{
+		return false;
+	}
+	CvPlot* pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (pTargetPlot == NULL || plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iX, iY) != 1 || !pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	return (getWW2CaveFireTargets(pTargetPlot) > 0);
+}
+
+bool CvUnit::ww2CaveFire(int iX, int iY)
+{
+	if (!canWW2CaveFireAt(plot(), iX, iY))
+	{
+		return false;
+	}
+	CvPlot* pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	const int iMinHealth = std::max(0, std::min(100, getWW2Define("WW2_CAVE_FIRE_MIN_HEALTH", 50)));
+	const int iCap = std::max(0, getWW2Define("WW2_CAVE_FIRE_TARGETS", 3));
+	const int iDamagePercent = std::max(0, getWW2Define("WW2_CAVE_FIRE_DAMAGE", 20));
+	// scaled by the shooter's own health
+	const int iScaledPercent = (iDamagePercent * currHitPoints()) / std::max(1, maxHitPoints());
+
+	// the targets first (healthiest first), then the damage, so a unit's death or move cannot upset the list
+	std::vector<CvUnit*> apTargets;
+	CLLNode<IDInfo>* pNode = pTargetPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pTargetPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && isEnemy(pLoopUnit->getTeam(), pTargetPlot)
+			&& !pLoopUnit->isInvisible(getTeam(), false) && pLoopUnit->currHitPoints() * 100 > pLoopUnit->maxHitPoints() * iMinHealth)
+		{
+			apTargets.push_back(pLoopUnit);
+		}
+	}
+	for (int i = 0; i < (int)apTargets.size(); i++)
+	{
+		for (int j = i + 1; j < (int)apTargets.size(); j++)
+		{
+			if (apTargets[j]->currHitPoints() > apTargets[i]->currHitPoints())
+			{
+				CvUnit* pSwap = apTargets[i];
+				apTargets[i] = apTargets[j];
+				apTargets[j] = pSwap;
+			}
+		}
+	}
+	int iHit = 0;
+	int iTotal = 0;
+	for (int i = 0; i < (int)apTargets.size() && iHit < iCap; i++)
+	{
+		CvUnit* pVictim = apTargets[i];
+		int iMaxDamage = (pVictim->maxHitPoints() * (100 - iMinHealth)) / 100;
+		int iNewDamage = std::min(iMaxDamage, pVictim->getDamage() + (pVictim->maxHitPoints() * iScaledPercent) / 100);
+		if (iNewDamage > pVictim->getDamage())
+		{
+			iTotal += iNewDamage - pVictim->getDamage();
+			pVictim->setDamage(iNewDamage, getOwnerINLINE());
+			iHit++;
+		}
+	}
+
+	setFortifyTurns(0);
+	setMadeAttack(true);
+	finishMoves();
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_CAVE_FIRE_DONE", getNameKey(), iHit);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), iX, iY);
+	if (!apTargets.empty())
+	{
+		szBuffer = gDLL->getText("TXT_KEY_WW2_CAVE_FIRE_HIT", iHit);
+		gDLL->getInterfaceIFace()->addMessage(apTargets[0]->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), iX, iY);
+	}
+
+	CvString szLine;
+	szLine.Format("turn %d: player %d Fukkaku Garrison %d in %S (%d,%d) cave fire at %d,%d (%s): %d units hit, %d damage in all, shooter health %d%%, damage %d%% each\n",
+		GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), getID(), plot()->getPlotCity()->getName().GetCString(), getX_INLINE(), getY_INLINE(),
+		iX, iY, pTargetPlot->isWater() ? "ships' cargo" : "land", iHit, iTotal, (currHitPoints() * 100) / std::max(1, maxHitPoints()), iScaledPercent);
+	gDLL->logMsg("WW2_Fukkaku.log", szLine);
 	return true;
 }
 
