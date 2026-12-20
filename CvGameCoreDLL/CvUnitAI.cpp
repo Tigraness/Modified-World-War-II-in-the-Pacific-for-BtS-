@@ -4859,9 +4859,18 @@ void CvUnitAI::AI_ICBMMove()
 // count as riskier (value x 100 / (100 + 50 per city)), so a base a little farther back that reaches the same
 // targets wins over the front line. The bomb stays put if its own base scores at least 90 percent of the best.
 // Returns false when no base reaches any target; the stock moves then run. Cost: one pass over the cities of
-// the team and the enemy, only for a bomb that had nothing to hit (one or two units), and one path search to the
-// chosen base; if there is no path, the bomb waits. It ends every time in one MISSION_MOVE_TO or MISSION_SKIP, so
-// it cannot loop.
+// the team and the enemy, only for a bomb that had nothing to hit (a few units), no path search (build 30), and
+// one log line. It ends every time in one MISSION_MOVE_TO (to a city canMoveInto accepts, the same test the move
+// itself makes) or MISSION_SKIP, so it cannot loop.
+// Build 30: one line in WW2_Nuclear.log for each turn an AI atomic bomb does not drop or move, with the reason.
+static void ww2LogNukeSkip(const CvUnit* pUnit, const char* szWhy)
+{
+	CvString szLine;
+	szLine.Format("turn %d: atomic bomb %d at %d,%d: %s\n", GC.getGameINLINE().getGameTurn(), pUnit->getID(),
+		pUnit->getX_INLINE(), pUnit->getY_INLINE(), szWhy);
+	gDLL->logMsg("WW2_Nuclear.log", szLine);
+}
+
 bool CvUnitAI::AI_ww2NukeForwardBase()
 {
 	static int iDanger = -1;
@@ -4897,6 +4906,7 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 	}
 	if (!bAnyTarget)
 	{
+		ww2LogNukeSkip(this, "no enemy city is worth a bomb (size 8 or more), stock moves");
 		return false;
 	}
 
@@ -4955,10 +4965,26 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 	}
 	if (pBestPlot == NULL)
 	{
+		ww2LogNukeSkip(this, "no team city with 2 or more defenders reaches a target, stock moves");
 		return false;
 	}
-	if (atPlot(pBestPlot) || iHereScore * 10 >= iBestScore * 9 || !generatePath(pBestPlot, 0, true))
+	// Build 30 fix: an air move needs no path. CvSelectionGroup::groupPathTo moves an air group straight to any
+	// city it canMoveInto (checked above); the path finder tests every tile on the way with canMoveThrough, which
+	// an air unit fails on any tile that is not a friendly city, so the old generatePath test here failed for every
+	// base more than one tile away and the bombs waited in Sacramento for the rest of the game.
+	if (atPlot(pBestPlot))
 	{
+		CvString szWhy;
+		szWhy.Format("waits at its best base (score %d), no target there right now", iBestScore);
+		ww2LogNukeSkip(this, szWhy);
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (iHereScore * 10 >= iBestScore * 9)
+	{
+		CvString szWhy;
+		szWhy.Format("stays: here scores %d, best base %S scores %d", iHereScore, pBestPlot->getPlotCity()->getName().GetCString(), iBestScore);
+		ww2LogNukeSkip(this, szWhy);
 		getGroup()->pushMission(MISSION_SKIP);
 		return true;
 	}

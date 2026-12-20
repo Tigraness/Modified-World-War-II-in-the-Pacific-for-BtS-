@@ -3488,8 +3488,20 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				{
 					if (pTargetCity != NULL && pTargetCity->getTeam() == getTeam())
 					{
+						// build 30: "TAKEN" only after this task force's own landing; a city that changed hands another way
+						// (the Singapore surrender event, a trade, another stack) says so, with its defenders, since in the
+						// build 30 long run Singapore went to Japan by the surrender on turn 35 while these troops were
+						// still aboard, the log said TAKEN, and the Commonwealth retook the empty city on turn 36.
 						CvString szText;
-						szText.Format("%s TAKEN by %S", ww2CityText(pTarget).GetCString(), GET_PLAYER(pTargetCity->getOwnerINLINE()).getCivilizationShortDescription());
+						int iDefenders = pTarget->plotCount(PUF_canDefend, -1, -1, NO_PLAYER, getTeam());
+						if (kTF.iState == WW2TF_LANDING)
+						{
+							szText.Format("%s TAKEN by %S, %d defenders in it", ww2CityText(pTarget).GetCString(), GET_PLAYER(pTargetCity->getOwnerINLINE()).getCivilizationShortDescription(), iDefenders);
+						}
+						else
+						{
+							szText.Format("%s now held by %S without a landing by this task force (surrender, trade or another stack), %d defenders in it", ww2CityText(pTarget).GetCString(), GET_PLAYER(pTargetCity->getOwnerINLINE()).getCivilizationShortDescription(), iDefenders);
+						}
 						AI_ww2TaskForceLog(kTF, szText);
 					}
 					else

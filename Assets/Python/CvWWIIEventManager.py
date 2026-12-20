@@ -2089,6 +2089,23 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						return True
 		return False
 
+	def ww2MarchIn(self, x, y):
+		'Build 30: after a surrender hands a city to Japan, the Japanese land units that can fight on the 8 tiles around it, also those still aboard ships there, march into it, so the city is not left empty. In the build 30 long run (20 Dec 2026) Singapore surrendered on turn 35 while the Japanese troops waited aboard the task force next to it; the city went to Japan with only the 8 POWs in it, and the Commonwealth retook it on turn 36. Returns how many moved. Cost: a look at 8 tiles, once per surrender.'
+		iPOW = gc.getInfoTypeForString("UNIT_POW")
+		iMoved = 0
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				if dx == 0 and dy == 0: continue
+				pPlot = gc.getMap().plot(x + dx, y + dy)
+				if pPlot.isNone(): continue
+				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+					if unit.isNone() or unit.getOwner() != 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
+					if unit.getUnitType() == iPOW or unit.baseCombatStr() <= 0: continue
+					unit.setXY(x, y, False, True, True)
+					unit.finishMoves()
+					iMoved += 1
+		return iMoved
+
 	def ww2SurrenderPlot(self, pPlot, lPorts):
 		'Build 29: clears one tile for a surrender. Ships and planes of nations at war with Japan sail or fly to the first city in lPorts (x, y) held by their owner or a nation at peace with it and at war with Japan; with none, they are lost. Their land units surrender (removed). Returns the number of land units removed.'
 		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
@@ -2145,9 +2162,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		iLand = self.ww2SurrenderPlot(pCity.plot(), ((35, 36), (11, 49)))
 		gc.getPlayer(0).acquireCity(pCity, False, True)
+		iMarch = self.ww2MarchIn(34, 43)
 		szWhere = self.ww2GiveJapanPOWs(8, 34, 43)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_SINGAPORE_SURRENDER>")
-		CvUtil.pyPrint("WW2 turn %d: Singapore surrenders: %d Allied land units surrender, city to Japan, 8 POWs for Japan in %s" % (iGameTurn, iLand, szWhere))
+		CvUtil.pyPrint("WW2 turn %d: Singapore surrenders: %d Allied land units surrender, city to Japan, %d Japanese units march in, 8 POWs for Japan in %s" % (iGameTurn, iLand, iMarch, szWhere))
 		self.ww2MessageAll("TXT_KEY_WW2_SINGAPORE_SURRENDER", 34, 43)
 
 	def ww2JavaSurrender(self, iGameTurn):
@@ -2210,7 +2228,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		lNames = []
 		for pCity in lCities:
 			lNames.append(pCity.getName())
+			iCX = pCity.getX()
+			iCY = pCity.getY()
 			gc.getPlayer(0).acquireCity(pCity, False, True)
+			self.ww2MarchIn(iCX, iCY) # build 30: no surrendered city is left empty
 		szWhere = self.ww2GiveJapanPOWs(5, 35, 36)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_JAVA_SURRENDER>")
 		if tJungle == None:
