@@ -1852,7 +1852,7 @@
 		<LeaderHeadInfo>
 			<Type>LEADER_STALIN</Type>
 			<Description>TXT_KEY_LEADER_STALIN</Description>
-			<Civilopedia>TXT_KEY_LEADER_JOSEF_STALIN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_LEADER_WW2_STALIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_STATIC_STALIN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
 			<iBaseAttitude>-1</iBaseAttitude>
@@ -1934,6 +1934,10 @@
 				</Trait>
 				<Trait>
 					<TraitType>TRAIT_AGGRESSIVE</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+				<Trait>
+					<TraitType>TRAIT_CREATIVE</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>

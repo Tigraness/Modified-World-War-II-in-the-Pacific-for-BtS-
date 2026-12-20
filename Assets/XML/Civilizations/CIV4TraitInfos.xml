@@ -127,9 +127,12 @@
 			<FreePromotionUnitCombats/>
 		</TraitInfo>
 		<TraitInfo>
+			<!-- WWII in the Pacific+ build 30 (Tigran, 20 Dec: "Rename some stock trait into Paranoid and make it -25% commerce
+			     not just science"): the stock Creative trait, unused by the scenario's leaders, is now Paranoid (Stalin):
+			     -25% gold, research, culture and espionage. The Type stays TRAIT_CREATIVE so nothing that names it breaks. -->
 			<Type>TRAIT_CREATIVE</Type>
-			<Description>TXT_KEY_TRAIT_CREATIVE</Description>
-			<ShortDescription>TXT_KEY_TRAIT_CREATIVE_SHORT</ShortDescription>
+			<Description>TXT_KEY_TRAIT_WW2_PARANOID</Description>
+			<ShortDescription>TXT_KEY_TRAIT_WW2_PARANOID_SHORT</ShortDescription>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iMaxAnarchy>-1</iMaxAnarchy>
@@ -143,12 +146,13 @@
 			<iMaxPlayerBuildingProductionModifier>0</iMaxPlayerBuildingProductionModifier>
 			<ExtraYieldThresholds/>
 			<TradeYieldModifiers/>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
-				<iCommerce>2</iCommerce>
-			</CommerceChanges>
-			<CommerceModifiers/>
+			<CommerceChanges/>
+			<CommerceModifiers>
+				<iCommerce>-25</iCommerce>
+				<iCommerce>-25</iCommerce>
+				<iCommerce>-25</iCommerce>
+				<iCommerce>-25</iCommerce>
+			</CommerceModifiers>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
 		</TraitInfo>
