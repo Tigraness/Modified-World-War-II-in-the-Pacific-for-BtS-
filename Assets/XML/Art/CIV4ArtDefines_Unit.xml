@@ -9897,9 +9897,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Warlord_Modern/Warlord_Modern.nif</NIF>
+			<NIF>Art/Units/MacArthur/MacArthur.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Warlord_Modern/Warlord_Modern_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/MacArthur/MacArthur_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

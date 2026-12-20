@@ -1,6 +1,7 @@
 // unitAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include "FVariableSystem.h" // build 30: text defines (WW2_AI_NUKE_HOME)
 #include "CvUnitAI.h"
 #include "CvMap.h"
 #include "CvArea.h"
@@ -4877,9 +4878,17 @@ void CvUnitAI::AI_ICBMMove()
 //		}
 //	}
 	
+	// build 30 (Tigran: "Weight home islands"): an AI America bomb goes for Japan's home islands first, and is held
+	// for them (no drop elsewhere) for its first WW2_AI_NUKE_HOLD_TURNS turns
+	int iWW2Home = (airRange() > 0) ? AI_ww2NukeHomeIslands() : 0;
+	if (iWW2Home == 1)
+	{
+		return;
+	}
+
 	if (airRange() > 0)
 	{
-		if (AI_nukeRange(airRange()))
+		if (iWW2Home == 0 && AI_nukeRange(airRange()))
 		{
 			return;
 		}
@@ -4898,10 +4907,15 @@ void CvUnitAI::AI_ICBMMove()
 	// WWII in the Pacific+ (build 29): AI America's atomic bomb with nothing to hit picks a forward base.
 	if (airRange() > 0 && GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram())
 	{
-		if (AI_ww2NukeForwardBase())
+		if (AI_ww2NukeForwardBase(iWW2Home == 2))
 		{
 			return;
 		}
+	}
+	if (iWW2Home == 2) // held for the home islands: no other use of the bomb
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
 	}
 	
 	if (airRange() > 0)
@@ -4956,13 +4970,105 @@ static void ww2LogNukeSkip(const CvUnit* pUnit, const char* szWhy)
 	gDLL->logMsg("WW2_Nuclear.log", szLine);
 }
 
-bool CvUnitAI::AI_ww2NukeForwardBase()
+// build 30: the home islands are the land area of WW2_AI_NUKE_HOME (Tokyo, 66,78): Kyushu, Honshu and Hokkaido
+static CvArea* ww2NukeHomeArea()
+{
+	const char* szPlot = NULL;
+	int iX = -1, iY = -1;
+	if (GC.getDefinesVarSystem()->GetValue("WW2_AI_NUKE_HOME", szPlot) && szPlot != NULL && sscanf(szPlot, "%d,%d", &iX, &iY) == 2 && GC.getMapINLINE().isPlot(iX, iY))
+	{
+		return GC.getMapINLINE().plotINLINE(iX, iY)->area();
+	}
+	return NULL;
+}
+
+// WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026: "Weight home islands"). In game 3 the four US bombs went to
+// Addu, the safe base in reach of the big conquered cities of Southeast Asia, and fell on Palembang, Rangoon and
+// Phuket. Now, for AI America's bombs (the nuclear program player) while an enemy city stands on the home islands:
+// 1. a home-island city in range (canNukeAt) is bombed first, the biggest one: returns 1;
+// 2. otherwise the bomb is held for them during its first WW2_AI_NUKE_HOLD_TURNS (15) turns: returns 2, and the
+//    caller drops nothing elsewhere and sends it to a base that reaches the home islands (AI_ww2NukeForwardBase(true));
+// 3. after that, or with no home-island city left, the old rules: returns 0 (home-island cities still count
+//    WW2_AI_NUKE_HOME_WEIGHT times in the base choice).
+// Cost: one pass over the enemy cities for one bomb a turn; no path search. Ends in one mission, no loop.
+int CvUnitAI::AI_ww2NukeHomeIslands()
+{
+	if (!GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram() || isCargo())
+	{
+		return 0;
+	}
+	CvArea* pHome = ww2NukeHomeArea();
+	if (pHome == NULL)
+	{
+		return 0;
+	}
+	CvCity* pBest = NULL;
+	int iBestPop = 0;
+	bool bAnyHome = false;
+	int iLoop;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !isEnemy(kEnemy.getTeam()))
+		{
+			continue;
+		}
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			if (pCity->area() != pHome)
+			{
+				continue;
+			}
+			bAnyHome = true;
+			if (pCity->getPopulation() > iBestPop && canNukeAt(plot(), pCity->getX_INLINE(), pCity->getY_INLINE()))
+			{
+				iBestPop = pCity->getPopulation();
+				pBest = pCity;
+			}
+		}
+	}
+	if (!bAnyHome)
+	{
+		return 0;
+	}
+	if (pBest != NULL)
+	{
+		CvString szLine;
+		szLine.Format("turn %d: atomic bomb %d at %d,%d goes for the home islands: %S (%d,%d), size %d\n", GC.getGameINLINE().getGameTurn(), getID(),
+			getX_INLINE(), getY_INLINE(), pBest->getName().GetCString(), pBest->getX_INLINE(), pBest->getY_INLINE(), pBest->getPopulation());
+		gDLL->logMsg("WW2_Nuclear.log", szLine);
+		getGroup()->pushMission(MISSION_NUKE, pBest->getX_INLINE(), pBest->getY_INLINE());
+		return 1;
+	}
+	static int s_iHold = -1;
+	if (s_iHold < 0)
+	{
+		s_iHold = std::max(0, GC.getDefineINT("WW2_AI_NUKE_HOLD_TURNS"));
+	}
+	int iAge = GC.getGameINLINE().getGameTurn() - getGameTurnCreated();
+	if (iAge < s_iHold)
+	{
+		CvString szWhy;
+		szWhy.Format("held for the home islands (turn %d of %d): no home-island city in range here", iAge + 1, s_iHold);
+		ww2LogNukeSkip(this, szWhy);
+		return 2;
+	}
+	return 0;
+}
+
+bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 {
 	static int iDanger = -1;
 	if (iDanger < 0)
 	{
 		iDanger = std::max(0, GC.getDefineINT("WW2_AI_NUKE_DANGER_RANGE"));
 	}
+	static int iHomeWeight = -1;
+	if (iHomeWeight < 0)
+	{
+		iHomeWeight = std::max(1, GC.getDefineINT("WW2_AI_NUKE_HOME_WEIGHT"));
+	}
+	CvArea* pHomeArea = ww2NukeHomeArea();
 	std::vector<CvCity*> apEnemy;
 	std::vector<int> aiValue;
 	bool bAnyTarget = false;
@@ -4976,10 +5082,19 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 		}
 		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
 		{
+			bool bHome = (pHomeArea != NULL && pCity->area() == pHomeArea);
+			if (bHomeOnly && !bHome)
+			{
+				continue;
+			}
 			int iValue = -99 + std::max(0, 15 * pCity->getPopulation() - 20);
 			if (pCity->plot()->getBonusType() != NO_BONUS)
 			{
 				iValue += 20;
+			}
+			if (bHome) // build 30: the home islands count WW2_AI_NUKE_HOME_WEIGHT times (any size)
+			{
+				iValue = std::max(iValue, 1) * iHomeWeight;
 			}
 			apEnemy.push_back(pCity);
 			aiValue.push_back(std::max(0, iValue));
@@ -4999,6 +5114,8 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 	CvPlot* pBestPlot = NULL;
 	int iBestScore = 0;
 	int iHereScore = 0;
+	CvPlot* pNearestPlot = NULL; // build 30, home mode: the base closest to the home islands, if none reaches them
+	int iNearest = MAX_INT;
 	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
 	{
 		CvPlayer& kFriend = GET_PLAYER((PlayerTypes)iP);
@@ -5023,6 +5140,11 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 			for (int iE = 0; iE < (int)apEnemy.size(); iE++)
 			{
 				int iDist = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), apEnemy[iE]->getX_INLINE(), apEnemy[iE]->getY_INLINE());
+				if (bHomeOnly && iDist < iNearest)
+				{
+					iNearest = iDist;
+					pNearestPlot = pPlot;
+				}
 				if (iDist <= iRange)
 				{
 					iReach += aiValue[iE];
@@ -5036,7 +5158,8 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 			{
 				continue;
 			}
-			int iScore = (int)(((__int64)iReach * 100) / (100 + 50 * iRisk));
+			// build 30: a base that reaches the home islands may stand closer to danger (half the risk penalty)
+			int iScore = (int)(((__int64)iReach * 100) / (100 + (bHomeOnly ? 25 : 50) * iRisk));
 			if (bHere)
 			{
 				iHereScore = iScore;
@@ -5047,6 +5170,24 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 				pBestPlot = pPlot;
 			}
 		}
+	}
+	if (pBestPlot == NULL && bHomeOnly && pNearestPlot != NULL)
+	{
+		// build 30: no base reaches the home islands yet; the bomb waits at the one closest to them
+		if (atPlot(pNearestPlot))
+		{
+			CvString szWhy;
+			szWhy.Format("waits at the base closest to the home islands (%d tiles, range %d)", iNearest, iRange);
+			ww2LogNukeSkip(this, szWhy);
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
+		CvString szLine;
+		szLine.Format("turn %d: atomic bomb %d at %d,%d rebases to %S (%d,%d), the base closest to the home islands (%d tiles, range %d)\n", GC.getGameINLINE().getGameTurn(), getID(),
+			getX_INLINE(), getY_INLINE(), pNearestPlot->getPlotCity()->getName().GetCString(), pNearestPlot->getX_INLINE(), pNearestPlot->getY_INLINE(), iNearest, iRange);
+		gDLL->logMsg("WW2_Nuclear.log", szLine);
+		getGroup()->pushMission(MISSION_MOVE_TO, pNearestPlot->getX_INLINE(), pNearestPlot->getY_INLINE());
+		return true;
 	}
 	if (pBestPlot == NULL)
 	{

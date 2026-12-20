@@ -381,6 +381,22 @@
 		<DefineName>WW2_AI_NUKE_DANGER_RANGE</DefineName>
 		<iDefineIntVal>26</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026: "Weight home islands"): AI America's atomic bombs. The home
+	     islands are the landmass of WW2_AI_NUKE_HOME (Tokyo). A home-island city in range is bombed first; a bomb is held
+	     for them (no drop elsewhere, it waits at the base closest to them) for its first WW2_AI_NUKE_HOLD_TURNS turns; in
+	     the base choice a home-island city counts WW2_AI_NUKE_HOME_WEIGHT times. -->
+	<Define>
+		<DefineName>WW2_AI_NUKE_HOME</DefineName>
+		<DefineTextVal>66,78</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_NUKE_HOLD_TURNS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_NUKE_HOME_WEIGHT</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_NUCLEAR_URANIUM</DefineName>
 		<DefineTextVal>165,82</DefineTextVal>
