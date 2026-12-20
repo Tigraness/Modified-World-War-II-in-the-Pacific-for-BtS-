@@ -1,0 +1,29 @@
+exit 0
+[22:36:55] Status: save 92 checkpoint
+[22:41:46] Status: save 102 checkpoint
+[22:47:53] Status: save 112 checkpoint
+[22:55:40] Status: save 122 checkpoint
+[23:06:18] Status: save 132 checkpoint
+[23:18:42] Status: save 142 checkpoint
+[23:33:01] Status: save 152 checkpoint
+[23:51:41] Status: save 162 checkpoint
+[00:10:37] Status: save 172 checkpoint
+[00:32:48] Status: save 182 checkpoint
+[01:03:18] Status: save 192 checkpoint
+[01:31:57] Status: save 202 checkpoint
+[02:03:47] Status: save 212 checkpoint
+[02:15:31] Status: save 215 checkpoint
+[02:19:57] Status: done 216
+[02:19:57] Run ended (done); waiting for the mod's final save
+[02:20:57] Asked the mod for a save of the game as it is now
+WARNING: The mod's final save did not come within 10 minutes.
+[02:29:58] Autoplay reached turn 216; waiting for its autosave
+[02:30:01] Closing the game (process 41312)
+[02:30:06] PC may sleep again as set in Windows
+[02:30:06] CivilizationIV.ini put back (autosave and full-screen settings as before)
+[02:30:06] Final save: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\Claude Autorun T22-T216 2026-12-19 2221.CivBeyondSwordSave
+[02:30:07] Summary: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\2026-12-19 2221 T22-T216\summary.md
+[02:30:07] Result: done. Run folder: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\2026-12-19 2221 T22-T216
+83:FullScreen = 1
+
+[exited with code 0]

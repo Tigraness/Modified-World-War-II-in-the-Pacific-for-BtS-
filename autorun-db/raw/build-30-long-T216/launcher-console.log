@@ -1,0 +1,44 @@
+WARNING: HidePythonExceptions = 0: a Python error popup would pause the run until someone clicks it.
+[22:21:04] Wrote C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\WWII in the Pacific+\autorun.txt (turn=216; seed=2018366686; final=C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\autorun-work\Autorun 2026-12-19 222104.CivBeyondSwordSave; stop=futuretech)
+[22:21:04] Mod ini set to start the scenario from a one-button menu (put back once the save loads)
+[22:21:04] Emptied 20 WW2 log(s) from earlier runs
+[22:21:04] Only turn 216 is autosaved this run (AutoSaveInterval = 216; put back when the game has closed)
+[22:21:04] Keeping the PC and screen awake until the game is done (power settings unchanged)
+[22:21:04] Starting the game with the mod: mod="\WWII in the Pacific+"
+[22:21:04] Nobody needs to touch the game: it will press PLAY NOW! and start the scenario (seat: Japan)
+[22:21:20] Pressed PLAY NOW!
+[22:21:30] Pressed PLAY NOW!
+[22:21:35] Mod ini put back
+[22:21:35] Status: started 22 216 as Japanese Empire seed 2018366686
+[22:21:35] Autosave: AutoSave_Initial_AD-1941-Early December.CivBeyondSwordSave
+[22:24:06] Status: save 32 checkpoint
+[22:25:26] Status: save 42 checkpoint
+[22:26:47] Status: save 52 checkpoint
+[22:28:32] Status: save 62 checkpoint
+[22:30:43] Status: save 72 checkpoint
+[22:33:44] Status: save 82 checkpoint
+[22:36:55] Status: save 92 checkpoint
+[22:41:46] Status: save 102 checkpoint
+[22:47:53] Status: save 112 checkpoint
+[22:55:40] Status: save 122 checkpoint
+[23:06:18] Status: save 132 checkpoint
+[23:18:42] Status: save 142 checkpoint
+[23:33:01] Status: save 152 checkpoint
+[23:51:41] Status: save 162 checkpoint
+[00:10:37] Status: save 172 checkpoint
+[00:32:48] Status: save 182 checkpoint
+[01:03:18] Status: save 192 checkpoint
+[01:31:57] Status: save 202 checkpoint
+[02:03:47] Status: save 212 checkpoint
+[02:15:31] Status: save 215 checkpoint
+[02:19:57] Status: done 216
+[02:19:57] Run ended (done); waiting for the mod's final save
+[02:20:57] Asked the mod for a save of the game as it is now
+WARNING: The mod's final save did not come within 10 minutes.
+[02:29:58] Autoplay reached turn 216; waiting for its autosave
+[02:30:01] Closing the game (process 41312)
+[02:30:06] PC may sleep again as set in Windows
+[02:30:06] CivilizationIV.ini put back (autosave and full-screen settings as before)
+[02:30:06] Final save: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\Claude Autorun T22-T216 2026-12-19 2221.CivBeyondSwordSave
+[02:30:07] Summary: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\2026-12-19 2221 T22-T216\summary.md
+[02:30:07] Result: done. Run folder: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\2026-12-19 2221 T22-T216

@@ -1,0 +1,229 @@
+[466934.688] turn 44 lay player 2 ENGLAND: UNIT_TRANSPORT "Transport" at 100,44 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[466937.906] turn 45 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 12,57 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[466992.719] turn 51 lay player 0 JAPAN: UNIT_TRANSPORT "Transport" at 112,37 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[467372.594] turn 79 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 52,35 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[467588.688] turn 91 lay player 0 JAPAN: UNIT_TRANSPORT "Transport" at 114,37 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[467645.688] turn 93 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 51,39 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[468767.000] turn 122 lay player 5 RUSSIA: UNIT_TRANSPORT "Transport" at 94,52 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[468778.625] turn 123 hit player 0 JAPAN: UNIT_DESTROYER_2 "27 Kuchikukantai (Destroyer II)" at 94,52 waters player 0 JAPAN | damage 10 | health 64 of 100 | sunk 0 | laid by team 5: player 5 RUSSIA
+[469593.938] turn 134 hit player 2 ENGLAND: UNIT_DESTROYER_2 "46th Destroyer Flotilla (Destroyer II)" at 12,57 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[472326.031] turn 164 hit player 2 ENGLAND: UNIT_DESTROYER_2 "62nd Destroyer Flotilla (Destroyer II)" at 12,57 waters player 6 INDIA | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[472419.781] turn 165 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 30,55 waters player 8 KHMER | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[472523.594] turn 166 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,47 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[472551.813] turn 166 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[472604.031] turn 167 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,51 waters player 8 KHMER | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[472647.750] turn 167 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[472710.750] turn 168 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,47 waters player 0 JAPAN | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[472771.813] turn 168 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[472774.750] turn 168 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[472828.031] turn 169 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,46 waters player 0 JAPAN | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[472828.281] turn 169 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,50 waters player 8 KHMER | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[472828.500] turn 169 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 26,57 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[472942.781] turn 170 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[472942.781] turn 170 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,50 waters player 8 KHMER | by aircraft | dropped 3 armed 2 | mines 2 -> 4
+[472942.813] turn 170 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 30,55 waters player 8 KHMER | by aircraft | dropped 3 armed 3 | mines 3 -> 5
+[472942.813] turn 170 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,51 waters player 8 KHMER | by aircraft | dropped 3 armed 3 | mines 3 -> 5
+[473087.969] turn 170 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473119.531] turn 171 hit player 0 JAPAN: UNIT_DESTROYER_2 "82 Kuchikukantai (Destroyer II)" at 27,51 waters player 8 KHMER | damage 10 | health 62 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473161.313] turn 171 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 26,57 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 3 -> 5
+[473236.781] turn 172 hit player 0 JAPAN: UNIT_DESTROYER_2 "83 Kuchikukantai (Destroyer II)" at 28,47 waters player 0 JAPAN | damage 10 | health 34 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473344.531] turn 173 hit player 0 JAPAN: UNIT_DESTROYER_2 "83 Kuchikukantai (Destroyer II)" at 28,46 waters player 0 JAPAN | damage 10 | health 24 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473398.969] turn 173 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 35,44 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[473399.000] turn 173 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 27,50 waters player 8 KHMER | by aircraft | dropped 3 armed 2 | mines 4 -> 5
+[473594.063] turn 174 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473597.375] turn 174 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473600.656] turn 174 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473673.406] turn 175 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 33,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[473803.281] turn 176 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 29,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[473892.281] turn 176 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_TRANSPORT "Transport" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_TRANSPORT "Transport" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_TRANSPORT "Transport" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_TRANSPORT "Transport" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_SHOKAKU "IJN Zuikaku (Shokaku-class Carrier)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_SHOKAKU "IJN Shokaku (Shokaku-class Carrier)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_SORYU "IJN Soryu (Soryu-class Carrier)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_SORYU "IJN Kaga (Soryu-class Carrier)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_SORYU "IJN Akagi (Soryu-class Carrier)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_SORYU "IJN Hiryu (Soryu-class Carrier)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_CRUISER_2 "IJN Chikuma (Cruiser II)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_CRUISER_2 "IJN Akashi (Cruiser II)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_CRUISER_2 "IJN Aoba (Cruiser II)" at 26,57 waters player 0 JAPAN | damage 15 | health 85 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_DESTROYER_2 "64 Kuchikukantai (Destroyer II)" at 26,57 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_DESTROYER_2 "62 Kuchikukantai (Destroyer II)" at 26,57 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_DESTROYER_2 "70 Kuchikukantai (Destroyer II)" at 26,57 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_DESTROYER_2 "63 Kuchikukantai (Destroyer II)" at 26,57 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_DESTROYER_2 "17 Kuchikukantai (Destroyer II)" at 26,57 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473919.156] turn 177 hit player 0 JAPAN: UNIT_YAMATO "IJN Suwo (Yamato-class Battleship)" at 26,57 waters player 0 JAPAN | damage 15 | health 59 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[473993.594] turn 177 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 91 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474062.188] turn 178 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[474133.688] turn 178 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474142.656] turn 179 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 36,37 waters player 4 NETHERLANDS | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[474208.500] turn 179 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[474275.844] turn 179 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474279.438] turn 179 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474291.281] turn 180 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 34,37 waters player 4 NETHERLANDS | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[474309.188] turn 180 hit player 0 JAPAN: UNIT_DESTROYER_2 "86 Kuchikukantai (Destroyer II)" at 51,39 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474309.219] turn 180 hit player 0 JAPAN: UNIT_DESTROYER_2 "86 Kuchikukantai (Destroyer II)" at 52,35 waters player 0 JAPAN | damage 10 | health 66 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474410.313] turn 181 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 35,37 waters player 4 NETHERLANDS | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[474510.594] turn 181 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 64,75 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[474544.750] turn 181 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 91 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474626.000] turn 182 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,49 waters player 8 KHMER | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[474664.781] turn 182 hit player 4 NETHERLANDS: UNIT_DESTROYER_2 "Destroyer II" at 35,37 waters player 4 NETHERLANDS | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[474669.281] turn 182 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 59,76 waters player 0 JAPAN | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[474709.875] turn 182 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474713.781] turn 182 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474737.000] turn 183 hit player 0 JAPAN: UNIT_DESTROYER_2 "70 Kuchikukantai (Destroyer II)" at 27,50 waters player 8 KHMER | damage 10 | health 38 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474737.000] turn 183 hit player 0 JAPAN: UNIT_DESTROYER_2 "70 Kuchikukantai (Destroyer II)" at 28,49 waters player 8 KHMER | damage 10 | health 28 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474741.094] turn 183 hit player 0 JAPAN: UNIT_DESTROYER_2 "17 Kuchikukantai (Destroyer II)" at 27,47 waters player 0 JAPAN | damage 10 | health 37 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474741.125] turn 183 hit player 0 JAPAN: UNIT_DESTROYER_2 "64 Kuchikukantai (Destroyer II)" at 27,50 waters player 8 KHMER | damage 10 | health 31 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474741.125] turn 183 hit player 0 JAPAN: UNIT_DESTROYER_2 "64 Kuchikukantai (Destroyer II)" at 28,49 waters player 8 KHMER | damage 10 | health 21 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474806.156] turn 183 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 32,53 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[474806.406] turn 183 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 32,52 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[474856.469] turn 183 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 58,78 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[474881.844] turn 183 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474920.781] turn 184 hit player 0 JAPAN: UNIT_DESTROYER_2 "86 Kuchikukantai (Destroyer II)" at 52,35 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[474930.844] turn 184 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 64,75 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[474967.313] turn 184 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,49 waters player 8 KHMER | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[475001.313] turn 184 lay player 2 ENGLAND: UNIT_TRANSPORT "Transport" at 23,59 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[475036.438] turn 184 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 60,78 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[475071.188] turn 184 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475184.500] turn 185 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,44 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[475251.469] turn 185 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475279.156] turn 186 hit player 0 JAPAN: UNIT_DESTROYER_2 "17 Kuchikukantai (Destroyer II)" at 28,46 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475279.156] turn 186 hit player 0 JAPAN: UNIT_DESTROYER_2 "17 Kuchikukantai (Destroyer II)" at 33,42 waters player 0 JAPAN | damage 10 | health 80 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475279.156] turn 186 hit player 0 JAPAN: UNIT_DESTROYER_2 "17 Kuchikukantai (Destroyer II)" at 34,42 waters player 0 JAPAN | damage 10 | health 70 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475313.375] turn 186 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 33,43 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[475313.375] turn 186 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,46 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 2 -> 5
+[475358.469] turn 186 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 63,75 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[475358.750] turn 186 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 58,77 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[475389.813] turn 186 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475474.406] turn 187 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,47 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 2 -> 5
+[475483.219] turn 187 hit player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 35,37 waters player 4 NETHERLANDS | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[475483.219] turn 187 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 35,37 waters player 4 NETHERLANDS | removed 2 | mines 4 -> 2 | laid by team 0: player 0 JAPAN
+[475542.625] turn 187 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 67,77 waters player 0 JAPAN | by aircraft | dropped 5 armed 1 | mines 0 -> 1
+[475542.844] turn 187 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 56,74 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[475579.719] turn 187 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475656.063] turn 188 sweep player 1 AMERICA: UNIT_DESTROYER_2 "19th Destroyer Division (Destroyer II)" at 64,75 waters player 0 JAPAN | removed 2 | mines 4 -> 2 | laid by team 5: player 5 RUSSIA
+[475682.625] turn 188 hit player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 35,37 waters player 4 NETHERLANDS | damage 10 | health 80 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[475688.906] turn 188 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 35,37 waters player 4 NETHERLANDS | removed 2 | mines 2 -> 0 | laid by team 0: player 0 JAPAN
+[475721.625] turn 188 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 59,78 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[475757.438] turn 188 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 91 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475834.406] turn 189 sweep player 1 AMERICA: UNIT_DESTROYER_2 "19th Destroyer Division (Destroyer II)" at 64,75 waters player 0 JAPAN | removed 2 | mines 2 -> 0 | laid by team 5: player 5 RUSSIA
+[475873.125] turn 189 hit player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 34,37 waters player 4 NETHERLANDS | damage 10 | health 70 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[475873.125] turn 189 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 34,37 waters player 4 NETHERLANDS | removed 2 | mines 3 -> 1 | laid by team 0: player 0 JAPAN
+[475901.125] turn 189 hit player 2 ENGLAND: UNIT_DESTROYER_2 "66th Destroyer Flotilla (Destroyer II)" at 34,37 waters player 4 NETHERLANDS | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[475961.406] turn 189 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475965.844] turn 189 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[475998.469] turn 190 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 58,78 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[476061.313] turn 190 hit player 2 ENGLAND: UNIT_DESTROYER_2 "66th Destroyer Flotilla (Destroyer II)" at 34,37 waters player 4 NETHERLANDS | damage 10 | health 80 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[476061.313] turn 190 hit player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 34,37 waters player 4 NETHERLANDS | damage 10 | health 60 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[476061.563] turn 190 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 32,52 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 3 -> 5
+[476061.563] turn 190 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,49 waters player 8 KHMER | by aircraft | dropped 5 armed 4 | mines 3 -> 5
+[476071.844] turn 190 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "64th Destroyer Flotilla (Destroyer II)" at 34,37 waters player 4 NETHERLANDS | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[476071.844] turn 190 hit player 2 ENGLAND: UNIT_DESTROYER_2 "66th Destroyer Flotilla (Destroyer II)" at 36,37 waters player 4 NETHERLANDS | damage 10 | health 70 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[476071.844] turn 190 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "66th Destroyer Flotilla (Destroyer II)" at 36,37 waters player 4 NETHERLANDS | removed 2 | mines 4 -> 2 | laid by team 0: player 0 JAPAN
+[476140.094] turn 190 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 62,75 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[476174.281] turn 190 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 83 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[476280.281] turn 191 hit player 2 ENGLAND: UNIT_DESTROYER_2 "66th Destroyer Flotilla (Destroyer II)" at 36,37 waters player 4 NETHERLANDS | damage 10 | health 60 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[476280.750] turn 191 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,44 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 4 -> 5
+[476281.719] turn 191 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "66th Destroyer Flotilla (Destroyer II)" at 36,37 waters player 4 NETHERLANDS | removed 2 | mines 2 -> 0 | laid by team 0: player 0 JAPAN
+[476372.406] turn 191 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[476468.063] turn 192 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,47 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[476553.031] turn 193 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 59,86 waters player 5 RUSSIA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[476559.781] turn 193 hit player 0 JAPAN: UNIT_DESTROYER_2 "89 Kuchikukantai (Destroyer II)" at 62,75 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 5: player 5 RUSSIA
+[476598.594] turn 193 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,49 waters player 8 KHMER | by aircraft | dropped 5 armed 3 | mines 4 -> 5
+[476598.594] turn 193 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[476727.344] turn 194 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[476732.313] turn 194 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 58,78 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[476811.000] turn 194 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 29,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 4 -> 5
+[476811.000] turn 194 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[476925.250] turn 195 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[476930.031] turn 195 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 58,78 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[476996.594] turn 195 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "67th Destroyer Flotilla (Destroyer II)" at 56,74 waters player 0 JAPAN | removed 2 | mines 4 -> 2 | laid by team 5: player 5 RUSSIA
+[476996.813] turn 195 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "65th Destroyer Flotilla (Destroyer II)" at 56,74 waters player 0 JAPAN | removed 2 | mines 2 -> 0 | laid by team 5: player 5 RUSSIA
+[477073.656] turn 195 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477078.781] turn 195 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 77 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477099.438] turn 196 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[477109.375] turn 196 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 58,78 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[477173.406] turn 196 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 33,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[477231.688] turn 196 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477252.563] turn 197 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[477257.438] turn 197 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 62,75 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[477262.406] turn 197 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 58,78 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[477370.000] turn 197 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[477412.406] turn 197 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 55,34 waters player 0 JAPAN | by ship | dropped 1 armed 0 | mines 0 -> 0
+[477413.781] turn 197 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 92 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477446.719] turn 198 hit player 0 JAPAN: UNIT_DESTROYER_2 "90 Kuchikukantai (Destroyer II)" at 62,75 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 5: player 5 RUSSIA
+[477590.844] turn 198 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 96 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477612.594] turn 199 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[477749.625] turn 199 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477767.375] turn 200 hit player 0 JAPAN: UNIT_DESTROYER_2 "91 Kuchikukantai (Destroyer II)" at 62,75 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 5: player 5 RUSSIA
+[477781.188] turn 200 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 78,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[477781.438] turn 200 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 78,39 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[477828.125] turn 200 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 79,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[477908.094] turn 200 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 91 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[477981.906] turn 201 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 80,97 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[477982.125] turn 201 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 80,94 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478091.094] turn 201 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[478122.375] turn 202 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[478151.625] turn 202 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 92,29 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478179.594] turn 202 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 91,27 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[478275.031] turn 203 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[478286.063] turn 203 hit player 0 JAPAN: UNIT_DESTROYER_2 "92 Kuchikukantai (Destroyer II)" at 67,77 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 5: player 5 RUSSIA
+[478304.594] turn 203 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 93,29 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478304.813] turn 203 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 92,27 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[478305.000] turn 203 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 91,28 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478456.125] turn 204 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[478491.438] turn 204 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 77,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[478491.750] turn 204 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 79,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478648.406] turn 205 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[478682.750] turn 205 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 93,28 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478682.938] turn 205 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 91,29 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[478835.406] turn 206 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[478955.156] turn 206 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 77,39 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[479043.406] turn 207 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479049.000] turn 207 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479195.594] turn 207 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[479223.813] turn 208 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479229.125] turn 208 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479240.156] turn 208 hit player 0 JAPAN: UNIT_DESTROYER_2 "93 Kuchikukantai (Destroyer II)" at 63,75 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 5: player 5 RUSSIA
+[479297.469] turn 208 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 67,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[479297.656] turn 208 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 79,50 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[479396.625] turn 208 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 57,76 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[479403.906] turn 208 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 93 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[479439.563] turn 209 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479445.219] turn 209 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479488.719] turn 209 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 91,27 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 3 -> 5
+[479488.719] turn 209 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 91,29 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[479488.969] turn 209 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 68,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[479597.344] turn 209 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 27,51 waters player 8 KHMER | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[479615.094] turn 210 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479620.875] turn 210 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479651.781] turn 210 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 92,29 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 4 -> 5
+[479652.063] turn 210 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 37,58 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[479811.750] turn 210 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 56,76 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[479812.281] turn 210 sweep player 5 RUSSIA: UNIT_DESTROYER_2 "1. Flotiliya Esmintsev (Destroyer II)" at 37,58 waters player 0 JAPAN | removed 2 | mines 5 -> 3 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[479839.094] turn 211 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[479869.531] turn 211 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 91,28 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 4 -> 5
+[479869.719] turn 211 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 68,40 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[479869.906] turn 211 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 79,49 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[479990.500] turn 211 sweep player 5 RUSSIA: UNIT_DESTROYER_2 "1. Flotiliya Esmintsev (Destroyer II)" at 37,58 waters player 0 JAPAN | removed 2 | mines 3 -> 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[480037.594] turn 212 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[480058.000] turn 212 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 93,28 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 4 -> 5
+[480058.250] turn 212 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 66,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[480117.563] turn 212 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 49,37 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[480238.625] turn 212 sweep player 5 RUSSIA: UNIT_DESTROYER_2 "1. Flotiliya Esmintsev (Destroyer II)" at 37,58 waters player 0 JAPAN | removed 1 | mines 1 -> 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[480258.094] turn 213 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[480263.938] turn 213 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[480306.094] turn 213 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 93,29 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 4 -> 5
+[480464.281] turn 213 lay player 5 RUSSIA: UNIT_HEAVY_BOMBER "Bomber III" at 56,75 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[480483.781] turn 214 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 67,77 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[480489.469] turn 214 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[480532.750] turn 214 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 79,48 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[480532.938] turn 214 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 78,50 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[480533.156] turn 214 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 77,48 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[480663.375] turn 214 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 32,52 waters player 0 JAPAN | damage 49 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[480719.875] turn 215 hit player 0 JAPAN: UNIT_WORKBOAT "Merchant Ship" at 59,76 waters player 0 JAPAN | damage 100 | health 0 of 100 | sunk 1 | laid by team 5: player 5 RUSSIA
+[480785.125] turn 215 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 78,48 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[480931.063] turn 215 lay player 5 RUSSIA: UNIT_TRANSPORT "Transport" at 92,26 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1

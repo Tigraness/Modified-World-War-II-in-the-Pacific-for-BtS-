@@ -1,0 +1,32 @@
+[466659.921] DBG: CIV Init
+[466659.921] VERSION: App: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword\Civ4BeyondSword.exe
+[466659.921] VERSION: Build: Thu May 14 10:17:10 2009
+[466659.921] VERSION: 3.1.9.0 (128100)
+[466661.593] VERSION: Mod Loaded: Mods\WWII in the Pacific+\
+[466661.593] DBG: FILE Cat Init
+[466662.484] DBG: Game Init
+[466662.500] DBG: Multiplayer Init BEGIN
+[466663.781] DBG: Multiplayer Init END
+[466663.781] DBG: Audio Init
+[466664.625] DBG: ArtFileMgr Init
+[466664.625] DBG: Python Init
+[466666.734] VERSION: CIV Version: 319
+[466666.734] VERSION: Minimum Version: 0
+[466666.734] VERSION: Save Version: 302
+[466666.734] DBG: Input Init
+[466666.734] DBG: Engine Init
+[466667.203] DBG: Checking available screen resolution
+[466667.906] DBG: Validating screen resolution
+[466667.906] DBG: Creating rendererer
+[466668.938] DBG: Engine: renderer Initialized
+[466668.938] DBG: Engine: Shaders Initialized
+[466669.094] DBG: Engine: Scene Lights Initialized
+[466669.094] DBG: Music Start
+[466669.125] DBG: Font Init
+[466669.125] DBG: Begin MenuManager
+[466669.156] DBG: Total Frame MS: 9799.0  FPS: 000  Min:000 Max:000 Avg:000  SampleFilter:10.000000
+ Time   :   Ave  :  Min% :  Max% : Num : Profile Name
+-----------------------------------------------------
+--------------------------------------------------
+[466676.750] DBG: Engine: Camera Initialized
+[466682.813] DBG: SyncRandSeed is 466671171, MapRandSeed is 466671171

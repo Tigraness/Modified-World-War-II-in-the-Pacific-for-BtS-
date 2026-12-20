@@ -1,0 +1,10 @@
+request=turn=216; seed=2018366686; final=C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\autorun-work\Autorun 2026-12-19 222104.CivBeyondSwordSave; stop=futuretech
+seed=2018366686
+result=done
+fromTurn=22
+doneTurn=216
+finalSave=AutoSave_AD-1950-Early January.CivBeyondSwordSave
+finalTurn=216
+finalFrom=autosave
+started=2026-12-19T22:21:04
+ended=2026-12-20T02:30:06

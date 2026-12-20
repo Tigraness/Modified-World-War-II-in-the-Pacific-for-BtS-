@@ -1,0 +1,22 @@
+[467244.656] turn 72: Sacramento starts the Atomic Research Complex
+[467258.938] turn 73: Sacramento starts the Atomic Research Complex
+[467276.031] turn 74: US research goes straight for TECH_FISSION, now TECH_FISSION
+[467393.281] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=100000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[467585.625] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[467611.719] turn 92: Portland starts the Nuclear Reactor
+[467637.500] turn 93: US research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[467862.469] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[468217.531] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[468348.031] turn 114: Spokane starts the Manhattan Project
+[468395.281] turn 115: US research goes straight for TECH_STRATEGIC_BOMBING, now TECH_WW2_TOTAL_MOBILIZATION
+[468666.250] turn 120: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_WW2_TOTAL_MOBILIZATION | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[469278.938] turn 130: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_SUPERCHARGED_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[470060.844] turn 140: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_STRATEGIC_BOMBING | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[470218.969] turn 143: Sacramento starts a nuclear bomber
+[470868.625] turn 150: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_MECHANIZED_WAVE | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[471905.438] turn 160: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_WW2_AERIAL_MINING | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[473097.063] turn 170: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_STEAM_CATAPULTS | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[474408.344] turn 180: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_JET_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[476184.094] turn 190: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[477918.625] turn 200: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[479827.250] turn 210: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 2 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
