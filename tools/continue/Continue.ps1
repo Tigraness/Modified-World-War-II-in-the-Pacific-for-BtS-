@@ -178,6 +178,12 @@ function Start-ModLoad([string]$SavePath) {
     } finally {
         Restore-ModStart
         foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
+        # the throwaway game's own first autosave (empty map, a few KB) is of no use: removed
+        foreach ($f in @(Get-ChildItem -LiteralPath $AutoDir -Filter 'AutoSave_Initial_*.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
+                Where-Object { $_.LastWriteTime -ge $t0 -and $_.Length -lt 100KB })) {
+            Remove-Item -LiteralPath $f.FullName -ErrorAction SilentlyContinue
+            Write-Log ('removed the throwaway autosave ' + $f.Name)
+        }
         Write-Log 'done'
     }
 }
@@ -230,6 +236,10 @@ try {
     foreach ($s in $saves) {
         $inRun = $false
         foreach ($w in $windows) { if ($s.LastWriteTime -ge $w.From -and $s.LastWriteTime -le $w.To) { $inRun = $true; break } }
+        # 20 Dec 2026: the throwaway game of a load (Continue, Open-Save, an autorun from a save) leaves a tiny
+        # AutoSave_Initial (3 KB, AD-0001) of an empty map; Continue picked one and Tigran was "defeated" at once.
+        # A real save of this mod is over 500 KB.
+        if ($s.Length -lt 100KB) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (too small to be a real game: a throwaway start)"; continue }
         $ours = $false
         try { $ours = Test-OurSave $s.FullName $ModName } catch { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (could not be read)"; continue }
         if (-not $ours) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (another mod or the plain game)"; continue }
