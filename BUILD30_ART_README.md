@@ -84,3 +84,17 @@ Suggested entry (fScale 0.10 is about 125 x 106 units, a bit larger than the Pil
 			<ActionSound>AS3D_UN_TRANSPORT_FORT</ActionSound>
 		</UnitArtInfo>
 ```
+
+## Plague (Biological Weapons Program, build 30 item 5)
+The project and its hidden BUILDING_PLAGUE are not in the XML yet; this is the art, ready to wire.
+- Assets/Art/Structures/Buildings/Plague/Plague.NIF with grystrkcyl.tga, gryghostcyl.tga, lgskull2.dds - the skull
+  over an infected city: two camera-facing discs with scrolling textures, additive glow (very light: 2 meshes,
+  no particles). Art define ART_DEF_BUILDING_PLAGUE is in CIV4ArtDefines_Building.xml (DoC's scale: LSYSTEM_2x2,
+  fScale 7, fInterfaceScale 0.07). Give the hidden BUILDING_PLAGUE that ArtDefineTag and the skull shows over the city.
+- Assets/Art/Interface/Buttons/Buildings/Plague.dds - button (64x64 DXT3, 7 mipmaps): DoC's skull (lgskull2.dds) on a
+  dark green glow. Use it for the project's <Button> and for BUILDING_PLAGUE.
+- Sound: AS2D_PLAGUE is already defined in Audio2DScripts.xml (SND_PLAGUE -> Sounds/Plague); the file is not in this
+  repo, so it comes from the base game. Check it plays on the PC.
+- Credits: Leoreth's Dawn of Civilization (Plague setup and these files). The NIF's node names (towerofnecromancy,
+  corpselight_redskull) point to Fall from Heaven II effects as the original source; DoC's credits do not name the
+  author.
