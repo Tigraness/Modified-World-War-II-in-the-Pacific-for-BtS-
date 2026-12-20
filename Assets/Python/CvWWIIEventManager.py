@@ -24,6 +24,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
+import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
 	
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -2309,6 +2310,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				eTrigger = gc.getInfoTypeForString(szTrigger)
 				if eTrigger >= 0:
 					gc.getPlayer(iNewOwner).trigger(eTrigger)
+		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings
+		try:
+			WW2Surrender.onCityAcquired(iNewOwner, pCity)
+		except:
+			import traceback
+			traceback.print_exc()
 
 
 	def ww2AnarchyBase(self, pPlayer):
@@ -2330,6 +2337,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			CvUtil.pyPrint("WW2 turn %d: player %d changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtBegin[iPlayer] = iTimer
 		self.ww2DesertAttrition(iGameTurn, pPlayer)
+		# Build 30: the coup anarchy after Japan refuses to surrender runs its full length
+		try:
+			WW2Surrender.onBeginPlayerTurn(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def ww2DesertAttrition(self, iGameTurn, pPlayer):
 		'Build 29 (Tigran, 17 Dec 2026): desert has no feature, and the game\'s per-turn damage (Jungle 10%) only works on features. Once per player turn, each land combat unit of this player standing on desert outside a city, and not carried, loses 5% health (heat and thirst), like the Jungle damage; a unit can die of it. Units are listed first and damaged after, as one may die. Cost: one pass over the player\'s units.'
@@ -2362,6 +2375,20 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlayer.changeAnarchyTurns(1)
 			CvUtil.pyPrint("WW2 turn %d: player %d (AI) changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtEnd[iPlayer] = pPlayer.getRevolutionTimer()
+		try:
+			WW2Surrender.onEndPlayerTurn(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def onGoldenAge(self, argsList):
+		'Golden Age. Build 30: a golden age wipes anarchy, so the coup anarchy is put back at once (WW2Surrender)'
+		self.parent.onGoldenAge(self, argsList)
+		try:
+			WW2Surrender.onGoldenAge(argsList[0])
+		except:
+			import traceback
+			traceback.print_exc()
 
 
 
@@ -2375,6 +2402,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		infoUnit = unit.getUnitClassType()
 		iCivilizationType = player.player.getCivilizationType()
 		iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, unit.getUnitType())
+
+		# Build 30: count the atomic bombs the USA and Britain build (Japanese Surrender event)
+		try:
+			WW2Surrender.onBombBuilt(unit)
+		except:
+			import traceback
+			traceback.print_exc()
 
 		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
 		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_RECON_PLANE") and gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:

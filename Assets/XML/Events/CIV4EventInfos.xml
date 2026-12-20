@@ -8611,7 +8611,9 @@
 			<Type>EVENT_JAPANESE_SURRENDER_2</Type>
 			<Description>TXT_KEY_EVENT_JAPANESE_SURRENDER_2</Description>
 			<LocalInfoText/>
-			<WorldNewsTexts/>
+			<WorldNewsTexts>
+				<Text>TXT_KEY_EVENTTRIGGER_JAPANESE_REFUSAL</Text>
+			</WorldNewsTexts>
 			<OtherPlayerPopup/>
 			<QuestFailText/>
 			<bQuest>0</bQuest>
@@ -8651,7 +8653,7 @@
 			<BuildingExtraCommerces/>
 			<BuildingExtraHappies/>
 			<BuildingExtraHealths/>
-			<iHappy>-5</iHappy>
+			<iHappy>0</iHappy>
 			<iHealth>0</iHealth>
 			<iHurryAnger>0</iHurryAnger>
 			<iHappyTurns>0</iHappyTurns>
@@ -8682,10 +8684,10 @@
 			<AdditionalEvents/>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyJapaneseRefusal</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpJapaneseRefusal</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>100</iAIValue>
 		</EventInfo>

@@ -10,6 +10,7 @@
 # No other modules should import this
 #
 import CvUtil
+import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
 from CvPythonExtensions import *
 
 gc = CyGlobalContext()
@@ -7893,6 +7894,10 @@ def canTriggerJapaneseSurrender(argsList):
 	if gc.getGame().getGameTurn() < 110:
 		return false
 
+	# Build 30: never again once Japan has refused (the trigger is not recurring either)
+	if WW2Surrender.isRegime():
+		return false
+
 	# Japan cannot control Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, or Pearl Harbor
 	if (gc.getMap().plot(55,68).getPlotCity().getOwner() == 0) or (gc.getMap().plot(68,67).getPlotCity().getOwner() == 0) or (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0) or (gc.getMap().plot(49,55).getPlotCity().getOwner() == 0) or (gc.getMap().plot(26,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(17,63).getPlotCity().getOwner() == 0) or (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0) or (gc.getMap().plot(125,63).getPlotCity().getOwner() == 0):
 		return false
@@ -7908,12 +7913,9 @@ def canTriggerJapaneseSurrender(argsList):
 	if (player.getUnitClassCount(iCarrier) + player.getUnitClassCount(iCarrier2) + player.getUnitClassCount(iCarrier3) + player.getUnitClassCount(iBattleship) + player.getUnitClassCount(iBattleship2) + player.getUnitClassCount(iBattleship3)) > 5:
 		return false
 
-	# Little Boy and Fat Man
-	USplayer = gc.getPlayer(1)
-	CWplayer = gc.getPlayer(2)
-
-	iAtomicBomb = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ATOMIC')
-	if USplayer.getUnitClassCount(iAtomicBomb) + CWplayer.getUnitClassCount(iAtomicBomb) < 2:
+	# Little Boy and Fat Man. Build 30 fix: bombs built or dropped count too (a dropped bomb is used up, so
+	# counting live bombs alone stopped the event after the drops; Dec 18 2026 run: 6 dropped, 4 destroyed)
+	if WW2Surrender.countAtomicBombs() < 2:
 		return false
 
 	return true
@@ -7934,6 +7936,20 @@ def getHelpJapaneseSurrender(argsList):
 	szHelp = localText.getText("TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_1", ())
 
 	return szHelp
+
+
+def applyJapaneseRefusal(argsList):
+	'Build 30 (Tigran, 20 Dec 2026): refusing means the Kyujo incident succeeded. WW2Surrender.py has the rules.'
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	WW2Surrender.applyRefusal(kTriggeredData.ePlayer)
+
+
+def getHelpJapaneseRefusal(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	return localText.getText("TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_2", (WW2Surrender.COUP_ANARCHY_TURNS, ))
 
 
 
