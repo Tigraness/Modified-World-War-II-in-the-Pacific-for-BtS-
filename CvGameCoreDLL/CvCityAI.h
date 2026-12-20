@@ -172,6 +172,7 @@ protected:
 	bool AI_chooseBuilding(int iFocusFlags = 0, int iMaxTurns = MAX_INT, int iMinThreshold = 0);
 	bool AI_chooseProject();
 	bool AI_ww2ChooseNuclear(); // WW2 build 27: the US nuclear project
+	bool AI_ww2ChoosePlague(); // WW2 build 30: the Plague project (CvWW2Plague.cpp)
 	bool AI_chooseProcess(CommerceTypes eCommerceType = NO_COMMERCE);
 
 	bool AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseChance, UnitTypes* eBestSpreadUnit, int* iBestSpreadUnitValue);

@@ -27,6 +27,7 @@
 #include "CvPopupInfo.h"
 #include "CvArtFileMgr.h"
 #include "FVariableSystem.h"
+#include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes): bombing rule helpers                                        */
@@ -290,7 +291,8 @@ static int getWW2PopLossChance(const CvUnit* pPlane, const CvCity* pCity)
 	}
 	if (pCity != NULL && hasWW2Promotion(pPlane, "PROMOTION_BIOHAZARD"))
 	{
-		if (isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_CHINA") || isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_COMMUNIST_CHINA"))
+		// build 30: after the Plague project, against every enemy (CvWW2Plague.cpp)
+		if (isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_CHINA") || isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_COMMUNIST_CHINA") || hasWW2PlagueWeapon(pPlane->getTeam()))
 		{
 			iChance += getWW2Define("WW2_BIOHAZARD_POP_LOSS_BONUS", 20);
 		}
@@ -5133,6 +5135,8 @@ bool CvUnit::airBomb(int iX, int iY)
 			else
 			{
 				// Dale - AB: AI Bombing START
+				// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
+				doWW2PlagueBiohazardRaid(this, pCity);
 				if(pCity->getPopulation() > 1)
 				{
 					if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -14597,6 +14601,8 @@ bool CvUnit::airBomb2(int iX, int iY)
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2FAIL", pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			}
+			// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
+			doWW2PlagueBiohazardRaid(this, pCity);
 			if(pCity->getPopulation() > 1)
 			{
 				if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -14806,6 +14812,8 @@ bool CvUnit::airBomb3(int iX, int iY)
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 		}
 
+		// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
+		doWW2PlagueBiohazardRaid(this, pCity);
 		if (pCity->getPopulation() > 1)
 		{
 			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -15071,6 +15079,8 @@ bool CvUnit::airBomb4(int iX, int iY)
 	}
 
 	// Stray bombs: a port raid on a city can kill civilians, whether or not a ship was hit.
+	// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
+	doWW2PlagueBiohazardRaid(this, pCity);
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
 		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -15596,6 +15606,8 @@ bool CvUnit::airBomb5(int iX, int iY)
 			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB5FAIL", pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 		}
+		// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
+		doWW2PlagueBiohazardRaid(this, pCity);
 		if(pCity->getPopulation() > 1)
 		{
 			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -15868,6 +15880,8 @@ bool CvUnit::airBomb6(int iX, int iY)
 		logWW2AirRaid(this, pPlot, "hangar", "no target", NULL, 0); // build 23
 	}
 
+	// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
+	doWW2PlagueBiohazardRaid(this, pCity);
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
 		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))

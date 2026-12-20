@@ -27,6 +27,7 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
 #include "FVariableSystem.h"
+#include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 // Public Functions...
 
@@ -2192,6 +2193,13 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 	}
 
 	if (!(GET_PLAYER(getOwnerINLINE()).canCreate(eProject, bContinue, bTestVisible)))
+	{
+		return false;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 30): the Plague project only in a city with Chinese Manpower
+	// (shown greyed out elsewhere, with the requirement in its help text)
+	if (!bTestVisible && eProject == getWW2PlagueProject() && !canWW2PlagueProjectCity(this))
 	{
 		return false;
 	}
@@ -11023,6 +11031,12 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			CvEventReporter::getInstance().projectBuilt(this, eCreateProject);
 
 			GET_TEAM(getTeam()).changeProjectCount(eCreateProject, 1);
+
+			// WWII in the Pacific+ (Tigranes, build 30): the plague breaks out in San Diego (CvWW2Plague.cpp)
+			if (eCreateProject == getWW2PlagueProject())
+			{
+				doWW2PlagueProjectBuilt(this);
+			}
 
 			if (GC.getProjectInfo(eCreateProject).isSpaceship())
 			{

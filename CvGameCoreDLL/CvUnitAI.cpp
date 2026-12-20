@@ -21,6 +21,7 @@
 // interface uses
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
+#include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 #define FOUND_RANGE				(7)
 
@@ -20093,6 +20094,9 @@ bool CvUnitAI::AI_factoryAirbomb()
 							}
 						}
 						iValue += (pCity->getPopulation() * getWW2CivilianLossChance(pCity)) / 10;
+						// build 30: Biohazard bombers after the Plague project prefer cities that can still catch it,
+						// above all those of the most dangerous enemy (CvWW2Plague.cpp)
+						iValue += getWW2PlagueTargetValue(this, pCity);
 						iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
 
 						if (iValue > iBestValue)

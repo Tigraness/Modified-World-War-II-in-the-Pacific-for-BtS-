@@ -93,6 +93,8 @@ public:
 
 	void doTurn();
 	void doWW2Internment(); // WWII in the Pacific+ (Tigranes, build 12): PBEM house rule #2
+	int getWW2PlagueTurns() const { return m_iWW2PlagueTurns; }	// WW2 build 30: plague countdown (CvWW2Plague.cpp)
+	void setWW2PlagueTurns(int iNewValue) { m_iWW2PlagueTurns = iNewValue; }
 	void doTurnUnits();
 
 	void verifyCivics();
@@ -1152,6 +1154,7 @@ protected:
 	bool m_bStrike;
 	bool m_bHuman;
 	bool m_bWW2HumanDisabled;	// WW2 build 16, not saved
+	int m_iWW2PlagueTurns;	// WW2 build 30: plague countdown (CvWW2Plague.cpp): >0 outbreak turns left, <0 immunity turns left, 0 vulnerable. Saved.
 
 	PlayerTypes m_eID;
 	LeaderHeadTypes m_ePersonalityType;
