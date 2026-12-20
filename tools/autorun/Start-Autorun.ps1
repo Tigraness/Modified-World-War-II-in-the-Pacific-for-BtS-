@@ -116,7 +116,10 @@ param(
     # Build 29 (19 Dec 2026, Tigran: "run light autorun"): a light autorun, which may play faster than the real
     # game. Now: the Soviet army skips its turns until the USSR is at war with Japan (Soviet sleep). Without
     # -Light an autorun plays the game unchanged.
-    [switch]$Light
+    [switch]$Light,
+    # Build 30 (20 Dec 2026, Tigran: "autorun the game until anyone discovers Future tech for the first time"):
+    # the run also ends on the turn the first nation learns Future Tech; give a -TargetTurn (216 = game end) too
+    [switch]$StopAtFutureTech
 )
 
 $ErrorActionPreference = 'Stop'
@@ -260,6 +263,7 @@ if (-not $StartSave) {
 }
 if ($Test) { $Request = @($Request) + "test=$Test" }
 if ($Light) { $Request = @($Request) + 'light=1' }
+if ($StopAtFutureTech) { $Request = @($Request) + 'stop=futuretech' }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 

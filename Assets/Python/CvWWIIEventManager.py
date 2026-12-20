@@ -1457,10 +1457,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iSeed = -1
 		szTest = ""
 		self.bWW2AutorunLight = False # build 29: light=1 (-Light): a light autorun, speed-ups allowed (Soviet sleep)
+		self.bAutorunStopFuture = False # build 30: stop=futuretech (-StopAtFutureTech): end on the first Future Tech
 		for szLine in szText.splitlines():
 			szLine = szLine.strip().lower().replace(" ", "")
 			if szLine == "light=1":
 				self.bWW2AutorunLight = True
+				continue
+			if szLine == "stop=futuretech":
+				self.bAutorunStopFuture = True
 				continue
 			if szLine.startswith("test="): # build 26 patch: a test to run before the autoplay (-Test)
 				szTest = szLine[5:]
@@ -1612,6 +1616,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.ww2LogDemographics(iGameTurn, "every 50")
 		self.ww2LogAtomic(iGameTurn)
 		self.ww2LogEvents(iGameTurn)
+		# build 30 (-StopAtFutureTech): once a nation has Future Tech, the target becomes the next turn, so the
+		# run ends right below as if it had reached its target, with its final save. One look per turn.
+		if self.iAutorunTarget > 0 and getattr(self, "bAutorunStopFuture", False):
+			self.ww2AutorunFutureTechStop(iGameTurn)
 		# autorun: the DLL ends autoplay when the next turn reaches its target, and the game autosaves
 		# that turn right after this event, so say "done" now. A Ctrl+A or Pause stop lowers the target,
 		# so this also catches an autorun stopped by hand.
@@ -1624,6 +1632,26 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				# autorun final save: made on the next update, once the turn is over and the nations are back
 				if self.szAutorunSaveFile:
 					self.szAutorunSaveDue = "end"
+
+	def ww2AutorunFutureTechStop(self, iGameTurn):
+		'Build 30 (-StopAtFutureTech): ends the autorun after this turn if any nation knows Future Tech. Read only otherwise; at most one look at each team per turn.'
+		try:
+			iFuture = gc.getInfoTypeForString("TECH_FUTURE_TECH")
+			if iFuture < 0:
+				return
+			lWho = []
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if pPlayer.isAlive() and gc.getTeam(pPlayer.getTeam()).isHasTech(iFuture):
+					lWho.append(pPlayer.getCivilizationDescription(0))
+			if not lWho:
+				return
+			self.bAutorunStopFuture = False
+			CvUtil.pyPrint("WW2 autorun: first Future Tech on turn %d: %s; the run ends" % (iGameTurn, ", ".join(lWho)))
+			gc.getGame().setWW2AutoPlayTurn(iGameTurn + 1)
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def ww2AutorunSaveReset(self):
 		'Autorun final save (see WW2_AUTORUN_SAVE_ASK): nothing to save yet.'
