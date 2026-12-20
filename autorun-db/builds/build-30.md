@@ -17,3 +17,9 @@
 - Log fix found by this game: the mine log named the team leader as layer, so Commonwealth mines read "laid by player 1 AMERICA" (summary credited US with 3 hits). Fixed in 3dc3044 + c759c1e: the log now names the team and all its nations.
 - Losses: Japan 921 lost / 927 killed (Merchant Ship 142); US 206/345; CW 320/277; China 337/294.
 - US nuclear: reactor started T100, researching Atomic Bomb Design from T101 to the end; no bomb by T122.
+
+## Japanese Surrender refusal reshaped (claude/build30-wip a7df058, Dec 20 2026; no autorun yet)
+- Fight to the bitter end = the young officers' coup succeeds: 12 turns of Japanese anarchy, then a fanatic regime to the end of the game (no research, -75% gold in every city, -4 happiness on the home islands). Never offered again. Was -5 happiness.
+- Bug fix: the trigger now counts Atomic Bombs the USA + Britain built (dropped or destroyed ones too), not only live ones. Dec 18 long run (build 29): 6 dropped, 4 destroyed, so the event could stop firing.
+- AI Japan picks refusal about 1 time in 20 (AI values 100 vs 1000, random draw).
+- What to look for in a long autorun (T110+): PythonDbg.log lines "WW2 turn N: Japan refused to surrender", "coup anarchy put back" (should be rare: golden age only) and "coup anarchy over" 12 turns later; whether the surrender event fires after the US drops bombs.
