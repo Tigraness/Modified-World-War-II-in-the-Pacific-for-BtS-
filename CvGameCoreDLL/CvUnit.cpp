@@ -6666,6 +6666,17 @@ int CvUnit::getHurryProduction(const CvPlot* pPlot) const
 }
 
 
+// WWII in the Pacific+ (build 30, Tigran): the Allied POW (UNITCLASS_POW) rushes production as labour.
+bool CvUnit::isWW2PowLabour() const
+{
+	static int iWW2PowClass = -2;
+	if (iWW2PowClass == -2)
+	{
+		iWW2PowClass = GC.getInfoTypeForString("UNITCLASS_POW", true);
+	}
+	return (iWW2PowClass >= 0 && getUnitClassType() == (UnitClassTypes)iWW2PowClass);
+}
+
 bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 {
 	if (isDelayedDeath())
@@ -6683,6 +6694,18 @@ bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 	pCity = pPlot->getPlotCity();
 
 	if (pCity == NULL)
+	{
+		return false;
+	}
+
+	// WWII in the Pacific+ (build 30, Tigran): a POW rushes production only in its owner's own city, and only one POW
+	// per city per turn. Like the stock rule below, only a building can be rushed (wonders too), never a unit or project.
+	bool bWW2Pow = isWW2PowLabour();
+	if (bWW2Pow && pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+	if (bWW2Pow && !bTestVisible && pCity->isWW2PowRushedThisTurn())
 	{
 		return false;
 	}
@@ -6718,6 +6741,10 @@ bool CvUnit::hurry()
 	if (pCity != NULL)
 	{
 		pCity->changeProduction(getHurryProduction(plot()));
+		if (isWW2PowLabour())
+		{
+			pCity->setWW2PowRushedThisTurn();
+		}
 	}
 
 	if (plot()->isActiveVisible(false))

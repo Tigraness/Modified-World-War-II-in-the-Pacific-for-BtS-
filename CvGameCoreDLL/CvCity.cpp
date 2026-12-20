@@ -399,6 +399,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iBonusBadHealth = 0;
 	m_iHurryAngerTimer = 0;
 	m_iWW2TurnsCutOff = 0;
+	m_iWW2PowRushTurn = -1;
 	m_iConscriptAngerTimer = 0;
 	m_iDefyResolutionAngerTimer = 0;
 	m_iHappinessTimer = 0;
@@ -11840,6 +11841,17 @@ int CvCity::getWW2TurnsCutOff() const
 	return m_iWW2TurnsCutOff;
 }
 
+// WWII in the Pacific+ (build 30, Tigran): an Allied POW can rush production once per city per turn.
+bool CvCity::isWW2PowRushedThisTurn() const
+{
+	return (m_iWW2PowRushTurn == GC.getGameINLINE().getGameTurn());
+}
+
+void CvCity::setWW2PowRushedThisTurn()
+{
+	m_iWW2PowRushTurn = GC.getGameINLINE().getGameTurn();
+}
+
 bool CvCity::isWW2Starving() const
 {
 	return (m_iWW2TurnsCutOff > getWW2SupplyGraceTurns());
@@ -12214,13 +12226,17 @@ void CvCity::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2TurnsCutOff);
 	}
+	if (uiFlag >= 2)
+	{
+		pStream->Read(&m_iWW2PowRushTurn);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=1;	// 1: WW2 supply rule (build 13)
+	uint uiFlag=2;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12437,6 +12453,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	}
 
 	pStream->Write(m_iWW2TurnsCutOff);
+	pStream->Write(m_iWW2PowRushTurn);
 }
 
 

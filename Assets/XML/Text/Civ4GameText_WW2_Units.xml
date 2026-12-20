@@ -522,11 +522,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_STRATEGY</Tag>
-		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Laborer, with the same speed and the same builds, and has no cap. Japan also gets a POW when it captures a Laborer or Seabees of America, the Commonwealth, the Netherlands or the USSR. Whoever captures or frees a POW gets a Laborer.</English>
+		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Laborer, with the same speed and the same builds, and has no cap. A POW can also Rush Production: in its owner's own city it is used up to add 75 [ICON_PRODUCTION] to the building the city is constructing (any building, wonders included; not units or projects), one POW per city per turn. Japan also gets a POW when it captures a Laborer or Seabees of America, the Commonwealth, the Netherlands or the USSR. Whoever captures or frees a POW gets a Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_PEDIA</Tag>
 		<English>[TAB]About 140,000 Allied servicemen fell into Japanese hands in the first months of the Pacific War: British, Indian and Australian troops at Singapore in February 1942, the Dutch colonial army on Java in March, Americans and Filipinos on Bataan in April and on Corregidor in May, and smaller garrisons on Hong Kong, Guam, Wake and the islands of the Indies. Japan had signed but never ratified the 1929 Geneva Convention on prisoners of war, and its army regarded surrender as a disgrace.[PARAGRAPH:2][TAB]Prisoners were put to work across the empire. About 60,000 Allied POWs, with some 200,000 Asian labourers, built the Burma-Thailand Railway in 1942-43; more than 12,000 of the prisoners died of disease, hunger and beatings. Others were shipped to Japan in crowded 'hell ships', many of which were sunk by Allied submarines, to work in mines, docks and factories. On average about one Allied prisoner in four held by Japan died in captivity, against about one in twenty-five held by Germany and Italy.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_HURRY_PRODUCTION</Tag>
+		<English>Rush Production</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_HURRY_PRODUCTION_HELP</Tag>
+		<English>Uses this unit up to add [ICON_PRODUCTION] to the building this city is constructing. An Allied POW adds 75 [ICON_PRODUCTION], only in its owner's own city and only one POW per city per turn.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER</Tag>

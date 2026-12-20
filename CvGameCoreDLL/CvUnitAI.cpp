@@ -1632,6 +1632,11 @@ void CvUnitAI::AI_workerMove()
 		return;
 	}
 
+	if (AI_ww2PowRush())
+	{
+		return;
+	}
+
 	if (!isHuman())
 	{
 		if (plot()->getOwnerINLINE() == getOwnerINLINE())
@@ -11008,6 +11013,70 @@ bool CvUnitAI::AI_ww2PowBarracks()
 	{
 		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_CONSTRUCT, pBestCityPlot);
 	}
+	return true;
+}
+
+// WWII in the Pacific+ (build 30, Tigran): an AI POW that is not needed as a worker in its area rushes production:
+// at once if it stands in its own city building something, else it walks to the nearest own city (at most 3 turns,
+// looked at only within 6 tiles) that builds a building nobody rushed this turn and no other POW is heading for.
+// The POW is used up by the rush, so it cannot repeat; a walk is re-planned each turn. Cost: at most a path search
+// to the few own cities within 6 tiles, only while the area has more workers than it needs.
+bool CvUnitAI::AI_ww2PowRush()
+{
+	if (isHuman() || !isWW2PowLabour())
+	{
+		return false;
+	}
+
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (kPlayer.AI_totalAreaUnitAIs(area(), UNITAI_WORKER) <= kPlayer.AI_neededWorkers(area()))
+	{
+		return false;
+	}
+
+	if (canHurry(plot()))
+	{
+		getGroup()->pushMission(MISSION_HURRY);
+		return true;
+	}
+
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestCityPlot = NULL;
+	int iBestTurns = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pLoopCity->area() != area() || plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) > 6)
+		{
+			continue;
+		}
+		if (!pLoopCity->isProductionBuilding() || pLoopCity->isWW2PowRushedThisTurn() || pLoopCity->getProductionTurnsLeft() <= 2)
+		{
+			continue;
+		}
+		if (pLoopCity->plot()->isVisibleEnemyUnit(this))
+		{
+			continue;
+		}
+		if (kPlayer.AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_HURRY, getGroup()) > 0)
+		{
+			continue;
+		}
+		int iPathTurns;
+		if (generatePath(pLoopCity->plot(), MOVE_SAFE_TERRITORY, true, &iPathTurns) && iPathTurns <= 3 && iPathTurns < iBestTurns)
+		{
+			iBestTurns = iPathTurns;
+			pBestPlot = getPathEndTurnPlot();
+			pBestCityPlot = pLoopCity->plot();
+		}
+	}
+
+	if (pBestCityPlot == NULL || atPlot(pBestCityPlot))
+	{
+		return false;
+	}
+
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_HURRY, pBestCityPlot);
 	return true;
 }
 

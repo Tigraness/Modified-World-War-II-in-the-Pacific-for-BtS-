@@ -399,6 +399,9 @@ public:
 	// WW2 supply rule (Tigranes): turns this city has been cut off from its capital
 	int getWW2TurnsCutOff() const;
 	bool isWW2Starving() const;
+	// WWII in the Pacific+ (build 30): the game turn a POW last rushed production here (one POW per city per turn)
+	bool isWW2PowRushedThisTurn() const;
+	void setWW2PowRushedThisTurn();
 
 	int getHurryAngerTimer() const;																				// Exposed to Python
 	void changeHurryAngerTimer(int iChange);												// Exposed to Python
@@ -980,6 +983,7 @@ protected:
 	int m_iBonusBadHealth;
 	int m_iHurryAngerTimer;
 	int m_iWW2TurnsCutOff;
+	int m_iWW2PowRushTurn;
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;
 	int m_iHappinessTimer;

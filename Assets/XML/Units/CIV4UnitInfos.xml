@@ -35091,7 +35091,9 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<!-- WWII in the Pacific+ (Tigranes, build 29): Allied prisoners of war working for Japan. Never trained: they come only from
-			surrenders (1 unit = about 10,000 prisoners). Captured or freed, a POW becomes a Worker. -->
+			surrenders (1 unit = about 10,000 prisoners). Captured or freed, a POW becomes a Worker.
+			Build 30 (Tigran): iBaseHurry 150 = Rush Production adds 75 hammers on Normal speed (the game speed halves it),
+			once per city per turn, only in its owner's city, buildings only (DLL). -->
 		<UnitInfo>
 			<Class>UNITCLASS_POW</Class>
 			<Type>UNIT_POW</Type>
@@ -35293,7 +35295,7 @@
 			<iWorkRate>100</iWorkRate>
 			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
-			<iBaseHurry>0</iBaseHurry>
+			<iBaseHurry>150</iBaseHurry>
 			<iHurryMultiplier>0</iHurryMultiplier>
 			<iBaseTrade>0</iBaseTrade>
 			<iTradeMultiplier>0</iTradeMultiplier>

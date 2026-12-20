@@ -529,7 +529,8 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Hurry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,3</Button>
+			<!-- build 30: own Rush Production button (brick building going up behind barbed wire, gold hammer) -->
+			<Button>Art/Interface/Buttons/Actions/RushProduction.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_TRADE</Type>
