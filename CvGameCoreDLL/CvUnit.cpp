@@ -2708,6 +2708,21 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 		return false;
 	}
 
+	// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Yes please"): a Fukkaku Garrison stays in cities. From a city of
+	// its team, or aboard a transport, it may enter only a tile with a city of its team: airlifts, boarding and
+	// unloading in port and the Tunnel Complex still work; walking into the open, landing on a beach or manning a
+	// fort do not. One standing outside a city (placed there, or its city lost) may move freely until it is back in
+	// one. The path finder asks this same function, so the AI never plans a route through the open. Cost: a type
+	// compare for every other unit.
+	if (isWW2FukkakuUnit(getUnitType()) && plot() != NULL)
+	{
+		const bool bHome = isCargo() || (plot()->isCity() && plot()->getTeam() == getTeam());
+		if (bHome && !(pPlot->isCity() && pPlot->getTeam() == getTeam()))
+		{
+			return false;
+		}
+	}
+
 	if (pPlot->isImpassable())
 	{
 		if (!canMoveImpassable())
@@ -6515,6 +6530,20 @@ bool CvUnit::canConstruct(const CvPlot* pPlot, BuildingTypes eBuilding, bool bTe
 		}
 
 		if (!(pCity->canConstruct(eBuilding, false, bTestVisible, true)))
+		{
+			return false;
+		}
+
+		// WWII in the Pacific+ (build 30; Tigran, 19 Dec: Tunnel Complexes "require Fatatisism civic"): the
+		// Tunnel Complex needs the owner in Fanaticism (CIVIC_THEOCRACY); the button still shows without it.
+		static int iWW2Tunnel = -2;
+		static int iWW2Fanaticism = -2;
+		if (iWW2Tunnel == -2)
+		{
+			iWW2Tunnel = GC.getInfoTypeForString("BUILDING_TUNNEL_COMPLEX", true);
+			iWW2Fanaticism = GC.getInfoTypeForString("CIVIC_THEOCRACY", true);
+		}
+		if (!bTestVisible && eBuilding == (BuildingTypes)iWW2Tunnel && iWW2Fanaticism >= 0 && !GET_PLAYER(getOwnerINLINE()).isCivic((CivicTypes)iWW2Fanaticism))
 		{
 			return false;
 		}
@@ -10953,6 +10982,45 @@ void CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, bool bNotifyEntity)
 
 	m_iDamage = range(iNewValue, 0, maxHitPoints());
 
+	// WWII in the Pacific+ (build 30; Tigran, 15 Dec: "Damaged transport represent damage to landing logistics ...
+	// You need to heal transports or else it will weaken your cargo", "Unit should not be able to heal above the damage
+	// level of transport"): a land unit aboard a transport is never healthier, in percent, than the transport, for every
+	// nation (WW2_CARGO_DAMAGE_LEAK 1 = on). It never kills: a living transport is below 100%, so is its cargo.
+	// Cost: two compares for a unit that is not cargo; for a transport whose damage rises, one pass over its tile.
+	static int iWW2Leak = -1;
+	if (iWW2Leak < 0)
+	{
+		iWW2Leak = (getWW2Define("WW2_CARGO_DAMAGE_LEAK", 1) > 0) ? 1 : 0;
+	}
+	if (iWW2Leak > 0 && plot() != NULL)
+	{
+		CvUnit* pWW2Transport = getTransportUnit();
+		if (pWW2Transport != NULL && getDomainType() == DOMAIN_LAND && pWW2Transport->maxHitPoints() > 0)
+		{
+			int iFloor = (pWW2Transport->getDamage() * maxHitPoints()) / pWW2Transport->maxHitPoints();
+			iFloor = std::min(iFloor, maxHitPoints() - 1);
+			m_iDamage = std::max(m_iDamage, iFloor);
+		}
+		if (m_iDamage > iOldValue && m_iDamage < maxHitPoints() && hasCargo())
+		{
+			int iFloorCargo = m_iDamage;
+			CLLNode<IDInfo>* pWW2Node = plot()->headUnitNode();
+			while (pWW2Node != NULL)
+			{
+				CvUnit* pWW2Cargo = ::getUnit(pWW2Node->m_data);
+				pWW2Node = plot()->nextUnitNode(pWW2Node);
+				if (pWW2Cargo != NULL && pWW2Cargo->getTransportUnit() == this && pWW2Cargo->getDomainType() == DOMAIN_LAND)
+				{
+					int iCargoFloor = std::min((iFloorCargo * pWW2Cargo->maxHitPoints()) / maxHitPoints(), pWW2Cargo->maxHitPoints() - 1);
+					if (pWW2Cargo->getDamage() < iCargoFloor)
+					{
+						pWW2Cargo->setDamage(iCargoFloor, ePlayer, bNotifyEntity);
+					}
+				}
+			}
+		}
+	}
+
 	FAssertMsg(currHitPoints() >= 0, "currHitPoints() is expected to be non-negative (invalid Index)");
 
 	if (iOldValue != getDamage())
@@ -12170,6 +12238,12 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 
 			pTransportUnit->changeCargo(1);
 			pTransportUnit->getGroup()->setActivityType(ACTIVITY_AWAKE);
+
+			// build 30: cargo damage leak (see setDamage): boarding a damaged transport brings this unit down to its level
+			if (getDomainType() == DOMAIN_LAND && pTransportUnit->getDamage() > 0)
+			{
+				setDamage(getDamage(), NO_PLAYER);
+			}
 		}
 		else
 		{

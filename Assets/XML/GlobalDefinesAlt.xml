@@ -226,6 +226,12 @@
 		<DefineName>WW2_PARANOID_ESPIONAGE_WEIGHT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- Build 30 (Tigran, 15 Dec: "Unit should not be able to heal above the damage level of transport"): 1 = a land
+	     unit aboard a transport is never healthier, in percent, than the transport (every nation); 0 = off -->
+	<Define>
+		<DefineName>WW2_CARGO_DAMAGE_LEAK</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- PX Sakusen: the AI flies Biological Attack only on a target worth at least this (2 per population, 1 per unit up to 10, doubled plus 5 for its most dangerous enemy). -->
 	<Define>
 		<DefineName>WW2_AI_BIO_ATTACK_MIN_VALUE</DefineName>
