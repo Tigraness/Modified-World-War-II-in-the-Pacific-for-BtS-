@@ -62,11 +62,24 @@ function Get-Status {
     foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { return @(Get-Content -LiteralPath $f) } }
     return @()
 }
+# build 30: the mod loads the save through the QuickSave slot and puts Tigran's own QuickSave back once it
+# has loaded; if the game closed before that, it is put back here
+function Restore-QuickSlot {
+    if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) { return }
+    $backup = $QuickSlot + '.ww2-backup'; $none = $QuickSlot + '.ww2-backup-none'
+    if (Test-Path -LiteralPath $backup) { Move-Item -LiteralPath $backup -Destination $QuickSlot -Force }
+    elseif (Test-Path -LiteralPath $none) { Remove-Item -LiteralPath $QuickSlot -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $none }
+}
 Restore-ModStart   # left over from a run that was cut off
 if (Test-Path -LiteralPath $PublicMaps) { Show-Message "$PublicMaps is in the way; the save cannot be opened this way."; return }
 foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
 
-if ($NewGame) { $request = @('play=1') } else { $request = @("load=$((Resolve-Path -LiteralPath $Save).Path)", 'play=1') }
+$userDir = @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond the Sword'),
+    (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\Beyond the Sword'),
+    (Join-Path $env:USERPROFILE 'Documents\My Games\Beyond the Sword')) |
+    Where-Object { Test-Path (Join-Path $_ 'CivilizationIV.ini') } | Select-Object -First 1
+$QuickSlot = Join-Path ([string]$userDir) 'Saves\single\quick\QuickSave.CivBeyondSwordSave'
+if ($NewGame) { $request = @('play=1') } else { $request = @("load=$((Resolve-Path -LiteralPath $Save).Path)", 'play=1', "quick=$QuickSlot") }
 Set-Content -LiteralPath $RequestFile -Value $request -Encoding Ascii
 Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
 $text = [IO.File]::ReadAllText($ModIni)
@@ -83,10 +96,6 @@ try {
     $psi.FileName = $Exe; $psi.Arguments = 'mod="\' + $ModName + '"'; $psi.WorkingDirectory = $BtsDir; $psi.UseShellExecute = $false
     [void][System.Diagnostics.Process]::Start($psi)
     $wsh = New-Object -ComObject WScript.Shell
-    $userDir = @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond the Sword'),
-        (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\Beyond the Sword'),
-        (Join-Path $env:USERPROFILE 'Documents\My Games\Beyond the Sword')) |
-        Where-Object { Test-Path (Join-Path $_ 'CivilizationIV.ini') } | Select-Object -First 1
     $initLog = Join-Path ([string]$userDir) 'Logs\init.log'
     $lastEnter = Get-Date; $seen = $false
     while (((Get-Date) - $t0).TotalMinutes -lt 10) {
@@ -109,5 +118,6 @@ try {
     if (@(Get-Status) -match '^failed') { Show-Message ("The game did not start: " + ((@(Get-Status) -match '^failed') -join ' ')) }
 } finally {
     Restore-ModStart
+    Restore-QuickSlot
     foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
 }
