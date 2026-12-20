@@ -7962,13 +7962,62 @@ void CvUnit::upgrade(UnitTypes eUnit)
 
 	pUpgradeUnit->finishMoves();
 
-	if (pUpgradeUnit->getLeaderUnitType() == NO_UNIT)
+	// WWII in the Pacific+ (build 30, Tigran): upgrades follow Leoreth's Dawn of Civilization (CvUnit::convert in
+	// dguenms/Dawn-of-Civilization) instead of the stock cap of MAX_EXPERIENCE_AFTER_UPGRADE (10) experience:
+	// - experience is scaled by old strength / new strength when the new unit is stronger (planes compare air
+	//   strength), except for a unit led by a Great General;
+	// - the unit starts again at level 1 and loses its earned promotions, so the kept experience buys them again
+	//   (free promotions of the new unit and Great General promotions stay). Promotions no unit can earn (the mod's
+	//   scripted ones like Immobile Garrison, Heavy Ship or Surprise Attack) are kept as they are.
+	pUpgradeUnit->applyWW2UpgradeExperience(this);
+}
+
+void CvUnit::applyWW2UpgradeExperience(const CvUnit* pOldUnit)
+{
+	const CvUnitInfo& kOld = GC.getUnitInfo(pOldUnit->getUnitType());
+	const CvUnitInfo& kNew = GC.getUnitInfo(getUnitType());
+
+	int iExperience = getExperience();
+	if (getLeaderUnitType() == NO_UNIT)
 	{
-		if (pUpgradeUnit->getExperience() > GC.getDefineINT("MAX_EXPERIENCE_AFTER_UPGRADE"))
+		bool bAir = (kOld.getCombat() <= 0 || kNew.getCombat() <= 0);
+		int iOldStrength = bAir ? kOld.getAirCombat() : kOld.getCombat();
+		int iNewStrength = bAir ? kNew.getAirCombat() : kNew.getCombat();
+		if (iOldStrength > 0 && iNewStrength > iOldStrength)
 		{
-			pUpgradeUnit->setExperience(GC.getDefineINT("MAX_EXPERIENCE_AFTER_UPGRADE"));
+			iExperience = (iExperience * iOldStrength) / iNewStrength;
 		}
 	}
+
+	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		PromotionTypes ePromotion = (PromotionTypes)iI;
+		if (!isHasPromotion(ePromotion) || kNew.getFreePromotions(iI))
+		{
+			continue;
+		}
+		const CvPromotionInfo& kPromotion = GC.getPromotionInfo(ePromotion);
+		if (kPromotion.isLeader())
+		{
+			continue;
+		}
+		bool bEarnable = false;
+		for (int iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+		{
+			if (kPromotion.getUnitCombat(iJ))
+			{
+				bEarnable = true;
+				break;
+			}
+		}
+		if (bEarnable)
+		{
+			setHasPromotion(ePromotion, false);
+		}
+	}
+
+	setLevel(1);
+	setExperience(std::max(0, iExperience));
 }
 
 

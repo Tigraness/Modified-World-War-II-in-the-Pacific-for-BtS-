@@ -282,6 +282,7 @@ public:
 	CvCity* getUpgradeCity(bool bSearch = false) const;
 	CvCity* getUpgradeCity(UnitTypes eUnit, bool bSearch = false, int* iSearchValue = NULL) const;
 	void upgrade(UnitTypes eUnit);
+	void applyWW2UpgradeExperience(const CvUnit* pOldUnit); // build 30: Dawn of Civilization upgrade experience rule
 
 	HandicapTypes getHandicapType() const;																// Exposed to Python		
 	CivilizationTypes getCivilizationType() const;							// Exposed to Python								
