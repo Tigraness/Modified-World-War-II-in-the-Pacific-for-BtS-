@@ -63,7 +63,7 @@ SCENARIO AND VICTORY
 AIR WAR
 - Carrier aircraft and land aircraft are separate: carriers carry only carrier planes (fighters, dive and torpedo bombers, recon). Land fighters and bombers cannot base on carriers
 - Carrier capacity by class: Light Carrier 1, Illustrious 2, Soryu/Implacable/Unryu 3, Yorktown/Essex/Shokaku/Audacious 4, Midway 5
-- Naval aircraft target enemy carriers first when striking a sea tile: the 14 dive and torpedo bombers list the carrier classes as targets in the unit XML, which the DLL still honours (checked in build 30), so on a sea tile they hit a carrier before any other ship; in a port the usual defender is hit, as in BtS. Build 30: Light Carriers are targets too [XML] [needs test]
+- Naval aircraft target enemy carriers first when striking a sea tile: the 14 dive and torpedo bombers list the carrier classes as targets in the unit XML, which the DLL still honours (checked in build 30), so on a sea tile they hit a carrier before any other ship; in a port the usual defender is hit, as in BtS. Light Carriers are not on the target list [XML] [needs test]
 - A city bases 2 aircraft; an Airport adds 3
 - Air Transport (build 12): an unbuildable world wonder, limited to the four on the map (Omsk, Dinjan, Tokyo, San Francisco). +1 aircraft and the only building that allows airlifts (one unit per turn). It cannot be bombed or sabotaged and changes hands with a captured city (it used to be destroyed) [*] Build 18: its own button, a transport plane dropping two parachutes over an airstrip, in place of the Airport button it shared with the Airbase (a first 2D version) [*]
 - Torpedo and dive bombers have a higher evasion chance
