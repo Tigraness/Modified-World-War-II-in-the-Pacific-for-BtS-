@@ -1,0 +1,46 @@
+[519609.281] turn 124 lay player 0 JAPAN: UNIT_TRANSPORT "Transport" at 86,36 waters player 1 AMERICA | by ship | dropped 1 armed 1 | mines 0 -> 1
+[522030.094] turn 156 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 44,10 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[522030.375] turn 156 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 50,26 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[522240.563] turn 158 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 78,20 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[522315.438] turn 158 hit player 2 ENGLAND: UNIT_DESTROYER_2 "68th Destroyer Flotilla (Destroyer II)" at 50,26 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[522471.656] turn 160 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 78,21 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[522551.156] turn 160 hit player 2 ENGLAND: UNIT_DESTROYER_2 "68th Destroyer Flotilla (Destroyer II)" at 50,26 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[522813.500] turn 163 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 58,31 waters player 2 ENGLAND | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[523059.375] turn 164 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 59,32 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[523283.219] turn 166 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 58,32 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[523363.750] turn 167 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 43,14 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[523470.844] turn 167 hit player 2 ENGLAND: UNIT_DESTROYER_2 "71st Destroyer Flotilla (Destroyer II)" at 43,14 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[523786.094] turn 170 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 44,11 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[523929.281] turn 171 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 61,86 waters player 5 RUSSIA | by aircraft | intercepted
+[523929.563] turn 171 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 61,86 waters player 5 RUSSIA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[523929.875] turn 171 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 46,23 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524201.375] turn 173 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 59,86 waters player 5 RUSSIA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524201.813] turn 173 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 45,23 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[524202.094] turn 173 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 68,30 waters player 2 ENGLAND | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[524293.063] turn 173 hit player 5 RUSSIA: UNIT_WORKBOAT "Merchant Ship" at 61,86 waters player 5 RUSSIA | damage 100 | health 0 of 100 | sunk 1 | laid by team 0: player 0 JAPAN
+[524335.813] turn 174 lay player 0 JAPAN: UNIT_G8N "98th Heavy Bombardment Regiment (G8N Rita)" at 44,23 waters player 2 ENGLAND | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[524336.125] turn 174 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 68,31 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[524485.625] turn 175 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 34,35 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[524485.938] turn 175 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 73,25 waters player 2 ENGLAND | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[524567.250] turn 175 hit player 2 ENGLAND: UNIT_WORKBOAT "Merchant Ship" at 78,21 waters player 2 ENGLAND | damage 100 | health 0 of 100 | sunk 1 | laid by team 0: player 0 JAPAN
+[524576.813] turn 175 hit player 2 ENGLAND: UNIT_DESTROYER_2 "74th Destroyer Flotilla (Destroyer II)" at 50,26 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[524713.313] turn 177 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 60,86 waters player 5 RUSSIA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524840.875] turn 178 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 55,69 waters player 1 AMERICA | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[524841.125] turn 178 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 56,67 waters player 1 AMERICA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524841.438] turn 178 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 54,67 waters player 1 AMERICA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524841.688] turn 178 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 54,68 waters player 1 AMERICA | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524842.000] turn 178 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 44,38 waters player 4 NETHERLANDS | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[524842.313] turn 178 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 74,25 waters player 2 ENGLAND | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[524930.188] turn 178 lay player 2 ENGLAND: UNIT_TRANSPORT "Transport" at 26,56 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[524936.938] turn 178 hit player 2 ENGLAND: UNIT_CRUISER_2 "HMS Frobisher (Cruiser II)" at 44,10 waters player 2 ENGLAND | damage 15 | health 85 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[524941.188] turn 178 hit player 5 RUSSIA: UNIT_WORKBOAT "Merchant Ship" at 59,86 waters player 5 RUSSIA | damage 100 | health 0 of 100 | sunk 1 | laid by team 0: player 0 JAPAN
+[524945.250] turn 178 hit player 5 RUSSIA: UNIT_DESTROYER_2 "5. Flotiliya Esmintsev (Destroyer II)" at 61,86 waters player 5 RUSSIA | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[524971.188] turn 179 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 54,69 waters player 1 AMERICA | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[524971.500] turn 179 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 56,68 waters player 1 AMERICA | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[524976.063] turn 179 hit player 0 JAPAN: UNIT_CRUISER_2 "IJN Niitaka (Cruiser II)" at 26,56 waters player 0 JAPAN | damage 15 | health 31 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[525123.938] turn 179 hit player 2 ENGLAND: UNIT_CRUISER_2 "HMS Hawkins (Cruiser II)" at 46,23 waters player 2 ENGLAND | damage 15 | health 85 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[525198.938] turn 180 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 55,67 waters player 1 AMERICA | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[525399.438] turn 181 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 68,29 waters player 2 ENGLAND | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[525399.813] turn 181 lay player 0 JAPAN: UNIT_G8N "G8N Rita" at 17,62 waters player 2 ENGLAND | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[525489.375] turn 181 hit player 2 ENGLAND: UNIT_DESTROYER_2 "76th Destroyer Flotilla (Destroyer II)" at 43,14 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[525489.438] turn 181 hit player 2 ENGLAND: UNIT_DESTROYER_2 "76th Destroyer Flotilla (Destroyer II)" at 44,38 waters player 4 NETHERLANDS | damage 10 | health 80 of 100 | sunk 0 | laid by team 0: player 0 JAPAN

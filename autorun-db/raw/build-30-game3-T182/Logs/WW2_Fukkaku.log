@@ -1,0 +1,367 @@
+[517441.656] turn 22: player 0 Japan has 9 Fukkaku Garrisons
+[517463.188] turn 23: player 0 Japan has 0 Fukkaku Garrisons
+[518224.563] turn 84: AI Japan adopts Fanaticism (forced, no anarchy) for the Tunnel Complexes
+[519518.469] turn 122: AI Japan: TOKYO trains a Fukkaku Garrison to build its Tunnel Complex
+[519518.469] turn 122: player 0 Fukkaku 16384801 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[519518.469] turn 122: AI Japan: Hakodate trains a Fukkaku Garrison to build its Tunnel Complex
+[519518.469] turn 122: AI Japan: Sendai trains a Fukkaku Garrison to build its Tunnel Complex
+[519518.469] turn 122: player 0 Fukkaku 16392994 at (68,82) Sendai: appears (trained, drafted, upgraded or given)
+[519518.469] turn 122: AI Japan: Sapporo trains a Fukkaku Garrison to build its Tunnel Complex
+[519518.469] turn 122: AI Japan: Kushiro trains a Fukkaku Garrison to build its Tunnel Complex
+[519566.219] turn 123: player 0 Japan has 2 Fukkaku Garrisons
+[519566.250] turn 123: player 0 Fukkaku 16384801 at (66,78) TOKYO: AI Japan: forced to build the Tunnel Complex
+[519566.250] turn 123: player 0 Fukkaku 16384801 at (66,78) TOKYO: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519566.250] turn 123: player 0 Fukkaku 16392994 at (68,82) Sendai: AI Japan: forced to build the Tunnel Complex
+[519566.250] turn 123: player 0 Fukkaku 16392994 at (68,82) Sendai: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519566.375] turn 123: AI Japan: Osaka trains a Fukkaku Garrison to build its Tunnel Complex
+[519566.406] turn 123: player 0 Fukkaku 16761152 at (68,88) Sapporo: appears (trained, drafted, upgraded or given)
+[519566.406] turn 123: player 0 Fukkaku 16769348 at (71,87) Kushiro: appears (trained, drafted, upgraded or given)
+[519609.531] turn 124: player 0 Fukkaku 16761152 at (68,88) Sapporo: AI Japan: forced to build the Tunnel Complex
+[519609.531] turn 124: player 0 Fukkaku 16761152 at (68,88) Sapporo: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519609.531] turn 124: player 0 Fukkaku 16769348 at (71,87) Kushiro: AI Japan: forced to build the Tunnel Complex
+[519609.531] turn 124: player 0 Fukkaku 16769348 at (71,87) Kushiro: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519609.719] turn 124: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[519609.719] turn 124: player 0 Fukkaku 16917058 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[519609.719] turn 124: player 0 Fukkaku 16924975 at (67,86) Hakodate: appears (trained, drafted, upgraded or given)
+[519609.719] turn 124: AI Japan: Sendai trains a Fukkaku Garrison to man its Tunnel Complex
+[519609.719] turn 124: player 0 Fukkaku 16933457 at (68,82) Sendai: appears (trained, drafted, upgraded or given)
+[519676.281] turn 125: player 0 Japan has 3 Fukkaku Garrisons
+[519676.313] turn 125: player 0 Fukkaku 16924975 at (67,86) Hakodate: AI Japan: forced to build the Tunnel Complex
+[519676.313] turn 125: player 0 Fukkaku 16924975 at (67,86) Hakodate: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519676.438] turn 125: AI Japan: Formosa trains a Fukkaku Garrison to build its Tunnel Complex
+[519676.438] turn 125: player 0 Fukkaku 17039374 at (63,76) Osaka: appears (trained, drafted, upgraded or given)
+[519676.469] turn 125: AI Japan: Sapporo trains a Fukkaku Garrison to man its Tunnel Complex
+[519676.469] turn 125: AI Japan: Kushiro trains a Fukkaku Garrison to man its Tunnel Complex
+[519721.375] turn 126: player 0 Fukkaku 16917058 at (66,78) TOKYO: airlifted to CHUNGKING (34,72)
+[519725.156] turn 126: player 0 Fukkaku 17039374 at (63,76) Osaka: AI Japan: forced to build the Tunnel Complex
+[519725.156] turn 126: player 0 Fukkaku 17039374 at (63,76) Osaka: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519725.313] turn 126: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[519725.313] turn 126: player 0 Fukkaku 17171148 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[519725.344] turn 126: player 0 Fukkaku 17179403 at (68,88) Sapporo: appears (trained, drafted, upgraded or given)
+[519725.344] turn 126: AI Japan: Davao trains a Fukkaku Garrison to build its Tunnel Complex
+[519743.250] turn 126: player 0 Fukkaku 16917058 at (34,72) CHUNGKING: defends against player 3 Cavalry at (34,73): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[519760.500] turn 126: player 0 Fukkaku 16917058 at (34,72) CHUNGKING: defends against player 5 91. Strelkovaya Diviziya (Soviet Infantry '43) at (34,73): attacker win odds 0.2, health 100 -> 86 of 100, attacker killed
+[519760.500] turn 126: player 0 Fukkaku 16917058 at (34,72) CHUNGKING: killed by player 5, health 0 of 100
+[519760.500] turn 126: player 0 Fukkaku 16917058 at (34,72) CHUNGKING: defends against player 5 IS-2 at (34,73): attacker win odds 57.2, health 86 -> 0 of 100, Fukkaku killed
+[519783.375] turn 127: AI Japan: Nagasaki trains a Fukkaku Garrison to build its Tunnel Complex
+[519783.375] turn 127: AI Japan: Osaka trains a Fukkaku Garrison to man its Tunnel Complex
+[519783.375] turn 127: player 0 Fukkaku 17318397 at (71,87) Kushiro: appears (trained, drafted, upgraded or given)
+[519831.656] turn 128: player 0 Fukkaku 17171148 at (66,78) TOKYO: airlifted to RANGOON (26,58)
+[519836.875] turn 128: player 0 Japan has 4 Fukkaku Garrisons
+[519837.000] turn 128: player 0 Fukkaku 17408798 at (50,66) Formosa: appears (trained, drafted, upgraded or given)
+[519837.000] turn 128: player 0 Fukkaku 17424621 at (57,75) Nagasaki: appears (trained, drafted, upgraded or given)
+[519837.000] turn 128: player 0 Fukkaku 17432802 at (63,76) Osaka: appears (trained, drafted, upgraded or given)
+[519837.031] turn 128: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[519837.031] turn 128: AI Japan: Hakodate trains a Fukkaku Garrison to man its Tunnel Complex
+[519886.938] turn 129: player 0 Japan has 7 Fukkaku Garrisons
+[519886.938] turn 129: player 0 Fukkaku 17408798 at (50,66) Formosa: AI Japan: forced to build the Tunnel Complex
+[519886.938] turn 129: player 0 Fukkaku 17408798 at (50,66) Formosa: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519886.938] turn 129: player 0 Fukkaku 17424621 at (57,75) Nagasaki: AI Japan: forced to build the Tunnel Complex
+[519886.938] turn 129: player 0 Fukkaku 17424621 at (57,75) Nagasaki: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519887.063] turn 129: AI Japan: SHANGHAI trains a Fukkaku Garrison to build its Tunnel Complex
+[519887.094] turn 129: player 0 Fukkaku 17605111 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[519887.125] turn 129: player 0 Fukkaku 17621801 at (53,49) Davao: appears (trained, drafted, upgraded or given)
+[519887.438] turn 129: AI Japan: Foochow trains a Fukkaku Garrison to build its Tunnel Complex
+[519910.063] turn 129: player 0 Fukkaku 17171148 at (26,58) RANGOON: defends against player 2 British Infantry '43 at (27,59): attacker win odds 0.6, health 100 -> 58 of 100, attacker killed
+[519951.563] turn 130: player 0 Fukkaku 17621801 at (53,49) Davao: AI Japan: forced to build the Tunnel Complex
+[519951.563] turn 130: player 0 Fukkaku 17621801 at (53,49) Davao: builds BUILDING_TUNNEL_COMPLEX and is used up
+[519951.688] turn 130: player 0 Fukkaku 17744138 at (49,73) SHANGHAI: appears (trained, drafted, upgraded or given)
+[519951.688] turn 130: AI Japan: Formosa trains a Fukkaku Garrison to man its Tunnel Complex
+[519951.719] turn 130: AI Japan: Nagasaki trains a Fukkaku Garrison to man its Tunnel Complex
+[519951.719] turn 130: player 0 Fukkaku 17785517 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[519951.750] turn 130: player 0 Fukkaku 17818238 at (47,69) Foochow: appears (trained, drafted, upgraded or given)
+[520002.938] turn 131: player 0 Fukkaku 17605111 at (66,78) TOKYO: airlifted to Baiyu (29,71)
+[520004.781] turn 131: player 0 Japan has 9 Fukkaku Garrisons
+[520004.781] turn 131: player 0 Fukkaku 17744138 at (49,73) SHANGHAI: AI Japan: forced to build the Tunnel Complex
+[520004.781] turn 131: player 0 Fukkaku 17744138 at (49,73) SHANGHAI: builds BUILDING_TUNNEL_COMPLEX and is used up
+[520004.781] turn 131: player 0 Fukkaku 17818238 at (47,69) Foochow: AI Japan: forced to build the Tunnel Complex
+[520004.781] turn 131: player 0 Fukkaku 17818238 at (47,69) Foochow: builds BUILDING_TUNNEL_COMPLEX and is used up
+[520004.938] turn 131: player 0 Fukkaku 17957207 at (57,75) Nagasaki: appears (trained, drafted, upgraded or given)
+[520004.938] turn 131: player 0 Fukkaku 17965454 at (67,86) Hakodate: appears (trained, drafted, upgraded or given)
+[520005.094] turn 131: AI Japan: Davao trains a Fukkaku Garrison to man its Tunnel Complex
+[520072.531] turn 132: player 0 Fukkaku 17785517 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[520074.438] turn 132: AI Japan: SHANGHAI trains a Fukkaku Garrison to man its Tunnel Complex
+[520074.438] turn 132: player 0 Fukkaku 18137746 at (50,66) Formosa: appears (trained, drafted, upgraded or given)
+[520074.469] turn 132: player 0 Fukkaku 18154096 at (52,87) Hsinking: appears (trained, drafted, upgraded or given)
+[520074.531] turn 132: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[520074.875] turn 132: AI Japan: Foochow trains a Fukkaku Garrison to man its Tunnel Complex
+[520137.688] turn 133: player 0 Japan has 11 Fukkaku Garrisons
+[520137.844] turn 133: AI Japan: SHANGHAI trains a Fukkaku Garrison to man its Tunnel Complex
+[520137.875] turn 133: player 0 Fukkaku 18309903 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520137.906] turn 133: player 0 Fukkaku 18325729 at (53,49) Davao: appears (trained, drafted, upgraded or given)
+[520138.406] turn 133: AI Japan: Foochow trains a Fukkaku Garrison to man its Tunnel Complex
+[520194.156] turn 134: player 0 Fukkaku 18309903 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[520201.531] turn 134: player 0 Japan has 13 Fukkaku Garrisons
+[520201.656] turn 134: player 0 Fukkaku 18399271 at (49,73) SHANGHAI: appears (trained, drafted, upgraded or given)
+[520201.656] turn 134: player 0 Fukkaku 18432718 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520201.750] turn 134: player 0 Fukkaku 18473356 at (47,69) Foochow: appears (trained, drafted, upgraded or given)
+[520278.500] turn 135: player 0 Fukkaku 18432718 at (66,78) TOKYO: airlifted to Baiyu (29,71)
+[520299.844] turn 135: player 0 Japan has 16 Fukkaku Garrisons
+[520300.000] turn 135: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[520300.000] turn 135: player 0 Fukkaku 18604184 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520352.063] turn 136: player 0 Fukkaku 18604184 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[520359.875] turn 136: player 0 Japan has 17 Fukkaku Garrisons
+[520360.375] turn 136: player 0 Fukkaku 18776404 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520412.125] turn 137: player 0 Fukkaku 18776404 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[520437.125] turn 137: player 0 Japan has 18 Fukkaku Garrisons
+[520437.625] turn 137: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[520437.625] turn 137: player 0 Fukkaku 18940408 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520510.469] turn 138: player 0 Fukkaku 18940408 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[520531.625] turn 138: player 0 Japan has 19 Fukkaku Garrisons
+[520532.344] turn 138: player 0 Fukkaku 19104409 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520572.969] turn 138: player 0 Fukkaku 17785517 at (52,87) Hsinking: defends against player 5 179. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.9, health 100 -> 40 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 232. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.2, health 100 -> 100 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 195. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.2, health 100 -> 58 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 229. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.3, health 100 -> 100 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 228. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.3, health 100 -> 100 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 302. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.2, health 100 -> 86 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18604184 at (52,87) Hsinking: defends against player 5 227. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.9, health 100 -> 100 of 100, attacker killed
+[520572.969] turn 138: player 0 Fukkaku 18604184 at (52,87) Hsinking: defends against player 5 191. Strelkovaya Diviziya (Soviet Infantry '43) at (53,86): attacker win odds 0.2, health 100 -> 44 of 100, attacker killed
+[520594.688] turn 139: player 0 Fukkaku 19104409 at (66,78) TOKYO: airlifted to Sibu (41,45)
+[520599.563] turn 139: player 0 Japan has 20 Fukkaku Garrisons
+[520599.750] turn 139: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[520647.500] turn 139: player 0 Fukkaku 19104409 at (41,45) Sibu: defends against player 4 Infantry '43 at (40,44): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[520649.063] turn 139: player 0 Fukkaku 19104409 at (41,45) Sibu: defends against player 4 Infantry '43 at (40,44): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[520650.594] turn 139: player 0 Fukkaku 19104409 at (41,45) Sibu: defends against player 4 Infantry '43 at (40,44): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[520652.125] turn 139: player 0 Fukkaku 19104409 at (41,45) Sibu: defends against player 4 Infantry '43 at (40,44): attacker win odds 0.0, health 100 -> 67 of 100, attacker killed
+[520689.156] turn 140: player 0 Fukkaku 19456051 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520719.906] turn 140: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 107. Strelkovaya Diviziya (Soviet Infantry '43) at (29,72): attacker win odds 0.1, health 100 -> 87 of 100, attacker killed
+[520719.906] turn 140: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 Flak at (29,72): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[520721.531] turn 140: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 304. Strelkovaya Diviziya (Soviet Infantry '43) at (52,88): attacker win odds 0.1, health 100 -> 100 of 100, attacker killed
+[520721.531] turn 140: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 306. Strelkovaya Diviziya (Soviet Infantry '43) at (52,88): attacker win odds 0.0, health 100 -> 87 of 100, attacker killed
+[520760.531] turn 141: player 0 Fukkaku 19456051 at (66,78) TOKYO: airlifted to Baiyu (29,71)
+[520765.563] turn 141: player 0 Japan has 21 Fukkaku Garrisons
+[520765.750] turn 141: player 0 Fukkaku 19612312 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520829.250] turn 142: player 0 Fukkaku 19612312 at (66,78) TOKYO: airlifted to Baiyu (29,71)
+[520832.813] turn 142: player 0 Japan has 22 Fukkaku Garrisons
+[520832.938] turn 142: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[520832.938] turn 142: player 0 Fukkaku 19767900 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[520932.688] turn 143: player 0 Fukkaku 19767900 at (66,78) TOKYO: airlifted to Harbin (54,90)
+[520942.906] turn 143: player 0 Japan has 23 Fukkaku Garrisons
+[520943.063] turn 143: player 0 Fukkaku 19922998 at (54,82) Pyongyang: appears (trained, drafted, upgraded or given)
+[520943.063] turn 143: player 0 Fukkaku 19940055 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521012.250] turn 144: player 0 Fukkaku 19940055 at (66,78) TOKYO: airlifted to Baiyu (29,71)
+[521014.469] turn 144: player 0 Japan has 25 Fukkaku Garrisons
+[521014.625] turn 144: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[521014.625] turn 144: player 0 Fukkaku 20112175 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521053.156] turn 144: player 0 Fukkaku 19922998 at (54,82) Pyongyang: defends against player 5 343. Strelkovaya Diviziya (Soviet Infantry '43) at (55,82): attacker win odds 0.2, health 100 -> 72 of 100, attacker killed
+[521053.188] turn 144: player 0 Fukkaku 19922998 at (54,82) Pyongyang: defends against player 5 199. Strelkovaya Diviziya (Soviet Infantry '43) at (55,82): attacker win odds 4.8, health 72 -> 58 of 100, attacker killed
+[521074.500] turn 145: player 0 Fukkaku 20112175 at (66,78) TOKYO: airlifted to Harbin (54,90)
+[521080.156] turn 145: player 0 Japan has 26 Fukkaku Garrisons
+[521080.313] turn 145: player 0 Fukkaku 20275424 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521146.625] turn 146: player 0 Fukkaku 20275424 at (66,78) TOKYO: airlifted to MANILA (49,55)
+[521152.156] turn 146: player 0 Japan has 27 Fukkaku Garrisons
+[521152.375] turn 146: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[521152.375] turn 146: player 0 Fukkaku 20488675 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521156.375] turn 146: player 0 Fukkaku 20275424 at (49,55) MANILA: bombardment by player 1 TBD Devastator stopped at the floor: would have taken 13, took 11
+[521158.406] turn 146: player 0 Fukkaku 20275424 at (49,55) MANILA: killed by player 1, health 0 of 100
+[521158.406] turn 146: player 0 Fukkaku 20275424 at (49,55) MANILA: defends against player 1 20th Armored Division (M3 Stuart) at (50,56): attacker win odds 83.1, health 75 -> 0 of 100, Fukkaku killed
+[521226.313] turn 147: player 0 Fukkaku 20488675 at (66,78) TOKYO: airlifted to Harbin (54,90)
+[521248.750] turn 147: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[521286.938] turn 147: player 0 Fukkaku 19767900 at (54,90) Harbin: defends against player 5 360. Strelkovaya Diviziya (Soviet Infantry '43) at (55,89): attacker win odds 1.1, health 100 -> 70 of 100, attacker killed
+[521286.938] turn 147: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,89): attacker win odds 0.9, health 100 -> 100 of 100, attacker killed
+[521286.938] turn 147: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,89): attacker win odds 0.9, health 100 -> 100 of 100, attacker killed
+[521286.938] turn 147: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,89): attacker win odds 0.9, health 100 -> 70 of 100, attacker killed
+[521286.938] turn 147: player 0 Fukkaku 20488675 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,89): attacker win odds 1.0, health 100 -> 85 of 100, attacker killed
+[521337.000] turn 148: player 0 Fukkaku 20857610 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521392.781] turn 149: player 0 Fukkaku 20857610 at (66,78) TOKYO: airlifted to Pyongyang (54,82)
+[521404.375] turn 149: player 0 Japan has 28 Fukkaku Garrisons
+[521404.531] turn 149: player 0 Fukkaku 21020814 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521483.875] turn 150: player 0 Fukkaku 21020814 at (66,78) TOKYO: airlifted to Harbin (54,90)
+[521495.750] turn 150: player 0 Japan has 29 Fukkaku Garrisons
+[521495.906] turn 150: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[521495.906] turn 150: player 0 Fukkaku 21143791 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521552.531] turn 151: player 0 Fukkaku 21143791 at (66,78) TOKYO: airlifted to SHANGHAI (49,73)
+[521554.531] turn 151: player 0 Fukkaku Garrison 18399271 in SHANGHAI (49,73) cave fire at 49,74 (land): 3 units hit, 60 damage in all, shooter health 100, damage 20 2.711550e-270ach
+[521574.281] turn 151: player 0 Japan has 30 Fukkaku Garrisons
+[521574.438] turn 151: player 0 Fukkaku 21324471 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521674.531] turn 152: player 0 Fukkaku 21324471 at (66,78) TOKYO: airlifted to Pyongyang (54,82)
+[521676.594] turn 152: player 0 Fukkaku Garrison 21143791 in SHANGHAI (49,73) cave fire at 49,74 (land): 3 units hit, 60 damage in all, shooter health 100, damage 20 2.711550e-270ach
+[521676.594] turn 152: player 0 Fukkaku Garrison 18399271 in SHANGHAI (49,73) cave fire at 49,74 (land): 3 units hit, 44 damage in all, shooter health 100, damage 20 2.711550e-270ach
+[521676.875] turn 152: player 0 Japan has 31 Fukkaku Garrisons
+[521677.031] turn 152: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[521677.031] turn 152: player 0 Fukkaku 21422330 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521739.844] turn 153: player 0 Fukkaku 21422330 at (66,78) TOKYO: airlifted to Harbin (54,90)
+[521741.875] turn 153: player 0 Fukkaku Garrison 21143791 in SHANGHAI (49,73) cave fire at 49,74 (land): 2 units hit, 16 damage in all, shooter health 100, damage 20 2.711550e-270ach
+[521742.625] turn 153: player 0 Japan has 32 Fukkaku Garrisons
+[521742.781] turn 153: player 0 Fukkaku 21602686 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521831.938] turn 154: player 0 Fukkaku 21602686 at (66,78) TOKYO: airlifted to Harbin (54,90)
+[521857.000] turn 154: player 0 Japan has 33 Fukkaku Garrisons
+[521857.156] turn 154: player 0 Fukkaku 21692584 at (49,73) SHANGHAI: appears (trained, drafted, upgraded or given)
+[521857.156] turn 154: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[521857.156] turn 154: player 0 Fukkaku 21733448 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[521886.688] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 337. Strelkovaya Diviziya (Soviet Infantry '43) at (55,90): attacker win odds 0.5, health 100 -> 100 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 0.5, health 100 -> 100 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 0.5, health 100 -> 85 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 19767900 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 0.1, health 100 -> 58 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 20488675 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 0.1, health 100 -> 86 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 0.4, health 100 -> 72 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 20488675 at (54,90) Harbin: defends against player 5 357. Strelkovaya Diviziya (Soviet Infantry '43) at (55,90): attacker win odds 1.0, health 86 -> 58 of 100, attacker killed
+[521886.688] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 1.1, health 85 -> 71 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Soviet Infantry '45 at (55,90): attacker win odds 12.2, health 100 -> 15 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 21602686 at (54,90) Harbin: defends against player 5 98. Strelkovaya Diviziya (Soviet Infantry '43) at (55,90): attacker win odds 1.3, health 100 -> 85 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 8.1, health 71 -> 71 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 5.0, health 71 -> 71 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 6.6, health 71 -> 26 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 21602686 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 3.9, health 85 -> 85 of 100, attacker killed
+[521886.719] turn 154: player 0 Fukkaku 21602686 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (55,90): attacker win odds 3.9, health 85 -> 40 of 100, attacker killed
+[521911.188] turn 154: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 Soviet Infantry '45 at (29,70): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[521928.656] turn 155: player 0 Fukkaku 21733448 at (66,78) TOKYO: airlifted to Pyongyang (54,82)
+[521954.563] turn 155: player 0 Japan has 35 Fukkaku Garrisons
+[521954.719] turn 155: player 0 Fukkaku 21889225 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[522056.313] turn 156: player 0 Fukkaku 21889225 at (66,78) TOKYO: airlifted to Nunkiang (52,94)
+[522063.406] turn 156: player 0 Japan has 36 Fukkaku Garrisons
+[522063.563] turn 156: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[522111.188] turn 156: player 0 Fukkaku 21889225 at (52,94) Nunkiang: defends against player 5 Soviet Infantry '43 at (51,94): attacker win odds 22.0, health 100 -> 24 of 100, attacker killed
+[522120.375] turn 156: player 0 Fukkaku 21889225 at (52,94) Nunkiang: killed by player 5, health 0 of 100
+[522120.375] turn 156: player 0 Fukkaku 21889225 at (52,94) Nunkiang: defends against player 5 Soviet Infantry '43 at (52,95): attacker win odds 99.8, health 24 -> 0 of 100, Fukkaku killed
+[522154.125] turn 157: player 0 Japan has 35 Fukkaku Garrisons
+[522154.250] turn 157: player 0 Fukkaku 22290501 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[522203.750] turn 157: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 Soviet Infantry '43 at (29,72): attacker win odds 0.1, health 100 -> 100 of 100, attacker killed
+[522208.375] turn 157: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 Soviet Infantry '43 at (29,72): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[522208.375] turn 157: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 Flak at (29,72): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[522210.781] turn 157: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 348. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.0, health 100 -> 87 of 100, attacker killed
+[522210.781] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 310. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.0, health 100 -> 87 of 100, attacker killed
+[522210.781] turn 157: player 0 Fukkaku 19456051 at (29,71) Baiyu: defends against player 5 317. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.1, health 100 -> 87 of 100, attacker killed
+[522210.781] turn 157: player 0 Fukkaku 19612312 at (29,71) Baiyu: defends against player 5 325. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.1, health 100 -> 87 of 100, attacker killed
+[522210.781] turn 157: player 0 Fukkaku 19940055 at (29,71) Baiyu: defends against player 5 Soviet Infantry '43 at (28,72): attacker win odds 0.1, health 100 -> 100 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 19940055 at (29,71) Baiyu: defends against player 5 Soviet Infantry '45 at (28,72): attacker win odds 1.1, health 100 -> 55 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 17605111 at (29,71) Baiyu: defends against player 5 318. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.3, health 87 -> 48 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 316. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.3, health 87 -> 74 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 19456051 at (29,71) Baiyu: defends against player 5 305. Strelkovaya Diviziya (Soviet Infantry '43) at (28,72): attacker win odds 0.5, health 87 -> 74 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 19612312 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 87 -> 87 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 19612312 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 87 -> 69 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 74 -> 74 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 74 -> 74 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 74 -> 74 of 100, attacker killed
+[522210.813] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 74 -> 74 of 100, attacker killed
+[522210.844] turn 157: player 0 Fukkaku 18432718 at (29,71) Baiyu: defends against player 5 Flak at (28,72): attacker win odds 0.0, health 74 -> 64 of 100, attacker killed
+[522287.531] turn 158: player 0 Japan has 36 Fukkaku Garrisons
+[522287.656] turn 158: player 0 Fukkaku 22463184 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[522377.250] turn 159: player 0 Fukkaku 22290501 at (66,78) TOKYO: airlifted to Pyongyang (54,82)
+[522389.281] turn 159: player 0 Japan has 37 Fukkaku Garrisons
+[522389.438] turn 159: AI Japan: Toyohara trains a Fukkaku Garrison to build its Tunnel Complex
+[522499.813] turn 160: player 0 Fukkaku 22463184 at (66,78) TOKYO: airlifted to BATAVIA (35,36)
+[522508.719] turn 160: player 0 Fukkaku 22463184 at (35,36) BATAVIA: AI Japan: forced to build the Tunnel Complex
+[522508.719] turn 160: player 0 Fukkaku 22463184 at (35,36) BATAVIA: builds BUILDING_TUNNEL_COMPLEX and is used up
+[522508.938] turn 160: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[522508.938] turn 160: player 0 Fukkaku 22856317 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[522640.313] turn 161: player 0 Fukkaku 22856317 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[522648.469] turn 161: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[522648.500] turn 161: player 0 Fukkaku 23044188 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[522738.938] turn 162: player 0 Fukkaku 23044188 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[522744.313] turn 162: player 0 Japan has 38 Fukkaku Garrisons
+[522744.500] turn 162: player 0 Fukkaku 23249683 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[522846.188] turn 163: player 0 Fukkaku 23249683 at (66,78) TOKYO: airlifted to Hsinking (52,87)
+[522905.656] turn 163: player 0 Japan has 39 Fukkaku Garrisons
+[522905.813] turn 163: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[522905.813] turn 163: player 0 Fukkaku 23462505 at (69,92) Toyohara: appears (trained, drafted, upgraded or given)
+[522963.500] turn 163: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 1. Vozdushno-Desantnaya Div. (Paratrooper '42) at (53,86): attacker win odds 3.5, health 100 -> 84 of 100, attacker killed
+[522966.063] turn 163: player 0 Fukkaku 18604184 at (52,87) Hsinking: defends against player 5 3. Vozdushno-Desantnaya Div. (Paratrooper '42) at (53,86): attacker win odds 3.5, health 100 -> 36 of 100, attacker killed
+[522968.625] turn 163: player 0 Fukkaku 17785517 at (52,87) Hsinking: defends against player 5 9. Vozdushno-Desantnaya Div. (Paratrooper '42) at (53,86): attacker win odds 3.5, health 100 -> 100 of 100, attacker killed
+[522971.344] turn 163: player 0 Fukkaku 17785517 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.5, health 100 -> 85 of 100, attacker killed
+[522971.344] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.9, health 100 -> 100 of 100, attacker killed
+[522971.344] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.9, health 100 -> 85 of 100, attacker killed
+[522971.344] turn 163: player 0 Fukkaku 18940408 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.9, health 100 -> 100 of 100, attacker killed
+[522971.344] turn 163: player 0 Fukkaku 18940408 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.9, health 100 -> 55 of 100, attacker killed
+[522971.344] turn 163: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.2, health 100 -> 100 of 100, attacker killed
+[522971.375] turn 163: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.2, health 100 -> 100 of 100, attacker killed
+[522971.375] turn 163: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.3, health 100 -> 86 of 100, attacker killed
+[522971.375] turn 163: player 0 Fukkaku 17785517 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.8, health 85 -> 57 of 100, attacker killed
+[522971.375] turn 163: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 1.8, health 84 -> 84 of 100, attacker killed
+[522971.375] turn 163: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 1.8, health 84 -> 84 of 100, attacker killed
+[522971.375] turn 163: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 2.4, health 84 -> 84 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 2.5, health 84 -> 54 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 22856317 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.9, health 100 -> 100 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 22856317 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 0.9, health 100 -> 55 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 23044188 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 1.0, health 100 -> 100 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 23044188 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 1.0, health 100 -> 85 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 23249683 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 1.3, health 100 -> 85 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 3.4, health 86 -> 41 of 100, attacker killed
+[522971.406] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 3.6, health 85 -> 85 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 4.6, health 85 -> 70 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 23044188 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 3.9, health 85 -> 40 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 23249683 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 8.1, health 85 -> 55 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 0.0, health 70 -> 70 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 9.7, health 70 -> 40 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 17785517 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 32.4, health 57 -> 57 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 17785517 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 32.4, health 57 -> 9 of 100, attacker killed
+[522971.438] turn 163: player 0 Fukkaku 18309903 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 35.5, health 54 -> 6 of 100, attacker killed
+[522971.469] turn 163: player 0 Fukkaku 18940408 at (52,87) Hsinking: killed by player 5, health 0 of 100
+[522971.469] turn 163: player 0 Fukkaku 18940408 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 41.6, health 55 -> 0 of 100, Fukkaku killed
+[522971.469] turn 163: player 0 Fukkaku 22856317 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 0.5, health 55 -> 44 of 100, attacker killed
+[522971.469] turn 163: player 0 Fukkaku 23249683 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 0.6, health 55 -> 44 of 100, attacker killed
+[522971.469] turn 163: player 0 Fukkaku 18154096 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 69.3, health 41 -> 9 of 100, attacker killed
+[522971.469] turn 163: player 0 Fukkaku 22856317 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 7.9, health 44 -> 33 of 100, attacker killed
+[522971.469] turn 163: player 0 Fukkaku 18604184 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 3.0, health 36 -> 36 of 100, attacker killed
+[522971.500] turn 163: player 0 Fukkaku 18604184 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 2.5, health 36 -> 14 of 100, attacker killed
+[522971.500] turn 163: player 0 Fukkaku 18776404 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 27.1, health 40 -> 8 of 100, attacker killed
+[522971.500] turn 163: player 0 Fukkaku 23249683 at (52,87) Hsinking: defends against player 5 Soviet Infantry '43 at (51,88): attacker win odds 45.3, health 44 -> 44 of 100, attacker killed
+[522971.500] turn 163: player 0 Fukkaku 23249683 at (52,87) Hsinking: defends against player 5 Flak at (51,88): attacker win odds 2.2, health 44 -> 44 of 100, attacker killed
+[523087.438] turn 164: player 0 Fukkaku 23462505 at (69,92) Toyohara: AI Japan: forced to build the Tunnel Complex
+[523087.438] turn 164: player 0 Fukkaku 23462505 at (69,92) Toyohara: builds BUILDING_TUNNEL_COMPLEX and is used up
+[523087.563] turn 164: player 0 Fukkaku 23601831 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[523189.406] turn 165: player 0 Fukkaku 23790126 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[523299.125] turn 166: player 0 Fukkaku 23601831 at (66,78) TOKYO: airlifted to Pyongyang (54,82)
+[523305.344] turn 166: player 0 Japan has 40 Fukkaku Garrisons
+[523481.281] turn 167: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 13. Vozdushno-Desantnaya Div. (Paratrooper '42) at (53,91): attacker win odds 1.5, health 100 -> 36 of 100, attacker killed
+[523646.156] turn 168: player 0 Fukkaku 20488675 at (54,90) Harbin: defends against player 5 15. Vozdushno-Desantnaya Div. (Paratrooper '42) at (53,91): attacker win odds 3.5, health 100 -> 4 of 100, attacker killed
+[523712.125] turn 169: AI Japan: Toyohara trains a Fukkaku Garrison to man its Tunnel Complex
+[523753.594] turn 169: player 0 Fukkaku 20112175 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (54,91): attacker win odds 0.7, health 90 -> 45 of 100, attacker killed
+[523753.594] turn 169: player 0 Fukkaku 21602686 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (54,91): attacker win odds 0.5, health 100 -> 100 of 100, attacker killed
+[523753.594] turn 169: player 0 Fukkaku 21602686 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (54,91): attacker win odds 0.1, health 100 -> 58 of 100, attacker killed
+[523753.625] turn 169: player 0 Fukkaku 19767900 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (54,91): attacker win odds 0.5, health 100 -> 100 of 100, attacker killed
+[523753.625] turn 169: player 0 Fukkaku 19767900 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (54,91): attacker win odds 0.7, health 100 -> 85 of 100, attacker killed
+[523753.625] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.625] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.625] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.625] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Soviet Infantry '43 at (54,91): attacker win odds 0.1, health 100 -> 100 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21020814 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 90 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.656] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 100 of 100, attacker killed
+[523753.688] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 100 -> 90 of 100, attacker killed
+[523753.719] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 90 -> 90 of 100, attacker killed
+[523753.719] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 90 -> 90 of 100, attacker killed
+[523753.719] turn 169: player 0 Fukkaku 21422330 at (54,90) Harbin: defends against player 5 Flak at (54,91): attacker win odds 0.0, health 90 -> 90 of 100, attacker killed
+[524088.625] turn 172: player 0 Fukkaku 23790126 at (66,78) TOKYO: airlifted to SINGAPORE (34,43)
+[524128.656] turn 172: player 0 Fukkaku 23790126 at (34,43) SINGAPORE: AI Japan: forced to build the Tunnel Complex
+[524128.656] turn 172: player 0 Fukkaku 23790126 at (34,43) SINGAPORE: builds BUILDING_TUNNEL_COMPLEX and is used up
+[524128.844] turn 172: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[524239.625] turn 173: player 0 Japan has 39 Fukkaku Garrisons
+[524239.781] turn 173: player 0 Fukkaku 25354779 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[524239.781] turn 173: player 0 Fukkaku 25371018 at (69,92) Toyohara: appears (trained, drafted, upgraded or given)
+[524366.063] turn 174: player 0 Fukkaku 25354779 at (66,78) TOKYO: airlifted to Koepang (52,33)
+[524413.750] turn 174: player 0 Japan has 41 Fukkaku Garrisons
+[524413.938] turn 174: player 0 Fukkaku 25542721 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[524525.500] turn 175: player 0 Fukkaku 25542721 at (66,78) TOKYO: airlifted to Ternate (56,43)
+[524545.500] turn 175: player 0 Japan has 42 Fukkaku Garrisons
+[524545.750] turn 175: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[524645.750] turn 176: player 0 Fukkaku 25961279 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[524752.875] turn 177: player 0 Japan has 43 Fukkaku Garrisons
+[524753.000] turn 177: player 0 Fukkaku 26181762 at (52,94) Nunkiang: appears (trained, drafted, upgraded or given)
+[524753.063] turn 177: player 0 Fukkaku 26190166 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[524884.375] turn 178: player 0 Fukkaku 25961279 at (66,78) TOKYO: airlifted to Amboina (56,39)
+[524915.063] turn 178: player 0 Japan has 45 Fukkaku Garrisons
+[525026.875] turn 179: player 0 Fukkaku 26190166 at (66,78) TOKYO: airlifted to RANGOON (26,58)
+[525105.188] turn 179: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[525105.188] turn 179: player 0 Fukkaku 26633060 at (55,80) Seoul: appears (trained, drafted, upgraded or given)
+[525302.438] turn 180: player 0 Japan has 46 Fukkaku Garrisons
+[525302.563] turn 180: player 0 Fukkaku 26763292 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[525302.813] turn 180: player 0 Fukkaku 17171148 at (26,58) RANGOON: defends against player 1 42nd 'Argonaut' Division (U.S. Marine '42) at (26,57): attacker win odds 61.1, health 88 -> 4 of 100, attacker killed
+[525302.875] turn 180: player 0 Fukkaku 26190166 at (26,58) RANGOON: defends against player 1 U.S. Marine '42 at (26,57): attacker win odds 67.9, health 92 -> 8 of 100, attacker killed
+[525327.375] turn 180: player 0 Fukkaku 26190166 at (26,58) RANGOON: killed by player 1, health 0 of 100
+[525327.375] turn 180: player 0 Fukkaku 26190166 at (26,58) RANGOON: defends against player 1 61st Armored 'Stampede' Div. (M4 Sherman) at (25,58): attacker win odds 100.0, health 8 -> 0 of 100, Fukkaku killed
+[525327.375] turn 180: player 0 Fukkaku 17171148 at (26,58) RANGOON: killed by player 1, health 0 of 100
+[525327.375] turn 180: player 0 Fukkaku 17171148 at (26,58) RANGOON: defends against player 1 60th Armored Division (M3 Stuart) at (25,58): attacker win odds 100.0, health 4 -> 0 of 100, Fukkaku killed
+[525469.563] turn 181: player 0 Japan has 45 Fukkaku Garrisons

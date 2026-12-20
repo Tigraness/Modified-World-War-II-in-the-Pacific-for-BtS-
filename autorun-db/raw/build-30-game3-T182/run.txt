@@ -1,0 +1,10 @@
+request=turn=182; seed=1811614430; final=C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\autorun-work\Autorun 2026-12-20 122642.CivBeyondSwordSave
+seed=1811614430
+result=done
+fromTurn=22
+doneTurn=182
+finalSave=Autorun 2026-12-20 122642.CivBeyondSwordSave
+finalTurn=182
+finalFrom=mod
+started=2026-12-20T12:26:42
+ended=2026-12-20T14:43:08

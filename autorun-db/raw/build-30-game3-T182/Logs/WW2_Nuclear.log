@@ -1,0 +1,28 @@
+[518009.156] turn 73: US research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[518029.344] turn 74: Los Angeles starts the Atomic Research Complex
+[518158.625] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_REINFORCED_TANK_ARMOR | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[518344.625] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[518612.531] turn 100: US research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[518612.625] turn 100: Sacramento starts the Nuclear Reactor
+[518625.781] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+[518986.844] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[519138.563] turn 114: Sacramento starts the Manhattan Project
+[519180.313] turn 115: US research goes straight for TECH_STRATEGIC_BOMBING, now TECH_WW2_TOTAL_MOBILIZATION
+[519454.406] turn 120: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_WW2_TOTAL_MOBILIZATION | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[519993.906] turn 130: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_REINFORCED_CARRIER_DECKS | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[520749.594] turn 140: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_SUPERCHARGED_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[521538.375] turn 150: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_STRATEGIC_BOMBING | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[522172.125] turn 157: Los Angeles starts a nuclear bomber
+[522314.906] turn 158: Los Angeles starts a nuclear bomber
+[522614.625] turn 160: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_MECHANIZED_WAVE | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[522648.844] turn 161: atomic bomb 8552511 at 165,76 rebases to Addu (2,42), score 652 (here 0)
+[522771.375] turn 162: Los Angeles starts a nuclear bomber
+[523305.813] turn 166: atomic bomb 8781841 at 162,77 rebases to Addu (2,42), score 441 (here 0)
+[523733.531] turn 169: Los Angeles starts a nuclear bomber
+[523884.063] turn 170: Los Angeles starts a nuclear bomber
+[523929.000] turn 170: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching none | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[524243.688] turn 173: atomic bomb 9166908 at 162,77 rebases to Addu (2,42), score 472 (here 0)
+[524456.750] turn 174: Los Angeles starts a nuclear bomber
+[524915.750] turn 178: atomic bomb 9412835 at 162,77 rebases to Addu (2,42), score 381 (here 0)
+[525394.750] turn 180: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_STEAM_CATAPULTS | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[525489.063] turn 181: Los Angeles starts a nuclear bomber
