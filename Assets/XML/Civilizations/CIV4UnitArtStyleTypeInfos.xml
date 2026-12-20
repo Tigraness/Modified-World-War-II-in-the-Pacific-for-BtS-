@@ -743,6 +743,15 @@
 		<UnitArtStyleTypeInfo>
 			<Type>UNIT_ARTSTYLE_INDIA</Type>
 			<StyleUnits>
+				<!-- build 30 (Tigran): India's Great Leader (the Great Prophet unit) uses the stock Hindu Missionary model and button -->
+				<StyleUnit>
+					<UnitType>UNIT_PROPHET</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
