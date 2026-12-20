@@ -137,6 +137,17 @@
 			<Button>Art/Interface/Buttons/Buildings/TunnelComplex.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<!-- WWII in the Pacific+ (build 30): Plague city effect, skull over an infected city. From Leoreth's Dawn of Civilization (ART_DEF_BUILDING_PLAGUE, same scale). -->
+			<Type>ART_DEF_BUILDING_PLAGUE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>7</fScale>
+			<fInterfaceScale>0.07</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Plague/Plague.NIF</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/Plague.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BOMB_SHELTER</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>

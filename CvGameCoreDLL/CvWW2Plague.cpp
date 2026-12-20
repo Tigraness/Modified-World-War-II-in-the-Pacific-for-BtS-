@@ -1,0 +1,622 @@
+// CvWW2Plague.cpp
+// WWII in the Pacific+ (Tigranes, build 30): Plague, the bioweapon world project.
+//
+// The rules follow Leoreth's Dawn of Civilization (Assets/Python/Plague.py), which players of this mod already know,
+// with the changes Tigran asked for (Dec 19-20 2026):
+// - The project (PROJECT_PLAGUE) costs what the Manhattan Project costs, Horses speed it up as Nuclear Fuel speeds the
+//   Manhattan Project (both in the XML), it needs Divine Wind (only Japan can get it) and a city with Chinese Manpower
+//   (checked here). One per world.
+// - When it is built, the plague breaks out in San Diego (WW2_PLAGUE_START_X/Y) if an enemy holds it, otherwise in the
+//   biggest city of the builder's most dangerous enemy.
+// - After it, the builder's Biohazard bombers count against every enemy, not only China: every raid on an enemy city
+//   hurts the troops there and starts the plague WW2_PLAGUE_RAID_CHANCE percent of the time.
+// - An infected city has the hidden building BUILDING_PLAGUE (-6 health, DoC's skull over the city). Each turn of its
+//   owner it may lose 1 population, the plague damages foot soldiers in it and within 2 tiles (any owner's; tanks,
+//   ships and planes are spared), and it spreads to the owner's other cities: those within 2 tiles, and one city
+//   connected to an infected one within 6 tiles. It never jumps to another nation, except that a captured infected
+//   city brings it to the captor.
+// - Unit damage is DoC's (42 in the city, 35 around it, less the unit's experience / 10 and half its base strength),
+//   but units can die of it. The city owner's best defender in the city never drops below 25% health. A Hospital in
+//   the infected city halves the damage.
+// - An outbreak lasts 6 to 9 turns by the nation's health; then 20 turns of immunity. The cure is Future Tech.
+// - Starting an outbreak costs the attacker what a nuke costs in diplomacy and war weariness.
+//
+// Cost: nothing at all until an outbreak runs. Then, once per turn of the nation that has it, a 5x5 scan of units
+// around each infected city, a pass over its own cities for spreading (only those within 6 tiles of an infected
+// city are compared), and a short look at the 21 city plots on each new infection. Spreading is one step a turn and
+// a city is infected only once per outbreak; immunity follows every outbreak, so nothing can loop.
+
+#include "CvGameCoreDLL.h"
+#include "CvPlayerAI.h"
+#include "CvTeamAI.h"
+#include "CvMap.h"
+#include "CvPlot.h"
+#include "CvCity.h"
+#include "CvUnit.h"
+#include "CvGlobals.h"
+#include "CvGameAI.h"
+#include "CvGameCoreUtils.h"
+#include "CvInfos.h"
+#include "CvDLLInterfaceIFaceBase.h"
+#include "FVariableSystem.h"
+#include "CvWW2Plague.h"
+
+static int getWW2PlagueDefine(const char* szName, int iDefault)
+{
+	int iValue = iDefault;
+	GC.getDefinesVarSystem()->GetValue(szName, iValue);
+	return iValue;
+}
+
+// XML types are looked up once they are loaded (a lookup before then would cache -1)
+static int lookupWW2PlagueType(int& iCache, const char* szType)
+{
+	if (iCache == -2 && GC.getNumBuildingInfos() > 0 && GC.getNumProjectInfos() > 0 && GC.getNumReligionInfos() > 0)
+	{
+		iCache = GC.getInfoTypeForString(szType, true);
+	}
+	return (iCache == -2) ? -1 : iCache;
+}
+
+ProjectTypes getWW2PlagueProject()
+{
+	static int iProject = -2;
+	return (ProjectTypes)lookupWW2PlagueType(iProject, "PROJECT_PLAGUE");
+}
+
+BuildingTypes getWW2PlagueBuilding()
+{
+	static int iBuilding = -2;
+	return (BuildingTypes)lookupWW2PlagueType(iBuilding, "BUILDING_PLAGUE");
+}
+
+// Chinese Manpower is the religion slot RELIGION_HINDUISM (see CvUnit::getWW2EmigrationReligion)
+ReligionTypes getWW2PlagueManpower()
+{
+	static int iReligion = -2;
+	return (ReligionTypes)lookupWW2PlagueType(iReligion, "RELIGION_HINDUISM");
+}
+
+static BuildingTypes getWW2PlagueHospital()
+{
+	static int iHospital = -2;
+	return (BuildingTypes)lookupWW2PlagueType(iHospital, "BUILDING_HOSPITAL");
+}
+
+static TechTypes getWW2PlagueCure()
+{
+	static int iTech = -2;
+	return (TechTypes)lookupWW2PlagueType(iTech, "TECH_FUTURE_TECH");
+}
+
+// Future Tech repeats, and the game never marks a repeating tech as known (isHasTech stays false), so its count is used
+static bool hasWW2PlagueCure(TeamTypes eTeam)
+{
+	TechTypes eCure = getWW2PlagueCure();
+	return (eCure != NO_TECH && (GET_TEAM(eTeam).isHasTech(eCure) || GET_TEAM(eTeam).getTechCount(eCure) > 0));
+}
+
+bool isWW2PlagueCity(const CvCity* pCity)
+{
+	BuildingTypes eBuilding = getWW2PlagueBuilding();
+	return (pCity != NULL && eBuilding != NO_BUILDING && pCity->getNumRealBuilding(eBuilding) > 0);
+}
+
+bool canWW2PlagueProjectCity(const CvCity* pCity)
+{
+	ReligionTypes eManpower = getWW2PlagueManpower();
+	return (pCity != NULL && eManpower != NO_RELIGION && pCity->isHasReligion(eManpower));
+}
+
+bool hasWW2PlagueWeapon(TeamTypes eTeam)
+{
+	ProjectTypes eProject = getWW2PlagueProject();
+	return (eTeam != NO_TEAM && eProject != NO_PROJECT && GET_TEAM(eTeam).getProjectCount(eProject) > 0);
+}
+
+bool isWW2PlagueVulnerable(PlayerTypes ePlayer)
+{
+	if (ePlayer == NO_PLAYER || ePlayer >= MAX_CIV_PLAYERS || !GET_PLAYER(ePlayer).isAlive())
+	{
+		return false;
+	}
+	if (GET_PLAYER(ePlayer).getWW2PlagueTurns() != 0)
+	{
+		return false; // an outbreak is running, or the nation is immune
+	}
+	return !hasWW2PlagueCure(GET_PLAYER(ePlayer).getTeam());
+}
+
+// the strongest nation (by power) at war with ePlayer
+PlayerTypes getWW2PlagueMainEnemy(PlayerTypes ePlayer)
+{
+	if (ePlayer == NO_PLAYER)
+	{
+		return NO_PLAYER;
+	}
+	PlayerTypes eBest = NO_PLAYER;
+	int iBestPower = -1;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (kLoop.isAlive() && kLoop.getNumCities() > 0 && GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isAtWar(kLoop.getTeam()))
+		{
+			if (kLoop.getPower() > iBestPower)
+			{
+				iBestPower = kLoop.getPower();
+				eBest = (PlayerTypes)iI;
+			}
+		}
+	}
+	return eBest;
+}
+
+// DoC calculateHealth: share of healthy points in the whole nation, -60..40 (-30 with no health at all)
+static int getWW2PlagueNationHealth(PlayerTypes ePlayer)
+{
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	int iGood = kPlayer.calculateTotalCityHealthiness();
+	if (iGood <= 0)
+	{
+		return -30;
+	}
+	int iBad = std::max(0, kPlayer.calculateTotalCityUnhealthiness());
+	return (iGood * 100) / (iGood + iBad) - 60;
+}
+
+static void logWW2Plague(const char* szText, const CvCity* pCity, PlayerTypes ePlayer = NO_PLAYER)
+{
+	CvString szLine;
+	CvWString szCity = (pCity != NULL) ? pCity->getName() : CvWString(L"-");
+	szLine.Format("turn %d: %s %S (player %d)\n", GC.getGameINLINE().getGameTurn(), szText, szCity.GetCString(),
+		(pCity != NULL) ? (int)pCity->getOwnerINLINE() : (int)ePlayer);
+	gDLL->logMsg("WW2_Plague.log", szLine);
+}
+
+static const TCHAR* getWW2PlagueButton()
+{
+	BuildingTypes eBuilding = getWW2PlagueBuilding();
+	return (eBuilding != NO_BUILDING) ? GC.getBuildingInfo(eBuilding).getButton() : NULL;
+}
+
+// One DoC pass over the units of one plot: the first foot soldier whose roll fails takes the damage, then the pass
+// ends (one unit per plot per pass, as in DoC). iBase raises the chance to be spared, iDamage is the damage before
+// the unit's own reductions.
+static void damageWW2PlagueUnits(CvCity* pCity, CvPlot* pPlot, int iBase, int iDamage)
+{
+	if (pPlot == NULL || pPlot->getNumUnits() == 0)
+	{
+		return;
+	}
+	bool bHospital = (getWW2PlagueHospital() != NO_BUILDING && pCity->getNumBuilding(getWW2PlagueHospital()) > 0);
+	int iThreshold = iBase + 5 * pCity->healthRate(false, 0); // healthRate is 0 or less
+	CvUnit* pBestDefender = (pPlot == pCity->plot()) ? pPlot->getBestDefender(pCity->getOwnerINLINE()) : NULL;
+	int iFloor = range(getWW2PlagueDefine("WW2_PLAGUE_DEFENDER_MIN_HEALTH", 25), 0, 100);
+
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->isDead() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isMechUnit() || !pLoopUnit->canFight())
+		{
+			continue; // DoC isMortalUnit: no machines, no civilians (and here no ships or planes)
+		}
+		if (GC.getGameINLINE().getSorenRandNum(100, "Plague unit") <= iThreshold)
+		{
+			continue;
+		}
+		int iHit = iDamage - pLoopUnit->getExperience() / 10 - pLoopUnit->baseCombatStr() / 2;
+		if (bHospital)
+		{
+			iHit /= 2;
+		}
+		if (iHit > 0)
+		{
+			int iMaxHP = pLoopUnit->maxHitPoints();
+			int iNewDamage = std::min(iMaxHP, pLoopUnit->getDamage() + (iHit * iMaxHP) / 100);
+			if (pLoopUnit == pBestDefender)
+			{
+				iNewDamage = std::max(pLoopUnit->getDamage(), std::min(iNewDamage, (iMaxHP * (100 - iFloor)) / 100));
+			}
+			if (iNewDamage > pLoopUnit->getDamage())
+			{
+				if (iNewDamage >= iMaxHP)
+				{
+					CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_PLAGUE_UNIT_DIED", pLoopUnit->getNameKey(), pCity->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PLAGUE", MESSAGE_TYPE_INFO, pLoopUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+					logWW2Plague("unit died of plague near", pCity);
+				}
+				pLoopUnit->setDamage(iNewDamage, NO_PLAYER); // kills the unit at full damage
+			}
+		}
+		break;
+	}
+}
+
+// DoC damageNearbyUnits: the city tile and every plot within 2 tiles that is not another city
+static void damageWW2PlagueArea(CvCity* pCity)
+{
+	for (int iDX = -2; iDX <= 2; iDX++)
+	{
+		for (int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+			if (iDX == 0 && iDY == 0)
+			{
+				damageWW2PlagueUnits(pCity, pLoopPlot, 0, 42);
+			}
+			else if (!pLoopPlot->isCity())
+			{
+				damageWW2PlagueUnits(pCity, pLoopPlot, pLoopPlot->isRoute() ? 10 : 30, 35);
+			}
+		}
+	}
+}
+
+// diplomacy and war weariness, as for a nuke on pCity's owner (CvUnit::nuke)
+static void doWW2PlagueDiplomacy(PlayerTypes eAttacker, PlayerTypes eVictim)
+{
+	if (eAttacker == NO_PLAYER || eVictim == NO_PLAYER || eAttacker == eVictim)
+	{
+		return;
+	}
+	TeamTypes eAttackerTeam = GET_PLAYER(eAttacker).getTeam();
+	TeamTypes eVictimTeam = GET_PLAYER(eVictim).getTeam();
+	if (eAttackerTeam == eVictimTeam)
+	{
+		return;
+	}
+	GET_TEAM(eVictimTeam).changeWarWeariness(eAttackerTeam, 100 * GC.getDefineINT("WW_HIT_BY_NUKE"));
+	GET_TEAM(eAttackerTeam).changeWarWeariness(eVictimTeam, 100 * GC.getDefineINT("WW_ATTACKED_WITH_NUKE"));
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoop.isAlive() || kLoop.getTeam() == eAttackerTeam)
+		{
+			continue;
+		}
+		if (kLoop.getTeam() == eVictimTeam)
+		{
+			kLoop.AI_changeMemoryCount(eAttacker, MEMORY_NUKED_US, 1);
+		}
+		else if (GET_TEAM(kLoop.getTeam()).isHasMet(eVictimTeam) && GET_TEAM(kLoop.getTeam()).AI_getAttitude(eVictimTeam) >= ATTITUDE_CAUTIOUS)
+		{
+			kLoop.AI_changeMemoryCount(eAttacker, MEMORY_NUKED_FRIEND, 1);
+		}
+	}
+}
+
+// DoC infectCity: the marker building, the message, improvements near the city lose upgrade progress or step down,
+// and the troops in the city take one hit at once (DoC's first hit: 50).
+static void infectWW2PlagueCity(CvCity* pCity, PlayerTypes eAttacker, bool bNewOutbreak)
+{
+	BuildingTypes eBuilding = getWW2PlagueBuilding();
+	if (eBuilding == NO_BUILDING || isWW2PlagueCity(pCity))
+	{
+		return;
+	}
+	pCity->setNumRealBuilding(eBuilding, 1);
+	logWW2Plague(bNewOutbreak ? "plague breaks out in" : "plague spreads to", pCity);
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_PLAGUE_CITY", pCity->getNameKey());
+	gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), bNewOutbreak, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PLAGUE", MESSAGE_TYPE_MAJOR_EVENT, getWW2PlagueButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+	if (bNewOutbreak)
+	{
+		// everyone who knows the city hears of a new outbreak; the attacker in green
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			PlayerTypes eLoop = (PlayerTypes)iI;
+			if (eLoop == pCity->getOwnerINLINE() || !GET_PLAYER(eLoop).isAlive() || !pCity->isRevealed(GET_PLAYER(eLoop).getTeam(), false))
+			{
+				continue;
+			}
+			szBuffer = gDLL->getText("TXT_KEY_WW2_PLAGUE_CITY_FOREIGN", pCity->getNameKey(), GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationAdjectiveKey());
+			gDLL->getInterfaceIFace()->addMessage(eLoop, (eLoop == eAttacker), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PLAGUE", MESSAGE_TYPE_MAJOR_EVENT, getWW2PlagueButton(), (ColorTypes)GC.getInfoTypeForString((eLoop == eAttacker) ? "COLOR_GREEN" : "COLOR_HIGHLIGHT_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+		}
+	}
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = pCity->getCityIndexPlot(iI);
+		if (pLoopPlot == NULL || pLoopPlot->getImprovementType() == NO_IMPROVEMENT)
+		{
+			continue;
+		}
+		ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
+		if (GC.getImprovementInfo(eImprovement).getImprovementUpgrade() != NO_IMPROVEMENT && pLoopPlot->getUpgradeProgress() > GC.getImprovementInfo(eImprovement).getUpgradeTime() / 2)
+		{
+			pLoopPlot->setUpgradeProgress(0);
+			continue;
+		}
+		for (int iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+		{
+			if (GC.getImprovementInfo((ImprovementTypes)iJ).getImprovementUpgrade() == eImprovement)
+			{
+				pLoopPlot->setImprovementType((ImprovementTypes)iJ); // cottage town back to village etc.
+				break;
+			}
+		}
+	}
+
+	damageWW2PlagueUnits(pCity, pCity->plot(), 0, 50);
+}
+
+// Starts the plague in pCity. If the owner already has an outbreak, the city joins it. Returns true if the city got it.
+bool startWW2PlagueOutbreak(CvCity* pCity, PlayerTypes eAttacker)
+{
+	if (pCity == NULL || getWW2PlagueBuilding() == NO_BUILDING || isWW2PlagueCity(pCity))
+	{
+		return false;
+	}
+	PlayerTypes eOwner = pCity->getOwnerINLINE();
+	if (eOwner == NO_PLAYER || eOwner >= MAX_CIV_PLAYERS)
+	{
+		return false;
+	}
+	CvPlayer& kOwner = GET_PLAYER(eOwner);
+	if (kOwner.getWW2PlagueTurns() > 0)
+	{
+		infectWW2PlagueCity(pCity, eAttacker, true);
+		return true;
+	}
+	if (!isWW2PlagueVulnerable(eOwner))
+	{
+		return false;
+	}
+	// DoC spreadPlague: 6 turns, longer for an unhealthy nation; here never shorter than 6 and at most 9
+	int iTurns = range(6 - getWW2PlagueNationHealth(eOwner) / 7, 6, 9);
+	kOwner.setWW2PlagueTurns(iTurns);
+	infectWW2PlagueCity(pCity, eAttacker, true);
+	doWW2PlagueDiplomacy(eAttacker, eOwner);
+	return true;
+}
+
+// A Biohazard bomber of a team that has built the project raided pCity (called by every bombing mission that reached
+// its target). The raid hurts the troops in the city and may start the plague there.
+void doWW2PlagueBiohazardRaid(CvUnit* pPlane, CvCity* pCity)
+{
+	if (pPlane == NULL || pCity == NULL || !hasWW2PlagueWeapon(pPlane->getTeam()) || !pPlane->isEnemy(pCity->getTeam()))
+	{
+		return;
+	}
+	static int iBiohazard = -2;
+	if (iBiohazard == -2 && GC.getNumPromotionInfos() > 0)
+	{
+		iBiohazard = GC.getInfoTypeForString("PROMOTION_BIOHAZARD", true);
+	}
+	if (iBiohazard < 0 || !pPlane->isHasPromotion((PromotionTypes)iBiohazard))
+	{
+		return;
+	}
+	int iChance = range(getWW2PlagueDefine("WW2_PLAGUE_RAID_CHANCE", 25), 0, 100);
+	if (GC.getGameINLINE().getSorenRandNum(100, "Plague raid") < iChance && startWW2PlagueOutbreak(pCity, pPlane->getOwnerINLINE()))
+	{
+		return; // the new infection already hit the troops in the city
+	}
+	damageWW2PlagueUnits(pCity, pCity->plot(), 0, 42);
+}
+
+// The project is done: the plague breaks out in San Diego, or else in the biggest city of the main enemy.
+void doWW2PlagueProjectBuilt(CvCity* pCity)
+{
+	if (pCity == NULL)
+	{
+		return;
+	}
+	PlayerTypes eBuilder = pCity->getOwnerINLINE();
+	CvCity* pTarget = NULL;
+	CvPlot* pStart = GC.getMapINLINE().plot(getWW2PlagueDefine("WW2_PLAGUE_START_X", 164), getWW2PlagueDefine("WW2_PLAGUE_START_Y", 74));
+	if (pStart != NULL && pStart->getPlotCity() != NULL && GET_TEAM(pCity->getTeam()).isAtWar(pStart->getTeam()))
+	{
+		pTarget = pStart->getPlotCity();
+	}
+	if (pTarget == NULL)
+	{
+		PlayerTypes eEnemy = getWW2PlagueMainEnemy(eBuilder);
+		if (eEnemy != NO_PLAYER)
+		{
+			int iLoop;
+			for (CvCity* pLoopCity = GET_PLAYER(eEnemy).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eEnemy).nextCity(&iLoop))
+			{
+				if (pTarget == NULL || pLoopCity->getPopulation() > pTarget->getPopulation())
+				{
+					pTarget = pLoopCity;
+				}
+			}
+		}
+	}
+	logWW2Plague("project built in", pCity);
+	if (pTarget != NULL)
+	{
+		startWW2PlagueOutbreak(pTarget, eBuilder);
+	}
+}
+
+// After a city changes hands (CvPlayer::acquireCity): an infected city brings the plague to its new owner, unless
+// the new owner is immune, which clears the city.
+void doWW2PlagueCityAcquired(CvCity* pCity)
+{
+	if (!isWW2PlagueCity(pCity))
+	{
+		return;
+	}
+	CvPlayer& kOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	if (kOwner.getWW2PlagueTurns() > 0)
+	{
+		return; // joins the outbreak the new owner already has
+	}
+	if (isWW2PlagueVulnerable(pCity->getOwnerINLINE()))
+	{
+		pCity->setNumRealBuilding(getWW2PlagueBuilding(), 0); // started again below as a new outbreak
+		startWW2PlagueOutbreak(pCity, NO_PLAYER);
+	}
+	else
+	{
+		pCity->setNumRealBuilding(getWW2PlagueBuilding(), 0);
+		logWW2Plague("plague cleared on capture (immune owner) in", pCity);
+	}
+}
+
+static void stopWW2Plague(PlayerTypes ePlayer)
+{
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	kPlayer.setWW2PlagueTurns(-std::max(0, getWW2PlagueDefine("WW2_PLAGUE_IMMUNITY_TURNS", 20)));
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (isWW2PlagueCity(pLoopCity))
+		{
+			pLoopCity->setNumRealBuilding(getWW2PlagueBuilding(), 0);
+		}
+	}
+	gDLL->getInterfaceIFace()->addMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_PLAGUE_OVER"), NULL, MESSAGE_TYPE_INFO, getWW2PlagueButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"));
+	logWW2Plague("plague over, immunity starts, for nation", NULL, ePlayer);
+}
+
+// Called at the start of each player's turn (CvPlayer::doTurn).
+void doWW2PlagueTurn(PlayerTypes ePlayer)
+{
+	if (ePlayer == NO_PLAYER || ePlayer >= MAX_CIV_PLAYERS || getWW2PlagueBuilding() == NO_BUILDING)
+	{
+		return;
+	}
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	int iTurns = kPlayer.getWW2PlagueTurns();
+	if (iTurns < 0)
+	{
+		kPlayer.setWW2PlagueTurns(iTurns + 1); // immunity wears off
+		return;
+	}
+	if (iTurns == 0)
+	{
+		return;
+	}
+
+	// the cure
+	if (hasWW2PlagueCure(kPlayer.getTeam()) && iTurns > 1)
+	{
+		iTurns = 1;
+	}
+
+	// DoC progressPlagueCountdown
+	iTurns--;
+	kPlayer.setWW2PlagueTurns(iTurns);
+	if (iTurns == 0)
+	{
+		stopWW2Plague(ePlayer);
+		return;
+	}
+	int iLoop;
+	CvCity* pLoopCity;
+	if (iTurns == 2)
+	{
+		// DoC preStopPlague: healthy cities may clear early
+		int iModifier = 0;
+		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (isWW2PlagueCity(pLoopCity) && GC.getGameINLINE().getSorenRandNum(100, "Plague clears") > 30 - 5 * pLoopCity->healthRate(false, 0) + iModifier)
+			{
+				pLoopCity->setNumRealBuilding(getWW2PlagueBuilding(), 0);
+				iModifier += 5;
+			}
+		}
+	}
+
+	std::vector<CvCity*> apInfected;
+	for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (isWW2PlagueCity(pLoopCity))
+		{
+			apInfected.push_back(pLoopCity);
+		}
+	}
+	if (apInfected.empty())
+	{
+		stopWW2Plague(ePlayer); // DoC: razing or losing the last infected city ends the outbreak
+		return;
+	}
+
+	bool bSpread = (iTurns > 2); // no spreading in the last 2 turns
+	for (int iI = 0; iI < (int)apInfected.size(); iI++)
+	{
+		CvCity* pCity = apInfected[iI];
+		// DoC losePopulation
+		if (pCity->getPopulation() > 1 && GC.getGameINLINE().getSorenRandNum(100, "Plague population") > 40 + 5 * pCity->healthRate(false, 0))
+		{
+			pCity->changePopulation(-1);
+		}
+		// DoC spreadToSurroundings, own cities only
+		if (bSpread)
+		{
+			for (CvCity* pOther = kPlayer.firstCity(&iLoop); pOther != NULL; pOther = kPlayer.nextCity(&iLoop))
+			{
+				if (pOther != pCity && !isWW2PlagueCity(pOther) && plotDistance(pCity->getX_INLINE(), pCity->getY_INLINE(), pOther->getX_INLINE(), pOther->getY_INLINE()) <= 2)
+				{
+					infectWW2PlagueCity(pOther, NO_PLAYER, false);
+				}
+			}
+		}
+		damageWW2PlagueArea(pCity);
+	}
+
+	// DoC spreadBetweenCities: one random connected city within 6 tiles of an infected one
+	if (bSpread)
+	{
+		std::vector<CvCity*> apTargets;
+		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (isWW2PlagueCity(pLoopCity))
+			{
+				continue;
+			}
+			for (int iI = 0; iI < (int)apInfected.size(); iI++)
+			{
+				CvCity* pSource = apInfected[iI];
+				if (plotDistance(pSource->getX_INLINE(), pSource->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= 6 && pSource->isConnectedTo(pLoopCity))
+				{
+					apTargets.push_back(pLoopCity);
+					break;
+				}
+			}
+		}
+		if (!apTargets.empty())
+		{
+			infectWW2PlagueCity(apTargets[GC.getGameINLINE().getSorenRandNum((int)apTargets.size(), "Plague spread")], NO_PLAYER, false);
+		}
+	}
+}
+
+// AI: extra value of pCity as a target for pPlane, a Biohazard bomber of a nation that has the project. Prefers
+// cities that can still catch the plague, and those of the most dangerous enemy.
+int getWW2PlagueTargetValue(const CvUnit* pPlane, const CvCity* pCity)
+{
+	if (pPlane == NULL || pCity == NULL || !hasWW2PlagueWeapon(pPlane->getTeam()))
+	{
+		return 0;
+	}
+	static int iBiohazard = -2;
+	if (iBiohazard == -2 && GC.getNumPromotionInfos() > 0)
+	{
+		iBiohazard = GC.getInfoTypeForString("PROMOTION_BIOHAZARD", true);
+	}
+	if (iBiohazard < 0 || !pPlane->isHasPromotion((PromotionTypes)iBiohazard))
+	{
+		return 0;
+	}
+	PlayerTypes eOwner = pCity->getOwnerINLINE();
+	int iValue = 0;
+	if (!isWW2PlagueCity(pCity) && (isWW2PlagueVulnerable(eOwner) || GET_PLAYER(eOwner).getWW2PlagueTurns() > 0))
+	{
+		iValue += pCity->getPopulation() * 2 + std::min(10, pCity->plot()->getNumUnits());
+	}
+	if (eOwner == getWW2PlagueMainEnemy(pPlane->getOwnerINLINE()))
+	{
+		iValue = iValue * 2 + 5;
+	}
+	return iValue;
+}

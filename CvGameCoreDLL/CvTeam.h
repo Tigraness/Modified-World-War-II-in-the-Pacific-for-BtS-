@@ -279,6 +279,7 @@ public:
 	void changeRiverTradeCount(int iChange);
 
 	bool isHasTech(TechTypes eIndex) const;																																			// Exposed to Python
+	bool isHasTechForFeatureBuild(TechTypes eIndex) const; // WW2 build 30: a repeating tech (Future Tech) counts once researched
 	void setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, bool bFirst, bool bAnnounce);	// Exposed to Python
 
 	bool isNoTradeTech(TechTypes eIndex) const;																														// Exposed to Python

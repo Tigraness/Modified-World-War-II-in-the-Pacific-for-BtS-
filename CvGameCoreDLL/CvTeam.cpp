@@ -4640,6 +4640,21 @@ bool CvTeam::isHasTech(TechTypes eIndex) const
 	return m_pabHasTech[eIndex];
 }
 
+// WW2 build 30 (Tigran, Dec 20 2026: Future Tech "claims to enable improvements on Jungle, but granting it
+// by hand did not enable it"). setHasTech() never sets m_pabHasTech for a repeating tech, it only raises
+// m_paiTechCount, so isHasTech(TECH_FUTURE_TECH) is false forever and every build that needs Future Tech to
+// clear Jungle was impossible, researched or granted in World Builder. Feature-clearing checks use this:
+// a repeating tech counts as known once it has been researched at least once. Other uses of a repeating
+// tech as a prereq (Offshore Platform, the Air Transport wonder) stay unreachable, as before.
+bool CvTeam::isHasTechForFeatureBuild(TechTypes eIndex) const
+{
+	if (isHasTech(eIndex))
+	{
+		return true;
+	}
+	return (GC.getTechInfo(eIndex).isRepeat() && getTechCount(eIndex) > 0);
+}
+
 void CvTeam::announceTechToPlayers(TechTypes eIndex, bool bPartial)
 {
 	bool bSound = ((GC.getGameINLINE().isNetworkMultiPlayer() || gDLL->getInterfaceIFace()->noTechSplash()) && !bPartial);

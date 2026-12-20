@@ -59,11 +59,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WW2_BIOHAZARD_HELP</Tag>
-		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</English>
-		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</French>
-		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</German>
-		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Italian>
-		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities</Spanish>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities[NEWLINE][ICON_BULLET]After the Plague project: against every enemy; raids hurt the troops in the city and start the plague 25% of the time</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities[NEWLINE][ICON_BULLET]After the Plague project: against every enemy; raids hurt the troops in the city and start the plague 25% of the time</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities[NEWLINE][ICON_BULLET]After the Plague project: against every enemy; raids hurt the troops in the city and start the plague 25% of the time</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities[NEWLINE][ICON_BULLET]After the Plague project: against every enemy; raids hurt the troops in the city and start the plague 25% of the time</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Japan only, level bombers.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing Chinese cities[NEWLINE][ICON_BULLET]After the Plague project: against every enemy; raids hurt the troops in the city and start the plague 25% of the time</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING</Tag>
@@ -1097,5 +1097,102 @@
 		<German>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</German>
 		<Italian>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</Italian>
 		<Spanish>%s1 escapes the Allied hunters and turns up again in the Indian Ocean, half damaged.</Spanish>
+	</TEXT>
+<!-- WWII in the Pacific+ (Tigranes, build 30): Plague project (CvWW2Plague.cpp) -->
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_PLAGUE</Tag>
+		<English>Plague</English>
+		<French>Plague</French>
+		<German>Plague</German>
+		<Italian>Plague</Italian>
+		<Spanish>Plague</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_PLAGUE_PEDIA</Tag>
+		<English>[TAB]In 1936 the Imperial Japanese Army set up Unit 731 under Lieutenant General Ishii Shiro at Pingfang, near Harbin in Manchuria. Officially the Kwantung Army's Epidemic Prevention and Water Purification Department, it developed biological weapons and tested them on prisoners, most of them Chinese, along with Russians, Koreans and others; thousands died there. Its sister unit, Unit 100 at Mokotan near Hsinking (Changchun), worked on diseases of horses and livestock such as glanders and anthrax, and cooperated with Unit 731.[PARAGRAPH:2][TAB]From 1940 to 1942 Japanese planes dropped plague-infected fleas on Chinese cities, among them Ningbo, Quzhou and Changde, and the army spread disease during the 1942 Zhejiang-Jiangxi campaign. Estimates of the Chinese civilians who died of these attacks run into the hundreds of thousands, though the count is disputed. In 1945 Japanese officers drew up a plan called Cherry Blossoms at Night, to release plague-infested fleas over San Diego from planes launched by submarines, for late September 1945. Japan surrendered first.[PARAGRAPH:2][TAB]After the war the United States granted Ishii and his staff immunity from prosecution in exchange for their research data, and the units were left out of the Tokyo war crimes trial; only the Soviet Union tried twelve of their members, at Khabarovsk in 1949.[PARAGRAPH:2][TAB]In this game the Plague shows what might have happened had the program been turned against all of Japan's enemies. The plague rules, the skull over infected cities and the skull on the button come from Leoreth's Dawn of Civilization; the skull effect's textures come from Fall from Heaven II. The biohazard symbol is from Wikimedia Commons (public domain).</English>
+		<French>[TAB]In 1936 the Imperial Japanese Army set up Unit 731 under Lieutenant General Ishii Shiro at Pingfang, near Harbin in Manchuria. Officially the Kwantung Army's Epidemic Prevention and Water Purification Department, it developed biological weapons and tested them on prisoners, most of them Chinese, along with Russians, Koreans and others; thousands died there. Its sister unit, Unit 100 at Mokotan near Hsinking (Changchun), worked on diseases of horses and livestock such as glanders and anthrax, and cooperated with Unit 731.[PARAGRAPH:2][TAB]From 1940 to 1942 Japanese planes dropped plague-infected fleas on Chinese cities, among them Ningbo, Quzhou and Changde, and the army spread disease during the 1942 Zhejiang-Jiangxi campaign. Estimates of the Chinese civilians who died of these attacks run into the hundreds of thousands, though the count is disputed. In 1945 Japanese officers drew up a plan called Cherry Blossoms at Night, to release plague-infested fleas over San Diego from planes launched by submarines, for late September 1945. Japan surrendered first.[PARAGRAPH:2][TAB]After the war the United States granted Ishii and his staff immunity from prosecution in exchange for their research data, and the units were left out of the Tokyo war crimes trial; only the Soviet Union tried twelve of their members, at Khabarovsk in 1949.[PARAGRAPH:2][TAB]In this game the Plague shows what might have happened had the program been turned against all of Japan's enemies. The plague rules, the skull over infected cities and the skull on the button come from Leoreth's Dawn of Civilization; the skull effect's textures come from Fall from Heaven II. The biohazard symbol is from Wikimedia Commons (public domain).</French>
+		<German>[TAB]In 1936 the Imperial Japanese Army set up Unit 731 under Lieutenant General Ishii Shiro at Pingfang, near Harbin in Manchuria. Officially the Kwantung Army's Epidemic Prevention and Water Purification Department, it developed biological weapons and tested them on prisoners, most of them Chinese, along with Russians, Koreans and others; thousands died there. Its sister unit, Unit 100 at Mokotan near Hsinking (Changchun), worked on diseases of horses and livestock such as glanders and anthrax, and cooperated with Unit 731.[PARAGRAPH:2][TAB]From 1940 to 1942 Japanese planes dropped plague-infected fleas on Chinese cities, among them Ningbo, Quzhou and Changde, and the army spread disease during the 1942 Zhejiang-Jiangxi campaign. Estimates of the Chinese civilians who died of these attacks run into the hundreds of thousands, though the count is disputed. In 1945 Japanese officers drew up a plan called Cherry Blossoms at Night, to release plague-infested fleas over San Diego from planes launched by submarines, for late September 1945. Japan surrendered first.[PARAGRAPH:2][TAB]After the war the United States granted Ishii and his staff immunity from prosecution in exchange for their research data, and the units were left out of the Tokyo war crimes trial; only the Soviet Union tried twelve of their members, at Khabarovsk in 1949.[PARAGRAPH:2][TAB]In this game the Plague shows what might have happened had the program been turned against all of Japan's enemies. The plague rules, the skull over infected cities and the skull on the button come from Leoreth's Dawn of Civilization; the skull effect's textures come from Fall from Heaven II. The biohazard symbol is from Wikimedia Commons (public domain).</German>
+		<Italian>[TAB]In 1936 the Imperial Japanese Army set up Unit 731 under Lieutenant General Ishii Shiro at Pingfang, near Harbin in Manchuria. Officially the Kwantung Army's Epidemic Prevention and Water Purification Department, it developed biological weapons and tested them on prisoners, most of them Chinese, along with Russians, Koreans and others; thousands died there. Its sister unit, Unit 100 at Mokotan near Hsinking (Changchun), worked on diseases of horses and livestock such as glanders and anthrax, and cooperated with Unit 731.[PARAGRAPH:2][TAB]From 1940 to 1942 Japanese planes dropped plague-infected fleas on Chinese cities, among them Ningbo, Quzhou and Changde, and the army spread disease during the 1942 Zhejiang-Jiangxi campaign. Estimates of the Chinese civilians who died of these attacks run into the hundreds of thousands, though the count is disputed. In 1945 Japanese officers drew up a plan called Cherry Blossoms at Night, to release plague-infested fleas over San Diego from planes launched by submarines, for late September 1945. Japan surrendered first.[PARAGRAPH:2][TAB]After the war the United States granted Ishii and his staff immunity from prosecution in exchange for their research data, and the units were left out of the Tokyo war crimes trial; only the Soviet Union tried twelve of their members, at Khabarovsk in 1949.[PARAGRAPH:2][TAB]In this game the Plague shows what might have happened had the program been turned against all of Japan's enemies. The plague rules, the skull over infected cities and the skull on the button come from Leoreth's Dawn of Civilization; the skull effect's textures come from Fall from Heaven II. The biohazard symbol is from Wikimedia Commons (public domain).</Italian>
+		<Spanish>[TAB]In 1936 the Imperial Japanese Army set up Unit 731 under Lieutenant General Ishii Shiro at Pingfang, near Harbin in Manchuria. Officially the Kwantung Army's Epidemic Prevention and Water Purification Department, it developed biological weapons and tested them on prisoners, most of them Chinese, along with Russians, Koreans and others; thousands died there. Its sister unit, Unit 100 at Mokotan near Hsinking (Changchun), worked on diseases of horses and livestock such as glanders and anthrax, and cooperated with Unit 731.[PARAGRAPH:2][TAB]From 1940 to 1942 Japanese planes dropped plague-infected fleas on Chinese cities, among them Ningbo, Quzhou and Changde, and the army spread disease during the 1942 Zhejiang-Jiangxi campaign. Estimates of the Chinese civilians who died of these attacks run into the hundreds of thousands, though the count is disputed. In 1945 Japanese officers drew up a plan called Cherry Blossoms at Night, to release plague-infested fleas over San Diego from planes launched by submarines, for late September 1945. Japan surrendered first.[PARAGRAPH:2][TAB]After the war the United States granted Ishii and his staff immunity from prosecution in exchange for their research data, and the units were left out of the Tokyo war crimes trial; only the Soviet Union tried twelve of their members, at Khabarovsk in 1949.[PARAGRAPH:2][TAB]In this game the Plague shows what might have happened had the program been turned against all of Japan's enemies. The plague rules, the skull over infected cities and the skull on the button come from Leoreth's Dawn of Civilization; the skull effect's textures come from Fall from Heaven II. The biohazard symbol is from Wikimedia Commons (public domain).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_PLAGUE_STRATEGY</Tag>
+		<English>Only in a city with Chinese Manpower, after Divine Wind. Horses speed it up. When it is done the plague breaks out in San Diego, and your Biohazard bombers can spread it in any enemy city.</English>
+		<French>Only in a city with Chinese Manpower, after Divine Wind. Horses speed it up. When it is done the plague breaks out in San Diego, and your Biohazard bombers can spread it in any enemy city.</French>
+		<German>Only in a city with Chinese Manpower, after Divine Wind. Horses speed it up. When it is done the plague breaks out in San Diego, and your Biohazard bombers can spread it in any enemy city.</German>
+		<Italian>Only in a city with Chinese Manpower, after Divine Wind. Horses speed it up. When it is done the plague breaks out in San Diego, and your Biohazard bombers can spread it in any enemy city.</Italian>
+		<Spanish>Only in a city with Chinese Manpower, after Divine Wind. Horses speed it up. When it is done the plague breaks out in San Diego, and your Biohazard bombers can spread it in any enemy city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_WW2_PLAGUE_EFFECTS</Tag>
+		<English>[ICON_BULLET]When completed, the plague breaks out in San Diego (or else in the biggest city of your strongest enemy)[NEWLINE][ICON_BULLET]Biohazard bombers: more civilian losses against every enemy; every raid hurts the troops in the city and starts the plague 25% of the time[NEWLINE][ICON_BULLET]The plague costs population, kills foot soldiers in and near infected cities and spreads inside the nation for 6 to 9 turns, then 20 turns of immunity; Hospitals halve the harm to troops[NEWLINE][ICON_BULLET]Other nations remember it as they would a nuke</English>
+		<French>[ICON_BULLET]When completed, the plague breaks out in San Diego (or else in the biggest city of your strongest enemy)[NEWLINE][ICON_BULLET]Biohazard bombers: more civilian losses against every enemy; every raid hurts the troops in the city and starts the plague 25% of the time[NEWLINE][ICON_BULLET]The plague costs population, kills foot soldiers in and near infected cities and spreads inside the nation for 6 to 9 turns, then 20 turns of immunity; Hospitals halve the harm to troops[NEWLINE][ICON_BULLET]Other nations remember it as they would a nuke</French>
+		<German>[ICON_BULLET]When completed, the plague breaks out in San Diego (or else in the biggest city of your strongest enemy)[NEWLINE][ICON_BULLET]Biohazard bombers: more civilian losses against every enemy; every raid hurts the troops in the city and starts the plague 25% of the time[NEWLINE][ICON_BULLET]The plague costs population, kills foot soldiers in and near infected cities and spreads inside the nation for 6 to 9 turns, then 20 turns of immunity; Hospitals halve the harm to troops[NEWLINE][ICON_BULLET]Other nations remember it as they would a nuke</German>
+		<Italian>[ICON_BULLET]When completed, the plague breaks out in San Diego (or else in the biggest city of your strongest enemy)[NEWLINE][ICON_BULLET]Biohazard bombers: more civilian losses against every enemy; every raid hurts the troops in the city and starts the plague 25% of the time[NEWLINE][ICON_BULLET]The plague costs population, kills foot soldiers in and near infected cities and spreads inside the nation for 6 to 9 turns, then 20 turns of immunity; Hospitals halve the harm to troops[NEWLINE][ICON_BULLET]Other nations remember it as they would a nuke</Italian>
+		<Spanish>[ICON_BULLET]When completed, the plague breaks out in San Diego (or else in the biggest city of your strongest enemy)[NEWLINE][ICON_BULLET]Biohazard bombers: more civilian losses against every enemy; every raid hurts the troops in the city and starts the plague 25% of the time[NEWLINE][ICON_BULLET]The plague costs population, kills foot soldiers in and near infected cities and spreads inside the nation for 6 to 9 turns, then 20 turns of immunity; Hospitals halve the harm to troops[NEWLINE][ICON_BULLET]Other nations remember it as they would a nuke</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_WW2_PLAGUE_REQUIRES</Tag>
+		<English>[ICON_BULLET]Requires [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] in the city</English>
+		<French>[ICON_BULLET]Requires [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] in the city</French>
+		<German>[ICON_BULLET]Requires [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] in the city</German>
+		<Italian>[ICON_BULLET]Requires [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] in the city</Italian>
+		<Spanish>[ICON_BULLET]Requires [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] in the city</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLAGUE</Tag>
+		<English>Plague</English>
+		<French>Plague</French>
+		<German>Plague</German>
+		<Italian>Plague</Italian>
+		<Spanish>Plague</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLAGUE_PEDIA</Tag>
+		<English>[TAB]The plague is in this city. While it lasts the city is unhealthy, may lose population every turn, and the foot soldiers in it and within two tiles fall ill and can die; tanks, ships and planes are spared. A Hospital halves the harm to troops, and the city's best defender never drops below a quarter of its health from the disease. The plague spreads to the owner's nearby and connected cities, but not to other nations, unless one captures an infected city. After 6 to 9 turns it ends, and the nation is immune for 20 turns.[PARAGRAPH:2][TAB]Rules and skull effect from Leoreth's Dawn of Civilization.</English>
+		<French>[TAB]The plague is in this city. While it lasts the city is unhealthy, may lose population every turn, and the foot soldiers in it and within two tiles fall ill and can die; tanks, ships and planes are spared. A Hospital halves the harm to troops, and the city's best defender never drops below a quarter of its health from the disease. The plague spreads to the owner's nearby and connected cities, but not to other nations, unless one captures an infected city. After 6 to 9 turns it ends, and the nation is immune for 20 turns.[PARAGRAPH:2][TAB]Rules and skull effect from Leoreth's Dawn of Civilization.</French>
+		<German>[TAB]The plague is in this city. While it lasts the city is unhealthy, may lose population every turn, and the foot soldiers in it and within two tiles fall ill and can die; tanks, ships and planes are spared. A Hospital halves the harm to troops, and the city's best defender never drops below a quarter of its health from the disease. The plague spreads to the owner's nearby and connected cities, but not to other nations, unless one captures an infected city. After 6 to 9 turns it ends, and the nation is immune for 20 turns.[PARAGRAPH:2][TAB]Rules and skull effect from Leoreth's Dawn of Civilization.</German>
+		<Italian>[TAB]The plague is in this city. While it lasts the city is unhealthy, may lose population every turn, and the foot soldiers in it and within two tiles fall ill and can die; tanks, ships and planes are spared. A Hospital halves the harm to troops, and the city's best defender never drops below a quarter of its health from the disease. The plague spreads to the owner's nearby and connected cities, but not to other nations, unless one captures an infected city. After 6 to 9 turns it ends, and the nation is immune for 20 turns.[PARAGRAPH:2][TAB]Rules and skull effect from Leoreth's Dawn of Civilization.</Italian>
+		<Spanish>[TAB]The plague is in this city. While it lasts the city is unhealthy, may lose population every turn, and the foot soldiers in it and within two tiles fall ill and can die; tanks, ships and planes are spared. A Hospital halves the harm to troops, and the city's best defender never drops below a quarter of its health from the disease. The plague spreads to the owner's nearby and connected cities, but not to other nations, unless one captures an infected city. After 6 to 9 turns it ends, and the nation is immune for 20 turns.[PARAGRAPH:2][TAB]Rules and skull effect from Leoreth's Dawn of Civilization.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLAGUE_STRATEGY</Tag>
+		<English>Appears by itself when the plague reaches a city.</English>
+		<French>Appears by itself when the plague reaches a city.</French>
+		<German>Appears by itself when the plague reaches a city.</German>
+		<Italian>Appears by itself when the plague reaches a city.</Italian>
+		<Spanish>Appears by itself when the plague reaches a city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLAGUE_CITY</Tag>
+		<English>Plague in %s1_CityName!</English>
+		<French>Plague in %s1_CityName!</French>
+		<German>Plague in %s1_CityName!</German>
+		<Italian>Plague in %s1_CityName!</Italian>
+		<Spanish>Plague in %s1_CityName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLAGUE_CITY_FOREIGN</Tag>
+		<English>Plague breaks out in %s1_CityName (%s2_CivAdjective)!</English>
+		<French>Plague breaks out in %s1_CityName (%s2_CivAdjective)!</French>
+		<German>Plague breaks out in %s1_CityName (%s2_CivAdjective)!</German>
+		<Italian>Plague breaks out in %s1_CityName (%s2_CivAdjective)!</Italian>
+		<Spanish>Plague breaks out in %s1_CityName (%s2_CivAdjective)!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLAGUE_UNIT_DIED</Tag>
+		<English>Your %s1_UnitName died of the plague near %s2_CityName.</English>
+		<French>Your %s1_UnitName died of the plague near %s2_CityName.</French>
+		<German>Your %s1_UnitName died of the plague near %s2_CityName.</German>
+		<Italian>Your %s1_UnitName died of the plague near %s2_CityName.</Italian>
+		<Spanish>Your %s1_UnitName died of the plague near %s2_CityName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PLAGUE_OVER</Tag>
+		<English>The plague in your cities is over. Your nation is immune for 20 turns.</English>
+		<French>The plague in your cities is over. Your nation is immune for 20 turns.</French>
+		<German>The plague in your cities is over. Your nation is immune for 20 turns.</German>
+		<Italian>The plague in your cities is over. Your nation is immune for 20 turns.</Italian>
+		<Spanish>The plague in your cities is over. Your nation is immune for 20 turns.</Spanish>
 	</TEXT>
 </Civ4GameText>

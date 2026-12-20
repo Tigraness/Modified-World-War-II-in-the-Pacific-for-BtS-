@@ -30,6 +30,7 @@
 #include "FProfiler.h"
 #include "CyArgsList.h"
 #include "CvDLLPythonIFaceBase.h"
+#include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 int shortenID(int iId)
 {
@@ -8111,6 +8112,13 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_ENABLES_NUKES"));
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 30): what the Plague project does (CvWW2Plague.cpp)
+	if (eProject == getWW2PlagueProject())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WW2_PLAGUE_EFFECTS"));
+	}
+
 	if (kProject.getEveryoneSpecialUnit() != NO_SPECIALUNIT)
 	{
 		szBuffer.append(NEWLINE);
@@ -8189,6 +8197,13 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 					}
 				}
 			}
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 30): the Plague project needs Chinese Manpower in the city
+		if (eProject == getWW2PlagueProject() && getWW2PlagueManpower() != NO_RELIGION && (pCity == NULL || !canWW2PlagueProjectCity(pCity)))
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WW2_PLAGUE_REQUIRES", GC.getReligionInfo(getWW2PlagueManpower()).getTextKeyWide()));
 		}
 
 		if (kProject.getAnyoneProjectPrereq() != NO_PROJECT)
@@ -10060,7 +10075,9 @@ void CvGameTextMgr::buildImprovementString(CvWStringBuffer &szBuffer, TechTypes 
 	}
 	else
 	{
-		if (GC.getBuildInfo((BuildTypes) iImprovement).getTechPrereq() == eTech)
+		// WW2 build 30: a build whose own prereq is a repeating tech (Offshore Platform needs Future Tech) can
+		// never be built, because a repeating tech never counts as known for it, so its tech help no longer offers it.
+		if (GC.getBuildInfo((BuildTypes) iImprovement).getTechPrereq() == eTech && !GC.getTechInfo(eTech).isRepeat())
 		{
 			bTechFound = true;
 		}

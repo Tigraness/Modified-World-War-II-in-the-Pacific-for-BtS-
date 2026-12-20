@@ -31,6 +31,7 @@
 #include "CvDLLEngineIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
 #include "CvDLLPythonIFaceBase.h"
+#include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 // Public Functions...
 
@@ -479,6 +480,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	m_eID = eID;
 	m_bWW2HumanDisabled = false;
+	m_iWW2PlagueTurns = 0;
 	updateTeamType();
 	updateHuman();
 
@@ -1709,6 +1711,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		GC.getGameINLINE().updatePlotGroups();
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 30): an infected city brings the plague to its new owner (CvWW2Plague.cpp)
+	doWW2PlagueCityAcquired(pNewCity);
+
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
 
 	SAFE_DELETE_ARRAY(pabHasReligion);
@@ -2508,6 +2513,9 @@ void CvPlayer::doTurn()
 
 	// WWII in the Pacific+ (Tigranes, build 12): units left in neutral territory at the end of the turn are interned
 	doWW2Internment();
+
+	// WWII in the Pacific+ (Tigranes, build 30): a running plague outbreak (CvWW2Plague.cpp); nothing to do otherwise
+	doWW2PlagueTurn(getID());
 
 	doUpdateCacheOnTurn();
 
@@ -6066,7 +6074,7 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 	{
 		if (pPlot->getFeatureType() != NO_FEATURE)
 		{
-			if (!(GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getBuildInfo(eBuild).getFeatureTech(pPlot->getFeatureType()))))
+			if (!(GET_TEAM(getTeam()).isHasTechForFeatureBuild((TechTypes)GC.getBuildInfo(eBuild).getFeatureTech(pPlot->getFeatureType()))))
 			{
 				return false;
 			}
@@ -16284,6 +16292,13 @@ void CvPlayer::read(FDataStreamBase* pStream)
 
 	pStream->Read(&m_iPopRushHurryCount);
 	pStream->Read(&m_iInflationModifier);
+
+	// WWII in the Pacific+ (build 30): plague countdown, saved from version 2 on
+	m_iWW2PlagueTurns = 0;
+	if (uiFlag >= 2)
+	{
+		pStream->Read(&m_iWW2PlagueTurns);
+	}
 }
 
 //
@@ -16294,7 +16309,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 1;
+	uint uiFlag = 2;	// WWII in the Pacific+ (build 30): 2 adds the plague countdown at the end
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -16702,6 +16717,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 
 	pStream->Write(m_iPopRushHurryCount);
 	pStream->Write(m_iInflationModifier);
+	pStream->Write(m_iWW2PlagueTurns);	// WWII in the Pacific+ (build 30), version 2
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

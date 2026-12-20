@@ -17,6 +17,7 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
+#include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 
 #define BUILDINGFOCUS_FOOD					(1 << 1)
@@ -814,6 +815,12 @@ void CvCityAI::AI_chooseProduction()
 
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, one item at a time in the best city
 	if (AI_ww2ChooseNuclear())
+	{
+		return;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 30): the Plague project, in the best city that can build it
+	if (AI_ww2ChoosePlague())
 	{
 		return;
 	}
@@ -10147,6 +10154,43 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 // (BUILDING_ATOMIC_PLANT, needs a Laboratory and Uranium, gives Nuclear Fuel), the Manhattan Project, then one
 // nuclear bomber (UNIT_ATOMIC) at a time. Nothing is given for free; every step needs its techs and buildings.
 // Cost: only when an American city picks what to build, a pass over the US cities for the one missing step.
+// WWII in the Pacific+ (Tigranes, build 30): the Plague world project (CvWW2Plague.cpp). An AI nation at war that can
+// build it (in practice Japan, after Divine Wind) builds it in its most productive city with Chinese Manpower, or in
+// one with at least three quarters of that city's production. Cost: a city-only check first (Chinese Manpower), so the
+// pass over the nation's cities runs only in such cities, and only while nobody has built or started the project.
+bool CvCityAI::AI_ww2ChoosePlague()
+{
+	ProjectTypes ePlague = getWW2PlagueProject();
+	if (ePlague == NO_PROJECT || isHuman() || !canWW2PlagueProjectCity(this))
+	{
+		return false;
+	}
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	if (kTeam.getAtWarCount(true) == 0 || kTeam.getProjectMaking(ePlague) > 0 || !canCreate(ePlague))
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	int iBestProduction = -1;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (canWW2PlagueProjectCity(pLoopCity) && pLoopCity->getYieldRate(YIELD_PRODUCTION) > iBestProduction && pLoopCity->canCreate(ePlague))
+		{
+			iBestProduction = pLoopCity->getYieldRate(YIELD_PRODUCTION);
+		}
+	}
+	if (getYieldRate(YIELD_PRODUCTION) * 4 < iBestProduction * 3)
+	{
+		return false; // left for a better city
+	}
+	pushOrder(ORDER_CREATE, ePlague, -1, false, false, false);
+	CvString szLine;
+	szLine.Format("turn %d: %S starts the Plague project\n", GC.getGameINLINE().getGameTurn(), getName().GetCString());
+	gDLL->logMsg("WW2_Plague.log", szLine);
+	return true;
+}
+
 bool CvCityAI::AI_ww2ChooseNuclear()
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
