@@ -8018,6 +8018,7 @@ void CvUnit::applyWW2UpgradeExperience(const CvUnit* pOldUnit)
 
 	setLevel(1);
 	setExperience(std::max(0, iExperience));
+	testPromotionReady(); // so the kept experience shows as promotions to pick (and the AI picks them)
 }
 
 
