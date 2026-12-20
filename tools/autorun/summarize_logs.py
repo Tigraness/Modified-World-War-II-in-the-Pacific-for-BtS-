@@ -713,6 +713,47 @@ def main():
     show_log("WW2_NearbyTarget.log", "Stacks that took a nearby target")
     show_log("WW2_Veterans.log", "Japanese veterans going home to upgrade", ("stranded",), last=3)
 
+    # build 30 step 1: does each idle-stack fix show in the run?
+    w("## Idle-stack fixes (build 30 step 1)")
+    tl = trans or []
+    def count(lines, text):
+        return sum(1 for x in (lines or []) if text in x)
+    w("- Fix 1, ships in port see their sea: forward shuttle sailed %d times (0 in the build 30 long run), unloaded when stuck %d; "
+      "empty hulls sent to waiting troops %d (0 before)." % (count(tl, "forward sails to"), count(tl, "forward has no"), count(tl, "empty hull sent")))
+    tfl = tf or []
+    hold = collections.Counter()
+    land = collections.Counter()
+    for x in tfl:
+        m = re.search(r"\) (\w+) TF\d+ \[", x)
+        if not m:
+            continue
+        if "defenses hold" in x:
+            hold[m.group(1)] += 1
+        elif "): LANDING" in x:
+            land[m.group(1)] += 1
+    w("- Fix 2, landing at the Fortifications floor: %s (long run: America 26, Commonwealth 12, Japan 12 \"defenses hold\")." % (
+        ", ".join("%s %d landings / %d held" % (n, land[n], hold[n]) for n in sorted(set(hold) | set(land))) or "no task force lines"))
+    conv = collections.Counter()
+    fleet = {}
+    for x in tl:
+        m = re.search(r"player (\d+) settler ship", x)
+        if m:
+            conv[m.group(1)] += 1
+        m = re.search(r"turn (\d+) player (\d+) fleet: troop ships (\d+) \(seats (\d+), aboard (\d+)\) settler ships (\d+)", x)
+        if m:
+            fleet[m.group(2)] = m.groups()
+    prod = read_lines(folder, "WW2_Production.log") or []
+    settler_built = count([x for x in prod if " trained " in x], "unitAI 29 ")
+    w("- Fix 3, no settler ships: trained as settler ships %d (long run: about 80); turned into troop ships %s." % (
+        settler_built, ", ".join("%s %d" % (who(p_), n) for p_, n in sorted(conv.items())) or "none"))
+    for p_ in sorted(fleet, key=int):
+        t_, _, ships, seats, aboard, settler = fleet[p_]
+        w("  - %s on turn %s: %s troop ships, %s seats, %s aboard, %s settler ships." % (who(p_), t_, ships, seats, aboard, settler))
+    loops = read_lines(folder, "WW2_Loops.log") or []
+    w("- Fix 4, carrier planes on land: flew from land %d times; loop-guard stops of carrier planes %d (212 in the long run, 306 for all planes)." % (
+        count(raids, "flies from land"), sum(1 for x in loops if "no progress" in x and "carrier air" in x)))
+    w("")
+
     text = "\n".join(out)
     if len(sys.argv) > 2:
         with open(sys.argv[2], "w", encoding="utf-8", newline="\r\n") as f:

@@ -471,6 +471,39 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 		return;
 	}
 
+	// WWII in the Pacific+ (build 30): one line per AI nation per turn in Logs/WW2_Transports.log, only when logging is
+	// on: its troop ships (seats, loaded), and its settler ships (should be 0 from build 30: no unit can found a city).
+	// Shows whether the idle-stack fixes give the nations more lift. Nothing is decided from it. Cost: one pass over
+	// the nation's units, only with logging on.
+	if (GC.getLogging() && !isBarbarian())
+	{
+		int iWW2Troop = 0, iWW2Seats = 0, iWW2Loaded = 0, iWW2Settler = 0;
+		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->domainCargo() != DOMAIN_LAND || pLoopUnit->cargoSpace() <= 0)
+			{
+				continue;
+			}
+			if (pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA)
+			{
+				iWW2Troop++;
+				iWW2Seats += pLoopUnit->cargoSpace();
+				iWW2Loaded += pLoopUnit->getCargo();
+			}
+			else if (pLoopUnit->AI_getUnitAIType() == UNITAI_SETTLER_SEA)
+			{
+				iWW2Settler++;
+			}
+		}
+		if (iWW2Troop + iWW2Settler > 0)
+		{
+			CvString szWW2Fleet;
+			szWW2Fleet.Format("turn %d player %d fleet: troop ships %d (seats %d, aboard %d) settler ships %d\n", GC.getGameINLINE().getGameTurn(), getID(),
+				iWW2Troop, iWW2Seats, iWW2Loaded, iWW2Settler);
+			gDLL->logMsg("WW2_Transports.log", szWW2Fleet);
+		}
+	}
+
 	// WW2 build 20 (ships and troops meet, part 5): Logs/WW2_Transports.log, only for the AI USA (player 1) and only
 	// when logging is on in CivilizationIV.ini. One line per US transport at the end of each US turn: where it is,
 	// what it carries, its orders and the plan for its area. Nothing is decided from it. Cost: one pass over US units.

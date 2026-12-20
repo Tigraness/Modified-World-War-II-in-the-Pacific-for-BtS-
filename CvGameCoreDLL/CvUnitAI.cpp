@@ -5949,6 +5949,13 @@ void CvUnitAI::AI_assaultSeaMove()
 						{
 							AI_ww2LogDecision("empty hull sent", pBestPort, iTroopsHere, iHullsHere, iBestValue);
 						}
+						else
+						{
+							// build 30: the other nations too, so an autorun shows hulls going to waiting troops (Weipa)
+							CvString szWhat;
+							szWhat.Format("empty hull sent (player %d)", getOwnerINLINE());
+							AI_ww2LogDecision(szWhat.c_str(), pBestPort, iTroopsHere, iHullsHere, iBestValue);
+						}
 						m_iWW2IdlePlot = -1;
 						getGroup()->pushMission(MISSION_MOVE_TO, pBestPort->getX_INLINE(), pBestPort->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pBestPort->plot());
 						return;
