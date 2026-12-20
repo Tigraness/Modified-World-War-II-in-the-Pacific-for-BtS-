@@ -440,7 +440,8 @@ def main():
             top = ", ".join("%s %d" % (b, n) for b, n in builds[p].most_common(TOP))
             w("- **%s**: %d choices. %s" % (who(p), total, top))
         w("")
-        w("New choices only: a city that keeps building the same item logs \"keeps\" (build 22) and is not counted.")
+        w("From build 30 the log holds only new wonder and project choices (every AI nation) and the brake lines; "
+          "older logs also had every AI USA/CW/Dutch unit and building choice.")
     if trained:
         w("")
         w("Units actually finished (build 22 \"trained\" lines):")
@@ -565,7 +566,17 @@ def main():
         targets = collections.defaultdict(collections.Counter)    # (player, kind) -> target city counts
         first = {}
         unread = []
+        totals = collections.defaultdict(collections.Counter)  # build 30: player -> per-turn "raid totals" sums
         for line in raids:
+            m = re.search(r"turn (\d+) player (\d+) raid totals: raids (\d+) \(sunk (\d+) destroyed (\d+) damaged (\d+) miss (\d+) "
+                          r"intercepted (\d+) no target (\d+)\), carrier planes flying from land (\d+)", line)
+            if m:
+                for i_, k_ in enumerate(("raids", "sunk", "destroyed", "damaged", "miss", "intercepted", "no target", "carrier planes from land")):
+                    totals[m.group(2)][k_] += int(m.group(i_ + 3))
+                totals[m.group(2)]["turns with raids"] += 1 if int(m.group(3)) else 0
+                continue
+            if "flies from land" in line:
+                continue
             m = RE_AIRRAID.search(line)
             if m:
                 key = (m.group(2), m.group(3))
@@ -587,6 +598,11 @@ def main():
             w("No raids logged (%d lines in the file)." % len(raids))
         if unread:
             w("- %d lines not read as raids; the first: %s" % (len(unread), unread[0][:200]))
+        for p_ in sorted(totals, key=int):
+            t_ = totals[p_]
+            w("- %s per-turn totals: %d raids on %d turns (sunk %d, destroyed %d, damaged %d, miss %d, intercepted %d, no target %d); "
+              "carrier planes flying from land %d." % (who(p_), t_["raids"], t_["turns with raids"], t_["sunk"], t_["destroyed"],
+              t_["damaged"], t_["miss"], t_["intercepted"], t_["no target"], t_["carrier planes from land"]))
         for key in sorted(outcomes, key=lambda k: (int(k[0]), k[1])):
             c = outcomes[key]
             w("- %s, %s raids: %d (first on turn %d): %s. Main targets: %s." % (
@@ -783,15 +799,21 @@ def main():
         if m:
             fleet[m.group(2)] = m.groups()
     prod = read_lines(folder, "WW2_Production.log") or []
-    settler_built = count([x for x in prod if " trained " in x], "unitAI 29 ")
-    w("- Fix 3, no settler ships: trained as settler ships %d (long run: about 80); turned into troop ships %s." % (
+    trained_lines = [x for x in prod if " trained " in x]
+    settler_built = ("%d" % count(trained_lines, "unitAI 29 ")) if trained_lines else "not logged since the build 30 log slimming"
+    w("- Fix 3, no settler ships: trained as settler ships %s (long run: about 80); turned into troop ships %s." % (
         settler_built, ", ".join("%s %d" % (who(p_), n) for p_, n in sorted(conv.items())) or "none"))
     for p_ in sorted(fleet, key=int):
         t_, _, ships, seats, aboard, settler = fleet[p_]
         w("  - %s on turn %s: %s troop ships, %s seats, %s aboard, %s settler ships." % (who(p_), t_, ships, seats, aboard, settler))
     loops = read_lines(folder, "WW2_Loops.log") or []
+    from_land = count(raids, "flies from land")  # before the build 30 log slimming: one line per plane
+    for x in raids or []:
+        m = re.search(r"carrier planes flying from land (\d+)", x)
+        if m:
+            from_land += int(m.group(1))
     w("- Fix 4, carrier planes on land: flew from land %d times; loop-guard stops of carrier planes %d (212 in the long run, 306 for all planes)." % (
-        count(raids, "flies from land"), sum(1 for x in loops if "no progress" in x and "carrier air" in x)))
+        from_land, sum(1 for x in loops if "no progress" in x and "carrier air" in x)))
     w("- Fighters: loop-guard stops of defense air %d (25 in build 30 game 2)." % sum(1 for x in loops if "no progress" in x and "defense air" in x))
     w("")
 

@@ -690,18 +690,34 @@ struct CvWW2ProductionLog
 		{
 			return;
 		}
-		CvPlayerAI& kOwner = GET_PLAYER(m_pCity->getOwnerINLINE());
-		CvArea* pArea = m_pCity->area();
+		// build 30 (Tigran Dec 20 2026, log slimming item 2): only a new choice of a wonder (world or national) or
+		// a project is written now; the per-choice lines for every unit and building filled 660 KB a game. Units
+		// held back by the brake still get their own line (AI_ww2LandUnitBraked). Cost: two type checks per choice.
+		if (!m_bNewChoice || !m_pCity->isProduction())
+		{
+			return;
+		}
+		const char* szKind = NULL;
+		BuildingTypes eBuilding = m_pCity->getProductionBuilding();
+		ProjectTypes eProject = m_pCity->getProductionProject();
+		if (eBuilding != NO_BUILDING && isLimitedWonderClass((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType()))
+		{
+			szKind = isWorldWonderClass((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType()) ? "world wonder" : "national wonder";
+		}
+		else if (eProject != NO_PROJECT)
+		{
+			szKind = "project";
+		}
+		if (szKind == NULL)
+		{
+			return;
+		}
 		CvWString szCity = m_pCity->getName();
 		CvWString szBuild = (m_pCity->getProductionName() != NULL) ? CvWString(m_pCity->getProductionName()) : CvWString(L"nothing");
 		CvString szLine;
-		// build 19 patch: "pct" and not a percent sign, because logMsg formats the line a second time
-		szLine.Format("turn %d player %d city %S %s %S | unitCost %dpct withoutCapitalShips %dpct maxSpend %d emptySeats %d | areaAI %d water %d | warPlans %d gold %d\n",
-			GC.getGameINLINE().getGameTurn(), m_pCity->getOwnerINLINE(), szCity.GetCString(), (m_bNewChoice || !m_pCity->isProduction()) ? "builds" : "keeps", szBuild.GetCString(),
-			s_iWW2ProdCostPct, s_iWW2ProdInvasionPct, s_iWW2ProdMaxSpend, s_iWW2ProdSeats,
-			(pArea != NULL) ? (int)pArea->getAreaAIType(kOwner.getTeam()) : -1,
-			(m_pCity->waterArea() != NULL) ? (int)m_pCity->waterArea()->getAreaAIType(kOwner.getTeam()) : -1,
-			GET_TEAM(kOwner.getTeam()).getAnyWarPlanCount(true), kOwner.getGold());
+		szLine.Format("turn %d player %d city %S builds %S | %s | turns left %d gold %d\n",
+			GC.getGameINLINE().getGameTurn(), m_pCity->getOwnerINLINE(), szCity.GetCString(), szBuild.GetCString(), szKind,
+			m_pCity->getProductionTurnsLeft(), GET_PLAYER(m_pCity->getOwnerINLINE()).getGold());
 		gDLL->logMsg("WW2_Production.log", szLine);
 	}
 };
@@ -738,7 +754,8 @@ void CvCityAI::AI_chooseProduction()
 	PROFILE_FUNC();
 
 	PlayerTypes eWW2LogOwner = getOwnerINLINE();
-	CvWW2ProductionLog kWW2ProductionLog((!isHuman() && (eWW2LogOwner == 1 || eWW2LogOwner == 2 || eWW2LogOwner == 4)) ? this : NULL);
+	// build 30: every AI nation now (only wonders and projects are written, see the struct)
+	CvWW2ProductionLog kWW2ProductionLog((!isHuman() && !isBarbarian() && eWW2LogOwner != NO_PLAYER) ? this : NULL);
 
 	CvArea* pWaterArea;
 	UnitTypes eProductionUnit;
@@ -842,6 +859,12 @@ void CvCityAI::AI_chooseProduction()
 
 	// WWII in the Pacific+ (Tigranes, build 30): the Plague project, in the best city that can build it
 	if (AI_ww2ChoosePlague())
+	{
+		return;
+	}
+
+	// WWII in the Pacific+ (build 30, Tigran: "Force it"): AI Japan trains a Fukkaku Garrison for a Tunnel Complex
+	if (AI_ww2ChooseFukkaku())
 	{
 		return;
 	}
@@ -10195,8 +10218,9 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 	{
 		bChosen = AI_chooseUnit(UNITAI_ATTACK);
 	}
-	// build 25: one line per landing-troop choice of the AI US, in WW2_Production.log
-	if (bChosen && bWW2US)
+	// build 25: one line per landing-troop choice of the AI US, in WW2_Production.log. Build 30 (log slimming
+	// item 2): switched off; set the 0 below back to 1 to bring it back for a test.
+	if (0 && bChosen && bWW2US)
 	{
 		CvWString szCity = getName();
 		CvWString szBuild = (getProductionName() != NULL) ? CvWString(getProductionName()) : CvWString(L"nothing");
@@ -10220,6 +10244,55 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 // build it (in practice Japan, after Divine Wind) builds it in its most productive city with Chinese Manpower, or in
 // one with at least three quarters of that city's production. Cost: a city-only check first (Chinese Manpower), so the
 // pass over the nation's cities runs only in such cities, and only while nobody has built or started the project.
+// WWII in the Pacific+ (build 30): an AI Japan city that can take a Tunnel Complex (coastal, Fortifications, Bunker, none
+// yet), or already has one, while Japan follows Fanaticism, and has no Fukkaku Garrison of its own in it, trains one;
+// at the start of the next Japanese turn CvPlayerAI::AI_ww2ForceTunnels has it build the Tunnel, and in a Tunnel city it
+// stays to use Cave Fire. Cost: a unit-list look on this city's
+// tile, only in such a city. WW2_Fukkaku.log line when it starts.
+bool CvCityAI::AI_ww2ChooseFukkaku()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!kPlayer.AI_ww2IsJapanAI())
+	{
+		return false;
+	}
+	static int iFukkaku = -2;
+	static int iTunnel = -2;
+	static int iFanaticism = -2;
+	if (iFukkaku == -2)
+	{
+		iFukkaku = GC.getInfoTypeForString("UNIT_MACHINE_GUN_2", true);
+		iTunnel = GC.getInfoTypeForString("BUILDING_TUNNEL_COMPLEX", true);
+		iFanaticism = GC.getInfoTypeForString("CIVIC_THEOCRACY", true);
+	}
+	if (iFukkaku < 0 || iTunnel < 0 || iFanaticism < 0 || !kPlayer.isCivic((CivicTypes)iFanaticism))
+	{
+		return false;
+	}
+	// a city that can take a Tunnel, or has one (its Fukkaku was used up building it, and Cave Fire needs a new one)
+	const bool bHasTunnel = (getNumBuilding((BuildingTypes)iTunnel) > 0);
+	if (getProductionUnit() == (UnitTypes)iFukkaku || !canTrain((UnitTypes)iFukkaku)
+		|| (!bHasTunnel && !canConstruct((BuildingTypes)iTunnel, false, false, true)))
+	{
+		return false;
+	}
+	CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = plot()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && isWW2FukkakuUnit(pLoopUnit->getUnitType()))
+		{
+			return false; // one is here already; it builds the Tunnel next turn
+		}
+	}
+	pushOrder(ORDER_TRAIN, iFukkaku, UNITAI_CITY_SPECIAL, false, false, false);
+	CvString szLine;
+	szLine.Format("turn %d: AI Japan: %S trains a Fukkaku Garrison %s\n", GC.getGameINLINE().getGameTurn(), getName().GetCString(), bHasTunnel ? "to man its Tunnel Complex" : "to build its Tunnel Complex");
+	gDLL->logMsg("WW2_Fukkaku.log", szLine);
+	return true;
+}
+
 bool CvCityAI::AI_ww2ChoosePlague()
 {
 	ProjectTypes ePlague = getWW2PlagueProject();

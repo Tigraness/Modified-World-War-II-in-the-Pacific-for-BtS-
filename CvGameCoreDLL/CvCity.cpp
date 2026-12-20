@@ -11023,7 +11023,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			// WWII Pacific+ build 22: WW2_Production.log also says when a unit is actually finished (AI USA,
 			// Commonwealth, Netherlands), with how many of that type are on the city tile now. The "builds" lines
 			// are choices; these are the units that came out. One line per trained unit, nothing decided from it.
-			if (!isHuman() && (getOwnerINLINE() == 1 || getOwnerINLINE() == 2 || getOwnerINLINE() == 4))
+			// Build 30 (Tigran Dec 20 2026, log slimming item 2): switched off; the 0 brings it back as 1.
+			if (0 && !isHuman() && (getOwnerINLINE() == 1 || getOwnerINLINE() == 2 || getOwnerINLINE() == 4))
 			{
 				CvWString szWW2City = getName();
 				CvWString szWW2Unit = GC.getUnitInfo(eTrainUnit).getDescription();

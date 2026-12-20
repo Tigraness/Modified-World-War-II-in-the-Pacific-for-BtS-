@@ -184,6 +184,7 @@ public:
 	// build 25: AI Japan's opening draft (turns 22-32): the newest draftee walks to Tokyo, the one before flies out
 	void AI_ww2JapanOpeningDraft();
 	bool AI_ww2IsJapanAI() const;
+	void AI_ww2ForceTunnels();	// build 30
 	int AI_ww2LastDraftee() const { return m_iWW2LastDraftee; }
 	int AI_ww2DraftFlyer() const { return m_iWW2DraftFlyer; }
 	void AI_ww2SetDraftFlyer(int iID) { m_iWW2DraftFlyer = iID; }

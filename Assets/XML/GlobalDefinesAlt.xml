@@ -886,6 +886,12 @@
 		<DefineName>WW2_AI_LOOP_TRACE</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 30, log slimming): 1 turns the trace above back on; 0 (default) writes only the
+	     actual loop-guard stops into Logs/WW2_Loops.log. -->
+	<Define>
+		<DefineName>WW2_LOOPS_TRACE</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its
 	     odds are at least this many percent. -->
 	<Define>

@@ -30,6 +30,9 @@
 #include "CvDLLEngineIFaceBase.h"
 #include "CvDLLPythonIFaceBase.h"
 
+// build 30 log slimming: writes the finished turn's air raid totals (CvUnit.cpp)
+void ww2FlushAirRaidTotals();
+
 // Public Functions...
 
 CvGame::CvGame()
@@ -5747,6 +5750,7 @@ void CvGame::doTurn()
 	int iI;
 
 	// END OF TURN
+	ww2FlushAirRaidTotals(); // build 30: one "raid totals" line per nation in WW2_AirRaids.log
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
 
 	doUpdateCacheOnTurn();

@@ -343,6 +343,58 @@ static int getWW2PopLossAmount(const CvUnit* pPlane, const CvCity* pCity)
 // Build 24: no percent sign in the line. logMsg reads the line as a printf format, so "45%" followed by the
 // newline was read as a format code; that is why the autorun summary said "No raids logged" (the PC session
 // found the same bug in the Python economy log, a4882ba). The last number is the damage done, in percent.
+// Build 30 (Tigran Dec 20 2026, log slimming item 3): the raid lines stay, one per raid result, and each turn ends
+// with one total line per nation ("raid totals"). The per-plane "flies from land" line of the carrier planes (3,692
+// lines in game 2) is now only counted into that total. Cost: a few integer adds; the total is written once a turn.
+// Slots: 0 raids, 1 sunk, 2 destroyed, 3 damaged, 4 miss, 5 intercepted, 6 no target, 7 carrier planes from land.
+static int s_iWW2RaidTotalsTurn = -1;
+static int s_aaiWW2RaidTotals[MAX_PLAYERS][8];
+
+void ww2FlushAirRaidTotals()
+{
+	if (s_iWW2RaidTotalsTurn < 0)
+	{
+		return;
+	}
+	for (int iP = 0; iP < MAX_PLAYERS; iP++)
+	{
+		int* ai = s_aaiWW2RaidTotals[iP];
+		if (ai[0] > 0 || ai[7] > 0)
+		{
+			CvString szLine;
+			szLine.Format("turn %d player %d raid totals: raids %d (sunk %d destroyed %d damaged %d miss %d intercepted %d no target %d), carrier planes flying from land %d\n",
+				s_iWW2RaidTotalsTurn, iP, ai[0], ai[1], ai[2], ai[3], ai[4], ai[5], ai[6], ai[7]);
+			gDLL->logMsg("WW2_AirRaids.log", szLine);
+		}
+		for (int iS = 0; iS < 8; iS++)
+		{
+			ai[iS] = 0;
+		}
+	}
+	s_iWW2RaidTotalsTurn = -1;
+}
+
+void ww2AirRaidCount(PlayerTypes ePlayer, int iSlot)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (s_iWW2RaidTotalsTurn != iTurn)
+	{
+		ww2FlushAirRaidTotals(); // a turn that CvGame::doTurn did not close (first call after a load)
+		for (int iP = 0; iP < MAX_PLAYERS; iP++)
+		{
+			for (int iS = 0; iS < 8; iS++)
+			{
+				s_aaiWW2RaidTotals[iP][iS] = 0;
+			}
+		}
+		s_iWW2RaidTotalsTurn = iTurn;
+	}
+	if (ePlayer >= 0 && ePlayer < MAX_PLAYERS && iSlot >= 0 && iSlot < 8)
+	{
+		s_aaiWW2RaidTotals[ePlayer][iSlot]++;
+	}
+}
+
 static void logWW2AirRaid(const CvUnit* pRaider, const CvPlot* pPlot, const char* szKind, const char* szResult, const CvUnit* pTarget, int iNewDamage)
 {
 	CvWString szRaider = pRaider->getName();
@@ -373,6 +425,17 @@ static void logWW2AirRaid(const CvUnit* pRaider, const CvPlot* pPlot, const char
 		pRaider->getX_INLINE(), pRaider->getY_INLINE(), szPlace.GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE(),
 		(int)pPlot->getOwnerINLINE(), szOutcome, szTarget.GetCString(), iPercent);
 	gDLL->logMsg("WW2_AirRaids.log", szLine);
+	PlayerTypes eRaider = pRaider->getOwnerINLINE();
+	ww2AirRaidCount(eRaider, 0);
+	static const char* s_aszOutcome[6] = { "sunk", "destroyed", "damaged", "miss", "intercepted", "no target" };
+	for (int iO = 0; iO < 6; iO++)
+	{
+		if (strcmp(szOutcome, s_aszOutcome[iO]) == 0)
+		{
+			ww2AirRaidCount(eRaider, iO + 1);
+			break;
+		}
+	}
 }
 // Port Airbomb target weight (Tigranes): WW2_PORT_TARGET_BY_SIZE 0 gives every ship the same chance (DCM 2.6),
 // 1 weights by strength, 2 (default) by strength squared, so battleships draw more bombs than cruisers.

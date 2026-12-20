@@ -352,6 +352,8 @@ void CvPlayerAI::AI_doTurnPre()
 
 	AI_doMilitary();
 
+	AI_ww2ForceTunnels(); // build 30: AI Japan's Fanaticism and Tunnel Complexes (Tigran: "Force it")
+
 	AI_doCivics();
 
 	AI_doReligion();
@@ -11347,6 +11349,20 @@ void CvPlayerAI::AI_doCivics()
 		}
 	}
 
+	// build 30: AI Japan keeps Fanaticism once it has it (AI_ww2ForceTunnels), for the Tunnel Complexes
+	if (AI_ww2IsJapanAI())
+	{
+		static int iWW2Fanaticism = -2;
+		if (iWW2Fanaticism == -2)
+		{
+			iWW2Fanaticism = GC.getInfoTypeForString("CIVIC_THEOCRACY", true);
+		}
+		if (iWW2Fanaticism >= 0 && isCivic((CivicTypes)iWW2Fanaticism))
+		{
+			paeBestCivic[GC.getCivicInfo((CivicTypes)iWW2Fanaticism).getCivicOptionType()] = (CivicTypes)iWW2Fanaticism;
+		}
+	}
+
 	// XXX AI skips revolution???
 	if (canRevolution(paeBestCivic))
 	{
@@ -18462,6 +18478,69 @@ int CvPlayerAI::AI_ww2TargetPowerTurn(const CvCity* pTarget) const
 /* AI Japan only); the city still loses its population and gets the usual draft anger.                */
 /* One line each in WW2_JapanOpening.log. Cost: once a turn, a look at Japan's cities and their tiles. */
 /******************************************************************************************************/
+// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Force it"): AI Japan uses the Tunnel Complex by the real rules.
+// 1. Once the team has Divine Wind, AI Japan adopts Fanaticism (CIVIC_THEOCRACY) at once, with no anarchy turns, as a
+//    scripted switch; never during anarchy (the coup after a refused surrender keeps its anarchy; the switch comes
+//    after it). AI_doCivics then keeps Fanaticism (see there).
+// 2. Each turn, in each Japanese city that can take a Tunnel Complex (coastal, Fortifications, Bunker, none yet),
+//    the first Fukkaku Garrison there builds it at once and is used up. This is done here rather than in the unit's
+//    own AI because the map's Fukkaku carry Immobile Garrison and never get a unit turn.
+// Logged in WW2_Fukkaku.log. Cost: one pass over Japan's cities a turn (about 40), a unit-list look only in a city
+// that can take a Tunnel. The production side (a qualifying city with no Fukkaku trains one) is CvCityAI::AI_ww2ChooseFukkaku.
+void CvPlayerAI::AI_ww2ForceTunnels()
+{
+	if (!AI_ww2IsJapanAI())
+	{
+		return;
+	}
+	static int iDivineWind = -2;
+	static int iFanaticism = -2;
+	static int iTunnel = -2;
+	if (iDivineWind == -2)
+	{
+		iDivineWind = GC.getInfoTypeForString("TECH_DIVINE_WIND", true);
+		iFanaticism = GC.getInfoTypeForString("CIVIC_THEOCRACY", true);
+		iTunnel = GC.getInfoTypeForString("BUILDING_TUNNEL_COMPLEX", true);
+	}
+	if (iDivineWind < 0 || iFanaticism < 0 || iTunnel < 0 || !GET_TEAM(getTeam()).isHasTech((TechTypes)iDivineWind))
+	{
+		return;
+	}
+	if (!isCivic((CivicTypes)iFanaticism))
+	{
+		if (isAnarchy() || !canDoCivics((CivicTypes)iFanaticism))
+		{
+			return;
+		}
+		setCivics((CivicOptionTypes)GC.getCivicInfo((CivicTypes)iFanaticism).getCivicOptionType(), (CivicTypes)iFanaticism);
+		CvString szLine;
+		szLine.Format("turn %d: AI Japan adopts Fanaticism (forced, no anarchy) for the Tunnel Complexes\n", GC.getGameINLINE().getGameTurn());
+		gDLL->logMsg("WW2_Fukkaku.log", szLine);
+	}
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->getNumBuilding((BuildingTypes)iTunnel) > 0 || !pLoopCity->canConstruct((BuildingTypes)iTunnel, false, false, true))
+		{
+			continue;
+		}
+		CvPlot* pPlot = pLoopCity->plot();
+		CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pPlot->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && isWW2FukkakuUnit(pLoopUnit->getUnitType()) && !pLoopUnit->isCargo()
+				&& pLoopUnit->canConstruct(pPlot, (BuildingTypes)iTunnel))
+			{
+				logWW2Fukkaku(pLoopUnit, "AI Japan: forced to build the Tunnel Complex");
+				pLoopUnit->construct((BuildingTypes)iTunnel);
+				break; // the unit is used up; one Tunnel per city
+			}
+		}
+	}
+}
+
 bool CvPlayerAI::AI_ww2IsJapanAI() const
 {
 	static int s_iJapan = -2;

@@ -25,6 +25,9 @@
 
 #define FOUND_RANGE				(7)
 
+// build 30 log slimming: the turn's air raid totals (CvUnit.cpp)
+void ww2AirRaidCount(PlayerTypes ePlayer, int iSlot);
+
 // WWII in the Pacific+ (Tigranes, build 19): the AI never pillages or bombs an Oil Well (anyone's), so a
 // lost oil tile can be won back intact. Human players still can. One cached type lookup, no loops.
 static bool isWW2AIKeepImprovement(ImprovementTypes eImprovement)
@@ -137,6 +140,13 @@ bool CvUnitAI::AI_ww2NoTargetThisTurn() const
 // update and every mission the group is given are written to Logs/WW2_Loops.log, so a loop shows what it repeats.
 int CvUnitAI::AI_ww2TraceStep() const
 {
+	// build 30 (Tigran Dec 20 2026, log slimming item 4): the trace is off unless WW2_LOOPS_TRACE is 1, so
+	// WW2_Loops.log holds only the real loop-guard stops ("no progress", "loop stopped") and wrong-domain AI fixes.
+	// The trace only writes lines; nothing in the game depends on it.
+	if (GC.getDefineINT("WW2_LOOPS_TRACE") <= 0)
+	{
+		return 0;
+	}
 	if (m_iWW2UpdateTurn != GC.getGameINLINE().getGameTurn())
 	{
 		return 0;
@@ -7277,10 +7287,8 @@ void CvUnitAI::AI_carrierAirMove()
 		{
 			if (m_iWW2CarrierTries == 1)
 			{
-			CvString szLine;
-			szLine.Format("turn %d player %d carrier plane %d (%S) at %d,%d: no carrier in reach, flies from land\n", iTurnNow, getOwnerINLINE(), getID(),
-				getName().GetCString(), getX_INLINE(), getY_INLINE());
-			gDLL->logMsg("WW2_AirRaids.log", szLine);
+				// build 30 log slimming: counted into the turn's "raid totals" line, no line of its own
+				ww2AirRaidCount(getOwnerINLINE(), 7);
 			}
 			if (canAirAttack())
 			{

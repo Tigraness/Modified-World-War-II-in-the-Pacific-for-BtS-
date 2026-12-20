@@ -566,7 +566,20 @@ if (Test-Path -LiteralPath $RequestFile) {
 $label = if ($doneTurn) { "T$fromTurn-T$doneTurn" } elseif ($result -eq 'saved') { "T$fromTurn start" } elseif ($finalTurn) { "T$fromTurn-T$finalTurn unfinished" } else { 'unfinished' }
 $runDir = Join-Path $KeepDir ('{0:yyyy-MM-dd HHmm} {1}' -f $t0, $label)
 New-Item -ItemType Directory -Path $runDir -Force | Out-Null
-Copy-Item -Path (Join-Path $LogsDir '*') -Destination (New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force) -Recurse -ErrorAction SilentlyContinue
+# build 30 (Tigran Dec 20 2026, log slimming item 1): the run folder keeps the mod's own logs (WW2_*.log),
+# PythonDbg.log, PythonErr.log and autorun.html. The game's engine logs (LSystem, xml, resmgr, audio, init and
+# the rest, several MB each run) are copied only when the run did not finish, since they matter only for a
+# start-up or load crash; after a good run they stay in the game's Logs folder until the next start.
+$runLogs = New-Item -ItemType Directory -Path (Join-Path $runDir 'Logs') -Force
+$runOk = ($result -eq 'done' -or $result -eq 'over' -or $result -eq 'saved')
+if ($runOk) {
+    foreach ($pat in @('WW2*.log', 'PythonDbg.log', 'PythonErr.log', 'autorun.html')) {
+        Copy-Item -Path (Join-Path $LogsDir $pat) -Destination $runLogs -ErrorAction SilentlyContinue
+    }
+} else {
+    Copy-Item -Path (Join-Path $LogsDir '*') -Destination $runLogs -Recurse -ErrorAction SilentlyContinue
+    Write-Step 'The run did not finish, so the engine logs were copied too (look at them for a load crash).'
+}
 foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination $runDir } }
 Set-Content -LiteralPath (Join-Path $runDir 'run.txt') -Encoding Ascii -Value @(
     "request=$($Request -join '; ')", "seed=$Seed", "result=$result", "fromTurn=$fromTurn", "doneTurn=$doneTurn",
