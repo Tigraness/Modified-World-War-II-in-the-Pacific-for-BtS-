@@ -87,3 +87,17 @@ Dec 18 source: the Build 29 session report (Dec 19 02:44Z) and build30-list.md; 
 ## Paranoid upsides, Soviet espionage and trade price Dec 20 (claude/build30-wip d25df1e, DLL c501455)
 - Paranoid (Stalin): no resistance in captured cities; techs traded to it worth half; stealing a tech costs it half. AI Paranoid: espionage on every met nation, allies included (WW2_PARANOID_ESPIONAGE_WEIGHT 10); asks humans twice in trades (WW2_PARANOID_HUMAN_TRADE_PERCENT 200). PRC handover now waits the would-be resistance turns (city script data WW2HandoverTurn).
 - Check next autorun: Soviet espionage slider and steal-tech events against the Allies (PythonDbg/espionage messages), PythonDbg.log "the Soviets take ... handover due turn N" then "Soviet handover:" on that turn, Soviet tech pace (Future Tech turn).
+
+## Game 2 (Dec 20 2026, 10:32-11:03 PC time, seed 1622045277, -NewGame T22-T122, claude/build30-wip 71a68c6)
+Raw logs: autorun-db/raw/build-30-game2-T122/ (4f7f84c). Japan seat on autoplay, all nations AI. First run with the cloud fixes: idle-stack step 1, the bomb forward-base fix, the Singapore surrender garrison, the final-save fix.
+
+0. Divine Wind: granted T72, after the US took IWO JIMA on T61.
+1. Headline: no victory, a 10 : 10 tie at T122 (game 1 was Japan 11 : 9). Japan took Chungking (T98) and holds Singapore, Batavia, Manila, Rangoon; the US took Saipan, Kwajalein, Okinawa, Guadalcanal, Port Moresby and Iwo Jima back and forth.
+2. Bugs / stability: 0 Python errors, no hang, 31 min (19 s/turn); 25 loop-guard stops, all fighters (212 carrier-plane stops in the long run before fix 4).
+3. Victory cities at T121: Japan 10 (Rangoon, Singapore, Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Tokyo, Iwo Jima) : US 8 (Okinawa, Saipan, Port Moresby, Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco) : CW 2 (Calcutta, Sydney).
+4. Key cities: Manila Japan T25; Singapore Japan T33 (surrender, kept: no Commonwealth retake this time); Batavia Japan T28 (trade); Port Moresby Japan T111, US T117; Guadalcanal Japan T23, US T103; Midway US all run; Lae not taken.
+5. Features: idle-stack fixes 1-4 worked (forward shuttle 30 sailings, 4 empty hulls sent, US 11 landings with 2 held, 0 settler ships, carrier planes flew from land 3692 times with 0 loop stops); but San Francisco kept 103 idle units for 52 turns (stayed 100, target none) and Samoa 21 for 68. Nuclear: Manhattan T110, no bomb by T122 (the forward-base fix is untested). PX Sakusen never started. Soviets took Harbin T115 (the PRC handover, 43d7f66, came after this build).
+6. Losses: Japan lost 816 units and killed 988; US 251 / 220; CW 363 / 277; KMT 329 / 319; USSR 34 / 34.
+7. Mines: Japan laid 3 by ship from T105, all armed, 5 hits on Commonwealth ships for 50 damage; nothing sunk.
+8. Compared with game 1: same tie range (11 : 9 then 10 : 10); Singapore stayed Japanese after the surrender (the march-in fix); loop stops 25 (game 1 had 0, the long run 306).
+9. Next: San Francisco and Samoa idle piles (idle-stacks step 2 in progress); the long run past T146 for the bomb fix, Paranoid Stalin and the PRC handover.
