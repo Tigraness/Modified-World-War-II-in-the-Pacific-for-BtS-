@@ -114,7 +114,7 @@ try {
     $saves = @(Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending)
     # 20 Dec 2026 (Tigran: "Yes"): with no autosave from his own play, the newest autosave of an autorun
-    # is loaded instead of the main menu ($autorunPick), and a box says so first
+    # is loaded instead of the main menu ($autorunPick, see below), and a box says so first
     $pick = $null; $autorunPick = $null; $skipped = @()
     foreach ($s in $saves) {
         $inRun = $false
@@ -124,10 +124,20 @@ try {
         if (-not $ours) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (another mod or the plain game)"; continue }
         if ($inRun) {
             $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (made during one of Claude's autoruns)"
-            if (-not $autorunPick) { $autorunPick = $s }
             continue
         }
         $pick = $s; break
+    }
+    # The fallback is the autorun's own final save ("Claude Autorun ..." in Saves\single\Claude\Autoruns), not the
+    # game's autosave in auto: Tigran's first try (20 Dec 2026) crashed on AutoSave_AD-1946-Early February, written
+    # by the game while the autoplay was running, but the run's final save of the same turn loaded fine.
+    if (Test-Path -LiteralPath $KeepDir) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $KeepDir -Filter 'Claude Autorun *.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTime -Descending)) {
+            $ok = $false
+            try { $ok = Test-OurSave $f.FullName $ModName } catch { $ok = $false }
+            if ($ok) { $autorunPick = $f; break }
+        }
     }
     $fromAutorun = $false
     if (-not $pick -and $autorunPick) { $pick = $autorunPick; $fromAutorun = $true }
@@ -135,7 +145,7 @@ try {
     if ($List) {
         Write-Host "Autosave folder: $AutoDir ($($saves.Count) autosaves)"
         foreach ($k in $skipped) { Write-Host "  skipped: $k" }
-        if ($pick) { Write-Host ("Would load: {0} ({1:yyyy-MM-dd HH:mm}){2}" -f $pick.Name, $pick.LastWriteTime, $(if ($fromAutorun) { ", an autorun's autosave: none from your own play" } else { '' })) }
+        if ($pick) { Write-Host ("Would load: {0} ({1:yyyy-MM-dd HH:mm}){2}" -f $pick.Name, $pick.LastWriteTime, $(if ($fromAutorun) { ", the newest autorun's final save: no autosave from your own play" } else { '' })) }
         else { Write-Host "No autosave of $ModName found: Continue would start the mod's main menu." }
         return
     }
@@ -159,7 +169,7 @@ try {
     if ($pick) {
         if (-not (Test-Path -LiteralPath $OpenSave)) { throw "Not found: $OpenSave" }
         if ($fromAutorun) {
-            Show-Message ("There is no autosave from your own play of $ModName yet, so the newest autosave of one of Claude's autoruns will load:`n`n" +
+            Show-Message ("There is no autosave from your own play of $ModName yet, so the final save of Claude's newest autorun will load:`n`n" +
                 $pick.Name + ", " + $pick.LastWriteTime.ToString('MMM d HH:mm'))
         }
         & $OpenSave -Save $pick.FullName
