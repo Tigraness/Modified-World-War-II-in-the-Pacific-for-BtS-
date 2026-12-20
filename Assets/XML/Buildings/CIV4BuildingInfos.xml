@@ -1270,7 +1270,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -1451,7 +1451,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>6</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -1620,7 +1620,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -1788,7 +1788,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>3</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -2128,7 +2128,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>10</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
@@ -3182,7 +3182,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -3374,7 +3374,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>7</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -3760,7 +3760,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>7</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -3929,7 +3929,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>7</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -4103,7 +4103,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>7</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -4272,7 +4272,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>7</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -5349,7 +5349,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>70</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -5521,7 +5521,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>70</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -5698,7 +5698,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>70</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -6076,7 +6076,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>70</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -6623,7 +6623,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>70</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>4</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -7139,7 +7139,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>6</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -8040,7 +8040,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iCitySizePrereq>3</iCitySizePrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -8207,7 +8207,7 @@
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>66</iConquestProb>
+			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
