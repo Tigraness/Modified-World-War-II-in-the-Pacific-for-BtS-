@@ -25695,6 +25695,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -25911,6 +25915,10 @@
 				</UnitClassTarget>
 				<UnitClassTarget>
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
 			</UnitClassTargets>
@@ -26131,6 +26139,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -26343,6 +26355,10 @@
 				</UnitClassTarget>
 				<UnitClassTarget>
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
 			</UnitClassTargets>
@@ -26563,6 +26579,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -26779,6 +26799,10 @@
 				</UnitClassTarget>
 				<UnitClassTarget>
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
 			</UnitClassTargets>
@@ -27003,6 +27027,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -27218,6 +27246,10 @@
 				</UnitClassTarget>
 				<UnitClassTarget>
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
 			</UnitClassTargets>
@@ -27437,6 +27469,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -27654,6 +27690,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -27865,6 +27905,10 @@
 				</UnitClassTarget>
 				<UnitClassTarget>
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
 			</UnitClassTargets>
@@ -28084,6 +28128,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -28301,6 +28349,10 @@
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
 			</UnitClassTargets>
 			<UnitCombatTargets/>
 			<UnitClassDefenders/>
@@ -28516,6 +28568,10 @@
 				</UnitClassTarget>
 				<UnitClassTarget>
 					<UnitClassTargetType>UNITCLASS_MODERN_CARRIER</UnitClassTargetType>
+					<bUnitClassTarget>1</bUnitClassTarget>
+				</UnitClassTarget>
+				<UnitClassTarget>
+					<UnitClassTargetType>UNITCLASS_LIGHT_CARRIER</UnitClassTargetType>
 					<bUnitClassTarget>1</bUnitClassTarget>
 				</UnitClassTarget>
 			</UnitClassTargets>
