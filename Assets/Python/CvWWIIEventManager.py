@@ -2368,6 +2368,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				eTrigger = gc.getInfoTypeForString(szTrigger)
 				if eTrigger >= 0:
 					gc.getPlayer(iNewOwner).trigger(eTrigger)
+		# Build 30: a Chinese city the Soviets conquer goes to the PRC once the resistance it would have had is over
+		if iNewOwner == 5 and bConquest:
+			self.ww2NoteSovietHandoverTurn(pCity)
 		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings
 		try:
 			WW2Surrender.onCityAcquired(iNewOwner, pCity)
@@ -2402,6 +2405,26 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
+	def ww2NoteSovietHandoverTurn(self, pCity):
+		'Build 30 (Tigran, 20 Dec: "Let\'s delay city transfer to PRC by would be resistance turn count"). Stalin\'s Paranoid trait means no resistance, so at the Soviet conquest this works out the turns resistance would have lasted under the stock rule (CvPlayer::acquireCity: when the Soviet culture share in the city is under OCCUPATION_CULTURE_PERCENT_THRESHOLD, (BASE_OCCUPATION_TURNS + size x OCCUPATION_TURNS_POPULATION_PERCENT / 100) x (100 - share) / 100) and keeps the turn the handover is due in the city\'s script data ("WW2HandoverTurn=N"), which is saved with the game. Cost: a few numbers, once per Soviet conquest.'
+		iShare = pCity.calculateTeamCulturePercent(gc.getPlayer(5).getTeam())
+		iTurns = 0
+		if iShare < gc.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD"):
+			iTurns = ((gc.getDefineINT("BASE_OCCUPATION_TURNS") + (pCity.getPopulation() * gc.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100) * (100 - iShare)) / 100
+		iDue = gc.getGame().getGameTurn() + iTurns
+		pCity.setScriptData("WW2HandoverTurn=%d" % iDue)
+		CvUtil.pyPrint("WW2 turn %d: the Soviets take %s (%d,%d): Soviet culture %d%%, would-be resistance %d turns, PRC handover due turn %d if it qualifies" % (gc.getGame().getGameTurn(), pCity.getName(), pCity.getX(), pCity.getY(), iShare, iTurns, iDue))
+
+	def ww2SovietHandoverDue(self, pCity):
+		'Build 30: the turn the Soviet handover of this city is due (see ww2NoteSovietHandoverTurn); 0 when no turn is kept (a city that came by trade, or a game from before this rule), so it goes at once.'
+		szData = pCity.getScriptData()
+		if szData.startswith("WW2HandoverTurn="):
+			try:
+				return int(szData[len("WW2HandoverTurn="):])
+			except ValueError:
+				return 0
+		return 0
+
 	def ww2SovietHandover(self, iGameTurn):
 		'Build 30 (Tigran, 20 Dec, override: "automatically gifting any city with Chinese power captured by Soviets back to PRC", "yes for Dalian" (Dairen stays Soviet), "all Japanese culture gets converted" and a Garrison II unit for the PRC). At the end of each Soviet turn, every Soviet city with Chinese Manpower (RELIGION_HINDUISM) that the USSR did not found goes to the PRC (player 7), as by trade: Dairen (50,82) stays Soviet, and Pyongyang (54,82) and Seoul (55,80) are Korean and stay too. Only while the PRC is alive and not at war with the USSR; otherwise the city waits and goes at a later Soviet turn end. Japanese culture in the city and on its 21 tiles becomes PRC culture; the PRC gets its best infantry it can train (Chinese Infantry III, II or I) in the city with City Garrison I and II; Soviet units in the city move to the nearest tile they may hold. Works for a human USSR too (a scenario rule). Victory cities: the USSR and the PRC both count for the Allies, so the tally does not change. Logged in PythonDbg.log; WW2_Captures.log has the trade line. Cost: one pass over the Soviet cities a Soviet turn.'
 		pUSSR = gc.getPlayer(5)
@@ -2418,7 +2441,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		(pCity, iter) = pUSSR.firstCity(False)
 		while pCity:
 			# a city the USSR held at the start has itself as original owner and no previous owner (the map sets neither)
-			if pCity.getOriginalOwner() != 5 and pCity.getPreviousOwner() not in (-1, 5) and pCity.isHasReligion(iChinese) and (pCity.getX(), pCity.getY()) not in lKeep:
+			if pCity.getOriginalOwner() != 5 and pCity.getPreviousOwner() not in (-1, 5) and pCity.isHasReligion(iChinese) and (pCity.getX(), pCity.getY()) not in lKeep and iGameTurn >= self.ww2SovietHandoverDue(pCity):
 				lCities.append((pCity.getX(), pCity.getY()))
 			(pCity, iter) = pUSSR.nextCity(iter, False)
 		if not lCities:
@@ -2442,6 +2465,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if pCity.isNone() or pCity.getOwner() != 7:
 				CvUtil.pyPrint("WW2 turn %d: Soviet handover of %s to the PRC failed" % (iGameTurn, szName))
 				continue
+			pCity.setScriptData("")
 			# Japanese culture becomes PRC culture: the city's own, then its tiles
 			iCulture = pCity.getCulture(0)
 			if iCulture > 0:

@@ -214,6 +214,18 @@
 		<DefineName>WW2_DRAFT_TECH_BONUS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- Build 30, Paranoid trait (Stalin): an AI with it values what it gives a human in a trade at this percent
+	     (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged -->
+	<Define>
+		<DefineName>WW2_PARANOID_HUMAN_TRADE_PERCENT</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<!-- Build 30, Paranoid trait: extra espionage spending weight an AI with it puts on every team it has met, friends
+	     included (Tigran: "I want Stalin to use espionage against all") -->
+	<Define>
+		<DefineName>WW2_PARANOID_ESPIONAGE_WEIGHT</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<!-- PX Sakusen: the AI flies Biological Attack only on a target worth at least this (2 per population, 1 per unit up to 10, doubled plus 5 for its most dangerous enemy). -->
 	<Define>
 		<DefineName>WW2_AI_BIO_ATTACK_MIN_VALUE</DefineName>

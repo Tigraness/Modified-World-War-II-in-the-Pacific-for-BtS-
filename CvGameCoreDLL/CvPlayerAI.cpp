@@ -6039,6 +6039,22 @@ bool CvPlayerAI::AI_goldDeal(const CLinkList<TradeData>* pList) const
 }
 
 
+// WWII in the Pacific+ (build 30): what an AI with the Paranoid trait gives a human player is worth
+// WW2_PARANOID_HUMAN_TRADE_PERCENT percent of its normal value (Tigran: "Human allies must bribe him good").
+int CvPlayerAI::AI_ww2ParanoidHumanPrice(PlayerTypes ePlayer, int iValue) const
+{
+	if (isHuman() || ePlayer == NO_PLAYER || !GET_PLAYER(ePlayer).isHuman() || !isWW2ParanoidPlayer(getID()))
+	{
+		return iValue;
+	}
+	static int iPercent = -1;
+	if (iPercent < 0)
+	{
+		iPercent = std::max(100, GC.getDefineINT("WW2_PARANOID_HUMAN_TRADE_PERCENT"));
+	}
+	return (int)(((__int64)iValue * iPercent) / 100);
+}
+
 bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
 {
 	CLLNode<TradeData>* pNode;
@@ -6074,6 +6090,11 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 
 	int iOurValue = GET_PLAYER(ePlayer).AI_dealVal(getID(), pOurList, false, iChange);
 	int iTheirValue = AI_dealVal(ePlayer, pTheirList, false, iChange);
+
+	// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Human allies must bribe him good to get trades going"): an AI
+	// with the Paranoid trait values what it gives a human at WW2_PARANOID_HUMAN_TRADE_PERCENT (200 = twice).
+	// AI-to-AI deals are unchanged.
+	iOurValue = AI_ww2ParanoidHumanPrice(ePlayer, iOurValue);
 
 	if (iOurValue > 0 && 0 == pTheirList->getLength() && 0 == iTheirValue)
 	{
@@ -6173,6 +6194,7 @@ bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeDat
 
 	iHumanDealWeight = AI_dealVal(ePlayer, pTheirList);
 	iAIDealWeight = GET_PLAYER(ePlayer).AI_dealVal(getID(), pOurList);
+	iAIDealWeight = AI_ww2ParanoidHumanPrice(ePlayer, iAIDealWeight); // build 30: a Paranoid AI asks a human for more
 
 	int iGoldValuePercent = AI_goldTradeValuePercent();
 
@@ -11115,7 +11137,22 @@ void CvPlayerAI::AI_doCommerce()
 			{
 				int iTarget = (kLoopTeam.getEspionagePointsAgainstTeam(getTeam()) - GET_TEAM(getTeam()).getEspionagePointsAgainstTeam((TeamTypes)iTeam)) / 8;
 
-				iTarget -= GET_TEAM(getTeam()).AI_getAttitudeVal((TeamTypes)iTeam);
+				// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "I want Stalin to use espionage against all"): a
+				// Paranoid AI (trait) ignores friendship and spends on every team it has met, allies included,
+				// with WW2_PARANOID_ESPIONAGE_WEIGHT more weight each. Its spies already steal techs from friends
+				// (stock: that mission has no attitude test). Permanent war and peace on the map keeps it from
+				// turning into a war between allies.
+				if (isWW2ParanoidPlayer(getID()))
+				{
+					if (GET_TEAM(getTeam()).isHasMet((TeamTypes)iTeam))
+					{
+						iTarget += std::max(0, GC.getDefineINT("WW2_PARANOID_ESPIONAGE_WEIGHT"));
+					}
+				}
+				else
+				{
+					iTarget -= GET_TEAM(getTeam()).AI_getAttitudeVal((TeamTypes)iTeam);
+				}
 
 				if (iTarget > 0)
 				{

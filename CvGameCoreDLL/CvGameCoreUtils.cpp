@@ -464,6 +464,41 @@ int getWW2DraftTechBonus(TeamTypes eTeam)
 	return iBonus;
 }
 
+// WWII in the Pacific+ (build 30): the Paranoid trait (the stock TRAIT_CREATIVE, reshaped; Stalin). Tigran, 20 Dec:
+// "no resistance upon capturing a city and other civilizations value their techs 50% cheaper on base value for trade
+// and espionage purposes". Keyed on the trait, so any leader with it gets these. Cost: a lookup in the leader's info.
+bool isWW2ParanoidPlayer(PlayerTypes ePlayer)
+{
+	static int iTrait = -2;
+	if (iTrait == -2)
+	{
+		iTrait = GC.getInfoTypeForString("TRAIT_CREATIVE", true);
+	}
+	if (iTrait < 0 || ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
+	return GET_PLAYER(ePlayer).hasTrait((TraitTypes)iTrait);
+}
+
+// True when a living player of the team has the Paranoid trait (a pass over the 18 player slots).
+bool isWW2ParanoidTeam(TeamTypes eTeam)
+{
+	if (eTeam == NO_TEAM)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == eTeam && isWW2ParanoidPlayer((PlayerTypes)iI))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 TechTypes getWW2DraftTech()
 {
 	return (TechTypes)GC.getInfoTypeForString("TECH_WW2_TOTAL_MOBILIZATION", true);

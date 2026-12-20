@@ -1216,6 +1216,13 @@ int CvTeamAI::AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const
 	iValue *= std::max(0, (GC.getTechInfo(eTech).getAITradeModifier() + 100));
 	iValue /= 100;
 
+	// build 30: a tech another team trades to a Paranoid team (trait) is worth half (this team receives it here;
+	// the AI on either side of the deal values it with this call), so the Paranoid side gets it for half
+	if (eTeam != getID() && isWW2ParanoidTeam(getID()))
+	{
+		iValue /= 2;
+	}
+
 	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 
 	if (isHuman())

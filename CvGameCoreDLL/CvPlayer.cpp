@@ -1697,7 +1697,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		iTeamCulturePercent = pNewCity->calculateTeamCulturePercent(getTeam());
 
-		if (iTeamCulturePercent < GC.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD"))
+		// build 30: a Paranoid conqueror (trait) meets no resistance; the Soviet handover to the PRC
+		// (CvWWIIEventManager.ww2SovietHandover) still waits the turns resistance would have lasted
+		if (iTeamCulturePercent < GC.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD") && !isWW2ParanoidPlayer(getID()))
 		{
 			pNewCity->changeOccupationTimer(((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100)) * (100 - iTeamCulturePercent)) / 100);
 		}
@@ -13253,6 +13255,11 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 		{
 			if (canStealTech(eTargetPlayer, eTech))
 			{
+				// build 30: a Paranoid player (trait) steals techs at half their base value
+				if (isWW2ParanoidPlayer(getID()))
+				{
+					iProdCost /= 2;
+				}
 				iMissionCost = iBaseMissionCost + ((100 + kMission.getBuyTechCostFactor()) * iProdCost) / 100;
 			}
 		}

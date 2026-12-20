@@ -133,6 +133,7 @@
 			<Type>TRAIT_CREATIVE</Type>
 			<Description>TXT_KEY_TRAIT_WW2_PARANOID</Description>
 			<ShortDescription>TXT_KEY_TRAIT_WW2_PARANOID_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_WW2_PARANOID_HELP</Help>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iMaxAnarchy>-1</iMaxAnarchy>
