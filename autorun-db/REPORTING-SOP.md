@@ -24,4 +24,5 @@
 8. Compared with the previous build (trends.md).
 9. Stalin (from build 30; Tigran Dec 20 2026: "Log Stalin'd trades"): from the summary's Paranoid section (WW2_Paranoid.log), trades made (with whom, what each way, human price), offers refused or deals cancelled, techs stolen and spies caught. 0 is said out loud.
 10. Fukkaku (from build 30; Tigran Dec 20 2026: "Start special log on Fukkaku. We need to balance it from game results"): from the summary's Fukkaku section (WW2_Fukkaku.log): built, killed, Tunnel Complexes built, defenses (held / lost / attackers killed, average attacker win odds), cave fires (units hit, damage), bombardment stopped at the floor, starvation skipped. 0 is said out loud.
-11. Suggested next fixes, bugs first; decisions he needs to make.
+11. MacArthur (from build 30; Tigran Dec 20 2026, his override "Build it now"): from the summary's MacArthur section (WW2_MacArthur.log): where he ended up, times killed in the field and moved (to where), leaps used (attacks from ships or across rivers with no penalty), Manila return (turn, by whom), lost at sea (turn, by whom). 0 is said out loud. Atomic bombs: from the summary's atomic bomb section, bombs dropped, met by fighters, stopped, and their targets.
+12. Suggested next fixes, bugs first; decisions he needs to make.
