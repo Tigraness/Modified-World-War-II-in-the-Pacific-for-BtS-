@@ -117,10 +117,10 @@ try {
     foreach ($s in $saves) {
         $inRun = $false
         foreach ($w in $windows) { if ($s.LastWriteTime -ge $w.From -and $s.LastWriteTime -le $w.To) { $inRun = $true; break } }
-        if ($inRun) { $skipped += "$($s.Name) (made during one of Claude's autoruns)"; continue }
+        if ($inRun) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (made during one of Claude's autoruns)"; continue }
         $ours = $false
-        try { $ours = Test-OurSave $s.FullName $ModName } catch { $skipped += "$($s.Name) (could not be read)"; continue }
-        if (-not $ours) { $skipped += "$($s.Name) (another mod or the plain game)"; continue }
+        try { $ours = Test-OurSave $s.FullName $ModName } catch { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (could not be read)"; continue }
+        if (-not $ours) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (another mod or the plain game)"; continue }
         $pick = $s; break
     }
 
@@ -153,7 +153,10 @@ try {
         & $OpenSave -Save $pick.FullName
     } else {
         if (-not (Test-Path -LiteralPath $Exe)) { throw "Civ4BeyondSword.exe not found in $BtsDir" }
-        Show-Message ("No autosave of $ModName was found in`n$AutoDir`n`nThe mod will start at its main menu instead.")
+        # 20 Dec 2026: say what was found, so a wrong skip can be seen at once
+        $why = "Autosaves there: $($saves.Count)."
+        if ($skipped.Count) { $why += "`nNewest ones skipped:`n" + (($skipped | Select-Object -First 4) -join "`n") }
+        Show-Message ("No autosave of $ModName was found in`n$AutoDir`n`n$why`n`nThe mod will start at its main menu instead.")
         # the game makes the folder "Mods\" + the value without its first character, so the value is "\<folder>"
         $psi = New-Object System.Diagnostics.ProcessStartInfo
         $psi.FileName = $Exe; $psi.Arguments = 'mod="\' + $ModName + '"'; $psi.WorkingDirectory = $BtsDir; $psi.UseShellExecute = $false
