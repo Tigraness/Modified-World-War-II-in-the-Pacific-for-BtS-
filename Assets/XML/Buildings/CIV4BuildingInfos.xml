@@ -14382,7 +14382,7 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
-		<!-- WWII in the Pacific+ (Tigranes, build 30): Homeland Mobilization (Volunteer Fighting Corps). Hidden, never built: put with the Fanatic Regime in every Japanese city on the home islands (Tokyo's landmass). -4 happiness. Never captured. Ready for the Ketsu-Go defense bonus if Tigran wants it. -->
+		<!-- WWII in the Pacific+ (Tigranes, build 30): Homeland Mobilization (Volunteer Fighting Corps). Hidden, never built: put with the Fanatic Regime in every Japanese city on the home islands (Tokyo's landmass). -4 happiness; Ketsu-Go (Tigran Dec 20: "Add Ketsu-Go"): +50% city defense, +25% bombard defense, like Fortifications. Never captured. -->
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_HOMELAND_MOBILIZATION</BuildingClass>
 			<Type>BUILDING_HOMELAND_MOBILIZATION</Type>
@@ -14496,8 +14496,8 @@
 			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
 			<iGlobalPopulationChange>0</iGlobalPopulationChange>
 			<iFreeTechs>0</iFreeTechs>
-			<iDefense>0</iDefense>
-			<iBombardDefense>0</iBombardDefense>
+			<iDefense>50</iDefense>
+			<iBombardDefense>25</iBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
 			<iEspionageDefense>0</iEspionageDefense>
 			<iAsset>0</iAsset>
