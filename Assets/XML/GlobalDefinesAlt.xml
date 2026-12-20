@@ -433,6 +433,15 @@
 		<DefineName>WW2_RECON_LOST_HEALTH</DefineName>
 		<iDefineIntVal>34</iDefineIntVal>
 	</Define>
+	<!-- build 30 (Tigran, 20 Dec): percent chance that one air bomb (Airbomb Defenses, or the AI's airbomb) destroys a Fort, which leaves City Ruins, and a Radar Station, whatever the bomb rate. Air strikes on units and ranged bombard never destroy them. -->
+	<Define>
+		<DefineName>WW2_FORT_DESTROY_CHANCE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RADAR_DESTROY_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<!-- build 16: once a tile has no improvement left, an air strike destroys a railroad this percent of the time, and a road the second percent. -->
 	<Define>
 		<DefineName>WW2_ROUTE_BOMB_RAILROAD_PERCENT</DefineName>

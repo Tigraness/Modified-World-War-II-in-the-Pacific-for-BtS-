@@ -380,6 +380,7 @@ PromotionTypes getWW2MarchPromotion();
 PromotionTypes getWW2BoxDefensePromotion();
 CivilizationTypes getWW2EnglandCiv();
 bool isWW2ClaimImprovement(ImprovementTypes eImprovement);
+int getWW2AirBombDestroyChance(ImprovementTypes eImprovement);	// WW2 build 30
 PlayerTypes getWW2ClaimHandover(const CvPlot* pPlot, PlayerTypes eHolder);	// WW2 build 17
 void doWW2ClaimOwnerPass();	// WW2 build 17
 void doWW2CityCaptureClaims(const CvPlot* pCityPlot, PlayerTypes eNewOwner, PlayerTypes eOldOwner);	// WW2 build 19

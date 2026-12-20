@@ -799,6 +799,7 @@ public:
 	bool canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb1(int iX, int iY);
 	void airBombWW2Tile(CvPlot* pPlot);	// WW2 build 16
+	void reportWW2ClaimImprovementBombed(CvPlot* pPlot, int iChance);	// WW2 build 30
 	bool canAirBomb2(const CvPlot* pPlot) const;
 	bool canAirBomb2At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb2(int iX, int iY);

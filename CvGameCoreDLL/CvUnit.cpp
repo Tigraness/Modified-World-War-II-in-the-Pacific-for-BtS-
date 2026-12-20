@@ -5164,7 +5164,8 @@ bool CvUnit::canAirBombAt(const CvPlot* pPlot, int iX, int iY) const
 
 		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).getAirBombDefense() == -1)
 		{
-			return false;
+			// WW2 build 30: City Ruins (a destroyed Fort) cannot be bombed, but the road or railroad under them can
+			return pTargetPlot->getRouteType() != NO_ROUTE;
 		}
 	}
 
@@ -5249,6 +5250,7 @@ bool CvUnit::airBomb(int iX, int iY)
 			//Hangar Airbomb START//
 			if (GC.getImprovementInfo(pPlot->getImprovementType()).isActsAsCity() && pCity == NULL)
 			{
+				bool bWW2RaidFired = false;	// WW2 build 30
 				if (GC.getUnitInfo(getUnitType()).getDCMAirBomb4())
 				{
 					iCount = 0;
@@ -5265,7 +5267,7 @@ bool CvUnit::airBomb(int iX, int iY)
 					}
 					if (iCount > 0)
 					{
-						airBomb4(iX, iY);
+						bWW2RaidFired = airBomb4(iX, iY) || bWW2RaidFired;
 					}
 				}
 				//Hangar Airbomb START//
@@ -5288,10 +5290,16 @@ bool CvUnit::airBomb(int iX, int iY)
 					}
 					if (iCount > 0)
 					{
-						airBomb6(iX, iY);
+						bWW2RaidFired = airBomb6(iX, iY) || bWW2RaidFired;
 					}
 				}	
 			//Hangar Airbomb END//
+				// WW2 build 30 (Tigran, 20 Dec): with no ship or plane there to raid, the bomb falls on the Fort itself
+				// (one roll, WW2_FORT_DESTROY_CHANCE); before, it did nothing
+				if (!bWW2RaidFired)
+				{
+					airBombWW2Tile(pPlot);
+				}
 			}
 			else if (pCity == NULL)
 			{
@@ -14592,7 +14600,8 @@ bool CvUnit::canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const
 
 		if (GC.getImprovementInfo(pTargetPlot->getImprovementType()).getAirBombDefense() == -1)
 		{
-			return false;
+			// WW2 build 30: City Ruins (a destroyed Fort) cannot be bombed, but the road or railroad under them can
+			return pTargetPlot->getRouteType() != NO_ROUTE;
 		}
 	}
 
@@ -14700,12 +14709,35 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 	if (pPlot->getImprovementType() != NO_IMPROVEMENT)
 	{
 		const CvImprovementInfo& kImprovement = GC.getImprovementInfo(pPlot->getImprovementType());
-		if (kImprovement.isPermanent() || kImprovement.getAirBombDefense() == -1)
+		if (kImprovement.isPermanent())
 		{
 			return;
 		}
-		if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
-				GC.getGameINLINE().getSorenRandNum(kImprovement.getAirBombDefense(), "Air Bomb - Defense"))
+	}
+	// WW2 build 30: an improvement that bombs cannot touch (City Ruins, as a destroyed Fort leaves) no longer
+	// shields the tile's road or railroad, which is bombed below as on a bare tile
+	if (pPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense() != -1)
+	{
+		const CvImprovementInfo& kImprovement = GC.getImprovementInfo(pPlot->getImprovementType());
+		// WW2 build 30 (Tigran, 20 Dec): a Fort falls to one bomb in 20 (WW2_FORT_DESTROY_CHANCE) and leaves City Ruins,
+		// a Radar Station to one in 10 (WW2_RADAR_DESTROY_CHANCE), whatever the bomb rate; one roll per bomb, no loop
+		int iWW2Chance = getWW2AirBombDestroyChance(pPlot->getImprovementType());
+		bool bWW2Hit;
+		if (iWW2Chance >= 0)
+		{
+			bWW2Hit = rollWW2Chance(iWW2Chance, "Air Bomb - Fort or Radar Station");
+		}
+		else
+		{
+			bWW2Hit = (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
+				GC.getGameINLINE().getSorenRandNum(kImprovement.getAirBombDefense(), "Air Bomb - Defense"));
+		}
+		if (bWW2Hit && iWW2Chance >= 0)
+		{
+			reportWW2ClaimImprovementBombed(pPlot, iWW2Chance);
+			pPlot->setImprovementType((ImprovementTypes)(kImprovement.getImprovementPillage()));
+		}
+		else if (bWW2Hit)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), kImprovement.getTextKeyWide());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
@@ -14753,6 +14785,55 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), kRoute.getTextKeyWide());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
+}
+
+// WW2 build 30: a bomb destroyed the Fort or Radar Station on pPlot (call before the improvement changes): a yellow
+// line for the bomber's owner and for the tile's owner (or, on an unowned tile, the owner of a unit there), and a
+// line in WW2_BombardKills.log. A Fort leaves City Ruins (its ImprovementPillage); units there lose its protection.
+void CvUnit::reportWW2ClaimImprovementBombed(CvPlot* pPlot, int iChance)
+{
+	ImprovementTypes eImprovement = pPlot->getImprovementType();
+	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
+	bool bFort = (eImprovement == getWW2FortImprovement());
+	ColorTypes eYellow = (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW");
+
+	PlayerTypes eVictim = pPlot->getOwnerINLINE();
+	if (eVictim == NO_PLAYER)
+	{
+		CvUnit* pHeadUnit = pPlot->getUnitByIndex(0);
+		if (pHeadUnit != NULL)
+		{
+			eVictim = pHeadUnit->getOwnerINLINE();
+		}
+	}
+
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_AIRBOMB_IMP_GONE_YOU", getNameKey(), kImprovement.getTextKeyWide());
+	if (bFort)
+	{
+		szBuffer += L" ";
+		szBuffer += gDLL->getText("TXT_KEY_WW2_AIRBOMB_FORT_RUINS");
+	}
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), eYellow, pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+
+	if (eVictim != NO_PLAYER && eVictim != getOwnerINLINE())
+	{
+		szBuffer = gDLL->getText("TXT_KEY_WW2_AIRBOMB_IMP_GONE_THEM", kImprovement.getTextKeyWide(), getNameKey(), getVisualCivAdjective(GET_PLAYER(eVictim).getTeam()));
+		if (bFort)
+		{
+			szBuffer += L" ";
+			szBuffer += gDLL->getText("TXT_KEY_WW2_AIRBOMB_FORT_RUINS");
+		}
+		gDLL->getInterfaceIFace()->addMessage(eVictim, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), eYellow, pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+	}
+
+	CvWString szAttacker = getName();
+	CvWString szImprovement = kImprovement.getDescription();
+	CvString szLine;
+	szLine.Format("turn %d: air bomb by player %d %S from (%d,%d) destroyed the %S of player %d at (%d,%d), %d units there, chance %d%%%s\n",
+		GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), szAttacker.GetCString(), getX_INLINE(), getY_INLINE(),
+		szImprovement.GetCString(), (int)pPlot->getOwnerINLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), pPlot->getNumUnits(), iChance,
+		bFort ? ", City Ruins left" : "");
+	gDLL->logMsg("WW2_BombardKills.log", szLine);
 }
 
 bool CvUnit::canAirBomb2(const CvPlot* pPlot) const

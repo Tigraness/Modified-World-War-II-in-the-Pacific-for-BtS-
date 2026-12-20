@@ -17682,6 +17682,14 @@ bool CvUnitAI::AI_airBombPlots()
 							}
 						}
 
+						// WW2 build 30: a bomb only touches a Fort or Radar Station (not its road) and destroys it 5 or 10 times
+						// in 100, so such a tile is worth that share of its value: the AI goes for better targets first
+						int iWW2Chance = getWW2AirBombDestroyChance(pLoopPlot->getImprovementType());
+						if (iWW2Chance >= 0)
+						{
+							iValue = (iValue * iWW2Chance) / 100;
+						}
+
 						if (iValue > 0)
 						{
 

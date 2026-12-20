@@ -2826,6 +2826,33 @@ bool isWW2ClaimImprovement(ImprovementTypes eImprovement)
 	return (eImprovement != NO_IMPROVEMENT && (eImprovement == getWW2RadarImprovement() || eImprovement == getWW2FortImprovement()));
 }
 
+/* WWII in the Pacific+ (build 30; Tigran, 20 Dec: "5 % and 10% each"): the percent chance that one air bomb   */
+/* destroys a Fort (WW2_FORT_DESTROY_CHANCE, 5) or a Radar Station (WW2_RADAR_DESTROY_CHANCE, 10), whatever the */
+/* bomb rate; -1 for any other improvement, which keeps the bomb rate against air bomb defense roll.             */
+int getWW2AirBombDestroyChance(ImprovementTypes eImprovement)
+{
+	if (eImprovement == NO_IMPROVEMENT)
+	{
+		return -1;
+	}
+	int iChance = -1;
+	if (eImprovement == getWW2FortImprovement())
+	{
+		iChance = 5;
+		GC.getDefinesVarSystem()->GetValue("WW2_FORT_DESTROY_CHANCE", iChance);
+	}
+	else if (eImprovement == getWW2RadarImprovement())
+	{
+		iChance = 10;
+		GC.getDefinesVarSystem()->GetValue("WW2_RADAR_DESTROY_CHANCE", iChance);
+	}
+	else
+	{
+		return -1;
+	}
+	return std::max(0, std::min(100, iChance));
+}
+
 /* WWII in the Pacific+ (Tigranes, build 17): a Fort or Radar Station held by eHolder goes to the      */
 /* nearest city of eHolder, a teammate or eHolder's master among the 21 tiles of the fat cross around */
 /* it (eHolder's own city wins a tie). No such city: eHolder keeps it. 21 tiles, no other loop.       */

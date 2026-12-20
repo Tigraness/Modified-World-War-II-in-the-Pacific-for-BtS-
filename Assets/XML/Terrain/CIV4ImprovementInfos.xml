@@ -1530,7 +1530,7 @@
 				</TerrainMakesValid>
 			</TerrainMakesValids>
 			<FeatureMakesValids/>
-			<ImprovementPillage/>
+			<ImprovementPillage>IMPROVEMENT_CITY_RUINS</ImprovementPillage>
 			<ImprovementUpgrade/>
 			<TechYieldChanges/>
 			<RouteYieldChanges>
