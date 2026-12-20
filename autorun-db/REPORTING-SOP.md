@@ -10,6 +10,7 @@
 3. Post the report in the main chat, same layout every time (below).
 
 ## Report layout (fixed order)
+0. Very top of every game summary (his words Dec 20 2026 03:41Z: "From now on the very top of game summary name the home city capture that triggered devine wind tech granting"): name the Japanese home city whose capture triggered the Divine Wind tech grant, with captor and turn; say "not triggered" if none.
 1. Headline: who leads, and the one thing that stands out.
 2. Bugs / stability: hangs, crashes, Python errors (0 is said out loud).
 3. Victory-city score per game (Japan:US:CW:China:Dutch).

@@ -31,3 +31,43 @@
 - What to look for in an autorun (Japan AI): WW2_Plague.log lines "starts the Plague project" (AI Japan starts it as soon as it can, now from Steam Catapults, which is earlier than Divine Wind), "project built in", "plague breaks out in San Diego", "PX Sakusen submarine with a Biohazard plane given near <city>", "plague spreads to", "unit died of plague near", "plague over". Also whether the gifted I-400's plane flies raids (Port/Hangar/vanilla Airbomb missions all count).
 - Second round (Dec 20, Tigran's override for a new mission): needs Steam Catapults AND Divine Wind, Japan, a city with Chinese Manpower AND a Laboratory; closed after August Storm (turn 109; hammers come back as gold). New mission Biological Attack for Biohazard planes once armed (25% plague, else one soldier hit, nothing else); ordinary raids no longer spread plague; the old Biohazard +20% vs China is gone. AI Japan (autoruns) is armed on completion (San Diego outbreak + damaged I-400 off the West Coast). Human Japan: I-400 + Yozakura off Tokyo, armed by the Yozakura's first strike from THAT I-400 on any continental US city.
 - What to look for in an autorun: WW2_Plague.log "starts the Plague project" only in cities with a Laboratory and Chinese Manpower and never after T109; "biological attack started the plague in" / "no outbreak" / "target immune" lines from AI Biohazard planes; no plague lines from ordinary raids.
+
+## Long game (Dec 19-20 2026, 22:21-02:30 PC time, seed 2018366686, -NewGame T22-T216, aabf7a9 + PC-local Future Tech stop)
+Raw logs: autorun-db/raw/build-30-long-T216/ (3df4a44). Japan seat on autoplay, all nations AI. Written Dec 20 2026 from the raw logs.
+
+0. Divine Wind: granted T89 by Home Island Reinforcements 1, after the US took IWO JIMA on T88 (Japan techs 14 -> 15). Home Island Reinforcements 2 fired T107 after the US took OKINAWA on T106.
+1. Headline: Allied time victory on T216 (Jan 1950), Japan 8 : Allies 12. The Dec 18 long run (build 29) was Japan 15 : Allies 5. Nobody dropped a single atomic bomb.
+2. Bugs / stability: 0 Python errors, no hang, 4 h 09 min (77 s/turn).
+   - BUG (fixed Dec 20, claude/build30-wip 6736059 + DLL e7e90b9, not yet pushed): no "over" line, no "WW2 game over" line, no save on game over. Two onGameEnd methods in CvWWIIEventManager.py; the later one (build 29 demographics) replaced the autorun one. The planned "end" save also never came: the game stops sending updates once it is over (launcher ask at 02:20:57, no answer in 10 minutes). The launcher kept the T216 autosave.
+   - BUG (known; fix only on the PC, c5af57b): stop=futuretech never fired; Russia had Future Tech from T183.
+   - BUG, cause not confirmed: the 3 US atomic bombs (T146, T207, T211) all stayed in Sacramento ("of this type on the tile 1/2/3"), never dropped, and no "rebases to" line in WW2_Nuclear.log. Suspect AI_ww2NukeForwardBase (ec7e800): when generatePath fails it skips the turn without a log line.
+   - BUG (log only): WW2_TaskForce.log T36 "SINGAPORE TAKEN by Japan" is the turn the Commonwealth took it back.
+   - Loop guard: 306 "no progress" stops, 231 of them US carrier planes at Guam (71,55) T119-T171, 4 AI updates each (cheap). About 120 "wrong-domain AI fixed" (US carrier planes with attack AI).
+3. Victory cities at T215: Japan 8 (Rangoon, Singapore, Peking, Nanking, Manila, Shanghai, Tokyo, Saipan) : US 6 (Okinawa, Iwo Jima, Guadalcanal, Midway, Pearl Harbor, San Francisco) : CW 4 (Calcutta, Port Moresby, Sydney, Kwajalein) : KMT 1 (Chungking) : Dutch 1 (Batavia).
+4. Key cities: Manila Japan T25 (all game); Singapore Japan T35 (surrender, 8 POWs), CW T36, Japan T99; Batavia Dutch all game (Japan never landed on Java, so no Java surrender; Kido Butai attack T146 failed); Port Moresby Japan T84, CW T140; Guadalcanal Japan T23, US T72; Midway US all game; Lae Japan T121, CW T152; Rabaul Japan all game; Saipan Japan all game (US invasion target for 88 turns from T73); Wake US all game.
+5. Features:
+   - Kido Butai: waited in Saigon T24-T35 for one fast transport ("0 of 1 troops aboard"); Japan lost 83 task-force ships.
+   - Nuclear: US Fission ~T92 (beeline worked: Dec 18 ~T135), Manhattan started T114, first bomb T146 (Dec 18 T160), 3 built (Dec 18 12), 0 dropped (Dec 18 6). Atomic test events US T117, USSR T155.
+   - Surrender event: never possible (Japan held Manila, Rangoon and Saipan to the end).
+   - Lend-Lease: 4 sent (KMT T71, T123, T202; USSR T146, T209), 5 refused. Since b6e2836 Lend-Lease sends a real unit and costs no gold, and the AI refusal is a weighted dice roll among refuse and the available units (Tigran, Dec 20), so 5 of 9 refusals fits the dice; not linked to the US treasury.
+   - Hilfskreuzers Komet, Michel, Thor: each sunk and back once at 0,0 as designed; mostly sat in Sibu under bombing; 1 mine laid (Komet T45); Thor carried a midget (T94, T117).
+   - Indian independence T159: 10 cities, including Port Blair (Japan) and Dinjan (KMT, the Air Transport city), by design ("whoever holds them").
+   - Future Tech: USSR T183 (4 by T215, 3177 beakers, the most), US/CW/NL T208, India T215, Japan 0.
+   - Divine Wind and Home Island Reinforcements: worked (see 0).
+   - Not in this run's code: POW Rush / capture survival / plane upgrades (da2b585), PX Sakusen, Surrender refusal (a7df058).
+6. Quests: Midway done (1), Guadalcanal done (1), Return to the Philippines done (2), Myitkyina done for the Allies (1).
+7. Mines: JP laid 4 by air + 3 by ship, 23 dropped, 18 armed; hit 72 times, 3709 damage, 33 ships sunk (32 by Soviet mines). US 29 air missions, 145 dropped, swept 4 (first T188). CW 40 air + 2 ship, 182 dropped, swept 15 (first T187), hit 10 times (100 damage). NL 3 by ship. USSR 13 air + 2 ship, 67 dropped, its mines hit 38 times and sank 32. Siam: 37 Merchant Ships sunk on Allied mines off Bangkok (30,55) and (27,51) from T166, and it kept building them.
+8. Other likely problems: idle stacks Weipa (CW) 257 units for 129 turns, Darwin 131, Pearl Harbor 143, San Francisco 127, Vancouver 55 (build 30 item 4 still open); US cities switched to Research 1516 times (also Phoenix, Salt Lake City, Boise); KMT hoarded 10015 gold at 0% tax, Siam 3669; WATCH (economy): the US treasury stayed near 0 all game despite +600 to +1000 net a turn, so the money goes somewhere unlogged; PRC had no cities from T104 (Yenan) but stayed in the game; Japan lost 337 Merchant Ships.
+9. Suggested next fixes, bugs first: push the final-save fix and the Future Tech stop; find why the bombs stay in Sacramento; Singapore surrender garrison; Kido Butai troop boarding at Saigon; Siam merchant ships and mines.
+
+### Same-length comparison: Dec 18 (build 29) vs Dec 19-20 (build 30), one game each
+| | Dec 18, build 29 | Dec 19-20, build 30 |
+|---|---|---|
+| Result at T216 | Japan time victory, 15 : 5 (US 4, CW 1) | Allied time victory, 8 : 12 (US 6, CW 4, KMT 1, Dutch 1) |
+| US Fission | ~T135 | ~T92 |
+| First US bomb | T160 | T146 |
+| Bombs built / dropped | 12 / 6 (4 destroyed) | 3 / 0 (all idle in Sacramento) |
+| Okinawa | changed hands 7 times | US from T106 to the end |
+| Final save | none (target 240 > 216) | none (onGameEnd bug), autosave kept |
+| Python errors | 0 | 0 |
+Dec 18 source: the Build 29 session report (Dec 19 02:44Z) and build30-list.md; its raw logs are only on the PC (Autoruns\2026-12-18 0112 T22-T216), not in this database.

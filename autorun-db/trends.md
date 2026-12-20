@@ -17,5 +17,6 @@
 | 27 full | 1 (seed 6, HUNG T169) | yes T67 (US) | yes T24 | yes T55 (US back T156) | yes T140 | yes T63 | ? | ~85 incl. 2 h hang |
 | 27d | 1 (seed 6 to T175, no hang) | yes T23 (US back T50) | yes T24 | yes T64 (CW back T143) | yes T69 | no | ? | ~30 |
 | 30 | 1 (T122) | yes T95 (US) | yes T25 | yes T55 (US T79, Japan T103) | yes T57 | yes T28 (trade) | ? | 22 |
+| 30 full | 1 (T216) | yes T72 (US) | yes T25 | yes T84 (CW back T140) | yes T121 (CW back T152) | no (Dutch all game) | ? | 77 |
 
-Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 12 : 8 (time victory).
+Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 12 : 8 (time victory); build 29 (Dec 18) at T216 Japan 15 : 5 (time victory); build 30 (Dec 19-20) at T216 Allies 12 : 8 (time victory).
