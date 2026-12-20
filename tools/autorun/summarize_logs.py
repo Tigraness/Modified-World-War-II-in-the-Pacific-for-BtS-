@@ -3,7 +3,7 @@
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
 Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
-WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log) and the game's PythonDbg.log (from build 23 also
+WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log and WW2_Paranoid.log) and the game's PythonDbg.log (from build 23 also
 each nation's economy every turn) / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
@@ -328,7 +328,7 @@ def main():
     if not born and not emig:
         w("No great person or emigration lines (they start with build 29).")
     else:
-        w("Great people born: %d." % len(born))
+        w("Great Generals and Great Leaders born (build 30 logs only these two): %d." % len(born))
         for l in born:
             w("- " + l[len("PY:WW2 great person "):])
         w("")
@@ -337,6 +337,20 @@ def main():
             w("- " + l.split("] ", 1)[-1].strip())
     w("")
 
+    w("## Paranoid player: trades, refusals and steal-tech missions (WW2_Paranoid.log, build 30)")
+    para = read_lines(folder, "WW2_Paranoid.log") or []
+    para = [l.split("] ", 1)[-1].strip() for l in para if l.strip()]
+    if not para:
+        w("No WW2_Paranoid.log lines (Stalin's Paranoid trait log starts with build 30; none means no trade, refusal or steal-tech mission).")
+    else:
+        deals = [l for l in para if " trades with " in l]
+        refused = [l for l in para if " refuses an offer from " in l or " cancels a running deal with " in l]
+        stolen = [l for l in para if "steal-tech mission" in l and l.endswith("stolen")]
+        caught = [l for l in para if "steal-tech mission" in l and l.endswith("spy caught")]
+        w("Trades made %d, offers refused or deals cancelled %d, techs stolen %d, spies caught %d." % (len(deals), len(refused), len(stolen), len(caught)))
+        for l in para:
+            w("- " + l)
+    w("")
     w("## Economy (PythonDbg.log, build 23)")
     economy = collections.defaultdict(dict)  # player -> turn -> fields
     for line in dbg:

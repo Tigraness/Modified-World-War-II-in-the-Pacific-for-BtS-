@@ -14007,6 +14007,10 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 		int iTech = iExtraData;
 
 		szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_TARGET_TECH_BOUGHT", GC.getTechInfo((TechTypes) iTech).getDescription()).GetCString();
+		if (isWW2ParanoidPlayer(getID()))
+		{
+			logWW2ParanoidSpy(getID(), eTargetPlayer, iTech, iMissionCost, "stolen"); // build 30: WW2_Paranoid.log
+		}
 		GET_TEAM(getTeam()).setHasTech((TechTypes) iTech, true, getID(), false, true);
 		GET_TEAM(getTeam()).setNoTradeTech((TechTypes)iTech, true);
 
@@ -16772,6 +16776,17 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 	}
 
 	// build 29: every great person and Great General born, for the autorun reports
+	// build 30 (Tigran, 20 Dec: "stop logging all great people: just leaders and generals"): only Great Generals
+	// (UNITCLASS_GREAT_GENERAL) and Great Leaders (UNITCLASS_PROPHET, renamed in this mod)
+	static int iWW2GeneralClass = -2;
+	static int iWW2LeaderClass = -2;
+	if (iWW2GeneralClass == -2)
+	{
+		iWW2GeneralClass = GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true);
+		iWW2LeaderClass = GC.getInfoTypeForString("UNITCLASS_PROPHET", true);
+	}
+	const int iWW2BornClass = (int)pGreatPeopleUnit->getUnitClassType();
+	if (iWW2BornClass == iWW2GeneralClass || iWW2BornClass == iWW2LeaderClass)
 	{
 		CvPlot* pBirthPlot = GC.getMapINLINE().plot(iX, iY);
 		CvCity* pBirthCity = (pBirthPlot != NULL) ? pBirthPlot->getPlotCity() : NULL;

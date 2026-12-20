@@ -499,6 +499,77 @@ bool isWW2ParanoidTeam(TeamTypes eTeam)
 	return false;
 }
 
+// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Log Stalin's trades"): Logs/WW2_Paranoid.log, one line per trade a
+// Paranoid player (trait) makes, per offer it refuses, and per tech its spies steal or try to steal. Only written when
+// such a player is involved, so the cost is the line itself. CLinkList<TradeData> lists are described item by item.
+static CvString ww2TradeListText(const CLinkList<TradeData>* pList)
+{
+	CvString szOut;
+	if (pList == NULL || pList->getLength() == 0)
+	{
+		return CvString("nothing");
+	}
+	for (CLLNode<TradeData>* pNode = pList->head(); pNode != NULL; pNode = pList->next(pNode))
+	{
+		CvString szItem;
+		const int iData = pNode->m_data.m_iData;
+		switch (pNode->m_data.m_eItemType)
+		{
+		case TRADE_GOLD: szItem.Format("%d gold", iData); break;
+		case TRADE_GOLD_PER_TURN: szItem.Format("%d gold per turn", iData); break;
+		case TRADE_MAPS: szItem = "world map"; break;
+		case TRADE_OPEN_BORDERS: szItem = "open borders"; break;
+		case TRADE_DEFENSIVE_PACT: szItem = "defensive pact"; break;
+		case TRADE_PEACE_TREATY: szItem = "peace treaty"; break;
+		case TRADE_TECHNOLOGIES: szItem = (iData >= 0 && iData < GC.getNumTechInfos()) ? CvString(GC.getTechInfo((TechTypes)iData).getType()) : CvString("a tech"); break;
+		case TRADE_RESOURCES: szItem = (iData >= 0 && iData < GC.getNumBonusInfos()) ? CvString(GC.getBonusInfo((BonusTypes)iData).getType()) : CvString("a resource"); break;
+		case TRADE_CITIES: szItem.Format("city id %d", iData); break;
+		case TRADE_PEACE: szItem.Format("peace with team %d", iData); break;
+		case TRADE_WAR: szItem.Format("war on team %d", iData); break;
+		case TRADE_EMBARGO: szItem.Format("embargo on team %d", iData); break;
+		case TRADE_CIVIC: szItem = (iData >= 0 && iData < GC.getNumCivicInfos()) ? CvString(GC.getCivicInfo((CivicTypes)iData).getType()) : CvString("a civic"); break;
+		default: szItem.Format("item %d (%d)", (int)pNode->m_data.m_eItemType, iData); break;
+		}
+		if (!szOut.empty())
+		{
+			szOut += ", ";
+		}
+		szOut += szItem;
+	}
+	return szOut;
+}
+
+void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes eOther, const CLinkList<TradeData>* pParanoidGives, const CLinkList<TradeData>* pParanoidGets, int iPricePercent)
+{
+	if (eParanoid == NO_PLAYER || eOther == NO_PLAYER)
+	{
+		return;
+	}
+	CvString szLine;
+	szLine.Format("turn %d: %S (%d) %s %S (%d)%s | gives: %s | gets: %s", GC.getGameINLINE().getGameTurn(),
+		GET_PLAYER(eParanoid).getCivilizationShortDescription(), (int)eParanoid, szWhat,
+		GET_PLAYER(eOther).getCivilizationShortDescription(), (int)eOther, GET_PLAYER(eOther).isHuman() ? " [human]" : "",
+		ww2TradeListText(pParanoidGives).GetCString(), ww2TradeListText(pParanoidGets).GetCString());
+	if (iPricePercent > 100)
+	{
+		CvString szPrice;
+		szPrice.Format(" | human price %d%%", iPricePercent);
+		szLine += szPrice;
+	}
+	szLine += "\n";
+	gDLL->logMsg("WW2_Paranoid.log", szLine);
+}
+
+void logWW2ParanoidSpy(PlayerTypes eSpy, PlayerTypes eTarget, int iTech, int iCost, const char* szResult)
+{
+	CvString szLine;
+	szLine.Format("turn %d: %S (%d) steal-tech mission against %S (%d): %s, cost %d, %s\n", GC.getGameINLINE().getGameTurn(),
+		GET_PLAYER(eSpy).getCivilizationShortDescription(), (int)eSpy,
+		(eTarget != NO_PLAYER) ? GET_PLAYER(eTarget).getCivilizationShortDescription() : L"nobody", (int)eTarget,
+		(iTech >= 0 && iTech < GC.getNumTechInfos()) ? GC.getTechInfo((TechTypes)iTech).getType() : "a tech", iCost, szResult);
+	gDLL->logMsg("WW2_Paranoid.log", szLine);
+}
+
 TechTypes getWW2DraftTech()
 {
 	return (TechTypes)GC.getInfoTypeForString("TECH_WW2_TOTAL_MOBILIZATION", true);

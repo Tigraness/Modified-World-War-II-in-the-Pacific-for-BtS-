@@ -6055,7 +6055,19 @@ int CvPlayerAI::AI_ww2ParanoidHumanPrice(PlayerTypes ePlayer, int iValue) const
 	return (int)(((__int64)iValue * iPercent) / 100);
 }
 
+// build 30: the stock decision runs in AI_ww2ConsiderOfferInner; a Paranoid AI's refusals (a human's offer it turns
+// down, or a running deal it cancels, iChange -1) go to WW2_Paranoid.log. One line per refusal, nothing otherwise.
 bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
+{
+	const bool bAccept = AI_ww2ConsiderOfferInner(ePlayer, pTheirList, pOurList, iChange);
+	if (!bAccept && isWW2ParanoidPlayer(getID()))
+	{
+		logWW2ParanoidTrade((iChange < 0) ? "cancels a running deal with" : "refuses an offer from", getID(), ePlayer, pOurList, pTheirList, AI_ww2ParanoidHumanPrice(ePlayer, 100));
+	}
+	return bAccept;
+}
+
+bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
 {
 	CLLNode<TradeData>* pNode;
 	int iThreshold;

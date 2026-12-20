@@ -2502,6 +2502,20 @@ void CvGame::implementDeal(PlayerTypes eWho, PlayerTypes eOtherWho, CLinkList<Tr
 	FAssertMsg(eOtherWho != NO_PLAYER, "OtherWho is not assigned a valid value");
 	FAssertMsg(eWho != eOtherWho, "eWho is not expected to be equal with eOtherWho");
 
+	// build 30: every trade a Paranoid player (Stalin) makes goes to WW2_Paranoid.log
+	if (isWW2ParanoidPlayer(eWho) || isWW2ParanoidPlayer(eOtherWho))
+	{
+		const bool bFirst = isWW2ParanoidPlayer(eWho);
+		const PlayerTypes eParanoid = bFirst ? eWho : eOtherWho;
+		const PlayerTypes eOther = bFirst ? eOtherWho : eWho;
+		int iPercent = 100;
+		if (!GET_PLAYER(eParanoid).isHuman() && GET_PLAYER(eOther).isHuman())
+		{
+			iPercent = std::max(100, GC.getDefineINT("WW2_PARANOID_HUMAN_TRADE_PERCENT"));
+		}
+		logWW2ParanoidTrade("trades with", eParanoid, eOther, bFirst ? pOurList : pTheirList, bFirst ? pTheirList : pOurList, iPercent);
+	}
+
 	pDeal = addDeal();
 	pDeal->init(pDeal->getID(), eWho, eOtherWho);
 	pDeal->addTrades(pOurList, pTheirList, !bForce);

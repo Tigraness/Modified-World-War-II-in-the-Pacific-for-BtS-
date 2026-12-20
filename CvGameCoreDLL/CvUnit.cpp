@@ -7129,6 +7129,11 @@ bool CvUnit::espionage(EspionageMissionTypes eMission, int iData)
 	{
 		if (testSpyIntercepted(eTargetPlayer, GC.getEspionageMissionInfo(eMission).getDifficultyMod()))
 		{
+			// build 30: a Paranoid player's spy caught on a steal-tech mission goes to WW2_Paranoid.log
+			if (GC.getEspionageMissionInfo(eMission).getBuyTechCostFactor() > 0 && isWW2ParanoidPlayer(getOwnerINLINE()))
+			{
+				logWW2ParanoidSpy(getOwnerINLINE(), eTargetPlayer, iData, -1, "spy caught");
+			}
 			return false;
 		}
 

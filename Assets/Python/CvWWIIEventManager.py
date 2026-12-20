@@ -2653,7 +2653,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iCount = CyStatistics().getPlayerNumUnitsBuilt(iPlayer, pUnit.getUnitType())
 
 		# build 29 (Tigran: how many Great Leaders the game makes): one line per great person, for the autorun summary
-		if not pUnit.isNone():
+		# build 30 (Tigran, 20 Dec: "stop logging all great people: just leaders and generals"): only Great Generals
+		# and Great Leaders (UNITCLASS_PROPHET, renamed in this mod)
+		if not pUnit.isNone() and gc.getUnitClassInfo(pUnit.getUnitClassType()).getType() in ("UNITCLASS_GREAT_GENERAL", "UNITCLASS_PROPHET"):
 			if pCity.isNone():
 				szWhere = "no city (%d,%d)" % (pUnit.getX(), pUnit.getY())
 			else:
