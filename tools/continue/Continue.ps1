@@ -13,13 +13,14 @@ latest autosave of this mod).
 3. Full screen: if an autorun was cut off and left CivilizationIV.ini in window mode (the backup
    CivilizationIV.ini.autorun-backup is still there), the ini is put back first, as the next autorun would.
    If FullScreen is still 0 after that, it is set to 1.
-4. Loads that save with tools\autorun\Open-Save.ps1, the same way as double-clicking a save of this mod
-   (build 29): the game starts with the mod, the one-button scenario menu is pressed for you, and the mod
-   loads the save and leaves it to you. No autoplay.
+4. Loads that save the way Open-Save.ps1 does for a double-clicked save (build 29): the game starts with
+   the mod, the one-button scenario menu is pressed for you, and the mod loads the save and leaves it to
+   you (no autoplay). Unlike Open-Save.ps1, the game window is left alone once it is past the menu, so a
+   full-screen game does not lose the focus and minimize itself while it loads (see Start-ModLoad).
 5. If there is no autosave of this mod, it says so and starts the mod to its main menu.
 
 The game cannot be told to load a save when it starts (tried 12 Dec 2026, see Start-Autorun.ps1), which
-is why the load goes through Open-Save.ps1 and the mod's autorun.txt "load=" line.
+is why the load goes through the mod's autorun.txt "load=" line, as in Open-Save.ps1.
 
 .EXAMPLE
 .\Continue.ps1
@@ -70,13 +71,123 @@ function Get-AutorunWindows([string]$KeepDir) {
     return $out
 }
 
+# --- the load (20 Dec 2026) ---------------------------------------------------------------------------
+# A copy of Open-Save.ps1's hands-free load with one change. Tigran's first tries: the full-screen game
+# started to load, minimized itself, and crashed when he brought it back. Open-Save.ps1 brings the game
+# to the front and presses Enter every 10 seconds until the mod answers, also while the game is already
+# past the one-button menu and loading; a full-screen game that loses the focus to its own loading box
+# or another window minimizes itself (Start-Autorun.ps1 notes the same, which is why autoruns play in a
+# window), and a full-screen game brought back while it loads can crash. So here:
+#  - the game may take the foreground when it starts (AllowSetForegroundWindow; the Steam game restarts
+#    itself once at start-up, and the restarted game would otherwise open behind other windows);
+#  - Enter is pressed only until the game has left the menu (the throwaway game's first autosave or a
+#    status line shows it), at most 6 times, 15 seconds apart, and the game is only brought to the front
+#    when it is not already there;
+#  - after that the game window is never touched again;
+#  - each step goes to Logs\continue.log, so a failed try can be looked at.
+Add-Type -Namespace Continue -Name Win -MemberDefinition @'
+[DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr hWnd, out uint pid);
+[DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int dwProcessId);
+'@
+
+function Start-ModLoad([string]$SavePath) {
+    $ModIni = Join-Path $ModDir ($ModName + '.ini')
+    $ModIniBackup = Join-Path $ModDir ($ModName + '.ini.autorun-backup')
+    $ScenarioName = 'Pacific War+.CivBeyondSwordWBSave'
+    $PublicMaps = Join-Path $ModDir 'PublicMaps'
+    $PublicMapsMarker = Join-Path $PublicMaps 'made-by-autorun.txt'
+    $RequestFile = Join-Path $ModDir 'autorun.txt'
+    $VirtualModDir = Join-Path $env:LOCALAPPDATA ('VirtualStore\' + $ModDir.Substring(3))
+    $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualModDir 'autorun_status.txt'))
+    $RequestFiles = @($RequestFile, (Join-Path $VirtualModDir 'autorun.txt'))
+    $LogsDir = Join-Path $UserDir 'Logs'
+    $initLog = Join-Path $LogsDir 'init.log'
+    $script:LogFile = Join-Path $LogsDir 'continue.log'
+    function Restore-ModStart {
+        if (Test-Path -LiteralPath $ModIniBackup) {
+            Copy-Item -LiteralPath $ModIniBackup -Destination $ModIni -Force
+            Remove-Item -LiteralPath $ModIniBackup
+        }
+        if (Test-Path -LiteralPath $PublicMapsMarker) { Remove-Item -LiteralPath $PublicMaps -Recurse -Force }
+    }
+    function Get-Status {
+        foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { return @(Get-Content -LiteralPath $f) } }
+        return @()
+    }
+    function Write-Log($Text) {
+        try { Add-Content -LiteralPath $script:LogFile -Value ('{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $Text) -Encoding Ascii } catch { }
+    }
+
+    Restore-ModStart   # left over from a run that was cut off
+    if (Test-Path -LiteralPath $PublicMaps) { throw "$PublicMaps is in the way; the save cannot be opened this way." }
+    foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
+    if (Test-Path -LiteralPath $LogsDir) { Set-Content -LiteralPath $script:LogFile -Value "Continue: $SavePath" -Encoding Ascii }
+
+    Set-Content -LiteralPath $RequestFile -Value @("load=$SavePath", 'play=1') -Encoding Ascii
+    Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
+    $text = [IO.File]::ReadAllText($ModIni)
+    $new = $text -replace '(?m)^(\s*SkipMainMenu\s*=).*?(\r?)$', '$1 1$2' -replace '(?m)^(\s*ForceScenario\s*=).*?(\r?)$', ('$1 ' + $ScenarioName + '$2')
+    [IO.File]::WriteAllText($ModIni, $new)
+    New-Item -ItemType Directory -Path $PublicMaps | Out-Null
+    Set-Content -LiteralPath $PublicMapsMarker -Value 'Made by Continue.ps1 to open a save; removed once it loads.' -Encoding Ascii
+    [IO.File]::WriteAllText((Join-Path $PublicMaps $ScenarioName), [IO.File]::ReadAllText((Join-Path $ModDir ('PrivateMaps\' + $ScenarioName))))
+
+    $t0 = Get-Date
+    try {
+        [void][Continue.Win]::AllowSetForegroundWindow(-1)   # ASFW_ANY
+        # the game makes the folder "Mods\" + the value without its first character, so the value is "\<folder>"
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $Exe; $psi.Arguments = 'mod="\' + $ModName + '"'; $psi.WorkingDirectory = $BtsDir; $psi.UseShellExecute = $false
+        [void][System.Diagnostics.Process]::Start($psi)
+        Write-Log 'game started'
+        $wsh = New-Object -ComObject WScript.Shell
+        $seen = $false; $begun = $false; $enters = 0; $lastEnter = [datetime]::MinValue; $iconicLogged = $false; $lastStatus = ''
+        while (((Get-Date) - $t0).TotalMinutes -lt 10) {
+            Start-Sleep -Seconds 2
+            $games = @(Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -ge $t0.AddSeconds(-5) })
+            if ($games.Count) { $seen = $true } elseif ($seen -or ((Get-Date) - $t0).TotalMinutes -gt 2) { Write-Log 'game gone'; break }
+            $status = @(Get-Status)
+            if ($status.Count) {
+                Restore-ModStart
+                if ($status[-1] -ne $lastStatus) { $lastStatus = $status[-1]; Write-Log ('status: ' + $lastStatus) }
+            }
+            if ($status -match '^(playing|failed)') { break }
+            $g = $games | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -Last 1
+            if (-not $begun) {
+                # the throwaway game has started once it wrote its first autosave, or the mod wrote a status line
+                $initial = Get-ChildItem -LiteralPath $AutoDir -Filter 'AutoSave_Initial_*.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
+                    Where-Object { $_.LastWriteTime -ge $t0 } | Select-Object -First 1
+                if ($status.Count -or $initial) { $begun = $true; Write-Log 'past the menu: the game window is left alone from now on'; continue }
+                # PLAY NOW!: only a window whose init.log reached the menu (the game restarts itself once at start-up)
+                if ($g -and $enters -lt 6 -and ((Get-Date) - $lastEnter).TotalSeconds -ge 15 -and (Test-Path $initLog) -and
+                    (Get-Item $initLog).LastWriteTime -ge $t0 -and (Select-String -LiteralPath $initLog -Pattern 'Begin MenuManager' -Quiet)) {
+                    [uint32]$fgPid = 0
+                    [void][Continue.Win]::GetWindowThreadProcessId([Continue.Win]::GetForegroundWindow(), [ref]$fgPid)
+                    if ($fgPid -eq [uint32]$g.Id) { $wsh.SendKeys('{ENTER}'); Write-Log 'Enter pressed (game was in front)' }
+                    elseif ($wsh.AppActivate($g.Id)) { Start-Sleep -Milliseconds 500; $wsh.SendKeys('{ENTER}'); Write-Log 'Enter pressed (game brought to the front first)' }
+                    else { Write-Log 'could not bring the game to the front' }
+                    $enters++; $lastEnter = Get-Date
+                }
+            } elseif ($g -and -not $iconicLogged -and [Continue.Win]::IsIconic($g.MainWindowHandle)) {
+                $iconicLogged = $true; Write-Log 'the game window minimized itself while loading'
+            }
+        }
+        if (@(Get-Status) -match '^failed') { Show-Message ("The save did not load: " + ((@(Get-Status) -match '^failed') -join ' ')) }
+    } finally {
+        Restore-ModStart
+        foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
+        Write-Log 'done'
+    }
+}
+
 try {
     # --- paths (as in Start-Autorun.ps1 and Open-Save.ps1) -----------------------------------------
     $ModDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
     $ModName = Split-Path $ModDir -Leaf
     $BtsDir = Split-Path (Split-Path $ModDir -Parent) -Parent
     $Exe = Join-Path $BtsDir 'Civ4BeyondSword.exe'
-    $OpenSave = Join-Path $ModDir 'tools\autorun\Open-Save.ps1'
     if (-not $UserDir) {
         $UserDir = @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond the Sword'),
             (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\Beyond the Sword'),
@@ -167,12 +278,12 @@ try {
 
     # --- 4. load it, or 5. start the mod --------------------------------------------------------------
     if ($pick) {
-        if (-not (Test-Path -LiteralPath $OpenSave)) { throw "Not found: $OpenSave" }
+        if (-not (Test-Path -LiteralPath $Exe)) { throw "Civ4BeyondSword.exe not found in $BtsDir" }
         if ($fromAutorun) {
             Show-Message ("There is no autosave from your own play of $ModName yet, so the final save of Claude's newest autorun will load:`n`n" +
                 $pick.Name + ", " + $pick.LastWriteTime.ToString('MMM d HH:mm'))
         }
-        & $OpenSave -Save $pick.FullName
+        Start-ModLoad (Resolve-Path -LiteralPath $pick.FullName).Path
     } else {
         if (-not (Test-Path -LiteralPath $Exe)) { throw "Civ4BeyondSword.exe not found in $BtsDir" }
         # 20 Dec 2026: say what was found, so a wrong skip can be seen at once
