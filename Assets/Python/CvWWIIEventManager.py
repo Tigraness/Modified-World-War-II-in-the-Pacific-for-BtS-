@@ -179,69 +179,6 @@ def ww2AutorunLoadLine(szText):
 			return szLine[5:].strip()
 	return ""
 
-# build 30 (Tigran, 20 Dec 2026): a save loaded with exitingToMainMenu left the throwaway game's "Finishing" box
-# on the screen, while the in-game Load Game left none. For a save loaded to play ("play=1", Continue and
-# double-clicked saves), the launcher adds "quick=<the QuickSave slot>": the save is copied into that slot and
-# loaded the way F8 (Quick Load) loads, and the person's own QuickSave is moved aside and put back afterwards.
-WW2_QUICK_BACKUP = ".ww2-backup"
-
-def ww2AutorunQuickLine(szText):
-	'The QuickSave slot of a "quick=" line in autorun.txt, or "" (no line, or no "play=" line with it).'
-	szQuick = ""
-	bPlay = False
-	for szLine in szText.splitlines():
-		szLine = szLine.strip()
-		if szLine.lower().startswith("quick="):
-			szQuick = szLine[6:].strip()
-		elif szLine.lower().startswith("play="):
-			bPlay = True
-	if not bPlay:
-		return ""
-	return szQuick
-
-def ww2QuickSlotRestore(szQuick):
-	'Puts the person\'s own QuickSave back (or removes the copy when there was none). True when nothing is left to do.'
-	if not szQuick:
-		return True
-	szBackup = szQuick + WW2_QUICK_BACKUP
-	szMarker = szQuick + WW2_QUICK_BACKUP + "-none"
-	try:
-		if os.path.isfile(szBackup):
-			if os.path.isfile(szQuick):
-				os.remove(szQuick)
-			os.rename(szBackup, szQuick)
-		elif os.path.isfile(szMarker):
-			if os.path.isfile(szQuick):
-				os.remove(szQuick)
-			os.remove(szMarker)
-		return True
-	except:
-		import traceback
-		traceback.print_exc()
-		return False
-
-def ww2QuickSlotFill(szQuick, szLoad):
-	'Moves the person\'s own QuickSave aside and copies szLoad into the slot. True when the slot holds szLoad.'
-	import shutil
-	if not ww2QuickSlotRestore(szQuick): # a backup left by a load that was cut off goes back first
-		return False
-	szBackup = szQuick + WW2_QUICK_BACKUP
-	try:
-		if not os.path.isdir(os.path.dirname(szQuick)):
-			os.makedirs(os.path.dirname(szQuick))
-		if os.path.isfile(szQuick):
-			os.rename(szQuick, szBackup)
-		else:
-			f = open(szQuick + WW2_QUICK_BACKUP + "-none", "w") # there was no QuickSave: remove the copy afterwards
-			f.close()
-		shutil.copyfile(szLoad, szQuick)
-		return True
-	except:
-		import traceback
-		traceback.print_exc()
-		ww2QuickSlotRestore(szQuick)
-		return False
-
 def ww2AutorunStartSave(szText):
 	'Build 26 (-StartSave): (True, seed) when autorun.txt asks for a new game that is only saved on its first turn ("start=save"), with seed -1 when it has no "seed=" line; else (False, -1).'
 	bStartSave = False
@@ -299,9 +236,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.szAutorunLoad = "" # a save to load as soon as this throwaway game runs (autorun.txt "load=")
 		self.bAutorunLeaving = False # that save is being loaded: the throwaway game does nothing more
 		self.fAutorunLoadAt = 0.0 # when the throwaway game may load it (its loading box has closed by then)
-		self.szAutorunQuick = "" # build 30: the QuickSave slot holding that save while it is quick-loaded
-		self.fAutorunQuickUntil = 0.0 # if the quick load has not happened by then, the save is loaded the old way
-		self.szAutorunQuickLoad = ""
 		self.ww2Test = None # build 26 patch: a test from autorun.txt "test=", run before the autoplay starts
 		self.tWW2AutorunAfterTest = None # (folder, turn, target, seed text): the autoplay to start after it
 		self.ww2AutorunSaveReset() # autorun final save (see WW2_AUTORUN_SAVE_ASK)
@@ -1280,16 +1214,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# autorun.txt "load=": this throwaway game only exists to load the save (see WW2_AUTORUN_REQUEST).
 		# Until the save has loaded (onLoadGame), nothing else runs here, so the turns line is kept for it.
 		if self.bAutorunLeaving:
-			if self.fAutorunQuickUntil > 0.0:
-				import time
-				if time.time() >= self.fAutorunQuickUntil:
-					# the quick load did not happen: put the person's QuickSave back and load the old way
-					self.fAutorunQuickUntil = 0.0
-					szLoad = self.szAutorunQuickLoad
-					ww2QuickSlotRestore(self.szAutorunQuick)
-					self.szAutorunQuick = ""
-					CvUtil.pyPrint("WW2 autorun: quick load did not start, loading %s with exitingToMainMenu" % szLoad)
-					self.ww2AutorunExitLoad(None, szLoad)
 			return
 		if self.szAutorunLoad:
 			# build 29 (Tigran, 16 Dec 2026): the throwaway game's "Finishing" loading box stayed on the map
@@ -1472,40 +1396,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			ww2AutorunWriteStatus(szFolder, "failed could not rewrite " + WW2_AUTORUN_REQUEST)
 			return
 		ww2AutorunWriteStatus(szFolder, "loading " + szLoad)
-		szQuick = ww2AutorunQuickLine(szText)
-		if szQuick and ww2QuickSlotFill(szQuick, szLoad):
-			import time
-			self.szAutorunQuick = szQuick
-			self.szAutorunQuickLoad = szLoad
-			self.fAutorunQuickUntil = time.time() + 15.0
-			CvUtil.pyPrint("WW2 autorun: quick-loading %s" % szLoad)
-			ww2AutorunWriteStatus(szFolder, "quick load (through the QuickSave slot)")
-			try:
-				gc.getGame().doControl(ControlTypes.CONTROL_QUICK_LOAD)
-				return
-			except:
-				import traceback
-				traceback.print_exc()
-				self.fAutorunQuickUntil = 0.0
-				ww2QuickSlotRestore(szQuick)
-				self.szAutorunQuick = ""
-		self.ww2AutorunExitLoad(szFolder, szLoad)
-
-	def ww2AutorunExitLoad(self, szFolder, szLoad):
-		'Loads szLoad by leaving this game (the way used before build 30; it leaves the "Finishing" box up).'
 		try:
 			# (save file, False): as the Afterworld mod calls it for a plain exit to the menu
 			CyInterface().exitingToMainMenu(szLoad, False)
 		except:
 			import traceback
 			traceback.print_exc()
-			if szFolder == None:
-				for szCandidate in ww2AutorunFolders():
-					if os.path.isdir(szCandidate):
-						szFolder = szCandidate
-						break
-			if szFolder != None:
-				ww2AutorunWriteStatus(szFolder, "failed the save could not be loaded (see PythonErr.log)")
+			ww2AutorunWriteStatus(szFolder, "failed the save could not be loaded (see PythonErr.log)")
 
 	def ww2CheckAutorun(self):
 		'Starts autoplay from autorun.txt in the mod folder, if it is there (see WW2_AUTORUN_REQUEST).'
@@ -2395,10 +2292,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.bAutorunChecked = False
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
-		if self.szAutorunQuick: # build 30: it came through the QuickSave slot; the person's QuickSave goes back
-			ww2QuickSlotRestore(self.szAutorunQuick)
-			self.szAutorunQuick = ""
-		self.fAutorunQuickUntil = 0.0
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it
 
 	def onCityAcquired(self, argsList):

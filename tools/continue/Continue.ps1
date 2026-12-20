@@ -105,7 +105,6 @@ function Start-ModLoad([string]$SavePath) {
     $LogsDir = Join-Path $UserDir 'Logs'
     $initLog = Join-Path $LogsDir 'init.log'
     $script:LogFile = Join-Path $LogsDir 'continue.log'
-    $QuickSlot = Join-Path $UserDir 'Saves\single\quick\QuickSave.CivBeyondSwordSave'
     function Restore-ModStart {
         if (Test-Path -LiteralPath $ModIniBackup) {
             Copy-Item -LiteralPath $ModIniBackup -Destination $ModIni -Force
@@ -117,14 +116,6 @@ function Start-ModLoad([string]$SavePath) {
         foreach ($f in $StatusFiles) { if (Test-Path -LiteralPath $f) { return @(Get-Content -LiteralPath $f) } }
         return @()
     }
-    # build 30: the mod loads the save through the QuickSave slot and puts Tigran's own QuickSave back once it
-    # has loaded; if the game closed before that, it is put back here
-    function Restore-QuickSlot {
-        if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) { return }
-        $backup = $QuickSlot + '.ww2-backup'; $none = $QuickSlot + '.ww2-backup-none'
-        if (Test-Path -LiteralPath $backup) { Move-Item -LiteralPath $backup -Destination $QuickSlot -Force }
-        elseif (Test-Path -LiteralPath $none) { Remove-Item -LiteralPath $QuickSlot -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $none }
-    }
     function Write-Log($Text) {
         try { Add-Content -LiteralPath $script:LogFile -Value ('{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $Text) -Encoding Ascii } catch { }
     }
@@ -134,7 +125,7 @@ function Start-ModLoad([string]$SavePath) {
     foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
     if (Test-Path -LiteralPath $LogsDir) { Set-Content -LiteralPath $script:LogFile -Value "Continue: $SavePath" -Encoding Ascii }
 
-    Set-Content -LiteralPath $RequestFile -Value @("load=$SavePath", 'play=1', "quick=$QuickSlot") -Encoding Ascii
+    Set-Content -LiteralPath $RequestFile -Value @("load=$SavePath", 'play=1') -Encoding Ascii
     Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
     $text = [IO.File]::ReadAllText($ModIni)
     $new = $text -replace '(?m)^(\s*SkipMainMenu\s*=).*?(\r?)$', '$1 1$2' -replace '(?m)^(\s*ForceScenario\s*=).*?(\r?)$', ('$1 ' + $ScenarioName + '$2')
@@ -186,7 +177,6 @@ function Start-ModLoad([string]$SavePath) {
         if (@(Get-Status) -match '^failed') { Show-Message ("The save did not load: " + ((@(Get-Status) -match '^failed') -join ' ')) }
     } finally {
         Restore-ModStart
-        Restore-QuickSlot
         foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -ErrorAction SilentlyContinue } }
         # the throwaway game's own first autosave (empty map, a few KB) is of no use: removed
         foreach ($f in @(Get-ChildItem -LiteralPath $AutoDir -Filter 'AutoSave_Initial_*.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
