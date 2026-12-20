@@ -474,8 +474,9 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 	// WWII in the Pacific+ (build 30): one line per AI nation per turn in Logs/WW2_Transports.log, only when logging is
 	// on: its troop ships (seats, loaded), and its settler ships (should be 0 from build 30: no unit can found a city).
 	// Shows whether the idle-stack fixes give the nations more lift. Nothing is decided from it. Cost: one pass over
-	// the nation's units, only with logging on.
-	if (GC.getLogging() && !isBarbarian())
+	// the nation's units. (Build 30 step 2: GC.getLogging() is off in Tigran's setup although the logs are written, so the
+	// line never appeared in game 2; logMsg itself writes only when logging is on in the ini.)
+	if (!isBarbarian())
 	{
 		int iWW2Troop = 0, iWW2Seats = 0, iWW2Loaded = 0, iWW2Settler = 0;
 		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))

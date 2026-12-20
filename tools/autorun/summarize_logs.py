@@ -766,6 +766,42 @@ def main():
     loops = read_lines(folder, "WW2_Loops.log") or []
     w("- Fix 4, carrier planes on land: flew from land %d times; loop-guard stops of carrier planes %d (212 in the long run, 306 for all planes)." % (
         count(raids, "flies from land"), sum(1 for x in loops if "no progress" in x and "carrier air" in x)))
+    w("- Fighters: loop-guard stops of defense air %d (25 in build 30 game 2)." % sum(1 for x in loops if "no progress" in x and "defense air" in x))
+    w("")
+
+    # build 30 step 2: crowded-city supply, production brake, extra US mainland shuttles
+    w("## Crowded cities and brake (build 30 step 2)")
+    idle = read_lines(folder, "WW2_IdleStacks.log") or []
+    crowd = {}
+    crowd_peak = {}
+    for x in idle:
+        m = re.search(r"turn (\d+) player (\d+) crowded: (\d+) units over capacity, (\d+) gold \| (.*)", x)
+        if m:
+            t_, p_, n_, g_ = int(m.group(1)), m.group(2), int(m.group(3)), int(m.group(4))
+            crowd[p_] = (t_, n_, g_, m.group(5).strip())
+            if n_ > crowd_peak.get(p_, (0, 0, 0))[1]:
+                crowd_peak[p_] = (t_, n_, g_)
+    if not crowd:
+        w("- No crowded city charged.")
+    for p_ in sorted(crowd, key=int):
+        t_, n_, g_, cities = crowd[p_]
+        pt, pn, pg = crowd_peak[p_]
+        w("- %s: peak %d units over capacity (%d gold) on turn %d; last on turn %d: %d units, %d gold: %s" % (who(p_), pn, pg, pt, t_, n_, g_, cities))
+    braked = collections.Counter()
+    for x in prod:
+        m = re.search(r"player (\d+) city (.+?) braked:", x)
+        if m:
+            braked[(m.group(1), m.group(2))] += 1
+    if braked:
+        w("- Brake (city turns with a land unit held back): " + ", ".join("%s %s %d" % (who(k[0]), k[1], n) for k, n in braked.most_common(12)))
+    else:
+        w("- Brake: never used.")
+    sh = [x for x in tl if " shuttles: " in x]
+    if sh:
+        mx = max(int(re.search(r"shuttles: (\d+)", x).group(1)) for x in sh)
+        w("- Extra US mainland shuttles on %d turns, up to %d Liberty ships (2 before)." % (len(sh), mx))
+    else:
+        w("- Extra US mainland shuttles: never needed.")
     w("")
 
     text = "\n".join(out)

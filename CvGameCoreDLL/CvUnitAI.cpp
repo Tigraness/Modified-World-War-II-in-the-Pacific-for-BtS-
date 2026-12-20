@@ -6924,6 +6924,24 @@ void CvUnitAI::AI_attackAirMove()
 void CvUnitAI::AI_defenseAirMove()
 {
 	int iRange = 0;
+	// WWII in the Pacific+ (build 30): build 30 game 2 had 25 no-progress stops, all fighters: a rebase order to a city
+	// (San Francisco, Midway) that the move did not carry out, given again at each update. A fighter that is updated a
+	// third time in one turn now patrols (or waits) where it is. Same counter as the carrier planes (not saved).
+	if (!isHuman())
+	{
+		int iTurnNow = GC.getGameINLINE().getGameTurn();
+		if (m_iWW2CarrierTryTurn != iTurnNow)
+		{
+			m_iWW2CarrierTryTurn = iTurnNow;
+			m_iWW2CarrierTries = 0;
+		}
+		m_iWW2CarrierTries++;
+		if (m_iWW2CarrierTries > 2)
+		{
+			getGroup()->pushMission(canAirDefend() ? MISSION_AIRPATROL : MISSION_SKIP);
+			return;
+		}
+	}
 	if (AI_airRetreatFromCityDanger())
 	{
 		return;
@@ -7209,12 +7227,15 @@ void CvUnitAI::AI_carrierAirMove()
 		{
 			return;
 		}
-		if (m_iWW2CarrierTries <= 2)
+		if (m_iWW2CarrierTries == 1 || (m_iWW2CarrierTries == 2 && !isCargo())) // build 30: at most one line a turn
 		{
+			if (m_iWW2CarrierTries == 1)
+			{
 			CvString szLine;
 			szLine.Format("turn %d player %d carrier plane %d (%S) at %d,%d: no carrier in reach, flies from land\n", iTurnNow, getOwnerINLINE(), getID(),
 				getName().GetCString(), getX_INLINE(), getY_INLINE());
 			gDLL->logMsg("WW2_AirRaids.log", szLine);
+			}
 			if (canAirAttack())
 			{
 				if (AI_airStrike())

@@ -4550,6 +4550,8 @@ bool CvUnitAI::AI_ww2TaskForceTroopMove()
 // shuttle decision pushes a move or a skip, so it cannot loop (and the build 27d loop guard stays as the net).
 // ------------------------------------------------------------------------------------------------------------------
 
+static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer); // below
+
 CvCity* CvPlayerAI::AI_ww2USHub() const
 {
 	if (isHuman() || !AI_isWW2America())
@@ -4629,6 +4631,38 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 		int iShuttles = std::max(0, GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY")); // 0 allowed: no Liberty ship shuttles
 		// build 28: the next WW2_AI_US_FORWARD_LIBERTY (3) ids run the forward shuttle, hub <-> front staging port
 		int iForward = std::max(0, GC.getDefineINT("WW2_AI_US_FORWARD_LIBERTY"));
+		// build 30: more mainland shuttles while landing troops pile up on the West Coast. Build 30 game 2: 103 US units
+		// waited in San Francisco for 52 turns while the 2 Liberty shuttles made 26 trips in 100 turns and front Liberty
+		// ships sat empty. One more shuttle for every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP (8) landing troops waiting in
+		// mainland ports beyond the first 16, up to WW2_AI_US_SHUTTLE_LIBERTY_MAX (6), and always leaving the forward
+		// shuttles and 2 front ships. Cost: once a turn, a count of the units on the mainland ports' tiles.
+		CvCity* pHubCity = AI_ww2USHub();
+		int iMaxShuttles = std::max(iShuttles, GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY_MAX"));
+		int iExtra = 0;
+		if (pHubCity != NULL && iMaxShuttles > iShuttles)
+		{
+			int iMainlandTroops = 0;
+			int iCityLoop;
+			for (CvCity* pLoopCity = firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = nextCity(&iCityLoop))
+			{
+				if (AI_ww2IsUSMainland(pLoopCity) && pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+				{
+					iMainlandTroops += ww2IdleLandingTroops(pLoopCity->plot(), getID());
+				}
+			}
+			int iPerShip = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP"));
+			iExtra = std::max(0, (iMainlandTroops - 16) / iPerShip);
+			int iRoom = std::max(0, (int)aiLiberty.size() - iShuttles - iForward - 2);
+			iExtra = std::min(iExtra, std::min(iRoom, iMaxShuttles - iShuttles));
+			if (iExtra > 0)
+			{
+				CvString szLine;
+				szLine.Format("turn %d shuttles: %d Liberty ships on mainland shuttle duty (%d landing troops wait in mainland ports)\n", iTurn, iShuttles + iExtra, iMainlandTroops);
+				gDLL->logMsg("WW2_Transports.log", szLine);
+			}
+		}
+		// the extra shuttles are the ids after the forward shuttles, so the regular and the forward shuttles keep their
+		// jobs when the number changes (no ship switches between the two shuttle runs with troops aboard)
 		m_aiWW2ShuttleLiberty.clear();
 		m_aiWW2ForwardLiberty.clear();
 		for (size_t i = 0; i < aiLiberty.size(); i++)
@@ -4640,6 +4674,10 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 			else if ((int)i < iShuttles + iForward)
 			{
 				m_aiWW2ForwardLiberty.push_back(aiLiberty[i]);
+			}
+			else if ((int)i < iShuttles + iForward + iExtra)
+			{
+				m_aiWW2ShuttleLiberty.push_back(aiLiberty[i]);
 			}
 		}
 	}
