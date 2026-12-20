@@ -498,6 +498,22 @@
 		<Spanish>[ICON_BULLET]Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)[NEWLINE][ICON_BULLET]Destroyers sweep 2 mines instead of 1</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_TECH_ICON_LAY_MINES</Tag>
+		<English>Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)</English>
+		<French>Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)</French>
+		<German>Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)</German>
+		<Italian>Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)</Italian>
+		<Spanish>Bombers and torpedo bombers can lay mines on Coast tiles (Lay Mines mission)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TECH_ICON_SWEEP_TWO</Tag>
+		<English>Destroyers sweep 2 mines instead of 1</English>
+		<French>Destroyers sweep 2 mines instead of 1</French>
+		<German>Destroyers sweep 2 mines instead of 1</German>
+		<Italian>Destroyers sweep 2 mines instead of 1</Italian>
+		<Spanish>Destroyers sweep 2 mines instead of 1</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TECH_WW2_AERIAL_MINING_STRATEGY</Tag>
 		<English>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</English>
 		<French>Research Aerial Mining to choke enemy harbours from the air. Mined Coast tiles block enemy trade routes and cannot be worked by enemy cities, and enemy ships that enter them are damaged.</French>

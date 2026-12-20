@@ -7,6 +7,7 @@
 import CvUtil
 from CvPythonExtensions import *
 import CvEventInterface
+import WW2TechIcons
 
 
 # globals
@@ -497,6 +498,9 @@ class CvGameUtils:
 		
 	def getWidgetHelp(self, argsList):
 		eWidgetType, iData1, iData2, bOption = argsList
+		# WWII in the Pacific+ (build 30): hover text of the tech screen's icons for DLL rules (WW2TechIcons.py)
+		if eWidgetType == WidgetTypes.WIDGET_PYTHON:
+			return WW2TechIcons.getHelp(iData1)
 		
 		return u""
 		
