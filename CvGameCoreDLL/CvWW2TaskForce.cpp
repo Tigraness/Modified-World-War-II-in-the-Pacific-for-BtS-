@@ -3600,18 +3600,26 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					int iDefenderStr = ww2DefenderStrength(pTarget, getTeam());
 					int iRatio = ww2Define("WW2_AI_TF_LANDING_RATIO", 100);
 					bool bStrongEnough = (iDefenderStr < 0 || iTroopStr * 100 >= iDefenderStr * iRatio);
-					if (kTF.iSoftenTurns >= iMin && iDefense == 0 && bStrongEnough)
+					// build 30: "brought down" means down to the Fortifications floor (build 13: bombardment cannot take the
+					// building defense below WW2_BUILDING_DEFENSE_FLOOR_PERCENT of it), within WW2_AI_TF_FLOOR_MARGIN (5)
+					// points for what is left of the culture and all-city parts. Waiting for 0 meant that no task force
+					// could ever land on a fortified city: the build 30 long run logged "defenses hold" 26 times for the
+					// US (Saipan its target for 88 turns at defense 25-27, floor 25), 12 for the Commonwealth, 12 for Japan.
+					int iFloor = pTargetCity->isOccupation() ? 0 : pTargetCity->getBuildingDefenseFloor();
+					int iFloorMargin = std::max(0, GC.getDefineINT("WW2_AI_TF_FLOOR_MARGIN"));
+					bool bDefenseDown = (iDefense <= iFloor + iFloorMargin);
+					if (kTF.iSoftenTurns >= iMin && bDefenseDown && bStrongEnough)
 					{
 						CvString szText;
-						szText.Format("bombarded %d turns, defense now %d, defenders seen %d (strength %d, troops %d): LANDING", kTF.iSoftenTurns, iDefense,
+						szText.Format("bombarded %d turns, defense now %d (floor %d), defenders seen %d (strength %d, troops %d): LANDING", kTF.iSoftenTurns, iDefense, iFloor,
 							ww2SeenDefenders(pTarget, getTeam()), iDefenderStr, iTroopStr);
 						ww2SetState(*this, kTF, WW2TF_LANDING, szText);
 					}
 					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5))
 					{
 						CvString szText;
-						szText.Format("bombarded %d turns, defenses hold (defense %d, defenders' strength %d, troops %d, needs %d pc)", kTF.iSoftenTurns, iDefense,
-							iDefenderStr, iTroopStr, iRatio);
+						szText.Format("bombarded %d turns, defenses hold (defense %d, floor %d, defenders' strength %d, troops %d, needs %d pc)", kTF.iSoftenTurns, iDefense,
+							iFloor, iDefenderStr, iTroopStr, iRatio);
 						AI_ww2TaskForceLog(kTF, szText);
 						int iOldTarget = kTF.iTargetPlot;
 						CvPlot* pOther = ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0 && pFlag != NULL)
