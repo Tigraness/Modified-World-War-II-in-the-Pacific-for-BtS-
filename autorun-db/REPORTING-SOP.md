@@ -6,6 +6,9 @@
 
 ## Steps
 1. PC session copies each game's logs and extracts (WW2_TaskForce, WW2_Transports, WW2_Captures, PythonDbg, WW2_Nuclear, WW2_Diplomacy, WW2_Forts, WW2_Mines from build 30, WW2_Paranoid, WW2_GreatPeople and WW2_Fukkaku from build 30) to the autorun folder.
+   - Engine logs (from build 30's log slimming, Tigran Dec 20 2026): raw/ gets only the mod's WW2_*.log files, PythonDbg.log, PythonErr.log, autorun.html, summary.md, run.txt and the status file. The game's engine logs (LSystem, xml, resmgr, CvTechInfo_readPass2, CvGlobals_logInfoTypeMap, audio, init, initmgr, app, open-save, continue, XmlDependencyTypes) are not copied. Start-Autorun.ps1 puts them in the run folder only when a run did not finish; look at them only for a start-up or load crash, and copy them to raw/ only then.
+   - Report from summary.md first; open the raw logs only to chase a bug or a number the summary lacks.
+   - Slimmer mod logs from build 30: WW2_Production.log holds only brake lines and new wonder/project choices; WW2_AirRaids.log one line per raid plus one "raid totals" line per nation per turn; WW2_Loops.log only loop-guard stops and wrong-domain AI fixes (the step trace needs WW2_LOOPS_TRACE 1).
 2. Add every result to autorun-db (games.csv, builds/build-NN.md, trends.md, builds/build-NN-games/), then the autorun-db git branch.
 3. Post the report in the main chat, same layout every time (below).
 
