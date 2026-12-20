@@ -10,3 +10,4 @@ PublicMaps/
 
 # Autorun run folders and saves (tools/autorun, -KeepDir)
 Claude Autoruns/
+__pycache__/
