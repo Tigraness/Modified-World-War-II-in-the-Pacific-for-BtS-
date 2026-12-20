@@ -1642,7 +1642,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			lWho = []
 			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 				pPlayer = gc.getPlayer(iPlayer)
-				if pPlayer.isAlive() and gc.getTeam(pPlayer.getTeam()).isHasTech(iFuture):
+				if pPlayer.isAlive() and gc.getTeam(pPlayer.getTeam()).getTechCount(iFuture) > 0: # a repeating tech is counted, never "had" (CvTeam::setHasTech)
 					lWho.append(pPlayer.getCivilizationDescription(0))
 			if not lWho:
 				return
