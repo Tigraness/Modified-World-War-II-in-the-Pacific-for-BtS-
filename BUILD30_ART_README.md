@@ -91,8 +91,8 @@ The project and its hidden BUILDING_PLAGUE are not in the XML yet; this is the a
   over an infected city: two camera-facing discs with scrolling textures, additive glow (very light: 2 meshes,
   no particles). Art define ART_DEF_BUILDING_PLAGUE is in CIV4ArtDefines_Building.xml (DoC's scale: LSYSTEM_2x2,
   fScale 7, fInterfaceScale 0.07). Give the hidden BUILDING_PLAGUE that ArtDefineTag and the skull shows over the city.
-- Assets/Art/Interface/Buttons/Buildings/Plague.dds - button (64x64 DXT3, 7 mipmaps): DoC's skull (lgskull2.dds) on a
-  dark green glow with a yellow biohazard sign in each corner (his ask: more weapon-like). Use it for the project's
+- Assets/Art/Interface/Buttons/Buildings/Plague.dds - button (64x64 DXT3, 7 mipmaps): a big yellow biohazard sign in
+  the center on a dark green glow, with DoC's skull (lgskull2.dds) small in each corner (his pick). Use it for the project's
   <Button> and for BUILDING_PLAGUE. The biohazard trefoil is drawn from scratch (a standard public symbol).
 - Sound: AS2D_PLAGUE is already defined in Audio2DScripts.xml (SND_PLAGUE -> Sounds/Plague); the file is not in this
   repo, so it comes from the base game. Check it plays on the PC.
