@@ -1542,4 +1542,213 @@
 		<Italian>The Monsun U-boats join the fleet.</Italian>
 		<Spanish>The Monsun U-boats join the fleet.</Spanish>
 	</TEXT>
+	<!-- WWII in the Pacific+ (Tigranes, build 30): Army-Navy rivalry (CvRandomEventInterface.PY) -->
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_JUNYO_ARMY</Tag>
+		<English>A carrier? The Army already has its own carrier, the Akitsu Maru! Send us 2 light tanks instead.</English>
+		<French>A carrier? The Army already has its own carrier, the Akitsu Maru! Send us 2 light tanks instead.</French>
+		<German>A carrier? The Army already has its own carrier, the Akitsu Maru! Send us 2 light tanks instead.</German>
+		<Italian>A carrier? The Army already has its own carrier, the Akitsu Maru! Send us 2 light tanks instead.</Italian>
+		<Spanish>A carrier? The Army already has its own carrier, the Akitsu Maru! Send us 2 light tanks instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_MUSASHI_ARMY</Tag>
+		<English>Another floating hotel? Fat chance! The Army needs 2 heavy tanks instead.</English>
+		<French>Another floating hotel? Fat chance! The Army needs 2 heavy tanks instead.</French>
+		<German>Another floating hotel? Fat chance! The Army needs 2 heavy tanks instead.</German>
+		<Italian>Another floating hotel? Fat chance! The Army needs 2 heavy tanks instead.</Italian>
+		<Spanish>Another floating hotel? Fat chance! The Army needs 2 heavy tanks instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_HIYO_ARMY</Tag>
+		<English>Turn a perfectly good liner into a carrier? The Army needs ships to carry troops to China! Send us 2 infantry divisions instead.</English>
+		<French>Turn a perfectly good liner into a carrier? The Army needs ships to carry troops to China! Send us 2 infantry divisions instead.</French>
+		<German>Turn a perfectly good liner into a carrier? The Army needs ships to carry troops to China! Send us 2 infantry divisions instead.</German>
+		<Italian>Turn a perfectly good liner into a carrier? The Army needs ships to carry troops to China! Send us 2 infantry divisions instead.</Italian>
+		<Spanish>Turn a perfectly good liner into a carrier? The Army needs ships to carry troops to China! Send us 2 infantry divisions instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_CVL_ARMY</Tag>
+		<English>Two more carriers, and who will fly from them? Send the steel to Manchuria for 2 tanks instead.</English>
+		<French>Two more carriers, and who will fly from them? Send the steel to Manchuria for 2 tanks instead.</French>
+		<German>Two more carriers, and who will fly from them? Send the steel to Manchuria for 2 tanks instead.</German>
+		<Italian>Two more carriers, and who will fly from them? Send the steel to Manchuria for 2 tanks instead.</Italian>
+		<Spanish>Two more carriers, and who will fly from them? Send the steel to Manchuria for 2 tanks instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_HI1_NAVY</Tag>
+		<English>The Army couldn't even hold Iwo Jima! Give the Navy the steel for 2 submarines instead.</English>
+		<French>The Army couldn't even hold Iwo Jima! Give the Navy the steel for 2 submarines instead.</French>
+		<German>The Army couldn't even hold Iwo Jima! Give the Navy the steel for 2 submarines instead.</German>
+		<Italian>The Army couldn't even hold Iwo Jima! Give the Navy the steel for 2 submarines instead.</Italian>
+		<Spanish>The Army couldn't even hold Iwo Jima! Give the Navy the steel for 2 submarines instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_HI2_NAVY</Tag>
+		<English>The Navy sent the Yamato to die for Okinawa, and the Army still lost it! Give the Navy 3 submarines instead.</English>
+		<French>The Navy sent the Yamato to die for Okinawa, and the Army still lost it! Give the Navy 3 submarines instead.</French>
+		<German>The Navy sent the Yamato to die for Okinawa, and the Army still lost it! Give the Navy 3 submarines instead.</German>
+		<Italian>The Navy sent the Yamato to die for Okinawa, and the Army still lost it! Give the Navy 3 submarines instead.</Italian>
+		<Spanish>The Navy sent the Yamato to die for Okinawa, and the Army still lost it! Give the Navy 3 submarines instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JAPAN_SHINANO_ARMY</Tag>
+		<English>The Navy has changed its mind about this hull twice already! Give the Army 2 heavy tanks and a mobile artillery unit instead.</English>
+		<French>The Navy has changed its mind about this hull twice already! Give the Army 2 heavy tanks and a mobile artillery unit instead.</French>
+		<German>The Navy has changed its mind about this hull twice already! Give the Army 2 heavy tanks and a mobile artillery unit instead.</German>
+		<Italian>The Navy has changed its mind about this hull twice already! Give the Army 2 heavy tanks and a mobile artillery unit instead.</Italian>
+		<Spanish>The Navy has changed its mind about this hull twice already! Give the Army 2 heavy tanks and a mobile artillery unit instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RABAUL_ARMY</Tag>
+		<English>Flying boats? Rabaul needs General Imamura's Eighth Area Army! Keep your air station, we'll take 2 infantry.</English>
+		<French>Flying boats? Rabaul needs General Imamura's Eighth Area Army! Keep your air station, we'll take 2 infantry.</French>
+		<German>Flying boats? Rabaul needs General Imamura's Eighth Area Army! Keep your air station, we'll take 2 infantry.</German>
+		<Italian>Flying boats? Rabaul needs General Imamura's Eighth Area Army! Keep your air station, we'll take 2 infantry.</Italian>
+		<Spanish>Flying boats? Rabaul needs General Imamura's Eighth Area Army! Keep your air station, we'll take 2 infantry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TAIHO_ARMY</Tag>
+		<English>A new flagship for a fleet that hides in port? The Army needs those planes in China!</English>
+		<French>A new flagship for a fleet that hides in port? The Army needs those planes in China!</French>
+		<German>A new flagship for a fleet that hides in port? The Army needs those planes in China!</German>
+		<Italian>A new flagship for a fleet that hides in port? The Army needs those planes in China!</Italian>
+		<Spanish>A new flagship for a fleet that hides in port? The Army needs those planes in China!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_WW2_DEFENSE_ZONE</Tag>
+		<English>[TAB]In September 1943 the Imperial conference drew a new inner line, from the Kurils through the Marianas and western New Guinea to Burma, to be held at all costs while the outer garrisons were left to fend for themselves. To hold it, the Navy wanted more carriers, while the Army, tired of convoys the Navy could not protect, was already building ships of its own, even its own transport submarines.</English>
+		<French>[TAB]In September 1943 the Imperial conference drew a new inner line, from the Kurils through the Marianas and western New Guinea to Burma, to be held at all costs while the outer garrisons were left to fend for themselves. To hold it, the Navy wanted more carriers, while the Army, tired of convoys the Navy could not protect, was already building ships of its own, even its own transport submarines.</French>
+		<German>[TAB]In September 1943 the Imperial conference drew a new inner line, from the Kurils through the Marianas and western New Guinea to Burma, to be held at all costs while the outer garrisons were left to fend for themselves. To hold it, the Navy wanted more carriers, while the Army, tired of convoys the Navy could not protect, was already building ships of its own, even its own transport submarines.</German>
+		<Italian>[TAB]In September 1943 the Imperial conference drew a new inner line, from the Kurils through the Marianas and western New Guinea to Burma, to be held at all costs while the outer garrisons were left to fend for themselves. To hold it, the Navy wanted more carriers, while the Army, tired of convoys the Navy could not protect, was already building ships of its own, even its own transport submarines.</Italian>
+		<Spanish>[TAB]In September 1943 the Imperial conference drew a new inner line, from the Kurils through the Marianas and western New Guinea to Burma, to be held at all costs while the outer garrisons were left to fend for themselves. To hold it, the Navy wanted more carriers, while the Army, tired of convoys the Navy could not protect, was already building ships of its own, even its own transport submarines.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_DEFENSE_ZONE_NAVY</Tag>
+		<English>Commission the Kaiyo.</English>
+		<French>Commission the Kaiyo.</French>
+		<German>Commission the Kaiyo.</German>
+		<Italian>Commission the Kaiyo.</Italian>
+		<Spanish>Commission the Kaiyo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_DEFENSE_ZONE_ARMY</Tag>
+		<English>The Navy can't even feed our island garrisons! The Army will run its own supply line.</English>
+		<French>The Navy can't even feed our island garrisons! The Army will run its own supply line.</French>
+		<German>The Navy can't even feed our island garrisons! The Army will run its own supply line.</German>
+		<Italian>The Navy can't even feed our island garrisons! The Army will run its own supply line.</Italian>
+		<Spanish>The Navy can't even feed our island garrisons! The Army will run its own supply line.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_DEFENSE_ZONE_HELP_1</Tag>
+		<English>IJN Kaiyo, an escort carrier (Light Carrier without the Heavy Carrier promotion, no planes), at %s1.</English>
+		<French>IJN Kaiyo, an escort carrier (Light Carrier without the Heavy Carrier promotion, no planes), at %s1.</French>
+		<German>IJN Kaiyo, an escort carrier (Light Carrier without the Heavy Carrier promotion, no planes), at %s1.</German>
+		<Italian>IJN Kaiyo, an escort carrier (Light Carrier without the Heavy Carrier promotion, no planes), at %s1.</Italian>
+		<Spanish>IJN Kaiyo, an escort carrier (Light Carrier without the Heavy Carrier promotion, no planes), at %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_WW2_LAST_LEVY</Tag>
+		<English>[TAB]By early 1945 Japan was running short of men, ships and time. In China the Army's Ichi-Go offensive made its last gains: in January its divisions opened the Canton-Hankow railway and took the American air base at Suichuan. The Navy, left with few carriers and fewer trained pilots, pinned its hopes on special attack weapons: kamikaze planes, Shinyo suicide boats, Kaiten human torpedoes and the Ohka rocket glider. One last levy of men and machines remained, and both services claimed it.</English>
+		<French>[TAB]By early 1945 Japan was running short of men, ships and time. In China the Army's Ichi-Go offensive made its last gains: in January its divisions opened the Canton-Hankow railway and took the American air base at Suichuan. The Navy, left with few carriers and fewer trained pilots, pinned its hopes on special attack weapons: kamikaze planes, Shinyo suicide boats, Kaiten human torpedoes and the Ohka rocket glider. One last levy of men and machines remained, and both services claimed it.</French>
+		<German>[TAB]By early 1945 Japan was running short of men, ships and time. In China the Army's Ichi-Go offensive made its last gains: in January its divisions opened the Canton-Hankow railway and took the American air base at Suichuan. The Navy, left with few carriers and fewer trained pilots, pinned its hopes on special attack weapons: kamikaze planes, Shinyo suicide boats, Kaiten human torpedoes and the Ohka rocket glider. One last levy of men and machines remained, and both services claimed it.</German>
+		<Italian>[TAB]By early 1945 Japan was running short of men, ships and time. In China the Army's Ichi-Go offensive made its last gains: in January its divisions opened the Canton-Hankow railway and took the American air base at Suichuan. The Navy, left with few carriers and fewer trained pilots, pinned its hopes on special attack weapons: kamikaze planes, Shinyo suicide boats, Kaiten human torpedoes and the Ohka rocket glider. One last levy of men and machines remained, and both services claimed it.</Italian>
+		<Spanish>[TAB]By early 1945 Japan was running short of men, ships and time. In China the Army's Ichi-Go offensive made its last gains: in January its divisions opened the Canton-Hankow railway and took the American air base at Suichuan. The Navy, left with few carriers and fewer trained pilots, pinned its hopes on special attack weapons: kamikaze planes, Shinyo suicide boats, Kaiten human torpedoes and the Ohka rocket glider. One last levy of men and machines remained, and both services claimed it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LAST_LEVY_ARMY</Tag>
+		<English>Ichi-Go must go on! One last push in China.</English>
+		<French>Ichi-Go must go on! One last push in China.</French>
+		<German>Ichi-Go must go on! One last push in China.</German>
+		<Italian>Ichi-Go must go on! One last push in China.</Italian>
+		<Spanish>Ichi-Go must go on! One last push in China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LAST_LEVY_NAVY</Tag>
+		<English>China again? The Americans are coming by sea! Give the planes to the Navy's special attack units and we will sink a carrier.</English>
+		<French>China again? The Americans are coming by sea! Give the planes to the Navy's special attack units and we will sink a carrier.</French>
+		<German>China again? The Americans are coming by sea! Give the planes to the Navy's special attack units and we will sink a carrier.</German>
+		<Italian>China again? The Americans are coming by sea! Give the planes to the Navy's special attack units and we will sink a carrier.</Italian>
+		<Spanish>China again? The Americans are coming by sea! Give the planes to the Navy's special attack units and we will sink a carrier.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LAST_LEVY_HELP_1</Tag>
+		<English>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</English>
+		<French>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</French>
+		<German>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</German>
+		<Italian>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</Italian>
+		<Spanish>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LAST_LEVY_HELP_1_NONE</Tag>
+		<English>No Nationalist Chinese city can be taken now: this choice gives nothing.</English>
+		<French>No Nationalist Chinese city can be taken now: this choice gives nothing.</French>
+		<German>No Nationalist Chinese city can be taken now: this choice gives nothing.</German>
+		<Italian>No Nationalist Chinese city can be taken now: this choice gives nothing.</Italian>
+		<Spanish>No Nationalist Chinese city can be taken now: this choice gives nothing.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LAST_LEVY_HELP_2</Tag>
+		<English>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</English>
+		<French>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</French>
+		<German>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</German>
+		<Italian>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</Italian>
+		<Spanish>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RIVALRY_HELP</Tag>
+		<English>%s1 at %s2.</English>
+		<French>%s1 at %s2.</French>
+		<German>%s1 at %s2.</German>
+		<Italian>%s1 at %s2.</Italian>
+		<Spanish>%s1 at %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RIVALRY_HELP_NO_CITY</Tag>
+		<English>No city can receive them: this choice gives nothing.</English>
+		<French>No city can receive them: this choice gives nothing.</French>
+		<German>No city can receive them: this choice gives nothing.</German>
+		<Italian>No city can receive them: this choice gives nothing.</Italian>
+		<Spanish>No city can receive them: this choice gives nothing.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RIVALRY_HELP_SUBS</Tag>
+		<English>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</English>
+		<French>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</French>
+		<German>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</German>
+		<Italian>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</Italian>
+		<Spanish>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RIVALRY_ARRIVED</Tag>
+		<English>Army reinforcements arrive at %s2: %s1.</English>
+		<French>Army reinforcements arrive at %s2: %s1.</French>
+		<German>Army reinforcements arrive at %s2: %s1.</German>
+		<Italian>Army reinforcements arrive at %s2: %s1.</Italian>
+		<Spanish>Army reinforcements arrive at %s2: %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_RIVALRY_SUBS_ARRIVED</Tag>
+		<English>Navy reinforcements arrive at %s2: %s1, each with a Ko-hyoteki aboard.</English>
+		<French>Navy reinforcements arrive at %s2: %s1, each with a Ko-hyoteki aboard.</French>
+		<German>Navy reinforcements arrive at %s2: %s1, each with a Ko-hyoteki aboard.</German>
+		<Italian>Navy reinforcements arrive at %s2: %s1, each with a Ko-hyoteki aboard.</Italian>
+		<Spanish>Navy reinforcements arrive at %s2: %s1, each with a Ko-hyoteki aboard.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_ICHIGO_TAKEN</Tag>
+		<English>Ichi-Go: Japanese troops take %s1 from Nationalist China.</English>
+		<French>Ichi-Go: Japanese troops take %s1 from Nationalist China.</French>
+		<German>Ichi-Go: Japanese troops take %s1 from Nationalist China.</German>
+		<Italian>Ichi-Go: Japanese troops take %s1 from Nationalist China.</Italian>
+		<Spanish>Ichi-Go: Japanese troops take %s1 from Nationalist China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_KAMIKAZE_SUNK</Tag>
+		<English>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</English>
+		<French>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</French>
+		<German>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</German>
+		<Italian>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</Italian>
+		<Spanish>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</Spanish>
+	</TEXT>
 </Civ4GameText>

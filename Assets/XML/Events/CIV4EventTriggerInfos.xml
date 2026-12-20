@@ -5739,6 +5739,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS_1</Event>
+				<Event>EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS_1_NAVY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -5824,6 +5825,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS_2</Event>
+				<Event>EVENT_JAPAN_HOME_ISLAND_REINFORCEMENTS_2_NAVY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -7592,6 +7594,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_RABAUL_1</Event>
+				<Event>EVENT_RABAUL_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -8085,6 +8088,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_JAPAN_CVL_CONVERSION_1</Event>
+				<Event>EVENT_JAPAN_CVL_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -8168,6 +8172,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_MUSASHI_1</Event>
+				<Event>EVENT_MUSASHI_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -8251,6 +8256,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_SHINANO_1</Event>
+				<Event>EVENT_SHINANO_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -8750,6 +8756,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_JUNYO_1</Event>
+				<Event>EVENT_JUNYO_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -8833,6 +8840,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_HIYO_1</Event>
+				<Event>EVENT_HIYO_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -8916,6 +8924,7 @@
 			<bHeadquarters>0</bHeadquarters>
 			<Events>
 				<Event>EVENT_GERMAN_SUBS_1</Event>
+				<Event>EVENT_GERMAN_SUBS_ARMY</Event>
 			</Events>
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
@@ -9517,6 +9526,175 @@
 			<bShowPlot>0</bShowPlot>
 			<iCityFoodWeight>0</iCityFoodWeight>
 			<PythonCanDo>canTriggerMonsun</PythonCanDo>
+			<PythonCanDoCity/>
+			<PythonCanDoUnit/>
+			<PythonCallback/>
+		</EventTriggerInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 30): Army-Navy rivalry, the 1943 and 1945 events (CvRandomEventInterface.PY). Appended at the end so older saves keep their trigger numbers. -->
+		<EventTriggerInfo>
+			<Type>EVENTTRIGGER_WW2_DEFENSE_ZONE</Type>
+			<WorldNewsTexts/>
+			<TriggerTexts>
+				<TriggerText>
+					<Text>TXT_KEY_EVENT_WW2_DEFENSE_ZONE</Text>
+					<Era>NONE</Era>
+				</TriggerText>
+			</TriggerTexts>
+			<EventArt>Art/Events/DefenseZone.dds</EventArt>
+			<bSinglePlayer>0</bSinglePlayer>
+			<iPercentGamesActive>100</iPercentGamesActive>
+			<iWeight>-1</iWeight>
+			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
+			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
+			<Civic>NONE</Civic>
+			<iMinTreasury>0</iMinTreasury>
+			<iMinPopulation>0</iMinPopulation>
+			<iMaxPopulation>0</iMaxPopulation>
+			<iMinMapLandmass>0</iMinMapLandmass>
+			<iMinOurLandmass>0</iMinOurLandmass>
+			<iMaxOurLandmass>-1</iMaxOurLandmass>
+			<MinDifficulty>NONE</MinDifficulty>
+			<iAngry>0</iAngry>
+			<iUnhealthy>0</iUnhealthy>
+			<UnitsRequired/>
+			<iNumUnits>0</iNumUnits>
+			<iNumUnitsGlobal>0</iNumUnitsGlobal>
+			<iUnitDamagedWeight>0</iUnitDamagedWeight>
+			<iUnitDistanceWeight>0</iUnitDistanceWeight>
+			<iUnitExperienceWeight>0</iUnitExperienceWeight>
+			<bUnitsOnPlot>0</bUnitsOnPlot>
+			<BuildingsRequired>
+			</BuildingsRequired>
+			<iNumBuildings>0</iNumBuildings>
+			<iNumBuildingsGlobal>0</iNumBuildingsGlobal>
+			<iNumPlotsRequired>0</iNumPlotsRequired>
+			<bOwnPlot>0</bOwnPlot>
+			<iPlotType>-1</iPlotType>
+			<FeaturesRequired/>
+			<TerrainsRequired/>
+			<ImprovementsRequired/>
+			<BonusesRequired/>
+			<RoutesRequired/>
+			<ReligionsRequired>
+			</ReligionsRequired>
+			<iNumReligions>0</iNumReligions>
+			<CorporationsRequired/>
+			<iNumCorporations>0</iNumCorporations>
+			<bPickReligion>0</bPickReligion>
+			<bStateReligion>0</bStateReligion>
+			<bHolyCity>0</bHolyCity>
+			<bPickCorporation>0</bPickCorporation>
+			<bHeadquarters>0</bHeadquarters>
+			<Events>
+				<Event>EVENT_WW2_DEFENSE_ZONE_NAVY</Event>
+				<Event>EVENT_WW2_DEFENSE_ZONE_ARMY</Event>
+			</Events>
+			<PrereqEvents/>
+			<bPrereqEventPlot>0</bPrereqEventPlot>
+			<OrPreReqs/>
+			<AndPreReqs>
+			</AndPreReqs>
+			<ObsoleteTechs>
+			</ObsoleteTechs>
+			<bRecurring>0</bRecurring>
+			<bTeam>0</bTeam>
+			<bGlobal>0</bGlobal>
+			<bPickPlayer>0</bPickPlayer>
+			<bOtherPlayerWar>0</bOtherPlayerWar>
+			<bOtherPlayerHasReligion>0</bOtherPlayerHasReligion>
+			<bOtherPlayerHasOtherReligion>0</bOtherPlayerHasOtherReligion>
+			<bOtherPlayerAI>0</bOtherPlayerAI>
+			<iOtherPlayerShareBorders>0</iOtherPlayerShareBorders>
+			<OtherPlayerHasTech>NONE</OtherPlayerHasTech>
+			<bPickCity>0</bPickCity>
+			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
+			<bShowPlot>0</bShowPlot>
+			<iCityFoodWeight>0</iCityFoodWeight>
+			<PythonCanDo>canTriggerDefenseZone</PythonCanDo>
+			<PythonCanDoCity/>
+			<PythonCanDoUnit/>
+			<PythonCallback/>
+		</EventTriggerInfo>
+		<EventTriggerInfo>
+			<Type>EVENTTRIGGER_WW2_LAST_LEVY</Type>
+			<WorldNewsTexts/>
+			<TriggerTexts>
+				<TriggerText>
+					<Text>TXT_KEY_EVENT_WW2_LAST_LEVY</Text>
+					<Era>NONE</Era>
+				</TriggerText>
+			</TriggerTexts>
+			<EventArt>Art/Events/LastLevy.dds</EventArt>
+			<bSinglePlayer>0</bSinglePlayer>
+			<iPercentGamesActive>100</iPercentGamesActive>
+			<iWeight>-1</iWeight>
+			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
+			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
+			<Civic>NONE</Civic>
+			<iMinTreasury>0</iMinTreasury>
+			<iMinPopulation>0</iMinPopulation>
+			<iMaxPopulation>0</iMaxPopulation>
+			<iMinMapLandmass>0</iMinMapLandmass>
+			<iMinOurLandmass>0</iMinOurLandmass>
+			<iMaxOurLandmass>-1</iMaxOurLandmass>
+			<MinDifficulty>NONE</MinDifficulty>
+			<iAngry>0</iAngry>
+			<iUnhealthy>0</iUnhealthy>
+			<UnitsRequired/>
+			<iNumUnits>0</iNumUnits>
+			<iNumUnitsGlobal>0</iNumUnitsGlobal>
+			<iUnitDamagedWeight>0</iUnitDamagedWeight>
+			<iUnitDistanceWeight>0</iUnitDistanceWeight>
+			<iUnitExperienceWeight>0</iUnitExperienceWeight>
+			<bUnitsOnPlot>0</bUnitsOnPlot>
+			<BuildingsRequired>
+			</BuildingsRequired>
+			<iNumBuildings>0</iNumBuildings>
+			<iNumBuildingsGlobal>0</iNumBuildingsGlobal>
+			<iNumPlotsRequired>0</iNumPlotsRequired>
+			<bOwnPlot>0</bOwnPlot>
+			<iPlotType>-1</iPlotType>
+			<FeaturesRequired/>
+			<TerrainsRequired/>
+			<ImprovementsRequired/>
+			<BonusesRequired/>
+			<RoutesRequired/>
+			<ReligionsRequired>
+			</ReligionsRequired>
+			<iNumReligions>0</iNumReligions>
+			<CorporationsRequired/>
+			<iNumCorporations>0</iNumCorporations>
+			<bPickReligion>0</bPickReligion>
+			<bStateReligion>0</bStateReligion>
+			<bHolyCity>0</bHolyCity>
+			<bPickCorporation>0</bPickCorporation>
+			<bHeadquarters>0</bHeadquarters>
+			<Events>
+				<Event>EVENT_WW2_LAST_LEVY_ARMY</Event>
+				<Event>EVENT_WW2_LAST_LEVY_NAVY</Event>
+			</Events>
+			<PrereqEvents/>
+			<bPrereqEventPlot>0</bPrereqEventPlot>
+			<OrPreReqs/>
+			<AndPreReqs>
+			</AndPreReqs>
+			<ObsoleteTechs>
+			</ObsoleteTechs>
+			<bRecurring>0</bRecurring>
+			<bTeam>0</bTeam>
+			<bGlobal>0</bGlobal>
+			<bPickPlayer>0</bPickPlayer>
+			<bOtherPlayerWar>0</bOtherPlayerWar>
+			<bOtherPlayerHasReligion>0</bOtherPlayerHasReligion>
+			<bOtherPlayerHasOtherReligion>0</bOtherPlayerHasOtherReligion>
+			<bOtherPlayerAI>0</bOtherPlayerAI>
+			<iOtherPlayerShareBorders>0</iOtherPlayerShareBorders>
+			<OtherPlayerHasTech>NONE</OtherPlayerHasTech>
+			<bPickCity>0</bPickCity>
+			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
+			<bShowPlot>0</bShowPlot>
+			<iCityFoodWeight>0</iCityFoodWeight>
+			<PythonCanDo>canTriggerLastLevy</PythonCanDo>
 			<PythonCanDoCity/>
 			<PythonCanDoUnit/>
 			<PythonCallback/>

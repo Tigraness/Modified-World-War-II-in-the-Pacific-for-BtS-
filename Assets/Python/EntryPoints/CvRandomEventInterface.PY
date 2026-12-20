@@ -6617,6 +6617,8 @@ def applyUKland4(argsList):
 
 def canTriggerHI1(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "HI1"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if kTriggeredData.ePlayer != 0:
@@ -6664,6 +6666,8 @@ def applyHI1(argsList):
 
 def canTriggerHI2(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "HI2"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if kTriggeredData.ePlayer != 0:
@@ -8447,6 +8451,8 @@ def getHelpMagic1(argsList):
 # not active
 def canTriggerJapanCVLConversion1(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "CVL"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if kTriggeredData.ePlayer != 0:
@@ -8488,6 +8494,8 @@ def applyJapanCVLConversion1(argsList):
 
 def canTriggerMusashi(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "MUSASHI"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if gc.getGame().getGameTurn() == 37:
@@ -8945,6 +8953,8 @@ tWW2ShinanoPorts = ((66, 78), (63, 76), (57, 75)) # Tokyo, Osaka, Nagasaki
 
 def canTriggerShinano(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "SHINANO"): # build 30 console test (Army-Navy rivalry)
+		return True
 	if gc.getGame().getGameTurn() != 93 or kTriggeredData.ePlayer != 0:
 		return false
 	for tPort in tWW2ShinanoPorts:
@@ -8980,6 +8990,8 @@ def applyShinano(argsList):
 
 def canTriggerJunyo(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "JUNYO"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if gc.getGame().getGameTurn() == 31:
@@ -9009,6 +9021,8 @@ def applyJunyo(argsList):
 
 def canTriggerHiyo(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "HIYO"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if gc.getGame().getGameTurn() == 37:
@@ -9037,6 +9051,8 @@ def applyHiyo(argsList):
 
 def canTriggerGermanSubs(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "TAIHO"): # build 30 console test (Army-Navy rivalry)
+		return True
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if gc.getGame().getGameTurn() == 76:
@@ -9270,6 +9286,8 @@ def applyUlithi(argsList):
 
 def canTriggerRabaul(argsList):
 	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "RABAUL"): # build 30 console test (Army-Navy rivalry)
+		return True
 	if kTriggeredData.ePlayer != 0 or ww2EventDone("RABAUL"):
 		return false
 	return ww2OwnsCity(0, tWW2Rabaul)
@@ -9287,3 +9305,522 @@ def applyRabaul(argsList):
 	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
 	# The Emily is a flying boat like the Catalina, so it rides the Naval Air Station too.
 	ww2GiveAirStation(player, plot, [('UNIT_A6M2_ZERO', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_H8K', UnitAITypes.UNITAI_ATTACK_AIR), ('UNIT_H8K', UnitAITypes.UNITAI_ATTACK_AIR)])
+
+######## WWII in the Pacific+ (Tigranes, build 30): Army-Navy rivalry ########
+# Tigran (20 Dec 2026): "audit all Japanese events and create Army Navy rivalry whenever possible. 2 choices if one
+# branch gets reinforcements. AI always has 50 50 chance." Every Japanese reinforcement event keeps its old text and
+# first choice and gets a second choice, a rebuttal from the other service, which gives that service the
+# reinforcements instead. Both choices of each event have the same iAIValue (1000) and no other XML effects, so the
+# AI's pick (CvPlayerAI::AI_eventValue: a random number below iAIValue, then +0 to 19 percent) is a coin flip, as in
+# the Battle of the Pips. "Remember Army was obsessed with China. At any given time 3/4 Army was there": Army units
+# appear in a Japanese-held city with Chinese Manpower on the mainland (ww2ArmyChinaCity), except the Home Islands
+# and Rabaul ones. Every choice costs one pass over Japan's cities at most, once; nothing runs every turn.
+
+WW2_PEKING = (44, 83)                          # on the Asian mainland: its landmass is "the mainland"
+WW2_MANCHURIA = ((52, 87), (54, 90), (52, 94)) # Hsinking, Harbin, Nunkiang
+WW2_HOME_PORTS = ((57, 75), (59, 77), (66, 78), (63, 76)) # Nagasaki, Hiroshima, Tokyo, Osaka
+
+# Test only: set by ww2TestRivalryPopup from the Python console, never by the game. (trigger name, turn): that
+# trigger's own conditions are skipped on that turn. The triggers are not recurring, so a tested one is used up.
+WW2_RIVALRY_TEST = None
+
+def ww2RivalryTestTrigger(kTriggeredData, szName):
+	return WW2_RIVALRY_TEST is not None and WW2_RIVALRY_TEST == (szName, gc.getGame().getGameTurn()) and kTriggeredData.ePlayer == 0
+
+def ww2CivUnit(iPlayer, szClass):
+	'The nation\'s own unit of a unit class (Japan: Ha-Go light tank, Type 97 tank, Chi-Nu heavy tank), with or without the tech; -1 if none.'
+	iClass = gc.getInfoTypeForString(szClass)
+	if iClass < 0:
+		return -1
+	return gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getCivilizationUnits(iClass)
+
+def ww2JapaneseInfantry(iPlayer):
+	'Japanese Infantry \'41, \'43 or \'45 by Assault Rifles and Mechanized Wave, as in the Home Islands events.'
+	team = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	szUnit = 'UNIT_NIPPONESE'
+	if team.isHasTech(gc.getInfoTypeForString('TECH_ASSAULT_RIFLES')):
+		szUnit = 'UNIT_NIPPONESE_2'
+	if team.isHasTech(gc.getInfoTypeForString('TECH_MECHANIZED_WAVE')):
+		szUnit = 'UNIT_NIPPONESE_3'
+	return gc.getInfoTypeForString(szUnit)
+
+def ww2JapaneseSubmarine(iPlayer):
+	'Submarine II with Commerce Raiding, else Submarine I (as for the Monsun boats).'
+	if gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(gc.getInfoTypeForString('TECH_RAIDER_PATROL')):
+		return gc.getInfoTypeForString('UNIT_SUBMARINE_2')
+	return gc.getInfoTypeForString('UNIT_SUBMARINE')
+
+def ww2CityFits(pCity, bCoastal):
+	return not bCoastal or pCity.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN())
+
+def ww2ArmyChinaCity(iPlayer, lPrefer=(), bCoastal=False):
+	'''Where the Army's reinforcements go: the first city in lPrefer this player holds, else its most populous city with
+	Chinese Manpower (RELIGION_HINDUISM) on the mainland (Peking's landmass), else its capital, else its most populous
+	city; with bCoastal only coastal cities count (for a ship). None if there is none. One pass over the cities.'''
+	player = gc.getPlayer(iPlayer)
+	for (x, y) in lPrefer:
+		pPlot = gc.getMap().plot(x, y)
+		if pPlot.isCity() and pPlot.getOwner() == iPlayer and ww2CityFits(pPlot.getPlotCity(), bCoastal):
+			return pPlot.getPlotCity()
+	iChinese = gc.getInfoTypeForString('RELIGION_HINDUISM')
+	iMainland = gc.getMap().plot(WW2_PEKING[0], WW2_PEKING[1]).getArea()
+	pChina = None
+	pAny = None
+	(pCity, iter) = player.firstCity(False)
+	while pCity:
+		if ww2CityFits(pCity, bCoastal):
+			if pAny is None or pCity.getPopulation() > pAny.getPopulation():
+				pAny = pCity
+			if iChinese >= 0 and pCity.isHasReligion(iChinese) and pCity.plot().getArea() == iMainland:
+				if pChina is None or pCity.getPopulation() > pChina.getPopulation():
+					pChina = pCity
+		(pCity, iter) = player.nextCity(iter, False)
+	if pChina is not None:
+		return pChina
+	pCapital = player.getCapitalCity()
+	if not pCapital.isNone() and ww2CityFits(pCapital, bCoastal):
+		return pCapital
+	return pAny
+
+def ww2HomePort(iPlayer, tPorts=WW2_HOME_PORTS):
+	'The first of these ports the player holds, else its capital, else None.'
+	for tPort in tPorts:
+		if ww2OwnsCity(iPlayer, tPort):
+			return gc.getMap().plot(tPort[0], tPort[1]).getPlotCity()
+	pCapital = gc.getPlayer(iPlayer).getCapitalCity()
+	if pCapital.isNone():
+		return None
+	return pCapital
+
+def ww2RivalryUnits(lUnits):
+	'[(type, count), ...] -> "2 Chi-Nu, 1 Mobile Artillery"'
+	lText = []
+	for (iType, iCount) in lUnits:
+		if iType >= 0:
+			lText.append("%d %s" % (iCount, gc.getUnitInfo(iType).getDescription()))
+	return ", ".join(lText)
+
+def ww2RivalryHelp(lUnits, pCity):
+	if pCity is None:
+		return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_NO_CITY", ())
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP", (ww2RivalryUnits(lUnits), pCity.getName()))
+
+def ww2RivalrySpawn(iPlayer, szEvent, lUnits, pCity, iExperience):
+	'''Gives lUnits [(type, count)] in pCity with their default AI and iExperience, tells a human player where they are,
+	and logs it. Units given at the start of the turn may move this turn, as in the other commissioning events.'''
+	if pCity is None:
+		CvUtil.pyPrint("WW2 turn %d: %s: no city for the units" % (gc.getGame().getGameTurn(), szEvent))
+		return []
+	player = gc.getPlayer(iPlayer)
+	lNew = []
+	for (iType, iCount) in lUnits:
+		if iType < 0:
+			continue
+		for i in range(iCount):
+			unit = player.initUnit(iType, pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			if iExperience > 0:
+				unit.setExperience(iExperience, iExperience)
+			lNew.append(unit)
+	szUnits = ww2RivalryUnits(lUnits)
+	if player.isHuman():
+		CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_RIVALRY_ARRIVED", (szUnits, pCity.getName())), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, "", gc.getInfoTypeForString("COLOR_YELLOW"), pCity.getX(), pCity.getY(), True, True)
+	CvUtil.pyPrint("WW2 turn %d: %s: %s at %s (%d,%d) for player %d" % (gc.getGame().getGameTurn(), szEvent, szUnits, pCity.getName(), pCity.getX(), pCity.getY(), iPlayer))
+	return lNew
+
+def ww2SubsWithMidgets(iPlayer, szEvent, iCount, pCity):
+	'''iCount submarines in pCity, each with a Ko-hyoteki midget aboard (Tigran, 20 Dec: midgets for the AI too, "Let them be
+	please unless it will break anything"). Aboard, the midget sleeps (CvUnit::setTransportUnit); an AI one is moved only
+	by the DLL's midget code, which is bounded (one strike, or a raid search of at most 3 paths a turn per submarine).
+	Event midgets do not count against the cap of 5 a nation may build.'''
+	if pCity is None:
+		CvUtil.pyPrint("WW2 turn %d: %s: no city for the submarines" % (gc.getGame().getGameTurn(), szEvent))
+		return
+	player = gc.getPlayer(iPlayer)
+	iSub = ww2JapaneseSubmarine(iPlayer)
+	iMidget = gc.getInfoTypeForString('UNIT_KO_HYOTEKI')
+	iLoaded = 0
+	for i in range(iCount):
+		sub = player.initUnit(iSub, pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		if iMidget < 0:
+			continue
+		midget = player.initUnit(iMidget, pCity.getX(), pCity.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		if sub.cargoSpaceAvailable(midget.getSpecialUnitType(), midget.getDomainType()) > 0:
+			midget.setTransportUnit(sub)
+			iLoaded += 1
+	szUnits = ww2RivalryUnits([(iSub, iCount)])
+	if player.isHuman():
+		CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_RIVALRY_SUBS_ARRIVED", (szUnits, pCity.getName())), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, "", gc.getInfoTypeForString("COLOR_YELLOW"), pCity.getX(), pCity.getY(), True, True)
+	CvUtil.pyPrint("WW2 turn %d: %s: %s at %s, %d with a Ko-hyoteki aboard, for player %d" % (gc.getGame().getGameTurn(), szEvent, szUnits, pCity.getName(), iLoaded, iPlayer))
+
+def ww2NavyCarrier(iPlayer, szName, pCity, szEvent):
+	'An escort carrier: Light Carrier without the Heavy Carrier promotion, no planes, no experience (Kaiyo).'
+	if pCity is None:
+		return None
+	unit = gc.getPlayer(iPlayer).initUnit(gc.getInfoTypeForString('UNIT_LIGHT_CARRIER'), pCity.getX(), pCity.getY(), UnitAITypes.UNITAI_CARRIER_SEA, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName(szName)
+	iHeavy = gc.getInfoTypeForString("PROMOTION_HEAVY_CARRIER")
+	if iHeavy >= 0:
+		unit.setHasPromotion(iHeavy, False)
+	CvUtil.pyPrint("WW2 turn %d: %s: %s at %s for player %d" % (gc.getGame().getGameTurn(), szEvent, szName, pCity.getName(), iPlayer))
+	return unit
+
+## The Army's choices of the old events ##
+
+def ww2ArmyJunyo(iPlayer):
+	return ([(ww2CivUnit(iPlayer, 'UNITCLASS_LIGHT_TANK'), 2)], ww2ArmyChinaCity(iPlayer))
+
+def applyJunyoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyJunyo(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Junyo, Army choice", lUnits, pCity, 2)
+
+def getHelpJunyoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyJunyo(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+def ww2ArmyMusashi(iPlayer):
+	return ([(ww2CivUnit(iPlayer, 'UNITCLASS_HEAVY_TANK'), 2)], ww2ArmyChinaCity(iPlayer))
+
+def applyMusashiArmy(argsList):
+	(lUnits, pCity) = ww2ArmyMusashi(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Musashi, Army choice", lUnits, pCity, 10)
+
+def getHelpMusashiArmy(argsList):
+	(lUnits, pCity) = ww2ArmyMusashi(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+def ww2ArmyHiyo(iPlayer):
+	return ([(ww2JapaneseInfantry(iPlayer), 2)], ww2ArmyChinaCity(iPlayer))
+
+def applyHiyoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyHiyo(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Hiyo, Army choice", lUnits, pCity, 2)
+
+def getHelpHiyoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyHiyo(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+def ww2ArmyCVL(iPlayer):
+	# "Send the steel to Manchuria": Hsinking, Harbin or Nunkiang first
+	return ([(ww2CivUnit(iPlayer, 'UNITCLASS_TANK'), 2)], ww2ArmyChinaCity(iPlayer, WW2_MANCHURIA))
+
+def applyJapanCVLConversionArmy(argsList):
+	(lUnits, pCity) = ww2ArmyCVL(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Chitose and Chiyoda, Army choice", lUnits, pCity, 2)
+
+def getHelpJapanCVLConversionArmy(argsList):
+	(lUnits, pCity) = ww2ArmyCVL(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+def ww2ArmyShinano(iPlayer):
+	return ([(ww2CivUnit(iPlayer, 'UNITCLASS_HEAVY_TANK'), 2), (ww2CivUnit(iPlayer, 'UNITCLASS_MOBILE_ARTILLERY'), 1)], ww2ArmyChinaCity(iPlayer))
+
+def applyShinanoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyShinano(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Shinano, Army choice", lUnits, pCity, 0)
+
+def getHelpShinanoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyShinano(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+def ww2ArmyTaiho(iPlayer):
+	# Tigran, 20 Dec: "add Army Frank fighter even without tech"
+	return ([(gc.getInfoTypeForString('UNIT_FRANK'), 2)], ww2ArmyChinaCity(iPlayer))
+
+def applyTaihoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyTaiho(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Taiho, Army choice", lUnits, pCity, 2)
+
+def getHelpTaihoArmy(argsList):
+	(lUnits, pCity) = ww2ArmyTaiho(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+def applyRabaulArmy(argsList):
+	'"Rabaul needs General Imamura\'s Eighth Area Army": the 2 Garrisons and 2 infantry at Rabaul, no air station. Once per game, like choice 1.'
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	if ww2EventDone("RABAUL") or not ww2OwnsCity(kTriggeredData.ePlayer, tWW2Rabaul):
+		return
+	ww2SetEventDone("RABAUL")
+	plot = gc.getMap().plot(tWW2Rabaul[0], tWW2Rabaul[1])
+	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	ww2GiveUnit(player, 'UNIT_MACHINE_GUN', plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	szInfantry = gc.getUnitInfo(ww2JapaneseInfantry(kTriggeredData.ePlayer)).getType()
+	ww2GiveUnit(player, szInfantry, plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	ww2GiveUnit(player, szInfantry, plot, UnitAITypes.UNITAI_CITY_DEFENSE)
+	CvUtil.pyPrint("WW2 turn %d: Rabaul, Army choice: 2 Garrisons and 2 %s at Rabaul for player %d" % (gc.getGame().getGameTurn(), szInfantry, kTriggeredData.ePlayer))
+
+def getHelpRabaulArmy(argsList):
+	iPlayer = argsList[1].ePlayer
+	lUnits = [(gc.getInfoTypeForString('UNIT_MACHINE_GUN'), 2), (ww2JapaneseInfantry(iPlayer), 2)]
+	return ww2RivalryHelp(lUnits, gc.getMap().plot(tWW2Rabaul[0], tWW2Rabaul[1]).getPlotCity())
+
+## The Navy's choices of the Home Islands events: submarines with a Ko-hyoteki aboard at Tokyo ##
+
+def ww2HIDivineWind(iPlayer):
+	'Both choices of the Home Islands events grant Divine Wind if Japan lacks it, as before (it is not a reinforcement).'
+	team = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	iTech = gc.getInfoTypeForString('TECH_DIVINE_WIND')
+	if iTech >= 0 and not team.isHasTech(iTech):
+		team.setHasTech(iTech, True, iPlayer, False, False)
+
+def ww2NavyHI(iPlayer, iCount, szEvent):
+	pCity = None
+	if ww2OwnsCity(iPlayer, tWW2Tokyo):
+		pCity = gc.getMap().plot(tWW2Tokyo[0], tWW2Tokyo[1]).getPlotCity()
+	ww2SubsWithMidgets(iPlayer, szEvent, iCount, pCity)
+	ww2HIDivineWind(iPlayer)
+
+def applyHI1Navy(argsList):
+	ww2NavyHI(argsList[1].ePlayer, 2, "Home Islands 1 (Iwo Jima), Navy choice")
+
+def applyHI2Navy(argsList):
+	ww2NavyHI(argsList[1].ePlayer, 3, "Home Islands 2 (Okinawa), Navy choice")
+
+def getHelpHI1Navy(argsList):
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 2)]),))
+
+def getHelpHI2Navy(argsList):
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 3)]),))
+
+## 1943: Absolute National Defense Zone (turn 65, Late September 1943; the Imperial conference of 30 September 1943) ##
+
+def canTriggerDefenseZone(argsList):
+	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "DEFENSE_ZONE"):
+		return True
+	return kTriggeredData.ePlayer == 0 and gc.getGame().getGameTurn() == 65 and ww2OwnsCity(0, tWW2Tokyo)
+
+def applyDefenseZoneNavy(argsList):
+	iPlayer = argsList[1].ePlayer
+	ww2NavyCarrier(iPlayer, "IJN Kaiyo", ww2HomePort(iPlayer), "Defense Zone, Navy choice")
+
+def getHelpDefenseZoneNavy(argsList):
+	pCity = ww2HomePort(argsList[1].ePlayer)
+	if pCity is None:
+		return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_NO_CITY", ())
+	return localText.getText("TXT_KEY_WW2_DEFENSE_ZONE_HELP_1", (pCity.getName(),))
+
+def ww2ArmyDefenseZone(iPlayer):
+	# the Army's own convoy (the Maru Yu story): 2 infantry and a Transport in a coastal Chinese city
+	return ([(ww2JapaneseInfantry(iPlayer), 2), (ww2CivUnit(iPlayer, 'UNITCLASS_TRANSPORT'), 1)], ww2ArmyChinaCity(iPlayer, (), True))
+
+def applyDefenseZoneArmy(argsList):
+	(lUnits, pCity) = ww2ArmyDefenseZone(argsList[1].ePlayer)
+	ww2RivalrySpawn(argsList[1].ePlayer, "Defense Zone, Army choice", lUnits, pCity, 0)
+
+def getHelpDefenseZoneArmy(argsList):
+	(lUnits, pCity) = ww2ArmyDefenseZone(argsList[1].ePlayer)
+	return ww2RivalryHelp(lUnits, pCity)
+
+## 1945: The Last Levy (turn 98, Early February 1945), the swan song ##
+# Tigran (20 Dec): "like a swan song, with free gift. Ichi Go was the most successful offensive in China so give one
+# random non capital frontline KMT city to both AI and human player ... Navy reward is a random allied carrier sunk by
+# kamikaze (just delete it from game with planes), and 2 more appear in capital even if no tech was obtained."
+
+WW2_KMT = 3
+WW2_KAMIKAZE_VICTIMS = (1, 2, 4) # USA, Commonwealth, Netherlands
+WW2_FRONTLINE_RANGE = 3
+
+def canTriggerLastLevy(argsList):
+	kTriggeredData = argsList[0]
+	if ww2RivalryTestTrigger(kTriggeredData, "LAST_LEVY"):
+		return True
+	return kTriggeredData.ePlayer == 0 and gc.getGame().getGameTurn() == 98 and ww2OwnsCity(0, tWW2Tokyo)
+
+def ww2IchiGoCities(iPlayer):
+	'''Ichi-Go targets: the Nationalist Chinese cities that are not its capital and are on the front (Japanese land, or a
+	unit of Japan's team, within 3 tiles); with none on the front, the one nearest to a city of Japan. [] if the KMT is
+	gone, at peace with Japan, or has only its capital. No random numbers here (the popup help calls it too). Cost: one
+	look at the 49 tiles around each KMT city, once.'''
+	pKMT = gc.getPlayer(WW2_KMT)
+	player = gc.getPlayer(iPlayer)
+	iTeam = player.getTeam()
+	if not pKMT.isAlive() or not gc.getTeam(iTeam).isAtWar(pKMT.getTeam()):
+		return []
+	lFront = []
+	lOther = []
+	(pCity, iter) = pKMT.firstCity(False)
+	while pCity:
+		if not pCity.isCapital():
+			bFront = False
+			for iDX in range(-WW2_FRONTLINE_RANGE, WW2_FRONTLINE_RANGE + 1):
+				for iDY in range(-WW2_FRONTLINE_RANGE, WW2_FRONTLINE_RANGE + 1):
+					pPlot = plotXY(pCity.getX(), pCity.getY(), iDX, iDY)
+					if pPlot.isNone() or pPlot.isWater():
+						continue
+					if pPlot.getOwner() >= 0 and gc.getPlayer(pPlot.getOwner()).getTeam() == iTeam:
+						bFront = True
+					else:
+						for i in range(pPlot.getNumUnits()):
+							if pPlot.getUnit(i).getTeam() == iTeam:
+								bFront = True
+								break
+					if bFront:
+						break
+				if bFront:
+					break
+			if bFront:
+				lFront.append((pCity.getX(), pCity.getY()))
+			else:
+				lOther.append((pCity.getX(), pCity.getY()))
+		(pCity, iter) = pKMT.nextCity(iter, False)
+	if lFront:
+		return lFront
+	lJapan = []
+	(pCity, iter) = player.firstCity(False)
+	while pCity:
+		lJapan.append((pCity.getX(), pCity.getY()))
+		(pCity, iter) = player.nextCity(iter, False)
+	tBest = None
+	iBest = -1
+	for (x, y) in lOther:
+		for (jx, jy) in lJapan:
+			iDist = plotDistance(x, y, jx, jy)
+			if tBest is None or iDist < iBest:
+				tBest = (x, y)
+				iBest = iDist
+	if tBest is None:
+		return []
+	return [tBest]
+
+def ww2RivalryNotify(szMsg, x, y):
+	for iLoop in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iLoop).isAlive() and gc.getPlayer(iLoop).isHuman():
+			CyInterface().addMessage(iLoop, True, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_YELLOW"), x, y, True, True)
+
+def applyLastLevyArmy(argsList):
+	'''Ichi-Go: Japan takes the city as if by trade (no razing, buildings kept by the trade rules); Nationalist units in it
+	move to the nearest tile they may hold; empty Forts and Radar Stations of the KMT side around it go to Japan, as when a
+	city is taken (ww2PipsClaims).'''
+	iPlayer = argsList[1].ePlayer
+	lCities = ww2IchiGoCities(iPlayer)
+	if not lCities:
+		CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: no Nationalist city to take" % gc.getGame().getGameTurn())
+		return
+	(x, y) = lCities[gc.getGame().getSorenRandNum(len(lCities), "Ichi-Go city")]
+	pPlot = gc.getMap().plot(x, y)
+	pCity = pPlot.getPlotCity()
+	szName = pCity.getName()
+	gc.getPlayer(iPlayer).acquireCity(pCity, False, True)
+	if not pPlot.isCity() or pPlot.getOwner() != iPlayer:
+		CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: the transfer of %s failed" % (gc.getGame().getGameTurn(), szName))
+		return
+	ww2PipsClaims(pPlot, iPlayer, WW2_KMT)
+	iTeam = gc.getPlayer(iPlayer).getTeam()
+	iMoved = 0
+	for unit in [pPlot.getUnit(i) for i in range(pPlot.getNumUnits())]:
+		if not unit.isNone() and unit.getTeam() != iTeam:
+			unit.jumpToNearestValidPlot()
+			iMoved += 1
+	ww2RivalryNotify(localText.getText("TXT_KEY_WW2_ICHIGO_TAKEN", (szName,)), x, y)
+	CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: Ichi-Go takes %s (%d,%d) for player %d; %d Nationalist units moved out" % (gc.getGame().getGameTurn(), szName, x, y, iPlayer, iMoved))
+
+def getHelpLastLevyArmy(argsList):
+	if not ww2IchiGoCities(argsList[1].ePlayer):
+		return localText.getText("TXT_KEY_WW2_LAST_LEVY_HELP_1_NONE", ())
+	return localText.getText("TXT_KEY_WW2_LAST_LEVY_HELP_1", ())
+
+def ww2KamikazeTarget():
+	'A random carrier (not a Naval Air Station) of the USA, the Commonwealth or the Netherlands; None if they have none.'
+	lCarrierClasses = [gc.getInfoTypeForString(sz) for sz in ('UNITCLASS_CARRIER', 'UNITCLASS_CARRIER_2', 'UNITCLASS_MODERN_CARRIER', 'UNITCLASS_LIGHT_CARRIER')]
+	iStation = gc.getInfoTypeForString('UNIT_CARRIER') # the Naval Air Station
+	lTargets = []
+	for iVictim in WW2_KAMIKAZE_VICTIMS:
+		pVictim = gc.getPlayer(iVictim)
+		if not pVictim.isAlive():
+			continue
+		(unit, iter) = pVictim.firstUnit(False)
+		while unit:
+			if unit.getUnitClassType() in lCarrierClasses and unit.getUnitType() != iStation:
+				lTargets.append((iVictim, unit.getID()))
+			(unit, iter) = pVictim.nextUnit(iter, False)
+	if not lTargets:
+		return None
+	(iVictim, iID) = lTargets[gc.getGame().getSorenRandNum(len(lTargets), "Kamikaze target")]
+	return gc.getPlayer(iVictim).getUnit(iID)
+
+def applyLastLevyNavy(argsList):
+	iPlayer = argsList[1].ePlayer
+	player = gc.getPlayer(iPlayer)
+	pShip = ww2KamikazeTarget()
+	if pShip is not None:
+		iVictim = pShip.getOwner()
+		szShip = pShip.getName()
+		x = pShip.getX()
+		y = pShip.getY()
+		pPlot = pShip.plot()
+		lCargo = []
+		for i in range(pPlot.getNumUnits()):
+			pLoop = pPlot.getUnit(i)
+			if pLoop.isCargo() and pLoop.getTransportUnit().getID() == pShip.getID() and pLoop.getOwner() == iVictim:
+				lCargo.append(pLoop)
+		for pCargo in lCargo:
+			pCargo.kill(False, PlayerTypes.NO_PLAYER)
+		pShip.kill(False, PlayerTypes.NO_PLAYER)
+		ww2RivalryNotify(localText.getText("TXT_KEY_WW2_KAMIKAZE_SUNK", (szShip, gc.getPlayer(iVictim).getCivilizationShortDescription(0), len(lCargo))), x, y)
+		CvUtil.pyPrint("WW2 turn %d: Last Levy, Navy choice: kamikazes sink %s of player %d at %d,%d with %d planes aboard" % (gc.getGame().getGameTurn(), szShip, iVictim, x, y, len(lCargo)))
+	else:
+		CvUtil.pyPrint("WW2 turn %d: Last Levy, Navy choice: no Allied carrier to strike" % gc.getGame().getGameTurn())
+	pCapital = player.getCapitalCity()
+	if pCapital.isNone():
+		return
+	iKamikaze = gc.getInfoTypeForString('UNIT_KAMIKAZE')
+	for i in range(2):
+		player.initUnit(iKamikaze, pCapital.getX(), pCapital.getY(), UnitAITypes.UNITAI_MISSILE_AIR, DirectionTypes.DIRECTION_SOUTH)
+	CvUtil.pyPrint("WW2 turn %d: Last Levy, Navy choice: 2 Kamikaze at %s for player %d" % (gc.getGame().getGameTurn(), pCapital.getName(), iPlayer))
+
+def getHelpLastLevyNavy(argsList):
+	return localText.getText("TXT_KEY_WW2_LAST_LEVY_HELP_2", ())
+
+## Console tests (Tigran's rule: every new event gets one) ##
+
+class WW2FakeTrigger:
+	def __init__(self, iPlayer):
+		self.ePlayer = iPlayer
+
+WW2_RIVALRY_APPLY = {
+	"JUNYO": (applyJunyo, applyJunyoArmy),
+	"MUSASHI": (applyMusashi, applyMusashiArmy),
+	"HIYO": (applyHiyo, applyHiyoArmy),
+	"CVL": (applyJapanCVLConversion1, applyJapanCVLConversionArmy),
+	"HI1": (applyHI1, applyHI1Navy),
+	"HI2": (applyHI2, applyHI2Navy),
+	"SHINANO": (applyShinano, applyShinanoArmy),
+	"RABAUL": (applyRabaul, applyRabaulArmy),
+	"TAIHO": (applyGermanSubs, applyTaihoArmy),
+	"DEFENSE_ZONE": (applyDefenseZoneNavy, applyDefenseZoneArmy),
+	"LAST_LEVY": (applyLastLevyArmy, applyLastLevyNavy),
+}
+
+WW2_RIVALRY_TRIGGERS = {
+	"JUNYO": "EVENTTRIGGER_JUNYO", "MUSASHI": "EVENTTRIGGER_MUSASHI", "HIYO": "EVENTTRIGGER_HIYO",
+	"CVL": "EVENTTRIGGER_JAPAN_CVL_CONVERSION_1", "HI1": "EVENTTRIGGER_JAPAN_HOME_ISLAND_REINFORCEMENTS_1",
+	"HI2": "EVENTTRIGGER_JAPAN_HOME_ISLAND_REINFORCEMENTS_2", "SHINANO": "EVENTTRIGGER_SHINANO",
+	"RABAUL": "EVENTTRIGGER_RABAUL", "TAIHO": "EVENTTRIGGER_GERMAN_SUBS",
+	"DEFENSE_ZONE": "EVENTTRIGGER_WW2_DEFENSE_ZONE", "LAST_LEVY": "EVENTTRIGGER_WW2_LAST_LEVY",
+}
+
+def ww2TestRivalry(szName, iChoice):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestRivalry("MUSASHI", 2)
+	Runs choice 1 or 2 of an Army-Navy event for Japan now, with no popup and no conditions (the trigger is not used
+	up). Names: JUNYO MUSASHI HIYO CVL HI1 HI2 SHINANO RABAUL TAIHO DEFENSE_ZONE LAST_LEVY. Rabaul only works while
+	Japan holds Rabaul and its event has not fired. Does nothing unless typed by hand."""
+	if szName not in WW2_RIVALRY_APPLY or iChoice not in (1, 2):
+		return "Rivalry test: name one of %s and choice 1 or 2" % ", ".join(WW2_RIVALRY_APPLY.keys())
+	WW2_RIVALRY_APPLY[szName][iChoice - 1]([-1, WW2FakeTrigger(0)])
+	return "Rivalry test: %s choice %d done for Japan (see the event log and PythonDbg.log)" % (szName, iChoice)
+
+def ww2TestRivalryPopup(szName):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestRivalryPopup("LAST_LEVY")
+	Fires the real event for Japan now, skipping its turn and map conditions: a human Japan gets the popup, an AI Japan
+	picks one choice by itself (50/50). The trigger fires once per game, so it is used up after this. Does nothing
+	unless typed by hand."""
+	global WW2_RIVALRY_TEST
+	if szName not in WW2_RIVALRY_TRIGGERS:
+		return "Rivalry popup test: name one of %s" % ", ".join(WW2_RIVALRY_TRIGGERS.keys())
+	iTrigger = gc.getInfoTypeForString(WW2_RIVALRY_TRIGGERS[szName])
+	if iTrigger < 0:
+		return "Rivalry popup test: %s not found" % WW2_RIVALRY_TRIGGERS[szName]
+	WW2_RIVALRY_TEST = (szName, gc.getGame().getGameTurn())
+	gc.getPlayer(0).trigger(iTrigger)
+	return "Rivalry popup test: %s fired for Japan (an AI Japan has already picked; see PythonDbg.log)" % szName
