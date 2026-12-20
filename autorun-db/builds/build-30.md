@@ -73,3 +73,7 @@ Raw logs: autorun-db/raw/build-30-long-T216/ (3df4a44). Japan seat on autoplay, 
 | Final save | none (target 240 > 216) | none (onGameEnd bug), autosave kept |
 | Python errors | 0 | 0 |
 Dec 18 source: the Build 29 session report (Dec 19 02:44Z) and build30-list.md; its raw logs are only on the PC (Autoruns\2026-12-18 0112 T22-T216), not in this database.
+
+## Map change Dec 20 (claude/build30-wip 343e6e4)
+- Tigran: "Also remove Axis from non Axis civs". The USSR, India and Communist China no longer start with the Axis tech (it only opens Militarism). The USSR and Communist China start in Paternal Autocrat instead of Militarism; both keep War Requisition through Communism (71542f3). Japan and Siam keep Axis.
+- Expected for the USSR (AI): no 2 gold per military unit (the AI Militarism cost) and no doubled upgrade costs, gold back from -25% to 0, low civic upkeep; it loses the 20% (AI 10%) population free unit support, -25% war weariness and +25% espionage. Check next autorun: Soviet gold and unit count before T96 and at the Soviet entry, and their civics (WW2 logs or the autorun summary).
