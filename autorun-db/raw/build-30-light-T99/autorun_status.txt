@@ -1,0 +1,11 @@
+started 22 99 as Japanese Empire seed 317920199
+save 32 checkpoint
+save 42 checkpoint
+save 52 checkpoint
+save 62 checkpoint
+save 72 checkpoint
+save 82 checkpoint
+save 92 checkpoint
+save 98 checkpoint
+done 99
+save 99 end

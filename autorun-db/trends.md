@@ -21,3 +21,4 @@
 | 30 game 2 | 1 (T122, 10 : 10 tie) | yes T103 (US) | yes T25 | yes T111 (US back T117) | no | yes T28 (trade) | ? | 19 |
 
 Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 12 : 8 (time victory); build 29 (Dec 18) at T216 Japan 15 : 5 (time victory); build 30 (Dec 19-20) at T216 Allies 12 : 8 (time victory).
+| 30 light T99 | 1 (T99, 10 : 10 tie) | yes T23 (Japan all run) | yes T24 | yes T48 | yes T78 | no (Dutch all run) | ? | 14 |

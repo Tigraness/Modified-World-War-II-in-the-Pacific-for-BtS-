@@ -101,3 +101,14 @@ Raw logs: autorun-db/raw/build-30-game2-T122/ (4f7f84c). Japan seat on autoplay,
 7. Mines: Japan laid 3 by ship from T105, all armed, 5 hits on Commonwealth ships for 50 damage; nothing sunk.
 8. Compared with game 1: same tie range (11 : 9 then 10 : 10); Singapore stayed Japanese after the surrender (the march-in fix); loop stops 25 (game 1 had 0, the long run 306).
 9. Next: San Francisco and Samoa idle piles (idle-stacks step 2 in progress); the long run past T146 for the bomb fix, Paranoid Stalin and the PRC handover.
+
+## Light run to Last Levy (Dec 20 2026, 16:46-17:04 PC time, seed 317920199, -NewGame -Light T22-T99, build-30 58c36b7)
+Raw logs: autorun-db/raw/build-30-light-T99/. Events check for the Army-Navy rivalry; the T99 save ("Claude Last Levy T99 2026-12-20 1646") is for Tigran's own WorldBuilder test of the Japanese surrender.
+
+0. Divine Wind: HIR_2 granted T95, after the US took OKINAWA on T94. Iwo Jima stayed Japanese, so HIR_1 never fired.
+1. Headline: 10 : 10 tie at T98. Japan took every Army choice; the Last Levy's Ichi-Go city (Changde) went back to the KMT on the same turn.
+2. Bugs / stability: 0 Python errors, no hang, 18 min (14 s/turn).
+3. Japan's events: Rabaul T22 (Army: 2 Garrisons, 2 Nipponese), Junyo T31 (choice 1), Musashi T37 (Army: 2 Chi-Nu, Peking), Hiyo T37 (Army: 2 Infantry '41, Peking), Defense Zone T65 (Army: 2 Infantry '43, 1 Transport, Hong Kong), Taiho T76 (Army: 2 Ki-84, Kaifeng), Shinano T93 (Army: 2 Chi-Nu, 1 SP Artillery, Kaifeng), Last Levy T98 (Army: Ichi-Go took Changde, 21 KMT units moved out; KMT retook it T98). German raiders: Thor T36, Michel T44. HIR_2 T95, X-Day T90. Not fired: Chitose/Chiyoda (Japan never fell to 4 fleet carriers), HIR_1 (Iwo Jima Japanese).
+4. Quests: Midway T27 (done T35, Midway stayed US), Guadalcanal T37 (done T49, Japan held), Myitkyina T50 (Allied done T86, Commonwealth holds), Return to the Philippines T71 (done T95, Manila still Japanese).
+5. MacArthur: placed in Manila, killed there T24 and moved to Brisbane; no return by T99. Fukkaku: 4 Tunnel Complexes T93-T96 (Sendai, Shanghai, Tokyo, Osaka). Atomic bombs: none.
+6. Mines: 0 (no WW2_Mines.log).
