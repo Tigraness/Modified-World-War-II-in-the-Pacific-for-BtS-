@@ -1,0 +1,25 @@
+# Continue: load the newest autosave with one double-click
+
+A desktop icon, **WWII in the Pacific+ Continue**, that starts the game with this mod and loads the
+newest autosave this mod made, full screen, with no menus.
+
+## Once
+Double-click `tools\continue\Make Continue Shortcut.cmd`. It puts the icon on the desktop and in the
+Start menu (with the Civ4 icon), opens File Explorer with the new icon selected, and changes nothing
+else. Run it again if the mod folder ever moves.
+
+## Every time
+Double-click the icon.
+
+- It picks the newest save in `Saves\single\auto` whose header names this mod. Autosaves of other
+  mods and of the plain game are skipped, and so are autosaves written during one of Claude's autoruns.
+- It loads that save the same way as double-clicking a save of this mod (`tools\autorun\Open-Save.ps1`):
+  the game starts with the mod, the one-button menu is pressed for you, and the save loads. No autoplay.
+- If Civilization IV is already running, or an autorun is starting, it shows a short message and does nothing.
+- If the mod has no autosave yet, it says so and starts the mod at its main menu.
+- Full screen: if an autorun was cut off and left `CivilizationIV.ini` in window mode, the ini is put back
+  first (as the next autorun would). If `FullScreen` is still 0, it is set to 1.
+- Only autosaves are looked at, not QuickSave or saves you named yourself.
+
+To see which save it would load without starting anything, in PowerShell:
+`powershell -ExecutionPolicy Bypass -File "tools\continue\Continue.ps1" -List`
