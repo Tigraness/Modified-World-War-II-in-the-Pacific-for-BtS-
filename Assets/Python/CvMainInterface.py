@@ -98,6 +98,36 @@ g_iTimeTextCounter = 0
 
 g_pSelectedUnit = 0
 
+# WWII in the Pacific+ (build 30, Tigran): the Great Leader's Encourage Emigration button shows the manpower flag it
+# spreads (the same civilization -> manpower table as CvUnit::getWW2EmigrationReligion in the DLL; manpower = the renamed
+# religions, whose buttons are the manpower flags). Looked up only when the selected unit changes.
+WW2_EMIGRATION_MANPOWER = {
+	"CIVILIZATION_JAPAN": "RELIGION_JUDAISM",			# Japanese Manpower
+	"CIVILIZATION_AMERICA": "RELIGION_CHRISTIANITY",		# American Manpower
+	"CIVILIZATION_ENGLAND": "RELIGION_ISLAM",			# British Manpower
+	"CIVILIZATION_CHINA": "RELIGION_HINDUISM",			# Chinese Manpower
+	"CIVILIZATION_COMMUNIST_CHINA": "RELIGION_HINDUISM",
+	"CIVILIZATION_RUSSIA": "RELIGION_BUDDHISM",			# Soviet Manpower
+	"CIVILIZATION_INDIA": "RELIGION_TAOISM",			# Indian Manpower
+	"CIVILIZATION_KHMER": "RELIGION_TAOISM",
+	"CIVILIZATION_NETHERLANDS": "RELIGION_TAOISM",
+}
+
+def ww2ActionButton(iAction, pUnit):
+	szButton = gc.getActionInfo(iAction).getButton()
+	if gc.getActionInfo(iAction).getMissionType() != MissionTypes.MISSION_WW2_ENCOURAGE_EMIGRATION:
+		return szButton
+	try:
+		szCiv = gc.getCivilizationInfo(gc.getPlayer(pUnit.getOwner()).getCivilizationType()).getType()
+		if not WW2_EMIGRATION_MANPOWER.has_key(szCiv):
+			return szButton
+		iReligion = gc.getInfoTypeForString(WW2_EMIGRATION_MANPOWER[szCiv])
+		if iReligion >= 0:
+			return gc.getReligionInfo(iReligion).getButton()
+	except:
+		pass
+	return szButton
+
 
 class CvMainInterface:
 	"Main Interface Screen"
@@ -1484,11 +1514,12 @@ class CvMainInterface:
 
 					actions = CyInterface().getActionsToShow()
 					for i in actions:
-						screen.appendMultiListButton( "BottomButtonContainer", gc.getActionInfo(i).getButton(), 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
+						szActionButton = ww2ActionButton(i, pHeadSelectedUnit)
+						screen.appendMultiListButton( "BottomButtonContainer", szActionButton, 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
 						screen.show( "BottomButtonContainer" )
 				
 						if ( not CyInterface().canHandleAction(i, False) ):
-							screen.disableMultiListButton( "BottomButtonContainer", 0, iCount, gc.getActionInfo(i).getButton() )
+							screen.disableMultiListButton( "BottomButtonContainer", 0, iCount, szActionButton )
 							
 						if ( pHeadSelectedUnit.isActionRecommended(i) ):#or gc.getActionInfo(i).getCommandType() == CommandTypes.COMMAND_PROMOTION ):
 							screen.enableMultiListPulse( "BottomButtonContainer", True, 0, iCount )
