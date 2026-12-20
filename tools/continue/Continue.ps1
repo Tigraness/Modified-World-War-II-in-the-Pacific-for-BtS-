@@ -1,0 +1,165 @@
+<#
+.SYNOPSIS
+Continue (desktop icon "WWII in the Pacific+ Continue", 20 Dec 2026, Tigran: double-click it and it loads the
+latest autosave of this mod).
+
+.DESCRIPTION
+1. If Civilization IV is already running (an autorun, or a game you have open), or an autorun or another
+   Continue is starting, it says so in a small box and does nothing else.
+2. Looks in Saves\single\auto for the newest autosave made by this mod. Autosaves of every mod and of the
+   plain game share that folder, so a save counts only if its first bytes name Mods\<this folder>\
+   (the same test Open-Save.ps1 uses). Autosaves written while one of Claude's autoruns was running are
+   left out: each run's run.txt in Saves\single\Claude\Autoruns gives its start and end times.
+3. Full screen: if an autorun was cut off and left CivilizationIV.ini in window mode (the backup
+   CivilizationIV.ini.autorun-backup is still there), the ini is put back first, as the next autorun would.
+   If FullScreen is still 0 after that, it is set to 1.
+4. Loads that save with tools\autorun\Open-Save.ps1, the same way as double-clicking a save of this mod
+   (build 29): the game starts with the mod, the one-button scenario menu is pressed for you, and the mod
+   loads the save and leaves it to you. No autoplay.
+5. If there is no autosave of this mod, it says so and starts the mod to its main menu.
+
+The game cannot be told to load a save when it starts (tried 12 Dec 2026, see Start-Autorun.ps1), which
+is why the load goes through Open-Save.ps1 and the mod's autorun.txt "load=" line.
+
+.EXAMPLE
+.\Continue.ps1
+.EXAMPLE
+.\Continue.ps1 -List
+Only shows which autosave it would load (and why the newer ones were skipped); starts nothing.
+#>
+param(
+    # My Games\Beyond the Sword; found automatically when left out
+    [string]$UserDir = '',
+    # Show which autosave would be loaded, start nothing, change nothing
+    [switch]$List
+)
+$ErrorActionPreference = 'Stop'
+$Title = 'WWII in the Pacific+ Continue'
+
+function Show-Message($Text) {
+    if ($List) { Write-Host $Text; return }
+    Add-Type -AssemblyName System.Windows.Forms
+    # TopMost owner, so the box is not hidden behind other windows when the console is hidden
+    $owner = New-Object System.Windows.Forms.Form
+    $owner.TopMost = $true
+    try { [void][System.Windows.Forms.MessageBox]::Show($owner, $Text, $Title) } finally { $owner.Dispose() }
+}
+
+# The same test as Open-Save.ps1, so a save picked here is also loaded with the mod there:
+# the first 300 bytes of a save of this mod hold "Mods\<folder>\"
+function Test-OurSave([string]$Path, [string]$ModName) {
+    $head = New-Object byte[] 300
+    $fs = [IO.File]::OpenRead($Path)
+    try { [void]$fs.Read($head, 0, 300) } finally { $fs.Close() }
+    return [Text.Encoding]::GetEncoding(28591).GetString($head).Contains('Mods\' + $ModName + '\')
+}
+
+# Start and end of each of Claude's autoruns, from run.txt in each run folder
+function Get-AutorunWindows([string]$KeepDir) {
+    $out = @()
+    if (-not (Test-Path -LiteralPath $KeepDir)) { return $out }
+    foreach ($f in @(Get-ChildItem -LiteralPath $KeepDir -Filter 'run.txt' -Recurse -File -ErrorAction SilentlyContinue)) {
+        $started = $null; $ended = $null
+        foreach ($line in @(Get-Content -LiteralPath $f.FullName -ErrorAction SilentlyContinue)) {
+            $d = [datetime]::MinValue
+            if ($line -match '^started=(.+)$' -and [datetime]::TryParse($Matches[1].Trim(), [ref]$d)) { $started = $d }
+            if ($line -match '^ended=(.+)$' -and [datetime]::TryParse($Matches[1].Trim(), [ref]$d)) { $ended = $d }
+        }
+        if ($started -and $ended) { $out += New-Object PSObject -Property @{ From = $started.AddMinutes(-1); To = $ended.AddMinutes(2) } }
+    }
+    return $out
+}
+
+try {
+    # --- paths (as in Start-Autorun.ps1 and Open-Save.ps1) -----------------------------------------
+    $ModDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+    $ModName = Split-Path $ModDir -Leaf
+    $BtsDir = Split-Path (Split-Path $ModDir -Parent) -Parent
+    $Exe = Join-Path $BtsDir 'Civ4BeyondSword.exe'
+    $OpenSave = Join-Path $ModDir 'tools\autorun\Open-Save.ps1'
+    if (-not $UserDir) {
+        $UserDir = @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond the Sword'),
+            (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\Beyond the Sword'),
+            (Join-Path $env:USERPROFILE 'Documents\My Games\Beyond the Sword')) |
+            Where-Object { Test-Path (Join-Path $_ 'CivilizationIV.ini') } | Select-Object -First 1
+        if (-not $UserDir) { throw 'My Games\Beyond the Sword (with CivilizationIV.ini) was not found.' }
+    }
+    $SingleDir = Join-Path $UserDir 'Saves\single'
+    $AutoDir = Join-Path $SingleDir 'auto'
+    $KeepDir = Join-Path $SingleDir 'Claude\Autoruns'
+
+    # --- 1. is the game, an autorun or another Continue already going? -----------------------------
+    if (-not $List) {
+        if (Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue) {
+            Show-Message 'Civilization IV is already running (a game or an autorun). Close it first, then double-click Continue again.'
+            return
+        }
+        $busy = @()
+        try {
+            $busy = @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction Stop |
+                Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match '(Start-Autorun|Open-Save|Continue)\.ps1' })
+        } catch { $busy = @() }   # only a courtesy check; go on if Windows will not tell
+        if ($busy | Where-Object { $_.CommandLine -match 'Start-Autorun\.ps1' }) {
+            Show-Message 'An autorun is running or about to start the game. Let it finish (or close its window), then double-click Continue again.'
+            return
+        }
+        if ($busy.Count) {
+            Show-Message 'The game is already being started (Continue or a double-clicked save). Give it a moment.'
+            return
+        }
+    }
+
+    # --- 2. the newest autosave of this mod ---------------------------------------------------------
+    $windows = @(Get-AutorunWindows $KeepDir)
+    $saves = @(Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending)
+    $pick = $null; $skipped = @()
+    foreach ($s in $saves) {
+        $inRun = $false
+        foreach ($w in $windows) { if ($s.LastWriteTime -ge $w.From -and $s.LastWriteTime -le $w.To) { $inRun = $true; break } }
+        if ($inRun) { $skipped += "$($s.Name) (made during one of Claude's autoruns)"; continue }
+        $ours = $false
+        try { $ours = Test-OurSave $s.FullName $ModName } catch { $skipped += "$($s.Name) (could not be read)"; continue }
+        if (-not $ours) { $skipped += "$($s.Name) (another mod or the plain game)"; continue }
+        $pick = $s; break
+    }
+
+    if ($List) {
+        Write-Host "Autosave folder: $AutoDir ($($saves.Count) autosaves)"
+        foreach ($k in $skipped) { Write-Host "  skipped: $k" }
+        if ($pick) { Write-Host ("Would load: {0} ({1:yyyy-MM-dd HH:mm})" -f $pick.Name, $pick.LastWriteTime) }
+        else { Write-Host "No autosave of $ModName found: Continue would start the mod's main menu." }
+        return
+    }
+
+    # --- 3. full screen -----------------------------------------------------------------------------
+    $UserIni = Join-Path $UserDir 'CivilizationIV.ini'
+    $UserIniBackup = $UserIni + '.autorun-backup'
+    if (Test-Path -LiteralPath $UserIniBackup) {
+        # left by an autorun that was cut off (Start-Autorun.ps1 puts it back the same way)
+        Copy-Item -LiteralPath $UserIniBackup -Destination $UserIni -Force
+        Remove-Item -LiteralPath $UserIniBackup
+    }
+    # read and written as ANSI, like Mod At Start.cmd, so nothing else in the ini changes
+    $ansi = [Text.Encoding]::Default
+    $iniText = [IO.File]::ReadAllText($UserIni, $ansi)
+    if ($iniText -match '(?m)^[ \t]*FullScreen[ \t]*=[ \t]*0[ \t]*\r?$') {
+        [IO.File]::WriteAllText($UserIni, ($iniText -replace '(?m)^([ \t]*FullScreen[ \t]*=)[^\r\n]*', '${1} 1'), $ansi)
+    }
+
+    # --- 4. load it, or 5. start the mod --------------------------------------------------------------
+    if ($pick) {
+        if (-not (Test-Path -LiteralPath $OpenSave)) { throw "Not found: $OpenSave" }
+        & $OpenSave -Save $pick.FullName
+    } else {
+        if (-not (Test-Path -LiteralPath $Exe)) { throw "Civ4BeyondSword.exe not found in $BtsDir" }
+        Show-Message ("No autosave of $ModName was found in`n$AutoDir`n`nThe mod will start at its main menu instead.")
+        # the game makes the folder "Mods\" + the value without its first character, so the value is "\<folder>"
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $Exe; $psi.Arguments = 'mod="\' + $ModName + '"'; $psi.WorkingDirectory = $BtsDir; $psi.UseShellExecute = $false
+        [void][System.Diagnostics.Process]::Start($psi)
+    }
+} catch {
+    Show-Message ("Continue stopped: " + $_.Exception.Message)
+    exit 1
+}
