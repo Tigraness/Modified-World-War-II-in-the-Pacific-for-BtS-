@@ -119,7 +119,7 @@ LAND WAR AND LOGISTICS
 - Transports carry 1 land unit
 - Liberty Ship carries 2 land units [*]
 - Civilopedia (build 13): the Liberty Ship entry explains that it also stands for the amphibious tractors, amphibious tanks and landing craft of the American supply machine, and the Garrison entry says that Garrisons only defend and so cannot capture cities [*]
-- A transport that makes an amphibious assault or unloads onto an empty tile loses its remaining moves; unloading in a friendly port is free [DLL, still to code]
+- A transport that makes an amphibious assault or unloads onto an empty tile loses its remaining moves; unloading in a friendly port is free (Gaius's rule from the original mod; coded in build 30, Tigran 20 Dec: "it was all there"). The ship loses its moves when a land unit aboard it lands on the next tile or attacks from it (win, lose or withdraw), unless the ship is in a port (any city it may enter, as for healing) or the unit lands in a city not at war with it. Planes carrying troops and paradrops are not affected; a unit moved off a ship by a script is no landing. Same rule for human and AI; an AI transport with no moves left simply waits for its next turn. One check per landing [DLL] [needs test]
 - Healing per turn: 3 in enemy land, 6 in neutral land, 9 in friendly land, 12 in a city
 - Flak range 1 tile
 - Jungle reduces unhealthiness by 10% [*]

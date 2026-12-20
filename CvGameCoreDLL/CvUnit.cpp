@@ -3208,10 +3208,40 @@ bool CvUnit::canMoveThrough(const CvPlot* pPlot) const
 }
 
 
+// WWII in the Pacific+ (build 30; Gaius's rule from the original mod, Readme: "Any transports conducting an amphibious
+// assault or landing troops on an empty tile lose all movement points for that turn ... The penalty does not apply
+// to ships that unload cargo in a friendly port."): this land unit lands from its ship on pLandingPlot, or attacks
+// it from the ship. The ship loses its remaining moves unless it is in a port (a city it may enter, as for healing)
+// or pLandingPlot is a city of a team not at war with this unit. Planes carrying troops are not affected. O(1).
+void CvUnit::applyWW2LandingPenalty(const CvPlot* pLandingPlot)
+{
+	CvUnit* pTransport = getTransportUnit();
+	if (pTransport == NULL || pLandingPlot == NULL || getDomainType() != DOMAIN_LAND || pTransport->getDomainType() != DOMAIN_SEA || pLandingPlot->isWater())
+	{
+		return;
+	}
+	if (!pTransport->isWW2ShipAwayFromPort(pTransport->plot()))
+	{
+		return;
+	}
+	CvCity* pLandingCity = pLandingPlot->getPlotCity();
+	if (pLandingCity != NULL && !isEnemy(pLandingCity->getTeam(), pLandingPlot))
+	{
+		return;
+	}
+	pTransport->finishMoves();
+}
+
 void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 {
 	FAssert(canMoveInto(pPlot, true));
 	FAssert(getCombatTimer() == 0);
+
+	// WW2 build 30: an amphibious assault costs the ship its remaining moves, whatever the result
+	if (isCargo())
+	{
+		applyWW2LandingPenalty(pPlot);
+	}
 
 	setAttackPlot(pPlot, false);
 
@@ -10670,6 +10700,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		{
 			if (!(pTransportUnit->atPlot(pNewPlot)))
 			{
+				// WW2 build 30: landing from the ship onto the next tile costs the ship its moves (Gaius's rule);
+				// a unit moved farther by a script or event is no landing
+				if (plotDistance(pTransportUnit->getX_INLINE(), pTransportUnit->getY_INLINE(), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE()) == 1)
+				{
+					applyWW2LandingPenalty(pNewPlot);
+				}
 				setTransportUnit(NULL);
 			}
 		}
