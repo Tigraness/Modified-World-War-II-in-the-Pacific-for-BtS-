@@ -1,0 +1,168 @@
+## WWII in the Pacific+ (Tigranes, build 30): the harsher refusal of the Japanese Surrender event.
+##
+## Tigran (20 Dec 2026): "Knowing Hirohito the refusal means he was kidnapped or some fanatics took over,
+## like those who had a failed coup ... entire empire might go into anarchy: while units play to bitter end
+## economy and people do not." Then: "Make anarchy longer".
+##
+## Refusal = the Kyujo incident of 14-15 August 1945 succeeds:
+##   1. Japan falls into anarchy for COUP_ANARCHY_TURNS turns (no production, growth or commerce; unit and
+##      civic upkeep are also zero in anarchy, so the treasury does not drain and no unit strikes).
+##   2. Then the fanatic regime, to the end of the game: hidden building BUILDING_FANATIC_REGIME in every
+##      Japanese city (research -500% = none, gold -75%), and BUILDING_HOMELAND_MOBILIZATION in every
+##      Japanese city on the home islands (Tokyo's landmass: Kyushu, Honshu, Hokkaido): -4 happiness.
+##      Both buildings are never captured; a city Japan takes later gets them too (onCityAcquired).
+##   3. The offer never comes back (the trigger is not recurring, and canTrigger checks TAG_REGIME too).
+## Bug fix with it: the trigger counted only atomic bombs still alive, and a dropped bomb is used up.
+## Now it counts every bomb the USA and Britain built (game statistics and a counter of our own) or still have.
+##
+## Cost: nothing per turn but a script-data lookup for Japan at the start and end of its turn; the city loop
+## runs once, on refusal. No loop can run on: every loop is over a fixed list of cities or unit types.
+
+from CvPythonExtensions import *
+import CvUtil
+
+gc = CyGlobalContext()
+localText = CyTranslator()
+
+COUP_ANARCHY_TURNS = 12 # Tigran: "Make anarchy longer" (12 turns, about half a year at 2 turns a month)
+JAPAN = 0
+BOMB_OWNERS = (1, 2) # USA, Commonwealth
+HOME_ISLANDS_PLOT = (66, 78) # Tokyo; its landmass is the home islands
+
+TAG_REGIME = "<WW2_FANATIC_REGIME>"
+TAG_COUP_LEFT = "<WW2_COUP_LEFT=" # turn processings still to run in coup anarchy
+TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain
+
+lBombUnits = None # unit types of UNITCLASS_ATOMIC, filled once
+
+
+def getTag(szTag):
+	'Number stored after szTag in the game script data, or -1'
+	szData = gc.getGame().getScriptData()
+	i = szData.find(szTag)
+	if i == -1:
+		return -1
+	j = szData.find(">", i)
+	try:
+		return int(szData[i + len(szTag):j])
+	except:
+		return -1
+
+def setTag(szTag, iValue):
+	'Stores szTag<iValue> in the game script data (replaces the old value); iValue < 0 removes it'
+	szData = gc.getGame().getScriptData()
+	i = szData.find(szTag)
+	if i != -1:
+		j = szData.find(">", i)
+		szData = szData[:i] + szData[j + 1:]
+	if iValue >= 0:
+		szData = szData + "%s%d>" % (szTag, iValue)
+	gc.getGame().setScriptData(szData)
+
+def isRegime():
+	return gc.getGame().getScriptData().find(TAG_REGIME) != -1
+
+
+def bombUnits():
+	global lBombUnits
+	if lBombUnits is None:
+		lBombUnits = []
+		iClass = gc.getInfoTypeForString("UNITCLASS_ATOMIC")
+		for iUnit in range(gc.getNumUnitInfos()):
+			if gc.getUnitInfo(iUnit).getUnitClassType() == iClass:
+				lBombUnits.append(iUnit)
+	return lBombUnits
+
+def onBombBuilt(pUnit):
+	'Called from onUnitBuilt: counts an atomic bomb built by the USA or Britain'
+	if pUnit.getOwner() in BOMB_OWNERS and pUnit.getUnitType() in bombUnits():
+		setTag(TAG_ABOMBS, max(0, getTag(TAG_ABOMBS)) + 1)
+
+def countAtomicBombs():
+	'Atomic bombs the USA and Britain have built, dropped or still hold: the largest of the three counts'
+	iClass = gc.getInfoTypeForString("UNITCLASS_ATOMIC")
+	iAlive = 0
+	iBuilt = 0
+	for iPlayer in BOMB_OWNERS:
+		iAlive += gc.getPlayer(iPlayer).getUnitClassCount(iClass)
+		for iUnit in bombUnits():
+			iBuilt += CyStatistics().getPlayerNumUnitsBuilt(iPlayer, iUnit)
+	return max(iAlive, iBuilt, getTag(TAG_ABOMBS))
+
+
+def addRegimeBuildings(pCity):
+	'The fanatic regime in one Japanese city; the home islands also get the mobilization'
+	iRegime = gc.getInfoTypeForString("BUILDING_FANATIC_REGIME")
+	iHome = gc.getInfoTypeForString("BUILDING_HOMELAND_MOBILIZATION")
+	if iRegime >= 0:
+		pCity.setNumRealBuilding(iRegime, 1)
+	if iHome >= 0 and pCity.plot().getArea() == gc.getMap().plot(HOME_ISLANDS_PLOT[0], HOME_ISLANDS_PLOT[1]).getArea():
+		pCity.setNumRealBuilding(iHome, 1)
+		return 1
+	return 0
+
+# The coup anarchy is kept as a count of turn processings still to run in anarchy (TAG_COUP_LEFT), not as a
+# turn number, so it does not matter when the choice was made. Japan's onBeginPlayerTurn and onEndPlayerTurn
+# both fire inside CvPlayer::doTurn, the processing at the END of a player's turn: begin -> gold, research,
+# cities (no production or growth in anarchy) -> anarchy counted down -> events (an AI makes its event choice
+# here) -> end. A human makes the choice when the pop-up shows, outside that processing.
+
+def applyRefusal(iPlayer):
+	'EVENT_JAPANESE_SURRENDER_2: the war faction seizes the Imperial Palace'
+	pPlayer = gc.getPlayer(iPlayer)
+	iTurn = gc.getGame().getGameTurn()
+	setTag(TAG_COUP_LEFT, COUP_ANARCHY_TURNS)
+	if gc.getGame().getScriptData().find(TAG_REGIME) == -1:
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + TAG_REGIME)
+	iNeed = COUP_ANARCHY_TURNS - pPlayer.getAnarchyTurns()
+	if iNeed > 0:
+		pPlayer.changeAnarchyTurns(iNeed)
+	iCities = 0
+	iHome = 0
+	(pCity, iter) = pPlayer.firstCity(False)
+	while pCity:
+		iHome += addRegimeBuildings(pCity)
+		iCities += 1
+		(pCity, iter) = pPlayer.nextCity(iter, False)
+	CvUtil.pyPrint("WW2 turn %d: Japan refused to surrender (coup): anarchy %d turns; fanatic regime in %d cities, %d on the home islands; Allied atomic bombs counted %d" % (iTurn, pPlayer.getAnarchyTurns(), iCities, iHome, countAtomicBombs()))
+
+def keepCoupAnarchy(pPlayer, iLeft, iTurn):
+	'Anarchy can be cut short only by a golden age (CvPlayer::changeGoldenAgeTurns wipes it); put it back'
+	if pPlayer.getAnarchyTurns() < iLeft:
+		CvUtil.pyPrint("WW2 turn %d: coup anarchy put back to %d turns (was %d)" % (iTurn, iLeft, pPlayer.getAnarchyTurns()))
+		pPlayer.changeAnarchyTurns(iLeft - pPlayer.getAnarchyTurns())
+
+def onBeginPlayerTurn(iTurn, iPlayer):
+	'Start of Japan\'s turn processing: this processing runs in anarchy and uses up one coup turn'
+	if iPlayer != JAPAN:
+		return
+	iLeft = getTag(TAG_COUP_LEFT)
+	if iLeft <= 0:
+		return
+	keepCoupAnarchy(gc.getPlayer(iPlayer), iLeft, iTurn)
+	setTag(TAG_COUP_LEFT, iLeft - 1)
+
+def onEndPlayerTurn(iTurn, iPlayer):
+	'End of Japan\'s turn processing: the anarchy left matches the coup turns left; the tag goes when none are left'
+	if iPlayer != JAPAN:
+		return
+	iLeft = getTag(TAG_COUP_LEFT)
+	if iLeft < 0:
+		return
+	if iLeft == 0:
+		setTag(TAG_COUP_LEFT, -1)
+		CvUtil.pyPrint("WW2 turn %d: coup anarchy over; the fanatic regime rules Japan" % iTurn)
+		return
+	keepCoupAnarchy(gc.getPlayer(iPlayer), iLeft, iTurn)
+
+def onGoldenAge(iPlayer):
+	'A golden age wipes anarchy: put the coup anarchy back at once'
+	if iPlayer != JAPAN:
+		return
+	iLeft = getTag(TAG_COUP_LEFT)
+	if iLeft > 0:
+		keepCoupAnarchy(gc.getPlayer(iPlayer), iLeft, gc.getGame().getGameTurn())
+
+def onCityAcquired(iNewOwner, pCity):
+	if iNewOwner == JAPAN and isRegime():
+		addRegimeBuildings(pCity)

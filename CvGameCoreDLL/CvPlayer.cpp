@@ -481,6 +481,9 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_eID = eID;
 	m_bWW2HumanDisabled = false;
 	m_iWW2PlagueTurns = 0;
+	m_iWW2PxState = 0;
+	m_iWW2PxYozakura = -1;
+	m_iWW2PxSub = -1;
 	updateTeamType();
 	updateHuman();
 
@@ -16299,6 +16302,16 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2PlagueTurns);
 	}
+	// build 30, version 3: PX Sakusen stage and the Yozakura's unit ID
+	m_iWW2PxState = 0;
+	m_iWW2PxYozakura = -1;
+	m_iWW2PxSub = -1;
+	if (uiFlag >= 3)
+	{
+		pStream->Read(&m_iWW2PxState);
+		pStream->Read(&m_iWW2PxYozakura);
+		pStream->Read(&m_iWW2PxSub);
+	}
 }
 
 //
@@ -16309,7 +16322,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 2;	// WWII in the Pacific+ (build 30): 2 adds the plague countdown at the end
+	uint uiFlag = 3;	// WWII in the Pacific+ (build 30): 2 adds the plague countdown at the end, 3 the PX Sakusen stage and Yozakura
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -16718,6 +16731,9 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iPopRushHurryCount);
 	pStream->Write(m_iInflationModifier);
 	pStream->Write(m_iWW2PlagueTurns);	// WWII in the Pacific+ (build 30), version 2
+	pStream->Write(m_iWW2PxState);	// version 3
+	pStream->Write(m_iWW2PxYozakura);
+	pStream->Write(m_iWW2PxSub);
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

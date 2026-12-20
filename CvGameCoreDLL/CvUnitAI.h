@@ -195,6 +195,7 @@ protected:
 	bool CvUnitAI::AI_RbombardNaval();
 // Dale - RB: Field Bombard END
 	bool AI_factoryAirbomb();
+	bool AI_ww2BioAttack();	// WW2 build 30: Biological Attack (PX Sakusen)
 	bool AI_buildingAirbomb();
 	bool AI_productionAirbomb();
 	bool AI_portAirbomb(int iRange);

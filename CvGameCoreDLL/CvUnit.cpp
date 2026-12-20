@@ -289,14 +289,8 @@ static int getWW2PopLossChance(const CvUnit* pPlane, const CvCity* pCity)
 	{
 		iChance = getWW2Define("WW2_TACTICAL_POP_LOSS_CHANCE", 2);
 	}
-	if (pCity != NULL && hasWW2Promotion(pPlane, "PROMOTION_BIOHAZARD"))
-	{
-		// build 30: after the Plague project, against every enemy (CvWW2Plague.cpp)
-		if (isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_CHINA") || isWW2CivType(pCity->getOwnerINLINE(), "CIVILIZATION_COMMUNIST_CHINA") || hasWW2PlagueWeapon(pPlane->getTeam()))
-		{
-			iChance += getWW2Define("WW2_BIOHAZARD_POP_LOSS_BONUS", 20);
-		}
-	}
+	// build 30: the Biohazard bonus against Chinese cities is gone; Biohazard planes fly Biological Attack instead
+	// (CvUnit::ww2BioAttack, once PX Sakusen is armed)
 	if (hasWW2Promotion(pPlane, "PROMOTION_FIREBOMBING"))
 	{
 		iChance += getWW2Define("WW2_FIREBOMB_POP_LOSS_BONUS", 20);
@@ -835,6 +829,8 @@ void CvUnit::convert(CvUnit* pUnit)
 	{
 		aCargoUnits[i]->setTransportUnit(this);
 	}
+
+	noteWW2PlagueUnitConverted(pUnit, this); // WW2 build 30: an upgraded Yozakura or I-400 is still THAT unit for PX Sakusen
 
 	pUnit->kill(true);
 }
@@ -5135,8 +5131,6 @@ bool CvUnit::airBomb(int iX, int iY)
 			else
 			{
 				// Dale - AB: AI Bombing START
-				// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
-				doWW2PlagueBiohazardRaid(this, pCity);
 				if(pCity->getPopulation() > 1)
 				{
 					if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -7745,7 +7739,6 @@ bool CvUnit::canUpgrade(UnitTypes eUnit, bool bTestVisible) const
 	{
 		return false;
 	}
-
 	if(!isReadyForUpgrade())
 	{
 		return false;
@@ -8382,6 +8375,7 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_WW2_SWEEP_MINES:
 		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		case MISSION_WW2_RUSH_PRODUCTION: // build 30
+		case MISSION_WW2_BIO_ATTACK: // build 30
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -14601,8 +14595,6 @@ bool CvUnit::airBomb2(int iX, int iY)
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB2FAIL", pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			}
-			// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
-			doWW2PlagueBiohazardRaid(this, pCity);
 			if(pCity->getPopulation() > 1)
 			{
 				if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -14812,8 +14804,6 @@ bool CvUnit::airBomb3(int iX, int iY)
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 		}
 
-		// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
-		doWW2PlagueBiohazardRaid(this, pCity);
 		if (pCity->getPopulation() > 1)
 		{
 			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -15079,8 +15069,6 @@ bool CvUnit::airBomb4(int iX, int iY)
 	}
 
 	// Stray bombs: a port raid on a city can kill civilians, whether or not a ship was hit.
-	// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
-	doWW2PlagueBiohazardRaid(this, pCity);
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
 		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -15606,8 +15594,6 @@ bool CvUnit::airBomb5(int iX, int iY)
 			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB5FAIL", pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 		}
-		// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
-		doWW2PlagueBiohazardRaid(this, pCity);
 		if(pCity->getPopulation() > 1)
 		{
 			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -15880,8 +15866,6 @@ bool CvUnit::airBomb6(int iX, int iY)
 		logWW2AirRaid(this, pPlot, "hangar", "no target", NULL, 0); // build 23
 	}
 
-	// WWII in the Pacific+ (build 30): after the Plague project, Biohazard raids hurt troops and may start the plague
-	doWW2PlagueBiohazardRaid(this, pCity);
 	if (pCity != NULL && pCity->getPopulation() > 1)
 	{
 		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
@@ -17182,4 +17166,78 @@ bool CvUnit::ww2AirSpaceFor(const CvPlot* pPlot, PlayerTypes ePlayer) const
 	}
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
 	return (pPlot->countNumAirUnits(eTeam) + iCap <= pCity->getAirUnitCapacity(eTeam));
+}
+
+// WWII in the Pacific+ (Tigranes, build 30): Biological Attack, his override (Dec 20). A raid by a Biohazard plane aimed
+// only at people, on an enemy city in range: no population, defense or building damage. Open once the nation's
+// PX Sakusen is armed; before that only to the human's Yozakura, launched from its own I-400 (both known by unit ID),
+// against a city of the continental United States (that first strike arms it). The effect is in CvWW2Plague.cpp (doWW2BioAttackEffect).
+bool CvUnit::canWW2BioAttack(const CvPlot* pPlot) const
+{
+	if (getDomainType() != DOMAIN_AIR || isMadeAttack() || getWW2BiohazardPromotion() == NO_PROMOTION || !isHasPromotion(getWW2BiohazardPromotion()))
+	{
+		return false;
+	}
+	return (hasWW2PlagueWeapon(getTeam()) || isWW2PxLaunchReady(this));
+}
+
+bool CvUnit::canWW2BioAttackAt(const CvPlot* pPlot, int iX, int iY) const
+{
+	if (!canWW2BioAttack(pPlot))
+	{
+		return false;
+	}
+	CvPlot* pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (pTargetPlot == NULL || pTargetPlot->getPlotCity() == NULL)
+	{
+		return false;
+	}
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iX, iY) > airRange())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isVisible(getTeam(), false) || !atWar(pTargetPlot->getTeam(), getTeam()))
+	{
+		return false;
+	}
+	if (!hasWW2PlagueWeapon(getTeam()) && !isWW2PxMainlandCity(pTargetPlot->getPlotCity(), false))
+	{
+		return false; // the Yozakura's first strike must hit the continental United States
+	}
+	return true;
+}
+
+bool CvUnit::ww2BioAttack(int iX, int iY)
+{
+	if (!canWW2BioAttackAt(plot(), iX, iY))
+	{
+		return false;
+	}
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	recordWW2RadarContact(this, pPlot);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+	doWW2BioAttackEffect(this, pPlot->getPlotCity());
+	setReconPlot(pPlot);
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	if (pPlot->isActiveVisible(false))
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRBOMB);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+		kAirMission.setDamage(BATTLE_UNIT_DEFENDER, 0);
+		kAirMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+		kAirMission.setPlot(pPlot);
+		kAirMission.setMissionTime(GC.getMissionInfo((MissionTypes)MISSION_AIRBOMB).getTime() * gDLL->getSecsPerTurn());
+		gDLL->getEntityIFace()->AddMission(&kAirMission);
+	}
+	if (isSuicide())
+	{
+		kill(true);
+	}
+	return true;
 }

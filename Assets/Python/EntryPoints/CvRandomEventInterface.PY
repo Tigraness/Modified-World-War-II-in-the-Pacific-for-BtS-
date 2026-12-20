@@ -10,6 +10,7 @@
 # No other modules should import this
 #
 import CvUtil
+import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
 from CvPythonExtensions import *
 
 gc = CyGlobalContext()
@@ -7893,6 +7894,10 @@ def canTriggerJapaneseSurrender(argsList):
 	if gc.getGame().getGameTurn() < 110:
 		return false
 
+	# Build 30: never again once Japan has refused (the trigger is not recurring either)
+	if WW2Surrender.isRegime():
+		return false
+
 	# Japan cannot control Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, or Pearl Harbor
 	if (gc.getMap().plot(55,68).getPlotCity().getOwner() == 0) or (gc.getMap().plot(68,67).getPlotCity().getOwner() == 0) or (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0) or (gc.getMap().plot(49,55).getPlotCity().getOwner() == 0) or (gc.getMap().plot(26,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(17,63).getPlotCity().getOwner() == 0) or (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0) or (gc.getMap().plot(125,63).getPlotCity().getOwner() == 0):
 		return false
@@ -7908,12 +7913,9 @@ def canTriggerJapaneseSurrender(argsList):
 	if (player.getUnitClassCount(iCarrier) + player.getUnitClassCount(iCarrier2) + player.getUnitClassCount(iCarrier3) + player.getUnitClassCount(iBattleship) + player.getUnitClassCount(iBattleship2) + player.getUnitClassCount(iBattleship3)) > 5:
 		return false
 
-	# Little Boy and Fat Man
-	USplayer = gc.getPlayer(1)
-	CWplayer = gc.getPlayer(2)
-
-	iAtomicBomb = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ATOMIC')
-	if USplayer.getUnitClassCount(iAtomicBomb) + CWplayer.getUnitClassCount(iAtomicBomb) < 2:
+	# Little Boy and Fat Man. Build 30 fix: bombs built or dropped count too (a dropped bomb is used up, so
+	# counting live bombs alone stopped the event after the drops; Dec 18 2026 run: 6 dropped, 4 destroyed)
+	if WW2Surrender.countAtomicBombs() < 2:
 		return false
 
 	return true
@@ -7934,6 +7936,20 @@ def getHelpJapaneseSurrender(argsList):
 	szHelp = localText.getText("TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_1", ())
 
 	return szHelp
+
+
+def applyJapaneseRefusal(argsList):
+	'Build 30 (Tigran, 20 Dec 2026): refusing means the Kyujo incident succeeded. WW2Surrender.py has the rules.'
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	WW2Surrender.applyRefusal(kTriggeredData.ePlayer)
+
+
+def getHelpJapaneseRefusal(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	return localText.getText("TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_2", (WW2Surrender.COUP_ANARCHY_TURNS, ))
 
 
 
@@ -8280,6 +8296,40 @@ def ww2TestLendLease(iReceiver=5):
 	gc.getPlayer(WW2_LEND_LEASE_GIVER).trigger(gc.getInfoTypeForString(szTrigger))
 	return "Lend-Lease test for player %d: %s; gave help %d, refused help %d (see PythonDbg.log)" % (iReceiver, szInfo, pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_GIVE_HELP), pReceiver.AI_getMemoryCount(1, MemoryTypes.MEMORY_REFUSED_HELP))
 
+
+def ww2TestPX(iX=54, iY=90):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestPX()
+	PX Sakusen in one call (Tigran, 20 Dec; the console cannot paste). In the Japanese city at iX,iY (Harbin, 54,90,
+	unless given): gives Japan Steam Catapults and Divine Wind if missing, adds a Laboratory if missing, puts
+	PX Sakusen first in the city's build queue with all but 1 hammer done, so it completes when this turn ends.
+	Human Japan then gets the I-400 and the Yozakura off Tokyo; with Ctrl+A autoplay on before ending the turn,
+	the AI path runs (San Diego outbreak, damaged I-400 off the West Coast). Does nothing unless typed by hand."""
+	pPlot = gc.getMap().plot(iX, iY)
+	pCity = pPlot.getPlotCity()
+	if pCity.isNone():
+		return "PX test: no city at %d,%d" % (iX, iY)
+	pPlayer = gc.getPlayer(pCity.getOwner())
+	if pPlayer.getCivilizationType() != gc.getInfoTypeForString("CIVILIZATION_JAPAN"):
+		return "PX test: %s is not Japanese" % pCity.getName()
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	lDone = []
+	for szTech in ("TECH_STEAM_CATAPULTS", "TECH_DIVINE_WIND"):
+		iTech = gc.getInfoTypeForString(szTech)
+		if not pTeam.isHasTech(iTech):
+			pTeam.setHasTech(iTech, True, pCity.getOwner(), False, False)
+			lDone.append(gc.getTechInfo(iTech).getDescription())
+	iLab = gc.getCivilizationInfo(pCity.getCivilizationType()).getCivilizationBuildings(gc.getInfoTypeForString("BUILDINGCLASS_LABORATORY"))
+	if iLab >= 0 and pCity.getNumRealBuilding(iLab) == 0:
+		pCity.setNumRealBuilding(iLab, 1)
+		lDone.append("Laboratory")
+	iProject = gc.getInfoTypeForString("PROJECT_PLAGUE")
+	if pCity.getProductionProject() != iProject:
+		if not pCity.canCreate(iProject, False, False):
+			return "PX test: %s cannot build PX Sakusen (needs Chinese Manpower; built once per world; closed after August Storm). Added: %s" % (pCity.getName(), ", ".join(lDone) or "nothing")
+		pCity.pushOrder(OrderTypes.ORDER_CREATE, iProject, -1, False, False, False, True)
+		lDone.append("PX Sakusen first in the queue")
+	pCity.setProduction(max(0, pCity.getProductionNeeded() - 1))
+	return "PX test: %s finishes PX Sakusen when this turn ends. Added: %s. Japan is %s." % (pCity.getName(), ", ".join(lDone) or "nothing", pPlayer.isHuman() and "human (I-400 and Yozakura off Tokyo)" or "AI (San Diego outbreak, damaged I-400 off the West Coast)")
 
 
 ###### Magic ######

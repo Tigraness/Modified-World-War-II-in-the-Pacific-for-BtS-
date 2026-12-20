@@ -830,11 +830,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPANESE_SURRENDER</Tag>
-		<English>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</English>
-		<French>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</French>
-		<German>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</German>
-		<Italian>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</Italian>
-		<Spanish>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender.</Spanish>
+		<English>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender. And in the War Ministry, young officers were ready to stop a surrender by force.</English>
+		<French>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender. And in the War Ministry, young officers were ready to stop a surrender by force.</French>
+		<German>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender. And in the War Ministry, young officers were ready to stop a surrender by force.</German>
+		<Italian>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender. And in the War Ministry, young officers were ready to stop a surrender by force.</Italian>
+		<Spanish>[TAB]By the summer of 1945, Japan was a defeated nation. The Allies had swept the seas of the once mighty Imperial Navy, recaptured lost ground in Burma and the Philippines, and occupied strategic airfields in the Bonins and Ryukyus from which they could rain down destruction on the Home Islands. Surrender negotiations were entered into, but there was only one offer on the table: unconditional surrender. And in the War Ministry, young officers were ready to stop a surrender by force.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPANESE_SURRENDER_1</Tag>
@@ -846,11 +846,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_JAPANESE_SURRENDER_2</Tag>
-		<English>Fight to the bitter end!</English>
-		<French>Fight to the bitter end!</French>
-		<German>Fight to the bitter end!</German>
-		<Italian>Fight to the bitter end!</Italian>
-		<Spanish>Fight to the bitter end!</Spanish>
+		<English>Fight to the bitter end! (the young officers seize the Imperial Palace)</English>
+		<French>Fight to the bitter end! (the young officers seize the Imperial Palace)</French>
+		<German>Fight to the bitter end! (the young officers seize the Imperial Palace)</German>
+		<Italian>Fight to the bitter end! (the young officers seize the Imperial Palace)</Italian>
+		<Spanish>Fight to the bitter end! (the young officers seize the Imperial Palace)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_1</Tag>
@@ -859,6 +859,22 @@
 		<German>Game over!</German>
 		<Italian>Game over!</Italian>
 		<Spanish>Game over!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_2</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]Coup in Tokyo: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]Then a fanatic regime to the end of the war: [COLOR_NEGATIVE_TEXT]no research, -75%% gold[COLOR_REVERT] in every city and [COLOR_NEGATIVE_TEXT]-4 happiness[COLOR_REVERT] on the home islands.[NEWLINE]Ketsu-Go: home-island cities get [COLOR_POSITIVE_TEXT]+50%% defense and +25%% bombard defense[COLOR_REVERT].[NEWLINE]The Allies will not offer surrender again.</English>
+		<French>[COLOR_NEGATIVE_TEXT]Coup in Tokyo: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]Then a fanatic regime to the end of the war: [COLOR_NEGATIVE_TEXT]no research, -75%% gold[COLOR_REVERT] in every city and [COLOR_NEGATIVE_TEXT]-4 happiness[COLOR_REVERT] on the home islands.[NEWLINE]Ketsu-Go: home-island cities get [COLOR_POSITIVE_TEXT]+50%% defense and +25%% bombard defense[COLOR_REVERT].[NEWLINE]The Allies will not offer surrender again.</French>
+		<German>[COLOR_NEGATIVE_TEXT]Coup in Tokyo: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]Then a fanatic regime to the end of the war: [COLOR_NEGATIVE_TEXT]no research, -75%% gold[COLOR_REVERT] in every city and [COLOR_NEGATIVE_TEXT]-4 happiness[COLOR_REVERT] on the home islands.[NEWLINE]Ketsu-Go: home-island cities get [COLOR_POSITIVE_TEXT]+50%% defense and +25%% bombard defense[COLOR_REVERT].[NEWLINE]The Allies will not offer surrender again.</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Coup in Tokyo: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]Then a fanatic regime to the end of the war: [COLOR_NEGATIVE_TEXT]no research, -75%% gold[COLOR_REVERT] in every city and [COLOR_NEGATIVE_TEXT]-4 happiness[COLOR_REVERT] on the home islands.[NEWLINE]Ketsu-Go: home-island cities get [COLOR_POSITIVE_TEXT]+50%% defense and +25%% bombard defense[COLOR_REVERT].[NEWLINE]The Allies will not offer surrender again.</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Coup in Tokyo: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]Then a fanatic regime to the end of the war: [COLOR_NEGATIVE_TEXT]no research, -75%% gold[COLOR_REVERT] in every city and [COLOR_NEGATIVE_TEXT]-4 happiness[COLOR_REVERT] on the home islands.[NEWLINE]Ketsu-Go: home-island cities get [COLOR_POSITIVE_TEXT]+50%% defense and +25%% bombard defense[COLOR_REVERT].[NEWLINE]The Allies will not offer surrender again.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_JAPANESE_REFUSAL</Tag>
+		<English>[COLOR_WARNING_TEXT]Coup in Tokyo! Army fanatics have seized the Imperial Palace, and Japan fights on to the bitter end.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Coup in Tokyo! Army fanatics have seized the Imperial Palace, and Japan fights on to the bitter end.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Coup in Tokyo! Army fanatics have seized the Imperial Palace, and Japan fights on to the bitter end.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Coup in Tokyo! Army fanatics have seized the Imperial Palace, and Japan fights on to the bitter end.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Coup in Tokyo! Army fanatics have seized the Imperial Palace, and Japan fights on to the bitter end.[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_FALL_OF_HAWAII</Tag>
