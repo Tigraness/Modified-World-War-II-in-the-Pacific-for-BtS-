@@ -1706,12 +1706,26 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CvUtil.pyPrint("WW2 autorun: saved turn %d (%s)%s" % (iTurn, szWhy, szSeen))
 
 	def onGameEnd(self, argsList):
-		'Called when the game is over (a victory, or the time limit with no winner). Autorun final save: the run is saved before the launcher closes the game.'
+		'Called once when the game is over (a victory, or the time limit). Logs the winner ("WW2 game over") and the F9 Demographics, and for an autorun writes "over <turn>" and makes the final save at once.'
+		# Dec 20 2026 fix (the 19 Dec long run, Allied time victory on T216): this class had a second onGameEnd
+		# further down (build 29, the F9 Demographics at game end). Python keeps only the last method of a name, so
+		# this one never ran: no "WW2 game over" line, no "over" in autorun_status.txt and no save on game over.
+		# Both are one method now. The save is made here and not on the next update, because once the game is
+		# over the game stops sending updates (the launcher asked for a save then and got no answer in 10 minutes).
+		# The game calls this once per game, so it is one save, no loop.
 		self.parent.onGameEnd(self, argsList)
 		self.ww2LogGameOver()
+		self.ww2LogDemographics(gc.getGame().getGameTurn(), "end")
+		iTurn = gc.getGame().getGameTurn()
+		szFolder = self.szAutorunSaveFolder or self.szAutorunFolder
+		if szFolder:
+			ww2AutorunWriteStatus(szFolder, "over %d" % iTurn)
+		self.iAutorunTarget = 0
+		self.szAutorunFolder = None
 		if self.szAutorunSaveFile:
-			ww2AutorunWriteStatus(self.szAutorunSaveFolder, "over %d" % gc.getGame().getGameTurn())
-			self.szAutorunSaveDue = "over"
+			self.szAutorunSaveDue = ""
+			self.ww2AutorunSaveNow("over")
+			self.szAutorunSaveFile = "" # the run is over: no checkpoint or "asked" save after this one
 
 	def ww2LogGameOver(self):
 		'Dec 2026 (Tigran: the run summary should start with who won and how): one "WW2 game over" line in PythonDbg.log when the game ends, with the winner, the kind of victory (VICTORY_CONQUEST is the mod\'s 20-victory-city win, set in onBeginGameTurn; VICTORY_TIME the time limit, decided by CvGameUtils.calculateScore) and the victory cities each side holds, counted as those two count them. Read by tools/autorun/summarize_logs.py. Runs once per game; an error never stops the game.'
@@ -1804,11 +1818,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			import traceback
 			traceback.print_exc()
-
-	def onGameEnd(self, argsList):
-		'Build 29: the F9 Demographics once more when the game ends (see ww2LogDemographics).'
-		self.parent.onGameEnd(self, argsList)
-		self.ww2LogDemographics(gc.getGame().getGameTurn(), "end")
 
 	def ww2LogEvents(self, iGameTurn):
 		'Build 26 (Tigran: quests "never fire"): a "WW2 event" line in PythonDbg.log for every event a nation takes (the AI picks its choice itself, as a human would from the popup), with its trigger and whether it is a quest; and, on the turns the three WW2 quests can start or end, a "WW2 quest" line with the owners of the cities their conditions read and which of Japan, America and the Commonwealth have taken each quest event. Events that happened before a save was loaded are logged once as "before this session". Read only; an error never stops the turn.'

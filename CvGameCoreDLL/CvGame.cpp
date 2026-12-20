@@ -4831,6 +4831,15 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 
 		if (eNewValue == GAMESTATE_OVER)
 		{
+			// WW2 (Dec 20 2026): a game that ends while the Ctrl+A autoplay or an autorun still plays the person's
+			// nation (a victory before the target turn) gives the nations back first, as the target turn would. Before,
+			// nobody was human at that moment, so no one got the victory text or the "one more turn" choice, and
+			// the autoplay kept its target. Runs once, when the game ends; setWW2AutoPlayTurn(0) only hands back.
+			if (getWW2AutoPlayTurn() > 0)
+			{
+				setWW2AutoPlayTurn(0);
+			}
+
 			CvEventReporter::getInstance().gameEnd();
 
 			showEndGameSequence();
