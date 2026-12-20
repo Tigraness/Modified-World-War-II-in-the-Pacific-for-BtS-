@@ -6698,14 +6698,9 @@ bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 		return false;
 	}
 
-	// WWII in the Pacific+ (build 30, Tigran): a POW rushes production only in its owner's own city, and only one POW
-	// per city per turn. Like the stock rule below, only a building can be rushed (wonders too), never a unit or project.
-	bool bWW2Pow = isWW2PowLabour();
-	if (bWW2Pow && pCity->getOwnerINLINE() != getOwnerINLINE())
-	{
-		return false;
-	}
-	if (bWW2Pow && !bTestVisible && pCity->isWW2PowRushedThisTurn())
+	// WWII in the Pacific+ (build 30, Tigran: "Split them"): a POW has its own Rush Production action, so the Great
+	// Engineer's Hurry Production keeps its stock button and name.
+	if (isWW2PowLabour())
 	{
 		return false;
 	}
@@ -6726,6 +6721,67 @@ bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 	return true;
 }
 
+// WWII in the Pacific+ (build 30, Tigran): Rush Production, the Allied POW's own action (MISSION_WW2_RUSH_PRODUCTION).
+// Same as the stock hurry (buildings only, wonders too, never a unit or project; the amount is getHurryProduction),
+// but only in the POW owner's own city and only one POW per city per turn.
+bool CvUnit::canWW2RushProduction(const CvPlot* pPlot, bool bTestVisible) const
+{
+	if (isDelayedDeath() || !isWW2PowLabour())
+	{
+		return false;
+	}
+
+	if (getHurryProduction(pPlot) == 0)
+	{
+		return false;
+	}
+
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+
+	if (pCity->getProductionTurnsLeft() == 1)
+	{
+		return false;
+	}
+
+	if (!bTestVisible)
+	{
+		if (!(pCity->isProductionBuilding()) || pCity->isWW2PowRushedThisTurn())
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+bool CvUnit::ww2RushProduction()
+{
+	if (!canWW2RushProduction(plot()))
+	{
+		return false;
+	}
+
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity != NULL)
+	{
+		pCity->changeProduction(getHurryProduction(plot()));
+		pCity->setWW2PowRushedThisTurn();
+	}
+
+	if (plot()->isActiveVisible(false))
+	{
+		NotifyEntity(MISSION_WW2_RUSH_PRODUCTION);
+	}
+
+	kill(true);
+
+	return true;
+}
+
 
 bool CvUnit::hurry()
 {
@@ -6741,10 +6797,6 @@ bool CvUnit::hurry()
 	if (pCity != NULL)
 	{
 		pCity->changeProduction(getHurryProduction(plot()));
-		if (isWW2PowLabour())
-		{
-			pCity->setWW2PowRushedThisTurn();
-		}
 	}
 
 	if (plot()->isActiveVisible(false))
@@ -8325,6 +8377,7 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_WW2_LAY_MINES: // WWII in the Pacific+ (build 14)
 		case MISSION_WW2_SWEEP_MINES:
 		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
+		case MISSION_WW2_RUSH_PRODUCTION: // build 30
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//

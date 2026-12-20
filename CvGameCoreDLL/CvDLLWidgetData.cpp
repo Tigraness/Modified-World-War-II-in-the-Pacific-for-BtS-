@@ -2303,8 +2303,13 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					pSelectedUnitNode = gDLL->getInterfaceIFace()->nextSelectionListNode(pSelectedUnitNode);
 				}
 			}
-			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_HURRY)
+			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_HURRY || GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_WW2_RUSH_PRODUCTION) // build 30: POW Rush Production
 			{
+				if (pMissionCity != NULL && GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_WW2_RUSH_PRODUCTION && pMissionCity->isWW2PowRushedThisTurn())
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WW2_POW_RUSHED_THIS_TURN"));
+				}
 				if (pMissionCity != NULL)
 				{
 					if (!(pMissionCity->isProductionBuilding()))
@@ -2320,7 +2325,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						{
 							pSelectedUnit = ::getUnit(pSelectedUnitNode->m_data);
 
-							if (pSelectedUnit->canHurry(pMissionPlot, true))
+							if (pSelectedUnit->canHurry(pMissionPlot, true) || pSelectedUnit->canWW2RushProduction(pMissionPlot, true))
 							{
 								const wchar* pcKey = NULL;
 								if (NO_PROJECT != pMissionCity->getProductionProject())

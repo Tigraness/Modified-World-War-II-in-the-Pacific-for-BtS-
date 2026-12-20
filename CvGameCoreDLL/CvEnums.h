@@ -1478,6 +1478,8 @@ enum MissionTypes				// Exposed to Python
 	MISSION_WW2_SWEEP_MINES,
 	// WWII in the Pacific+ (Tigranes, build 15): Great Prophet spreads manpower
 	MISSION_WW2_ENCOURAGE_EMIGRATION,
+	// WWII in the Pacific+ (build 30): Allied POW Rush Production (keep last; CIV4MissionInfos.xml matches this order)
+	MISSION_WW2_RUSH_PRODUCTION,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

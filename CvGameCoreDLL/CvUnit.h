@@ -237,6 +237,8 @@ public:
 	int getHurryProduction(const CvPlot* pPlot) const;																						// Exposed to Python
 	bool canHurry(const CvPlot* pPlot, bool bTestVisible = false) const;													// Exposed to Python
 	bool isWW2PowLabour() const; // WWII in the Pacific+ (build 30): Allied POW, rushes production once per city per turn
+	bool canWW2RushProduction(const CvPlot* pPlot, bool bTestVisible = false) const; // build 30: the POW's own action
+	bool ww2RushProduction();
 	bool hurry();
 
 	int getTradeGold(const CvPlot* pPlot) const;																									// Exposed to Python

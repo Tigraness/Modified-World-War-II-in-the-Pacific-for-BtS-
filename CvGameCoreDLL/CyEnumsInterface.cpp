@@ -1083,6 +1083,7 @@ void CyEnumsPythonInterface()
 		.value("MISSION_WW2_LAY_MINES", MISSION_WW2_LAY_MINES)
 		.value("MISSION_WW2_SWEEP_MINES", MISSION_WW2_SWEEP_MINES)
 		.value("MISSION_WW2_ENCOURAGE_EMIGRATION", MISSION_WW2_ENCOURAGE_EMIGRATION)
+		.value("MISSION_WW2_RUSH_PRODUCTION", MISSION_WW2_RUSH_PRODUCTION)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

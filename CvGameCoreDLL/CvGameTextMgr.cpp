@@ -5428,7 +5428,15 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	if ((GC.getUnitInfo(eUnit).getBaseHurry() > 0) || (GC.getUnitInfo(eUnit).getHurryMultiplier() > 0))
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_HURRY_PRODUCTION"));
+		// WWII in the Pacific+ (build 30): the Allied POW's hurry is its own Rush Production action
+		if (GC.getUnitInfo(eUnit).getUnitClassType() == (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_POW", true))
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WW2_RUSH_PRODUCTION"));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_HURRY_PRODUCTION"));
+		}
 	}
 
 	if ((GC.getUnitInfo(eUnit).getBaseTrade() > 0) || (GC.getUnitInfo(eUnit).getTradeMultiplier() > 0))

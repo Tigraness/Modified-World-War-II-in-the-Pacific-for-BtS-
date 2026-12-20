@@ -11034,9 +11034,9 @@ bool CvUnitAI::AI_ww2PowRush()
 		return false;
 	}
 
-	if (canHurry(plot()))
+	if (canWW2RushProduction(plot()))
 	{
-		getGroup()->pushMission(MISSION_HURRY);
+		getGroup()->pushMission(MISSION_WW2_RUSH_PRODUCTION);
 		return true;
 	}
 
