@@ -39,5 +39,38 @@
 			<CreateSound/>
 			<MovieDefineTag>ART_DEF_MOVIE_MANHATTAN_PROJECT</MovieDefineTag>
 		</ProjectInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 30): Plague, the bioweapon world project. Costs what the Manhattan Project costs; Horses speed it up the way Nuclear Fuel speeds the Manhattan Project (Units 731 and 100 bred plague and glanders using horses); needs Divine Wind (only Japan can get it); only in a city with Chinese Manpower (checked in the DLL, CvWW2Plague.cpp). One per world. -->
+		<ProjectInfo>
+			<Type>PROJECT_PLAGUE</Type>
+			<Description>TXT_KEY_PROJECT_PLAGUE</Description>
+			<Civilopedia>TXT_KEY_PROJECT_PLAGUE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_PLAGUE_STRATEGY</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>TECH_DIVINE_WIND</TechPrereq>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>1</iMaxTeamInstances>
+			<iCost>3000</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>0</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<Button>Art/Interface/Buttons/Buildings/Plague.dds</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_HORSE</BonusType>
+					<iProductonModifier>100</iProductonModifier>
+				</BonusProductionModifier>
+			</BonusProductionModifiers>
+			<CreateSound>AS2D_PLAGUE</CreateSound>
+			<MovieDefineTag/>
+		</ProjectInfo>
 	</ProjectInfos>
 </Civ4ProjectInfo>

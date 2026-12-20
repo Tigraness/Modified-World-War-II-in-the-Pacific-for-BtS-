@@ -166,6 +166,30 @@
 		<DefineName>WW2_BIOHAZARD_POP_LOSS_BONUS</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 30): Plague project. Percent chance that a raid by a Biohazard bomber of the nation that built it starts the plague in the enemy city (CvWW2Plague.cpp). Every such raid also hurts the troops in the city. -->
+	<Define>
+		<DefineName>WW2_PLAGUE_RAID_CHANCE</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<!-- Plague: the city owner's best defender in an infected city never drops below this percent of health from the plague. -->
+	<Define>
+		<DefineName>WW2_PLAGUE_DEFENDER_MIN_HEALTH</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<!-- Plague: turns of immunity after an outbreak ends (as in Dawn of Civilization). -->
+	<Define>
+		<DefineName>WW2_PLAGUE_IMMUNITY_TURNS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- Plague: where it breaks out when the project is built (San Diego, 164,74), if an enemy of the builder holds the city; otherwise in the biggest city of the builder's most dangerous enemy. -->
+	<Define>
+		<DefineName>WW2_PLAGUE_START_X</DefineName>
+		<iDefineIntVal>164</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PLAGUE_START_Y</DefineName>
+		<iDefineIntVal>74</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): Firebombing promotion (America, Heavy Bomber class = B-29): extra percent chance of civilian losses on any city raid. -->
 	<Define>
 		<DefineName>WW2_FIREBOMB_POP_LOSS_BONUS</DefineName>
