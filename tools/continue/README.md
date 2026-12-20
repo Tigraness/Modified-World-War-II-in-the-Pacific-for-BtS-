@@ -12,7 +12,8 @@ else. Run it again if the mod folder ever moves.
 Double-click the icon.
 
 - It picks the newest save in `Saves\single\auto` whose header names this mod. Autosaves of other
-  mods and of the plain game are skipped, and so are autosaves written during one of Claude's autoruns.
+  mods and of the plain game are skipped, and so are autosaves written during one of Claude's autoruns,
+  unless there is no autosave from your own play: then the newest autorun autosave loads (a box says so first).
 - It loads that save the same way as double-clicking a save of this mod (`tools\autorun\Open-Save.ps1`):
   the game starts with the mod, the one-button menu is pressed for you, and the save loads. No autoplay.
 - If Civilization IV is already running, or an autorun is starting, it shows a short message and does nothing.

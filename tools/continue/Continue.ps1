@@ -113,21 +113,29 @@ try {
     $windows = @(Get-AutorunWindows $KeepDir)
     $saves = @(Get-ChildItem -LiteralPath $AutoDir -Filter '*.CivBeyondSwordSave' -File -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending)
-    $pick = $null; $skipped = @()
+    # 20 Dec 2026 (Tigran: "Yes"): with no autosave from his own play, the newest autosave of an autorun
+    # is loaded instead of the main menu ($autorunPick), and a box says so first
+    $pick = $null; $autorunPick = $null; $skipped = @()
     foreach ($s in $saves) {
         $inRun = $false
         foreach ($w in $windows) { if ($s.LastWriteTime -ge $w.From -and $s.LastWriteTime -le $w.To) { $inRun = $true; break } }
-        if ($inRun) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (made during one of Claude's autoruns)"; continue }
         $ours = $false
         try { $ours = Test-OurSave $s.FullName $ModName } catch { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (could not be read)"; continue }
         if (-not $ours) { $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (another mod or the plain game)"; continue }
+        if ($inRun) {
+            $skipped += "$($s.Name), $($s.LastWriteTime.ToString('MMM d HH:mm')) (made during one of Claude's autoruns)"
+            if (-not $autorunPick) { $autorunPick = $s }
+            continue
+        }
         $pick = $s; break
     }
+    $fromAutorun = $false
+    if (-not $pick -and $autorunPick) { $pick = $autorunPick; $fromAutorun = $true }
 
     if ($List) {
         Write-Host "Autosave folder: $AutoDir ($($saves.Count) autosaves)"
         foreach ($k in $skipped) { Write-Host "  skipped: $k" }
-        if ($pick) { Write-Host ("Would load: {0} ({1:yyyy-MM-dd HH:mm})" -f $pick.Name, $pick.LastWriteTime) }
+        if ($pick) { Write-Host ("Would load: {0} ({1:yyyy-MM-dd HH:mm}){2}" -f $pick.Name, $pick.LastWriteTime, $(if ($fromAutorun) { ", an autorun's autosave: none from your own play" } else { '' })) }
         else { Write-Host "No autosave of $ModName found: Continue would start the mod's main menu." }
         return
     }
@@ -150,6 +158,10 @@ try {
     # --- 4. load it, or 5. start the mod --------------------------------------------------------------
     if ($pick) {
         if (-not (Test-Path -LiteralPath $OpenSave)) { throw "Not found: $OpenSave" }
+        if ($fromAutorun) {
+            Show-Message ("There is no autosave from your own play of $ModName yet, so the newest autosave of one of Claude's autoruns will load:`n`n" +
+                $pick.Name + ", " + $pick.LastWriteTime.ToString('MMM d HH:mm'))
+        }
         & $OpenSave -Save $pick.FullName
     } else {
         if (-not (Test-Path -LiteralPath $Exe)) { throw "Civ4BeyondSword.exe not found in $BtsDir" }
