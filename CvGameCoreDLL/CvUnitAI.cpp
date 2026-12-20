@@ -104,6 +104,26 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	}
 }
 
+// WWII in the Pacific+ (build 30): the sea a ship is on. A ship in port stands on the city's land tile, so its
+// area() is the island or continent, not the sea, and "is that port on my sea?" asked with isAdjacentToArea(area())
+// said no for every other port (the build 30 long run: the Pearl Harbor forward shuttle never sailed, its 3 Liberty
+// ships sat loaded in port from turn 39 to 215, and "empty hull sent" never fired). At sea it is the tile's own area,
+// in port the largest sea next to the city (the same rule as ww2SeaArea in CvWW2TaskForce.cpp). Cost: a few reads.
+static int ww2ShipSea(const CvUnit* pUnit)
+{
+	CvPlot* pPlot = pUnit->plot();
+	if (pPlot == NULL)
+	{
+		return -1;
+	}
+	if (pPlot->isWater())
+	{
+		return pPlot->getArea();
+	}
+	CvArea* pWater = pPlot->waterArea();
+	return (pWater != NULL) ? pWater->getID() : -1;
+}
+
 // WWII in the Pacific+ (build 27d): this AI transport found no landing target this turn
 bool CvUnitAI::AI_ww2NoTargetThisTurn() const
 {
@@ -5883,9 +5903,13 @@ void CvUnitAI::AI_assaultSeaMove()
 					int iLoopCity;
 					for (CvCity* pLoopCity = kOwner.firstCity(&iLoopCity); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoopCity))
 					{
-						if (pLoopCity->plot() == plot() || !pLoopCity->plot()->isAdjacentToArea(area()))
+						if (pLoopCity->plot() == plot() || !pLoopCity->plot()->isAdjacentToArea(ww2ShipSea(this))) // build 30: the sea, not the port's island
 						{
 							continue;
+						}
+						if (bWW2US && kOwner.AI_ww2IsUSMainland(pLoopCity))
+						{
+							continue; // build 30: front Liberty ships stay west of the hub (build 27d); the shuttles serve the mainland
 						}
 						CvPlot* pPortPlot = pLoopCity->plot();
 						int iWaiting = pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getOwnerINLINE()) + pPortPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK, -1, getOwnerINLINE());
@@ -5911,7 +5935,7 @@ void CvUnitAI::AI_assaultSeaMove()
 						// build 22: no port with troops short of hulls: the AI US hull goes to the front port, where
 						// landing troops are airlifted to and the invasion gathers (unless it is there already)
 						CvCity* pFront = kOwner.AI_ww2FrontStaging();
-						if (pFront != NULL && pFront->plot() != plot() && pFront->plot()->isAdjacentToArea(area()))
+						if (pFront != NULL && pFront->plot() != plot() && pFront->plot()->isAdjacentToArea(ww2ShipSea(this))) // build 30: the sea
 						{
 							pBestPort = pFront;
 							iBestValue = -1; // -1 in the log: sent to the front port
@@ -18242,7 +18266,7 @@ bool CvUnitAI::AI_ww2FleetSortie()
 		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
 		{
 			CvPlot* pCityPlot = pLoopCity->plot();
-			if (atPlot(pCityPlot) || !pCityPlot->isAdjacentToArea(area()))
+			if (atPlot(pCityPlot) || !pCityPlot->isAdjacentToArea(ww2ShipSea(this))) // build 30: the sea, also from a port
 			{
 				continue;
 			}
@@ -18276,7 +18300,7 @@ bool CvUnitAI::AI_ww2FleetSortie()
 			for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
 			{
 				CvPlot* pCityPlot = pLoopCity->plot();
-				if (!pCityPlot->isAdjacentToArea(area()) || !pCityPlot->isRevealed(getTeam(), false))
+				if (!pCityPlot->isAdjacentToArea(ww2ShipSea(this)) || !pCityPlot->isRevealed(getTeam(), false)) // build 30: the sea
 				{
 					continue;
 				}
@@ -21563,7 +21587,7 @@ bool CvUnitAI::AI_ww2EscortToStaging()
 		}
 		return false;
 	}
-	if (!plot()->isCity() || plot()->getOwnerINLINE() != getOwnerINLINE() || !pFrontPlot->isAdjacentToArea(area()))
+	if (!plot()->isCity() || plot()->getOwnerINLINE() != getOwnerINLINE() || !pFrontPlot->isAdjacentToArea(ww2ShipSea(this))) // build 30: in port, the sea
 	{
 		return false;
 	}

@@ -4926,8 +4926,11 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 		return false;
 	}
 	CvCity* pFront = kPlayer.AI_ww2FrontStaging();
+	// build 30: the sea this ship is on (ww2SeaArea). With area() the ship in Pearl Harbor asked whether the front port is
+	// next to Oahu, so it never had a front port: in the build 30 long run the 3 forward shuttles sat loaded in Pearl
+	// Harbor from turn 39-45 to 215 and "forward sails to" was never logged.
 	if (pFront != NULL && (pFront == pHub || pFront->getOwnerINLINE() != getOwnerINLINE() || kPlayer.AI_ww2IsUSMainland(pFront)
-		|| !pFront->plot()->isAdjacentToArea(area())))
+		|| !pFront->plot()->isAdjacentToArea(ww2SeaArea(plot()))))
 	{
 		pFront = NULL;
 	}
@@ -4960,11 +4963,32 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 		return true;
 	}
 
+	// build 30: troops board a forward shuttle in the hub by themselves (AI_ww2BoardWaitingTransport). If it cannot sail
+	// (no front port, or no way there) for WW2_AI_STUCK_TRANSPORT_TURNS (5) turns, it puts them ashore again, so they are
+	// free for other ships; the stuck-transport rule leaves shuttles alone and works only at sea. Bounded: at most one
+	// unload per 5 turns per ship, and the unloaded troops end their turn.
+	int iStuckTurns = std::max(1, GC.getDefineINT("WW2_AI_STUCK_TRANSPORT_TURNS"));
 	if (pHere == pHub)
 	{
 		if (pFront == NULL)
 		{
-			m_iWW2GatherTurn = -1;
+			if (hasCargo())
+			{
+				if (m_iWW2GatherTurn < 0)
+				{
+					m_iWW2GatherTurn = iTurn;
+				}
+				else if (iTurn - m_iWW2GatherTurn >= iStuckTurns)
+				{
+					int iUnloaded = ww2UnloadLandCargo(this);
+					m_iWW2GatherTurn = -1;
+					ww2ShuttleLog(this, "forward has no front port, unloaded in", pHub, iUnloaded);
+				}
+			}
+			else
+			{
+				m_iWW2GatherTurn = -1;
+			}
 			getGroup()->pushMission(MISSION_SKIP);
 			return true;
 		}
@@ -5024,6 +5048,13 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 			ww2ShuttleLog(this, "forward sails to", pFront, iAboard);
 			getGroup()->pushMission(MISSION_MOVE_TO, pFront->getX_INLINE(), pFront->getY_INLINE());
 			return true;
+		}
+		if (iAboard > 0 && iTurn - m_iWW2GatherTurn >= iStuckTurns)
+		{
+			// build 30: loaded and ready, but no way to the front port for 5 turns
+			int iUnloaded = ww2UnloadLandCargo(this);
+			m_iWW2GatherTurn = -1;
+			ww2ShuttleLog(this, "forward has no way to the front port, unloaded in", pHub, iUnloaded);
 		}
 		getGroup()->pushMission(MISSION_SKIP);
 		return true;
