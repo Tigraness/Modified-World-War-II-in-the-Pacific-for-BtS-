@@ -1713,11 +1713,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_RIVALRY_HELP_SUBS</Tag>
-		<English>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</English>
-		<French>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</French>
-		<German>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</German>
-		<Italian>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</Italian>
-		<Spanish>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard. Divine Wind as with the other choice.</Spanish>
+		<English>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard.</English>
+		<French>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard.</French>
+		<German>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard.</German>
+		<Italian>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard.</Italian>
+		<Spanish>%s1 at Tokyo, each with a Ko-hyoteki midget submarine aboard.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_RIVALRY_ARRIVED</Tag>
@@ -1750,5 +1750,29 @@
 		<German>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</German>
 		<Italian>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</Italian>
 		<Spanish>Kamikaze! %s1 of %s2 is sunk by a special attack, with %d3 planes aboard.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_DIVINE_WIND_HELP</Tag>
+		<English>Japan learns the Divine Wind technology: Kamikaze planes, the Banzai promotion for planes and infantry, and the Fanaticism civic. With Self-Propelled Artillery it also opens the Fukkaku Garrison, and with Steam Catapults the PX Sakusen project.</English>
+		<French>Japan learns the Divine Wind technology: Kamikaze planes, the Banzai promotion for planes and infantry, and the Fanaticism civic. With Self-Propelled Artillery it also opens the Fukkaku Garrison, and with Steam Catapults the PX Sakusen project.</French>
+		<German>Japan learns the Divine Wind technology: Kamikaze planes, the Banzai promotion for planes and infantry, and the Fanaticism civic. With Self-Propelled Artillery it also opens the Fukkaku Garrison, and with Steam Catapults the PX Sakusen project.</German>
+		<Italian>Japan learns the Divine Wind technology: Kamikaze planes, the Banzai promotion for planes and infantry, and the Fanaticism civic. With Self-Propelled Artillery it also opens the Fukkaku Garrison, and with Steam Catapults the PX Sakusen project.</Italian>
+		<Spanish>Japan learns the Divine Wind technology: Kamikaze planes, the Banzai promotion for planes and infantry, and the Fanaticism civic. With Self-Propelled Artillery it also opens the Fukkaku Garrison, and with Steam Catapults the PX Sakusen project.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_HELP_NEXT_TO_TOKYO</Tag>
+		<English>%s1 next to Tokyo.</English>
+		<French>%s1 next to Tokyo.</French>
+		<German>%s1 next to Tokyo.</German>
+		<Italian>%s1 next to Tokyo.</Italian>
+		<Spanish>%s1 next to Tokyo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_DIVINE_WIND_KNOWN</Tag>
+		<English>Japan already knows the Divine Wind technology, so this changes nothing.</English>
+		<French>Japan already knows the Divine Wind technology, so this changes nothing.</French>
+		<German>Japan already knows the Divine Wind technology, so this changes nothing.</German>
+		<Italian>Japan already knows the Divine Wind technology, so this changes nothing.</Italian>
+		<Spanish>Japan already knows the Divine Wind technology, so this changes nothing.</Spanish>
 	</TEXT>
 </Civ4GameText>

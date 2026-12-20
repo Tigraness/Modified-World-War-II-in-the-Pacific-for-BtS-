@@ -9582,10 +9582,45 @@ def applyHI2Navy(argsList):
 	ww2NavyHI(argsList[1].ePlayer, 3, "Home Islands 2 (Okinawa), Navy choice")
 
 def getHelpHI1Navy(argsList):
-	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 2)]),))
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 2)]),)) + ww2DivineWindHelpLine(argsList[1].ePlayer)
 
 def getHelpHI2Navy(argsList):
-	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 3)]),))
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 3)]),)) + ww2DivineWindHelpLine(argsList[1].ePlayer)
+
+## Build 30 (Tigran, 20 Dec: "it requires good in game explanation: Like Japan gets Devine Wind tech"): what the
+## Divine Wind, Home Islands and X-Day events give, in the popup. No random numbers here (the popup is drawn
+## before the choice).
+
+def ww2DivineWindHelpLine(iPlayer):
+	'A new line naming what Divine Wind brings, or nothing if Japan has it already.'
+	iTech = gc.getInfoTypeForString('TECH_DIVINE_WIND')
+	if iTech < 0 or gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(iTech):
+		return ""
+	return "\n" + localText.getText("TXT_KEY_WW2_DIVINE_WIND_HELP", ())
+
+def getHelpDivineWind(argsList):
+	szLine = ww2DivineWindHelpLine(argsList[1].ePlayer)
+	if szLine == "":
+		return localText.getText("TXT_KEY_WW2_DIVINE_WIND_KNOWN", ())
+	return szLine[1:]
+
+def ww2TokyoHelp(iPlayer, iCount):
+	pPlot = gc.getMap().plot(tWW2Tokyo[0], tWW2Tokyo[1])
+	szUnits = ww2RivalryUnits([(ww2JapaneseInfantry(iPlayer), iCount)])
+	if pPlot.isCity():
+		return localText.getText("TXT_KEY_WW2_RIVALRY_HELP", (szUnits, pPlot.getPlotCity().getName()))
+	return localText.getText("TXT_KEY_WW2_HELP_NEXT_TO_TOKYO", (szUnits,))
+
+def getHelpHI1(argsList):
+	return ww2TokyoHelp(argsList[1].ePlayer, 4) + ww2DivineWindHelpLine(argsList[1].ePlayer)
+
+def getHelpHI2(argsList):
+	return ww2TokyoHelp(argsList[1].ePlayer, 6) + ww2DivineWindHelpLine(argsList[1].ePlayer)
+
+def getHelpJapanXDay(argsList):
+	# applyJapanXDay places them on 65,79, the tile next to Tokyo
+	szUnits = ww2RivalryUnits([(ww2JapaneseInfantry(argsList[1].ePlayer), 10)])
+	return localText.getText("TXT_KEY_WW2_HELP_NEXT_TO_TOKYO", (szUnits,)) + ww2DivineWindHelpLine(argsList[1].ePlayer)
 
 ## 1943: Absolute National Defense Zone (turn 65, Late September 1943; the Imperial conference of 30 September 1943) ##
 
