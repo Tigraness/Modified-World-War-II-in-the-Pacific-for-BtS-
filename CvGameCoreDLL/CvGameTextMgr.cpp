@@ -10060,7 +10060,9 @@ void CvGameTextMgr::buildImprovementString(CvWStringBuffer &szBuffer, TechTypes 
 	}
 	else
 	{
-		if (GC.getBuildInfo((BuildTypes) iImprovement).getTechPrereq() == eTech)
+		// WW2 build 30: a build whose own prereq is a repeating tech (Offshore Platform needs Future Tech) can
+		// never be built, because a repeating tech never counts as known for it, so its tech help no longer offers it.
+		if (GC.getBuildInfo((BuildTypes) iImprovement).getTechPrereq() == eTech && !GC.getTechInfo(eTech).isRepeat())
 		{
 			bTechFound = true;
 		}
