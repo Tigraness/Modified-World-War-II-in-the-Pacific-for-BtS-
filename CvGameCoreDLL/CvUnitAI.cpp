@@ -6345,9 +6345,44 @@ void CvUnitAI::AI_assaultSeaMove()
 }
 
 
+// WWII in the Pacific+ (build 30): true if any unit in the game can found a city. In this mod none can, so a
+// settler ship has nothing to carry. Worked out once per game session (a pass over the unit types).
+static bool ww2AnyFounderUnit()
+{
+	static int s_iAny = -1;
+	if (s_iAny < 0)
+	{
+		s_iAny = 0;
+		for (int iU = 0; iU < GC.getNumUnitInfos(); iU++)
+		{
+			if (GC.getUnitInfo((UnitTypes)iU).isFound())
+			{
+				s_iAny = 1;
+				break;
+			}
+		}
+	}
+	return (s_iAny == 1);
+}
+
 void CvUnitAI::AI_settlerSeaMove()
 {
 	PROFILE_FUNC();
+
+	// WWII in the Pacific+ (build 30): no unit can found a city here, so a settler ship becomes a troop ship. The stock
+	// early-game rule "every sea needs a settler ship" (CvCityAI) kept firing all game: in the build 30 long run the US
+	// trained 23 of its 45 Liberty ships as settler ships, the Commonwealth 39 of 73 Transports, the Dutch 20 of 23,
+	// and none of them ever carried troops. One line in WW2_Transports.log per ship. Cost: one cached check.
+	if (!ww2AnyFounderUnit() && getUnitAICargo(UNITAI_SETTLE) == 0 && cargoSpace() > 0 && domainCargo() == DOMAIN_LAND)
+	{
+		CvString szLine;
+		szLine.Format("turn %d player %d settler ship %d (%S) at %d,%d becomes a troop ship, cargo %d of %d\n", GC.getGameINLINE().getGameTurn(),
+			getOwnerINLINE(), getID(), getName().GetCString(), getX_INLINE(), getY_INLINE(), getCargo(), cargoSpace());
+		gDLL->logMsg("WW2_Transports.log", szLine);
+		AI_setUnitAIType(UNITAI_ASSAULT_SEA);
+		AI_assaultSeaMove();
+		return;
+	}
 	
 	bool bEmpty = !getGroup()->hasCargo();
 	if (bEmpty)

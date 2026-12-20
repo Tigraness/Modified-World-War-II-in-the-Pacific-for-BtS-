@@ -593,6 +593,27 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 }
 
 
+// WWII in the Pacific+ (build 30): true if any unit in the game can found a city. None can in this mod, so the stock
+// rules that train a settler ship for every sea (they fire while no city site is left, i.e. all game here) are off.
+// Worked out once per game session. Ships already built as settler ships become troop ships (CvUnitAI::AI_settlerSeaMove).
+static bool ww2CityAnyFounderUnit()
+{
+	static int s_iAny = -1;
+	if (s_iAny < 0)
+	{
+		s_iAny = 0;
+		for (int iU = 0; iU < GC.getNumUnitInfos(); iU++)
+		{
+			if (GC.getUnitInfo((UnitTypes)iU).isFound())
+			{
+				s_iAny = 1;
+				break;
+			}
+		}
+	}
+	return (s_iAny == 1);
+}
+
 // WW2 build 19 (island hopping phase 1): Logs/WW2_Production.log, written only for the AI of the USA, the
 // Commonwealth and the Netherlands (players 1, 2, 4) and only when logging is on in CivilizationIV.ini. One line
 // each time one of their cities picks a new build: the build, the unit-cost share (with and without capital-ship
@@ -1235,7 +1256,7 @@ void CvCityAI::AI_chooseProduction()
 						return;
 					}
 				}
-				if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) == 0)
+				if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) == 0 && ww2CityAnyFounderUnit()) // build 30: no settler ships without settlers
 				{
 					if (AI_chooseUnit(UNITAI_SETTLER_SEA))
 					{
@@ -1524,7 +1545,7 @@ void CvCityAI::AI_chooseProduction()
 				iSettlerSeaNeeded = std::min(1, iSettlerSeaNeeded);
 			}
 			
-			if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) < iSettlerSeaNeeded)
+			if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) < iSettlerSeaNeeded && ww2CityAnyFounderUnit()) // build 30
 			{
 				if (AI_chooseUnit(UNITAI_SETTLER_SEA))
 				{
