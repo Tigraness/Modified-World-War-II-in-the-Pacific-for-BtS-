@@ -15,8 +15,10 @@ Double-click the icon.
   mods and of the plain game are skipped, and so are autosaves written during one of Claude's autoruns,
   unless there is no autosave from your own play: then the final save of the newest autorun
   (Saves\single\Claude\Autoruns\Claude Autorun ...) loads, after a box that says so.
-- It loads that save the same way as double-clicking a save of this mod (`tools\autorun\Open-Save.ps1`):
+- It loads that save the way a double-clicked save of this mod loads (`tools\autorun\Open-Save.ps1`):
   the game starts with the mod, the one-button menu is pressed for you, and the save loads. No autoplay.
+  Once the game is past that menu the script leaves its window alone, so the full-screen game keeps the
+  focus while it loads. Please don't switch windows until the map shows. Each step goes to `Logs\continue.log`.
 - If Civilization IV is already running, or an autorun is starting, it shows a short message and does nothing.
 - If the mod has no autosave yet, it says so and starts the mod at its main menu.
 - Full screen: if an autorun was cut off and left `CivilizationIV.ini` in window mode, the ini is put back
