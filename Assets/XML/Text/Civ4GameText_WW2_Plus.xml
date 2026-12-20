@@ -1523,4 +1523,12 @@
 		<Italian>Manila is liberated by the Allies.</Italian>
 		<Spanish>Manila is liberated by the Allies.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MACARTHUR_ARRIVES</Tag>
+		<English>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</English>
+		<French>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</French>
+		<German>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</German>
+		<Italian>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</Italian>
+		<Spanish>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</Spanish>
+	</TEXT>
 </Civ4GameText>

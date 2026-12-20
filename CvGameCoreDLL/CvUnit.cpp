@@ -677,7 +677,24 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
 	}
 
-	if (isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())))
+	// build 30 (Tigran, in game T22: "McArthur would argue he is a self made man ... come up with different notification
+	// message"): MacArthur is a one-per-game unit, so the stock "<leader> has created <unit>!" line for world units fired
+	// when Python placed him. He gets his own line instead (to every player and the replay); his later moves use setXY,
+	// not init, so they never show a "created" line.
+	if (getUnitType() == getWW2MacArthurType())
+	{
+		CvCity* pWW2City = plot()->getPlotCity();
+		szBuffer = gDLL->getText("TXT_KEY_WW2_MACARTHUR_ARRIVES", (pWW2City != NULL) ? pWW2City->getNameKey() : L"the Philippines");
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive())
+			{
+				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+			}
+		}
+		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getOwnerINLINE(), szBuffer, getX_INLINE(), getY_INLINE(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
+	}
+	else if (isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())))
 	{
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
