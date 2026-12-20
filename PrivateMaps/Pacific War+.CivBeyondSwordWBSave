@@ -56534,6 +56534,14 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
+		UnitType=UNIT_LIGHT_CARRIER, UnitOwner=0
+		UnitName=Akitsu Maru
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_YAMATO, UnitOwner=0
 		UnitName=IJN Yamato
 		Damage=0
