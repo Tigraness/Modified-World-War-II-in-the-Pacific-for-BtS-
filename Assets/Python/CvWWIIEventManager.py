@@ -2417,7 +2417,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		lCities = []
 		(pCity, iter) = pUSSR.firstCity(False)
 		while pCity:
-			if pCity.getOriginalOwner() != 5 and pCity.isHasReligion(iChinese) and (pCity.getX(), pCity.getY()) not in lKeep:
+			# a city the USSR held at the start has itself as original owner and no previous owner (the map sets neither)
+			if pCity.getOriginalOwner() != 5 and pCity.getPreviousOwner() not in (-1, 5) and pCity.isHasReligion(iChinese) and (pCity.getX(), pCity.getY()) not in lKeep:
 				lCities.append((pCity.getX(), pCity.getY()))
 			(pCity, iter) = pUSSR.nextCity(iter, False)
 		if not lCities:
