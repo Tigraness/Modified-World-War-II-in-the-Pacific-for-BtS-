@@ -679,6 +679,7 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 		case MISSION_WW2_SWEEP_MINES:
 		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		case MISSION_WW2_RUSH_PRODUCTION: // build 30
+		case MISSION_WW2_BIO_ATTACK: // build 30
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -1099,6 +1100,13 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 			}
 			break;
 
+		case MISSION_WW2_BIO_ATTACK: // build 30: PX Sakusen
+			if (pLoopUnit->canWW2BioAttackAt(pPlot, iData1, iData2))
+			{
+				return true;
+			}
+			break;
+
 		case MISSION_PRODUCTION_AIRBOMB:
 			if (pLoopUnit->canAirBomb5At(pPlot, iData1, iData2))
 			{
@@ -1281,6 +1289,7 @@ void CvSelectionGroup::startMission()
 		case MISSION_WW2_SWEEP_MINES:
 		case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 		case MISSION_WW2_RUSH_PRODUCTION: // build 30
+		case MISSION_WW2_BIO_ATTACK: // build 30
 		//Hangar Airbomb START//
 		case MISSION_HANGAR_AIRBOMB:
 		//Hangar Airbomb END//
@@ -1606,6 +1615,14 @@ void CvSelectionGroup::startMission()
 					}
 					break;
 
+				case MISSION_WW2_BIO_ATTACK: // build 30: PX Sakusen
+					if (pLoopUnit->ww2BioAttack(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+						pLoopUnit->loseWW2Surprise();
+					}
+					break;
+
 				case MISSION_PRODUCTION_AIRBOMB:
 					if (pLoopUnit->airBomb5(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 					{
@@ -1883,6 +1900,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 				case MISSION_WW2_SWEEP_MINES:
 				case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 				case MISSION_WW2_RUSH_PRODUCTION: // build 30
+				case MISSION_WW2_BIO_ATTACK: // build 30
 				//Hangar Airbomb START//
 				case MISSION_HANGAR_AIRBOMB:
 				//Hangar Airbomb END//
@@ -1990,6 +2008,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 			case MISSION_WW2_SWEEP_MINES:
 			case MISSION_WW2_ENCOURAGE_EMIGRATION: // build 15
 			case MISSION_WW2_RUSH_PRODUCTION: // build 30
+			case MISSION_WW2_BIO_ATTACK: // build 30
 			//Hangar Airbomb START//
 			case MISSION_HANGAR_AIRBOMB:
 			//Hangar Airbomb END//
@@ -2368,6 +2387,13 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 			break;
 
 		// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+		case INTERFACEMODE_WW2_BIO_ATTACK: // build 30: PX Sakusen
+			if (pLoopUnit->canWW2BioAttack(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+
 		case INTERFACEMODE_WW2_LAY_MINES:
 			// build 30: a ship shows the button only where it can lay a mine on its own tile
 			if (pLoopUnit->getDomainType() == DOMAIN_SEA ? pLoopUnit->canWW2LayMinesAt(pLoopUnit->plot(), pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE()) : pLoopUnit->canWW2LayMines(pLoopUnit->plot()))
@@ -2577,6 +2603,16 @@ bool CvSelectionGroup::canDoInterfaceModeAt(InterfaceModeTypes eInterfaceMode, C
 			break;
 
 		// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
+		case INTERFACEMODE_WW2_BIO_ATTACK: // build 30: PX Sakusen
+			if (pLoopUnit != NULL)
+			{
+				if (pLoopUnit->canWW2BioAttackAt(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+				{
+					return true;
+				}
+			}
+			break;
+
 		case INTERFACEMODE_WW2_LAY_MINES:
 			if (pLoopUnit != NULL)
 			{

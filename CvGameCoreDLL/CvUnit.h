@@ -825,6 +825,9 @@ public:
 	//Hangar Airbomb START//
 	bool canAirBomb6(const CvPlot* pPlot) const;
 	int getWW2CivilianLossChance(const CvCity* pCity) const;	// WWII in the Pacific+: for the AI
+	bool canWW2BioAttack(const CvPlot* pPlot) const;	// WW2 build 30: Biological Attack (PX Sakusen)
+	bool canWW2BioAttackAt(const CvPlot* pPlot, int iX, int iY) const;
+	bool ww2BioAttack(int iX, int iY);
 	bool canAirBomb6At(const CvPlot* pPlot, int iX, int iY) const;
 	bool airBomb6(int iX, int iY);
 	//Hangar Airbomb END//

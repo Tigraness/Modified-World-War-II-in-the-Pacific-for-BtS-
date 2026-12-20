@@ -189,6 +189,7 @@ void CyEnumsPythonInterface()
 		.value("INTERFACEMODE_BOMBARD", INTERFACEMODE_BOMBARD)
 		.value("INTERFACEMODE_FENGAGE", INTERFACEMODE_FENGAGE)
 		.value("INTERFACEMODE_WW2_LAY_MINES", INTERFACEMODE_WW2_LAY_MINES)
+		.value("INTERFACEMODE_WW2_BIO_ATTACK", INTERFACEMODE_WW2_BIO_ATTACK)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
@@ -1084,6 +1085,7 @@ void CyEnumsPythonInterface()
 		.value("MISSION_WW2_SWEEP_MINES", MISSION_WW2_SWEEP_MINES)
 		.value("MISSION_WW2_ENCOURAGE_EMIGRATION", MISSION_WW2_ENCOURAGE_EMIGRATION)
 		.value("MISSION_WW2_RUSH_PRODUCTION", MISSION_WW2_RUSH_PRODUCTION)
+		.value("MISSION_WW2_BIO_ATTACK", MISSION_WW2_BIO_ATTACK)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

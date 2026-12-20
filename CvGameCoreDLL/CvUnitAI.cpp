@@ -6669,6 +6669,12 @@ void CvUnitAI::AI_attackAirMove()
 		return;
 	}
 
+	// WWII in the Pacific+ (build 30): Biohazard planes fly Biological Attack once PX Sakusen is armed
+	if (AI_ww2BioAttack())
+	{
+		return;
+	}
+
 	if (AI_airAttackDamagedSkip())
 	{
 		return;
@@ -6966,6 +6972,12 @@ void CvUnitAI::AI_carrierAirMove()
 	if (getDamage() > 0)
 	{
 		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+
+	// WWII in the Pacific+ (build 30): Biohazard planes (the I-400's Yozakura) fly Biological Attack (PX Sakusen)
+	if (AI_ww2BioAttack())
+	{
 		return;
 	}
 
@@ -20049,6 +20061,52 @@ bool CvUnitAI::AI_productionAirbomb()
 
 	return false;
 }
+// WWII in the Pacific+ (Tigranes, build 30): Biological Attack (PX Sakusen, CvWW2Plague.cpp). Picks the enemy city in
+// range where the plague would do the most (getWW2PlagueTargetValue: no infected, immune or cured cities; crowded
+// ones, the most dangerous enemy first), times the chance to get past the interceptors. Before a human's weapon is
+// armed only the Yozakura flies it, against the continental United States (canWW2BioAttackAt). Cost: one scan of the
+// plane's range per Biohazard plane and turn, and only once the mission is open; nothing for any other plane.
+bool CvUnitAI::AI_ww2BioAttack()
+{
+	PROFILE_FUNC();
+
+	if (!canMove() || !canWW2BioAttack(plot()))
+	{
+		return false;
+	}
+	int iSearchRange = airRange();
+	int iBestValue = std::max(0, GC.getDefineINT("WW2_AI_BIO_ATTACK_MIN_VALUE")) - 1;
+	CvPlot* pBestPlot = NULL;
+	for (int iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (int iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isCity() || !canWW2BioAttackAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				continue;
+			}
+			int iValue = getWW2PlagueTargetValue(this, pLoopPlot->getPlotCity());
+			if (isWW2PxYozakura(this))
+			{
+				iValue += 100; // the arming strike: any reachable target will do
+			}
+			iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_WW2_BIO_ATTACK, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
 // Stolenrays - PA: Factory Airbomb START
 bool CvUnitAI::AI_factoryAirbomb()
 {
@@ -20094,9 +20152,6 @@ bool CvUnitAI::AI_factoryAirbomb()
 							}
 						}
 						iValue += (pCity->getPopulation() * getWW2CivilianLossChance(pCity)) / 10;
-						// build 30: Biohazard bombers after the Plague project prefer cities that can still catch it,
-						// above all those of the most dangerous enemy (CvWW2Plague.cpp)
-						iValue += getWW2PlagueTargetValue(this, pCity);
 						iValue = (iValue * AI_ww2RaidSurvivalPercent(pLoopPlot)) / 100;
 
 						if (iValue > iBestValue)

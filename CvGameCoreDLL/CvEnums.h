@@ -265,6 +265,8 @@ enum InterfaceModeTypes			// Exposed to Python
 	INTERFACEMODE_FENGAGE,
 	// WWII in the Pacific+ (Tigranes, build 14): Aerial Mining
 	INTERFACEMODE_WW2_LAY_MINES,
+	// WWII in the Pacific+ (build 30): Biological Attack, PX Sakusen (keep last; CIV4InterfaceModeInfos.xml matches)
+	INTERFACEMODE_WW2_BIO_ATTACK,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
@@ -1478,8 +1480,10 @@ enum MissionTypes				// Exposed to Python
 	MISSION_WW2_SWEEP_MINES,
 	// WWII in the Pacific+ (Tigranes, build 15): Great Prophet spreads manpower
 	MISSION_WW2_ENCOURAGE_EMIGRATION,
-	// WWII in the Pacific+ (build 30): Allied POW Rush Production (keep last; CIV4MissionInfos.xml matches this order)
+	// WWII in the Pacific+ (build 30): Allied POW Rush Production (CIV4MissionInfos.xml matches this order)
 	MISSION_WW2_RUSH_PRODUCTION,
+	// WWII in the Pacific+ (build 30): Biological Attack, PX Sakusen (keep last; CIV4MissionInfos.xml matches this order)
+	MISSION_WW2_BIO_ATTACK,
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/

@@ -8200,10 +8200,28 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 		}
 
 		// WWII in the Pacific+ (Tigranes, build 30): the Plague project needs Chinese Manpower in the city
-		if (eProject == getWW2PlagueProject() && getWW2PlagueManpower() != NO_RELIGION && (pCity == NULL || !canWW2PlagueProjectCity(pCity)))
+		// build 30 (PX Sakusen): Divine Wind, Chinese Manpower and a Laboratory in the city, and the August Storm limit
+		if (eProject == getWW2PlagueProject())
 		{
+			TechTypes eSecondTech = getWW2PlagueSecondTech();
+			if (eSecondTech != NO_TECH && (ePlayer == NO_PLAYER || !GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isHasTech(eSecondTech)))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WW2_PLAGUE_REQUIRES_TECH", GC.getTechInfo(eSecondTech).getTextKeyWide()));
+			}
+			if (getWW2PlagueManpower() != NO_RELIGION && (pCity == NULL || !hasWW2PlagueManpowerCity(pCity)))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WW2_PLAGUE_REQUIRES", GC.getReligionInfo(getWW2PlagueManpower()).getTextKeyWide()));
+			}
+			int iLabClass = GC.getInfoTypeForString("BUILDINGCLASS_LABORATORY", true);
+			if (iLabClass >= 0 && (pCity == NULL || !hasWW2PlagueLab(pCity)))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WW2_PLAGUE_REQUIRES", GC.getBuildingClassInfo((BuildingClassTypes)iLabClass).getTextKeyWide()));
+			}
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_PROJECT_WW2_PLAGUE_REQUIRES", GC.getReligionInfo(getWW2PlagueManpower()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText(isWW2PxSakusenClosed() ? "TXT_KEY_PROJECT_WW2_PX_CLOSED" : "TXT_KEY_PROJECT_WW2_PX_CEILING"));
 		}
 
 		if (kProject.getAnyoneProjectPrereq() != NO_PROJECT)

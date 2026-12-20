@@ -2197,16 +2197,26 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 		return false;
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 30): the Plague project only in a city with Chinese Manpower
-	// (shown greyed out elsewhere, with the requirement in its help text)
-	if (!bTestVisible && eProject == getWW2PlagueProject() && !canWW2PlagueProjectCity(this))
+	// WWII in the Pacific+ (Tigranes, build 30): PX Sakusen (the Plague project). Japan only and never after August
+	// Storm: hidden otherwise. Divine Wind (Steam Catapults is the XML prerequisite), Chinese Manpower and a
+	// Laboratory in the city: shown greyed out until then, with the requirements in its help text.
+	if (eProject == getWW2PlagueProject())
 	{
-		return false;
-	}
-	// build 30 (PX Sakusen): Japan only, not even shown to others (its tech, Steam Catapults, is open to all)
-	if (eProject == getWW2PlagueProject() && !isWW2PlagueNation(getOwnerINLINE()))
-	{
-		return false;
+		if (!isWW2PlagueNation(getOwnerINLINE()) || isWW2PxSakusenClosed())
+		{
+			return false;
+		}
+		if (!bTestVisible)
+		{
+			if (!canWW2PlagueProjectCity(this))
+			{
+				return false;
+			}
+			if (getWW2PlagueSecondTech() != NO_TECH && !GET_TEAM(getTeam()).isHasTech(getWW2PlagueSecondTech()))
+			{
+				return false;
+			}
+		}
 	}
 
 	pyCity = new CyCity((CvCity*)this);
@@ -11513,7 +11523,8 @@ bool CvCity::doCheckProduction()
 	{
 		if (getProjectProduction((ProjectTypes)iI) > 0)
 		{
-			if (GET_PLAYER(getOwnerINLINE()).isProductionMaxedProject((ProjectTypes)iI))
+			// build 30: hammers put into PX Sakusen come back as gold once August Storm closes it, like a lost wonder race
+			if (GET_PLAYER(getOwnerINLINE()).isProductionMaxedProject((ProjectTypes)iI) || ((ProjectTypes)iI == getWW2PlagueProject() && isWW2PxSakusenClosed()))
 			{
 				iProductionGold = ((getProjectProduction((ProjectTypes)iI) * GC.getDefineINT("MAXED_PROJECT_GOLD_PERCENT")) / 100);
 

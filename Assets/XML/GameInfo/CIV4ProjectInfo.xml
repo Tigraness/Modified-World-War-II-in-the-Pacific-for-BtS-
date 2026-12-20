@@ -39,7 +39,7 @@
 			<CreateSound/>
 			<MovieDefineTag>ART_DEF_MOVIE_MANHATTAN_PROJECT</MovieDefineTag>
 		</ProjectInfo>
-		<!-- WWII in the Pacific+ (Tigranes, build 30): PX Sakusen (was Plague), the bioweapon world project. Costs what the Manhattan Project costs; Horses speed it up the way Nuclear Fuel speeds the Manhattan Project (Units 731 and 100 used horses); needs Steam Catapults, the I-400's tech; Japan only, and only in a city with Chinese Manpower (both checked in the DLL, CvWW2Plague.cpp). One per world. On completion: plague in San Diego plus a damaged I-400 with a Biohazard dive bomber off the US West Coast. -->
+		<!-- WWII in the Pacific+ (Tigranes, build 30): PX Sakusen (was Plague), the bioweapon world project. Costs what the Manhattan Project costs; Horses speed it up the way Nuclear Fuel speeds the Manhattan Project (Units 731 and 100 used horses). Needs Steam Catapults (here) and Divine Wind, Japan only, a city with Chinese Manpower and a Laboratory, and nobody starts it after August Storm (all checked in the DLL, CvWW2Plague.cpp). One per world. AI: armed at once, plague in San Diego and a damaged I-400 off the West Coast. Human: the I-400 and the Yozakura off Tokyo; the Yozakura's first Biological Attack on the continental US arms it. -->
 		<ProjectInfo>
 			<Type>PROJECT_PLAGUE</Type>
 			<Description>TXT_KEY_PROJECT_PLAGUE</Description>

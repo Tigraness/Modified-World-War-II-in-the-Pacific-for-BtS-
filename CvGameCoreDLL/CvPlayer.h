@@ -95,6 +95,12 @@ public:
 	void doWW2Internment(); // WWII in the Pacific+ (Tigranes, build 12): PBEM house rule #2
 	int getWW2PlagueTurns() const { return m_iWW2PlagueTurns; }	// WW2 build 30: plague countdown (CvWW2Plague.cpp)
 	void setWW2PlagueTurns(int iNewValue) { m_iWW2PlagueTurns = iNewValue; }
+	int getWW2PxState() const { return m_iWW2PxState; }	// WW2 build 30: PX Sakusen (CvWW2Plague.cpp)
+	void setWW2PxState(int iNewValue) { m_iWW2PxState = iNewValue; }
+	int getWW2PxYozakura() const { return m_iWW2PxYozakura; }
+	void setWW2PxYozakura(int iNewValue) { m_iWW2PxYozakura = iNewValue; }
+	int getWW2PxSub() const { return m_iWW2PxSub; }
+	void setWW2PxSub(int iNewValue) { m_iWW2PxSub = iNewValue; }
 	void doTurnUnits();
 
 	void verifyCivics();
@@ -1154,6 +1160,9 @@ protected:
 	bool m_bStrike;
 	bool m_bHuman;
 	bool m_bWW2HumanDisabled;	// WW2 build 16, not saved
+	int m_iWW2PxState;	// WW2 build 30: PX Sakusen stage (WW2PxStates in CvWW2Plague.h). Saved (version 3).
+	int m_iWW2PxYozakura;	// WW2 build 30: unit ID of the human's Yozakura while it waits to strike, else -1. Saved (version 3).
+	int m_iWW2PxSub;	// WW2 build 30: unit ID of the I-400 it must launch from, else -1. Saved (version 3).
 	int m_iWW2PlagueTurns;	// WW2 build 30: plague countdown (CvWW2Plague.cpp): >0 outbreak turns left, <0 immunity turns left, 0 vulnerable. Saved.
 
 	PlayerTypes m_eID;
