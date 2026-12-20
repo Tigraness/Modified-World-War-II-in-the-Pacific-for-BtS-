@@ -5711,6 +5711,12 @@ def canTriggerDivineWind(argsList):
 	if kTriggeredData.ePlayer != 0:
 		return false
 
+	# build 30 (Tigran's T99 save, 20 Dec): X Day or Home Islands may already have given Divine Wind; the event
+	# fired again at turn 111 and gave nothing
+	iTech = gc.getInfoTypeForString('TECH_DIVINE_WIND')
+	if iTech >= 0 and gc.getTeam(player.getTeam()).isHasTech(iTech):
+		return false
+
 	if gc.getGame().getGameTurn() < 72:
 		return false
 
