@@ -2402,6 +2402,74 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
+	def ww2SovietHandover(self, iGameTurn):
+		'Build 30 (Tigran, 20 Dec, override: "automatically gifting any city with Chinese power captured by Soviets back to PRC", "yes for Dalian" (Dairen stays Soviet), "all Japanese culture gets converted" and a Garrison II unit for the PRC). At the end of each Soviet turn, every Soviet city with Chinese Manpower (RELIGION_HINDUISM) that the USSR did not found goes to the PRC (player 7), as by trade: Dairen (50,82) stays Soviet, and Pyongyang (54,82) and Seoul (55,80) are Korean and stay too. Only while the PRC is alive and not at war with the USSR; otherwise the city waits and goes at a later Soviet turn end. Japanese culture in the city and on its 21 tiles becomes PRC culture; the PRC gets its best infantry it can train (Chinese Infantry III, II or I) in the city with City Garrison I and II; Soviet units in the city move to the nearest tile they may hold. Works for a human USSR too (a scenario rule). Victory cities: the USSR and the PRC both count for the Allies, so the tally does not change. Logged in PythonDbg.log; WW2_Captures.log has the trade line. Cost: one pass over the Soviet cities a Soviet turn.'
+		pUSSR = gc.getPlayer(5)
+		pPRC = gc.getPlayer(7)
+		if not pUSSR.isAlive() or not pPRC.isAlive():
+			return
+		if gc.getTeam(pUSSR.getTeam()).isAtWar(pPRC.getTeam()):
+			return
+		iChinese = gc.getInfoTypeForString("RELIGION_HINDUISM")
+		if iChinese < 0:
+			return
+		lKeep = ((50, 82), (54, 82), (55, 80))
+		lCities = []
+		(pCity, iter) = pUSSR.firstCity(False)
+		while pCity:
+			if pCity.getOriginalOwner() != 5 and pCity.isHasReligion(iChinese) and (pCity.getX(), pCity.getY()) not in lKeep:
+				lCities.append((pCity.getX(), pCity.getY()))
+			(pCity, iter) = pUSSR.nextCity(iter, False)
+		if not lCities:
+			return
+		pCivPRC = gc.getCivilizationInfo(pPRC.getCivilizationType())
+		iUnit = -1
+		for szClass in ("UNITCLASS_INFANTRY_3", "UNITCLASS_INFANTRY_2", "UNITCLASS_INFANTRY"):
+			iClass = gc.getInfoTypeForString(szClass)
+			if iClass < 0: continue
+			iLoop = pCivPRC.getCivilizationUnits(iClass)
+			if iLoop >= 0 and (pPRC.canTrain(iLoop, False, False) or szClass == "UNITCLASS_INFANTRY"):
+				iUnit = iLoop
+				break
+		lPromos = [gc.getInfoTypeForString("PROMOTION_CITY_GARRISON1"), gc.getInfoTypeForString("PROMOTION_CITY_GARRISON2")]
+		for (x, y) in lCities:
+			pPlot = gc.getMap().plot(x, y)
+			pCity = pPlot.getPlotCity()
+			szName = pCity.getName()
+			pPRC.acquireCity(pCity, False, True)
+			pCity = pPlot.getPlotCity()
+			if pCity.isNone() or pCity.getOwner() != 7:
+				CvUtil.pyPrint("WW2 turn %d: Soviet handover of %s to the PRC failed" % (iGameTurn, szName))
+				continue
+			# Japanese culture becomes PRC culture: the city's own, then its tiles
+			iCulture = pCity.getCulture(0)
+			if iCulture > 0:
+				pCity.setCulture(0, 0, False)
+				pCity.changeCulture(7, iCulture, False)
+			iTiles = 0
+			for i in range(21):
+				pLoopPlot = pCity.getCityIndexPlot(i)
+				if pLoopPlot.isNone(): continue
+				iPlotCulture = pLoopPlot.getCulture(0)
+				if iPlotCulture > 0:
+					pLoopPlot.setCulture(0, 0, False)
+					pLoopPlot.changeCulture(7, iPlotCulture, True)
+					iTiles += 1
+			# Soviet units in the city move out
+			iMoved = 0
+			for pUnit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if not pUnit.isNone() and pUnit.getOwner() == 5 and not pUnit.isCargo():
+					pUnit.jumpToNearestValidPlot()
+					iMoved += 1
+			szUnit = "none"
+			if iUnit >= 0:
+				pNew = pPRC.initUnit(iUnit, x, y, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+				for iPromo in lPromos:
+					if iPromo >= 0:
+						pNew.setHasPromotion(iPromo, True)
+				szUnit = gc.getUnitInfo(iUnit).getType()
+			CvUtil.pyPrint("WW2 turn %d: Soviet handover: %s (%d,%d) to the PRC; Japanese culture moved on the city and %d tiles (%d in the city); %d Soviet units moved out; PRC garrison %s with City Garrison II" % (iGameTurn, szName, x, y, iTiles, iCulture, iMoved, szUnit))
+
 	def ww2DesertAttrition(self, iGameTurn, pPlayer):
 		'Build 29 (Tigran, 17 Dec 2026): desert has no feature, and the game\'s per-turn damage (Jungle 10%) only works on features. Once per player turn, each land combat unit of this player standing on desert outside a city, and not carried, loses 5% health (heat and thirst), like the Jungle damage; a unit can die of it. Units are listed first and damaged after, as one may die. Cost: one pass over the player\'s units.'
 		iDesert = gc.getInfoTypeForString("TERRAIN_DESERT")
@@ -2433,6 +2501,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlayer.changeAnarchyTurns(1)
 			CvUtil.pyPrint("WW2 turn %d: player %d (AI) changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtEnd[iPlayer] = pPlayer.getRevolutionTimer()
+		# build 30: Chinese cities the Soviets take go to the PRC at the end of the Soviet turn
+		if iPlayer == 5:
+			self.ww2SovietHandover(iGameTurn)
 		try:
 			WW2Surrender.onEndPlayerTurn(iGameTurn, iPlayer)
 		except:
