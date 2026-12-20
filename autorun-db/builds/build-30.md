@@ -83,3 +83,7 @@ Dec 18 source: the Build 29 session report (Dec 19 02:44Z) and build30-list.md; 
 
 ## Soviet handover of Chinese cities Dec 20 (claude/build30-wip 43d7f66, override)
 - Soviet cities with Chinese Manpower that the USSR did not found go to the PRC at the end of each Soviet turn (Dairen, Pyongyang, Seoul stay Soviet); Japanese culture there becomes PRC culture; PRC gets its best infantry with City Garrison II. Check next autorun (after August Storm, T109+): PythonDbg.log "Soviet handover:" lines and WW2_Captures.log "from 5 Russia to 7 Communist China by trade"; whether the AI USSR keeps pushing into Manchuria and whether the PRC holds the cities.
+
+## Paranoid upsides, Soviet espionage and trade price Dec 20 (claude/build30-wip d25df1e, DLL c501455)
+- Paranoid (Stalin): no resistance in captured cities; techs traded to it worth half; stealing a tech costs it half. AI Paranoid: espionage on every met nation, allies included (WW2_PARANOID_ESPIONAGE_WEIGHT 10); asks humans twice in trades (WW2_PARANOID_HUMAN_TRADE_PERCENT 200). PRC handover now waits the would-be resistance turns (city script data WW2HandoverTurn).
+- Check next autorun: Soviet espionage slider and steal-tech events against the Allies (PythonDbg/espionage messages), PythonDbg.log "the Soviets take ... handover due turn N" then "Soviet handover:" on that turn, Soviet tech pace (Future Tech turn).
