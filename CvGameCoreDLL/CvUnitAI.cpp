@@ -98,6 +98,8 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2UpdateCount = 0;
 	m_iWW2SameCount = 0; // build 29b, not saved
 	m_iWW2RaidTurn = -1; // build 29, not saved
+	m_iWW2CarrierTryTurn = -1; // build 30, not saved
+	m_iWW2CarrierTries = 0;
 	for (int iI = 0; iI < 6; iI++)
 	{
 		m_aiWW2LastState[iI] = -1;
@@ -7180,7 +7182,51 @@ void CvUnitAI::AI_carrierAirMove()
 		return;
 	}
 
-	if (AI_airCarrier())
+	// WWII in the Pacific+ (build 30): a carrier plane on land. The build 30 long run stopped US carrier planes 306 times
+	// with the no-progress guard (231 at Guam, turns 118-171): each update sent the plane towards a carrier it could not
+	// reach, the move did not happen, and the plane was updated again. Now it tries a carrier once a turn (only carriers
+	// within its air range, see AI_airCarrier); if that did not take it aboard, it flies as a land-based plane from where
+	// it is: air strike, then bombing city defenses, then the usual defense or patrol. A third update in the same turn
+	// ends its turn. One line in WW2_AirRaids.log when it flies from land. Cost: one counter; the strike searches cover
+	// its air range only. Loop risk: lower than before (at most 2 tries a turn before the skip).
+	if (!isHuman())
+	{
+		int iTurnNow = GC.getGameINLINE().getGameTurn();
+		if (m_iWW2CarrierTryTurn != iTurnNow)
+		{
+			m_iWW2CarrierTryTurn = iTurnNow;
+			m_iWW2CarrierTries = 0;
+		}
+		m_iWW2CarrierTries++;
+		if (m_iWW2CarrierTries == 1 && AI_airCarrier())
+		{
+			return;
+		}
+		if (m_iWW2CarrierTries <= 2)
+		{
+			CvString szLine;
+			szLine.Format("turn %d player %d carrier plane %d (%S) at %d,%d: no carrier in reach, flies from land\n", iTurnNow, getOwnerINLINE(), getID(),
+				getName().GetCString(), getX_INLINE(), getY_INLINE());
+			gDLL->logMsg("WW2_AirRaids.log", szLine);
+			if (canAirAttack())
+			{
+				if (AI_airStrike())
+				{
+					return;
+				}
+				if (AI_airBombDefenses())
+				{
+					return;
+				}
+			}
+		}
+		if (m_iWW2CarrierTries > 2)
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+	}
+	else if (AI_airCarrier())
 	{
 		return;
 	}
@@ -17029,6 +17075,13 @@ bool CvUnitAI::AI_airCarrier()
 
 	for(pLoopUnit = GET_PLAYER(getOwnerINLINE()).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(getOwnerINLINE()).nextUnit(&iLoop))
 	{
+		// WWII in the Pacific+ (build 30): a plane flies at most its air range in one move, so a carrier beyond it cannot
+		// be reached this turn (the order failed and the plane was updated again and again: 306 loop-guard stops)
+		if (!isHuman() && getDomainType() == DOMAIN_AIR && airRange() > 0
+			&& plotDistance(getX_INLINE(), getY_INLINE(), pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE()) > airRange())
+		{
+			continue;
+		}
 		if (canLoadUnit(pLoopUnit, pLoopUnit->plot()))
 		{
 			iValue = 10;

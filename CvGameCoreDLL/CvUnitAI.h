@@ -75,6 +75,8 @@ protected:
 	int m_iWW2UpdateCount;
 	int m_iWW2SameCount; // build 29b: no-progress stop
 	int m_iWW2RaidTurn; // build 29: turn this submarine last looked for a midget raid target (not saved)
+	int m_iWW2CarrierTryTurn; // build 30: turn and count of this carrier plane's tries to reach a carrier (not saved)
+	int m_iWW2CarrierTries;
 	int m_aiWW2LastState[6];
 
 	void AI_animalMove();
