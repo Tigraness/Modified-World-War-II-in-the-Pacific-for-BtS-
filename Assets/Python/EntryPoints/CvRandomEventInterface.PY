@@ -9694,9 +9694,11 @@ def ww2RivalryNotify(szMsg, x, y):
 			CyInterface().addMessage(iLoop, True, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_YELLOW"), x, y, True, True)
 
 def applyLastLevyArmy(argsList):
-	'''Ichi-Go: Japan takes the city as if by trade (no razing, buildings kept by the trade rules); Nationalist units in it
-	move to the nearest tile they may hold; empty Forts and Radar Stations of the KMT side around it go to Japan, as when a
-	city is taken (ww2PipsClaims).'''
+	'''Ichi-Go: Japan takes the city as if by trade (no razing, buildings kept by the trade rules); the units of other
+	nations in it go to their own capital (Tigran, 20 Dec 2026, after the light run where the KMT retook Changde the same
+	turn: "sending KMT defenders to capital instead and forcing 3 random land units airlifts from Tokyo"), or to the
+	nearest tile they may hold if they have none; 3 random Japanese land combat units in Tokyo are airlifted into it; empty
+	Forts and Radar Stations of the KMT side around it go to Japan, as when a city is taken (ww2PipsClaims).'''
 	iPlayer = argsList[1].ePlayer
 	lCities = ww2IchiGoCities(iPlayer)
 	if not lCities:
@@ -9713,12 +9715,32 @@ def applyLastLevyArmy(argsList):
 	ww2PipsClaims(pPlot, iPlayer, WW2_KMT)
 	iTeam = gc.getPlayer(iPlayer).getTeam()
 	iMoved = 0
+	iToCapital = 0
 	for unit in [pPlot.getUnit(i) for i in range(pPlot.getNumUnits())]:
 		if not unit.isNone() and unit.getTeam() != iTeam:
-			unit.jumpToNearestValidPlot()
+			pCapital = gc.getPlayer(unit.getOwner()).getCapitalCity()
+			if pCapital is not None and not pCapital.isNone():
+				unit.setXY(pCapital.getX(), pCapital.getY(), False, True, False)
+				iToCapital += 1
+			else:
+				unit.jumpToNearestValidPlot()
 			iMoved += 1
+	# The airlift: 3 random land combat units from Tokyo (not on a ship), their moves used up as by an airlift
+	iAirlifted = 0
+	pTokyo = gc.getMap().plot(tWW2Tokyo[0], tWW2Tokyo[1])
+	if pTokyo.isCity() and pTokyo.getOwner() == iPlayer:
+		lPool = []
+		for i in range(pTokyo.getNumUnits()):
+			unit = pTokyo.getUnit(i)
+			if unit.getOwner() == iPlayer and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight() and not unit.isCargo():
+				lPool.append(unit)
+		while lPool and iAirlifted < 3:
+			unit = lPool.pop(gc.getGame().getSorenRandNum(len(lPool), "Ichi-Go airlift"))
+			unit.setXY(x, y, False, True, False)
+			unit.finishMoves()
+			iAirlifted += 1
 	ww2RivalryNotify(localText.getText("TXT_KEY_WW2_ICHIGO_TAKEN", (szName,)), x, y)
-	CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: Ichi-Go takes %s (%d,%d) for player %d; %d Nationalist units moved out" % (gc.getGame().getGameTurn(), szName, x, y, iPlayer, iMoved))
+	CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: Ichi-Go takes %s (%d,%d) for player %d; %d Nationalist units moved out (%d to their capital); %d units airlifted from Tokyo" % (gc.getGame().getGameTurn(), szName, x, y, iPlayer, iMoved, iToCapital, iAirlifted))
 
 def getHelpLastLevyArmy(argsList):
 	if not ww2IchiGoCities(argsList[1].ePlayer):
