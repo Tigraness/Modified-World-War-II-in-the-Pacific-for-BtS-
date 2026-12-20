@@ -477,6 +477,7 @@ public:
 	bool doWW2EscapeCapturedCity(CvPlot* pCityPlot);	// WW2 build 15
 	bool isWW2KoHyoteki() const;
 	bool isWW2CargoShip() const;	// WW2 build 29: Transport, Liberty Ship or Merchant Ship
+	bool isWW2ShipAwayFromPort(const CvPlot* pPlot) const;	// WW2 build 30: ships heal only in port
 	bool isWW2Battleship() const;	// WW2 build 29: any battleship class
 	bool isWW2EscortedCargoShip() const;	// WW2 build 29: a cargo ship with a warship of its owner on its tile
 	int ww2CombatLimitVs(const CvUnit* pDefender) const;	// WW2 build 29: combat limit against this defender	// WW2 build 26: Ko-hyoteki midget submarine

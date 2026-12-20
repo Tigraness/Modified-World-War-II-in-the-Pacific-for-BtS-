@@ -144,6 +144,7 @@ protected:
 	bool AI_pickupTargetSpy();
 	bool AI_chokeDefend();
 	bool AI_heal(int iDamagePercent = 0, int iMaxPath = MAX_INT);
+	bool AI_ww2ShipToPort(int iDamagePercent, int iMaxPath);	// WW2 build 30
 	bool AI_afterAttack();
 	bool AI_ww2Airlift(); // WWII in the Pacific+ (build 12)
 	void AI_ww2MacArthurMove(); // build 30: AI MacArthur stays parked in a city of his team

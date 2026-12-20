@@ -4079,6 +4079,19 @@ void CvUnit::airCircle(bool bStart)
 }
 
 
+// WW2 build 30: true for a ship (submarines included) on a tile that is not a port where it may heal: a port is any
+// city that is not at war with the ship's team (its own team's, the other Allies' or an open-borders partner's,
+// as these are the only cities a ship can enter). A Fort is never a port (ships may not enter Forts since build 29).
+bool CvUnit::isWW2ShipAwayFromPort(const CvPlot* pPlot) const
+{
+	if (getDomainType() != DOMAIN_SEA || pPlot == NULL)
+	{
+		return false;
+	}
+	CvCity* pCity = pPlot->getPlotCity();
+	return (pCity == NULL || isEnemy(pCity->getTeam(), pPlot));
+}
+
 bool CvUnit::canHeal(const CvPlot* pPlot) const
 {
 	if (!isHurt())
@@ -4130,6 +4143,13 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	int iI;
 
 	pCity = pPlot->getPlotCity();
+
+	// WW2 build 30 (Tigran, 20 Dec: "ships are not supposed to heal anywhere except friendly port"): a ship heals
+	// nothing at sea, friendly waters included; a Medic aboard another ship (Shinano) adds only in port too.
+	if (isWW2ShipAwayFromPort(pPlot))
+	{
+		return 0;
+	}
 
 	// WW2 supply rule (Tigranes, build 13): land units don't heal in a starving city of their team.
 	// Build 15: units with March heal there as normal (they still starve unless they have Box Defense).
@@ -7693,7 +7713,11 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 	if (!GC.getPromotionInfo(ePromotion).isLeader())
 	{
 		changeLevel(1);
-		changeDamage(-(getDamage() / 2));
+		// WW2 build 30: a promotion heals half the damage, but not a ship away from port
+		if (!isWW2ShipAwayFromPort(plot()))
+		{
+			changeDamage(-(getDamage() / 2));
+		}
 	}
 
 	setHasPromotion(ePromotion, true);

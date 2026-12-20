@@ -5967,9 +5967,9 @@ void CvUnitAI::AI_exploreSeaMove()
 
 	if (getDamage() > 0)
 	{
-		if ((plot()->getFeatureType() == NO_FEATURE) || (GC.getFeatureInfo(plot()->getFeatureType()).getTurnDamage() == 0))
+		// WW2 build 30: a ship heals only in port (a heal order at sea would fail and repeat up to 100 times a turn)
+		if (AI_ww2ShipToPort(0, 12))
 		{
-			getGroup()->pushMission(MISSION_HEAL);
 			return;
 		}
 	}
@@ -10163,6 +10163,12 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 	int iTotalHitpoints;
 	int iHurtUnitCount;
 	bool bRetreat;
+
+	// WW2 build 30: a ship heals only in port, so a damaged one heals there or sails to the nearest one
+	if (getDomainType() == DOMAIN_SEA)
+	{
+		return AI_ww2ShipToPort((iDamagePercent == 0) ? 10 : iDamagePercent, std::min(iMaxPath, 12));
+	}
 	
 	if (plot()->getFeatureType() != NO_FEATURE)
 	{
@@ -10288,6 +10294,118 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 	return bPushedMission;
 }
 
+
+// WWII in the Pacific+ (build 30): ships heal only in a friendly port. If a ship in this group (not cargo) has lost
+// more than iDamagePercent of its health: in port, the hurt ships split off and heal (the rest go on, as AI_heal does);
+// at sea, the group sails to the nearest port of its own team (any Allied city for the Allies) that it can reach
+// within iMaxPath turns. Cost: one pass over the team's cities, then at most 3 path searches, nearest ports first,
+// and only ports close enough to be reached in time by straight distance. Returns true if a mission was pushed.
+bool CvUnitAI::AI_ww2ShipToPort(int iDamagePercent, int iMaxPath)
+{
+	if (getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return false;
+	}
+
+	CvSelectionGroup* pGroup = getGroup();
+	std::vector<CvUnit*> aHurt;
+	CLLNode<IDInfo>* pEntityNode = pGroup->headUnitNode();
+	while (pEntityNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pEntityNode->m_data);
+		pEntityNode = pGroup->nextUnitNode(pEntityNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->getDamage() * 100 > pLoopUnit->maxHitPoints() * iDamagePercent)
+		{
+			aHurt.push_back(pLoopUnit);
+		}
+	}
+	if (aHurt.empty())
+	{
+		return false;
+	}
+
+	if (!isWW2ShipAwayFromPort(plot()))
+	{
+		if (pGroup->getNumUnits() == 1)
+		{
+			if (canHeal(plot()))
+			{
+				pGroup->pushMission(MISSION_HEAL);
+				return true;
+			}
+			return false;
+		}
+		bool bPushed = false;
+		for (unsigned int iI = 0; iI < aHurt.size(); iI++)
+		{
+			CvUnit* pUnitToHeal = aHurt[iI];
+			if (!pUnitToHeal->hasMoved() && pUnitToHeal->canHeal(plot()))
+			{
+				pUnitToHeal->joinGroup(NULL);
+				pUnitToHeal->getGroup()->pushMission(MISSION_HEAL);
+				// removing the head unit splits a computer player's group completely
+				if (pUnitToHeal == this)
+				{
+					bPushed = true;
+				}
+			}
+		}
+		return bPushed;
+	}
+
+	if (iMaxPath <= 0)
+	{
+		return false;
+	}
+	int iMaxDistance = iMaxPath * std::max(1, baseMoves()) + 1;
+	CvPlot* apNear[3] = {NULL, NULL, NULL};
+	int aiNear[3] = {MAX_INT, MAX_INT, MAX_INT};
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() != getTeam())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			CvPlot* pCityPlot = pLoopCity->plot();
+			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+			if (iDistance > iMaxDistance || iDistance >= aiNear[2] || !pCityPlot->isAdjacentToArea(area()) || pCityPlot->isVisibleEnemyUnit(this))
+			{
+				continue;
+			}
+			int iSlot = 2;
+			while (iSlot > 0 && iDistance < aiNear[iSlot - 1])
+			{
+				aiNear[iSlot] = aiNear[iSlot - 1];
+				apNear[iSlot] = apNear[iSlot - 1];
+				iSlot--;
+			}
+			aiNear[iSlot] = iDistance;
+			apNear[iSlot] = pCityPlot;
+		}
+	}
+
+	CvPlot* pBestPlot = NULL;
+	int iBestTurns = MAX_INT;
+	for (int iI = 0; iI < 3; iI++)
+	{
+		int iPathTurns;
+		if (apNear[iI] != NULL && generatePath(apNear[iI], 0, true, &iPathTurns) && iPathTurns <= iMaxPath && iPathTurns < iBestTurns)
+		{
+			iBestTurns = iPathTurns;
+			pBestPlot = apNear[iI];
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		pGroup->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
 
 // Returns true if a mission was pushed...
 bool CvUnitAI::AI_afterAttack()
