@@ -1,0 +1,8 @@
+[510543.469] CvInitMgr::GameCoreNew()
+[510550.063] InitMgr elapsed time = 6.11
+[510550.063] DBG: Total Frame MS: 6107.0  FPS: 000  Min:000 Max:000 Avg:000  SampleFilter:0.010000
+ Time   :   Ave  :  Min% :  Max% : Num : Profile Name
+-----------------------------------------------------
+--------------------------------------------------
+[510550.063] RELEASE build, World size=Huge
+

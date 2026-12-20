@@ -1,0 +1,33 @@
+WARNING: HidePythonExceptions = 0: a Python error popup would pause the run until someone clicks it.
+[10:32:08] Wrote C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\WWII in the Pacific+\autorun.txt (turn=122; seed=1622045277; final=C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\autorun-work\Autorun 2026-12-20 103208.CivBeyondSwordSave)
+[10:32:08] Mod ini set to start the scenario from a one-button menu (put back once the save loads)
+[10:32:08] Emptied 22 WW2 log(s) from earlier runs
+[10:32:08] Only turn 122 is autosaved this run (AutoSaveInterval = 122; put back when the game has closed)
+[10:32:08] The game plays in a window this run (FullScreen = 0; put back when the game has closed)
+[10:32:08] Keeping the PC and screen awake until the game is done (power settings unchanged)
+[10:32:08] Starting the game with the mod: mod="\WWII in the Pacific+"
+[10:32:08] Nobody needs to touch the game: it will press PLAY NOW! and start the scenario (seat: Japan)
+[10:32:29] Pressed PLAY NOW!
+[10:32:40] Pressed PLAY NOW!
+[10:32:45] Mod ini put back
+[10:32:45] Status: started 22 122 as Japanese Empire seed 1622045277
+[10:32:45] Autosave: AutoSave_Initial_AD-1941-Early December.CivBeyondSwordSave
+[10:35:10] Status: save 32 checkpoint
+[10:36:26] Status: save 42 checkpoint
+[10:37:56] Status: save 52 checkpoint
+[10:39:42] Status: save 62 checkpoint
+[10:42:02] Status: save 72 checkpoint
+[10:44:43] Status: save 82 checkpoint
+[10:47:49] Status: save 92 checkpoint
+[10:51:55] Status: save 102 checkpoint
+[10:57:27] Status: save 112 checkpoint
+[11:02:53] Status: save 121 checkpoint
+[11:03:34] Status: save 122 end
+[11:03:34] Run ended (done); waiting for the mod's final save
+[11:03:37] The mod saved turn 122 (end)
+[11:03:37] Closing the game (process 9864)
+[11:03:40] PC may sleep again as set in Windows
+[11:03:40] CivilizationIV.ini put back (autosave and full-screen settings as before)
+[11:03:40] Final save: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\Claude Autorun T22-T122 2026-12-20 1032.CivBeyondSwordSave
+[11:03:41] Summary: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\2026-12-20 1032 T22-T122\summary.md
+[11:03:41] Result: done. Run folder: C:\Users\tigra\OneDrive\Documents\My Games\Beyond the Sword\Saves\single\Claude\Autoruns\2026-12-20 1032 T22-T122

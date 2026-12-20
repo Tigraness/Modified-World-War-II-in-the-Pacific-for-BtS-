@@ -1,0 +1,11 @@
+[511123.656] turn 72: Boise starts the Atomic Research Complex
+[511250.031] turn 80: US research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[511256.875] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_REINFORCED_TANK_ARMOR | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[511434.438] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[511583.656] turn 97: US research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[511583.938] turn 97: Spokane starts the Nuclear Reactor
+[511674.094] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+[511971.188] turn 110: US research goes straight for TECH_STRATEGIC_BOMBING, now TECH_REINFORCED_CARRIER_DECKS
+[511972.000] turn 110: Boise starts the Manhattan Project
+[511985.188] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111100 researching TECH_REINFORCED_CARRIER_DECKS | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[512362.969] turn 120: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_SUPERCHARGED_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
