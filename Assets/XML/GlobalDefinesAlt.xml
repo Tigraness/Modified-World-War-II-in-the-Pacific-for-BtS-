@@ -190,6 +190,19 @@
 		<DefineName>WW2_PLAGUE_START_Y</DefineName>
 		<iDefineIntVal>74</iDefineIntVal>
 	</Define>
+	<!-- PX Sakusen (build 30): the builder also gets an I-400 with this percent of damage (75 = red health), carrying a Biohazard dive bomber, next to a random enemy-held coastal city on San Diego's landmass between these map rows (Seattle 93 down to San Diego 74). -->
+	<Define>
+		<DefineName>WW2_PX_SUB_DAMAGE</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PX_COAST_MIN_Y</DefineName>
+		<iDefineIntVal>70</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_PX_COAST_MAX_Y</DefineName>
+		<iDefineIntVal>95</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): Firebombing promotion (America, Heavy Bomber class = B-29): extra percent chance of civilian losses on any city raid. -->
 	<Define>
 		<DefineName>WW2_FIREBOMB_POP_LOSS_BONUS</DefineName>

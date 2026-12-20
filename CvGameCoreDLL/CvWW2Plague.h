@@ -13,6 +13,8 @@ BuildingTypes getWW2PlagueBuilding();				// BUILDING_PLAGUE, the hidden marker o
 ReligionTypes getWW2PlagueManpower();				// Chinese Manpower, which a city needs to build the project
 bool isWW2PlagueCity(const CvCity* pCity);			// the city has the plague now
 bool canWW2PlagueProjectCity(const CvCity* pCity);	// the city has Chinese Manpower
+bool isWW2PlagueNation(PlayerTypes ePlayer);		// only Japan builds PX Sakusen
+void giveWW2PxSakusenSubmarine(CvCity* pBuiltIn);	// the damaged I-400 with a Biohazard dive bomber
 bool hasWW2PlagueWeapon(TeamTypes eTeam);			// the team has built the project
 bool isWW2PlagueVulnerable(PlayerTypes ePlayer);	// no outbreak running, no immunity, no cure
 PlayerTypes getWW2PlagueMainEnemy(PlayerTypes ePlayer);	// the most dangerous nation at war with ePlayer

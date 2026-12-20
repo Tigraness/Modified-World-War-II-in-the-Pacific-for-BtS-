@@ -3,11 +3,13 @@
 //
 // The rules follow Leoreth's Dawn of Civilization (Assets/Python/Plague.py), which players of this mod already know,
 // with the changes Tigran asked for (Dec 19-20 2026):
-// - The project (PROJECT_PLAGUE) costs what the Manhattan Project costs, Horses speed it up as Nuclear Fuel speeds the
-//   Manhattan Project (both in the XML), it needs Divine Wind (only Japan can get it) and a city with Chinese Manpower
-//   (checked here). One per world.
+// - The project (PROJECT_PLAGUE, "PX Sakusen" in game since Dec 20) costs what the Manhattan Project costs, Horses
+//   speed it up as Nuclear Fuel speeds the Manhattan Project (both in the XML), it needs Steam Catapults (the I-400's
+//   tech; it was Divine Wind), Japan (checked here, the tech is open to all) and a city with Chinese Manpower (checked
+//   here). One per world.
 // - When it is built, the plague breaks out in San Diego (WW2_PLAGUE_START_X/Y) if an enemy holds it, otherwise in the
-//   biggest city of the builder's most dangerous enemy.
+//   biggest city of the builder's most dangerous enemy (the AI is not trusted to start it). The builder also gets a
+//   badly damaged I-400 carrying a Biohazard dive bomber off a random enemy city of the US West Coast.
 // - After it, the builder's Biohazard bombers count against every enemy, not only China: every raid on an enemy city
 //   hurts the troops there and starts the plague WW2_PLAGUE_RAID_CHANCE percent of the time.
 // - An infected city has the hidden building BUILDING_PLAGUE (-6 health, DoC's skull over the city). Each turn of its
@@ -40,6 +42,8 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "FVariableSystem.h"
 #include "CvWW2Plague.h"
+
+static bool hasWW2PlagueCure(TeamTypes eTeam);
 
 static int getWW2PlagueDefine(const char* szName, int iDefault)
 {
@@ -89,7 +93,11 @@ static TechTypes getWW2PlagueCure()
 	return (TechTypes)lookupWW2PlagueType(iTech, "TECH_FUTURE_TECH");
 }
 
-// Future Tech repeats, and the game never marks a repeating tech as known (isHasTech stays false), so its count is used
+// The cure, Future Tech, works like Microbiology in Leoreth's Dawn of Civilization (Tigran, Dec 20): a running outbreak
+// ends on the nation's next turn (DoC sets the countdown to 1) and the nation can never catch the plague again (DoC's
+// isVulnerable is false with Microbiology); here its troops also take no harm from Biohazard raids, and a captured
+// infected city is cleared. Future Tech repeats, and the game never marks a repeating tech as known (isHasTech stays
+// false), so its count is used, as in CvTeam::isHasTechForFeatureBuild (230e463).
 static bool hasWW2PlagueCure(TeamTypes eTeam)
 {
 	TechTypes eCure = getWW2PlagueCure();
@@ -201,6 +209,10 @@ static void damageWW2PlagueUnits(CvCity* pCity, CvPlot* pPlot, int iBase, int iD
 		if (pLoopUnit == NULL || pLoopUnit->isDead() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isMechUnit() || !pLoopUnit->canFight())
 		{
 			continue; // DoC isMortalUnit: no machines, no civilians (and here no ships or planes)
+		}
+		if (hasWW2PlagueCure(pLoopUnit->getTeam()))
+		{
+			continue; // cured (Future Tech), like DoC's Microbiology
 		}
 		if (GC.getGameINLINE().getSorenRandNum(100, "Plague unit") <= iThreshold)
 		{
@@ -394,11 +406,162 @@ void doWW2PlagueBiohazardRaid(CvUnit* pPlane, CvCity* pCity)
 		return;
 	}
 	int iChance = range(getWW2PlagueDefine("WW2_PLAGUE_RAID_CHANCE", 25), 0, 100);
+	if (hasWW2PlagueCure(pCity->getTeam()))
+	{
+		return; // cured (Future Tech): immune, like DoC's Microbiology
+	}
 	if (GC.getGameINLINE().getSorenRandNum(100, "Plague raid") < iChance && startWW2PlagueOutbreak(pCity, pPlane->getOwnerINLINE()))
 	{
 		return; // the new infection already hit the troops in the city
 	}
 	damageWW2PlagueUnits(pCity, pCity->plot(), 0, 42);
+}
+
+// A free water tile next to pCity (within 2 tiles if none is next to it) for a gifted submarine: sea, not a lake,
+// no units at all on it. NULL if there is none. Picked at random among the free tiles of the nearest ring.
+static CvPlot* findWW2PxSakusenTile(const CvCity* pCity)
+{
+	for (int iRing = 1; iRing <= 2; iRing++)
+	{
+		std::vector<CvPlot*> apFree;
+		for (int iDX = -iRing; iDX <= iRing; iDX++)
+		{
+			for (int iDY = -iRing; iDY <= iRing; iDY++)
+			{
+				if (std::max(abs(iDX), abs(iDY)) != iRing)
+				{
+					continue;
+				}
+				CvPlot* pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isWater() && !pLoopPlot->isLake() && !pLoopPlot->isImpassable() && pLoopPlot->getNumUnits() == 0)
+				{
+					apFree.push_back(pLoopPlot);
+				}
+			}
+		}
+		if (!apFree.empty())
+		{
+			return apFree[GC.getGameINLINE().getSorenRandNum((int)apFree.size(), "PX Sakusen tile")];
+		}
+	}
+	return NULL;
+}
+
+// PX Sakusen (Tigran, Dec 20): the builder also gets one I-400 (badly damaged, WW2_PX_SUB_DAMAGE percent) carrying its
+// best dive bomber with the Biohazard promotion, on a free sea tile off a random enemy-held city of the US West Coast:
+// coastal cities on San Diego's landmass between WW2_PX_COAST_MIN_Y and WW2_PX_COAST_MAX_Y (Seattle, Portland,
+// San Francisco, Los Angeles, San Diego on the scenario map). If none is free, off the city that built the project,
+// else off the builder's capital. The plane is the D4Y Judy class (Dive Bomber II): the I-400's own Seiran is not in
+// the game, and the Seiran shared the Judy's Atsuta engine. If the nation has no unit of that class, Dive Bomber I.
+void giveWW2PxSakusenSubmarine(CvCity* pBuiltIn)
+{
+	if (pBuiltIn == NULL)
+	{
+		return;
+	}
+	PlayerTypes eBuilder = pBuiltIn->getOwnerINLINE();
+	CvPlayer& kBuilder = GET_PLAYER(eBuilder);
+	UnitTypes eSub = (UnitTypes)GC.getInfoTypeForString("UNIT_I400", true);
+	UnitTypes ePlane = NO_UNIT;
+	const char* aszPlaneClass[2] = {"UNITCLASS_NAVAL_BOMBER_II", "UNITCLASS_NAVAL_BOMBER"};
+	for (int iI = 0; iI < 2 && ePlane == NO_UNIT; iI++)
+	{
+		int iClass = GC.getInfoTypeForString(aszPlaneClass[iI], true);
+		if (iClass >= 0)
+		{
+			ePlane = (UnitTypes)GC.getCivilizationInfo(kBuilder.getCivilizationType()).getCivilizationUnits(iClass);
+		}
+	}
+	int iBiohazard = GC.getInfoTypeForString("PROMOTION_BIOHAZARD", true);
+	if (eSub == NO_UNIT)
+	{
+		return;
+	}
+
+	// a random enemy-held West Coast city with a free sea tile next to it
+	CvPlot* pTile = NULL;
+	CvCity* pNear = NULL;
+	CvPlot* pCoast = GC.getMapINLINE().plot(getWW2PlagueDefine("WW2_PLAGUE_START_X", 164), getWW2PlagueDefine("WW2_PLAGUE_START_Y", 74));
+	if (pCoast != NULL && !pCoast->isWater())
+	{
+		int iMinY = getWW2PlagueDefine("WW2_PX_COAST_MIN_Y", 70);
+		int iMaxY = getWW2PlagueDefine("WW2_PX_COAST_MAX_Y", 95);
+		std::vector<CvCity*> apCoast;
+		for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+		{
+			CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iP);
+			if (!kLoop.isAlive() || !GET_TEAM(kBuilder.getTeam()).isAtWar(kLoop.getTeam()))
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pLoopCity = kLoop.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoop.nextCity(&iLoop))
+			{
+				if (pLoopCity->getArea() == pCoast->getArea() && pLoopCity->getY_INLINE() >= iMinY && pLoopCity->getY_INLINE() <= iMaxY && pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+				{
+					apCoast.push_back(pLoopCity);
+				}
+			}
+		}
+		// try them in random order until one has a free tile
+		while (!apCoast.empty() && pTile == NULL)
+		{
+			int iPick = GC.getGameINLINE().getSorenRandNum((int)apCoast.size(), "PX Sakusen city");
+			pTile = findWW2PxSakusenTile(apCoast[iPick]);
+			pNear = apCoast[iPick];
+			apCoast.erase(apCoast.begin() + iPick);
+		}
+	}
+	if (pTile == NULL)
+	{
+		pNear = pBuiltIn;
+		pTile = findWW2PxSakusenTile(pBuiltIn);
+	}
+	if (pTile == NULL && kBuilder.getCapitalCity() != NULL)
+	{
+		pNear = kBuilder.getCapitalCity();
+		pTile = findWW2PxSakusenTile(pNear);
+	}
+	if (pTile == NULL)
+	{
+		logWW2Plague("no free sea tile for the PX Sakusen submarine; none given, project built in", pBuiltIn);
+		return;
+	}
+
+	CvUnit* pSub = kBuilder.initUnit(eSub, pTile->getX_INLINE(), pTile->getY_INLINE(), UNITAI_RESERVE_SEA);
+	if (pSub == NULL)
+	{
+		return;
+	}
+	int iDamage = range(getWW2PlagueDefine("WW2_PX_SUB_DAMAGE", 75), 0, 90);
+	pSub->setDamage((pSub->maxHitPoints() * iDamage) / 100, eBuilder);
+	if (ePlane != NO_UNIT)
+	{
+		CvUnit* pPlane = kBuilder.initUnit(ePlane, pTile->getX_INLINE(), pTile->getY_INLINE(), UNITAI_CARRIER_AIR);
+		if (pPlane != NULL)
+		{
+			if (iBiohazard >= 0)
+			{
+				pPlane->setHasPromotion((PromotionTypes)iBiohazard, true);
+			}
+			pPlane->setTransportUnit(pSub);
+		}
+	}
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_PX_SAKUSEN_SUBMARINE", pSub->getNameKey(), pNear->getNameKey());
+	gDLL->getInterfaceIFace()->addMessage(eBuilder, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PLAGUE", MESSAGE_TYPE_MAJOR_EVENT, pSub->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pTile->getX_INLINE(), pTile->getY_INLINE(), true, true);
+	logWW2Plague("PX Sakusen submarine with a Biohazard plane given near", pNear);
+}
+
+// Only Japan builds PX Sakusen: its tech (Steam Catapults, the I-400's) is open to every nation, and the San Diego
+// plan and the I-400 gift are Japan's.
+bool isWW2PlagueNation(PlayerTypes ePlayer)
+{
+	static int iJapan = -2;
+	if (iJapan == -2 && GC.getNumCivilizationInfos() > 0)
+	{
+		iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	return (ePlayer != NO_PLAYER && iJapan >= 0 && GET_PLAYER(ePlayer).getCivilizationType() == (CivilizationTypes)iJapan);
 }
 
 // The project is done: the plague breaks out in San Diego, or else in the biggest city of the main enemy.
@@ -435,6 +598,7 @@ void doWW2PlagueProjectBuilt(CvCity* pCity)
 	{
 		startWW2PlagueOutbreak(pTarget, eBuilder);
 	}
+	giveWW2PxSakusenSubmarine(pCity);
 }
 
 // After a city changes hands (CvPlayer::acquireCity): an infected city brings the plague to its new owner, unless

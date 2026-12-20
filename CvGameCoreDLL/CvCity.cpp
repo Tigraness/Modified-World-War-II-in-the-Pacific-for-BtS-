@@ -2203,6 +2203,11 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 	{
 		return false;
 	}
+	// build 30 (PX Sakusen): Japan only, not even shown to others (its tech, Steam Catapults, is open to all)
+	if (eProject == getWW2PlagueProject() && !isWW2PlagueNation(getOwnerINLINE()))
+	{
+		return false;
+	}
 
 	pyCity = new CyCity((CvCity*)this);
 	CyArgsList argsList2; // XXX
