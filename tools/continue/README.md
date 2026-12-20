@@ -4,8 +4,9 @@ A desktop icon, **WWII in the Pacific+ Continue**, that starts the game with thi
 newest autosave this mod made, full screen, with no menus.
 
 ## Once
-Double-click `tools\continue\Make Continue Shortcut.cmd`. It puts the icon on the desktop (with the
-Civ4 icon) and changes nothing else. Run it again if the mod folder ever moves.
+Double-click `tools\continue\Make Continue Shortcut.cmd`. It puts the icon on the desktop and in the
+Start menu (with the Civ4 icon), opens File Explorer with the new icon selected, and changes nothing
+else. Run it again if the mod folder ever moves.
 
 ## Every time
 Double-click the icon.

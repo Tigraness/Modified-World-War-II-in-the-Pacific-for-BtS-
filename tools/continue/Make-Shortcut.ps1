@@ -12,9 +12,14 @@ $Exe = Join-Path $BtsDir 'Civ4BeyondSword.exe'
 $Continue = Join-Path $PSScriptRoot 'Continue.ps1'
 if (-not (Test-Path -LiteralPath $Continue)) { throw "Not found: $Continue" }
 
+# 20 Dec 2026: the first try made the icon but Tigran could not see it on the desktop, so the icon is
+# also put in the Start menu (search "Continue"), and File Explorer opens with the new icon selected.
 $Desktop = [Environment]::GetFolderPath('Desktop')   # the OneDrive desktop too, when Windows uses it
-$Link = Join-Path $Desktop ($ModName + ' Continue.lnk')
+$Programs = [Environment]::GetFolderPath('Programs')   # Start menu
 $wsh = New-Object -ComObject WScript.Shell
+$made = @()
+foreach ($dir in @($Desktop, $Programs)) {
+$Link = Join-Path $dir ($ModName + ' Continue.lnk')
 $s = $wsh.CreateShortcut($Link)
 $s.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 $s.Arguments = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $Continue + '"'
@@ -23,4 +28,6 @@ $s.WindowStyle = 7   # minimized, so the PowerShell window does not flash up bef
 if (Test-Path -LiteralPath $Exe) { $s.IconLocation = $Exe + ',0' }
 $s.Description = 'Load the newest autosave of ' + $ModName
 $s.Save()
-Write-Host "Made $Link"
+if (Test-Path -LiteralPath $Link) { $made += $Link; Write-Host "Made $Link" } else { Write-Warning "Windows did not keep $Link" }
+}
+if ($made.Count) { Start-Process explorer.exe -ArgumentList ('/select,"' + $made[0] + '"') }
