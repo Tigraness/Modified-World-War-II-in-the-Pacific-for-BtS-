@@ -12857,7 +12857,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MOBILE_ARTILLERY</Class>
@@ -13049,7 +13049,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_WORKBOAT</Class>
@@ -13812,7 +13812,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_DESTROYER</Class>
@@ -14023,7 +14023,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_DESTROYER_2</Class>
@@ -14234,7 +14234,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CRUISER</Class>
@@ -14423,7 +14423,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CRUISER_2</Class>
@@ -14613,7 +14613,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -14802,7 +14802,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -14991,7 +14991,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -15180,7 +15180,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP</Class>
@@ -15369,7 +15369,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -15558,7 +15558,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -15752,7 +15752,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -15941,7 +15941,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_2</Class>
@@ -16135,7 +16135,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -16324,7 +16324,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>1</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -16518,7 +16518,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>2</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -16707,7 +16707,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>2</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BATTLESHIP_3</Class>
@@ -16901,7 +16901,7 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 			<iDCMBombRange>2</iDCMBombRange>
-			<iDCMBombAccuracy>50</iDCMBombAccuracy>
+			<iDCMBombAccuracy>75</iDCMBombAccuracy>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SUBMARINE</Class>

@@ -13086,6 +13086,22 @@ void CvUnit::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2PlotTurn); // WW2 build 30 (older saves: 0, so their units count as long settled)
 	}
+
+	// WW2 build 30 (Tigran, 20 Dec: "missing target must be something like 20-30% not each time"): a unit's bombard
+	// accuracy was copied from its unit type when it was made and saved with it, so a change to iDCMBombAccuracy never
+	// reached units already on the map. Work it out again from the unit type and the promotions it holds; once per
+	// unit per load, one pass over the promotions.
+	if (m_pUnitInfo != NULL)
+	{
+		m_iDCMBombAccuracy = m_pUnitInfo->getDCMBombAccuracy();
+		for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			if (m_pabHasPromotion[iI])
+			{
+				m_iDCMBombAccuracy += GC.getPromotionInfo((PromotionTypes)iI).getDCMBombAccuracyChange();
+			}
+		}
+	}
 }
 
 

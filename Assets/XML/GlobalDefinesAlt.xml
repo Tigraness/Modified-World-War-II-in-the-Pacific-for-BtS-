@@ -1016,4 +1016,13 @@
 		<DefineName>WW2_WAR_WEARINESS_MIN_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 30, Tigran 20 Dec: "missing target must be something like 20-30% not each time"): range bombard
+	     against units in a city, or fired from a city at units in the open, rolls a number below this and hits if it is not above
+	     the unit's accuracy (iDCMBombAccuracy). Never defined before, so the DCM default of 350 applied: with accuracy 50 only
+	     51 in 350 shots hit (85% missed), and once a city's defenses are down every shot goes at its units. 100 = the same odds
+	     as against units in the open. Each tile beyond the first still adds 50. -->
+	<Define>
+		<DefineName>DCM_RB_CITY_INACCURACY</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
 </Civ4Defines>
