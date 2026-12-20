@@ -80,3 +80,6 @@ Dec 18 source: the Build 29 session report (Dec 19 02:44Z) and build30-list.md; 
 
 ## Stalin Paranoid trait Dec 20 (claude/build30-wip 0fcd671)
 - Tigran: "Rename some stock trait into Paranoid and make it -25% commerce". Stalin gets a third trait, Paranoid (the old TRAIT_CREATIVE): -25% gold, research, culture and espionage. Long run before it: USSR first Future Tech T183, 4 by T216; Allies first at T208. Check next long run: USSR Future Tech turn (should be later, near or after the Allies), Soviet border growth and drafting (culture -25%; drafting needs 20% of the city tile culture), and Soviet gold with the Axis removal (343e6e4) pulling the other way.
+
+## Soviet handover of Chinese cities Dec 20 (claude/build30-wip 43d7f66, override)
+- Soviet cities with Chinese Manpower that the USSR did not found go to the PRC at the end of each Soviet turn (Dairen, Pyongyang, Seoul stay Soviet); Japanese culture there becomes PRC culture; PRC gets its best infantry with City Garrison II. Check next autorun (after August Storm, T109+): PythonDbg.log "Soviet handover:" lines and WW2_Captures.log "from 5 Russia to 7 Communist China by trade"; whether the AI USSR keeps pushing into Manchuria and whether the PRC holds the cities.
