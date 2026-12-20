@@ -23,3 +23,9 @@
 - Bug fix: the trigger now counts Atomic Bombs the USA + Britain built (dropped or destroyed ones too), not only live ones. Dec 18 long run (build 29): 6 dropped, 4 destroyed, so the event could stop firing.
 - AI Japan picks refusal about 1 time in 20 (AI values 100 vs 1000, random draw).
 - What to look for in a long autorun (T110+): PythonDbg.log lines "WW2 turn N: Japan refused to surrender", "coup anarchy put back" (should be rare: golden age only) and "coup anarchy over" 12 turns later; whether the surrender event fires after the US drops bombs.
+
+## PX Sakusen, the Plague project (claude/build30-wip, Dec 20 2026; no autorun yet)
+- Project renamed in game to PX Sakusen (Tigran Dec 20 12:22Z). Needs Steam Catapults (the I-400's tech; was Divine Wind), Japan only, a city with Chinese Manpower; cost 3000, Horses +100%.
+- On completion: plague in San Diego (else biggest city of Japan's strongest enemy) and an I-400 at 25% health carrying a Biohazard D4Y Judy (Dive Bomber II) next to a random enemy-held West Coast city (Seattle to San Diego).
+- Future Tech = DoC Microbiology (Tigran 12:26Z): a running outbreak ends next turn, the nation and its troops immune for good (tech count, since Future Tech repeats).
+- What to look for in an autorun (Japan AI): WW2_Plague.log lines "starts the Plague project" (AI Japan starts it as soon as it can, now from Steam Catapults, which is earlier than Divine Wind), "project built in", "plague breaks out in San Diego", "PX Sakusen submarine with a Biohazard plane given near <city>", "plague spreads to", "unit died of plague near", "plague over". Also whether the gifted I-400's plane flies raids (Port/Hangar/vanilla Airbomb missions all count).
