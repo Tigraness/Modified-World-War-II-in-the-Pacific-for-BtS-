@@ -8331,6 +8331,47 @@ def ww2TestPX(iX=54, iY=90):
 	pCity.setProduction(max(0, pCity.getProductionNeeded() - 1))
 	return "PX test: %s finishes PX Sakusen when this turn ends. Added: %s. Japan is %s." % (pCity.getName(), ", ".join(lDone) or "nothing", pPlayer.isHuman() and "human (I-400 and Yozakura off Tokyo)" or "AI (San Diego outbreak, damaged I-400 off the West Coast)")
 
+def ww2TestPXMove():
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestPXMove()
+	Test only (Tigran, 20 Dec: no sailing across the Pacific in a 1941 test). Moves Japan's I-400 that carries a
+	Biohazard plane (the PX Sakusen I-400 with the Yozakura), with its cargo, to a free sea tile next to an
+	enemy-held West Coast city: San Diego, Los Angeles, San Francisco, Portland or Seattle, the first with a free
+	tile. Same units, same unit IDs, so the arming strike still counts. Does nothing unless typed by hand."""
+	iSub = gc.getInfoTypeForString("UNIT_I400")
+	iBio = gc.getInfoTypeForString("PROMOTION_BIOHAZARD")
+	pJapan = None
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_JAPAN"):
+			pJapan = gc.getPlayer(iPlayer)
+			break
+	if pJapan is None:
+		return "PX move test: no Japan"
+	pSub = None
+	(pUnit, iter) = pJapan.firstUnit(False)
+	while pUnit and pSub is None:
+		if pUnit.getUnitType() == iSub and pUnit.hasCargo():
+			pPlot = pUnit.plot()
+			for i in range(pPlot.getNumUnits()):
+				pCargo = pPlot.getUnit(i)
+				if not pCargo.getTransportUnit().isNone() and pCargo.getTransportUnit().getID() == pUnit.getID() and pCargo.isHasPromotion(iBio):
+					pSub = pUnit
+					break
+		(pUnit, iter) = pJapan.nextUnit(iter, False)
+	if pSub is None:
+		return "PX move test: no I-400 with a Biohazard plane aboard (finish PX Sakusen first: P.ww2TestPX())"
+	pJapanTeam = gc.getTeam(pJapan.getTeam())
+	for (szName, iX, iY) in (("San Diego", 164, 74), ("Los Angeles", 162, 77), ("San Francisco", 158, 80), ("Portland", 157, 89), ("Seattle", 159, 93)):
+		pCity = gc.getMap().plot(iX, iY).getPlotCity()
+		if pCity.isNone() or not pJapanTeam.isAtWar(pCity.getTeam()):
+			continue
+		for iDX in (-1, 0, 1):
+			for iDY in (-1, 0, 1):
+				pTile = gc.getMap().plot(iX + iDX, iY + iDY)
+				if not pTile.isNone() and pTile.isWater() and not pTile.isLake() and pTile.getNumUnits() == 0:
+					pSub.setXY(pTile.getX(), pTile.getY(), False, True, True)
+					return "PX move test: %s moved with its cargo next to %s (%d,%d)" % (pSub.getName(), pCity.getName(), pTile.getX(), pTile.getY())
+	return "PX move test: no free sea tile next to an enemy-held West Coast city"
+
 
 ###### Magic ######
 
