@@ -16,6 +16,7 @@
 #include "CvInfos.h"
 #include "CvGlobals.h"
 #include "FProfiler.h"
+#include "CvPopupInfo.h" // build 30: MacArthur lost-at-sea popup
 
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLEntityIFaceBase.h"
@@ -545,15 +546,20 @@ void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes 
 	{
 		return;
 	}
+	// Build 30 fix (game 3: "Russia (5) trades with Russia (2)"): getCivilizationShortDescription returns the init
+	// core's one shared text buffer for scenario names, so two calls in one Format both read the last name. Each
+	// name is copied into its own string first, as the capture log does.
+	CvWString szParanoidName(GET_PLAYER(eParanoid).getCivilizationShortDescription());
+	CvWString szOtherName(GET_PLAYER(eOther).getCivilizationShortDescription());
 	CvString szLine;
 	szLine.Format("turn %d: %S (%d) %s %S (%d)%s | gives: %s | gets: %s", GC.getGameINLINE().getGameTurn(),
-		GET_PLAYER(eParanoid).getCivilizationShortDescription(), (int)eParanoid, szWhat,
-		GET_PLAYER(eOther).getCivilizationShortDescription(), (int)eOther, GET_PLAYER(eOther).isHuman() ? " [human]" : "",
+		szParanoidName.GetCString(), (int)eParanoid, szWhat,
+		szOtherName.GetCString(), (int)eOther, GET_PLAYER(eOther).isHuman() ? " [human]" : "",
 		ww2TradeListText(pParanoidGives).GetCString(), ww2TradeListText(pParanoidGets).GetCString());
 	if (iPricePercent > 100)
 	{
 		CvString szPrice;
-		szPrice.Format(" | human price %d%%", iPricePercent);
+		szPrice.Format(" | human price %d pct", iPricePercent); // no percent sign: logMsg formats the line again
 		szLine += szPrice;
 	}
 	szLine += "\n";
@@ -562,12 +568,391 @@ void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes 
 
 void logWW2ParanoidSpy(PlayerTypes eSpy, PlayerTypes eTarget, int iTech, int iCost, const char* szResult)
 {
+	CvWString szSpyName(GET_PLAYER(eSpy).getCivilizationShortDescription()); // own copies, see logWW2ParanoidTrade
+	CvWString szTargetName((eTarget != NO_PLAYER) ? GET_PLAYER(eTarget).getCivilizationShortDescription() : L"nobody");
 	CvString szLine;
 	szLine.Format("turn %d: %S (%d) steal-tech mission against %S (%d): %s, cost %d, %s\n", GC.getGameINLINE().getGameTurn(),
-		GET_PLAYER(eSpy).getCivilizationShortDescription(), (int)eSpy,
-		(eTarget != NO_PLAYER) ? GET_PLAYER(eTarget).getCivilizationShortDescription() : L"nobody", (int)eTarget,
+		szSpyName.GetCString(), (int)eSpy,
+		szTargetName.GetCString(), (int)eTarget,
 		(iTech >= 0 && iTech < GC.getNumTechInfos()) ? GC.getTechInfo((TechTypes)iTech).getType() : "a tech", iCost, szResult);
 	gDLL->logMsg("WW2_Paranoid.log", szLine);
+}
+
+/* WWII in the Pacific+ (Tigranes, build 30; Tigran, 20 Dec 2026: override, "Build it now"). Douglas MacArthur,      */
+/* "American Caesar": one American civilian unit, UNIT_MACARTHUR, made in Manila at the start of a new game (Python).  */
+/* - Training: an Allied (his team) city with him on its tile gets WW2_MACARTHUR_TRAINING (25) percent more           */
+/*   production for military units.                                                                                  */
+/* - Leap: a land unit of his team that attacks from his tile, from a ship or across a river, has no penalty for it   */
+/*   while he has a move left; each such attack takes 1 move from him (CvUnit::resolveCombat). Units on his tile      */
+/*   earn no Great General points (CvUnit::changeExperience).                                                          */
+/* - Killed on land (CvUnit::kill): he is moved to Brisbane (WW2_MACARTHUR_HAVEN), or the American capital, or the   */
+/*   nearest city of his team. Killed at sea (his ship sunk): he dies; America gets WW2_MACARTHUR_ANARCHY (3) turns  */
+/*   of anarchy and WW2_MACARTHUR_UNHAPPY (1) unhappiness in every city for the rest of the game.                     */
+/* - Manila (WW2_MACARTHUR_MANILA) retaken from the enemy by his team: once a game he is moved there, every American  */
+/*   city has We Love the King for WW2_MACARTHUR_WLTK_TURNS (3) turns, and America gets the old Philippines reward    */
+/*   choice (EVENTTRIGGER_RETURN_TO_PHILIPPINES_DONE). If he is dead, only the reward choice.                         */
+/* Every event goes to Logs/WW2_MacArthur.log. Game script data tags keep the once-only facts across saves.           */
+/* Cost: one cached unit lookup per check (a scan of all units at most once a turn while he is gone); no path search  */
+/* except his own AI's one path a turn when he is out of a city. No loops: each step runs once per event.            */
+UnitTypes getWW2MacArthurType()
+{
+	static int s_iType = -2;
+	if (s_iType == -2)
+	{
+		s_iType = GC.getInfoTypeForString("UNIT_MACARTHUR", true);
+	}
+	return (UnitTypes)s_iType;
+}
+
+static PlayerTypes s_eWW2MacOwner = NO_PLAYER;
+static int s_iWW2MacID = -1;
+static int s_iWW2MacScanTurn = -1;
+
+void setWW2MacArthurSeen(const CvUnit* pUnit)
+{
+	if (pUnit != NULL && pUnit->getUnitType() == getWW2MacArthurType())
+	{
+		s_eWW2MacOwner = pUnit->getOwnerINLINE();
+		s_iWW2MacID = pUnit->getID();
+	}
+}
+
+CvUnit* getWW2MacArthur()
+{
+	UnitTypes eMac = getWW2MacArthurType();
+	if (eMac == NO_UNIT)
+	{
+		return NULL;
+	}
+	if (s_eWW2MacOwner != NO_PLAYER && s_iWW2MacID >= 0)
+	{
+		CvUnit* pUnit = ::getUnit(IDInfo(s_eWW2MacOwner, s_iWW2MacID));
+		if (pUnit != NULL && pUnit->getUnitType() == eMac && !pUnit->isDelayedDeath())
+		{
+			return pUnit;
+		}
+		s_eWW2MacOwner = NO_PLAYER;
+		s_iWW2MacID = -1;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (s_iWW2MacScanTurn == iTurn)
+	{
+		return NULL;
+	}
+	s_iWW2MacScanTurn = iTurn;
+	for (int iP = 0; iP < MAX_PLAYERS; iP++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getUnitType() == eMac && !pLoopUnit->isDelayedDeath())
+			{
+				setWW2MacArthurSeen(pLoopUnit);
+				return pLoopUnit;
+			}
+		}
+	}
+	return NULL;
+}
+
+PlayerTypes getWW2AmericaPlayer()
+{
+	static int s_iUS = -2;
+	if (s_iUS == -2)
+	{
+		s_iUS = NO_PLAYER;
+		int iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		for (int iP = 0; iP < MAX_CIV_PLAYERS && iAmerica >= 0; iP++)
+		{
+			if (GET_PLAYER((PlayerTypes)iP).getCivilizationType() == iAmerica)
+			{
+				s_iUS = iP;
+				break;
+			}
+		}
+	}
+	return (PlayerTypes)s_iUS;
+}
+
+void logWW2MacArthur(const CvString& szLine)
+{
+	CvString szOut;
+	szOut.Format("turn %d: ", GC.getGameINLINE().getGameTurn());
+	szOut += szLine;
+	szOut += "\n";
+	gDLL->logMsg("WW2_MacArthur.log", szOut);
+}
+
+static bool getWW2DefinePlot(const char* szDefine, int& iX, int& iY)
+{
+	const char* szPlot = NULL;
+	if (GC.getDefinesVarSystem()->GetValue(szDefine, szPlot) && szPlot != NULL && sscanf(szPlot, "%d,%d", &iX, &iY) == 2)
+	{
+		return GC.getMapINLINE().isPlot(iX, iY);
+	}
+	return false;
+}
+
+// the number after szTag ("<WW2_MAC_WLTK=") in the game script data, or -1
+static int getWW2GameTagValue(const char* szTag)
+{
+	std::string szData = GC.getGameINLINE().getScriptData();
+	std::string::size_type iPos = szData.find(szTag);
+	if (iPos == std::string::npos)
+	{
+		return -1;
+	}
+	return atoi(szData.c_str() + iPos + strlen(szTag));
+}
+
+bool isWW2MacArthurOnPlot(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+	CvUnit* pMac = getWW2MacArthur();
+	return (pMac != NULL && pMac->plot() == pPlot && pMac->getTeam() == eTeam);
+}
+
+CvUnit* getWW2MacArthurLeap(const CvUnit* pAttacker, const CvPlot* pAttackedPlot)
+{
+	if (pAttacker == NULL || pAttackedPlot == NULL || pAttacker->getDomainType() != DOMAIN_LAND)
+	{
+		return NULL;
+	}
+	CvPlot* pFrom = pAttacker->plot();
+	bool bRiver = !pAttacker->isRiver() && pFrom->isRiverCrossing(directionXY(pFrom, pAttackedPlot));
+	bool bAmphib = !pAttacker->isAmphib() && !pAttackedPlot->isWater() && pFrom->isWater();
+	if (!bRiver && !bAmphib)
+	{
+		return NULL;
+	}
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac == NULL || pMac == pAttacker || pMac->plot() != pFrom || pMac->getTeam() != pAttacker->getTeam() || pMac->movesLeft() <= 0)
+	{
+		return NULL;
+	}
+	return pMac;
+}
+
+int getWW2MacArthurTrainingBonus(const CvCity* pCity, UnitTypes eUnit)
+{
+	if (pCity == NULL || eUnit == NO_UNIT || !GC.getUnitInfo(eUnit).isMilitaryProduction())
+	{
+		return 0;
+	}
+	if (!isWW2MacArthurOnPlot(pCity->plot(), pCity->getTeam()))
+	{
+		return 0;
+	}
+	static int s_iBonus = -1;
+	if (s_iBonus < 0)
+	{
+		s_iBonus = std::max(0, GC.getDefineINT("WW2_MACARTHUR_TRAINING"));
+	}
+	return s_iBonus;
+}
+
+// moves him to pCity's tile, off any ship, in a group of his own, with full health and no moves left
+static void ww2MacArthurMoveTo(CvUnit* pMac, CvCity* pCity)
+{
+	if (pMac->getTransportUnit() != NULL)
+	{
+		pMac->setTransportUnit(NULL);
+	}
+	pMac->joinGroup(NULL, true);
+	pMac->setDamage(0, NO_PLAYER, false);
+	pMac->setXY(pCity->getX_INLINE(), pCity->getY_INLINE(), false, true, false);
+	pMac->finishMoves();
+}
+
+static void ww2MacArthurTellAll(const CvWString& szText, const char* szSound, int iX, int iY, bool bPopup)
+{
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
+		if (!kPlayer.isAlive())
+		{
+			continue;
+		}
+		gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iP, false, GC.getEVENT_MESSAGE_TIME(), szText, szSound, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), iX, iY, true, true);
+		if (bPopup && kPlayer.isHuman())
+		{
+			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
+			if (pInfo != NULL)
+			{
+				pInfo->setText(szText);
+				kPlayer.addPopup(pInfo);
+			}
+		}
+	}
+}
+
+// the city he goes to when killed on land: Brisbane if his team holds it, else his capital, else the nearest city of his
+// own, else the nearest of his team; never the tile he is on (that city is falling)
+static CvCity* ww2MacArthurHaven(const CvUnit* pMac)
+{
+	const CvPlot* pHere = pMac->plot();
+	int iX, iY;
+	if (getWW2DefinePlot("WW2_MACARTHUR_HAVEN", iX, iY))
+	{
+		CvCity* pBrisbane = GC.getMapINLINE().plotINLINE(iX, iY)->getPlotCity();
+		if (pBrisbane != NULL && pBrisbane->plot() != pHere && pBrisbane->getTeam() == pMac->getTeam())
+		{
+			return pBrisbane;
+		}
+	}
+	CvPlayer& kOwner = GET_PLAYER(pMac->getOwnerINLINE());
+	CvCity* pCapital = kOwner.getCapitalCity();
+	if (pCapital != NULL && pCapital->plot() != pHere)
+	{
+		return pCapital;
+	}
+	CvCity* pBest = NULL;
+	int iBest = MAX_INT;
+	for (int iPass = 0; iPass < 2 && pBest == NULL; iPass++)
+	{
+		for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+		{
+			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
+			if (!kPlayer.isAlive() || (iPass == 0 ? (iP != pMac->getOwnerINLINE()) : (kPlayer.getTeam() != pMac->getTeam())))
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+			{
+				int iDist = plotDistance(pHere->getX_INLINE(), pHere->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+				if (pCity->plot() != pHere && iDist < iBest)
+				{
+					iBest = iDist;
+					pBest = pCity;
+				}
+			}
+		}
+	}
+	return pBest;
+}
+
+static void ww2MacArthurLostAtSea(CvUnit* pMac, PlayerTypes eKiller)
+{
+	PlayerTypes eOwner = pMac->getOwnerINLINE();
+	CvPlayer& kOwner = GET_PLAYER(eOwner);
+	int iAnarchy = std::max(0, GC.getDefineINT("WW2_MACARTHUR_ANARCHY"));
+	int iUnhappy = std::max(0, GC.getDefineINT("WW2_MACARTHUR_UNHAPPY"));
+	CvUnit* pShip = pMac->getTransportUnit();
+	logWW2MacArthur(CvString::format("LOST AT SEA at (%d,%d) aboard %S, sunk by player %d: %d turns of anarchy and %d unhappiness in every city of player %d for the rest of the game",
+		pMac->getX_INLINE(), pMac->getY_INLINE(), (pShip != NULL) ? pShip->getName().GetCString() : L"a ship", (int)eKiller, iAnarchy, iUnhappy, (int)eOwner));
+	GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + CvString::format("<WW2_MAC_LOST=%d>", GC.getGameINLINE().getGameTurn()).GetCString());
+	if (iAnarchy > 0)
+	{
+		kOwner.changeAnarchyTurns(iAnarchy);
+	}
+	if (iUnhappy > 0)
+	{
+		kOwner.changeExtraHappiness(-iUnhappy);
+	}
+	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_LOST"), "AS2D_DEATH", pMac->getX_INLINE(), pMac->getY_INLINE(), true);
+}
+
+// Called first thing in CvUnit::kill for him. True: he was moved to safety and must not die.
+bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller)
+{
+	static bool s_bBusy = false;
+	if (s_bBusy || pMac == NULL || !GC.getGameINLINE().isFinalInitialized() || !GET_PLAYER(pMac->getOwnerINLINE()).isAlive())
+	{
+		return false;
+	}
+	if (pMac->plot()->isWater())
+	{
+		ww2MacArthurLostAtSea(pMac, eKiller);
+		s_eWW2MacOwner = NO_PLAYER;
+		s_iWW2MacID = -1;
+		return false;
+	}
+	CvCity* pHaven = ww2MacArthurHaven(pMac);
+	if (pHaven == NULL)
+	{
+		logWW2MacArthur(CvString::format("killed at (%d,%d) by player %d with no city of his team left to go to: he dies", pMac->getX_INLINE(), pMac->getY_INLINE(), (int)eKiller));
+		return false;
+	}
+	s_bBusy = true;
+	logWW2MacArthur(CvString::format("killed in the field at (%d,%d) by player %d: moves to %S (%d,%d)", pMac->getX_INLINE(), pMac->getY_INLINE(), (int)eKiller,
+		pHaven->getName().GetCString(), pHaven->getX_INLINE(), pHaven->getY_INLINE()));
+	ww2MacArthurMoveTo(pMac, pHaven);
+	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_ESCAPES", pHaven->getNameKey()), "AS2D_POSITIVE_DINK", pHaven->getX_INLINE(), pHaven->getY_INLINE(), false);
+	s_bBusy = false;
+	return true;
+}
+
+// Called from CvPlayer::acquireCity with the new city, before any raze. Manila retaken by MacArthur's team.
+void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner)
+{
+	int iX, iY;
+	if (pCity == NULL || !getWW2DefinePlot("WW2_MACARTHUR_MANILA", iX, iY) || pCity->getX_INLINE() != iX || pCity->getY_INLINE() != iY)
+	{
+		return;
+	}
+	PlayerTypes eUS = getWW2AmericaPlayer();
+	if (eUS == NO_PLAYER || !GET_PLAYER(eUS).isAlive() || pCity->getTeam() != GET_PLAYER(eUS).getTeam())
+	{
+		return;
+	}
+	if (eOldOwner == NO_PLAYER || GET_PLAYER(eOldOwner).getTeam() == pCity->getTeam())
+	{
+		return;
+	}
+	if (GC.getGameINLINE().getScriptData().find("<WW2_MAC_RETURNED>") != std::string::npos)
+	{
+		return;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + "<WW2_MAC_RETURNED>");
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac != NULL && pMac->getOwnerINLINE() == eUS)
+	{
+		int iTurns = std::max(1, GC.getDefineINT("WW2_MACARTHUR_WLTK_TURNS"));
+		GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + CvString::format("<WW2_MAC_WLTK=%d>", iTurn + iTurns - 1).GetCString());
+		logWW2MacArthur(CvString::format("Manila retaken by player %d from player %d: MacArthur returns from (%d,%d); We Love the King in every American city to turn %d",
+			(int)pCity->getOwnerINLINE(), (int)eOldOwner, pMac->getX_INLINE(), pMac->getY_INLINE(), iTurn + iTurns - 1));
+		if (!pMac->atPlot(pCity->plot()))
+		{
+			ww2MacArthurMoveTo(pMac, pCity);
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = GET_PLAYER(eUS).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eUS).nextCity(&iLoop))
+		{
+			pLoopCity->setWeLoveTheKingDay(true);
+		}
+		ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_RETURNED"), "AS2D_MACARTHUR_RETURN", iX, iY, false);
+	}
+	else
+	{
+		logWW2MacArthur(CvString::format("Manila retaken by player %d from player %d: MacArthur is dead, reward choice only", (int)pCity->getOwnerINLINE(), (int)eOldOwner));
+		ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MANILA_LIBERATED"), "AS2D_POSITIVE_DINK", iX, iY, false);
+	}
+	EventTriggerTypes eDone = (EventTriggerTypes)GC.getInfoTypeForString("EVENTTRIGGER_RETURN_TO_PHILIPPINES_DONE", true);
+	if (eDone != NO_EVENTTRIGGER && !GET_PLAYER(eUS).isTriggerFired(eDone))
+	{
+		GET_PLAYER(eUS).trigger(eDone);
+		logWW2MacArthur(CvString::format("Philippines reward choice offered to player %d (%s)", (int)eUS, GET_PLAYER(eUS).isTriggerFired(eDone) ? "fired" : "not fired"));
+	}
+}
+
+bool isWW2MacArthurWLTK(const CvCity* pCity)
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() != getWW2AmericaPlayer())
+	{
+		return false;
+	}
+	int iLast = getWW2GameTagValue("<WW2_MAC_WLTK=");
+	return (iLast >= 0 && GC.getGameINLINE().getGameTurn() <= iLast);
 }
 
 TechTypes getWW2DraftTech()

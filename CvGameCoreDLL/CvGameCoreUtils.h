@@ -251,6 +251,18 @@ template <class tVARTYPE> class CLinkList;
 struct TradeData;
 void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes eOther, const CLinkList<TradeData>* pParanoidGives, const CLinkList<TradeData>* pParanoidGets, int iPricePercent);	// build 30
 void logWW2ParanoidSpy(PlayerTypes eSpy, PlayerTypes eTarget, int iTech, int iCost, const char* szResult);	// build 30
+// build 30: Douglas MacArthur ("American Caesar"), see CvGameCoreUtils.cpp
+UnitTypes getWW2MacArthurType();
+CvUnit* getWW2MacArthur();
+void setWW2MacArthurSeen(const CvUnit* pUnit);
+PlayerTypes getWW2AmericaPlayer();
+bool isWW2MacArthurOnPlot(const CvPlot* pPlot, TeamTypes eTeam);
+CvUnit* getWW2MacArthurLeap(const CvUnit* pAttacker, const CvPlot* pAttackedPlot);
+int getWW2MacArthurTrainingBonus(const CvCity* pCity, UnitTypes eUnit);
+bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller);
+void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner);
+bool isWW2MacArthurWLTK(const CvCity* pCity);
+void logWW2MacArthur(const CvString& szLine);
 
 bool isReligionTech(TechTypes eTech);														// Exposed to Python
 

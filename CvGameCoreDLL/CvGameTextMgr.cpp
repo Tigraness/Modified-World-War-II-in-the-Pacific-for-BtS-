@@ -1965,7 +1965,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			szString.append(L' ');//XXX
 
-			if (!(pAttacker->isRiver()))
+			const bool bWW2MacArthurLeap = (getWW2MacArthurLeap(pAttacker, pPlot) != NULL); // build 30
+			if (!(pAttacker->isRiver()) && !bWW2MacArthurLeap)
 			{
 				if (pAttacker->plot()->isRiverCrossing(directionXY(pAttacker->plot(), pPlot)))
 				{
@@ -1979,7 +1980,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 			}
 
-			if (!(pAttacker->isAmphib()))
+			if (!(pAttacker->isAmphib()) && !bWW2MacArthurLeap)
 			{
 				if (!(pPlot->isWater()) && pAttacker->plot()->isWater())
 				{

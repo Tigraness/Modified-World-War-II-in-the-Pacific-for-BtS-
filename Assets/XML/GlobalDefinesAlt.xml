@@ -892,6 +892,34 @@
 		<DefineName>WW2_LOOPS_TRACE</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026): Douglas MacArthur (UNIT_MACARTHUR). Military unit production
+	     bonus in percent in a city of his team while he is on its tile; turns of anarchy and unhappiness in every American
+	     city for the rest of the game if he is lost at sea; turns of We Love the King when his team retakes Manila; the
+	     tile he goes to when killed on land (Brisbane, else the American capital); Manila's tile. -->
+	<Define>
+		<DefineName>WW2_MACARTHUR_TRAINING</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MACARTHUR_ANARCHY</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MACARTHUR_UNHAPPY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MACARTHUR_WLTK_TURNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MACARTHUR_HAVEN</DefineName>
+		<DefineTextVal>79,16</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MACARTHUR_MANILA</DefineName>
+		<DefineTextVal>49,55</DefineTextVal>
+	</Define>
 	<!-- WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its
 	     odds are at least this many percent. -->
 	<Define>

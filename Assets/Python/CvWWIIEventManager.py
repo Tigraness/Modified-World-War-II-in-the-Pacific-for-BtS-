@@ -322,6 +322,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if eTrigger >= 0 and gc.getPlayer(1).isAlive():
 				gc.getPlayer(1).trigger(eTrigger)
 
+		# build 30 (Tigran, 20 Dec 2026: "Build it now"): Douglas MacArthur starts in Manila, every new game
+		if gc.getGame().getGameTurn() < 23:
+			self.ww2PlaceMacArthur()
+
 
 		# total war plans
 		for i in range(gc.getMAX_CIV_PLAYERS()):
@@ -1996,6 +2000,21 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if pPlot.getUnit(j).getOwner() != iPlayer:
 				return True
 		return False
+
+	def ww2PlaceMacArthur(self):
+		'Build 30: one MacArthur (UNIT_MACARTHUR, "American Caesar") for the United States (player 1) in Manila (49,55), if Manila is American and he is not on the map yet. His rules are in the DLL (CvGameCoreUtils, getWW2MacArthur and the functions after it).'
+		iMac = gc.getInfoTypeForString("UNIT_MACARTHUR")
+		iClass = gc.getInfoTypeForString("UNITCLASS_MACARTHUR")
+		pUS = gc.getPlayer(1)
+		if iMac < 0 or iClass < 0 or not pUS.isAlive() or pUS.getUnitClassCount(iClass) > 0:
+			return
+		pPlot = gc.getMap().plot(49, 55)
+		if not pPlot.isCity() or pPlot.getPlotCity().getOwner() != 1:
+			CvUtil.pyPrint("WW2 MacArthur: Manila is not American at the start, no MacArthur")
+			return
+		pUnit = pUS.initUnit(iMac, 49, 55, UnitAITypes.UNITAI_GENERAL, DirectionTypes.DIRECTION_SOUTH)
+		pUnit.setName("Douglas MacArthur")
+		CvUtil.pyPrint("WW2 MacArthur: placed in Manila (49,55), unit id %d" % pUnit.getID())
 
 	def ww2ManilaOpenCity(self, iGameTurn):
 		'Build 26 (Tigran: Manila never fell in build 25; its 7 Philippine reserve divisions made it about 1.5 times stronger than all of Japan on Luzon). History: MacArthur ordered the withdrawal to Bataan (WPO-3) on Dec 23 1941 and declared Manila an open city on Dec 26; the Japanese entered it on Jan 2 1942 and Bataan surrendered on Apr 9. Only when Japan (player 0) is AI (build 29, Tigran: "Once America opted to defend peninsula they had no where to go and help never came. Might as well script it (AI Japan only)"); a human US player\'s divisions are moved too. The divisions get Immobile Garrison (PROMOTION_GARRISON) on Bataan, so they cannot walk back to Manila. Once, on the first of turns 23-24 when Japan holds Aparri (49,60) and the US holds Manila (49,55): the 1st Philippine Infantry Division and the 7 reserve divisions leave Manila for Bataan: the Bataan fort (48,56; build 29 map, it is also Clark Field), else (48,57), else (48,58), the first without Japanese units; if Japanese units hold all three, they stay. The artillery and flak stay as Manila\'s rearguard. Turns 24-29 the divisions still on the pocket tile end their moves each turn (they defend if attacked); on turn 30 (early April 1942) those left surrender: each becomes an Allied POW for Japan (build 29, Tigran: Bataan about 76,000 men = 8 POWs). Cost: one look at Manila once, up to 8 units a turn for 6 turns, one removal pass. The tags in the game script data keep it to once, also across saves.'

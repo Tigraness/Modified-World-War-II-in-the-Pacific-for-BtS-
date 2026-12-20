@@ -551,6 +551,7 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 	//--------------------------------
 	// Init pre-setup() data
 	setXY(iX, iY, false, false);
+	setWW2MacArthurSeen(this); // build 30: MacArthur's cached unit (no-op for any other unit)
 
 	//--------------------------------
 	// Init non-saved data
@@ -937,6 +938,12 @@ void CvUnit::convert(CvUnit* pUnit)
 void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 {
 	PROFILE_FUNC();
+
+	// build 30: MacArthur killed on land moves to Brisbane (or the capital) instead; at sea he dies (see CvGameCoreUtils)
+	if (getUnitType() == getWW2MacArthurType() && doWW2MacArthurSurvive(this, ePlayer))
+	{
+		return;
+	}
 	
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pTransportUnit;
@@ -1556,6 +1563,9 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	int iDefenderDamage;
 	int iDefenderOdds;
 
+	// build 30: MacArthur's leap (no landing or river penalty) is paid with 1 of his moves after the fight
+	CvUnit* pWW2MacArthur = getWW2MacArthurLeap(this, pPlot);
+
 	// build 30: WW2_Fukkaku.log (odds worked out only when a Fukkaku Garrison defends)
 	const bool bWW2FukkakuDefends = isWW2FukkakuUnit(pDefender->getUnitType());
 	const int iWW2AttackerOdds = bWW2FukkakuDefends ? getCombatOdds(this, pDefender) : 0;
@@ -1696,9 +1706,17 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	// build 30: WW2_Fukkaku.log, a Fukkaku Garrison defending (attacker, its win odds, result, health before and after)
 	if (bWW2FukkakuDefends)
 	{
-		logWW2Fukkaku(pDefender, CvString::format("defends against player %d %S at (%d,%d): attacker win odds %d.%d%%, health %d -> %d of %d, %s",
+		logWW2Fukkaku(pDefender, CvString::format("defends against player %d %S at (%d,%d): attacker win odds %d.%d pct, health %d -> %d of %d, %s",
 			(int)getOwnerINLINE(), getName().GetCString(), getX_INLINE(), getY_INLINE(), iWW2AttackerOdds / 10, iWW2AttackerOdds % 10, iWW2HealthBefore,
 			pDefender->currHitPoints(), pDefender->maxHitPoints(), pDefender->isDead() ? "Fukkaku killed" : (isDead() ? "attacker killed" : "attacker withdrew")).GetCString());
+	}
+	if (pWW2MacArthur != NULL)
+	{
+		pWW2MacArthur->changeMoves(GC.getMOVE_DENOMINATOR());
+		logWW2MacArthur(CvString::format("leap: player %d %S attacks from (%d,%d)%s to (%d,%d) with no %s penalty, %s; MacArthur has %d of %d moves left",
+			(int)getOwnerINLINE(), getName().GetCString(), getX_INLINE(), getY_INLINE(), plot()->isWater() ? " (from a ship)" : "", pPlot->getX_INLINE(), pPlot->getY_INLINE(),
+			plot()->isWater() ? "landing" : "river", isDead() ? "attacker killed" : (pDefender->isDead() ? "defender killed" : "both live"),
+			pWW2MacArthur->movesLeft() / GC.getMOVE_DENOMINATOR(), pWW2MacArthur->maxMoves() / GC.getMOVE_DENOMINATOR()));
 	}
 }
 
@@ -3513,6 +3531,11 @@ bool CvUnit::canScrap() const
 		return false;
 	}
 
+	if (getUnitType() == getWW2MacArthurType()) // build 30: MacArthur cannot be disbanded
+	{
+		return false;
+	}
+
 	return true;
 }
 
@@ -3653,6 +3676,12 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 	FAssert(pPlot != NULL);
 
 	if (pUnit == this)
+	{
+		return false;
+	}
+
+	// build 30: the AI never puts MacArthur on a ship (a sinking would kill him and throw America into anarchy)
+	if (!isHuman() && getUnitType() == getWW2MacArthurType())
 	{
 		return false;
 	}
@@ -4471,6 +4500,20 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 }
 
 
+// Build 30 fix (game 3: "the US built 4 bombs and dropped none"). They did drop: PythonDbg.log shows three
+// detonations (Palembang 33,40; Rangoon 26,58; Phuket 28,50) and one bomb shot down, but WW2_Nuclear.log never
+// had a line for a drop, so the summary could not see them. Now every atomic attack writes one line: the target,
+// and whether it was shot down by fighters, stopped by nuclear interception or hit. One line per bomb.
+static void logWW2NukeEvent(const CvUnit* pBomb, const CvPlot* pTarget, const char* szResult)
+{
+	CvWString szCity = (pTarget->getPlotCity() != NULL) ? CvWString(pTarget->getPlotCity()->getName()) : CvWString(L"open ground");
+	CvString szLine;
+	szLine.Format("turn %d: player %d atomic bomb %d from %d,%d at %S (%d,%d) owner %d: %s\n", GC.getGameINLINE().getGameTurn(),
+		(int)pBomb->getOwnerINLINE(), pBomb->getID(), pBomb->getX_INLINE(), pBomb->getY_INLINE(), szCity.GetCString(),
+		pTarget->getX_INLINE(), pTarget->getY_INLINE(), (int)pTarget->getOwnerINLINE(), szResult);
+	gDLL->logMsg("WW2_Nuclear.log", szLine);
+}
+
 bool CvUnit::nuke(int iX, int iY)
 {
 	CvPlot* pPlot;
@@ -4522,6 +4565,7 @@ bool CvUnit::nuke(int iX, int iY)
 	{
 		if (interceptTest(pPlot))
 		{
+			logWW2NukeEvent(this, pPlot, "met by fighters, no drop"); // build 30
 			return true;
 		}
 	}
@@ -4574,6 +4618,7 @@ bool CvUnit::nuke(int iX, int iY)
 			gDLL->getEntityIFace()->AddMission(&kDefiniton);
 		}
 
+		logWW2NukeEvent(this, pPlot, "stopped by nuclear interception"); // build 30
 		kill(true);
 		return true; // Intercepted!!! (XXX need special event for this...)
 	}
@@ -4619,6 +4664,7 @@ bool CvUnit::nuke(int iX, int iY)
 
 	setMadeAttack(true);
 	setAttackPlot(pPlot, false);
+	logWW2NukeEvent(this, pPlot, "dropped"); // build 30
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
 	{
@@ -9119,7 +9165,10 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
-		if (!(pAttacker->isRiver()))
+		// build 30: a land unit attacking from MacArthur's tile has no river or landing penalty while he has a move left
+		const bool bWW2MacArthurLeap = (getWW2MacArthurLeap(pAttacker, pAttackedPlot) != NULL);
+
+		if (!(pAttacker->isRiver()) && !bWW2MacArthurLeap)
 		{
 			if (pAttacker->plot()->isRiverCrossing(directionXY(pAttacker->plot(), pAttackedPlot)))
 			{
@@ -9132,7 +9181,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 			}
 		}
 
-		if (!(pAttacker->isAmphib()))
+		if (!(pAttacker->isAmphib()) && !bWW2MacArthurLeap)
 		{
 			if (!(pAttackedPlot->isWater()) && pAttacker->plot()->isWater())
 			{
@@ -11268,7 +11317,8 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 			iUnitExperience += (iChange * kPlayer.getExpInBorderModifier()) / 100;
 		}
 
-		if (bUpdateGlobal)
+		// build 30: units on MacArthur's tile earn no Great General points (the glory goes to him)
+		if (bUpdateGlobal && !isWW2MacArthurOnPlot(plot(), getTeam()))
 		{
 			kPlayer.changeCombatExperience((iChange * iCombatExperienceMod) / 100);
 		}
@@ -12334,6 +12384,12 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 	CvUnit* pOldTransportUnit;
 
 	pOldTransportUnit = getTransportUnit();
+
+	// build 30: an AI MacArthur is never loaded, even by a group load that skips canLoadUnit
+	if (pTransportUnit != NULL && pOldTransportUnit == NULL && !isHuman() && getUnitType() == getWW2MacArthurType())
+	{
+		return;
+	}
 
 	if (pOldTransportUnit != pTransportUnit && isWW2FukkakuUnit(getUnitType()) && GC.getGameINLINE().isFinalInitialized()) // build 30: WW2_Fukkaku.log
 	{
@@ -17555,7 +17611,7 @@ bool CvUnit::ww2CaveFire(int iX, int iY)
 	}
 
 	CvString szLine;
-	szLine.Format("turn %d: player %d Fukkaku Garrison %d in %S (%d,%d) cave fire at %d,%d (%s): %d units hit, %d damage in all, shooter health %d%%, damage %d%% each\n",
+	szLine.Format("turn %d: player %d Fukkaku Garrison %d in %S (%d,%d) cave fire at %d,%d (%s): %d units hit, %d damage in all, shooter health %d pct, damage %d pct each\n",
 		GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), getID(), plot()->getPlotCity()->getName().GetCString(), getX_INLINE(), getY_INLINE(),
 		iX, iY, pTargetPlot->isWater() ? "ships' cargo" : "land", iHit, iTotal, (currHitPoints() * 100) / std::max(1, maxHitPoints()), iScaledPercent);
 	gDLL->logMsg("WW2_Fukkaku.log", szLine);

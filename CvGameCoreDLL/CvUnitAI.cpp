@@ -197,6 +197,13 @@ bool CvUnitAI::AI_update()
 	FAssertMsg(canMove(), "canMove is expected to be true");
 	FAssertMsg(isGroupHead(), "isGroupHead is expected to be true"); // XXX is this a good idea???
 
+	// build 30 (Tigran: "we can't trust AI with moving this unit intelligently"): the AI's MacArthur only stays put
+	if (getUnitType() == getWW2MacArthurType())
+	{
+		AI_ww2MacArthurMove();
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 27d): hard guard against endless AI loops. The build 27 long game hung
 	// at turn 169: two AI US transports joined and released each other about 2,700 times in one turn, each time as
 	// a new group, so the stock 100-step guard in CvSelectionGroupAI::AI_update (one group only) never fired. Now a
@@ -5072,6 +5079,63 @@ bool CvUnitAI::AI_ww2NukeForwardBase()
 	gDLL->logMsg("WW2_Nuclear.log", szLine);
 	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
 	return true;
+}
+
+
+// WWII in the Pacific+ (build 30): the AI's MacArthur. He keeps a group of his own, steps off any ship that is in port,
+// and stays in the city of his team he is in (Manila at the start; Brisbane or the capital after he is killed in the
+// field; Manila again when it is retaken). Only if he stands outside such a city does he walk to the nearest one he can
+// reach on land; he never boards a ship (canLoadUnit). Cost: one path search a turn, only while he is outside a city.
+// Every turn ends in MISSION_SKIP or one MISSION_MOVE_TO, so it cannot loop.
+void CvUnitAI::AI_ww2MacArthurMove()
+{
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	if (isCargo())
+	{
+		if (plot()->isWater())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+		unload();
+	}
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getTeam() == getTeam())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+	CvCity* pBest = NULL;
+	int iBest = MAX_INT;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() != getTeam())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+			if (pCity->area() == area() && iDist < iBest)
+			{
+				iBest = iDist;
+				pBest = pCity;
+			}
+		}
+	}
+	if (pBest != NULL && generatePath(pBest->plot(), 0, true))
+	{
+		logWW2MacArthur(CvString::format("AI: MacArthur at (%d,%d) is outside a city and walks to %S (%d,%d)", getX_INLINE(), getY_INLINE(),
+			pBest->getName().GetCString(), pBest->getX_INLINE(), pBest->getY_INLINE()));
+		getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE());
+		return;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
 }
 
 

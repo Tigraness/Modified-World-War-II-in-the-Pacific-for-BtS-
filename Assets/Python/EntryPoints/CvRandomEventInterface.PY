@@ -7169,6 +7169,14 @@ def canTriggerReturnToManilaDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
+	# WWII in the Pacific+ (build 30, MacArthur; Tigran: "If Manila captured by Dutch or British it is still his
+	# victory"): when the Allies retake Manila the DLL marks the game "<WW2_MAC_RETURNED>" and fires this trigger for
+	# America at once (CvGameCoreUtils doWW2MacArthurManila), whether or not the quest was running
+	if kTriggeredData.ePlayer == 1 and gc.getGame().getScriptData().find("<WW2_MAC_RETURNED>") != -1:
+		pManila = gc.getMap().plot(49,55).getPlotCity()
+		if not pManila.isNone() and gc.getPlayer(pManila.getOwner()).getTeam() == player.getTeam():
+			return true
+
 	if gc.getGame().getGameTurn() != 95:
 		return false
 

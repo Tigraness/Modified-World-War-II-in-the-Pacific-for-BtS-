@@ -952,7 +952,11 @@ void CvCity::doTurn()
 		changeEspionageHappinessCounter(-1);
 	}
 
-	if (isOccupation() || (angryPopulation() > 0) || (healthRate() < 0))
+	if (isWW2MacArthurWLTK(this)) // build 30: "I have returned", We Love the King for a few turns
+	{
+		setWeLoveTheKingDay(true);
+	}
+	else if (isOccupation() || (angryPopulation() > 0) || (healthRate() < 0))
 	{
 		setWeLoveTheKingDay(false);
 	}
@@ -3167,6 +3171,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit) const
 	if (GC.getUnitInfo(eUnit).isMilitaryProduction())
 	{
 		iMultiplier += getMilitaryProductionModifier();
+		iMultiplier += getWW2MacArthurTrainingBonus(this, eUnit); // build 30: MacArthur in the city
 	}
 
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)

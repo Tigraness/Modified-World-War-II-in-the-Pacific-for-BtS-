@@ -351,6 +351,34 @@ def main():
         for l in para:
             w("- " + l)
     w("")
+    # build 30 fix: atomic bomb drops (game 3 looked like "no bomb dropped": the log had no drop lines)
+    w("## Atomic bombs (WW2_Nuclear.log and PythonDbg.log)")
+    nuc = [l.split("] ", 1)[-1].strip() for l in (read_lines(folder, "WW2_Nuclear.log") or []) if l.strip()]
+    drops = [l for l in nuc if " atomic bomb " in l and (l.endswith(": dropped") or l.endswith("no drop") or l.endswith("nuclear interception"))]
+    bases = [l for l in nuc if " rebases to " in l]
+    det = [l.strip() for l in (dbg or []) if "Nuke detonated at" in l]
+    if drops:
+        w("Dropped %d, met by fighters %d, stopped by interception %d; forward-base moves %d." % (
+            sum(1 for l in drops if l.endswith(": dropped")), sum(1 for l in drops if l.endswith("no drop")),
+            sum(1 for l in drops if l.endswith("interception")), len(bases)))
+        for l in drops:
+            w("- " + l)
+    else:
+        w("No drop lines in WW2_Nuclear.log (they start with build 30); PythonDbg.log detonations: %d%s; forward-base moves %d." % (
+            len(det), (" (" + ", ".join(x.split("detonated at", 1)[-1].strip() for x in det) + ")") if det else "", len(bases)))
+    w("")
+    # build 30: Douglas MacArthur (WW2_MacArthur.log): relocations, leaps, Manila return, death at sea
+    w("## MacArthur (WW2_MacArthur.log, build 30)")
+    mac = [l.split("] ", 1)[-1].strip() for l in (read_lines(folder, "WW2_MacArthur.log") or []) if l.strip()]
+    if not mac:
+        w("No WW2_MacArthur.log lines (no leap, relocation, Manila return or death; the log starts with build 30).")
+    else:
+        w("Leaps %d, killed in the field and moved %d, Manila return %d, lost at sea %d." % (
+            sum(1 for l in mac if " leap: " in l), sum(1 for l in mac if "killed in the field" in l),
+            sum(1 for l in mac if "Manila retaken" in l), sum(1 for l in mac if "LOST AT SEA" in l)))
+        for l in [x for x in mac if " leap: " not in x][:20]:
+            w("- " + l)
+    w("")
     w("## Fukkaku Garrisons (WW2_Fukkaku.log, build 30)")
     fuk = read_lines(folder, "WW2_Fukkaku.log") or []
     fuk = [l.split("] ", 1)[-1].strip() for l in fuk if l.strip()]
@@ -367,7 +395,7 @@ def main():
         held = [l for l in defs if l.endswith("attacker killed") or l.endswith("attacker withdrew")]
         hit = sum(int(m.group(1)) for m in (re.search(r": (\d+) units hit", l) for l in fires) if m)
         dmg = sum(int(m.group(1)) for m in (re.search(r"units hit, (\d+) damage", l) for l in fires) if m)
-        odds = [int(m.group(1)) + int(m.group(2)) / 10.0 for m in (re.search(r"attacker win odds (\d+)\.(\d)%", l) for l in defs) if m]
+        odds = [int(m.group(1)) + int(m.group(2)) / 10.0 for m in (re.search(r"attacker win odds (\d+)\.(\d)", l) for l in defs) if m]
         w("Appeared %d, killed %d, Tunnel Complexes built %d; defended %d times (held %d, lost %d, attackers killed %d), average attacker win odds %s; cave fires %d (%d units hit, %d damage); bombardment stopped at the floor %d times; starvation skipped %d times." % (
             len(built), len(lost), len(tunnels), len(defs), len(held), len(defs) - len(held), len([l for l in defs if l.endswith("attacker killed")]),
             ("%.1f%%" % (sum(odds) / len(odds))) if odds else "n/a", len(fires), hit, dmg, len(floors), len(nostarve)))

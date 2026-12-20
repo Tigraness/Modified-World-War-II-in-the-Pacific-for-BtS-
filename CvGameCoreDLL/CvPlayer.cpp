@@ -1720,6 +1720,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	// WWII in the Pacific+ (Tigranes, build 30): an infected city brings the plague to its new owner (CvWW2Plague.cpp)
 	doWW2PlagueCityAcquired(pNewCity);
+	doWW2MacArthurManila(pNewCity, eOldOwner); // build 30: Manila retaken, MacArthur returns
 
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
 

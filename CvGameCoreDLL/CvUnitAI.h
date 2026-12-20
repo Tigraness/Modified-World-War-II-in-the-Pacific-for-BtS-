@@ -146,6 +146,7 @@ protected:
 	bool AI_heal(int iDamagePercent = 0, int iMaxPath = MAX_INT);
 	bool AI_afterAttack();
 	bool AI_ww2Airlift(); // WWII in the Pacific+ (build 12)
+	void AI_ww2MacArthurMove(); // build 30: AI MacArthur stays parked in a city of his team
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
 	bool AI_ww2NavalLayMines(); // build 30
 	bool AI_ww2OpeningAssault(); // WWII in the Pacific+ (build 25): AI Japan attacks Manila and Batavia

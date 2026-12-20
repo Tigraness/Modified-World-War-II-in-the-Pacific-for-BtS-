@@ -22,7 +22,7 @@ class UnitNames:
 								"GS" : ("Albert Einstein", "J. Robert Oppenheimer", "Enrico Fermi", "Glenn T. Seaborg", "Robert Van de Graaff", "John von Neumann"),
 								"GE" : ("Henry Ford", "Robert Truax", "Kelly Johnson", "William Shockley", "Orville Wright"),
 								"GM" : ("Howard Hughes", "William Edward Boeing", "Charles Lindbergh"),
-								"GG" : ("Douglas MacArthur", "William Halsey", "Chester Nimitz", "Alexander Vandegrift", "Frank Jack Fletcher", "Raymond Spruance", "Joseph Stilwell", "Curtis LeMay", "Thomas C. Hart", "Henry H. Arnold", "James H. Doolittle"),
+								"GG" : ("George C. Marshall", "William Halsey", "Chester Nimitz", "Alexander Vandegrift", "Frank Jack Fletcher", "Raymond Spruance", "Joseph Stilwell", "Curtis LeMay", "Thomas C. Hart", "Henry H. Arnold", "James H. Doolittle"),
 								"GSPY" : ("Claire Phillips", "Frank Rowlett", "William F. Friedman", "Moe Berg", "J. Edgar Hoover", "Harold Thompson")
 							},
 							"CIVILIZATION_CHINA" :
