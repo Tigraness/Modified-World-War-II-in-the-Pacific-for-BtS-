@@ -2,6 +2,14 @@
 <!-- WWII in the Pacific+ (Tigranes): text for rules added in the rebuilt DLL -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_WW2_FINANCE_CROWDED_SUPPLY</Tag>
+		<English>%d1_Units units crowded in cities: %d2_Gold gold (a city holds %d3_Base + its size free; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</English>
+		<French>%d1_Units units crowded in cities: %d2_Gold gold (a city holds %d3_Base + its size free; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</French>
+		<German>%d1_Units units crowded in cities: %d2_Gold gold (a city holds %d3_Base + its size free; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</German>
+		<Italian>%d1_Units units crowded in cities: %d2_Gold gold (a city holds %d3_Base + its size free; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</Italian>
+		<Spanish>%d1_Units units crowded in cities: %d2_Gold gold (a city holds %d3_Base + its size free; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_LUCKY_HIT_YOU</Tag>
 		<English>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</English>
 		<French>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</French>

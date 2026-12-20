@@ -408,6 +408,8 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iCityDefenseModifier = 0;
 	m_iNumNukeUnits = 0; 
 	m_iNumOutsideUnits = 0; 
+	m_iWW2CrowdTurn = -1; // WW2 build 30
+	m_iWW2CrowdUnits = 0;
 	m_iBaseFreeUnits = 0;
 	m_iBaseFreeMilitaryUnits = 0;
 	m_iFreeUnitsPopulationPercent = 0;
@@ -2548,6 +2550,8 @@ void CvPlayer::doTurn()
 	}
 
 	verifyGoldCommercePercent();
+
+	updateWW2CrowdedUnits(true); // WW2 build 30: count crowded cities fresh before the gold is paid, one log line
 
 	doGold();
 
@@ -6393,6 +6397,61 @@ int CvPlayer::calculateUnitSupply() const
 	return calculateUnitSupply(iPaidUnits, iBaseSupplyCost);
 }
 
+// WWII in the Pacific+ (Tigranes, build 30): units crowded in cities (see CvCity::getWW2CrowdCapacity). Counted once per
+// game turn and kept; the count before the gold is paid each turn is fresh (doTurn). Humans pay too unless
+// WW2_CROWD_HUMANS is 0. Cost: once a turn, one pass over the cities and the units on their tiles, and for a city over
+// its capacity a look at the 25 tiles around it. No loop risk: bookkeeping only.
+void CvPlayer::updateWW2CrowdedUnits(bool bLog) const
+{
+	m_iWW2CrowdTurn = GC.getGameINLINE().getGameTurn();
+	m_iWW2CrowdUnits = 0;
+	if (isBarbarian() || (isHuman() && GC.getDefineINT("WW2_CROWD_HUMANS") == 0))
+	{
+		return;
+	}
+	CvString szCities;
+	int iListed = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		int iCapacity = pLoopCity->getWW2CrowdCapacity();
+		int iUnits = pLoopCity->countWW2CrowdUnits(true);
+		if (iUnits <= iCapacity || pLoopCity->isWW2CrowdExempt())
+		{
+			continue;
+		}
+		m_iWW2CrowdUnits += iUnits - iCapacity;
+		if (bLog && iListed < 8)
+		{
+			CvString szCity;
+			szCity.Format("%s%S %d/%d", (iListed > 0) ? ", " : "", CvWString(pLoopCity->getName()).GetCString(), iUnits, iCapacity);
+			szCities += szCity;
+			iListed++;
+		}
+	}
+	if (bLog && m_iWW2CrowdUnits > 0)
+	{
+		CvString szLine;
+		szLine.Format("turn %d player %d crowded: %d units over capacity, %d gold | %s\n", m_iWW2CrowdTurn, getID(), m_iWW2CrowdUnits,
+			getWW2CrowdedSupplyCost(), szCities.c_str());
+		gDLL->logMsg("WW2_IdleStacks.log", szLine);
+	}
+}
+
+int CvPlayer::getWW2CrowdedUnits() const
+{
+	if (m_iWW2CrowdTurn != GC.getGameINLINE().getGameTurn())
+	{
+		updateWW2CrowdedUnits(false);
+	}
+	return m_iWW2CrowdUnits;
+}
+
+int CvPlayer::getWW2CrowdedSupplyCost() const
+{
+	return (getWW2CrowdedUnits() * std::max(0, GC.getDefineINT("WW2_CROWDED_UNIT_GOLD_PERCENT"))) / 100;
+}
+
 int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 {
 	int iSupply;
@@ -6412,6 +6471,9 @@ int CvPlayer::calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const
 		iSupply *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * getCurrentEra()) + 100));
 		iSupply /= 100;
 	}
+
+	// WW2 build 30: units crowded in cities, the same rate for AI and humans (no AI discount on this part)
+	iSupply += getWW2CrowdedSupplyCost();
 
 	FAssert(iSupply >= 0);
 

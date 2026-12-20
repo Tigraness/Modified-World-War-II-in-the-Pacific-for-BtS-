@@ -644,6 +644,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	// Dale - RB: Field Bombard START
 	m_iDCMBombRange = 0;
 	m_iDCMBombAccuracy = 0;
+	m_iWW2PlotTurn = 0; // WW2 build 30
 	// Dale - RB: Field Bombard END
 /************************************************************************************************/
 /* DCM                                     END                                                  */
@@ -10573,6 +10574,10 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 	if (pNewPlot != NULL)
 	{
+		if (pNewPlot != pOldPlot)
+		{
+			m_iWW2PlotTurn = GC.getGameINLINE().getGameTurn(); // WW2 build 30: arrival turn on this tile (crowded-city supply)
+		}
 		m_iX = pNewPlot->getX_INLINE();
 		m_iY = pNewPlot->getY_INLINE();
 	}
@@ -12801,12 +12806,16 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+	if (uiFlag >= 3)
+	{
+		pStream->Read(&m_iWW2PlotTurn); // WW2 build 30 (older saves: 0, so their units count as long settled)
+	}
 }
 
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=2;
+	uint uiFlag=3;	// WW2 build 30: 3 = m_iWW2PlotTurn at the end
 	pStream->Write(uiFlag);		// flag for expansion
 
 /************************************************************************************************/
@@ -12910,6 +12919,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+	pStream->Write(m_iWW2PlotTurn); // WW2 build 30
 }
 
 // Protected Functions...

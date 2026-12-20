@@ -510,6 +510,10 @@ public:
 	int getNaturalDefense() const;																				// Exposed to Python
 	int getTotalDefense(bool bIgnoreBuilding) const;											// Exposed to Python
 	int getBuildingDefenseFloor() const;	// WWII in the Pacific+ (build 13)
+	// WWII in the Pacific+ (build 30): crowded cities (supply gold on the F2 line, AI production brake)
+	int getWW2CrowdCapacity() const;	// land units this city holds free: WW2_CROWD_FREE_BASE (8) + population
+	int countWW2CrowdUnits(bool bGrace) const;	// the owner's land fighting units on the tile, not aboard; bGrace: only those there 5+ turns
+	bool isWW2CrowdExempt() const;	// a land front (an enemy city on this landmass) or enemy units within WW2_CROWD_DANGER_RANGE (2) tiles
 	int getDefenseModifier(bool bIgnoreBuilding) const;										// Exposed to Python
 
 	int getOccupationTimer() const;															// Exposed to Python

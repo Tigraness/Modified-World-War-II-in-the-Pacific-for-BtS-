@@ -889,7 +889,10 @@ void CvCityAI::AI_chooseProduction()
     bool bAggressiveAI = GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI);
     bool bAlwaysPeace = GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE);
 
-	int iUnitCostPercentage = (kPlayer.calculateUnitCost() * 100) / std::max(1, kPlayer.calculatePreInflatedCosts());
+	// WW2 build 30: the supply gold of units crowded in cities counts as army spending here. Without this, the new
+	// gold only raised the total and lowered this share, so a crowded nation would train more units, not fewer.
+	int iWW2CrowdGold = kPlayer.getWW2CrowdedSupplyCost();
+	int iUnitCostPercentage = ((kPlayer.calculateUnitCost() + iWW2CrowdGold) * 100) / std::max(1, kPlayer.calculatePreInflatedCosts());
 	// WW2 build 19 (island hopping phase 1): the upkeep of capital ships (iExtraCost: Essex, Iowa, Yamato and the
 	// others) counted as army spending, so the US (about 45% of its costs) never passed the checks that train
 	// landing troops (about 22%) and transports (about 32%). For those two checks only, the share is taken without
@@ -903,7 +906,7 @@ void CvCityAI::AI_chooseProduction()
 		if (iExtraCostW > 0 && iRawW > 0)
 		{
 			int iExtraSupportW = (iSupportW * iExtraCostW) / iRawW;
-			int iSupportNoExtraW = iSupportW - iExtraSupportW;
+			int iSupportNoExtraW = iSupportW - iExtraSupportW + iWW2CrowdGold; // build 30: crowded-city supply counts too
 			int iCostsNoExtraW = std::max(1, kPlayer.calculatePreInflatedCosts() - iExtraSupportW);
 			iInvasionUnitCostPercentage = (iSupportNoExtraW * 100) / iCostsNoExtraW;
 		}
@@ -6489,6 +6492,44 @@ void CvCityAI::AI_doEmphasize()
 }
 
 
+/* WWII in the Pacific+ (Tigranes, build 30): production brake. Tigran: "Brakes are fine". An AI city that already holds */
+/* its capacity of land fighting units (CvCity::getWW2CrowdCapacity: 8 + population) trains no land fighting unit,    */
+/* unless enemy units are within 2 tiles. The choice moves on to ships, planes, buildings or processes. One line per */
+/* city per turn in WW2_Production.log when it holds a choice back. Cost: a count of the units on the city tile, and */
+/* the 25-tile enemy look only for a full city. No loop risk: a braked city always has other items to pick.           */
+bool CvCityAI::AI_ww2LandUnitBraked(UnitTypes eUnit)
+{
+	if (isHuman() || isBarbarian() || eUnit == NO_UNIT)
+	{
+		return false;
+	}
+	CvUnitInfo& kInfo = GC.getUnitInfo(eUnit);
+	if (kInfo.getDomainType() != DOMAIN_LAND || kInfo.getCombat() <= 0)
+	{
+		return false;
+	}
+	int iCapacity = getWW2CrowdCapacity();
+	int iUnits = countWW2CrowdUnits(false);
+	if (iUnits < iCapacity || isWW2CrowdExempt())
+	{
+		return false;
+	}
+	static int s_iLogTurn = -1;
+	static int s_iLogCity = -1;
+	static int s_iLogOwner = -1;
+	if (s_iLogTurn != GC.getGameINLINE().getGameTurn() || s_iLogCity != getID() || s_iLogOwner != getOwnerINLINE())
+	{
+		s_iLogTurn = GC.getGameINLINE().getGameTurn();
+		s_iLogCity = getID();
+		s_iLogOwner = getOwnerINLINE();
+		CvString szLine;
+		szLine.Format("turn %d player %d city %S braked: %S not trained, %d land units here, capacity %d\n", s_iLogTurn, getOwnerINLINE(),
+			CvWString(getName()).GetCString(), kInfo.getDescription(), iUnits, iCapacity);
+		gDLL->logMsg("WW2_Production.log", szLine);
+	}
+	return true;
+}
+
 bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 {
 	UnitTypes eBestUnit;
@@ -6509,7 +6550,7 @@ bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 		eBestUnit = AI_bestUnit(false, NO_ADVISOR, &eUnitAI);
 	}
 
-	if (eBestUnit != NO_UNIT)
+	if (eBestUnit != NO_UNIT && !AI_ww2LandUnitBraked(eBestUnit)) // build 30: production brake
 	{
 		pushOrder(ORDER_TRAIN, eBestUnit, eUnitAI, false, false, false);
 		return true;
@@ -6520,7 +6561,7 @@ bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 
 bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 {
-	if (eUnit != NO_UNIT)
+	if (eUnit != NO_UNIT && !AI_ww2LandUnitBraked(eUnit)) // build 30: production brake
 	{
 		
 		pushOrder(ORDER_TRAIN, eUnit, eUnitAI, false, false, false);
@@ -10141,7 +10182,7 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 		}
 	}
 	bool bChosen = false;
-	if (eBestMarine != NO_UNIT)
+	if (eBestMarine != NO_UNIT && !AI_ww2LandUnitBraked(eBestMarine)) // build 30: production brake
 	{
 		pushOrder(ORDER_TRAIN, eBestMarine, UNITAI_ATTACK, false, false, false);
 		bChosen = true;

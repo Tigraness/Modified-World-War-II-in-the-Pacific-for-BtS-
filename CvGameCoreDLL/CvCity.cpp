@@ -7192,6 +7192,73 @@ int CvCity::getBuildingDefenseFloor() const
 	return (getBuildingDefense() * std::max(0, std::min(100, getWW2CityDefine("WW2_BUILDING_DEFENSE_FLOOR_PERCENT", 50)))) / 100;
 }
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 30): crowded cities. Tigran: "F2 screen already has    */
+/* supply cost line for units in enemy territory. just do something with that one , no food or  */
+/* unhappiness. Brakes are fine". A city holds WW2_CROWD_FREE_BASE (8) + its population land     */
+/* fighting units free. Units over that which have stood on the city tile for                   */
+/* WW2_CROWD_GRACE_TURNS (5) turns or more cost supply gold (CvPlayer::calculateUnitSupply);     */
+/* units aboard ships never count, and a city with enemy units within WW2_CROWD_DANGER_RANGE    */
+/* (2) tiles is exempt. The AI also builds no land fighting unit in a city that holds its       */
+/* capacity (CvCityAI). Cost: one pass over the units on one tile.                               */
+/************************************************************************************************/
+int CvCity::getWW2CrowdCapacity() const
+{
+	return std::max(0, GC.getDefineINT("WW2_CROWD_FREE_BASE")) + getPopulation() * std::max(0, GC.getDefineINT("WW2_CROWD_FREE_PER_POP"));
+}
+
+int CvCity::countWW2CrowdUnits(bool bGrace) const
+{
+	int iGraceTurns = std::max(0, GC.getDefineINT("WW2_CROWD_GRACE_TURNS"));
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND
+			|| !pLoopUnit->canFight() || pLoopUnit->isCargo())
+		{
+			continue;
+		}
+		if (bGrace && iTurn - pLoopUnit->getWW2PlotTurn() < iGraceTurns)
+		{
+			continue;
+		}
+		iCount++;
+	}
+	return iCount;
+}
+
+bool CvCity::isWW2CrowdExempt() const
+{
+	// a land front: an enemy holds a city on this landmass (China, Burma, Luzon, New Guinea), so the stack there can
+	// march and fight. The idle stacks of the long runs all stood on land with no enemy city (Australia, Hawaii, the
+	// West Coast, Canada). A few reads per player.
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		if (GET_PLAYER((PlayerTypes)iP).isAlive() && GET_TEAM(getTeam()).isAtWar(GET_PLAYER((PlayerTypes)iP).getTeam())
+			&& area()->getCitiesPerPlayer((PlayerTypes)iP) > 0)
+		{
+			return true;
+		}
+	}
+	int iRange = std::max(0, GC.getDefineINT("WW2_CROWD_DANGER_RANGE"));
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && pLoopPlot->isVisibleEnemyUnit(getOwnerINLINE()))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 int CvCity::getDefenseModifier(bool bIgnoreBuilding) const
 {
 	if (isOccupation())

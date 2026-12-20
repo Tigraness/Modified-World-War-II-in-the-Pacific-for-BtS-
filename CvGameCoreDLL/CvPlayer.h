@@ -221,6 +221,9 @@ public:
 	int calculateUnitCost() const;																																				// Exposed to Python
 	int calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const;																	// Exposed to Python
 	int calculateUnitSupply() const;																																			// Exposed to Python
+	int getWW2CrowdedUnits() const;	// WW2 build 30: units over the capacity of their cities (counted once a turn)
+	int getWW2CrowdedSupplyCost() const;	// WW2 build 30: their supply gold, part of calculateUnitSupply
+	void updateWW2CrowdedUnits(bool bLog) const;
 	int calculatePreInflatedCosts() const;																																// Exposed to Python
 	int calculateInflationRate() const;																																		// Exposed to Python
 	int calculateInflatedCosts() const;																																		// Exposed to Python
@@ -1088,6 +1091,8 @@ protected:
 	int m_iCityDefenseModifier;
 	int m_iNumNukeUnits;
 	int m_iNumOutsideUnits;
+	mutable int m_iWW2CrowdTurn; // WW2 build 30: game turn of the crowded-unit count below (not saved: counted again after a load)
+	mutable int m_iWW2CrowdUnits;
 	int m_iBaseFreeUnits;
 	int m_iBaseFreeMilitaryUnits;
 	int m_iFreeUnitsPopulationPercent;

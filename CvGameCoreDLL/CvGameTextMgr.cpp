@@ -11240,7 +11240,8 @@ void CvGameTextMgr::buildFinanceAwaySupplyString(CvWStringBuffer& szBuffer, Play
 	int iPaidUnits = 0;
 	int iBaseCost = 0;
 	int iCost = player.calculateUnitSupply(iPaidUnits, iBaseCost);
-	int iHandicap = iCost - iBaseCost;
+	int iCrowdedCost = player.getWW2CrowdedSupplyCost(); // WW2 build 30: crowded cities, shown on a line of its own
+	int iHandicap = iCost - iBaseCost - iCrowdedCost;
 
 	CvWString szHandicap;
 	if (iHandicap != 0)
@@ -11250,6 +11251,12 @@ void CvGameTextMgr::buildFinanceAwaySupplyString(CvWStringBuffer& szBuffer, Play
 
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_SUPPLY_COST", iPaidUnits, GC.getDefineINT("INITIAL_FREE_OUTSIDE_UNITS"), iBaseCost, szHandicap.GetCString(), iCost));
+	if (player.getWW2CrowdedUnits() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_FINANCE_CROWDED_SUPPLY", player.getWW2CrowdedUnits(), iCrowdedCost,
+			GC.getDefineINT("WW2_CROWD_FREE_BASE"), GC.getDefineINT("WW2_CROWD_GRACE_TURNS")));
+	}
 }
 
 void CvGameTextMgr::buildFinanceCityMaintString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer)

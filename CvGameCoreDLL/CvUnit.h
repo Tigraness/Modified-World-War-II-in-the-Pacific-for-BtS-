@@ -844,9 +844,11 @@ public:
 
 	int getDCMBombRange() const;
 	int getDCMBombAccuracy() const;
+	int getWW2PlotTurn() const { return m_iWW2PlotTurn; } // WW2 build 30: game turn this unit arrived on its tile (supply for crowded cities)
 private:
 	int m_iDCMBombRange;
 	int m_iDCMBombAccuracy;
+	int m_iWW2PlotTurn; // WW2 build 30, saved (flag 3)
 public:
 // Dale - RB: Field Bombard END
 // Dale - SA: Stack Attack START

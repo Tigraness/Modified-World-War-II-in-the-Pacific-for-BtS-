@@ -165,6 +165,7 @@ protected:
 	bool AI_ww2EnemyWarshipsNear(int iRange) const; // WWII in the Pacific+ (build 18)
 	bool AI_ww2ForwardPortTroops(); // WWII in the Pacific+ (build 18)
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
+	bool AI_ww2LandUnitBraked(UnitTypes eUnit); // WWII in the Pacific+ (build 30): production brake in a crowded city
 	
 	bool AI_chooseDefender();
 	bool AI_ww2SovietNoBuildUp(bool bDanger); // build 29: AI USSR trains no army before Jan 1945
