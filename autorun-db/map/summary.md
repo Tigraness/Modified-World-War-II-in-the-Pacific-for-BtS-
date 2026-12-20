@@ -1,7 +1,7 @@
 # Scenario map summary
 
 Grid 170 x 117. Start turn 22, max turns 194, start year 1941.
-Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-30 at ee41a15 (build 29 map plus Komet, Hilfskreuzer (UNIT_GERMAN_TRANSPORT), at 93,43 with 5 XP, Nauru Island at 92,42: hills, Marble, City Ruins, no owner, and a Marble quarry by each of the 8 capitals). Manpower = renamed religions.
+Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-30 at aabf7a9 (build 29 map plus Komet, Hilfskreuzer (UNIT_GERMAN_TRANSPORT), at 93,43 with 5 XP, Nauru Island at 92,42: hills, Marble, City Ruins, no owner, a Marble quarry by each of the 8 capitals, and 8 City Ruins at the 1937-1939 battlefields in China; ruins without a resource are not in these tables). Manpower = renamed religions.
 Options: NO_CITY_RAZING NO_CITY_FLIPPING NO_BARBARIANS AGGRESSIVE_AI NO_VASSAL_STATES NO_GOODY_HUTS DCM_AIRBOMBING DCM_RANGE_BOMBARD NO_TECH_BROKERING COMPLETE_KILLS
 
 ## Cities and starting units per nation
