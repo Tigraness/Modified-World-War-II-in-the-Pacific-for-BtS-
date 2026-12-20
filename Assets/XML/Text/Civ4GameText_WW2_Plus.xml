@@ -1531,4 +1531,28 @@
 		<Italian>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</Italian>
 		<Spanish>Douglas MacArthur, commander of US Army Forces in the Far East, takes up his post in %s1.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRBOMB_IMP_GONE_YOU</Tag>
+		<English>Your %s1_Unit destroyed the enemy %s2_Imp from the air!</English>
+		<French>Your %s1_Unit destroyed the enemy %s2_Imp from the air!</French>
+		<German>Your %s1_Unit destroyed the enemy %s2_Imp from the air!</German>
+		<Italian>Your %s1_Unit destroyed the enemy %s2_Imp from the air!</Italian>
+		<Spanish>Your %s1_Unit destroyed the enemy %s2_Imp from the air!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRBOMB_IMP_GONE_THEM</Tag>
+		<English>%s3_Civ %s2_Unit destroyed your %s1_Imp from the air!</English>
+		<French>%s3_Civ %s2_Unit destroyed your %s1_Imp from the air!</French>
+		<German>%s3_Civ %s2_Unit destroyed your %s1_Imp from the air!</German>
+		<Italian>%s3_Civ %s2_Unit destroyed your %s1_Imp from the air!</Italian>
+		<Spanish>%s3_Civ %s2_Unit destroyed your %s1_Imp from the air!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_AIRBOMB_FORT_RUINS</Tag>
+		<English>Only City Ruins are left, and units there lose the Fort's protection.</English>
+		<French>Only City Ruins are left, and units there lose the Fort's protection.</French>
+		<German>Only City Ruins are left, and units there lose the Fort's protection.</German>
+		<Italian>Only City Ruins are left, and units there lose the Fort's protection.</Italian>
+		<Spanish>Only City Ruins are left, and units there lose the Fort's protection.</Spanish>
+	</TEXT>
 </Civ4GameText>

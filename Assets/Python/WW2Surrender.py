@@ -78,8 +78,8 @@ def onBombBuilt(pUnit):
 	if pUnit.getOwner() in BOMB_OWNERS and pUnit.getUnitType() in bombUnits():
 		setTag(TAG_ABOMBS, max(0, getTag(TAG_ABOMBS)) + 1)
 
-def countAtomicBombs():
-	'Atomic bombs the USA and Britain have built, dropped or still hold: the largest of the three counts'
+def bombCounts():
+	'(alive, built by the game statistics, our own counter) for the atomic bombs of the USA and Britain'
 	iClass = gc.getInfoTypeForString("UNITCLASS_ATOMIC")
 	iAlive = 0
 	iBuilt = 0
@@ -87,7 +87,102 @@ def countAtomicBombs():
 		iAlive += gc.getPlayer(iPlayer).getUnitClassCount(iClass)
 		for iUnit in bombUnits():
 			iBuilt += CyStatistics().getPlayerNumUnitsBuilt(iPlayer, iUnit)
-	return max(iAlive, iBuilt, getTag(TAG_ABOMBS))
+	return (iAlive, iBuilt, getTag(TAG_ABOMBS))
+
+def countAtomicBombs():
+	'Atomic bombs the USA and Britain have built, dropped or still hold: the largest of the three counts'
+	(iAlive, iBuilt, iTag) = bombCounts()
+	return max(iAlive, iBuilt, iTag)
+
+
+## Build 30 (Tigran, 20 Dec: "Create helper"): the conditions of the Japanese Surrender event in one place.
+## canTriggerJapaneseSurrender uses surrenderChecks, so the console helper shows exactly what the trigger tests:
+##     import WW2Surrender as S; S.why()
+
+SURRENDER_TURN = 110
+SURRENDER_CITIES = ((55, 68, "Okinawa"), (68, 67, "Iwo Jima"), (72, 58, "Saipan"), (93, 50, "Kwajalein"), (49, 55, "Manila"),
+	(26, 58, "Rangoon"), (17, 63, "Calcutta"), (107, 70, "Midway"), (125, 63, "Pearl Harbor"))
+SURRENDER_SHIP_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER",
+	"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
+SURRENDER_MAX_SHIPS = 5
+SURRENDER_MIN_BOMBS = 2
+
+def surrenderChecks(bStopAtFail):
+	'''[(condition, passed, detail)] for the Japanese Surrender event; with bStopAtFail it stops at the first
+	failed condition (the trigger's own use, every Japanese turn). A few lookups and 9 plots, no loop over units.'''
+	lChecks = []
+	iTurn = gc.getGame().getGameTurn()
+	lChecks.append(("Turn %d or later" % SURRENDER_TURN, iTurn >= SURRENDER_TURN, "turn %d" % iTurn))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
+	bRegime = isRegime()
+	if bRegime:
+		szRegime = "Japan refused before: the fanatic regime rules"
+	else:
+		szRegime = "Japan has not refused"
+	lChecks.append(("No earlier refusal", not bRegime, szRegime))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
+	for (iX, iY, szName) in SURRENDER_CITIES:
+		pPlot = gc.getMap().plot(iX, iY)
+		if pPlot.isCity():
+			iOwner = pPlot.getPlotCity().getOwner()
+			szDetail = "%s held by %s" % (pPlot.getPlotCity().getName(), gc.getPlayer(iOwner).getCivilizationShortDescription(0))
+		else:
+			iOwner = -1
+			szDetail = "no city there"
+		lChecks.append(("%s (%d,%d) not Japanese" % (szName, iX, iY), iOwner != JAPAN, szDetail))
+		if bStopAtFail and not lChecks[-1][1]:
+			return lChecks
+	pJapan = gc.getPlayer(JAPAN)
+	iShips = 0
+	for szClass in SURRENDER_SHIP_CLASSES:
+		iClass = gc.getInfoTypeForString(szClass)
+		if iClass >= 0:
+			iShips += pJapan.getUnitClassCount(iClass)
+	lChecks.append(("Japan has %d or fewer carriers and battleships" % SURRENDER_MAX_SHIPS, iShips <= SURRENDER_MAX_SHIPS, "%d (classes %s)" % (iShips, ", ".join(SURRENDER_SHIP_CLASSES))))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
+	(iAlive, iBuilt, iTag) = bombCounts()
+	iBombs = max(iAlive, iBuilt, iTag)
+	lChecks.append(("%d or more atomic bombs (USA, Britain)" % SURRENDER_MIN_BOMBS, iBombs >= SURRENDER_MIN_BOMBS, "%d: alive %d, built %d, own counter %d" % (iBombs, iAlive, iBuilt, iTag)))
+	return lChecks
+
+def canSurrender():
+	for (szName, bPass, szDetail) in surrenderChecks(True):
+		if not bPass:
+			return False
+	return True
+
+def why():
+	'Console: prints each condition of the Japanese Surrender event with PASS or FAIL, and the ships that count'
+	lLines = []
+	for (szName, bPass, szDetail) in surrenderChecks(False):
+		if bPass:
+			szResult = "PASS"
+		else:
+			szResult = "FAIL"
+		lLines.append("%s  %s: %s" % (szResult, szName, szDetail))
+	lClasses = []
+	for szClass in SURRENDER_SHIP_CLASSES:
+		lClasses.append(gc.getInfoTypeForString(szClass))
+	pJapan = gc.getPlayer(JAPAN)
+	(pUnit, iIter) = pJapan.firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitClassType() in lClasses:
+			lLines.append("      counts: %s (%s) at %d,%d" % (pUnit.getName(), gc.getUnitClassInfo(pUnit.getUnitClassType()).getDescription(), pUnit.getX(), pUnit.getY()))
+		(pUnit, iIter) = pJapan.nextUnit(iIter, False)
+	lFired = []
+	for szEvent in ("EVENT_JAPANESE_SURRENDER_1", "EVENT_JAPANESE_SURRENDER_2"):
+		iEvent = gc.getInfoTypeForString(szEvent)
+		if iEvent >= 0 and pJapan.getEventOccured(iEvent) is not None:
+			lFired.append(szEvent)
+	if len(lFired) > 0:
+		lLines.append("Already fired this game: %s (it never comes again)" % ", ".join(lFired))
+	else:
+		lLines.append("Not fired yet this game. It is checked at the start of Japan's turn, only while every line above says PASS.")
+	for szLine in lLines:
+		print szLine
 
 
 def addRegimeBuildings(pCity):

@@ -5711,6 +5711,12 @@ def canTriggerDivineWind(argsList):
 	if kTriggeredData.ePlayer != 0:
 		return false
 
+	# build 30 (Tigran's T99 save, 20 Dec): X Day or Home Islands may already have given Divine Wind; the event
+	# fired again at turn 111 and gave nothing
+	iTech = gc.getInfoTypeForString('TECH_DIVINE_WIND')
+	if iTech >= 0 and gc.getTeam(player.getTeam()).isHasTech(iTech):
+		return false
+
 	if gc.getGame().getGameTurn() < 72:
 		return false
 
@@ -7898,39 +7904,15 @@ def getHelpChinesePartisans(argsList):
 
 def canTriggerJapaneseSurrender(argsList):
 	kTriggeredData = argsList[0]
-	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	if kTriggeredData.ePlayer != 0:
 		return false
 
-	if gc.getGame().getGameTurn() < 110:
-		return false
-
-	# Build 30: never again once Japan has refused (the trigger is not recurring either)
-	if WW2Surrender.isRegime():
-		return false
-
-	# Japan cannot control Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, or Pearl Harbor
-	if (gc.getMap().plot(55,68).getPlotCity().getOwner() == 0) or (gc.getMap().plot(68,67).getPlotCity().getOwner() == 0) or (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(93,50).getPlotCity().getOwner() == 0) or (gc.getMap().plot(49,55).getPlotCity().getOwner() == 0) or (gc.getMap().plot(26,58).getPlotCity().getOwner() == 0) or (gc.getMap().plot(17,63).getPlotCity().getOwner() == 0) or (gc.getMap().plot(107,70).getPlotCity().getOwner() == 0) or (gc.getMap().plot(125,63).getPlotCity().getOwner() == 0):
-		return false
-
-	# Japan's navy eliminated
-	iCarrier = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER')
-	iCarrier2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER_2')
-	iCarrier3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MODERN_CARRIER')
-	iBattleship = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP')
-	iBattleship2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP_2')
-	iBattleship3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP_3')
-
-	if (player.getUnitClassCount(iCarrier) + player.getUnitClassCount(iCarrier2) + player.getUnitClassCount(iCarrier3) + player.getUnitClassCount(iBattleship) + player.getUnitClassCount(iBattleship2) + player.getUnitClassCount(iBattleship3)) > 5:
-		return false
-
-	# Little Boy and Fat Man. Build 30 fix: bombs built or dropped count too (a dropped bomb is used up, so
-	# counting live bombs alone stopped the event after the drops; Dec 18 2026 run: 6 dropped, 4 destroyed)
-	if WW2Surrender.countAtomicBombs() < 2:
-		return false
-
-	return true
+	# Build 30: the conditions now live in WW2Surrender.surrenderChecks, which the console helper
+	# (import WW2Surrender as S; S.why()) prints one by one: turn 110 or later, no earlier refusal, Japan holds none
+	# of Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, Japan has 5 or
+	# fewer carriers and battleships, and the USA and Britain have built 2 or more atomic bombs
+	return WW2Surrender.canSurrender()
 
 
 def applyJapaneseSurrender(argsList):
@@ -9582,10 +9564,45 @@ def applyHI2Navy(argsList):
 	ww2NavyHI(argsList[1].ePlayer, 3, "Home Islands 2 (Okinawa), Navy choice")
 
 def getHelpHI1Navy(argsList):
-	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 2)]),))
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 2)]),)) + ww2DivineWindHelpLine(argsList[1].ePlayer)
 
 def getHelpHI2Navy(argsList):
-	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 3)]),))
+	return localText.getText("TXT_KEY_WW2_RIVALRY_HELP_SUBS", (ww2RivalryUnits([(ww2JapaneseSubmarine(argsList[1].ePlayer), 3)]),)) + ww2DivineWindHelpLine(argsList[1].ePlayer)
+
+## Build 30 (Tigran, 20 Dec: "it requires good in game explanation: Like Japan gets Devine Wind tech"): what the
+## Divine Wind, Home Islands and X-Day events give, in the popup. No random numbers here (the popup is drawn
+## before the choice).
+
+def ww2DivineWindHelpLine(iPlayer):
+	'A new line naming what Divine Wind brings, or nothing if Japan has it already.'
+	iTech = gc.getInfoTypeForString('TECH_DIVINE_WIND')
+	if iTech < 0 or gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(iTech):
+		return ""
+	return "\n" + localText.getText("TXT_KEY_WW2_DIVINE_WIND_HELP", ())
+
+def getHelpDivineWind(argsList):
+	szLine = ww2DivineWindHelpLine(argsList[1].ePlayer)
+	if szLine == "":
+		return localText.getText("TXT_KEY_WW2_DIVINE_WIND_KNOWN", ())
+	return szLine[1:]
+
+def ww2TokyoHelp(iPlayer, iCount):
+	pPlot = gc.getMap().plot(tWW2Tokyo[0], tWW2Tokyo[1])
+	szUnits = ww2RivalryUnits([(ww2JapaneseInfantry(iPlayer), iCount)])
+	if pPlot.isCity():
+		return localText.getText("TXT_KEY_WW2_RIVALRY_HELP", (szUnits, pPlot.getPlotCity().getName()))
+	return localText.getText("TXT_KEY_WW2_HELP_NEXT_TO_TOKYO", (szUnits,))
+
+def getHelpHI1(argsList):
+	return ww2TokyoHelp(argsList[1].ePlayer, 4) + ww2DivineWindHelpLine(argsList[1].ePlayer)
+
+def getHelpHI2(argsList):
+	return ww2TokyoHelp(argsList[1].ePlayer, 6) + ww2DivineWindHelpLine(argsList[1].ePlayer)
+
+def getHelpJapanXDay(argsList):
+	# applyJapanXDay places them on 65,79, the tile next to Tokyo
+	szUnits = ww2RivalryUnits([(ww2JapaneseInfantry(argsList[1].ePlayer), 10)])
+	return localText.getText("TXT_KEY_WW2_HELP_NEXT_TO_TOKYO", (szUnits,)) + ww2DivineWindHelpLine(argsList[1].ePlayer)
 
 ## 1943: Absolute National Defense Zone (turn 65, Late September 1943; the Imperial conference of 30 September 1943) ##
 

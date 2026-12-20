@@ -155,6 +155,7 @@ void CvSelectionGroup::doTurn()
 	if (getNumUnits() > 0)
 	{
 		bool bHurt = false;
+		bool bWW2CannotHeal = false;	// WW2 build 30: a hurt ship away from port
 		
 		// do unit's turns (checking for damage)
 		pUnitNode = headUnitNode();
@@ -168,6 +169,10 @@ void CvSelectionGroup::doTurn()
 			if (pLoopUnit->isHurt())
 			{
 				bHurt = true;
+				if (pLoopUnit->isWW2ShipAwayFromPort(pLoopUnit->plot()))
+				{
+					bWW2CannotHeal = true;
+				}
 			}
 		}
 
@@ -177,7 +182,7 @@ void CvSelectionGroup::doTurn()
 		//		or healing and automated or no longer hurt (automated healing is one turn at a time)
 		//		or on sentry and there is danger
 		if ((eActivityType == ACTIVITY_HOLD) ||
-			((eActivityType == ACTIVITY_HEAL) && (AI_isControlled() || !bHurt)) ||
+			((eActivityType == ACTIVITY_HEAL) && (AI_isControlled() || !bHurt || bWW2CannotHeal)) ||
 			((eActivityType == ACTIVITY_SENTRY) && (sentryAlert())))
 		{
 			setActivityType(ACTIVITY_AWAKE);

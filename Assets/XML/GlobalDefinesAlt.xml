@@ -433,6 +433,15 @@
 		<DefineName>WW2_RECON_LOST_HEALTH</DefineName>
 		<iDefineIntVal>34</iDefineIntVal>
 	</Define>
+	<!-- build 30 (Tigran, 20 Dec): percent chance that one air bomb (Airbomb Defenses, or the AI's airbomb) destroys a Fort, which leaves City Ruins, and a Radar Station, whatever the bomb rate. Air strikes on units and ranged bombard never destroy them. -->
+	<Define>
+		<DefineName>WW2_FORT_DESTROY_CHANCE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RADAR_DESTROY_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<!-- build 16: once a tile has no improvement left, an air strike destroys a railroad this percent of the time, and a road the second percent. -->
 	<Define>
 		<DefineName>WW2_ROUTE_BOMB_RAILROAD_PERCENT</DefineName>
@@ -1015,5 +1024,14 @@
 	<Define>
 		<DefineName>WW2_WAR_WEARINESS_MIN_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (build 30, Tigran 20 Dec: "missing target must be something like 20-30% not each time"): range bombard
+	     against units in a city, or fired from a city at units in the open, rolls a number below this and hits if it is not above
+	     the unit's accuracy (iDCMBombAccuracy). Never defined before, so the DCM default of 350 applied: with accuracy 50 only
+	     51 in 350 shots hit (85% missed), and once a city's defenses are down every shot goes at its units. 100 = the same odds
+	     as against units in the open. Each tile beyond the first still adds 50. -->
+	<Define>
+		<DefineName>DCM_RB_CITY_INACCURACY</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 </Civ4Defines>
