@@ -1085,6 +1085,67 @@ bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 }
 
 
+// WWII in the Pacific+ (build 30): wars, peace and vassals to Logs/WW2_Diplomacy.log (see CvGameCoreUtils.cpp). A war or
+// peace that another one drags along (defensive pacts, vassals) names the outer one as its cause. Logging only.
+static int s_iWW2WarDepth = 0;
+static TeamTypes s_eWW2WarFrom = NO_TEAM;
+static TeamTypes s_eWW2WarTo = NO_TEAM;
+
+class CvWW2WarScope
+{
+public:
+	CvWW2WarScope(TeamTypes eFrom, TeamTypes eTo)
+	{
+		if (s_iWW2WarDepth == 0)
+		{
+			s_eWW2WarFrom = eFrom;
+			s_eWW2WarTo = eTo;
+		}
+		s_iWW2WarDepth++;
+	}
+	~CvWW2WarScope()
+	{
+		s_iWW2WarDepth--;
+	}
+};
+
+static const char* ww2WarPlanName(WarPlanTypes eWarPlan)
+{
+	switch (eWarPlan)
+	{
+	case WARPLAN_ATTACKED_RECENT: return "attacked recently";
+	case WARPLAN_ATTACKED: return "attacked";
+	case WARPLAN_PREPARING_LIMITED: return "preparing limited";
+	case WARPLAN_PREPARING_TOTAL: return "preparing total";
+	case WARPLAN_LIMITED: return "limited";
+	case WARPLAN_TOTAL: return "total";
+	case WARPLAN_DOGPILE: return "dogpile";
+	default: return "none";
+	}
+}
+
+static void logWW2WarOrPeace(const char* szWhat, TeamTypes eFrom, TeamTypes eTo, const char* szExtra)
+{
+	if (GET_TEAM(eFrom).isBarbarian() || GET_TEAM(eTo).isBarbarian())
+	{
+		return; // the barbarian wars at game start
+	}
+	CvString szWhy;
+	if (s_iWW2WarDepth > 0)
+	{
+		szWhy.Format("follows team %d and team %d (defensive pact or vassal)", (int)s_eWW2WarFrom, (int)s_eWW2WarTo);
+	}
+	else
+	{
+		szWhy = getWW2DiploCause();
+	}
+	CvString szFrom = ww2TeamTag(eFrom);
+	CvString szTo = ww2TeamTag(eTo);
+	CvString szBody;
+	szBody.Format("%s %s %s %s%s | why: %s", (szWhat[0] == 'd') ? "WAR" : "PEACE", szFrom.GetCString(), szWhat, szTo.GetCString(), szExtra, szWhy.GetCString());
+	logWW2Diplomacy(szBody, isWW2ParanoidTeam(eFrom) || isWW2ParanoidTeam(eTo));
+}
+
 void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 {
 	PROFILE_FUNC();
@@ -1102,6 +1163,13 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 
 	if (!isAtWar(eTeam))
 	{
+		// build 30: WW2_Diplomacy.log
+		CvString szWW2Plan;
+		szWW2Plan.Format(" | war plan %s", ww2WarPlanName(eWarPlan));
+		logWW2WarOrPeace("declares war on", getID(), eTeam, szWW2Plan.GetCString());
+		CvWW2WarScope kWW2Scope(getID(), eTeam);
+		CvWW2DiploCause kWW2Cause("a war was declared"); // deals and pacts this war ends
+
 		//FAssertMsg((isHuman() || isMinorCiv() || GET_TEAM(eTeam).isMinorCiv() || isBarbarian() || GET_TEAM(eTeam).isBarbarian() || AI_isSneakAttackReady(eTeam) || (GET_TEAM(eTeam).getAtWarCount(true) > 0) || !(GC.getGameINLINE().isFinalInitialized()) || gDLL->GetWorldBuilderMode() || getVassalCount() > 0  || isAVassal() || GET_TEAM(eTeam).getVassalCount() > 0  || GET_TEAM(eTeam).isAVassal() || getDefensivePactCount() > 0), "Possibly accidental AI war!!!");
 
 		for (pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
@@ -1422,6 +1490,10 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 
 	if (isAtWar(eTeam))
 	{
+		// build 30: WW2_Diplomacy.log
+		logWW2WarOrPeace("makes peace with", getID(), eTeam, "");
+		CvWW2WarScope kWW2Scope(getID(), eTeam);
+
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if ((GET_PLAYER((PlayerTypes)iI).getTeam() == getID()) || (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam))
@@ -1581,6 +1653,15 @@ void CvTeam::meet(TeamTypes eTeam, bool bNewDiplo)
 {
 	if (!isHasMet(eTeam))
 	{
+		// build 30: Stalin's first contacts to WW2_Diplomacy.log
+		if (eTeam != getID() && !isBarbarian() && !GET_TEAM(eTeam).isBarbarian() && (isWW2ParanoidTeam(getID()) || isWW2ParanoidTeam(eTeam)))
+		{
+			CvString szFrom = ww2TeamTag(getID());
+			CvString szTo = ww2TeamTag(eTeam);
+			CvString szBody;
+			szBody.Format("MEET %s meets %s", szFrom.GetCString(), szTo.GetCString());
+			logWW2Diplomacy(szBody, true);
+		}
 		makeHasMet(eTeam, bNewDiplo);
 		GET_TEAM(eTeam).makeHasMet(getID(), bNewDiplo);
 	}
@@ -3596,6 +3677,15 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 
 	if (isVassal(eIndex) != bNewValue)
 	{
+		// build 30: WW2_Diplomacy.log
+		{
+			CvString szVassal = ww2TeamTag(getID());
+			CvString szMaster = ww2TeamTag(eIndex);
+			CvString szBody;
+			szBody.Format("VASSAL %s %s %s%s", szVassal.GetCString(), bNewValue ? "becomes the vassal of" : "is no longer the vassal of",
+				szMaster.GetCString(), (bNewValue && bCapitulated) ? " (capitulated)" : "");
+			logWW2Diplomacy(szBody, isWW2ParanoidTeam(getID()) || isWW2ParanoidTeam(eIndex));
+		}
 		for (int i = 0; i < MAX_PLAYERS; i++)
 		{
 			if (GET_PLAYER((PlayerTypes)i).getTeam() == getID())

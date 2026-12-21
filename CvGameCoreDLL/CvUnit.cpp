@@ -4677,6 +4677,7 @@ bool CvUnit::nuke(int iX, int iY)
 				// Dale - NB: A-Bomb START
 				if (!((TeamTypes)iI == GET_TEAM(getTeam()).getID()))
 				{
+					CvWW2DiploCause kWW2Cause("an atomic bomb hit its units or cities"); // build 30: WW2_Diplomacy.log
 					GET_TEAM(getTeam()).declareWar(((TeamTypes)iI), false, WARPLAN_TOTAL);
 				}
 				// Dale - NB: A-Bomb END

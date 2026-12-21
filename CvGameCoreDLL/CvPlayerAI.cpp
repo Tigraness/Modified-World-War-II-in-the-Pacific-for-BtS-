@@ -6088,6 +6088,75 @@ int CvPlayerAI::AI_ww2ParanoidHumanPrice(PlayerTypes ePlayer, int iValue) const
 	return (int)(((__int64)iValue * iPercent) / 100);
 }
 
+// WWII in the Pacific+ (build 30): attitude for Logs/WW2_Diplomacy.log (CvGame::ww2LogStalinAttitudes). The only state
+// AI_getAttitudeVal writes is the close-borders cache; it is put back as it was, so the log never changes what the AI
+// later computes or what a save holds. Cost: one attitude evaluation (the close-borders part may scan the map once).
+int CvPlayerAI::AI_ww2AttitudeValForLog(PlayerTypes ePlayer) const
+{
+	const int iCache = m_aiCloseBordersAttitudeCache[ePlayer];
+	const int iValue = AI_getAttitudeVal(ePlayer);
+	m_aiCloseBordersAttitudeCache[ePlayer] = iCache;
+	return iValue;
+}
+
+CvString CvPlayerAI::AI_ww2AttitudeBreakdown(PlayerTypes ePlayer) const
+{
+	const int iCache = m_aiCloseBordersAttitudeCache[ePlayer];
+	struct WW2Part { const char* szName; int iValue; };
+	WW2Part aParts[] = {
+		{"close borders", AI_getCloseBordersAttitude(ePlayer)},
+		{"war", AI_getWarAttitude(ePlayer)},
+		{"years of peace", AI_getPeaceAttitude(ePlayer)},
+		{"same religion", AI_getSameReligionAttitude(ePlayer)},
+		{"different religion", AI_getDifferentReligionAttitude(ePlayer)},
+		{"resource trade", AI_getBonusTradeAttitude(ePlayer)},
+		{"open borders", AI_getOpenBordersAttitude(ePlayer)},
+		{"defensive pact", AI_getDefensivePactAttitude(ePlayer)},
+		{"pact with a rival", AI_getRivalDefensivePactAttitude(ePlayer)},
+		{"rival's vassal", AI_getRivalVassalAttitude(ePlayer)},
+		{"shared war", AI_getShareWarAttitude(ePlayer)},
+		{"favorite civic", AI_getFavoriteCivicAttitude(ePlayer)},
+		{"trade", AI_getTradeAttitude(ePlayer)},
+		{"trades with rivals", AI_getRivalTradeAttitude(ePlayer)},
+		{"colony", AI_getColonyAttitude(ePlayer)},
+		{"events", AI_getAttitudeExtra(ePlayer)}
+	};
+	const int iTotal = AI_getAttitudeVal(ePlayer);
+	m_aiCloseBordersAttitudeCache[ePlayer] = iCache;
+
+	int iNamed = 0;
+	CvString szParts;
+	for (int iI = 0; iI < (int)(sizeof(aParts) / sizeof(aParts[0])); iI++)
+	{
+		if (aParts[iI].iValue != 0)
+		{
+			CvString szPart;
+			szPart.Format(", %s %+d", aParts[iI].szName, aParts[iI].iValue);
+			szParts += szPart;
+			iNamed += aParts[iI].iValue;
+		}
+	}
+	for (int iI = 0; iI < NUM_MEMORY_TYPES; iI++)
+	{
+		const int iMemory = AI_getMemoryAttitude(ePlayer, (MemoryTypes)iI);
+		if (iMemory != 0)
+		{
+			const char* szType = GC.getMemoryInfo((MemoryTypes)iI).getType();
+			if (strncmp(szType, "MEMORY_", 7) == 0)
+			{
+				szType += 7;
+			}
+			CvString szPart;
+			szPart.Format(", memory %s %+d (count %d)", szType, iMemory, AI_getMemoryCount(ePlayer, (MemoryTypes)iI));
+			szParts += szPart;
+			iNamed += iMemory;
+		}
+	}
+	CvString szOut;
+	szOut.Format("leader, rank and personality %+d%s", iTotal - iNamed, szParts.GetCString());
+	return szOut;
+}
+
 // build 30: the stock decision runs in AI_ww2ConsiderOfferInner; a Paranoid AI's refusals (a human's offer it turns
 // down, or a running deal it cancels, iChange -1) go to WW2_Paranoid.log. One line per refusal, nothing otherwise.
 bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
@@ -6096,6 +6165,16 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 	if (!bAccept && isWW2ParanoidPlayer(getID()))
 	{
 		logWW2ParanoidTrade((iChange < 0) ? "cancels a running deal with" : "refuses an offer from", getID(), ePlayer, pOurList, pTheirList, AI_ww2ParanoidHumanPrice(ePlayer, 100));
+	}
+	// build 30: WW2_Diplomacy.log, an offer to or from Stalin that the AI turns down (a cancelled deal shows as DEAL ENDS)
+	if (!bAccept && iChange >= 0 && (isWW2ParanoidPlayer(getID()) || isWW2ParanoidPlayer(ePlayer)))
+	{
+		CvString szMe = ww2PlayerTag(getID());
+		CvString szThem = ww2PlayerTag(ePlayer);
+		CvString szBody;
+		szBody.Format("REFUSED %s turns down an offer from %s | would give: %s | would get: %s", szMe.GetCString(), szThem.GetCString(),
+			ww2TradeListText(pOurList, getID()).GetCString(), ww2TradeListText(pTheirList, ePlayer).GetCString());
+		logWW2Diplomacy(szBody, true);
 	}
 	return bAccept;
 }
@@ -11612,6 +11691,7 @@ void CvPlayerAI::AI_doDiplo()
 												}
 											}
 
+											CvWW2DiploCause kWW2Cause("the AI cancels it, no longer worth it"); // build 30: WW2_Diplomacy.log
 											pLoopDeal->kill(); // XXX test this for AI...
 										}
 									}

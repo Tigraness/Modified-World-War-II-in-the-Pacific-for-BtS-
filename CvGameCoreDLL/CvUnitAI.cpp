@@ -19858,6 +19858,7 @@ bool CvUnitAI::AI_poach()
 		//No war roll.
 		if (!GET_TEAM(getTeam()).AI_performNoWarRolls(eBestPoachTeam))
 		{
+			CvWW2DiploCause kWW2Cause("AI unit poaching a weak target"); // build 30: WW2_Diplomacy.log
 			GET_TEAM(getTeam()).declareWar(eBestPoachTeam, true, WARPLAN_LIMITED);
 			
 			FAssert(!atPlot(pBestPoachPlot));

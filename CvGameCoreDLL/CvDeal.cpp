@@ -66,6 +66,19 @@ void CvDeal::reset(int iID, PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer)
 
 void CvDeal::kill(bool bKillTeam)
 {
+	// build 30: every running deal that ends, all nations, to WW2_Diplomacy.log, with why (CvWW2DiploCause)
+	if ((getLengthFirstTrades() > 0) || (getLengthSecondTrades() > 0))
+	{
+		CvString szFirst = ww2PlayerTag(getFirstPlayer());
+		CvString szSecond = ww2PlayerTag(getSecondPlayer());
+		CvString szBody;
+		szBody.Format("DEAL ENDS %s with %s after %d turns | %s gave: %s | %s gave: %s | why: %s", szFirst.GetCString(), szSecond.GetCString(),
+			GC.getGameINLINE().getGameTurn() - getInitialGameTurn(),
+			szFirst.GetCString(), ww2TradeListText(getFirstTrades(), getFirstPlayer()).GetCString(),
+			szSecond.GetCString(), ww2TradeListText(getSecondTrades(), getSecondPlayer()).GetCString(), getWW2DiploCause());
+		logWW2Diplomacy(szBody, isWW2ParanoidPlayer(getFirstPlayer()) || isWW2ParanoidPlayer(getSecondPlayer()));
+	}
+
 	if ((getLengthFirstTrades() > 0) || (getLengthSecondTrades() > 0))
 	{
 		CvWString szString;
@@ -358,6 +371,8 @@ void CvDeal::verify()
 		}
 	}
 
+	const bool bWW2ResourceEnd = bCancelDeal; // build 30: why, for WW2_Diplomacy.log
+
 	if (isCancelable(NO_PLAYER))
 	{
 		if (isPeaceDeal())
@@ -368,6 +383,7 @@ void CvDeal::verify()
 
 	if (bCancelDeal)
 	{
+		CvWW2DiploCause kCause(bWW2ResourceEnd ? "a traded resource is gone, obsolete or cut off" : "the peace treaty ran its term");
 		kill();
 	}
 }
@@ -785,11 +801,17 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		break;
 
 	case TRADE_PEACE:
-		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).makePeace((TeamTypes)trade.m_iData);
+		{
+			CvWW2DiploCause kCause("hired by a deal"); // build 30: WW2_Diplomacy.log
+			GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).makePeace((TeamTypes)trade.m_iData);
+		}
 		break;
 
 	case TRADE_WAR:
-		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
+		{
+			CvWW2DiploCause kCause("hired by a deal"); // build 30: WW2_Diplomacy.log
+			GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
+		}
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{

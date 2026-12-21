@@ -6,6 +6,7 @@
 #include "CyTeam.h"
 #include "CyArea.h"
 #include "CvTeam.h"
+#include "CvGameCoreUtils.h" // build 30: CvWW2DiploCause
 
 CyTeam::CyTeam() : m_pTeam(NULL)
 {
@@ -34,13 +35,19 @@ bool CyTeam::canDeclareWar(int /*TeamTypes*/ eTeam)
 void CyTeam::declareWar(int /*TeamTypes*/ eTeam, bool bNewDiplo, int /*WarPlanTypes*/ eWarPlan)
 {
 	if (m_pTeam)
+	{
+		CvWW2DiploCause kWW2Cause("Python script (scenario event)", true); // build 30: WW2_Diplomacy.log
 		m_pTeam->declareWar((TeamTypes)eTeam, bNewDiplo, (WarPlanTypes)eWarPlan);
+	}
 }
 
 void CyTeam::makePeace(int /*TeamTypes*/ eTeam)
 {
 	if (m_pTeam)
+	{
+		CvWW2DiploCause kWW2Cause("Python script (scenario event)", true); // build 30: WW2_Diplomacy.log
 		m_pTeam->makePeace((TeamTypes)eTeam);
+	}
 }
 
 bool CyTeam::canContact(int /*TeamTypes*/ eTeam)

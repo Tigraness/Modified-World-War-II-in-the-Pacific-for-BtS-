@@ -503,7 +503,7 @@ bool isWW2ParanoidTeam(TeamTypes eTeam)
 // WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Log Stalin's trades"): Logs/WW2_Paranoid.log, one line per trade a
 // Paranoid player (trait) makes, per offer it refuses, and per tech its spies steal or try to steal. Only written when
 // such a player is involved, so the cost is the line itself. CLinkList<TradeData> lists are described item by item.
-static CvString ww2TradeListText(const CLinkList<TradeData>* pList)
+CvString ww2TradeListText(const CLinkList<TradeData>* pList, PlayerTypes eGiver)
 {
 	CvString szOut;
 	if (pList == NULL || pList->getLength() == 0)
@@ -524,7 +524,25 @@ static CvString ww2TradeListText(const CLinkList<TradeData>* pList)
 		case TRADE_PEACE_TREATY: szItem = "peace treaty"; break;
 		case TRADE_TECHNOLOGIES: szItem = (iData >= 0 && iData < GC.getNumTechInfos()) ? CvString(GC.getTechInfo((TechTypes)iData).getType()) : CvString("a tech"); break;
 		case TRADE_RESOURCES: szItem = (iData >= 0 && iData < GC.getNumBonusInfos()) ? CvString(GC.getBonusInfo((BonusTypes)iData).getType()) : CvString("a resource"); break;
-		case TRADE_CITIES: szItem.Format("city id %d", iData); break;
+		case TRADE_CITIES:
+		{
+			// build 30 (WW2_Diplomacy.log): the city's name when the giver is known
+			CvCity* pCity = (eGiver != NO_PLAYER) ? GET_PLAYER(eGiver).getCity(iData) : NULL;
+			if (pCity != NULL)
+			{
+				CvWString szCity(pCity->getName());
+				szItem.Format("city %S (%d,%d)", szCity.GetCString(), pCity->getX_INLINE(), pCity->getY_INLINE());
+			}
+			else
+			{
+				szItem.Format("city id %d", iData);
+			}
+			break;
+		}
+		case TRADE_VASSAL: szItem = "vassal agreement"; break;
+		case TRADE_SURRENDER: szItem = "capitulation"; break;
+		case TRADE_PERMANENT_ALLIANCE: szItem = "permanent alliance"; break;
+		case TRADE_RELIGION: szItem = (iData >= 0 && iData < GC.getNumReligionInfos()) ? CvString(GC.getReligionInfo((ReligionTypes)iData).getType()) : CvString("a religion"); break;
 		case TRADE_PEACE: szItem.Format("peace with team %d", iData); break;
 		case TRADE_WAR: szItem.Format("war on team %d", iData); break;
 		case TRADE_EMBARGO: szItem.Format("embargo on team %d", iData); break;
@@ -564,6 +582,85 @@ void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes 
 	}
 	szLine += "\n";
 	gDLL->logMsg("WW2_Paranoid.log", szLine);
+}
+
+// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "This time i would need full logs about Stalin's international
+// dealings. Any trades, demands, attitude changes"). Logs/WW2_Diplomacy.log, written by logMsg only when logging is on
+// in the ini. Every line: "turn T (date) [Stalin] WHAT ...", with [Stalin] only when the Paranoid player (Stalin) is a
+// party. Logging only: nothing here changes the game. Deals, wars, peace, vassals and contacts are logged for every
+// nation (they are rare); the attitude pass covers only Stalin (CvGame::ww2LogStalinAttitudes).
+CvString ww2PlayerTag(PlayerTypes ePlayer)
+{
+	if (ePlayer <= NO_PLAYER || ePlayer >= MAX_PLAYERS)
+	{
+		return CvString("nobody");
+	}
+	CvWString szName(GET_PLAYER(ePlayer).getCivilizationShortDescription()); // own copy, see logWW2ParanoidTrade
+	CvString szOut;
+	szOut.Format("%S (%d)%s", szName.GetCString(), (int)ePlayer, GET_PLAYER(ePlayer).isHuman() ? " [human]" : "");
+	return szOut;
+}
+
+// "team 1 (America (1), Commonwealth (2), Netherlands (4))", or the one nation when the team has one
+CvString ww2TeamTag(TeamTypes eTeam)
+{
+	if (eTeam <= NO_TEAM || eTeam >= MAX_TEAMS)
+	{
+		return CvString("no team");
+	}
+	CvString szMembers;
+	int iCount = 0;
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isEverAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
+		{
+			if (iCount > 0)
+			{
+				szMembers += ", ";
+			}
+			szMembers += ww2PlayerTag((PlayerTypes)iI);
+			iCount++;
+		}
+	}
+	CvString szOut;
+	if (iCount == 1)
+	{
+		szOut.Format("team %d %s", (int)eTeam, szMembers.GetCString());
+	}
+	else
+	{
+		szOut.Format("team %d (%s)", (int)eTeam, szMembers.GetCString());
+	}
+	return szOut;
+}
+
+void logWW2Diplomacy(const CvString& szBody, bool bStalin)
+{
+	const int iTurn = GC.getGameINLINE().getGameTurn();
+	CvString szLine;
+	szLine.Format("turn %d (%s) %s%s\n", iTurn, GC.getGameINLINE().ww2DateText(iTurn).GetCString(), bStalin ? "[Stalin] " : "", szBody.GetCString());
+	gDLL->logMsg("WW2_Diplomacy.log", szLine);
+}
+
+static const char* s_szWW2DiploCause = NULL;
+
+const char* getWW2DiploCause()
+{
+	return (s_szWW2DiploCause != NULL) ? s_szWW2DiploCause : "AI or game rule";
+}
+
+CvWW2DiploCause::CvWW2DiploCause(const char* szCause, bool bOnlyIfNone)
+{
+	m_szOuter = s_szWW2DiploCause;
+	if (!bOnlyIfNone || s_szWW2DiploCause == NULL)
+	{
+		s_szWW2DiploCause = szCause;
+	}
+}
+
+CvWW2DiploCause::~CvWW2DiploCause()
+{
+	s_szWW2DiploCause = m_szOuter;
 }
 
 void logWW2ParanoidSpy(PlayerTypes eSpy, PlayerTypes eTarget, int iTech, int iCost, const char* szResult)
