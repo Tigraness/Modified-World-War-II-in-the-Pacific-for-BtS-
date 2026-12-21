@@ -36,7 +36,7 @@ the Dutch East Indies, and Malaya; it ends in January 1950 after 194 turns of tw
 Starting orders of battle are historical.
 
 Victory is achieved through a point-based objective system: the team controlling the most objective cities 
-(listed  below) by 1946 is declared the winner. If either team manages to take all 20 objectives before that 
+(listed  below) in January 1950 is declared the winner. If either team manages to take all 20 objectives before that 
 time, it will win a conquest victory.
 
 Unlike most other WWII scenarios out there, this one is intended for MP. It's probably best suited 
