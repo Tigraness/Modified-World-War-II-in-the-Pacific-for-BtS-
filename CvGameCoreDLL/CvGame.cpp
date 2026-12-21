@@ -30,6 +30,8 @@
 #include "CvDLLEngineIFaceBase.h"
 #include "CvDLLPythonIFaceBase.h"
 
+extern bool g_bWW2GreatWallDraw;	// WW2 Great Wall, defined in CvPlot.cpp
+
 // build 30 log slimming: writes the finished turn's air raid totals (CvUnit.cpp)
 void ww2FlushAirRaidTotals();
 
@@ -2060,6 +2062,8 @@ int CvGame::getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs)
 void CvGame::update()
 {
 	PROFILE("CvGame::update");
+
+	g_bWW2GreatWallDraw = false;	// WW2 Great Wall: real plot owners again once the wall is drawn
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{

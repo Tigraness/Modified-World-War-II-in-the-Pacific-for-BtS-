@@ -10357,14 +10357,12 @@ void CvCity::setNumRealBuildingTimed(BuildingTypes eIndex, int iNewValue, bool b
 					g_bWW2GreatWallDraw = true;	// WW2 Great Wall: see CvPlot::getAreaIdForGreatWall
 					g_eWW2GreatWallOwner = getOwnerINLINE();
 					gDLL->getEngineIFace()->RemoveGreatWall(this);
-					g_bWW2GreatWallDraw = false;
 				}
 				else if (iCountExisting == 0 && iNewValue > 0)
 				{
 					g_bWW2GreatWallDraw = true;	// WW2 Great Wall: see CvPlot::getAreaIdForGreatWall
 					g_eWW2GreatWallOwner = getOwnerINLINE();
 					gDLL->getEngineIFace()->AddGreatWall(this);
-					g_bWW2GreatWallDraw = false;
 				}
 			}
 		}
