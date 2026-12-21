@@ -2432,7 +2432,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iTurns = ((gc.getDefineINT("BASE_OCCUPATION_TURNS") + (pCity.getPopulation() * gc.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100) * (100 - iShare)) / 100
 		iDue = gc.getGame().getGameTurn() + iTurns
 		pCity.setScriptData("WW2HandoverTurn=%d" % iDue)
-		CvUtil.pyPrint("WW2 turn %d: the Soviets take %s (%d,%d): Soviet culture %d%%, would-be resistance %d turns, PRC handover due turn %d if it qualifies" % (gc.getGame().getGameTurn(), pCity.getName(), pCity.getX(), pCity.getY(), iShare, iTurns, iDue))
+		CvUtil.pyPrint("WW2 turn %d: the Soviets take %s (%d,%d): Soviet culture %d percent, would-be resistance %d turns, PRC handover due turn %d if it qualifies" % (gc.getGame().getGameTurn(), pCity.getName(), pCity.getX(), pCity.getY(), iShare, iTurns, iDue))
 
 	def ww2SovietHandoverDue(self, pCity):
 		'Build 30: the turn the Soviet handover of this city is due (see ww2NoteSovietHandoverTurn); 0 when no turn is kept (a city that came by trade, or a game from before this rule), so it goes at once.'
@@ -2530,7 +2530,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		for pUnit in lUnits:
 			pUnit.changeDamage(5, PlayerTypes.NO_PLAYER)
 		if lUnits:
-			CvUtil.pyPrint("WW2 turn %d: desert attrition: %d units of player %d lose 5%% health" % (iGameTurn, len(lUnits), pPlayer.getID()))
+			CvUtil.pyPrint("WW2 turn %d: desert attrition: %d units of player %d lose 5 percent health" % (iGameTurn, len(lUnits), pPlayer.getID()))
 
 	def onEndPlayerTurn(self, argsList):
 		'Called at the end of a players turn'
