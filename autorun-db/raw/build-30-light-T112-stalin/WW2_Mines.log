@@ -1,0 +1,20 @@
+[597037.875] turn 41 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 14,60 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[597046.375] turn 42 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 14,60 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597087.500] turn 47 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 5,51 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597102.000] turn 49 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 11,57 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[597146.250] turn 53 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 11,57 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597179.063] turn 56 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 12,57 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597225.063] turn 60 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 4,53 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597266.750] turn 63 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 13,58 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597282.750] turn 64 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 14,59 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597325.500] turn 67 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 3,54 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597416.875] turn 72 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 3,53 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597434.813] turn 73 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 9,52 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597434.813] turn 73 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 4,52 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[597445.000] turn 73 lay player 2 ENGLAND: UNIT_TRANSPORT "Transport" at 26,43 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597535.000] turn 78 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 12,58 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597639.063] turn 83 hit player 0 JAPAN: UNIT_DESTROYER "50 Kuchikukantai (Destroyer I)" at 26,43 waters player 0 JAPAN | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[597639.250] turn 83 sweep player 0 JAPAN: UNIT_DESTROYER "50 Kuchikukantai (Destroyer I)" at 26,43 waters player 0 JAPAN | removed 1 | mines 1 -> 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[597736.188] turn 88 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 3,56 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597779.438] turn 89 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 43,48 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[597998.250] turn 98 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 7,49 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1

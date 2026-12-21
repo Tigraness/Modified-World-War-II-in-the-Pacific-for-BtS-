@@ -25,3 +25,4 @@ Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 
 
 | 30 light T112 | 1 (T112, Japan 8 : Allies 12) | yes T23 (US T99) | yes T24 (US T110) | yes T62 | yes T67 | yes T28 (trade) | ? | 18 |
 | 30 light T112 Midway rerun | 1 (T112, Japan 11 : Allies 9) | yes T23 (US T73) | yes T25 | yes T60 | yes T90 | yes T28 (trade) | ? | 16 |
+| 30 light T112 Stalin diplomacy | 1 (T112, Japan 6 : Allies 14) | yes T23 (US T79) | yes T24 (US T87) | yes T49 (US T80) | yes T51 | no | ? | 20 |

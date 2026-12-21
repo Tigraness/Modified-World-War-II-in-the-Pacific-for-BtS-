@@ -1,0 +1,55 @@
+[596835.000] turn 22: player 0 Japan has 9 Fukkaku Garrisons
+[596857.500] turn 23: player 0 Japan has 0 Fukkaku Garrisons
+[597066.563] turn 44: player 0 Fukkaku 5996773 at (101,100) Kiska: appears (trained, drafted, upgraded or given)
+[597074.938] turn 45: player 0 Japan has 1 Fukkaku Garrisons
+[598034.500] turn 99: AI Japan adopts Fanaticism (forced, no anarchy) for the Tunnel Complexes
+[598034.688] turn 99: AI Japan: TOKYO trains a Fukkaku Garrison to build its Tunnel Complex
+[598035.000] turn 99: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Kentucky (South Dakota-class Battleship) stopped at the floor: would have taken 16, took 1
+[598035.000] turn 99: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Denver (Cruiser I) stopped at the floor: would have taken 7, took 0
+[598035.000] turn 99: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Montpelier (Cruiser I) stopped at the floor: would have taken 1, took 0
+[598035.000] turn 99: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Mobile (Cruiser I) stopped at the floor: would have taken 3, took 0
+[598035.000] turn 99: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 Destroyer II stopped at the floor: would have taken 5, took 0
+[598059.125] turn 100: player 0 Fukkaku 12067356 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[598059.375] turn 100: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Montpelier (Cruiser I) stopped at the floor: would have taken 3, took 2
+[598059.375] turn 100: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Mobile (Cruiser I) stopped at the floor: would have taken 7, took 0
+[598059.375] turn 100: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 Destroyer II stopped at the floor: would have taken 2, took 0
+[598088.688] turn 101: player 0 Japan has 2 Fukkaku Garrisons
+[598088.750] turn 101: player 0 Fukkaku 12067356 at (66,78) TOKYO: AI Japan: forced to build the Tunnel Complex
+[598088.750] turn 101: player 0 Fukkaku 12067356 at (66,78) TOKYO: builds BUILDING_TUNNEL_COMPLEX and is used up
+[598089.000] turn 101: AI Japan: Seoul trains a Fukkaku Garrison to build its Tunnel Complex
+[598089.188] turn 101: player 0 Fukkaku 5996773 at (101,100) Kiska: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 13, took 11
+[598089.188] turn 101: player 0 Fukkaku 5996773 at (101,100) Kiska: killed by player 1, health 0 of 100
+[598089.188] turn 101: player 0 Fukkaku 5996773 at (101,100) Kiska: defends against player 1 24th 'Sea Giants' Division (U.S. Marine '42) at (101,99): attacker win odds 95.1 pct, health 75 -> 0 of 100, Fukkaku killed
+[598135.000] turn 102: player 0 Japan has 0 Fukkaku Garrisons
+[598135.250] turn 102: player 0 Fukkaku 12321234 at (55,80) Seoul: appears (trained, drafted, upgraded or given)
+[598166.813] turn 103: player 0 Japan has 1 Fukkaku Garrisons
+[598166.875] turn 103: player 0 Fukkaku 12321234 at (55,80) Seoul: AI Japan: forced to build the Tunnel Complex
+[598166.875] turn 103: player 0 Fukkaku 12321234 at (55,80) Seoul: builds BUILDING_TUNNEL_COMPLEX and is used up
+[598167.125] turn 103: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[598197.063] turn 104: player 0 Japan has 0 Fukkaku Garrisons
+[598197.375] turn 104: AI Japan: Seoul trains a Fukkaku Garrison to man its Tunnel Complex
+[598197.375] turn 104: player 0 Fukkaku 12550610 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[598232.938] turn 105: player 0 Japan has 1 Fukkaku Garrisons
+[598233.313] turn 105: player 0 Fukkaku 12779558 at (55,80) Seoul: appears (trained, drafted, upgraded or given)
+[598267.125] turn 106: player 0 Japan has 2 Fukkaku Garrisons
+[598311.500] turn 107: AI Japan: Formosa trains a Fukkaku Garrison to build its Tunnel Complex
+[598311.500] turn 107: AI Japan: Dairen trains a Fukkaku Garrison to build its Tunnel Complex
+[598378.438] turn 109: AI Japan: Sapporo trains a Fukkaku Garrison to build its Tunnel Complex
+[598429.500] turn 110: player 0 Fukkaku 12550610 at (66,78) TOKYO: airlifted to Nunkiang (52,94)
+[598432.688] turn 110: player 0 Fukkaku 13263367 at (50,66) Formosa: appears (trained, drafted, upgraded or given)
+[598432.750] turn 110: player 0 Fukkaku 13271371 at (54,82) Pyongyang: appears (trained, drafted, upgraded or given)
+[598432.750] turn 110: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[598432.750] turn 110: player 0 Fukkaku 13287557 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[598432.813] turn 110: AI Japan: Sapporo trains a Fukkaku Garrison to build its Tunnel Complex
+[598432.813] turn 110: AI Japan: Kushiro trains a Fukkaku Garrison to build its Tunnel Complex
+[598451.063] turn 110: player 0 Fukkaku 12550610 at (52,94) Nunkiang: killed by player 5, health 0 of 100
+[598451.063] turn 110: player 0 Fukkaku 12550610 at (52,94) Nunkiang: defends against player 5 T-34 at (53,94): attacker win odds 49.8 pct, health 100 -> 0 of 100, Fukkaku killed
+[598465.438] turn 111: player 0 Fukkaku 13287557 at (66,78) TOKYO: airlifted to Nunkiang (52,94)
+[598469.188] turn 111: player 0 Japan has 4 Fukkaku Garrisons
+[598469.188] turn 111: player 0 Fukkaku 13263367 at (50,66) Formosa: AI Japan: forced to build the Tunnel Complex
+[598469.188] turn 111: player 0 Fukkaku 13263367 at (50,66) Formosa: builds BUILDING_TUNNEL_COMPLEX and is used up
+[598469.438] turn 111: player 0 Fukkaku 13378006 at (50,82) Dairen: appears (trained, drafted, upgraded or given)
+[598469.563] turn 111: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[598469.563] turn 111: player 0 Fukkaku 13394444 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[598469.563] turn 111: AI Japan: Kushiro trains a Fukkaku Garrison to build its Tunnel Complex
+[598498.438] turn 111: player 0 Fukkaku 13287557 at (52,94) Nunkiang: defends against player 5 T-34 at (53,94): attacker win odds 49.8 pct, health 100 -> 40 of 100, attacker killed

@@ -1,0 +1,9 @@
+[597423.688] turn 72: Los Angeles starts the Atomic Research Complex
+[597597.125] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[597666.750] turn 84: Sacramento starts the Nuclear Reactor
+[597688.250] turn 85: US research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[597802.313] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[598075.875] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[598387.250] turn 109: Los Angeles starts the Manhattan Project
+[598440.750] turn 110: US research goes straight for TECH_STRATEGIC_BOMBING, now TECH_WW2_TOTAL_MOBILIZATION
+[598458.250] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111100 researching TECH_WW2_TOTAL_MOBILIZATION | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
