@@ -314,6 +314,14 @@
 		<Spanish>Cave fire from a Japanese tunnel position hit %d1 of your units.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FUKKAKU_NEEDS_LIFT</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]Needs a Transport or Airlift to leave a city.[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Needs a Transport or Airlift to leave a city.[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Needs a Transport or Airlift to leave a city.[COLOR_REVERT]</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Needs a Transport or Airlift to leave a city.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Needs a Transport or Airlift to leave a city.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_FUKKAKU_HELP</Tag>
 		<English>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.[NEWLINE][ICON_BULLET]Stays in cities: from a city it can only move into another friendly city (airlift, a transport in port, unloading in a port). It cannot march into the open, land on a beach or man a fort.[NEWLINE][ICON_BULLET]In a city with a Tunnel Complex: Cave Fire on an adjacent tile, and it does not starve when the city is cut off.</English>
 		<French>[ICON_BULLET][COLOR_UNIT_TEXT]Fukkaku Positions[COLOR_REVERT]: air strikes, naval and artillery fire and collateral damage cannot take this unit below 75% health. Direct attacks are not limited.[NEWLINE][ICON_BULLET]Stays in cities: from a city it can only move into another friendly city (airlift, a transport in port, unloading in a port). It cannot march into the open, land on a beach or man a fort.[NEWLINE][ICON_BULLET]In a city with a Tunnel Complex: Cave Fire on an adjacent tile, and it does not starve when the city is cut off.</French>

@@ -546,6 +546,16 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		szString.append(gDLL->getText("TXT_KEY_UNIT_HELP_IMMOBILE", pUnit->getImmobileTimer()));
 	}
 
+	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "new players can get confused as why does the unit refuse to
+	// leave a city with 1 MP"): right under the unit's first line, while the city-only rule holds it (in a friendly city
+	// or aboard a transport; CvUnit::canMoveInto). Cost: a type compare per hover.
+	if (!bOneLine && isWW2FukkakuUnit(pUnit->getUnitType()) && pUnit->plot() != NULL
+		&& (pUnit->isCargo() || (pUnit->plot()->isCity() && pUnit->plot()->getTeam() == pUnit->getTeam())))
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_UNIT_WW2_FUKKAKU_NEEDS_LIFT"));
+	}
+
 	/*if (!bOneLine)
 	{
 		if (pUnit->getUnitCombatType() != NO_UNITCOMBAT)
@@ -5400,6 +5410,13 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 			szBuffer.append(L", ");
 			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_AIR_RANGE", GC.getUnitInfo(eUnit).getAirRange()));
 		}
+	}
+
+	// WWII in the Pacific+ (build 30): the city-only rule first, in the build list and the Civilopedia too
+	if (isWW2FukkakuUnit(eUnit))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WW2_FUKKAKU_NEEDS_LIFT"));
 	}
 
 	if (GC.getUnitInfo(eUnit).isGoldenAge())
