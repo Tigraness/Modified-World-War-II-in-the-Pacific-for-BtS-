@@ -9964,9 +9964,27 @@ bool CvPlot::isEspionageCounterSpy(TeamTypes eTeam) const
 	return false;
 }
 
+// WW2 Great Wall (Tigranes): the engine draws the Great Wall around the tiles this function
+// puts in the wonder city's area. Only the tiles on the wall's historical line are put there,
+// from Shanhaiguan on the coast, north of Peking and past Kalgan, to Ningsia and Jiayuguan;
+// every other tile answers -1, so the wall is not drawn around the owner's whole territory.
+static const int WW2_GREAT_WALL_PLOTS[][2] =
+{
+	{48,84},{47,84},{46,84},{45,84},{44,84},{43,85},{42,85},{41,85},{40,85},
+	{39,84},{38,84},{37,84},{36,84},{35,84},{34,84},{33,84},{32,84},{31,85},
+	{30,85},{29,86},{28,86},{27,86},{26,86},{25,86},{24,86}
+};
+
 int CvPlot::getAreaIdForGreatWall() const
 {
-	return getArea();
+	for (int i = 0; i < (int)(sizeof(WW2_GREAT_WALL_PLOTS) / sizeof(WW2_GREAT_WALL_PLOTS[0])); i++)
+	{
+		if (getX_INLINE() == WW2_GREAT_WALL_PLOTS[i][0] && getY_INLINE() == WW2_GREAT_WALL_PLOTS[i][1])
+		{
+			return getArea();
+		}
+	}
+	return -1;
 }
 
 int CvPlot::getSoundScriptId() const
