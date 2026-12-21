@@ -7029,12 +7029,6 @@ void CvPlot::changeBlockadedCount(TeamTypes eTeam, int iChange)
 
 PlayerTypes CvPlot::getRevealedOwner(TeamTypes eTeam, bool bDebug) const
 {
-	PlayerTypes eWW2Owner;
-	if (g_bWW2GreatWallDraw && ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE(), eWW2Owner))
-	{
-		ww2GreatWallLog("getRevealedOwner", getX_INLINE(), getY_INLINE(), eWW2Owner, getOwnerINLINE());
-		return eWW2Owner;	// WW2 Great Wall, see getAreaIdForGreatWall
-	}
 	if (bDebug && GC.getGameINLINE().isDebugMode())
 	{
 		return getOwnerINLINE();
@@ -10009,10 +10003,9 @@ bool CvPlot::isEspionageCounterSpy(TeamTypes eTeam) const
 // matches the wonder city's. Japan holds both sides of the historical line, so the line got no
 // wall. The engine builds the wall when it draws the map, not inside AddGreatWall, so the first
 // getAreaIdForGreatWall() call switches on g_bWW2GreatWallDraw and the next game update
-// (CvGame::update) switches it off. While it is on, getOwner() and getRevealedOwner() report the
-// row of tiles just south of the line as the wonder owner's and the row just north of it as
-// nobody's; every other tile keeps its real owner. Only the southern row is in the wall's area,
-// so the one edge left is the line itself: Shanhaiguan on the coast, north of Peking, past
+// (CvGame::update) switches it off. While it is on, getOwner() is faked near the line (see
+// ww2GreatWallFakeOwner), so the one edge left with the wall's area on both sides is the line itself:
+// Shanhaiguan on the coast, north of Peking, past
 // Kalgan, to Ningsia and Jiayuguan.
 // WW2_GREAT_WALL_Y[i] is the first tile north of the line at x = 24 + i.
 static const int WW2_GREAT_WALL_X0 = 24;
@@ -10033,25 +10026,21 @@ static int ww2GreatWallMinY(int iX)
 	return WW2_GREAT_WALL_Y[iX - WW2_GREAT_WALL_X0];
 }
 
-// true when the tile's owner is faked while the wall is drawn
+// true when the tile's owner is faked while the wall is drawn (build 30 test log, 21 Dec 2026: the
+// engine walks from the city to the owner's border with getOwner(), follows that border, and puts a
+// wall piece on each border edge whose two tiles both give the city's getAreaIdForGreatWall()).
+// Inside a box around the line the owner is faked: a band three tiles deep just south of the line
+// belongs to the wonder's owner, everything else in the box to nobody. The engine then follows the
+// band's outline, and only its north side, along the line, has the wall's area on both tiles.
 static bool ww2GreatWallFakeOwner(int iX, int iY, PlayerTypes& eOwner)
 {
-	int iMinY = ww2GreatWallMinY(iX);
-	if (iMinY < 0)
+	if (iX < 20 || iX > 52 || iY < 76 || iY > 92)
 	{
 		return false;
 	}
-	if (iY == iMinY - 1)
-	{
-		eOwner = g_eWW2GreatWallOwner;
-		return true;
-	}
-	if (iY == iMinY)
-	{
-		eOwner = NO_PLAYER;
-		return true;
-	}
-	return false;
+	int iMinY = ww2GreatWallMinY(iX);
+	eOwner = (iMinY >= 0 && iY >= iMinY - 3 && iY <= iMinY - 1) ? g_eWW2GreatWallOwner : NO_PLAYER;
+	return true;
 }
 
 int CvPlot::getAreaIdForGreatWall() const
@@ -10066,7 +10055,7 @@ int CvPlot::getAreaIdForGreatWall() const
 		g_bWW2GreatWallDraw = true;	// switched off again in CvGame::update
 	}
 	int iMinY = ww2GreatWallMinY(getX_INLINE());
-	int iWW2Area = (iMinY >= 0 && getY_INLINE() == iMinY - 1) ? getArea() : -1;
+	int iWW2Area = (iMinY >= 0 && (getY_INLINE() == iMinY - 1 || getY_INLINE() == iMinY)) ? getArea() : -1;
 	ww2GreatWallLog("getAreaIdForGreatWall", getX_INLINE(), getY_INLINE(), iWW2Area, getArea());
 	return iWW2Area;
 }
