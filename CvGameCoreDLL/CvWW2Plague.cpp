@@ -483,6 +483,34 @@ static void infectWW2PlagueCity(CvCity* pCity, PlayerTypes eAttacker, bool bNewO
 	damageWW2PlagueUnits(pCity, pCity->plot(), 0, 50);
 }
 
+// build 30: a local outbreak (the Doolittle reprisal) stays in its first city. The tag <WW2_PLAGUE_LOCAL_n> in the
+// game script data (n = the player) marks it, so it survives a save; it goes when the outbreak ends or a city joins.
+static CvString getWW2PlagueLocalTag(PlayerTypes ePlayer)
+{
+	return CvString::format("<WW2_PLAGUE_LOCAL_%d>", (int)ePlayer);
+}
+
+static bool isWW2PlagueLocal(PlayerTypes ePlayer)
+{
+	return (GC.getGameINLINE().getScriptData().find(getWW2PlagueLocalTag(ePlayer).GetCString()) != std::string::npos);
+}
+
+static void setWW2PlagueLocal(PlayerTypes ePlayer, bool bLocal)
+{
+	std::string szData = GC.getGameINLINE().getScriptData();
+	std::string szTag = getWW2PlagueLocalTag(ePlayer).GetCString();
+	std::string::size_type iPos = szData.find(szTag);
+	if (bLocal && iPos == std::string::npos)
+	{
+		GC.getGameINLINE().setScriptData(szData + szTag);
+	}
+	else if (!bLocal && iPos != std::string::npos)
+	{
+		szData.erase(iPos, szTag.size());
+		GC.getGameINLINE().setScriptData(szData);
+	}
+}
+
 // Starts the plague in pCity. If the owner already has an outbreak, the city joins it. Returns true if the city got it.
 bool startWW2PlagueOutbreak(CvCity* pCity, PlayerTypes eAttacker)
 {
@@ -498,6 +526,7 @@ bool startWW2PlagueOutbreak(CvCity* pCity, PlayerTypes eAttacker)
 	CvPlayer& kOwner = GET_PLAYER(eOwner);
 	if (kOwner.getWW2PlagueTurns() > 0)
 	{
+		setWW2PlagueLocal(eOwner, false); // build 30: a second city makes it an ordinary outbreak
 		infectWW2PlagueCity(pCity, eAttacker, true);
 		return true;
 	}
@@ -510,6 +539,23 @@ bool startWW2PlagueOutbreak(CvCity* pCity, PlayerTypes eAttacker)
 	kOwner.setWW2PlagueTurns(iTurns);
 	infectWW2PlagueCity(pCity, eAttacker, true);
 	doWW2PlagueDiplomacy(eAttacker, eOwner);
+	return true;
+}
+
+// build 30: the Doolittle reprisal. A new outbreak in pCity only, which never spreads to other cities (the tag
+// above). Nothing happens if the owner already has the plague, is immune or cured.
+bool startWW2LocalPlagueOutbreak(CvCity* pCity)
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() >= MAX_CIV_PLAYERS || !isWW2PlagueVulnerable(pCity->getOwnerINLINE()))
+	{
+		return false;
+	}
+	if (!startWW2PlagueOutbreak(pCity, NO_PLAYER))
+	{
+		return false;
+	}
+	setWW2PlagueLocal(pCity->getOwnerINLINE(), true);
+	logWW2Plague("local outbreak (no spreading) in", pCity);
 	return true;
 }
 
@@ -812,6 +858,7 @@ static void stopWW2Plague(PlayerTypes ePlayer)
 {
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	kPlayer.setWW2PlagueTurns(-std::max(0, getWW2PlagueDefine("WW2_PLAGUE_IMMUNITY_TURNS", 20)));
+	setWW2PlagueLocal(ePlayer, false); // build 30
 	int iLoop;
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
@@ -896,7 +943,7 @@ void doWW2PlagueTurn(PlayerTypes ePlayer)
 		return;
 	}
 
-	bool bSpread = (iTurns > 2); // no spreading in the last 2 turns
+	bool bSpread = (iTurns > 2) && !isWW2PlagueLocal(ePlayer); // no spreading in the last 2 turns, nor ever from a local outbreak (build 30)
 	for (int iI = 0; iI < (int)apInfected.size(); iI++)
 	{
 		CvCity* pCity = apInfected[iI];

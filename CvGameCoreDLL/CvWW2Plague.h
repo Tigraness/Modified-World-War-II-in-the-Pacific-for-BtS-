@@ -39,6 +39,7 @@ bool isWW2PlagueVulnerable(PlayerTypes ePlayer);	// no outbreak running, no immu
 PlayerTypes getWW2PlagueMainEnemy(PlayerTypes ePlayer);	// the most dangerous nation at war with ePlayer
 
 bool startWW2PlagueOutbreak(CvCity* pCity, PlayerTypes eAttacker);
+bool startWW2LocalPlagueOutbreak(CvCity* pCity);	// build 30: Doolittle reprisal, one city, no spreading
 void doWW2PlagueProjectBuilt(CvCity* pCity);
 void doWW2PlagueCityAcquired(CvCity* pCity);
 void doWW2PlagueTurn(PlayerTypes ePlayer);
