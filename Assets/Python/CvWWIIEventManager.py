@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -2220,6 +2221,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		iLand = self.ww2SurrenderPlot(pCity.plot(), ((35, 36), (11, 49)))
 		gc.getPlayer(0).acquireCity(pCity, False, True)
+		WW2CityClaims.ww2CityClaims(gc.getMap().plot(34, 43), 0, "Singapore surrender")
 		iMarch = self.ww2MarchIn(34, 43)
 		szWhere = self.ww2GiveJapanPOWs(8, 34, 43)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_SINGAPORE_SURRENDER>")
@@ -2289,6 +2291,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iCX = pCity.getX()
 			iCY = pCity.getY()
 			gc.getPlayer(0).acquireCity(pCity, False, True)
+			WW2CityClaims.ww2CityClaims(gc.getMap().plot(iCX, iCY), 0, "Java surrender")
 			self.ww2MarchIn(iCX, iCY) # build 30: no surrendered city is left empty
 		szWhere = self.ww2GiveJapanPOWs(5, 35, 36)
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_JAVA_SURRENDER>")
@@ -2594,6 +2597,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pCity = pPlot.getPlotCity()
 			szName = pCity.getName()
 			pPRC.acquireCity(pCity, False, True)
+			WW2CityClaims.ww2CityClaims(pPlot, 7, "Soviet handover to the PRC")
 			pCity = pPlot.getPlotCity()
 			if pCity.isNone() or pCity.getOwner() != 7:
 				CvUtil.pyPrint("WW2 turn %d: Soviet handover of %s to the PRC failed" % (iGameTurn, szName))

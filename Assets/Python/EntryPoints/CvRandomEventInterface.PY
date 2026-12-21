@@ -11,6 +11,7 @@
 #
 import CvUtil
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
+import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 from CvPythonExtensions import *
 
 gc = CyGlobalContext()
@@ -7176,6 +7177,7 @@ def applyMidwayDone(argsList):
 			if pCity.getOwner() == 1:
 				szName = pCity.getName()
 				player.acquireCity(pCity, False, True)
+				WW2CityClaims.ww2CityClaims(pPlot, 0, "Midway quest") # build 30: the Kiska radar tile goes with Kiska
 				lGot.append(szName)
 			if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 0:
 				unit = player.initUnit(iGarrison, iX, iY, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
@@ -8786,32 +8788,10 @@ def ww2PipsGarrison(iPlayer, pPlot):
 		unit.setHasPromotion(iMedic, True)
 
 def ww2PipsClaims(pCityPlot, iNewOwner, iOldOwner):
-	# Tigran's test, 19 Dec: the Kiska radar tile stayed American after the landing. A unit marching into a city
-	# hands over the empty Forts and Radar Stations in its 21 tiles (DLL, build 19, doWW2CityCaptureClaims), but
-	# acquireCity from Python skips that, so the same rule runs here: a Fort or Radar Station held by the old
-	# owner's side, at war with the new owner, with none of the holder's units on it, goes to the new owner.
-	iNewTeam = gc.getPlayer(iNewOwner).getTeam()
-	pNewTeam = gc.getTeam(iNewTeam)
-	lClaim = [gc.getInfoTypeForString('IMPROVEMENT_FORT'), gc.getInfoTypeForString('IMPROVEMENT_RADAR_STATION')]
-	for iDX in range(-2, 3):
-		for iDY in range(-2, 3):
-			if abs(iDX) == 2 and abs(iDY) == 2:
-				continue
-			pPlot = plotXY(pCityPlot.getX(), pCityPlot.getY(), iDX, iDY)
-			if pPlot.isNone() or pPlot.isCity() or not pPlot.isOwned() or pPlot.getImprovementType() not in lClaim:
-				continue
-			iHolder = pPlot.getOwner()
-			iHolderTeam = pPlot.getTeam()
-			if iHolderTeam == iNewTeam or not pNewTeam.isAtWar(iHolderTeam):
-				continue
-			bOccupied = False
-			for i in range(pPlot.getNumUnits()):
-				if pPlot.getUnit(i).getTeam() == iHolderTeam:
-					bOccupied = True
-			if bOccupied:
-				continue
-			pPlot.setOwner(iNewOwner)
-			CvUtil.pyPrint("WW2 turn %d: Pips: tile %d,%d goes from player %d to player %d with Kiska" % (gc.getGame().getGameTurn(), pPlot.getX(), pPlot.getY(), iHolder, iNewOwner))
+	# Tigran's test, 19 Dec: the Kiska radar tile stayed American after the landing. acquireCity from Python skips
+	# the DLL's capture claims, so the Forts and Radar Stations in the city's 21 tiles are handed over here
+	# (build 30: the shared rule in WW2CityClaims, used by every Python city hand-over).
+	WW2CityClaims.ww2CityClaims(pCityPlot, iNewOwner, "Pips")
 
 def ww2PipsEnemy(iPlayer):
 	# The living nation at war with the radar owner whose nearest city is closest to Kiska.
@@ -9817,7 +9797,7 @@ def applyLastLevyArmy(argsList):
 	nations in it go to their own capital (Tigran, 20 Dec 2026, after the light run where the KMT retook Changde the same
 	turn: "sending KMT defenders to capital instead and forcing 3 random land units airlifts from Tokyo"), or to the
 	nearest tile they may hold if they have none; 3 random Japanese land combat units in Tokyo are airlifted into it; empty
-	Forts and Radar Stations of the KMT side around it go to Japan, as when a city is taken (ww2PipsClaims).'''
+	Forts and Radar Stations of the KMT side around it go to Japan, as when a city is taken (WW2CityClaims).'''
 	iPlayer = argsList[1].ePlayer
 	lCities = ww2IchiGoCities(iPlayer)
 	if not lCities:
@@ -9831,7 +9811,7 @@ def applyLastLevyArmy(argsList):
 	if not pPlot.isCity() or pPlot.getOwner() != iPlayer:
 		CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: the transfer of %s failed" % (gc.getGame().getGameTurn(), szName))
 		return
-	ww2PipsClaims(pPlot, iPlayer, WW2_KMT)
+	WW2CityClaims.ww2CityClaims(pPlot, iPlayer, "Last Levy")
 	iTeam = gc.getPlayer(iPlayer).getTeam()
 	iMoved = 0
 	iToCapital = 0
