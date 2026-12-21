@@ -1651,4 +1651,20 @@
 		<Italian>+%d1_Change[ICON_UNHAPPY]: Japanese reprisals for the Doolittle raid</Italian>
 		<Spanish>+%d1_Change[ICON_UNHAPPY]: Japanese reprisals for the Doolittle raid</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_GREAT_WALL_PEDIA</Tag>
+		<English>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</English>
+		<French>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</French>
+		<German>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</German>
+		<Italian>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</Italian>
+		<Spanish>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_GREAT_WALL_STRATEGY</Tag>
+		<English>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</English>
+		<French>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</French>
+		<German>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</German>
+		<Italian>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</Italian>
+		<Spanish>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</Spanish>
+	</TEXT>
 </Civ4GameText>
