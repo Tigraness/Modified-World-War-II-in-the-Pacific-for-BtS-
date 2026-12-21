@@ -481,7 +481,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.finishMoves()
 
 			# subsequent landings on Borneo (adjusted for city locations)
-			pPlot = CyMap().plot(52, 87)
+			pPlot = CyMap().plot(52, 88)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 				if unit.isNone(): continue
 				if unit.getNameKey() == "9 Hoheishidan":
