@@ -42015,6 +42015,7 @@ BeginPlot
 		CityName=PEKING
 		CityPopulation=14
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_WALL
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
