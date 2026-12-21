@@ -154,6 +154,7 @@ public:
 	void AI_ww2SyntheticFuel();
 	// WWII in the Pacific+ (Tigranes, build 24): task forces (CvWW2TaskForce.cpp)
 	bool AI_ww2UsesTaskForces() const;
+	int AI_ww2TaskForceTransports() const;	// build 30: transports one task force takes (US 6, others 4)
 	void AI_ww2DoTaskForces();
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (AI America from WW2_AI_NUCLEAR_TURN)
 	bool AI_isWW2NuclearProgram() const;

@@ -554,6 +554,18 @@ bool CvPlayerAI::AI_ww2UsesTaskForces() const
 	return iStart >= 0 && GC.getGameINLINE().getGameTurn() >= iStart;
 }
 
+// build 30 (Tigran, 21 Dec: "the rest is a go"): the transports one task force takes. The AI US takes
+// WW2_AI_TF_TRANSPORTS_US (6, so 12 troops a sortie) because its West Coast and Hawaii held 20 to 40 idle troops in
+// the long runs; everyone else keeps WW2_AI_TF_TRANSPORTS (4).
+int CvPlayerAI::AI_ww2TaskForceTransports() const
+{
+	if (AI_isWW2America())
+	{
+		return ww2Define("WW2_AI_TF_TRANSPORTS_US", 6);
+	}
+	return ww2Define("WW2_AI_TF_TRANSPORTS", 4);
+}
+
 int CvPlayerAI::AI_ww2NumTaskForces() const
 {
 	return (int)m_aWW2TaskForces.size();
@@ -632,7 +644,7 @@ CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
 				iWaiting++;
 			}
 		}
-		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * ww2Define("WW2_AI_TF_TRANSPORTS", 4);
+		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * AI_ww2TaskForceTransports();
 		if (kCount.iTroops + iWaiting < iWanted)
 		{
 			return pPort;
@@ -1090,7 +1102,7 @@ static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	aiCap[WW2SHIP_CRUISER] = ww2Define("WW2_AI_TF_MAX_CRUISERS", 4);
 	aiCap[WW2SHIP_DESTROYER] = ww2Define("WW2_AI_TF_MAX_DESTROYERS", 5);
 	aiCap[WW2SHIP_SUB] = ww2Define("WW2_AI_TF_MAX_SUBS", 2);
-	aiCap[WW2SHIP_TRANSPORT] = ww2Define("WW2_AI_TF_TRANSPORTS", 4);
+	aiCap[WW2SHIP_TRANSPORT] = kPlayer.AI_ww2TaskForceTransports();
 
 	WW2TaskForceCount kCount;
 	ww2CountTaskForce(kPlayer, kTF, NULL, kCount);
@@ -3375,7 +3387,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				bool bIdeal = kHere.warships() >= ww2Define("WW2_AI_TF_IDEAL_WARSHIPS", 10)
 					&& kHere.aiClass[WW2SHIP_CARRIER] >= 1 && kHere.aiClass[WW2SHIP_BATTLESHIP] >= 1
 					&& kHere.aiClass[WW2SHIP_CRUISER] >= 1 && kHere.aiClass[WW2SHIP_DESTROYER] >= 1
-					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= ww2Define("WW2_AI_TF_TRANSPORTS", 4)
+					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= AI_ww2TaskForceTransports()
 					&& kHere.iTroops >= kHere.iCapacity;
 				bool bMinimum = iWaited >= iFormTurns
 					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
