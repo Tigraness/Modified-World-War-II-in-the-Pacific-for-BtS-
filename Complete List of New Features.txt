@@ -354,6 +354,7 @@ AI
 - Build 29 AI changes (computer players only) [DLL] [needs test]:
   - The map's 48 starting Forts and Radar Stations are never replaced by AI workers (marked WW2_START at game start; forts built later and human workers are unaffected) [Python]
   - AI America treats Tarawa as a victory city when it picks invasion targets (WW2_AI_USA_TARGET_CITIES)
+  - Extra AI targets for every nation (build 30; Tigran, 21 Dec 2026), each counted like a victory city by that nation's AI only when it picks attack and invasion targets: Japan adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu (to its oil cities and Wake); America adds Truk, Palau, Ulithi and Formosa (to Tarawa); the Commonwealth Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay and Akyab; the KMT Wuhan and Canton; the USSR Harbin, Hsinking, Dairen, Toyohara and Paramushiro (Mukden is not on the map); the PRC Taiyuan and Kalgan; Siam Kengtung. Lists: WW2_AI_*_TARGET_CITIES in GlobalDefinesAlt.xml [DLL] [needs test]
   - Great Generals spread out: a city's value for settling one rises with its production and is divided by 1 + the generals already settled there
 - War weariness (build 29) [DLL] [needs test]: a battle counts at least half (WW2_WAR_WEARINESS_MIN_PERCENT 50) for both sides wherever it is fought (stock: nothing on your own land), and BASE_WAR_WEARINESS_MULTIPLIER is 3 (was 2). The economy log shows each nation's weariness
 - Build 27 AI changes (computer players only) [DLL] [*] [needs test]:

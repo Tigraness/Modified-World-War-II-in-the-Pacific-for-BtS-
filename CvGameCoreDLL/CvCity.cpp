@@ -14214,6 +14214,10 @@ bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
 	static std::vector<int> aiJapanExtra; // build 30: Japan's extra targets (Wake)
 	static int iJapan = -1;
 	static int iAmerica = -1;
+	// build 30 (Tigran, 21 Dec 2026): extra targets for the other nations too (the Commonwealth, the KMT, the USSR, the PRC, Siam)
+	static const int iOthers = 5;
+	static std::vector<int> aaiOther[iOthers];
+	static int aiOtherCiv[iOthers] = {-1, -1, -1, -1, -1};
 	if (!bInit)
 	{
 		parseWW2CityList("WW2_AI_JAPAN_OIL_CITIES", aiJapanOil);
@@ -14221,6 +14225,13 @@ bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
 		parseWW2CityList("WW2_AI_JAPAN_TARGET_CITIES", aiJapanExtra);
 		iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
 		iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		const char* aszCiv[iOthers] = {"CIVILIZATION_ENGLAND", "CIVILIZATION_CHINA", "CIVILIZATION_RUSSIA", "CIVILIZATION_COMMUNIST_CHINA", "CIVILIZATION_KHMER"};
+		const char* aszList[iOthers] = {"WW2_AI_COMMONWEALTH_TARGET_CITIES", "WW2_AI_KMT_TARGET_CITIES", "WW2_AI_USSR_TARGET_CITIES", "WW2_AI_PRC_TARGET_CITIES", "WW2_AI_SIAM_TARGET_CITIES"};
+		for (int iI = 0; iI < iOthers; iI++)
+		{
+			aiOtherCiv[iI] = GC.getInfoTypeForString(aszCiv[iI], true);
+			parseWW2CityList(aszList[iI], aaiOther[iI]);
+		}
 		bInit = true;
 	}
 	if (eAttacker == NO_PLAYER)
@@ -14235,6 +14246,13 @@ bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
 	if (iCiv == iAmerica && iAmerica >= 0)
 	{
 		return isWW2CityInList(this, aiUSA);
+	}
+	for (int iI = 0; iI < iOthers; iI++)
+	{
+		if (iCiv == aiOtherCiv[iI] && aiOtherCiv[iI] >= 0)
+		{
+			return isWW2CityInList(this, aaiOther[iI]);
+		}
 	}
 	return false;
 }

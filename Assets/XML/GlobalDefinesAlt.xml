@@ -526,14 +526,38 @@
 	     (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943. -->
 	<Define>
 		<DefineName>WW2_AI_USA_TARGET_CITIES</DefineName>
-		<DefineTextVal>98,44</DefineTextVal>
+		<DefineTextVal>98,44;78,49;62,50;70,49;50,66</DefineTextVal>
 	</Define>
 	<!-- build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities
 	     when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty
 	     all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive"). -->
 	<Define>
 		<DefineName>WW2_AI_JAPAN_TARGET_CITIES</DefineName>
-		<DefineTextVal>92,61</DefineTextVal>
+		<DefineTextVal>92,61;43,64;71,55;34,67;42,70;101,100;97,101</DefineTextVal>
+	</Define>
+	<!-- build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu;
+	     America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only:
+	     the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin,
+	     Hsinking, Dairen, Toyohara, Paramushiro; Mukden is not on the map), the PRC (Taiyuan, Kalgan), Siam (Kengtung). -->
+	<Define>
+		<DefineName>WW2_AI_COMMONWEALTH_TARGET_CITIES</DefineName>
+		<DefineTextVal>78,38;74,36;43,64;31,45;27,63;22,62</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KMT_TARGET_CITIES</DefineName>
+		<DefineTextVal>41,72;42,66</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_USSR_TARGET_CITIES</DefineName>
+		<DefineTextVal>54,90;52,87;50,82;69,92;80,96</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_PRC_TARGET_CITIES</DefineName>
+		<DefineTextVal>40,82;41,86</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_SIAM_TARGET_CITIES</DefineName>
+		<DefineTextVal>30,64</DefineTextVal>
 	</Define>
 	<!-- build 18: an AI invasion sails from port with this many loaded land units (the stock AI waited for 5 to 10), or WW2_AI_INVASION_SIZE - 1 once its transports have waited WW2_AI_INVASION_GATHER_TURNS turns. -->
 	<Define>
