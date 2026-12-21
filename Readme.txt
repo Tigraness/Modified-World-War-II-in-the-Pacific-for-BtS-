@@ -32,7 +32,7 @@ throughout the past four years to include many new custom units, technologies, s
 and other rule changes aimed at enhancing realism and strategic depth.
 
 The game begins in December 1941 with the Japanese surprise attacks on Pearl Harbor, the Philippines, 
-the Dutch East Indies, and Malaya; it ends at the dawn of 1946 after approximately 100 turns of two weeks. 
+the Dutch East Indies, and Malaya; it ends in January 1950 after 194 turns of two weeks. 
 Starting orders of battle are historical.
 
 Victory is achieved through a point-based objective system: the team controlling the most objective cities 
