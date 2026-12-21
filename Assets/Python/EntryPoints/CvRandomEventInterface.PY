@@ -6864,7 +6864,7 @@ def applyAugustStorm(argsList):
 	# Activate the immobile garrisons in Manchuria
 	iGarP = gc.getInfoTypeForString("PROMOTION_GARRISON")
 
-	pPlot = gc.getMap().plot(52, 87) # Hsinking
+	pPlot = gc.getMap().plot(52, 88) # Hsinking
 	for i in range(pPlot.getNumUnits()):
 		unit = pPlot.getUnit(i)
 		if unit.isHasPromotion(iGarP):
@@ -6894,7 +6894,7 @@ def applyAugustStorm(argsList):
 		if unit.isHasPromotion(iGarP):
 			unit.setHasPromotion(iGarP, False)
 
-	pPlot = gc.getMap().plot(51, 85) # Mukden (build 30)
+	pPlot = gc.getMap().plot(51, 86) # Mukden (build 30)
 	for i in range(pPlot.getNumUnits()):
 		unit = pPlot.getUnit(i)
 		if unit.isHasPromotion(iGarP):
@@ -9468,7 +9468,7 @@ def applyRabaul(argsList):
 # and Rabaul ones. Every choice costs one pass over Japan's cities at most, once; nothing runs every turn.
 
 WW2_PEKING = (44, 83)                          # on the Asian mainland: its landmass is "the mainland"
-WW2_MANCHURIA = ((52, 87), (51, 85), (54, 90), (52, 94)) # Hsinking, Mukden (build 30), Harbin, Nunkiang
+WW2_MANCHURIA = ((52, 88), (51, 86), (54, 90), (52, 94)) # Hsinking, Mukden (build 30), Harbin, Nunkiang
 WW2_HOME_PORTS = ((57, 75), (59, 77), (66, 78), (63, 76)) # Nagasaki, Hiroshima, Tokyo, Osaka
 
 # Test only: set by ww2TestRivalryPopup from the Python console, never by the game. (trigger name, turn): that
