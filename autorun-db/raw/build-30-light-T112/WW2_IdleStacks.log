@@ -1,0 +1,402 @@
+[541616.875] turn 50 player 0 city Sapporo units 12 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 12 mission -1 (-1,-1) activity 1
+[541617.438] turn 50 player 0 city Sapporo units 13 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 13 mission -1 (-1,-1) activity 1
+[541625.563] turn 51 player 0 city Sapporo units 13 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did split now 68,88 groupUnits 1 mission -1 (-1,-1) activity 2
+[541625.875] turn 51 player 0 city Sapporo units 12 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 64,79 groupUnits 1 mission 2 (0,6611266) activity 6
+[541637.750] turn 52 player 0 city Sapporo units 12 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 12 mission -1 (-1,-1) activity 1
+[541648.063] turn 53 player 0 city Sapporo units 12 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 12 mission -1 (-1,-1) activity 1
+[541657.250] turn 54 player 0 city Sapporo units 13 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 13 mission -1 (-1,-1) activity 1
+[541659.375] turn 54 player 0 city Sapporo units 14 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 14 mission -1 (-1,-1) activity 1
+[541667.563] turn 55 player 0 city Sapporo units 14 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 14 mission -1 (-1,-1) activity 1
+[541668.125] turn 55 player 0 city Sapporo units 15 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 15 mission -1 (-1,-1) activity 1
+[541668.438] turn 55 player 0 city Sapporo units 16 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 16 mission -1 (-1,-1) activity 1
+[541677.563] turn 56 player 0 city Sapporo units 16 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 16 mission -1 (-1,-1) activity 1
+[541679.063] turn 56 player 0 city Sapporo units 17 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 17 mission -1 (-1,-1) activity 1
+[541686.313] turn 57 player 0 city Sapporo units 17 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 17 mission -1 (-1,-1) activity 1
+[541686.813] turn 57 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541696.625] turn 58 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541708.375] turn 59 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541711.000] turn 59 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[541711.313] turn 59 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[541712.188] turn 59 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[541717.188] turn 60 player 0 city Ruijin units 22 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 22 mission -1 (-1,-1) activity 1
+[541717.563] turn 60 player 0 city Ruijin units 30 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 30 mission -1 (-1,-1) activity 1
+[541717.563] turn 60 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541718.063] turn 60 player 0 city Ruijin units 32 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 32 mission -1 (-1,-1) activity 1
+[541718.688] turn 60 player 0 city Ruijin units 34 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 34 mission -1 (-1,-1) activity 1
+[541719.250] turn 60 player 0 city Ruijin units 36 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 36 mission -1 (-1,-1) activity 1
+[541719.813] turn 60 player 0 city Ruijin units 38 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 38 mission -1 (-1,-1) activity 1
+[541720.375] turn 60 player 0 city Ruijin units 40 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 40 mission -1 (-1,-1) activity 1
+[541720.938] turn 60 player 0 city Ruijin units 42 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 42 mission -1 (-1,-1) activity 1
+[541721.500] turn 60 player 0 city Ruijin units 44 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 44 mission -1 (-1,-1) activity 1
+[541722.063] turn 60 player 0 city Ruijin units 46 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 46 mission -1 (-1,-1) activity 1
+[541722.625] turn 60 player 0 city Ruijin units 48 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 48 mission -1 (-1,-1) activity 1
+[541723.188] turn 60 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541732.563] turn 61 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541733.063] turn 61 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 64,79 groupUnits 1 mission 2 (0,7708945) activity 6
+[541733.250] turn 61 player 0 city Sapporo units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 17 mission -1 (-1,-1) activity 1
+[541748.313] turn 62 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541748.500] turn 62 player 0 city Sapporo units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 17 mission -1 (-1,-1) activity 1
+[541757.625] turn 63 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541757.813] turn 63 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541770.750] turn 64 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did moved now 44,68 groupUnits 50 mission -1 (-1,-1) activity 0
+[541771.063] turn 64 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541782.500] turn 65 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541793.500] turn 66 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541793.500] turn 66 player 0 city Sapporo units 18 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 18 mission -1 (-1,-1) activity 1
+[541794.250] turn 66 player 0 city Sapporo units 20 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 20 mission -1 (-1,-1) activity 1
+[541794.500] turn 66 player 0 city Sapporo units 21 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 21 mission -1 (-1,-1) activity 1
+[541811.000] turn 67 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541811.063] turn 67 player 0 city Sapporo units 21 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 21 mission -1 (-1,-1) activity 1
+[541812.688] turn 67 player 0 city Sapporo units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 22 mission -1 (-1,-1) activity 1
+[541827.250] turn 68 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541827.313] turn 68 player 0 city Sapporo units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 22 mission -1 (-1,-1) activity 1
+[541837.813] turn 69 player 0 city Sapporo units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 22 mission -1 (-1,-1) activity 1
+[541847.688] turn 70 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541847.688] turn 70 player 0 city Sapporo units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 71,87 groupUnits 1 mission -1 (-1,-1) activity 0
+[541848.500] turn 70 player 0 city Sapporo units 21 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 21 mission -1 (-1,-1) activity 1
+[541852.500] turn 70 player 1 city Tarawa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 12 mission -1 (-1,-1) activity 1
+[541859.188] turn 71 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541859.250] turn 71 player 0 city Sapporo units 21 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 21 mission -1 (-1,-1) activity 1
+[541860.313] turn 71 player 0 crowded: 2 units over capacity, 2 gold | Sapporo 23/21
+[541865.438] turn 71 player 1 city Tarawa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 12 mission -1 (-1,-1) activity 1
+[541867.688] turn 71 player 1 city Tarawa units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 13 mission -1 (-1,-1) activity 1
+[541874.875] turn 72 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did rested now 45,69 groupUnits 50 mission -1 (-1,-1) activity 1
+[541875.438] turn 72 player 0 city Sapporo units 21 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 21 mission -1 (-1,-1) activity 1
+[541876.813] turn 72 player 0 crowded: 1 units over capacity, 1 gold | Sapporo 22/21
+[541877.438] turn 72 player 1 city Tarawa units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 13 mission -1 (-1,-1) activity 1
+[541878.125] turn 72 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 12 mission -1 (-1,-1) activity 1
+[541878.500] turn 72 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 13 mission -1 (-1,-1) activity 1
+[541879.375] turn 72 player 1 crowded: 1 units over capacity, 1 gold | Tarawa 10/9
+[541887.500] turn 73 player 0 city Ruijin units 50 areaAI 0 landWar 1 ready 1 (need 6) target Myitkyina dist 18 warPlans 3 | did moved now 45,68 groupUnits 50 mission -1 (-1,-1) activity 0
+[541887.875] turn 73 player 0 city Sapporo units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 22 mission -1 (-1,-1) activity 1
+[541889.625] turn 73 player 0 crowded: 1 units over capacity, 1 gold | Sapporo 22/21
+[541893.063] turn 73 player 1 city Tarawa units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 13 mission -1 (-1,-1) activity 1
+[541894.063] turn 73 player 1 city Tarawa units 14 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 14 mission -1 (-1,-1) activity 1
+[541894.375] turn 73 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541894.438] turn 73 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 13 mission -1 (-1,-1) activity 1
+[541894.813] turn 73 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[541895.125] turn 73 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[541895.313] turn 73 player 1 crowded: 3 units over capacity, 3 gold | Tarawa 12/9
+[541905.375] turn 74 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541906.750] turn 74 player 0 crowded: 1 units over capacity, 1 gold | Sapporo 22/21
+[541908.938] turn 74 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[541910.063] turn 74 player 1 city Tarawa units 14 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 14 mission -1 (-1,-1) activity 1
+[541910.188] turn 74 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 13 mission -1 (-1,-1) activity 1
+[541910.438] turn 74 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[541910.813] turn 74 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[541911.188] turn 74 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[541912.250] turn 74 player 1 city Tarawa units 15 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 15 mission -1 (-1,-1) activity 1
+[541912.688] turn 74 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541912.750] turn 74 player 1 crowded: 2 units over capacity, 2 gold | Tarawa 11/9
+[541920.250] turn 75 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 67,86 groupUnits 1 mission -1 (-1,-1) activity 0
+[541920.500] turn 75 player 0 city Sapporo units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 23 mission -1 (-1,-1) activity 1
+[541920.813] turn 75 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did moved now 67,86 groupUnits 1 mission -1 (-1,-1) activity 0
+[541921.563] turn 75 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 67,86 groupUnits 1 mission -1 (-1,-1) activity 0
+[541921.875] turn 75 player 0 city Sapporo units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 23 mission -1 (-1,-1) activity 1
+[541922.250] turn 75 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did moved now 67,86 groupUnits 1 mission -1 (-1,-1) activity 0
+[541922.938] turn 75 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 67,86 groupUnits 1 mission -1 (-1,-1) activity 0
+[541923.313] turn 75 player 0 city Sapporo units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 23 mission -1 (-1,-1) activity 1
+[541923.938] turn 75 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541925.688] turn 75 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541926.125] turn 75 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[541926.438] turn 75 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[541926.813] turn 75 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[541927.063] turn 75 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[541927.188] turn 75 player 1 crowded: 3 units over capacity, 3 gold | Tarawa 12/9
+[541934.563] turn 76 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541935.313] turn 76 player 0 city Sapporo units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did moved now 71,87 groupUnits 1 mission -1 (-1,-1) activity 0
+[541936.125] turn 76 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541938.813] turn 76 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541939.688] turn 76 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[541940.125] turn 76 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[541940.938] turn 76 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[541941.313] turn 76 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[541941.750] turn 76 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[541942.250] turn 76 player 1 crowded: 4 units over capacity, 4 gold | Tarawa 13/9
+[541951.313] turn 77 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541952.563] turn 77 player 0 crowded: 2 units over capacity, 2 gold | Sapporo 23/21
+[541959.000] turn 77 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541959.438] turn 77 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[541959.813] turn 77 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[541960.188] turn 77 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[541960.563] turn 77 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[541960.938] turn 77 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[541962.125] turn 77 player 1 crowded: 6 units over capacity, 6 gold | Tarawa 15/9
+[541970.813] turn 78 player 0 city Nanning units 14 areaAI 0 landWar 1 ready 1 (need 6) target CALCUTTA dist 21 warPlans 3 | did moved now 37,68 groupUnits 11 mission -1 (-1,-1) activity 0
+[541971.563] turn 78 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541975.188] turn 78 player 0 crowded: 3 units over capacity, 3 gold | Sapporo 24/21
+[541977.250] turn 78 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541978.500] turn 78 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[541978.875] turn 78 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[541979.813] turn 78 player 1 crowded: 8 units over capacity, 8 gold | Tarawa 17/9
+[541987.938] turn 79 player 0 city Sapporo units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 24 mission -1 (-1,-1) activity 1
+[541988.688] turn 79 player 0 city Sapporo units 26 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 26 mission -1 (-1,-1) activity 1
+[541989.125] turn 79 player 0 city Sapporo units 27 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 27 mission -1 (-1,-1) activity 1
+[541990.563] turn 79 player 0 crowded: 4 units over capacity, 4 gold | Sapporo 25/21
+[541991.813] turn 79 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[541991.938] turn 79 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[541992.563] turn 79 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[541993.375] turn 79 player 1 crowded: 8 units over capacity, 8 gold | Tarawa 17/9
+[542001.375] turn 80 player 0 city Sapporo units 27 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 27 mission -1 (-1,-1) activity 1
+[542002.750] turn 80 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[542003.250] turn 80 player 0 crowded: 5 units over capacity, 5 gold | Sapporo 26/21
+[542007.750] turn 80 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[542008.063] turn 80 player 1 city Tarawa units 17 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 17 mission -1 (-1,-1) activity 1
+[542008.500] turn 80 player 1 city Tarawa units 18 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 18 mission -1 (-1,-1) activity 1
+[542008.563] turn 80 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[542009.125] turn 80 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[542009.750] turn 80 player 1 crowded: 8 units over capacity, 8 gold | Tarawa 17/9
+[542016.063] turn 81 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[542017.875] turn 81 player 0 crowded: 6 units over capacity, 6 gold | Sapporo 27/21
+[542018.438] turn 81 player 1 city Tarawa units 18 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 18 mission -1 (-1,-1) activity 1
+[542018.938] turn 81 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[542019.125] turn 81 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[542019.938] turn 81 player 1 crowded: 8 units over capacity, 8 gold | Tarawa 17/9
+[542026.438] turn 82 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[542027.750] turn 82 player 0 crowded: 6 units over capacity, 6 gold | Sapporo 27/21
+[542029.000] turn 82 player 1 city Tarawa units 18 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[542029.250] turn 82 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[542031.250] turn 82 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[542031.875] turn 82 player 1 crowded: 7 units over capacity, 7 gold | Tarawa 15/9, SAN FRANCISCO 30/29
+[542039.000] turn 83 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[542041.188] turn 83 player 0 crowded: 6 units over capacity, 6 gold | Sapporo 27/21
+[542042.500] turn 83 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[542043.063] turn 83 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[542043.313] turn 83 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[542043.750] turn 83 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[542044.188] turn 83 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[542044.625] turn 83 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[542044.813] turn 83 player 1 crowded: 8 units over capacity, 8 gold | Tarawa 15/9, SAN FRANCISCO 31/29
+[542053.125] turn 84 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[542056.063] turn 84 player 0 crowded: 10 units over capacity, 10 gold | Sapporo 31/21
+[542057.688] turn 84 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[542059.250] turn 84 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[542059.500] turn 84 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[542059.938] turn 84 player 1 city Tarawa units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 14 mission -1 (-1,-1) activity 1
+[542060.438] turn 84 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 28 mission -1 (-1,-1) activity 1
+[542060.813] turn 84 player 1 crowded: 8 units over capacity, 8 gold | Tarawa 15/9, SAN FRANCISCO 31/29
+[542068.125] turn 85 player 0 city Sapporo units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 66,80 groupUnits 1 mission 2 (0,10150434) activity 6
+[542069.500] turn 85 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[542069.938] turn 85 player 0 city Sapporo units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 29 mission -1 (-1,-1) activity 1
+[542074.938] turn 85 player 0 crowded: 10 units over capacity, 10 gold | Sapporo 31/21
+[542077.750] turn 85 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[542077.750] turn 85 player 1 city Tarawa units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 14 mission -1 (-1,-1) activity 1
+[542078.000] turn 85 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 28 mission -1 (-1,-1) activity 1
+[542078.938] turn 85 player 1 city SAN FRANCISCO units 29 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 29 mission -1 (-1,-1) activity 1
+[542081.125] turn 85 player 1 crowded: 10 units over capacity, 10 gold | Tarawa 15/9, SAN FRANCISCO 33/29
+[542095.500] turn 86 player 0 city Sapporo units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 29 mission -1 (-1,-1) activity 1
+[542096.250] turn 86 player 0 city Sapporo units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 30 mission -1 (-1,-1) activity 1
+[542096.813] turn 86 player 0 crowded: 10 units over capacity, 10 gold | Sapporo 31/21
+[542099.688] turn 86 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[542101.063] turn 86 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[542101.375] turn 86 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542101.688] turn 86 player 1 city SAN FRANCISCO units 34 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 34 mission -1 (-1,-1) activity 1
+[542102.000] turn 86 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[542102.313] turn 86 player 1 city SAN FRANCISCO units 36 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 36 mission -1 (-1,-1) activity 1
+[542102.563] turn 86 player 1 city SAN FRANCISCO units 37 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 37 mission -1 (-1,-1) activity 1
+[542102.938] turn 86 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[542103.188] turn 86 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[542103.625] turn 86 player 1 crowded: 10 units over capacity, 10 gold | Tarawa 15/9, SAN FRANCISCO 33/29
+[542112.375] turn 87 player 0 city Sapporo units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 30 mission -1 (-1,-1) activity 1
+[542114.250] turn 87 player 0 crowded: 10 units over capacity, 10 gold | Sapporo 31/21
+[542115.563] turn 87 player 1 city SAN FRANCISCO units 37 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[542116.313] turn 87 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542116.563] turn 87 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542116.813] turn 87 player 1 city SAN FRANCISCO units 34 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 34 mission -1 (-1,-1) activity 1
+[542117.063] turn 87 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[542117.313] turn 87 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[542117.938] turn 87 player 1 crowded: 11 units over capacity, 11 gold | Tarawa 17/9, SAN FRANCISCO 32/29
+[542125.063] turn 88 player 0 city Sapporo units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 30 mission -1 (-1,-1) activity 1
+[542126.063] turn 88 player 0 city Sapporo units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 31 mission -1 (-1,-1) activity 1
+[542127.563] turn 88 player 0 crowded: 10 units over capacity, 10 gold | Sapporo 31/21
+[542129.875] turn 88 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542130.125] turn 88 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542130.125] turn 88 player 1 city Tarawa units 16 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 16 mission -1 (-1,-1) activity 1
+[542130.563] turn 88 player 1 crowded: 11 units over capacity, 11 gold | Tarawa 17/10, SAN FRANCISCO 33/29
+[542142.250] turn 89 player 0 city Sapporo units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 31 mission -1 (-1,-1) activity 1
+[542144.625] turn 89 player 0 crowded: 10 units over capacity, 10 gold | Sapporo 31/21
+[542151.688] turn 89 player 1 city Tarawa units 17 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 17 mission -1 (-1,-1) activity 1
+[542151.938] turn 89 player 1 city Tarawa units 18 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 18 mission -1 (-1,-1) activity 1
+[542152.500] turn 89 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[542152.813] turn 89 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[542153.125] turn 89 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542153.375] turn 89 player 1 city SAN FRANCISCO units 34 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 34 mission -1 (-1,-1) activity 1
+[542154.063] turn 89 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542154.750] turn 89 player 1 crowded: 12 units over capacity, 12 gold | Tarawa 17/10, SAN FRANCISCO 34/29
+[542165.000] turn 90 player 0 city Sapporo units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 31 mission -1 (-1,-1) activity 1
+[542165.938] turn 90 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542166.875] turn 90 player 0 crowded: 11 units over capacity, 11 gold | Sapporo 32/21
+[542168.625] turn 90 player 1 city Tarawa units 18 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 18 mission -1 (-1,-1) activity 1
+[542168.875] turn 90 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542169.000] turn 90 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[542169.250] turn 90 player 1 city SAN FRANCISCO units 34 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 34 mission -1 (-1,-1) activity 1
+[542169.563] turn 90 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[542170.188] turn 90 player 1 city Tarawa units 20 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 20 mission -1 (-1,-1) activity 1
+[542170.375] turn 90 player 1 crowded: 15 units over capacity, 15 gold | Tarawa 19/10, SAN FRANCISCO 36/30
+[542179.875] turn 91 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542183.188] turn 91 player 0 crowded: 12 units over capacity, 12 gold | Sapporo 33/21
+[542187.750] turn 91 player 1 city Tarawa units 20 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 20 mission -1 (-1,-1) activity 1
+[542189.125] turn 91 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[542190.813] turn 91 player 1 crowded: 18 units over capacity, 18 gold | Tarawa 19/10, SAN FRANCISCO 39/30
+[542202.188] turn 92 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542205.938] turn 92 player 0 crowded: 12 units over capacity, 12 gold | Sapporo 33/21
+[542208.500] turn 92 player 1 city Tarawa units 20 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 20 mission -1 (-1,-1) activity 1
+[542208.813] turn 92 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 21 mission -1 (-1,-1) activity 1
+[542210.250] turn 92 player 1 city SAN FRANCISCO units 41 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 41 mission -1 (-1,-1) activity 1
+[542211.938] turn 92 player 1 crowded: 19 units over capacity, 19 gold | Tarawa 19/10, SAN FRANCISCO 40/30
+[542223.313] turn 93 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542230.063] turn 93 player 0 crowded: 13 units over capacity, 13 gold | Sapporo 34/21
+[542231.875] turn 93 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 21 mission -1 (-1,-1) activity 1
+[542233.625] turn 93 player 1 city SAN FRANCISCO units 43 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 43 mission -1 (-1,-1) activity 1
+[542235.188] turn 93 player 1 crowded: 19 units over capacity, 19 gold | Tarawa 19/10, SAN FRANCISCO 40/30
+[542246.063] turn 94 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542248.000] turn 94 player 0 crowded: 13 units over capacity, 13 gold | Sapporo 34/21
+[542253.875] turn 94 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[542254.563] turn 94 player 1 city Tarawa units 20 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 20 mission -1 (-1,-1) activity 1
+[542256.125] turn 94 player 1 city SAN FRANCISCO units 42 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 42 mission -1 (-1,-1) activity 1
+[542256.500] turn 94 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 21 mission -1 (-1,-1) activity 1
+[542257.563] turn 94 player 1 crowded: 18 units over capacity, 18 gold | Tarawa 20/10, SAN FRANCISCO 38/30
+[542271.250] turn 95 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542274.188] turn 95 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542275.125] turn 95 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 21 mission -1 (-1,-1) activity 1
+[542275.875] turn 95 player 1 city SAN FRANCISCO units 41 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 41 mission -1 (-1,-1) activity 1
+[542276.250] turn 95 player 1 city SAN FRANCISCO units 41 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 41 mission -1 (-1,-1) activity 1
+[542277.750] turn 95 player 1 crowded: 25 units over capacity, 25 gold | Tarawa 20/10, SAN FRANCISCO 45/30
+[542290.313] turn 96 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542293.313] turn 96 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542300.063] turn 96 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 21 mission -1 (-1,-1) activity 1
+[542301.313] turn 96 player 1 city SAN FRANCISCO units 40 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 40 mission -1 (-1,-1) activity 1
+[542301.625] turn 96 player 1 city SAN FRANCISCO units 41 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 41 mission -1 (-1,-1) activity 1
+[542302.000] turn 96 player 1 city SAN FRANCISCO units 42 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 42 mission -1 (-1,-1) activity 1
+[542302.688] turn 96 player 1 city Tarawa units 22 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 22 mission -1 (-1,-1) activity 1
+[542303.063] turn 96 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542305.188] turn 96 player 1 crowded: 29 units over capacity, 29 gold | Tarawa 22/10, SAN FRANCISCO 47/30
+[542319.125] turn 97 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542323.875] turn 97 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542328.000] turn 97 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542330.375] turn 97 player 1 city SAN FRANCISCO units 46 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 46 mission -1 (-1,-1) activity 1
+[542330.750] turn 97 player 1 city SAN FRANCISCO units 47 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 47 mission -1 (-1,-1) activity 1
+[542333.375] turn 97 player 1 crowded: 33 units over capacity, 33 gold | Tarawa 22/10, SAN FRANCISCO 51/30
+[542356.063] turn 98 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542361.625] turn 98 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542367.125] turn 98 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542367.938] turn 98 player 1 city Tarawa units 24 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 24 mission -1 (-1,-1) activity 1
+[542369.063] turn 98 player 1 city SAN FRANCISCO units 48 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 48 mission -1 (-1,-1) activity 1
+[542369.438] turn 98 player 1 city Tarawa units 25 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 25 mission -1 (-1,-1) activity 1
+[542371.063] turn 98 player 1 crowded: 35 units over capacity, 35 gold | Tarawa 23/10, SAN FRANCISCO 52/30
+[542386.688] turn 98 player 3 city CHUNGKING units 12 areaAI 2 landWar 1 ready 1 (need 7) target PEKING dist 11 warPlans 3 | did moved now 30,72 groupUnits 12 mission -1 (-1,-1) activity 0
+[542399.813] turn 99 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542407.750] turn 99 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542410.000] turn 99 player 1 city Tarawa units 25 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 25 mission -1 (-1,-1) activity 1
+[542411.750] turn 99 player 1 city SAN FRANCISCO units 48 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 48 mission -1 (-1,-1) activity 1
+[542412.188] turn 99 player 1 city SAN FRANCISCO units 53 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 53 mission -1 (-1,-1) activity 1
+[542414.938] turn 99 player 1 crowded: 31 units over capacity, 31 gold | Tarawa 22/10, SAN FRANCISCO 49/30
+[542425.625] turn 99 player 3 city Changdu units 24 areaAI 2 landWar 1 ready 1 (need 7) target PEKING dist 19 warPlans 3 | did moved now 22,72 groupUnits 24 mission -1 (-1,-1) activity 0
+[542430.313] turn 100 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542441.438] turn 100 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542443.750] turn 100 player 1 city Tarawa units 25 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[542445.188] turn 100 player 1 city SAN FRANCISCO units 53 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 53 mission -1 (-1,-1) activity 1
+[542445.875] turn 100 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542446.625] turn 100 player 1 crowded: 31 units over capacity, 31 gold | Tarawa 22/10, SAN FRANCISCO 49/30
+[542452.938] turn 100 player 2 city Weipa units 13 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 13 mission -1 (-1,-1) activity 1
+[542453.813] turn 100 player 2 city Vancouver units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 12 mission -1 (-1,-1) activity 1
+[542464.813] turn 101 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542468.063] turn 101 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542476.563] turn 101 player 1 city SAN FRANCISCO units 52 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 52 mission -1 (-1,-1) activity 1
+[542476.563] turn 101 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542477.063] turn 101 player 1 crowded: 31 units over capacity, 31 gold | Tarawa 22/10, SAN FRANCISCO 49/30
+[542480.875] turn 101 player 2 city Weipa units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 15 mission -1 (-1,-1) activity 1
+[542482.125] turn 101 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[542488.688] turn 101 player 3 city Chengdu units 24 areaAI 0 landWar 1 ready 1 (need 7) target PEKING dist 12 warPlans 3 | did moved now 33,76 groupUnits 24 mission -1 (-1,-1) activity 0
+[542504.063] turn 102 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542507.625] turn 102 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542516.250] turn 102 player 1 city SAN FRANCISCO units 53 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 53 mission -1 (-1,-1) activity 1
+[542516.250] turn 102 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542518.188] turn 102 player 1 crowded: 35 units over capacity, 35 gold | Tarawa 24/10, SAN FRANCISCO 51/30
+[542520.313] turn 102 player 2 city Weipa units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 15 mission -1 (-1,-1) activity 1
+[542520.813] turn 102 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[542532.875] turn 103 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542534.313] turn 103 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542537.938] turn 103 player 1 city SAN FRANCISCO units 60 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 60 mission -1 (-1,-1) activity 1
+[542541.125] turn 103 player 1 city SAN FRANCISCO units 65 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 65 mission -1 (-1,-1) activity 1
+[542542.000] turn 103 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542543.750] turn 103 player 1 crowded: 34 units over capacity, 34 gold | Tarawa 24/10, SAN FRANCISCO 50/30
+[542546.313] turn 103 player 2 city Weipa units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 15 mission -1 (-1,-1) activity 1
+[542546.813] turn 103 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[542563.000] turn 104 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542566.188] turn 104 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542569.938] turn 104 player 1 city SAN FRANCISCO units 64 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 64 mission -1 (-1,-1) activity 1
+[542574.250] turn 104 player 1 city SAN FRANCISCO units 67 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 67 mission -1 (-1,-1) activity 1
+[542575.188] turn 104 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542576.500] turn 104 player 1 crowded: 47 units over capacity, 47 gold | Tarawa 24/10, SAN FRANCISCO 63/30
+[542580.750] turn 104 player 2 city Weipa units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 15 mission -1 (-1,-1) activity 1
+[542580.750] turn 104 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[542590.750] turn 105 player 0 city Sapporo units 33 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 33 mission -1 (-1,-1) activity 1
+[542595.688] turn 105 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542599.938] turn 105 player 1 city SAN FRANCISCO units 73 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 73 mission -1 (-1,-1) activity 1
+[542599.938] turn 105 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did rested now 98,44 groupUnits 23 mission -1 (-1,-1) activity 1
+[542602.438] turn 105 player 1 crowded: 47 units over capacity, 47 gold | Tarawa 24/10, SAN FRANCISCO 63/30
+[542607.000] turn 105 player 2 city Weipa units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[542607.625] turn 105 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[542608.313] turn 105 player 2 city Vancouver units 15 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 15 mission -1 (-1,-1) activity 1
+[542609.188] turn 105 player 2 crowded: 3 units over capacity, 3 gold | Weipa 19/16
+[542619.000] turn 106 player 0 city Sapporo units 33 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 68,88 groupUnits 33 mission -1 (-1,-1) activity 1
+[542623.188] turn 106 player 0 crowded: 14 units over capacity, 14 gold | Sapporo 35/21
+[542631.375] turn 106 player 1 city SAN FRANCISCO units 73 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 73 mission -1 (-1,-1) activity 1
+[542631.375] turn 106 player 1 city Tarawa units 23 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[542631.875] turn 106 player 1 city Tarawa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 98,44 groupUnits 1 mission -1 (-1,-1) activity 2
+[542632.688] turn 106 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542634.250] turn 106 player 1 city SAN FRANCISCO units 74 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 74 mission -1 (-1,-1) activity 1
+[542634.563] turn 106 player 1 crowded: 44 units over capacity, 44 gold | Tarawa 20/10, SAN FRANCISCO 64/30
+[542641.563] turn 106 player 2 city Myitkyina units 34 areaAI 0 landWar 1 ready 1 (need 6) target none dist -1 warPlans 2 | did moved now 26,66 groupUnits 34 mission -1 (-1,-1) activity 0
+[542642.813] turn 106 player 2 city Weipa units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[542643.375] turn 106 player 2 city Vancouver units 15 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 15 mission -1 (-1,-1) activity 1
+[542643.938] turn 106 player 2 city Vancouver units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 16 mission -1 (-1,-1) activity 1
+[542645.750] turn 106 player 2 crowded: 6 units over capacity, 6 gold | Weipa 22/16
+[542656.063] turn 107 player 0 city Sapporo units 33 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 66,78 groupUnits 1 mission -1 (-1,-1) activity 0
+[542656.688] turn 107 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542658.250] turn 107 player 0 crowded: 13 units over capacity, 13 gold | Sapporo 34/21
+[542662.125] turn 107 player 1 city SAN FRANCISCO units 71 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 71 mission -1 (-1,-1) activity 1
+[542662.688] turn 107 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542663.250] turn 107 player 1 city SAN FRANCISCO units 72 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 72 mission -1 (-1,-1) activity 1
+[542666.375] turn 107 player 1 crowded: 47 units over capacity, 47 gold | Tarawa 20/10, SAN FRANCISCO 67/30
+[542669.500] turn 107 player 2 city Weipa units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[542670.375] turn 107 player 2 city Vancouver units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 16 mission -1 (-1,-1) activity 1
+[542673.313] turn 107 player 2 crowded: 6 units over capacity, 6 gold | Weipa 22/16
+[542681.063] turn 108 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 32 mission -1 (-1,-1) activity 1
+[542683.625] turn 108 player 0 crowded: 13 units over capacity, 13 gold | Sapporo 34/21
+[542688.188] turn 108 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542688.313] turn 108 player 1 city SAN FRANCISCO units 71 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 71 mission -1 (-1,-1) activity 1
+[542691.125] turn 108 player 1 crowded: 54 units over capacity, 54 gold | Tarawa 20/10, SAN FRANCISCO 74/30
+[542696.375] turn 108 player 2 city Weipa units 21 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[542696.875] turn 108 player 2 city Vancouver units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 16 mission -1 (-1,-1) activity 1
+[542697.438] turn 108 player 2 city Vancouver units 17 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 17 mission -1 (-1,-1) activity 1
+[542717.500] turn 109 player 0 city Sapporo units 32 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did moved now 68,82 groupUnits 1 mission -1 (-1,-1) activity 0
+[542718.125] turn 109 player 0 city Sapporo units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 68,88 groupUnits 31 mission -1 (-1,-1) activity 1
+[542722.063] turn 109 player 0 crowded: 12 units over capacity, 12 gold | Sapporo 33/21
+[542725.688] turn 109 player 1 city SAN FRANCISCO units 75 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 75 mission -1 (-1,-1) activity 1
+[542727.875] turn 109 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542728.625] turn 109 player 1 city SAN FRANCISCO units 76 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 76 mission -1 (-1,-1) activity 1
+[542730.688] turn 109 player 1 crowded: 57 units over capacity, 57 gold | Tarawa 20/10, SAN FRANCISCO 77/30
+[542733.875] turn 109 player 2 city Vancouver units 18 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 18 mission -1 (-1,-1) activity 1
+[542734.500] turn 109 player 2 city Weipa units 21 areaAI 2 landWar 1 ready 1 (need 5) target none dist -1 warPlans 2 | did moved now 69,25 groupUnits 21 mission -1 (-1,-1) activity 0
+[542734.500] turn 109 player 2 city Burketown units 21 areaAI 2 landWar 1 ready 1 (need 5) target none dist -1 warPlans 2 | did moved now 65,25 groupUnits 21 mission -1 (-1,-1) activity 0
+[542735.813] turn 109 player 2 city Vancouver units 19 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 19 mission -1 (-1,-1) activity 1
+[542738.000] turn 109 player 2 crowded: 1 units over capacity, 1 gold | Port Blair 10/9
+[542773.875] turn 110 player 0 city Sapporo units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 4 | did stayed now 68,88 groupUnits 31 mission -1 (-1,-1) activity 1
+[542776.875] turn 110 player 0 crowded: 13 units over capacity, 13 gold | Sapporo 34/21
+[542785.625] turn 110 player 1 city SAN FRANCISCO units 76 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 76 mission -1 (-1,-1) activity 1
+[542787.500] turn 110 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542788.125] turn 110 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[542790.375] turn 110 player 1 crowded: 64 units over capacity, 64 gold | Tarawa 20/10, SAN FRANCISCO 84/30
+[542794.813] turn 110 player 2 city Vancouver units 19 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 19 mission -1 (-1,-1) activity 1
+[542800.188] turn 110 player 2 crowded: 1 units over capacity, 1 gold | Port Blair 10/9
+[542801.938] turn 110 player 3 city CHUNGKING units 17 areaAI 0 landWar 1 ready 1 (need 8) target PEKING dist 11 warPlans 3 | did moved now 36,70 groupUnits 17 mission -1 (-1,-1) activity 0
+[542815.313] turn 111 player 0 city Sapporo units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 4 | did stayed now 68,88 groupUnits 31 mission -1 (-1,-1) activity 1
+[542818.438] turn 111 player 0 crowded: 13 units over capacity, 13 gold | Sapporo 34/21
+[542824.063] turn 111 player 1 city SAN FRANCISCO units 74 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 74 mission -1 (-1,-1) activity 1
+[542824.063] turn 111 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[542825.313] turn 111 player 1 city Tarawa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 98,44 groupUnits 19 mission -1 (-1,-1) activity 1
+[542829.125] turn 111 player 1 crowded: 64 units over capacity, 64 gold | Tarawa 20/10, SAN FRANCISCO 84/30
+[542831.000] turn 111 player 2 city Vancouver units 19 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 19 mission -1 (-1,-1) activity 1
+[542832.875] turn 111 player 2 crowded: 1 units over capacity, 1 gold | Port Blair 10/9

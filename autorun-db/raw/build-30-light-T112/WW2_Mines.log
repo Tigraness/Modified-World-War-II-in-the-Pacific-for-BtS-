@@ -1,0 +1,7 @@
+[541544.313] turn 42 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 21,52 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[541562.313] turn 44 lay player 0 JAPAN: UNIT_TRANSPORT "Transport" at 92,26 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[541572.688] turn 45 lay player 0 JAPAN: UNIT_TRANSPORT "Transport" at 76,34 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[541574.875] turn 45 hit player 1 AMERICA: UNIT_DESTROYER "14th Destroyer Division (Destroyer I)" at 76,34 waters player 2 ENGLAND | damage 10 | health 24 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[541868.938] turn 71 hit player 2 ENGLAND: UNIT_DESTROYER_2 "9th Destroyer Flotilla (Destroyer II)" at 92,26 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[541869.063] turn 71 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "9th Destroyer Flotilla (Destroyer II)" at 92,26 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[542062.250] turn 84 hit player 2 ENGLAND: UNIT_DESTROYER_2 "14th Destroyer Flotilla (Destroyer II)" at 21,52 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN

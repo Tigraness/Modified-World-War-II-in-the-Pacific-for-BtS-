@@ -112,3 +112,14 @@ Raw logs: autorun-db/raw/build-30-light-T99/. Events check for the Army-Navy riv
 4. Quests: Midway T27 (done T35, Midway stayed US), Guadalcanal T37 (done T49, Japan held), Myitkyina T50 (Allied done T86, Commonwealth holds), Return to the Philippines T71 (done T95, Manila still Japanese).
 5. MacArthur: placed in Manila, killed there T24 and moved to Brisbane; no return by T99. Fukkaku: 4 Tunnel Complexes T93-T96 (Sendai, Shanghai, Tokyo, Osaka). Atomic bombs: none.
 6. Mines: 0 (no WW2_Mines.log).
+
+## Light run to September 1945 (Dec 20 2026, 19:04-19:31 PC time, seed 2117121332, -NewGame -Light T22-T112, build-30 d818275, DLL 3941997)
+Raw logs: autorun-db/raw/build-30-light-T112/. Events check after the coding list was closed; the T112 save ("Claude September 1945 T112 2026-12-20 1904", Early Sep 1945) is for Tigran's WorldBuilder surrender test.
+
+0. Divine Wind: X-Day granted it T97, after the US took SAIPAN on T96 (Japan's tech count went 18 to 19 on T97). HIR_1 fired T103 after the US took IWO JIMA on T102; HIR_2 fired T106 after the US took OKINAWA on T105; neither changed the tech count (no repeat grant).
+1. Headline: no victory at T112, Japan 8 : Allies 12 at T111. Tokyo and the Home Islands Japanese; the US retook Midway T93, Guadalcanal T99 and Manila T110.
+2. Bugs / stability: 0 Python errors, no hang, 27 min (18 s/turn). WW2_Loops.log 240 lines of single-unit no-progress notes, no repeating unit. Log-only bug: desert attrition and Soviet-capture lines printed "5 3.744508e-308alth" (pyPrint reads the % again); fixed in e47f089 by writing "percent".
+3. Japan's events: Rabaul T22, Junyo T31 (Army: 2 Ha-Go, Peking), Musashi T37, Hiyo T37, Defense Zone T65 (Army: 2 Infantry '43, 1 Transport, Shanghai), Taiho T76 (Army: 2 Ki-84, Kaifeng), Shinano T93 (Army: 2 Chi-Nu, 1 SP Artillery, Kaifeng), X-Day T97, Last Levy T98 (Army: Ichi-Go took Changsha, 37 KMT units moved to their capital, 3 units airlifted from Tokyo; Japan kept Changsha to the end), Midget Tokyo T102, HIR_1 T103 (Navy: 2 Submarine I at Tokyo with Ko-hyoteki), HIR_2 T106, August Storm T109. Others: Magic T29, INA 1 T39 and 2 T56, Thor T36, Michel T44, Monsoon T30/T66, convoys sunk x5, Chinese partisans x8. Surrenders: Java T28, Bataan T30, Singapore T33. Not fired: Chitose/Chiyoda, PX Sakusen (no WW2_Plague.log).
+4. Quests: Midway T27 (done T35), Guadalcanal T37 (done T49), Myitkyina T50 (Allied done T86), Return to the Philippines T74 (done T95; Manila retaken T110).
+5. MacArthur: killed in Manila T24 (to Brisbane), killed in Brisbane T74 (to San Francisco), returned with the Manila recapture T110. Fukkaku: 4 Tunnel Complexes T100-T105 (Tokyo, Seoul, Sapporo, Formosa). Atomic bombs: none; the US researching Atomic Bomb Design at T111 (35762/52488).
+6. Mines: Japan laid 3, 3 hits (US 1, Commonwealth 2), Commonwealth swept 1.

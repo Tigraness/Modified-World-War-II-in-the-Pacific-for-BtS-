@@ -1,0 +1,9 @@
+[541879.375] turn 72: Sacramento starts the Atomic Research Complex
+[541895.250] turn 73: US research goes straight for TECH_FISSION, now TECH_FISSION
+[541895.625] turn 73: Sacramento starts the Atomic Research Complex
+[542013.625] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=100000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[542103.563] turn 86: US research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_AIR_DROP_TANKS
+[542103.625] turn 86: Sacramento starts the Nuclear Reactor
+[542176.375] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=110000 researching TECH_MECHANICAL_BOMBSIGHTS | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+[542459.813] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=110000 researching TECH_MECHANICAL_BOMBSIGHTS | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[542812.125] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
