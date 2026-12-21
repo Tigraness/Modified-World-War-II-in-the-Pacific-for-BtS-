@@ -5092,6 +5092,10 @@ bool CvUnit::paradrop(int iX, int iY)
 
 bool CvUnit::canAirBomb(const CvPlot* pPlot) const
 {
+	if (isWW2DoolittleBomber(this)) // build 30: the Doolittle B-25s fly strategic bombing only
+	{
+		return false;
+	}
 /************************************************************************************************/
 /* DCM									   START				04/19/09           Johny Smith  */
 /************************************************************************************************/
@@ -13657,6 +13661,10 @@ bool CvUnit::canAirStrike(const CvPlot* pPlot) const
 	{
 		return false;
 	}
+	if (isWW2DoolittleBomber(this)) // build 30: no strikes on ships or troops, strategic bombing only
+	{
+		return false;
+	}
 
 	if (!canAirAttack())
 	{
@@ -15254,6 +15262,7 @@ bool CvUnit::airBomb3(int iX, int iY)
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
 	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
+	doWW2DoolittleStrike(this, pPlot); // build 30: a Doolittle B-25 over Tokyo or Osaka wins the raid, whatever the roll
 	if (interceptTest(pPlot))
 	{
 		return true;

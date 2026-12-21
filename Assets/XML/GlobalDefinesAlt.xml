@@ -1187,4 +1187,21 @@
 		<DefineName>WW2_STALIN_BRIBE_MEMORY_MAX</DefineName>
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
+	<!-- build 30: Doolittle raid targets, launch point and the Chinese landing fields -->
+	<Define>
+		<DefineName>WW2_DOOLITTLE_TOKYO</DefineName>
+		<DefineTextVal>66,78</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_DOOLITTLE_OSAKA</DefineName>
+		<DefineTextVal>63,76</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_DOOLITTLE_LAUNCH</DefineName>
+		<DefineTextVal>86,76</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_DOOLITTLE_LANDING_FIELDS</DefineName>
+		<DefineTextVal>47,72</DefineTextVal>
+	</Define>
 </Civ4Defines>

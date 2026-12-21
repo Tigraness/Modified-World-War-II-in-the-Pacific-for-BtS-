@@ -952,7 +952,7 @@ void CvCity::doTurn()
 		changeEspionageHappinessCounter(-1);
 	}
 
-	if (isWW2MacArthurWLTK(this)) // build 30: "I have returned", We Love the King for a few turns
+	if (isWW2MacArthurWLTK(this) || isWW2DoolittleWLTK(this)) // build 30: "I have returned" and the Doolittle raid, We Love the King for a few turns
 	{
 		setWeLoveTheKingDay(true);
 	}
@@ -4406,6 +4406,7 @@ int CvCity::unhappyLevel(int iExtra) const
 		iUnhappiness -= std::min(0, GC.getHandicapInfo(getHandicapType()).getHappyBonus());
 		iUnhappiness += std::max(0, getVassalUnhappiness());
 		iUnhappiness += std::max(0, getEspionageHappinessCounter());
+		iUnhappiness += getWW2DoolittleChinaAnger(this); // build 30: Japanese reprisals for the Doolittle raid
 	}
 
 	return std::max(0, iUnhappiness);

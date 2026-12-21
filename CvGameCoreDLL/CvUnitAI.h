@@ -209,6 +209,8 @@ protected:
 // Dale - RB: Field Bombard END
 	bool AI_factoryAirbomb();
 	bool AI_ww2BioAttack();	// WW2 build 30: Biological Attack (PX Sakusen)
+	bool AI_ww2DoolittleBomberMove();	// WW2 build 30: the Doolittle raid
+	bool AI_ww2DoolittleCarrierMove();
 	bool AI_ww2CaveFire();	// WW2 build 30: Cave Fire (Fukkaku Garrison in a Tunnel Complex city)
 	bool AI_buildingAirbomb();
 	bool AI_productionAirbomb();

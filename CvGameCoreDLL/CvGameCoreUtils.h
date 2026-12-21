@@ -280,6 +280,15 @@ int getWW2MacArthurTrainingBonus(const CvCity* pCity, UnitTypes eUnit);
 bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller);
 void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner);
 bool isWW2MacArthurWLTK(const CvCity* pCity);
+// build 30: the Doolittle raid, see CvGameCoreUtils.cpp
+UnitTypes getWW2DoolittleType();
+bool isWW2DoolittleBomber(const CvUnit* pUnit);
+bool isWW2DoolittleTarget(const CvPlot* pPlot);
+bool isWW2DoolittleWindow();
+CvPlot* getWW2DoolittleLaunchPlot();
+bool isWW2DoolittleWLTK(const CvCity* pCity);
+int getWW2DoolittleChinaAnger(const CvCity* pCity);
+void doWW2DoolittleStrike(CvUnit* pBomber, CvPlot* pPlot);
 void logWW2MacArthur(const CvString& szLine);
 
 bool isReligionTech(TechTypes eTech);														// Exposed to Python

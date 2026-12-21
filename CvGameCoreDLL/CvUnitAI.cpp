@@ -541,6 +541,12 @@ bool CvUnitAI::AI_update()
 	}
 	else
 	{
+		// WWII in the Pacific+ (build 30): the carrier with the Doolittle B-25s sails to the launch point east of Honshu and waits there
+		if (AI_ww2DoolittleCarrierMove())
+		{
+			return false;
+		}
+
 		// WWII in the Pacific+ (Tigranes, build 20): idle landing troops board a transport waiting in their city.
 		if (AI_ww2BoardWaitingTransport())
 		{
@@ -7077,6 +7083,12 @@ void CvUnitAI::AI_missileCarrierSeaMove()
 void CvUnitAI::AI_attackAirMove()
 {
 	int iRange = 0;
+	// WWII in the Pacific+ (build 30): the Doolittle B-25s bomb Tokyo or Osaka as soon as they can and wait aboard till then
+	if (AI_ww2DoolittleBomberMove())
+	{
+		return;
+	}
+
 	if (AI_airRetreatFromCityDanger())
 	{
 		return;
@@ -20708,6 +20720,73 @@ bool CvUnitAI::AI_productionAirbomb()
 // ones, the most dangerous enemy first), times the chance to get past the interceptors. Before a human's weapon is
 // armed only the Yozakura flies it, against the continental United States (canWW2BioAttackAt). Cost: one scan of the
 // plane's range per Biohazard plane and turn, and only once the mission is open; nothing for any other plane.
+// WWII in the Pacific+ (build 30): a Doolittle B-25 flies strategic bombing on Tokyo or Osaka once one is in range and
+// visible. Until then, during the raid's 6 turns, it stays where it is (aboard the Hornet). After them it is an
+// ordinary bomber that can only fly strategic bombing.
+bool CvUnitAI::AI_ww2DoolittleBomberMove()
+{
+	if (!isWW2DoolittleBomber(this) || !canMove())
+	{
+		return false;
+	}
+	int iRange = airRange();
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && isWW2DoolittleTarget(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				getGroup()->pushMission(MISSION_BUILDING_AIRBOMB, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				return true;
+			}
+		}
+	}
+	if (isWW2DoolittleWindow())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	return false;
+}
+
+// WWII in the Pacific+ (build 30): during the raid's 6 turns a ship group that carries a Doolittle B-25 sails to
+// WW2_DOOLITTLE_LAUNCH (open sea about 20 tiles east of Tokyo and Osaka, within the B-25s' range 28) and waits there.
+bool CvUnitAI::AI_ww2DoolittleCarrierMove()
+{
+	if (getDomainType() != DOMAIN_SEA || isHuman() || !isWW2DoolittleWindow())
+	{
+		return false;
+	}
+	bool bCarrier = false;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL && !bCarrier)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && isWW2DoolittleBomber(pLoopUnit) && pLoopUnit->getTransportUnit() != NULL && pLoopUnit->getTransportUnit()->getGroup() == getGroup())
+		{
+			bCarrier = true;
+		}
+	}
+	CvPlot* pLaunch = getWW2DoolittleLaunchPlot();
+	if (!bCarrier || pLaunch == NULL)
+	{
+		return false;
+	}
+	if (atPlot(pLaunch))
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (generatePath(pLaunch, 0, true))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pLaunch->getX_INLINE(), pLaunch->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+
 bool CvUnitAI::AI_ww2BioAttack()
 {
 	PROFILE_FUNC();

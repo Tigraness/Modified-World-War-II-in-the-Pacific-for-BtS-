@@ -17,6 +17,7 @@
 #include "CvGlobals.h"
 #include "FProfiler.h"
 #include "CvPopupInfo.h" // build 30: MacArthur lost-at-sea popup
+#include "CvWW2Plague.h" // build 30: the Doolittle reprisal
 
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLEntityIFaceBase.h"
@@ -1131,6 +1132,190 @@ bool isWW2MacArthurWLTK(const CvCity* pCity)
 	}
 	int iLast = getWW2GameTagValue("<WW2_MAC_WLTK=");
 	return (iLast >= 0 && GC.getGameINLINE().getGameTurn() <= iLast);
+}
+
+// build 30: the Doolittle raid. applyUSCV1 (CvRandomEventInterface.py) gives America the Hornet with four
+// B-25s and writes <WW2_DOO_START=turn> into the game script data. The raid succeeds when one of them flies a
+// strategic bombing mission on Tokyo or Osaka within 6 turns (that turn and 5 more), whatever the roll.
+UnitTypes getWW2DoolittleType()
+{
+	static int s_iType = -2;
+	if (s_iType == -2)
+	{
+		s_iType = GC.getInfoTypeForString("UNIT_B25_SPECIAL", true);
+	}
+	return (UnitTypes)s_iType;
+}
+
+bool isWW2DoolittleBomber(const CvUnit* pUnit)
+{
+	return (pUnit != NULL && getWW2DoolittleType() != NO_UNIT && pUnit->getUnitType() == getWW2DoolittleType());
+}
+
+bool isWW2DoolittleTarget(const CvPlot* pPlot)
+{
+	int iX, iY;
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+	if (getWW2DefinePlot("WW2_DOOLITTLE_TOKYO", iX, iY) && pPlot->getX_INLINE() == iX && pPlot->getY_INLINE() == iY)
+	{
+		return true;
+	}
+	return (getWW2DefinePlot("WW2_DOOLITTLE_OSAKA", iX, iY) && pPlot->getX_INLINE() == iX && pPlot->getY_INLINE() == iY);
+}
+
+// the raid has started, has not struck yet and its 6 turns are not over
+bool isWW2DoolittleWindow()
+{
+	int iStart = getWW2GameTagValue("<WW2_DOO_START=");
+	return (iStart >= 0 && getWW2GameTagValue("<WW2_DOO_DONE=") < 0 && GC.getGameINLINE().getGameTurn() <= iStart + 5);
+}
+
+// the launch point east of Honshu where AI America's carrier waits (WW2_DOOLITTLE_LAUNCH)
+CvPlot* getWW2DoolittleLaunchPlot()
+{
+	int iX, iY;
+	return getWW2DefinePlot("WW2_DOOLITTLE_LAUNCH", iX, iY) ? GC.getMapINLINE().plotINLINE(iX, iY) : NULL;
+}
+
+// We Love the King Day in the 3 biggest US cities on the turn of the raid and the next one: <WW2_DOO_WLTK=turn,id,id,id>
+bool isWW2DoolittleWLTK(const CvCity* pCity)
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() != getWW2AmericaPlayer())
+	{
+		return false;
+	}
+	std::string szData = GC.getGameINLINE().getScriptData();
+	std::string::size_type iPos = szData.find("<WW2_DOO_WLTK=");
+	if (iPos == std::string::npos)
+	{
+		return false;
+	}
+	int iTurn = -1;
+	int aiID[3] = {-1, -1, -1};
+	if (sscanf(szData.c_str() + iPos + strlen("<WW2_DOO_WLTK="), "%d,%d,%d,%d", &iTurn, &aiID[0], &aiID[1], &aiID[2]) < 2 || GC.getGameINLINE().getGameTurn() > iTurn)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < 3; iI++)
+	{
+		if (aiID[iI] == pCity->getID())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// Japanese reprisals: +1 unhappy in every Nationalist Chinese city for the 10 turns from the raid
+int getWW2DoolittleChinaAnger(const CvCity* pCity)
+{
+	static int s_iChina = -2;
+	if (s_iChina == -2)
+	{
+		s_iChina = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+	}
+	if (pCity == NULL || s_iChina < 0 || GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() != s_iChina)
+	{
+		return 0;
+	}
+	int iDone = getWW2GameTagValue("<WW2_DOO_DONE=");
+	return (iDone >= 0 && GC.getGameINLINE().getGameTurn() <= iDone + 9) ? 1 : 0;
+}
+
+static void logWW2Doolittle(const CvString& szLine)
+{
+	CvString szOut;
+	szOut.Format("turn %d: ", GC.getGameINLINE().getGameTurn());
+	szOut += szLine;
+	szOut += "\n";
+	gDLL->logMsg("WW2_Doolittle.log", szOut);
+}
+
+// called from CvUnit::airBomb3 once the B-25 is over the city, before the interceptors and the roll
+void doWW2DoolittleStrike(CvUnit* pBomber, CvPlot* pPlot)
+{
+	if (!isWW2DoolittleBomber(pBomber) || !isWW2DoolittleTarget(pPlot) || !pPlot->isCity() || !isWW2DoolittleWindow())
+	{
+		return;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	CvGame& kGame = GC.getGameINLINE();
+	kGame.setScriptData(kGame.getScriptData() + CvString::format("<WW2_DOO_DONE=%d>", iTurn).GetCString());
+	CvCity* pTarget = pPlot->getPlotCity();
+	PlayerTypes eUS = pBomber->getOwnerINLINE();
+	CvPlayer& kUS = GET_PLAYER(eUS);
+
+	// America: We Love the King Day in its 3 biggest cities, +1 happy (TEMP_HAPPY) in every city for 10 turns
+	int aiID[3] = {-1, -1, -1};
+	int aiPop[3] = {-1, -1, -1};
+	int iLoop;
+	CvCity* pLoopCity;
+	for (pLoopCity = kUS.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kUS.nextCity(&iLoop))
+	{
+		if (pLoopCity->getHappinessTimer() < 10)
+		{
+			pLoopCity->changeHappinessTimer(10 - pLoopCity->getHappinessTimer());
+		}
+		int iPop = pLoopCity->getPopulation();
+		int iID = pLoopCity->getID();
+		for (int iI = 0; iI < 3; iI++)
+		{
+			if (iPop > aiPop[iI])
+			{
+				std::swap(iPop, aiPop[iI]);
+				std::swap(iID, aiID[iI]);
+			}
+		}
+	}
+	for (int iI = 0; iI < 3; iI++)
+	{
+		pLoopCity = (aiID[iI] >= 0) ? kUS.getCity(aiID[iI]) : NULL;
+		if (pLoopCity != NULL)
+		{
+			pLoopCity->setWeLoveTheKingDay(true);
+		}
+	}
+	kGame.setScriptData(kGame.getScriptData() + CvString::format("<WW2_DOO_WLTK=%d,%d,%d,%d>", iTurn, aiID[0], aiID[1], aiID[2]).GetCString());
+
+	// China: the reprisal. The anger above, and a plague that stays in the Nationalist city nearest the landing fields.
+	CvCity* pPlagueCity = NULL;
+	int iChina = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+	int iX, iY;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS && iChina >= 0; iP++)
+	{
+		if (GET_PLAYER((PlayerTypes)iP).isAlive() && GET_PLAYER((PlayerTypes)iP).getCivilizationType() == iChina && getWW2DefinePlot("WW2_DOOLITTLE_LANDING_FIELDS", iX, iY))
+		{
+			CvCity* pCity = GC.getMapINLINE().findCity(iX, iY, (PlayerTypes)iP, NO_TEAM, false);
+			if (pCity != NULL && startWW2LocalPlagueOutbreak(pCity))
+			{
+				pPlagueCity = pCity;
+			}
+			break;
+		}
+	}
+
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		if (!GET_PLAYER((PlayerTypes)iP).isAlive())
+		{
+			continue;
+		}
+		CvWString szText = gDLL->getText((iP == eUS) ? "TXT_KEY_WW2_DOOLITTLE_US" : "TXT_KEY_WW2_DOOLITTLE_RAID", pTarget->getNameKey());
+		gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iP, (iP == eUS), GC.getEVENT_MESSAGE_TIME(), szText, "AS2D_BOMBARD", MESSAGE_TYPE_MAJOR_EVENT, pBomber->getButton(), (ColorTypes)GC.getInfoTypeForString((iP == eUS) ? "COLOR_GREEN" : "COLOR_HIGHLIGHT_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		if (pPlagueCity != NULL)
+		{
+			szText = gDLL->getText("TXT_KEY_WW2_DOOLITTLE_REPRISAL", pPlagueCity->getNameKey());
+		}
+		else
+		{
+			szText = gDLL->getText("TXT_KEY_WW2_DOOLITTLE_REPRISAL_NO_PLAGUE");
+		}
+		gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iP, false, GC.getEVENT_MESSAGE_TIME(), szText, NULL, MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), (pPlagueCity != NULL) ? pPlagueCity->getX_INLINE() : -1, (pPlagueCity != NULL) ? pPlagueCity->getY_INLINE() : -1, pPlagueCity != NULL, pPlagueCity != NULL);
+	}
+	logWW2Doolittle(CvString::format("raid succeeded: B-25 over %s (player %d), WLTK city ids %d %d %d, plague in %s", CvString(pTarget->getName()).GetCString(), (int)pPlot->getOwnerINLINE(), aiID[0], aiID[1], aiID[2], (pPlagueCity != NULL) ? CvString(pPlagueCity->getName()).GetCString() : "none"));
 }
 
 TechTypes getWW2DraftTech()
