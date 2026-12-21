@@ -1034,6 +1034,14 @@
 		<Spanish>&quot;We will never trade with you, our worst enemy.&quot;</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_VASSAL_FREED_PEACE</Tag>
+		<English>%s1_Name is free and makes peace with every nation.</English>
+		<French>%s1_Name is free and makes peace with every nation.</French>
+		<German>%s1_Name is free and makes peace with every nation.</German>
+		<Italian>%s1_Name is free and makes peace with every nation.</Italian>
+		<Spanish>%s1_Name is free and makes peace with every nation.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_WW2_PARANOID_SHORT</Tag>
 		<English>Par</English>
 		<French>Par</French>

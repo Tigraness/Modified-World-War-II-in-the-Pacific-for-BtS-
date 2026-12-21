@@ -906,6 +906,41 @@ void CvTeam::doTurn()
 
 	testCircumnavigated();
 
+	// build 30 (Tigran): a vassal, Siam above all, breaks free by the stock rules for leaving a vassal deal (it lost half the land
+	// it had as a vassal, or grew to half its master's land and population; canVassalRevolt). Siam's vassalage comes from the map,
+	// with no deal behind it, so nothing could ever end it. War and peace are fixed in this scenario, so the freed nation then makes
+	// peace with every nation it is at war with, and stays at peace for the rest of the game.
+	if (!isBarbarian() && isAVassal())
+	{
+		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			TeamTypes eMaster = (TeamTypes)iI;
+			if (eMaster != getID() && isVassal(eMaster) && GET_TEAM(eMaster).isAlive() && canVassalRevolt(eMaster))
+			{
+				setVassal(eMaster, false, false);
+
+				for (iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
+				{
+					if (iJ != getID() && GET_TEAM((TeamTypes)iJ).isAlive() && isAtWar((TeamTypes)iJ))
+					{
+						makePeace((TeamTypes)iJ);
+					}
+				}
+
+				CvWString szMessage = gDLL->getText("TXT_KEY_WW2_VASSAL_FREED_PEACE", getName().GetCString());
+				GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getLeaderID(), szMessage, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
+				{
+					if (GET_PLAYER((PlayerTypes)iJ).isAlive() && GET_PLAYER((PlayerTypes)iJ).isHuman())
+					{
+						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iJ, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					}
+				}
+				break;
+			}
+		}
+	}
+
 	AI_doTurnPost();
 }
 
