@@ -6900,87 +6900,23 @@ def applyAugustStorm(argsList):
 		if unit.isHasPromotion(iGarP):
 			unit.setHasPromotion(iGarP, False)
 
-	# Red Army
+	# Red Army (build 30): the same 70 units as before, split over the three real fronts of August 1945
+	# instead of two big stacks in the north and east. Transbaikal Front from Mongolia toward Rehe, Mukden
+	# and Hsinking (the main blow); 2nd Far Eastern Front across the Amur; 1st Far Eastern Front from Primorye.
 	player = gc.getPlayer(5)
-	plot = gc.getMap().plot(52, 100)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_PE2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_PE2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LA7')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LA7')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_YAK9')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_YAK9')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_IS_2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_IS_2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-
-	plot = gc.getMap().plot(52, 96)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_T34')
-	for i in range(4):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-		unit.setExperience(17,17)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_RED_INFANTRY_3')	
-	for i in range(20):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-		unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_MOBILE_ARTILLERY')
-	for i in range(3):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-		unit.setExperience(10,10)
-
-	plot = gc.getMap().plot(60, 87)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_PE2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_PE2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LA7')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LA7')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_YAK9')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_YAK9')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_IS_2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_IS_2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setExperience(10,10)
-
-	plot = gc.getMap().plot(56, 84)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_T34')
-	for i in range(4):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-		unit.setExperience(17,17)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_RED_INFANTRY_3')	
-	for i in range(20):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-		unit.setExperience(10,10)
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_MOBILE_ARTILLERY')
-	for i in range(3):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-		unit.setExperience(10,10)
+	lFronts = (
+		((44, 93), (('UNIT_T34', 4, 17), ('UNIT_IS_2', 2, 10), ('UNIT_RED_INFANTRY_3', 16, 10), ('UNIT_MOBILE_ARTILLERY', 3, 10), ('UNIT_PE2', 2, 10), ('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # Transbaikal, east of Barun Urt
+		((52, 96), (('UNIT_RED_INFANTRY_3', 8, 10), ('UNIT_MOBILE_ARTILLERY', 1, 10))), # 2nd Far Eastern, north of Nunkiang
+		((52, 100), (('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # 2nd Far Eastern air, by Blagoveshchensk
+		((60, 87), (('UNIT_PE2', 2, 10), ('UNIT_LA7', 2, 10), ('UNIT_YAK9', 2, 10), ('UNIT_IS_2', 2, 10))), # 1st Far Eastern, Vladivostok
+		((56, 84), (('UNIT_T34', 4, 17), ('UNIT_RED_INFANTRY_3', 16, 10), ('UNIT_MOBILE_ARTILLERY', 2, 10))), # 1st Far Eastern, toward Korea
+	)
+	for (iX, iY), lUnits in lFronts:
+		for szUnit, iCount, iXP in lUnits:
+			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), szUnit)
+			for i in range(iCount):
+				unit = player.initUnit(iUnitType, iX, iY, UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+				unit.setExperience(iXP, iXP)
 
 
 def getHelpAugustStorm(argsList):
