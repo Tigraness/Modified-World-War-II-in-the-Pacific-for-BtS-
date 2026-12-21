@@ -1026,6 +1026,14 @@
 		<Spanish>[ICON_BULLET]%D1%%%F2 for Paranoid</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_DENIAL_LIFELONG_ENEMY</Tag>
+		<English>&quot;We will never trade with you, our worst enemy.&quot;</English>
+		<French>&quot;We will never trade with you, our worst enemy.&quot;</French>
+		<German>&quot;We will never trade with you, our worst enemy.&quot;</German>
+		<Italian>&quot;We will never trade with you, our worst enemy.&quot;</Italian>
+		<Spanish>&quot;We will never trade with you, our worst enemy.&quot;</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_WW2_PARANOID_SHORT</Tag>
 		<English>Par</English>
 		<French>Par</French>

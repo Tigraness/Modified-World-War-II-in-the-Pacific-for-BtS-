@@ -3498,7 +3498,13 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 
 		if (eDenial != NO_DENIAL)
 		{
-			szTempBuffer.Format(L"%s: " SETCOLR L"%s" ENDCOLR, GET_PLAYER(eWhoDenies).getName(), TEXT_COLOR("COLOR_WARNING_TEXT"), GC.getDenialInfo(eDenial).getDescription());
+			// WWII in the Pacific+ build 30: Japan and the USSR refuse each other in their own words
+			CvWString szDenial = GC.getDenialInfo(eDenial).getDescription();
+			if (eDenial == DENIAL_WORST_ENEMY && isWW2LifelongEnemies(GET_PLAYER(eWhoFrom).getTeam(), GET_PLAYER(eWhoTo).getTeam()))
+			{
+				szDenial = gDLL->getText("TXT_KEY_WW2_DENIAL_LIFELONG_ENEMY");
+			}
+			szTempBuffer.Format(L"%s: " SETCOLR L"%s" ENDCOLR, GET_PLAYER(eWhoDenies).getName(), TEXT_COLOR("COLOR_WARNING_TEXT"), szDenial.GetCString());
 			szBuffer.append(NEWLINE);
 			szBuffer.append(szTempBuffer);
 		}

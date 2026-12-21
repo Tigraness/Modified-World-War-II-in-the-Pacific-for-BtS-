@@ -2400,6 +2400,14 @@ void CvTeamAI::AI_updateWorstEnemy()
 {
 	PROFILE_FUNC();
 
+	// WWII in the Pacific+ build 30: Japan and the USSR are each other's worst enemy for the whole game
+	const TeamTypes eLifelongEnemy = getWW2LifelongEnemy(getID());
+	if (eLifelongEnemy != NO_TEAM)
+	{
+		m_eWorstEnemy = eLifelongEnemy;
+		return;
+	}
+
 	TeamTypes eBestTeam = NO_TEAM;
 	int iBestValue = MAX_INT;
 

@@ -500,6 +500,69 @@ int getWW2ParanoidYieldModifier(PlayerTypes ePlayer, YieldTypes eYield)
 	return iPercent;
 }
 
+// WWII in the Pacific+ (build 30; Tigran, 21 Dec: "Both Japan and USSR must be locked as respective worst enemies for the
+// entire game. Japanese hated communists more than west even"): the team of the living Japanese player and the team of
+// the living Soviet player (CIVILIZATION_RUSSIA) are each other's worst enemy all game, and the AI side never trades with
+// the other. getWW2LifelongEnemy gives the other team of the pair, or NO_TEAM. Cost: a pass over the 18 player slots.
+static bool ww2TeamHasLivingCiv(TeamTypes eTeam, int iCiv)
+{
+	if (iCiv < 0 || eTeam == NO_TEAM)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == eTeam && kPlayer.getCivilizationType() == (CivilizationTypes)iCiv)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+TeamTypes getWW2LifelongEnemy(TeamTypes eTeam)
+{
+	static int iJapan = -2;
+	static int iRussia = -2;
+	if (iJapan == -2)
+	{
+		iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		iRussia = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+	}
+	if (eTeam == NO_TEAM || iJapan < 0 || iRussia < 0)
+	{
+		return NO_TEAM;
+	}
+	int iEnemyCiv = -1;
+	if (ww2TeamHasLivingCiv(eTeam, iJapan))
+	{
+		iEnemyCiv = iRussia;
+	}
+	else if (ww2TeamHasLivingCiv(eTeam, iRussia))
+	{
+		iEnemyCiv = iJapan;
+	}
+	if (iEnemyCiv < 0)
+	{
+		return NO_TEAM;
+	}
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() != eTeam && kPlayer.getCivilizationType() == (CivilizationTypes)iEnemyCiv)
+		{
+			return kPlayer.getTeam();
+		}
+	}
+	return NO_TEAM;
+}
+
+bool isWW2LifelongEnemies(TeamTypes eTeam1, TeamTypes eTeam2)
+{
+	return (eTeam1 != NO_TEAM && eTeam2 != NO_TEAM && eTeam1 != eTeam2 && getWW2LifelongEnemy(eTeam1) == eTeam2);
+}
+
 // True when a living player of the team has the Paranoid trait (a pass over the 18 player slots).
 bool isWW2ParanoidTeam(TeamTypes eTeam)
 {

@@ -6220,6 +6220,12 @@ bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<T
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
+	// WWII in the Pacific+ build 30: an AI Japan or USSR takes no deal from the other, gifts included, and ends any running one
+	if (isWW2LifelongEnemies(getTeam(), GET_PLAYER(ePlayer).getTeam()))
+	{
+		return false;
+	}
+
 	if (AI_goldDeal(pTheirList) && AI_goldDeal(pOurList))
 	{
 		return false;

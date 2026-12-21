@@ -4208,6 +4208,12 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 {
 	CvCity* pCity;
 
+	// WWII in the Pacific+ build 30: an AI Japan or USSR gives the other nothing ("We will never trade with you, our worst enemy.")
+	if (!isHuman() && eWhoTo != NO_PLAYER && isWW2LifelongEnemies(getTeam(), GET_PLAYER(eWhoTo).getTeam()))
+	{
+		return DENIAL_WORST_ENEMY;
+	}
+
 	switch (item.m_eItemType)
 	{
 	case TRADE_TECHNOLOGIES:
