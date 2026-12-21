@@ -97,6 +97,8 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2StuckPlot = -1; // build 28
 	m_iWW2StuckSince = -1;
 	m_iWW2StuckHome = -1;
+	m_iWW2BeachheadPlot = -1; // build 30, not saved
+	m_iWW2BeachheadWait = -1;
 	m_iWW2NoTargetTurn = -1; // build 27d, not saved
 	m_iWW2UpdateTurn = -1;
 	m_iWW2UpdateCount = 0;
@@ -362,6 +364,12 @@ bool CvUnitAI::AI_update()
 
 	// WWII in the Pacific+ (Tigranes, build 27d): AI US shuttle transports, mainland ports <-> Pearl Harbor
 	if (AI_ww2USShuttleMove())
+	{
+		return false;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 30): beachhead ships, surplus troops from crowded ports to a land front
+	if (AI_ww2BeachheadMove())
 	{
 		return false;
 	}

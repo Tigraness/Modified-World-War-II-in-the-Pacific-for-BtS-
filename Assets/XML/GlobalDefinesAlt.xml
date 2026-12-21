@@ -1058,6 +1058,11 @@
 		<DefineName>WW2_AI_US_FORWARD_LIBERTY</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- build 30 (Tigran, 21 Dec): the beachhead shuttle. Each AI nation but the US and Japan keeps up to this many transports (one for every 3 outside task forces) carrying the landing troops a crowded port holds above its capacity to its best port on a land front (a landmass with an enemy city). The AI US uses its forward shuttles for it. 0 switches it off for the other nations. -->
+	<Define>
+		<DefineName>WW2_AI_BEACHHEAD_SHIPS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 	<!-- build 30: extra mainland shuttles. While more than 16 landing troops wait in US mainland ports, one more Liberty ship (the ids after the forward shuttles) shuttles to the hub for every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP of them beyond 16, up to WW2_AI_US_SHUTTLE_LIBERTY_MAX shuttles in all; 2 front ships always stay. WW2_AI_US_SHUTTLE_LIBERTY_MAX equal to WW2_AI_US_SHUTTLE_LIBERTY switches it off. -->
 	<Define>
 		<DefineName>WW2_AI_US_SHUTTLE_LIBERTY_MAX</DefineName>

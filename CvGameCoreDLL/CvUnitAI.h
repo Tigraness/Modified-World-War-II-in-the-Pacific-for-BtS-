@@ -68,6 +68,8 @@ protected:
 	int m_iWW2StuckPlot; // build 28: sea plot where a loaded transport began waiting (not saved)
 	int m_iWW2StuckSince; // build 28: turn it began waiting there
 	int m_iWW2StuckHome; // build 28: plot of the port it was sent to, to unload there (not saved)
+	int m_iWW2BeachheadPlot; // build 30: plot of the beachhead port a loaded shuttle sails for, -1 if none (not saved)
+	int m_iWW2BeachheadWait; // build 30: turn a beachhead ship began waiting loaded in port, -1 if none (not saved)
 	// WWII in the Pacific+ (build 27d): not saved. Turn this AI transport found no landing target, -1 if none;
 	// turn and count of this unit's AI updates as group head (hard guard against endless AI loops)
 	int m_iWW2NoTargetTurn;
@@ -296,7 +298,8 @@ protected:
 	bool AI_ww2USShuttleMove();	// WW2 build 27d: AI US shuttle transports, mainland <-> Pearl Harbor
 	bool AI_ww2USFrontToHub();	// WW2 build 27d: an AI US front Liberty ship in a mainland port sails to Pearl Harbor
 	bool AI_ww2USForwardShuttleMove();	// WW2 build 28: AI US forward shuttle, Pearl Harbor <-> the front staging port
-	bool AI_ww2StuckTransportHome();	// WW2 build 28: a loaded AI transport idle at sea for 5 turns goes home and unloads
+	bool AI_ww2StuckTransportHome();
+	bool AI_ww2BeachheadMove();	// WW2 build 30: beachhead ships carry surplus troops from crowded ports to a land front	// WW2 build 28: a loaded AI transport idle at sea for 5 turns goes home and unloads
 	bool AI_ww2TaskForceTroopMove();	// WW2 build 24
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();

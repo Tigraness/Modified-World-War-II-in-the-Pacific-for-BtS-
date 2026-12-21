@@ -4672,6 +4672,7 @@ bool CvUnitAI::AI_ww2TaskForceTroopMove()
 // ------------------------------------------------------------------------------------------------------------------
 
 static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer); // below
+static void ww2BeachheadLog(const CvUnit* pUnit, const CvCity* pFrom, const CvCity* pTo, int iTroops, const CvWString& szFront); // build 30, below
 
 CvCity* CvPlayerAI::AI_ww2USHub() const
 {
@@ -4822,7 +4823,8 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 bool CvPlayerAI::AI_ww2USIsShuttle(const CvUnit* pUnit) const
 {
 	int iRole = AI_ww2USTransportRole(pUnit);
-	return (iRole == 1 || iRole == 3);
+	// build 30: beachhead ships too (other AI nations), so they never join a strike or a task force either
+	return (iRole == 1 || iRole == 3 || AI_ww2IsBeachheadShip(pUnit));
 }
 
 // landing troops on a tile that are not aboard a ship
@@ -5115,11 +5117,13 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 		return true;
 	}
 
-	if (pHere != NULL && pHere == pFront)
+	int iPlot = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+	if (pHere != NULL && pHere != pHub && (pHere == pFront || (m_iWW2BeachheadPlot >= 0 && iPlot == m_iWW2BeachheadPlot)))
 	{
-		// unload at the front port and sail straight back to the hub
+		// unload at the front port (build 30: or the beachhead port) and sail straight back to the hub
 		int iUnloaded = ww2UnloadLandCargo(this);
 		m_iWW2GatherTurn = -1;
+		m_iWW2BeachheadPlot = -1;
 		if (generatePath(pHub->plot(), 0, true))
 		{
 			ww2ShuttleLog(this, (iUnloaded > 0) ? "forward unloaded, back to" : "forward back to", pHub, iUnloaded);
@@ -5137,7 +5141,21 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 	int iStuckTurns = std::max(1, GC.getDefineINT("WW2_AI_STUCK_TRANSPORT_TURNS"));
 	if (pHere == pHub)
 	{
-		if (pFront == NULL)
+		// build 30: the beachhead shuttle. The front staging port first, while it holds fewer troops than two task forces
+		// take (2 x WW2_AI_TF_TRANSPORTS_US); then, or with no front port, the best US port on a land front in reach.
+		CvCity* pDest = pFront;
+		bool bBeachhead = false;
+		CvWString szFrontCities;
+		if (pFront == NULL || ww2IdleLandingTroops(pFront->plot(), getOwnerINLINE()) >= 2 * kPlayer.AI_ww2TaskForceTransports())
+		{
+			CvCity* pBeach = kPlayer.AI_ww2BeachheadPort(this, szFrontCities);
+			if (pBeach != NULL)
+			{
+				pDest = pBeach;
+				bBeachhead = true;
+			}
+		}
+		if (pDest == NULL)
 		{
 			if (hasCargo())
 			{
@@ -5209,11 +5227,20 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 		}
 		bool bFull = (cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) <= 0);
 		int iWait = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_WAIT"));
-		if (iAboard > 0 && (bFull || iTurn - m_iWW2GatherTurn >= iWait) && generatePath(pFront->plot(), 0, true))
+		if (iAboard > 0 && (bFull || iTurn - m_iWW2GatherTurn >= iWait) && generatePath(pDest->plot(), 0, true))
 		{
 			m_iWW2GatherTurn = -1;
-			ww2ShuttleLog(this, "forward sails to", pFront, iAboard);
-			getGroup()->pushMission(MISSION_MOVE_TO, pFront->getX_INLINE(), pFront->getY_INLINE());
+			if (bBeachhead)
+			{
+				m_iWW2BeachheadPlot = GC.getMapINLINE().plotNumINLINE(pDest->getX_INLINE(), pDest->getY_INLINE());
+				ww2BeachheadLog(this, pHub, pDest, iAboard, szFrontCities);
+			}
+			else
+			{
+				m_iWW2BeachheadPlot = -1;
+				ww2ShuttleLog(this, "forward sails to", pDest, iAboard);
+			}
+			getGroup()->pushMission(MISSION_MOVE_TO, pDest->getX_INLINE(), pDest->getY_INLINE());
 			return true;
 		}
 		if (iAboard > 0 && iTurn - m_iWW2GatherTurn >= iStuckTurns)
@@ -5229,7 +5256,24 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 
 	// at sea or in another port: with troops to the front port, otherwise to the hub
 	m_iWW2GatherTurn = -1;
-	CvCity* pGoal = (hasCargo() && pFront != NULL) ? pFront : pHub;
+	CvCity* pGoal = pHub;
+	if (hasCargo())
+	{
+		// build 30: on to the beachhead port it sailed for, while the US still holds it; else the front port
+		CvPlot* pBeach = (m_iWW2BeachheadPlot >= 0) ? GC.getMapINLINE().plotByIndexINLINE(m_iWW2BeachheadPlot) : NULL;
+		if (pBeach != NULL && pBeach->isCity() && pBeach->getOwnerINLINE() == getOwnerINLINE())
+		{
+			pGoal = pBeach->getPlotCity();
+		}
+		else
+		{
+			m_iWW2BeachheadPlot = -1;
+			if (pFront != NULL)
+			{
+				pGoal = pFront;
+			}
+		}
+	}
 	if (pGoal->plot() != plot() && generatePath(pGoal->plot(), 0, true))
 	{
 		ww2ShuttleLog(this, "forward heads for", pGoal, getCargo());
@@ -5340,6 +5384,431 @@ bool CvUnitAI::AI_ww2StuckTransportHome()
 	}
 	m_iWW2StuckSince = iTurn; // no port found: look again after another wait
 	return false;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec: "drop 3 airlifts from the plan. the rest is a go"): the
+// beachhead shuttle, step 3 of the idle-stacks plan. In the long runs troops piled up in ports on land with no enemy
+// city (Weipa, Samoa, Hawaii, the West Coast) while the land fronts (New Guinea, Burma, China, Luzon) were next door.
+// A land front is a landmass that holds a city of a nation we are at war with. Each AI nation with troop ships (not
+// Japan, whose opening is scripted) keeps up to WW2_AI_BEACHHEAD_SHIPS (3) transports on beachhead duty, the ones with
+// the lowest ids outside task forces, one for every 3 such transports (the Dutch with 1 to 3 get one). A beachhead
+// ship loads the landing troops a crowded port holds above its capacity (CvCity::getWW2CrowdCapacity), only in a port
+// with no land front and not the front staging port, keeping 2 defenders there, and carries them to the best own port
+// on a land front it can reach: short trips and enemy victory cities first. With no land front in reach it takes them
+// to the front staging port, as the shuttles do now. It unloads there, at once, and sails back to the most crowded
+// port. Troops put ashore on a land front never board again (it never loads there). The AI US uses its 3 forward
+// shuttles for this: they still load at Pearl Harbor and still feed the front staging port first, but once 2 task
+// forces' worth of troops wait there (2 x WW2_AI_TF_TRANSPORTS_US) or there is none, they sail to a beachhead port.
+// Beachhead ships never join a strike or a task force, and the stuck-transport rule leaves them alone. Every decision
+// pushes a move or a skip, so a ship cannot loop; loaded and unable to sail for WW2_AI_STUCK_TRANSPORT_TURNS (5)
+// turns, it puts its troops ashore. Logged in WW2_Transports.log as "beachhead: Weipa to Port Moresby, 2 troops
+// (front: Lae, Wewak)". Nothing is saved. Cost: once a turn a pass over the nation's units; a pass over the enemy
+// cities and a path check for at most 3 ports each time a beachhead ship looks for a port.
+// ------------------------------------------------------------------------------------------------------------------
+
+bool CvPlayerAI::AI_ww2IsBeachheadShip(const CvUnit* pUnit) const
+{
+	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || isHuman() || isBarbarian() || !isAlive()
+		|| AI_isWW2America() || AI_ww2IsJapanAI() || pUnit->getDomainType() != DOMAIN_SEA
+		|| pUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT)
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2BeachheadTurn != iTurn)
+	{
+		m_iWW2BeachheadTurn = iTurn;
+		std::vector<int> aiFree;
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA
+				&& ww2ShipClass(pLoopUnit) == WW2SHIP_TRANSPORT && !pLoopUnit->isCargo() && AI_ww2TaskForceIndex(pLoopUnit) < 0)
+			{
+				aiFree.push_back(pLoopUnit->getID());
+			}
+		}
+		std::sort(aiFree.begin(), aiFree.end());
+		int iWant = std::min(std::max(0, GC.getDefineINT("WW2_AI_BEACHHEAD_SHIPS")), ((int)aiFree.size() + 2) / 3);
+		// the ships on duty last turn keep it (none drops its troops halfway), then the lowest ids
+		std::vector<int> aiNew;
+		for (size_t i = 0; i < m_aiWW2BeachheadShips.size() && (int)aiNew.size() < iWant; i++)
+		{
+			if (std::find(aiFree.begin(), aiFree.end(), m_aiWW2BeachheadShips[i]) != aiFree.end())
+			{
+				aiNew.push_back(m_aiWW2BeachheadShips[i]);
+			}
+		}
+		for (size_t i = 0; i < aiFree.size() && (int)aiNew.size() < iWant; i++)
+		{
+			if (std::find(aiNew.begin(), aiNew.end(), aiFree[i]) == aiNew.end())
+			{
+				aiNew.push_back(aiFree[i]);
+			}
+		}
+		m_aiWW2BeachheadShips = aiNew;
+	}
+	return std::find(m_aiWW2BeachheadShips.begin(), m_aiWW2BeachheadShips.end(), pUnit->getID()) != m_aiWW2BeachheadShips.end();
+}
+
+// does a city of a nation at war with this team stand on this landmass?
+static bool ww2IsLandFront(const CvArea* pArea, TeamTypes eTeam)
+{
+	if (pArea == NULL)
+	{
+		return false;
+	}
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iP);
+		if (kLoop.isAlive() && GET_TEAM(eTeam).isAtWar(kLoop.getTeam()) && pArea->getCitiesPerPlayer((PlayerTypes)iP) > 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// the best own port on a land front that this ship can reach on its sea (NULL if none); szFront gets the names of up
+// to 3 enemy cities on that landmass, victory cities first
+CvCity* CvPlayerAI::AI_ww2BeachheadPort(const CvUnit* pShip, CvWString& szFront) const
+{
+	szFront.clear();
+	int iSea = ww2SeaArea(pShip->plot());
+	if (iSea < 0)
+	{
+		return NULL;
+	}
+	// enemy cities by landmass: (count, victory cities)
+	std::map<int, std::pair<int, int> > mapFront;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iP);
+		if (!kLoop.isAlive() || !GET_TEAM(getTeam()).isAtWar(kLoop.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kLoop.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoop.nextCity(&iLoop))
+		{
+			std::pair<int, int>& kFront = mapFront[pLoopCity->getArea()];
+			kFront.first++;
+			if (pLoopCity->isWW2Objective())
+			{
+				kFront.second++;
+			}
+		}
+	}
+	if (mapFront.empty())
+	{
+		return NULL;
+	}
+	CvCity* pHere = pShip->plot()->getPlotCity();
+	std::vector<std::pair<int, CvCity*> > aPorts; // (score, port)
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity == pHere || !ww2CityOnWater(pLoopCity, iSea))
+		{
+			continue;
+		}
+		std::map<int, std::pair<int, int> >::const_iterator it = mapFront.find(pLoopCity->getArea());
+		if (it == mapFront.end() || it->second.first <= 0)
+		{
+			continue;
+		}
+		int iScore = 1000 - 10 * stepDistance(pShip->getX_INLINE(), pShip->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE())
+			+ 300 * it->second.second + 30 * std::min(4, it->second.first);
+		aPorts.push_back(std::make_pair(-iScore, pLoopCity));
+	}
+	std::sort(aPorts.begin(), aPorts.end());
+	for (size_t i = 0; i < aPorts.size() && i < 3; i++)
+	{
+		CvCity* pPort = aPorts[i].second;
+		if (!pShip->generatePath(pPort->plot(), 0, true))
+		{
+			continue;
+		}
+		// the enemy cities there, for the log: victory cities first
+		int iNames = 0;
+		for (int iPass = 0; iPass < 2 && iNames < 3; iPass++)
+		{
+			for (int iP = 0; iP < MAX_CIV_PLAYERS && iNames < 3; iP++)
+			{
+				const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iP);
+				if (!kLoop.isAlive() || !GET_TEAM(getTeam()).isAtWar(kLoop.getTeam()) || pPort->area()->getCitiesPerPlayer((PlayerTypes)iP) <= 0)
+				{
+					continue;
+				}
+				int iCityLoop;
+				for (CvCity* pLoopCity = kLoop.firstCity(&iCityLoop); pLoopCity != NULL && iNames < 3; pLoopCity = kLoop.nextCity(&iCityLoop))
+				{
+					if (pLoopCity->getArea() == pPort->getArea() && (pLoopCity->isWW2Objective() == (iPass == 0)))
+					{
+						if (iNames > 0)
+						{
+							szFront += L", ";
+						}
+						szFront += pLoopCity->getName();
+						iNames++;
+					}
+				}
+			}
+		}
+		return pPort;
+	}
+	return NULL;
+}
+
+static void ww2BeachheadLog(const CvUnit* pUnit, const CvCity* pFrom, const CvCity* pTo, int iTroops, const CvWString& szFront)
+{
+	CvString szLine;
+	szLine.Format("turn %d shuttle %d (%S) beachhead: %S to %S, %d troop%s (front: %S)\n", GC.getGameINLINE().getGameTurn(), pUnit->getID(),
+		pUnit->getName().GetCString(), (pFrom != NULL) ? CvWString(pFrom->getName()).GetCString() : L"sea",
+		(pTo != NULL) ? CvWString(pTo->getName()).GetCString() : L"none", iTroops, (iTroops == 1) ? "" : "s",
+		szFront.empty() ? L"none in reach, front staging port" : szFront.GetCString());
+	gDLL->logMsg("WW2_Transports.log", szLine);
+}
+
+// where an empty beachhead ship goes: the own port on its sea with no land front (not the front staging port) holding
+// the most landing troops above its capacity; with none, the nearest such port (NULL if there is no such port)
+static CvCity* ww2BeachheadPickup(const CvPlayerAI& kPlayer, const CvUnit* pShip)
+{
+	int iSea = ww2SeaArea(pShip->plot());
+	CvCity* pStaging = kPlayer.AI_ww2FrontStaging();
+	CvCity* pBest = NULL;
+	int iBestSurplus = 0;
+	int iBestDistance = MAX_INT;
+	CvCity* pNearest = NULL;
+	int iNearest = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pLoopCity == pStaging || !ww2CityOnWater(pLoopCity, iSea) || ww2IsLandFront(pLoopCity->area(), kPlayer.getTeam()))
+		{
+			continue;
+		}
+		int iDistance = stepDistance(pShip->getX_INLINE(), pShip->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+		if (iDistance < iNearest)
+		{
+			iNearest = iDistance;
+			pNearest = pLoopCity;
+		}
+		if (pLoopCity->isWW2CrowdExempt())
+		{
+			continue;
+		}
+		int iSurplus = std::min(pLoopCity->countWW2CrowdUnits(false) - pLoopCity->getWW2CrowdCapacity(), ww2IdleLandingTroops(pLoopCity->plot(), kPlayer.getID()));
+		if (iSurplus > iBestSurplus || (iSurplus == iBestSurplus && iSurplus > 0 && iDistance < iBestDistance))
+		{
+			iBestSurplus = iSurplus;
+			iBestDistance = iDistance;
+			pBest = pLoopCity;
+		}
+	}
+	return (pBest != NULL) ? pBest : pNearest;
+}
+
+bool CvUnitAI::AI_ww2BeachheadMove()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!kPlayer.AI_ww2IsBeachheadShip(this))
+	{
+		m_iWW2BeachheadPlot = -1;
+		m_iWW2BeachheadWait = -1;
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iPlot = GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE());
+	int iStuckTurns = std::max(1, GC.getDefineINT("WW2_AI_STUCK_TRANSPORT_TURNS"));
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	if (pHere != NULL && getDamage() * 4 >= maxHitPoints())
+	{
+		getGroup()->pushMission(MISSION_SKIP); // repairs in port first
+		return true;
+	}
+	CvCity* pStaging = kPlayer.AI_ww2FrontStaging();
+	int iSea = ww2SeaArea(plot());
+	if (pStaging != NULL && (pStaging->getOwnerINLINE() != getOwnerINLINE() || !ww2CityOnWater(pStaging, iSea)))
+	{
+		pStaging = NULL;
+	}
+
+	if (pHere != NULL)
+	{
+		bool bFront = ww2IsLandFront(pHere->area(), getTeam());
+		if (hasCargo() && (bFront || iPlot == m_iWW2BeachheadPlot))
+		{
+			// arrived: put the troops ashore and sail back for more
+			int iUnloaded = ww2UnloadLandCargo(this);
+			m_iWW2BeachheadPlot = -1;
+			m_iWW2BeachheadWait = -1;
+			ww2ShuttleLog(this, "beachhead unloaded in", pHere, iUnloaded);
+			CvCity* pBack = ww2BeachheadPickup(kPlayer, this);
+			if (pBack != NULL && pBack != pHere && generatePath(pBack->plot(), 0, true))
+			{
+				getGroup()->pushMission(MISSION_MOVE_TO, pBack->getX_INLINE(), pBack->getY_INLINE());
+				return true;
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
+		if (!bFront && pHere != pStaging)
+		{
+			// a crowded port: load the landing troops above its capacity, keeping it 2 defenders
+			if (!pHere->isWW2CrowdExempt())
+			{
+				int iSurplus = pHere->countWW2CrowdUnits(false) - pHere->getWW2CrowdCapacity();
+				int iDefenders = 0;
+				std::vector<CvUnit*> apTroops;
+				CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+				while (pNode != NULL)
+				{
+					CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+					pNode = plot()->nextUnitNode(pNode);
+					if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isCargo())
+					{
+						continue;
+					}
+					if (pLoopUnit->canDefend())
+					{
+						iDefenders++;
+					}
+					if (ww2IsLandingTroop(pLoopUnit))
+					{
+						apTroops.push_back(pLoopUnit);
+					}
+				}
+				for (size_t i = 0; i < apTroops.size() && iSurplus > 0 && iDefenders > 2; i++)
+				{
+					CvUnit* pTroop = apTroops[i];
+					if (cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
+					{
+						break;
+					}
+					if (!pTroop->canLoadUnit(this, plot()))
+					{
+						continue;
+					}
+					if (pTroop->getGroup()->getNumUnits() > 1)
+					{
+						pTroop->joinGroup(NULL);
+					}
+					pTroop->getGroup()->clearMissionQueue();
+					pTroop->setTransportUnit(this);
+					iSurplus--;
+					if (pTroop->canDefend())
+					{
+						iDefenders--;
+					}
+				}
+			}
+			int iAboard = getCargo();
+			if (iAboard > 0)
+			{
+				if (m_iWW2BeachheadWait < 0 || m_iWW2BeachheadWait > iTurn)
+				{
+					m_iWW2BeachheadWait = iTurn;
+				}
+				bool bFull = (cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) <= 0);
+				int iWait = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_WAIT"));
+				if (bFull || iTurn - m_iWW2BeachheadWait >= iWait)
+				{
+					CvWString szFront;
+					CvCity* pTo = kPlayer.AI_ww2BeachheadPort(this, szFront);
+					if (pTo == NULL && pStaging != NULL && pStaging != pHere && generatePath(pStaging->plot(), 0, true))
+					{
+						pTo = pStaging; // no land front in reach: the front staging port, as the shuttles do
+					}
+					if (pTo != NULL)
+					{
+						m_iWW2BeachheadPlot = GC.getMapINLINE().plotNumINLINE(pTo->getX_INLINE(), pTo->getY_INLINE());
+						m_iWW2BeachheadWait = -1;
+						ww2BeachheadLog(this, pHere, pTo, iAboard, szFront);
+						getGroup()->pushMission(MISSION_MOVE_TO, pTo->getX_INLINE(), pTo->getY_INLINE());
+						return true;
+					}
+					if (iTurn - m_iWW2BeachheadWait >= iStuckTurns)
+					{
+						int iUnloaded = ww2UnloadLandCargo(this);
+						m_iWW2BeachheadWait = -1;
+						ww2ShuttleLog(this, "beachhead has no land front or staging port in reach, unloaded in", pHere, iUnloaded);
+					}
+				}
+				getGroup()->pushMission(MISSION_SKIP);
+				return true;
+			}
+			m_iWW2BeachheadWait = -1;
+		}
+	}
+
+	// at sea, in a land-front port with nothing aboard, or empty in a port with nothing to load
+	if (hasCargo())
+	{
+		CvPlot* pDest = (m_iWW2BeachheadPlot >= 0) ? GC.getMapINLINE().plotByIndexINLINE(m_iWW2BeachheadPlot) : NULL;
+		if (pDest == NULL || !pDest->isCity() || pDest->getOwnerINLINE() != getOwnerINLINE() || !generatePath(pDest, 0, true))
+		{
+			pDest = NULL;
+			CvWString szFront;
+			CvCity* pTo = kPlayer.AI_ww2BeachheadPort(this, szFront);
+			if (pTo == NULL && pStaging != NULL && pStaging != pHere && generatePath(pStaging->plot(), 0, true))
+			{
+				pTo = pStaging;
+			}
+			if (pTo != NULL)
+			{
+				pDest = pTo->plot();
+				m_iWW2BeachheadPlot = GC.getMapINLINE().plotNumINLINE(pTo->getX_INLINE(), pTo->getY_INLINE());
+				ww2BeachheadLog(this, pHere, pTo, getCargo(), szFront);
+			}
+			else
+			{
+				m_iWW2BeachheadPlot = -1;
+			}
+		}
+		if (pDest == NULL)
+		{
+			// nowhere to take them: home to the nearest port with no land front, which unloads them after the wait
+			CvCity* pHome = ww2BeachheadPickup(kPlayer, this);
+			if (pHome != NULL && pHome != pHere && generatePath(pHome->plot(), 0, true))
+			{
+				pDest = pHome->plot();
+			}
+		}
+		if (pDest != NULL && pDest != plot())
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pDest->getX_INLINE(), pDest->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	m_iWW2BeachheadPlot = -1;
+	CvCity* pPickup = ww2BeachheadPickup(kPlayer, this);
+	if (pPickup == NULL)
+	{
+		return false; // no own port on this sea without a land front: the normal transport rules
+	}
+	if (pPickup != pHere && generatePath(pPickup->plot(), 0, true))
+	{
+		if (pHere != NULL) // log departures from a port, not every new order at sea
+		{
+			ww2ShuttleLog(this, "beachhead to pick up in", pPickup, 0);
+		}
+		getGroup()->pushMission(MISSION_MOVE_TO, pPickup->getX_INLINE(), pPickup->getY_INLINE());
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
