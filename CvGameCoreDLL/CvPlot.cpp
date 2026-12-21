@@ -30,6 +30,25 @@
 bool g_bWW2GreatWallDraw = false;
 PlayerTypes g_eWW2GreatWallOwner = NO_PLAYER;
 static bool ww2GreatWallFakeOwner(int iX, int iY, PlayerTypes& eOwner);
+int g_iWW2GreatWallLogLines = 0;
+// WW2 Great Wall test log: what the engine asks while it draws the wall (at most 4000 lines)
+void ww2GreatWallLog(const char* szWhat, int iX, int iY, int iValue, int iReal)
+{
+	static int iCalls = 0;
+	iCalls++;
+	if (iX >= 0 && (iX < 20 || iX > 52 || iY < 78 || iY > 92))
+	{
+		return;	// only the wall's region; the call count covers the whole map
+	}
+	if (g_iWW2GreatWallLogLines >= 4000)
+	{
+		return;
+	}
+	g_iWW2GreatWallLogLines++;
+	CvString szLine;
+	szLine.Format("%s %d,%d -> %d (real %d) draw=%d calls=%d", szWhat, iX, iY, iValue, iReal, (int)g_bWW2GreatWallDraw, iCalls);
+	gDLL->logMsg("WW2_GreatWall.log", szLine);
+}
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
@@ -4657,7 +4676,12 @@ PlayerTypes CvPlot::getOwner() const
 	PlayerTypes eWW2Owner;
 	if (g_bWW2GreatWallDraw && ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE(), eWW2Owner))
 	{
+		ww2GreatWallLog("getOwner", getX_INLINE(), getY_INLINE(), eWW2Owner, getOwnerINLINE());
 		return eWW2Owner;	// WW2 Great Wall, see getAreaIdForGreatWall
+	}
+	if (g_bWW2GreatWallDraw)
+	{
+		ww2GreatWallLog("getOwner", getX_INLINE(), getY_INLINE(), getOwnerINLINE(), getOwnerINLINE());
 	}
 	return getOwnerINLINE();
 }
@@ -7008,6 +7032,7 @@ PlayerTypes CvPlot::getRevealedOwner(TeamTypes eTeam, bool bDebug) const
 	PlayerTypes eWW2Owner;
 	if (g_bWW2GreatWallDraw && ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE(), eWW2Owner))
 	{
+		ww2GreatWallLog("getRevealedOwner", getX_INLINE(), getY_INLINE(), eWW2Owner, getOwnerINLINE());
 		return eWW2Owner;	// WW2 Great Wall, see getAreaIdForGreatWall
 	}
 	if (bDebug && GC.getGameINLINE().isDebugMode())
@@ -10041,7 +10066,9 @@ int CvPlot::getAreaIdForGreatWall() const
 		g_bWW2GreatWallDraw = true;	// switched off again in CvGame::update
 	}
 	int iMinY = ww2GreatWallMinY(getX_INLINE());
-	return (iMinY >= 0 && getY_INLINE() == iMinY - 1) ? getArea() : -1;
+	int iWW2Area = (iMinY >= 0 && getY_INLINE() == iMinY - 1) ? getArea() : -1;
+	ww2GreatWallLog("getAreaIdForGreatWall", getX_INLINE(), getY_INLINE(), iWW2Area, getArea());
+	return iWW2Area;
 }
 
 int CvPlot::getSoundScriptId() const

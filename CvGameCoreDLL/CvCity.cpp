@@ -6,6 +6,7 @@
 
 extern bool g_bWW2GreatWallDraw;	// WW2 Great Wall, defined in CvPlot.cpp
 extern PlayerTypes g_eWW2GreatWallOwner;
+void ww2GreatWallLog(const char* szWhat, int iX, int iY, int iValue, int iReal);
 #include "CvArea.h"
 #include "CvGameAI.h"
 #include "CvMap.h"
@@ -10356,13 +10357,17 @@ void CvCity::setNumRealBuildingTimed(BuildingTypes eIndex, int iNewValue, bool b
 				{
 					g_bWW2GreatWallDraw = true;	// WW2 Great Wall: see CvPlot::getAreaIdForGreatWall
 					g_eWW2GreatWallOwner = getOwnerINLINE();
+					ww2GreatWallLog("RemoveGreatWall start", getX_INLINE(), getY_INLINE(), getOwnerINLINE(), 0);
 					gDLL->getEngineIFace()->RemoveGreatWall(this);
+					ww2GreatWallLog("RemoveGreatWall end", getX_INLINE(), getY_INLINE(), getOwnerINLINE(), 0);
 				}
 				else if (iCountExisting == 0 && iNewValue > 0)
 				{
 					g_bWW2GreatWallDraw = true;	// WW2 Great Wall: see CvPlot::getAreaIdForGreatWall
 					g_eWW2GreatWallOwner = getOwnerINLINE();
+					ww2GreatWallLog("AddGreatWall start", getX_INLINE(), getY_INLINE(), getOwnerINLINE(), 0);
 					gDLL->getEngineIFace()->AddGreatWall(this);
+					ww2GreatWallLog("AddGreatWall end", getX_INLINE(), getY_INLINE(), getOwnerINLINE(), 0);
 				}
 			}
 		}

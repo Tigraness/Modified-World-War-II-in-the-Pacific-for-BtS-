@@ -31,6 +31,7 @@
 #include "CvDLLPythonIFaceBase.h"
 
 extern bool g_bWW2GreatWallDraw;	// WW2 Great Wall, defined in CvPlot.cpp
+void ww2GreatWallLog(const char* szWhat, int iX, int iY, int iValue, int iReal);
 
 // build 30 log slimming: writes the finished turn's air raid totals (CvUnit.cpp)
 void ww2FlushAirRaidTotals();
@@ -2063,6 +2064,10 @@ void CvGame::update()
 {
 	PROFILE("CvGame::update");
 
+	if (g_bWW2GreatWallDraw)
+	{
+		ww2GreatWallLog("CvGame::update switches the fake off", -1, -1, 0, 0);
+	}
 	g_bWW2GreatWallDraw = false;	// WW2 Great Wall: real plot owners again once the wall is drawn
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
