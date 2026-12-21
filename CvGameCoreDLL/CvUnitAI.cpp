@@ -5223,27 +5223,64 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 }
 
 
-// WWII in the Pacific+ (build 30): the AI's MacArthur. He keeps a group of his own, steps off any ship that is in port,
-// and stays in the city of his team he is in (Manila at the start; Brisbane or the capital after he is killed in the
-// field; Manila again when it is retaken). Only if he stands outside such a city does he walk to the nearest one he can
-// reach on land; he never boards a ship (canLoadUnit). Cost: one path search a turn, only while he is outside a city.
-// Every turn ends in MISSION_SKIP or one MISSION_MOVE_TO, so it cannot loop.
+// WWII in the Pacific+ (build 30): the AI's MacArthur. He keeps a group of his own and stays in the city of his team he
+// is in (Manila at the start; Brisbane or the capital after he is killed in the field; Manila again when it is retaken).
+// Build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): he sails with a
+// strong US task force (CvPlayerAI::AI_ww2MacArthurMayBoard): forming in his port, he boards one of its transports; one
+// forming within WW2_AI_MACARTHUR_TF_RANGE tiles on his land, he walks there. Aboard he stays while it forms and sails,
+// and goes ashore into its target city once his side holds it; back in port with no such task force he steps off.
+// Outside a city he walks to the nearest one of his team. Cost: a pass over the US task forces and at most one path
+// search a turn. Every turn ends in MISSION_SKIP, one load or one MISSION_MOVE_TO, so it cannot loop.
 void CvUnitAI::AI_ww2MacArthurMove()
 {
 	if (getGroup()->getNumUnits() > 1)
 	{
 		joinGroup(NULL);
 	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (isCargo())
 	{
-		if (plot()->isWater())
+		CvPlot* pAshore = NULL;
+		int iStay = kOwner.AI_ww2MacArthurAboard(this, pAshore);
+		if (pAshore != NULL && canMove() && canMoveInto(pAshore))
+		{
+			logWW2MacArthur(CvString::format("AI: MacArthur goes ashore from his task force into %S (%d,%d)", pAshore->getPlotCity()->getName().GetCString(),
+				pAshore->getX_INLINE(), pAshore->getY_INLINE()));
+			getGroup()->pushMission(MISSION_MOVE_TO, pAshore->getX_INLINE(), pAshore->getY_INLINE());
+			return;
+		}
+		if (iStay == 1)
 		{
 			getGroup()->pushMission(MISSION_SKIP);
 			return;
 		}
 		unload();
+		logWW2MacArthur(CvString::format("AI: MacArthur steps ashore in port at (%d,%d)", getX_INLINE(), getY_INLINE()));
 	}
 	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getTeam() == getTeam())
+	{
+		CvUnit* pShip = kOwner.AI_ww2MacArthurTransportHere(this);
+		if (pShip != NULL)
+		{
+			setTransportUnit(pShip);
+			if (getTransportUnit() == pShip)
+			{
+				logWW2MacArthur(CvString::format("AI: MacArthur boards %S in %S (%d,%d) to sail with its task force", pShip->getName().GetCString(),
+					pHere->getName().GetCString(), getX_INLINE(), getY_INLINE()));
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+	}
+	CvPlot* pStaging = kOwner.AI_ww2MacArthurStagingNear(this);
+	if (pStaging != NULL && generatePath(pStaging, 0, true))
+	{
+		logWW2MacArthur(CvString::format("AI: MacArthur at (%d,%d) walks to %S (%d,%d) to join a task force", getX_INLINE(), getY_INLINE(),
+			pStaging->getPlotCity()->getName().GetCString(), pStaging->getX_INLINE(), pStaging->getY_INLINE()));
+		getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		return;
+	}
 	if (pHere != NULL && pHere->getTeam() == getTeam())
 	{
 		getGroup()->pushMission(MISSION_SKIP);
@@ -14548,6 +14585,25 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestAssaultPlot = NULL;
 
+	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "How can we teach AI not to unload Marines on the tile next
+	// door?"): when every land unit aboard is Amphibious (Marines, SNLF, Naval Landing Force, ANZAC), only the enemy
+	// cities themselves are assault tiles, so the troops attack straight from the ships (CvSelectionGroup::groupAmphibMove)
+	// and never go ashore on the tile next to the city first. Other stacks are unchanged. Cost: one pass over the cargo.
+	bool bWW2AllAmphib = false;
+	for (uint iW = 0; iW < aGroupCargo.size(); ++iW)
+	{
+		if (aGroupCargo[iW]->getDomainType() != DOMAIN_LAND)
+		{
+			continue;
+		}
+		if (!aGroupCargo[iW]->isAmphib())
+		{
+			bWW2AllAmphib = false;
+			break;
+		}
+		bWW2AllAmphib = true;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 17): stock BtS tried a path to every enemy coastal tile on the
 	// map (about 20,000 tiles on this map), which is too taxing once transports really sail. Now only the
 	// tiles at and next to enemy coastal cities within WW2_AI_ASSAULT_MAX_TURNS are tried: victory cities
@@ -14558,6 +14614,11 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 	for (int iI = 0; iI < (int)apCandidates.size(); iI++)
 	{
 		CvPlot* pLoopPlot = apCandidates[iI];
+
+		if (bWW2AllAmphib && !pLoopPlot->isCity())
+		{
+			continue; // build 30: Amphibious troops attack the city from the ships
+		}
 
 		if (pLoopPlot->isCoastalLand())
 		{

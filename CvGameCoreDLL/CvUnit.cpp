@@ -3769,8 +3769,9 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
-	// build 30: the AI never puts MacArthur on a ship (a sinking would kill him and throw America into anarchy)
-	if (!isHuman() && getUnitType() == getWW2MacArthurType())
+	// build 30: the AI puts MacArthur on a ship only of a strong task force forming in port (a sinking would kill him and
+	// throw America into anarchy; CvPlayerAI::AI_ww2MacArthurMayBoard)
+	if (!isHuman() && getUnitType() == getWW2MacArthurType() && !GET_PLAYER(getOwnerINLINE()).AI_ww2MacArthurMayBoard(pUnit))
 	{
 		return false;
 	}
@@ -12514,8 +12515,9 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 
 	pOldTransportUnit = getTransportUnit();
 
-	// build 30: an AI MacArthur is never loaded, even by a group load that skips canLoadUnit
-	if (pTransportUnit != NULL && pOldTransportUnit == NULL && !isHuman() && getUnitType() == getWW2MacArthurType())
+	// build 30: an AI MacArthur is never loaded, even by a group load that skips canLoadUnit, except aboard a strong task force
+	if (pTransportUnit != NULL && pOldTransportUnit == NULL && !isHuman() && getUnitType() == getWW2MacArthurType()
+		&& !GET_PLAYER(getOwnerINLINE()).AI_ww2MacArthurMayBoard(pTransportUnit))
 	{
 		return;
 	}

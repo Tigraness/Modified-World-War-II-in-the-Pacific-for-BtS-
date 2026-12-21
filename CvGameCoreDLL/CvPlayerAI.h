@@ -179,7 +179,11 @@ public:
 	// build 27b: escorts on their way to Yamato (not saved: recruited again after a load)
 	std::vector<int>& AI_ww2YamatoEscortsOnWay() { return m_aiWW2YamatoEscortWay; }
 	const std::vector<int>& AI_ww2YamatoEscortsOnWay() const { return m_aiWW2YamatoEscortWay; }
-	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;	// build 25: TF1 is landing at this target
+	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;
+	bool AI_ww2MacArthurMayBoard(const CvUnit* pTransport);			// build 30: MacArthur may board this task force transport
+	CvUnit* AI_ww2MacArthurTransportHere(const CvUnit* pMac);		// build 30: a task force transport he may board where he is
+	CvPlot* AI_ww2MacArthurStagingNear(const CvUnit* pMac);		// build 30: a nearby staging port of such a task force
+	int AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore);	// build 30: 1 stays aboard, 0 goes ashore	// build 25: TF1 is landing at this target
 	int AI_ww2NewTaskForceID() { return ++m_iWW2NextTaskForceID; }
 	// build 25: AI Japan's opening draft (turns 22-32): the newest draftee walks to Tokyo, the one before flies out
 	void AI_ww2JapanOpeningDraft();

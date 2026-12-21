@@ -970,6 +970,15 @@
 		<DefineName>WW2_MACARTHUR_TRAINING</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<!-- build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): the AI's MacArthur boards a transport of an AI US task force forming in port with a target and at least this many warships, a carrier among them; he walks to such a staging port within WW2_AI_MACARTHUR_TF_RANGE tiles on his own land. -->
+	<Define>
+		<DefineName>WW2_AI_MACARTHUR_TF_WARSHIPS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MACARTHUR_TF_RANGE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_MACARTHUR_ANARCHY</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
