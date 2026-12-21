@@ -14526,7 +14526,7 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
 		<BuildingInfo>
-			<!-- WW2 Great Wall (Tigranes): cosmetic only, placed by the map in Peking; the DLL draws it along the historical line -->
+			<!-- WW2 Great Wall (Tigranes): landmark placed by the map; 6 culture, 1 Great Engineer point, keeps Tibet (barbarians) out in Peking; the DLL draws it along the historical line -->
 			<BuildingClass>BUILDINGCLASS_GREAT_WALL</BuildingClass>
 			<Type>BUILDING_GREAT_WALL</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
@@ -14562,8 +14562,8 @@
 			<FreeBuilding>NONE</FreeBuilding>
 			<FreePromotion>NONE</FreePromotion>
 			<CivicOption>NONE</CivicOption>
-			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
 			<iHurryAngerModifier>0</iHurryAngerModifier>
 			<bBorderObstacle>1</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
@@ -14650,7 +14650,12 @@
 			<RiverPlotYieldChanges/>
 			<GlobalSeaPlotYieldChanges/>
 			<YieldChanges/>
-			<CommerceChanges/>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>6</iCommerce>
+				<iCommerce>0</iCommerce>
+			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges/>
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers/>
