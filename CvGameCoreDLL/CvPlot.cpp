@@ -26,6 +26,11 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvEventReporter.h"
 
+// WW2 Great Wall (Tigranes): see CvPlot::getAreaIdForGreatWall
+bool g_bWW2GreatWallDraw = false;
+PlayerTypes g_eWW2GreatWallOwner = NO_PLAYER;
+static PlayerTypes ww2GreatWallFakeOwner(int iX, int iY);
+
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
 
@@ -4649,6 +4654,10 @@ void CvPlot::setFlagDirty(bool bNewValue)
 
 PlayerTypes CvPlot::getOwner() const
 {
+	if (g_bWW2GreatWallDraw)
+	{
+		return ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE());	// WW2 Great Wall, see getAreaIdForGreatWall
+	}
 	return getOwnerINLINE();
 }
 
@@ -6995,6 +7004,10 @@ void CvPlot::changeBlockadedCount(TeamTypes eTeam, int iChange)
 
 PlayerTypes CvPlot::getRevealedOwner(TeamTypes eTeam, bool bDebug) const
 {
+	if (g_bWW2GreatWallDraw)
+	{
+		return ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE());	// WW2 Great Wall, see getAreaIdForGreatWall
+	}
 	if (bDebug && GC.getGameINLINE().isDebugMode())
 	{
 		return getOwnerINLINE();
@@ -9964,11 +9977,14 @@ bool CvPlot::isEspionageCounterSpy(TeamTypes eTeam) const
 	return false;
 }
 
-// WW2 Great Wall (Tigranes): the engine draws the Great Wall along the edge of the tiles this
-// function puts in the wonder city's area. The whole block of land north of the wall's historical
-// line answers with the real area and everything south of it answers -1, so the edge, and the
-// wall, runs across China: Shanhaiguan on the coast, north of Peking and past Kalgan, to Ningsia
-// and Jiayuguan (the same way as placing the wonder when only northern cities stood).
+// WW2 Great Wall (Tigranes): the engine draws the Great Wall only on edges where the owner's
+// land meets land the owner does not hold, and only from tiles whose getAreaIdForGreatWall()
+// matches the wonder city's. Japan holds both sides of the historical line, so while the
+// engine draws the wall (g_bWW2GreatWallDraw, set around AddGreatWall in CvCity) getOwner()
+// pretends that everything south of the line belongs to the wonder's owner and everything north
+// of it to nobody, and only the row of tiles just south of the line is in the wall's area.
+// The one edge left is the line itself: Shanhaiguan on the coast, north of Peking, past
+// Kalgan, to Ningsia and Jiayuguan. Outside that moment both functions behave normally.
 // WW2_GREAT_WALL_Y[i] is the first tile north of the line at x = 24 + i.
 static const int WW2_GREAT_WALL_X0 = 24;
 static const int WW2_GREAT_WALL_Y[] =
@@ -9977,26 +9993,28 @@ static const int WW2_GREAT_WALL_Y[] =
 	84, 84, 84, 85, 85, 85, 84, 84, 84, 84, 84, 84		// x 37-48
 };
 
-int CvPlot::getAreaIdForGreatWall() const
+static int ww2GreatWallMinY(int iX)
 {
-	int iX = getX_INLINE();
-	int iMinY;
 	int iCount = (int)(sizeof(WW2_GREAT_WALL_Y) / sizeof(WW2_GREAT_WALL_Y[0]));
-
 	if (iX < WW2_GREAT_WALL_X0)
 	{
-		iMinY = WW2_GREAT_WALL_Y[0];
+		return WW2_GREAT_WALL_Y[0];
 	}
-	else if (iX >= WW2_GREAT_WALL_X0 + iCount)
+	if (iX >= WW2_GREAT_WALL_X0 + iCount)
 	{
-		iMinY = 80;	// east of Shanhaiguan: all of Manchuria and Korea stay inside
+		return 80;	// east of Shanhaiguan: Manchuria and Korea are north of the line
 	}
-	else
-	{
-		iMinY = WW2_GREAT_WALL_Y[iX - WW2_GREAT_WALL_X0];
-	}
+	return WW2_GREAT_WALL_Y[iX - WW2_GREAT_WALL_X0];
+}
 
-	return (getY_INLINE() >= iMinY) ? getArea() : -1;
+static PlayerTypes ww2GreatWallFakeOwner(int iX, int iY)
+{
+	return (iY < ww2GreatWallMinY(iX)) ? g_eWW2GreatWallOwner : NO_PLAYER;
+}
+
+int CvPlot::getAreaIdForGreatWall() const
+{
+	return (getY_INLINE() == ww2GreatWallMinY(getX_INLINE()) - 1) ? getArea() : -1;
 }
 
 int CvPlot::getSoundScriptId() const
