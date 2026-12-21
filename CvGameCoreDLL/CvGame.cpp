@@ -444,6 +444,12 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iWW2AutoPlayTurn = 0;
 	m_bWW2ClaimPassPending = false;
 	m_mapWW2FortCutOff.clear();
+	for (int iWW2 = 0; iWW2 < MAX_PLAYERS; iWW2++)
+	{
+		m_aiWW2StalinAttitudeTo[iWW2] = -1000; // nothing logged yet (attitude values are -100 to 100)
+		m_aiWW2StalinAttitudeFrom[iWW2] = -1000;
+	}
+	m_iWW2StalinPlayer = NO_PLAYER;
 
 	m_uiInitialTime = 0;
 
@@ -2519,6 +2525,20 @@ void CvGame::implementDeal(PlayerTypes eWho, PlayerTypes eOtherWho, CLinkList<Tr
 		logWW2ParanoidTrade("trades with", eParanoid, eOther, bFirst ? pOurList : pTheirList, bFirst ? pTheirList : pOurList, iPercent);
 	}
 
+	// build 30: every deal, all nations, to WW2_Diplomacy.log; a gift has "nothing" on one side
+	if ((pOurList != NULL && pOurList->getLength() > 0) || (pTheirList != NULL && pTheirList->getLength() > 0))
+	{
+		CvString szWho = ww2PlayerTag(eWho);
+		CvString szOther = ww2PlayerTag(eOtherWho);
+		CvString szBody;
+		szBody.Format("DEAL %s with %s | %s gives: %s | %s gives: %s", szWho.GetCString(), szOther.GetCString(),
+			szWho.GetCString(), ww2TradeListText(pOurList, eWho).GetCString(),
+			szOther.GetCString(), ww2TradeListText(pTheirList, eOtherWho).GetCString());
+		logWW2Diplomacy(szBody, isWW2ParanoidPlayer(eWho) || isWW2ParanoidPlayer(eOtherWho));
+	}
+
+	CvWW2DiploCause kCause("part of a deal"); // build 30: peace or war that the deal itself makes
+
 	pDeal = addDeal();
 	pDeal->init(pDeal->getID(), eWho, eOtherWho);
 	pDeal->addTrades(pOurList, pTheirList, !bForce);
@@ -4039,17 +4059,112 @@ void CvGame::ww2LogObjectives()
 	}
 }
 
+// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "Any trades, demands, attitude changes"): once per game turn,
+// Stalin's (the Paranoid player's) attitude toward each nation he has met and each AI nation's attitude toward him.
+// A line goes to Logs/WW2_Diplomacy.log only when the value changed since the last line (all of them on the first
+// turn after a start or a load), with the level, the old value and the parts. Cost: at most 2 x 8 attitude
+// evaluations a turn, the parts only on a change; the AI's caches are left as they were (AI_ww2AttitudeValForLog).
+// Logging only.
+void CvGame::ww2LogStalinAttitudes()
+{
+	PlayerTypes eStalin = NO_PLAYER;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && isWW2ParanoidPlayer((PlayerTypes)iI))
+		{
+			eStalin = (PlayerTypes)iI;
+			break;
+		}
+	}
+	if (eStalin != m_iWW2StalinPlayer)
+	{
+		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			m_aiWW2StalinAttitudeTo[iI] = -1000;
+			m_aiWW2StalinAttitudeFrom[iI] = -1000;
+		}
+		m_iWW2StalinPlayer = eStalin;
+	}
+	if (eStalin == NO_PLAYER)
+	{
+		return;
+	}
+	CvPlayerAI& kStalin = GET_PLAYER(eStalin);
+	CvTeam& kStalinTeam = GET_TEAM(kStalin.getTeam());
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const PlayerTypes eOther = (PlayerTypes)iI;
+		CvPlayerAI& kOther = GET_PLAYER(eOther);
+		if (eOther == eStalin || !kOther.isAlive() || kOther.isMinorCiv() || kOther.getTeam() == kStalin.getTeam() || !kStalinTeam.isHasMet(kOther.getTeam()))
+		{
+			continue;
+		}
+		for (int iDir = 0; iDir < 2; iDir++)
+		{
+			CvPlayerAI& kFrom = (iDir == 0) ? kStalin : kOther;
+			const PlayerTypes eTo = (iDir == 0) ? eOther : eStalin;
+			int* piLast = (iDir == 0) ? &m_aiWW2StalinAttitudeTo[iI] : &m_aiWW2StalinAttitudeFrom[iI];
+			if (kFrom.isHuman())
+			{
+				continue; // a person has no AI attitude
+			}
+			const int iValue = kFrom.AI_ww2AttitudeValForLog(eTo);
+			if (iValue == *piLast)
+			{
+				continue;
+			}
+			const AttitudeTypes eAttitude = kFrom.AI_getAttitudeFromValue(iValue);
+			const char* szLevel = GC.getAttitudeInfo(eAttitude).getType();
+			if (strncmp(szLevel, "ATTITUDE_", 9) == 0)
+			{
+				szLevel += 9;
+			}
+			CvString szWas;
+			if (*piLast == -1000)
+			{
+				szWas = "first reading";
+			}
+			else
+			{
+				const char* szOldLevel = GC.getAttitudeInfo(kFrom.AI_getAttitudeFromValue(*piLast)).getType();
+				if (strncmp(szOldLevel, "ATTITUDE_", 9) == 0)
+				{
+					szOldLevel += 9;
+				}
+				szWas.Format("was %s %+d", szOldLevel, *piLast);
+			}
+			CvString szFrom = ww2PlayerTag(kFrom.getID());
+			CvString szTo = ww2PlayerTag(eTo);
+			CvString szBody;
+			szBody.Format("ATTITUDE %s toward %s: %s %+d (%s) | %s", szFrom.GetCString(), szTo.GetCString(), szLevel, iValue,
+				szWas.GetCString(), kFrom.AI_ww2AttitudeBreakdown(eTo).GetCString());
+			logWW2Diplomacy(szBody, true);
+			*piLast = iValue;
+		}
+	}
+}
+
 void CvGame::ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer)
 {
+	// build 30: every AI contact with a person (demands, requests, offers, threats) to WW2_Diplomacy.log; the answer
+	// comes in CvPlayer::handleDiploEvent or as a DEAL line. The stock AI makes these only to human players.
+	if (pDiplo != NULL && ePlayer != NO_PLAYER)
+	{
+		const PlayerTypes eFrom = pDiplo->getWhoTalkingTo();
+		const DiploCommentTypes eWW2Comment = pDiplo->getDiploComment();
+		CvString szFrom = ww2PlayerTag(eFrom);
+		CvString szTo = ww2PlayerTag(ePlayer);
+		CvString szBody;
+		szBody.Format("CONTACT %s to %s: %s | asks: %s | offers: %s%s", szFrom.GetCString(), szTo.GetCString(),
+			(eWW2Comment != NO_DIPLOCOMMENT) ? GC.getDiplomacyInfo(eWW2Comment).getType() : "no comment",
+			ww2TradeListText(&pDiplo->getOurOfferList(), ePlayer).GetCString(),
+			ww2TradeListText(&pDiplo->getTheirOfferList(), eFrom).GetCString(),
+			(getWW2AutoPlayTurn() > 0 && GC.getInitCore().getHuman(ePlayer)) ? " | dropped during autoplay" : "");
+		logWW2Diplomacy(szBody, isWW2ParanoidPlayer(eFrom) || isWW2ParanoidPlayer(ePlayer));
+	}
 	if (pDiplo != NULL && getWW2AutoPlayTurn() > 0 && ePlayer != NO_PLAYER && GC.getInitCore().getHuman(ePlayer))
 	{
-		DiploCommentTypes eComment = pDiplo->getDiploComment();
-		CvString szLine;
-		szLine.Format("turn %d from player %d to player %d: %s dropped during autoplay (target isHuman %d)\n",
-			getGameTurn(), (int)pDiplo->getWhoTalkingTo(), (int)ePlayer,
-			(eComment != NO_DIPLOCOMMENT) ? GC.getDiplomacyInfo(eComment).getType() : "no comment",
-			GET_PLAYER(ePlayer).isHuman() ? 1 : 0);
-		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+		// logged above as a CONTACT line ending "dropped during autoplay" (build 30; before, its own line here)
 		SAFE_DELETE(pDiplo);
 		return;
 	}
@@ -5758,6 +5873,9 @@ void CvGame::doTurn()
 	// WWII in the Pacific+ (Tigranes, build 21): who holds each victory city at the end of this turn (log only)
 	ww2LogObjectives();
 
+	// WWII in the Pacific+ (build 30): Stalin's attitude changes (log only)
+	ww2LogStalinAttitudes();
+
 	// WWII in the Pacific+ (Tigranes, build 27): cut-off Forts starve like cut-off cities
 	doWW2FortSupply();
 
@@ -7338,6 +7456,7 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 				{
 					if (GET_TEAM(kLoopPlayer.getTeam()).canChangeWarPeace(kPlayer.getTeam()))
 					{
+						CvWW2DiploCause kWW2Cause("a United Nations or Apostolic Palace vote"); // build 30: WW2_Diplomacy.log
 						GET_TEAM(kLoopPlayer.getTeam()).declareWar(kPlayer.getTeam(), false, WARPLAN_DOGPILE);
 					}
 				}

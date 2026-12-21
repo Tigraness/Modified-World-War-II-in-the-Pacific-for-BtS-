@@ -3684,6 +3684,21 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
+	// build 30: a person's answer to an AI contact, or a person's demand or request, to WW2_Diplomacy.log
+	static const char* s_aszWW2DiploEvents[] = {"contact", "AI contact", "failed contact", "gives the help asked", "refuses the help asked",
+		"accepts the demand", "rejects the demand", "demand war", "converts", "refuses to convert", "changes civics", "refuses to change civics",
+		"joins the war", "refuses to join the war", "stops trading", "refuses to stop trading", "asks for help", "makes a demand",
+		"research tech", "target city", "makes a demand of a vassal"};
+	if (eDiploEvent > DIPLOEVENT_FAILED_CONTACT && eDiploEvent < (DiploEventTypes)(sizeof(s_aszWW2DiploEvents) / sizeof(s_aszWW2DiploEvents[0])))
+	{
+		CvString szMe = ww2PlayerTag(getID());
+		CvString szThem = ww2PlayerTag(ePlayer);
+		CvString szBody;
+		szBody.Format("ANSWER %s to %s: %s (data %d, %d)", szMe.GetCString(), szThem.GetCString(), s_aszWW2DiploEvents[eDiploEvent], iData1, iData2);
+		logWW2Diplomacy(szBody, isWW2ParanoidPlayer(getID()) || isWW2ParanoidPlayer(ePlayer));
+	}
+	CvWW2DiploCause kWW2Cause("a diplomacy answer"); // wars and deal ends that the answer makes
+
 	switch (eDiploEvent)
 	{
 	case DIPLOEVENT_CONTACT:
@@ -4431,6 +4446,8 @@ void CvPlayer::stopTradingWithTeam(TeamTypes eTeam)
 
 	FAssert(eTeam != getTeam());
 
+	CvWW2DiploCause kWW2Cause("stopped trading (a request, an embargo deal or a vote)"); // build 30: WW2_Diplomacy.log
+
 	for(pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
 	{
 		if (pLoopDeal->isCancelable(getID()) && !(pLoopDeal->isPeaceDeal()))
@@ -4461,6 +4478,7 @@ void CvPlayer::killAllDeals()
 {
 	CvDeal* pLoopDeal;
 	int iLoop;
+	CvWW2DiploCause kWW2Cause("the nation is gone or reset"); // build 30: WW2_Diplomacy.log
 
 	for(pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
 	{
@@ -18036,6 +18054,8 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 		deleteEventTriggered(iEventTriggeredId);
 		return;
 	}
+
+	CvWW2DiploCause kWW2Cause(GC.getEventInfo(eEvent).getType()); // build 30: wars or peace this event makes, WW2_Diplomacy.log
 
 	if (bUpdateTrigger)
 	{

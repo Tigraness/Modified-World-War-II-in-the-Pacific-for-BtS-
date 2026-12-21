@@ -3398,6 +3398,7 @@ void CvTeamAI::AI_doWar()
 												int iTheirValue = GET_TEAM((TeamTypes)iI).AI_endWarVal(getID());
 												if ((iOurValue > (iTheirValue / 2)) && (iTheirValue > (iOurValue / 2)))
 												{
+													CvWW2DiploCause kWW2Cause("AI ends a long war that costs both sides alike"); // build 30: WW2_Diplomacy.log
 													makePeace((TeamTypes)iI);
 													break;
 												}
@@ -3407,6 +3408,7 @@ void CvTeamAI::AI_doWar()
 											{
 												if (GET_TEAM((TeamTypes)iI).getAtWarCount(true) == 1)
 												{
+													CvWW2DiploCause kWW2Cause("AI leaves a dogpile war the other side fights alone"); // build 30: WW2_Diplomacy.log
 													makePeace((TeamTypes)iI);
 													break;
 												}

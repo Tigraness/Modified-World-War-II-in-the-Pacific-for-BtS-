@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvMessageData.h"
+#include "CvGameCoreUtils.h" // build 30: CvWW2DiploCause
 #include "FDataStreamBase.h"
 #include "CvDLLUtilityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
@@ -1042,6 +1043,7 @@ void CvNetChangeWar::Execute()
 	if (m_ePlayer != NO_PLAYER)
 	{
 		FAssert(GET_PLAYER(m_ePlayer).getTeam() != m_eRivalTeam);
+		CvWW2DiploCause kWW2Cause("chosen by the player in the game"); // build 30: WW2_Diplomacy.log
 		if (m_bWar)
 		{
 			GET_TEAM(GET_PLAYER(m_ePlayer).getTeam()).declareWar(m_eRivalTeam, false, NO_WARPLAN);

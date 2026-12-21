@@ -251,6 +251,21 @@ template <class tVARTYPE> class CLinkList;
 struct TradeData;
 void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes eOther, const CLinkList<TradeData>* pParanoidGives, const CLinkList<TradeData>* pParanoidGets, int iPricePercent);	// build 30
 void logWW2ParanoidSpy(PlayerTypes eSpy, PlayerTypes eTarget, int iTech, int iCost, const char* szResult);	// build 30
+// build 30 (Tigran, 21 Dec 2026: "full logs about Stalin's international dealings"): Logs/WW2_Diplomacy.log
+CvString ww2TradeListText(const CLinkList<TradeData>* pList, PlayerTypes eGiver = NO_PLAYER);
+CvString ww2PlayerTag(PlayerTypes ePlayer);
+CvString ww2TeamTag(TeamTypes eTeam);
+void logWW2Diplomacy(const CvString& szBody, bool bStalin);
+const char* getWW2DiploCause();
+// Names the cause of the wars, peace and deal ends logged while it is in scope (restores the outer cause after).
+class CvWW2DiploCause
+{
+public:
+	CvWW2DiploCause(const char* szCause, bool bOnlyIfNone = false);	// bOnlyIfNone: keep an outer cause
+	~CvWW2DiploCause();
+private:
+	const char* m_szOuter;
+};
 // build 30: Douglas MacArthur ("American Caesar"), see CvGameCoreUtils.cpp
 UnitTypes getWW2MacArthurType();
 CvUnit* getWW2MacArthur();

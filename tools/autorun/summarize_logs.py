@@ -43,6 +43,12 @@ RE_RAIDER = re.compile(r"turn (\d+) \| (.*?) \| player (\d+) (.*?) \| at (-?\d+,
 RE_RAIDER_COUNT = re.compile(r"turn (\d+) \| count \| player (\d+) .*?\| raiders (\d+) \| in port (\d+) \| at sea (\d+) \| carried (\d+)")
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
+# build 30: Stalin's diplomacy (WW2_Diplomacy.log)
+STALIN = "5"   # the USSR, Stalin's (Paranoid) player
+RE_LOGSTAMP = re.compile(r"^\[(?!Stalin\])[^\]]*\]\s*")   # logMsg's time stamp
+RE_LENDLEASE = re.compile(r"WW2 turn (\d+): Lend-Lease: player (\d+) (helped|refused) player (\d+)")
+RE_HANDOVER = re.compile(r"WW2 turn (\d+): (Soviet handover.*)$")
+RE_ATTITUDE = re.compile(r"ATTITUDE (.+?) toward (.+?): (\S+) ([+-]\d+) \((first reading|was (\S+) ([+-]\d+))\)")
 # Dec 2026: the victory report at the top. The mod writes one "WW2 game over" line to PythonDbg.log when the
 # game ends (CvWWIIEventManager.ww2LogGameOver); without it, the victory cities of the last logged turn are counted.
 RE_VICTORY = re.compile(r"Victory!\s+Team (\d+) achieves an? (.+?) [Vv]ictory")  # the game's own line (CvEventManager.onVictory)
@@ -353,6 +359,71 @@ def main():
         w("Trades made %d, offers refused or deals cancelled %d, techs stolen %d, spies caught %d." % (len(deals), len(refused), len(stolen), len(caught)))
         for l in para:
             w("- " + l)
+    w("")
+    # build 30 (Tigran, 21 Dec 2026: "full logs about Stalin's international dealings. Any trades, demands, attitude
+    # changes"): the [Stalin] lines of WW2_Diplomacy.log, with Lend-Lease to the USSR and the Soviet handovers from
+    # PythonDbg.log, in turn order. Attitude lines whose level did not change are counted, not listed (the log has them).
+    w("## Stalin's diplomacy (WW2_Diplomacy.log and PythonDbg.log, build 30)")
+    dip = [RE_LOGSTAMP.sub("", l).strip() for l in (read_lines(folder, "WW2_Diplomacy.log") or []) if l.strip()]
+    stalin = [l for l in dip if "[Stalin] " in l]
+    events = []  # (turn, order, text)
+    for i, l in enumerate(stalin):
+        m = re.search(r"turn (\d+) \(", l)
+        events.append((int(m.group(1)) if m else 0, i, l))
+    ll_help = ll_refused = 0
+    for i, line in enumerate(dbg):
+        m = RE_LENDLEASE.search(line)
+        if m and m.group(4) == STALIN:
+            if m.group(3) == "helped":
+                ll_help += 1
+            else:
+                ll_refused += 1
+            events.append((int(m.group(1)), 100000 + i, "turn %s (%s) [Stalin] LEND-LEASE %s %s the USSR (PythonDbg.log)" % (m.group(1), turn_date(int(m.group(1))), who(m.group(2)), m.group(3))))
+            continue
+        m = RE_HANDOVER.search(line)
+        if m:
+            events.append((int(m.group(1)), 100000 + i, "turn %s (%s) [Stalin] HANDOVER %s (PythonDbg.log)" % (m.group(1), turn_date(int(m.group(1))), m.group(2).strip())))
+    if not dip:
+        w("No WW2_Diplomacy.log (its Stalin lines start with the build 30 DLL of 21 Dec 2026; logging must be on in the ini).")
+    else:
+        def count(word):
+            return sum(1 for l in stalin if (" %s " % word) in l)
+        att = [l for l in stalin if " ATTITUDE " in l]
+        att_level = []
+        last = {}  # (from, to) -> last value
+        for l in att:
+            m = RE_ATTITUDE.search(l)
+            if not m:
+                continue
+            last[(m.group(1), m.group(2))] = (m.group(3), m.group(4))
+            if m.group(5) == "first reading" or (m.group(6) or "") != m.group(3):
+                att_level.append(l)
+        gifts = sum(1 for l in stalin if " DEAL " in l and (" gives: nothing |" in l or l.endswith(" gives: nothing")))
+        w("Deals made %d (gifts %d), deals ended %d, offers turned down %d, AI contacts with a person %d, answers %d, wars %d, peace %d, vassal changes %d, first contacts %d, attitude changes %d (level changes or first readings %d), Lend-Lease to the USSR %d sent and %d refused, all nations' diplomacy lines %d." % (
+            sum(1 for l in stalin if " DEAL " in l and " DEAL ENDS " not in l), gifts, sum(1 for l in stalin if " DEAL ENDS " in l), count("REFUSED"), count("CONTACT"), count("ANSWER"),
+            count("WAR"), count("PEACE"), count("VASSAL"), count("MEET"), len(att), len(att_level), ll_help, ll_refused, len(dip)))
+        w("In an autorun every nation is AI, and the stock AI makes demands, requests and threats only to human players, so CONTACT and ANSWER lines come only from human games.")
+        if last:
+            w("")
+            w("Attitude at the last reading:")
+            w("")
+            w("| Nation | Stalin toward it | It toward Stalin |")
+            w("|---|---|---|")
+            nations = []
+            for (a, b) in last:
+                other = b if "(%s)" % STALIN in a else a
+                if other not in nations:
+                    nations.append(other)
+            for n in nations:
+                to = [v for (a, b), v in last.items() if b == n]
+                fr = [v for (a, b), v in last.items() if a == n]
+                w("| %s | %s | %s |" % (n, ("%s %s" % to[0]) if to else "-", ("%s %s" % fr[0]) if fr else "-"))
+        w("")
+        listed = [e for e in events if " ATTITUDE " not in e[2] or e[2] in att_level]
+        listed.sort()
+        w("In turn order (attitude lines only where the level changed or on the first reading):")
+        for e in listed:
+            w("- " + e[2].replace("[Stalin] ", "", 1))
     w("")
     # build 30 fix: atomic bomb drops (game 3 looked like "no bomb dropped": the log had no drop lines)
     w("## Atomic bombs (WW2_Nuclear.log and PythonDbg.log)")

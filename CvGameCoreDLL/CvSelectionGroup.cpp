@@ -3675,6 +3675,7 @@ bool CvSelectionGroup::groupDeclareWar(CvPlot* pPlot, bool bForce)
 		{
 			if (kTeam.canDeclareWar(ePlotTeam))
 			{
+				CvWW2DiploCause kWW2Cause("AI war plan ready, its units entered the other side's land"); // build 30: WW2_Diplomacy.log
 				kTeam.declareWar(ePlotTeam, true, NO_WARPLAN);
 			}
 		}
