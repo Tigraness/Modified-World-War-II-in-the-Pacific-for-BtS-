@@ -8,6 +8,10 @@ Credits
 - Claude (Anthropic's AI): co-developer; new rules, the rebuilt game DLL and its cloud build
 - Dale: author of Dale's Combat Mod (DCM). DCM 2.6 is the base of the new DLL, and its air bombing missions and ranged bombardment are Dale's work
 - Chuggi: Asian Worker (Modern) model, used for Chinese, Siamese and Korean workers (build 12)
+- CrossRFC: Morale Directorate building model (east_admiralty), from his Dawn of Civilization Cross Overhaul mod (build 30)
+- Kathy and merijn_v1: Channel Tunnel model (Kathy's original, improved by merijn_v1), via Leoreth's Dawn of Civilization; used for the Tunnel Complex (build 30)
+- Leoreth: Dawn of Civilization, the source of the rubber resource art, the Channel Tunnel model, the plague effect files (whose original author DoC does not name; their node names point to Fall from Heaven II) and the unit upgrade rule (builds 13 and 30)
+- Savy: Ko-hyoteki midget submarine 3D model (CC BY 4.0), drawn for the midget submarine button (build 26)
 
 See "Complete List of New Features.txt" for everything that differs from standard BtS 3.19.
 
@@ -28,11 +32,11 @@ throughout the past four years to include many new custom units, technologies, s
 and other rule changes aimed at enhancing realism and strategic depth.
 
 The game begins in December 1941 with the Japanese surprise attacks on Pearl Harbor, the Philippines, 
-the Dutch East Indies, and Malaya; it ends at the dawn of 1946 after approximately 100 turns of two weeks. 
+the Dutch East Indies, and Malaya; it ends in January 1950 after 194 turns of two weeks. 
 Starting orders of battle are historical.
 
 Victory is achieved through a point-based objective system: the team controlling the most objective cities 
-(listed  below) by 1946 is declared the winner. If either team manages to take all 20 objectives before that 
+(listed  below) in January 1950 is declared the winner. If either team manages to take all 20 objectives before that 
 time, it will win a conquest victory.
 
 Unlike most other WWII scenarios out there, this one is intended for MP. It's probably best suited 

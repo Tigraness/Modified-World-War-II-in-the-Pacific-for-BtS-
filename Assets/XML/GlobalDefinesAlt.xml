@@ -357,10 +357,16 @@
 		<DefineName>WW2_AI_OBJECTIVE_DEFENDERS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn; build 30: Midway to turn 40, its new deadline), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only. -->
 	<Define>
 		<DefineName>WW2_AI_QUEST_OBJECTIVES</DefineName>
-		<DefineTextVal>107,70,27,35;87,34,37,49;49,55,71,95;27,66,50,86</DefineTextVal>
+		<DefineTextVal>107,70,27,40;87,34,37,49;49,55,71,95;27,66,50,86</DefineTextVal>
+	</Define>
+	<!-- build 30 (Tigran, 21 Dec 2026: "no fight no reward"): Midway quest. An air strike, air bombing mission, fighter engagement, nuke or biological
+	     attack aimed at this tile or one next to it (x,y,first turn,last turn) counts as a fight; recon does not. The quest is decided on the last turn. -->
+	<Define>
+		<DefineName>WW2_MIDWAY_FIGHT</DefineName>
+		<DefineTextVal>107,70,27,40</DefineTextVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only. From turn WW2_AI_NUCLEAR_TURN (72, January 1944) every tech still missing on the way to the nuclear bomber (Atomic Bomb and Strategic Bombing and their prerequisites) is worth WW2_AI_NUCLEAR_TECH_PERCENT percent of its normal research value (1000 = ten times); the city with the most production builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and one nuclear bomber at a time; and if the Uranium tile WW2_AI_NUCLEAR_URANIUM (x,y) is American with no mine, it gets one. No free units. Turn 0 switches it off. -->
 	<Define>
@@ -496,6 +502,13 @@
 	<Define>
 		<DefineName>WW2_AI_USA_TARGET_CITIES</DefineName>
 		<DefineTextVal>98,44</DefineTextVal>
+	</Define>
+	<!-- build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities
+	     when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty
+	     all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive"). -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_TARGET_CITIES</DefineName>
+		<DefineTextVal>92,61</DefineTextVal>
 	</Define>
 	<!-- build 18: an AI invasion sails from port with this many loaded land units (the stock AI waited for 5 to 10), or WW2_AI_INVASION_SIZE - 1 once its transports have waited WW2_AI_INVASION_GATHER_TURNS turns. -->
 	<Define>
@@ -669,6 +682,21 @@
 		<DefineName>WW2_AI_JAPAN_ASSAULT_RATIO</DefineName>
 		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
+	<!-- build 30: AI Japan's Wake landing (Python ww2WakeLanding, end of turn 22): the troops next to Wake (WW2_AI_WAKE_TARGET) attack from
+	     turn 23 to WW2_AI_WAKE_LAST_TURN when their strength is at least WW2_AI_WAKE_ASSAULT_RATIO percent of the defenders' (at least 50)
+	     and each attacker has odds of 20 percent or more. Real combat: Wake can hold. -->
+	<Define>
+		<DefineName>WW2_AI_WAKE_TARGET</DefineName>
+		<DefineTextVal>92,61</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_WAKE_LAST_TURN</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_WAKE_ASSAULT_RATIO</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
 	<!-- build 25: an AI city-attack stack more than this many tiles from its area's target attacks an enemy city within this range first. -->
 	<Define>
 		<DefineName>WW2_AI_NEARBY_TARGET_RANGE</DefineName>
@@ -835,6 +863,23 @@
 	<Define>
 		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY</DefineName>
 		<DefineTextVal>107,70</DefineTextVal>
+	</Define>
+	<!-- build 30 (Tigran, 21 Dec 2026: "hardcode Midway as the first target for task force after Batavia attack"; "Do both"): from this
+	     turn the Kido Butai leaves the south for Midway (the next time it is in port, or as soon as its southern target falls), even if
+	     Singapore or Batavia is still Allied: the surrender scripts take them from turns 27-28. Its Midway port is the first Japanese port of
+	     WW2_AI_KIDO_BUTAI_MIDWAY_PORTS (Truk, then Kwajalein), on the way to Midway, where troops board; it waits there at most
+	     WW2_AI_KIDO_BUTAI_MIDWAY_WAIT turns, then sails with what it has (also without a fighter aboard). -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_TURN</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_PORTS</DefineName>
+		<DefineTextVal>78,49;93,50</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_WAIT</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- build 27b: AI Japan's Yamato (the one ship of this name, not every Yamato-class battleship) keeps WW2_AI_YAMATO_ESCORTS escorts in her stack and leaves port only with all of them. Escorts come from free Japanese ships within WW2_AI_YAMATO_ESCORT_RANGE tiles of her port: a destroyer, a cruiser and a light carrier first (the ships named in WW2_AI_YAMATO_ESCORT_SHIPS before others), else any destroyer, cruiser or light carrier, else an older battleship. Fleet carriers and Kido Butai ships are never taken. She sails to the Kido Butai's rally (Saigon) and joins it there for Midway. -->
 	<Define>

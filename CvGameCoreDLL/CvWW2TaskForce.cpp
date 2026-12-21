@@ -2231,8 +2231,36 @@ static bool ww2KidoButaiSetTarget(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvPl
 
 // the Midway phase. Build 27b (Tigran: "the rally point must be Saigon not Tokyo"): it stays at the Saigon rally,
 // where Yamato and her escorts join, then Midway; Tokyo only if Saigon is lost.
+// Build 30 (Tigran, 21 Dec 2026: "hardcode Midway as the first target for task force after Batavia attack"): first the
+// ports of WW2_AI_KIDO_BUTAI_MIDWAY_PORTS (Truk, then Kwajalein), in that order, the first one that is Japan's: it lies on
+// the way from Saigon to Midway (Saigon-Truk-Midway is as many steps as Saigon-Midway) and Truk has a landing troop.
 static CvPlot* ww2KidoButaiMidwayPort(const CvPlayerAI& kPlayer)
 {
+	const char* szPorts = GC.getDefineSTRING("WW2_AI_KIDO_BUTAI_MIDWAY_PORTS");
+	if (szPorts != NULL)
+	{
+		const char* p = szPorts;
+		while (*p != '\0')
+		{
+			int iX = -1, iY = -1;
+			if (sscanf(p, "%d,%d", &iX, &iY) == 2)
+			{
+				CvPlot* pPort = GC.getMapINLINE().plot(iX, iY);
+				if (pPort != NULL && pPort->getPlotCity() != NULL && pPort->getOwnerINLINE() == kPlayer.getID() && pPort->getPlotCity()->waterArea() != NULL)
+				{
+					return pPort;
+				}
+			}
+			while (*p != '\0' && *p != ';')
+			{
+				p++;
+			}
+			if (*p == ';')
+			{
+				p++;
+			}
+		}
+	}
 	CvPlot* pRally = ww2KidoButaiRally(kPlayer);
 	return (pRally != NULL) ? pRally : ww2KidoButaiHome(kPlayer);
 }
@@ -2245,7 +2273,7 @@ static void ww2KidoButaiToMidway(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, const
 	kTF.iStateTurn = iTurn;
 	kTF.iIdleTurns = 0;
 	kTF.iFlags &= ~WW2TF_FLAG_PICKUP;
-	CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 27b: the Saigon rally
+	CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 30: Truk (build 27b: the Saigon rally)
 	if (pHome != NULL)
 	{
 		kTF.iStagingPlot = ww2PlotIndex(pHome);
@@ -2548,6 +2576,11 @@ static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* p
 		{
 			ww2KidoButaiToMidway(kPlayer, kTF, "Singapore and Batavia are Japanese");
 		}
+		else if (iTurn >= ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_TURN", 30))
+		{
+			// build 30: Midway in time for its quest (Singapore and Java fall to the surrender scripts from turns 27-28)
+			ww2KidoButaiToMidway(kPlayer, kTF, "Midway's turn has come");
+		}
 		else if (iSouth >= 0 && iTurn - iSouth > ww2Define("WW2_AI_KIDO_BUTAI_SOUTH_TURNS", 20))
 		{
 			ww2KidoButaiToMidway(kPlayer, kTF, "time is up for Singapore and Batavia");
@@ -2660,16 +2693,21 @@ static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* p
 			kTF.iTargetPlot = -1;
 			return false;
 		}
-		if (iTurn - kTF.iFormTurn > 3 * ww2Define("WW2_AI_TF_FORM_TURNS", 10))
+		// build 30: counted from the switch to Midway (or the arrival in port after a return), not from the wait in port
+		if (iTurn - kTF.iStateTurn > 3 * ww2Define("WW2_AI_TF_FORM_TURNS", 10))
 		{
 			ww2KidoButaiRelease(kPlayer, kTF, "not ready for Midway in time");
 			return false;
 		}
-		CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 27b: the Saigon rally, Tokyo only if Saigon is lost
+		CvPlot* pHome = ww2KidoButaiMidwayPort(kPlayer); // build 30: Truk (build 27b: the Saigon rally, Tokyo only if Saigon is lost)
 		if (pHome != NULL && kTF.iStagingPlot != ww2PlotIndex(pHome))
 		{
 			kTF.iStagingPlot = ww2PlotIndex(pHome);
 			pStaging = pHome;
+		}
+		if (pStaging != NULL && (pFlag == NULL || !pFlag->atPlot(pStaging)))
+		{
+			kTF.iFormTurn = iTurn; // build 30: still on its way to the Midway port; its short wait there counts from arrival
 		}
 		if (kTF.iTargetPlot != ww2PlotIndex(pMidway) || kTF.iBombardPlot < 0)
 		{
@@ -3343,6 +3381,12 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					bMinimum = false;
 					bWaitLimit = !bIdeal && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MAX_WAIT", 12) && kHere.aiClass[WW2SHIP_TRANSPORT] >= 1
 						&& kHere.iTroops >= 1 && kHere.aiClass[WW2SHIP_CARRIER] >= 2;
+					if (AI_ww2KidoButaiPhase() == 1)
+					{
+						// build 30: in the Midway port (Truk) troops board the turn it arrives; it waits at most
+						// WW2_AI_KIDO_BUTAI_MIDWAY_WAIT turns for more, then sails with what it has
+						bWaitLimit = !bIdeal && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_WAIT", 2) && kHere.aiClass[WW2SHIP_CARRIER] >= 2;
+					}
 				}
 				if (bCombinedLate && !bIdeal && !bMinimum && !bWaitLimit && kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
 					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 1 && kHere.iTroops >= 1)
@@ -3391,6 +3435,10 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				}
 				// air cover is required: a fighter aboard, or an own land-based fighter in range of the target
 				bool bCover = (kHere.iFighters > 0);
+				if (!bCover && (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 1 && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_WAIT", 2))
+				{
+					bCover = true; // build 30: no waiting for a Zero for Midway beyond the short wait in port
+				}
 				if (!bCover)
 				{
 					int iLoop;
@@ -3513,10 +3561,13 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 						// build 27: Singapore or Batavia is done: the other next if troops are left aboard, else back to
 						// the rally; with both Japanese, Midway from the rally (build 27b: Saigon, not Tokyo)
 						CvPlot* pOther = (pFlag != NULL) ? ww2KidoButaiSouthTarget(*this, pFlag->plot(), -1) : NULL;
-						if (pOther == NULL)
+						bool bMidwayTurn = (iTurn >= ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_TURN", 30)); // build 30
+						if (pOther == NULL || bMidwayTurn)
 						{
-							ww2KidoButaiToMidway(*this, kTF, "Singapore and Batavia are Japanese");
-							ww2SetState(*this, kTF, WW2TF_RETURNING, "back to the rally for Midway");
+							ww2KidoButaiToMidway(*this, kTF, (pOther == NULL) ? "Singapore and Batavia are Japanese" : "Midway's turn has come");
+							CvString szText;
+							szText.Format("to %s for Midway", ww2CityText(ww2Plot(kTF.iStagingPlot)).GetCString());
+							ww2SetState(*this, kTF, WW2TF_RETURNING, szText);
 						}
 						else if (kAll.iTroops >= 2 && ww2KidoButaiSetTarget(*this, kTF, pOther, pFlag->plot()))
 						{

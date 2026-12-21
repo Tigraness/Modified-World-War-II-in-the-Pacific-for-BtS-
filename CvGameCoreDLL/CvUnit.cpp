@@ -64,6 +64,48 @@ void CvUnit::loseWW2Surprise()
 		setHasPromotion((PromotionTypes)GC.getInfoTypeForString("PROMOTION_SURPRISE"), false);
 	}
 }
+// WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026: "no fight no reward ... If any air mission was fired
+// against Midway, other than scouting, there was a fight there"). An air strike, air bombing mission of any kind, fighter
+// engagement, nuke or biological attack aimed at Midway or a tile next to it (WW2_MIDWAY_FIGHT: x,y,first turn,last turn,
+// the quest window 27-40), by anyone, puts <WW2_MIDWAY_FIGHT> in the game's script data once; the Midway quest
+// (CvRandomEventInterface.PY) reads it on turn 40. Recon, paradrops and airlifts do not count. Cost: a define parsed once,
+// a turn and distance check per air mission; the script data is read only for a mission at Midway in the window.
+void ww2NoteMidwayFight(const CvPlot* pPlot)
+{
+	static int s_iX = -2, s_iY = -1, s_iFirst = 0, s_iLast = -1;
+	if (s_iX == -2)
+	{
+		s_iX = -1;
+		const char* szDef = GC.getDefineSTRING("WW2_MIDWAY_FIGHT");
+		int iX, iY, iFirst, iLast;
+		if (szDef != NULL && sscanf(szDef, "%d,%d,%d,%d", &iX, &iY, &iFirst, &iLast) == 4)
+		{
+			s_iX = iX;
+			s_iY = iY;
+			s_iFirst = iFirst;
+			s_iLast = iLast;
+		}
+	}
+	if (pPlot == NULL || s_iX < 0)
+	{
+		return;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < s_iFirst || iTurn > s_iLast || stepDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), s_iX, s_iY) > 1)
+	{
+		return;
+	}
+	std::string szData = GC.getGameINLINE().getScriptData();
+	if (szData.find("<WW2_MIDWAY_FIGHT>") != std::string::npos)
+	{
+		return;
+	}
+	GC.getGameINLINE().setScriptData(szData + "<WW2_MIDWAY_FIGHT>");
+	CvString szLine;
+	szLine.Format("Turn %d: first air attack at Midway (%d,%d), the Midway quest has a fight\n", iTurn, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	gDLL->logMsg("WW2_Objectives.log", szLine);
+}
+
 
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Japan's Fukkaku Garrison         */
@@ -4630,6 +4672,7 @@ bool CvUnit::nuke(int iX, int iY)
 	// Dale - NB: A-Bomb START
 	if(airBaseCombatStr() != 0)
 	{
+		ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 		if (interceptTest(pPlot))
 		{
 			logWW2NukeEvent(this, pPlot, "met by fighters, no drop"); // build 30
@@ -5278,6 +5321,7 @@ bool CvUnit::airBomb(int iX, int iY)
 /*************************************************************************************************/
 /**allowes air bombing unowned plots              END                                            */
 /*************************************************************************************************/
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -13622,6 +13666,7 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return false;
@@ -14681,6 +14726,7 @@ bool CvUnit::airBomb1(int iX, int iY)
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -14998,6 +15044,7 @@ bool CvUnit::airBomb2(int iX, int iY)
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -15176,6 +15223,7 @@ bool CvUnit::airBomb3(int iX, int iY)
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -15405,6 +15453,7 @@ bool CvUnit::airBomb4(int iX, int iY)
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		logWW2AirRaid(this, pPlot, "port", "intercepted", NULL, 0); // build 23
@@ -16010,6 +16059,7 @@ bool CvUnit::airBomb5(int iX, int iY)
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -16206,6 +16256,7 @@ bool CvUnit::airBomb6(int iX, int iY)
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
 	
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		logWW2AirRaid(this, pPlot, "hangar", "intercepted", NULL, 0); // build 23
@@ -17403,6 +17454,7 @@ bool CvUnit::fighterEngage(int iX, int iY)
 		return false;
 	}
 	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
@@ -17800,6 +17852,7 @@ bool CvUnit::ww2BioAttack(int iX, int iY)
 	}
 	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
 	recordWW2RadarContact(this, pPlot);
+	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
 	if (interceptTest(pPlot))
 	{
 		return true;
