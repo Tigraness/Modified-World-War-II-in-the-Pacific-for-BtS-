@@ -3691,6 +3691,19 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 							ww2SeenDefenders(pTarget, getTeam()), iDefenderStr, iTroopStr);
 						ww2SetState(*this, kTF, WW2TF_LANDING, szText);
 					}
+					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5) && bStrongEnough && !bDefenseDown
+						&& kTF.iSoftenTurns < ww2Define("WW2_AI_TF_SOFTEN_LONG", 10)
+						&& !((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0))
+					{
+						// build 30: troops strong enough and only the defense still up: keep bombarding, up to
+						// WW2_AI_TF_SOFTEN_LONG turns. Tokyo (defense 125, floor 50) stood at 59 to 106 after 5 turns in every
+						// long run, so each task force left it half beaten and it was never landed on. The opening Kido Butai
+						// keeps its switch between Singapore and Batavia after WW2_AI_TF_SOFTEN_MAX turns.
+						CvString szText;
+						szText.Format("bombarded %d turns, defense %d (floor %d), troops strong enough (%d against %d): keeps bombarding", kTF.iSoftenTurns,
+							iDefense, iFloor, iTroopStr, iDefenderStr);
+						AI_ww2TaskForceLog(kTF, szText);
+					}
 					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5))
 					{
 						CvString szText;

@@ -838,6 +838,11 @@
 		<DefineName>WW2_AI_TF_SOFTEN_MAX</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
+	<!-- build 30: when the troops aboard are strong enough and only the defense still stands, the bombardment goes on up to this many turns (Tokyo needs more than 5). Keep it well under WW2_AI_TF_GOAL_TURNS. -->
+	<Define>
+		<DefineName>WW2_AI_TF_SOFTEN_LONG</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<!-- build 26: the nearer target is at most this many tiles from where the task force is. -->
 	<Define>
 		<DefineName>WW2_AI_TF_RETARGET_RANGE</DefineName>
