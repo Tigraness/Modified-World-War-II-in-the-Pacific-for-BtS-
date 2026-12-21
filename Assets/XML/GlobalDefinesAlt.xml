@@ -1129,4 +1129,21 @@
 		<DefineName>WW2_RAIDER_PATROL_RANGE</DefineName>
 		<iDefineIntVal>60</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 30): Stalin and the Allies (CvPlayerAI). An AI deal between Stalin and the US, the Commonwealth or the Dutch that the AI would cancel after 20 turns ends only on a roll of WW2_STALIN_ALLIED_CANCEL_PER_MILLE in 1000 each turn. Every WW2_STALIN_BRIBE_TURNS turns the AI US and the AI Commonwealth each give Stalin WW2_STALIN_BRIBE_GOLD gold (or all they hold, if at least 10), +1 attitude each ("You gave us help."), until he holds WW2_STALIN_BRIBE_MEMORY_MAX of them or his attitude toward the giver reaches +2 (top of Cautious). -->
+	<Define>
+		<DefineName>WW2_STALIN_ALLIED_CANCEL_PER_MILLE</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_STALIN_BRIBE_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_STALIN_BRIBE_GOLD</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_STALIN_BRIBE_MEMORY_MAX</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
 </Civ4Defines>
