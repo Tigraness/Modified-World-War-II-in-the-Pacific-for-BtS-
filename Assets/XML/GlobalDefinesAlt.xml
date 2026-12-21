@@ -497,6 +497,13 @@
 		<DefineName>WW2_AI_USA_TARGET_CITIES</DefineName>
 		<DefineTextVal>98,44</DefineTextVal>
 	</Define>
+	<!-- build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities
+	     when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty
+	     all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive"). -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_TARGET_CITIES</DefineName>
+		<DefineTextVal>92,61</DefineTextVal>
+	</Define>
 	<!-- build 18: an AI invasion sails from port with this many loaded land units (the stock AI waited for 5 to 10), or WW2_AI_INVASION_SIZE - 1 once its transports have waited WW2_AI_INVASION_GATHER_TURNS turns. -->
 	<Define>
 		<DefineName>WW2_AI_INVASION_SIZE</DefineName>
@@ -668,6 +675,21 @@
 	<Define>
 		<DefineName>WW2_AI_JAPAN_ASSAULT_RATIO</DefineName>
 		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- build 30: AI Japan's Wake landing (Python ww2WakeLanding, end of turn 22): the troops next to Wake (WW2_AI_WAKE_TARGET) attack from
+	     turn 23 to WW2_AI_WAKE_LAST_TURN when their strength is at least WW2_AI_WAKE_ASSAULT_RATIO percent of the defenders' (at least 50)
+	     and each attacker has odds of 20 percent or more. Real combat: Wake can hold. -->
+	<Define>
+		<DefineName>WW2_AI_WAKE_TARGET</DefineName>
+		<DefineTextVal>92,61</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_WAKE_LAST_TURN</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_WAKE_ASSAULT_RATIO</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<!-- build 25: an AI city-attack stack more than this many tiles from its area's target attacks an enemy city within this range first. -->
 	<Define>

@@ -21482,6 +21482,8 @@ bool CvUnitAI::AI_ww2OpeningDraftee()
 /* Manila attack once their attack strength is at least WW2_AI_JAPAN_ASSAULT_RATIO percent (150) of the      */
 /* defenders' strength (Python bombs Manila's defenses to 0 each turn while they are there). In build 24     */
 /* they stood two tiles away and never attacked.                                                            */
+/* Wake (WW2_AI_WAKE_TARGET, build 30): turns 23 to WW2_AI_WAKE_LAST_TURN, ratio WW2_AI_WAKE_ASSAULT_RATIO     */
+/* (100), after the Python landing on the island tile next to it; the dice decide, Wake can hold.         */
 /* Batavia (WW2_AI_KIDO_BUTAI_TARGET): while the Kido Butai task force is on it, the troops next to Batavia  */
 /* (the Java landing) wait for its bombardment and attack the turn it lands (ratio 100); with no Kido Butai  */
 /* task force, the Manila rule applies until turn 60.                                                       */
@@ -21505,9 +21507,10 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 	{
 		return false;
 	}
-	CvPlot* apTargets[2];
+	CvPlot* apTargets[3];
 	apTargets[0] = (iTurn <= 40) ? GC.getMapINLINE().plot(49, 55) : NULL;
 	apTargets[1] = NULL;
+	apTargets[2] = NULL;
 	{
 		const char* szBatavia = GC.getDefineSTRING("WW2_AI_KIDO_BUTAI_TARGET");
 		int iX = -1, iY = -1;
@@ -21516,7 +21519,18 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 			apTargets[1] = GC.getMapINLINE().plot(iX, iY);
 		}
 	}
-	for (int iT = 0; iT < 2; iT++)
+	// build 30: Wake (WW2_AI_WAKE_TARGET), turns 23 to WW2_AI_WAKE_LAST_TURN, after the Python landing of the
+	// Wake Invasion Force (ww2WakeLanding)
+	if (iTurn >= 23 && iTurn <= GC.getDefineINT("WW2_AI_WAKE_LAST_TURN"))
+	{
+		const char* szWake = GC.getDefineSTRING("WW2_AI_WAKE_TARGET");
+		int iX = -1, iY = -1;
+		if (szWake != NULL && sscanf(szWake, "%d,%d", &iX, &iY) == 2)
+		{
+			apTargets[2] = GC.getMapINLINE().plot(iX, iY);
+		}
+	}
+	for (int iT = 0; iT < 3; iT++)
 	{
 		CvPlot* pTarget = apTargets[iT];
 		if (pTarget == NULL || !pTarget->isCity() || !atWar(pTarget->getTeam(), getTeam())
@@ -21535,6 +21549,10 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 				}
 				iRatio = 100;
 			}
+		}
+		if (iT == 2)
+		{
+			iRatio = std::max(50, GC.getDefineINT("WW2_AI_WAKE_ASSAULT_RATIO"));
 		}
 		// strength next to the city against the defenders' strength in it
 		int iOurs = 0;
