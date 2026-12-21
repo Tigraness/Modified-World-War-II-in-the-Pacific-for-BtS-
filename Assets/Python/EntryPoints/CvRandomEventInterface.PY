@@ -6894,6 +6894,12 @@ def applyAugustStorm(argsList):
 		if unit.isHasPromotion(iGarP):
 			unit.setHasPromotion(iGarP, False)
 
+	pPlot = gc.getMap().plot(51, 85) # Mukden (build 30)
+	for i in range(pPlot.getNumUnits()):
+		unit = pPlot.getUnit(i)
+		if unit.isHasPromotion(iGarP):
+			unit.setHasPromotion(iGarP, False)
+
 	# Red Army
 	player = gc.getPlayer(5)
 	plot = gc.getMap().plot(52, 100)
@@ -9462,7 +9468,7 @@ def applyRabaul(argsList):
 # and Rabaul ones. Every choice costs one pass over Japan's cities at most, once; nothing runs every turn.
 
 WW2_PEKING = (44, 83)                          # on the Asian mainland: its landmass is "the mainland"
-WW2_MANCHURIA = ((52, 87), (54, 90), (52, 94)) # Hsinking, Harbin, Nunkiang
+WW2_MANCHURIA = ((52, 87), (51, 85), (54, 90), (52, 94)) # Hsinking, Mukden (build 30), Harbin, Nunkiang
 WW2_HOME_PORTS = ((57, 75), (59, 77), (66, 78), (63, 76)) # Nagasaki, Hiroshima, Tokyo, Osaka
 
 # Test only: set by ww2TestRivalryPopup from the Python console, never by the game. (trigger name, turn): that
@@ -9645,7 +9651,7 @@ def getHelpHiyoArmy(argsList):
 	return ww2RivalryHelp(lUnits, pCity)
 
 def ww2ArmyCVL(iPlayer):
-	# "Send the steel to Manchuria": Hsinking, Harbin or Nunkiang first
+	# "Send the steel to Manchuria": Hsinking, Mukden, Harbin or Nunkiang first
 	return ([(ww2CivUnit(iPlayer, 'UNITCLASS_TANK'), 2)], ww2ArmyChinaCity(iPlayer, WW2_MANCHURIA))
 
 def applyJapanCVLConversionArmy(argsList):

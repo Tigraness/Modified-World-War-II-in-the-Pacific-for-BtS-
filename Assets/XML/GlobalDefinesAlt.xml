@@ -276,7 +276,7 @@
 	<!-- Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded). -->
 	<Define>
 		<DefineName>WW2_GIFT_CHINA_CITIES</DefineName>
-		<DefineTextVal>29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,87;52,94;50,82;37,81</DefineTextVal>
+		<DefineTextVal>29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,87;52,94;50,82;37,81;51,85</DefineTextVal>
 	</Define>
 	<!-- India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded. -->
 	<Define>
@@ -538,7 +538,7 @@
 	<!-- build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu;
 	     America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only:
 	     the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin,
-	     Hsinking, Dairen, Toyohara, Paramushiro; Mukden is not on the map), the PRC (Taiyuan, Kalgan), Siam (Kengtung). -->
+	     Hsinking, Mukden, Dairen, Toyohara, Paramushiro), the PRC (Taiyuan, Kalgan), Siam (Kengtung). -->
 	<Define>
 		<DefineName>WW2_AI_COMMONWEALTH_TARGET_CITIES</DefineName>
 		<DefineTextVal>78,38;74,36;43,64;31,45;27,63;22,62</DefineTextVal>
@@ -549,7 +549,7 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_USSR_TARGET_CITIES</DefineName>
-		<DefineTextVal>54,90;52,87;50,82;69,92;80,96</DefineTextVal>
+		<DefineTextVal>54,90;52,87;51,85;50,82;69,92;80,96</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_PRC_TARGET_CITIES</DefineName>
