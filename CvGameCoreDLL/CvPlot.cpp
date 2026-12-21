@@ -9964,27 +9964,39 @@ bool CvPlot::isEspionageCounterSpy(TeamTypes eTeam) const
 	return false;
 }
 
-// WW2 Great Wall (Tigranes): the engine draws the Great Wall around the tiles this function
-// puts in the wonder city's area. Only the tiles on the wall's historical line are put there,
-// from Shanhaiguan on the coast, north of Peking and past Kalgan, to Ningsia and Jiayuguan;
-// every other tile answers -1, so the wall is not drawn around the owner's whole territory.
-static const int WW2_GREAT_WALL_PLOTS[][2] =
+// WW2 Great Wall (Tigranes): the engine draws the Great Wall along the edge of the tiles this
+// function puts in the wonder city's area. The whole block of land north of the wall's historical
+// line answers with the real area and everything south of it answers -1, so the edge, and the
+// wall, runs across China: Shanhaiguan on the coast, north of Peking and past Kalgan, to Ningsia
+// and Jiayuguan (the same way as placing the wonder when only northern cities stood).
+// WW2_GREAT_WALL_Y[i] is the first tile north of the line at x = 24 + i.
+static const int WW2_GREAT_WALL_X0 = 24;
+static const int WW2_GREAT_WALL_Y[] =
 {
-	{48,84},{47,84},{46,84},{45,84},{44,84},{43,85},{42,85},{41,85},{40,85},
-	{39,84},{38,84},{37,84},{36,84},{35,84},{34,84},{33,84},{32,84},{31,85},
-	{30,85},{29,86},{28,86},{27,86},{26,86},{25,86},{24,86}
+	86, 86, 86, 86, 86, 86, 85, 85, 84, 84, 84, 84, 84,	// x 24-36
+	84, 84, 84, 85, 85, 85, 84, 84, 84, 84, 84, 84		// x 37-48
 };
 
 int CvPlot::getAreaIdForGreatWall() const
 {
-	for (int i = 0; i < (int)(sizeof(WW2_GREAT_WALL_PLOTS) / sizeof(WW2_GREAT_WALL_PLOTS[0])); i++)
+	int iX = getX_INLINE();
+	int iMinY;
+	int iCount = (int)(sizeof(WW2_GREAT_WALL_Y) / sizeof(WW2_GREAT_WALL_Y[0]));
+
+	if (iX < WW2_GREAT_WALL_X0)
 	{
-		if (getX_INLINE() == WW2_GREAT_WALL_PLOTS[i][0] && getY_INLINE() == WW2_GREAT_WALL_PLOTS[i][1])
-		{
-			return getArea();
-		}
+		iMinY = WW2_GREAT_WALL_Y[0];
 	}
-	return -1;
+	else if (iX >= WW2_GREAT_WALL_X0 + iCount)
+	{
+		iMinY = 80;	// east of Shanhaiguan: all of Manchuria and Korea stay inside
+	}
+	else
+	{
+		iMinY = WW2_GREAT_WALL_Y[iX - WW2_GREAT_WALL_X0];
+	}
+
+	return (getY_INLINE() >= iMinY) ? getArea() : -1;
 }
 
 int CvPlot::getSoundScriptId() const
