@@ -239,6 +239,7 @@ public:
 	void changeRouteChange(RouteTypes eIndex, int iChange);												// Exposed to Python
 
 	int getProjectCount(ProjectTypes eIndex) const;														// Exposed to Python
+	bool isWW2NukesAllowed() const; // WW2 build 30: this team built a project that allows nukes (Atomic Bomb Test)
 	DllExport int getProjectDefaultArtType(ProjectTypes eIndex) const;
 	DllExport void setProjectDefaultArtType(ProjectTypes eIndex, int value);
 	DllExport int getProjectArtType(ProjectTypes eIndex, int number) const;

@@ -1595,4 +1595,20 @@
 		<Italian>Only City Ruins are left, and units there lose the Fort's protection.</Italian>
 		<Spanish>Only City Ruins are left, and units there lose the Fort's protection.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_ENABLES_NUKES</Tag>
+		<English>[ICON_BULLET]Enables Nuclear Attacks (your team only)</English>
+		<French>[ICON_BULLET]Enables Nuclear Attacks (your team only)</French>
+		<German>[ICON_BULLET]Enables Nuclear Attacks (your team only)</German>
+		<Italian>[ICON_BULLET]Enables Nuclear Attacks (your team only)</Italian>
+		<Spanish>[ICON_BULLET]Enables Nuclear Attacks (your team only)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_MANHATTAN_PROJECT_STRATEGY</Tag>
+		<English>Lets your team build [COLOR_UNIT_TEXT]Atomic Bombs[COLOR_REVERT]. Only your team: every other nation has to complete its own Atomic Bomb Test first.</English>
+		<French>Lets your team build [COLOR_UNIT_TEXT]Atomic Bombs[COLOR_REVERT]. Only your team: every other nation has to complete its own Atomic Bomb Test first.</French>
+		<German>Lets your team build [COLOR_UNIT_TEXT]Atomic Bombs[COLOR_REVERT]. Only your team: every other nation has to complete its own Atomic Bomb Test first.</German>
+		<Italian>Lets your team build [COLOR_UNIT_TEXT]Atomic Bombs[COLOR_REVERT]. Only your team: every other nation has to complete its own Atomic Bomb Test first.</Italian>
+		<Spanish>Lets your team build [COLOR_UNIT_TEXT]Atomic Bombs[COLOR_REVERT]. Only your team: every other nation has to complete its own Atomic Bomb Test first.</Spanish>
+	</TEXT>
 </Civ4GameText>

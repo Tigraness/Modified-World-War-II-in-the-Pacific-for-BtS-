@@ -4109,6 +4109,29 @@ int CvTeam::getProjectCount(ProjectTypes eIndex) const
 	return m_paiProjectCount[eIndex];
 }
 
+/* WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026: "one project opens the pandora box and everyone can   */
+/* now build it ... in this mod we dont need that"). Stock BtS lets every player build nukes once any team finishes a   */
+/* project with bAllowsNukes (here the Atomic Bomb Test). Now only a team that built such a project itself may build    */
+/* them (CvPlayer::canTrain); a building with bAllowsNukes still opens them for everyone, as before (none in this mod). */
+bool CvTeam::isWW2NukesAllowed() const
+{
+	for (int iI = 0; iI < GC.getNumProjectInfos(); iI++)
+	{
+		if (GC.getProjectInfo((ProjectTypes)iI).isAllowsNukes() && getProjectCount((ProjectTypes)iI) > 0)
+		{
+			return true;
+		}
+	}
+	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		if (GC.getBuildingInfo((BuildingTypes)iI).isAllowsNukes() && GC.getGameINLINE().isNukesValid())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 int CvTeam::getProjectDefaultArtType(ProjectTypes eIndex) const																	 
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");

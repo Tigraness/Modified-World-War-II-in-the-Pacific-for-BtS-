@@ -6337,7 +6337,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 
 		if (GC.getUnitInfo(eUnit).getNukeRange() != -1)
 		{
-			if (NULL == pCity || !GC.getGameINLINE().isNukesValid())
+			if (NULL == pCity || !GET_TEAM(pCity->getTeam()).isWW2NukesAllowed()) // WW2 build 30: own team's project
 			{
 				for (iI = 0; iI < GC.getNumProjectInfos(); ++iI)
 				{

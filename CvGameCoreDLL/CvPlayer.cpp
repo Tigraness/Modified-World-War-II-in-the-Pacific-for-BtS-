@@ -5374,7 +5374,8 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 			return false;
 		}
 
-		if (GC.getGameINLINE().isNoNukes() || !GC.getGameINLINE().isNukesValid())
+		// WW2 build 30: nukes only for a team that built the Atomic Bomb Test itself (CvTeam::isWW2NukesAllowed)
+		if (GC.getGameINLINE().isNoNukes() || !GET_TEAM(getTeam()).isWW2NukesAllowed())
 		{
 			if (GC.getUnitInfo(eUnit).getNukeRange() != -1)
 			{
