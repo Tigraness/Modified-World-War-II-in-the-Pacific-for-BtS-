@@ -2038,6 +2038,9 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 
 	FAssert(iWorstCost != MAX_INT);
 
+	// WWII in the Pacific+ (Tigranes, build 30): ships go around enemy minefields they can see (see getWW2MinePathCost)
+	iWorstCost += getWW2MinePathCost(pSelectionGroup, pToPlot);
+
 	iWorstCost += PATH_STEP_WEIGHT;
 
 	if ((pFromPlot->getX_INLINE() != pToPlot->getX_INLINE()) && (pFromPlot->getY_INLINE() != pToPlot->getY_INLINE()))
@@ -2118,7 +2121,8 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 	// WWII in the Pacific+ (Tigranes, build 14): AI ships keep out of enemy minefields; a group made only of
 	// destroyers may pass through (they sweep). The feature test comes first, so unmined tiles cost almost nothing.
-	if (bAIControl && pSelectionGroup->getDomainType() == DOMAIN_SEA && isWW2MinedAgainst(pFromPlot, pSelectionGroup->getHeadTeam()))
+	// Build 30: only minefields the AI can see (on tiles it has explored), as a human would.
+	if (bAIControl && pSelectionGroup->getDomainType() == DOMAIN_SEA && isWW2KnownMinedAgainst(pFromPlot, pSelectionGroup->getHeadTeam()))
 	{
 		CLLNode<IDInfo>* pMineNode = pSelectionGroup->headUnitNode();
 		while (pMineNode != NULL)
@@ -3187,6 +3191,7 @@ void assignWW2RadarStartOwners()
 /* map is only read on mined tiles. Plot groups are rebuilt only when a tile becomes mined or   */
 /* is swept clear, not on every mine.                                                           */
 /************************************************************************************************/
+static bool isWW2MerchantShip(UnitTypes eUnit);
 static std::map<int, int> g_aiWW2MineTeam;		// plot index -> team that laid the mines
 static std::vector<std::pair<IDInfo, int> > g_aWW2MineStrikes;	// ships to hit, with the plot index they were hit on
 
@@ -3258,6 +3263,63 @@ bool isWW2MinedAgainst(const CvPlot* pPlot, TeamTypes eTeam)
 	}
 	TeamTypes eLayer = getWW2MineTeam(pPlot);
 	return (eLayer != NO_TEAM && eLayer != eTeam && atWar(eLayer, eTeam));
+}
+
+// WWII in the Pacific+ (Tigranes, build 30): an enemy minefield the team knows about. A minefield is a feature, and the
+// game draws a tile's current features on every tile the team has explored (it keeps no "last seen" feature, as it does
+// for improvements), so a human player sees the minefield there too; the AI is told nothing more than that.
+// Cheapest test first: almost every tile fails the feature test and is never looked up further.
+bool isWW2KnownMinedAgainst(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (eTeam == NO_TEAM || getWW2MineCount(pPlot) <= 0 || !pPlot->isRevealed(eTeam, false))
+	{
+		return false;
+	}
+	return isWW2MinedAgainst(pPlot, eTeam);
+}
+
+// WWII in the Pacific+ (Tigranes, build 30, Tigran 21 Dec 2026: "teach them to wisen up"): the extra path cost of a
+// ship group entering a known enemy minefield, for every player's go-to paths, human or AI. It is a cost and never a
+// ban: a path through the minefield is still found when no way around it exists, so no unit can be left without a path
+// or loop over it. The cost is worth a detour of WW2_MINE_PATH_COST_* moves, by the most vulnerable ship in the group:
+// a merchant ship (Work Boat) sinks, so it goes far around; other warships take a 15% hit; a group of destroyers only
+// takes 10% and can sweep. Every mine hit does the same damage whatever the number of mines, so the cost does not grow
+// with the count. Cost: on a tile without a minefield, one domain test and one feature test.
+int getWW2MinePathCost(const CvSelectionGroup* pGroup, const CvPlot* pToPlot)
+{
+	if (pGroup == NULL || pGroup->getDomainType() != DOMAIN_SEA || getWW2MineCount(pToPlot) <= 0)
+	{
+		return 0;
+	}
+	if (!isWW2KnownMinedAgainst(pToPlot, pGroup->getHeadTeam()))
+	{
+		return 0;
+	}
+	static int iMerchantMoves = -1, iShipMoves = -1, iSweeperMoves = -1;
+	if (iMerchantMoves < 0)
+	{
+		iMerchantMoves = std::max(0, getWW2MineDefine("WW2_MINE_PATH_COST_MERCHANT", 20));
+		iShipMoves = std::max(0, getWW2MineDefine("WW2_MINE_PATH_COST", 6));
+		iSweeperMoves = std::max(0, getWW2MineDefine("WW2_MINE_PATH_COST_DESTROYER", 2));
+	}
+	int iMoves = 0;
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		if (isWW2MerchantShip(pLoopUnit->getUnitType()))
+		{
+			iMoves = std::max(iMoves, iMerchantMoves);
+			break;
+		}
+		iMoves = std::max(iMoves, isWW2MineSweeper(pLoopUnit->getUnitType()) ? iSweeperMoves : iShipMoves);
+	}
+	return PATH_MOVEMENT_WEIGHT * GC.getMOVE_DENOMINATOR() * iMoves;
 }
 
 void setWW2Mines(CvPlot* pPlot, int iCount, TeamTypes eTeam)
@@ -3450,7 +3512,20 @@ void applyWW2MineStrikes()
 		int iDamage;
 		if (isWW2MerchantShip(pUnit->getUnitType()))
 		{
-			iDamage = pUnit->maxHitPoints();	// a Merchant Ship never survives a minefield
+			// build 30 (Tigran 21 Dec 2026): a Merchant Ship (Work Boat) has a WW2_MINE_MERCHANT_LUCK percent chance to
+			// slip through untouched; otherwise it sinks. One synced roll per hit, so PBEM and hotseat games stay in step.
+			int iLuck = getWW2MineDefine("WW2_MINE_MERCHANT_LUCK", 20);
+			if (iLuck > 0 && GC.getGameINLINE().getSorenRandNum(100, "WW2 merchant mine luck") < iLuck)
+			{
+				CvString szDetail;
+				szDetail.Format("damage 0 | health %d of %d | luck %d%% | laid by %s", pUnit->currHitPoints(), pUnit->maxHitPoints(),
+					iLuck, getWW2MineLogTeam(eLayer).GetCString());
+				logWW2Mines(getWW2MineLogHead("lucky", pUnit, pPlot), szDetail);
+				szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_LUCKY", pUnit->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				continue;
+			}
+			iDamage = pUnit->maxHitPoints();	// otherwise a Merchant Ship never survives a minefield
 		}
 		else if (isWW2MineSweeper(pUnit->getUnitType()))
 		{

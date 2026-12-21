@@ -318,7 +318,7 @@
 		<DefineName>WW2_RADAR_RANGE</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships always sink. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships sink (build 30: unless lucky, WW2_MINE_MERCHANT_LUCK). -->
 	<Define>
 		<DefineName>WW2_MINE_DUD_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
@@ -347,6 +347,24 @@
 	<Define>
 		<DefineName>WW2_MINE_DAMAGE_DESTROYER</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- build 30 (Tigran 21 Dec 2026): percent chance that a Merchant Ship (Work Boat) hit by a mine slips through untouched instead of sinking -->
+	<Define>
+		<DefineName>WW2_MINE_MERCHANT_LUCK</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- build 30: go-to paths of every player go around an enemy minefield they can see, as if it were this many extra moves long: groups with a Merchant Ship, other ships, groups of destroyers only. A cost, never a ban: with no way around, ships still sail through. -->
+	<Define>
+		<DefineName>WW2_MINE_PATH_COST_MERCHANT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MINE_PATH_COST</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MINE_PATH_COST_DESTROYER</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities (WW2_GIFT_NEVER_CITIES). The AI values attacking one WW2_AI_OBJECTIVE_TARGET_PERCENT percent more (less the farther away it is), and keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders in its own (half of that in peace time without danger). -->
 	<Define>

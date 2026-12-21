@@ -37,7 +37,7 @@ RE_FIELD = re.compile(r"([a-z]+) (-?\d+)")
 ECONOMY_STEP = 10           # turns between rows of the economy trend tables
 ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
 RE_AIRRAID_LOOSE = re.compile(r"turn\s+(\d+)\s+player\s+(\d+)\s+(hangar|port)\s+raid(?:.*?\bon\s+(.+?)\s+\()?(?:.*?:\s+(intercepted|no target|destroyed|sunk|damaged|miss)\b)?", re.I)
-RE_MINE = re.compile(r'turn (\d+) (lay|sweep|hit) player (\d+) (\S+): (\S+) "(.*?)" at (-?\d+),(-?\d+) waters (.+?) \| (.*)$')  # build 30
+RE_MINE = re.compile(r'turn (\d+) (lay|sweep|hit|lucky) player (\d+) (\S+): (\S+) "(.*?)" at (-?\d+),(-?\d+) waters (.+?) \| (.*)$')  # build 30
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 # Dec 2026: the victory report at the top. The mod writes one "WW2 game over" line to PythonDbg.log when the
@@ -721,6 +721,8 @@ def main():
                 f = re.search(r"removed (\d+)", rest)
                 s["sweeps"] += 1
                 s["mines swept"] += int(f.group(1)) if f else 0
+            elif act == "lucky":   # build 30 (Tigran 21 Dec 2026): a Work Boat slipped through unharmed
+                s["lucky passages"] += 1
             elif act == "hit":
                 f = re.search(r"damage (\d+) \| health (-?\d+) of (\d+) \| sunk (\d) \| laid by (?:player (\d+)|(.+))", rest)
                 s["hits taken"] += 1
@@ -745,7 +747,7 @@ def main():
         if unread:
             w("- %d lines not read." % unread)
         order = ("lay missions by aircraft", "lay missions by ship", "lay intercepted", "mines dropped", "mines armed",
-                 "mines added", "sweeps", "mines swept", "hits taken", "damage taken", "ships sunk by mines",
+                 "mines added", "sweeps", "mines swept", "hits taken", "damage taken", "ships sunk by mines", "lucky passages",
                  "hits inflicted", "damage inflicted", "ships sunk with mines")
         for p_ in sorted(stat, key=lambda k: int(k) if k.isdigit() else 99):
             s = stat[p_]

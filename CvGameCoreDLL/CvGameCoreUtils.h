@@ -405,6 +405,9 @@ FeatureTypes getWW2MineFeature(int iCount);
 int getWW2MineCount(const CvPlot* pPlot);
 TeamTypes getWW2MineTeam(const CvPlot* pPlot);
 bool isWW2MinedAgainst(const CvPlot* pPlot, TeamTypes eTeam);
+bool isWW2KnownMinedAgainst(const CvPlot* pPlot, TeamTypes eTeam); // build 30: an enemy minefield the team can see
+class CvSelectionGroup;
+int getWW2MinePathCost(const CvSelectionGroup* pGroup, const CvPlot* pToPlot); // build 30: extra path cost of entering it
 void setWW2Mines(CvPlot* pPlot, int iCount, TeamTypes eTeam);
 bool isWW2MineSweeper(UnitTypes eUnit);
 TechTypes getWW2AerialMiningTech();

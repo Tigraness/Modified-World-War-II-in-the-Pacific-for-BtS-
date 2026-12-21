@@ -627,11 +627,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_WW2_MINES_PEDIA</Tag>
-		<English>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</English>
-		<French>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</French>
-		<German>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</German>
-		<Italian>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</Italian>
-		<Spanish>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink, destroyers take 10% damage and other ships 15%. Destroyers can sweep the mines one at a time, or two at a time with the Minesweeping promotion.</Spanish>
+		<English>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink (one in five slips through unharmed), destroyers take 10% damage and other ships 15%. Ships steer around a minefield they can see when there is another way. Destroyers can sweep the mines one at a time, or two at a time once their team has Aerial Mining.</English>
+		<French>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink (one in five slips through unharmed), destroyers take 10% damage and other ships 15%. Ships steer around a minefield they can see when there is another way. Destroyers can sweep the mines one at a time, or two at a time once their team has Aerial Mining.</French>
+		<German>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink (one in five slips through unharmed), destroyers take 10% damage and other ships 15%. Ships steer around a minefield they can see when there is another way. Destroyers can sweep the mines one at a time, or two at a time once their team has Aerial Mining.</German>
+		<Italian>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink (one in five slips through unharmed), destroyers take 10% damage and other ships 15%. Ships steer around a minefield they can see when there is another way. Destroyers can sweep the mines one at a time, or two at a time once their team has Aerial Mining.</Italian>
+		<Spanish>A Coast tile mined from the air. A minefield holds up to 5 mines. For every team at war with the one that laid it, the tile cannot carry trade routes or be worked by a city, and a ship that ends a move on it or starts its turn there is hit: merchant ships sink (one in five slips through unharmed), destroyers take 10% damage and other ships 15%. Ships steer around a minefield they can see when there is another way. Destroyers can sweep the mines one at a time, or two at a time once their team has Aerial Mining.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WW2_LAY_MINES</Tag>
@@ -720,6 +720,14 @@
 		<German>An enemy %s1_UnitName struck one of your mines and sank!</German>
 		<Italian>An enemy %s1_UnitName struck one of your mines and sank!</Italian>
 		<Spanish>An enemy %s1_UnitName struck one of your mines and sank!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MINE_LUCKY</Tag>
+		<English>Your %s1_UnitName slipped through the minefield unharmed.</English>
+		<French>Your %s1_UnitName slipped through the minefield unharmed.</French>
+		<German>Your %s1_UnitName slipped through the minefield unharmed.</German>
+		<Italian>Your %s1_UnitName slipped through the minefield unharmed.</Italian>
+		<Spanish>Your %s1_UnitName slipped through the minefield unharmed.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINE_HIT</Tag>

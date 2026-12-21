@@ -16346,6 +16346,14 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 				}
 			}
 
+			// WWII in the Pacific+ (Tigranes, build 30): a Work Boat never sails to a resource in an enemy minefield it
+			// can see. The long build 30 run lost 70 Work Boats this way: the boat sank on arrival and the port built
+			// another for the same Fish, turn after turn.
+			if (bCanImprove && getDomainType() == DOMAIN_SEA && isWW2KnownMinedAgainst(pLoopPlot, getTeam()))
+			{
+				bCanImprove = false;
+			}
+
 			if (bCanImprove)
 			{
 				eNonObsoleteBonus = pLoopPlot->getNonObsoleteBonusType(getTeam());
