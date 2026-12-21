@@ -1653,18 +1653,99 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_GREAT_WALL_PEDIA</Tag>
-		<English>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</English>
-		<French>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</French>
-		<German>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</German>
-		<Italian>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</Italian>
-		<Spanish>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall is a landmark only. It starts in Peking, is drawn along its historical line rather than around the owner's borders, and has no effect on the game.</Spanish>
+		<English>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</English>
+		<French>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</French>
+		<German>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</German>
+		<Italian>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</Italian>
+		<Spanish>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_GREAT_WALL_STRATEGY</Tag>
-		<English>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</English>
-		<French>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</French>
-		<German>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</German>
-		<Italian>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</Italian>
-		<Spanish>A landmark only: it is drawn along the historical line of the wall and has no effect on the game. It cannot be built.</Spanish>
+		<English>A landmark drawn along the historical line of the wall. Its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent. It cannot be built; whoever holds Peking holds it.</English>
+		<French>A landmark drawn along the historical line of the wall. Its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent. It cannot be built; whoever holds Peking holds it.</French>
+		<German>A landmark drawn along the historical line of the wall. Its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent. It cannot be built; whoever holds Peking holds it.</German>
+		<Italian>A landmark drawn along the historical line of the wall. Its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent. It cannot be built; whoever holds Peking holds it.</Italian>
+		<Spanish>A landmark drawn along the historical line of the wall. Its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent. It cannot be built; whoever holds Peking holds it.</Spanish>
+	</TEXT>
+	<!-- Barbarians are Tibet in this scenario (Tigran, build 30): stock texts renamed -->
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BARBARIAN_DESC</Tag>
+		<English>Tibet</English>
+		<French>Tibet</French>
+		<German>Tibet</German>
+		<Italian>Tibet</Italian>
+		<Spanish>Tibet</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BARBARIAN_SHORT_DESC</Tag>
+		<English>Tibetans</English>
+		<French>Tibetans</French>
+		<German>Tibetans</German>
+		<Italian>Tibetans</Italian>
+		<Spanish>Tibetans</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BARBARIAN_ADJECTIVE</Tag>
+		<English>Tibetan</English>
+		<French>Tibetan</French>
+		<German>Tibetan</German>
+		<Italian>Tibetan</Italian>
+		<Spanish>Tibetan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_BARBARIAN</Tag>
+		<English>Regent Taktra</English>
+		<French>Regent Taktra</French>
+		<German>Regent Taktra</German>
+		<Italian>Regent Taktra</Italian>
+		<Spanish>Regent Taktra</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_BARBARIANS</Tag>
+		<English>Tibetans</English>
+		<French>Tibetans</French>
+		<German>Tibetans</German>
+		<Italian>Tibetans</Italian>
+		<Spanish>Tibetans</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BORDER_OBSTACLE</Tag>
+		<English>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</English>
+		<French>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</French>
+		<German>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</German>
+		<Italian>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</Italian>
+		<Spanish>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_MESSAGE_BARBARIAN_COMBAT</Tag>
+		<English>(Tibetan Combat: %D1%%)</English>
+		<French>(Tibetan Combat: %D1%%)</French>
+		<German>(Tibetan Combat: %D1%%)</German>
+		<Italian>(Tibetan Combat: %D1%%)</Italian>
+		<Spanish>(Tibetan Combat: %D1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_MESSAGE_BARBARIAN_AI_COMBAT</Tag>
+		<English>(AI Tibetan Combat: %D1%%)</English>
+		<French>(AI Tibetan Combat: %D1%%)</French>
+		<German>(AI Tibetan Combat: %D1%%)</German>
+		<Italian>(AI Tibetan Combat: %D1%%)</Italian>
+		<Spanish>(AI Tibetan Combat: %D1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_MESSAGE_CITY_BARBARIAN_DEFENSE</Tag>
+		<English>(City Tibetan Defense: %D1%%)</English>
+		<French>(City Tibetan Defense: %D1%%)</French>
+		<German>(City Tibetan Defense: %D1%%)</German>
+		<Italian>(City Tibetan Defense: %D1%%)</Italian>
+		<Spanish>(City Tibetan Defense: %D1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_COMBAT_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Change%% vs. Tibetans</English>
+		<French>[ICON_BULLET]%D1_Change%% vs. Tibetans</French>
+		<German>[ICON_BULLET]%D1_Change%% vs. Tibetans</German>
+		<Italian>[ICON_BULLET]%D1_Change%% vs. Tibetans</Italian>
+		<Spanish>[ICON_BULLET]%D1_Change%% vs. Tibetans</Spanish>
 	</TEXT>
 </Civ4GameText>
