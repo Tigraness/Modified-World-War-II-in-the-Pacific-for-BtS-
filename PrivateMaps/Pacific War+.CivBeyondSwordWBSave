@@ -49069,10 +49069,79 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=51,y=85
-	ImprovementType=IMPROVEMENT_MINE
-	RouteType=ROUTE_ROAD
+	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
+		UnitName=Fengtian Guard Army
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_GUERILLA2
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_CITY_GARRISON2
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
+		UnitName=Fengtian Guard Army
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_GUERILLA2
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_CITY_GARRISON2
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		Damage=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		Damage=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginCity
+		CityOwner=0
+		CityName=Mukden
+		CityPopulation=11
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_MORALE_DIRECTORATE
+		ReligionType=RELIGION_JUDAISM
+		ReligionType=RELIGION_HINDUISM
+		Player0Culture=100
+		Player3Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -50359,18 +50428,16 @@ BeginPlot
 	BeginCity
 		CityOwner=0
 		CityName=Nunkiang
-		CityPopulation=14
+		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_GRANARY
-		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_LIBRARY
 		BuildingType=BUILDING_THEATRE
 		BuildingType=BUILDING_COLOSSEUM
-		BuildingType=BUILDING_MARKET
-		BuildingType=BUILDING_GROCER
-		BuildingType=BUILDING_BANK
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
 		ReligionType=RELIGION_JUDAISM
