@@ -1384,7 +1384,7 @@
 	</Define>
 	<Define>
 		<DefineName>VASSAL_REVOLT_MASTER_LOSSES_FACTOR</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
+		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>VASSAL_HAPPINESS</DefineName>
