@@ -44997,14 +44997,12 @@ BeginPlot
 		BuildingType=BUILDING_FORTIFICATIONS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
-		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_FORGE
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_LIBRARY
 		BuildingType=BUILDING_THEATRE
 		BuildingType=BUILDING_COLOSSEUM
 		BuildingType=BUILDING_MARKET
-		BuildingType=BUILDING_GROCER
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
 		ReligionType=RELIGION_HINDUISM
@@ -50192,14 +50190,13 @@ BeginPlot
 	BeginCity
 		CityOwner=0
 		CityName=Hsinking
-		CityPopulation=10
+		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_GREAT_PALACE
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
-		BuildingType=BUILDING_FORGE
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_LIBRARY
 		BuildingType=BUILDING_THEATRE
@@ -50428,7 +50425,7 @@ BeginPlot
 	BeginCity
 		CityOwner=0
 		CityName=Nunkiang
-		CityPopulation=5
+		CityPopulation=4
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_FORTIFICATIONS
@@ -52407,7 +52404,7 @@ BeginPlot
 	BeginCity
 		CityOwner=0
 		CityName=Harbin
-		CityPopulation=10
+		CityPopulation=9
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT

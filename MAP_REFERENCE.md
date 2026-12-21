@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 7b1c330, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 8a3bc77, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -260,9 +260,9 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Hainan | 39,61 | 14 |
 | Hakodate | 67,86 | 7 |
 | Hanoi | 35,62 | 7 |
-| Harbin | 54,90 | 10 |
+| Harbin | 54,90 | 9 |
 | Hiroshima | 59,77 | 8 |
-| Hsinking | 52,87 | 10 |
+| Hsinking | 52,87 | 8 |
 | Hue | 37,57 | 4 |
 | IWO JIMA | 68,67 | 1 |
 | Kaifeng | 42,77 | 8 |
@@ -274,7 +274,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Mukden | 51,85 | 11 |
 | Nagasaki | 57,75 | 8 |
 | NANKING | 46,73 | 12 |
-| Nunkiang | 52,94 | 5 |
+| Nunkiang | 52,94 | 4 |
 | OKINAWA | 55,68 | 3 |
 | Osaka | 63,76 | 18 |
 | Palau | 62,50 | 1 |
