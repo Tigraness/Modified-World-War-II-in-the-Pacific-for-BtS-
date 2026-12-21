@@ -7072,26 +7072,90 @@ def getHelpMidway1(argsList):
 	return szHelp
 
 
+# WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026): "no fight no reward". Checked on turn 40.
+# A fight = any air attack at Midway (107,70) or next to it on turns 27-40 (the DLL notes <WW2_MIDWAY_FIGHT>);
+# recon does not count. Then:
+#  1 Japan holds Midway: Japan gets Attu and Kiska from America with a Garrison '41 each, and every Jake gets
+#    radar (+1 sight), also those built later. America gets nothing, even if Japan lost carriers on the way.
+#  2 America holds Midway and none of the Kido Butai's six fleet carriers was lost: Japan gets the Light Carrier
+#    and the Zero ("the Americans lost a golden opportunity").
+#  3 America holds Midway and one or more of the six were lost: America gets the Light Carrier, the Wildcat and a
+#    PBY Catalina.
+# No fight, or Midway held by someone else: no reward (the end of turn 40 tells everyone so).
+WW2_MIDWAY_TURN = 40
+WW2_KB_CARRIER_NAMES = ("IJN Akagi", "IJN Kaga", "IJN Soryu", "IJN Hiryu", "IJN Shokaku", "IJN Zuikaku")
+
+def ww2KidoButaiCarriersLost():
+	'Build 30: how many of the six Kido Butai fleet carriers noted at game start are gone. A carrier whose id is gone counts as alive if a Japanese unit still has its name (an upgrade). Old saves without the note: counted by name.'
+	szData = gc.getGame().getScriptData()
+	pJapan = gc.getPlayer(0)
+	lAlive = []
+	(loopUnit, iter) = pJapan.firstUnit(False)
+	while loopUnit:
+		if loopUnit.getNameKey() in WW2_KB_CARRIER_NAMES:
+			lAlive.append(loopUnit.getNameKey())
+		(loopUnit, iter) = pJapan.nextUnit(iter, False)
+	iStart = szData.find("<WW2_KB_CARRIERS:")
+	if iStart == -1:
+		iLost = 0
+		for szName in WW2_KB_CARRIER_NAMES:
+			if szName not in lAlive:
+				iLost += 1
+		return iLost
+	szList = szData[iStart + 17:szData.find(">", iStart)]
+	iLost = 0
+	for szID in szList.split(","):
+		try:
+			iID = int(szID)
+		except:
+			continue
+		pUnit = pJapan.getUnit(iID)
+		if pUnit.isNone() or pUnit.isDead():
+			iLost += 1
+	# an id lost to an upgrade: the name lives on
+	iLost = max(0, min(iLost, len(WW2_KB_CARRIER_NAMES) - len(lAlive)))
+	return iLost
+
+def ww2MidwayOutcome():
+	'Build 30: 0 no reward, 1 Japan captured Midway, 2 Japan rewarded (no carrier lost), 3 America rewarded (carriers lost).'
+	if gc.getGame().getScriptData().find("<WW2_MIDWAY_FIGHT>") == -1:
+		return 0
+	pPlot = gc.getMap().plot(107, 70)
+	if not pPlot.isCity():
+		return 0
+	iOwner = pPlot.getPlotCity().getOwner()
+	if iOwner == 0:
+		return 1
+	if iOwner != 1:
+		return 0
+	if ww2KidoButaiCarriersLost() == 0:
+		return 2
+	return 3
+
 def canTriggerMidwayDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().getGameTurn() != 40: # build 30 (Tigran: "Do both"): turn 40 (Early Sep 1942), was 35, so the Kido Butai can reach Midway in time
+	if gc.getGame().getGameTurn() != WW2_MIDWAY_TURN: # build 30: turn 40 (Early Sep 1942), was 35
 		return false
 
-	if (gc.getMap().plot(107,70).getPlotCity().getOwner() != kTriggeredData.ePlayer):
-		return false
-			
-	return true
+	iOutcome = ww2MidwayOutcome()
+	if iOutcome in (1, 2):
+		return kTriggeredData.ePlayer == 0
+	if iOutcome == 3:
+		return kTriggeredData.ePlayer == 1
+	return false
 
 
 def applyMidwayDone(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-
-	team = gc.getTeam(player.getTeam())
-
+	szData = gc.getGame().getScriptData()
+	if szData.find("<WW2_MIDWAY_DONE>") != -1:
+		return
+	gc.getGame().setScriptData(szData + "<WW2_MIDWAY_DONE>")
+	iOutcome = ww2MidwayOutcome()
 
 	# WWII in the Pacific+ (Tigranes, build 27): Tokyo or San Francisco, else the current capital if it is on the coast
 	plot = None
@@ -7100,8 +7164,37 @@ def applyMidwayDone(argsList):
 	elif kTriggeredData.ePlayer == 1:
 		plot = ww2QuestRewardPlot(1, 158, 80, True)
 
-	if kTriggeredData.ePlayer == 0 and plot is not None:
-		
+	if kTriggeredData.ePlayer == 0 and iOutcome == 1:
+		# the Aleutians: Attu and Kiska from America, a Garrison '41 in each (Dutch Harbor stays American)
+		iGarrison = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_MACHINE_GUN')
+		lGot = []
+		for (iX, iY) in ((97, 101), (101, 100)):
+			pPlot = gc.getMap().plot(iX, iY)
+			if not pPlot.isCity():
+				continue
+			pCity = pPlot.getPlotCity()
+			if pCity.getOwner() == 1:
+				szName = pCity.getName()
+				player.acquireCity(pCity, False, True)
+				lGot.append(szName)
+			if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 0:
+				unit = player.initUnit(iGarrison, iX, iY, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+		# every Jake gets radar, now and when built (onUnitBuilt)
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_JAKE_RADAR>")
+		iJake = gc.getInfoTypeForString("UNIT_JAKE")
+		iRadar = gc.getInfoTypeForString("PROMOTION_RADAR")
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive():
+				continue
+			(loopUnit, iter) = pPlayer.firstUnit(False)
+			while (loopUnit):
+				if loopUnit.getUnitType() == iJake:
+					loopUnit.setHasPromotion(iRadar, True)
+				(loopUnit, iter) = pPlayer.nextUnit(iter, False)
+		CvUtil.pyPrint("WW2 turn %d: Midway quest: Japan holds Midway; Aleutians %s; Jakes get radar" % (gc.getGame().getGameTurn(), ", ".join(lGot)))
+
+	elif kTriggeredData.ePlayer == 0 and iOutcome == 2 and plot is not None:
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
@@ -7109,10 +7202,9 @@ def applyMidwayDone(argsList):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
 		unit.setMoves(0)
+		CvUtil.pyPrint("WW2 turn %d: Midway quest: Midway American, no Kido Butai carrier lost: Japan gets a Light Carrier and a Zero" % gc.getGame().getGameTurn())
 
-
-	elif kTriggeredData.ePlayer == 1 and plot is not None:
-		
+	elif kTriggeredData.ePlayer == 1 and iOutcome == 3 and plot is not None:
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_LIGHT_CARRIER')
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
@@ -7120,15 +7212,25 @@ def applyMidwayDone(argsList):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setExperience(4,4)
 		unit.setMoves(0)
+		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_RECON_PLANE')
+		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes(gc.getUnitInfo(iUnitType).getDefaultUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
+		unit.setMoves(0)
+		if gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:
+			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
+		CvUtil.pyPrint("WW2 turn %d: Midway quest: Kido Butai carriers lost (%d): America gets a Light Carrier, a Wildcat and a Catalina" % (gc.getGame().getGameTurn(), ww2KidoButaiCarriersLost()))
 
 
 def getHelpMidwayDone1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
-	
-	szHelp = localText.getText("TXT_KEY_EVENT_MIDWAY_DONE_HELP_1", ())
 
-	return szHelp
+	# build 30: the help names the outcome that fired
+	iOutcome = ww2MidwayOutcome()
+	if iOutcome == 1:
+		return localText.getText("TXT_KEY_EVENT_MIDWAY_DONE_HELP_CAPTURE", ())
+	if iOutcome == 2:
+		return localText.getText("TXT_KEY_EVENT_MIDWAY_DONE_HELP_JAPAN", ())
+	return localText.getText("TXT_KEY_EVENT_MIDWAY_DONE_HELP_1", ())
 
 
 

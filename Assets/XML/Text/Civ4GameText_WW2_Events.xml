@@ -366,43 +366,67 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDWAY_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</English>
-		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</French>
-		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</German>
-		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</Italian>
-		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</Spanish>
+		<English>[PARAGRAPH:1]The quest is decided on September 1, 1942 (turn 40), and only if there was a fight: an air attack on Midway or next to it, scouting not counted. No fight, no reward.[NEWLINE]Japan holds Midway: Japan gets Attu and Kiska with a Garrison '41 each, and every Jake gets radar (+1 sight).[NEWLINE]America holds Midway and the Kido Butai lost none of its six fleet carriers: the Americans missed their chance, and Japan gets a Light Carrier and a Zero.[NEWLINE]America holds Midway and the Kido Butai lost a fleet carrier: America gets a Light Carrier, a Wildcat and a PBY Catalina.</English>
+		<French>[PARAGRAPH:1]The quest is decided on September 1, 1942 (turn 40), and only if there was a fight: an air attack on Midway or next to it, scouting not counted. No fight, no reward.[NEWLINE]Japan holds Midway: Japan gets Attu and Kiska with a Garrison '41 each, and every Jake gets radar (+1 sight).[NEWLINE]America holds Midway and the Kido Butai lost none of its six fleet carriers: the Americans missed their chance, and Japan gets a Light Carrier and a Zero.[NEWLINE]America holds Midway and the Kido Butai lost a fleet carrier: America gets a Light Carrier, a Wildcat and a PBY Catalina.</French>
+		<German>[PARAGRAPH:1]The quest is decided on September 1, 1942 (turn 40), and only if there was a fight: an air attack on Midway or next to it, scouting not counted. No fight, no reward.[NEWLINE]Japan holds Midway: Japan gets Attu and Kiska with a Garrison '41 each, and every Jake gets radar (+1 sight).[NEWLINE]America holds Midway and the Kido Butai lost none of its six fleet carriers: the Americans missed their chance, and Japan gets a Light Carrier and a Zero.[NEWLINE]America holds Midway and the Kido Butai lost a fleet carrier: America gets a Light Carrier, a Wildcat and a PBY Catalina.</German>
+		<Italian>[PARAGRAPH:1]The quest is decided on September 1, 1942 (turn 40), and only if there was a fight: an air attack on Midway or next to it, scouting not counted. No fight, no reward.[NEWLINE]Japan holds Midway: Japan gets Attu and Kiska with a Garrison '41 each, and every Jake gets radar (+1 sight).[NEWLINE]America holds Midway and the Kido Butai lost none of its six fleet carriers: the Americans missed their chance, and Japan gets a Light Carrier and a Zero.[NEWLINE]America holds Midway and the Kido Butai lost a fleet carrier: America gets a Light Carrier, a Wildcat and a PBY Catalina.</Italian>
+		<Spanish>[PARAGRAPH:1]The quest is decided on September 1, 1942 (turn 40), and only if there was a fight: an air attack on Midway or next to it, scouting not counted. No fight, no reward.[NEWLINE]Japan holds Midway: Japan gets Attu and Kiska with a Garrison '41 each, and every Jake gets radar (+1 sight).[NEWLINE]America holds Midway and the Kido Butai lost none of its six fleet carriers: the Americans missed their chance, and Japan gets a Light Carrier and a Zero.[NEWLINE]America holds Midway and the Kido Butai lost a fleet carrier: America gets a Light Carrier, a Wildcat and a PBY Catalina.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MIDWAY_DONE_1</Tag>
-		<English>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</English>
-		<French>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</French>
-		<German>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</German>
-		<Italian>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</Italian>
-		<Spanish>Congratulations! Control over Midway gives us freedom of action in the central Pacific, helping us secure our bases and keep the enemy at bay.</Spanish>
+		<English>The Battle of Midway is decided.</English>
+		<French>The Battle of Midway is decided.</French>
+		<German>The Battle of Midway is decided.</German>
+		<Italian>The Battle of Midway is decided.</Italian>
+		<Spanish>The Battle of Midway is decided.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDWAY_DONE_1</Tag>
-		<English>Let us commission new ships to support future offensives.</English>
-		<French>Let us commission new ships to support future offensives.</French>
-		<German>Let us commission new ships to support future offensives.</German>
-		<Italian>Let us commission new ships to support future offensives.</Italian>
-		<Spanish>Let us commission new ships to support future offensives.</Spanish>
+		<English>We will make the most of it.</English>
+		<French>We will make the most of it.</French>
+		<German>We will make the most of it.</German>
+		<Italian>We will make the most of it.</Italian>
+		<Spanish>We will make the most of it.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDWAY_DONE_HELP_1</Tag>
-		<English>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</English>
-		<French>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</French>
-		<German>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</German>
-		<Italian>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</Italian>
-		<Spanish>Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT].</Spanish>
+		<English>Midway held, and the Kido Butai lost fleet carriers. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT], a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]PBY Catalina[COLOR_REVERT].</English>
+		<French>Midway held, and the Kido Butai lost fleet carriers. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT], a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]PBY Catalina[COLOR_REVERT].</French>
+		<German>Midway held, and the Kido Butai lost fleet carriers. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT], a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]PBY Catalina[COLOR_REVERT].</German>
+		<Italian>Midway held, and the Kido Butai lost fleet carriers. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT], a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]PBY Catalina[COLOR_REVERT].</Italian>
+		<Spanish>Midway held, and the Kido Butai lost fleet carriers. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT], a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]PBY Catalina[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDWAY_DONE_HELP_CAPTURE</Tag>
+		<English>Midway is ours. Receive [COLOR_UNIT_TEXT]Attu[COLOR_REVERT] and [COLOR_UNIT_TEXT]Kiska[COLOR_REVERT] in the Aleutians with a Garrison '41 each, and every Jake now carries radar (+1 sight).</English>
+		<French>Midway is ours. Receive [COLOR_UNIT_TEXT]Attu[COLOR_REVERT] and [COLOR_UNIT_TEXT]Kiska[COLOR_REVERT] in the Aleutians with a Garrison '41 each, and every Jake now carries radar (+1 sight).</French>
+		<German>Midway is ours. Receive [COLOR_UNIT_TEXT]Attu[COLOR_REVERT] and [COLOR_UNIT_TEXT]Kiska[COLOR_REVERT] in the Aleutians with a Garrison '41 each, and every Jake now carries radar (+1 sight).</German>
+		<Italian>Midway is ours. Receive [COLOR_UNIT_TEXT]Attu[COLOR_REVERT] and [COLOR_UNIT_TEXT]Kiska[COLOR_REVERT] in the Aleutians with a Garrison '41 each, and every Jake now carries radar (+1 sight).</Italian>
+		<Spanish>Midway is ours. Receive [COLOR_UNIT_TEXT]Attu[COLOR_REVERT] and [COLOR_UNIT_TEXT]Kiska[COLOR_REVERT] in the Aleutians with a Garrison '41 each, and every Jake now carries radar (+1 sight).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MIDWAY_DONE_HELP_JAPAN</Tag>
+		<English>The Americans let their golden opportunity pass: the Kido Butai lost no fleet carrier. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT].</English>
+		<French>The Americans let their golden opportunity pass: the Kido Butai lost no fleet carrier. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT].</French>
+		<German>The Americans let their golden opportunity pass: the Kido Butai lost no fleet carrier. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT].</German>
+		<Italian>The Americans let their golden opportunity pass: the Kido Butai lost no fleet carrier. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT].</Italian>
+		<Spanish>The Americans let their golden opportunity pass: the Kido Butai lost no fleet carrier. Receive a [COLOR_UNIT_TEXT]Light Carrier[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDWAY_NO_FIGHT</Tag>
+		<English>Midway: no air attack was made there by September 1942, so nobody gets the Midway reward.</English>
+		<French>Midway: no air attack was made there by September 1942, so nobody gets the Midway reward.</French>
+		<German>Midway: no air attack was made there by September 1942, so nobody gets the Midway reward.</German>
+		<Italian>Midway: no air attack was made there by September 1942, so nobody gets the Midway reward.</Italian>
+		<Spanish>Midway: no air attack was made there by September 1942, so nobody gets the Midway reward.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MIDWAY_DONE</Tag>
-		<English>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</English>
-		<French>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</French>
-		<German>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</German>
-		<Italian>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</Italian>
-		<Spanish>The %s1_civ_adjective victory at Midway has proved the importance of the aircraft carrier. Their navy has already begun expanding its air arm to assist future amphibious operations.</Spanish>
+		<English>The Battle of Midway is over, and the %s1_civ_adjective side came out of it the stronger.</English>
+		<French>The Battle of Midway is over, and the %s1_civ_adjective side came out of it the stronger.</French>
+		<German>The Battle of Midway is over, and the %s1_civ_adjective side came out of it the stronger.</German>
+		<Italian>The Battle of Midway is over, and the %s1_civ_adjective side came out of it the stronger.</Italian>
+		<Spanish>The Battle of Midway is over, and the %s1_civ_adjective side came out of it the stronger.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_MIDWAY</Tag>

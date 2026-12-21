@@ -55,6 +55,8 @@ tSydney = (77, 9)
 tGuadalcanal = (87, 34)
 tKwajalein = (93, 50)
 tMidway = (107, 70)
+# build 30: the Kido Butai's six fleet carriers (Midway quest)
+WW2_KB_CARRIER_NAMES = ("IJN Akagi", "IJN Kaga", "IJN Soryu", "IJN Hiryu", "IJN Shokaku", "IJN Zuikaku")
 tPearlHarbor = (125, 63)
 tSanFrancisco = (158, 80)
 
@@ -290,6 +292,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				pPlot.setScriptData(pPlot.getScriptData() + "WW2_START")
 				iMarked += 1
 		CvUtil.pyPrint("WW2: %d starting Forts and Radar Stations kept from AI builds" % iMarked)
+
+		# build 30 (Midway quest): the Kido Butai's six fleet carriers, by unit id, so turn 40 can tell whether one was lost
+		self.ww2NoteKidoButaiCarriers()
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
@@ -953,6 +958,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn == 159:
 			self.ww2IndianIndependence()
 
+		# build 30: Midway quest, no fight by turn 40: one message to everyone (the quest itself pays nobody)
+		if iGameTurn == 40:
+			self.ww2MidwayNoFight()
+
 		# Black Cats (build 16): decided once, when the Guadalcanal quest ends
 		if iGameTurn == 49:
 			self.ww2BlackCats()
@@ -965,6 +974,32 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	# Guadalcanal (87,34). If the quest never started, the Catalinas get it anyway. Jakes never do. The
 	# result is kept in the game's script data, so it survives save and load. Looks at every unit once,
 	# on that one turn only; nothing runs on other turns.
+	def ww2NoteKidoButaiCarriers(self):
+		'Build 30 (Midway quest, Tigran 21 Dec 2026): at game start, the unit ids of the six Kido Butai fleet carriers (IJN Akagi, Kaga, Soryu, Hiryu, Shokaku, Zuikaku) go into the game script data as <WW2_KB_CARRIERS:...>. Human or AI Japan. One pass over Japan\'s units, once.'
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_KB_CARRIERS:") != -1:
+			return
+		lIDs = []
+		(loopUnit, iter) = gc.getPlayer(0).firstUnit(False)
+		while loopUnit:
+			if loopUnit.getNameKey() in WW2_KB_CARRIER_NAMES:
+				lIDs.append(str(loopUnit.getID()))
+			(loopUnit, iter) = gc.getPlayer(0).nextUnit(iter, False)
+		gc.getGame().setScriptData(szData + "<WW2_KB_CARRIERS:%s>" % ",".join(lIDs))
+		CvUtil.pyPrint("WW2: %d Kido Butai fleet carriers noted for the Midway quest" % len(lIDs))
+
+	def ww2MidwayNoFight(self):
+		'Build 30: end of turn 40, once: if no air attack hit Midway during the quest (turns 27-40), everyone is told there is no Midway reward.'
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_MIDWAY_FIGHT>") != -1 or szData.find("<WW2_MIDWAY_NO_FIGHT>") != -1:
+			return
+		gc.getGame().setScriptData(szData + "<WW2_MIDWAY_NO_FIGHT>")
+		szText = localText.getText("TXT_KEY_WW2_MIDWAY_NO_FIGHT", ())
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), 107, 70, True, True)
+		CvUtil.pyPrint("WW2 turn 40: Midway quest: no fight at Midway, no reward")
+
 	def ww2BlackCats(self):
 		szData = gc.getGame().getScriptData()
 		if szData.find("<WW2_BLACK_CATS>") != -1 or szData.find("<WW2_NO_BLACK_CATS>") != -1:
@@ -2664,6 +2699,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
 		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_RECON_PLANE") and gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:
+			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
+		# build 30: new Jakes get radar once Japan has taken Midway (Midway quest)
+		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_JAKE") and gc.getGame().getScriptData().find("<WW2_JAKE_RADAR>") != -1:
 			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
 
 		# Override for certain units, helps to consolidate naming (optimize ?)
