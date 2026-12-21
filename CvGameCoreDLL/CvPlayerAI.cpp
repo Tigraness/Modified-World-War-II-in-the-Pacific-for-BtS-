@@ -25,6 +25,38 @@
 #include "FAStarNode.h"
 #include "CvEventReporter.h"
 
+// build 30: true when one of the two is Stalin (the Paranoid player) and the other is America, the
+// Commonwealth or the Netherlands.
+static bool ww2IsStalinAlliedPair(PlayerTypes eA, PlayerTypes eB)
+{
+	static int s_iAmerica = -2, s_iEngland = -2, s_iDutch = -2;
+	if (s_iAmerica == -2)
+	{
+		s_iAmerica = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		s_iEngland = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+		s_iDutch = GC.getInfoTypeForString("CIVILIZATION_NETHERLANDS", true);
+	}
+	if (eA == NO_PLAYER || eB == NO_PLAYER)
+	{
+		return false;
+	}
+	PlayerTypes eOther = NO_PLAYER;
+	if (isWW2ParanoidPlayer(eA))
+	{
+		eOther = eB;
+	}
+	else if (isWW2ParanoidPlayer(eB))
+	{
+		eOther = eA;
+	}
+	if (eOther == NO_PLAYER)
+	{
+		return false;
+	}
+	int iCiv = GET_PLAYER(eOther).getCivilizationType();
+	return (iCiv >= 0 && (iCiv == s_iAmerica || iCiv == s_iEngland || iCiv == s_iDutch));
+}
+
 #define DANGER_RANGE						(4)
 #define GREATER_FOUND_RANGE			(5)
 #define CIVIC_CHANGE_DELAY			(25)
@@ -11636,6 +11668,21 @@ void CvPlayerAI::AI_doDiplo()
 											}
 										}
 
+										// build 30 (Tigran: "AI cancelled them on turn 42 -- make this very unlikely"): a deal between Stalin and
+										// the US, the Commonwealth or the Dutch is re-checked like any other but ends only on a roll of
+										// WW2_STALIN_ALLIED_CANCEL_PER_MILLE in 1000 per turn. Stalin's leader refuses open borders at every
+										// attitude and strategic resources below Pleased, so before this all his Allied deals ended after 20 turns.
+										if (bCancelDeal && ww2IsStalinAlliedPair(getID(), (PlayerTypes)iI))
+										{
+											if (GC.getGameINLINE().getSorenRandNum(1000, "WW2 Stalin Allied deal cancel") >= GC.getDefineINT("WW2_STALIN_ALLIED_CANCEL_PER_MILLE"))
+											{
+												bCancelDeal = false;
+												if ((GC.getGameINLINE().getGameTurn() - pLoopDeal->getInitialGameTurn()) == (GC.getDefineINT("PEACE_TREATY_LENGTH") * 2)) // logged once, on the first re-check
+												logWW2Diplomacy(CvString::format("DEAL KEPT %s with %s: the AI would cancel it after 20 turns, but Stalin keeps his Allied deals",
+													ww2PlayerTag(pLoopDeal->getFirstPlayer()).GetCString(), ww2PlayerTag(pLoopDeal->getSecondPlayer()).GetCString()), true);
+											}
+										}
+
 										if (bCancelDeal)
 										{
 											if (canContact((PlayerTypes)iI) && AI_isWillingToTalk((PlayerTypes)iI))
@@ -18330,6 +18377,38 @@ void CvPlayerAI::AI_ww2AlliedSupply()
 		else if (s_iRussia >= 0 && eLoopCiv == (CivilizationTypes)s_iRussia)
 		{
 			eUSSR = (PlayerTypes)iI;
+		}
+	}
+
+	// build 30 (Tigran: "make Allies to bribe stalin", bribes "Up to Cautious"): every WW2_STALIN_BRIBE_TURNS
+	// turns the AI US and the AI Commonwealth each give Stalin WW2_STALIN_BRIBE_GOLD gold (or all they hold, when
+	// that is at least 10), and he remembers it as "You gave us help." (the game's own MEMORY_GIVE_HELP: +1 attitude
+	// each, fading at his leader's own rate). They stop once he holds WW2_STALIN_BRIBE_MEMORY_MAX such memories of
+	// the giver or his attitude toward it reaches +2, the top of Cautious. Logged in WW2_Diplomacy.log as BRIBE.
+	if ((bAmerica || bEngland) && eUSSR != NO_PLAYER && !atWar(getTeam(), GET_PLAYER(eUSSR).getTeam())
+		&& canContact(eUSSR) && GET_PLAYER(eUSSR).canContact(getID()))
+	{
+		CvPlayerAI& kUSSR = GET_PLAYER(eUSSR);
+		const int iEvery = std::max(1, GC.getDefineINT("WW2_STALIN_BRIBE_TURNS"));
+		const int iMemory = kUSSR.AI_getMemoryCount(getID(), MEMORY_GIVE_HELP);
+		if ((GC.getGameINLINE().getGameTurn() + (int)getID()) % iEvery == 0
+			&& iMemory < GC.getDefineINT("WW2_STALIN_BRIBE_MEMORY_MAX") && kUSSR.AI_getAttitudeVal(getID()) < 2)
+		{
+			const int iGold = std::min(getGold(), GC.getDefineINT("WW2_STALIN_BRIBE_GOLD"));
+			TradeData kGold;
+			setTradeItem(&kGold, TRADE_GOLD, iGold);
+			if (iGold >= 10 && canTradeItem(eUSSR, kGold, false))
+			{
+				const int iBefore = kUSSR.AI_getAttitudeVal(getID());
+				CLinkList<TradeData> giveList;
+				CLinkList<TradeData> getList;
+				giveList.insertAtEnd(kGold);
+				GC.getGameINLINE().implementDeal(getID(), eUSSR, &giveList, &getList);
+				kUSSR.AI_changeMemoryCount(getID(), MEMORY_GIVE_HELP, 1);
+				logWW2Diplomacy(CvString::format("BRIBE %s gives %s %d gold | GIVE_HELP memory %d -> %d | attitude %d -> %d",
+					ww2PlayerTag(getID()).GetCString(), ww2PlayerTag(eUSSR).GetCString(), iGold, iMemory,
+					kUSSR.AI_getMemoryCount(getID(), MEMORY_GIVE_HELP), iBefore, kUSSR.AI_getAttitudeVal(getID())), true);
+			}
 		}
 	}
 
