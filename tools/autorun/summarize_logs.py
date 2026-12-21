@@ -400,8 +400,11 @@ def main():
                 att_level.append(l)
         gifts = sum(1 for l in stalin if " DEAL " in l and (" gives: nothing |" in l or l.endswith(" gives: nothing")))
         w("Deals made %d (gifts %d), deals ended %d, offers turned down %d, AI contacts with a person %d, answers %d, wars %d, peace %d, vassal changes %d, first contacts %d, attitude changes %d (level changes or first readings %d), Lend-Lease to the USSR %d sent and %d refused, all nations' diplomacy lines %d." % (
-            sum(1 for l in stalin if " DEAL " in l and " DEAL ENDS " not in l), gifts, sum(1 for l in stalin if " DEAL ENDS " in l), count("REFUSED"), count("CONTACT"), count("ANSWER"),
+            sum(1 for l in stalin if " DEAL " in l and " DEAL ENDS " not in l and " DEAL KEPT " not in l), gifts, sum(1 for l in stalin if " DEAL ENDS " in l), count("REFUSED"), count("CONTACT"), count("ANSWER"),
             count("WAR"), count("PEACE"), count("VASSAL"), count("MEET"), len(att), len(att_level), ll_help, ll_refused, len(dip)))
+        # build 30: Allied bribes and the Allied deals Stalin keeps instead of cancelling (Tigran, 21 Dec 2026)
+        w("Allied bribes to Stalin %d (%d gold); Allied deals kept that the AI would have cancelled %d." % (
+            count("BRIBE"), sum(int(re.search(r" (\d+) gold", l).group(1)) for l in stalin if " BRIBE " in l and re.search(r" (\d+) gold", l)), count("KEPT")))
         w("In an autorun every nation is AI, and the stock AI makes demands, requests and threats only to human players, so CONTACT and ANSWER lines come only from human games.")
         if last:
             w("")
