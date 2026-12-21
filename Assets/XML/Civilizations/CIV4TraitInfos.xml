@@ -129,7 +129,9 @@
 		<TraitInfo>
 			<!-- WWII in the Pacific+ build 30 (Tigran, 20 Dec: "Rename some stock trait into Paranoid and make it -25% commerce
 			     not just science"): the stock Creative trait, unused by the scenario's leaders, is now Paranoid (Stalin):
-			     -25% gold, research, culture and espionage. The Type stays TRAIT_CREATIVE so nothing that names it breaks. -->
+			     -25% gold, research, culture and espionage. The Type stays TRAIT_CREATIVE so nothing that names it breaks.
+			     21 Dec (Tigran: "change -25% of each yield to -25% commerce"): the four CommerceModifiers are gone; the DLL
+			     now takes WW2_PARANOID_COMMERCE_YIELD_PERCENT off each city's commerce (the coin yield) before the sliders. -->
 			<Type>TRAIT_CREATIVE</Type>
 			<Description>TXT_KEY_TRAIT_WW2_PARANOID</Description>
 			<ShortDescription>TXT_KEY_TRAIT_WW2_PARANOID_SHORT</ShortDescription>
@@ -148,12 +150,7 @@
 			<ExtraYieldThresholds/>
 			<TradeYieldModifiers/>
 			<CommerceChanges/>
-			<CommerceModifiers>
-				<iCommerce>-25</iCommerce>
-				<iCommerce>-25</iCommerce>
-				<iCommerce>-25</iCommerce>
-				<iCommerce>-25</iCommerce>
-			</CommerceModifiers>
+			<CommerceModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
 		</TraitInfo>

@@ -226,6 +226,13 @@
 		<DefineName>WW2_PARANOID_ESPIONAGE_WEIGHT</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- Build 30, Paranoid trait (Tigran, 21 Dec: "change -25% of each yield to -25% commerce"): percent added to the
+	     commerce (coin) yield of every city of a player with the trait, before the sliders split it into gold,
+	     research and espionage; -25 = a quarter less. Shown in the city's commerce help as "Paranoid". 0 = off -->
+	<Define>
+		<DefineName>WW2_PARANOID_COMMERCE_YIELD_PERCENT</DefineName>
+		<iDefineIntVal>-25</iDefineIntVal>
+	</Define>
 	<!-- Build 30 (Tigran, 15 Dec: "Unit should not be able to heal above the damage level of transport"): 1 = a land
 	     unit aboard a transport is never healthier, in percent, than the transport (every nation); 0 = off -->
 	<Define>

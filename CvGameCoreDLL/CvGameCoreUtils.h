@@ -247,6 +247,7 @@ int getWW2DraftTechBonus(TeamTypes eTeam);	// build 30
 TechTypes getWW2DraftTech();	// build 30
 bool isWW2ParanoidPlayer(PlayerTypes ePlayer);	// build 30
 bool isWW2ParanoidTeam(TeamTypes eTeam);	// build 30
+int getWW2ParanoidYieldModifier(PlayerTypes ePlayer, YieldTypes eYield);	// build 30
 template <class tVARTYPE> class CLinkList;
 struct TradeData;
 void logWW2ParanoidTrade(const char* szWhat, PlayerTypes eParanoid, PlayerTypes eOther, const CLinkList<TradeData>* pParanoidGives, const CLinkList<TradeData>* pParanoidGets, int iPricePercent);	// build 30

@@ -482,6 +482,24 @@ bool isWW2ParanoidPlayer(PlayerTypes ePlayer)
 	return GET_PLAYER(ePlayer).hasTrait((TraitTypes)iTrait);
 }
 
+// WWII in the Pacific+ (build 30; Tigran, 21 Dec: "change -25% of each yield to -25% commerce. BTS defines commerce with
+// coin symbol and sliders direct those to actual gold beakers, espionage etc"): the Paranoid player's cities get
+// WW2_PARANOID_COMMERCE_YIELD_PERCENT on their commerce yield, before the sliders. Used by CvCity::getBaseYieldRateModifier
+// and the city's commerce help. Cost: a trait lookup; the define is read once.
+int getWW2ParanoidYieldModifier(PlayerTypes ePlayer, YieldTypes eYield)
+{
+	if (eYield != YIELD_COMMERCE || !isWW2ParanoidPlayer(ePlayer))
+	{
+		return 0;
+	}
+	static int iPercent = -1000;
+	if (iPercent == -1000)
+	{
+		iPercent = GC.getDefineINT("WW2_PARANOID_COMMERCE_YIELD_PERCENT");
+	}
+	return iPercent;
+}
+
 // True when a living player of the team has the Paranoid trait (a pass over the 18 player slots).
 bool isWW2ParanoidTeam(TeamTypes eTeam)
 {

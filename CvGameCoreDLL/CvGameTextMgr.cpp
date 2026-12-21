@@ -12073,6 +12073,15 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		iBaseModifier += iCivicMod;
 	}
 
+	// WWII in the Pacific+ build 30: Paranoid trait (Stalin)
+	int iParanoidMod = getWW2ParanoidYieldModifier(city.getOwnerINLINE(), eYieldType);
+	if (0 != iParanoidMod)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_YIELD_PARANOID", iParanoidMod, info.getChar()));
+		szBuffer.append(NEWLINE);
+		iBaseModifier += iParanoidMod;
+	}
+
 	FAssertMsg((iBaseModifier * iBaseProduction) / 100 == city.getYieldRate(eYieldType), "Yield Modifier in setProductionHelp does not agree with actual value");
 }
 

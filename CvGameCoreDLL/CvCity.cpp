@@ -7852,6 +7852,9 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra) const
 		iModifier += GET_PLAYER(getOwnerINLINE()).getCapitalYieldRateModifier(eIndex);
 	}
 
+	// WWII in the Pacific+ build 30: Paranoid trait (Stalin), -25% commerce yield before the sliders
+	iModifier += getWW2ParanoidYieldModifier(getOwnerINLINE(), eIndex);
+
 	iModifier += iExtra;
 
 	// note: player->invalidateYieldRankCache() must be called for anything that is checked here
