@@ -123,3 +123,17 @@ Raw logs: autorun-db/raw/build-30-light-T112/. Events check after the coding lis
 4. Quests: Midway T27 (done T35), Guadalcanal T37 (done T49), Myitkyina T50 (Allied done T86), Return to the Philippines T74 (done T95; Manila retaken T110).
 5. MacArthur: killed in Manila T24 (to Brisbane), killed in Brisbane T74 (to San Francisco), returned with the Manila recapture T110. Fukkaku: 4 Tunnel Complexes T100-T105 (Tokyo, Seoul, Sapporo, Formosa). Atomic bombs: none; the US researching Atomic Bomb Design at T111 (35762/52488).
 6. Mines: Japan laid 3, 3 hits (US 1, Commonwealth 2), Commonwealth swept 1.
+
+## Light rerun with the new Midway (Dec 20 2026, 21:15-21:42 PC time, seed 2117121332, -NewGame -Light T22-T112, build-30 e677088, DLL 1fe7816)
+Raw logs: autorun-db/raw/build-30-light-T112-midway/. Same seed as the T112 run above, with the Wake landing, Kido Butai to Midway via Truk and the Midway reward by outcome. Save "Claude Midway rerun T112 2026-12-20 2115".
+
+0. Divine Wind: X-Day granted it T94, after the US took SAIPAN on T93 (Japan techs 16 to 18). HIR_1 fired T110 after the US took IWO JIMA on T109. Okinawa stayed Japanese, so HIR_2 never fired.
+1. Headline: no victory at T112, Japan 11 : Allies 9 at T111 (previous T112 run: 8 : 12). Japan took Chungking T91 and Port Moresby T90.
+2. Bugs / stability: 0 Python errors, no hang, 26 min. WW2_Loops.log 254 lines, every unit id once (no repeats).
+3. Wake: the T22 landing (51st Guards Force SNLF, 5 and 6 Naval Defense Units) attacked T23 at 63/99/99 percent odds and took Wake T23. Wake then served as TF2's staging port.
+4. Kido Butai: formed T23 in Tokyo (6 CV, 3 BB, 3 CA), sailed T24 to the rally at Saigon; T30 "Midway's turn has come", formed at Truk T30-T34 (Yamato joined, 2 fast transports, Zeros called in), sailed T34 at full strength (16 warships, 19 planes), arrived T35 (first air attack at Midway T35, so the quest had a fight), landed T37 and took MIDWAY T37/38. The US took it back T101.
+5. Midway reward T40: Japan holds Midway, so Japan got Attu and Kiska by trade and the Jakes got radar. Kiska went back to the US T95.
+6. Japan's events: Rabaul T22, Junyo T31 (Army: 2 Ha-Go, Peking), Hiyo T37 (Navy), Musashi T37 (Army: 2 Chi-Nu, Peking), Defense Zone T65 (Army: 2 Infantry '41, 1 Transport, Shanghai), Taiho T76 (Navy), Shinano T93 (Navy), X-Day T94, Last Levy T98 (Navy: kamikazes sank USS Hornet with 3 planes, 2 Kamikaze at Tokyo), August Storm T109, HIR_1 T110 (Navy: 2 Submarine I with Ko-hyoteki at Tokyo). Thor T36, Michel T44, Monsun T66. Not fired: Chitose/Chiyoda, HIR_2, Midget Tokyo, PX Sakusen.
+7. Quests: Midway T27 (done T40, Japan), Guadalcanal T37 (done T49), Myitkyina T50 (Allied done T86), Return to the Philippines T74 (done T95, outcome 2: Manila still Japanese).
+8. American airlifts vs idle stacks: 73 US airlifts, exactly 1 every turn from T48 on (plus T23-T46 gaps), all from SAN FRANCISCO: Samoa 22, Johnston 13, Guadalcanal 6, Bora Bora 6, Juneau 5, San Diego 4, Pearl Harbor 4, Los Angeles 4, Saipan 3, Seattle 2, Kwajalein 1, Hilo 1. Largest idle US stacks: Samoa 54 turns (T57-T111, up to 21 units, no target), San Francisco 46 turns (T64-T110, up to 40 units, no target). Samoa, the biggest airlift destination, is also the biggest idle stack; 15 lifts went to other mainland cities.
+9. MacArthur: killed in Manila T25, moved to Brisbane; no return. Atomic bombs: none.

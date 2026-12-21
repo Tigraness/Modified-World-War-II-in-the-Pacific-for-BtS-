@@ -1,0 +1,975 @@
+[549151.313] turn 22 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (50,66) on MANILA (49,55) owner 1: intercepted none 0
+[549151.313] turn 22 player 0 hangar raid by Takao Naval Air Group (G4M Betty) from (50,66) on Kunming (34,67) owner 3: destroyed AVG-2 Panda Bears (P-40 Warhawk) 100
+[549151.313] turn 22 player 0 hangar raid by 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) on Kunming (34,67) owner 3: miss AVG-1 Adam  Eves (P-40 Warhawk) 0
+[549152.813] turn 22 player 0 hangar raid by Ruot NAB (G4M Betty) from (93,50) on Wake (92,61) owner 1: damaged 211th Marine Fighting Sqdn. (Det) (F4F Wildcat) 39
+[549153.063] turn 22 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: destroyed Kallang Station (F2A Buffalo) 100
+[549153.063] turn 22 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Kunming (34,67) owner 3: destroyed AVG-1 Adam  Eves (P-40 Warhawk) 100
+[549153.063] turn 22 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on MANILA (49,55) owner 1: destroyed Patrol Wing 10 (PBY Catalina) 100
+[549153.063] turn 22 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,53) on Kuala Lumpur (31,45) owner 2: miss Butterworth Station (Bristol Blenheim) 0
+[549153.063] turn 22 player 0 hangar raid by 60th Heavy Bombardment Regiment (Ki-21 Sally) from (33,53) on Kuala Lumpur (31,45) owner 2: destroyed No. 21 RAAF Squadron (F2A Buffalo) 100
+[549163.000] turn 22 player 1 hangar raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (48,56) on Sibu (41,45) owner 0: intercepted none 0
+[549168.750] turn 22 player 2 hangar raid by No. 60 RAF Squadron (Bristol Blenheim) from (27,63) on Saigon (36,53) owner 0: intercepted none 0
+[549168.813] turn 22 player 2 hangar raid by Tengah Station (Bristol Blenheim) from (34,43) on Sibu (41,45) owner 0: damaged A6M2 Zero 48
+[549168.813] turn 22 player 2 hangar raid by Sembawang Station (F2A Buffalo) from (34,43) on Sibu (41,45) owner 0: damaged A6M2 Zero 51
+[549168.813] turn 22 player 2 hangar raid by Butterworth Station (Bristol Blenheim) from (31,45) on Sibu (41,45) owner 0: intercepted none 0
+[549174.188] turn 22 player 0 raid totals: raids 9 (sunk 0 destroyed 5 damaged 1 miss 2 intercepted 1 no target 0), carrier planes flying from land 9
+[549174.188] turn 22 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 8
+[549174.188] turn 22 player 2 raid totals: raids 4 (sunk 0 destroyed 0 damaged 2 miss 0 intercepted 2 no target 0), carrier planes flying from land 8
+[549174.188] turn 22 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549178.188] turn 23 player 0 hangar raid by A5M Claude from (48,67) on Changsha (42,70) owner 3: damaged AVG-3 Hell's Angels (P-40 Warhawk) 40
+[549178.188] turn 23 player 0 hangar raid by Ruot NAB (G4M Betty) from (93,50) on Wake (92,61) owner 1: destroyed 15th Fighter Group (P-36 Hawk) 100
+[549178.188] turn 23 player 0 port raid by H8K2 Emily from (78,38) on PORT MORESBY (74,33) owner 2: miss USS Louisville (Cruiser I) 0
+[549178.188] turn 23 player 0 port raid by H8K2 Emily from (78,38) on PORT MORESBY (74,33) owner 2: damaged USS Louisville (Cruiser I) 14
+[549178.188] turn 23 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kuala Lumpur (31,45) owner 2: destroyed Butterworth Station (Bristol Blenheim) 36
+[549178.188] turn 23 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kuala Lumpur (31,45) owner 2: destroyed No. 11 RAF Squadron (Bristol Blenheim) 100
+[549189.313] turn 23 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Aparri (49,60) owner 0: intercepted none 0
+[549189.313] turn 23 player 1 hangar raid by 28th Composite Group (BG) (B-25 Mitchell) from (49,55) on Aparri (49,60) owner 0: intercepted none 0
+[549198.125] turn 23 player 0 raid totals: raids 6 (sunk 0 destroyed 3 damaged 2 miss 1 intercepted 0 no target 0), carrier planes flying from land 13
+[549198.125] turn 23 player 1 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 8
+[549198.125] turn 23 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549198.125] turn 23 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549200.188] turn 24 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549200.438] turn 24 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549212.438] turn 24 player 4 port raid by B-25 Mitchell from (42,35) on Sibu (41,45) owner 0: intercepted none 0
+[549212.438] turn 24 player 4 port raid by B-25 Mitchell from (42,35) on Sibu (41,45) owner 0: intercepted none 0
+[549213.250] turn 24 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 12
+[549213.250] turn 24 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549213.250] turn 24 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549213.250] turn 24 player 4 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 0
+[549213.250] turn 24 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549216.688] turn 25 player 0 hangar raid by 60th Heavy Bombardment Regiment (Ki-21 Sally) from (27,46) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549226.250] turn 25 player 2 port raid by Sembawang Station (F2A Buffalo) from (34,43) on Sibu (41,45) owner 0: miss IJN Ise (Nagato-class Battleship) 0
+[549230.313] turn 25 player 0 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 8
+[549230.313] turn 25 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549230.313] turn 25 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 6
+[549230.313] turn 25 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549231.750] turn 26 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549231.750] turn 26 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549231.750] turn 26 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549241.750] turn 26 player 0 raid totals: raids 3 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 3 no target 0), carrier planes flying from land 8
+[549241.750] turn 26 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549241.750] turn 26 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549241.750] turn 26 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549253.438] turn 27 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549253.438] turn 27 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549253.438] turn 27 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549253.438] turn 27 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549254.125] turn 28 player 0 hangar raid by 60th Heavy Bombardment Regiment (Ki-21 Sally) from (27,46) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549258.625] turn 28 player 1 port raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (51,53) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 9
+[549258.625] turn 28 player 1 port raid by 41st Medium Bomber Group (B-25 Mitchell) from (51,53) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 11
+[549258.625] turn 28 player 1 hangar raid by 17th Medium Bomber Group (B-25 Mitchell) from (19,65) on Mandalay (27,63) owner 0: destroyed A5M Claude 100
+[549261.563] turn 28 player 4 port raid by B-25 Mitchell from (42,35) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 6
+[549262.438] turn 28 player 0 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 10
+[549262.438] turn 28 player 1 raid totals: raids 3 (sunk 0 destroyed 1 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549262.438] turn 28 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549262.438] turn 28 player 4 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549262.438] turn 28 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549264.188] turn 29 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: destroyed B-25 Mitchell 86
+[549264.188] turn 29 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Ketapang (39,41) owner 4: intercepted none 0
+[549264.188] turn 29 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Ketapang (39,41) owner 4: intercepted none 0
+[549264.188] turn 29 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Ketapang (39,41) owner 4: intercepted none 0
+[549264.188] turn 29 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Ketapang (39,41) owner 4: damaged 203rd Submarine Division (Submarine I) 9
+[549270.250] turn 29 player 1 port raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (51,53) on Koepang (52,33) owner 0: damaged 12 Kuchikukantai (Destroyer I) 17
+[549270.250] turn 29 player 1 port raid by 41st Medium Bomber Group (B-25 Mitchell) from (51,53) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 15
+[549270.250] turn 29 player 1 port raid by Modified B-25 Mitchell from (48,56) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 15
+[549270.438] turn 29 player 1 port raid by Modified B-25 Mitchell from (48,56) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 8
+[549270.688] turn 29 player 1 hangar raid by 17th Medium Bomber Group (B-25 Mitchell) from (19,65) on Mandalay (27,63) owner 0: intercepted none 0
+[549274.438] turn 29 player 0 raid totals: raids 5 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 3 no target 0), carrier planes flying from land 10
+[549274.438] turn 29 player 1 raid totals: raids 5 (sunk 0 destroyed 0 damaged 4 miss 0 intercepted 1 no target 0), carrier planes flying from land 8
+[549274.438] turn 29 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549274.438] turn 29 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549275.188] turn 30 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549275.188] turn 30 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549279.813] turn 30 player 1 port raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (51,53) on Sibu (41,45) owner 0: damaged IJN Ise (Nagato-class Battleship) 11
+[549279.813] turn 30 player 1 port raid by 41st Medium Bomber Group (B-25 Mitchell) from (51,53) on Sibu (41,45) owner 0: miss IJN Ise (Nagato-class Battleship) 0
+[549279.813] turn 30 player 1 port raid by Modified B-25 Mitchell from (48,56) on Sibu (41,45) owner 0: miss IJN Ise (Nagato-class Battleship) 0
+[549280.000] turn 30 player 1 port raid by Modified B-25 Mitchell from (48,56) on Sibu (41,45) owner 0: sunk IJN Ise (Nagato-class Battleship) 10
+[549280.250] turn 30 player 1 hangar raid by 17th Medium Bomber Group (B-25 Mitchell) from (19,65) on Mandalay (27,63) owner 0: destroyed 50th Air Regiment (Ki-27 Nate) 82
+[549281.500] turn 30 player 2 port raid by B-25 Mitchell from (34,43) on Palembang (33,40) owner 0: damaged 5 Kuchikukantai (Destroyer I) 23
+[549284.063] turn 30 player 4 hangar raid by B-25 Mitchell from (39,41) on Medan (27,46) owner 0: destroyed 60th Heavy Bombardment Regiment (Ki-21 Sally) 42
+[549284.563] turn 30 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 9
+[549284.563] turn 30 player 1 raid totals: raids 5 (sunk 1 destroyed 1 damaged 1 miss 2 intercepted 0 no target 0), carrier planes flying from land 8
+[549284.563] turn 30 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549284.563] turn 30 player 4 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549284.563] turn 30 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549290.125] turn 31 player 1 hangar raid by 17th Medium Bomber Group (B-25 Mitchell) from (19,65) on Mandalay (27,63) owner 0: destroyed Takao Naval Air Group (G4M Betty) 76
+[549293.063] turn 31 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed Toko Naval Air Group (A5M Claude) 100
+[549293.063] turn 31 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed A6M2 Zero 100
+[549293.813] turn 31 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549293.813] turn 31 player 1 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549293.813] turn 31 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549293.813] turn 31 player 4 raid totals: raids 2 (sunk 0 destroyed 2 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549293.813] turn 31 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549299.063] turn 32 player 1 hangar raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (51,53) on Hainan (39,61) owner 0: intercepted none 0
+[549299.063] turn 32 player 1 port raid by 41st Medium Bomber Group (B-25 Mitchell) from (51,53) on MANILA (49,55) owner 0: sunk 9 Sensuikantai (Submarine I) 23
+[549299.063] turn 32 player 1 hangar raid by 17th Medium Bomber Group (B-25 Mitchell) from (19,65) on Akyab (22,62) owner 0: intercepted none 0
+[549299.875] turn 32 player 1 hangar raid by SBD Dauntless from (74,41) on Rabaul (78,38) owner 0: destroyed A5M Claude 60
+[549299.875] turn 32 player 1 hangar raid by SBD Dauntless from (74,41) on Rabaul (78,38) owner 0: miss A6M2 Zero 0
+[549299.875] turn 32 player 1 hangar raid by SBD Dauntless from (74,41) on Rabaul (78,38) owner 0: damaged 12th Heavy Bombardment Regiment (Ki-21 Sally) 53
+[549299.875] turn 32 player 1 hangar raid by SBD Dauntless from (74,41) on Rabaul (78,38) owner 0: damaged A6M2 Zero 54
+[549302.563] turn 32 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged IJN Atago (Cruiser I) 10
+[549302.563] turn 32 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: miss IJN Atago (Cruiser I) 0
+[549303.375] turn 32 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549303.375] turn 32 player 1 raid totals: raids 7 (sunk 1 destroyed 1 damaged 2 miss 1 intercepted 2 no target 0), carrier planes flying from land 8
+[549303.375] turn 32 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549303.375] turn 32 player 4 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 0
+[549303.375] turn 32 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549303.938] turn 33 player 0 port raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on SINGAPORE (34,43) owner 2: damaged Destroyer I 11
+[549303.938] turn 33 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: miss Destroyer I 0
+[549303.938] turn 33 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged Destroyer I 6
+[549306.750] turn 33 player 1 hangar raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (51,53) on Hainan (39,61) owner 0: intercepted none 0
+[549309.188] turn 33 player 2 port raid by Fairey Swordfish from (34,44) on Palembang (33,40) owner 0: miss 12 Kuchikukantai (Destroyer I) 0
+[549309.750] turn 33 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged 12 Kuchikukantai (Destroyer I) 17
+[549310.500] turn 33 player 0 raid totals: raids 3 (sunk 0 destroyed 0 damaged 2 miss 1 intercepted 0 no target 0), carrier planes flying from land 9
+[549310.500] turn 33 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 8
+[549310.500] turn 33 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 6
+[549310.500] turn 33 player 4 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549310.500] turn 33 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549311.375] turn 34 player 0 hangar raid by D3A Val from (35,62) on Kengtung (30,64) owner 2: destroyed Fairey Fulmar 100
+[549311.438] turn 34 player 0 hangar raid by 6th Heavy Bombardment Regiment (Ki-21 Sally) from (42,66) on Kengtung (30,64) owner 2: destroyed Colombo Fighter Squadron (Hawker Hurricane) 100
+[549311.438] turn 34 player 0 port raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on SINGAPORE (34,43) owner 2: damaged Destroyer I 5
+[549311.438] turn 34 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: miss Destroyer I 0
+[549311.438] turn 34 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: sunk Submarine I 76
+[549315.563] turn 34 player 1 port raid by 3rd Light Bombardment Group (B-25 Mitchell) from (48,56) on Aparri (49,60) owner 0: damaged 13 Sensuikantai (Submarine I) 17
+[549315.563] turn 34 player 1 port raid by 41st Medium Bomber Group (B-25 Mitchell) from (51,53) on Aparri (49,60) owner 0: damaged 13 Sensuikantai (Submarine I) 17
+[549315.563] turn 34 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Aparri (49,60) owner 0: damaged 13 Sensuikantai (Submarine I) 15
+[549322.000] turn 34 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged 12 Kuchikukantai (Destroyer I) 20
+[549322.750] turn 34 player 0 raid totals: raids 5 (sunk 1 destroyed 2 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 10
+[549322.750] turn 34 player 1 raid totals: raids 3 (sunk 0 destroyed 0 damaged 3 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549322.750] turn 34 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549322.750] turn 34 player 4 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549322.750] turn 34 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549323.500] turn 35 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Banjarmasin (43,39) owner 4: miss 3e Onderzeeboot Smaldeel (Submarine I) 0
+[549323.500] turn 35 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Banjarmasin (43,39) owner 4: damaged 3e Onderzeeboot Smaldeel (Submarine I) 9
+[549327.500] turn 35 player 1 port raid by 41st Medium Bomber Group (B-25 Mitchell) from (51,53) on Aparri (49,60) owner 0: miss 13 Sensuikantai (Submarine I) 0
+[549327.500] turn 35 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Aparri (49,60) owner 0: miss 13 Sensuikantai (Submarine I) 0
+[549329.688] turn 35 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged 12 Kuchikukantai (Destroyer I) 16
+[549329.688] turn 35 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged 12 Kuchikukantai (Destroyer I) 19
+[549330.125] turn 35 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 9
+[549330.125] turn 35 player 1 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 2 intercepted 0 no target 0), carrier planes flying from land 8
+[549330.125] turn 35 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549330.125] turn 35 player 4 raid totals: raids 2 (sunk 0 destroyed 0 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549330.125] turn 35 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549330.625] turn 36 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Banjarmasin (43,39) owner 4: sunk 3e Onderzeeboot Smaldeel (Submarine I) 25
+[549334.125] turn 36 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Ulithi (70,49) owner 0: miss 26 Sensuikantai (Submarine I) 0
+[549336.250] turn 36 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed 77th Air Regiment (Ki-27 Nate) 100
+[549336.250] turn 36 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed 6th Heavy Bombardment Regiment (Ki-21 Sally) 100
+[549336.875] turn 36 player 0 raid totals: raids 1 (sunk 1 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549336.875] turn 36 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 7
+[549336.875] turn 36 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549336.875] turn 36 player 4 raid totals: raids 2 (sunk 0 destroyed 2 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549336.875] turn 36 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549337.875] turn 37 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged Fairey Swordfish 60
+[549337.875] turn 37 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: destroyed Fairey Swordfish 40
+[549343.938] turn 37 player 0 raid totals: raids 2 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549343.938] turn 37 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549343.938] turn 37 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549343.938] turn 37 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549345.125] turn 38 player 0 port raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (78,38) on Lae (74,36) owner 2: sunk 43rd Submarine Division (Submarine I) 62
+[549345.125] turn 38 player 0 port raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 6
+[549345.125] turn 38 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 8
+[549345.125] turn 38 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 4
+[549345.125] turn 38 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: miss HMS Hermione (Cruiser I) 0
+[549345.125] turn 38 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 3
+[549345.188] turn 38 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 3
+[549346.750] turn 38 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Palau (62,50) owner 0: miss 13 Sensuikantai (Submarine I) 0
+[549349.063] turn 38 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed A5M Claude 100
+[549350.125] turn 38 player 0 raid totals: raids 7 (sunk 1 destroyed 0 damaged 5 miss 1 intercepted 0 no target 0), carrier planes flying from land 8
+[549350.125] turn 38 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 7
+[549350.125] turn 38 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549350.125] turn 38 player 4 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549350.125] turn 38 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549350.813] turn 39 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: miss HMS Hermione (Cruiser I) 0
+[549350.813] turn 39 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged 3rd Destroyer Flotilla (Destroyer I) 8
+[549350.875] turn 39 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 3
+[549350.875] turn 39 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: damaged HMS Hermione (Cruiser I) 7
+[549354.063] turn 39 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Palau (62,50) owner 0: damaged 13 Sensuikantai (Submarine I) 13
+[549356.188] turn 39 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed 7th Heavy Bombardment Regiment (Ki-21 Sally) 100
+[549356.188] turn 39 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged 12th Heavy Bombardment Regiment (Ki-21 Sally) 32
+[549356.938] turn 39 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 3 miss 1 intercepted 0 no target 0), carrier planes flying from land 8
+[549356.938] turn 39 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549356.938] turn 39 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549356.938] turn 39 player 4 raid totals: raids 2 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549356.938] turn 39 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549357.563] turn 40 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: damaged 4th Destroyer Flotilla (Destroyer I) 3
+[549365.438] turn 40 player 0 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549365.438] turn 40 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549365.438] turn 40 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549365.438] turn 40 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549365.938] turn 41 player 0 port raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 6
+[549366.188] turn 41 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: sunk HMS Indomitable (Illustrious-class Carrier) 100
+[549366.188] turn 41 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 4
+[549366.188] turn 41 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: damaged 4th Destroyer Flotilla (Destroyer I) 7
+[549375.063] turn 41 player 0 raid totals: raids 4 (sunk 1 destroyed 0 damaged 3 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549375.063] turn 41 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549375.063] turn 41 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549375.063] turn 41 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549375.875] turn 42 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged 4th Destroyer Flotilla (Destroyer I) 9
+[549375.875] turn 42 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged 4th Destroyer Flotilla (Destroyer I) 5
+[549375.875] turn 42 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged 4th Destroyer Flotilla (Destroyer I) 10
+[549375.875] turn 42 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged 4th Destroyer Flotilla (Destroyer I) 3
+[549384.500] turn 42 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 4 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549384.500] turn 42 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549384.500] turn 42 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549384.500] turn 42 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549384.813] turn 43 player 0 hangar raid by A5M Claude from (35,62) on Kengtung (30,64) owner 2: miss Supermarine Spitfire 0
+[549384.938] turn 43 player 0 hangar raid by D3A Val from (35,62) on Kengtung (30,64) owner 2: damaged Trincomalee Fighter Squadron (Hawker Hurricane) 58
+[549385.000] turn 43 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kengtung (30,64) owner 2: destroyed Supermarine Spitfire 100
+[549385.000] turn 43 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: damaged Trincomalee Fighter Squadron (Hawker Hurricane) 41
+[549388.875] turn 43 player 2 port raid by Fairey Swordfish from (34,43) on Palembang (33,40) owner 0: miss Transport 0
+[549390.125] turn 43 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged Ki-27 Nate 27
+[549390.125] turn 43 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: miss A6M2 Zero 0
+[549390.688] turn 43 player 0 raid totals: raids 4 (sunk 0 destroyed 1 damaged 2 miss 1 intercepted 0 no target 0), carrier planes flying from land 10
+[549390.688] turn 43 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549390.688] turn 43 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 6
+[549390.688] turn 43 player 4 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 0
+[549390.688] turn 43 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549391.125] turn 44 player 0 hangar raid by Ruot NAB (G4M Betty) from (22,62) on Port Blair (22,53) owner 2: destroyed Fiji Squadron (Hawker Hurricane) 100
+[549391.125] turn 44 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on SINGAPORE (34,43) owner 2: destroyed Fairey Swordfish 100
+[549391.125] turn 44 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 7
+[549391.125] turn 44 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 13
+[549391.125] turn 44 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 6
+[549398.125] turn 44 player 0 raid totals: raids 5 (sunk 0 destroyed 2 damaged 3 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549398.125] turn 44 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549398.125] turn 44 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549398.125] turn 44 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549398.688] turn 45 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 10
+[549398.688] turn 45 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 11
+[549398.688] turn 45 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 6
+[549398.688] turn 45 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549405.250] turn 45 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: miss A6M2 Zero 0
+[549405.250] turn 45 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged A6M2 Zero 57
+[549405.750] turn 45 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 3 miss 0 intercepted 1 no target 0), carrier planes flying from land 9
+[549405.750] turn 45 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549405.750] turn 45 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549405.750] turn 45 player 4 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 0
+[549405.750] turn 45 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549408.500] turn 46 player 0 port raid by B5N2 Kate from (33,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 18
+[549413.938] turn 46 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Soerabaja (42,35) owner 0: destroyed 17th Air Brigade (Ki-27 Nate) 100
+[549416.063] turn 46 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed A6M2 Zero 43
+[549416.063] turn 46 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: damaged Taroa Detachment (A6M2 Zero) 40
+[549416.875] turn 46 player 0 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549416.875] turn 46 player 1 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549416.875] turn 46 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549416.875] turn 46 player 4 raid totals: raids 2 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549416.875] turn 46 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549417.500] turn 47 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: miss HMS Illustrious (Illustrious-class Carrier) 0
+[549417.500] turn 47 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 13
+[549417.500] turn 47 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 13
+[549417.500] turn 47 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 9
+[549417.500] turn 47 player 0 port raid by B5N2 Kate from (33,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 21
+[549417.500] turn 47 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: miss HMS Illustrious (Illustrious-class Carrier) 0
+[549424.375] turn 47 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed Taroa Detachment (A6M2 Zero) 60
+[549424.375] turn 47 player 4 port raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: miss 28 Kuchikukantai (Destroyer I) 0
+[549425.125] turn 47 player 0 raid totals: raids 6 (sunk 0 destroyed 0 damaged 4 miss 2 intercepted 0 no target 0), carrier planes flying from land 10
+[549425.125] turn 47 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549425.125] turn 47 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549425.125] turn 47 player 4 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 0
+[549425.125] turn 47 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549427.563] turn 48 player 0 port raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 10
+[549427.563] turn 48 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 11
+[549427.625] turn 48 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 7
+[549427.688] turn 48 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: miss HMS Hermes (Light Carrier) 0
+[549438.188] turn 48 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed 58th Heavy Bombardment Regiment (Ki-21 Sally) 100
+[549438.188] turn 48 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed A6M2 Zero 100
+[549439.500] turn 48 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 3 miss 1 intercepted 0 no target 0), carrier planes flying from land 12
+[549439.500] turn 48 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549439.500] turn 48 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549439.500] turn 48 player 4 raid totals: raids 2 (sunk 0 destroyed 2 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[549439.500] turn 48 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549440.250] turn 49 player 0 port raid by B5N2 Kate from (33,53) on SINGAPORE (34,43) owner 2: damaged HMS Illustrious (Illustrious-class Carrier) 9
+[549440.250] turn 49 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 5
+[549446.188] turn 49 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: miss A6M2 Zero 0
+[549447.125] turn 49 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 12
+[549447.125] turn 49 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549447.125] turn 49 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549447.125] turn 49 player 4 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 0
+[549447.125] turn 49 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549447.563] turn 50 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on SINGAPORE (34,43) owner 2: damaged HMS Hermes (Light Carrier) 11
+[549447.563] turn 50 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: miss HMS Hermes (Light Carrier) 0
+[549456.438] turn 50 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: miss B5N2 Kate 0
+[549456.438] turn 50 player 4 hangar raid by B-25 Mitchell from (39,41) on Palembang (33,40) owner 0: destroyed A6M2 Zero 100
+[549458.063] turn 50 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 12
+[549458.063] turn 50 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549458.063] turn 50 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549458.063] turn 50 player 4 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 0
+[549458.063] turn 50 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549458.563] turn 51 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Ketapang (39,41) owner 4: destroyed B-25 Mitchell 100
+[549458.563] turn 51 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on Ketapang (39,41) owner 4: destroyed B-25 Mitchell 100
+[549463.313] turn 51 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Soerabaja (42,35) owner 0: intercepted none 0
+[549463.313] turn 51 player 1 hangar raid by 43rd Bombardment Group (B-17 Flying Fortress) from (25,68) on Akyab (22,62) owner 0: destroyed B5N2 Kate 100
+[549469.063] turn 51 player 0 raid totals: raids 2 (sunk 0 destroyed 2 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549469.063] turn 51 player 1 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 7
+[549469.063] turn 51 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549469.063] turn 51 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549470.125] turn 52 player 0 port raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged USS Juneau (Cruiser I) 3
+[549470.125] turn 52 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged USS Juneau (Cruiser I) 5
+[549470.125] turn 52 player 0 port raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on SINGAPORE (34,43) owner 2: damaged USS Juneau (Cruiser I) 8
+[549470.125] turn 52 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on SINGAPORE (34,43) owner 2: damaged USS Juneau (Cruiser I) 3
+[549470.125] turn 52 player 0 port raid by Kisarazu Naval Air Group (G4M Betty) from (33,40) on SINGAPORE (34,43) owner 2: damaged USS Juneau (Cruiser I) 4
+[549470.125] turn 52 player 0 port raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on SINGAPORE (34,43) owner 2: miss USS Juneau (Cruiser I) 0
+[549475.688] turn 52 player 1 hangar raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (69,35) on Rabaul (78,38) owner 0: intercepted none 0
+[549475.688] turn 52 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Soerabaja (42,35) owner 0: intercepted none 0
+[549475.750] turn 52 player 1 hangar raid by 43rd Bombardment Group (B-17 Flying Fortress) from (25,68) on Akyab (22,62) owner 0: destroyed D3A Val 100
+[549479.188] turn 52 player 0 raid totals: raids 6 (sunk 0 destroyed 0 damaged 5 miss 1 intercepted 0 no target 0), carrier planes flying from land 12
+[549479.188] turn 52 player 1 raid totals: raids 3 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 7
+[549479.188] turn 52 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549479.188] turn 52 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549480.125] turn 53 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on Kuala Lumpur (31,45) owner 2: miss Liberator 0
+[549480.125] turn 53 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Kuala Lumpur (31,45) owner 2: damaged Vickers Wellington 31
+[549480.188] turn 53 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Kuala Lumpur (31,45) owner 2: miss Liberator 0
+[549480.188] turn 53 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kuala Lumpur (31,45) owner 2: miss Liberator 0
+[549480.188] turn 53 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kuala Lumpur (31,45) owner 2: miss Vickers Wellington 0
+[549480.188] turn 53 player 0 hangar raid by Kisarazu Naval Air Group (G4M Betty) from (33,40) on Kuala Lumpur (31,45) owner 2: intercepted none 0
+[549487.250] turn 53 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Soerabaja (42,35) owner 0: intercepted none 0
+[549487.250] turn 53 player 1 hangar raid by 43rd Bombardment Group (B-17 Flying Fortress) from (25,68) on Akyab (22,62) owner 0: miss D3A Val 0
+[549488.438] turn 53 player 2 hangar raid by Liberator from (31,45) on Palembang (33,40) owner 0: destroyed Kisarazu Naval Air Group (G4M Betty) 88
+[549491.750] turn 53 player 0 raid totals: raids 6 (sunk 0 destroyed 0 damaged 1 miss 4 intercepted 1 no target 0), carrier planes flying from land 13
+[549491.750] turn 53 player 1 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 1 no target 0), carrier planes flying from land 7
+[549491.750] turn 53 player 2 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549491.750] turn 53 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549492.125] turn 54 player 0 port raid by H8K2 Emily from (42,35) on Banjarmasin (43,39) owner 4: damaged USS Alaska (South Dakota-class Battleship) 20
+[549492.250] turn 54 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kuala Lumpur (31,45) owner 2: intercepted none 0
+[549492.250] turn 54 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on Kuala Lumpur (31,45) owner 2: miss Vickers Wellington 0
+[549497.313] turn 54 player 1 hangar raid by 43rd Bombardment Group (B-17 Flying Fortress) from (25,68) on Akyab (22,62) owner 0: miss D3A Val 0
+[549499.188] turn 54 player 2 hangar raid by Liberator from (31,45) on Soerabaja (42,35) owner 0: damaged H8K2 Emily 52
+[549501.250] turn 54 player 3 hangar raid by Bomber I from (34,72) on Hanoi (35,62) owner 0: intercepted none 0
+[549503.188] turn 54 player 0 raid totals: raids 3 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 1 no target 0), carrier planes flying from land 17
+[549503.188] turn 54 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 7
+[549503.188] turn 54 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549503.188] turn 54 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549503.188] turn 54 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549503.875] turn 55 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kuala Lumpur (31,45) owner 2: intercepted none 0
+[549503.875] turn 55 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on Kuala Lumpur (31,45) owner 2: miss Liberator 0
+[549513.438] turn 55 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 1 no target 0), carrier planes flying from land 20
+[549513.438] turn 55 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549513.438] turn 55 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549513.438] turn 55 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549514.313] turn 56 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kuala Lumpur (31,45) owner 2: destroyed Vickers Wellington 25
+[549514.313] turn 56 player 0 port raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on Banjarmasin (43,39) owner 4: sunk USS Washington (South Dakota-class Battleship) 69
+[549523.938] turn 56 player 0 raid totals: raids 2 (sunk 1 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 20
+[549523.938] turn 56 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 7
+[549523.938] turn 56 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549523.938] turn 56 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549524.125] turn 57 player 0 port raid by H8K2 Emily from (42,35) on Banjarmasin (43,39) owner 4: miss USS Alaska (South Dakota-class Battleship) 0
+[549536.188] turn 57 player 0 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 21
+[549536.188] turn 57 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549536.188] turn 57 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549536.188] turn 57 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549536.375] turn 58 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kengtung (30,64) owner 2: intercepted none 0
+[549536.375] turn 58 player 0 port raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549540.563] turn 58 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Soerabaja (42,35) owner 0: intercepted none 0
+[549547.000] turn 58 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 19
+[549547.000] turn 58 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 8
+[549547.000] turn 58 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549547.000] turn 58 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549557.375] turn 59 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 19
+[549557.375] turn 59 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 9
+[549557.375] turn 59 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549557.375] turn 59 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549557.625] turn 60 player 0 hangar raid by Tainan Naval Air Group (A6M2 Zero) from (42,77) on Changsha (42,70) owner 3: miss Bomber I 0
+[549557.688] turn 60 player 0 hangar raid by 1st Air Regiment (Ki-43 Oscar) from (49,73) on Changsha (42,70) owner 3: damaged Bomber I 30
+[549557.688] turn 60 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Kengtung (30,64) owner 2: destroyed Liberator 20
+[549557.688] turn 60 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (44,83) on Changsha (42,70) owner 3: destroyed Bomber I 56
+[549557.688] turn 60 player 0 port raid by H8K2 Emily from (42,35) on SINGAPORE (34,43) owner 2: damaged USS Alaska (South Dakota-class Battleship) 6
+[549557.688] turn 60 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on Kengtung (30,64) owner 2: damaged Supermarine Spitfire 60
+[549557.688] turn 60 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: intercepted none 0
+[549557.688] turn 60 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: damaged Supermarine Spitfire 34
+[549557.688] turn 60 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: miss Supermarine Spitfire 0
+[549557.688] turn 60 player 0 port raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (33,40) on SINGAPORE (34,43) owner 2: damaged USS Alaska (South Dakota-class Battleship) 4
+[549571.813] turn 60 player 0 raid totals: raids 10 (sunk 0 destroyed 2 damaged 5 miss 2 intercepted 1 no target 0), carrier planes flying from land 20
+[549571.813] turn 60 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 9
+[549571.813] turn 60 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[549571.813] turn 60 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549572.188] turn 61 player 0 port raid by H8K2 Emily from (42,35) on SINGAPORE (34,43) owner 2: intercepted none 0
+[549572.188] turn 61 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kengtung (30,64) owner 2: destroyed Vickers Wellington 100
+[549585.500] turn 61 player 0 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 21
+[549585.500] turn 61 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549585.500] turn 61 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549585.500] turn 61 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549585.750] turn 62 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on Changsha (42,70) owner 3: destroyed Bomber I 82
+[549585.750] turn 62 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: intercepted none 0
+[549585.750] turn 62 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: damaged P-40 Warhawk 28
+[549585.750] turn 62 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: miss Bomber I 0
+[549585.750] turn 62 player 0 port raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kuala Lumpur (31,45) owner 2: damaged USS Santa Fe (Cruiser I) 9
+[549585.750] turn 62 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kuala Lumpur (31,45) owner 2: sunk USS Santa Fe (Cruiser I) 10
+[549597.688] turn 62 player 3 hangar raid by Bomber I from (34,72) on Hanoi (35,62) owner 0: intercepted none 0
+[549599.063] turn 62 player 0 raid totals: raids 6 (sunk 1 destroyed 1 damaged 2 miss 1 intercepted 1 no target 0), carrier planes flying from land 22
+[549599.063] turn 62 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549599.063] turn 62 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549599.063] turn 62 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549599.063] turn 62 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549599.500] turn 63 player 0 hangar raid by 98th Heavy Bombardment Regiment (Ki-21 Sally) from (36,53) on Kengtung (30,64) owner 2: miss Supermarine Spitfire 0
+[549599.500] turn 63 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: damaged Supermarine Spitfire 35
+[549614.375] turn 63 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 22
+[549614.375] turn 63 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549614.375] turn 63 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549614.375] turn 63 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549629.000] turn 64 player 3 hangar raid by Bomber I from (42,70) on Hanoi (35,62) owner 0: intercepted none 0
+[549630.438] turn 64 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 19
+[549630.438] turn 64 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 8
+[549630.438] turn 64 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549630.438] turn 64 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549630.438] turn 64 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549638.625] turn 65 player 1 hangar raid by F2A Buffalo from (23,69) on Mandalay (27,63) owner 0: destroyed H8K2 Emily 100
+[549644.000] turn 65 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 20
+[549644.000] turn 65 player 1 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 10
+[549644.000] turn 65 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549644.000] turn 65 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549649.313] turn 66 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: intercepted none 0
+[549654.625] turn 66 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 21
+[549654.625] turn 66 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 10
+[549654.625] turn 66 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549654.625] turn 66 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549655.188] turn 67 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) on Changsha (42,70) owner 3: destroyed Bomber I 86
+[549655.188] turn 67 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on Changsha (42,70) owner 3: damaged P-40 Warhawk 39
+[549655.188] turn 67 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: miss Bomber I 0
+[549655.188] turn 67 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: miss P-40 Warhawk 0
+[549662.188] turn 67 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Sibu (41,45) owner 0: intercepted none 0
+[549670.063] turn 67 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[549671.750] turn 67 player 0 raid totals: raids 4 (sunk 0 destroyed 1 damaged 1 miss 2 intercepted 0 no target 0), carrier planes flying from land 22
+[549671.750] turn 67 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 11
+[549671.750] turn 67 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549671.750] turn 67 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549671.750] turn 67 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549672.125] turn 68 player 0 hangar raid by Tainan Naval Air Group (A6M2 Zero) from (42,77) on Nanning (38,67) owner 3: intercepted none 0
+[549672.125] turn 68 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Changsha (42,70) owner 3: damaged Bomber I 19
+[549672.375] turn 68 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on Changsha (42,70) owner 3: destroyed Bomber I 1
+[549676.875] turn 68 player 1 hangar raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (69,35) on Lae (74,36) owner 0: intercepted none 0
+[549676.875] turn 68 player 1 hangar raid by F2A Buffalo from (23,69) on Akyab (22,62) owner 0: damaged B5N2 Kate 32
+[549676.875] turn 68 player 1 hangar raid by 211th Marine Fighting Squadron (F4F Wildcat) from (28,68) on Mandalay (27,63) owner 0: damaged 12th Heavy Bombardment Regiment (Ki-21 Sally) 33
+[549679.813] turn 68 player 2 hangar raid by Supermarine Spitfire from (30,64) on Mandalay (27,63) owner 0: damaged 12th Heavy Bombardment Regiment (Ki-21 Sally) 30
+[549683.375] turn 68 player 3 hangar raid by Bomber I from (38,67) on Wuhan (41,72) owner 0: intercepted none 0
+[549684.750] turn 68 player 0 raid totals: raids 3 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 1 no target 0), carrier planes flying from land 26
+[549684.750] turn 68 player 1 raid totals: raids 3 (sunk 0 destroyed 0 damaged 2 miss 0 intercepted 1 no target 0), carrier planes flying from land 11
+[549684.750] turn 68 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549684.750] turn 68 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549684.750] turn 68 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549699.375] turn 69 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[549700.938] turn 69 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 22
+[549700.938] turn 69 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 12
+[549700.938] turn 69 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549700.938] turn 69 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549700.938] turn 69 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549701.500] turn 70 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Changsha (42,70) owner 3: intercepted none 0
+[549701.500] turn 70 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Changsha (42,70) owner 3: intercepted none 0
+[549701.500] turn 70 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (35,62) on Changsha (42,70) owner 3: miss Bomber I 0
+[549701.500] turn 70 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: intercepted none 0
+[549718.000] turn 70 player 3 hangar raid by Bomber I from (34,72) on Wuhan (41,72) owner 0: intercepted none 0
+[549720.125] turn 70 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 3 no target 0), carrier planes flying from land 20
+[549720.125] turn 70 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 13
+[549720.125] turn 70 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549720.125] turn 70 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549720.125] turn 70 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549733.750] turn 71 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: intercepted none 0
+[549735.313] turn 71 player 1 hangar raid by 211th Marine Fighting Squadron (F4F Wildcat) from (28,68) on Mandalay (27,63) owner 0: miss Kanoya Naval Air Group (Det) (G4M Betty) 0
+[549740.750] turn 71 player 3 hangar raid by Bomber I from (32,80) on Wuhan (41,72) owner 0: intercepted none 0
+[549741.688] turn 71 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 19
+[549741.688] turn 71 player 1 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 1 no target 0), carrier planes flying from land 14
+[549741.688] turn 71 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549741.688] turn 71 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549741.688] turn 71 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549742.125] turn 72 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Kengtung (30,64) owner 2: destroyed Vickers Wellington 100
+[549742.125] turn 72 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: destroyed Fairey Fulmar 100
+[549742.125] turn 72 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on CHUNGKING (34,72) owner 3: destroyed Bomber I 20
+[549742.125] turn 72 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: destroyed Bomber I 82
+[549749.500] turn 72 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: miss A6M2 Zero 0
+[549749.500] turn 72 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on SINGAPORE (34,43) owner 0: intercepted none 0
+[549749.500] turn 72 player 1 hangar raid by 211th Marine Fighting Squadron (F4F Wildcat) from (28,68) on Mandalay (27,63) owner 0: damaged H8K2 Emily 60
+[549758.250] turn 72 player 0 raid totals: raids 4 (sunk 0 destroyed 4 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 21
+[549758.250] turn 72 player 1 raid totals: raids 3 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 1 no target 0), carrier planes flying from land 14
+[549758.250] turn 72 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549758.250] turn 72 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549758.625] turn 73 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: destroyed Vickers Wellington 100
+[549766.375] turn 73 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: intercepted none 0
+[549766.375] turn 73 player 1 hangar raid by 19th Heavy Bombardment Group (B-17 Flying Fortress) from (69,35) on Lae (74,36) owner 0: intercepted none 0
+[549766.563] turn 73 player 1 hangar raid by 211th Marine Fighting Squadron (F4F Wildcat) from (28,68) on Mandalay (27,63) owner 0: intercepted none 0
+[549777.875] turn 73 player 0 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 23
+[549777.875] turn 73 player 1 raid totals: raids 3 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 3 no target 0), carrier planes flying from land 15
+[549777.875] turn 73 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549777.875] turn 73 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549778.500] turn 74 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Changsha (42,70) owner 3: damaged P-40 Warhawk 59
+[549778.500] turn 74 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Changsha (42,70) owner 3: damaged Bomber I 35
+[549778.500] turn 74 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (27,63) on Changsha (42,70) owner 3: intercepted none 0
+[549778.500] turn 74 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: intercepted none 0
+[549778.500] turn 74 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Changsha (42,70) owner 3: miss P-40 Warhawk 0
+[549778.500] turn 74 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Changsha (42,70) owner 3: damaged P-40 Warhawk 29
+[549784.938] turn 74 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: intercepted none 0
+[549784.938] turn 74 player 1 hangar raid by F4F Wildcat from (21,65) on Mandalay (27,63) owner 0: damaged Kanoya Naval Air Group (Det) (G4M Betty) 38
+[549792.313] turn 74 player 0 raid totals: raids 6 (sunk 0 destroyed 0 damaged 3 miss 1 intercepted 2 no target 0), carrier planes flying from land 24
+[549792.313] turn 74 player 1 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 1 no target 0), carrier planes flying from land 15
+[549792.313] turn 74 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549792.313] turn 74 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549792.938] turn 75 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Changsha (42,70) owner 3: destroyed Bomber I 100
+[549808.750] turn 75 player 0 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 25
+[549808.750] turn 75 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[549808.750] turn 75 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549808.750] turn 75 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549823.250] turn 76 player 1 hangar raid by 30th Bombardment Group (B-25 Mitchell) from (87,34) on Lae (74,36) owner 0: intercepted none 0
+[549827.875] turn 76 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[549829.313] turn 76 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 24
+[549829.313] turn 76 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 16
+[549829.313] turn 76 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549829.313] turn 76 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549829.313] turn 76 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549829.563] turn 77 player 0 port raid by H8K2 Emily from (36,53) on Ketapang (39,41) owner 4: miss HMS Taurus (Submarine I) 0
+[549829.563] turn 77 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: miss Vickers Wellington 0
+[549829.563] turn 77 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: damaged Vickers Wellington 58
+[549830.938] turn 77 player 0 hangar raid by D4Y Judy from (35,62) on Kengtung (30,64) owner 2: damaged Vickers Wellington 41
+[549841.750] turn 77 player 1 hangar raid by 19th Bombardment Group (B-17 Flying Fortress) from (28,68) on Mandalay (27,63) owner 0: intercepted none 0
+[549849.625] turn 77 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[549854.688] turn 77 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 2 miss 2 intercepted 0 no target 0), carrier planes flying from land 24
+[549854.688] turn 77 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 17
+[549854.688] turn 77 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549854.688] turn 77 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549854.688] turn 77 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549855.438] turn 78 player 0 hangar raid by D4Y Judy from (35,62) on Kengtung (30,64) owner 2: destroyed Vickers Wellington 1
+[549855.500] turn 78 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Changsha (42,70) owner 3: damaged Bomber I 35
+[549867.188] turn 78 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: intercepted none 0
+[549876.750] turn 78 player 0 raid totals: raids 2 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 21
+[549876.750] turn 78 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 18
+[549876.750] turn 78 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549876.750] turn 78 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549877.000] turn 79 player 0 hangar raid by D4Y Judy from (35,62) on Kengtung (30,64) owner 2: intercepted none 0
+[549877.313] turn 79 player 0 hangar raid by A6M5 Zero from (35,62) on Changsha (42,70) owner 3: destroyed Bomber I 47
+[549877.313] turn 79 player 0 port raid by H8K2 Emily from (36,53) on Ketapang (39,41) owner 4: sunk HMS Taurus (Submarine I) 34
+[549877.313] turn 79 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: intercepted none 0
+[549895.063] turn 79 player 0 raid totals: raids 4 (sunk 1 destroyed 1 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 22
+[549895.063] turn 79 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 14
+[549895.063] turn 79 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549895.063] turn 79 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549913.750] turn 80 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[549915.188] turn 80 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 22
+[549915.188] turn 80 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 12
+[549915.188] turn 80 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549915.188] turn 80 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549915.188] turn 80 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549915.563] turn 81 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Changsha (42,70) owner 3: miss P-40 Warhawk 0
+[549915.563] turn 81 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Changsha (42,70) owner 3: intercepted none 0
+[549915.563] turn 81 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (40,82) on Changsha (42,70) owner 3: destroyed Bomber I 100
+[549929.875] turn 81 player 2 hangar raid by Liberator from (21,67) on Hanoi (35,62) owner 0: intercepted none 0
+[549929.875] turn 81 player 2 hangar raid by Vickers Wellington from (21,67) on Hanoi (35,62) owner 0: intercepted none 0
+[549929.875] turn 81 player 2 hangar raid by Vickers Wellington from (21,67) on Hanoi (35,62) owner 0: intercepted none 0
+[549930.125] turn 81 player 2 hangar raid by Vickers Wellington from (17,63) on Hanoi (35,62) owner 0: intercepted none 0
+[549934.250] turn 81 player 0 raid totals: raids 3 (sunk 0 destroyed 1 damaged 0 miss 1 intercepted 1 no target 0), carrier planes flying from land 24
+[549934.250] turn 81 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 13
+[549934.250] turn 81 player 2 raid totals: raids 4 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 4 no target 0), carrier planes flying from land 5
+[549934.250] turn 81 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549946.813] turn 82 player 1 hangar raid by 30th Bombardment Group (B-25 Mitchell) from (25,68) on Hanoi (35,62) owner 0: intercepted none 0
+[549954.813] turn 82 player 3 hangar raid by Bomber I from (29,71) on Wuhan (41,72) owner 0: intercepted none 0
+[549956.813] turn 82 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 29
+[549956.813] turn 82 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 14
+[549956.813] turn 82 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549956.813] turn 82 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[549956.813] turn 82 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549974.250] turn 83 player 0 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 28
+[549974.250] turn 83 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 13
+[549974.250] turn 83 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549974.250] turn 83 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549974.500] turn 84 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Canberra (Cruiser II) 20
+[549974.500] turn 84 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: intercepted none 0
+[549988.375] turn 84 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 1 no target 0), carrier planes flying from land 25
+[549988.375] turn 84 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 12
+[549988.375] turn 84 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[549988.375] turn 84 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[549988.688] turn 85 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Canberra (Cruiser II) 10
+[549988.688] turn 85 player 0 hangar raid by D3A Val from (35,62) on Kengtung (30,64) owner 2: intercepted none 0
+[549999.375] turn 85 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[549999.375] turn 85 player 3 hangar raid by Bomber I from (29,71) on Wuhan (41,72) owner 0: intercepted none 0
+[550001.313] turn 85 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 1 no target 0), carrier planes flying from land 26
+[550001.313] turn 85 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 13
+[550001.313] turn 85 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550001.313] turn 85 player 3 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 0
+[550001.313] turn 85 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550001.875] turn 86 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Canberra (Cruiser II) 16
+[550001.875] turn 86 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 58
+[550001.875] turn 86 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: destroyed Fairey Swordfish 100
+[550008.188] turn 86 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: damaged A6M2 Zero 59
+[550016.063] turn 86 player 0 raid totals: raids 3 (sunk 0 destroyed 1 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 25
+[550016.063] turn 86 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 14
+[550016.063] turn 86 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550016.063] turn 86 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550016.375] turn 87 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: sunk Transport 100
+[550022.688] turn 87 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: damaged B5N2 Kate 58
+[550026.500] turn 87 player 3 hangar raid by Bomber I from (42,70) on Wuhan (41,72) owner 0: intercepted none 0
+[550029.125] turn 87 player 0 raid totals: raids 1 (sunk 1 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 25
+[550029.125] turn 87 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 14
+[550029.125] turn 87 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550029.125] turn 87 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[550029.125] turn 87 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550029.438] turn 88 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Changsha (42,70) owner 3: destroyed Bomber I 42
+[550029.438] turn 88 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: miss USS Canberra (Cruiser II) 0
+[550036.500] turn 88 player 1 hangar raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Lae (74,36) owner 0: intercepted none 0
+[550042.750] turn 88 player 0 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 27
+[550042.750] turn 88 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 13
+[550042.750] turn 88 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550042.750] turn 88 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550043.000] turn 89 player 0 hangar raid by 1st Naval Air Group (G4M Betty) from (41,72) on Kengtung (30,64) owner 2: intercepted none 0
+[550043.375] turn 89 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Canberra (Cruiser II) 14
+[550043.438] turn 89 player 0 port raid by B6N Jill from (35,62) on Port Blair (22,53) owner 2: miss HMS Shropshire (Cruiser I) 0
+[550043.875] turn 89 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: destroyed Supermarine Spitfire 66
+[550043.875] turn 89 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: destroyed Supermarine Seafire 100
+[550043.875] turn 89 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: intercepted none 0
+[550043.938] turn 89 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Kengtung (30,64) owner 2: intercepted none 0
+[550061.813] turn 89 player 0 raid totals: raids 7 (sunk 0 destroyed 2 damaged 1 miss 1 intercepted 3 no target 0), carrier planes flying from land 27
+[550061.813] turn 89 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 13
+[550061.813] turn 89 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550061.813] turn 89 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550062.313] turn 90 player 0 hangar raid by A6M2 Zero from (42,77) on Nanning (38,67) owner 3: miss P-40 Warhawk 0
+[550062.313] turn 90 player 0 hangar raid by A6M2 Zero from (41,72) on Nanning (38,67) owner 3: intercepted none 0
+[550062.313] turn 90 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Canberra (Cruiser II) 16
+[550062.313] turn 90 player 0 hangar raid by Ki-43 Oscar from (39,61) on Nanning (38,67) owner 3: intercepted none 0
+[550062.313] turn 90 player 0 hangar raid by D3A Val from (35,62) on Nanning (38,67) owner 3: damaged P-40 Warhawk 49
+[550062.313] turn 90 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Nanning (38,67) owner 3: damaged P-40 Warhawk 47
+[550062.313] turn 90 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Nanning (38,67) owner 3: destroyed P-40 Warhawk 4
+[550068.563] turn 90 player 1 hangar raid by F4F Wildcat from (23,69) on Akyab (22,62) owner 0: miss H8K2 Emily 0
+[550068.563] turn 90 player 1 hangar raid by 30th Bombardment Group (B-25 Mitchell) from (25,68) on Akyab (22,62) owner 0: destroyed H8K2 Emily 100
+[550074.938] turn 90 player 3 hangar raid by Bomber I from (29,71) on Hanoi (35,62) owner 0: intercepted none 0
+[550077.063] turn 90 player 0 raid totals: raids 7 (sunk 0 destroyed 1 damaged 3 miss 1 intercepted 2 no target 0), carrier planes flying from land 28
+[550077.063] turn 90 player 1 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 1 intercepted 0 no target 0), carrier planes flying from land 14
+[550077.063] turn 90 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550077.063] turn 90 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[550077.063] turn 90 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550077.813] turn 91 player 0 hangar raid by D3A Val from (35,62) on Kengtung (30,64) owner 2: intercepted none 0
+[550077.813] turn 91 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Canberra (Cruiser II) 8
+[550087.438] turn 91 player 1 hangar raid by 30th Bombardment Group (B-25 Mitchell) from (25,68) on Mandalay (27,63) owner 0: intercepted none 0
+[550087.438] turn 91 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: intercepted none 0
+[550104.688] turn 91 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 1 no target 0), carrier planes flying from land 26
+[550104.688] turn 91 player 1 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 15
+[550104.688] turn 91 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550104.688] turn 91 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550109.250] turn 92 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Miami (Cruiser I) 13
+[550109.313] turn 92 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: miss Trincomalee Fighter Squadron (Supermarine Spitfire) 0
+[550109.313] turn 92 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Kengtung (30,64) owner 2: destroyed Trincomalee Fighter Squadron (Supermarine Spitfire) 60
+[550109.313] turn 92 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: destroyed Vickers Wellington 100
+[550114.875] turn 92 player 1 hangar raid by F4F Wildcat from (19,67) on Akyab (22,62) owner 0: damaged A6M2 Zero 30
+[550121.250] turn 92 player 2 hangar raid by Supermarine Spitfire from (21,67) on Akyab (22,62) owner 0: damaged H8K2 Emily 29
+[550121.250] turn 92 player 2 hangar raid by Supermarine Spitfire from (17,63) on Akyab (22,62) owner 0: damaged A6M2 Zero 33
+[550123.563] turn 92 player 3 hangar raid by Bomber I from (38,67) on Hanoi (35,62) owner 0: intercepted none 0
+[550123.938] turn 92 player 3 hangar raid by Bomber I from (38,67) on Hanoi (35,62) owner 0: intercepted none 0
+[550127.375] turn 92 player 0 raid totals: raids 4 (sunk 0 destroyed 2 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 27
+[550127.375] turn 92 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 15
+[550127.375] turn 92 player 2 raid totals: raids 2 (sunk 0 destroyed 0 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550127.375] turn 92 player 3 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 0
+[550127.375] turn 92 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550128.188] turn 93 player 0 port raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Ketapang (39,41) owner 4: damaged USS Miami (Cruiser I) 10
+[550128.188] turn 93 player 0 port raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Ketapang (39,41) owner 4: intercepted none 0
+[550139.813] turn 93 player 2 hangar raid by Supermarine Spitfire from (21,67) on Akyab (22,62) owner 0: damaged A6M2 Zero 32
+[550139.813] turn 93 player 2 hangar raid by Fairey Fulmar from (15,64) on Akyab (22,62) owner 0: destroyed H8K2 Emily 71
+[550145.625] turn 93 player 0 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 1 no target 0), carrier planes flying from land 30
+[550145.625] turn 93 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 15
+[550145.625] turn 93 player 2 raid totals: raids 2 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550145.625] turn 93 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550146.813] turn 94 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Miami (Cruiser I) 17
+[550146.875] turn 94 player 0 hangar raid by Bihoro Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: intercepted none 0
+[550147.313] turn 94 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: intercepted none 0
+[550147.313] turn 94 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: intercepted none 0
+[550156.438] turn 94 player 1 hangar raid by F4F Wildcat from (23,69) on Mandalay (27,63) owner 0: miss A6M5 Zero 0
+[550157.125] turn 94 player 1 port raid by TBF Avenger from (77,53) on Guam (71,55) owner 0: damaged 28 Kuchikukantai (Destroyer I) 15
+[550157.125] turn 94 player 1 port raid by TBF Avenger from (77,53) on Guam (71,55) owner 0: miss IJN Tsugaru (Cruiser I) 0
+[550157.125] turn 94 player 1 port raid by SB2C Helldiver from (77,53) on Guam (71,55) owner 0: damaged 23 Kuchikukantai (Destroyer I) 20
+[550157.125] turn 94 player 1 port raid by SB2C Helldiver from (77,53) on Guam (71,55) owner 0: damaged 12 Kuchikukantai (Destroyer I) 19
+[550157.125] turn 94 player 1 port raid by SB2C Helldiver from (77,53) on Guam (71,55) owner 0: damaged 12 Kuchikukantai (Destroyer I) 18
+[550157.125] turn 94 player 1 port raid by SB2C Helldiver from (77,53) on Guam (71,55) owner 0: damaged 12 Kuchikukantai (Destroyer I) 24
+[550163.500] turn 94 player 2 hangar raid by Fairey Fulmar from (15,64) on Akyab (22,62) owner 0: damaged A6M2 Zero 26
+[550172.563] turn 94 player 0 raid totals: raids 4 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 3 no target 0), carrier planes flying from land 31
+[550172.563] turn 94 player 1 raid totals: raids 7 (sunk 0 destroyed 0 damaged 5 miss 2 intercepted 0 no target 0), carrier planes flying from land 16
+[550172.563] turn 94 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550172.563] turn 94 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550173.750] turn 95 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Nanning (38,67) owner 3: damaged P-40 Warhawk 37
+[550173.750] turn 95 player 0 hangar raid by 3rd Naval Air Group (A6M2 Zero) from (41,72) on Nanning (38,67) owner 3: miss P-40 Warhawk 0
+[550173.813] turn 95 player 0 hangar raid by 9th Air Regiment (Ki-61 Tony) from (42,66) on Nanning (38,67) owner 3: miss P-40 Warhawk 0
+[550173.813] turn 95 player 0 hangar raid by Ki-43 Oscar from (39,61) on Nanning (38,67) owner 3: miss P-40 Warhawk 0
+[550173.813] turn 95 player 0 port raid by H8K2 Emily from (36,53) on Ketapang (39,41) owner 4: damaged USS Miami (Cruiser I) 22
+[550173.813] turn 95 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Port Blair (22,53) owner 2: destroyed Supermarine Spitfire 86
+[550173.813] turn 95 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Nanning (38,67) owner 3: damaged P-40 Warhawk 28
+[550184.813] turn 95 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: damaged A6M5 Zero 50
+[550190.688] turn 95 player 2 hangar raid by Supermarine Spitfire from (21,67) on Akyab (22,62) owner 0: damaged A6M2 Zero 22
+[550190.688] turn 95 player 2 hangar raid by Fairey Fulmar from (15,64) on Akyab (22,62) owner 0: miss A6M2 Zero 0
+[550199.188] turn 95 player 0 raid totals: raids 7 (sunk 0 destroyed 1 damaged 3 miss 3 intercepted 0 no target 0), carrier planes flying from land 32
+[550199.188] turn 95 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[550199.188] turn 95 player 2 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 6
+[550199.188] turn 95 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550201.125] turn 96 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Kengtung (30,64) owner 2: damaged Vickers Wellington 34
+[550201.125] turn 96 player 0 hangar raid by 3rd Naval Air Group (A6M2 Zero) from (41,72) on Nanning (38,67) owner 3: intercepted none 0
+[550201.125] turn 96 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Miami (Cruiser I) 8
+[550201.563] turn 96 player 0 hangar raid by Ki-43 Oscar from (42,66) on Nanning (38,67) owner 3: damaged P-40 Warhawk 46
+[550201.563] turn 96 player 0 port raid by H8K2 Emily from (36,53) on Ketapang (39,41) owner 4: sunk USS Miami (Cruiser I) 31
+[550201.563] turn 96 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Kengtung (30,64) owner 2: damaged Vickers Wellington 54
+[550201.938] turn 96 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Kengtung (30,64) owner 2: destroyed Vickers Wellington 12
+[550218.875] turn 96 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: destroyed A6M5 Zero 50
+[550218.875] turn 96 player 1 port raid by TBF Avenger from (67,63) on Guam (71,55) owner 0: damaged IJN Tosa (Yamato-class Battleship) 28
+[550218.875] turn 96 player 1 hangar raid by SB2C Helldiver from (67,63) on Guam (71,55) owner 0: damaged A6M2 Zero 60
+[550230.750] turn 96 player 0 raid totals: raids 7 (sunk 1 destroyed 1 damaged 4 miss 0 intercepted 1 no target 0), carrier planes flying from land 28
+[550230.750] turn 96 player 1 raid totals: raids 3 (sunk 0 destroyed 1 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[550230.750] turn 96 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550230.750] turn 96 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550231.063] turn 97 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Nanning (38,67) owner 3: intercepted none 0
+[550231.063] turn 97 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged Transport 26
+[550231.063] turn 97 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Nanning (38,67) owner 3: miss Bomber I 0
+[550231.063] turn 97 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Nanning (38,67) owner 3: miss Bomber I 0
+[550232.500] turn 97 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Nanning (38,67) owner 3: destroyed Bomber I 100
+[550239.938] turn 97 player 1 hangar raid by F4F Wildcat from (23,69) on Mandalay (27,63) owner 0: destroyed A6M5 Zero 60
+[550240.000] turn 97 player 1 hangar raid by F6F Hellcat from (23,65) on Akyab (22,62) owner 0: damaged A6M2 Zero 44
+[550240.000] turn 97 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Sagami (Yamato-class Battleship) 20
+[550240.000] turn 97 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: miss A6M2 Zero 0
+[550240.000] turn 97 player 1 port raid by TBF Avenger from (77,53) on Guam (71,55) owner 0: sunk IJN Tsukuba (Yamato-class Battleship) 100
+[550240.000] turn 97 player 1 hangar raid by SB2C Helldiver from (77,53) on Guam (71,55) owner 0: destroyed B5N2 Kate 100
+[550240.000] turn 97 player 1 hangar raid by SB2C Helldiver from (77,53) on Guam (71,55) owner 0: damaged A6M2 Zero 26
+[550248.125] turn 97 player 2 hangar raid by Liberator from (21,67) on Akyab (22,62) owner 0: destroyed A6M2 Zero 1
+[550248.125] turn 97 player 2 port raid by Vickers Wellington from (21,67) on Akyab (22,62) owner 0: miss U-188 (Submarine I) 0
+[550248.125] turn 97 player 2 port raid by Vickers Wellington from (17,63) on Akyab (22,62) owner 0: damaged U-188 (Submarine I) 22
+[550257.063] turn 97 player 0 raid totals: raids 5 (sunk 0 destroyed 1 damaged 1 miss 2 intercepted 1 no target 0), carrier planes flying from land 23
+[550257.063] turn 97 player 1 raid totals: raids 7 (sunk 1 destroyed 2 damaged 3 miss 1 intercepted 0 no target 0), carrier planes flying from land 16
+[550257.063] turn 97 player 2 raid totals: raids 3 (sunk 0 destroyed 1 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 6
+[550257.063] turn 97 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550257.375] turn 98 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: intercepted none 0
+[550257.375] turn 98 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Port Blair (22,53) owner 2: intercepted none 0
+[550257.375] turn 98 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Port Blair (22,53) owner 2: miss Supermarine Seafire 0
+[550264.250] turn 98 player 1 hangar raid by F6F Hellcat from (23,65) on Akyab (22,62) owner 0: intercepted none 0
+[550264.250] turn 98 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: sunk 12 Kuchikukantai (Destroyer I) 75
+[550264.250] turn 98 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550283.188] turn 98 player 0 raid totals: raids 3 (sunk 0 destroyed 0 damaged 0 miss 1 intercepted 2 no target 0), carrier planes flying from land 24
+[550283.188] turn 98 player 1 raid totals: raids 3 (sunk 1 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 16
+[550283.188] turn 98 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550283.188] turn 98 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550286.438] turn 99 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (39,71) on Kengtung (30,64) owner 2: intercepted none 0
+[550286.500] turn 99 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged Transport 33
+[550286.563] turn 99 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Port Blair (22,53) owner 2: intercepted none 0
+[550286.563] turn 99 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: damaged 22nd Destroyer Flotilla (Destroyer I) 44
+[550286.563] turn 99 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550286.563] turn 99 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: damaged HMS Shropshire (Cruiser I) 40
+[550287.438] turn 99 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550287.438] turn 99 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Fairey Fulmar 40
+[550287.438] turn 99 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Seafire 0
+[550287.438] turn 99 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss F6F Hellcat 0
+[550287.438] turn 99 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: destroyed Supermarine Spitfire 92
+[550287.438] turn 99 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550297.000] turn 99 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Atago (Cruiser I) 30
+[550297.000] turn 99 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: destroyed A6M2 Zero 98
+[550307.688] turn 99 player 0 raid totals: raids 12 (sunk 0 destroyed 1 damaged 4 miss 2 intercepted 5 no target 0), carrier planes flying from land 23
+[550307.688] turn 99 player 1 raid totals: raids 2 (sunk 0 destroyed 1 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[550307.688] turn 99 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550307.688] turn 99 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550307.938] turn 100 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Kengtung (30,64) owner 2: destroyed Supermarine Spitfire 100
+[550307.938] turn 100 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged USS Cleveland (Cruiser I) 19
+[550308.000] turn 100 player 0 port raid by H8K2 Emily from (36,53) on Port Blair (22,53) owner 2: intercepted none 0
+[550308.000] turn 100 player 0 hangar raid by Ki-43 Oscar from (35,36) on Ketapang (39,41) owner 4: miss P-36 Hawk 0
+[550308.000] turn 100 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: damaged HMS Sussex (Cruiser I) 33
+[550308.000] turn 100 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550308.000] turn 100 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Seafire 60
+[550308.000] turn 100 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: destroyed Supermarine Seafire 100
+[550308.000] turn 100 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: destroyed Fairey Fulmar 72
+[550308.000] turn 100 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Seafire 0
+[550308.000] turn 100 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Seafire 0
+[550308.000] turn 100 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550308.000] turn 100 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: damaged F6F Hellcat 60
+[550317.938] turn 100 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Atago (Cruiser I) 14
+[550317.938] turn 100 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Atago (Cruiser I) 21
+[550317.938] turn 100 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Atago (Cruiser I) 26
+[550317.938] turn 100 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged A6M2 Zero 49
+[550317.938] turn 100 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550317.938] turn 100 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: miss A6M2 Zero 0
+[550317.938] turn 100 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged A6M2 Zero 38
+[550317.938] turn 100 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: miss A6M2 Zero 0
+[550326.500] turn 100 player 3 hangar raid by Bomber I from (34,67) on Sian (37,77) owner 0: destroyed A6M2 Zero 100
+[550329.875] turn 100 player 0 raid totals: raids 13 (sunk 0 destroyed 3 damaged 4 miss 3 intercepted 3 no target 0), carrier planes flying from land 23
+[550329.875] turn 100 player 1 raid totals: raids 8 (sunk 0 destroyed 0 damaged 5 miss 2 intercepted 1 no target 0), carrier planes flying from land 16
+[550329.875] turn 100 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550329.875] turn 100 player 3 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[550329.875] turn 100 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550330.250] turn 101 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Kunming (34,67) owner 3: destroyed Bomber I 100
+[550330.813] turn 101 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: intercepted none 0
+[550330.813] turn 101 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: intercepted none 0
+[550330.813] turn 101 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: damaged HMS Queen Elizabeth (Queen Elizabeth-class Battleship) 39
+[550330.813] turn 101 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Seafire 32
+[550330.813] turn 101 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Seafire 0
+[550330.813] turn 101 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Seafire 19
+[550330.813] turn 101 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Seafire 0
+[550342.938] turn 101 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged 3 Kuchikukantai (Destroyer I) 46
+[550342.938] turn 101 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: miss U-183 (Submarine I) 0
+[550342.938] turn 101 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged Submarine I 34
+[550342.938] turn 101 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged Transport 37
+[550342.938] turn 101 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550342.938] turn 101 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged A6M2 Zero 12
+[550342.938] turn 101 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: miss A6M2 Zero 0
+[550342.938] turn 101 player 1 hangar raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: destroyed A6M2 Zero 1
+[550342.938] turn 101 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged 3 Kuchikukantai (Destroyer I) 32
+[550342.938] turn 101 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Tosa (Yamato-class Battleship) 15
+[550360.813] turn 101 player 3 hangar raid by Bomber I from (34,67) on Sian (37,77) owner 0: destroyed A6M5 Zero 100
+[550364.875] turn 101 player 0 raid totals: raids 8 (sunk 0 destroyed 1 damaged 3 miss 2 intercepted 2 no target 0), carrier planes flying from land 22
+[550364.875] turn 101 player 1 raid totals: raids 10 (sunk 0 destroyed 1 damaged 6 miss 2 intercepted 1 no target 0), carrier planes flying from land 15
+[550364.875] turn 101 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550364.875] turn 101 player 3 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 0
+[550364.875] turn 101 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550365.188] turn 102 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Kunming (34,67) owner 3: intercepted none 0
+[550365.188] turn 102 player 0 hangar raid by 3rd Naval Air Group (A6M2 Zero) from (41,72) on Kunming (34,67) owner 3: intercepted none 0
+[550365.313] turn 102 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: intercepted none 0
+[550365.313] turn 102 player 0 hangar raid by A6M5 Zero from (42,66) on Kunming (34,67) owner 3: intercepted none 0
+[550365.313] turn 102 player 0 port raid by H8K2 Emily from (36,53) on Port Blair (22,53) owner 2: damaged HMS Strongbow (Submarine I) 35
+[550365.313] turn 102 player 0 hangar raid by Genzan Naval Air Group (G4M Betty) from (36,53) on Kunming (34,67) owner 3: destroyed Bomber I 84
+[550365.313] turn 102 player 0 port raid by A6M2 Zero from (33,40) on Ketapang (39,41) owner 4: intercepted none 0
+[550365.313] turn 102 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged King George V-class Battleship 17
+[550365.313] turn 102 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: miss King George V-class Battleship 0
+[550365.313] turn 102 player 0 port raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: sunk HMS Strongbow (Submarine I) 8
+[550375.063] turn 102 player 1 port raid by 12th Light Bomber Group (B-25 Mitchell) from (81,38) on Truk (78,49) owner 0: intercepted none 0
+[550375.063] turn 102 player 1 hangar raid by F4F Wildcat from (23,69) on Mandalay (27,63) owner 0: damaged A6M5 Zero 51
+[550375.063] turn 102 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: damaged Ki-61 Tony 36
+[550375.063] turn 102 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Sagami (Yamato-class Battleship) 16
+[550375.063] turn 102 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged 23 Kuchikukantai (Destroyer I) 37
+[550375.063] turn 102 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: miss IJN Sagami (Yamato-class Battleship) 0
+[550375.063] turn 102 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged IJN Tosa (Yamato-class Battleship) 20
+[550375.063] turn 102 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: miss IJN Takachiho (Cruiser I) 0
+[550375.063] turn 102 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Tosa (Yamato-class Battleship) 14
+[550375.063] turn 102 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Sagami (Yamato-class Battleship) 17
+[550375.063] turn 102 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550375.063] turn 102 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Sagami (Yamato-class Battleship) 11
+[550375.063] turn 102 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550388.000] turn 102 player 3 hangar raid by Bomber I from (34,67) on Hanoi (35,62) owner 0: intercepted none 0
+[550392.188] turn 102 player 0 raid totals: raids 10 (sunk 1 destroyed 1 damaged 2 miss 1 intercepted 5 no target 0), carrier planes flying from land 22
+[550392.188] turn 102 player 1 raid totals: raids 13 (sunk 0 destroyed 0 damaged 8 miss 2 intercepted 3 no target 0), carrier planes flying from land 16
+[550392.188] turn 102 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550392.188] turn 102 player 3 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 0
+[550392.188] turn 102 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550392.938] turn 103 player 0 hangar raid by 1st Air Regiment (Ki-43 Oscar) from (42,35) on Ketapang (39,41) owner 4: destroyed P-36 Hawk 94
+[550392.938] turn 103 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged King George V-class Battleship 14
+[550392.938] turn 103 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: sunk King George V-class Battleship 14
+[550392.938] turn 103 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged USS Illinois (South Dakota-class Battleship) 16
+[550403.750] turn 103 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: damaged Ki-61 Tony 36
+[550403.750] turn 103 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550403.750] turn 103 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550403.750] turn 103 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: sunk IJN Tosa (Yamato-class Battleship) 75
+[550403.750] turn 103 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged 26 Kuchikukantai (Destroyer I) 37
+[550403.750] turn 103 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Takachiho (Cruiser I) 22
+[550403.750] turn 103 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Sagami (Yamato-class Battleship) 11
+[550403.750] turn 103 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: sunk U-183 (Submarine I) 100
+[550403.750] turn 103 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged 3 Kuchikukantai (Destroyer I) 23
+[550403.750] turn 103 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550403.750] turn 103 player 1 hangar raid by 55th Fighter Group (P-40 Warhawk) from (28,68) on Mandalay (27,63) owner 0: intercepted none 0
+[550403.750] turn 103 player 1 hangar raid by F6F Hellcat from (19,67) on Mandalay (27,63) owner 0: destroyed Kamikaze 100
+[550406.438] turn 103 player 2 hangar raid by Liberator from (17,63) on Mandalay (27,63) owner 0: damaged Kamikaze 58
+[550412.625] turn 103 player 0 raid totals: raids 4 (sunk 1 destroyed 1 damaged 2 miss 0 intercepted 0 no target 0), carrier planes flying from land 23
+[550412.625] turn 103 player 1 raid totals: raids 12 (sunk 2 destroyed 1 damaged 5 miss 0 intercepted 4 no target 0), carrier planes flying from land 16
+[550412.625] turn 103 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550412.625] turn 103 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550412.875] turn 104 player 0 port raid by H8K2 Emily from (36,53) on Ketapang (39,41) owner 4: damaged HMS Renown (Queen Elizabeth-class Battleship) 16
+[550412.875] turn 104 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (36,53) on Akyab (22,62) owner 2: intercepted none 0
+[550412.875] turn 104 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Akyab (22,62) owner 2: miss F6F Hellcat 0
+[550412.938] turn 104 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: damaged HMS Renown (Queen Elizabeth-class Battleship) 15
+[550412.938] turn 104 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: miss USS Cleveland (Cruiser I) 0
+[550412.938] turn 104 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: intercepted none 0
+[550412.938] turn 104 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged USS Illinois (South Dakota-class Battleship) 25
+[550424.938] turn 104 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: destroyed Ki-61 Tony 50
+[550424.938] turn 104 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: miss IJN Sagami (Yamato-class Battleship) 0
+[550424.938] turn 104 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: miss 3 Kuchikukantai (Destroyer I) 0
+[550424.938] turn 104 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550424.938] turn 104 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Atago (Cruiser I) 13
+[550424.938] turn 104 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged IJN Sagami (Yamato-class Battleship) 18
+[550424.938] turn 104 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550424.938] turn 104 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: damaged Thor (Hilfskreuzer) 18
+[550424.938] turn 104 player 1 port raid by SB2C Helldiver from (72,58) on Guam (71,55) owner 0: intercepted none 0
+[550425.875] turn 104 player 1 port raid by TBF Avenger from (91,62) on Wake (92,61) owner 0: damaged 51 Kuchikukantai (Destroyer II) 18
+[550425.875] turn 104 player 1 port raid by SB2C Helldiver from (91,62) on Wake (92,61) owner 0: damaged 51 Kuchikukantai (Destroyer II) 16
+[550425.875] turn 104 player 1 port raid by SB2C Helldiver from (91,62) on Wake (92,61) owner 0: damaged 51 Kuchikukantai (Destroyer II) 25
+[550425.875] turn 104 player 1 port raid by SB2C Helldiver from (91,62) on Wake (92,61) owner 0: sunk 51 Kuchikukantai (Destroyer II) 8
+[550431.375] turn 104 player 2 hangar raid by Liberator from (17,63) on Mandalay (27,63) owner 0: destroyed Kamikaze 64
+[550436.188] turn 104 player 3 hangar raid by Bomber I from (33,84) on Sian (37,77) owner 0: intercepted none 0
+[550436.188] turn 104 player 3 hangar raid by Bomber I from (27,78) on Sian (37,77) owner 0: intercepted none 0
+[550440.500] turn 104 player 0 raid totals: raids 7 (sunk 0 destroyed 0 damaged 3 miss 2 intercepted 2 no target 0), carrier planes flying from land 22
+[550440.500] turn 104 player 1 raid totals: raids 13 (sunk 1 destroyed 1 damaged 6 miss 2 intercepted 3 no target 0), carrier planes flying from land 16
+[550440.500] turn 104 player 2 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 5
+[550440.500] turn 104 player 3 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 0
+[550440.500] turn 104 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550442.688] turn 105 player 0 port raid by H8K2 Emily from (36,53) on Ketapang (39,41) owner 4: sunk USS Illinois (South Dakota-class Battleship) 14
+[550442.688] turn 105 player 0 hangar raid by 62nd Heavy Bombardment Regiment (Ki-21 Sally) from (34,50) on Akyab (22,62) owner 2: intercepted none 0
+[550442.688] turn 105 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: intercepted none 0
+[550442.688] turn 105 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: miss 6th Destroyer Flotilla (Destroyer I) 0
+[550442.688] turn 105 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged HMS Renown (Queen Elizabeth-class Battleship) 13
+[550442.688] turn 105 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: sunk HMS Renown (Queen Elizabeth-class Battleship) 5
+[550462.188] turn 105 player 1 port raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Sibu (41,45) owner 0: intercepted none 0
+[550462.188] turn 105 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: miss H8K2 Emily 0
+[550462.188] turn 105 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: sunk Thor (Hilfskreuzer) 9
+[550462.188] turn 105 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: damaged Submarine I 24
+[550462.188] turn 105 player 1 port raid by TBF Avenger from (72,58) on Guam (71,55) owner 0: sunk Submarine I 27
+[550468.750] turn 105 player 2 hangar raid by Vickers Wellington from (21,67) on Mandalay (27,63) owner 0: intercepted none 0
+[550468.750] turn 105 player 2 hangar raid by Liberator from (17,63) on Mandalay (27,63) owner 0: destroyed A6M5 Zero 93
+[550483.500] turn 105 player 0 raid totals: raids 6 (sunk 2 destroyed 0 damaged 1 miss 1 intercepted 2 no target 0), carrier planes flying from land 20
+[550483.500] turn 105 player 1 raid totals: raids 5 (sunk 2 destroyed 0 damaged 1 miss 1 intercepted 1 no target 0), carrier planes flying from land 16
+[550483.500] turn 105 player 2 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 6
+[550483.500] turn 105 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550485.250] turn 106 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: damaged USS Cleveland (Cruiser I) 23
+[550485.250] turn 106 player 0 port raid by D3A Val from (33,40) on Ketapang (39,41) owner 4: miss USS Cleveland (Cruiser I) 0
+[550485.250] turn 106 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: sunk USS Cleveland (Cruiser I) 11
+[550485.250] turn 106 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged 6th Destroyer Flotilla (Destroyer I) 28
+[550485.250] turn 106 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: sunk 6th Destroyer Flotilla (Destroyer I) 21
+[550485.250] turn 106 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 48
+[550485.250] turn 106 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Spitfire 0
+[550485.250] turn 106 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550485.250] turn 106 player 0 hangar raid by Ki-43 Oscar from (37,77) on Baiyu (29,71) owner 3: damaged P-40 Warhawk 40
+[550501.063] turn 106 player 1 hangar raid by F4F Wildcat from (23,69) on Mandalay (27,63) owner 0: intercepted none 0
+[550501.063] turn 106 player 1 hangar raid by F6F Hellcat from (23,65) on Mandalay (27,63) owner 0: destroyed H8K2 Emily 100
+[550513.063] turn 106 player 2 hangar raid by Liberator from (17,63) on Mandalay (27,63) owner 0: destroyed A6M5 Zero 100
+[550525.750] turn 106 player 0 raid totals: raids 9 (sunk 2 destroyed 0 damaged 4 miss 2 intercepted 1 no target 0), carrier planes flying from land 23
+[550525.750] turn 106 player 1 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 16
+[550525.750] turn 106 player 2 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550525.750] turn 106 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550526.188] turn 107 player 0 hangar raid by Ruot NAB (G4M Betty) from (41,72) on Kengtung (30,64) owner 2: damaged Vickers Wellington 29
+[550527.563] turn 107 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Spitfire 0
+[550527.563] turn 107 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 40
+[550527.563] turn 107 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 11
+[550527.563] turn 107 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Spitfire 0
+[550547.813] turn 107 player 0 raid totals: raids 5 (sunk 0 destroyed 0 damaged 3 miss 2 intercepted 0 no target 0), carrier planes flying from land 22
+[550547.813] turn 107 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[550547.813] turn 107 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550547.813] turn 107 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550548.063] turn 108 player 0 hangar raid by Kanoya Naval Air Group (Det) (G4M Betty) from (39,71) on Baiyu (29,71) owner 3: intercepted none 0
+[550548.063] turn 108 player 0 hangar raid by Kanoya Naval Air Group (G4M Betty) from (40,82) on Baiyu (29,71) owner 3: intercepted none 0
+[550548.750] turn 108 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: sunk HMS Duke of York (King George V-class Battleship) 20
+[550548.750] turn 108 player 0 port raid by B5N2 Kate from (27,46) on Port Blair (22,53) owner 2: sunk Submarine I 52
+[550549.563] turn 108 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 48
+[550549.563] turn 108 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 12
+[550549.563] turn 108 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: intercepted none 0
+[550549.563] turn 108 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: destroyed Supermarine Spitfire 52
+[550549.563] turn 108 player 0 hangar raid by 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) on Baiyu (29,71) owner 3: intercepted none 0
+[550549.563] turn 108 player 0 hangar raid by Ki-43 Oscar from (37,77) on Baiyu (29,71) owner 3: intercepted none 0
+[550568.750] turn 108 player 0 raid totals: raids 10 (sunk 2 destroyed 1 damaged 2 miss 0 intercepted 5 no target 0), carrier planes flying from land 21
+[550568.750] turn 108 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[550568.750] turn 108 player 2 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 6
+[550568.750] turn 108 player 5 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550569.750] turn 109 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: damaged Supermarine Spitfire 12
+[550569.750] turn 109 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Spitfire 0
+[550569.750] turn 109 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: miss Supermarine Spitfire 0
+[550569.750] turn 109 player 0 hangar raid by A6M2 Zero from (27,46) on Port Blair (22,53) owner 2: destroyed Supermarine Spitfire 1
+[550577.750] turn 109 player 1 hangar raid by SB2C Helldiver from (47,80) on Taiyuan (40,82) owner 0: intercepted none 0
+[550577.750] turn 109 player 1 hangar raid by SB2C Helldiver from (47,80) on Taiyuan (40,82) owner 0: damaged Kanoya Naval Air Group (G4M Betty) 49
+[550578.063] turn 109 player 1 hangar raid by 30th Bombardment Group (B-25 Mitchell) from (25,68) on Mandalay (27,63) owner 0: intercepted none 0
+[550582.938] turn 109 player 2 hangar raid by Vickers Wellington from (21,67) on Mandalay (27,63) owner 0: intercepted none 0
+[550582.938] turn 109 player 2 hangar raid by Vickers Wellington from (17,63) on Mandalay (27,63) owner 0: destroyed Genzan Naval Air Group (G4M Betty) 82
+[550594.250] turn 109 player 5 hangar raid by Pe-2 from (60,87) on Pyongyang (54,82) owner 0: damaged D3A Val 54
+[550598.063] turn 109 player 5 hangar raid by Bomber II from (52,99) on Pyongyang (54,82) owner 0: intercepted none 0
+[550598.063] turn 109 player 5 hangar raid by Bomber II from (52,99) on Pyongyang (54,82) owner 0: damaged Kamikaze 27
+[550613.188] turn 109 player 0 raid totals: raids 4 (sunk 0 destroyed 1 damaged 1 miss 2 intercepted 0 no target 0), carrier planes flying from land 21
+[550613.188] turn 109 player 1 raid totals: raids 3 (sunk 0 destroyed 0 damaged 1 miss 0 intercepted 2 no target 0), carrier planes flying from land 16
+[550613.188] turn 109 player 2 raid totals: raids 2 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 7
+[550613.188] turn 109 player 5 raid totals: raids 3 (sunk 0 destroyed 0 damaged 2 miss 0 intercepted 1 no target 0), carrier planes flying from land 3
+[550614.375] turn 110 player 0 hangar raid by A6M5 Zero from (27,46) on Port Blair (22,53) owner 2: destroyed Fairey Fulmar 100
+[550625.750] turn 110 player 1 hangar raid by 39th Heavy Bombardment Group (B-17 Flying Fortress) from (53,44) on Soerabaja (42,35) owner 0: intercepted none 0
+[550635.375] turn 110 player 2 hangar raid by Vickers Wellington from (27,66) on Mandalay (27,63) owner 0: intercepted none 0
+[550635.375] turn 110 player 2 hangar raid by Vickers Wellington from (17,63) on Mandalay (27,63) owner 0: intercepted none 0
+[550646.125] turn 110 player 5 hangar raid by Bomber II from (52,99) on Pyongyang (54,82) owner 0: destroyed D3A Val 46
+[550658.750] turn 110 player 0 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 19
+[550658.750] turn 110 player 1 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 16
+[550658.750] turn 110 player 2 raid totals: raids 2 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 2 no target 0), carrier planes flying from land 6
+[550658.750] turn 110 player 5 raid totals: raids 1 (sunk 0 destroyed 1 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 3
+[550659.313] turn 111 player 0 port raid by H8K2 Emily from (42,35) on Ketapang (39,41) owner 4: damaged South Dakota-class Battleship 13
+[550659.313] turn 111 player 0 port raid by A6M2 Zero from (33,40) on Ketapang (39,41) owner 4: miss South Dakota-class Battleship 0
+[550659.313] turn 111 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged South Dakota-class Battleship 19
+[550659.313] turn 111 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: damaged South Dakota-class Battleship 14
+[550659.313] turn 111 player 0 port raid by B5N2 Kate from (27,46) on Ketapang (39,41) owner 4: miss South Dakota-class Battleship 0
+[550672.875] turn 111 player 2 hangar raid by Vickers Wellington from (17,63) on Mandalay (27,63) owner 0: intercepted none 0
+[550684.125] turn 111 player 5 hangar raid by Bomber II from (60,87) on TOKYO (66,78) owner 0: damaged D4Y Judy 28
+[550684.125] turn 111 player 5 hangar raid by Bomber II from (60,87) on TOKYO (66,78) owner 0: miss D4Y Judy 0
+[550705.438] turn 111 player 0 raid totals: raids 5 (sunk 0 destroyed 0 damaged 3 miss 2 intercepted 0 no target 0), carrier planes flying from land 17
+[550705.438] turn 111 player 1 raid totals: raids 0 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 0 no target 0), carrier planes flying from land 16
+[550705.438] turn 111 player 2 raid totals: raids 1 (sunk 0 destroyed 0 damaged 0 miss 0 intercepted 1 no target 0), carrier planes flying from land 6
+[550705.438] turn 111 player 5 raid totals: raids 2 (sunk 0 destroyed 0 damaged 1 miss 1 intercepted 0 no target 0), carrier planes flying from land 3

@@ -1,0 +1,385 @@
+[549532.875] turn 57 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549541.000] turn 58 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549551.000] turn 59 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549552.438] turn 59 player 1 city Samoa units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 13 mission -1 (-1,-1) activity 1
+[549564.938] turn 60 player 1 city Samoa units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549565.250] turn 60 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549595.125] turn 62 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549595.438] turn 62 player 1 city Samoa units 13 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 13 mission -1 (-1,-1) activity 1
+[549608.438] turn 63 player 1 city Samoa units 13 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549608.750] turn 63 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549623.438] turn 64 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549625.875] turn 64 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 12 mission -1 (-1,-1) activity 1
+[549632.938] turn 65 player 0 city Wuhan units 16 areaAI 2 landWar 1 ready 1 (need 8) target none dist -1 warPlans 3 | did moved now 42,71 groupUnits 16 mission -1 (-1,-1) activity 0
+[549634.563] turn 65 player 0 city TOKYO units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 12 mission -1 (-1,-1) activity 1
+[549639.000] turn 65 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549645.313] turn 66 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[549649.563] turn 66 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549650.125] turn 66 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 12 mission -1 (-1,-1) activity 1
+[549650.688] turn 66 player 1 crowded: 2 units over capacity, 2 gold | Samoa 13/11
+[549655.813] turn 67 player 0 city TOKYO units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 12 mission -1 (-1,-1) activity 1
+[549658.063] turn 67 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[549658.313] turn 67 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
+[549665.188] turn 67 player 1 city Samoa units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[549665.750] turn 67 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 13 mission -1 (-1,-1) activity 1
+[549666.313] turn 67 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[549666.563] turn 67 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[549666.875] turn 67 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549667.125] turn 67 player 1 city Samoa units 15 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 15 mission -1 (-1,-1) activity 1
+[549667.500] turn 67 player 1 city Samoa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 16 mission -1 (-1,-1) activity 1
+[549667.938] turn 67 player 1 crowded: 2 units over capacity, 2 gold | Samoa 13/11
+[549673.438] turn 68 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[549674.250] turn 68 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
+[549677.313] turn 68 player 1 city Samoa units 16 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 16 mission -1 (-1,-1) activity 1
+[549677.625] turn 68 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[549679.000] turn 68 player 1 city Samoa units 18 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 18 mission -1 (-1,-1) activity 1
+[549679.625] turn 68 player 1 city Samoa units 19 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 19 mission -1 (-1,-1) activity 1
+[549679.750] turn 68 player 1 crowded: 2 units over capacity, 2 gold | Samoa 13/11
+[549690.250] turn 69 player 0 city TOKYO units 16 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 16 mission -1 (-1,-1) activity 1
+[549694.500] turn 69 player 1 city Samoa units 19 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549695.125] turn 69 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[549695.438] turn 69 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[549695.750] turn 69 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[549696.063] turn 69 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549696.063] turn 69 player 1 city Samoa units 17 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[549703.500] turn 70 player 0 city TOKYO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did moved now 63,76 groupUnits 1 mission -1 (-1,-1) activity 0
+[549703.813] turn 70 player 0 city TOKYO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 16 mission -1 (-1,-1) activity 1
+[549706.938] turn 70 player 0 city TOKYO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 17 mission -1 (-1,-1) activity 1
+[549713.563] turn 70 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549713.875] turn 70 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[549714.688] turn 70 player 1 city Samoa units 17 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[549715.000] turn 70 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[549726.875] turn 71 player 0 city TOKYO units 17 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 17 mission -1 (-1,-1) activity 1
+[549738.750] turn 71 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549738.875] turn 71 player 1 city Samoa units 17 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[549739.000] turn 71 player 1 crowded: 5 units over capacity, 5 gold | Samoa 16/11
+[549743.500] turn 72 player 0 city TOKYO units 18 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 18 mission -1 (-1,-1) activity 1
+[549744.125] turn 72 player 0 city TOKYO units 24 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 24 mission -1 (-1,-1) activity 1
+[549745.688] turn 72 player 0 city TOKYO units 25 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 25 mission -1 (-1,-1) activity 1
+[549750.438] turn 72 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[549750.438] turn 72 player 1 city Samoa units 17 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[549750.750] turn 72 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549751.125] turn 72 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[549751.250] turn 72 player 1 crowded: 7 units over capacity, 7 gold | Samoa 18/11
+[549759.375] turn 73 player 0 city TOKYO units 24 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did split now 66,78 groupUnits 1 mission -1 (-1,-1) activity 2
+[549760.500] turn 73 player 0 city TOKYO units 23 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 23 mission -1 (-1,-1) activity 1
+[549769.438] turn 73 player 1 city Samoa units 18 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 18 mission -1 (-1,-1) activity 1
+[549769.750] turn 73 player 1 city Samoa units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 19 mission -1 (-1,-1) activity 1
+[549770.438] turn 73 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549770.750] turn 73 player 1 city Samoa units 20 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 20 mission -1 (-1,-1) activity 1
+[549771.125] turn 73 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[549771.875] turn 73 player 1 crowded: 8 units over capacity, 8 gold | Samoa 19/11
+[549780.375] turn 74 player 0 city TOKYO units 22 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 22 mission -1 (-1,-1) activity 1
+[549785.188] turn 74 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[549786.250] turn 74 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549788.375] turn 74 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549789.313] turn 74 player 1 crowded: 9 units over capacity, 9 gold | Samoa 20/11
+[549794.313] turn 75 player 0 city TOKYO units 22 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 22 mission -1 (-1,-1) activity 1
+[549796.125] turn 75 player 0 city TOKYO units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 23 mission -1 (-1,-1) activity 1
+[549800.563] turn 75 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[549800.563] turn 75 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[549803.875] turn 75 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[549803.938] turn 75 player 1 crowded: 9 units over capacity, 9 gold | Samoa 20/11
+[549818.313] turn 76 player 0 city TOKYO units 22 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 22 mission -1 (-1,-1) activity 1
+[549819.813] turn 76 player 0 city TOKYO units 23 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 23 mission -1 (-1,-1) activity 1
+[549821.750] turn 76 player 0 city TOKYO units 24 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 24 mission -1 (-1,-1) activity 1
+[549822.125] turn 76 player 0 city TOKYO units 25 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 25 mission -1 (-1,-1) activity 1
+[549823.813] turn 76 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[549824.938] turn 76 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[549826.125] turn 76 player 1 crowded: 9 units over capacity, 9 gold | Samoa 20/11
+[549832.438] turn 77 player 0 city TOKYO units 24 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did moved now 63,76 groupUnits 1 mission -1 (-1,-1) activity 0
+[549834.188] turn 77 player 0 city TOKYO units 23 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 23 mission -1 (-1,-1) activity 1
+[549843.250] turn 77 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[549845.500] turn 77 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549846.500] turn 77 player 1 crowded: 13 units over capacity, 13 gold | Samoa 24/11
+[549857.938] turn 78 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[549868.063] turn 78 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[549870.500] turn 78 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[549871.500] turn 78 player 1 crowded: 13 units over capacity, 13 gold | Samoa 24/11
+[549879.000] turn 79 player 0 city TOKYO units 28 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did split now 66,78 groupUnits 1 mission -1 (-1,-1) activity 2
+[549881.875] turn 79 player 0 city TOKYO units 27 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 27 mission -1 (-1,-1) activity 1
+[549883.250] turn 79 player 0 city TOKYO units 28 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 28 mission -1 (-1,-1) activity 1
+[549885.125] turn 79 player 1 city Samoa units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549886.625] turn 79 player 1 city Samoa units 19 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549887.938] turn 79 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[549887.938] turn 79 player 1 city Samoa units 17 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549888.750] turn 79 player 1 city Samoa units 15 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 112,30 groupUnits 1 mission -1 (-1,-1) activity 2
+[549889.188] turn 79 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549889.438] turn 79 player 1 crowded: 6 units over capacity, 6 gold | Samoa 17/11
+[549899.000] turn 80 player 0 city TOKYO units 27 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 27 mission -1 (-1,-1) activity 1
+[549900.375] turn 80 player 0 city TOKYO units 28 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 28 mission -1 (-1,-1) activity 1
+[549909.125] turn 80 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[549909.375] turn 80 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549911.500] turn 80 player 1 crowded: 7 units over capacity, 7 gold | GUADALCANAL 10/9, Samoa 17/11
+[549919.813] turn 81 player 0 city TOKYO units 27 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 27 mission -1 (-1,-1) activity 1
+[549923.188] turn 81 player 0 crowded: 4 units over capacity, 4 gold | TOKYO 25/21
+[549928.063] turn 81 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[549928.063] turn 81 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549928.500] turn 81 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549929.125] turn 81 player 1 crowded: 8 units over capacity, 8 gold | GUADALCANAL 11/9, Samoa 17/11
+[549942.938] turn 82 player 0 city TOKYO units 26 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 26 mission -1 (-1,-1) activity 1
+[549943.188] turn 82 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[549945.563] turn 82 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 28/22
+[549949.313] turn 82 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[549949.313] turn 82 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549949.813] turn 82 player 1 crowded: 8 units over capacity, 8 gold | GUADALCANAL 11/9, Samoa 17/11
+[549962.250] turn 83 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[549964.063] turn 83 player 0 crowded: 8 units over capacity, 8 gold | TOKYO 30/22
+[549968.500] turn 83 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did moved now 158,90 groupUnits 2 mission 2 (1,4382765) activity 6
+[549968.750] turn 83 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549968.750] turn 83 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549969.063] turn 83 player 1 crowded: 8 units over capacity, 8 gold | GUADALCANAL 11/9, Samoa 17/11
+[549976.563] turn 84 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[549980.438] turn 84 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 29/23
+[549983.625] turn 84 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[549983.625] turn 84 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549983.813] turn 84 player 1 crowded: 8 units over capacity, 8 gold | GUADALCANAL 11/9, Samoa 17/11
+[549990.688] turn 85 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[549994.500] turn 85 player 0 crowded: 7 units over capacity, 7 gold | TOKYO 30/23
+[549996.625] turn 85 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did moved now 157,89 groupUnits 2 mission -1 (-1,-1) activity 0
+[549997.250] turn 85 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[549997.250] turn 85 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[549997.750] turn 85 player 1 crowded: 7 units over capacity, 7 gold | GUADALCANAL 10/9, Samoa 17/11
+[550003.438] turn 86 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[550005.813] turn 86 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 32 mission -1 (-1,-1) activity 1
+[550006.063] turn 86 player 0 city TOKYO units 33 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 33 mission -1 (-1,-1) activity 1
+[550007.875] turn 86 player 0 crowded: 9 units over capacity, 9 gold | TOKYO 33/24
+[550010.875] turn 86 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[550011.188] turn 86 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[550011.438] turn 86 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[550011.438] turn 86 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550011.750] turn 86 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[550012.250] turn 86 player 1 crowded: 6 units over capacity, 6 gold | Samoa 17/11
+[550019.688] turn 87 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 32 mission -1 (-1,-1) activity 1
+[550022.500] turn 87 player 0 crowded: 8 units over capacity, 8 gold | TOKYO 32/24
+[550024.375] turn 87 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[550024.375] turn 87 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550024.500] turn 87 player 1 crowded: 6 units over capacity, 6 gold | Samoa 17/11
+[550033.813] turn 88 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[550035.625] turn 88 player 0 crowded: 8 units over capacity, 8 gold | TOKYO 32/24
+[550038.688] turn 88 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[550039.063] turn 88 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[550039.063] turn 88 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550039.375] turn 88 player 1 crowded: 6 units over capacity, 6 gold | Samoa 17/11
+[550047.500] turn 89 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[550049.000] turn 89 player 0 crowded: 7 units over capacity, 7 gold | TOKYO 32/25
+[550055.438] turn 89 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[550055.438] turn 89 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550056.625] turn 89 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[550056.750] turn 89 player 1 crowded: 7 units over capacity, 7 gold | Samoa 18/11
+[550066.188] turn 90 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 32 mission -1 (-1,-1) activity 1
+[550067.438] turn 90 player 0 crowded: 8 units over capacity, 8 gold | TOKYO 33/25
+[550069.938] turn 90 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[550070.250] turn 90 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[550070.563] turn 90 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[550070.938] turn 90 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[550070.938] turn 90 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550072.563] turn 90 player 1 crowded: 8 units over capacity, 8 gold | Samoa 19/11
+[550074.375] turn 90 player 2 city Weipa units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[550082.313] turn 91 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did moved now 59,77 groupUnits 1 mission -1 (-1,-1) activity 0
+[550082.625] turn 91 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[550085.313] turn 91 player 0 crowded: 7 units over capacity, 7 gold | TOKYO 32/25
+[550094.000] turn 91 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[550094.313] turn 91 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[550094.688] turn 91 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[550094.688] turn 91 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550094.875] turn 91 player 1 crowded: 10 units over capacity, 10 gold | GUADALCANAL 10/9, Samoa 20/11
+[550100.063] turn 91 player 2 city Weipa units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[550111.438] turn 92 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[550114.125] turn 92 player 0 crowded: 7 units over capacity, 7 gold | TOKYO 32/25
+[550119.063] turn 92 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[550119.438] turn 92 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550119.875] turn 92 player 1 crowded: 10 units over capacity, 10 gold | GUADALCANAL 10/9, Samoa 20/11
+[550121.375] turn 92 player 2 city Weipa units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[550129.125] turn 93 player 0 city Wuhan units 17 areaAI 2 landWar 1 ready 1 (need 7) target CALCUTTA dist 24 warPlans 3 | did moved now 41,70 groupUnits 17 mission -1 (-1,-1) activity 0
+[550129.750] turn 93 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[550130.188] turn 93 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[550134.688] turn 93 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550138.063] turn 93 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[550138.438] turn 93 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[550138.438] turn 93 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550139.625] turn 93 player 1 crowded: 10 units over capacity, 10 gold | GUADALCANAL 10/9, Samoa 20/11
+[550140.375] turn 93 player 2 city Weipa units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[550149.875] turn 94 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[550154.938] turn 94 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550161.688] turn 94 player 1 city SAN FRANCISCO units 30 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 30 mission -1 (-1,-1) activity 1
+[550161.688] turn 94 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550161.813] turn 94 player 1 crowded: 11 units over capacity, 11 gold | GUADALCANAL 11/9, Samoa 20/11
+[550166.938] turn 94 player 2 city Weipa units 12 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 12 mission -1 (-1,-1) activity 1
+[550167.625] turn 94 player 2 city Weipa units 13 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 13 mission -1 (-1,-1) activity 1
+[550179.625] turn 95 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[550180.000] turn 95 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[550183.750] turn 95 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550188.063] turn 95 player 1 city SAN FRANCISCO units 30 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[550188.500] turn 95 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 28 mission -1 (-1,-1) activity 1
+[550188.938] turn 95 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[550188.938] turn 95 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550190.250] turn 95 player 1 crowded: 9 units over capacity, 9 gold | Samoa 20/11
+[550191.688] turn 95 player 2 city Weipa units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550193.875] turn 95 player 2 crowded: 1 units over capacity, 1 gold | Weipa 17/16
+[550208.188] turn 96 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 30 mission -1 (-1,-1) activity 1
+[550208.563] turn 96 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[550212.375] turn 96 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550221.625] turn 96 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[550222.000] turn 96 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 28 mission -1 (-1,-1) activity 1
+[550222.000] turn 96 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550223.188] turn 96 player 1 crowded: 9 units over capacity, 9 gold | Samoa 20/11
+[550225.438] turn 96 player 2 city Weipa units 14 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550235.875] turn 97 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[550236.313] turn 97 player 0 city Canton units 15 areaAI 2 landWar 1 ready 1 (need 6) target CALCUTTA dist 25 warPlans 3 | did split now 42,66 groupUnits 1 mission -1 (-1,-1) activity 3
+[550236.313] turn 97 player 0 city Canton units 13 areaAI 2 landWar 1 ready 1 (need 5) target CALCUTTA dist 25 warPlans 3 | did moved now 38,70 groupUnits 13 mission -1 (-1,-1) activity 0
+[550238.313] turn 97 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550243.188] turn 97 player 1 city SAN FRANCISCO units 31 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 31 mission -1 (-1,-1) activity 1
+[550243.625] turn 97 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[550243.625] turn 97 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550244.500] turn 97 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[550245.000] turn 97 player 1 crowded: 12 units over capacity, 12 gold | Samoa 21/11, Johnston 12/10
+[550252.563] turn 97 player 2 city Weipa units 17 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 17 mission -1 (-1,-1) activity 1
+[550258.438] turn 98 player 0 city Nanning units 12 areaAI 2 landWar 1 ready 1 (need 7) target CALCUTTA dist 21 warPlans 3 | did moved now 37,66 groupUnits 10 mission -1 (-1,-1) activity 0
+[550260.438] turn 98 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[550260.813] turn 98 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 32 mission -1 (-1,-1) activity 1
+[550261.250] turn 98 player 0 city TOKYO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 33 mission -1 (-1,-1) activity 1
+[550262.563] turn 98 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550268.875] turn 98 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[550269.313] turn 98 player 1 city SAN FRANCISCO units 34 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 34 mission -1 (-1,-1) activity 1
+[550270.938] turn 98 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[550271.375] turn 98 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550272.875] turn 98 player 1 crowded: 13 units over capacity, 13 gold | Samoa 21/11, Johnston 13/10
+[550275.750] turn 98 player 2 city Weipa units 19 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 19 mission -1 (-1,-1) activity 1
+[550277.000] turn 98 player 2 city Vancouver units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 12 mission -1 (-1,-1) activity 1
+[550277.438] turn 98 player 2 city Weipa units 20 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did rested now 69,30 groupUnits 20 mission -1 (-1,-1) activity 1
+[550279.125] turn 98 player 2 crowded: 1 units over capacity, 1 gold | Weipa 17/16
+[550291.813] turn 99 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 32 mission -1 (-1,-1) activity 1
+[550294.875] turn 99 player 0 crowded: 6 units over capacity, 6 gold | TOKYO 32/26
+[550300.500] turn 99 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[550301.063] turn 99 player 1 city SAN FRANCISCO units 36 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 36 mission -1 (-1,-1) activity 1
+[550301.625] turn 99 player 1 city SAN FRANCISCO units 40 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 40 mission -1 (-1,-1) activity 1
+[550301.625] turn 99 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550302.688] turn 99 player 1 crowded: 14 units over capacity, 14 gold | Samoa 21/11, Johnston 13/10, SAN FRANCISCO 31/30
+[550303.938] turn 99 player 2 city Weipa units 20 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 20 mission -1 (-1,-1) activity 1
+[550304.438] turn 99 player 2 city Vancouver units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 12 mission -1 (-1,-1) activity 1
+[550305.188] turn 99 player 2 crowded: 2 units over capacity, 2 gold | Weipa 18/16
+[550313.813] turn 100 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 32 mission -1 (-1,-1) activity 1
+[550314.313] turn 100 player 0 city TOKYO units 35 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 35 mission -1 (-1,-1) activity 1
+[550316.438] turn 100 player 0 crowded: 9 units over capacity, 9 gold | TOKYO 31/22
+[550321.625] turn 100 player 1 city SAN FRANCISCO units 39 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 39 mission -1 (-1,-1) activity 1
+[550322.563] turn 100 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550323.750] turn 100 player 1 crowded: 16 units over capacity, 16 gold | Samoa 22/11, Johnston 13/10, SAN FRANCISCO 32/30
+[550325.688] turn 100 player 2 city Weipa units 21 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[550325.688] turn 100 player 2 city Vancouver units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 12 mission -1 (-1,-1) activity 1
+[550326.375] turn 100 player 2 crowded: 3 units over capacity, 3 gold | Weipa 19/16
+[550336.125] turn 101 player 0 city TOKYO units 34 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did moved now 69,87 groupUnits 1 mission 2 (0,12484672) activity 6
+[550336.563] turn 101 player 0 city TOKYO units 33 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 33 mission -1 (-1,-1) activity 1
+[550337.063] turn 101 player 0 city TOKYO units 34 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 34 mission -1 (-1,-1) activity 1
+[550337.500] turn 101 player 0 city TOKYO units 35 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 35 mission -1 (-1,-1) activity 1
+[550340.875] turn 101 player 0 crowded: 8 units over capacity, 8 gold | TOKYO 31/23
+[550350.313] turn 101 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[550352.813] turn 101 player 1 city SAN FRANCISCO units 39 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 39 mission -1 (-1,-1) activity 1
+[550352.813] turn 101 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550354.688] turn 101 player 1 crowded: 16 units over capacity, 16 gold | Samoa 23/11, Johnston 13/10, SAN FRANCISCO 31/30
+[550359.375] turn 101 player 2 city Weipa units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 23 mission -1 (-1,-1) activity 1
+[550359.375] turn 101 player 2 city Vancouver units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 12 mission -1 (-1,-1) activity 1
+[550360.500] turn 101 player 2 crowded: 4 units over capacity, 4 gold | Weipa 20/16
+[550369.375] turn 102 player 0 city TOKYO units 34 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did moved now 63,76 groupUnits 1 mission -1 (-1,-1) activity 0
+[550369.875] turn 102 player 0 city TOKYO units 33 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 33 mission -1 (-1,-1) activity 1
+[550374.438] turn 102 player 0 crowded: 8 units over capacity, 8 gold | TOKYO 31/23
+[550378.500] turn 102 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[550379.063] turn 102 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[550379.563] turn 102 player 1 city SAN FRANCISCO units 39 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 39 mission -1 (-1,-1) activity 1
+[550380.313] turn 102 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550381.125] turn 102 player 1 crowded: 23 units over capacity, 23 gold | Samoa 24/11, Johnston 13/10, SAN FRANCISCO 37/30
+[550383.063] turn 102 player 2 city Weipa units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 23 mission -1 (-1,-1) activity 1
+[550384.063] turn 102 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[550387.875] turn 102 player 2 crowded: 7 units over capacity, 7 gold | Weipa 23/16
+[550399.688] turn 103 player 0 city TOKYO units 32 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did moved now 63,76 groupUnits 1 mission -1 (-1,-1) activity 0
+[550400.188] turn 103 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 31 mission -1 (-1,-1) activity 1
+[550403.375] turn 103 player 0 crowded: 7 units over capacity, 7 gold | TOKYO 31/24
+[550405.438] turn 103 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[550405.938] turn 103 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[550405.938] turn 103 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550406.250] turn 103 player 1 crowded: 27 units over capacity, 27 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 40/30
+[550408.625] turn 103 player 2 city Weipa units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did moved now 75,22 groupUnits 1 mission 2 (2,6324631) activity 6
+[550409.125] turn 103 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 22 mission -1 (-1,-1) activity 1
+[550409.125] turn 103 player 2 city Vancouver units 14 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 14 mission -1 (-1,-1) activity 1
+[550410.125] turn 103 player 2 crowded: 9 units over capacity, 9 gold | Weipa 25/16
+[550422.938] turn 104 player 0 crowded: 5 units over capacity, 5 gold | TOKYO 29/24
+[550428.563] turn 104 player 1 city SAN FRANCISCO units 37 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 37 mission -1 (-1,-1) activity 1
+[550429.125] turn 104 player 1 city SAN FRANCISCO units 37 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did rested now 158,80 groupUnits 37 mission -1 (-1,-1) activity 1
+[550430.688] turn 104 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550430.813] turn 104 player 1 crowded: 27 units over capacity, 27 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 40/30
+[550432.875] turn 104 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did moved now 64,24 groupUnits 1 mission 2 (2,6390125) activity 6
+[550433.438] turn 104 player 2 city Weipa units 21 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 21 mission -1 (-1,-1) activity 1
+[550433.938] turn 104 player 2 city Vancouver units 15 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 15 mission -1 (-1,-1) activity 1
+[550434.625] turn 104 player 2 city Vancouver units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 16 mission -1 (-1,-1) activity 1
+[550435.125] turn 104 player 2 city Vancouver units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 17 mission -1 (-1,-1) activity 1
+[550436.063] turn 104 player 2 crowded: 8 units over capacity, 8 gold | Weipa 24/16
+[550461.688] turn 105 player 0 crowded: 4 units over capacity, 4 gold | TOKYO 28/24
+[550465.688] turn 105 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[550466.250] turn 105 player 1 city SAN FRANCISCO units 36 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 36 mission -1 (-1,-1) activity 1
+[550466.813] turn 105 player 1 city SAN FRANCISCO units 37 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 37 mission -1 (-1,-1) activity 1
+[550467.375] turn 105 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 38 mission -1 (-1,-1) activity 1
+[550467.938] turn 105 player 1 city SAN FRANCISCO units 39 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 39 mission -1 (-1,-1) activity 1
+[550467.938] turn 105 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550468.063] turn 105 player 1 crowded: 26 units over capacity, 26 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 39/30
+[550470.125] turn 105 player 2 city Weipa units 21 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did moved now 75,22 groupUnits 1 mission 2 (2,6480264) activity 6
+[550472.625] turn 105 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 22 mission -1 (-1,-1) activity 1
+[550473.125] turn 105 player 2 city Vancouver units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 18 mission -1 (-1,-1) activity 1
+[550475.813] turn 105 player 2 crowded: 8 units over capacity, 8 gold | Weipa 24/16
+[550489.375] turn 106 player 0 city TOKYO units 31 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did split now 66,78 groupUnits 1 mission -1 (-1,-1) activity 2
+[550490.125] turn 106 player 0 city TOKYO units 30 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did moved now 57,75 groupUnits 1 mission -1 (-1,-1) activity 0
+[550490.688] turn 106 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[550494.375] turn 106 player 0 crowded: 4 units over capacity, 4 gold | TOKYO 28/24
+[550507.188] turn 106 player 1 city SAN FRANCISCO units 38 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did moved now 162,77 groupUnits 2 mission -1 (-1,-1) activity 0
+[550507.813] turn 106 player 1 city SAN FRANCISCO units 35 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 35 mission -1 (-1,-1) activity 1
+[550509.313] turn 106 player 1 city SAN FRANCISCO units 36 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 36 mission -1 (-1,-1) activity 1
+[550509.313] turn 106 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550511.250] turn 106 player 1 crowded: 29 units over capacity, 29 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 42/30
+[550519.250] turn 106 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 22 mission -1 (-1,-1) activity 1
+[550519.813] turn 106 player 2 city Vancouver units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 19 mission -1 (-1,-1) activity 1
+[550521.125] turn 106 player 2 crowded: 11 units over capacity, 11 gold | Weipa 27/16
+[550532.250] turn 107 player 0 crowded: 3 units over capacity, 3 gold | TOKYO 27/24
+[550535.500] turn 107 player 1 city SAN FRANCISCO units 36 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[550536.188] turn 107 player 1 city SAN FRANCISCO units 34 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[550536.813] turn 107 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[550537.438] turn 107 player 1 city SAN FRANCISCO units 31 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 31 mission -1 (-1,-1) activity 1
+[550538.063] turn 107 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[550538.688] turn 107 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 33 mission -1 (-1,-1) activity 1
+[550538.688] turn 107 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550539.500] turn 107 player 1 crowded: 24 units over capacity, 24 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 37/30
+[550542.063] turn 107 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 22 mission -1 (-1,-1) activity 1
+[550542.063] turn 107 player 2 city Vancouver units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 19 mission -1 (-1,-1) activity 1
+[550544.438] turn 107 player 2 crowded: 10 units over capacity, 10 gold | Weipa 26/16
+[550551.563] turn 108 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[550552.063] turn 108 player 0 crowded: 3 units over capacity, 3 gold | TOKYO 28/25
+[550556.500] turn 108 player 1 city SAN FRANCISCO units 33 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did moved now 157,89 groupUnits 2 mission -1 (-1,-1) activity 0
+[550557.125] turn 108 player 1 city SAN FRANCISCO units 31 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 31 mission -1 (-1,-1) activity 1
+[550557.750] turn 108 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550558.688] turn 108 player 1 crowded: 23 units over capacity, 23 gold | Samoa 25/11, Johnston 13/10, PEARL HARBOR 19/18, SAN FRANCISCO 35/30
+[550562.063] turn 108 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 22 mission -1 (-1,-1) activity 1
+[550562.063] turn 108 player 2 city Vancouver units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 19 mission -1 (-1,-1) activity 1
+[550564.063] turn 108 player 2 city Vancouver units 20 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 20 mission -1 (-1,-1) activity 1
+[550564.625] turn 108 player 2 crowded: 10 units over capacity, 10 gold | Weipa 26/16
+[550575.438] turn 109 player 0 city TOKYO units 29 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 29 mission -1 (-1,-1) activity 1
+[550576.375] turn 109 player 0 crowded: 3 units over capacity, 3 gold | TOKYO 28/25
+[550580.875] turn 109 player 1 city SAN FRANCISCO units 31 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 31 mission -1 (-1,-1) activity 1
+[550581.500] turn 109 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550582.750] turn 109 player 1 crowded: 21 units over capacity, 21 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 34/30
+[550585.500] turn 109 player 2 city Weipa units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 22 mission -1 (-1,-1) activity 1
+[550585.500] turn 109 player 2 city Vancouver units 20 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,96 groupUnits 20 mission -1 (-1,-1) activity 1
+[550587.063] turn 109 player 2 city Weipa units 23 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 23 mission -1 (-1,-1) activity 1
+[550589.250] turn 109 player 2 crowded: 10 units over capacity, 10 gold | Weipa 26/16
+[550619.188] turn 110 player 0 city TOKYO units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 4 | did moved now 68,88 groupUnits 28 mission -1 (-1,-1) activity 0
+[550631.188] turn 110 player 1 city SAN FRANCISCO units 32 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 32 mission -1 (-1,-1) activity 1
+[550634.438] turn 110 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550635.250] turn 110 player 1 crowded: 24 units over capacity, 24 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 37/30
+[550637.875] turn 110 player 2 city Weipa units 23 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 23 mission -1 (-1,-1) activity 1
+[550637.875] turn 110 player 2 city Vancouver units 20 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 20 mission -1 (-1,-1) activity 1
+[550638.563] turn 110 player 2 city Vancouver units 21 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 21 mission -1 (-1,-1) activity 1
+[550641.063] turn 110 player 2 crowded: 12 units over capacity, 12 gold | Weipa 27/16, Vancouver 30/29
+[550666.188] turn 111 player 0 city Sapporo units 28 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 4 | did stayed now 68,88 groupUnits 28 mission -1 (-1,-1) activity 1
+[550670.438] turn 111 player 1 city Samoa units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 112,30 groupUnits 14 mission -1 (-1,-1) activity 1
+[550672.375] turn 111 player 1 crowded: 24 units over capacity, 24 gold | Samoa 25/11, Johnston 13/10, SAN FRANCISCO 37/30
+[550677.000] turn 111 player 2 city Weipa units 26 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 26 mission -1 (-1,-1) activity 1
+[550677.000] turn 111 player 2 city Vancouver units 21 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did rested now 158,96 groupUnits 21 mission -1 (-1,-1) activity 1
+[550677.688] turn 111 player 2 city Weipa units 27 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 69,30 groupUnits 27 mission -1 (-1,-1) activity 1
+[550681.688] turn 111 player 2 crowded: 13 units over capacity, 13 gold | Weipa 28/16, Vancouver 30/29
