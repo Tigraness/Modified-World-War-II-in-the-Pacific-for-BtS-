@@ -4674,7 +4674,7 @@ void CvPlot::setFlagDirty(bool bNewValue)
 PlayerTypes CvPlot::getOwner() const
 {
 	PlayerTypes eWW2Owner;
-	if (g_bWW2GreatWallDraw && ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE(), eWW2Owner))
+	if (g_bWW2GreatWallDraw && !isCity() && ww2GreatWallFakeOwner(getX_INLINE(), getY_INLINE(), eWW2Owner))
 	{
 		ww2GreatWallLog("getOwner", getX_INLINE(), getY_INLINE(), eWW2Owner, getOwnerINLINE());
 		return eWW2Owner;	// WW2 Great Wall, see getAreaIdForGreatWall
@@ -10034,12 +10034,15 @@ static int ww2GreatWallMinY(int iX)
 // band's outline, and only its north side, along the line, has the wall's area on both tiles.
 static bool ww2GreatWallFakeOwner(int iX, int iY, PlayerTypes& eOwner)
 {
-	if (iX < 20 || iX > 52 || iY < 76 || iY > 92)
+	// only the band and the ring of tiles around it, so cities and their worked tiles elsewhere keep their
+	// real owners (a wider box made city screens flash odd numbers while the map loaded)
+	int iMinY = ww2GreatWallMinY(iX < 24 ? 24 : (iX > 48 ? 48 : iX));
+	if (iX < 23 || iX > 49 || iY < iMinY - 4 || iY > iMinY)
 	{
 		return false;
 	}
-	int iMinY = ww2GreatWallMinY(iX);
-	eOwner = (iMinY >= 0 && iY >= iMinY - 3 && iY <= iMinY - 1) ? g_eWW2GreatWallOwner : NO_PLAYER;
+	bool bBand = (iX >= 24 && iX <= 48 && iY >= iMinY - 3 && iY <= iMinY - 1);
+	eOwner = bBand ? g_eWW2GreatWallOwner : NO_PLAYER;
 	return true;
 }
 
