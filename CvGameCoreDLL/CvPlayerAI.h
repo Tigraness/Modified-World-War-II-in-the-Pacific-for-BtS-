@@ -158,6 +158,8 @@ public:
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (AI America from WW2_AI_NUCLEAR_TURN)
 	bool AI_isWW2NuclearProgram() const;
 	void AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const;
+	void AI_ww2NeededTechs(const char* szGoal1, const char* szGoal2, std::vector<bool>& abNeeded) const; // build 30
+	bool AI_isWW2CatapultProgram() const; // build 30: AI Japan goes for Steam Catapults (the I-400's tech)
 	int AI_ww2TaskForceIndex(const CvUnit* pUnit) const;	// index of the task force the ship belongs to, -1 none
 	CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex);
 	const CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex) const;
@@ -179,7 +181,11 @@ public:
 	// build 27b: escorts on their way to Yamato (not saved: recruited again after a load)
 	std::vector<int>& AI_ww2YamatoEscortsOnWay() { return m_aiWW2YamatoEscortWay; }
 	const std::vector<int>& AI_ww2YamatoEscortsOnWay() const { return m_aiWW2YamatoEscortWay; }
-	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;	// build 25: TF1 is landing at this target
+	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;
+	bool AI_ww2MacArthurMayBoard(const CvUnit* pTransport);			// build 30: MacArthur may board this task force transport
+	CvUnit* AI_ww2MacArthurTransportHere(const CvUnit* pMac);		// build 30: a task force transport he may board where he is
+	CvPlot* AI_ww2MacArthurStagingNear(const CvUnit* pMac);		// build 30: a nearby staging port of such a task force
+	int AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore);	// build 30: 1 stays aboard, 0 goes ashore	// build 25: TF1 is landing at this target
 	int AI_ww2NewTaskForceID() { return ++m_iWW2NextTaskForceID; }
 	// build 25: AI Japan's opening draft (turns 22-32): the newest draftee walks to Tokyo, the one before flies out
 	void AI_ww2JapanOpeningDraft();
@@ -202,6 +208,7 @@ public:
 	int AI_ww2VeteranRetryTurn(int iUnitID) const { std::map<int, int>::const_iterator it = m_mapWW2VeteranRetry.find(iUnitID); return (it == m_mapWW2VeteranRetry.end()) ? -1 : it->second; }
 	void AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn);
 	void AI_ww2LogVeterans();
+	void AI_ww2LogRaiders(); // build 30: one status line per raider per turn (in port or at sea)
 	void AI_ww2LogManila();	// build 26: AI Japan's strength next to Manila against its defenders, turns 22-40
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR

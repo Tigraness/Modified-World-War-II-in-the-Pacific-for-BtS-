@@ -555,6 +555,19 @@ bool CvUnitAI::AI_update()
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 30): raiders (Hilfskreuzers, every Submarine I and II) raid alone,
+		// whatever AI type they carry (see AI_ww2RaiderMove). A Hilfskreuzer from an older save or the map gets the
+		// pirate AI; submarines keep theirs, so the AI's count of reserve ships and what its ports build do not change.
+		if (getDomainType() == DOMAIN_SEA && isWW2Raider(this))
+		{
+			if (AI_getUnitAIType() != UNITAI_PIRATE_SEA && getUnitInfo().getDefaultUnitAIType() == UNITAI_PIRATE_SEA)
+			{
+				AI_setUnitAIType(UNITAI_PIRATE_SEA);
+			}
+			AI_ww2RaiderMove();
+			return false;
+		}
+
 		switch (AI_getUnitAIType())
 		{
 		case UNITAI_UNKNOWN:
@@ -5223,27 +5236,64 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 }
 
 
-// WWII in the Pacific+ (build 30): the AI's MacArthur. He keeps a group of his own, steps off any ship that is in port,
-// and stays in the city of his team he is in (Manila at the start; Brisbane or the capital after he is killed in the
-// field; Manila again when it is retaken). Only if he stands outside such a city does he walk to the nearest one he can
-// reach on land; he never boards a ship (canLoadUnit). Cost: one path search a turn, only while he is outside a city.
-// Every turn ends in MISSION_SKIP or one MISSION_MOVE_TO, so it cannot loop.
+// WWII in the Pacific+ (build 30): the AI's MacArthur. He keeps a group of his own and stays in the city of his team he
+// is in (Manila at the start; Brisbane or the capital after he is killed in the field; Manila again when it is retaken).
+// Build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): he sails with a
+// strong US task force (CvPlayerAI::AI_ww2MacArthurMayBoard): forming in his port, he boards one of its transports; one
+// forming within WW2_AI_MACARTHUR_TF_RANGE tiles on his land, he walks there. Aboard he stays while it forms and sails,
+// and goes ashore into its target city once his side holds it; back in port with no such task force he steps off.
+// Outside a city he walks to the nearest one of his team. Cost: a pass over the US task forces and at most one path
+// search a turn. Every turn ends in MISSION_SKIP, one load or one MISSION_MOVE_TO, so it cannot loop.
 void CvUnitAI::AI_ww2MacArthurMove()
 {
 	if (getGroup()->getNumUnits() > 1)
 	{
 		joinGroup(NULL);
 	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (isCargo())
 	{
-		if (plot()->isWater())
+		CvPlot* pAshore = NULL;
+		int iStay = kOwner.AI_ww2MacArthurAboard(this, pAshore);
+		if (pAshore != NULL && canMove() && canMoveInto(pAshore))
+		{
+			logWW2MacArthur(CvString::format("AI: MacArthur goes ashore from his task force into %S (%d,%d)", pAshore->getPlotCity()->getName().GetCString(),
+				pAshore->getX_INLINE(), pAshore->getY_INLINE()));
+			getGroup()->pushMission(MISSION_MOVE_TO, pAshore->getX_INLINE(), pAshore->getY_INLINE());
+			return;
+		}
+		if (iStay == 1)
 		{
 			getGroup()->pushMission(MISSION_SKIP);
 			return;
 		}
 		unload();
+		logWW2MacArthur(CvString::format("AI: MacArthur steps ashore in port at (%d,%d)", getX_INLINE(), getY_INLINE()));
 	}
 	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getTeam() == getTeam())
+	{
+		CvUnit* pShip = kOwner.AI_ww2MacArthurTransportHere(this);
+		if (pShip != NULL)
+		{
+			setTransportUnit(pShip);
+			if (getTransportUnit() == pShip)
+			{
+				logWW2MacArthur(CvString::format("AI: MacArthur boards %S in %S (%d,%d) to sail with its task force", pShip->getName().GetCString(),
+					pHere->getName().GetCString(), getX_INLINE(), getY_INLINE()));
+			}
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+	}
+	CvPlot* pStaging = kOwner.AI_ww2MacArthurStagingNear(this);
+	if (pStaging != NULL && generatePath(pStaging, 0, true))
+	{
+		logWW2MacArthur(CvString::format("AI: MacArthur at (%d,%d) walks to %S (%d,%d) to join a task force", getX_INLINE(), getY_INLINE(),
+			pStaging->getPlotCity()->getName().GetCString(), pStaging->getX_INLINE(), pStaging->getY_INLINE()));
+		getGroup()->pushMission(MISSION_MOVE_TO, pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		return;
+	}
 	if (pHere != NULL && pHere->getTeam() == getTeam())
 	{
 		getGroup()->pushMission(MISSION_SKIP);
@@ -14548,6 +14598,25 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestAssaultPlot = NULL;
 
+	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "How can we teach AI not to unload Marines on the tile next
+	// door?"): when every land unit aboard is Amphibious (Marines, SNLF, Naval Landing Force, ANZAC), only the enemy
+	// cities themselves are assault tiles, so the troops attack straight from the ships (CvSelectionGroup::groupAmphibMove)
+	// and never go ashore on the tile next to the city first. Other stacks are unchanged. Cost: one pass over the cargo.
+	bool bWW2AllAmphib = false;
+	for (uint iW = 0; iW < aGroupCargo.size(); ++iW)
+	{
+		if (aGroupCargo[iW]->getDomainType() != DOMAIN_LAND)
+		{
+			continue;
+		}
+		if (!aGroupCargo[iW]->isAmphib())
+		{
+			bWW2AllAmphib = false;
+			break;
+		}
+		bWW2AllAmphib = true;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 17): stock BtS tried a path to every enemy coastal tile on the
 	// map (about 20,000 tiles on this map), which is too taxing once transports really sail. Now only the
 	// tiles at and next to enemy coastal cities within WW2_AI_ASSAULT_MAX_TURNS are tried: victory cities
@@ -14558,6 +14627,11 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bBarbarian)
 	for (int iI = 0; iI < (int)apCandidates.size(); iI++)
 	{
 		CvPlot* pLoopPlot = apCandidates[iI];
+
+		if (bWW2AllAmphib && !pLoopPlot->isCity())
+		{
+			continue; // build 30: Amphibious troops attack the city from the ships
+		}
 
 		if (pLoopPlot->isCoastalLand())
 		{
@@ -16283,6 +16357,14 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 				{
 					bCanImprove = true;
 				}
+			}
+
+			// WWII in the Pacific+ (Tigranes, build 30): a Work Boat never sails to a resource in an enemy minefield it
+			// can see. The long build 30 run lost 70 Work Boats this way: the boat sank on arrival and the port built
+			// another for the same Fish, turn after turn.
+			if (bCanImprove && getDomainType() == DOMAIN_SEA && isWW2KnownMinedAgainst(pLoopPlot, getTeam()))
+			{
+				bCanImprove = false;
 			}
 
 			if (bCanImprove)
@@ -21153,6 +21235,552 @@ bool CvUnitAI::AI_ww2NavalLayMines()
 	}
 	getGroup()->pushMission(MISSION_WW2_LAY_MINES, getX_INLINE(), getY_INLINE());
 	return true;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026: "Do they even understand what is their purpose?" and
+// "Submarines I and II must be pirates across the board"): the raiders (isWW2Raider: the Hilfskreuzers and every
+// Submarine I and II of every nation, the Monsun U-boats included; not the I-400). In the long build 30 run they had the
+// submarines' "reserve" AI: the Hilfskreuzers sat in port at Sibu under bombing, Thor and U-188 sailed in Japan's task
+// forces, and no raider kill or pillage was logged. Now an AI raider works alone: it repairs in port, slips away from
+// enemy warships that can see it, sinks lone Merchant Ships, troop ships and weak warships it can beat, pillages enemy
+// sea improvements near it, and otherwise cruises to a station off an enemy coastal city and loiters there a few turns.
+// Stock BtS "pirate" AI was not used: its blockade search tries a path to about a quarter of all water tiles for every
+// pirate every turn (thousands of path searches on this map).
+// Cost per raider per update: one look at the tiles within 12 of it, at most 3 path searches to attack, 3 to pillage,
+// 3 to evade and 1 to keep a station (a new station, about one turn in four: one pass over enemy cities and 3 more path
+// searches). No loops: every branch pushes one mission or returns false, and AI_update's loop guard still applies.
+// ---------------------------------------------------------------------------------------------------------------
+
+static int ww2RaiderDefine(const char* szName, int iDefault)
+{
+	int iValue = GC.getDefineINT(szName);
+	return (iValue > 0) ? iValue : iDefault;
+}
+
+static bool ww2IsMerchantShip(const CvUnit* pUnit)
+{
+	static UnitClassTypes eMerchant = NO_UNITCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eMerchant = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WORKBOAT", true);
+		bLookedUp = true;
+	}
+	return (eMerchant != NO_UNITCLASS && pUnit->getUnitClassType() == eMerchant);
+}
+
+// what a raider wants on this tile: Merchant Ships 100 each, troop ships 80 (+20 a unit aboard), other unarmed
+// ships 40, warships 30; 0 for a tile with two or more enemy warships (a fleet) or nothing it can see
+static int ww2RaiderTargetValue(const CvUnit* pRaider, const CvPlot* pPlot)
+{
+	int iValue = 0;
+	int iWarships = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit == NULL || pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo()
+			|| !pRaider->isEnemy(pLoopUnit->getTeam(), pPlot) || pLoopUnit->isInvisible(pRaider->getTeam(), false))
+		{
+			continue;
+		}
+		if (ww2IsMerchantShip(pLoopUnit))
+		{
+			iValue += 100;
+		}
+		else if (pLoopUnit->cargoSpace() > 0 && pLoopUnit->domainCargo() == DOMAIN_LAND && pLoopUnit->getInvisibleType() == NO_INVISIBLE)
+		{
+			iValue += 80 + 20 * pLoopUnit->getCargo();
+		}
+		else if (pLoopUnit->canAttack())
+		{
+			iWarships++;
+			iValue += 30;
+		}
+		else
+		{
+			iValue += 40;
+		}
+	}
+	return (iWarships >= 2) ? 0 : iValue;
+}
+
+// enemy warships within iRange that the raider can see and that can see it: 1 each, 2 for one stronger than the raider.
+// iSumX/iSumY add up their offsets from the raider (to sail the other way).
+static int ww2RaiderThreat(const CvUnit* pRaider, int iRange, int& iSumX, int& iSumY)
+{
+	int iThreat = 0;
+	iSumX = 0;
+	iSumY = 0;
+	int iOwnStrength = pRaider->currEffectiveStr(NULL, NULL);
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pRaider->getX_INLINE(), pRaider->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isVisible(pRaider->getTeam(), false))
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = pLoopPlot->nextUnitNode(pNode);
+				if (pLoopUnit == NULL || pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo() || !pLoopUnit->canAttack()
+					|| ww2IsMerchantShip(pLoopUnit) || !pRaider->isEnemy(pLoopUnit->getTeam(), pLoopPlot)
+					|| pLoopUnit->isInvisible(pRaider->getTeam(), false) || pRaider->isInvisible(pLoopUnit->getTeam(), false))
+				{
+					continue;
+				}
+				int iWeight = (pLoopUnit->currEffectiveStr(NULL, NULL) > iOwnStrength) ? 2 : 1;
+				iThreat += iWeight;
+				iSumX += iDX * iWeight;
+				iSumY += iDY * iWeight;
+			}
+		}
+	}
+	return iThreat;
+}
+
+void CvUnitAI::AI_ww2RaiderLog(const char* szWhat, const CvPlot* pPlot) const
+{
+	CvString szLine;
+	if (pPlot != NULL)
+	{
+		szLine.Format("%s %d,%d", szWhat, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		CvCity* pCity = GC.getMapINLINE().findCity(pPlot->getX_INLINE(), pPlot->getY_INLINE(), NO_PLAYER, NO_TEAM, false);
+		if (pCity != NULL && plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) <= 4)
+		{
+			CvString szCity;
+			szCity.Format(" (near %S)", pCity->getName().GetCString());
+			szLine += szCity;
+		}
+	}
+	else
+	{
+		szLine = szWhat;
+	}
+	logWW2Raider(this, szLine.GetCString());
+}
+
+// the whole turn of an AI raider; always pushes a mission
+void CvUnitAI::AI_ww2RaiderMove()
+{
+	// a raider sails alone: anything that joined its group leaves it
+	if (getGroup()->getNumUnits() > 1)
+	{
+		std::vector<CvUnit*> aOthers;
+		CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = getGroup()->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit != this)
+			{
+				aOthers.push_back(pLoopUnit);
+			}
+		}
+		for (size_t i = 0; i < aOthers.size(); i++)
+		{
+			aOthers[i]->joinGroup(NULL);
+		}
+	}
+
+	int iRepairPercent = ww2RaiderDefine("WW2_RAIDER_REPAIR_PERCENT", 40);
+	CvPlot* pHere = plot();
+	bool bInPort = (pHere->isCity() && pHere->getTeam() == getTeam());
+
+	// 1. repairs: in port until nearly whole (more than 10% damage), at sea once badly hurt
+	if (AI_ww2ShipToPort(bInPort ? 10 : iRepairPercent, 12))
+	{
+		if (!bInPort) // repairing in port shows in the start-of-turn status lines
+		{
+			AI_ww2RaiderLog("sails to port to repair, from", plot());
+		}
+		return;
+	}
+
+	// 2. a target it can reach and beat this turn
+	if (AI_ww2RaiderAttack())
+	{
+		return;
+	}
+
+	// 3. enemy warships close by that can see it: sail away
+	if (!bInPort && AI_ww2RaiderEvade())
+	{
+		return;
+	}
+
+	// 4. an enemy sea improvement next to it
+	if (!bInPort && AI_ww2RaiderPillage())
+	{
+		return;
+	}
+
+	// 5. cruise to, or keep, a station off an enemy coastal city
+	if (AI_ww2RaiderPatrol())
+	{
+		return;
+	}
+
+	// 6. nowhere to go: home, else wait
+	if (!bInPort && AI_retreatToCity())
+	{
+		AI_ww2RaiderLog("no target, sails home", NULL);
+		return;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+}
+
+bool CvUnitAI::AI_ww2RaiderAttack()
+{
+	if (isMadeAttack() || !canAttack() || !canMove())
+	{
+		return false;
+	}
+	int iOdds = ww2RaiderDefine("WW2_RAIDER_ATTACK_ODDS", 65);
+	int iRange = std::max(1, std::min(baseMoves(), 12));
+	// best three by value x odds / distance, then a path check for each (one turn at most)
+	CvPlot* apBest[3] = {NULL, NULL, NULL};
+	int aiBest[3] = {0, 0, 0};
+	int aiOdds[3] = {0, 0, 0};
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isWater() || pLoopPlot->isCity() || atPlot(pLoopPlot) || !AI_plotValid(pLoopPlot)
+				|| !pLoopPlot->isVisibleEnemyUnit(this) || isWW2KnownMinedAgainst(pLoopPlot, getTeam()))
+			{
+				continue;
+			}
+			int iValue = ww2RaiderTargetValue(this, pLoopPlot);
+			if (iValue <= 0)
+			{
+				continue;
+			}
+			int iPlotOdds = getGroup()->AI_attackOdds(pLoopPlot, true);
+			if (iPlotOdds < iOdds)
+			{
+				continue;
+			}
+			iValue = iValue * iPlotOdds / (2 + plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()));
+			int iSlot = 3;
+			while (iSlot > 0 && iValue > aiBest[iSlot - 1])
+			{
+				iSlot--;
+			}
+			if (iSlot < 3)
+			{
+				for (int iI = 2; iI > iSlot; iI--)
+				{
+					aiBest[iI] = aiBest[iI - 1];
+					apBest[iI] = apBest[iI - 1];
+					aiOdds[iI] = aiOdds[iI - 1];
+				}
+				aiBest[iSlot] = iValue;
+				apBest[iSlot] = pLoopPlot;
+				aiOdds[iSlot] = iPlotOdds;
+			}
+		}
+	}
+	for (int iI = 0; iI < 3; iI++)
+	{
+		int iPathTurns;
+		if (apBest[iI] != NULL && generatePath(apBest[iI], 0, true, &iPathTurns) && iPathTurns <= 1)
+		{
+			CvString szWhat;
+			szWhat.Format("attacks (odds %d%%) at", aiOdds[iI]);
+			AI_ww2RaiderLog(szWhat.GetCString(), apBest[iI]);
+			getGroup()->pushMission(MISSION_MOVE_TO, apBest[iI]->getX_INLINE(), apBest[iI]->getY_INLINE());
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvUnitAI::AI_ww2RaiderEvade()
+{
+	int iSumX, iSumY;
+	int iThreat = ww2RaiderThreat(this, 3, iSumX, iSumY);
+	if (iThreat < 2 || !canMove())
+	{
+		return false;
+	}
+	// straight away from the threats, then 45 degrees to either side; the first tile on the way out, from far to near
+	int iDirX = (iSumX > 0) ? -1 : ((iSumX < 0) ? 1 : 0);
+	int iDirY = (iSumY > 0) ? -1 : ((iSumY < 0) ? 1 : 0);
+	if (iDirX == 0 && iDirY == 0)
+	{
+		iDirX = (GC.getGameINLINE().getSorenRandNum(2, "WW2 raider evade") == 0) ? 1 : -1;
+	}
+	int aiTryX[3] = {iDirX, iDirX, iDirX};
+	int aiTryY[3] = {iDirY, iDirY, iDirY};
+	if (iDirX == 0)
+	{
+		aiTryX[1] = 1; aiTryX[2] = -1;
+	}
+	else if (iDirY == 0)
+	{
+		aiTryY[1] = 1; aiTryY[2] = -1;
+	}
+	else
+	{
+		aiTryX[1] = 0; aiTryY[2] = 0;
+	}
+	int iDistance = std::max(2, std::min(baseMoves(), 8));
+	int iPaths = 0;
+	for (int iTry = 0; iTry < 3 && iPaths < 3; iTry++)
+	{
+		for (int iStep = iDistance; iStep >= 2; iStep--)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), aiTryX[iTry] * iStep, aiTryY[iTry] * iStep);
+			if (pLoopPlot == NULL || !pLoopPlot->isWater() || pLoopPlot->isCity() || !AI_plotValid(pLoopPlot)
+				|| pLoopPlot->isVisibleEnemyUnit(this) || isWW2KnownMinedAgainst(pLoopPlot, getTeam()))
+			{
+				continue;
+			}
+			iPaths++;
+			int iPathTurns;
+			if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= 1)
+			{
+				CvString szWhat;
+				szWhat.Format("evades %d enemy warship(s) that can see it, to", iThreat);
+				AI_ww2RaiderLog(szWhat.GetCString(), pLoopPlot);
+				getGroup()->pushMission(MISSION_MOVE_TO, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				return true;
+			}
+			break; // one path search per direction
+		}
+	}
+	return false;
+}
+
+bool CvUnitAI::AI_ww2RaiderPillage()
+{
+	if (!m_pUnitInfo->isPillage() || isMadeAttack() || !canMove())
+	{
+		return false;
+	}
+	CvPlot* apNear[3] = {NULL, NULL, NULL};
+	int aiNear[3] = {MAX_INT, MAX_INT, MAX_INT};
+	for (int iDX = -2; iDX <= 2; iDX++)
+	{
+		for (int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isWater() || !pLoopPlot->isOwned() || pLoopPlot->getImprovementType() == NO_IMPROVEMENT
+				|| !isEnemy(pLoopPlot->getTeam(), pLoopPlot) || !canPillage(pLoopPlot) || pLoopPlot->isVisibleEnemyUnit(this)
+				|| isWW2KnownMinedAgainst(pLoopPlot, getTeam()) || (!atPlot(pLoopPlot) && !AI_plotValid(pLoopPlot)))
+			{
+				continue;
+			}
+			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			int iSlot = 3;
+			while (iSlot > 0 && iDistance < aiNear[iSlot - 1])
+			{
+				iSlot--;
+			}
+			if (iSlot < 3)
+			{
+				for (int iI = 2; iI > iSlot; iI--)
+				{
+					aiNear[iI] = aiNear[iI - 1];
+					apNear[iI] = apNear[iI - 1];
+				}
+				aiNear[iSlot] = iDistance;
+				apNear[iSlot] = pLoopPlot;
+			}
+		}
+	}
+	for (int iI = 0; iI < 3; iI++)
+	{
+		if (apNear[iI] == NULL)
+		{
+			break;
+		}
+		if (atPlot(apNear[iI]))
+		{
+			AI_ww2RaiderLog("pillages at", apNear[iI]);
+			getGroup()->pushMission(MISSION_PILLAGE, -1, -1, 0, false, false, MISSIONAI_PILLAGE, apNear[iI]);
+			return true;
+		}
+		int iPathTurns;
+		if (generatePath(apNear[iI], 0, true, &iPathTurns) && iPathTurns <= 1)
+		{
+			AI_ww2RaiderLog("sails to pillage at", apNear[iI]);
+			getGroup()->pushMission(MISSION_MOVE_TO, apNear[iI]->getX_INLINE(), apNear[iI]->getY_INLINE(), 0, false, false, MISSIONAI_PILLAGE, apNear[iI]);
+			return true;
+		}
+	}
+	return false;
+}
+
+// a station: a water tile 2 tiles from an enemy coastal city on the raider's sea, free of seen enemy units and minefields
+static bool ww2RaiderStationOK(const CvUnitAI* pRaider, const CvPlot* pPlot)
+{
+	if (pPlot == NULL || !pPlot->isWater() || pPlot->isCity() || pPlot->area() != pRaider->area()
+		|| pPlot->isVisibleEnemyUnit(pRaider) || isWW2KnownMinedAgainst(pPlot, pRaider->getTeam()))
+	{
+		return false;
+	}
+	for (int iDX = -2; iDX <= 2; iDX++)
+	{
+		for (int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && pLoopPlot->isCity() && pRaider->isEnemy(pLoopPlot->getTeam(), pLoopPlot))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+bool CvUnitAI::AI_ww2RaiderPatrol()
+{
+	if (!canMove())
+	{
+		return false;
+	}
+	CvSelectionGroup* pGroup = getGroup();
+	int iPathTurns;
+
+	// the station from last turn: sail on to it, or loiter there (a new station one turn in four)
+	CvPlot* pStation = (pGroup->AI_getMissionAIType() == MISSIONAI_BLOCKADE) ? pGroup->AI_getMissionAIPlot() : NULL;
+	if (pStation != NULL && ww2RaiderStationOK(this, pStation))
+	{
+		if (atPlot(pStation))
+		{
+			if (GC.getGameINLINE().getSorenRandNum(4, "WW2 raider loiter") != 0)
+			{
+				pGroup->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_BLOCKADE, pStation);
+				return true;
+			}
+		}
+		else if (generatePath(pStation, 0, true, &iPathTurns))
+		{
+			CvPlot* pEndTurn = getPathEndTurnPlot();
+			if (pEndTurn != NULL && !atPlot(pEndTurn))
+			{
+				pGroup->pushMission(MISSION_MOVE_TO, pEndTurn->getX_INLINE(), pEndTurn->getY_INLINE(), 0, false, false, MISSIONAI_BLOCKADE, pStation);
+				return true;
+			}
+		}
+	}
+
+	// a new station: enemy coastal cities on this sea within WW2_RAIDER_PATROL_RANGE tiles, bigger and nearer first,
+	// fewer where another raider already cruises and none guarded by two or more seen enemy warships
+	int iMaxRange = ww2RaiderDefine("WW2_RAIDER_PATROL_RANGE", 60);
+	CvCity* apBest[3] = {NULL, NULL, NULL};
+	int aiBest[3] = {0, 0, 0};
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+		{
+			CvPlot* pCityPlot = pLoopCity->plot();
+			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+			if (iDistance > iMaxRange || !pCityPlot->isRevealed(getTeam(), false) || !pCityPlot->isAdjacentToArea(area()))
+			{
+				continue;
+			}
+			int iWarships = 0;
+			for (int iDX = -2; iDX <= 2 && iWarships < 2; iDX++)
+			{
+				for (int iDY = -2; iDY <= 2 && iWarships < 2; iDY++)
+				{
+					CvPlot* pLoopPlot = plotXY(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);
+					if (pLoopPlot != NULL && pLoopPlot->isWater() && pLoopPlot->isVisible(getTeam(), false))
+					{
+						iWarships += pLoopPlot->getNumVisibleEnemyDefenders(this);
+					}
+				}
+			}
+			if (iWarships >= 2)
+			{
+				continue;
+			}
+			int iValue = (pLoopCity->getPopulation() + 4) * 1000 / (iDistance + 15);
+			if (kOwner.AI_plotTargetMissionAIs(pCityPlot, MISSIONAI_BLOCKADE, pGroup, 3) > 0)
+			{
+				iValue /= 4;
+			}
+			iValue = iValue * (80 + GC.getGameINLINE().getSorenRandNum(41, "WW2 raider station")) / 100;
+			int iSlot = 3;
+			while (iSlot > 0 && iValue > aiBest[iSlot - 1])
+			{
+				iSlot--;
+			}
+			if (iSlot < 3)
+			{
+				for (int iI = 2; iI > iSlot; iI--)
+				{
+					aiBest[iI] = aiBest[iI - 1];
+					apBest[iI] = apBest[iI - 1];
+				}
+				aiBest[iSlot] = iValue;
+				apBest[iSlot] = pLoopCity;
+			}
+		}
+	}
+	int iPaths = 0;
+	for (int iI = 0; iI < 3 && iPaths < 3; iI++)
+	{
+		if (apBest[iI] == NULL)
+		{
+			break;
+		}
+		// the 16 tiles 2 away from the city, from a random start
+		CvPlot* pCityPlot = apBest[iI]->plot();
+		int iStart = GC.getGameINLINE().getSorenRandNum(16, "WW2 raider station tile");
+		for (int iK = 0; iK < 16; iK++)
+		{
+			static const int aiRingX[16] = {-2, -1, 0, 1, 2, 2, 2, 2, 2, 1, 0, -1, -2, -2, -2, -2};
+			static const int aiRingY[16] = {2, 2, 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1, 0, 1};
+			int iRing = (iStart + iK) % 16;
+			CvPlot* pLoopPlot = plotXY(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), aiRingX[iRing], aiRingY[iRing]);
+			if (!ww2RaiderStationOK(this, pLoopPlot))
+			{
+				continue;
+			}
+			iPaths++;
+			if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= 6)
+			{
+				AI_ww2RaiderLog(CvString::format("new station off %S, tile", apBest[iI]->getName().GetCString()).GetCString(), pLoopPlot);
+				CvPlot* pEndTurn = getPathEndTurnPlot();
+				if (pEndTurn == NULL || atPlot(pEndTurn))
+				{
+					pGroup->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_BLOCKADE, pLoopPlot);
+				}
+				else
+				{
+					pGroup->pushMission(MISSION_MOVE_TO, pEndTurn->getX_INLINE(), pEndTurn->getY_INLINE(), 0, false, false, MISSIONAI_BLOCKADE, pLoopPlot);
+				}
+				return true;
+			}
+			break; // one path search per city
+		}
+	}
+
+	// keep loitering at the old station if no new one was found
+	if (pStation != NULL && atPlot(pStation) && ww2RaiderStationOK(this, pStation))
+	{
+		pGroup->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_BLOCKADE, pStation);
+		return true;
+	}
+	return false;
 }
 
 bool CvUnitAI::AI_ww2SweepMines()

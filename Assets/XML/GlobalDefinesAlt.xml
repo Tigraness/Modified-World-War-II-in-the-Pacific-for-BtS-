@@ -318,7 +318,7 @@
 		<DefineName>WW2_RADAR_RANGE</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships always sink. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships sink (build 30: unless lucky, WW2_MINE_MERCHANT_LUCK). -->
 	<Define>
 		<DefineName>WW2_MINE_DUD_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
@@ -347,6 +347,24 @@
 	<Define>
 		<DefineName>WW2_MINE_DAMAGE_DESTROYER</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- build 30 (Tigran 21 Dec 2026): percent chance that a Merchant Ship (Work Boat) hit by a mine slips through untouched instead of sinking -->
+	<Define>
+		<DefineName>WW2_MINE_MERCHANT_LUCK</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- build 30: go-to paths of every player go around an enemy minefield they can see, as if it were this many extra moves long: groups with a Merchant Ship, other ships, groups of destroyers only. A cost, never a ban: with no way around, ships still sail through. -->
+	<Define>
+		<DefineName>WW2_MINE_PATH_COST_MERCHANT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MINE_PATH_COST</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_MINE_PATH_COST_DESTROYER</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities (WW2_GIFT_NEVER_CITIES). The AI values attacking one WW2_AI_OBJECTIVE_TARGET_PERCENT percent more (less the farther away it is), and keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders in its own (half of that in peace time without danger). -->
 	<Define>
@@ -772,7 +790,8 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_CROWDED_UNIT_GOLD_PERCENT</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<!-- 200 = 2 gold a turn per crowded unit (Tigran 21 Dec 2026: "double the charge for idle stacks"; was 100) -->
+		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_CROWD_HUMANS</DefineName>
@@ -970,6 +989,15 @@
 		<DefineName>WW2_MACARTHUR_TRAINING</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<!-- build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): the AI's MacArthur boards a transport of an AI US task force forming in port with a target and at least this many warships, a carrier among them; he walks to such a staging port within WW2_AI_MACARTHUR_TF_RANGE tiles on his own land. -->
+	<Define>
+		<DefineName>WW2_AI_MACARTHUR_TF_WARSHIPS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MACARTHUR_TF_RANGE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_MACARTHUR_ANARCHY</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
@@ -1078,5 +1106,27 @@
 	<Define>
 		<DefineName>DCM_RB_CITY_INACCURACY</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026): AI Japan goes for Steam Catapults (the I-400's tech, needed for PX Sakusen) the way AI America goes for the bomb. From turn WW2_AI_JAPAN_CATAPULT_TURN (48, January 1943) until Japan has the tech, Steam Catapults and every tech it still needs are worth WW2_AI_JAPAN_CATAPULT_TECH_PERCENT percent of their normal research value, and with WW2_AI_NUCLEAR_BEELINE 1 each research pick goes straight for it. AI only; turn 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_CATAPULT_TURN</DefineName>
+		<iDefineIntVal>48</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_CATAPULT_TECH_PERCENT</DefineName>
+		<iDefineIntVal>1000</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 30): raiders (Hilfskreuzers and every Submarine I and II, CvUnitAI::AI_ww2RaiderMove). An AI raider attacks a ship it can reach this turn with at least WW2_RAIDER_ATTACK_ODDS percent odds (never a tile with two or more enemy warships), sails to port once more than WW2_RAIDER_REPAIR_PERCENT percent damaged (and repairs there until at most 10 percent), and cruises to stations 2 tiles off enemy coastal cities up to WW2_RAIDER_PATROL_RANGE tiles away. -->
+	<Define>
+		<DefineName>WW2_RAIDER_ATTACK_ODDS</DefineName>
+		<iDefineIntVal>65</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RAIDER_REPAIR_PERCENT</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RAIDER_PATROL_RANGE</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
 	</Define>
 </Civ4Defines>

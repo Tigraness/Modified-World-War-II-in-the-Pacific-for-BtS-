@@ -61,6 +61,12 @@ static int ww2ShipClass(const CvUnit* pUnit)
 	{
 		return WW2SHIP_NONE;
 	}
+	// build 30: the raiders (Hilfskreuzers, every Submarine I and II) raid alone and never join a task force. In the long
+	// build 30 run Thor sailed in Japan's TF4 and U-188 in TF1. Every Submarine I and II is a raider now; the I-400 still joins.
+	if (isWW2Raider(pUnit))
+	{
+		return WW2SHIP_NONE;
+	}
 	switch (pUnit->getUnitInfo().getDefaultUnitAIType())
 	{
 	case UNITAI_ATTACK_SEA:
@@ -255,6 +261,13 @@ static void ww2CountTaskForce(const CvPlayerAI& kPlayer, const CvWW2TaskForce& k
 		{
 			kCount.iCapacity += pUnit->cargoSpace();
 			kCount.iTroops += pUnit->getCargo();
+			// build 30: MacArthur aboard is no troop and his place is no room for one
+			CvUnit* pWW2Mac = (pUnit->hasCargo()) ? getWW2MacArthur() : NULL;
+			if (pWW2Mac != NULL && pWW2Mac->getTransportUnit() == pUnit)
+			{
+				kCount.iCapacity--;
+				kCount.iTroops--;
+			}
 		}
 		else if (iClass == WW2SHIP_CARRIER && pUnit->hasCargo())
 		{
@@ -1238,7 +1251,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 				pUnit->getCargoUnits(aCargo);
 				for (size_t j = 0; j < aCargo.size(); j++)
 				{
-					if (!ww2IsLandingTroop(aCargo[j]))
+					if (!ww2IsLandingTroop(aCargo[j]) && aCargo[j]->getUnitType() != getWW2MacArthurType()) // build 30: MacArthur stays aboard
 					{
 						aCargo[j]->setTransportUnit(NULL);
 					}
@@ -3836,6 +3849,22 @@ int CvUnitAI::AI_ww2TaskForceUpdate()
 		return 0;
 	}
 	int iIndex = kOwner.AI_ww2TaskForceIndex(this);
+	if (iIndex >= 0 && isWW2Raider(this))
+	{
+		// build 30: a German raider still on a task force roster (a save from before raiders kept out) leaves it
+		CvWW2TaskForce* pRaiderTF = kOwner.AI_ww2TaskForceAt(iIndex);
+		std::vector<int>::iterator it = std::find(pRaiderTF->aiMembers.begin(), pRaiderTF->aiMembers.end(), getID());
+		if (it != pRaiderTF->aiMembers.end())
+		{
+			pRaiderTF->aiMembers.erase(it);
+		}
+		CvString szText;
+		szText.Format("%S (raider) leaves to raid alone", getName().GetCString());
+		kOwner.AI_ww2TaskForceLog(*pRaiderTF, szText);
+		logWW2Raider(this, "left a task force to raid alone");
+		joinGroup(NULL);
+		return 2;
+	}
 	if (iIndex < 0)
 	{
 		// a ship that is not a member leading a group of members (another job merged with the stack): it leaves
@@ -4306,12 +4335,26 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 	int iAttacked = 0;
 	int iLanded = 0;
 	int iAboard = (int)apCargo.size();
+	// build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): with him
+	// aboard this stack, as many non-Amphibious troops as he has moves left attack straight from the ships too (his leap:
+	// no landing penalty, 1 of his moves each, CvUnit::resolveCombat), instead of going ashore next to the target first
+	int iWW2MacMoves = 0;
+	CvUnit* pWW2Mac = getWW2MacArthur();
+	if (pWW2Mac != NULL && pWW2Mac->isCargo() && pWW2Mac->plot() == plot() && pWW2Mac->getTeam() == getTeam())
+	{
+		iWW2MacMoves = pWW2Mac->movesLeft() / GC.getMOVE_DENOMINATOR();
+		iAboard--;
+	}
 	for (size_t i = 0; i < apCargo.size(); i++)
 	{
 		CvUnit* pTroop = apCargo[i];
 		if (pTroop == NULL || pTroop->getDomainType() != DOMAIN_LAND || !pTroop->canMove() || !pTroop->isCargo())
 		{
 			continue;
+		}
+		if (pTroop->getUnitType() == getWW2MacArthurType())
+		{
+			continue; // build 30: he does not land with the troops (CvUnitAI::AI_ww2MacArthurMove takes him ashore once the city is taken)
 		}
 		if (pTarget->getPlotCity() == NULL || !atWar(pTarget->getTeam(), getTeam()))
 		{
@@ -4322,6 +4365,12 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 			pTroop->joinGroup(NULL);
 		}
 		bool bFromShip = pTroop->isAmphib() || pLanding == NULL;
+		bool bWW2Leap = false;
+		if (!bFromShip && iWW2MacMoves > 0)
+		{
+			bFromShip = true; // build 30: MacArthur's leap
+			bWW2Leap = true;
+		}
 		if (bFromShip)
 		{
 			int iOdds = pTroop->AI_attackOdds(pTarget, true);
@@ -4330,6 +4379,15 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 			{
 				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
 				iAttacked++;
+				if (bWW2Leap)
+				{
+					iWW2MacMoves--;
+				}
+			}
+			else if (bWW2Leap && pLanding != NULL && pTroop->canMoveInto(pLanding))
+			{
+				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pLanding->getX_INLINE(), pLanding->getY_INLINE()); // odds too low: ashore as before
+				iLanded++;
 			}
 		}
 		else if (pTroop->canMoveInto(pLanding))
@@ -5270,4 +5328,107 @@ bool CvUnitAI::AI_ww2StuckTransportHome()
 	}
 	m_iWW2StuckSince = iTurn; // no port found: look again after another wait
 	return false;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"). The AI US's
+// MacArthur may sail with a task force: one that is forming in a port of his team, has a target, and has at least
+// WW2_AI_MACARTHUR_TF_WARSHIPS warships with a carrier among them. He boards one of its transports in port, after its
+// troops (he takes only room left over), stays aboard while it forms and sails, and goes ashore into the target city
+// once his side holds it (CvUnitAI::AI_ww2MacArthurMove). A ship sunk under him still kills him for good (CvGameCoreUtils).
+// Cost: a pass over the AI US task forces (at most 3, about 20 ships each) when his AI moves or he is loaded.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static bool ww2MacArthurTaskForceOK(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	if (!kPlayer.AI_isWW2America() || kPlayer.isHuman() || kTF.iState != WW2TF_FORMING || kTF.iTargetPlot < 0)
+	{
+		return false;
+	}
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+	if (pStaging == NULL || !pStaging->isCity() || pStaging->getTeam() != kPlayer.getTeam())
+	{
+		return false;
+	}
+	WW2TaskForceCount kAll;
+	ww2CountTaskForce(kPlayer, kTF, NULL, kAll);
+	return kAll.warships() >= ww2Define("WW2_AI_MACARTHUR_TF_WARSHIPS", 6) && kAll.aiClass[WW2SHIP_CARRIER] >= 1;
+}
+
+bool CvPlayerAI::AI_ww2MacArthurMayBoard(const CvUnit* pTransport)
+{
+	if (pTransport == NULL || ww2ShipClass(pTransport) != WW2SHIP_TRANSPORT)
+	{
+		return false;
+	}
+	CvWW2TaskForce* pTF = AI_ww2TaskForceAt(AI_ww2TaskForceIndex(pTransport));
+	return pTF != NULL && pTransport->plot() == ww2Plot(pTF->iStagingPlot) && ww2MacArthurTaskForceOK(*this, *pTF);
+}
+
+// a transport of a task force he may join, in port where he stands and with room left, NULL if none
+CvUnit* CvPlayerAI::AI_ww2MacArthurTransportHere(const CvUnit* pMac)
+{
+	for (size_t t = 0; t < m_aWW2TaskForces.size(); t++)
+	{
+		CvWW2TaskForce& kTF = m_aWW2TaskForces[t];
+		if (ww2Plot(kTF.iStagingPlot) != pMac->plot() || !ww2MacArthurTaskForceOK(*this, kTF))
+		{
+			continue;
+		}
+		for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+		{
+			CvUnit* pUnit = getUnit(kTF.aiMembers[i]);
+			if (pUnit != NULL && pUnit->plot() == pMac->plot() && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT
+				&& pUnit->cargoSpaceAvailable(pMac->getSpecialUnitType(), DOMAIN_LAND) > 0 && pMac->canLoadUnit(pUnit, pMac->plot()))
+			{
+				return pUnit;
+			}
+		}
+	}
+	return NULL;
+}
+
+// the nearest staging port, on his own land and within WW2_AI_MACARTHUR_TF_RANGE tiles, of a task force he may join
+CvPlot* CvPlayerAI::AI_ww2MacArthurStagingNear(const CvUnit* pMac)
+{
+	CvPlot* pBest = NULL;
+	int iBest = ww2Define("WW2_AI_MACARTHUR_TF_RANGE", 12) + 1;
+	for (size_t t = 0; t < m_aWW2TaskForces.size(); t++)
+	{
+		CvWW2TaskForce& kTF = m_aWW2TaskForces[t];
+		CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
+		if (pStaging == NULL || pStaging == pMac->plot() || pStaging->area() != pMac->area() || !ww2MacArthurTaskForceOK(*this, kTF))
+		{
+			continue;
+		}
+		int iDist = plotDistance(pMac->getX_INLINE(), pMac->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		if (iDist < iBest)
+		{
+			iBest = iDist;
+			pBest = pStaging;
+		}
+	}
+	return pBest;
+}
+
+// while he is aboard: 1 stay aboard (his ship's task force is forming in port, or he is at sea), 0 go ashore in port;
+// pAshore is the task force's target city when his side holds it and it is next to his ship
+int CvPlayerAI::AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore)
+{
+	pAshore = NULL;
+	CvUnit* pShip = pMac->getTransportUnit();
+	CvWW2TaskForce* pTF = (pShip != NULL) ? AI_ww2TaskForceAt(AI_ww2TaskForceIndex(pShip)) : NULL;
+	if (pTF != NULL)
+	{
+		CvPlot* pTarget = ww2Plot(pTF->iTargetPlot);
+		if (pTarget != NULL && pTarget->isCity() && pTarget->getTeam() == getTeam()
+			&& stepDistance(pMac->getX_INLINE(), pMac->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) == 1)
+		{
+			pAshore = pTarget;
+		}
+	}
+	if (pMac->plot()->isWater())
+	{
+		return 1;
+	}
+	return (pTF != NULL && pTF->iState == WW2TF_FORMING && ww2MacArthurTaskForceOK(*this, *pTF)) ? 1 : 0;
 }

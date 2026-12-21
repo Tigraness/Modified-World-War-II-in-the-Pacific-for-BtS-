@@ -3383,6 +3383,12 @@ int CvPlayer::countUnimprovedBonuses(CvArea* pArea, CvPlot* pFromPlot, UnitTypes
 						TechTypes eTech = (TechTypes)kWorker.getFeaturePassableTech(pLoopPlot->getFeatureType());
 						bWW2Unreachable = (eTech == NO_TECH || !GET_TEAM(getTeam()).isHasTech(eTech));
 					}
+					// build 30: nor a resource in an enemy minefield this team can see (a Work Boat would sink there, so the
+					// port no longer builds one for it until a destroyer sweeps the mines)
+					if (!bWW2Unreachable && kWorker.getDomainType() == DOMAIN_SEA && isWW2KnownMinedAgainst(pLoopPlot, getTeam()))
+					{
+						bWW2Unreachable = true;
+					}
 				}
 				if (!(pLoopPlot->isCity()) && !bWW2Unreachable)
 				{

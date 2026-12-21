@@ -519,7 +519,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.finishMoves()
 
 			# build 30 (Tigran, 21 Dec 2026: "wake must be target in Centrifugal offensive, half way scripted but not 100% kill"):
-			# the Wake Invasion Force sails from the Marshalls and waits off Wake; the landing comes at the end of turn 22
+			# the Wake Invasion Force sails from the Marshalls and waits off Wake; from turn 23 the AI decides (no scripted landing)
 			self.ww2WakeOpening()
 
 			# Amboina
@@ -619,12 +619,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 29: Padang joins the Centrifugal Offensive once Medan has fallen (AI Japan only; see the function)
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2PadangPush(iGameTurn)
-		# build 30: Wake (92,61) in the Centrifugal Offensive (AI Japan only; see the functions). The landing runs at the end of
-		# turn 22 (this event fires after every nation has moved), so the troops attack in Japan's turn 23 (Late Dec 1941).
-		if iGameTurn >= 22 and iGameTurn <= 23 and not gc.getPlayer(0).isHuman():
-			self.ww2WakeLanding(iGameTurn)
-		if iGameTurn >= 23 and iGameTurn <= 29 and not gc.getPlayer(0).isHuman():
-			self.ww2WakePush(iGameTurn)
 
 		# AI follow-up movements
 		# build 25: this block needs Aparri (49,60) Japanese. It now runs on the first of turns 22 to 24 when it is,
@@ -666,8 +660,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(78, 38, false, true, true)
 					unit.finishMoves()
 
-			# invasion of Wake: build 30 moved to ww2WakeLanding (see onBeginGameTurn). The old moves put the Tarawa and
-			# Saipan marines next to Wake one at a time, only when Aparri had fallen, and they were picked off.
+			# invasion of Wake: build 30 removed the old moves (they put the Tarawa and Saipan marines next to Wake one at a
+			# time, only when Aparri had fallen, and they were picked off); the Wake Invasion Force waits off Wake from the
+			# start (ww2WakeOpening) and the AI does the rest
 
 			# Celebes operation
 			pPlot = CyMap().plot(50, 66)
@@ -1631,7 +1626,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if pBest == None:
 			return
 		szName = pUnit.getNameNoDesc()
-		pNew = pPlayer.initUnit(iType, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_NORTH)
+		pNew = pPlayer.initUnit(iType, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_PIRATE_SEA, DirectionTypes.DIRECTION_NORTH)
 		if pNew.isNone():
 			return
 		if szName:
@@ -2361,7 +2356,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CvUtil.pyPrint("WW2 turn %d: Padang push: %d Garrisons to Medan (from %s), %d units march from Medan to (%d,%d) next to Padang" % (iGameTurn, iMoved, ", ".join(lFrom), iMarched, tStage[0], tStage[1]))
 
 	def ww2WakeOpening(self):
-		'Build 30 (Tigran, 21 Dec 2026: "wake must be target in Centrifugal offensive, half way scripted but not 100% kill. analyze starting stacks and direct them from openning for AI Japan, as in history"). AI Japan only, at game start (part of ww2JapanOpening). History: on 8 Dec 1941 bombers of the Chitose Air Group from Roi (Kwajalein) wrecked 8 of the 12 Wildcats on Wake; the Wake Invasion Force of the 4th Fleet (light cruisers Yubari, Tenryu, Tatsuta, destroyers, transports with about 450 SNLF) was beaten off on 11 Dec, and the second landing with some 1,500 men and carrier support took Wake on 23 Dec. Here: (1) the Wildcats in Wake (92,61) start 60 percent damaged; (2) the Wake Invasion Force the map puts at sea at (93,56) (Yubari, Tenryu, Tatsuta, 23/29/30 Kuchikukantai, Kamakura Maru with the 51st Guards Force SNLF aboard) sails to the coast next to Wake (93,60) and waits there for turn 22; (3) the unit ids of the landing troops are kept in the game script data for ww2WakeLanding: the 51st Guards Force SNLF, 5 Naval Defense Unit (Saipan, 72,58) and 6 Naval Defense Unit (it has just landed on Tarawa, 98,44). Real units only; the US garrison stays as the map has it. Cost: a look at 4 tiles, once.'
+		'Build 30 (Tigran, 21 Dec 2026: "wake must be target in Centrifugal offensive, half way scripted but not 100% kill. analyze starting stacks and direct them from openning for AI Japan, as in history"). AI Japan only, at game start (part of ww2JapanOpening). History: on 8 Dec 1941 bombers of the Chitose Air Group from Roi (Kwajalein) wrecked 8 of the 12 Wildcats on Wake; the Wake Invasion Force of the 4th Fleet (light cruisers Yubari, Tenryu, Tatsuta, destroyers, transports with about 450 SNLF) was beaten off on 11 Dec, and the second landing with some 1,500 men and carrier support took Wake on 23 Dec. Here: (1) the Wildcats in Wake (92,61) start 60 percent damaged; (2) the Wake Invasion Force the map puts at sea at (93,56) (Yubari, Tenryu, Tatsuta, 23/29/30 Kuchikukantai, Kamakura Maru with the 51st Guards Force SNLF aboard) sails to the coast next to Wake (93,60) and waits there for turn 22. Build 30, 21 Dec (Tigran: "Remove script about landing there ... let\'s observe what will happen to Wake"): no scripted landing any more; from turn 23 the AI decides what the force does, and its SNLF, an Amphibious unit, attacks straight from the transport (CvUnitAI). Real units only; the US garrison stays as the map has it. Cost: a look at 2 tiles, once.'
 		pWake = gc.getMap().plot(92, 61)
 		if not pWake.isCity() or pWake.getOwner() == 0:
 			return
@@ -2380,69 +2375,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.setXY(93, 60, False, True, True) # a transport takes its cargo along
 				unit.finishMoves()
 				iShips += 1
-		lIDs = []
-		for (x, y, szName) in ((93, 60, "51st Guards Force SNLF"), (72, 58, "5 Naval Defense Unit"), (98, 44, "6 Naval Defense Unit")):
-			iID = -1
-			pPlot = gc.getMap().plot(x, y)
-			for j in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(j)
-				if unit.getOwner() == 0 and unit.getNameKey() == szName:
-					iID = unit.getID()
-					unit.finishMoves()
-					break
-			lIDs.append(iID)
-		szData = gc.getGame().getScriptData()
-		if szData.find("<WW2_WAKE:") == -1:
-			gc.getGame().setScriptData(szData + "<WW2_WAKE:%d,%d,%d>" % tuple(lIDs))
-		CvUtil.pyPrint("WW2 opening: Wake Invasion Force, %d ships off Wake (93,60), %d Wildcats in Wake damaged, landing troops %s" % (iShips, iHit, str(lIDs)))
-
-	def ww2WakeLanding(self, iGameTurn):
-		'Build 30: the Wake landing of 23 Dec 1941, AI Japan only, once (tag <WW2_WAKE_LANDED>), at the end of turn 22 (else 23). The troops ww2WakeOpening named land on the island tile next to Wake (93,61), with their moves, so they can attack in Japan\'s next turn: the 51st Guards Force SNLF from its transport (only if the transport is still off Wake at 93,60 or next to the island: if it was sunk, it is lost), and 5 and 6 Naval Defense Unit if they are within 25 tiles of Wake and not aboard a ship far away. Wake\'s defenses go to 0 (the cruisers\' guns and the carrier raid). No landing if an Allied unit stands on 93,61. The DLL then orders the attack (CvUnitAI::AI_ww2OpeningAssault, Wake, ratio WW2_AI_WAKE_ASSAULT_RATIO) and the dice decide; Wake can hold. Cost: up to 3 unit lookups by id, once.'
-		szData = gc.getGame().getScriptData()
-		if szData.find("<WW2_WAKE_LANDED>") != -1:
-			return
-		gc.getGame().setScriptData(szData + "<WW2_WAKE_LANDED>")
-		pWake = gc.getMap().plot(92, 61)
-		if not pWake.isCity() or pWake.getOwner() == 0:
-			return
-		iStart = szData.find("<WW2_WAKE:")
-		if iStart == -1:
-			CvUtil.pyPrint("WW2 turn %d: Wake landing: no Wake Invasion Force was set up at game start" % iGameTurn)
-			return
-		try:
-			lIDs = [int(z) for z in szData[iStart + 10:szData.find(">", iStart)].split(",")]
-		except:
-			lIDs = []
-		pLand = gc.getMap().plot(93, 61)
-		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
-		for j in range(pLand.getNumUnits()):
-			if pJapanTeam.isAtWar(pLand.getUnit(j).getTeam()):
-				CvUtil.pyPrint("WW2 turn %d: Wake landing: an Allied unit holds the landing beach (93,61), no landing" % iGameTurn)
-				return
-		pJapan = gc.getPlayer(0)
-		lLanded = []
-		for iIndex in range(len(lIDs)):
-			if lIDs[iIndex] < 0: continue
-			unit = pJapan.getUnit(lIDs[iIndex])
-			if unit.isNone() or unit.isDead() or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
-			iDist = plotDistance(unit.getX(), unit.getY(), 92, 61)
-			if iIndex == 0:
-				if not unit.isCargo() or iDist > 1: continue # the SNLF only comes ashore from its transport off Wake
-			elif iDist > 25 or (unit.isCargo() and iDist > 1):
-				continue # gone far away, or aboard a ship somewhere else
-			unit.setXY(93, 61, False, True, True) # keeps its moves: it can attack in Japan's next turn
-			lLanded.append(unit.getNameKey())
-		if len(lLanded) > 0:
-			pWake.getPlotCity().changeDefenseDamage(100)
-		CvUtil.pyPrint("WW2 turn %d: Wake landing at (93,61): %s" % (iGameTurn, (", ".join(lLanded), "nobody left to land")[len(lLanded) == 0]))
-
-	def ww2WakePush(self, iGameTurn):
-		'Build 30: turns 23 to 29, while AI Japan has a land unit next to Wake (92,61) and Wake is not Japanese, Wake starts the turn with its defenses at 0 (the Wake Invasion Force\'s guns), as Manila does. One look at the 8 tiles around Wake a turn.'
-		pWake = gc.getMap().plot(92, 61)
-		if not pWake.isCity() or pWake.getOwner() == 0:
-			return
-		if self.ww2JapaneseLandNear(92, 61) and pWake.getPlotCity().getDefenseModifier(False) > 0:
-			pWake.getPlotCity().changeDefenseDamage(100)
+		CvUtil.pyPrint("WW2 opening: Wake Invasion Force, %d ships off Wake (93,60), %d Wildcats in Wake damaged" % (iShips, iHit))
 
 	def ww2ManilaPush(self, iGameTurn):
 		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'

@@ -150,6 +150,12 @@ protected:
 	void AI_ww2MacArthurMove(); // build 30: AI MacArthur stays parked in a city of his team
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
 	bool AI_ww2NavalLayMines(); // build 30
+	void AI_ww2RaiderMove(); // build 30: Hilfskreuzers and every Submarine I and II raid alone (WW2_Raiders.log)
+	bool AI_ww2RaiderAttack();
+	bool AI_ww2RaiderEvade();
+	bool AI_ww2RaiderPillage();
+	bool AI_ww2RaiderPatrol();
+	void AI_ww2RaiderLog(const char* szWhat, const CvPlot* pPlot) const;
 	bool AI_ww2OpeningAssault(); // WWII in the Pacific+ (build 25): AI Japan attacks Manila and Batavia
 	bool AI_ww2MidgetAttack(); // WWII in the Pacific+ (build 26 patch): an AI Ko-hyoteki attacks a ship next to it or waits
 	bool AI_ww2MidgetCarrierRaid(); // WWII in the Pacific+ (build 29): an AI submarine with a Ko-hyoteki aboard raids within 4 tiles

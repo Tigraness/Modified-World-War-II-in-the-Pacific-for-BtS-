@@ -416,6 +416,8 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 		AI_updateAreaTargets();
 	}
 
+	AI_ww2LogRaiders(); // build 30: WW2_Raiders.log, human players too
+
 	if (isHuman())
 	{
 		return;
@@ -3382,6 +3384,13 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 		AI_ww2NuclearTechs(abWW2Nuclear);
 		iWW2NuclearPercent = std::max(100, GC.getDefineINT("WW2_AI_NUCLEAR_TECH_PERCENT"));
 	}
+	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "In the same way directed USA AI to to go after nuclear tech,
+	// make Japanese to go after Steam Catapult"): AI Japan, the same boost for Steam Catapults and what it still needs.
+	else if (AI_isWW2CatapultProgram())
+	{
+		AI_ww2NeededTechs("TECH_STEAM_CATAPULTS", NULL, abWW2Nuclear);
+		iWW2NuclearPercent = std::max(100, GC.getDefineINT("WW2_AI_JAPAN_CATAPULT_TECH_PERCENT"));
+	}
 	
 	int* paiBonusClassRevealed;
 	int* paiBonusClassUnrevealed;
@@ -4767,7 +4776,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 									iValue /= ((iCVValue < 100) ? 400 : 100);
 								}
 
-								// WW2 build 27: the US nuclear project (see above). In 64 bits, so a large value cannot overflow.
+								// WW2 build 27: the US nuclear project (see above), build 30 AI Japan's Steam Catapults. In 64 bits, so a large value cannot overflow.
 								if (!abWW2Nuclear.empty() && abWW2Nuclear[iI] && iValue > 0)
 								{
 									__int64 iBig = ((__int64)iValue * iWW2NuclearPercent) / 100;
@@ -4880,6 +4889,27 @@ void CvPlayerAI::AI_chooseResearch()
 			CvString szLine;
 			szLine.Format("turn %d: US research goes straight for %s, now %s\n", GC.getGameINLINE().getGameTurn(), aszGoals[iG], GC.getTechInfo(getCurrentResearch()).getType());
 			gDLL->logMsg("WW2_Nuclear.log", szLine);
+		}
+	}
+
+	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026): AI Japan goes straight for Steam Catapults the same way, from
+	// turn WW2_AI_JAPAN_CATAPULT_TURN until it has them (the I-400 and, with Divine Wind, PX Sakusen, which closes after
+	// August Storm). Japan is alone on its team, so no teammate's research comes first. Same cost: one lookup per pick.
+	if (getCurrentResearch() == NO_TECH && AI_isWW2CatapultProgram() && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
+	{
+		TechTypes eGoal = (TechTypes)GC.getInfoTypeForString("TECH_STEAM_CATAPULTS", true);
+		if (eGoal != NO_TECH && canEverResearch(eGoal))
+		{
+			if (!pushResearch(eGoal) || getCurrentResearch() == NO_TECH)
+			{
+				clearResearchQueue();
+			}
+			else
+			{
+				CvString szLine;
+				szLine.Format("turn %d: Japan research goes straight for TECH_STEAM_CATAPULTS, now %s\n", GC.getGameINLINE().getGameTurn(), GC.getTechInfo(getCurrentResearch()).getType());
+				gDLL->logMsg("WW2_Research.log", szLine);
+			}
 		}
 	}
 
@@ -18883,6 +18913,63 @@ void CvPlayerAI::AI_ww2LogManila()
 	gDLL->logMsg("WW2_JapanOpening.log", szLine);
 }
 
+// build 30: start of each turn, WW2_Raiders.log gets one count line per player with raiders (Hilfskreuzers, every
+// Submarine I and II): how many are in port and how many at sea; and one status line per named raider (Komet, Thor,
+// Michel, the Monsun U-boats, any ship the player renamed). One pass over the player's units, integer checks.
+void CvPlayerAI::AI_ww2LogRaiders()
+{
+	if (!isAlive() || isBarbarian())
+	{
+		return;
+	}
+	int iInPort = 0;
+	int iAtSea = 0;
+	int iCargo = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || !isWW2Raider(pLoopUnit))
+		{
+			continue;
+		}
+		CvPlot* pPlot = pLoopUnit->plot();
+		bool bInPort = pPlot->isCity();
+		if (pLoopUnit->isCargo())
+		{
+			iCargo++;
+		}
+		else if (bInPort)
+		{
+			iInPort++;
+		}
+		else
+		{
+			iAtSea++;
+		}
+		if (!pLoopUnit->getNameNoDesc().empty())
+		{
+			CvString szWhat;
+			if (bInPort)
+			{
+				szWhat.Format("status: in port %S, health %d of %d", pPlot->getPlotCity()->getName().GetCString(), pLoopUnit->currHitPoints(), pLoopUnit->maxHitPoints());
+			}
+			else
+			{
+				szWhat.Format("status: at sea%s, health %d of %d", (pPlot->isOwned() && pPlot->getTeam() != getTeam()) ? " in foreign waters" : "",
+					pLoopUnit->currHitPoints(), pLoopUnit->maxHitPoints());
+			}
+			logWW2Raider(pLoopUnit, szWhat.GetCString());
+		}
+	}
+	if (iInPort + iAtSea + iCargo > 0)
+	{
+		CvString szLine;
+		szLine.Format("turn %d | count | player %d %S | raiders %d | in port %d | at sea %d | carried %d\n", GC.getGameINLINE().getGameTurn(),
+			(int)getID(), getCivilizationShortDescription(), iInPort + iAtSea + iCargo, iInPort, iAtSea, iCargo);
+		gDLL->logMsg("WW2_Raiders.log", szLine);
+	}
+}
+
 // build 25: every 6 turns, one line in WW2_Veterans.log: AI Japan's level 2+ land units in conquered cities that
 // could be upgraded somewhere but not where they stand (stranded), and how many are on their way home.
 // Cost: one pass over Japan's units every 6 turns.
@@ -18958,18 +19045,51 @@ bool CvPlayerAI::AI_isWW2NuclearProgram() const
 	return (GC.getGameINLINE().getGameTurn() >= iTurn);
 }
 
+// build 30: AI Japan's Steam Catapults program, from turn WW2_AI_JAPAN_CATAPULT_TURN (0 = off) until Japan's team
+// has the tech. A human Japan sees no change.
+bool CvPlayerAI::AI_isWW2CatapultProgram() const
+{
+	if (isHuman() || !isAlive())
+	{
+		return false;
+	}
+	static int iJapanCiv = -2;
+	static int iTech = -1;
+	if (iJapanCiv == -2)
+	{
+		iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		iTech = GC.getInfoTypeForString("TECH_STEAM_CATAPULTS", true);
+	}
+	int iTurn = GC.getDefineINT("WW2_AI_JAPAN_CATAPULT_TURN");
+	if (iJapanCiv < 0 || iTech < 0 || iTurn <= 0 || getCivilizationType() != iJapanCiv)
+	{
+		return false;
+	}
+	return (GC.getGameINLINE().getGameTurn() >= iTurn && !GET_TEAM(getTeam()).isHasTech((TechTypes)iTech));
+}
+
+void CvPlayerAI::AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const
+{
+	AI_ww2NeededTechs("TECH_ATOMIC_BOMB", "TECH_STRATEGIC_BOMBING", abNeeded);
+}
+
 // The techs still missing on the way to the nuclear bomber: TECH_ATOMIC_BOMB and TECH_STRATEGIC_BOMBING (the
 // bomber's two techs) and, going back, every AND prerequisite and, where no OR prerequisite is known yet, every OR
 // prerequisite (the AI then takes the cheaper one). One pass over a small part of the tech tree; each tech is
 // visited once (abNeeded marks it), so it cannot loop.
-void CvPlayerAI::AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const
+// Build 30: the same for any one or two goal techs (szGoal2 may be NULL), also for AI Japan's Steam Catapults.
+void CvPlayerAI::AI_ww2NeededTechs(const char* szGoal1, const char* szGoal2, std::vector<bool>& abNeeded) const
 {
 	abNeeded.assign(GC.getNumTechInfos(), false);
 	const CvTeam& kTeam = GET_TEAM(getTeam());
 	std::vector<int> aiStack;
-	const char* aszGoals[2] = {"TECH_ATOMIC_BOMB", "TECH_STRATEGIC_BOMBING"};
+	const char* aszGoals[2] = {szGoal1, szGoal2};
 	for (int iG = 0; iG < 2; iG++)
 	{
+		if (aszGoals[iG] == NULL)
+		{
+			continue;
+		}
 		int iTech = GC.getInfoTypeForString(aszGoals[iG], true);
 		if (iTech >= 0)
 		{
