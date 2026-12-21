@@ -658,6 +658,11 @@
 		<DefineName>WW2_AI_TF_TRANSPORTS_US</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
+	<!-- build 30: when a task force picks its target and staging port, a port with fewer landing troops waiting than it has transports counts as this many tiles further away (not the AI US or Japan, whose troops are brought to the port). 0 = the port nearest the target, as before. -->
+	<Define>
+		<DefineName>WW2_AI_TF_NO_TROOPS_TILES</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<!-- build 24: assault transports a task force nation keeps built (8 on ferry duty, 4 in each of two task forces). -->
 	<Define>
 		<DefineName>WW2_AI_TF_TOTAL_TRANSPORTS</DefineName>

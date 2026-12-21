@@ -713,6 +713,8 @@ namespace
 	}
 }
 
+static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer); // below
+
 // picks a target for task force iIndex. pFrom: the stack's position when it picks from sea (keeps its staging
 // port), NULL when it picks from port (the staging port is chosen with the target). Returns false if none.
 // Build 26: iExclude, a target plot it must not pick (the one whose defenses held); iMaxRange, a shorter reach
@@ -741,6 +743,22 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			&& !kPlayer.AI_ww2IsUSMainland(pLoopCity)) // build 27d: AI US task forces form at the hub or further west
 		{
 			apPorts.push_back(pLoopCity);
+		}
+	}
+	// build 30: a port without a task force's worth of landing troops counts as WW2_AI_TF_NO_TROOPS_TILES further away.
+	// Nothing brings troops to a Commonwealth staging port, and it was simply the port nearest the target: in the long
+	// runs its fleets waited in Akyab and Port Blair with 1 of 4 troops while 130 stood in Weipa. Not the AI US (hub
+	// and shuttles feed its ports) nor Japan (scripted opening, Kido Butai rally).
+	std::vector<int> aiNoTroops(apPorts.size(), 0);
+	if (pFrom == NULL && !kPlayer.AI_isWW2America() && !kPlayer.AI_ww2IsJapanAI())
+	{
+		int iPenalty = std::max(0, GC.getDefineINT("WW2_AI_TF_NO_TROOPS_TILES"));
+		for (size_t k = 0; k < apPorts.size(); k++)
+		{
+			if (ww2IdleLandingTroops(apPorts[k]->plot(), kPlayer.getID()) < kPlayer.AI_ww2TaskForceTransports())
+			{
+				aiNoTroops[k] = iPenalty;
+			}
 		}
 	}
 	CvPlot* pOldStaging = ww2Plot(kTF.iStagingPlot);
@@ -845,6 +863,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			// nearest port in the same sea (from sea: the stack's position and its own port's sea)
 			CvCity* pBestPort = NULL;
 			int iBestDistance = MAX_INT;
+			int iBestNoTroops = 0; // build 30
 			int iBestArea = -1;
 			if (pFrom != NULL)
 			{
@@ -866,9 +885,14 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 						continue;
 					}
 					int iDistance = plotDistance(apPorts[k]->getX_INLINE(), apPorts[k]->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
-					if (iDistance < iBestDistance)
+					if (iDistance > iMaxRange && pBestPort != NULL)
+					{
+						continue; // build 30: a port with troops but out of reach never replaces one in reach
+					}
+					if (iBestDistance > iMaxRange || iDistance + aiNoTroops[k] < iBestDistance + iBestNoTroops)
 					{
 						iBestDistance = iDistance;
+						iBestNoTroops = aiNoTroops[k];
 						pBestPort = apPorts[k];
 						iBestArea = iArea;
 					}
@@ -962,7 +986,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			{
 				iScore += 300;
 			}
-			iScore -= 12 * iBestDistance;
+			iScore -= 12 * (iBestDistance + iBestNoTroops); // build 30: targets within reach of waiting troops first
 			int iSeen = ww2SeenDefenders(pCityPlot, eTeam);
 			if (iSeen < 0)
 			{
