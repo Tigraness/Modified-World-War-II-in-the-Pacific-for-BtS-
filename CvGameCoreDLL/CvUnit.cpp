@@ -257,6 +257,20 @@ static void logWW2BombardKill(const CvUnit* pAttacker, const CvUnit* pVictim, in
 	gDLL->logMsg("WW2_BombardKills.log", szLine);
 }
 
+// WW2 build 30: a German raider (isWW2Raider) won a battle: one line in WW2_Raiders.log (its losses are logged in kill)
+static void logWW2RaiderWin(const CvUnit* pWinner, const CvUnit* pLoser, bool bAttacking)
+{
+	if (pWinner == NULL || pLoser == NULL || !isWW2Raider(pWinner))
+	{
+		return;
+	}
+	CvWString szLoser = pLoser->getName();
+	CvString szWhat;
+	szWhat.Format("sank %S of player %d at %d,%d (%s), own health %d of %d", szLoser.GetCString(), (int)pLoser->getOwnerINLINE(),
+		pLoser->getX_INLINE(), pLoser->getY_INLINE(), bAttacking ? "attacking" : "defending", pWinner->currHitPoints(), pWinner->maxHitPoints());
+	logWW2Raider(pWinner, szWhat.GetCString());
+}
+
 // WW2 build 29: a unit killed by range bombard (in the open or in an open city): wins, war weariness, war success,
 // messages and the combatResult event, as DCM's RevolutionDCM bombard fix meant to do. Call before the damage is set.
 static void reportWW2RangedKill(CvUnit* pAttacker, CvUnit* pLoopUnit, CvPlot* pPlot)
@@ -1054,6 +1068,10 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		if (isWW2FukkakuUnit(getUnitType())) // build 30: WW2_Fukkaku.log
 		{
 			logWW2Fukkaku(this, CvString::format("killed by player %d%s, health %d of %d", (int)ePlayer, isCargo() ? " (aboard a ship)" : "", currHitPoints(), maxHitPoints()).GetCString());
+		}
+		if (isWW2Raider(this)) // build 30: WW2_Raiders.log
+		{
+			logWW2Raider(this, CvString::format("lost: sunk by player %d%s", (int)ePlayer, plot()->isCity() ? " in port" : " at sea").GetCString());
 		}
 		CvEventReporter::getInstance().unitKilled(this, ePlayer);
 
@@ -2031,6 +2049,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 		if (isDead())
 		{
+			logWW2RaiderWin(pDefender, this, false); // build 30: WW2_Raiders.log
 			if (isBarbarian())
 			{
 				GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
@@ -2053,6 +2072,7 @@ void CvUnit::updateCombat(bool bQuick)
 		}
 		else if (pDefender->isDead())
 		{
+			logWW2RaiderWin(this, pDefender, true); // build 30: WW2_Raiders.log
 			if (pDefender->isBarbarian())
 			{
 				GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
@@ -5689,6 +5709,7 @@ bool CvUnit::pillage()
 	long lPillageGold;
 	ImprovementTypes eTempImprovement = NO_IMPROVEMENT;
 	RouteTypes eTempRoute = NO_ROUTE;
+	int iWW2RaiderGold = 0;
 
 	CvPlot* pPlot = plot();
 
@@ -5747,6 +5768,7 @@ bool CvUnit::pillage()
 			delete pyUnit;	// python fxn must not hold on to this pointer 
 
 			iPillageGold = (int)lPillageGold;
+			iWW2RaiderGold = iPillageGold; // build 30: WW2_Raiders.log
 
 			if (iPillageGold > 0)
 			{
@@ -5763,6 +5785,11 @@ bool CvUnit::pillage()
 			}
 		}
 
+		if (isWW2Raider(this)) // build 30: WW2_Raiders.log
+		{
+			CvWString szImprovement = GC.getImprovementInfo(pPlot->getImprovementType()).getDescription();
+			logWW2Raider(this, CvString::format("pillaged %S of player %d, gold %d", szImprovement.GetCString(), (int)pPlot->getOwnerINLINE(), iWW2RaiderGold).GetCString());
+		}
 		pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
 	}
 	else if (pPlot->isRoute())
@@ -15737,6 +15764,10 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 		CvString szDetail;
 		szDetail.Format("by %s | dropped %d armed %d | mines %d -> %d", bShip ? "ship" : "aircraft", iDropped, iArmed, iOldCount, iNewCount);
 		logWW2Mines(szMineLog, szDetail);
+		if (isWW2Raider(this)) // build 30: WW2_Raiders.log
+		{
+			logWW2Raider(this, CvString::format("laid mines in the waters of player %d: dropped %d armed %d, tile now %d", (int)pPlot->getOwnerINLINE(), iDropped, iArmed, iNewCount).GetCString());
+		}
 	}
 
 	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_LAID", getNameKey(), iArmed, iDropped, iNewCount);
@@ -17125,6 +17156,7 @@ void CvUnit::updateStackCombat(bool bQuick)
 
 		if (isDead())
 		{
+			logWW2RaiderWin(pDefender, this, false); // build 30: WW2_Raiders.log
 			if (isBarbarian())
 			{
 				GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
@@ -17147,6 +17179,7 @@ void CvUnit::updateStackCombat(bool bQuick)
 		}
 		else if (pDefender->isDead())
 		{
+			logWW2RaiderWin(this, pDefender, true); // build 30: WW2_Raiders.log
 			if (pDefender->isBarbarian())
 			{
 				GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);

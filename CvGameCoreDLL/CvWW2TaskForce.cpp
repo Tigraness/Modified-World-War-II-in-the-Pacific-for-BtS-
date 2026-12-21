@@ -61,6 +61,12 @@ static int ww2ShipClass(const CvUnit* pUnit)
 	{
 		return WW2SHIP_NONE;
 	}
+	// build 30: the raiders (Hilfskreuzers, every Submarine I and II) raid alone and never join a task force. In the long
+	// build 30 run Thor sailed in Japan's TF4 and U-188 in TF1. Every Submarine I and II is a raider now; the I-400 still joins.
+	if (isWW2Raider(pUnit))
+	{
+		return WW2SHIP_NONE;
+	}
 	switch (pUnit->getUnitInfo().getDefaultUnitAIType())
 	{
 	case UNITAI_ATTACK_SEA:
@@ -3843,6 +3849,22 @@ int CvUnitAI::AI_ww2TaskForceUpdate()
 		return 0;
 	}
 	int iIndex = kOwner.AI_ww2TaskForceIndex(this);
+	if (iIndex >= 0 && isWW2Raider(this))
+	{
+		// build 30: a German raider still on a task force roster (a save from before raiders kept out) leaves it
+		CvWW2TaskForce* pRaiderTF = kOwner.AI_ww2TaskForceAt(iIndex);
+		std::vector<int>::iterator it = std::find(pRaiderTF->aiMembers.begin(), pRaiderTF->aiMembers.end(), getID());
+		if (it != pRaiderTF->aiMembers.end())
+		{
+			pRaiderTF->aiMembers.erase(it);
+		}
+		CvString szText;
+		szText.Format("%S (raider) leaves to raid alone", getName().GetCString());
+		kOwner.AI_ww2TaskForceLog(*pRaiderTF, szText);
+		logWW2Raider(this, "left a task force to raid alone");
+		joinGroup(NULL);
+		return 2;
+	}
 	if (iIndex < 0)
 	{
 		// a ship that is not a member leading a group of members (another job merged with the stack): it leaves

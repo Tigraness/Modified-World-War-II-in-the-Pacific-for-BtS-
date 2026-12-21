@@ -1106,4 +1106,17 @@
 		<DefineName>DCM_RB_CITY_INACCURACY</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 30): raiders (Hilfskreuzers and every Submarine I and II, CvUnitAI::AI_ww2RaiderMove). An AI raider attacks a ship it can reach this turn with at least WW2_RAIDER_ATTACK_ODDS percent odds (never a tile with two or more enemy warships), sails to port once more than WW2_RAIDER_REPAIR_PERCENT percent damaged (and repairs there until at most 10 percent), and cruises to stations 2 tiles off enemy coastal cities up to WW2_RAIDER_PATROL_RANGE tiles away. -->
+	<Define>
+		<DefineName>WW2_RAIDER_ATTACK_ODDS</DefineName>
+		<iDefineIntVal>65</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RAIDER_REPAIR_PERCENT</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_RAIDER_PATROL_RANGE</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
 </Civ4Defines>

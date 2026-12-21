@@ -413,6 +413,9 @@ bool isWW2MineSweeper(UnitTypes eUnit);
 TechTypes getWW2AerialMiningTech();
 bool isWW2NavalMineLayer(UnitTypes eUnit); // build 30
 int getWW2MinesPerMission(UnitTypes eUnit);
+class CvUnit;
+bool isWW2Raider(const CvUnit* pUnit); // build 30: a Hilfskreuzer or any Submarine I or II (not the I-400)
+void logWW2Raider(const CvUnit* pUnit, const char* szWhat); // build 30: one line in Logs/WW2_Raiders.log
 void noteWW2MineStrike(const CvUnit* pUnit);
 void applyWW2MineStrikes();
 CvString getWW2MineLogHead(const char* szAction, const CvUnit* pUnit, const CvPlot* pPlot); // build 30: WW2_Mines.log

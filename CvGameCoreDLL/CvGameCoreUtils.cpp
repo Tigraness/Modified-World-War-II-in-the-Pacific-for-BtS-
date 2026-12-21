@@ -3422,6 +3422,51 @@ bool isWW2NavalMineLayer(UnitTypes eUnit)
 	return (eUnit != NO_UNIT && (eUnit == eTransport || eUnit == eGermanTransport));
 }
 
+// WWII in the Pacific+ (Tigranes, build 30): the raiders. Every Hilfskreuzer (UNIT_GERMAN_TRANSPORT) and every
+// Submarine I or II of any nation (Tigran, 21 Dec 2026: "Submarines I and II must be pirates across the board"), the
+// Monsun U-boats included; not the I-400 (its own class, it sails with fleets and flies PX Sakusen) and not the
+// Ko-hyoteki. An AI raider raids alone (CvUnitAI::AI_ww2RaiderMove), stays out of task forces, and every raider is
+// logged in Logs/WW2_Raiders.log. Integer checks only.
+bool isWW2Raider(const CvUnit* pUnit)
+{
+	static UnitTypes eHilfskreuzer = NO_UNIT;
+	static UnitClassTypes eSub1 = NO_UNITCLASS;
+	static UnitClassTypes eSub2 = NO_UNITCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eHilfskreuzer = (UnitTypes)GC.getInfoTypeForString("UNIT_GERMAN_TRANSPORT", true);
+		eSub1 = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SUBMARINE", true);
+		eSub2 = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SUBMARINE_2", true);
+		bLookedUp = true;
+	}
+	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_SEA)
+	{
+		return false;
+	}
+	if (eHilfskreuzer != NO_UNIT && pUnit->getUnitType() == eHilfskreuzer)
+	{
+		return true;
+	}
+	UnitClassTypes eClass = pUnit->getUnitClassType();
+	return (eClass != NO_UNITCLASS && (eClass == eSub1 || eClass == eSub2));
+}
+
+// "turn 45 | Komet (Hilfskreuzer) | player 0 Japan | at 12,57 | <what>"
+void logWW2Raider(const CvUnit* pUnit, const char* szWhat)
+{
+	if (pUnit == NULL || szWhat == NULL)
+	{
+		return;
+	}
+	CvWString szName = pUnit->getName();
+	CvString szLine;
+	szLine.Format("turn %d | %S | player %d %S | at %d,%d | %s\n", GC.getGameINLINE().getGameTurn(), szName.GetCString(),
+		(int)pUnit->getOwnerINLINE(), GET_PLAYER(pUnit->getOwnerINLINE()).getCivilizationShortDescription(),
+		pUnit->getX_INLINE(), pUnit->getY_INLINE(), szWhat);
+	gDLL->logMsg("WW2_Raiders.log", szLine);
+}
+
 // Mines one mission drops: heavy bombers 5, bombers 3, torpedo bombers 2, every other plane 0;
 // a naval mine layer (build 30) 1.
 int getWW2MinesPerMission(UnitTypes eUnit)

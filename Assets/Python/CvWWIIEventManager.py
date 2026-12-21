@@ -1625,7 +1625,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if pBest == None:
 			return
 		szName = pUnit.getNameNoDesc()
-		pNew = pPlayer.initUnit(iType, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_NORTH)
+		pNew = pPlayer.initUnit(iType, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_PIRATE_SEA, DirectionTypes.DIRECTION_NORTH)
 		if pNew.isNone():
 			return
 		if szName:

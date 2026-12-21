@@ -416,6 +416,8 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 		AI_updateAreaTargets();
 	}
 
+	AI_ww2LogRaiders(); // build 30: WW2_Raiders.log, human players too
+
 	if (isHuman())
 	{
 		return;
@@ -18881,6 +18883,63 @@ void CvPlayerAI::AI_ww2LogManila()
 		iTurn, iUnits, iAll / 100, iReady / 100, iDefenders, iTheirs / 100, pManila->getPlotCity()->getDefenseModifier(false), iRatio,
 		(iReady * 100 >= iTheirs * iRatio && iReady > 0) ? "met" : "not met");
 	gDLL->logMsg("WW2_JapanOpening.log", szLine);
+}
+
+// build 30: start of each turn, WW2_Raiders.log gets one count line per player with raiders (Hilfskreuzers, every
+// Submarine I and II): how many are in port and how many at sea; and one status line per named raider (Komet, Thor,
+// Michel, the Monsun U-boats, any ship the player renamed). One pass over the player's units, integer checks.
+void CvPlayerAI::AI_ww2LogRaiders()
+{
+	if (!isAlive() || isBarbarian())
+	{
+		return;
+	}
+	int iInPort = 0;
+	int iAtSea = 0;
+	int iCargo = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_SEA || !isWW2Raider(pLoopUnit))
+		{
+			continue;
+		}
+		CvPlot* pPlot = pLoopUnit->plot();
+		bool bInPort = pPlot->isCity();
+		if (pLoopUnit->isCargo())
+		{
+			iCargo++;
+		}
+		else if (bInPort)
+		{
+			iInPort++;
+		}
+		else
+		{
+			iAtSea++;
+		}
+		if (!pLoopUnit->getNameNoDesc().empty())
+		{
+			CvString szWhat;
+			if (bInPort)
+			{
+				szWhat.Format("status: in port %S, health %d of %d", pPlot->getPlotCity()->getName().GetCString(), pLoopUnit->currHitPoints(), pLoopUnit->maxHitPoints());
+			}
+			else
+			{
+				szWhat.Format("status: at sea%s, health %d of %d", (pPlot->isOwned() && pPlot->getTeam() != getTeam()) ? " in foreign waters" : "",
+					pLoopUnit->currHitPoints(), pLoopUnit->maxHitPoints());
+			}
+			logWW2Raider(pLoopUnit, szWhat.GetCString());
+		}
+	}
+	if (iInPort + iAtSea + iCargo > 0)
+	{
+		CvString szLine;
+		szLine.Format("turn %d | count | player %d %S | raiders %d | in port %d | at sea %d | carried %d\n", GC.getGameINLINE().getGameTurn(),
+			(int)getID(), getCivilizationShortDescription(), iInPort + iAtSea + iCargo, iInPort, iAtSea, iCargo);
+		gDLL->logMsg("WW2_Raiders.log", szLine);
+	}
 }
 
 // build 25: every 6 turns, one line in WW2_Veterans.log: AI Japan's level 2+ land units in conquered cities that

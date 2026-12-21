@@ -9163,7 +9163,9 @@ def applyGermanSubs(argsList):
 		plot = gc.getMap().plot(34,43) # Singapore
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE_2')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	# build 30: a sea AI (it had the land AI "attack", fixed by the DLL's wrong-domain guard on turn 77 of the long run);
+	# as a Submarine II it raids like every submarine (CvUnitAI::AI_ww2RaiderMove)
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("U-boat Force")
 	unit.setExperience(5,5)
 
@@ -9259,7 +9261,7 @@ def ww2RaiderHilfskreuzer(kTriggeredData, tSpot, szName):
 	if iType < 0 or pPlot == None:
 		print "PY:WW2 raider %s: no unit type or no free water" % szName
 		return
-	unit = player.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_EAST)
+	unit = player.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_PIRATE_SEA, DirectionTypes.DIRECTION_EAST)
 	unit.setName(szName)
 	unit.setExperience(5, -1)
 	print "PY:WW2 raider %s arrives at %d,%d" % (szName, pPlot.getX(), pPlot.getY())

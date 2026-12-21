@@ -3,7 +3,7 @@
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
 Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
-WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log, WW2_Paranoid.log and WW2_Fukkaku.log) and the game's PythonDbg.log (from build 23 also
+WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log, WW2_Paranoid.log, WW2_Fukkaku.log and WW2_Raiders.log) and the game's PythonDbg.log (from build 23 also
 each nation's economy every turn) / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
@@ -38,6 +38,9 @@ ECONOMY_STEP = 10           # turns between rows of the economy trend tables
 ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
 RE_AIRRAID_LOOSE = re.compile(r"turn\s+(\d+)\s+player\s+(\d+)\s+(hangar|port)\s+raid(?:.*?\bon\s+(.+?)\s+\()?(?:.*?:\s+(intercepted|no target|destroyed|sunk|damaged|miss)\b)?", re.I)
 RE_MINE = re.compile(r'turn (\d+) (lay|sweep|hit|lucky) player (\d+) (\S+): (\S+) "(.*?)" at (-?\d+),(-?\d+) waters (.+?) \| (.*)$')  # build 30
+# build 30: "[ts] turn 45 | Komet (Hilfskreuzer) | player 0 Japan | at 12,57 | sank ..." and the per-turn count lines
+RE_RAIDER = re.compile(r"turn (\d+) \| (.*?) \| player (\d+) (.*?) \| at (-?\d+,-?\d+) \| (.*)$")
+RE_RAIDER_COUNT = re.compile(r"turn (\d+) \| count \| player (\d+) .*?\| raiders (\d+) \| in port (\d+) \| at sea (\d+) \| carried (\d+)")
 RE_AIRLIFT = re.compile(r"turn (\d+) airlift (.+?) unitAI (-?\d+) from (.+?) \((-?\d+),(-?\d+)\) to (.+?) \((-?\d+),(-?\d+)\)")
 GUADALCANAL = (87, 34)
 # Dec 2026: the victory report at the top. The mod writes one "WW2 game over" line to PythonDbg.log when the
@@ -760,6 +763,77 @@ def main():
             w("- sunk " + x)
         if len(sunk_list) > 20:
             w("- ... %d more ships sunk by mines" % (len(sunk_list) - 20))
+    w("")
+
+    # build 30: raiders (Tigran 21 Dec 2026: "Anything sunk, pillaged? Do they even understand what is their purpose?")
+    raiders = read_lines(folder, "WW2_Raiders.log")
+    w("## Raiders (WW2_Raiders.log, build 30)")
+    if raiders is None:
+        w("WW2_Raiders.log not found (no Hilfskreuzer or Submarine I/II in play, or a build before 30).")
+    else:
+        port = collections.Counter()
+        sea = collections.Counter()
+        rstat = collections.defaultdict(collections.Counter)   # player -> counts
+        named = collections.defaultdict(collections.Counter)   # (player, name) -> counts
+        sank_list = []
+        for line in raiders:
+            m = RE_RAIDER_COUNT.search(line)
+            if m:
+                port[m.group(2)] += int(m.group(4))
+                sea[m.group(2)] += int(m.group(5))
+                continue
+            m = RE_RAIDER.search(line)
+            if not m:
+                continue
+            t, name, p_, what = int(m.group(1)), m.group(2), m.group(3), m.group(6)
+            s = rstat[p_]
+            n = named[(p_, name)]
+            if what.startswith("status: in port"):
+                n["turns in port"] += 1
+            elif what.startswith("status: at sea"):
+                n["turns at sea"] += 1
+            elif what.startswith("sank "):
+                s["sank"] += 1
+                n["sank"] += 1
+                sank_list.append("turn %d: %s %s %s" % (t, who(p_), name, what))
+            elif what.startswith("lost:"):
+                s["lost"] += 1
+                n["lost"] += 1
+            elif what.startswith("pillaged "):
+                s["pillaged"] += 1
+                n["pillaged"] += 1
+                g = re.search(r"gold (\d+)", what)
+                s["pillage gold"] += int(g.group(1)) if g else 0
+            elif what.startswith("laid mines"):
+                s["mine layings"] += 1
+                n["mine layings"] += 1
+            elif what.startswith("attacks "):
+                s["attacks ordered"] += 1
+            elif what.startswith("evades "):
+                s["evasions"] += 1
+            elif what.startswith("new station"):
+                s["new stations"] += 1
+            elif what.startswith("sails to port"):
+                s["repair trips"] += 1
+            elif what.startswith("left a task force"):
+                s["left task forces"] += 1
+        players = sorted(set(port) | set(sea) | set(rstat), key=lambda k: int(k))
+        if not players:
+            w("No raider lines (%d lines in the file)." % len(raiders))
+        order = ("attacks ordered", "sank", "lost", "pillaged", "pillage gold", "mine layings", "evasions", "new stations",
+                 "repair trips", "left task forces")
+        for p_ in players:
+            total = port[p_] + sea[p_]
+            share = (" (%d%% at sea)" % (100 * sea[p_] // total)) if total else ""
+            w("- %s: raider-turns at sea %d, in port %d%s; %s." % (who(p_), sea[p_], port[p_], share,
+              ", ".join("%s %d" % (k, rstat[p_][k]) for k in order if rstat[p_][k]) or "no kills, pillages or mines"))
+        for (p_, name) in sorted(named, key=lambda k: (int(k[0]), k[1])):
+            n = named[(p_, name)]
+            w("  - %s, %s: %s." % (name, who(p_), ", ".join("%s %d" % (k, n[k]) for k in ("turns at sea", "turns in port", "sank", "pillaged", "mine layings", "lost") if n[k]) or "no lines"))
+        for x in sank_list[:15]:
+            w("- " + x)
+        if len(sank_list) > 15:
+            w("- ... %d more ships sunk by raiders" % (len(sank_list) - 15))
     w("")
 
     # build 25: AI Japan's opening, airlifts, nearby targets, veterans
