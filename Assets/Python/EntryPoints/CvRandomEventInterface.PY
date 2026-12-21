@@ -7076,7 +7076,7 @@ def canTriggerMidwayDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	if gc.getGame().getGameTurn() != 35:
+	if gc.getGame().getGameTurn() != 40: # build 30 (Tigran: "Do both"): turn 40 (Early Sep 1942), was 35, so the Kido Butai can reach Midway in time
 		return false
 
 	if (gc.getMap().plot(107,70).getPlotCity().getOwner() != kTriggeredData.ePlayer):

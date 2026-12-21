@@ -1878,7 +1878,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						szFor = " | shared from player %d" % kData.ePlayer
 					CvUtil.pyPrint("WW2 event turn %d player %d %s | %s | trigger %s | quest %d | fired %s%s" % (
 						iGameTurn, iPlayer, pPlayer.getCivilizationShortDescription(0), kEvent.getType(), szTrigger, kEvent.isQuest(), szWhen, szFor))
-			# The quests' own windows (CvRandomEventInterface.PY): Midway starts from turn 27, done on 35;
+			# The quests' own windows (CvRandomEventInterface.PY): Midway starts from turn 27, done on 40 (build 30, was 35);
 			# Guadalcanal starts on 37-44, done on 49; Return to the Philippines starts on 71-84, done on 95;
 			# build 27: The Road to Myitkyina starts on 50-60, done on 86.
 			if (27 <= iGameTurn <= 44) or (48 <= iGameTurn <= 60) or (70 <= iGameTurn <= 88) or iGameTurn in (94, 95, 96):

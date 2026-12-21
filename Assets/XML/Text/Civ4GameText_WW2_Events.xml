@@ -366,11 +366,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDWAY_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</English>
-		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</French>
-		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</German>
-		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</Italian>
-		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by July 1, 1942. If you succeed you will be rewarded with new reinforcements.</Spanish>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend the atoll by September 1, 1942. If you succeed you will be rewarded with new reinforcements.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MIDWAY_DONE_1</Tag>

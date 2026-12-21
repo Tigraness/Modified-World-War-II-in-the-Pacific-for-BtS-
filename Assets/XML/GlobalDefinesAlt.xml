@@ -357,10 +357,10 @@
 		<DefineName>WW2_AI_OBJECTIVE_DEFENDERS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn; build 30: Midway to turn 40, its new deadline), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only. -->
 	<Define>
 		<DefineName>WW2_AI_QUEST_OBJECTIVES</DefineName>
-		<DefineTextVal>107,70,27,35;87,34,37,49;49,55,71,95;27,66,50,86</DefineTextVal>
+		<DefineTextVal>107,70,27,40;87,34,37,49;49,55,71,95;27,66,50,86</DefineTextVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only. From turn WW2_AI_NUCLEAR_TURN (72, January 1944) every tech still missing on the way to the nuclear bomber (Atomic Bomb and Strategic Bombing and their prerequisites) is worth WW2_AI_NUCLEAR_TECH_PERCENT percent of its normal research value (1000 = ten times); the city with the most production builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and one nuclear bomber at a time; and if the Uranium tile WW2_AI_NUCLEAR_URANIUM (x,y) is American with no mine, it gets one. No free units. Turn 0 switches it off. -->
 	<Define>
@@ -857,6 +857,23 @@
 	<Define>
 		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY</DefineName>
 		<DefineTextVal>107,70</DefineTextVal>
+	</Define>
+	<!-- build 30 (Tigran, 21 Dec 2026: "hardcode Midway as the first target for task force after Batavia attack"; "Do both"): from this
+	     turn the Kido Butai leaves the south for Midway (the next time it is in port, or as soon as its southern target falls), even if
+	     Singapore or Batavia is still Allied: the surrender scripts take them from turns 27-28. Its Midway port is the first Japanese port of
+	     WW2_AI_KIDO_BUTAI_MIDWAY_PORTS (Truk, then Kwajalein), on the way to Midway, where troops board; it waits there at most
+	     WW2_AI_KIDO_BUTAI_MIDWAY_WAIT turns, then sails with what it has (also without a fighter aboard). -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_TURN</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_PORTS</DefineName>
+		<DefineTextVal>78,49;93,50</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_WAIT</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- build 27b: AI Japan's Yamato (the one ship of this name, not every Yamato-class battleship) keeps WW2_AI_YAMATO_ESCORTS escorts in her stack and leaves port only with all of them. Escorts come from free Japanese ships within WW2_AI_YAMATO_ESCORT_RANGE tiles of her port: a destroyer, a cruiser and a light carrier first (the ships named in WW2_AI_YAMATO_ESCORT_SHIPS before others), else any destroyer, cruiser or light carrier, else an older battleship. Fleet carriers and Kido Butai ships are never taken. She sails to the Kido Butai's rally (Saigon) and joins it there for Midway. -->
 	<Define>
