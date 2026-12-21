@@ -3,7 +3,7 @@
 Usage:  py -3 -I summarize_logs.py <Logs folder> [<output .md file>]
 
 Reads the mod's own logs (WW2_Production.log, WW2_IdleStacks.log, WW2_Transports.log, from build 21
-WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log, WW2_Paranoid.log, WW2_Fukkaku.log and WW2_Raiders.log) and the game's PythonDbg.log (from build 23 also
+WW2_Objectives.log and WW2_Captures.log, from build 23 WW2_AirRaids.log, from build 30 WW2_Mines.log, WW2_Paranoid.log, WW2_Fukkaku.log, WW2_Raiders.log and WW2_Research.log) and the game's PythonDbg.log (from build 23 also
 each nation's economy every turn) / PythonErr.log, and prints a
 Markdown report: who holds Guadalcanal and the other victory cities at the end, every city that changed
 hands (with turn and date), the AI US invasion decisions, what each nation built, stacks that sat idle,
@@ -834,6 +834,9 @@ def main():
             w("- " + x)
         if len(sank_list) > 15:
             w("- ... %d more ships sunk by raiders" % (len(sank_list) - 15))
+    research = read_lines(folder, "WW2_Research.log")
+    if research:
+        w("- AI Japan's Steam Catapults push (WW2_Research.log): %d picks, first: %s; last: %s" % (len(research), research[0].strip(), research[-1].strip()))
     w("")
 
     # build 25: AI Japan's opening, airlifts, nearby targets, veterans

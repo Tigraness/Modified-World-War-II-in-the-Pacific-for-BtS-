@@ -1106,6 +1106,15 @@
 		<DefineName>DCM_RB_CITY_INACCURACY</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026): AI Japan goes for Steam Catapults (the I-400's tech, needed for PX Sakusen) the way AI America goes for the bomb. From turn WW2_AI_JAPAN_CATAPULT_TURN (48, January 1943) until Japan has the tech, Steam Catapults and every tech it still needs are worth WW2_AI_JAPAN_CATAPULT_TECH_PERCENT percent of their normal research value, and with WW2_AI_NUCLEAR_BEELINE 1 each research pick goes straight for it. AI only; turn 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_CATAPULT_TURN</DefineName>
+		<iDefineIntVal>48</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_CATAPULT_TECH_PERCENT</DefineName>
+		<iDefineIntVal>1000</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 30): raiders (Hilfskreuzers and every Submarine I and II, CvUnitAI::AI_ww2RaiderMove). An AI raider attacks a ship it can reach this turn with at least WW2_RAIDER_ATTACK_ODDS percent odds (never a tile with two or more enemy warships), sails to port once more than WW2_RAIDER_REPAIR_PERCENT percent damaged (and repairs there until at most 10 percent), and cruises to stations 2 tiles off enemy coastal cities up to WW2_RAIDER_PATROL_RANGE tiles away. -->
 	<Define>
 		<DefineName>WW2_RAIDER_ATTACK_ODDS</DefineName>
