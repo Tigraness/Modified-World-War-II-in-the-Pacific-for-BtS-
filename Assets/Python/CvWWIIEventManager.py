@@ -569,6 +569,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.parent.onBeginGameTurn(self, argsList)
 		iGameTurn = argsList[0]
 
+		# build 30: AI America's view of Tokyo and Osaka for the Doolittle raid ends after the raid's 6 turns or once it struck
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_DOO_REVEAL>") != -1:
+			iPos = szData.find("<WW2_DOO_START=")
+			iStart = -1
+			if iPos != -1:
+				iStart = int(szData[iPos + len("<WW2_DOO_START="):].split(">")[0])
+			if iStart == -1 or iGameTurn > iStart + 5 or szData.find("<WW2_DOO_DONE=") != -1:
+				import CvRandomEventInterface
+				CvRandomEventInterface.ww2DoolittleReveal(False)
+
 		# check for victory
 		iJapScore = 0
 		iAlliedScore = 0

@@ -4644,37 +4644,49 @@ def canTriggerUSCV1(argsList):
 
 
 def applyUSCV1(argsList):
+	# build 30 (Tigran): the Doolittle raid. A human America gets the whole force at San Francisco (158,80). AI America
+	# gets the Hornet group at its sea stack nearest Tokyo, or at Midway, Pearl Harbor or the old spot (163,73),
+	# whichever is nearest; the DLL then sails the Hornet to the launch point east of Honshu (WW2_DOOLITTLE_LAUNCH) and
+	# flies the B-25s at Tokyo or Osaka, which AI America sees for the raid's 6 turns. The raid succeeds when a B-25
+	# flies a strategic bombing mission on Tokyo or Osaka within those 6 turns (see doWW2DoolittleStrike in the DLL).
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iGameTurn = gc.getGame().getGameTurn()
+
+	if player.isHuman():
+		plot = gc.getMap().plot(158, 80)
+	else:
+		plot = ww2DoolittleSpawnPlot(player)
+	CvUtil.pyPrint("WW2 Doolittle raid: the Hornet group appears at %d,%d on turn %d" % (plot.getX(), plot.getY(), iGameTurn))
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_YORKTOWN')
-	plot = gc.getMap().plot(163, 73)
+	hornet = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	hornet.setName("USS Hornet")
+	hornet.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
+	hornet.setExperience(2,2)
 
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setName("USS Hornet")
-	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
-	unit.setExperience(2,2)
-
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_B25_SPECIAL')
 	for i in range(4):
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_B25_SPECIAL')
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_ACE"), True)
+		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_SURPRISE"), True)
+		unit.setTransportUnit(hornet)
 		unit.setMoves(0)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')	
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Vincennes")
 	unit.setExperience(5,5)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')	
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("USS Nashville")
 	unit.setExperience(2,2)
 
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-	unit.setName("53rd Submarine Division")
+	# build 30: a destroyer of the Hornet's screen in place of the 53rd Submarine Division
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_DESTROYER')
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName("USS Balch")
 	unit.setExperience(2,2)
 
 	# headed to New Caledonia
@@ -4685,11 +4697,73 @@ def applyUSCV1(argsList):
 	unit.setExperience(2,2)
 
 	# assigned to 5 Air Force
-	plot = gc.getMap().plot(158, 80)
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_B17')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("43rd Bombardment Group")
 	unit.setExperience(2,2)
+
+	szData = gc.getGame().getScriptData()
+	if szData.find("<WW2_DOO_START=") == -1:
+		gc.getGame().setScriptData(szData + "<WW2_DOO_START=%d>" % iGameTurn)
+	if not player.isHuman():
+		ww2DoolittleReveal(True)
+
+def ww2PlotDistance(iX1, iY1, iX2, iY2):
+	'the game\'s plotDistance (no map wrap here)'
+	iDX = abs(iX1 - iX2)
+	iDY = abs(iY1 - iY2)
+	return max(iDX, iDY) + min(iDX, iDY) / 2
+
+def ww2DoolittleSpawnPlot(player):
+	'build 30: where AI America\'s Hornet group appears. Its sea stack (3 or more warships on a water tile) nearest Tokyo, or Midway, Pearl Harbor or 163,73 if nearer.'
+	tTokyo = (66, 78)
+	pBest = gc.getMap().plot(163, 73)
+	for (x, y) in [(107, 70), (125, 63)]:
+		pCity = gc.getMap().plot(x, y).getPlotCity()
+		if not pCity.isNone() and pCity.getOwner() == player.getID():
+			pBest = gc.getMap().plot(x, y)
+			break
+	iBest = ww2PlotDistance(pBest.getX(), pBest.getY(), tTokyo[0], tTokyo[1])
+	(loopUnit, iter) = player.firstUnit(False)
+	while loopUnit:
+		pPlot = loopUnit.plot()
+		if loopUnit.getDomainType() == DomainTypes.DOMAIN_SEA and pPlot.isWater():
+			iDist = ww2PlotDistance(pPlot.getX(), pPlot.getY(), tTokyo[0], tTokyo[1])
+			if iDist < iBest:
+				iShips = 0
+				for j in range(pPlot.getNumUnits()):
+					u = pPlot.getUnit(j)
+					if u.getOwner() == player.getID() and u.getDomainType() == DomainTypes.DOMAIN_SEA:
+						iShips += 1
+				if iShips >= 3:
+					pBest = pPlot
+					iBest = iDist
+		(loopUnit, iter) = player.nextUnit(iter, False)
+	return pBest
+
+def ww2DoolittleReveal(bOn):
+	'build 30: AI America sees Tokyo (66,78) and Osaka (63,76) during the raid. The tag keeps on and off paired, also across saves.'
+	szTag = "<WW2_DOO_REVEAL>"
+	szData = gc.getGame().getScriptData()
+	if bOn == (szData.find(szTag) != -1):
+		return
+	iAmerica = CvUtil.findInfoTypeNum(gc.getCivilizationInfo, gc.getNumCivilizationInfos(), 'CIVILIZATION_AMERICA')
+	iTeam = -1
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).getCivilizationType() == iAmerica:
+			iTeam = gc.getPlayer(iPlayer).getTeam()
+	if iTeam == -1:
+		return
+	iChange = -1
+	if bOn:
+		iChange = 1
+	for (x, y) in [(66, 78), (63, 76)]:
+		gc.getMap().plot(x, y).changeVisibilityCount(iTeam, iChange, -1)
+	if bOn:
+		gc.getGame().setScriptData(szData + szTag)
+	else:
+		gc.getGame().setScriptData(szData.replace(szTag, ""))
+	CvUtil.pyPrint("WW2 Doolittle raid: Tokyo and Osaka %s for America" % (("hidden again", "revealed")[bOn]))
 
 
 
