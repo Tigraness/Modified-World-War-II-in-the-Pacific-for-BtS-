@@ -33055,7 +33055,7 @@
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
-			<iAirRange>14</iAirRange>
+			<iAirRange>28</iAirRange>
 			<iAirUnitCap>1</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
@@ -33138,12 +33138,12 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-			<bDCMAirBomb1>1</bDCMAirBomb1>
+			<bDCMAirBomb1>0</bDCMAirBomb1>
 			<bDCMAirBomb2>0</bDCMAirBomb2>
 			<bDCMAirBomb3>1</bDCMAirBomb3>
-			<bDCMAirBomb4>1</bDCMAirBomb4>
+			<bDCMAirBomb4>0</bDCMAirBomb4>
 			<bDCMAirBomb5>0</bDCMAirBomb5>
-			<bDCMAirBomb6>1</bDCMAirBomb6>
+			<bDCMAirBomb6>0</bDCMAirBomb6>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_SPECIAL_BOMBER</Class>
