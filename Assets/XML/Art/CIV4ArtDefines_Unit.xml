@@ -3838,7 +3838,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WW1_CAVALRY</Type>
 			<Button>Art/Interface/Buttons/Units/Cavalry.dds</Button>
-			<fScale>0.498</fScale>
+			<fScale>0.423</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
