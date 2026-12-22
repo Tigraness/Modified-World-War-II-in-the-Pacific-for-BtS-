@@ -557,7 +557,8 @@ bool CvUnitAI::AI_update()
 		}
 
 		// WWII in the Pacific+ (Tigranes, build 31): the Commonwealth's troops gather and march in Burma and New Guinea.
-		if (AI_ww2LandCampaignMove())
+		// China's named divisions march from Kunming, with General Stilwell.
+		if (AI_ww2StilwellMove() || AI_ww2LandCampaignMove() || AI_ww2BurmaRosterStay())
 		{
 			return false;
 		}
@@ -23805,7 +23806,8 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 // landmass that has the manpower (state religion prerequisite) for that unit. One city loop, Great Generals only.
 bool CvUnitAI::AI_ww2BuildAcademy()
 {
-	if (isHuman() || isBarbarian())
+	// build 31: never General Stilwell (Tigran: "he should be excluded from original count")
+	if (isHuman() || isBarbarian() || AI_ww2IsStilwell())
 	{
 		return false;
 	}

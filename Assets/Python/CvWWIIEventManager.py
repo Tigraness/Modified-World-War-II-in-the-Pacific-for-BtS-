@@ -842,6 +842,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 24 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2MyitkyinaSurrender(iGameTurn)
 
+		# build 31: Nationalist China's named divisions for Burma (AI only; see the function)
+		if iGameTurn >= gc.getDefineINT("WW2_AI_CHINA_BURMA_FIRST_TURN") and iGameTurn <= gc.getDefineINT("WW2_AI_CHINA_BURMA_LAST_TURN") and gc.getPlayer(3).isAlive() and not gc.getPlayer(3).isHuman():
+			try:
+				self.ww2BurmaRoster(iGameTurn)
+			except:
+				import traceback
+				traceback.print_exc()
+
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
 			# if Aparri captured, throw everything at Manila (build 25: through turn 40, was 32)
@@ -2357,6 +2365,114 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CvUtil.pyPrint("WW2 turn %d: Myitkyina surrenders with Mandalay: %d Allied land units lost, %d Japanese units march in (from %s)" % (iGameTurn, iLand, iMarch, szFrom))
 		self.ww2MessageAll("TXT_KEY_WW2_MYITKYINA_SURRENDER", 27, 66)
 
+	lWW2BurmaDivisions = ["New 38th Division", "New 22nd Division", "200th Division", "New 30th Division", "14th Division", "50th Division"]
+	lWW2BurmaGuns = ["5th Artillery Regiment", "4th Artillery Regiment", "12th Artillery Regiment"]
+
+	def ww2BurmaRoster(self, iGameTurn):
+		'Build 31 (Tigran, 22 Dec 2026: designate historically named KMT divisions with a couple of artillery to follow Stilwell; AI China only). The DLL (ww2IsBurmaRoster) knows the Burma army by these names. Names that no living unit bears go to EXISTING unnamed Chinese Infantry and guns, nearest to Kunming (34,67) first, within 10 tiles, in cities that keep at least 4 other defenders; no unit is given. All at once the first time, then one name a turn. The 200th Division, China\'s only motorized one, is the tank at Nanning and is never replaced. Cost: one pass over China\'s units a turn.'
+		pChina = gc.getPlayer(3)
+		lInfantry = [gc.getInfoTypeForString("UNIT_CHINESE_INFANTRY")]
+		iAttack = UnitAITypes.UNITAI_ATTACK
+		iGunAI = UnitAITypes.UNITAI_COLLATERAL
+		lNames = self.lWW2BurmaDivisions + self.lWW2BurmaGuns
+		dHave = {}
+		lFree = []
+		(unit, iter) = pChina.firstUnit(False)
+		while unit:
+			if not unit.isDead() and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+				szName = unit.getNameNoDesc()
+				bGun = gc.getUnitInfo(unit.getUnitType()).getBombardRate() > 0
+				if szName in lNames:
+					dHave[szName] = 1
+					iAI = iAttack
+					if bGun:
+						iAI = iGunAI
+					if unit.getUnitAIType() != iAI:
+						unit.setUnitAIType(iAI)
+				elif (bGun or unit.getUnitType() in lInfantry) and not unit.isCargo() and (len(szName) == 0 or szName[:7] == "Xinbian"):
+					pCity = unit.plot().getPlotCity()
+					iDist = plotDistance(34, 67, unit.getX(), unit.getY())
+					if iDist <= 10 and not pCity.isNone() and pCity.getOwner() == 3:
+						lFree.append((iDist, unit.getID(), bGun))
+			(unit, iter) = pChina.nextUnit(iter, False)
+		lFree.sort()
+		szData = gc.getGame().getScriptData()
+		iMax = 1
+		if szData.find("<WW2_BURMA_ROSTER>") == -1:
+			gc.getGame().setScriptData(szData + "<WW2_BURMA_ROSTER>")
+			iMax = len(lNames)
+		dTaken = {}
+		for szName in lNames:
+			if iMax <= 0:
+				break
+			if dHave.has_key(szName) or szName == "200th Division":
+				continue
+			bWantGun = szName in self.lWW2BurmaGuns
+			for i in range(len(lFree)):
+				(iDist, iID, bGun) = lFree[i]
+				if bool(bGun) != bWantGun:
+					continue
+				unit = pChina.getUnit(iID)
+				tPlot = (unit.getX(), unit.getY())
+				if not dTaken.has_key(tPlot):
+					# defenders already in the Burma army do not count for the city
+					pPlot = unit.plot()
+					iNamed = 0
+					for j in range(pPlot.getNumUnits()):
+						other = pPlot.getUnit(j)
+						if not other.isNone() and other.getOwner() == 3 and other.getNameNoDesc() in lNames:
+							iNamed += 1
+					dTaken[tPlot] = iNamed
+				if not bGun and unit.plot().getNumDefenders(3) - dTaken[tPlot] <= 4:
+					continue
+				dTaken[tPlot] += 1
+				unit.setName(szName)
+				if bGun:
+					unit.setUnitAIType(iGunAI)
+				else:
+					unit.setUnitAIType(iAttack)
+				del lFree[i]
+				iMax -= 1
+				CvUtil.pyPrint("WW2 turn %d: %s joins China's Burma army at (%d,%d)" % (iGameTurn, szName, tPlot[0], tPlot[1]))
+				break
+
+	def ww2StilwellFollows(self, iGameTurn):
+		'Build 31: America moves before China, so Stilwell would stand alone in the jungle each time the Chinese divisions march on. At the end of the Chinese turn he uses his own unused moves to reach their stack (3 or more units, outside the cities or in Myitkyina), only when he can get there this turn; it costs him the rest of his moves. AI America only. Cost: a pass over two unit lists a turn.'
+		pStilwell = None
+		iGeneral = gc.getInfoTypeForString("UNIT_GREAT_GENERAL")
+		(unit, iter) = gc.getPlayer(1).firstUnit(False)
+		while unit:
+			if unit.getUnitType() == iGeneral and unit.getNameNoDesc().find("Stilwell") != -1:
+				pStilwell = unit
+				break
+			(unit, iter) = gc.getPlayer(1).nextUnit(iter, False)
+		if pStilwell == None or pStilwell.isCargo() or pStilwell.movesLeft() <= 0:
+			return
+		lNames = self.lWW2BurmaDivisions + self.lWW2BurmaGuns
+		dStacks = {}
+		(unit, iter) = gc.getPlayer(3).firstUnit(False)
+		while unit:
+			if unit.getNameNoDesc() in lNames:
+				tPlot = (unit.getX(), unit.getY())
+				if tPlot == (27, 66) or not unit.plot().isCity():
+					dStacks[tPlot] = dStacks.get(tPlot, 0) + 1
+			(unit, iter) = gc.getPlayer(3).nextUnit(iter, False)
+		tBest = None
+		for tPlot in dStacks.keys():
+			if dStacks[tPlot] >= 3 and (tBest == None or dStacks[tPlot] > dStacks[tBest]):
+				tBest = tPlot
+		if tBest == None or tBest == (pStilwell.getX(), pStilwell.getY()):
+			return
+		pTo = gc.getMap().plot(tBest[0], tBest[1])
+		if not pStilwell.generatePath(pTo, 0, False, None):
+			return
+		pEnd = pStilwell.getPathEndTurnPlot()
+		if pEnd.getX() != tBest[0] or pEnd.getY() != tBest[1]:
+			return
+		pStilwell.setXY(tBest[0], tBest[1], False, True, True)
+		pStilwell.finishMoves()
+		CvUtil.pyPrint("WW2 turn %d: Stilwell follows the Chinese divisions to (%d,%d)" % (iGameTurn, tBest[0], tBest[1]))
+
 	def ww2PadangPush(self, iGameTurn):
 		'Build 29 (Tigran, 19 Dec: add Padang to the Centrifugal Offensive; AI Japan only). Padang (29,42) fell in only 1 of 3 build 29 games (turn 94), since the Medan force stayed in Medan as its garrison. History: the Imperial Guards went on from Medan down Sumatra in March 1942, and the Dutch on Sumatra surrendered on 28 March. Turns 23-40, once, on the first turn Japan holds Medan (27,46) while Padang is not Japanese: (1) up to 2 Japanese Garrison \'41 (UNIT_MACHINE_GUN) move into Medan from the Japanese cities nearest it that hold at least 2 of them (each such city keeps one); (2) if Medan then still has a Japanese defender, the Japanese land units in Medan that can attack march to the hills next to Padang (28,43; else the jungle at 29,43, the first without Allied units) and Padang\'s defenses go to 0. Cost: one look at Japan\'s cities, once. Kept in the game script data.'
 		szData = gc.getGame().getScriptData()
@@ -2674,6 +2790,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 30: Chinese cities the Soviets take go to the PRC at the end of the Soviet turn
 		if iPlayer == 5:
 			self.ww2SovietHandover(iGameTurn)
+		# build 31: General Stilwell keeps up with the Chinese divisions
+		if iPlayer == 3 and iGameTurn <= gc.getDefineINT("WW2_AI_CHINA_BURMA_LAST_TURN") and not gc.getPlayer(1).isHuman():
+			try:
+				self.ww2StilwellFollows(iGameTurn)
+			except:
+				import traceback
+				traceback.print_exc()
 		try:
 			WW2Surrender.onEndPlayerTurn(iGameTurn, iPlayer)
 		except:

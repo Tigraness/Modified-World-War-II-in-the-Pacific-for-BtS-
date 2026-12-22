@@ -309,6 +309,9 @@ protected:
 	bool AI_ww2TaskForceTroopMove();	// WW2 build 24
 	bool AI_ww2RallyToAirlift();	// WW2 build 31
 	bool AI_ww2LandCampaignMove();	// WW2 build 31: the Commonwealth's land armies in Burma and New Guinea, and the Weipa ferry
+	bool AI_ww2BurmaRosterStay();	// WW2 build 31: Nationalist China's named Burma divisions keep together
+	bool AI_ww2StilwellMove();	// WW2 build 31: General Stilwell stays with them
+	bool AI_ww2IsStilwell() const;
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 

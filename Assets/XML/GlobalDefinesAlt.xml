@@ -938,6 +938,59 @@
 		<DefineName>WW2_AI_JAPAN_BURMA_CITY_2</DefineName>
 		<DefineTextVal>27,66</DefineTextVal>
 	</Define>
+	<!-- WW2 build 31 (Tigranes): Nationalist China's named Burma divisions gather in Kunming (BASE) and march on Myitkyina (CITY_1) from MARCH_TURN with GUNS guns; Stilwell goes with them -->
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_FIRST_TURN</DefineName>
+		<iDefineIntVal>23</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_LAST_TURN</DefineName>
+		<iDefineIntVal>86</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_MARCH_TURN</DefineName>
+		<iDefineIntVal>56</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_GUNS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_ARMY</DefineName>
+		<iDefineIntVal>9</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_RANGE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_TROOPS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_ALWAYS</DefineName>
+		<iDefineIntVal>9</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_RATIO</DefineName>
+		<iDefineIntVal>110</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_ATTACK</DefineName>
+		<iDefineIntVal>130</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_KEEP</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_BASE</DefineName>
+		<DefineTextVal>34,67</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_CITY_1</DefineName>
+		<DefineTextVal>27,66</DefineTextVal>
+	</Define>
 	<!-- WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Weipa: Port Moresby, Lae, Wewak, Hollandia -->
 	<Define>
 		<DefineName>WW2_AI_GUINEA_FIRST_TURN</DefineName>

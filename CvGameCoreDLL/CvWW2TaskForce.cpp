@@ -278,10 +278,10 @@ static int ww2DefinePlot(const char* szName)
 	return (pPlot != NULL) ? ww2PlotIndex(pPlot) : -1;
 }
 
-// build 31: a setting of the Commonwealth's land front 0 (Burma) or 1 (New Guinea), or of Japan's front 2 (north Burma)
+// build 31: a setting of the Commonwealth's land front 0 (Burma) or 1 (New Guinea), or of Japan's front 2 or China's front 3 (north Burma)
 static const char* ww2FrontName(int iFront)
 {
-	return (iFront == 0) ? "BURMA" : ((iFront == 1) ? "GUINEA" : "JAPAN_BURMA");
+	return (iFront == 0) ? "BURMA" : ((iFront == 1) ? "GUINEA" : ((iFront == 2) ? "JAPAN_BURMA" : "CHINA_BURMA"));
 }
 
 static int ww2FrontDefine(int iFront, const char* szName, int iDefault)
@@ -7079,14 +7079,39 @@ int CvPlayerAI::AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore)
 // Cost: nothing for other nations; for the Commonwealth a pass over its cities per land attack unit.
 // ------------------------------------------------------------------------------------------------------------------
 
+// build 31 (Tigran: "designate historically named KMT decisions with couple of artillery to follow ... vinegar Joe"): the
+// divisions and guns of Nationalist China's Burma army, known by name (CvWWIIEventManager.ww2BurmaRoster names them)
+static bool ww2IsBurmaRoster(const CvUnit* pUnit)
+{
+	static const wchar* s_aszName[9] = {L"New 38th Division", L"New 22nd Division", L"New 30th Division", L"14th Division", L"50th Division",
+		L"200th Division", L"4th Artillery Regiment", L"5th Artillery Regiment", L"12th Artillery Regiment"};
+	if (pUnit->getOwnerINLINE() != (PlayerTypes)3 || pUnit->getDomainType() != DOMAIN_LAND)
+	{
+		return false;
+	}
+	CvWString szName = pUnit->getNameNoDesc();
+	for (int iI = 0; iI < 9; iI++)
+	{
+		if (wcscmp(szName.GetCString(), s_aszName[iI]) == 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 static bool ww2IsFrontTroop(const CvUnit* pUnit)
 {
+	if (pUnit->getOwnerINLINE() == (PlayerTypes)3)
+	{
+		return ww2IsBurmaRoster(pUnit);
+	}
 	return ww2IsRallyTroop(pUnit) || (pUnit->getDomainType() == DOMAIN_LAND && pUnit->canFight() && pUnit->AI_getUnitAIType() == UNITAI_RESERVE);
 }
 
 CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
 {
-	if (getID() != ((iFront == 2) ? 0 : 2) || isHuman() || !isAlive() || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "FIRST_TURN", 34))
+	if (getID() != ((iFront == 3) ? 3 : ((iFront == 2) ? 0 : 2)) || isHuman() || !isAlive() || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "FIRST_TURN", 34))
 	{
 		return NULL;
 	}
@@ -7094,7 +7119,8 @@ CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
 	// Japan's road from Mandalay to Myitkyina. The Allies won 30 of 33 quests there because Japan never marched north.
 	// Same rules as the Commonwealth's armies, until the quest's last turn; its guns and infantry come by Tokyo's one
 	// airlift a turn (AI_ww2Airlift). No city trains for it and no unit is given.
-	if (iFront == 2 && GC.getGameINLINE().getGameTurn() > ww2FrontDefine(iFront, "LAST_TURN", 86))
+	// Front 3: Nationalist China's named divisions, from Kunming to Myitkyina, with the same last turn.
+	if (iFront >= 2 && GC.getGameINLINE().getGameTurn() > ww2FrontDefine(iFront, "LAST_TURN", 86))
 	{
 		return NULL;
 	}
@@ -7147,6 +7173,13 @@ CvCity* CvPlayerAI::AI_ww2FrontBase(int iFront) const
 	if (pTarget == NULL)
 	{
 		return AI_ww2FrontHold(iFront);
+	}
+	if (iFront == 3)
+	{
+		// China's army gathers in Kunming, where the road to Burma starts
+		CvPlot* pKunming = ww2Plot(ww2DefinePlot("WW2_AI_CHINA_BURMA_BASE"));
+		CvCity* pGather = (pKunming != NULL) ? pKunming->getPlotCity() : NULL;
+		return (pGather != NULL && pGather->getOwnerINLINE() == getID()) ? pGather : NULL;
 	}
 	CvPlot* pFirst = ww2FrontPlot(iFront, 0);
 	CvCity* pBest = NULL;
@@ -7422,7 +7455,8 @@ static int ww2FrontSiege(const CvPlot* pTarget, PlayerTypes ePlayer, const CvPlo
 bool CvUnitAI::AI_ww2LandCampaignMove()
 {
 	bool bJapan = (getOwnerINLINE() == (PlayerTypes)0);
-	if ((getOwnerINLINE() != (PlayerTypes)2 && !bJapan) || isHuman() || isCargo() || !ww2IsFrontTroop(this))
+	bool bChina = (getOwnerINLINE() == (PlayerTypes)3);
+	if ((getOwnerINLINE() != (PlayerTypes)2 && !bJapan && !bChina) || isHuman() || isCargo() || !ww2IsFrontTroop(this))
 	{
 		return false;
 	}
@@ -7468,8 +7502,9 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		getGroup()->pushMission(MISSION_MOVE_TO, pHold->getX_INLINE(), pHold->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pHold->plot());
 		return true;
 	}
-	int iFront = bJapan ? 2 : 0;
-	for (; iFront < (bJapan ? 3 : 2); iFront++)
+	int iFront = bChina ? 3 : (bJapan ? 2 : 0);
+	int iFrontEnd = bChina ? 4 : (bJapan ? 3 : 2);
+	for (; iFront < iFrontEnd; iFront++)
 	{
 		pTarget = kOwner.AI_ww2FrontTarget(iFront);
 		pBase = (pTarget != NULL) ? kOwner.AI_ww2FrontBase(iFront) : NULL;
@@ -7479,7 +7514,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		}
 		pBase = NULL;
 	}
-	if (pBase == NULL && bJapan)
+	if (pBase == NULL && (bJapan || bChina))
 	{
 		return false;
 	}
@@ -7743,12 +7778,15 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	bool bGo;
 	if (bOwnCity)
 	{
-		bGo = getDamage() < 40 && iMarch >= 2 && (iGuns >= ww2Define("WW2_AI_LAND_GUNS", 3) || iStrength >= iKnown * 3) && (iAll >= ww2FrontDefine(iFront, "ALWAYS", 16)
+		int iGunsNeeded = bChina ? ww2FrontDefine(iFront, "GUNS", 2) : ww2Define("WW2_AI_LAND_GUNS", 3);
+		bGo = iTurn >= ww2FrontDefine(iFront, "MARCH_TURN", 0) && getDamage() < 40 && iMarch >= 2 && (iGuns >= iGunsNeeded || iStrength >= iKnown * 3) && (iAll >= ww2FrontDefine(iFront, "ALWAYS", 16)
 			|| (iAll >= ww2FrontDefine(iFront, "TROOPS", 8) && iStrength * 100 >= iKnown * iRatio));
 	}
 	else
 	{
 		bGo = iStrength * 100 >= iKnown * iRatio * 7 / 10; // already on the road: it turns back only when much too weak
+		// China's army goes all the way ("let them try at least"); next to the town it still turns back when too weak
+		bGo = bGo || (bChina && iMarch >= 4);
 	}
 
 	// the tile next to the target: reachable, no enemy on it, soonest, best cover, no river in between
@@ -7825,6 +7863,131 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	}
 	getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
 	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 31): China's Burma army when the campaign above has no order for it. It holds the
+// city it is in, walks back to Kunming from the field, and sends men to Myitkyina once China holds it. This also keeps the
+// other rules (airlift, rally) from scattering it. Every way out pushes a mission or leaves the unit to the old rules.
+bool CvUnitAI::AI_ww2BurmaRosterStay()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (getOwnerINLINE() != (PlayerTypes)3 || isHuman() || isCargo() || !ww2IsBurmaRoster(this)
+		|| iTurn < ww2FrontDefine(3, "FIRST_TURN", 23) || iTurn > ww2FrontDefine(3, "LAST_TURN", 86))
+	{
+		return false;
+	}
+	CvPlot* pKunming = ww2Plot(ww2DefinePlot("WW2_AI_CHINA_BURMA_BASE"));
+	if (pKunming == NULL || pKunming->getPlotCity() == NULL || pKunming->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+	int iPathTurns = 0;
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() == getOwnerINLINE())
+	{
+		CvPlot* pTown = ww2FrontPlot(3, 0);
+		if (plot() == pKunming && pTown != NULL && pTown->getPlotCity() != NULL && pTown->getOwnerINLINE() == getOwnerINLINE()
+			&& plot()->getNumDefenders(getOwnerINLINE()) > ww2FrontDefine(3, "KEEP", 4) && pTown->getNumDefenders(getOwnerINLINE()) < 8
+			&& generatePath(pTown, 0, true, &iPathTurns) && iPathTurns <= 12)
+		{
+			if (getGroup()->getNumUnits() > 1)
+			{
+				joinGroup(NULL);
+			}
+			getGroup()->pushMission(MISSION_MOVE_TO, pTown->getX_INLINE(), pTown->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pTown);
+			return true;
+		}
+		if (plot()->getNumDefenders(getOwnerINLINE()) > 2 && AI_anyAttack(1, 75))
+		{
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
+		return true;
+	}
+	if (generatePath(pKunming, 0, true, &iPathTurns))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pKunming->getX_INLINE(), pKunming->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pKunming);
+		return true;
+	}
+	return false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 31; Tigran: "follow starting American unit of vinegar Joe at all times. Prevent him
+// from leaving to India", "He has no business creating Military Academy"): AI America's General Stilwell stays with China's
+// Burma army: with the stack in the field, or in Myitkyina once it holds the town, else in Kunming, else in Chungking.
+// He joins no unit and builds nothing. ww2StilwellFollows (Python) moves him along after China's turn.
+bool CvUnitAI::AI_ww2StilwellMove()
+{
+	if (isHuman() || !AI_ww2IsStilwell())
+	{
+		return false;
+	}
+	if (isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kChina = GET_PLAYER((PlayerTypes)3);
+	CvPlot* pTo = NULL;
+	int iLoop;
+	if (kChina.isAlive() && GC.getGameINLINE().getGameTurn() <= ww2FrontDefine(3, "LAST_TURN", 86))
+	{
+		CvPlot* pTown = ww2FrontPlot(3, 0);
+		int iBest = 2; // 3 units or more are a stack
+		for (CvUnit* pLoopUnit = kChina.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kChina.nextUnit(&iLoop))
+		{
+			if (!ww2IsBurmaRoster(pLoopUnit) || (pLoopUnit->plot()->isCity() && pLoopUnit->plot() != pTown))
+			{
+				continue;
+			}
+			int iCount = 0;
+			CLLNode<IDInfo>* pNode = pLoopUnit->plot()->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pOther = ::getUnit(pNode->m_data);
+				pNode = pLoopUnit->plot()->nextUnitNode(pNode);
+				iCount += (pOther != NULL && ww2IsBurmaRoster(pOther)) ? 1 : 0;
+			}
+			if (iCount > iBest)
+			{
+				iBest = iCount;
+				pTo = pLoopUnit->plot();
+			}
+		}
+	}
+	if (pTo == NULL)
+	{
+		pTo = ww2Plot(ww2DefinePlot("WW2_AI_CHINA_BURMA_BASE"));
+		if (pTo == NULL || pTo->getPlotCity() == NULL || pTo->getOwnerINLINE() != kChina.getID())
+		{
+			pTo = GC.getMapINLINE().plotINLINE(34, 72); // Chungking
+		}
+	}
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	if (pTo != NULL && !atPlot(pTo) && generatePath(pTo, 0, true))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pTo->getX_INLINE(), pTo->getY_INLINE());
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+bool CvUnitAI::AI_ww2IsStilwell() const
+{
+	static int s_iGeneral = -2;
+	if (s_iGeneral == -2)
+	{
+		s_iGeneral = GC.getInfoTypeForString("UNIT_GREAT_GENERAL");
+	}
+	if (getOwnerINLINE() != (PlayerTypes)1 || (int)getUnitType() != s_iGeneral)
+	{
+		return false;
+	}
+	CvWString szName = getNameNoDesc();
+	return wcsstr(szName.GetCString(), L"Stilwell") != NULL;
 }
 
 // ------------------------------------------------------------------------------------------------------------------
