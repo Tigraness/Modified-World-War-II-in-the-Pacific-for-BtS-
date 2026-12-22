@@ -757,3 +757,6 @@ WW2_DOOLITTLE_TOKYO = 66,78
 WW2_DOOLITTLE_OSAKA = 63,76
 WW2_DOOLITTLE_LAUNCH = 86,76
 WW2_DOOLITTLE_LANDING_FIELDS = 47,72
+
+# build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off.
+WW2_RUIJIN_START_CULTURE = 2000
