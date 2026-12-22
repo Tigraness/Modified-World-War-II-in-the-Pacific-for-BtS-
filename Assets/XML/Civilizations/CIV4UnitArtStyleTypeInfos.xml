@@ -138,9 +138,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_AT_INFANTRY</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_US_AT_GUN_37MM</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_US_AT_GUN_37MM</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_US_AT_GUN_37MM</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
