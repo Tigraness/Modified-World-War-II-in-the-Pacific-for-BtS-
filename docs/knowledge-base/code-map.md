@@ -22,6 +22,7 @@
 | `CvCityAI.cpp` | What cities build and draft |
 | `CvWW2Plague.cpp` | PX Sakusen and plague |
 | `CvGameCoreUtils.cpp` | `getWW2Define` (reads the settings), logging helpers |
+| `CvGameTextMgr.cpp` `buildCityBillboardIconString` | Icons above the city bar; the POW Barracks guard tower is the `GameFont.tga` cell after POWER_CHAR (build 32) |
 
 ## XML
 `GlobalDefinesAlt.xml` holds the settings, each with a comment. Text: `Civ4GameText_WW2*.xml`; the event calendar is
