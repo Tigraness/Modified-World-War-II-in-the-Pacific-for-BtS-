@@ -7355,6 +7355,74 @@ static void ww2HuntLog(const CvUnit* pUnit, const char* szWhat, const CvPlot* pT
 	gDLL->logMsg("WW2_Hunt.log", szLine);
 }
 
+// WWII in the Pacific+ (Tigranes, build 31; Tigran: "all those Cruisers would suicide into fray ... Maybe script strategic
+// withdrawal all the way to atol?"). In 12 full games the Commonwealth lost 16 to 20 cruisers, nearly its whole starting
+// fleet, in turns 22 to 26: they left port in ones and twos. As Somerville did in April 1942, the AI Commonwealth's
+// battleships, cruisers and destroyers within WW2_AI_UK_WITHDRAW_RANGE tiles of Addu now sail there and stay until turn
+// WW2_AI_UK_WITHDRAW_UNTIL (0 = off) or until a task force takes them. There they only attack a ship next to them at 70%
+// odds. Cost: one path search per ship on its way. Ends in a move, an attack or a skip, so it cannot loop.
+bool CvUnitAI::AI_ww2FleetWithdraw()
+{
+	if (getDomainType() != DOMAIN_SEA || isHuman() || isCargo()
+		|| GC.getGameINLINE().getGameTurn() >= ww2Define("WW2_AI_UK_WITHDRAW_UNTIL", 46))
+	{
+		return false;
+	}
+	static int s_iEngland = -2;
+	if (s_iEngland == -2)
+	{
+		s_iEngland = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (s_iEngland < 0 || kOwner.getCivilizationType() != (CivilizationTypes)s_iEngland || isWW2Raider(this))
+	{
+		return false;
+	}
+	CvPlot* pAddu = GC.getMapINLINE().plot(2, 42);
+	CvCity* pCity = (pAddu != NULL) ? pAddu->getPlotCity() : NULL;
+	if (pCity == NULL || pCity->getTeam() != getTeam()
+		|| plotDistance(getX_INLINE(), getY_INLINE(), 2, 42) > ww2Define("WW2_AI_UK_WITHDRAW_RANGE", 40))
+	{
+		return false;
+	}
+	// every ship of the stack must be a free warship
+	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		int iClass = ww2ShipClass(pLoopUnit);
+		if ((iClass != WW2SHIP_BATTLESHIP && iClass != WW2SHIP_CRUISER && iClass != WW2SHIP_DESTROYER) || kOwner.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
+		{
+			return false;
+		}
+	}
+	if (atPlot(pAddu))
+	{
+		if (AI_anyAttack(1, 70))
+		{
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	int iPathTurns;
+	if (!generatePath(pAddu, 0, true, &iPathTurns))
+	{
+		return false;
+	}
+	CvString szLine;
+	szLine.Format("Turn %d Commonwealth fleet withdraws to Addu: %S and %d more from %d,%d, %d turns\n", GC.getGameINLINE().getGameTurn(),
+		getName().GetCString(), getGroup()->getNumUnits() - 1, getX_INLINE(), getY_INLINE(), iPathTurns);
+	gDLL->logMsg("WW2_TaskForce.log", szLine);
+	getGroup()->pushMission(MISSION_MOVE_TO, 2, 42);
+	return true;
+}
+
 bool CvUnitAI::AI_ww2HuntBigShips()
 {
 	int iFirstTurn = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN");

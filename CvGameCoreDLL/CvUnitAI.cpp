@@ -320,7 +320,15 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
-	// allow python to handle it
+	// build 31: the British starting fleet withdraws to Addu
+	if (AI_ww2FleetWithdraw())
+	{
+		return false;
+	}
+
+	// allow python to handle it (build 31: not a ship of a task force; the script would pull it out of a port near Addu)
+	if (getDomainType() != DOMAIN_SEA || GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) < 0)
+	{
 	CyUnit* pyUnit = new CyUnit(this);
 	CyArgsList argsList;
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));	// pass in unit class
@@ -330,6 +338,7 @@ bool CvUnitAI::AI_update()
 	if (lResult == 1)
 	{
 		return false;
+	}
 	}
 
 	// WWII in the Pacific+ (Tigranes, build 29): AI Ko-hyoteki midget submarines come first, before any other AI
