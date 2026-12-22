@@ -3952,7 +3952,11 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 							ww2SeenDefenders(pTarget, getTeam()), iDefenderStr, iTroopStr);
 						ww2SetState(*this, kTF, WW2TF_LANDING, szText);
 					}
-					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5) && bStrongEnough && !bDefenseDown
+					// build 31: the same when the defense is down and the troops are nearly strong enough
+					// (WW2_AI_TF_NEAR_RATIO percent): a full US task force left Kwajalein after 5 turns with
+					// troops 41720 against 47140, while its bombardment and planes were still wearing the defenders down.
+					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5)
+						&& (bStrongEnough ? !bDefenseDown : iTroopStr * 100 >= iDefenderStr * ww2Define("WW2_AI_TF_NEAR_RATIO", 70))
 						&& kTF.iSoftenTurns < ww2Define("WW2_AI_TF_SOFTEN_LONG", 10)
 						&& !((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0))
 					{
@@ -3961,7 +3965,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 						// long run, so each task force left it half beaten and it was never landed on. The opening Kido Butai
 						// keeps its switch between Singapore and Batavia after WW2_AI_TF_SOFTEN_MAX turns.
 						CvString szText;
-						szText.Format("bombarded %d turns, defense %d (floor %d), troops strong enough (%d against %d): keeps bombarding", kTF.iSoftenTurns,
+						szText.Format("bombarded %d turns, defense %d (floor %d), troops %d against %d: keeps bombarding", kTF.iSoftenTurns,
 							iDefense, iFloor, iTroopStr, iDefenderStr);
 						AI_ww2TaskForceLog(kTF, szText);
 					}
