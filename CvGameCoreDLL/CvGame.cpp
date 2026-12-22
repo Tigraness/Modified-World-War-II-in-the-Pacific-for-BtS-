@@ -6983,7 +6983,9 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 					{
 						if (iK != eTeam)
 						{
-							if (getTeamScore((TeamTypes)iK) >= getTeamScore(eTeam))
+							// build 31 (Tigran): a tie at the end of the game is a Japanese victory, so Japan needs only as many
+							// victory cities as the best other side, everyone else needs more
+							if ((eTeam == GET_PLAYER((PlayerTypes)0).getTeam()) ? (getTeamScore((TeamTypes)iK) > getTeamScore(eTeam)) : (getTeamScore((TeamTypes)iK) >= getTeamScore(eTeam)))
 							{
 								bFound = true;
 								break;
