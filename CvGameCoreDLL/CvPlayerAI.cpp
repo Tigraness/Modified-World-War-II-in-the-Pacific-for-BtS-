@@ -11554,6 +11554,21 @@ void CvPlayerAI::AI_doCivics()
 		}
 	}
 
+	// build 31 (Tigran: "starting with Draft shows Japan was already fighting a war for many years prior"): AI Japan keeps the
+	// Drafted Army it starts with. In game 14 it went back to a Standing Army on the free first turn
+	if (AI_ww2IsJapanAI())
+	{
+		static int iWW2Draft = -2;
+		if (iWW2Draft == -2)
+		{
+			iWW2Draft = GC.getInfoTypeForString("CIVIC_BARBARISM", true);
+		}
+		if (iWW2Draft >= 0 && isCivic((CivicTypes)iWW2Draft))
+		{
+			paeBestCivic[GC.getCivicInfo((CivicTypes)iWW2Draft).getCivicOptionType()] = (CivicTypes)iWW2Draft;
+		}
+	}
+
 	// XXX AI skips revolution???
 	if (canRevolution(paeBestCivic))
 	{
