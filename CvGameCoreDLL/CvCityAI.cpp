@@ -10370,7 +10370,8 @@ bool CvCityAI::AI_ww2ChooseNuclear()
 		else if (iStep == 3 && eBomber != NO_UNIT)
 		{
 			UnitClassTypes eClass = (UnitClassTypes)GC.getUnitInfo(eBomber).getUnitClassType();
-			bNeeded = (kPlayer.getUnitClassCountPlusMaking(eClass) == 0);
+			// build 31: two at a time (each at normal cost in its own city); Japan's surrender needs two
+			bNeeded = (kPlayer.getUnitClassCountPlusMaking(eClass) < 2);
 		}
 		if (!bNeeded)
 		{
@@ -10388,7 +10389,7 @@ bool CvCityAI::AI_ww2ChooseNuclear()
 			case 0: bCan = pLoopCity->canConstruct(eResearch); break;
 			case 1: bCan = pLoopCity->canConstruct(eReactor); break;
 			case 2: bCan = pLoopCity->canCreate(eManhattan); break;
-			case 3: bCan = pLoopCity->canTrain(eBomber); break;
+			case 3: bCan = pLoopCity->canTrain(eBomber) && pLoopCity->getFirstUnitOrder(eBomber) == -1; break;
 			}
 			if (bCan && pLoopCity->getYieldRate(YIELD_PRODUCTION) > iBestProduction)
 			{
