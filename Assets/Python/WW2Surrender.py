@@ -104,12 +104,31 @@ SURRENDER_CITIES = ((55, 68, "Okinawa"), (68, 67, "Iwo Jima"), (72, 58, "Saipan"
 	(26, 58, "Rangoon"), (17, 63, "Calcutta"), (107, 70, "Midway"), (125, 63, "Pearl Harbor"))
 SURRENDER_SHIP_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER",
 	"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
+SURRENDER_NOT_SHIPS = ("UNIT_CARRIER",) # Naval Air Stations share UNITCLASS_CARRIER but are bases (Tigran, 22 Dec 2026)
 SURRENDER_MAX_SHIPS = 5
 SURRENDER_MIN_BOMBS = 2
 
+def bigShips():
+	'Japan\'s carriers and battleships as a list of units, without the Naval Air Stations (same rule as ww2IsBigShip in the DLL)'
+	lClasses = []
+	for szClass in SURRENDER_SHIP_CLASSES:
+		lClasses.append(gc.getInfoTypeForString(szClass))
+	lNotShips = []
+	for szUnit in SURRENDER_NOT_SHIPS:
+		lNotShips.append(gc.getInfoTypeForString(szUnit))
+	lShips = []
+	pJapan = gc.getPlayer(JAPAN)
+	(pUnit, iIter) = pJapan.firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitClassType() in lClasses and not pUnit.getUnitType() in lNotShips:
+			lShips.append(pUnit)
+		(pUnit, iIter) = pJapan.nextUnit(iIter, False)
+	return lShips
+
 def surrenderChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for the Japanese Surrender event; with bStopAtFail it stops at the first
-	failed condition (the trigger's own use, every Japanese turn). A few lookups and 9 plots, no loop over units.'''
+	failed condition (the trigger's own use, every Japanese turn). A few lookups and 9 plots; Japan's units
+	are looped over only once the turn and the 9 cities have passed.'''
 	lChecks = []
 	iTurn = gc.getGame().getGameTurn()
 	lChecks.append(("Turn %d or later" % SURRENDER_TURN, iTurn >= SURRENDER_TURN, "turn %d" % iTurn))
@@ -134,12 +153,7 @@ def surrenderChecks(bStopAtFail):
 		lChecks.append(("%s (%d,%d) not Japanese" % (szName, iX, iY), iOwner != JAPAN, szDetail))
 		if bStopAtFail and not lChecks[-1][1]:
 			return lChecks
-	pJapan = gc.getPlayer(JAPAN)
-	iShips = 0
-	for szClass in SURRENDER_SHIP_CLASSES:
-		iClass = gc.getInfoTypeForString(szClass)
-		if iClass >= 0:
-			iShips += pJapan.getUnitClassCount(iClass)
+	iShips = len(bigShips())
 	lChecks.append(("Japan has %d or fewer carriers and battleships" % SURRENDER_MAX_SHIPS, iShips <= SURRENDER_MAX_SHIPS, "%d (classes %s)" % (iShips, ", ".join(SURRENDER_SHIP_CLASSES))))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
@@ -163,15 +177,9 @@ def why():
 		else:
 			szResult = "FAIL"
 		lLines.append("%s  %s: %s" % (szResult, szName, szDetail))
-	lClasses = []
-	for szClass in SURRENDER_SHIP_CLASSES:
-		lClasses.append(gc.getInfoTypeForString(szClass))
 	pJapan = gc.getPlayer(JAPAN)
-	(pUnit, iIter) = pJapan.firstUnit(False)
-	while pUnit:
-		if pUnit.getUnitClassType() in lClasses:
-			lLines.append("      counts: %s (%s) at %d,%d" % (pUnit.getName(), gc.getUnitClassInfo(pUnit.getUnitClassType()).getDescription(), pUnit.getX(), pUnit.getY()))
-		(pUnit, iIter) = pJapan.nextUnit(iIter, False)
+	for pUnit in bigShips():
+		lLines.append("      counts: %s (%s) at %d,%d" % (pUnit.getName(), gc.getUnitClassInfo(pUnit.getUnitClassType()).getDescription(), pUnit.getX(), pUnit.getY()))
 	lFired = []
 	for szEvent in ("EVENT_JAPANESE_SURRENDER_1", "EVENT_JAPANESE_SURRENDER_2"):
 		iEvent = gc.getInfoTypeForString(szEvent)

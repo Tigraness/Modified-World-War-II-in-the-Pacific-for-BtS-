@@ -8020,6 +8020,12 @@ static bool ww2IsBigShip(const CvUnit* pUnit)
 		}
 		s_bRead = true;
 	}
+	// a Naval Air Station (UNIT_CARRIER) shares the class of the first carriers but is a base, not a ship (Tigran, 22 Dec 2026)
+	static int s_iStation = GC.getInfoTypeForString("UNIT_CARRIER", true);
+	if (pUnit->getUnitType() == s_iStation)
+	{
+		return false;
+	}
 	for (int iI = 0; iI < 6; iI++)
 	{
 		if (s_aiClass[iI] >= 0 && pUnit->getUnitClassType() == s_aiClass[iI])
