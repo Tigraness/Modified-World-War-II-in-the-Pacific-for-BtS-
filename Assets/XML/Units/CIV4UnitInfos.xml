@@ -7214,7 +7214,7 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -7640,7 +7640,7 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BRITISH_AT_INFANTRY</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
