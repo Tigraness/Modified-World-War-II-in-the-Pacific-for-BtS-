@@ -12378,7 +12378,7 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 {
 	szBuffer.clear();
 
-	// WWII in the Pacific+ (build 32, Tigran): a city with a POW Barracks carries a red-framed guard tower, first in the row
+	// WWII in the Pacific+ (build 32, Tigranes): a city with a POW Barracks carries a red-framed guard tower, first in the row
 	// above the city bar, for every player who can see the city (like the manpower flags). The picture is the cell right
 	// after POWER_CHAR in GameFont.tga and GameFont_75.tga. It is reached as POWER_CHAR + 1 instead of a new FontSymbols
 	// entry, because the exe's own symbol table is only known to have room for the original ones.
