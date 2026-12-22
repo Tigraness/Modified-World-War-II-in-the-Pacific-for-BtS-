@@ -763,6 +763,14 @@
 		<DefineName>WW2_AI_TF_FORM_TURNS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<Define>
+		<DefineName>WW2_AI_TF_LOADED_TURNS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_TF_LOADED_WARSHIPS</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
 	<!-- build 25: after this many turns in port a task force sails with what it has (the minimum warships, one transport, two troops); before that, once short of troops, it may move its staging port to a port where troops wait. -->
 	<Define>
 		<DefineName>WW2_AI_TF_MAX_WAIT</DefineName>
