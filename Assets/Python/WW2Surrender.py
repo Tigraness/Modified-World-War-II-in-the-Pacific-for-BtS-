@@ -20,6 +20,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -249,6 +250,8 @@ def logSurrender(iTurn):
 
 def onBeginPlayerTurn(iTurn, iPlayer):
 	'Start of Japan\'s turn processing: this processing runs in anarchy and uses up one coup turn'
+	# build 32: called from here because this runs at the start of every player's turn
+	WW2Unrest.onBeginPlayerTurn(iTurn)
 	if iPlayer != JAPAN:
 		return
 	logSurrender(iTurn)

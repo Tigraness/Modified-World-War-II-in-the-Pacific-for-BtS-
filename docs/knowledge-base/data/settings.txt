@@ -1,0 +1,759 @@
+DCM_AIR_BOMBING = 1
+DCM_RANGE_BOMBARD = 1
+
+# WWII in the Pacific+ (Tigranes): One-shot. Planes with an air combat limit of at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage ships to 100% (sunk). After each air strike on a ship they roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship.
+WW2_SHIP_SINK_MIN_AIR_LIMIT = 50
+WW2_ONE_SHOT_CHANCE = 5
+WW2_ONE_SHOT_SURPRISE_CHANCE = 10
+WW2_SINK_SHIP_XP = 2
+
+# WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance of a one-shot: the bombed ship (damaged or not) sinks outright (second value with Surprise), and that a raid on a city kills 1 population.
+WW2_PORT_ONE_SHOT_CHANCE = 10
+WW2_PORT_ONE_SHOT_SURPRISE_CHANCE = 20
+WW2_PORT_POP_LOSS_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes): Airbomb Buildings (2) and Airbomb Factories (3). Percent chance that the raid destroys the chosen building, and that it kills 1 population.
+WW2_AIRBOMB2_CHANCE = 50
+WW2_AIRBOMB2_POP_LOSS_CHANCE = 40
+WW2_AIRBOMB3_CHANCE = 35
+WW2_AIRBOMB3_POP_LOSS_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes): Strategic Airbomb (5). Percent chance of a hit, percent of the hammers in the current build that a hit destroys, and percent chance to kill 1 population.
+WW2_AIRBOMB5_CHANCE = 50
+WW2_AIRBOMB5_PRODUCTION_LOSS = 25
+WW2_AIRBOMB5_POP_LOSS_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes): air attacks on ships (air strikes and Port Airbomb). Percent of attacks that miss (no damage, no one-shot); the rest deal normal air strike damage times a random percent between MIN and MAX.
+WW2_SHIP_MISS_CHANCE = 20
+WW2_SHIP_DAMAGE_MIN_PERCENT = 50
+WW2_SHIP_DAMAGE_MAX_PERCENT = 150
+
+# WWII in the Pacific+ (Tigranes): Port Airbomb target. 0 = every ship has the same chance; 1 = chance proportional to strength; 2 = proportional to strength squared (battleships drawn well ahead of cruisers).
+WW2_PORT_TARGET_BY_SIZE = 2
+
+# WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that any bombing raid on a city kills 1 population, for every plane except strategic bombers (below). The older per-mission POP_LOSS defines above are no longer read.
+WW2_TACTICAL_POP_LOSS_CHANCE = 2
+
+# WWII in the Pacific+ (Tigranes): Strategic Airbomb (Airbomb 3, Tigranes): percent of raids that destroy a factory-type building (iDCMAirbombMission 3).
+WW2_CITYBOMB_FACTORY_CHANCE = 30
+
+# WWII in the Pacific+ (Tigranes): Strategic Airbomb: percent of raids that destroy another bombable building (iDCMAirbombMission 2).
+WW2_CITYBOMB_BUILDING_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes): Strategic Airbomb: percent of raids that wreck WW2_AIRBOMB5_PRODUCTION_LOSS percent of the current build. The rest of the 100 miss; a missing target falls through to the next one.
+WW2_CITYBOMB_PRODUCTION_CHANCE = 35
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb (Airbomb 6, Tigranes): percent of raids on parked planes that miss.
+WW2_HANGAR_MISS_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb: 1 = planes on the ground can be destroyed outright; 0 = damage stops at the bomber's air combat limit (DCM 2.6).
+WW2_HANGAR_CAN_DESTROY = 1
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb: base percent chance that a hit destroys the plane, times raider strength / target air strength (build 18: raider strength = bomb rate x WW2_HANGAR_BOMB_FACTOR).
+WW2_HANGAR_KILL_CHANCE = 40
+
+# WWII in the Pacific+ (Tigranes, build 18): Hangar Airbomb: raider strength = its bomb rate times this (Zero 2 x 3 = 6, Val 12, Betty 24), so bombers kill parked planes and strafing fighters mostly damage them.
+WW2_HANGAR_BOMB_FACTOR = 3
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb: lowest destroy chance after scaling.
+WW2_HANGAR_KILL_MIN = 20
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb: highest destroy chance after scaling.
+WW2_HANGAR_KILL_MAX = 60
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb: a hit that does not destroy the plane takes at least this percent of its health.
+WW2_HANGAR_DAMAGE_MIN = 25
+
+# WWII in the Pacific+ (Tigranes): Hangar Airbomb: ... and at most this percent (the plane always survives with some health).
+WW2_HANGAR_DAMAGE_MAX = 60
+
+# WWII in the Pacific+ (Tigranes): Civilian losses: planes with at least this bomb rate (Bomber and Heavy Bomber classes) count as strategic bombers.
+WW2_STRATEGIC_MIN_BOMB_RATE = 12
+
+# WWII in the Pacific+ (Tigranes): Civilian losses: percent chance that a raid by a strategic bomber kills 1 population.
+WW2_STRATEGIC_POP_LOSS_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes): Biohazard promotion: extra percent chance of civilian losses when bombing a Chinese city. No longer used from build 30: Biohazard planes fly Biological Attack instead (PX Sakusen).
+WW2_BIOHAZARD_POP_LOSS_BONUS = 20
+
+# WWII in the Pacific+ (Tigranes, build 30): PX Sakusen. Percent chance that a Biological Attack starts the plague in the enemy city (CvWW2Plague.cpp); otherwise it hurts one foot soldier there. The human's first strike with the Yozakura always starts it.
+WW2_PLAGUE_RAID_CHANCE = 25
+
+# Plague: the city owner's best defender in an infected city never drops below this percent of health from the plague.
+WW2_PLAGUE_DEFENDER_MIN_HEALTH = 25
+
+# Plague: turns of immunity after an outbreak ends (as in Dawn of Civilization).
+WW2_PLAGUE_IMMUNITY_TURNS = 20
+
+# Plague: where it breaks out when the project is built (San Diego, 164,74), if an enemy of the builder holds the city; otherwise in the biggest city of the builder's most dangerous enemy.
+WW2_PLAGUE_START_X = 164
+WW2_PLAGUE_START_Y = 74
+
+# PX Sakusen (build 30): the AI builder also gets an I-400 with this percent of damage (75 = red health), carrying a Biohazard dive bomber, next to a random enemy-held coastal city on San Diego's landmass between these map rows (Seattle 93 down to San Diego 74). The same rows, coastal or not, are the continental United States for the human's arming strike (Vancouver at 96 and Alaska are out).
+WW2_PX_SUB_DAMAGE = 75
+WW2_PX_COAST_MIN_Y = 70
+WW2_PX_COAST_MAX_Y = 95
+
+# PX Sakusen (build 30): nobody starts it after this turn (August Storm, EVENTTRIGGER_AUGUST_STORM, fires on turn 109; once it has fired the project is closed too). Hammers already in it come back as gold, like a lost wonder race.
+WW2_PX_LAST_TURN = 109
+
+# Build 30 (Tigran, 20 Dec): drafts a turn are the civic's own number (Drafted Army 4; the Huge world-size bonus no longer applies), plus this many with TECH_WW2_TOTAL_MOBILIZATION while Drafted Army is in force
+WW2_DRAFT_TECH_BONUS = 2
+
+# Build 30, Paranoid trait (Stalin): an AI with it values what it gives a human in a trade at this percent (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged
+WW2_PARANOID_HUMAN_TRADE_PERCENT = 200
+
+# Build 30, Paranoid trait: extra espionage spending weight an AI with it puts on every team it has met, friends included (Tigran: "I want Stalin to use espionage against all")
+WW2_PARANOID_ESPIONAGE_WEIGHT = 10
+
+# Build 30, Paranoid trait (Tigran, 21 Dec: "change -25% of each yield to -25% commerce"): percent added to the commerce (coin) yield of every city of a player with the trait, before the sliders split it into gold, research and espionage; -25 = a quarter less. Shown in the city's commerce help as "Paranoid". 0 = off
+WW2_PARANOID_COMMERCE_YIELD_PERCENT = -25
+
+# Build 30 (Tigran, 15 Dec: "Unit should not be able to heal above the damage level of transport"): 1 = a land unit aboard a transport is never healthier, in percent, than the transport (every nation); 0 = off
+WW2_CARGO_DAMAGE_LEAK = 1
+
+# Build 30, Cave Fire (Fukkaku Garrison in a Tunnel Complex city): units hit on the adjacent tile, damage percent each at the shooter's full health (scaled by its health), and the health a target keeps at least
+WW2_CAVE_FIRE_TARGETS = 3
+WW2_CAVE_FIRE_DAMAGE = 20
+WW2_CAVE_FIRE_MIN_HEALTH = 50
+
+# PX Sakusen: the AI flies Biological Attack only on a target worth at least this (2 per population, 1 per unit up to 10, doubled plus 5 for its most dangerous enemy).
+WW2_AI_BIO_ATTACK_MIN_VALUE = 8
+
+# WWII in the Pacific+ (Tigranes): Firebombing promotion (America, Heavy Bomber class = B-29): extra percent chance of civilian losses on any city raid.
+WW2_FIREBOMB_POP_LOSS_BONUS = 20
+
+# WWII in the Pacific+ (Tigranes): Firebombing promotion: extra population lost when civilian losses happen (1 = 2 in total).
+WW2_FIREBOMB_EXTRA_POP_LOSS = 1
+
+# WWII in the Pacific+ (Tigranes, build 12): house rule #4, city gifts. A city can be gifted, traded or liberated only to its 1941 owner (its owner on the scenario map), to Communist China if listed in WW2_GIFT_CHINA_CITIES (mainland China), or to India if listed in WW2_GIFT_INDIA_CITIES (cities in India). Cities in WW2_GIFT_NEVER_CITIES (the 20 objectives) can never change hands that way. Lists are x,y map coordinates separated by semicolons.
+WW2_GIFT_NEVER_CITIES = 17,63;26,58;34,43;34,72;35,36;44,83;46,73;49,55;49,73;55,68;66,78;68,67;72,58;74,33;77,9;87,34;93,50;107,70;125,63;158,80
+
+# Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded).
+WW2_GIFT_CHINA_CITIES = 29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,88;52,95;50,82;37,81;51,86
+
+# India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded.
+WW2_GIFT_INDIA_CITIES = 3,59;6,53;6,70;6,64;11,67;9,55;12,60;21,67;23,68;22,53
+
+# WWII in the Pacific+ (Tigranes, build 13): Fortifications floor. Bombardment cannot lower a city's building defense (Fortifications, palaces) below this percentage of its full value: +50% keeps at least +25%. The city still uses the higher of building and culture defense; culture defense can still be bombed to zero.
+WW2_BUILDING_DEFENSE_FLOOR_PERCENT = 50
+
+# WWII in the Pacific+ (Tigranes, build 13): Fukkaku positions. Japan's Fukkaku Garrison (UNIT_MACHINE_GUN_2; the ability belongs to the unit, no promotion) cannot be taken below this health (percent) by air strikes, naval or artillery ranged fire, opportunity fire or collateral damage. Direct attacks are not limited.
+WW2_FUKKAKU_MIN_HEALTH = 75
+
+# WWII in the Pacific+ (Tigranes, build 29): bombardment kills only broken units in the open. Air strikes, naval and artillery ranged fire and opportunity fire can kill a land unit only when it is outside a city and a Fort and its health is already below WW2_BOMBARD_KILL_HEALTH (percent). Every other land unit stops at WW2_BOMBARD_MAX_DAMAGE (percent damage). Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH. Ships keep their own rules. Kills are written to WW2_BombardKills.log.
+WW2_BOMBARD_KILL_HEALTH = 40
+WW2_BOMBARD_MAX_DAMAGE = 75
+
+# WWII in the Pacific+ (Tigranes, build 13): nations never die. 1 = a nation that loses every city and unit stays in the game (its culture keeps counting in the cities it lost); 0 = stock rule. Barbarians always use the stock rule.
+WW2_NATIONS_NEVER_DIE = 1
+
+# WWII in the Pacific+ (Tigranes, build 13): supply rule. A city not connected to its capital by the trade network (and without the Air Transport wonder) is cut off. After WW2_SUPPLY_GRACE_TURNS turns cut off it starves: each land combat unit of its team inside loses WW2_STARVE_DAMAGE hit points per turn, never past WW2_STARVE_MAX_DAMAGE percent damage, and land units don't heal there.
+WW2_SUPPLY_GRACE_TURNS = 2
+WW2_STARVE_DAMAGE = 5
+WW2_STARVE_MAX_DAMAGE = 50
+
+# WWII in the Pacific+ (Tigranes, build 13): Radar Station reach in tiles around the station. 1 = the 3x3 box, 2 = 5x5, 3 = 7x7 (the most allowed).
+WW2_RADAR_RANGE = 1
+
+# WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships sink (build 30: unless lucky, WW2_MINE_MERCHANT_LUCK).
+WW2_MINE_DUD_CHANCE = 20
+WW2_MINES_HEAVY_BOMBER = 5
+WW2_MINES_BOMBER = 3
+WW2_MINES_TORPEDO_BOMBER = 2
+
+# build 30: mines an empty Transport or German transport lays on its own tile in one turn
+WW2_MINES_SHIP = 1
+WW2_MINE_DAMAGE = 15
+WW2_MINE_DAMAGE_DESTROYER = 10
+
+# build 30 (Tigran 21 Dec 2026): percent chance that a Merchant Ship (Work Boat) hit by a mine slips through untouched instead of sinking
+WW2_MINE_MERCHANT_LUCK = 20
+
+# build 30: go-to paths of every player go around an enemy minefield they can see, as if it were this many extra moves long: groups with a Merchant Ship, other ships, groups of destroyers only. A cost, never a ban: with no way around, ships still sail through.
+WW2_MINE_PATH_COST_MERCHANT = 20
+WW2_MINE_PATH_COST = 6
+WW2_MINE_PATH_COST_DESTROYER = 2
+
+# WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities (WW2_GIFT_NEVER_CITIES). The AI values attacking one WW2_AI_OBJECTIVE_TARGET_PERCENT percent more (less the farther away it is), and keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders in its own (half of that in peace time without danger).
+WW2_AI_OBJECTIVE_TARGET_PERCENT = 100
+WW2_AI_OBJECTIVE_DEFENDERS = 2
+
+# WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn; build 30: Midway to turn 40, its new deadline), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only.
+WW2_AI_QUEST_OBJECTIVES = 107,70,27,40;87,34,37,49;49,55,71,95;27,66,50,86
+
+# build 30 (Tigran, 21 Dec 2026: "no fight no reward"): Midway quest. An air strike, air bombing mission, fighter engagement, nuke or biological attack aimed at this tile or one next to it (x,y,first turn,last turn) counts as a fight; recon does not. The quest is decided on the last turn.
+WW2_MIDWAY_FIGHT = 107,70,27,40
+
+# WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only. From turn WW2_AI_NUCLEAR_TURN (46, December 1942, the month of the first chain reaction in Chicago; 72 until build 31) every tech still missing on the way to the nuclear bomber (Atomic Bomb and Strategic Bombing and their prerequisites) is worth WW2_AI_NUCLEAR_TECH_PERCENT percent of its normal research value (1000 = ten times); the city with the most production builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and up to two nuclear bombers at a time (one until build 31); and if the Uranium tile WW2_AI_NUCLEAR_URANIUM (x,y) is American with no mine, it gets one. No free units. Turn 0 switches it off.
+WW2_AI_NUCLEAR_TURN = 46
+WW2_AI_NUCLEAR_TECH_PERCENT = 1000
+
+# WWII in the Pacific+ (Tigranes, build 29): 1 = during the nuclear project, each time AI America picks research it goes straight for Fission, then Atomic Bomb Design, then Strategic Bombing (and what they need). 0 = only the WW2_AI_NUCLEAR_TECH_PERCENT boost.
+WW2_AI_NUCLEAR_BEELINE = 1
+
+# WWII in the Pacific+ (Tigranes, build 29): an AI America atomic bomb with nothing to hit moves to the team city whose range reaches the most enemy cities worth a bomb; each enemy city within this many tiles of a base counts against it (26 = the G8N Rita, the longest-ranged Japanese bomber). 0 = no safety check.
+WW2_AI_NUKE_DANGER_RANGE = 26
+
+# WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026: "Weight home islands"): AI America's atomic bombs. The home islands are the landmass of WW2_AI_NUKE_HOME (Tokyo). A home-island city in range is bombed first; a bomb is held for them (no drop elsewhere, it waits at the base closest to them) for its first WW2_AI_NUKE_HOLD_TURNS turns; in the base choice a home-island city counts WW2_AI_NUKE_HOME_WEIGHT times.
+WW2_AI_NUKE_HOME = 66,78
+WW2_AI_NUKE_HOLD_TURNS = 15
+WW2_AI_NUKE_HOME_WEIGHT = 4
+
+# build 31: each Japanese carrier or battleship the US sees in a home-island port adds this much to the city's size when AI America picks where to drop a bomb, twice as much with half its health or less. 0 = only the city's size counts.
+WW2_AI_NUKE_SHIP_SIZE = 5
+WW2_AI_NUCLEAR_URANIUM = 165,82
+
+# build 15: when a city is captured, a ship inside with more than this percent of its hit points moves to a free water tile next to the city; any other ship is lost. 34 matches the red part of the health bar.
+WW2_SHIP_ESCAPE_MIN_HEALTH = 34
+
+# build 15, any AI nation since build 17 (and only while it has more warships there than the enemy warships it sees within 3 tiles): when the AI has at least this many warships on one tile, its attack and reserve ships stay to fight instead of retreating, and an idle fleet sails (at most WW2_AI_FLEET_SORTIE_TURNS turns away) to guard the most threatened Allied port, or to raid the nearest enemy port. 0 turns this off.
+WW2_AI_BOLD_FLEET_SHIPS = 3
+WW2_AI_FLEET_SORTIE_TURNS = 8
+
+# build 15: Encourage Emigration spreads a Great Prophet's manpower to at most this many cities.
+WW2_EMIGRATION_CITIES = 4
+
+# WWII in the Pacific+ (Tigranes, build 16): each recon mission has a WW2_RECON_RISK_PERCENT chance that the plane is hit and loses WW2_RECON_RISK_DAMAGE_PERCENT of its full health; a plane already at WW2_RECON_LOST_HEALTH percent health or less is lost instead.
+WW2_RECON_RISK_PERCENT = 10
+WW2_RECON_RISK_DAMAGE_PERCENT = 25
+WW2_RECON_LOST_HEALTH = 34
+
+# build 30 (Tigran, 20 Dec): percent chance that one air bomb (Airbomb Defenses, or the AI's airbomb) destroys a Fort, which leaves City Ruins, and a Radar Station, whatever the bomb rate. Air strikes on units and ranged bombard never destroy them.
+WW2_FORT_DESTROY_CHANCE = 5
+WW2_RADAR_DESTROY_CHANCE = 10
+
+# build 16: once a tile has no improvement left, an air strike destroys a railroad this percent of the time, and a road the second percent.
+WW2_ROUTE_BOMB_RAILROAD_PERCENT = 81
+WW2_ROUTE_BOMB_ROAD_PERCENT = 41
+
+# build 17: a city's buildings give at most this much bombard defense together (percent), so every city can be bombarded down, if slowly. 0 turns the cap off.
+WW2_MAX_BOMBARD_DEFENSE = 75
+
+# build 17: AI invasion fleets only consider enemy coastal cities within this many turns of sailing (the stock AI tried every enemy coast on the map, which is too slow).
+WW2_AI_ASSAULT_MAX_TURNS = 12
+
+# build 17: an AI invasion values a victory city (WW2_GIFT_NEVER_CITIES) this many times more than another city; other cities are only chosen as stepping stones closer to an enemy victory city.
+WW2_AI_ASSAULT_VICTORY_WEIGHT = 4
+
+# build 19 (island hopping phase 2): when the nearest victory-city target is more than this many tiles from the AI's staging port, or there is none, enemy coastal cities within this distance that save at least a fifth of the way to it become invasion targets too (stepping stones).
+WW2_AI_HOP_DISTANCE = 40
+
+# build 19 (island hopping phase 2): an AI empty transport that has waited this many turns in a port with no troops for it sails to the own port on the same sea where the most landing troops wait without transports.
+WW2_AI_EMPTY_HULL_TURNS = 5
+
+# build 19 (island hopping phase 3): an AI city-attack stack of 4+ units that has sat in the same own city for WW2_AI_IDLE_STACK_TURNS turns rests (skips its target searches) for WW2_AI_IDLE_STACK_REST turns, then tries once, and so on. Not while enemies are within 2 tiles or one of its transports is in port. 0 rest turns switches it off.
+WW2_AI_IDLE_STACK_TURNS = 8
+WW2_AI_IDLE_STACK_REST = 4
+
+# build 18: Japan's oil cities (Medan, Palembang, Ketapang, Sibu, Soerabaja, Tarakan), x,y map coordinates separated by semicolons. For Japan only they count as victory cities when the AI picks attack and invasion targets. Build 19: Rabaul (78,38) added, Japan's extra target only (not a victory city). Build 24: Lae (74,36) added: it was no victory city and no Japanese target, so the AI never went for it.
+WW2_AI_JAPAN_OIL_CITIES = 27,46;33,40;39,41;41,45;42,35;45,44;78,38;74,36
+
+# build 29: America's extra invasion targets, x,y separated by semicolons. For the AI USA only they count as victory cities when it picks invasion targets (not a victory city for anyone). Tarawa (98,44): in the Dec 16 game it stayed Japanese into 1946 (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943.
+WW2_AI_USA_TARGET_CITIES = 98,44;78,49;62,50;70,49;50,66
+
+# build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive").
+WW2_AI_JAPAN_TARGET_CITIES = 92,61;43,64;71,55;34,67;42,70;101,100;97,101
+
+# build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu; America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only: the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin, Hsinking, Mukden, Dairen, Toyohara, Paramushiro), the PRC (Taiyuan, Kalgan), Siam (Kengtung).
+WW2_AI_COMMONWEALTH_TARGET_CITIES = 78,38;74,36;43,64;31,45;27,63;22,62
+WW2_AI_KMT_TARGET_CITIES = 41,72;42,66
+WW2_AI_USSR_TARGET_CITIES = 54,90;52,88;51,86;50,82;69,92;80,96
+WW2_AI_PRC_TARGET_CITIES = 40,82;41,86
+WW2_AI_SIAM_TARGET_CITIES = 30,64
+
+# build 18: an AI invasion sails from port with this many loaded land units (the stock AI waited for 5 to 10), or WW2_AI_INVASION_SIZE - 1 once its transports have waited WW2_AI_INVASION_GATHER_TURNS turns.
+WW2_AI_INVASION_SIZE = 4
+
+# build 18: the AI also waits for this many loaded land units per defender it sees in the target city, while it gathers (at most WW2_AI_INVASION_GATHER_TURNS turns).
+WW2_AI_INVASION_DEFENDER_RATIO = 2
+
+# build 18: turns loaded AI transports wait in port to gather before they sail anyway; after twice this many turns with too few troops they unload them.
+WW2_AI_INVASION_GATHER_TURNS = 10
+
+# build 21: the AI United States sails with this many loaded land units, or with WW2_AI_INVASION_SIZE_US - 2 (or half of what the target needs, if more) once its transports have waited WW2_AI_INVASION_GATHER_TURNS_US turns.
+WW2_AI_INVASION_SIZE_US = 6
+
+# build 21: turns loaded AI US transports wait in port to gather; after twice this many turns with too few troops they unload them (the hard cap on waiting).
+WW2_AI_INVASION_GATHER_TURNS_US = 6
+
+# build 22: an AI US warship at the front port sails to look at the first invasion target when its defenders were never seen or were last seen more than this many turns ago (one scout at a time, only while loaded transports wait).
+WW2_AI_SCOUT_AGE = 8
+
+# build 23: an AI attack plane raids an enemy airfield (Hangar Airbomb) ahead of bombing city defenses only when that airfield holds at least this many parked enemy planes; otherwise the raid waits until after the defenses and fighter sweeps.
+WW2_AI_HANGAR_FIRST_PLANES = 3
+
+# build 21: the AI United States always puts these enemy-held cities (x,y;x,y) first among its invasion targets, in this order. Guadalcanal (87,34): Tigran's test goal is the AI liberating it before January 1944.
+WW2_AI_US_FIRST_TARGETS = 87,34
+
+# build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them.
+WW2_AI_AIRLIFT_FRONT_CAP = 16
+
+# build 31: when an AI nation captures a victory city, all its airlifts of combat units go only there for this many turns, or until it holds WW2_AI_VC_HOLD_UNITS of its land combat units.
+WW2_AI_VC_HOLD_TURNS = 10
+
+# build 31: see WW2_AI_VC_HOLD_TURNS.
+WW2_AI_VC_HOLD_UNITS = 12
+
+# build 31: the same limit for AI Japan, lower, so that its airlifts do not turn small islands such as Midway into fortresses.
+WW2_JAPAN_VC_HOLD_UNITS = 4
+
+# build 31: until this turn (46: early December 1942) the battleships, cruisers and destroyers of the AI Commonwealth withdraw to Addu Atoll and wait there, unless a task force needs them. 0 switches it off.
+WW2_AI_UK_WITHDRAW_UNTIL = 46
+
+# build 31: only ships within this many tiles of Addu Atoll withdraw there.
+WW2_AI_UK_WITHDRAW_RANGE = 40
+
+# build 31: no AI Commonwealth task force or invasion gathers in this city (Singapore).
+WW2_AI_UK_NO_STAGING = 34,43
+
+# build 31: the AI Commonwealth's rally port (Trincomalee, Ceylon); it counts as WW2_AI_UK_RALLY_TILES nearer to every target in a task force's reach. 0 = off.
+WW2_AI_UK_RALLY = 11,49
+WW2_AI_UK_RALLY_TILES = 20
+
+# build 31: a mine that strikes Uranium (1 in 10000 a turn) needs a second roll of 1 in this number. 1 or 0: no second roll.
+WW2_URANIUM_DISCOVERY_RARITY = 20
+
+# build 31: a victory or surrender city that an AI enemy of Japan has captured gets airlifts until it holds this many land combat units, however long ago it fell, and the troop ships leave this many behind.
+WW2_AI_VC_GARRISON = 5
+
+# build 31: the cities Japan must lose before it surrenders are worth this much % more to Allied AI armies on land.
+WW2_AI_SURRENDER_TARGET_PERCENT = 100
+
+# build 31: from this turn on (34: after Japan's scripted opening) idle AI attack troops and artillery in quiet cities walk to the Air Transport city on their land (Tokyo, San Francisco, Dinjan, Omsk), to be flown or shipped out.
+WW2_AI_RALLY_FIRST_TURN = 34
+
+# build 31: a nation's troops stop walking to the Air Transport city once this many of its attack troops and guns are there or on the way.
+WW2_AI_RALLY_CAP = 16
+
+# build 18: each AI nation picks this many invasion targets per turn (enemy victory cities, and Japan's oil cities for Japan), ranked by distance to its nearest port and by the defenders seen there. Its transports gather in that nearest port and sail only for these targets while one is in range.
+WW2_AI_INVASION_TARGETS = 3
+
+# WWII in the Pacific+ (Tigranes, build 18): an AI holding more than twice its gold target moves the gold part of its slider to espionage, up to this percent, then the rest to research.
+WW2_AI_HOARD_ESPIONAGE_PERCENT = 10
+
+# build 29: 1 = AI keeps researching when only Future Tech is left (stock 0: it stopped science and hoarded gold).
+WW2_AI_FUTURE_TECH_IS_RESEARCH = 1
+
+# build 29: upgrade cost percent under Militarism (Police State); 100 = normal, 200 = double.
+WW2_MILITARISM_UPGRADE_PERCENT = 200
+
+# build 29: each Future Tech cuts upgrade costs by this percent, up to the _MAX percent.
+WW2_FUTURE_TECH_UPGRADE_DISCOUNT = 5
+WW2_FUTURE_TECH_UPGRADE_DISCOUNT_MAX = 50
+
+# build 24: AI task forces (CvWW2TaskForce.cpp). The nations that use them and the turn each starts (Japan after its scripted opening).
+WW2_AI_TASKFORCE_CIVS = CIVILIZATION_JAPAN:32;CIVILIZATION_AMERICA:22;CIVILIZATION_ENGLAND:22
+
+# build 24: one task force per nation before this turn (1942), up to WW2_AI_TF_MAX from it (turn 48 = Early Jan 1943).
+WW2_AI_TF_SECOND_TURN = 48
+
+# build 24: the most task forces a nation keeps at once.
+WW2_AI_TF_MAX = 2
+
+# build 24: assault transports each task force takes (Tigran: 4+ Liberty ships per group).
+WW2_AI_TF_TRANSPORTS = 4
+
+# build 30 (Tigran, 21 Dec): the AI US task forces take this many transports instead (12 troops a sortie); the US also keeps 2 x (this - WW2_AI_TF_TRANSPORTS) more transports built.
+WW2_AI_TF_TRANSPORTS_US = 6
+
+# build 31: the AI Commonwealth's task forces take this many (its transports carry one unit each); it still keeps WW2_AI_TF_TOTAL_TRANSPORTS (16) in all.
+WW2_AI_TF_TRANSPORTS_UK = 6
+
+# build 31: the usual strength of one landing unit. When the known defenders of a surrender city are over 80 percent of a full task force's troops, two task forces of one nation may go there together.
+WW2_AI_TF_TROOP_STRENGTH = 3000
+
+# build 31: from WW2_AI_CAPITAL_STRIKE_TURN, a Japanese port is worth this much more as a target for each carrier or battleship seen in it (3 at most). 0 = off.
+WW2_AI_TF_PORT_SHIPS_SCORE = 300
+
+# build 30: when a task force picks its target and staging port, a port with fewer landing troops waiting than it has transports counts as this many tiles further away (not the AI US or Japan, whose troops are brought to the port). 0 = the port nearest the target, as before.
+WW2_AI_TF_NO_TROOPS_TILES = 20
+
+# build 24: assault transports a task force nation keeps built (8 on ferry duty, 4 in each of two task forces).
+WW2_AI_TF_TOTAL_TRANSPORTS = 16
+
+# build 24: a task force sails at once with this many warships (and one carrier, battleship, cruiser, destroyer) and full transports.
+WW2_AI_TF_IDEAL_WARSHIPS = 10
+
+# build 31: the cities Japan must lose before it can surrender (x,y; the same list as SURRENDER_CITIES in WW2Surrender.py: Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor). While Japan holds one, it is worth WW2_AI_TF_SURRENDER_SCORE more as a target for the task forces of Japan's enemies. A landing there waits for WW2_AI_TF_SURRENDER_TROOPS troops (or a full load, if less) until turn WW2_AI_TF_SURRENDER_WAIT of forming, then goes with what it has.
+WW2_AI_SURRENDER_CITIES = 55,68;68,67;72,58;93,50;49,55;26,58;17,63;107,70;125,63
+WW2_AI_TF_SURRENDER_SCORE = 900
+WW2_AI_TF_SURRENDER_TROOPS = 6
+WW2_AI_TF_SURRENDER_WAIT = 20
+
+# build 31: from turn WW2_AI_CAPITAL_STRIKE_TURN (90, October 1944; 0 = off), while Japan has more than WW2_AI_SURRENDER_MAX_SHIPS carriers and battleships (light carriers do not count; the same number as SURRENDER_MAX_SHIPS in WW2Surrender.py), bombers of its AI enemies go first for one they can see in range, damaged ones before others, unless their chance to get past the fighters is under WW2_AI_CAPITAL_STRIKE_MIN_SURVIVAL percent.
+WW2_AI_CAPITAL_STRIKE_TURN = 90
+WW2_AI_SURRENDER_MAX_SHIPS = 5
+WW2_AI_CAPITAL_STRIKE_MIN_SURVIVAL = 40
+
+# build 31: with none of them in sight, at most WW2_AI_PORT_SCOUTS bombers of each nation at a time scout Japanese ports they cannot see; ships seen in a port are remembered for WW2_AI_PORT_SHIPS_MEMORY turns.
+WW2_AI_PORT_SCOUTS = 5
+WW2_AI_PORT_SHIPS_MEMORY = 6
+
+# build 31: an Allied AI task force sails for Tokyo only with this many troops, or a full load of its nation's transports if that is less (Commonwealth 4). After WW2_AI_TF_MAX_WAIT turns it takes another target, and goes with what it has only if there is no other.
+WW2_AI_TF_TOKYO_TROOPS = 10
+
+# build 24: after WW2_AI_TF_FORM_TURNS it sails with this many warships (one battleship or cruiser among them), 2 transports and 3 troops.
+WW2_AI_TF_MIN_WARSHIPS = 4
+
+# build 24: turns a task force waits in its staging port for the ideal size.
+WW2_AI_TF_FORM_TURNS = 10
+WW2_AI_TF_LOADED_TURNS = 5
+WW2_AI_TF_LOADED_WARSHIPS = 8
+WW2_AI_US_HEAVY_BOMBERS = 8
+WW2_AI_HEAVY_BOMBER_RANGE = 20
+
+# build 31: the Commonwealth's land campaign in Burma. From FIRST_TURN its attack troops and guns within RANGE tiles gather in the own city nearest the first enemy city of Calcutta, Akyab, Rangoon; its cities there train until the army has ARMY units. It marches with TROOPS units and RATIO % of the known defenders' strength, or with ALWAYS units, and storms the city with ATTACK % of the defenders' strength.
+WW2_AI_BURMA_FIRST_TURN = 34
+WW2_AI_BURMA_RANGE = 24
+WW2_AI_BURMA_TROOPS = 8
+WW2_AI_BURMA_ALWAYS = 18
+WW2_AI_BURMA_ARMY = 20
+WW2_AI_BURMA_RATIO = 130
+WW2_AI_BURMA_ATTACK = 150
+WW2_AI_BURMA_CITY_1 = 17,63
+WW2_AI_BURMA_CITY_2 = 22,62
+WW2_AI_BURMA_CITY_3 = 26,58
+WW2_AI_BURMA_KEEP = 2
+
+# build 31: after Rangoon the same army goes on to Mandalay (city 4) and Myitkyina (city 5), until turn NORTH_UNTIL, the last of the Myitkyina quest
+WW2_AI_BURMA_CITY_4 = 27,63
+WW2_AI_BURMA_CITY_5 = 27,66
+WW2_AI_BURMA_NORTH_UNTIL = 86
+
+# build 31: computer Japan in north Burma, from FIRST_TURN to LAST_TURN. While it holds Mandalay and Myitkyina, Tokyo's airlift (when neither Midway nor a captured victory city needs it) brings guns to Myitkyina until GUNS are there, then infantry until HOLD units are there, and they stay. If one is lost, an army of ARMY units within RANGE tiles gathers and takes it back by the rules of the Commonwealth's Burma army above.
+WW2_AI_JAPAN_BURMA_FIRST_TURN = 25
+WW2_AI_JAPAN_BURMA_LAST_TURN = 86
+WW2_AI_JAPAN_BURMA_GUNS = 3
+WW2_AI_JAPAN_BURMA_HOLD = 8
+WW2_AI_JAPAN_BURMA_ARMY = 10
+WW2_AI_JAPAN_BURMA_RANGE = 8
+WW2_AI_JAPAN_BURMA_TROOPS = 5
+WW2_AI_JAPAN_BURMA_ALWAYS = 12
+WW2_AI_JAPAN_BURMA_RATIO = 110
+WW2_AI_JAPAN_BURMA_ATTACK = 130
+WW2_AI_JAPAN_BURMA_KEEP = 2
+WW2_AI_JAPAN_BURMA_CITY_1 = 27,63
+WW2_AI_JAPAN_BURMA_CITY_2 = 27,66
+
+# WW2 build 31 (Tigranes): Nationalist China's named Burma divisions gather in Kunming (BASE) and march on Myitkyina (CITY_1) from MARCH_TURN with GUNS guns; Stilwell goes with them
+WW2_AI_CHINA_BURMA_FIRST_TURN = 23
+WW2_AI_CHINA_BURMA_LAST_TURN = 86
+WW2_AI_CHINA_BURMA_MARCH_TURN = 56
+WW2_AI_CHINA_BURMA_GUNS = 2
+WW2_AI_CHINA_BURMA_ARMY = 9
+WW2_AI_CHINA_BURMA_RANGE = 10
+WW2_AI_CHINA_BURMA_TROOPS = 6
+WW2_AI_CHINA_BURMA_ALWAYS = 9
+WW2_AI_CHINA_BURMA_RATIO = 110
+WW2_AI_CHINA_BURMA_ATTACK = 130
+WW2_AI_CHINA_BURMA_KEEP = 4
+WW2_AI_CHINA_BURMA_BASE = 34,67
+WW2_AI_CHINA_BURMA_CITY_1 = 27,66
+
+# WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Weipa: Port Moresby, Lae, Wewak, Hollandia
+WW2_AI_GUINEA_FIRST_TURN = 24
+WW2_AI_GUINEA_RANGE = 24
+WW2_AI_GUINEA_TROOPS = 6
+
+# build 31: AI Commonwealth cities that make at least this many hammers a turn choose troops for Burma and New Guinea, and Canada its ships and planes, before food, wonders and other buildings.
+WW2_AI_LAND_CITY_HAMMERS = 15
+
+# build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off.
+WW2_AI_US_ASSAULT_LIBERTY = 3
+
+# build 31, the hunting fleet: from turn WW2_AI_CAPITAL_STRIKE_TURN, while Japan has more than WW2_AI_SURRENDER_MAX_SHIPS carriers and battleships, free warships of its AI enemies sail as one stack to one they see at sea at most WW2_AI_HUNT_TURNS (0 = off) turns away, if they are at least WW2_AI_HUNT_PERCENT percent as strong as the warships seen there (a damaged ship counts less), and attack at WW2_AI_HUNT_ODDS percent or better. Idle US warships gather in the port nearest Tokyo that is at least WW2_AI_HUNT_BASE_DISTANCE tiles from it.
+WW2_AI_HUNT_TURNS = 5
+WW2_AI_HUNT_PERCENT = 80
+WW2_AI_HUNT_ODDS = 25
+WW2_AI_HUNT_BASE_DISTANCE = 12
+WW2_AI_GUINEA_ALWAYS = 14
+WW2_AI_GUINEA_ARMY = 14
+WW2_AI_GUINEA_RATIO = 130
+WW2_AI_GUINEA_ATTACK = 150
+WW2_AI_GUINEA_KEEP = 4
+WW2_AI_GUINEA_CITY_1 = 74,33
+WW2_AI_GUINEA_CITY_2 = 74,36
+WW2_AI_GUINEA_CITY_3 = 71,38
+WW2_AI_GUINEA_CITY_4 = 67,40
+WW2_AI_FERRY_FROM = 69,30
+WW2_AI_TF_UK_FRONT_SCORE = 800
+
+# WW2 build 31 (Tigranes): both campaigns: guns an army needs to march, city defenses it shells down to before it storms, strength assumed for a garrison nobody has seen
+WW2_AI_LAND_GUNS = 3
+WW2_AI_LAND_STORM_DEFENSE = 30
+
+# build 31: with the city's defenses down to that and guns in the army, this percent of the defenders' strength is enough to storm it.
+WW2_AI_LAND_STORM_RATIO = 110
+
+# build 31: an AI US task force with 2 or more transports, less than half full after WW2_AI_US_PICKUP_TURNS turns in port, sails once per target to fetch troops waiting in another own port at most WW2_AI_US_PICKUP_RANGE tiles away. 0 turns = off.
+WW2_AI_US_PICKUP_TURNS = 3
+WW2_AI_US_PICKUP_RANGE = 62
+WW2_AI_LAND_UNSEEN_STRENGTH = 12000
+
+# WW2 build 31 (Tigranes): the computer Commonwealth's cities on this tile's land (Vancouver) build warships and planes this percent of the time, up to so many warships in its navy and planes waiting there
+WW2_AI_CANADA_X = 158
+WW2_AI_CANADA_Y = 96
+WW2_AI_CANADA_PERCENT = 80
+WW2_AI_CANADA_SHIPS = 20
+WW2_AI_CANADA_PLANES = 10
+
+# WW2 build 31 (Tigranes): paradrop range of all land combat units in a city with an Air Transport
+WW2_AIR_TRANSPORT_DROP_RANGE = 9
+
+# build 25: after this many turns in port a task force sails with what it has (the minimum warships, one transport, two troops); before that, once short of troops, it may move its staging port to a port where troops wait.
+WW2_AI_TF_MAX_WAIT = 15
+
+# build 26: once the Combined Fleet has waited 3 times WW2_AI_TF_FORM_TURNS, it sails with one loaded transport, for a nearer target if one is within this many tiles.
+WW2_AI_TF_LATE_RANGE = 20
+
+# build 25: AI Japan's first task force, the Kido Butai to Batavia. Ships by name (';' between names), the transports with this promotion, the target city tile, the home port where it forms (if it can reach the target), how many transports, the last turn it can start, and the turn it becomes a normal task force if Batavia still stands.
+WW2_AI_KIDO_BUTAI_SHIPS = IJN Hiei;IJN Kirishima;IJN Abukuma;IJN Tone;IJN Chikuma;17 Kuchikukantai;18 Kuchikukantai;IJN Shokaku;IJN Zuikaku;IJN Akagi;IJN Soryu;IJN Hiryu;IJN Kaga
+WW2_AI_KIDO_BUTAI_TRANSPORT_PROMOTION = PROMOTION_NAVIGATION1
+WW2_AI_KIDO_BUTAI_TARGET = 35,36
+WW2_AI_KIDO_BUTAI_PORT = 66,78
+WW2_AI_KIDO_BUTAI_TRANSPORTS = 5
+WW2_AI_KIDO_BUTAI_START_LAST = 30
+WW2_AI_KIDO_BUTAI_LAST_TURN = 60
+
+# build 25b: the fast transports join the Kido Butai once their opening troops are ashore. It waits in its home port for every one still afloat, at most this many turns, then sails with the loaded ones that are there.
+WW2_AI_KIDO_BUTAI_MAX_WAIT = 12
+
+# build 26: a fast transport of the Kido Butai more than this many tiles from its port waits in the nearest safe own port, and the Kido Butai sails there to collect it.
+WW2_AI_KIDO_BUTAI_ESCORT_RANGE = 4
+
+# build 25: AI Japan's land units next to Manila (turns 22-40) or Batavia attack when their strength is at least this percent of the defenders' (100 while the Kido Butai lands at Batavia).
+WW2_AI_JAPAN_ASSAULT_RATIO = 150
+
+# build 30: AI Japan's Wake landing (Python ww2WakeLanding, end of turn 22): the troops next to Wake (WW2_AI_WAKE_TARGET) attack from turn 23 to WW2_AI_WAKE_LAST_TURN when their strength is at least WW2_AI_WAKE_ASSAULT_RATIO percent of the defenders' (at least 50) and each attacker has odds of 20 percent or more. Real combat: Wake can hold.
+WW2_AI_WAKE_TARGET = 92,61
+WW2_AI_WAKE_LAST_TURN = 30
+WW2_AI_WAKE_ASSAULT_RATIO = 100
+
+# build 25: an AI city-attack stack more than this many tiles from its area's target attacks an enemy city within this range first.
+WW2_AI_NEARBY_TARGET_RANGE = 8
+
+# build 24: the most of each ship class in one task force: carriers, battleships, cruisers, destroyers, submarines (vanguard).
+WW2_AI_TF_MAX_CARRIERS = 4
+WW2_AI_TF_MAX_BATTLESHIPS = 3
+WW2_AI_TF_MAX_CRUISERS = 4
+WW2_AI_TF_MAX_DESTROYERS = 5
+WW2_AI_TF_MAX_SUBS = 2
+
+# build 24: ships within this many tiles of the staging port join a forming task force.
+WW2_AI_TF_RECRUIT_RANGE = 40
+
+# build 24: targets within this many tiles of the staging port.
+WW2_AI_TF_MAX_RANGE = 40
+
+# build 24: turns a task force may be out before it goes home (also when half its warships are gone).
+WW2_AI_TF_GOAL_TURNS = 20
+
+# build 24: turns of bombardment and air strikes before the troops land. Build 26: at least this many, and the troops land only once the city's defense is 0.
+WW2_AI_TF_SOFTEN_TURNS = 2
+
+# build 26: the troops aboard must have this percent of the strength of the defenders seen in the target before they land.
+WW2_AI_TF_LANDING_RATIO = 100
+
+# build 30: the troops land once bombardment has brought the city's defense down to its Fortifications floor (WW2_BUILDING_DEFENSE_FLOOR_PERCENT of the building defense, which bombardment cannot remove), or within this many points of it. Build 26-29 waited for 0, which a fortified city never reaches.
+WW2_AI_TF_FLOOR_MARGIN = 5
+
+# build 30, crowded cities (Tigran: "F2 screen already has supply cost line ... just do something with that one, no food or unhappiness. Brakes are fine"). A city holds WW2_CROWD_FREE_BASE + WW2_CROWD_FREE_PER_POP x population land fighting units free. Units over that which have stood on the city tile for WW2_CROWD_GRACE_TURNS turns or more cost WW2_CROWDED_UNIT_GOLD_PERCENT / 100 gold a turn each, on the F2 supply line (no AI discount on this part). Free: units aboard ships, cities with enemy units within WW2_CROWD_DANGER_RANGE tiles, and cities on a landmass where an enemy holds a city (a land front). WW2_CROWD_HUMANS 0 lets humans off. An AI city holding its capacity trains no land fighting unit (same exemptions).
+WW2_CROWD_FREE_BASE = 8
+WW2_CROWD_FREE_PER_POP = 1
+WW2_CROWD_GRACE_TURNS = 5
+WW2_CROWD_DANGER_RANGE = 2
+WW2_CROWDED_UNIT_GOLD_PERCENT</DefineName>
+		<!-- 200 = 2 gold a turn per crowded unit (Tigran 21 Dec 2026: "double the charge for idle stacks"; was 100) -->
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_CROWD_HUMANS = 1
+
+# build 26: if the defenses still hold after this many turns of bombardment, the task force picks a nearer target (once), else goes home.
+WW2_AI_TF_SOFTEN_MAX = 5
+
+# build 30: when the troops aboard are strong enough and only the defense still stands, the bombardment goes on up to this many turns (Tokyo needs more than 5). Keep it well under WW2_AI_TF_GOAL_TURNS.
+WW2_AI_TF_SOFTEN_LONG = 10
+
+# build 31: the same when the defense is down and the troops aboard have at least this % of the defenders' strength.
+WW2_AI_TF_NEAR_RATIO = 70
+
+# build 26: the nearer target is at most this many tiles from where the task force is.
+WW2_AI_TF_RETARGET_RANGE = 12
+
+# build 24: turns the landing may take before the task force goes home.
+WW2_AI_TF_LANDING_TURNS = 6
+
+# build 24: a task force attacks an enemy ship next to it with at least these odds (percent).
+WW2_AI_TF_ATTACK_ODDS = 70
+
+# build 24: AI Japan's army focus once its task forces start (Port Moresby): it flies its landing troops to its city nearest this tile, within WW2_AI_JAPAN_ARMY_FOCUS_RANGE, while the tile is an enemy city.
+WW2_AI_JAPAN_ARMY_FOCUS = 74,33
+WW2_AI_JAPAN_ARMY_FOCUS_RANGE = 8
+
+# build 27: the supply rule (WW2_SUPPLY_GRACE_TURNS, WW2_STARVE_DAMAGE, WW2_STARVE_MAX_DAMAGE) also covers Forts with troops inside, map and player-built alike.
+
+# build 27: AI land units take an enemy Fort within this many tiles as a target, when no enemy city is as close: an empty one they walk into, a defended one they attack on good odds.
+WW2_AI_FORT_TARGET_RANGE = 3
+
+# build 27: a defended enemy Fort is attacked when the best attacker's odds are at least this (percent), or the stack is at least 1.5 times as strong as its defenders.
+WW2_AI_FORT_ATTACK_ODDS = 60
+
+# build 27: turns a land stack keeps its Fort target before it chooses again.
+WW2_AI_FORT_TARGET_TURNS = 4
+
+# build 27: AI paratroopers value an enemy Fort that is empty or holds only planes this much (plus 50 a plane; doubled when the Fort brings an enemy city into drop range).
+WW2_AI_PARADROP_FORT_VALUE = 200
+
+# build 27: AI Japan's Kido Butai. It forms in Tokyo (WW2_AI_KIDO_BUTAI_PORT) on turn 22 and from WW2_AI_KIDO_BUTAI_RALLY_TURN sails as one stack to the rally port (Saigon). Targets: Batavia (WW2_AI_KIDO_BUTAI_TARGET) and Singapore (WW2_AI_KIDO_BUTAI_TARGET2), the nearer enemy one first.
+
+# build 31 (Tigran: "Ok Truk it is"): the rally is Truk (78,49), the first port of WW2_AI_KIDO_BUTAI_MIDWAY_PORTS. With both the same the Kido Butai makes no trip south: it leaves Tokyo with Yamato, the fast transports go to Truk straight from their opening landings, and it sails for Midway from turn WW2_AI_KIDO_BUTAI_MIDWAY_SAIL_TURN. Saigon (36,53) here brings back Batavia and Singapore first.
+WW2_AI_KIDO_BUTAI_RALLY = 78,49
+WW2_AI_KIDO_BUTAI_MIDWAY_SAIL_TURN = 32
+WW2_AI_KIDO_BUTAI_RALLY_TURN = 23
+WW2_AI_KIDO_BUTAI_TARGET2 = 34,43
+
+# build 27: free cruisers within WW2_AI_KIDO_BUTAI_CRUISER_RANGE tiles of the rally that join the Kido Butai there (once).
+WW2_AI_KIDO_BUTAI_RALLY_CRUISERS = 2
+WW2_AI_KIDO_BUTAI_CRUISER_RANGE = 8
+
+# build 27: a fast transport far from the Kido Butai's port waits in a safe own port for a destroyer of the Kido Butai to escort it; after this many turns with no destroyer free it sails only through Japanese or unowned waters.
+WW2_AI_KIDO_BUTAI_ESCORT_WAIT = 4
+
+# build 27: this many turns after the Kido Butai first sailed from the rally (or at WW2_AI_KIDO_BUTAI_LAST_TURN), or once Singapore and Batavia are both Japanese, it goes back to the rally (build 27b: Saigon, not Tokyo; Tokyo only if Saigon is lost), Yamato joins there with her escorts, and it sails for Midway.
+WW2_AI_KIDO_BUTAI_SOUTH_TURNS = 20
+WW2_AI_KIDO_BUTAI_MIDWAY = 107,70
+
+# build 30 (Tigran, 21 Dec 2026: "hardcode Midway as the first target for task force after Batavia attack"; "Do both"): from this turn the Kido Butai leaves the south for Midway (the next time it is in port, or as soon as its southern target falls), even if Singapore or Batavia is still Allied: the surrender scripts take them from turns 27-28. Its Midway port is the first Japanese port of WW2_AI_KIDO_BUTAI_MIDWAY_PORTS (Truk, then Kwajalein), on the way to Midway, where troops board; it waits there at most WW2_AI_KIDO_BUTAI_MIDWAY_WAIT turns, then sails with what it has (also without a fighter aboard).
+WW2_AI_KIDO_BUTAI_MIDWAY_TURN = 30
+WW2_AI_KIDO_BUTAI_MIDWAY_PORTS = 78,49;93,50
+WW2_AI_KIDO_BUTAI_MIDWAY_WAIT = 2
+
+# build 31: ordinary transports this near to Truk are called for Midway (none is ever free within 10 tiles of it)
+WW2_AI_KIDO_BUTAI_MIDWAY_TRANSPORT_RANGE = 45
+
+# build 31: while no troops are aboard it waits up to this many turns more
+WW2_AI_KIDO_BUTAI_MIDWAY_WAIT_TROOPS = 2
+
+# build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard. More troops or an earlier turn helps Japan; 0 troops switches it off.
+WW2_AI_MIDWAY_JAPAN_TROOPS_TURN = 28
+WW2_AI_MIDWAY_JAPAN_TROOPS = 5
+
+# build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"): when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least WW2_AI_MIDWAY_MAGIC_STRENGTH strength from San Francisco to Midway until WW2_AI_MIDWAY_MAGIC_UNITS of them stand there (it starts with one), and keeps them there through turn WW2_AI_MIDWAY_MAGIC_UNTIL, the quest's deadline. A later MAGIC_TURN helps the US more often: 29 is about half the games, 30 about 6 in 10, 33 all; 0 switches it off.
+WW2_AI_MIDWAY_MAGIC_TURN = 29
+WW2_AI_MIDWAY_MAGIC_UNITS = 3
+WW2_AI_MIDWAY_MAGIC_STRENGTH = 20
+WW2_AI_MIDWAY_MAGIC_UNTIL = 40
+
+# build 27b: AI Japan's Yamato (the one ship of this name, not every Yamato-class battleship) keeps WW2_AI_YAMATO_ESCORTS escorts in her stack and leaves port only with all of them. Escorts come from free Japanese ships within WW2_AI_YAMATO_ESCORT_RANGE tiles of her port: a destroyer, a cruiser and a light carrier first (the ships named in WW2_AI_YAMATO_ESCORT_SHIPS before others), else any destroyer, cruiser or light carrier, else an older battleship. Fleet carriers and Kido Butai ships are never taken. She sails to the Kido Butai's rally (Saigon) and joins it there for Midway.
+WW2_AI_YAMATO_NAME = IJN Yamato
+WW2_AI_YAMATO_ESCORTS = 3
+WW2_AI_YAMATO_ESCORT_RANGE = 6
+WW2_AI_YAMATO_ESCORT_SHIPS = IJN Hosho;IJN Oi
+
+# build 27c (Tigran: Tokyo rendezvous): Yamato and these Home Waters ships join the Kido Butai in Tokyo as members when it forms (if within WW2_AI_KIDO_BUTAI_HOME_RANGE tiles of Tokyo). It leaves Tokyo for Saigon once they are there, or WW2_AI_KIDO_BUTAI_HOME_WAIT turns after WW2_AI_KIDO_BUTAI_RALLY_TURN; one not there by then stays home. Japan's older battleships (Nagato, Mutsu, Ise, Hyuga, Fuso, Yamashiro), Kinu, Shoho, Zuiho, Taiyo and the other destroyers stay home.
+WW2_AI_KIDO_BUTAI_HOME_SHIPS = IJN Yamato;IJN Hosho;IJN Kitakami;IJN Oi;13 Kuchikukantai;27 Kuchikukantai
+WW2_AI_KIDO_BUTAI_HOME_RANGE = 12
+WW2_AI_KIDO_BUTAI_HOME_WAIT = 3
+
+# build 27c: at its Saigon port the Kido Butai also takes up to this many of Japan's ordinary transports (empty ones within WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE tiles, or any already in port), so it has troops enough to land.
+WW2_AI_KIDO_BUTAI_RALLY_TRANSPORTS = 3
+WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE = 10
+
+# WWII in the Pacific+ (build 27d): hard guard against endless AI loops. A unit that leads its group into the AI more than this many times in one turn ends its turn with its group; logged to Logs/WW2_Loops.log.
+WW2_AI_UNIT_UPDATE_CAP = 100
+
+# WWII in the Pacific+ (build 29b): an AI unit whose update changes nothing (same tile, moves, health, group, cargo, no attack) this many times in a row ends its turn; logged as "no progress" in Logs/WW2_Loops.log.
+WW2_AI_NO_PROGRESS = 3
+
+# WWII in the Pacific+ (build 29): Soviet sleep, light autoruns only (Start-Autorun.ps1 -Light). 1: in a light autorun, Soviet land units with no enemy within 2 tiles skip their turn until the USSR is at war with Japan (faster autorun turns; logged in Logs/WW2_SovietSleep.log). 0 switches it off. Normal autoruns, human games and Ctrl+A autoplay are never affected.
+WW2_AUTORUN_SOVIET_SLEEP = 1
+
+# WWII in the Pacific+ (build 29): before this game turn (96 = Early Jan 1945) an AI Soviet city with a defender and no danger builds buildings, research or wealth instead of units (August Storm brings the attack army). 0 switches it off.
+WW2_USSR_BUILD_UP_TURN = 96
+
+# Set to 1 by the autorun Python when a light autorun's autoplay starts. Leave it at 0 here.
+WW2_AUTORUN_ACTIVE = 0
+
+# WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced into Logs/WW2_Loops.log (unit state, each mission given and its result).
+WW2_AI_LOOP_TRACE = 5
+
+# WWII in the Pacific+ (build 30, log slimming): 1 turns the trace above back on; 0 (default) writes only the actual loop-guard stops into Logs/WW2_Loops.log.
+WW2_LOOPS_TRACE = 0
+
+# WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026): Douglas MacArthur (UNIT_MACARTHUR). Military unit production bonus in percent in a city of his team while he is on its tile; turns of anarchy and unhappiness in every American city for the rest of the game if he is lost at sea; turns of We Love the King when his team retakes Manila; the tile he goes to when killed on land (Brisbane, else the American capital); Manila's tile.
+WW2_MACARTHUR_TRAINING = 25
+
+# build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): the AI's MacArthur boards a transport of an AI US task force forming in port with a target and at least this many warships, a carrier among them; he walks to such a staging port within WW2_AI_MACARTHUR_TF_RANGE tiles on his own land.
+WW2_AI_MACARTHUR_TF_WARSHIPS = 6
+WW2_AI_MACARTHUR_TF_RANGE = 12
+WW2_MACARTHUR_ANARCHY = 3
+WW2_MACARTHUR_UNHAPPY = 1
+WW2_MACARTHUR_WLTK_TURNS = 3
+WW2_MACARTHUR_HAVEN = 79,16
+WW2_MACARTHUR_MANILA = 49,55
+
+# WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its odds are at least this many percent.
+WW2_AI_COUNTER_BATTERY_ODDS = 60
+
+# WWII in the Pacific+ (build 28): the AI builds no more artillery in an area once it has one gun per this many attack troops there, plus one.
+WW2_AI_TROOPS_PER_GUN = 2
+
+# WWII in the Pacific+ (build 27d): the AI US hub (Pearl Harbor). While the AI US holds it, its old Transports and WW2_AI_US_SHUTTLE_LIBERTY Liberty ships shuttle troops from the mainland ports to the hub (sailing when full, or WW2_AI_US_SHUTTLE_WAIT turns after troops first boarded); the other Liberty ships are based at the hub and never sail back to the mainland. Invasions and task forces stage at the hub or further west.
+WW2_AI_US_HUB = 125,63
+WW2_AI_US_SHUTTLE_LIBERTY = 2
+WW2_AI_US_SHUTTLE_WAIT = 2
+
+# WWII in the Pacific+ (build 28): the AI US forward shuttle. While the AI US holds the hub, the WW2_AI_US_FORWARD_LIBERTY Liberty ships after the mainland shuttles carry landing troops from the hub to the front staging port (the staging port of the best invasion target) and sail back empty; they never join strikes or task forces. 0 switches it off.
+WW2_AI_US_FORWARD_LIBERTY = 3
+
+# build 30 (Tigran, 21 Dec): the beachhead shuttle. Each AI nation but the US and Japan keeps up to this many transports (one for every 3 outside task forces) carrying the landing troops a crowded port holds above its capacity to its best port on a land front (a landmass with an enemy city). The AI US uses its forward shuttles for it. 0 switches it off for the other nations.
+WW2_AI_BEACHHEAD_SHIPS = 3
+
+# build 30: extra mainland shuttles. While more than 16 landing troops wait in US mainland ports, one more Liberty ship (the ids after the forward shuttles) shuttles to the hub for every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP of them beyond 16, up to WW2_AI_US_SHUTTLE_LIBERTY_MAX shuttles in all; 2 front ships always stay. WW2_AI_US_SHUTTLE_LIBERTY_MAX equal to WW2_AI_US_SHUTTLE_LIBERTY switches it off.
+WW2_AI_US_SHUTTLE_LIBERTY_MAX = 6
+WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP = 8
+
+# WWII in the Pacific+ (build 28): an AI transport that stays loaded on the same sea tile this many turns sails to its nearest own port on that sea and unloads there (3 US Liberty ships sat off Kwajalein for 33 turns in build 27d). 0 switches it off.
+WW2_AI_STUCK_TRANSPORT_TURNS = 5
+
+# WWII in the Pacific+ (build 29): from this game year AI Japan keeps at least WW2_JAPAN_LATE_SCIENCE_MIN % science (game 6 sat at 30% through 1945, spending the gold on upgrades). 0 switches it off.
+WW2_JAPAN_LATE_SCIENCE_YEAR = 1944
+WW2_JAPAN_LATE_SCIENCE_MIN = 60
+
+# build 31: while the AI US nuclear program runs, the AI US, Commonwealth and Dutch keep at least this % science until their team has Atomic Bomb Design and Strategic Bombing, as long as the treasury can pay. 0 switches it off.
+WW2_AI_ALLIED_SCIENCE_MIN = 80
+
+# WWII in the Pacific+ (build 29): AI Japan's opening airlift (turns 22-32) keeps flying draftees to Palembang until it holds this many defenders (game 6: one, and the Dutch retook it on turn 37).
+WW2_JAPAN_PALEMBANG_DEFENDERS = 3
+
+# WWII in the Pacific+ (build 29): when a Ko-hyoteki midget submarine is sunk attacking a ship, its torpedoes still hit: the ship takes this much more damage, never past the midget's combat limit against it (75 for a warship).
+WW2_MIDGET_TORPEDO_DAMAGE = 25
+
+# WWII in the Pacific+ (build 29): war weariness. Stock Civ IV counts a battle on a nation's own land as nothing for that nation's weariness (it is scaled by the enemy's share of the tile's culture), so China fighting at home for years, or Japan defending its islands, felt no war at all (Tigran, Rehe in 1946: "savage casualties must have make people very war heavy"). A battle now counts at least this percent wherever it is fought. 0 = stock.
+WW2_WAR_WEARINESS_MIN_PERCENT = 50
+
+# WWII in the Pacific+ (build 30, Tigran 20 Dec: "missing target must be something like 20-30% not each time"): range bombard against units in a city, or fired from a city at units in the open, rolls a number below this and hits if it is not above the unit's accuracy (iDCMBombAccuracy). Never defined before, so the DCM default of 350 applied: with accuracy 50 only 51 in 350 shots hit (85% missed), and once a city's defenses are down every shot goes at its units. 100 = the same odds as against units in the open. Each tile beyond the first still adds 50.
+DCM_RB_CITY_INACCURACY = 100
+
+# WWII in the Pacific+ (Tigranes, build 30; Tigran, 21 Dec 2026): AI Japan goes for Steam Catapults (the I-400's tech, needed for PX Sakusen) the way AI America goes for the bomb. From turn WW2_AI_JAPAN_CATAPULT_TURN (48, January 1943) until Japan has the tech, Steam Catapults and every tech it still needs are worth WW2_AI_JAPAN_CATAPULT_TECH_PERCENT percent of their normal research value, and with WW2_AI_NUCLEAR_BEELINE 1 each research pick goes straight for it. AI only; turn 0 switches it off.
+WW2_AI_JAPAN_CATAPULT_TURN = 48
+WW2_AI_JAPAN_CATAPULT_TECH_PERCENT = 1000
+
+# WWII in the Pacific+ (Tigranes, build 30): raiders (Hilfskreuzers and every Submarine I and II, CvUnitAI::AI_ww2RaiderMove). An AI raider attacks a ship it can reach this turn with at least WW2_RAIDER_ATTACK_ODDS percent odds (never a tile with two or more enemy warships), sails to port once more than WW2_RAIDER_REPAIR_PERCENT percent damaged (and repairs there until at most 10 percent), and cruises to stations 2 tiles off enemy coastal cities up to WW2_RAIDER_PATROL_RANGE tiles away.
+WW2_RAIDER_ATTACK_ODDS = 65
+WW2_RAIDER_REPAIR_PERCENT = 40
+WW2_RAIDER_PATROL_RANGE = 60
+
+# WWII in the Pacific+ (Tigranes, build 30): Stalin and the Allies (CvPlayerAI). An AI deal between Stalin and the US, the Commonwealth or the Dutch that the AI would cancel after 20 turns ends only on a roll of WW2_STALIN_ALLIED_CANCEL_PER_MILLE in 1000 each turn. Every WW2_STALIN_BRIBE_TURNS turns the AI US and the AI Commonwealth each give Stalin WW2_STALIN_BRIBE_GOLD gold (or all they hold, if at least 10), +1 attitude each ("You gave us help."), until he holds WW2_STALIN_BRIBE_MEMORY_MAX of them or his attitude toward the giver reaches +2 (top of Cautious).
+WW2_STALIN_ALLIED_CANCEL_PER_MILLE = 2
+WW2_STALIN_BRIBE_TURNS = 10
+WW2_STALIN_BRIBE_GOLD = 50
+WW2_STALIN_BRIBE_MEMORY_MAX = 8
+
+# build 30: Doolittle raid targets, launch point and the Chinese landing fields
+WW2_DOOLITTLE_TOKYO = 66,78
+WW2_DOOLITTLE_OSAKA = 63,76
+WW2_DOOLITTLE_LAUNCH = 86,76
+WW2_DOOLITTLE_LANDING_FIELDS = 47,72
