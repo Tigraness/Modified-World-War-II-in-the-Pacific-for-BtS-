@@ -3789,6 +3789,14 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32; Tigran, 22 Dec: "They cannot load into other sea transports or carriers"):
+	// an early helicopter is never cargo. Coast and sea tiles are closed to it by the same check, because a land unit may
+	// enter water only to board a ship there.
+	if (isWW2Helicopter(getUnitType()))
+	{
+		return false;
+	}
+
 	// build 30: the AI puts MacArthur on a ship only of a strong task force forming in port (a sinking would kill him and
 	// throw America into anarchy; CvPlayerAI::AI_ww2MacArthurMayBoard)
 	if (!isHuman() && getUnitType() == getWW2MacArthurType() && !GET_PLAYER(getOwnerINLINE()).AI_ww2MacArthurMayBoard(pUnit))
@@ -11012,7 +11020,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 		// WWII in the Pacific+ (Tigranes, build 13; Forts too since build 14): a land combat unit that enters
 		// an enemy (or unowned) Radar Station or Fort captures it, and the tile changes owner. One check per move, no loop.
-		if (pNewCity == NULL && getDomainType() == DOMAIN_LAND && canFight() && !isNoCapture() && !isBarbarian()
+		// Build 32: the early helicopters capture them too, although they cannot capture cities (Tigran, 22 Dec).
+		if (pNewCity == NULL && getDomainType() == DOMAIN_LAND && canFight() && (!isNoCapture() || isWW2Helicopter(getUnitType())) && !isBarbarian()
 			&& isWW2ClaimImprovement(pNewPlot->getImprovementType())
 			&& pNewPlot->getOwnerINLINE() != getOwnerINLINE() && !pNewPlot->isCity()
 			&& (!pNewPlot->isOwned() || GET_TEAM(getTeam()).isAtWar(pNewPlot->getTeam())))
@@ -12587,6 +12596,12 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 		return;
 	}
 
+	// build 32: an early helicopter is never cargo, not even through a group load that skips canLoadUnit
+	if (pTransportUnit != NULL && isWW2Helicopter(getUnitType()))
+	{
+		return;
+	}
+
 	if (pOldTransportUnit != pTransportUnit && isWW2FukkakuUnit(getUnitType()) && GC.getGameINLINE().isFinalInitialized()) // build 30: WW2_Fukkaku.log
 	{
 		logWW2Fukkaku(this, (pTransportUnit != NULL) ? CvString::format("boards %S %d", pTransportUnit->getName().GetCString(), pTransportUnit->getID()).GetCString() : "leaves its ship");
@@ -12597,6 +12612,13 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 		if (pOldTransportUnit != NULL)
 		{
 			pOldTransportUnit->changeCargo(-1);
+
+			// WWII in the Pacific+ (Tigranes, build 32; Tigran, 22 Dec: "They end turn after unloading those Garrisons"): a
+			// helicopter that sets a Garrison down has no moves left this turn, whether the Garrison was unloaded or walked off
+			if (isWW2Helicopter(pOldTransportUnit->getUnitType()) && GC.getGameINLINE().isFinalInitialized())
+			{
+				pOldTransportUnit->finishMoves();
+			}
 		}
 
 		if (pTransportUnit != NULL)

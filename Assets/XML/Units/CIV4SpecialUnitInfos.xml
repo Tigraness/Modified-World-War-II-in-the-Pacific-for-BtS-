@@ -79,5 +79,13 @@
 			</CarrierUnitAIs>
 			<ProductionTraits/>
 		</SpecialUnitInfo>
+		<SpecialUnitInfo>
+			<Type>SPECIALUNIT_GARRISON</Type>
+			<Description>Garrisons</Description>
+			<bValid>1</bValid>
+			<bCityLoad>0</bCityLoad>
+			<CarrierUnitAIs/>
+			<ProductionTraits/>
+		</SpecialUnitInfo>
 	</SpecialUnitInfos>
 </Civ4SpecialUnitInfos>

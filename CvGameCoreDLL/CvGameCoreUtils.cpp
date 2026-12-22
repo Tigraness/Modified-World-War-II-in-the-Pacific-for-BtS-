@@ -783,6 +783,22 @@ UnitTypes getWW2MacArthurType()
 	return (UnitTypes)s_iType;
 }
 
+/* WWII in the Pacific+ (Tigranes, build 32): the early helicopters (Ka-1, R-5, Early Helicopter) are one unit class,   */
+/* UNITCLASS_HELICOPTER, looked up once. An integer compare after that.                                               */
+bool isWW2Helicopter(UnitTypes eUnit)
+{
+	static int s_iClass = -2;
+	if (eUnit == NO_UNIT)
+	{
+		return false;
+	}
+	if (s_iClass == -2)
+	{
+		s_iClass = GC.getInfoTypeForString("UNITCLASS_HELICOPTER", true);
+	}
+	return (s_iClass >= 0 && GC.getUnitInfo(eUnit).getUnitClassType() == s_iClass);
+}
+
 static PlayerTypes s_eWW2MacOwner = NO_PLAYER;
 static int s_iWW2MacID = -1;
 static int s_iWW2MacScanTurn = -1;

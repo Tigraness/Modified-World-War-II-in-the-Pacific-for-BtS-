@@ -271,6 +271,7 @@ private:
 };
 // build 30: Douglas MacArthur ("American Caesar"), see CvGameCoreUtils.cpp
 UnitTypes getWW2MacArthurType();
+bool isWW2Helicopter(UnitTypes eUnit);	// WW2 build 32
 CvUnit* getWW2MacArthur();
 void setWW2MacArthurSeen(const CvUnit* pUnit);
 PlayerTypes getWW2AmericaPlayer();
