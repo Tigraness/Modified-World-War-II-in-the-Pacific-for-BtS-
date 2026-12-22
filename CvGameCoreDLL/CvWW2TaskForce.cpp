@@ -7283,6 +7283,31 @@ static bool ww2IsBigShip(const CvUnit* pUnit)
 	return false;
 }
 
+// build 31: what the Japanese carriers and battleships seen in a port add to its size when AI America picks a home-island
+// city for an atomic bomb (AI_ww2NukeHomeIslands). A bomb does 50 to 148 damage: a ship with 50 health or less always sinks,
+// a sound one half the time, so the damaged ship counts double.
+int ww2NukeShipValue(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (!pPlot->isVisible(eTeam, false))
+	{
+		return 0;
+	}
+	int iSize = std::max(0, ww2Define("WW2_AI_NUKE_SHIP_SIZE", 5));
+	int iValue = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == 0 && atWar(pLoopUnit->getTeam(), eTeam) && ww2IsBigShip(pLoopUnit)
+			&& !pLoopUnit->isInvisible(eTeam, false))
+		{
+			iValue += (pLoopUnit->currHitPoints() * 2 <= pLoopUnit->maxHitPoints()) ? iSize * 2 : iSize;
+		}
+	}
+	return iValue;
+}
+
 static bool ww2IsHunter(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
 {
 	if (pUnit == NULL || pUnit->getOwnerINLINE() != kPlayer.getID() || pUnit->getDomainType() != DOMAIN_SEA || !pUnit->canAttack())

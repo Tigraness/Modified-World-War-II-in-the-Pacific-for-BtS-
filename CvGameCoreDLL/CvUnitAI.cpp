@@ -5021,10 +5021,15 @@ static CvArea* ww2NukeHomeArea()
 	return NULL;
 }
 
+// build 31: the big Japanese ships seen in a port, as city size (CvWW2TaskForce.cpp)
+extern int ww2NukeShipValue(const CvPlot* pPlot, TeamTypes eTeam);
+
 // WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026: "Weight home islands"). In game 3 the four US bombs went to
 // Addu, the safe base in reach of the big conquered cities of Southeast Asia, and fell on Palembang, Rangoon and
 // Phuket. Now, for AI America's bombs (the nuclear program player) while an enemy city stands on the home islands:
-// 1. a home-island city in range (canNukeAt) is bombed first, the biggest one: returns 1;
+// 1. a home-island city in range (canNukeAt) is bombed first, the biggest one: returns 1; build 31: carriers and
+//    battleships seen in its port count as size (on turn 140 of a 22 Dec 2026 game 4 crippled ones lay in Osaka, in
+//    view, and the bomb fell on Hakodate);
 // 2. otherwise the bomb is held for them during its first WW2_AI_NUKE_HOLD_TURNS (15) turns: returns 2, and the
 //    caller drops nothing elsewhere and sends it to a base that reaches the home islands (AI_ww2NukeForwardBase(true));
 // 3. after that, or with no home-island city left, the old rules: returns 0 (home-island cities still count
@@ -5059,9 +5064,10 @@ int CvUnitAI::AI_ww2NukeHomeIslands()
 				continue;
 			}
 			bAnyHome = true;
-			if (pCity->getPopulation() > iBestPop && canNukeAt(plot(), pCity->getX_INLINE(), pCity->getY_INLINE()))
+			int iSize = pCity->getPopulation() + ww2NukeShipValue(pCity->plot(), getTeam());
+			if (iSize > iBestPop && canNukeAt(plot(), pCity->getX_INLINE(), pCity->getY_INLINE()))
 			{
-				iBestPop = pCity->getPopulation();
+				iBestPop = iSize;
 				pBest = pCity;
 			}
 		}
@@ -5073,8 +5079,8 @@ int CvUnitAI::AI_ww2NukeHomeIslands()
 	if (pBest != NULL)
 	{
 		CvString szLine;
-		szLine.Format("turn %d: atomic bomb %d at %d,%d goes for the home islands: %S (%d,%d), size %d\n", GC.getGameINLINE().getGameTurn(), getID(),
-			getX_INLINE(), getY_INLINE(), pBest->getName().GetCString(), pBest->getX_INLINE(), pBest->getY_INLINE(), pBest->getPopulation());
+		szLine.Format("turn %d: atomic bomb %d at %d,%d goes for the home islands: %S (%d,%d), size %d, big ships count %d\n", GC.getGameINLINE().getGameTurn(), getID(),
+			getX_INLINE(), getY_INLINE(), pBest->getName().GetCString(), pBest->getX_INLINE(), pBest->getY_INLINE(), pBest->getPopulation(), iBestPop - pBest->getPopulation());
 		gDLL->logMsg("WW2_Nuclear.log", szLine);
 		getGroup()->pushMission(MISSION_NUKE, pBest->getX_INLINE(), pBest->getY_INLINE());
 		return 1;
