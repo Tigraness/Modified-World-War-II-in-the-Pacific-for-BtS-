@@ -15308,11 +15308,13 @@ bool CvUnit::airBomb3(int iX, int iY)
 	// WWII in the Pacific+ (Tigranes, build 13): a raid on a tile near an enemy Radar Station is noted there
 	recordWW2RadarContact(this, pPlot);
 	ww2NoteMidwayFight(pPlot); // build 30: an air attack at Midway counts as a fight for its quest
-	doWW2DoolittleStrike(this, pPlot); // build 30: a Doolittle B-25 over Tokyo or Osaka wins the raid, whatever the roll
+	logWW2DoolittleRun(this, pPlot);
 	if (interceptTest(pPlot))
 	{
+		doWW2DoolittleIntercepted(this, pPlot); // build 31: four intercepted B-25s are a failed raid
 		return true;
 	}
+	doWW2DoolittleStrike(this, pPlot); // build 30: a Doolittle B-25 over Tokyo or Osaka wins the raid, whatever the roll
 	pCity = pPlot->getPlotCity();
 
 	if (pCity != NULL)

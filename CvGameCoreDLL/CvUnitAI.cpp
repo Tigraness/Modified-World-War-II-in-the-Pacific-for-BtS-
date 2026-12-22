@@ -20785,7 +20785,7 @@ bool CvUnitAI::AI_productionAirbomb()
 // ones, the most dangerous enemy first), times the chance to get past the interceptors. Before a human's weapon is
 // armed only the Yozakura flies it, against the continental United States (canWW2BioAttackAt). Cost: one scan of the
 // plane's range per Biohazard plane and turn, and only once the mission is open; nothing for any other plane.
-// WWII in the Pacific+ (build 30): a Doolittle B-25 flies strategic bombing on Tokyo or Osaka once one is in range and
+// WWII in the Pacific+ (build 30): a Doolittle B-25 flies strategic bombing on Tokyo, else Osaka, once one is in range and
 // visible. Until then, during the raid's 6 turns, it stays where it is (aboard the Hornet). After them it is an
 // ordinary bomber that can only fly strategic bombing.
 bool CvUnitAI::AI_ww2DoolittleBomberMove()
@@ -20794,17 +20794,15 @@ bool CvUnitAI::AI_ww2DoolittleBomberMove()
 	{
 		return false;
 	}
-	int iRange = airRange();
-	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	// build 31: Tokyo first, Osaka only when Tokyo cannot be bombed (the old search always met Osaka first)
+	const char* aszTargets[2] = {"WW2_DOOLITTLE_TOKYO", "WW2_DOOLITTLE_OSAKA"};
+	for (int iI = 0; iI < 2; iI++)
 	{
-		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		int iX, iY;
+		if (getWW2DefinePlot(aszTargets[iI], iX, iY) && canAirBomb3At(plot(), iX, iY))
 		{
-			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot != NULL && isWW2DoolittleTarget(pLoopPlot) && canAirBomb3At(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
-			{
-				getGroup()->pushMission(MISSION_BUILDING_AIRBOMB, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
-				return true;
-			}
+			getGroup()->pushMission(MISSION_BUILDING_AIRBOMB, iX, iY);
+			return true;
 		}
 	}
 	if (isWW2DoolittleWindow())

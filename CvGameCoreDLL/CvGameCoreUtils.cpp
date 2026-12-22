@@ -867,7 +867,7 @@ void logWW2MacArthur(const CvString& szLine)
 	gDLL->logMsg("WW2_MacArthur.log", szOut);
 }
 
-static bool getWW2DefinePlot(const char* szDefine, int& iX, int& iY)
+bool getWW2DefinePlot(const char* szDefine, int& iX, int& iY)
 {
 	const char* szPlot = NULL;
 	if (GC.getDefinesVarSystem()->GetValue(szDefine, szPlot) && szPlot != NULL && sscanf(szPlot, "%d,%d", &iX, &iY) == 2)
@@ -1136,7 +1136,9 @@ bool isWW2MacArthurWLTK(const CvCity* pCity)
 
 // build 30: the Doolittle raid. applyUSCV1 (CvRandomEventInterface.py) gives America the Hornet with four
 // B-25s and writes <WW2_DOO_START=turn> into the game script data. The raid succeeds when one of them flies a
-// strategic bombing mission on Tokyo or Osaka within 6 turns (that turn and 5 more), whatever the roll.
+// strategic bombing mission on Tokyo or Osaka within 6 turns (that turn and 5 more), whatever the bombs hit.
+// build 31: it has to get past the interceptors first. If every B-25 is intercepted the raid has failed
+// (<WW2_DOO_FAIL=turn>): no rewards, no reprisals.
 UnitTypes getWW2DoolittleType()
 {
 	static int s_iType = -2;
@@ -1170,7 +1172,7 @@ bool isWW2DoolittleTarget(const CvPlot* pPlot)
 bool isWW2DoolittleWindow()
 {
 	int iStart = getWW2GameTagValue("<WW2_DOO_START=");
-	return (iStart >= 0 && getWW2GameTagValue("<WW2_DOO_DONE=") < 0 && GC.getGameINLINE().getGameTurn() <= iStart + 5);
+	return (iStart >= 0 && getWW2GameTagValue("<WW2_DOO_DONE=") < 0 && getWW2GameTagValue("<WW2_DOO_FAIL=") < 0 && GC.getGameINLINE().getGameTurn() <= iStart + 5);
 }
 
 // the launch point east of Honshu where AI America's carrier waits (WW2_DOOLITTLE_LAUNCH)
@@ -1234,7 +1236,79 @@ static void logWW2Doolittle(const CvString& szLine)
 	gDLL->logMsg("WW2_Doolittle.log", szOut);
 }
 
-// called from CvUnit::airBomb3 once the B-25 is over the city, before the interceptors and the roll
+// build 31: called from CvUnit::airBomb3 before the interceptors: the odds this B-25 faces (log only)
+void logWW2DoolittleRun(CvUnit* pBomber, CvPlot* pPlot)
+{
+	if (!isWW2DoolittleBomber(pBomber) || !isWW2DoolittleTarget(pPlot) || !pPlot->isCity() || !isWW2DoolittleWindow())
+	{
+		return;
+	}
+	int iPlanes = 0;
+	int iOthers = 0;
+	int iLoop;
+	for (int iP = 0; iP < MAX_PLAYERS; iP++)
+	{
+		if (!GET_PLAYER((PlayerTypes)iP).isAlive() || !atWar(GET_PLAYER((PlayerTypes)iP).getTeam(), pBomber->getTeam()))
+		{
+			continue;
+		}
+		for (CvUnit* pLoopUnit = GET_PLAYER((PlayerTypes)iP).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iP).nextUnit(&iLoop))
+		{
+			if (!pLoopUnit->canAirDefend() || pLoopUnit->isMadeInterception() || plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) > pLoopUnit->airRange())
+			{
+				continue;
+			}
+			if (pLoopUnit->getDomainType() != DOMAIN_AIR)
+			{
+				iOthers++;
+			}
+			else if (!pLoopUnit->hasMoved() && pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+			{
+				iPlanes++;
+			}
+		}
+	}
+	CvUnit* pBest = pBomber->bestInterceptor(pPlot);
+	logWW2Doolittle(CvString::format("B-25 %d heads for %s: evasion %d, %d fighters and %d other interceptors in range, best %s at %d%%", pBomber->getID(), CvString(pPlot->getPlotCity()->getName()).GetCString(), pBomber->evasionProbability(), iPlanes, iOthers, (pBest != NULL) ? pBest->getUnitInfo().getType() : "none", (pBest != NULL) ? pBest->currInterceptionProbability() : 0));
+}
+
+// build 31: called from CvUnit::airBomb3 when the B-25 was intercepted. Its strike is lost, shot down or turned back;
+// once no other B-25 is left to fly, the raid has failed.
+void doWW2DoolittleIntercepted(CvUnit* pBomber, CvPlot* pPlot)
+{
+	if (!isWW2DoolittleBomber(pBomber) || !isWW2DoolittleTarget(pPlot) || !pPlot->isCity() || !isWW2DoolittleWindow())
+	{
+		return;
+	}
+	PlayerTypes eUS = pBomber->getOwnerINLINE();
+	int iLeft = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = GET_PLAYER(eUS).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(eUS).nextUnit(&iLoop))
+	{
+		if (pLoopUnit != pBomber && isWW2DoolittleBomber(pLoopUnit) && !pLoopUnit->isDead() && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isMadeAttack())
+		{
+			iLeft++;
+		}
+	}
+	logWW2Doolittle(CvString::format("B-25 %d intercepted, %d left", pBomber->getID(), iLeft));
+	if (iLeft > 0)
+	{
+		return;
+	}
+	CvGame& kGame = GC.getGameINLINE();
+	kGame.setScriptData(kGame.getScriptData() + CvString::format("<WW2_DOO_FAIL=%d>", kGame.getGameTurn()).GetCString());
+	CvWString szText = gDLL->getText("TXT_KEY_WW2_DOOLITTLE_FAILED", pPlot->getPlotCity()->getNameKey());
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		if (GET_PLAYER((PlayerTypes)iP).isAlive())
+		{
+			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iP, (iP == eUS), GC.getEVENT_MESSAGE_TIME(), szText, "AS2D_INTERCEPTED", MESSAGE_TYPE_MAJOR_EVENT, pBomber->getButton(), (ColorTypes)GC.getInfoTypeForString((iP == eUS) ? "COLOR_RED" : "COLOR_HIGHLIGHT_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+	}
+	logWW2Doolittle("raid failed: every B-25 was intercepted");
+}
+
+// called from CvUnit::airBomb3 once the B-25 is over the city, past the interceptors (build 31), before the roll
 void doWW2DoolittleStrike(CvUnit* pBomber, CvPlot* pPlot)
 {
 	if (!isWW2DoolittleBomber(pBomber) || !isWW2DoolittleTarget(pPlot) || !pPlot->isCity() || !isWW2DoolittleWindow())

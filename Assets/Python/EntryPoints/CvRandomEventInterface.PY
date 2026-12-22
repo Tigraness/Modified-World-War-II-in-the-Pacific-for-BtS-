@@ -4648,7 +4648,8 @@ def applyUSCV1(argsList):
 	# gets the Hornet group at its sea stack nearest Tokyo, or at Midway, Pearl Harbor or the old spot (163,73),
 	# whichever is nearest; the DLL then sails the Hornet to the launch point east of Honshu (WW2_DOOLITTLE_LAUNCH) and
 	# flies the B-25s at Tokyo or Osaka, which AI America sees for the raid's 6 turns. The raid succeeds when a B-25
-	# flies a strategic bombing mission on Tokyo or Osaka within those 6 turns (see doWW2DoolittleStrike in the DLL).
+	# gets past the interceptors over Tokyo or Osaka within those 6 turns, whatever its bombs hit (doWW2DoolittleStrike in
+	# the DLL). It fails when all four are intercepted (doWW2DoolittleIntercepted). The computer tries Tokyo first.
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
@@ -4669,7 +4670,6 @@ def applyUSCV1(argsList):
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_B25_SPECIAL')
 	for i in range(4):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_ACE"), True)
 		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_SURPRISE"), True)
 		unit.setTransportUnit(hornet)
 		unit.setMoves(0)

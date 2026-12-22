@@ -582,7 +582,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iStart = -1
 			if iPos != -1:
 				iStart = int(szData[iPos + len("<WW2_DOO_START="):].split(">")[0])
-			if iStart == -1 or iGameTurn > iStart + 5 or szData.find("<WW2_DOO_DONE=") != -1:
+			if iStart == -1 or iGameTurn > iStart + 5 or szData.find("<WW2_DOO_DONE=") != -1 or szData.find("<WW2_DOO_FAIL=") != -1:
 				import CvRandomEventInterface
 				CvRandomEventInterface.ww2DoolittleReveal(False)
 
