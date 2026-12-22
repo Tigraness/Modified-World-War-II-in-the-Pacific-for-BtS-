@@ -1401,6 +1401,18 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	}
 	std::sort(aChoices.begin(), aChoices.end());
 	int iTop = std::min(3, (int)aChoices.size());
+	// build 31: with a surrender city on top of the list, only surrender cities are drawn from
+	CvCity* pTopCity = ww2Plot(aChoices[0].iTarget)->getPlotCity();
+	if (pTopCity != NULL && ww2IsSurrenderTarget(kPlayer, pTopCity))
+	{
+		int iSurrender = 1;
+		while (iSurrender < iTop && ww2Plot(aChoices[iSurrender].iTarget)->getPlotCity() != NULL
+			&& ww2IsSurrenderTarget(kPlayer, ww2Plot(aChoices[iSurrender].iTarget)->getPlotCity()))
+		{
+			iSurrender++;
+		}
+		iTop = iSurrender;
+	}
 	int iFloor = aChoices[iTop - 1].iScore;
 	int iTotal = 0;
 	for (int i = 0; i < iTop; i++)
@@ -1891,7 +1903,9 @@ static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 // an own port in the same sea where at least two landing troops wait (more than here), no more than ten tiles
 // (build 31: 15, so Saipan's idle troops can go to Kwajalein, 11 tiles more than from Wake) further from the target, within recruit range. In build 24 a Japanese task force waited 31 turns for troops
 // that never came while other ports held some. Cost: one pass over the nation's cities, once per task force.
-static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvPlot* pFrom)
+// The AI US (22 Dec 2026): bFar, any port within WW2_AI_US_PICKUP_RANGE of the ships. Its fleet waited at Iwo Jima for
+// Okinawa with 1 of 12 troops while 12 stood in Midway, 13 in Pearl Harbor and 14 in Samoa, two to four turns away.
+static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvPlot* pFrom, bool bFar, int iRoom)
 {
 	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
 	CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
@@ -1900,7 +1914,7 @@ static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, con
 		return NULL;
 	}
 	int iArea = ww2SeaArea(pFrom); // build 27: its sea, also in port
-	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	int iRecruitRange = bFar ? ww2Define("WW2_AI_US_PICKUP_RANGE", 62) : ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
 	int iStagingDistance = plotDistance(pStaging->getX_INLINE(), pStaging->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
 	int iHereTroops = 0;
 	CLLNode<IDInfo>* pNode = pStaging->headUnitNode();
@@ -1924,8 +1938,8 @@ static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, con
 			continue;
 		}
 		int iToTarget = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
-		if (iToTarget > iStagingDistance + 15
-			|| plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > iRecruitRange)
+		int iFromStaging = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE());
+		if ((!bFar && iToTarget > iStagingDistance + 15) || iFromStaging > iRecruitRange || (bFar && kPlayer.AI_ww2IsUSMainland(pLoopCity)))
 		{
 			continue;
 		}
@@ -1946,7 +1960,8 @@ static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, con
 		{
 			continue;
 		}
-		int iValue = iTroops * 100 - iToTarget;
+		// far away: ten tiles of sailing are worth one more unit, and more than the ships can carry is worth nothing
+		int iValue = bFar ? 1000 + std::min(iTroops, iRoom) * 10 - iFromStaging : iTroops * 100 - iToTarget;
 		if (iValue > iBestValue)
 		{
 			iBestValue = iValue;
@@ -3887,10 +3902,11 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 						pTarget = ww2Plot(kTF.iTargetPlot);
 					}
 				}
-				if (!bIdeal && !bMinimum && !bWaitLimit && iWaited >= iFormTurns && kHere.iTroops < kHere.iCapacity
+				bool bFarPickup = AI_isWW2America() && AI_ww2USHub() != NULL && kHere.aiClass[WW2SHIP_TRANSPORT] >= 2 && kHere.iTroops * 2 < kHere.iCapacity;
+				if (!bIdeal && !bMinimum && !bWaitLimit && iWaited >= (bFarPickup ? ww2Define("WW2_AI_US_PICKUP_TURNS", 3) : iFormTurns) && kHere.iTroops < kHere.iCapacity
 					&& !(kTF.iFlags & (WW2TF_FLAG_PICKUP | WW2TF_FLAG_KIDO_BUTAI))) // build 27: the Kido Butai keeps its rally port
 				{
-					CvCity* pPickup = ww2PickupPort(*this, kTF, pFlag->plot());
+					CvCity* pPickup = ww2PickupPort(*this, kTF, pFlag->plot(), bFarPickup, kHere.iCapacity - kHere.iTroops);
 					if (pPickup != NULL)
 					{
 						kTF.iFlags |= WW2TF_FLAG_PICKUP;
@@ -5289,6 +5305,44 @@ bool CvPlayerAI::AI_ww2IsUSMainland(const CvCity* pCity) const
 	return (pCity->area() == pCapital->area());
 }
 
+// build 31: true while Japan holds a surrender city that no US task force is after (or one still forms for it) and the
+// US may have a second task force. In the 22 Dec 2026 game Midway stayed Japanese from turn 38 on: 34 US warships were
+// free, but every Liberty ship outside the first task force was a shuttle, so no second one could form.
+static bool ww2USNeedsAssaultShips(const CvPlayerAI& kPlayer)
+{
+	if (GC.getGameINLINE().getGameTurn() < ww2Define("WW2_AI_TF_SECOND_TURN", 48))
+	{
+		return false;
+	}
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), kPlayer.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			if (!ww2IsSurrenderTarget(kPlayer, pCity) || !pCity->plot()->isRevealed(kPlayer.getTeam(), false) || !pCity->plot()->isCoastalLand())
+			{
+				continue;
+			}
+			bool bTaken = false;
+			for (int i = 0; i < kPlayer.AI_ww2NumTaskForces() && !bTaken; i++)
+			{
+				const CvWW2TaskForce* pTF = kPlayer.AI_ww2TaskForceAt(i);
+				bTaken = (pTF->iTargetPlot == ww2PlotIndex(pCity->plot()) && pTF->iState != WW2TF_FORMING);
+			}
+			if (!bTaken)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 {
 	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || pUnit->getDomainType() != DOMAIN_SEA
@@ -5333,6 +5387,13 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 		int iShuttles = std::max(0, GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY")); // 0 allowed: no Liberty ship shuttles
 		// build 28: the next WW2_AI_US_FORWARD_LIBERTY (3) ids run the forward shuttle, hub <-> front staging port
 		int iForward = std::max(0, GC.getDefineINT("WW2_AI_US_FORWARD_LIBERTY"));
+		// build 31: the last WW2_AI_US_ASSAULT_LIBERTY (3) ids stay free for a task force against a surrender city; one
+		// forward shuttle always runs
+		int iReserve = ww2USNeedsAssaultShips(*this) ? std::max(0, GC.getDefineINT("WW2_AI_US_ASSAULT_LIBERTY")) : 0;
+		if (iReserve > 0)
+		{
+			iForward = std::min(iForward, std::max(1, (int)aiLiberty.size() - iShuttles - iReserve));
+		}
 		// build 30: more mainland shuttles while landing troops pile up on the West Coast. Build 30 game 2: 103 US units
 		// waited in San Francisco for 52 turns while the 2 Liberty shuttles made 26 trips in 100 turns and front Liberty
 		// ships sat empty. One more shuttle for every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP (8) landing troops waiting in
@@ -5354,7 +5415,7 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 			}
 			int iPerShip = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP"));
 			iExtra = std::max(0, (iMainlandTroops - 16) / iPerShip);
-			int iRoom = std::max(0, (int)aiLiberty.size() - iShuttles - iForward);
+			int iRoom = std::max(0, (int)aiLiberty.size() - iShuttles - iForward - iReserve);
 			iExtra = std::min(iExtra, std::min(iRoom, iMaxShuttles - iShuttles));
 			if (iExtra > 0)
 			{
