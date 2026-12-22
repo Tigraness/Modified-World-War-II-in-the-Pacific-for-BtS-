@@ -18203,6 +18203,9 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 {
 	CvPlot* pBestPlot = NULL;
 	int iBestValue = 0;
+	// Tigran, 22 Dec 2026: no atomic bombs on fleets outside the home islands. Enemy ships add nothing to a target's value
+	// unless they lie in a port of the home islands.
+	CvArea* pWW2Home = ww2NukeHomeArea();
 	for (int iDX = -(iRange); iDX <= iRange; iDX++)
 	{
 		for (int iDY = -(iRange); iDY <= iRange; iDY++)
@@ -18246,6 +18249,10 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 										{
 											if (isEnemy(pLoopUnit->getTeam()))
 											{
+												if (pWW2Home != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopPlot2->area() != pWW2Home)
+												{
+													continue;
+												}
 												iEnemyCount++;
 												if (pLoopUnit->getDamage() * 2 > pLoopUnit->maxHitPoints())
 												{
