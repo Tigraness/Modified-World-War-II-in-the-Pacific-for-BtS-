@@ -152,3 +152,21 @@ Raw logs: autorun-db/raw/build-30-light-T112-stalin/. New random seed. First run
 8. Stalin's diplomacy: 41 deals, 17 ended (all AI cancellations after 20 turns but one, a resource lost T96), 0 demands or requests (stock AI makes those only to humans), 0 gifts. Open borders with the Allies T22, cancelled T42, renewed T111. Resource swaps with Nationalist China, the Commonwealth, the Netherlands and America (copper, fur, iron, gold, fish for silk, rice, gems, clam, corn, movies). Map trades with Communist China 8 times. War on Japan T109 (August Storm), on Siam the same turn (Siam's pact). Lend-Lease from the US T109. Attitudes at the end: Stalin Furious to Japan (-25) and Siam, Annoyed to America (-7), Friendly to Mao (+22); America Friendly to Stalin (+23).
 9. Japan's events: Chinese partisans x6, Pips T44, Michel T44, Defense Zone Navy T65, Monsun T66, German subs Army T76, INA 1 and 2 T83, Shinano Army T93, X-Day T98, Last Levy Navy T98 (kamikazes sank USS Belleau Wood, 2 Kamikaze at Tokyo), HIR_1 Navy T101, HIR_2 T104, August Storm T109. Bataan surrender T30.
 10. Quests: Midway T27 (Japan took Midway T39 with Kido Butai; done T40, Attu and Kiska to Japan by trade; US took them back T101 and T104), Guadalcanal T37 (done T49), Myitkyina T50 (Allied done T86), Return to the Philippines T80 (done T87).
+
+## Three more build 30 games (20-21 Dec 2026, recorded 22 Dec)
+Exact commit of each run was not recorded. Raw logs are not in raw/; they are in the run folders on the PC. The run of 20 Dec 12:15 was stopped at once and is not listed.
+
+### Run 2026-12-20 1226 (seed 1811614430, T22-T181)
+- no victory (Japan 7 : Allies 13). 0 Python errors. 51 s/turn.
+- Key cities: Guadalcanal Japan T23 (US T83); Manila Japan T25 (US T146); Lae Japan T113; Port Moresby Japan T77 (US T133); Midway US all game; Singapore Japan T33; Batavia Japan T24 (Netherlands T24; Japan T28; CW T161); Rabaul Japan T22.
+- Taken by the Allies: Guadalcanal US T83; Manila US T146; Port Moresby US T133; Batavia Netherlands T24, CW T161; Rangoon US T180; Iwo Jima US T82; Okinawa US T94; Saipan US T89, US T141; Tarawa US T72.
+
+### Run 2026-12-21 1007 (seed 2046834089, T22-T46)
+- stopped early (Japan 13 : Allies 7). 0 Python errors. ? s/turn.
+- Key cities: Guadalcanal Japan T23; Manila Japan T24; Lae not captured; Port Moresby CW all game; Midway Japan T38; Singapore CW all game; Batavia Japan T28; Rabaul Japan T22.
+- Taken by the Allies: Mandalay CW T31.
+
+### Run 2026-12-21 2017 (seed 1777166479, T22-T210)
+- Allies DOMINATION victory (Japan 6 : Allies 14). 0 Python errors; atomic bombs dropped 16 (first T145), stopped by fighters 5. 63 s/turn.
+- Key cities: Guadalcanal Japan T23 (US T91); Manila Japan T25 (US T113); Lae Japan T105 (CW T131); Port Moresby Japan T69 (US T96; Japan T119); Midway Japan T39 (US T80); Singapore Japan T50 (US T119; Japan T130); Batavia Japan T28; Rabaul Japan T22 (CW T172; Japan T173).
+- Taken by the Allies: Guadalcanal US T91; Manila US T113; Lae CW T131; Port Moresby US T96; Midway US T80; Singapore US T119; Rabaul CW T172; Rangoon CW T163; Mandalay CW T108, CW T109; Iwo Jima US T95; Okinawa US T98; Saipan US T150; Tarawa US T88.
