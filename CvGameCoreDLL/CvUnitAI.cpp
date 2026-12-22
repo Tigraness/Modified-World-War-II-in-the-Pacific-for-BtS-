@@ -7164,6 +7164,12 @@ void CvUnitAI::AI_attackAirMove()
 		}
 	}
 
+	// WWII in the Pacific+ (build 31): Japan's carriers and battleships first, while it has too many to surrender
+	if (AI_ww2CapitalShipStrike())
+	{
+		return;
+	}
+
 	// WWII in the Pacific+ (build 23): this raid comes before bombing city defenses, so here only a busy airfield
 	// counts; the call further down takes any airfield after the defenses and fighter sweeps.
 	if (AI_hangarAirbomb(iRange, GC.getDefineINT("WW2_AI_HANGAR_FIRST_PLANES")))
@@ -7437,6 +7443,11 @@ void CvUnitAI::AI_carrierAirMove()
 		if (iRand == 2 && canAirDefend())
 		{
 			getGroup()->pushMission(MISSION_AIRPATROL);
+			return;
+		}
+		// WWII in the Pacific+ (build 31): Japan's carriers and battleships first, while it has too many to surrender
+		if (AI_ww2CapitalShipStrike())
+		{
 			return;
 		}
 		
@@ -21031,6 +21042,117 @@ int CvUnitAI::AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const
 	}
 	int iIntercept = (pInterceptor->currInterceptionProbability() * (100 - evasionProbability())) / 100;
 	return range(100 - iIntercept, 0, 100);
+}
+
+// WWII in the Pacific+ (Tigranes, build 31): Japan surrenders only with WW2_AI_SURRENDER_MAX_SHIPS (5) or fewer carriers and
+// battleships, and in the 21 Dec 2026 full game that very likely held the surrender up for years. From turn
+// WW2_AI_CAPITAL_STRIKE_TURN, while Japan has more, bombers of its AI enemies go first for a carrier or battleship they can
+// see within their range, in port or at sea, and prefer a damaged one so that it does not get away to repair. Only planes
+// that can sink a ship, and not into a sky where most would be shot down. Same planes, same damage, same odds; only the
+// choice of target. Cost: a few class counts, then one pass over Japan's units per plane.
+bool CvUnitAI::AI_ww2CapitalShipStrike()
+{
+	int iFirstTurn = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN");
+	if (isHuman() || iFirstTurn <= 0 || GC.getGameINLINE().getGameTurn() < iFirstTurn || isSuicide() || !canAirAttack())
+	{
+		return false;
+	}
+	int iSinkLimit = GC.getDefineINT("WW2_SHIP_SINK_MIN_AIR_LIMIT");
+	if (airRange() <= 0 || airCombatLimit() < ((iSinkLimit > 0) ? iSinkLimit : 50))
+	{
+		return false;
+	}
+	static int iJapanCiv = -2;
+	static int aiClass[6];
+	if (iJapanCiv == -2)
+	{
+		// the same classes as SURRENDER_SHIP_CLASSES in WW2Surrender.py
+		const char* aszClass[6] = {"UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER",
+			"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3"};
+		for (int iI = 0; iI < 6; iI++)
+		{
+			aiClass[iI] = GC.getInfoTypeForString(aszClass[iI], true);
+		}
+		iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kJapan = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kJapan.isAlive() || iJapanCiv < 0 || kJapan.getCivilizationType() != iJapanCiv || !atWar(kJapan.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		int iShips = 0;
+		for (int iI = 0; iI < 6; iI++)
+		{
+			if (aiClass[iI] >= 0)
+			{
+				iShips += kJapan.getUnitClassCount((UnitClassTypes)aiClass[iI]);
+			}
+		}
+		if (iShips <= GC.getDefineINT("WW2_AI_SURRENDER_MAX_SHIPS"))
+		{
+			return false;
+		}
+		int iMinSurvival = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_MIN_SURVIVAL");
+		int iBestValue = 0;
+		CvPlot* pBestPlot = NULL;
+		int iLoop;
+		for (CvUnit* pShip = kJapan.firstUnit(&iLoop); pShip != NULL; pShip = kJapan.nextUnit(&iLoop))
+		{
+			if (pShip->getDomainType() != DOMAIN_SEA || pShip->isDead())
+			{
+				continue;
+			}
+			bool bCapital = false;
+			for (int iI = 0; iI < 6 && !bCapital; iI++)
+			{
+				bCapital = (aiClass[iI] >= 0 && pShip->getUnitClassType() == aiClass[iI]);
+			}
+			CvPlot* pPlot = pShip->plot();
+			if (!bCapital || pPlot == NULL || atPlot(pPlot) || plotDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) > airRange()
+				|| !pPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			int iValue = 100 + (100 * pShip->getDamage()) / std::max(1, pShip->maxHitPoints());
+			if (iValue <= iBestValue)
+			{
+				continue;
+			}
+			int iSurvival = AI_ww2RaidSurvivalPercent(pPlot);
+			iValue = (iValue * iSurvival) / 100;
+			if (iSurvival < iMinSurvival || iValue <= iBestValue)
+			{
+				continue;
+			}
+			if (pPlot->isCity())
+			{
+				if (!canAirBomb4(plot()) || !canAirBomb4At(plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+				{
+					continue;
+				}
+			}
+			else if (!pPlot->isWater() || !canMoveInto(pPlot, true))
+			{
+				continue;
+			}
+			iBestValue = iValue;
+			pBestPlot = pPlot;
+		}
+		if (pBestPlot == NULL)
+		{
+			return false;
+		}
+		CvString szLine;
+		szLine.Format("Turn %d: %S %S at (%d,%d) goes for a Japanese carrier or battleship %s (%d,%d); Japan has %d\n", GC.getGameINLINE().getGameTurn(),
+			GET_PLAYER(getOwnerINLINE()).getCivilizationShortDescription(), getName().GetCString(), getX_INLINE(), getY_INLINE(),
+			pBestPlot->isCity() ? "in port at" : "at sea at", pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), iShips);
+		gDLL->logMsg("WW2_AirRaids.log", szLine);
+		getGroup()->pushMission(pBestPlot->isCity() ? MISSION_PORT_AIRBOMB : MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
 }
 
 bool CvUnitAI::AI_portAirbomb(int iRange)
