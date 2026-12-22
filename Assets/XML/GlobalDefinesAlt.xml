@@ -604,6 +604,16 @@
 		<DefineName>WW2_AI_AIRLIFT_FRONT_CAP</DefineName>
 		<iDefineIntVal>16</iDefineIntVal>
 	</Define>
+	<!-- build 31: when an AI nation captures a victory city, all its airlifts of combat units go only there for this many turns, or until it holds WW2_AI_VC_HOLD_UNITS of its land combat units. -->
+	<Define>
+		<DefineName>WW2_AI_VC_HOLD_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- build 31: see WW2_AI_VC_HOLD_TURNS. -->
+	<Define>
+		<DefineName>WW2_AI_VC_HOLD_UNITS</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 	<!-- build 18: each AI nation picks this many invasion targets per turn (enemy victory cities, and Japan's oil cities for Japan), ranked by distance to its nearest port and by the defenders seen there. Its transports gather in that nearest port and sail only for these targets while one is in range. -->
 	<Define>
 		<DefineName>WW2_AI_INVASION_TARGETS</DefineName>

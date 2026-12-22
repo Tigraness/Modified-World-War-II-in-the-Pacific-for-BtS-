@@ -4459,6 +4459,17 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 31): an AI nation that has just captured a victory city flies combat units
+	// there and nothing anywhere else (AI_ww2HoldCity). Workers and Seabees wait: a city takes one airlift a turn.
+	if (!isHuman())
+	{
+		CvCity* pHoldCity = GET_PLAYER(getOwnerINLINE()).AI_ww2HoldCity();
+		if (pHoldCity != NULL && (pHoldCity != pTargetCity || !canFight()))
+		{
+			return false;
+		}
+	}
+
 	return true;
 }
 
@@ -4509,7 +4520,8 @@ bool CvUnit::airlift(int iX, int iY)
 	}
 	// build 25: every AI airlift of Japan and the US also goes into WW2_Airlifts.log, with the nation
 	// (player 0 Japan, 1 US), so the autorun summary can count Japanese airlifts too. One line each.
-	if (!isHuman() && (getOwnerINLINE() == 0 || getOwnerINLINE() == 1))
+	// build 31: every AI nation's (Omsk and Dinjan too).
+	if (!isHuman())
 	{
 		CvWString szWW2Unit = getName();
 		CvWString szWW2From = pCity->getName();

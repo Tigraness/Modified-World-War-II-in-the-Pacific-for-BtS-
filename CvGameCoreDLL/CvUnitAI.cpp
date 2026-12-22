@@ -22398,6 +22398,26 @@ bool CvUnitAI::AI_ww2Airlift()
 
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 
+	// build 31: a victory city just captured gets every airlift; units already in it stay (see AI_ww2HoldCity)
+	CvCity* pHoldCity = kOwner.AI_ww2HoldCity();
+	if (pHoldCity != NULL)
+	{
+		if (pHoldCity == pSource || !canAirliftAt(plot(), pHoldCity->getX_INLINE(), pHoldCity->getY_INLINE()))
+		{
+			return false;
+		}
+		if (getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+		}
+		if (!airlift(pHoldCity->getX_INLINE(), pHoldCity->getY_INLINE()))
+		{
+			return false;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
 	// WW2 build 21 (US assist 1): in the build 20 autorun the AI US flew 24 attack units and artillery to Bora
 	// Bora, the one US island with no Garrison (+40 for an undefended city), where no transport ever came. The
 	// AI US now flies its landing troops (attack, city attack, counter, artillery) to the front port, the staging

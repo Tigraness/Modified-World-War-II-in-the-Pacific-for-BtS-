@@ -653,6 +653,49 @@ CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
 	return NULL;
 }
 
+// WWII in the Pacific+ (Tigranes, build 31; Tigran: "capturing VC should redirect airlifts there exclusively"). In the
+// 21 Dec long game the US took Tokyo with 5 troops left, flew nothing in and lost it again. The victory city this AI
+// nation captured last, while that was at most WW2_AI_VC_HOLD_TURNS turns ago and it holds fewer than
+// WW2_AI_VC_HOLD_UNITS of its land combat units; NULL if there is none. Cost: one pass over its own cities.
+CvCity* CvPlayerAI::AI_ww2HoldCity() const
+{
+	if (isHuman() || isBarbarian())
+	{
+		return NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iTurns = ww2Define("WW2_AI_VC_HOLD_TURNS", 10);
+	int iUnits = ww2Define("WW2_AI_VC_HOLD_UNITS", 12);
+	CvCity* pBest = NULL;
+	int iBestAcquired = GC.getGameINLINE().getStartTurn(); // later than the start: a capture, not a map city
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		int iAcquired = pLoopCity->getGameTurnAcquired();
+		if (iAcquired <= iBestAcquired || iTurn - iAcquired > iTurns || pLoopCity->getPreviousOwner() == NO_PLAYER || !pLoopCity->isWW2Objective())
+		{
+			continue;
+		}
+		int iHere = 0;
+		CLLNode<IDInfo>* pNode = pLoopCity->plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pLoopCity->plot()->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight() && !pLoopUnit->isCargo())
+			{
+				iHere++;
+			}
+		}
+		if (iHere < iUnits)
+		{
+			iBestAcquired = iAcquired;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
 // where AI landing troops are flown: a forming task force's port, then (Japan) the city nearest the army focus
 // (Port Moresby), then (US) the build 21 front port
 CvCity* CvPlayerAI::AI_ww2TroopFront() const
