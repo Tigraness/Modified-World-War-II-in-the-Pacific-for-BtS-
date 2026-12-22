@@ -4461,9 +4461,17 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 
 	// WWII in the Pacific+ (Tigranes, build 31): an AI nation that has just captured a victory city flies combat units
 	// there and nothing anywhere else (AI_ww2HoldCity). Workers and Seabees wait: a city takes one airlift a turn.
+	// The opening draftees of AI Japan (turns 22-38) still fly to the cities without a defender: with Manila and Batavia
+	// taken in those turns this rule stopped nearly all of them, and other units used up Tokyo's one airlift.
 	if (!isHuman())
 	{
-		CvCity* pHoldCity = GET_PLAYER(getOwnerINLINE()).AI_ww2HoldCity();
+		CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+		if (kOwner.AI_ww2DraftFlyerReserves(this))
+		{
+			return false;
+		}
+		bool bDraftee = (getID() == kOwner.AI_ww2DraftFlyer() && GC.getGameINLINE().getGameTurn() <= 38 && kOwner.AI_ww2IsJapanAI());
+		CvCity* pHoldCity = bDraftee ? NULL : kOwner.AI_ww2HoldCity();
 		if (pHoldCity != NULL && (pHoldCity != pTargetCity || !canFight()))
 		{
 			return false;

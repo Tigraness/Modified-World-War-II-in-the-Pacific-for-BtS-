@@ -22285,11 +22285,12 @@ bool CvUnitAI::AI_ww2VeteranHome()
 /* WWII in the Pacific+ (build 25): AI Japan's opening draftees (CvPlayerAI::AI_ww2JapanOpeningDraft). The */
 /* newest draftee walks to Tokyo and waits there; the one before it flies from Tokyo to the Japanese city   */
 /* without a defender (Palembang first, then the old Dutch cities, then the city nearest the enemy).       */
-/* Cost: two id compares per AI Japanese unit update, turns 22-33.                                         */
+/* Build 31: the draftee of turn 33 flies to Tarawa and stays there as its garrison.                       */
+/* Cost: two id compares per AI Japanese unit update, turns 22-38.                                         */
 bool CvUnitAI::AI_ww2OpeningDraftee()
 {
 	int iTurn = GC.getGameINLINE().getGameTurn();
-	if (iTurn < 22 || iTurn > 33 || getDomainType() != DOMAIN_LAND || isCargo())
+	if (iTurn < 22 || iTurn > 38 || getDomainType() != DOMAIN_LAND || isCargo())
 	{
 		return false;
 	}
@@ -22341,11 +22342,24 @@ bool CvUnitAI::AI_ww2OpeningDraftee()
 				joinGroup(NULL);
 			}
 			CvString szLine;
-			szLine.Format("Turn %d: draftee %S flies from Tokyo to %S, which had no defender\n", iTurn, getName().GetCString(),
-				CvWString(pTarget->getName()).GetCString());
+			bool bTarawa = (iTurn >= 34);
+			szLine.Format("Turn %d: draftee %S flies from Tokyo to %S, %s\n", iTurn, getName().GetCString(),
+				CvWString(pTarget->getName()).GetCString(), bTarawa ? "to hold it" : "which had no defender");
 			gDLL->logMsg("WW2_JapanOpening.log", szLine);
-			kOwner.AI_ww2SetDraftFlyer(-1);
+			if (bTarawa)
+			{
+				AI_setUnitAIType(UNITAI_CITY_DEFENSE); // it stays there
+			}
+			// build 31: it stays the flyer until it has flown, for CvUnit::canAirliftAt
 			getGroup()->pushMission(MISSION_AIRLIFT, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			if (bTarawa)
+			{
+				kOwner.AI_ww2EndOpeningDraft();
+			}
+			else
+			{
+				kOwner.AI_ww2SetDraftFlyer(-1);
+			}
 			return true;
 		}
 		// no airlift left in Tokyo this turn: try next turn

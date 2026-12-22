@@ -18834,10 +18834,28 @@ bool CvPlayerAI::AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) c
 	return iDefenders < iWanted;
 }
 
+// build 31: the opening draftee waits in this unit's city for its flight, so no other unit may use the airlift there
+bool CvPlayerAI::AI_ww2DraftFlyerReserves(const CvUnit* pUnit) const
+{
+	if (m_iWW2DraftFlyer == -1 || pUnit->getID() == m_iWW2DraftFlyer || GC.getGameINLINE().getGameTurn() > 38 || !AI_ww2IsJapanAI())
+	{
+		return false;
+	}
+	CvUnit* pFlyer = getUnit(m_iWW2DraftFlyer);
+	return pFlyer != NULL && pFlyer->plot() == pUnit->plot();
+}
+
+// build 31 (Tigran: "there is never a fight for Tarawa: see to it that the scripted airlift extended by one turn and that
+// unit goes to Tarawa"): from turn 34 the flyer goes to Tarawa (98,44), whatever stands there.
 // the defenderless Japanese city the flyer should go to: Palembang, then the other cities taken from the
 // Dutch, then the city nearest an enemy city; NULL when none can be reached by airlift from here
 CvCity* CvPlayerAI::AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const
 {
+	if (GC.getGameINLINE().getGameTurn() >= 34)
+	{
+		CvCity* pTarawa = GC.getMapINLINE().plot(98, 44)->getPlotCity();
+		return (pTarawa != NULL && pTarawa->getOwnerINLINE() == getID() && pUnit->canAirliftAt(pUnit->plot(), 98, 44)) ? pTarawa : NULL;
+	}
 	CvCity* pBest = NULL;
 	int iBestValue = MIN_INT;
 	int iLoop;
@@ -18883,7 +18901,7 @@ CvCity* CvPlayerAI::AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const
 void CvPlayerAI::AI_ww2JapanOpeningDraft()
 {
 	int iTurn = GC.getGameINLINE().getGameTurn();
-	if (iTurn < 22 || iTurn > 32 || !AI_ww2IsJapanAI())
+	if (iTurn < 22 || iTurn > 38 || !AI_ww2IsJapanAI())
 	{
 		return;
 	}
@@ -18907,6 +18925,17 @@ void CvPlayerAI::AI_ww2JapanOpeningDraft()
 	{
 		return; // the earlier flyer has not flown yet and a draftee already waits in Tokyo
 	}
+	if (iTurn > 33)
+	{
+		return; // build 31: no more drafts, the turns to 38 are for a draftee still walking to Tokyo
+	}
+	// build 31: turn 33 drafts the unit for Tarawa, also when no city is without a defender
+	CvPlot* pTarawaPlot = GC.getMapINLINE().plot(98, 44);
+	bool bTarawa = (iTurn == 33 && pTarawaPlot->isCity() && pTarawaPlot->getOwnerINLINE() == getID());
+	if (iTurn == 33 && !bTarawa)
+	{
+		return;
+	}
 	int iEmpty = 0;
 	int iLoop;
 	for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
@@ -18920,7 +18949,7 @@ void CvPlayerAI::AI_ww2JapanOpeningDraft()
 	{
 		iEmpty--;
 	}
-	if (iEmpty <= 0)
+	if (iEmpty <= 0 && !bTarawa)
 	{
 		CvString szLine;
 		szLine.Format("Turn %d: no Japanese city without a defender, no draft this turn\n", iTurn);
