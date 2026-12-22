@@ -1,5 +1,7 @@
 # Trends by build
 
+The one-page summary with the newest numbers is `RESULTS.md`. "Domination" victories below are Japanese surrenders.
+
 | Build | Games | Guadalcanal back to Allies | Manila to Japan | Port Moresby to Japan | Lae to Japan | Batavia to Japan | Allied task forces | s/turn |
 |---|---|---|---|---|---|---|---|---|
 | 17 | 1 (T122) | no | ? | ? | ? | ? | n/a | ? |
