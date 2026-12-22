@@ -630,6 +630,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# build 29: Singapore's water cut and surrender, and Java's surrender (AI Japan only; see the functions)
 		if iGameTurn >= 23 and iGameTurn <= 36 and not gc.getPlayer(0).isHuman():
+			self.ww2SingaporePush(iGameTurn) # build 31: before the siege, which looks for Japanese troops next to Singapore
 			self.ww2SingaporeSiege(iGameTurn)
 		if iGameTurn >= 28 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2JavaSurrender(iGameTurn)
@@ -871,15 +872,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 								unit.finishMoves()
 
 		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
-			if gc.getMap().plot(31, 45).getPlotCity().getOwner() == 0:
-			# if Kuala Lumpur captured, throw everything at Singapore
-				pPlot = CyMap().plot(31, 45)
-				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
-					if unit.isNone(): continue
-					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
-						unit.setXY(33, 44, false, true, true)
-						unit.finishMoves()
-
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() == 0:
 			# if the Philippines are secure, move into Borneo
 				pPlot = CyMap().plot(49, 55)
@@ -2219,6 +2211,29 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 			if gc.getPlayer(iPlayer).isAlive():
 				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), x, y, True, True)
+
+	def ww2SingaporePush(self, iGameTurn):
+		'Build 31 (AI Japan only): turns 23-36, while Japan holds Kuala Lumpur (31,45) and Singapore is an enemy city, the Japanese troops in Kuala Lumpur cross to (33,44), the only land tile next to Singapore. The strongest one stays as garrison; from turn 27, when Singapore can surrender, a lone unit goes too. This used to run later in the turn than the surrender check, and by the next check the AI had taken the troops back, so Singapore surrendered only when the carrier fleet came with troops aboard, and never again once the fleet went to Midway first (no surrender in any run log from 20 Dec 2026 21:15 on). It also emptied Kuala Lumpur every turn. Cost: one tile, once a turn.'
+		pKL = gc.getMap().plot(31, 45).getPlotCity()
+		pCity = gc.getMap().plot(34, 43).getPlotCity()
+		if pKL.isNone() or pKL.getOwner() != 0 or pCity.isNone() or pCity.getOwner() == 0:
+			return
+		if not gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(pCity.getTeam()):
+			return
+		iGarrison = gc.getInfoTypeForString("PROMOTION_GARRISON")
+		pPlot = pKL.plot()
+		lUnits = []
+		for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+			if unit.isNone() or unit.getOwner() != 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND: continue
+			if unit.baseCombatStr() <= 0 or unit.isHasPromotion(iGarrison): continue
+			lUnits.append((unit.baseCombatStr() * (100 - unit.getDamage()), unit.getID(), unit))
+		lUnits.sort()
+		if len(lUnits) > 1 or iGameTurn < 27:
+			lUnits = lUnits[:-1]
+		for (iStr, iID, unit) in lUnits:
+			unit.setXY(33, 44, False, True, True)
+			unit.finishMoves()
+		CvUtil.pyPrint("WW2 turn %d: Singapore push: %d Japanese units cross from Kuala Lumpur to (33,44)" % (iGameTurn, len(lUnits)))
 
 	def ww2SingaporeSiege(self, iGameTurn):
 		'Build 29 (Tigran, 16 Dec, all four: water cut, Percival surrenders, POWs, ships escape; AI Japan only). History: Singapore surrendered on 15 Feb 1942, a week after the Japanese crossed from Johor and took the reservoirs; about 80,000 British, Indian and Australian troops went into captivity (Tigran: 8 POWs). Turns 23-36, while Singapore (34,43) is not Japanese. (1) Water cut: while Japan holds Kuala Lumpur (31,45), Singapore loses 25% defense each turn and each Allied land unit in it takes 10 damage, up to 50. (2) From turn 27 (late Feb 1942), when a Japanese land unit stands next to Singapore: ships and planes in Singapore leave for Batavia (35,36) or Trincomalee (11,49), whichever an Ally holds; the land units surrender (removed); Singapore goes to Japan (as by trade: no razing); Japan gets 8 POWs in Singapore. Once, kept in the game script data.'
