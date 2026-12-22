@@ -7112,6 +7112,18 @@ void CvPlayer::revolution(CivicTypes* paeNewCivics, bool bForce)
 
 	iAnarchyLength = getCivicAnarchyLength(paeNewCivics);
 
+	// build 31: Logs/WW2_Civics.log, every civic change
+	for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		if (getCivics((CivicOptionTypes)iI) != paeNewCivics[iI] && getCivics((CivicOptionTypes)iI) != NO_CIVIC && paeNewCivics[iI] != NO_CIVIC)
+		{
+			CvString szLine;
+			szLine.Format("Turn %d: player %d (%s) changes %s to %s, anarchy %d\n", GC.getGameINLINE().getGameTurn(), getID(), isHuman() ? "human" : "AI",
+				GC.getCivicInfo(getCivics((CivicOptionTypes)iI)).getType(), GC.getCivicInfo(paeNewCivics[iI]).getType(), iAnarchyLength);
+			gDLL->logMsg("WW2_Civics.log", szLine);
+		}
+	}
+
 	if (iAnarchyLength > 0)
 	{
 		changeAnarchyTurns(iAnarchyLength);
@@ -7129,7 +7141,10 @@ void CvPlayer::revolution(CivicTypes* paeNewCivics, bool bForce)
 		}
 	}
 
-	setRevolutionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getDefineINT("MIN_REVOLUTION_TURNS")) / 100) + iAnarchyLength);
+	if (!isWW2FreeCivicTurn()) // build 31: and no wait before the next change
+	{
+		setRevolutionTimer(std::max(1, ((100 + getAnarchyModifier()) * GC.getDefineINT("MIN_REVOLUTION_TURNS")) / 100) + iAnarchyLength);
+	}
 
 	if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
@@ -7494,6 +7509,13 @@ void CvPlayer::foundCorporation(CorporationTypes eCorporation)
 }
 
 
+// build 31 (Tigran: "first turn civic change is free", "We can even let AI to enjoy first turn free civic choice"): on the first
+// turn of the game every nation picks its civics freely, instead of being held to the ones the scenario starts it with
+bool CvPlayer::isWW2FreeCivicTurn() const
+{
+	return GC.getGameINLINE().getElapsedGameTurns() == 0;
+}
+
 int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 {
 	bool bChange;
@@ -7505,7 +7527,7 @@ int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
 		return 0;
 	}
 
-	if (isGoldenAge())
+	if (isGoldenAge() || isWW2FreeCivicTurn())
 	{
 		return 0;
 	}

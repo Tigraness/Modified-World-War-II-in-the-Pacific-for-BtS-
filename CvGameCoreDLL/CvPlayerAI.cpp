@@ -11513,7 +11513,7 @@ void CvPlayerAI::AI_doCivics()
 
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
-	if (AI_getCivicTimer() > 0)
+	if (AI_getCivicTimer() > 0 && !isWW2FreeCivicTurn()) // build 31: the AI chooses on the free first turn, not two turns later
 	{
 		AI_changeCivicTimer(-1);
 		return;
@@ -11524,7 +11524,7 @@ void CvPlayerAI::AI_doCivics()
 		return;
 	}
 
-	FAssertMsg(AI_getCivicTimer() == 0, "AI Civic timer is expected to be 0");
+	FAssertMsg(AI_getCivicTimer() == 0 || isWW2FreeCivicTurn(), "AI Civic timer is expected to be 0");
 
 	paeBestCivic = new CivicTypes[GC.getNumCivicOptionInfos()];
 

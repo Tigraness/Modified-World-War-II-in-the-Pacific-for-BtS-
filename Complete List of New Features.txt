@@ -282,6 +282,7 @@ TECHNOLOGIES AND CIVICS
 - Fewer starting Fukkaku (build 29, map): Japan starts with Fukkaku Garrisons only in Tokyo, Okinawa, Iwo Jima, Saipan and Palau (Peleliu); its other 18 start as Garrisons Tibet's 7 in Lhasa start as Garrison '44; the 9 starting stronghold Fukkaku have Immobile Garrison, so they stay dug in (Fukkaku built later can move) [map]
 - House rule in code (build 12): spies cannot force a civic change; the Switch Civic espionage mission is switched off for humans and AI [*]
 - Build 29: changing civics costs at least 2 turns of anarchy (was usually 1); a change during a golden age (or for a Spiritual leader) is still free [needs test]
+- Free civics on the first turn (build 31; Tigran: "first turn civic change is free", "We can even let AI to enjoy first turn free civic choice"): on the first turn of a new game every nation, human or computer, can change any civics with no anarchy; a human can change them again that turn. From the second turn the usual 2 turns of anarchy apply. Computer nations choose at once instead of two turns later. Logs/WW2_Civics.log lists every civic change [DLL] [needs test]
 - Build 29: a golden age from great people needs 2 of them for the first one (was 1); each later one still needs one more than the last (3, 4, ...) [needs test]
 
 RESOURCES
