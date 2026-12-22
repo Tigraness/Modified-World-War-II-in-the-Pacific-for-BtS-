@@ -7210,7 +7210,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_MARINE_42_BAZOOKA</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
@@ -7412,7 +7412,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_US_MARINE_42_BAZOOKA</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
@@ -7636,7 +7636,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_BRITISH_AT_INFANTRY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_ANZAC_42_BAZOOKA</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
