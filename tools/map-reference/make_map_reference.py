@@ -84,6 +84,7 @@ MISSING=[
 'Vatukoula, Fiji (opened 1930s). No gold on Fiji.',
 'California Mother Lode near Sacramento. None there.',
 ]
+DATE=subprocess.run(["git","-C",ROOT,"log","-1","--format=%cs"],capture_output=True,text=True).stdout.strip() or "?"
 REV=subprocess.run(["git","-C",ROOT,"rev-parse","--short","HEAD"],capture_output=True,text=True).stdout.strip() or "?"
 OWN={0:'Japan',1:'USA',2:'Britain/Commonwealth',3:'Nationalist China',4:'Netherlands',5:'USSR',6:'India',7:'Communist China',8:'Siam',18:'Barbarian (Tibet)'}
 NAMES={'Bombay':'Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka',
@@ -99,7 +100,7 @@ out=[]
 w=out.append
 w('# Map reference: Pacific War+ scenario')
 w('')
-w('Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit '+REV+', 11 Dec 2026).')
+w('Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit '+REV+' ('+DATE+').')
 w('This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,')
 w('and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).')
 w('')
