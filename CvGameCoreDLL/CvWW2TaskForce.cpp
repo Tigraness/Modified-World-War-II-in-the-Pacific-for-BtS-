@@ -489,6 +489,31 @@ static bool ww2NeedsTwoTaskForces(const CvPlayerAI& kPlayer, const CvCity* pCity
 	return kPlayer.AI_ww2KnownStrength(pCity->plot()) * 100 > iFull * 80;
 }
 
+// build 31: Japanese carriers and battleships seen in a city's port (they are lost when the city falls)
+static int ww2CapitalShipsInPort(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (!pPlot->isVisible(eTeam, false))
+	{
+		return 0;
+	}
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && atWar(pLoopUnit->getTeam(), eTeam) && !pLoopUnit->isInvisible(eTeam, false))
+		{
+			int iClass = ww2ShipClass(pLoopUnit);
+			if (iClass == WW2SHIP_CARRIER || iClass == WW2SHIP_BATTLESHIP)
+			{
+				iCount++;
+			}
+		}
+	}
+	return iCount;
+}
+
 static bool ww2HasEnemyUnit(const CvPlot* pPlot, PlayerTypes ePlayer)
 
 {
@@ -1252,6 +1277,12 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			if (ww2IsSurrenderTarget(kPlayer, pCity))
 			{
 				iScore += ww2Define("WW2_AI_TF_SURRENDER_SCORE", 900);
+			}
+			// build 31: Japan's last carriers and battleships often sit in port; taking the city takes them too
+			if (kEnemy.getID() == 0 && GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN") > 0
+				&& GC.getGameINLINE().getGameTurn() >= GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN"))
+			{
+				iScore += std::min(3, ww2CapitalShipsInPort(pCityPlot, eTeam)) * std::max(0, GC.getDefineINT("WW2_AI_TF_PORT_SHIPS_SCORE"));
 			}
 			iScore -= 12 * (iBestDistance + iBestNoTroops); // build 30: targets within reach of waiting troops first
 			int iSeen = ww2SeenDefenders(pCityPlot, eTeam);
