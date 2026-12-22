@@ -1069,6 +1069,17 @@ bool CvPlayerAI::AI_ww2IsMidwayDefender(const CvUnit* pUnit) const
 		&& pUnit->baseCombatStr() >= ww2Define("WW2_AI_MIDWAY_MAGIC_STRENGTH", 20);
 }
 
+// While Midway is short of defenders after an early Magic, the strong US units on the mainland go to San Francisco's
+// airlift and no ship takes them. In only 4 of the 14 test games of 22 Dec 2026 with an early Magic was a unit flown in
+// before turn 36: the other cities' troops did not walk to San Francisco before turn 34, and the shuttles to Pearl
+// Harbor could take those that were there.
+bool CvPlayerAI::AI_ww2WantedAtMidway(const CvUnit* pUnit) const
+{
+	CvCity* pMidway = AI_ww2MagicMidway();
+	return pMidway != NULL && AI_ww2IsMidwayDefender(pUnit) && AI_ww2IsUSMainland(pUnit->plot()->getPlotCity())
+		&& AI_ww2HoldCity(pUnit) == pMidway && AI_ww2AirliftCityFor(pUnit) != NULL;
+}
+
 // WWII in the Pacific+ (Tigranes, build 31; Tigran: "capturing VC should redirect airlifts there exclusively"). In the
 // 21 Dec long game the US took Tokyo with 5 troops left, flew nothing in and lost it again. The victory city this AI
 // nation captured last, while that was at most WW2_AI_VC_HOLD_TURNS turns ago and it holds fewer than
@@ -5657,7 +5668,8 @@ static bool ww2IsRallyTroop(const CvUnit* pUnit)
 // first unit goes alone. Cost: only for such units standing in a city, one pass over the nation's groups.
 bool CvUnitAI::AI_ww2RallyToAirlift()
 {
-	if (isHuman() || isBarbarian() || isCargo() || !ww2IsRallyTroop(this) || GC.getGameINLINE().getGameTurn() < ww2Define("WW2_AI_RALLY_FIRST_TURN", 34))
+	if (isHuman() || isBarbarian() || isCargo() || !ww2IsRallyTroop(this)
+		|| (GC.getGameINLINE().getGameTurn() < ww2Define("WW2_AI_RALLY_FIRST_TURN", 34) && !GET_PLAYER(getOwnerINLINE()).AI_ww2WantedAtMidway(this)))
 	{
 		return false;
 	}
@@ -6089,7 +6101,7 @@ bool CvUnitAI::AI_ww2USShuttleMove()
 			{
 				iDefenders++;
 			}
-			if (ww2IsLandingTroop(pLoopUnit))
+			if (ww2IsLandingTroop(pLoopUnit) && !kPlayer.AI_ww2WantedAtMidway(pLoopUnit)) // build 31: those are flown
 			{
 				apTroops.push_back(pLoopUnit);
 			}

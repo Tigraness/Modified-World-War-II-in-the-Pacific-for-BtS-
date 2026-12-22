@@ -174,6 +174,7 @@ public:
 	CvCity* AI_ww2MagicMidway() const;	// build 31: Midway, while the AI US reinforces it after an early Magic event (NULL: no)
 	CvCity* AI_ww2MidwayTroopPort() const;	// build 31: AI Japan: the port where the Midway force still lacks landing troops (NULL: none)
 	bool AI_ww2IsMidwayAttacker(const CvUnit* pUnit) const;	// build 31: a landing troop strong enough to be flown there
+	bool AI_ww2WantedAtMidway(const CvUnit* pUnit) const;	// build 31: it waits for (or walks to) the airlift to Midway
 	bool AI_ww2IsMidwayDefender(const CvUnit* pUnit) const;	// build 31: strong enough to be flown to Midway
 	CvCity* AI_ww2AirliftCityFor(const CvUnit* pUnit) const;	// build 31: the Air Transport city this unit rallies at (NULL: none)
 	// build 31: the Commonwealth's land campaigns, front 0 Burma, 1 New Guinea

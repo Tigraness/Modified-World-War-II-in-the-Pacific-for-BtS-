@@ -23654,6 +23654,10 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 	{
 		return false;
 	}
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2WantedAtMidway(this))
+	{
+		return false; // build 31: it is flown to Midway
+	}
 	CvPlot* pPlot = plot();
 	if (!pPlot->isCity() || pPlot->getOwnerINLINE() != getOwnerINLINE() || !pPlot->isCoastalLand())
 	{
