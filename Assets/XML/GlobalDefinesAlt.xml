@@ -1717,4 +1717,9 @@
 		<DefineName>WW2_DOOLITTLE_LANDING_FIELDS</DefineName>
 		<DefineTextVal>47,72</DefineTextVal>
 	</Define>
+	<!-- build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off. -->
+	<Define>
+		<DefineName>WW2_RUIJIN_START_CULTURE</DefineName>
+		<iDefineIntVal>2000</iDefineIntVal>
+	</Define>
 </Civ4Defines>
