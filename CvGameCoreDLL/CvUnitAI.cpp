@@ -21175,7 +21175,7 @@ bool CvUnitAI::AI_ww2CapitalShipStrike()
 		}
 		if (pBestPlot == NULL)
 		{
-			return false;
+			return AI_ww2ScoutPorts();
 		}
 		CvString szLine;
 		szLine.Format("Turn %d: %S %S at (%d,%d) goes for a Japanese carrier or battleship %s (%d,%d); Japan has %d\n", GC.getGameINLINE().getGameTurn(),
@@ -21186,6 +21186,63 @@ bool CvUnitAI::AI_ww2CapitalShipStrike()
 		return true;
 	}
 	return false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 31): on turn 140 of game 13 seven of Japan's last ten big ships lay in Marcus and
+// Tsingtao for more than ten turns. No Allied unit saw them, so no bomber, warship or task force went there. A bomber with no
+// big ship in sight now flies an ordinary recon mission over a Japanese port it cannot see, at most WW2_AI_PORT_SCOUTS planes
+// of a nation at a time; the planes after it attack what it finds. A port where big ships were seen lately comes first, the
+// others by chance. Same recon rules and losses as for everybody.
+static int ww2RaiderDefine(const char* szName, int iDefault);
+
+bool CvUnitAI::AI_ww2ScoutPorts()
+{
+	if (isHuman() || !canRecon(plot()))
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	int iScouts = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() == DOMAIN_AIR && pLoopUnit->getReconPlot() != NULL)
+		{
+			iScouts++;
+		}
+	}
+	if (iScouts >= ww2RaiderDefine("WW2_AI_PORT_SCOUTS", 5))
+	{
+		return false;
+	}
+	CvPlayer& kJapan = GET_PLAYER((PlayerTypes)0);
+	int iBestValue = 0;
+	CvPlot* pBestPlot = NULL;
+	for (CvCity* pCity = kJapan.firstCity(&iLoop); pCity != NULL; pCity = kJapan.nextCity(&iLoop))
+	{
+		CvPlot* pPlot = pCity->plot();
+		if (pPlot->isVisible(getTeam(), false) || !pPlot->isRevealed(getTeam(), false) || pCity->waterArea() == NULL
+			|| pCity->waterArea()->getNumTiles() < 40 || !canReconAt(plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+		{
+			continue;
+		}
+		int iValue = 1 + GC.getGameINLINE().getSorenRandNum(100, "WW2 port scout") + 100 * std::min(9, kPlayer.AI_ww2KnownPortShips(pPlot));
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBestPlot = pPlot;
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	CvString szLine;
+	szLine.Format("Turn %d: %S %S at (%d,%d) scouts the Japanese port at (%d,%d) for carriers and battleships\n", GC.getGameINLINE().getGameTurn(),
+		kPlayer.getCivilizationShortDescription(), getName().GetCString(), getX_INLINE(), getY_INLINE(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	gDLL->logMsg("WW2_AirRaids.log", szLine);
+	getGroup()->pushMission(MISSION_RECON, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
 }
 
 bool CvUnitAI::AI_portAirbomb(int iRange)

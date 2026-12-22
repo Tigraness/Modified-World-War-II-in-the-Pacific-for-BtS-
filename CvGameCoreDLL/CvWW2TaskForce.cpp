@@ -572,6 +572,49 @@ static int ww2CapitalShipsInPort(const CvPlot* pPlot, TeamTypes eTeam)
 	return iCount;
 }
 
+void CvPlayerAI::AI_ww2NotePortShips()
+{
+	int iFirstTurn = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN");
+	CvPlayer& kJapan = GET_PLAYER((PlayerTypes)0);
+	if (iFirstTurn <= 0 || GC.getGameINLINE().getGameTurn() < iFirstTurn || !kJapan.isAlive() || !atWar(kJapan.getTeam(), getTeam()))
+	{
+		m_mapWW2PortShips.clear();
+		return;
+	}
+	int iLoop;
+	for (CvCity* pCity = kJapan.firstCity(&iLoop); pCity != NULL; pCity = kJapan.nextCity(&iLoop))
+	{
+		CvPlot* pPlot = pCity->plot();
+		if (pPlot->isVisible(getTeam(), false))
+		{
+			int iShips = ww2CapitalShipsInPort(pPlot, getTeam());
+			int iPlot = ww2PlotIndex(pPlot);
+			if (iShips > 0)
+			{
+				m_mapWW2PortShips[iPlot] = GC.getGameINLINE().getGameTurn() * 100 + std::min(99, iShips);
+			}
+			else
+			{
+				m_mapWW2PortShips.erase(iPlot);
+			}
+		}
+	}
+}
+
+int CvPlayerAI::AI_ww2KnownPortShips(const CvPlot* pPlot) const
+{
+	if (pPlot->isVisible(getTeam(), false))
+	{
+		return ww2CapitalShipsInPort(pPlot, getTeam());
+	}
+	std::map<int, int>::const_iterator it = m_mapWW2PortShips.find(ww2PlotIndex(pPlot));
+	if (it == m_mapWW2PortShips.end() || GC.getGameINLINE().getGameTurn() - it->second / 100 > ww2Define("WW2_AI_PORT_SHIPS_MEMORY", 6))
+	{
+		return 0;
+	}
+	return it->second % 100;
+}
+
 static bool ww2HasEnemyUnit(const CvPlot* pPlot, PlayerTypes ePlayer)
 
 {
@@ -1111,6 +1154,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 		iMaxRange = std::min(iMaxRange, iRangeLimit);
 	}
 	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	bool bOnlyShipsLeft = ww2OnlyShipsLeft(kPlayer); // build 31
 
 	// build 31: with troops already aboard, no going on to Tokyo with leftovers
 	int iTokyoSkip = -1;
@@ -1422,7 +1466,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			if (kEnemy.getID() == 0 && GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN") > 0
 				&& GC.getGameINLINE().getGameTurn() >= GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN"))
 			{
-				iScore += std::min(3, ww2CapitalShipsInPort(pCityPlot, eTeam)) * std::max(0, GC.getDefineINT("WW2_AI_TF_PORT_SHIPS_SCORE"));
+				iScore += std::min(bOnlyShipsLeft ? 6 : 3, kPlayer.AI_ww2KnownPortShips(pCityPlot)) * std::max(0, GC.getDefineINT("WW2_AI_TF_PORT_SHIPS_SCORE"));
 			}
 			iScore -= 12 * (iBestDistance + std::max(0, iBestNoTroops)); // build 30: targets within reach of waiting troops first
 			int iSeen = ww2SeenDefenders(pCityPlot, eTeam);
@@ -1509,6 +1553,11 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			iSurrender++;
 		}
 		iTop = iSurrender;
+	}
+	// build 31: with only Japan's big ships left, a port with two or more of them is not left to chance
+	if (bOnlyShipsLeft && kPlayer.AI_ww2KnownPortShips(ww2Plot(aChoices[0].iTarget)) >= 2)
+	{
+		iTop = 1;
 	}
 	int iFloor = aChoices[iTop - 1].iScore;
 	int iTotal = 0;
@@ -3815,6 +3864,34 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					}
 					pStaging = ww2Plot(kTF.iStagingPlot);
 					pTarget = ww2Plot(kTF.iTargetPlot);
+				}
+				// build 31: with only Japan's big ships left, a task force in port changes its target for a port where two or
+				// more were seen (from the same staging port, looked at every 3 turns)
+				if (bOnlyShipsLeft && !(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && (iTurn - kTF.iFormTurn) % 3 == 0
+					&& pTarget != NULL && AI_ww2KnownPortShips(pTarget) == 0)
+				{
+					bool bPortKnown = false;
+					int iPortLoop;
+					CvPlayer& kJapan = GET_PLAYER((PlayerTypes)0);
+					for (CvCity* pPort = kJapan.firstCity(&iPortLoop); pPort != NULL && !bPortKnown; pPort = kJapan.nextCity(&iPortLoop))
+					{
+						bPortKnown = (AI_ww2KnownPortShips(pPort->plot()) >= 2);
+					}
+					if (bPortKnown)
+					{
+						CvWW2TaskForce kOld = kTF;
+						if (ww2ChooseTarget(*this, iIndex, pStaging, false) && AI_ww2KnownPortShips(ww2Plot(kTF.iTargetPlot)) > 0)
+						{
+							pTarget = ww2Plot(kTF.iTargetPlot);
+							pStaging = ww2Plot(kTF.iStagingPlot);
+							AI_ww2TaskForceLog(kTF, "Japanese carriers or battleships were seen in that port: new target");
+						}
+						else
+						{
+							kTF = kOld;
+							AI_ww2TaskForceLog(kTF, "no port with big ships in reach, keeps its target");
+						}
+					}
 				}
 				int iKBExpected = 0;
 				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)

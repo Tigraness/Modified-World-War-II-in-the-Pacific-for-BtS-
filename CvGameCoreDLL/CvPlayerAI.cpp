@@ -223,6 +223,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_aWW2InvasionStaging.clear();
 	m_aWW2TaskForces.clear(); // build 24
 	m_mapWW2MetStrength.clear(); // build 31
+	m_mapWW2PortShips.clear();
 	m_iWW2NextTaskForceID = 0;
 	m_iWW2TaskForceTryTurn = -100;
 	m_mapWW2VeteranHome.clear(); // build 25
@@ -464,6 +465,7 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	}
 
 	// WW2 build 24: task forces (CvWW2TaskForce.cpp) update their rosters, targets and states before any unit moves
+	AI_ww2NotePortShips(); // build 31: before that, what last turn's scouts still see in Japan's ports
 	AI_ww2DoTaskForces();
 
 	// WW2 build 25: AI Japan's opening draft, turns 22-32
@@ -13349,6 +13351,21 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 			m_mapWW2MetStrength[iMetPlot] = iMetStrength;
 		}
 	}
+	// build 31 (flag 5): Japan's carriers and battleships last seen in port
+	m_mapWW2PortShips.clear();
+	if (uiFlag >= 5)
+	{
+		int iPortCount = 0;
+		pStream->Read(&iPortCount);
+		for (int iPort = 0; iPort < iPortCount; iPort++)
+		{
+			int iPortPlot = -1;
+			int iPortSeen = 0;
+			pStream->Read(&iPortPlot);
+			pStream->Read(&iPortSeen);
+			m_mapWW2PortShips[iPortPlot] = iPortSeen;
+		}
+	}
 }
 
 
@@ -13360,7 +13377,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 {
 	CvPlayer::write(pStream);	// write base class data first
 
-	uint uiFlag=4; // build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft; build 27: 3 = Kido Butai phase; build 31: 4 = strength met at targets
+	uint uiFlag=5; // build 31: 5 = ships seen in port; build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft; build 27: 3 = Kido Butai phase; build 31: 4 = strength met at targets
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iPeaceWeight);
@@ -13482,6 +13499,12 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	{
 		pStream->Write(itMet->first);
 		pStream->Write(itMet->second);
+	}
+	pStream->Write((int)m_mapWW2PortShips.size());	// build 31, flag 5
+	for (std::map<int, int>::const_iterator itPort = m_mapWW2PortShips.begin(); itPort != m_mapWW2PortShips.end(); ++itPort)
+	{
+		pStream->Write(itPort->first);
+		pStream->Write(itPort->second);
 	}
 }
 

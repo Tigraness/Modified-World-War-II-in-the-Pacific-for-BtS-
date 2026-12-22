@@ -230,6 +230,8 @@ public:
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	int AI_ww2KnownStrength(const CvPlot* pPlot) const;	// build 31: the defenders seen in a city now, else when last met; 0 unknown
 	void AI_ww2SetMetStrength(int iPlot, int iStrength);
+	void AI_ww2NotePortShips();	// build 31: remembers Japan's carriers and battleships seen in port
+	int AI_ww2KnownPortShips(const CvPlot* pPlot) const;	// build 31: how many are seen in that port now, else when last seen a few turns ago
 	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR
 	void AI_ww2AlliedSupply();
 
@@ -520,6 +522,7 @@ protected:
 	mutable int m_iStrategyHashCacheTurn;
 	// build 24: task forces (saved, uiFlag 1)
 	std::vector<CvWW2TaskForce> m_aWW2TaskForces;
+	std::map<int, int> m_mapWW2PortShips;	// build 31 (saved, uiFlag 5): port plot -> turn * 100 + Japan's carriers and battleships seen there
 	std::map<int, int> m_mapWW2MetStrength;	// build 31 (saved, uiFlag 4): target plot -> defenders' strength a task force last met there
 	int m_iWW2NextTaskForceID;
 	int m_iWW2TaskForceTryTurn;	// last turn a new task force was looked for (not saved)

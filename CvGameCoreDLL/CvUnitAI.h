@@ -216,6 +216,7 @@ protected:
 	bool AI_productionAirbomb();
 	bool AI_portAirbomb(int iRange);
 	bool AI_ww2CapitalShipStrike();	// WWII in the Pacific+ (build 31)
+	bool AI_ww2ScoutPorts();	// WWII in the Pacific+ (build 31)
 	bool AI_hangarAirbomb(int iRange, int iMinPlanes = 0);
 	int AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const;	// WWII in the Pacific+
 	bool AI_ww2AirRaidLikely() const;	// WWII in the Pacific+ (build 11)
