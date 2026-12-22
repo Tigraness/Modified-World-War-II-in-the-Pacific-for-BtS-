@@ -22650,7 +22650,10 @@ bool CvUnitAI::AI_ww2Airlift()
 			}
 			iValue += 60;
 		}
-		else if (!pLoopCity->AI_isDefended())
+		// build 31: only a unit that counts as a city defender answers a call for defenders. In the 22 Dec 2026 game San
+		// Francisco flew artillery to Seattle every turn from 104 on (artillery never made Seattle count as
+		// defended), while the task force at Wake waited there for troops.
+		else if (!pLoopCity->AI_isDefended() && AI_isCityAIType())
 		{
 			iValue += 40;
 		}
