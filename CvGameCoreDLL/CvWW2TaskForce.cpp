@@ -4349,7 +4349,15 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			m_aWW2TaskForces.pop_back();
 		}
 	}
-	if (bUses && iNormal < iMax && iTurn - m_iWW2TaskForceTryTurn >= 3)
+	// build 31: the AI Commonwealth forms none while its starting fleet waits at Addu. In game 13 a task force for Kuala Lumpur
+	// gathered in Singapore on turn 23 and Japan sank five of its six Transports by turn 27.
+	static int s_iEnglandTF = -2;
+	if (s_iEnglandTF == -2)
+	{
+		s_iEnglandTF = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+	}
+	bool bWithdrawn = (s_iEnglandTF >= 0 && getCivilizationType() == (CivilizationTypes)s_iEnglandTF && iTurn < ww2Define("WW2_AI_UK_WITHDRAW_UNTIL", 46));
+	if (bUses && !bWithdrawn && iNormal < iMax && iTurn - m_iWW2TaskForceTryTurn >= 3)
 	{
 
 		m_iWW2TaskForceTryTurn = iTurn;
@@ -7414,7 +7422,9 @@ static void ww2HuntLog(const CvUnit* pUnit, const char* szWhat, const CvPlot* pT
 // fleet, in turns 22 to 26: they left port in ones and twos. As Somerville did in April 1942, the AI Commonwealth's
 // battleships, cruisers and destroyers within WW2_AI_UK_WITHDRAW_RANGE tiles of Addu now sail there and stay until turn
 // WW2_AI_UK_WITHDRAW_UNTIL (0 = off) or until a task force takes them. There they only attack a ship next to them at 70%
-// odds. Cost: one path search per ship on its way. Ends in a move, an attack or a skip, so it cannot loop.
+// odds. Carriers go too, and Transports with nobody aboard: those wait in any own port within 20 tiles of Addu (Bombay), so
+// that the first task force finds them. Cost: one path search per ship on its way. Ends in a move, an attack or a skip, so it
+// cannot loop.
 bool CvUnitAI::AI_ww2FleetWithdraw()
 {
 	if (getDomainType() != DOMAIN_SEA || isHuman() || isCargo()
@@ -7439,7 +7449,8 @@ bool CvUnitAI::AI_ww2FleetWithdraw()
 	{
 		return false;
 	}
-	// every ship of the stack must be a free warship
+	// every ship of the stack must be a free warship or an empty Transport
+	bool bTransports = true;
 	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
 	while (pNode != NULL)
 	{
@@ -7450,10 +7461,23 @@ bool CvUnitAI::AI_ww2FleetWithdraw()
 			continue;
 		}
 		int iClass = ww2ShipClass(pLoopUnit);
-		if ((iClass != WW2SHIP_BATTLESHIP && iClass != WW2SHIP_CRUISER && iClass != WW2SHIP_DESTROYER) || kOwner.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
+		if ((!ww2IsWarship(iClass) && iClass != WW2SHIP_TRANSPORT) || kOwner.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
 		{
 			return false;
 		}
+		if (iClass != WW2SHIP_TRANSPORT)
+		{
+			bTransports = false;
+		}
+		else if (pLoopUnit->hasCargo())
+		{
+			return false;
+		}
+	}
+	if (bTransports && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE() && plotDistance(getX_INLINE(), getY_INLINE(), 2, 42) <= 20)
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
 	}
 	if (atPlot(pAddu))
 	{
