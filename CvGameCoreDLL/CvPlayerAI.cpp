@@ -2870,6 +2870,14 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 		iValue += (iValue * iObjPercent * iCloseness) / 10000;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 31): the cities Japan must lose before it surrenders are worth
+	// WW2_AI_SURRENDER_TARGET_PERCENT more again to armies on land. Rangoon, lost in January 1942, was never
+	// attacked again in the 22 Dec 2026 game, though the Commonwealth had held Akyab next to it since turn 70.
+	if (pCity->getOwnerINLINE() == (PlayerTypes)0 && getID() != (PlayerTypes)0 && pCity->isWW2SurrenderCity())
+	{
+		iValue += (iValue * std::max(0, GC.getDefineINT("WW2_AI_SURRENDER_TARGET_PERCENT"))) / 100;
+	}
+
 	return iValue;
 }
 
