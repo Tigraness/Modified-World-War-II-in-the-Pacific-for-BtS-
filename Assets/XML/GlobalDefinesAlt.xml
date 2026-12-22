@@ -688,6 +688,21 @@
 		<DefineName>WW2_AI_TF_TRANSPORTS_US</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
+	<!-- build 31: the AI Commonwealth's task forces take this many (its transports carry one unit each); it still keeps WW2_AI_TF_TOTAL_TRANSPORTS (16) in all. -->
+	<Define>
+		<DefineName>WW2_AI_TF_TRANSPORTS_UK</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<!-- build 31: the usual strength of one landing unit. When the known defenders of a surrender city are over 80 percent of a full task force's troops, two task forces of one nation may go there together. -->
+	<Define>
+		<DefineName>WW2_AI_TF_TROOP_STRENGTH</DefineName>
+		<iDefineIntVal>3000</iDefineIntVal>
+	</Define>
+	<!-- build 31: from WW2_AI_CAPITAL_STRIKE_TURN, a Japanese port is worth this much more as a target for each carrier or battleship seen in it (3 at most). 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_TF_PORT_SHIPS_SCORE</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
 	<!-- build 30: when a task force picks its target and staging port, a port with fewer landing troops waiting than it has transports counts as this many tiles further away (not the AI US or Japan, whose troops are brought to the port). 0 = the port nearest the target, as before. -->
 	<Define>
 		<DefineName>WW2_AI_TF_NO_TROOPS_TILES</DefineName>
