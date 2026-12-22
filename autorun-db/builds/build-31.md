@@ -2,6 +2,7 @@
 
 ## Headline
 - AI Allies win on their own: 4 domination victories (T149, T140, T144, T125). The best, run 1012, won on turn 125 (late March 1946).
+- Correction (22 Dec, from the code): these "domination" victories are Japanese surrenders. The map switches real domination off, and only the surrender event ends a game that way (`setWinner(1, 3)`).
 - 14 long games on 22 Dec 2026 (4 finished, 10 stopped early by Claude to fix something) and 23 short Midway tests (T22-T42).
 - The code changed between games, so these runs are not one sample of one build. Exact commit per run was not recorded. Raw logs are not in raw/; they are in the run folders on the PC (Saves\single\Claude\Autoruns).
 - Stability: 0 Python errors in all 14 long games.

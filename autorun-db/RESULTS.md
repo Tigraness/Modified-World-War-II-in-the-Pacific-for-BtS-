@@ -1,0 +1,50 @@
+# What past games showed (one page)
+
+Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
+Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
+Last updated: 22 Dec 2026, after the build 31 games (last run 1422, commit e79a1bb). No build 32 games yet.
+
+<!-- TABLE START -->
+| Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
+|---|---|---|---|---|---|---|---|
+| 27  | 7 | 0 of 7 | 2 of 7 (T78, T110) | 7 of 7, median T24 | 1 of 7, median T63 | 7 of 7 | none |
+| 29  | 4 | 0 of 4 | 4 of 4 (T33, T33, T35, T35) | 4 of 4, median T24 | 2 of 4, median T34 | 2 of 4 | none |
+| 30  | 10 | 4 of 10 | 9 of 10 (T33, T33, T33, T33, T34, T35, T50, T61, T83) | 10 of 10, median T25 | 7 of 9, median T28 | 8 of 10 | Allies T216 (time), Allies T210 (surrender) |
+| 31  | 13 | 11 of 13 | 3 of 13 (T50, T51, T81) | 13 of 13, median T25 | 12 of 13, median T28 | 8 of 13 | Allies T149 (surrender), Allies T140 (surrender), Allies T144 (surrender), Allies T125 (surrender) |
+| 31 Midway tests (to T42) | 23 | 3 of 23 | ? | ? | ? | ? | none |
+| 31 Truk rally tests (to T42) | 4 | 3 of 4 | 0 of 4 | 4 of 4, median T24 | 2 of 4, median T28 | too short | none |
+<!-- TABLE END -->
+
+Counts only games that reached turn 42. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
+
+## Who wins
+- **Build 31: all 4 games that were played out ended in a Japanese surrender**, on T125, T140, T144 and T149 (late March 1946 to late March 1947). Tigran's target is about T130, not in every game.
+- The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (only the time victory is on), and the surrender event is the only code that ends a game as "domination".
+- Build 30: surrender T210, and one time victory at T216 for the Allies 12 : 8. Build 29 (Dec 18, not in games.csv) ended T216 with Japan ahead 15 : 5, build 24 with the Allies ahead 12 : 8.
+- Surrender needs T110 or later, Japan without Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, at most 5 carriers and battleships, and 2 atomic bombs built. In the T149 game the last city, Rangoon, fell on T148.
+
+## Midway (target 50-50, 40-60 is fine)
+- Builds 27 to 29: America always kept it. Since the Kido Butai sails there (late build 30), Japan took it by T42 in 4 of 4 build 30 games and 11 of 13 long build 31 games.
+- 23 short tests while tuning: America 20, Japan 3. Settings changed between them. The last 8 on two fixed DLLs (4 before and 4 after the Truk rally): Japan 6, America 2.
+- America usually takes it back between T70 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29).
+
+## Singapore
+- It surrendered on T33 to T35 in every build 29 game and in the build 30 games up to d818275 (20 Dec). It has not surrendered early once since e677088 (the build 30 change that sent the Kido Butai to Midway): the few later captures are conquests, T50 at the earliest.
+- That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b (build 32) is meant to fix this and has not been tested in a game yet.
+
+## Other regular patterns
+- Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T75 and T146.
+- Batavia: Java surrenders on T28 in most build 30 and 31 games.
+- Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games, T65 to T142.
+- First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31.
+- Doolittle raid: succeeded in 8 of 8 short games of build 31, before the B-25s lost Surprise (build 32, untested).
+- Stability: 0 Python errors in all build 31 games. Last hang: build 27 (T169), fixed in 27d.
+- Speed: about 25 to 34 seconds a turn in build 31 full games.
+
+## Where the detail is
+- `games.csv` one row per game. `builds/build-NN.md` changes, runs and findings per build. `trends.md` older builds side by side.
+- `map/` start map tables. `raw/` logs of the build 30 games; build 31 raw logs are only in the run folders on Tigran's PC.
+
+## After every batch of games
+1. Add the rows to `games.csv` (put quotes around any field with a comma) and the findings to `builds/build-NN.md`.
+2. Run `python -I make_results.py` to rebuild the table above, then correct the notes and the "Last updated" line. Keep this file to one page.

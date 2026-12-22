@@ -81,7 +81,7 @@ for p in cities:
     for r in p['city']['rel']:mp[MP.get(r,r)].append(f"{p['city']['name']} ({pn(p['city']['owner'])})")
 W=max(p['x'] for p in plots)+1;H=max(p['y'] for p in plots)+1
 with open(f'{out}/summary.md','w') as f:
-    f.write(f"# Scenario map summary\n\nGrid {W} x {H}. Start turn {game['GameTurn'][0]}, max turns {game['MaxTurns'][0]}, start year {game['StartYear'][0]}.\nSource: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on branch build-24 (map unchanged by build 25 so far). Manpower = renamed religions.\nOptions: {' '.join(o.replace('GAMEOPTION_','') for o in game.get('Option',[]))}\n\n## Cities and starting units per nation\n\n| Nation | Cities | Units |\n|---|---|---|\n")
+    f.write(f"# Scenario map summary\n\nGrid {W} x {H}. Start turn {game['GameTurn'][0]}, max turns {game['MaxTurns'][0]}, start year {game['StartYear'][0]}.\nSource: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on {sys.argv[3] if len(sys.argv)>3 else 'an unnamed branch'}. Manpower = renamed religions.\nOptions: {' '.join(o.replace('GAMEOPTION_','') for o in game.get('Option',[]))}\n\n## Cities and starting units per nation\n\n| Nation | Cities | Units |\n|---|---|---|\n")
     for i in range(len(players)):
         n=pn(i)
         if not cc.get(n) and not uc.get(n):continue
