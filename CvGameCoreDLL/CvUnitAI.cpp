@@ -21879,9 +21879,15 @@ bool CvUnitAI::AI_ww2RaiderPillage()
 }
 
 // a station: a water tile 2 tiles from an enemy coastal city on the raider's sea, free of seen enemy units and minefields
+// the sea a raider sails: in port its own tile is land, so take the water next to the city
+static CvArea* ww2RaiderSea(const CvUnitAI* pRaider)
+{
+	return pRaider->plot()->isWater() ? pRaider->area() : pRaider->plot()->waterArea();
+}
+
 static bool ww2RaiderStationOK(const CvUnitAI* pRaider, const CvPlot* pPlot)
 {
-	if (pPlot == NULL || !pPlot->isWater() || pPlot->isCity() || pPlot->area() != pRaider->area()
+	if (pPlot == NULL || !pPlot->isWater() || pPlot->isCity() || pPlot->area() != ww2RaiderSea(pRaider)
 		|| pPlot->isVisibleEnemyUnit(pRaider) || isWW2KnownMinedAgainst(pPlot, pRaider->getTeam()))
 	{
 		return false;
@@ -21934,7 +21940,16 @@ bool CvUnitAI::AI_ww2RaiderPatrol()
 
 	// a new station: enemy coastal cities on this sea within WW2_RAIDER_PATROL_RANGE tiles, bigger and nearer first,
 	// fewer where another raider already cruises and none guarded by two or more seen enemy warships
-	int iMaxRange = ww2RaiderDefine("WW2_RAIDER_PATROL_RANGE", 60);
+	// (build 31: a raider in port never found one, because its tile's area is the land; and one with nothing in range,
+	// like those on the US West Coast, now looks twice as far, up to 12 turns away)
+	CvArea* pSea = ww2RaiderSea(this);
+	if (pSea == NULL)
+	{
+		return false;
+	}
+	for (int iPass = 1; iPass <= 2; iPass++)
+	{
+	int iMaxRange = iPass * ww2RaiderDefine("WW2_RAIDER_PATROL_RANGE", 60);
 	CvCity* apBest[3] = {NULL, NULL, NULL};
 	int aiBest[3] = {0, 0, 0};
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -21950,7 +21965,7 @@ bool CvUnitAI::AI_ww2RaiderPatrol()
 		{
 			CvPlot* pCityPlot = pLoopCity->plot();
 			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
-			if (iDistance > iMaxRange || !pCityPlot->isRevealed(getTeam(), false) || !pCityPlot->isAdjacentToArea(area()))
+			if (iDistance > iMaxRange || !pCityPlot->isRevealed(getTeam(), false) || !pCityPlot->isAdjacentToArea(pSea))
 			{
 				continue;
 			}
@@ -22014,7 +22029,7 @@ bool CvUnitAI::AI_ww2RaiderPatrol()
 				continue;
 			}
 			iPaths++;
-			if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= 6)
+			if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= 6 * iPass)
 			{
 				AI_ww2RaiderLog(CvString::format("new station off %S, tile", apBest[iI]->getName().GetCString()).GetCString(), pLoopPlot);
 				CvPlot* pEndTurn = getPathEndTurnPlot();
@@ -22030,6 +22045,7 @@ bool CvUnitAI::AI_ww2RaiderPatrol()
 			}
 			break; // one path search per city
 		}
+	}
 	}
 
 	// keep loitering at the old station if no new one was found
