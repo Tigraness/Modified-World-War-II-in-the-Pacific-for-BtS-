@@ -94803,6 +94803,16 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=1
+		UnitName=3rd US Marine Defense Battalion
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
 	BeginCity
 		CityOwner=1
 		CityName=MIDWAY
