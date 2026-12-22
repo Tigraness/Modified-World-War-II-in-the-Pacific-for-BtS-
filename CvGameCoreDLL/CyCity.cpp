@@ -1736,6 +1736,15 @@ bool CyCity::isEverOwned(int /*PlayerTypes*/ eIndex)
 	return m_pCity ? m_pCity->isEverOwned((PlayerTypes)eIndex) : false;
 }
 
+// WW2 build 32 (Tigran, 22 Dec 2026): lets Python mark a city as once owned by a player (Ruijin and Communist China)
+void CyCity::setEverOwned(int /*PlayerTypes*/ eIndex, bool bNewValue)
+{
+	if (m_pCity && eIndex >= 0 && eIndex < MAX_PLAYERS)
+	{
+		m_pCity->setEverOwned((PlayerTypes)eIndex, bNewValue);
+	}
+}
+
 bool CyCity::isRevealed(int /*TeamTypes */eIndex, bool bDebug)
 {
 	return m_pCity ? m_pCity->isRevealed((TeamTypes)eIndex, bDebug) : false;

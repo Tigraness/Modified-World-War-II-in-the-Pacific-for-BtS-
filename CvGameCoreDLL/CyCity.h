@@ -381,6 +381,7 @@ public:
 
 	bool isTradeRoute(int /*PlayerTypes*/ eIndex);
 	bool isEverOwned(int /*PlayerTypes*/ eIndex);
+	void setEverOwned(int /*PlayerTypes*/ eIndex, bool bNewValue);	// WW2 build 32
 
 	bool isRevealed(int /*TeamTypes*/ eIndex, bool bDebug);	
 	void setRevealed(int /*TeamTypes*/ eIndex, bool bNewValue);	

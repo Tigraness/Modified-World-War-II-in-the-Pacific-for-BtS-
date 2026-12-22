@@ -2675,6 +2675,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		pPlot.setCulture(3, iCulture, True) # the KMT first, so it never trails in its own city
 		pPlot.setCulture(7, iCulture, True)
+		pPlot.getPlotCity().setEverOwned(7, True) # the DLL then rates it 3 points higher when a computer CPP picks cities to attack
 		# Foochow (47,69), two tiles away, is no part of this: without this line it starts with some CPP culture and unhappiness
 		gc.getMap().plot(47, 69).setCulture(7, 0, True)
 		if pPlot.getScriptData().find("<WW2_ONCE_CPP>") == -1:
