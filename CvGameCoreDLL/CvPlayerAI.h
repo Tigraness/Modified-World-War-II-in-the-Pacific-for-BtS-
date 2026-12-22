@@ -160,6 +160,7 @@ public:
 	void AI_ww2DoTaskForces();
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (AI America from WW2_AI_NUCLEAR_TURN)
 	bool AI_isWW2NuclearProgram() const;
+	bool AI_isWW2BomberTechHelper() const; // build 31: the US's AI teammates research the B-29 while its nuclear program runs
 	void AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const;
 	void AI_ww2NeededTechs(const char* szGoal1, const char* szGoal2, std::vector<bool>& abNeeded) const; // build 30
 	bool AI_isWW2CatapultProgram() const; // build 30: AI Japan goes for Steam Catapults (the I-400's tech)

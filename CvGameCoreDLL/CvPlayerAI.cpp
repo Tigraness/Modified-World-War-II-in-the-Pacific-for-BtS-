@@ -4878,6 +4878,29 @@ void CvPlayerAI::AI_chooseResearch()
 	// normally takes over a teammate's current research. So the US mostly followed Commonwealth choices and the
 	// nuclear tech boost in AI_bestTech rarely counted (bomber techs only by turn 140-160 in build 27). While the
 	// US nuclear program runs, the US picks its own research.
+	// WWII in the Pacific+ (Tigranes, build 31): in the 21 Dec 2026 full game the US had the Atomic Bomb Test on turn 113
+	// but began Strategic Bombing (the B-29, without which no bomb is built) only on turn 111 and had it on turn 140, while
+	// the Commonwealth's research went to other things. The AI Commonwealth and the AI Dutch now research Strategic Bombing
+	// and what it needs while the US works on Fission and Atomic Bomb Design. Same team, same research points, only the
+	// order changes. Once it is known they follow the US again (below). Cost: one lookup each time a tech is finished.
+	if (AI_isWW2BomberTechHelper() && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
+	{
+		TechTypes eGoal = (TechTypes)GC.getInfoTypeForString("TECH_STRATEGIC_BOMBING", true);
+		if (eGoal != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eGoal) && canEverResearch(eGoal))
+		{
+			if (!pushResearch(eGoal) || getCurrentResearch() == NO_TECH)
+			{
+				clearResearchQueue();
+			}
+			else
+			{
+				CvString szLine;
+				szLine.Format("turn %d: %S research goes straight for TECH_STRATEGIC_BOMBING, now %s\n", GC.getGameINLINE().getGameTurn(), getCivilizationShortDescription(), GC.getTechInfo(getCurrentResearch()).getType());
+				gDLL->logMsg("WW2_Nuclear.log", szLine);
+			}
+		}
+	}
+
 	if (getCurrentResearch() == NO_TECH && !AI_isWW2NuclearProgram())
 	{
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -19210,6 +19233,23 @@ bool CvPlayerAI::AI_isWW2NuclearProgram() const
 		return false;
 	}
 	return (GC.getGameINLINE().getGameTurn() >= iTurn);
+}
+
+// build 31: an AI teammate of an AI America whose nuclear program runs (the Commonwealth and the Dutch).
+bool CvPlayerAI::AI_isWW2BomberTechHelper() const
+{
+	if (isHuman() || !isAlive() || AI_isWW2NuclearProgram())
+	{
+		return false;
+	}
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (iI != getID() && GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam() && GET_PLAYER((PlayerTypes)iI).AI_isWW2NuclearProgram())
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 // build 30: AI Japan's Steam Catapults program, from turn WW2_AI_JAPAN_CATAPULT_TURN (0 = off) until Japan's team
