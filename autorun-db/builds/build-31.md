@@ -60,6 +60,21 @@
 | 1417 | 194656732 | 31 | Japan T37 | not captured |
 | 1422 | 2145632734 | 27 | Japan T36 | Japan T28 |
 
+## Singapore and Midway test games (4 short games, T22-T42, commit f48bff1)
+- Asked for by Tigran on 22 Dec 2026 ("ok start them"). 0 Python errors, all four finished.
+- Singapore: surrendered in 1 of 4 (1507, T27: 6 Allied land units, 8 POWs). The push to (33,44) worked there. In the other three Japan did not hold Kuala Lumpur in T23-T36 (1458: only for a moment on T33), so the push and the siege never started.
+- Kuala Lumpur fell on T23 in 16 of the 31 short games of 22 Dec. Probable cause, not confirmed: the Japanese assault on T23 is an even fight since the Medan landing (build 29) takes two units from the Malaya force.
+- Midway: Japan 3, America 1. With the 7 earlier short games since the last tuning: Japan 9 of 11. Target 50-50, 40-60 is fine.
+
+| Run | Magic turn | US units flown in | Japanese troops at sailing | Strength at landing (defenders : troops) | Midway at T42 |
+|---|---|---|---|---|---|
+| 1453 | 30 | none | 3 | 3764 : 8640 | Japan T36 |
+| 1458 | 32 | none | 2 | 4585 : 5520 | Japan T38 |
+| 1503 | 28 | Stuarts T34, T36 | 3 | 6247 : 8640 | Japan T37 |
+| 1507 | 31 | none | 1 | 3687 : 2534, no landing | America |
+
+- Doolittle without Surprise (evasion 25): the raid succeeded in 3 of 4; in 1458 the group appeared at (89,55) and Japan killed its four B-25s before they flew.
+
 ## Next fixes
 - Midway balance with the Truk rally, then the Japanese surrender (target: about mid 1946, turn 130). See tools/handoff/build-31-send-off.md on build-31.
 
