@@ -785,6 +785,42 @@ CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
 	return NULL;
 }
 
+// WWII in the Pacific+ (Tigranes, build 31): true if one of our task forces is forming in this port and the landing troops
+// here are no more than it can carry. In the 22 Dec 2026 game the Commonwealth's ships waited in Akyab, Onslow and Port
+// Blair for up to 30 turns with 0 troops aboard: troops flown in left again for the armies in Burma and New Guinea, and
+// only the first task force on the list kept any. Not for Japan.
+bool CvPlayerAI::AI_ww2PortKeepsTroops(const CvPlot* pPlot) const
+{
+	if (pPlot == NULL || getID() == (PlayerTypes)0 || isHuman())
+	{
+		return false;
+	}
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		const CvWW2TaskForce& kTF = m_aWW2TaskForces[i];
+		if (kTF.iState != WW2TF_FORMING || ww2Plot(kTF.iStagingPlot) != pPlot)
+		{
+			continue;
+		}
+		WW2TaskForceCount kCount;
+		ww2CountTaskForce(*this, kTF, NULL, kCount);
+		int iWaiting = 0;
+		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+			{
+				iWaiting++;
+			}
+		}
+		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * AI_ww2TaskForceTransports();
+		return kCount.iTroops + iWaiting <= iWanted;
+	}
+	return false;
+}
+
 // WWII in the Pacific+ (Tigranes, build 31): the land defenders a captured city keeps when ships load troops there. In
 // the 22 Dec 2026 game the US took Saipan, Kwajalein and Iwo Jima, sailed on with all but 1 to 3 units and lost all three
 // again. A victory or surrender city taken by an enemy of Japan now keeps WW2_AI_VC_GARRISON; any other iDefault.
@@ -1662,8 +1698,13 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	{
 		return;
 	}
+	bool bLogTurn = (GC.getGameINLINE().getGameTurn() % 5 == 0); // build 31: say why nothing boards
 	if (kPlayer.AI_getPlotDanger(pStaging, 2, false) > 0)
 	{
+		if (bLogTurn)
+		{
+			kPlayer.AI_ww2TaskForceLog(kTF, "no troops board: enemies within 2 tiles of the port");
+		}
 		return; // the port needs every unit while the enemy is next to it
 	}
 	// candidates: Marines (Amphibious) first, then the strongest
@@ -1688,6 +1729,12 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	CvCity* pPort = pStaging->getPlotCity();
 	std::sort(aCandidates.begin(), aCandidates.end());
 	int iLoaded = 0;
+	// build 31: AI_isDefended counts only units with a city defence AI, so a port full of attack infantry with no Garrison
+	// never let anyone board (Onslow, 22 Dec 2026 game: 8 ANZAC Infantry). No enemy is within 2 tiles here: except for
+	// Japan, such a port now keeps 1 defender of any kind and the rest board.
+	bool bDefended = (pPort == NULL || pPort->AI_isDefended(-1));
+	int iKeep = ww2PortGarrison(pPort, bDefended ? 0 : 1);
+	bool bMayLoad = (bDefended || kPlayer.getID() != (PlayerTypes)0);
 	for (size_t i = 0; i < aCandidates.size(); i++)
 	{
 		CvUnit* pTroop = kPlayer.getUnit(aCandidates[i].second);
@@ -1695,8 +1742,15 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		{
 			continue;
 		}
-		if (pPort != NULL && (!pPort->AI_isDefended(-1) || pStaging->getNumDefenders(kPlayer.getID()) - iLoaded <= ww2PortGarrison(pPort, 0)))
+		if (pPort != NULL && (!bMayLoad || pStaging->getNumDefenders(kPlayer.getID()) - iLoaded <= iKeep))
 		{
+			if (iLoaded == 0 && bLogTurn)
+			{
+				CvString szWhy;
+				szWhy.Format("no troops board: %d landing troops in %s, %d defenders, %d must stay", (int)aCandidates.size(),
+					ww2CityText(pStaging).GetCString(), pStaging->getNumDefenders(kPlayer.getID()), iKeep);
+				kPlayer.AI_ww2TaskForceLog(kTF, szWhy);
+			}
 			break;
 		}
 		for (size_t t = 0; t < apTransports.size(); t++)
@@ -5116,7 +5170,7 @@ bool CvUnitAI::AI_ww2TaskForceTroopMove()
 
 	// walk to a forming task force's port on the same land, if it is short of troops and close
 	CvCity* pPort = kOwner.AI_ww2TaskForceTroopPort();
-	if (pPort != NULL && atPlot(pPort->plot()) && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
+	if (((pPort != NULL && atPlot(pPort->plot())) || kOwner.AI_ww2PortKeepsTroops(plot())) && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
 	{
 		// in the port: wait there to board the task force (it loads troops at the start of each turn)
 		getGroup()->pushMission(MISSION_SKIP);
@@ -6947,7 +7001,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
 			return true;
 		}
-		if (kOwner.AI_ww2TaskForceTroopPort() == pHere || kOwner.AI_ww2HoldCity() == pHere
+		if (kOwner.AI_ww2TaskForceTroopPort() == pHere || kOwner.AI_ww2PortKeepsTroops(plot()) || kOwner.AI_ww2HoldCity() == pHere
 			|| ww2IdleLandingTroops(pFerry->plot(), getOwnerINLINE()) >= ww2FrontDefine(1, "ARMY", 16)
 			|| plot()->getNumDefenders(getOwnerINLINE()) <= 2 || kOwner.AI_getPlotDanger(plot(), 2, false) > 0
 			|| !generatePath(pFerry->plot(), 0, true, &iPathTurns) || iPathTurns > 20)
@@ -6972,7 +7026,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	// 1. in another own city: walk to the base
 	if (bOwnCity && pHere != pBase)
 	{
-		if (kOwner.AI_ww2HoldCity() == pHere || !pHere->AI_isDefended(0) || kOwner.AI_getPlotDanger(plot(), 2, false) > 0)
+		if (kOwner.AI_ww2HoldCity() == pHere || kOwner.AI_ww2PortKeepsTroops(plot()) || !pHere->AI_isDefended(0) || kOwner.AI_getPlotDanger(plot(), 2, false) > 0)
 		{
 			return false;
 		}

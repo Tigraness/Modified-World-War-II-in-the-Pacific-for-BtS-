@@ -168,6 +168,7 @@ public:
 	CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex);
 	const CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex) const;
 	int AI_ww2NumTaskForces() const;
+	bool AI_ww2PortKeepsTroops(const CvPlot* pPlot) const;	// build 31: a task force forms here and has room for the troops here
 	CvCity* AI_ww2TaskForceTroopPort(const CvArea* pWaterArea = NULL) const;	// staging port of a forming task force short of troops
 	CvCity* AI_ww2HoldCity() const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
 	CvCity* AI_ww2AirliftCityFor(const CvUnit* pUnit) const;	// build 31: the Air Transport city this unit rallies at (NULL: none)
