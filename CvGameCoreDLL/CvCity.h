@@ -901,6 +901,7 @@ public:
 	static BuildingTypes getWW2PowBarracksType(); // WWII in the Pacific+ (Tigranes, build 29): the POW Barracks (BUILDING_JAIL)
 	bool hasWW2PowBarracks() const;
 	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
+	bool isWW2SurrenderCity() const; // build 31: Japan does not surrender while it holds this city (WW2_AI_SURRENDER_CITIES)
 	bool isWW2QuestObjective() const; // build 27: a quest city inside its quest window (WW2_AI_QUEST_OBJECTIVES)
 	bool isWW2InvasionObjective(PlayerTypes eAttacker) const; // build 18: a victory city, or one of Japan's oil cities when eAttacker is Japan
 	virtual bool AI_isDefended(int iExtra = 0) = 0;

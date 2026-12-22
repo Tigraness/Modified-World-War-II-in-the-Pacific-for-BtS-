@@ -54,6 +54,18 @@ static int ww2Define(const char* szName, int iDefault)
 	return (iValue > 0) ? iValue : iDefault;
 }
 
+// build 31: a Japanese city that Japan must lose before it can surrender, seen by an enemy of Japan
+static bool ww2IsSurrenderTarget(const CvPlayer& kPlayer, const CvCity* pCity)
+{
+	static int iJapanCiv = -2;
+	if (iJapanCiv == -2)
+	{
+		iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	return iJapanCiv >= 0 && kPlayer.getCivilizationType() != iJapanCiv
+		&& GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() == iJapanCiv && pCity->isWW2SurrenderCity();
+}
+
 // the class of a ship for task force purposes (NONE for work boats, mine ships and anything else)
 static int ww2ShipClass(const CvUnit* pUnit)
 {
@@ -1123,6 +1135,12 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			else if (pCity->isWW2InvasionObjective(kPlayer.getID()))
 			{
 				iScore += 300;
+			}
+			// build 31: Japan never surrenders while it holds one of these, so the Allies go there before Shanghai,
+			// Formosa or Tokyo (21 Dec 2026 full game: Saipan was left alone from turn 77 to 139)
+			if (ww2IsSurrenderTarget(kPlayer, pCity))
+			{
+				iScore += ww2Define("WW2_AI_TF_SURRENDER_SCORE", 900);
 			}
 			iScore -= 12 * (iBestDistance + iBestNoTroops); // build 30: targets within reach of waiting troops first
 			int iSeen = ww2SeenDefenders(pCityPlot, eTeam);
@@ -3604,6 +3622,16 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 						szText.Format("too few troops for Tokyo (%d) after %d turns, but no other target in reach: goes anyway", kHere.iTroops, iWaited);
 						AI_ww2TaskForceLog(kTF, szText);
 					}
+				}
+				// build 31: the first US landing on Saipan (21 Dec 2026 game) sailed with 4 troops and failed. For a city Japan
+				// must lose before it surrenders, a small force waits a few turns more (to turn WW2_AI_TF_SURRENDER_WAIT)
+				// for WW2_AI_TF_SURRENDER_TROOPS troops, then goes with what it has.
+				if ((bMinimum || bWaitLimit) && !bIdeal && pTarget != NULL && pTarget->getPlotCity() != NULL
+					&& ww2IsSurrenderTarget(*this, pTarget->getPlotCity())
+					&& kHere.iTroops < std::min(ww2Define("WW2_AI_TF_SURRENDER_TROOPS", 6), ww2TokyoTroops(*this, kHere)) && iWaited < ww2Define("WW2_AI_TF_SURRENDER_WAIT", 20))
+				{
+					bMinimum = false;
+					bWaitLimit = false;
 				}
 				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
 				{

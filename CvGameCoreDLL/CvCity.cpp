@@ -14144,6 +14144,20 @@ bool CvCity::isWW2Objective() const
 	return isWW2CityInList(this, aiObjectives);
 }
 
+// Build 31: a city Japan may not hold when it surrenders. WW2_AI_SURRENDER_CITIES is the AI's copy of SURRENDER_CITIES
+// in WW2Surrender.py: keep the two the same.
+bool CvCity::isWW2SurrenderCity() const
+{
+	static bool bInit = false;
+	static std::vector<int> aiCities;
+	if (!bInit)
+	{
+		parseWW2CityList("WW2_AI_SURRENDER_CITIES", aiCities);
+		bInit = true;
+	}
+	return isWW2CityInList(this, aiCities);
+}
+
 // Build 27: a quest city inside its quest window. WW2_AI_QUEST_OBJECTIVES is "x,y,first turn,last turn;..."
 // (Midway, Guadalcanal, Manila, Myitkyina). Parsed once; a few integer compares per call, no loops beyond the list.
 bool CvCity::isWW2QuestObjective() const

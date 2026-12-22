@@ -693,6 +693,36 @@
 		<DefineName>WW2_AI_TF_IDEAL_WARSHIPS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- build 31: the cities Japan must lose before it can surrender (x,y; the same list as SURRENDER_CITIES in WW2Surrender.py: Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor). While Japan holds one, it is worth WW2_AI_TF_SURRENDER_SCORE more as a target for the task forces of Japan's enemies. A landing there waits for WW2_AI_TF_SURRENDER_TROOPS troops (or a full load, if less) until turn WW2_AI_TF_SURRENDER_WAIT of forming, then goes with what it has. -->
+	<Define>
+		<DefineName>WW2_AI_SURRENDER_CITIES</DefineName>
+		<DefineTextVal>55,68;68,67;72,58;93,50;49,55;26,58;17,63;107,70;125,63</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_TF_SURRENDER_SCORE</DefineName>
+		<iDefineIntVal>900</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_TF_SURRENDER_TROOPS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_TF_SURRENDER_WAIT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- build 31: from turn WW2_AI_CAPITAL_STRIKE_TURN (90, October 1944; 0 = off), while Japan has more than WW2_AI_SURRENDER_MAX_SHIPS carriers and battleships (light carriers do not count; the same number as SURRENDER_MAX_SHIPS in WW2Surrender.py), bombers of its AI enemies go first for one they can see in range, damaged ones before others, unless their chance to get past the fighters is under WW2_AI_CAPITAL_STRIKE_MIN_SURVIVAL percent. -->
+	<Define>
+		<DefineName>WW2_AI_CAPITAL_STRIKE_TURN</DefineName>
+		<iDefineIntVal>90</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_SURRENDER_MAX_SHIPS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CAPITAL_STRIKE_MIN_SURVIVAL</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
 	<!-- build 31: an Allied AI task force sails for Tokyo only with this many troops, or a full load of its nation's transports if that is less (Commonwealth 4). After WW2_AI_TF_MAX_WAIT turns it takes another target, and goes with what it has only if there is no other. -->
 	<Define>
 		<DefineName>WW2_AI_TF_TOKYO_TROOPS</DefineName>
