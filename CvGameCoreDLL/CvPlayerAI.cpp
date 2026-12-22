@@ -222,6 +222,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();
 	m_aWW2TaskForces.clear(); // build 24
+	m_mapWW2MetStrength.clear(); // build 31
 	m_iWW2NextTaskForceID = 0;
 	m_iWW2TaskForceTryTurn = -100;
 	m_mapWW2VeteranHome.clear(); // build 25
@@ -13333,6 +13334,21 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iWW2KidoButaiPhase);
 		pStream->Read(&m_iWW2KidoButaiSouthTurn);
 	}
+	// build 31 (flag 4): the defenders' strength its task forces last met at each target
+	m_mapWW2MetStrength.clear();
+	if (uiFlag >= 4)
+	{
+		int iMetCount = 0;
+		pStream->Read(&iMetCount);
+		for (int iMet = 0; iMet < iMetCount; iMet++)
+		{
+			int iMetPlot = -1;
+			int iMetStrength = 0;
+			pStream->Read(&iMetPlot);
+			pStream->Read(&iMetStrength);
+			m_mapWW2MetStrength[iMetPlot] = iMetStrength;
+		}
+	}
 }
 
 
@@ -13344,7 +13360,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 {
 	CvPlayer::write(pStream);	// write base class data first
 
-	uint uiFlag=3; // build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft; build 27: 3 = Kido Butai phase
+	uint uiFlag=4; // build 24: 1 = task forces saved; build 25: 2 = task force flags, veterans, opening draft; build 27: 3 = Kido Butai phase; build 31: 4 = strength met at targets
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iPeaceWeight);
@@ -13461,6 +13477,12 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWW2KidoButaiState);
 	pStream->Write(m_iWW2KidoButaiPhase);	// build 27, flag 3
 	pStream->Write(m_iWW2KidoButaiSouthTurn);
+	pStream->Write((int)m_mapWW2MetStrength.size());	// build 31, flag 4
+	for (std::map<int, int>::const_iterator itMet = m_mapWW2MetStrength.begin(); itMet != m_mapWW2MetStrength.end(); ++itMet)
+	{
+		pStream->Write(itMet->first);
+		pStream->Write(itMet->second);
+	}
 }
 
 

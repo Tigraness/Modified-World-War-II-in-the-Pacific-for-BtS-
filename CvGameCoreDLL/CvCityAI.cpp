@@ -1842,7 +1842,11 @@ void CvCityAI::AI_chooseProduction()
 	{
 		int iWW2WantTransports = GC.getDefineINT("WW2_AI_TF_TOTAL_TRANSPORTS");
 		// build 30: the AI US task forces take 6 transports, so it keeps 2 more for each of its two task forces (20)
-		iWW2WantTransports += std::max(0, GC.getDefineINT("WW2_AI_TF_MAX")) * std::max(0, kPlayer.AI_ww2TaskForceTransports() - GC.getDefineINT("WW2_AI_TF_TRANSPORTS"));
+		// build 31: only the US; the Commonwealth's task forces take 6 too, out of the same 16
+		if (kPlayer.AI_isWW2America())
+		{
+			iWW2WantTransports += std::max(0, GC.getDefineINT("WW2_AI_TF_MAX")) * std::max(0, kPlayer.AI_ww2TaskForceTransports() - GC.getDefineINT("WW2_AI_TF_TRANSPORTS"));
+		}
 		int iWW2HaveTransports = kPlayer.AI_totalUnitAIs(UNITAI_ASSAULT_SEA);
 		if (iWW2HaveTransports < iWW2WantTransports
 			&& GC.getGameINLINE().getSorenRandNum(100, "WW2 task force transports") < 10 + 5 * (iWW2WantTransports - iWW2HaveTransports))

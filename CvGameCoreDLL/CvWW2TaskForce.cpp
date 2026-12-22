@@ -417,6 +417,78 @@ static int ww2DefenderStrength(const CvPlot* pPlot, TeamTypes eTeam)
 	return iStrength;
 }
 
+// build 31: the troops of the other task forces of this nation and its team (USA, Commonwealth and Dutch are one) on
+// their way to or at a target. bThere: only those that have bombarded it long enough to land as well.
+// pbSailing (may be NULL): one of them is still on its way.
+static int ww2PartnerStrength(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, int iTargetPlot, bool bThere, bool* pbSailing)
+{
+	int iStrength = 0;
+	if (pbSailing != NULL)
+	{
+		*pbSailing = false;
+	}
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		const CvPlayerAI& kAlly = GET_PLAYER((PlayerTypes)iP);
+		if (!kAlly.isAlive() || kAlly.getTeam() != kPlayer.getTeam())
+		{
+			continue;
+		}
+		for (int i = 0; i < kAlly.AI_ww2NumTaskForces(); i++)
+		{
+			const CvWW2TaskForce* pOther = kAlly.AI_ww2TaskForceAt(i);
+			if (pOther == NULL || pOther == &kTF || pOther->iTargetPlot < 0 || pOther->iTargetPlot != iTargetPlot || pOther->iState == WW2TF_RETURNING)
+			{
+				continue;
+			}
+			if (pOther->iState == WW2TF_SAILING && pbSailing != NULL)
+			{
+				*pbSailing = true;
+			}
+			if (bThere && ((pOther->iState != WW2TF_SOFTENING && pOther->iState != WW2TF_LANDING) || pOther->iSoftenTurns < ww2Define("WW2_AI_TF_SOFTEN_TURNS", 2)))
+			{
+				continue;
+			}
+			iStrength += ww2TroopStrength(kAlly, *pOther);
+		}
+	}
+	return iStrength;
+}
+
+int CvPlayerAI::AI_ww2KnownStrength(const CvPlot* pPlot) const
+{
+	int iStrength = ww2DefenderStrength(pPlot, getTeam());
+	if (iStrength >= 0)
+	{
+		return iStrength;
+	}
+	std::map<int, int>::const_iterator it = m_mapWW2MetStrength.find(ww2PlotIndex(pPlot));
+	return (it != m_mapWW2MetStrength.end()) ? it->second : 0;
+}
+
+void CvPlayerAI::AI_ww2SetMetStrength(int iPlot, int iStrength)
+{
+	if (iStrength > 0)
+	{
+		m_mapWW2MetStrength[iPlot] = iStrength;
+	}
+	else
+	{
+		m_mapWW2MetStrength.erase(iPlot);
+	}
+}
+
+// build 31: a surrender city whose known defenders are too many for one full task force: two may go there together
+static bool ww2NeedsTwoTaskForces(const CvPlayerAI& kPlayer, const CvCity* pCity)
+{
+	if (!ww2IsSurrenderTarget(kPlayer, pCity))
+	{
+		return false;
+	}
+	int iFull = kPlayer.AI_ww2TaskForceTransports() * (kPlayer.AI_isWW2America() ? 2 : 1) * ww2Define("WW2_AI_TF_TROOP_STRENGTH", 3000);
+	return kPlayer.AI_ww2KnownStrength(pCity->plot()) * 100 > iFull * 80;
+}
+
 static bool ww2HasEnemyUnit(const CvPlot* pPlot, PlayerTypes ePlayer)
 
 {
@@ -574,6 +646,12 @@ int CvPlayerAI::AI_ww2TaskForceTransports() const
 	if (AI_isWW2America())
 	{
 		return ww2Define("WW2_AI_TF_TRANSPORTS_US", 6);
+	}
+	if (getID() == 2)
+	{
+		// build 31: the Commonwealth's transports carry one unit each, so 4 of them brought 4 troops to Rangoon (22 Dec
+		// 2026 game) and bombarded it for 10 turns without ever being strong enough to land
+		return ww2Define("WW2_AI_TF_TRANSPORTS_UK", 6);
 	}
 	return ww2Define("WW2_AI_TF_TRANSPORTS", 4);
 }
@@ -1086,9 +1164,17 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				continue;
 			}
 			int iTargetIndex = ww2PlotIndex(pCityPlot);
-			if (std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() || iTargetIndex == iExclude || iTargetIndex == iTokyoSkip)
+			if ((std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() && !ww2NeedsTwoTaskForces(kPlayer, pCity)) // build 31: two together
+				|| iTargetIndex == iExclude || iTargetIndex == iTokyoSkip)
 			{
 				continue; // another task force of ours is on it (build 26: or its defenses just held)
+			}
+			// build 31: from sea, no going on with leftovers to a surrender city known to be too strong for them
+			if (pFrom != NULL && ww2IsSurrenderTarget(kPlayer, pCity)
+				&& (ww2TroopStrength(kPlayer, kTF) + ww2PartnerStrength(kPlayer, kTF, iTargetIndex, false, NULL)) * 100
+					< kPlayer.AI_ww2KnownStrength(pCityPlot) * ww2Define("WW2_AI_TF_NEAR_RATIO", 70))
+			{
+				continue;
 			}
 
 			// enough free ships near this port to form (new task forces only)
@@ -3658,6 +3744,39 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					bMinimum = false;
 					bWaitLimit = false;
 				}
+				// build 31: at Midway (22 Dec 2026 game) 12 to 13 defenders of strength 41840 stood; a US task force came with 6
+				// troops and turned back, a second one sailed there with 4. With the defenders known, it sails only
+				// when its troops, with those of its other task force going there, reach WW2_AI_TF_NEAR_RATIO percent of them;
+				// after WW2_AI_TF_SURRENDER_WAIT turns it takes another target, or lets its ships go to a bigger force.
+				if ((bIdeal || bMinimum || bWaitLimit) && pTarget != NULL && pTarget->getPlotCity() != NULL
+					&& ww2IsSurrenderTarget(*this, pTarget->getPlotCity()))
+				{
+					int iKnown = AI_ww2KnownStrength(pTarget);
+					int iOurs = ww2TroopStrength(*this, kTF) + ww2PartnerStrength(*this, kTF, kTF.iTargetPlot, false, NULL);
+					if (iOurs * 100 < iKnown * ww2Define("WW2_AI_TF_NEAR_RATIO", 70))
+					{
+						CvString szText;
+						szText.Format("too weak for %s (troops %d with its partner's, defenders %d)", ww2CityText(pTarget).GetCString(), iOurs, iKnown);
+						if (iWaited >= ww2Define("WW2_AI_TF_SURRENDER_WAIT", 20)
+							&& ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, kTF.iTargetPlot))
+						{
+							pTarget = ww2Plot(kTF.iTargetPlot);
+							szText += ": takes another target";
+							AI_ww2TaskForceLog(kTF, szText);
+						}
+						else
+						{
+							if (iWaited % 5 == 0)
+							{
+								szText += ": waits for more";
+								AI_ww2TaskForceLog(kTF, szText);
+							}
+							bIdeal = false;
+							bMinimum = false;
+							bWaitLimit = false;
+						}
+					}
+				}
 				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
 				{
 					// build 25b: the Kido Butai sails when every fast transport still afloat is in port and loaded, or
@@ -3935,6 +4054,13 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					int iMin = ww2Define("WW2_AI_TF_SOFTEN_TURNS", 2);
 					int iTroopStr = ww2TroopStrength(*this, kTF);
 					int iDefenderStr = ww2DefenderStrength(pTarget, getTeam());
+					// build 31: remembered for the next sortie; the other task force at the same city counts with this one
+					bool bPartnerComing = false;
+					iTroopStr += ww2PartnerStrength(*this, kTF, kTF.iTargetPlot, true, &bPartnerComing);
+					if (iDefenderStr >= 0)
+					{
+						AI_ww2SetMetStrength(kTF.iTargetPlot, iDefenderStr);
+					}
 					int iRatio = ww2Define("WW2_AI_TF_LANDING_RATIO", 100);
 					bool bStrongEnough = (iDefenderStr < 0 || iTroopStr * 100 >= iDefenderStr * iRatio);
 					// build 30: "brought down" means down to the Fortifications floor (build 13: bombardment cannot take the
@@ -3956,8 +4082,8 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					// (WW2_AI_TF_NEAR_RATIO percent): a full US task force left Kwajalein after 5 turns with
 					// troops 41720 against 47140, while its bombardment and planes were still wearing the defenders down.
 					else if (kTF.iSoftenTurns >= ww2Define("WW2_AI_TF_SOFTEN_MAX", 5)
-						&& (bStrongEnough ? !bDefenseDown : iTroopStr * 100 >= iDefenderStr * ww2Define("WW2_AI_TF_NEAR_RATIO", 70))
-						&& kTF.iSoftenTurns < ww2Define("WW2_AI_TF_SOFTEN_LONG", 10)
+						&& (bPartnerComing || (bStrongEnough ? !bDefenseDown : iTroopStr * 100 >= iDefenderStr * ww2Define("WW2_AI_TF_NEAR_RATIO", 70)))
+						&& kTF.iSoftenTurns < ww2Define("WW2_AI_TF_SOFTEN_LONG", 10) * (bPartnerComing ? 2 : 1) // build 31: the other one is on its way
 						&& !((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && AI_ww2KidoButaiPhase() == 0))
 					{
 						// build 30: troops strong enough and only the defense still up: keep bombarding, up to
