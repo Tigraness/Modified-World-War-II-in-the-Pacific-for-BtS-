@@ -243,6 +243,10 @@
 					<UnitClassType>UNITCLASS_KO_HYOTEKI</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_HELICOPTER</UnitClassType>
+					<UnitType>UNIT_SIKORSKY_R5</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -1539,6 +1543,10 @@
 					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_HELICOPTER</UnitClassType>
+					<UnitType>UNIT_KAYABA_KA1</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2402,6 +2410,10 @@
 					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_HELICOPTER</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2574,6 +2586,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_ZIPPO</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_HELICOPTER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 			</Units>

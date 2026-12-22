@@ -41,5 +41,10 @@
 			<Description>TXT_KEY_UNITCOMBAT_AIR</Description>
 			<Button>,Art/Interface/Buttons/Promotions/Naval_Units.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,6,15</Button>
 		</UnitCombatInfo>
+		<UnitCombatInfo>
+			<Type>UNITCOMBAT_HELICOPTER</Type>
+			<Description>TXT_KEY_UNITCOMBAT_HELICOPTER</Description>
+			<Button>Art/Interface/Buttons/WW2/HelicopterUnits.dds</Button>
+		</UnitCombatInfo>
 	</UnitCombatInfos>
 </Civ4UnitCombatInfos>
