@@ -813,6 +813,12 @@ CvCity* CvPlayerAI::AI_ww2HoldCity() const
 	int iTurn = GC.getGameINLINE().getGameTurn();
 	int iTurns = ww2Define("WW2_AI_VC_HOLD_TURNS", 10);
 	int iUnits = ww2Define("WW2_AI_VC_HOLD_UNITS", 12);
+	if (AI_ww2IsJapanAI())
+	{
+		// at 12 AI Japan flew a unit a turn to Midway: 8 to 13 defenders in the build 31 games, 1 to 4 before the rule,
+		// and US landings of 10 troops turned back
+		iUnits = std::min(iUnits, ww2Define("WW2_JAPAN_VC_HOLD_UNITS", 4));
+	}
 	CvCity* pBest = NULL;
 	int iBestAcquired = GC.getGameINLINE().getStartTurn(); // later than the start: a capture, not a map city
 	CvCity* pThin = NULL;
