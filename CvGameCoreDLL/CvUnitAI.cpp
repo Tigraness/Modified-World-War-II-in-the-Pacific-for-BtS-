@@ -22535,6 +22535,29 @@ bool CvUnitAI::AI_ww2Airlift()
 
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 
+	// WWII in the Pacific+ (Tigranes, build 31): an Air Transport city flies one unit a turn for its whole team. In the
+	// 22 Dec 2026 game Commonwealth troops from Canada, moving after the US, took San Francisco's airlift nearly every
+	// turn, so the US flew almost nothing while 40 to 64 of its units waited there. A unit in a teammate's city now
+	// leaves the airlift to the city's AI owner while that owner has a captured city to hold or a front short of troops.
+	if (pSource->getOwnerINLINE() != getOwnerINLINE() && !GET_PLAYER(pSource->getOwnerINLINE()).isHuman())
+	{
+		const CvPlayerAI& kCityOwner = GET_PLAYER(pSource->getOwnerINLINE());
+		if (kCityOwner.AI_ww2HoldCity() != NULL)
+		{
+			return false;
+		}
+		CvCity* pOwnerFront = kCityOwner.AI_ww2TroopFront();
+		if (pOwnerFront != NULL && pOwnerFront != pSource)
+		{
+			int iAssault, iCollateral;
+			countWW2LandingTroops(pOwnerFront->plot(), pSource->getOwnerINLINE(), iAssault, iCollateral);
+			if (iAssault < std::max(1, GC.getDefineINT("WW2_AI_AIRLIFT_FRONT_CAP")))
+			{
+				return false;
+			}
+		}
+	}
+
 	// build 31: a victory city just captured gets every airlift; units already in it stay (see AI_ww2HoldCity)
 	CvCity* pHoldCity = kOwner.AI_ww2HoldCity();
 	if (pHoldCity != NULL)
