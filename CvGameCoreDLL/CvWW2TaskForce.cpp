@@ -3534,6 +3534,23 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					}
 				}
 
+				// build 31: a force with no transport at all, not even one on its way, cannot land anywhere. It used to sit
+				// 31 turns in port; now it lets its ships go after WW2_AI_TF_MAX_WAIT turns.
+				if (iWaited >= ww2Define("WW2_AI_TF_MAX_WAIT", 15) && !(kTF.iFlags & (WW2TF_FLAG_COMBINED | WW2TF_FLAG_KIDO_BUTAI)))
+				{
+					WW2TaskForceCount kAll;
+					ww2CountTaskForce(*this, kTF, NULL, kAll);
+					if (kAll.aiClass[WW2SHIP_TRANSPORT] == 0)
+					{
+						CvString szText;
+						szText.Format("no transport after %d turns (%s), disbanded", iWaited, ww2CountText(kAll).GetCString());
+						AI_ww2TaskForceLog(kTF, szText);
+						m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+						iIndex--;
+						continue;
+					}
+				}
+
 				// build 27: not the Combined Fleet. Build 26 disbanded it here on turn 54 in 5 of 5 games, which the
 				// "stays together" rules above were meant to prevent.
 				if (iWaited > 3 * iFormTurns && !(kTF.iFlags & WW2TF_FLAG_COMBINED))
