@@ -1,0 +1,33 @@
+# Which file to look in
+
+## Python (`Assets/Python`)
+| File | What it does |
+|---|---|
+| `CvWWIIEventManager.py` | Start-up and Japan's scripted opening (`onGameStart`, `ww2JapanOpening`), each turn (`onBeginGameTurn`: victory check, Quit India), Singapore, Java, Myitkyina and Manila surrenders, Burma army, Indian independence, Soviet handover, autorun code, log lines |
+| `EntryPoints/CvRandomEventInterface.PY` | Every scripted event: `canTrigger...`, `apply...`, `getHelp...`. The mod's part starts at `canTriggerAtomTest` |
+| `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime |
+| `CvGameUtils.py` | Score (victory cities), hover texts |
+| `WW2CityClaims.py` | Forts and radar stations follow a city handed over by Python |
+| `UnitNames.py`, `CivSpecificNameUtils.py` | Historical names |
+| `CvMainInterface.py`, `CvTechChooser.py`, `WW2TechIcons.py` | Screens |
+
+## DLL (`CvGameCoreDLL`, search for "WW2")
+| File | What it does |
+|---|---|
+| `CvWW2TaskForce.cpp` | AI task forces, Kido Butai, Yamato, Midway; the plan is in the comment at the top |
+| `CvUnit.cpp` | Bombing missions, bombard, mines, forts, Fukkaku, supply, one-shot sinking |
+| `CvUnitAI.cpp` | What single units do: transports, airlifts, shuttles, raiders |
+| `CvPlayerAI.cpp` | Targets, research, production, diplomacy, Doolittle, land campaigns |
+| `CvCityAI.cpp` | What cities build and draft |
+| `CvWW2Plague.cpp` | PX Sakusen and plague |
+| `CvGameCoreUtils.cpp` | `getWW2Define` (reads the settings), logging helpers |
+
+## XML
+`GlobalDefinesAlt.xml` holds the settings, each with a comment. Text: `Civ4GameText_WW2*.xml`; the event calendar is
+`Civ4GameText_WW2_EventsPedia.xml`.
+
+## Logs (`My Games\Beyond the Sword\Logs`, logging on in the ini)
+Start with the run's `summary.md`. Then: `WW2_TaskForce` (fleets, Midway), `WW2_JapanOpening` (Manila, opening),
+`WW2_LandCampaign` (Burma, New Guinea), `WW2_Transports`, `WW2_Airlifts`, `WW2_Captures`, `WW2_Objectives` (victory
+cities by turn), `WW2_Nuclear`, `WW2_Doolittle`, `WW2_Diplomacy`, `WW2_Paranoid` (Stalin), `WW2_Raiders`, `WW2_Mines`,
+`WW2_Fukkaku`, `WW2_MacArthur`, `WW2_IdleStacks`, `WW2_Loops` (loop guard), `PythonDbg` (events, economy, surrender, game over).
