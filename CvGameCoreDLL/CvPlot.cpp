@@ -437,6 +437,24 @@ void CvPlot::doImprovement()
 					{
 						if (GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(getImprovementType()).getImprovementBonusDiscoverRand(iI), "Bonus Discovery") == 0)
 						{
+							// WWII in the Pacific+ (Tigranes, build 31): a mine strikes Uranium far less often. Every worked mine
+							// without a resource rolls 1 in 10000 each turn; Japan starts with 37 of them, so over 194 turns it found
+							// Uranium in about every other game. The random generator can't roll above 65535, so Uranium needs a second
+							// roll, 1 in WW2_URANIUM_DISCOVERY_RARITY. Every new resource goes to WW2_Discoveries.log.
+							bool bWW2Uranium = (iI == GC.getInfoTypeForString("BONUS_URANIUM", true));
+							int iWW2Rarity = GC.getDefineINT("WW2_URANIUM_DISCOVERY_RARITY");
+							bool bWW2Refused = (bWW2Uranium && iWW2Rarity > 1 && GC.getGameINLINE().getSorenRandNum(iWW2Rarity, "Uranium Discovery") != 0);
+							CvCity* pWW2City = GC.getMapINLINE().findCity(getX_INLINE(), getY_INLINE(), getOwnerINLINE(), NO_TEAM, false);
+							CvString szWW2Line;
+							szWW2Line.Format("turn %d: player %d %s %s at %d,%d near %S\n", GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(),
+								bWW2Refused ? "would have found (second roll failed)" : "discovers", GC.getBonusInfo((BonusTypes)iI).getType(),
+								getX_INLINE(), getY_INLINE(), (pWW2City != NULL) ? pWW2City->getName().GetCString() : L"no city");
+							gDLL->logMsg("WW2_Discoveries.log", szWW2Line);
+							if (bWW2Refused)
+							{
+								continue;
+							}
+
 							setBonusType((BonusTypes)iI);
 
 							pCity = GC.getMapINLINE().findCity(getX_INLINE(), getY_INLINE(), getOwnerINLINE(), NO_TEAM, false);
