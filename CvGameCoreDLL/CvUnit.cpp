@@ -3993,6 +3993,14 @@ bool CvUnit::canUnload() const
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32; Tigran, 22 Dec: "yes" to blocking it): a Fukkaku Garrison gets off a
+	// transport only in a city of its team. canMoveInto stops it from walking off elsewhere, but a helicopter could set
+	// it down on the open tile under it, and from there it was free to walk.
+	if (isWW2FukkakuUnit(getUnitType()) && !(kPlot.isCity() && kPlot.getTeam() == getTeam()))
+	{
+		return false;
+	}
+
 	if (!kPlot.isValidDomainForLocation(*this))
 	{
 		return false;
