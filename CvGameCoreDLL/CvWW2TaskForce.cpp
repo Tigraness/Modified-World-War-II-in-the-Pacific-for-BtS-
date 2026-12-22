@@ -231,6 +231,23 @@ static int ww2DefinePlot(const char* szName)
 	return (pPlot != NULL) ? ww2PlotIndex(pPlot) : -1;
 }
 
+// build 31: a setting of the Commonwealth's land front 0 (Burma) or 1 (New Guinea)
+static int ww2FrontDefine(int iFront, const char* szName, int iDefault)
+{
+	CvString szDefine;
+	szDefine.Format("WW2_AI_%s_%s", (iFront == 0) ? "BURMA" : "GUINEA", szName);
+	return ww2Define(szDefine.GetCString(), iDefault);
+}
+
+// build 31: city number iCity of the front's chain, in the order they are taken; NULL after the last
+static CvPlot* ww2FrontPlot(int iFront, int iCity)
+{
+	CvString szDefine;
+	szDefine.Format("WW2_AI_%s_CITY_%d", (iFront == 0) ? "BURMA" : "GUINEA", iCity + 1);
+	int iPlot = ww2DefinePlot(szDefine.GetCString());
+	return (iPlot >= 0) ? GC.getMapINLINE().plotByIndexINLINE(iPlot) : NULL;
+}
+
 // counts of a task force's ships in one place (pAt NULL: anywhere)
 struct WW2TaskForceCount
 {
@@ -863,7 +880,7 @@ static int ww2LandFrontDistance(const CvPlot* pPlot, TeamTypes eTeam)
 // WWII in the Pacific+ (Tigranes, build 31; Tigran: "rally points for units must be the airlift city of course. One
 // time I saw Tokyo with 3 units and Sapporo with like 30"). The nearest Air Transport city of its team on the unit's
 // land, where idle troops gather. NULL while a land war is on there, and where the walk would lead away from the enemy
-// (Vladivostok to Omsk, Kunming to Dinjan). A teammate's city counts (Vancouver's troops use San Francisco), not a
+// (Vladivostok to Omsk, Kunming to Dinjan). Its own city first, else a teammate's, not a
 // human teammate's.
 CvCity* CvPlayerAI::AI_ww2AirliftCityFor(const CvUnit* pUnit) const
 {
@@ -889,6 +906,10 @@ CvCity* CvPlayerAI::AI_ww2AirliftCityFor(const CvUnit* pUnit) const
 				continue;
 			}
 			int iDistance = plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			if (iPlayer != getID())
+			{
+				iDistance += 1000; // its own airlift first
+			}
 			if (iDistance < iBestDistance)
 			{
 				iBestDistance = iDistance;
@@ -907,6 +928,15 @@ CvCity* CvPlayerAI::AI_ww2AirliftCityFor(const CvUnit* pUnit) const
 // (Port Moresby), then (US) the build 21 front port
 CvCity* CvPlayerAI::AI_ww2TroopFront() const
 {
+	// build 31: the Commonwealth's armies in Burma, then New Guinea, first, until they are complete
+	for (int iFront = 0; iFront < 2; iFront++)
+	{
+		CvCity* pBase = AI_ww2FrontBase(iFront);
+		if (pBase != NULL && !pBase->isAirliftTargeted() && AI_ww2FrontTroops(iFront, NULL, false) < ww2FrontDefine(iFront, "ARMY", 16))
+		{
+			return pBase;
+		}
+	}
 	CvCity* pPort = AI_ww2TaskForceTroopPort();
 	if (pPort != NULL)
 	{
@@ -1277,6 +1307,19 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			if (ww2IsSurrenderTarget(kPlayer, pCity))
 			{
 				iScore += ww2Define("WW2_AI_TF_SURRENDER_SCORE", 900);
+			}
+			// build 31 (Tigran: "New Guinea and Burma must be the main Commonwealth preoccupation"): its fleets go there first
+			if (kPlayer.getID() == 2)
+			{
+				bool bFrontCity = false;
+				for (int iCity = 0; iCity < 8 && !bFrontCity; iCity++)
+				{
+					bFrontCity = (ww2FrontPlot(0, iCity) == pCityPlot || ww2FrontPlot(1, iCity) == pCityPlot);
+				}
+				if (bFrontCity)
+				{
+					iScore += ww2Define("WW2_AI_TF_UK_FRONT_SCORE", 800);
+				}
 			}
 			// build 31: Japan's last carriers and battleships often sit in port; taking the city takes them too
 			if (kEnemy.getID() == 0 && GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN") > 0
@@ -6462,4 +6505,679 @@ int CvPlayerAI::AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore)
 		return 1;
 	}
 	return (pTF != NULL && pTF->iState == WW2TF_FORMING && ww2MacArthurTaskForceOK(*this, *pTF)) ? 1 : 0;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 31): the Commonwealth's land campaigns, task forces on land. Tigran: "One simple thing about
+// Rangoon will be to take it by land, given Indian resources of Commonwealth ... you could create a land "Task Force"
+// and simulate Burma campaign." In five AI-only games Rangoon fell between turns 122 and 148, always from the sea: the
+// Commonwealth's objective was Rangoon all game, but it never had an army in India.
+// AI Commonwealth (player 2) only, from WW2_AI_BURMA_FIRST_TURN, while Japan or another enemy holds a city of the chain
+// Calcutta - Akyab - Rangoon (WW2_AI_BURMA_CITY_1 to 3):
+// - the same rules serve New Guinea (front 1: Port Moresby - Lae - Wewak - Hollandia; Tigran: "New Guinea and Burma must
+//   be the main Commonwealth preoccupation"), fed from Australia by the airfields of Weipa (ww2JumpToCity).
+// - target: the first enemy city of the chain; base: the own city nearest to it on the same land.
+// - attack troops, guns and reserves in own cities within WW2_AI_BURMA_RANGE of the base walk to the base; every city
+//   keeps 2 defenders. Its airlifts go there too (AI_ww2TroopFront), and its cities there train for it (CvCityAI).
+// - at the base they wait until WW2_AI_BURMA_TROOPS are there with WW2_AI_BURMA_RATIO % of the known defenders'
+//   strength (WW2_AI_BURMA_ALWAYS troops always go), then march as one stack to the best tile next to the target.
+// - next to it they bombard, then attack; too weak, they walk back to the base.
+// Every decision pushes a mission or leaves the unit to the old rules, so the group loop cannot spin.
+// Cost: nothing for other nations; for the Commonwealth a pass over its cities per land attack unit.
+// ------------------------------------------------------------------------------------------------------------------
+
+static bool ww2IsFrontTroop(const CvUnit* pUnit)
+{
+	return ww2IsRallyTroop(pUnit) || (pUnit->getDomainType() == DOMAIN_LAND && pUnit->canFight() && pUnit->AI_getUnitAIType() == UNITAI_RESERVE);
+}
+
+CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
+{
+	if (getID() != 2 || isHuman() || !isAlive() || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "FIRST_TURN", 34))
+	{
+		return NULL;
+	}
+	for (int i = 0; i < 8; i++)
+	{
+		CvPlot* pPlot = ww2FrontPlot(iFront, i);
+		if (pPlot != NULL && pPlot->getPlotCity() != NULL && atWar(pPlot->getTeam(), getTeam()))
+		{
+			return pPlot;
+		}
+	}
+	return NULL;
+}
+
+CvCity* CvPlayerAI::AI_ww2FrontBase(int iFront) const
+{
+	CvPlot* pTarget = AI_ww2FrontTarget(iFront);
+	if (pTarget == NULL)
+	{
+		return NULL;
+	}
+	CvPlot* pFirst = ww2FrontPlot(iFront, 0);
+	CvCity* pBest = NULL;
+	int iBest = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->getArea() != pTarget->getArea())
+		{
+			continue;
+		}
+		// Calcutta (railroads, factories) or Port Moresby before another city at the same distance
+		int iDistance = 2 * plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		if (pLoopCity->plot() == pFirst)
+		{
+			iDistance -= 3;
+		}
+		if (iDistance < iBest)
+		{
+			iBest = iDistance;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
+static bool ww2InFrontRange(const CvPlot* pPlot, const CvCity* pBase, int iFront)
+{
+	return pBase != NULL && pPlot->getArea() == pBase->getArea()
+		&& plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pBase->getX_INLINE(), pBase->getY_INLINE()) <= ww2FrontDefine(iFront, "RANGE", 24);
+}
+
+CvCity* CvPlayerAI::AI_ww2FerryPort() const
+{
+	if (getID() != 2 || isHuman())
+	{
+		return NULL;
+	}
+	CvPlot* pPlot = ww2Plot(ww2DefinePlot("WW2_AI_FERRY_FROM"));
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	return (pCity != NULL && pCity->getOwnerINLINE() == getID()) ? pCity : NULL;
+}
+
+// Port Moresby, or the next own city of New Guinea when it is lost; NULL when all are lost
+CvCity* CvPlayerAI::AI_ww2FerryDestination() const
+{
+	for (int i = 0; i < 8; i++)
+	{
+		CvPlot* pPlot = ww2FrontPlot(1, i);
+		if (pPlot != NULL && pPlot->getPlotCity() != NULL && pPlot->getOwnerINLINE() == getID())
+		{
+			return pPlot->getPlotCity();
+		}
+	}
+	return NULL;
+}
+
+int CvPlayerAI::AI_ww2FrontOfCity(const CvCity* pCity) const
+{
+	if (getID() != 2 || isHuman())
+	{
+		return -1;
+	}
+	for (int iFront = 0; iFront < 2; iFront++)
+	{
+		if (ww2InFrontRange(pCity->plot(), AI_ww2FrontBase(iFront), iFront))
+		{
+			return iFront;
+		}
+	}
+	// Australia feeds New Guinea through the ferry, or the fleet at Weipa when New Guinea is lost
+	CvCity* pFerry = AI_ww2FerryPort();
+	return (pFerry != NULL && pFerry->getArea() == pCity->getArea() && AI_ww2FrontTarget(1) != NULL) ? 1 : -1;
+}
+
+// bFeeders: New Guinea's troops waiting in Australia count too
+int CvPlayerAI::AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const
+{
+	int iTroops = 0;
+	int iGuns = 0;
+	CvCity* pBase = AI_ww2FrontBase(iFront);
+	CvCity* pFerry = (bFeeders && iFront == 1) ? AI_ww2FerryPort() : NULL;
+	if (pBase != NULL || pFerry != NULL)
+	{
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (!pLoopUnit->isCargo() && ww2IsFrontTroop(pLoopUnit)
+				&& (ww2InFrontRange(pLoopUnit->plot(), pBase, iFront) || (pFerry != NULL && pLoopUnit->getArea() == pFerry->getArea())))
+			{
+				iTroops++;
+				if (pLoopUnit->AI_getUnitAIType() == UNITAI_COLLATERAL)
+				{
+					iGuns++;
+				}
+			}
+		}
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			UnitAITypes eAI = pLoopCity->isProductionUnit() ? pLoopCity->getProductionUnitAI() : NO_UNITAI;
+			if ((eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER || eAI == UNITAI_COLLATERAL)
+				&& (ww2InFrontRange(pLoopCity->plot(), pBase, iFront) || (pFerry != NULL && pLoopCity->getArea() == pFerry->getArea())))
+			{
+				iTroops++;
+				if (eAI == UNITAI_COLLATERAL)
+				{
+					iGuns++;
+				}
+			}
+		}
+	}
+	if (piGuns != NULL)
+	{
+		*piGuns = iGuns;
+	}
+	return iTroops;
+}
+
+// WWII in the Pacific+ (Tigranes, build 31): the computer Commonwealth uses the Air Transport of Weipa
+// (CvUnit::getDropRange) by the same paradrop rules as everyone. Tigran: "we can simply assign paradrop ability to Air
+// Transport building and place one for Commonwealth in Weipa". The city keeps 2 defenders.
+// Port Moresby or another city of New Guinea is held: one unit at a time while the army there is short.
+static bool ww2JumpToCity(CvUnitAI* pUnit, CvCity* pTo)
+{
+	if (pUnit->plot()->getNumDefenders(pUnit->getOwnerINLINE()) <= 2 || !pUnit->canParadropAt(pUnit->plot(), pTo->getX_INLINE(), pTo->getY_INLINE()))
+	{
+		return false;
+	}
+	CvString szLine;
+	szLine.Format("turn %d: %S jumps from %s to %s\n", GC.getGameINLINE().getGameTurn(), CvWString(pUnit->getName()).GetCString(),
+		ww2CityText(pUnit->plot()).GetCString(), ww2CityText(pTo->plot()).GetCString());
+	gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	pUnit->joinGroup(NULL);
+	return pUnit->paradrop(pTo->getX_INLINE(), pTo->getY_INLINE());
+}
+
+// all of New Guinea is lost: together to a tile next to the target, when strong enough and the tile is in sight
+static bool ww2JumpAssault(CvUnitAI* pUnit, CvPlayerAI& kOwner, CvPlot* pTarget)
+{
+	CvPlot* pFrom = pUnit->plot();
+	PlayerTypes eOwner = pUnit->getOwnerINLINE();
+	if (!pUnit->canParadrop(pFrom))
+	{
+		return false;
+	}
+	int iSpare = pFrom->getNumDefenders(eOwner) - 2;
+	int iStrength = 0;
+	std::vector<int> aiArmy;
+	CLLNode<IDInfo>* pNode = pFrom->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pFrom->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == eOwner && !pLoopUnit->isCargo() && ww2IsFrontTroop(pLoopUnit)
+			&& pLoopUnit->getDamage() < 40 && pLoopUnit->canParadrop(pFrom) && (int)aiArmy.size() < iSpare)
+		{
+			aiArmy.push_back(pLoopUnit->getID());
+			iStrength += pLoopUnit->currCombatStr(NULL, NULL);
+		}
+	}
+	int iKnown = kOwner.AI_ww2KnownStrength(pTarget);
+	if ((int)aiArmy.size() < ww2FrontDefine(1, "TROOPS", 6) || iStrength * 100 < iKnown * ww2FrontDefine(1, "RATIO", 110))
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
+	int iBest = MIN_INT;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		if (pLoopPlot == NULL || pLoopPlot->isWater() || pLoopPlot->isCity() || !pUnit->canParadropAt(pFrom, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+		{
+			continue;
+		}
+		int iScore = pLoopPlot->defenseModifier(pUnit->getTeam(), false) - (pLoopPlot->isRiverCrossing(directionXY(pLoopPlot, pTarget)) ? 40 : 0);
+		if (iScore > iBest)
+		{
+			iBest = iScore;
+			pBestPlot = pLoopPlot;
+		}
+	}
+	// a fighter on intercept duty reaches every jump and costs a unit half its health on average: under fighters that
+	// this nation can see, the army has to be twice as strong
+	CvUnit* pFighter = (pBestPlot != NULL) ? pUnit->bestInterceptor(pBestPlot) : NULL;
+	bool bFighters = (pFighter != NULL && pFighter->plot()->isVisible(pUnit->getTeam(), false));
+	if (bFighters && iStrength * 100 < 2 * iKnown * ww2FrontDefine(1, "RATIO", 110))
+	{
+		pBestPlot = NULL;
+	}
+	CvString szLine;
+	szLine.Format("turn %d: %d units at %s, strength %d against %d known at %s: %s\n", GC.getGameINLINE().getGameTurn(), (int)aiArmy.size(),
+		ww2CityText(pFrom).GetCString(), iStrength, iKnown, ww2CityText(pTarget).GetCString(), (pBestPlot != NULL) ? "JUMP" : (bFighters ? "enemy fighters, wait" : "no landing tile in sight"));
+	gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	for (size_t i = 0; i < aiArmy.size(); i++)
+	{
+		CvUnit* pLoopUnit = kOwner.getUnit(aiArmy[i]);
+		if (pLoopUnit != NULL)
+		{
+			pLoopUnit->joinGroup(NULL);
+			pLoopUnit->paradrop(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		}
+	}
+	// one stack on the ground (a plane may have been shot down)
+	CvSelectionGroup* pGroup = NULL;
+	for (size_t i = 0; i < aiArmy.size(); i++)
+	{
+		CvUnit* pLoopUnit = kOwner.getUnit(aiArmy[i]);
+		if (pLoopUnit == NULL || pLoopUnit->isDelayedDeath() || pLoopUnit->plot() != pBestPlot)
+		{
+			continue;
+		}
+		if (pGroup == NULL)
+		{
+			pGroup = pLoopUnit->getGroup();
+		}
+		else
+		{
+			pLoopUnit->joinGroup(pGroup);
+		}
+	}
+	if (pGroup != NULL)
+	{
+		pGroup->pushMission(MISSION_SKIP);
+	}
+	return true;
+}
+
+// this nation's troops already on the tiles next to the target
+static int ww2FrontSiege(const CvPlot* pTarget, PlayerTypes ePlayer, const CvPlot* pNotHere, int* piStrength, int* piGuns)
+{
+	*piGuns = 0;
+	int iCount = 0;
+	*piStrength = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		if (pLoopPlot == NULL || pLoopPlot == pNotHere || pLoopPlot->isWater())
+		{
+			continue;
+		}
+		CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pLoopPlot->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == ePlayer && ww2IsFrontTroop(pLoopUnit))
+			{
+				iCount++;
+				*piGuns += (pLoopUnit->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
+				*piStrength += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+	return iCount;
+}
+
+bool CvUnitAI::AI_ww2LandCampaignMove()
+{
+	if (getOwnerINLINE() != (PlayerTypes)2 || isHuman() || isCargo() || !ww2IsFrontTroop(this))
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iPathTurns = 0;
+	CvCity* pHere = plot()->getPlotCity();
+	bool bOwnCity = (pHere != NULL && pHere->getOwnerINLINE() == getOwnerINLINE());
+	CvPlot* pTarget = NULL;
+	CvCity* pBase = NULL;
+	int iFront = 0;
+	for (; iFront < 2; iFront++)
+	{
+		pTarget = kOwner.AI_ww2FrontTarget(iFront);
+		pBase = (pTarget != NULL) ? kOwner.AI_ww2FrontBase(iFront) : NULL;
+		if (ww2InFrontRange(plot(), pBase, iFront))
+		{
+			break;
+		}
+		pBase = NULL;
+	}
+	if (pBase == NULL)
+	{
+		// Australia: to Weipa, and over to New Guinea while the army there is short
+		CvCity* pFerry = kOwner.AI_ww2FerryPort();
+		if (!bOwnCity && pTarget != NULL && pTarget->getArea() == getArea() && getGroup()->getNumUnits() >= 3
+			&& plotDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) <= 1)
+		{
+			iFront = 1; // landed next to the target with no city left on the island: attack below
+		}
+		else if (!bOwnCity || pFerry == NULL || pFerry->getArea() != getArea() || kOwner.AI_ww2FrontTarget(1) == NULL)
+		{
+			return false;
+		}
+		else
+		{
+		// the base next to the fighting first (Lae once it is ours, "major staging ground as in real life"), else Port Moresby
+		CvCity* pTo = kOwner.AI_ww2FrontBase(1);
+		if (pTo == NULL || !canParadropAt(plot(), pTo->getX_INLINE(), pTo->getY_INLINE()))
+		{
+			pTo = kOwner.AI_ww2FerryDestination();
+		}
+		if (pHere == pFerry)
+		{
+			if (pTo == NULL)
+			{
+				return ww2JumpAssault(this, kOwner, pTarget); // or the fleet takes them
+			}
+			if (kOwner.AI_ww2FrontTroops(1, NULL, false) >= ww2FrontDefine(1, "ARMY", 16))
+			{
+				return false; // for the fleet
+			}
+			if (!hasMoved() && ww2JumpToCity(this, pTo))
+			{
+				return true;
+			}
+			if (plot()->getNumDefenders(getOwnerINLINE()) > 2 && !hasMoved())
+			{
+				return false; // no airfields here: the old rules
+			}
+			getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
+			return true;
+		}
+		if (kOwner.AI_ww2TaskForceTroopPort() == pHere || kOwner.AI_ww2HoldCity() == pHere
+			|| ww2IdleLandingTroops(pFerry->plot(), getOwnerINLINE()) >= ww2FrontDefine(1, "ARMY", 16)
+			|| plot()->getNumDefenders(getOwnerINLINE()) <= 2 || kOwner.AI_getPlotDanger(plot(), 2, false) > 0
+			|| !generatePath(pFerry->plot(), 0, true, &iPathTurns) || iPathTurns > 20)
+		{
+			return false;
+		}
+		if (getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+		}
+		getGroup()->pushMission(MISSION_MOVE_TO, pFerry->getX_INLINE(), pFerry->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pFerry->plot());
+		return true;
+		}
+	}
+	int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	int iGroup = getGroup()->getNumUnits();
+	int iKnown = kOwner.AI_ww2KnownStrength(pTarget);
+	int iRatio = ww2FrontDefine(iFront, "RATIO", 110);
+	int iKeep = ww2FrontDefine(iFront, "KEEP", 2); // defenders that stay in each city
+	CvString szLine;
+
+	// 1. in another own city: walk to the base
+	if (bOwnCity && pHere != pBase)
+	{
+		if (kOwner.AI_ww2HoldCity() == pHere || !pHere->AI_isDefended(0) || kOwner.AI_getPlotDanger(plot(), 2, false) > 0)
+		{
+			return false;
+		}
+		int iSpare = plot()->getNumDefenders(getOwnerINLINE()) - iKeep;
+		if (iSpare <= 0 && iFront == 1)
+		{
+			// New Guinea's garrison stays off the ships (Port Moresby fell in every game)
+			if (AI_anyAttack(1, 75))
+			{
+				return true;
+			}
+			getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
+			return true;
+		}
+		if (iSpare <= 0 || !generatePath(pBase->plot(), 0, true, &iPathTurns) || iPathTurns > 15)
+		{
+			return false;
+		}
+		bool bWhole = (iGroup <= iSpare);
+		CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+		while (pNode != NULL && bWhole)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = getGroup()->nextUnitNode(pNode);
+			bWhole = (pLoopUnit != NULL && ww2IsFrontTroop(pLoopUnit));
+		}
+		if (!bWhole && iGroup > 1)
+		{
+			joinGroup(NULL);
+			iGroup = 1;
+		}
+		szLine.Format("turn %d: %d unit(s), first %S, walk from %s to %s, %d turns\n", iTurn, iGroup, CvWString(getName()).GetCString(),
+			ww2CityText(plot()).GetCString(), ww2CityText(pBase->plot()).GetCString(), iPathTurns);
+		gDLL->logMsg("WW2_LandCampaign.log", szLine);
+		getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
+		return true;
+	}
+
+	// 2. next to the target: bombard, attack, wait for the guns, or go back
+	if (!bOwnCity && iDistance <= 1)
+	{
+		if (iGroup < 3)
+		{
+			return false;
+		}
+		if (pTarget->isVisible(getTeam(), false))
+		{
+			kOwner.AI_ww2SetMetStrength(ww2PlotIndex(pTarget), iKnown);
+		}
+		int iCompare = getGroup()->AI_compareStacks(pTarget, true);
+		int iOdds = getGroup()->AI_attackOdds(pTarget, true);
+		int iDefense = pTarget->getPlotCity()->getDefenseModifier(false);
+		int iGuns = 0;
+		for (CLLNode<IDInfo>* pGunNode = getGroup()->headUnitNode(); pGunNode != NULL; pGunNode = getGroup()->nextUnitNode(pGunNode))
+		{
+			CvUnit* pGun = ::getUnit(pGunNode->m_data);
+			iGuns += (pGun != NULL && pGun->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
+		}
+		szLine.Format("turn %d: %d units (%d guns) next to %s, defenses %d, our strength %d percent of theirs, best odds %d\n", iTurn, iGroup, iGuns,
+			ww2CityText(pTarget).GetCString(), iDefense, iCompare, iOdds);
+		gDLL->logMsg("WW2_LandCampaign.log", szLine);
+		// AI_bombardCity asks only the unit that leads the group, and infantry led: in the next game five guns stood beside
+		// Rangoon for seven turns without a shot. Any gun that can still lower the defenses fires now; the rest of the
+		// army keeps its moves and may storm in the same turn.
+		CvCity* pWalls = pTarget->getPlotCity();
+		if (iOdds < 95 && pWalls->isBombardable(this))
+		{
+			for (CLLNode<IDInfo>* pGunNode = getGroup()->headUnitNode(); pGunNode != NULL; pGunNode = getGroup()->nextUnitNode(pGunNode))
+			{
+				CvUnit* pGun = ::getUnit(pGunNode->m_data);
+				if (pGun != NULL && pGun->canMove() && pGun->canBombard(plot()) && pGun->bombardTarget(plot()) == pWalls)
+				{
+					getGroup()->pushMission(MISSION_BOMBARD);
+					return true;
+				}
+			}
+		}
+		// In the 22 Dec 2026 game three armies (12, 9 and 18 units) were thrown away on Rangoon's walls: AI_bombardCity returns
+		// false after a ranged bombardment, so they stormed in the same turn, at 65% defenses. Now the guns first bring the
+		// defenses down to WW2_AI_LAND_STORM_DEFENSE, and an army without guns storms only a city it clearly outmatches.
+		int iAttack = ww2FrontDefine(iFront, "ATTACK", 150);
+		// Fortifications keep half their defense however long the guns fire: waiting longer only lets Japan reinforce, so
+		// with the walls that low the army storms at the odds it marched with (WW2_AI_LAND_STORM_RATIO).
+		bool bWallsDown = (iDefense <= std::max(ww2Define("WW2_AI_LAND_STORM_DEFENSE", 30), pWalls->getBuildingDefenseFloor() + ww2Define("WW2_AI_TF_FLOOR_MARGIN", 5)));
+		if (bWallsDown && iGuns > 0)
+		{
+			iAttack = std::min(iAttack, ww2Define("WW2_AI_LAND_STORM_RATIO", 110));
+		}
+		if ((bWallsDown || iGuns == 0 || iOdds >= 90) && AI_stackAttackCity(1, iAttack, true))
+		{
+			return true;
+		}
+		if (AI_anyAttack(1, 75))
+		{
+			return true;
+		}
+		if ((iCompare < 60 || (iGuns == 0 && iCompare < iAttack)) && pBase != NULL && generatePath(pBase->plot(), 0, true, &iPathTurns) && iPathTurns <= 6)
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// 3. in the field, or at the base: how many can march
+	int iSiegeStrength = 0;
+	int iGuns = 0;
+	int iSiege = ww2FrontSiege(pTarget, getOwnerINLINE(), plot(), &iSiegeStrength, &iGuns);
+	int iStrength = iSiegeStrength;
+	std::vector<CvUnit*> apArmy;
+	if (bOwnCity)
+	{
+		if (AI_anyAttack(1, 75))
+		{
+			return true;
+		}
+		int iTroops = 0;
+		apArmy.push_back(this);
+		CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->isCargo() || !ww2IsFrontTroop(pLoopUnit))
+			{
+				continue;
+			}
+			iTroops++;
+			if (pLoopUnit != this && pLoopUnit->canMove() && pLoopUnit->getDamage() < 40)
+			{
+				apArmy.push_back(pLoopUnit);
+			}
+		}
+		// the garrison stays in the city
+		int iStay = std::max(0, iKeep - (plot()->getNumDefenders(getOwnerINLINE()) - iTroops)) - (iTroops - (int)apArmy.size());
+		while (iStay > 0 && apArmy.size() > 1)
+		{
+			apArmy.pop_back();
+			iStay--;
+		}
+		for (size_t i = 0; i < apArmy.size(); i++)
+		{
+			iStrength += apArmy[i]->currCombatStr(NULL, NULL);
+		}
+	}
+	else
+	{
+		if (iGroup < 4)
+		{
+			// landed from ships, a fort garrison or stragglers: the old rules near the target, else back to the army
+			if (iDistance <= 2 || AI_getUnitAIType() == UNITAI_RESERVE || plotDistance(getX_INLINE(), getY_INLINE(), pBase->getX_INLINE(), pBase->getY_INLINE()) > 8)
+			{
+				return false;
+			}
+			if (AI_anyAttack(1, 75))
+			{
+				return true;
+			}
+			if (!generatePath(pBase->plot(), 0, true, &iPathTurns) || iPathTurns > 8)
+			{
+				return false;
+			}
+			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
+			return true;
+		}
+		CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = getGroup()->nextUnitNode(pNode);
+			if (pLoopUnit != NULL)
+			{
+				apArmy.push_back(pLoopUnit);
+				iStrength += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+
+	int iMarch = (int)apArmy.size();
+	int iAll = iMarch + iSiege;
+	for (size_t i = 0; i < apArmy.size(); i++)
+	{
+		iGuns += (apArmy[i]->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
+	}
+	if (iKnown <= 0)
+	{
+		iKnown = ww2Define("WW2_AI_LAND_UNSEEN_STRENGTH", 12000); // nobody has seen the garrison: it is not empty
+	}
+	bool bGo;
+	if (bOwnCity)
+	{
+		bGo = getDamage() < 40 && iMarch >= 2 && (iGuns >= ww2Define("WW2_AI_LAND_GUNS", 3) || iStrength >= iKnown * 3) && (iAll >= ww2FrontDefine(iFront, "ALWAYS", 16)
+			|| (iAll >= ww2FrontDefine(iFront, "TROOPS", 8) && iStrength * 100 >= iKnown * iRatio));
+	}
+	else
+	{
+		bGo = iStrength * 100 >= iKnown * iRatio * 7 / 10; // already on the road: it turns back only when much too weak
+	}
+
+	// the tile next to the target: reachable, no enemy on it, soonest, best cover, no river in between
+	CvPlot* pBestPlot = NULL;
+	int iBestScore = MAX_INT;
+	if (bGo)
+	{
+		if (bOwnCity)
+		{
+			// units of this group that stay behind leave it, the others join it
+			std::vector<CvUnit*> apLeave;
+			CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = getGroup()->nextUnitNode(pNode);
+				if (pLoopUnit != NULL && std::find(apArmy.begin(), apArmy.end(), pLoopUnit) == apArmy.end())
+				{
+					apLeave.push_back(pLoopUnit);
+				}
+			}
+			for (size_t i = 0; i < apLeave.size(); i++)
+			{
+				apLeave[i]->joinGroup(NULL);
+			}
+			for (size_t i = 0; i < apArmy.size(); i++)
+			{
+				if (apArmy[i]->getGroup() != getGroup())
+				{
+					apArmy[i]->joinGroup(getGroup());
+				}
+			}
+		}
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+			if (pLoopPlot == NULL || pLoopPlot->isWater() || pLoopPlot->isImpassable() || pLoopPlot->isCity()
+				|| pLoopPlot->getArea() != getArea() || pLoopPlot->isVisibleEnemyUnit(this) || !generatePath(pLoopPlot, 0, true, &iPathTurns))
+			{
+				continue;
+			}
+			int iScore = 100 * iPathTurns - pLoopPlot->defenseModifier(getTeam(), false);
+			if (pLoopPlot->isRiverCrossing(directionXY(pLoopPlot, pTarget)))
+			{
+				iScore += 40;
+			}
+			if (iScore < iBestScore)
+			{
+				iBestScore = iScore;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+	if (pBestPlot != NULL || iTurn % 5 == 0)
+	{
+		szLine.Format("turn %d: %s, target %s: %d can march of %d there, %d besieging, %d guns, strength %d against %d known%s\n", iTurn, bOwnCity ? "at the base" : "on the road",
+			ww2CityText(pTarget).GetCString(), iMarch, plot()->getNumDefenders(getOwnerINLINE()), iSiege, iGuns, iStrength, iKnown,
+			(pBestPlot != NULL) ? ": MARCH" : (bGo ? ": no way there" : ""));
+		gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_ASSAULT, pTarget);
+		return true;
+	}
+	if (!bOwnCity)
+	{
+		if (generatePath(pBase->plot(), 0, true, &iPathTurns))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
+			return true;
+		}
+		return false;
+	}
+	getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
+	return true;
 }

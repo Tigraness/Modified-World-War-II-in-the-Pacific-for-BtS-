@@ -164,6 +164,7 @@ protected:
 	bool AI_chooseUnit(UnitAITypes eUnitAI = NO_UNITAI);
 	bool AI_ww2EnemyWarshipsNear(int iRange) const; // WWII in the Pacific+ (build 18)
 	bool AI_ww2ForwardPortTroops(); // WWII in the Pacific+ (build 18)
+	bool AI_ww2CampaignBuild(CvArea* pWaterArea); // WWII in the Pacific+ (build 31)
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
 	bool AI_ww2LandUnitBraked(UnitTypes eUnit); // WWII in the Pacific+ (build 30): production brake in a crowded city
 	

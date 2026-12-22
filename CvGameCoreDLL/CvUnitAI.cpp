@@ -547,6 +547,12 @@ bool CvUnitAI::AI_update()
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 31): the Commonwealth's troops gather and march in Burma and New Guinea.
+		if (AI_ww2LandCampaignMove())
+		{
+			return false;
+		}
+
 		// WWII in the Pacific+ (Tigranes, build 20): idle landing troops board a transport waiting in their city.
 		if (AI_ww2BoardWaitingTransport())
 		{

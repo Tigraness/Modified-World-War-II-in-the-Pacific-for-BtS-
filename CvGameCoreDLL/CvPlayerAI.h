@@ -171,6 +171,13 @@ public:
 	CvCity* AI_ww2TaskForceTroopPort(const CvArea* pWaterArea = NULL) const;	// staging port of a forming task force short of troops
 	CvCity* AI_ww2HoldCity() const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
 	CvCity* AI_ww2AirliftCityFor(const CvUnit* pUnit) const;	// build 31: the Air Transport city this unit rallies at (NULL: none)
+	// build 31: the Commonwealth's land campaigns, front 0 Burma, 1 New Guinea
+	CvPlot* AI_ww2FrontTarget(int iFront) const;	// the city to take next ; NULL: no campaign
+	CvCity* AI_ww2FrontBase(int iFront) const;	// the own city where its army gathers (NULL: no campaign)
+	int AI_ww2FrontOfCity(const CvCity* pCity) const;	// the front an own city feeds, -1 none
+	CvCity* AI_ww2FerryPort() const;	// Weipa, while it is an own city
+	CvCity* AI_ww2FerryDestination() const;	// the own New Guinea city the ferry sails to
+	int AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const;	// attack troops and guns in those cities and around, built or in production
 	CvCity* AI_ww2TroopFront() const;	// where landing troops are flown (task force port, Japan's New Guinea front, US front port)
 	void AI_ww2TaskForceLog(const CvWW2TaskForce& kTF, const char* szText) const;
 	int AI_ww2KidoButaiState() const { return m_iWW2KidoButaiState; }	// build 25: 0 not yet, 1 TF1 on Batavia, 2 done

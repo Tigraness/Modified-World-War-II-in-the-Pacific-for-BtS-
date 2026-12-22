@@ -1532,6 +1532,16 @@ void CvCityAI::AI_chooseProduction()
 		return;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 31): the land campaigns and Canada's ships and planes. In the 22 Dec 2026
+	// game no Indian city trained anything for Burma in 24 turns: food, wonders, economy buildings and panic defenders
+	// all came first. A city with WW2_AI_LAND_CITY_HAMMERS now chooses this here, before them; a smaller one after them.
+	bool bWW2CampaignCity = getYieldRate(YIELD_PRODUCTION) >= GC.getDefineINT("WW2_AI_LAND_CITY_HAMMERS");
+	if (bWW2CampaignCity && !bDanger && !bFinancialTrouble && iInvasionUnitCostPercentage < (bAggressiveAI ? 21 : 17) + iBuildUnitProb / 3
+		&& AI_ww2CampaignBuild(pWaterArea))
+	{
+		return;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 29): AI Japan builds a Ko-hyoteki midget submarine, half the time, where
 	// canTrain says one can be used (a coastal city with a submarine in port or enemy ships near; at most 5 in all)
 	{
@@ -1834,6 +1844,12 @@ void CvCityAI::AI_chooseProduction()
 	s_iWW2ProdSeats = iWW2EmptySeats;
 	int iWW2InvaderLimit = iMaxUnitSpending + ((iWW2EmptySeats > 0) ? 10 : 0);
 
+	// WWII in the Pacific+ (Tigranes, build 31): the small cities' turn for the land campaigns and Canada (see above)
+	if (!bWW2CampaignCity && !bDanger && !bFinancialTrouble && iInvasionUnitCostPercentage < (iMaxUnitSpending + 10) && AI_ww2CampaignBuild(pWaterArea))
+	{
+		return;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 24): a nation with task forces keeps WW2_AI_TF_TOTAL_TRANSPORTS (16)
 	// assault transports (Tigran: "AI must be absolutely prioritizing keeping max transports (16) at all
 	// times"): 8 on ferry duty, 4 in each of two task forces. A safe port on a real sea builds one while the
@@ -1857,6 +1873,7 @@ void CvCityAI::AI_chooseProduction()
 			}
 		}
 	}
+
     if (iInvasionUnitCostPercentage < (iMaxUnitSpending + 10)) // WW2 build 19: without capital-ship upkeep
 	{
 		int iBestSeaAssaultCapacity = 0;
@@ -10280,6 +10297,90 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 		gDLL->logMsg("WW2_Production.log", szLine);
 	}
 	return bChosen;
+}
+
+// The computer Commonwealth's choices for its land campaigns and for Canada; true when something was put in production.
+bool CvCityAI::AI_ww2CampaignBuild(CvArea* pWaterArea)
+{
+	if (getOwnerINLINE() != 2 || isHuman())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	CvArea* pArea = area();
+
+	// WWII in the Pacific+ (Tigranes, build 31; Tigran: "One simple thing about Rangoon will be to take it by land, given
+	// Indian resources of Commonwealth", "New Guinea and Burma must be the main Commonwealth preoccupation"): while a land
+	// campaign is on, the Commonwealth's cities in India and Burma, or in Australia and New Guinea, train attack troops,
+	// one gun to three of them, until that front's army is complete (WW2_AI_BURMA_ARMY, WW2_AI_GUINEA_ARMY). Normal
+	// price, buildings and technology; nothing in danger or money trouble. Cost: one pass over its units per such choice.
+	int iWW2Front = isHuman() ? -1 : kPlayer.AI_ww2FrontOfCity(this);
+	if (iWW2Front >= 0
+		&& GC.getGameINLINE().getSorenRandNum(100, "WW2 land campaign army") < 70)
+	{
+		int iGuns = 0;
+		int iTroops = kPlayer.AI_ww2FrontTroops(iWW2Front, &iGuns, true);
+		if (iTroops < GC.getDefineINT((iWW2Front == 0) ? "WW2_AI_BURMA_ARMY" : "WW2_AI_GUINEA_ARMY"))
+		{
+			if ((iGuns * 4 < iTroops && AI_chooseUnit(UNITAI_COLLATERAL)) || AI_chooseUnit(UNITAI_ATTACK_CITY) || AI_chooseUnit(UNITAI_ATTACK))
+			{
+				CvString szLine;
+				szLine.Format("turn %d %s: city %S trains %S; army %d (%d guns)\n", GC.getGameINLINE().getGameTurn(), (iWW2Front == 0) ? "Burma" : "New Guinea", getName().GetCString(),
+					(getProductionUnit() != NO_UNIT) ? GC.getUnitInfo(getProductionUnit()).getDescription() : L"-", iTroops, iGuns);
+				gDLL->logMsg("WW2_LandCampaign.log", szLine);
+				return true;
+			}
+		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 31; Tigran: "just teach Canada to build planes and ships with relevant
+	// buildings there"): infantry trained in Canada waits for ships on the far side of the ocean, while warships sail and
+	// planes rebase by themselves. So the computer Commonwealth's cities on Vancouver's land mostly build warships (a port
+	// with a Drydock) and planes (an Aircraft Plant), at the normal price, up to WW2_AI_CANADA_SHIPS warships in its whole
+	// navy and WW2_AI_CANADA_PLANES planes waiting in Canada. Cost: one map tile and a few stored counts.
+	if (getOwnerINLINE() == 2 && !isHuman()
+		&& GC.getGameINLINE().getSorenRandNum(100, "WW2 Canada ships and planes") < GC.getDefineINT("WW2_AI_CANADA_PERCENT"))
+	{
+		CvPlot* pCanada = GC.getMapINLINE().plotINLINE(GC.getDefineINT("WW2_AI_CANADA_X"), GC.getDefineINT("WW2_AI_CANADA_Y"));
+		if (pCanada != NULL && pCanada->getArea() == getArea())
+		{
+			int iShips = kPlayer.AI_totalUnitAIs(UNITAI_ESCORT_SEA) + kPlayer.AI_totalUnitAIs(UNITAI_ATTACK_SEA) + kPlayer.AI_totalUnitAIs(UNITAI_RESERVE_SEA);
+			int iBombers = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_AIR);
+			int iFighters = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_DEFENSE_AIR);
+			bool bShip = pWaterArea != NULL && pWaterArea->getNumTiles() >= 40 && iShips < GC.getDefineINT("WW2_AI_CANADA_SHIPS");
+			bool bPlane = iBombers + iFighters < GC.getDefineINT("WW2_AI_CANADA_PLANES");
+			if (bShip && bPlane && GC.getGameINLINE().getSorenRandNum(2, "WW2 Canada ship or plane") == 0)
+			{
+				bShip = false;
+			}
+			// the 16 transports come first, on the roll of the build 24 rule
+			int iNoTransports = GC.getDefineINT("WW2_AI_TF_TOTAL_TRANSPORTS") - kPlayer.AI_totalUnitAIs(UNITAI_ASSAULT_SEA);
+			if (pWaterArea != NULL && pWaterArea->getNumTiles() >= 40 && iNoTransports > 0
+				&& GC.getGameINLINE().getSorenRandNum(100, "WW2 Canada transports") < 10 + 5 * iNoTransports && AI_chooseUnit(UNITAI_ASSAULT_SEA))
+			{
+				return true;
+			}
+			bool bChosen = false;
+			if (bShip)
+			{
+				bool bCruiser = GC.getGameINLINE().getSorenRandNum(3, "WW2 Canada cruiser") == 0;
+				bChosen = AI_chooseUnit(bCruiser ? UNITAI_ATTACK_SEA : UNITAI_ESCORT_SEA) || AI_chooseUnit(UNITAI_RESERVE_SEA);
+			}
+			if (!bChosen && bPlane)
+			{
+				bChosen = AI_chooseUnit((iBombers <= iFighters) ? UNITAI_ATTACK_AIR : UNITAI_DEFENSE_AIR);
+			}
+			if (bChosen)
+			{
+				CvString szLine;
+				szLine.Format("turn %d Canada: city %S builds %S; %d warships in the navy, %d bombers and %d fighters in Canada\n", GC.getGameINLINE().getGameTurn(), getName().GetCString(),
+					(getProductionUnit() != NO_UNIT) ? GC.getUnitInfo(getProductionUnit()).getDescription() : L"-", iShips, iBombers, iFighters);
+				gDLL->logMsg("WW2_LandCampaign.log", szLine);
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only, from WW2_AI_NUCLEAR_TURN.
