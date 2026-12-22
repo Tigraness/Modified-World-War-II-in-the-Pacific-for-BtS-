@@ -68,5 +68,3 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 - The US has UNITCLASS_CARRIER twice in its unique units (Yorktown and Naval Air Station). That is on purpose.
 - Missions and options are matched to the DLL by position in the XML, not by name. Never reorder them.
 - The civilization list in the XML marks "NONE" for units a nation cannot build.
-- Two pages of the in-game event calendar are out of date and so is `events.md`: the Midway quest no longer depends on
-  Pearl Harbor or Hilo (since build 27), and the Bengal Famine hits Visakhapatnam, not Akyab (since build 15).
