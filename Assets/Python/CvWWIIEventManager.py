@@ -420,13 +420,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(70, 55, false, true, true)
 					unit.finishMoves()
 
-			# invasion of Sumatra (build 29, Tigran: "script Medan capture"): the 2nd Imperial Guards Division and the
-			# 14th Armored Regiment land next to Medan (27,46) from the Malaya force; Medan's defenses are down. Game 6: Medan fell
+			# invasion of Sumatra (build 29, Tigran: "script Medan capture"): the 2nd Imperial Guards Division lands next to Medan
+			# (26,47) from the Malaya force; Medan's defenses are down. Build 32: the 14th Armored Regiment no longer goes along, it
+			# stays in Malaya: Kuala Lumpur often held out, and Singapore surrenders only once it has fallen. Game 6: Medan fell
 			# on turn 23 unaided, but only by chance. History: the Imperial Guards landed at Medan on March 12, 1942.
 			pPlot = CyMap().plot(30, 48)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
 				if unit.isNone(): continue
-				if unit.getNameKey() in ("2 Imperial Guards Division", "14 Armored Regiment"):
+				if unit.getNameKey() == "2 Imperial Guards Division":
 					unit.setXY(26, 47, false, true, true)
 					unit.finishMoves()
 			if gc.getMap().plot(27, 46).isCity():
