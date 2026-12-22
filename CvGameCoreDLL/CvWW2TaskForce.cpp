@@ -7242,3 +7242,317 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
 	return true;
 }
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 31): the hunting fleet. Japan surrenders only with 5 or fewer carriers and
+// battleships. In the 22 Dec 2026 game it kept 16 from turn 90 to 120, while 34 US warships lay idle in rear ports and
+// Japanese fleets stood for 8 turns off Iwo Jima and Rangoon, in full view. From turn WW2_AI_CAPITAL_STRIKE_TURN, while
+// Japan has more than WW2_AI_SURRENDER_MAX_SHIPS of them, the battleships, cruisers and destroyers of its AI enemies that
+// are in no task force
+// - sail as one stack next to a Japanese carrier or battleship they can see at sea, at most WW2_AI_HUNT_TURNS turns away,
+//   if they are at least WW2_AI_HUNT_PERCENT percent of the warships seen there, and attack it at WW2_AI_HUNT_ODDS or better;
+//   both sides are counted by health, two half-sunk ships as one (22 Dec 2026: on turn 115 US planes crippled 7 of them in
+//   one stack 15 tiles from Iwo Jima, and the warships there stayed in port because they counted hulls);
+// - (US only) otherwise gather in the port nearest Tokyo that is at least WW2_AI_HUNT_BASE_DISTANCE tiles from it. Ten
+//   warships stay near Pearl Harbor while a surrender city is waiting for a task force.
+// Same rules as for a human: only ships they see, normal movement and normal combat. No loop: next to the target a ship
+// attacks or skips, and elsewhere it moves or leaves the decision to the normal AI. Cost: one pass over Japan's units per ship.
+// ------------------------------------------------------------------------------------------------------------------
+static bool ww2IsBigShip(const CvUnit* pUnit)
+{
+	static bool s_bRead = false;
+	static int s_aiClass[6];
+	if (!s_bRead)
+	{
+		// the same classes as SURRENDER_SHIP_CLASSES in WW2Surrender.py
+		const char* aszClass[6] = {"UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER",
+			"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3"};
+		for (int iI = 0; iI < 6; iI++)
+		{
+			s_aiClass[iI] = GC.getInfoTypeForString(aszClass[iI], true);
+		}
+		s_bRead = true;
+	}
+	for (int iI = 0; iI < 6; iI++)
+	{
+		if (s_aiClass[iI] >= 0 && pUnit->getUnitClassType() == s_aiClass[iI])
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+static bool ww2IsHunter(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->getOwnerINLINE() != kPlayer.getID() || pUnit->getDomainType() != DOMAIN_SEA || !pUnit->canAttack())
+	{
+		return false;
+	}
+	int iClass = ww2ShipClass(pUnit);
+	return (iClass == WW2SHIP_BATTLESHIP || iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_DESTROYER)
+		&& (pUnit->AI_getUnitAIType() == UNITAI_ATTACK_SEA || pUnit->AI_getUnitAIType() == UNITAI_RESERVE_SEA)
+		&& pUnit->getDamage() * 5 <= pUnit->maxHitPoints() * 2 && kPlayer.AI_ww2TaskForceIndex(pUnit) < 0;
+}
+
+// iHealth: their health added up, 100 for an undamaged ship
+static int ww2SeenEnemyWarships(const CvPlot* pPlot, TeamTypes eTeam, int& iHealth)
+{
+	int iCount = 0;
+	iHealth = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->canFight() && atWar(pLoopUnit->getTeam(), eTeam)
+			&& !pLoopUnit->isInvisible(eTeam, false) && ww2ShipClass(pLoopUnit) != WW2SHIP_NONE && ww2ShipClass(pLoopUnit) != WW2SHIP_TRANSPORT)
+		{
+			iCount++;
+			iHealth += pLoopUnit->currHitPoints() * 100 / std::max(1, pLoopUnit->maxHitPoints());
+		}
+	}
+	return iCount;
+}
+
+static void ww2HuntLog(const CvUnit* pUnit, const char* szWhat, const CvPlot* pTarget, int iOurs, int iTheirs)
+{
+	CvString szLine;
+	szLine.Format("turn %d %S %S %d at %d,%d %s %d,%d (warships ours %d, theirs %d)\n", GC.getGameINLINE().getGameTurn(),
+		GET_PLAYER(pUnit->getOwnerINLINE()).getCivilizationShortDescription(), pUnit->getName().GetCString(), pUnit->getID(),
+		pUnit->getX_INLINE(), pUnit->getY_INLINE(), szWhat, pTarget->getX_INLINE(), pTarget->getY_INLINE(), iOurs, iTheirs);
+	gDLL->logMsg("WW2_Hunt.log", szLine);
+}
+
+bool CvUnitAI::AI_ww2HuntBigShips()
+{
+	int iFirstTurn = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN");
+	int iMaxTurns = GC.getDefineINT("WW2_AI_HUNT_TURNS"); // 0 = off
+	if (isHuman() || iFirstTurn <= 0 || iMaxTurns <= 0 || GC.getGameINLINE().getGameTurn() < iFirstTurn || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!ww2IsHunter(kPlayer, this))
+	{
+		return false;
+	}
+	int iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	CvPlayerAI* pJapan = NULL;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS && pJapan == NULL; iI++)
+	{
+		CvPlayerAI& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (iJapanCiv >= 0 && kLoop.isAlive() && kLoop.getCivilizationType() == iJapanCiv && atWar(kLoop.getTeam(), getTeam()))
+		{
+			pJapan = &kLoop;
+		}
+	}
+	if (pJapan == NULL)
+	{
+		return false;
+	}
+
+	// every 5 turns: where Japan's big ships are (log only; no AI decision reads this)
+	static int s_iListTurn = -1;
+	int iNow = GC.getGameINLINE().getGameTurn();
+	if (iNow % 5 == 0 && iNow != s_iListTurn)
+	{
+		s_iListTurn = iNow;
+		int iListLoop;
+		for (CvUnit* pShip = pJapan->firstUnit(&iListLoop); pShip != NULL; pShip = pJapan->nextUnit(&iListLoop))
+		{
+			if (!pShip->isDead() && ww2IsBigShip(pShip))
+			{
+				CvString szLine;
+				szLine.Format("turn %d Japan's big ship %S at %d,%d %s, damage %d, %s by %S\n", iNow, pShip->getName().GetCString(),
+					pShip->getX_INLINE(), pShip->getY_INLINE(), pShip->plot()->isCity() ? "in port" : "at sea", pShip->getDamage(),
+					(pShip->plot()->isVisible(getTeam(), false) && !pShip->isInvisible(getTeam(), false)) ? "seen" : "not seen",
+					kPlayer.getCivilizationShortDescription());
+				gDLL->logMsg("WW2_Hunt.log", szLine);
+			}
+		}
+	}
+
+	// our free warships on this tile
+	int iOurs = 0;
+	int iOurHealth = 0;
+	CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = plot()->nextUnitNode(pNode);
+		if (ww2IsHunter(kPlayer, pLoopUnit))
+		{
+			iOurs++;
+			iOurHealth += pLoopUnit->currHitPoints() * 100 / std::max(1, pLoopUnit->maxHitPoints());
+		}
+	}
+
+	int iSea = ww2SeaArea(plot());
+	int iPercent = std::max(1, GC.getDefineINT("WW2_AI_HUNT_PERCENT"));
+	int iBig = 0;
+	int iBestDistance = MAX_INT;
+	int iBestTheirs = 0;
+	CvPlot* pBestTarget = NULL;
+	int iLoop;
+	for (CvUnit* pShip = pJapan->firstUnit(&iLoop); pShip != NULL; pShip = pJapan->nextUnit(&iLoop))
+	{
+		if (pShip->isDead() || !ww2IsBigShip(pShip))
+		{
+			continue;
+		}
+		iBig++;
+		CvPlot* pPlot = pShip->plot();
+		if (pPlot == NULL || pPlot == pBestTarget || !pPlot->isWater() || !pPlot->isVisible(getTeam(), false) || pShip->isInvisible(getTeam(), false) || !ww2PlotOnSea(pPlot, iSea))
+		{
+			continue;
+		}
+		int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		if (iDistance >= iBestDistance || iDistance > iMaxTurns * std::max(1, baseMoves()))
+		{
+			continue;
+		}
+		int iTheirHealth = 0;
+		int iTheirs = ww2SeenEnemyWarships(pPlot, getTeam(), iTheirHealth);
+		// next to it already: the ships that sailed together go on, even after losses
+		if (iDistance > 1 && iOurHealth * 100 < iTheirHealth * iPercent)
+		{
+			// log only: at most one line a turn for each place we are too weak for
+			static int s_iWeakTurn = -1;
+			static const CvPlot* s_pWeakPlot = NULL;
+			if (iOurs > 1 && (iNow != s_iWeakTurn || pPlot != s_pWeakPlot))
+			{
+				s_iWeakTurn = iNow;
+				s_pWeakPlot = pPlot;
+				CvString szLine;
+				szLine.Format("turn %d %S: %d warships at %d,%d (health %d) too weak for %d at %d,%d (health %d)\n", iNow,
+					kPlayer.getCivilizationShortDescription(), iOurs, getX_INLINE(), getY_INLINE(), iOurHealth, iTheirs,
+					pPlot->getX_INLINE(), pPlot->getY_INLINE(), iTheirHealth);
+				gDLL->logMsg("WW2_Hunt.log", szLine);
+			}
+			continue;
+		}
+		iBestDistance = iDistance;
+		iBestTheirs = iTheirs;
+		pBestTarget = pPlot;
+	}
+	if (iBig <= GC.getDefineINT("WW2_AI_SURRENDER_MAX_SHIPS"))
+	{
+		return false;
+	}
+
+	if (pBestTarget != NULL && iBestDistance <= 1)
+	{
+		if (getGroup()->getNumUnits() > 1)
+		{
+			getGroup()->AI_separate(); // each ship attacks on its own; this changes our group
+		}
+		// not AI_anyAttack: that one wants 60% odds against two or more ships; here many ships attack one after another
+		if (getGroup()->AI_attackOdds(pBestTarget, true) >= std::max(1, GC.getDefineINT("WW2_AI_HUNT_ODDS")) && generatePath(pBestTarget, 0, true))
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE());
+			ww2HuntLog(this, "attacks near", pBestTarget, iOurs, iBestTheirs);
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP); // keep the stack together for the next turn
+		return true;
+	}
+
+	if (pBestTarget != NULL)
+	{
+		CvPlot* pBestTile = NULL;
+		int iBestTurns = iMaxTurns + 1;
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pTile = plotDirection(pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE(), (DirectionTypes)iI);
+			int iPathTurns;
+			if (pTile != NULL && pTile->isWater() && !atPlot(pTile) && !pTile->isVisibleEnemyUnit(this)
+				&& generatePath(pTile, 0, true, &iPathTurns) && iPathTurns < iBestTurns)
+			{
+				iBestTurns = iPathTurns;
+				pBestTile = pTile;
+			}
+		}
+		if (pBestTile != NULL)
+		{
+			// every free warship here comes along
+			pNode = plot()->headUnitNode();
+			std::vector<CvUnit*> apJoin;
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = plot()->nextUnitNode(pNode);
+				if (pLoopUnit != this && ww2IsHunter(kPlayer, pLoopUnit) && pLoopUnit->canMove() && pLoopUnit->getGroup() != getGroup())
+				{
+					apJoin.push_back(pLoopUnit);
+				}
+			}
+			for (size_t i = 0; i < apJoin.size(); i++)
+			{
+				apJoin[i]->joinGroup(getGroup());
+			}
+			ww2HuntLog(this, "sails for big ships at", pBestTarget, iOurs, iBestTheirs);
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestTile->getX_INLINE(), pBestTile->getY_INLINE());
+			return true;
+		}
+	}
+
+	// nothing to hunt: the US ships gather in the forward port
+	if (!kPlayer.AI_isWW2America() || kPlayer.AI_getPlotDanger(plot(), 3) > 0)
+	{
+		return false;
+	}
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	if (pHub != NULL && ww2USNeedsAssaultShips(kPlayer))
+	{
+		int iRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+		if (plotDistance(getX_INLINE(), getY_INLINE(), pHub->getX_INLINE(), pHub->getY_INLINE()) <= iRange)
+		{
+			int iNear = 0;
+			for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+			{
+				if (ww2IsHunter(kPlayer, pLoopUnit) && plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pHub->getX_INLINE(), pHub->getY_INLINE()) <= iRange)
+				{
+					iNear++;
+				}
+			}
+			if (iNear <= 10)
+			{
+				return false;
+			}
+		}
+	}
+	CvPlot* pTokyo = ww2Plot(ww2TokyoPlot(kPlayer));
+	if (pTokyo == NULL)
+	{
+		return false;
+	}
+	int iMinDistance = std::max(0, GC.getDefineINT("WW2_AI_HUNT_BASE_DISTANCE"));
+	CvCity* pBase = NULL;
+	int iBaseDistance = MAX_INT;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		int iDistance = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pTokyo->getX_INLINE(), pTokyo->getY_INLINE());
+		if (iDistance >= iMinDistance && iDistance < iBaseDistance && ww2CityOnWater(pLoopCity, iSea))
+		{
+			iBaseDistance = iDistance;
+			pBase = pLoopCity;
+		}
+	}
+	if (pBase == NULL)
+	{
+		return false;
+	}
+	if (atPlot(pBase->plot()))
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (generatePath(pBase->plot(), 0, true))
+	{
+		ww2HuntLog(this, "goes to the forward port", pBase->plot(), iOurs, 0);
+		getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE());
+		return true;
+	}
+	return false;
+}

@@ -5641,6 +5641,12 @@ void CvUnitAI::AI_attackSeaMove()
 /* DCM                                     END                                                  */
 /************************************************************************************************/
 
+	// WW2 build 31: free warships look for Japan's carriers and battleships at sea
+	if (AI_ww2HuntBigShips())
+	{
+		return;
+	}
+
 	if (AI_anyAttack(1, 35))
 	{
 		return;
@@ -5774,6 +5780,12 @@ void CvUnitAI::AI_reserveSeaMove()
 	}
 
 	if (AI_heal(30, 1))
+	{
+		return;
+	}
+
+	// WW2 build 31: free warships look for Japan's carriers and battleships at sea
+	if (AI_ww2HuntBigShips())
 	{
 		return;
 	}

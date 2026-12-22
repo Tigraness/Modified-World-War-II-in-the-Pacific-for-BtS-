@@ -278,6 +278,7 @@ protected:
 	bool AI_seaRetreatFromCityDanger();
 	bool AI_isWW2BoldFleet() const;
 	bool AI_ww2FleetSortie();
+	bool AI_ww2HuntBigShips(); // build 31
 	void AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& apCandidates, std::vector<int>& aiWeights);	// WW2 build 17
 	void AI_ww2JoinInvasionEscorts(std::vector<int>& aiJoined);	// WW2 build 17
 	void AI_ww2ReleaseInvasionEscorts(const std::vector<int>& aiJoined);	// WW2 build 17
