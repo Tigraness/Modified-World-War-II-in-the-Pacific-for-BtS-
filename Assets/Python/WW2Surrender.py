@@ -227,10 +227,23 @@ def keepCoupAnarchy(pPlayer, iLeft, iTurn):
 		CvUtil.pyPrint("WW2 turn %d: coup anarchy put back to %d turns (was %d)" % (iTurn, iLeft, pPlayer.getAnarchyTurns()))
 		pPlayer.changeAnarchyTurns(iLeft - pPlayer.getAnarchyTurns())
 
+def logSurrender(iTurn):
+	'Every 5 turns from turn 90: one log line with what still stands between Japan and surrender'
+	if iTurn < 90 or iTurn % 5 != 0:
+		return
+	lMissing = []
+	for (szName, bPass, szDetail) in surrenderChecks(False):
+		if not bPass:
+			lMissing.append("%s [%s]" % (szName, szDetail.split(" (classes")[0]))
+	if not lMissing:
+		lMissing.append("nothing")
+	CvUtil.pyPrint("WW2 surrender turn %d: still missing: %s" % (iTurn, "; ".join(lMissing)))
+
 def onBeginPlayerTurn(iTurn, iPlayer):
 	'Start of Japan\'s turn processing: this processing runs in anarchy and uses up one coup turn'
 	if iPlayer != JAPAN:
 		return
+	logSurrender(iTurn)
 	iLeft = getTag(TAG_COUP_LEFT)
 	if iLeft <= 0:
 		return
