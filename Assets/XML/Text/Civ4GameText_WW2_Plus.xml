@@ -867,11 +867,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WW2_ENCOURAGE_EMIGRATION_HELP</Tag>
-		<English>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</English>
-		<French>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</French>
-		<German>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</German>
-		<Italian>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</Italian>
-		<Spanish>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Prophet.</Spanish>
+		<English>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Leader.</English>
+		<French>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Leader.</French>
+		<German>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Leader.</German>
+		<Italian>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Leader.</Italian>
+		<Spanish>Spread your manpower to the nearest 4 cities of your team that lack it. Uses up the Great Leader.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_EMIGRATION_DONE</Tag>
@@ -1747,5 +1747,30 @@
 		<German>[ICON_BULLET]%D1_Change%% vs. Tibetans</German>
 		<Italian>[ICON_BULLET]%D1_Change%% vs. Tibetans</Italian>
 		<Spanish>[ICON_BULLET]%D1_Change%% vs. Tibetans</Spanish>
+	</TEXT>
+	<!-- Great Leader pedia (build 30, Tigran): it kept the stock Great Prophet texts -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_PROPHET_STRATEGY</Tag>
+		<English>Great Leader points come mainly from Morale Officers, whom the Morale Directorate lets a city employ. Use it in one of four ways: [NEWLINE][ICON_BULLET]Start a Golden Age.[NEWLINE][ICON_BULLET]Discover a technology at once.[NEWLINE][ICON_BULLET]Encourage Emigration: spread your nation's manpower to the 4 nearest cities of your side that lack it.[NEWLINE][ICON_BULLET]Join a city as a Great Leader specialist for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD] for the rest of the game.</English>
+		<French>Great Leader points come mainly from Morale Officers, whom the Morale Directorate lets a city employ. Use it in one of four ways: [NEWLINE][ICON_BULLET]Start a Golden Age.[NEWLINE][ICON_BULLET]Discover a technology at once.[NEWLINE][ICON_BULLET]Encourage Emigration: spread your nation's manpower to the 4 nearest cities of your side that lack it.[NEWLINE][ICON_BULLET]Join a city as a Great Leader specialist for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD] for the rest of the game.</French>
+		<German>Great Leader points come mainly from Morale Officers, whom the Morale Directorate lets a city employ. Use it in one of four ways: [NEWLINE][ICON_BULLET]Start a Golden Age.[NEWLINE][ICON_BULLET]Discover a technology at once.[NEWLINE][ICON_BULLET]Encourage Emigration: spread your nation's manpower to the 4 nearest cities of your side that lack it.[NEWLINE][ICON_BULLET]Join a city as a Great Leader specialist for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD] for the rest of the game.</German>
+		<Italian>Great Leader points come mainly from Morale Officers, whom the Morale Directorate lets a city employ. Use it in one of four ways: [NEWLINE][ICON_BULLET]Start a Golden Age.[NEWLINE][ICON_BULLET]Discover a technology at once.[NEWLINE][ICON_BULLET]Encourage Emigration: spread your nation's manpower to the 4 nearest cities of your side that lack it.[NEWLINE][ICON_BULLET]Join a city as a Great Leader specialist for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD] for the rest of the game.</Italian>
+		<Spanish>Great Leader points come mainly from Morale Officers, whom the Morale Directorate lets a city employ. Use it in one of four ways: [NEWLINE][ICON_BULLET]Start a Golden Age.[NEWLINE][ICON_BULLET]Discover a technology at once.[NEWLINE][ICON_BULLET]Encourage Emigration: spread your nation's manpower to the 4 nearest cities of your side that lack it.[NEWLINE][ICON_BULLET]Join a city as a Great Leader specialist for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD] for the rest of the game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_GREAT_LEADER_PEDIA</Tag>
+		<English>Every nation in the Pacific War leaned on people who could hold a country together under strain: statesmen, organizers and voices that rallied soldiers and civilians alike. Roosevelt's fireside chats, Churchill's broadcasts, Chiang Kai-shek's call for resistance after 1937, the Imperial Rule Assistance Association in Japan and the political leaders of India all shaped how far their people would go.[NEWLINE][NEWLINE]In this scenario the Great Prophet becomes the Great Leader. It can start a Golden Age, discover a technology, spread its nation's manpower through Encourage Emigration, or join a city as a specialist.</English>
+		<French>Every nation in the Pacific War leaned on people who could hold a country together under strain: statesmen, organizers and voices that rallied soldiers and civilians alike. Roosevelt's fireside chats, Churchill's broadcasts, Chiang Kai-shek's call for resistance after 1937, the Imperial Rule Assistance Association in Japan and the political leaders of India all shaped how far their people would go.[NEWLINE][NEWLINE]In this scenario the Great Prophet becomes the Great Leader. It can start a Golden Age, discover a technology, spread its nation's manpower through Encourage Emigration, or join a city as a specialist.</French>
+		<German>Every nation in the Pacific War leaned on people who could hold a country together under strain: statesmen, organizers and voices that rallied soldiers and civilians alike. Roosevelt's fireside chats, Churchill's broadcasts, Chiang Kai-shek's call for resistance after 1937, the Imperial Rule Assistance Association in Japan and the political leaders of India all shaped how far their people would go.[NEWLINE][NEWLINE]In this scenario the Great Prophet becomes the Great Leader. It can start a Golden Age, discover a technology, spread its nation's manpower through Encourage Emigration, or join a city as a specialist.</German>
+		<Italian>Every nation in the Pacific War leaned on people who could hold a country together under strain: statesmen, organizers and voices that rallied soldiers and civilians alike. Roosevelt's fireside chats, Churchill's broadcasts, Chiang Kai-shek's call for resistance after 1937, the Imperial Rule Assistance Association in Japan and the political leaders of India all shaped how far their people would go.[NEWLINE][NEWLINE]In this scenario the Great Prophet becomes the Great Leader. It can start a Golden Age, discover a technology, spread its nation's manpower through Encourage Emigration, or join a city as a specialist.</Italian>
+		<Spanish>Every nation in the Pacific War leaned on people who could hold a country together under strain: statesmen, organizers and voices that rallied soldiers and civilians alike. Roosevelt's fireside chats, Churchill's broadcasts, Chiang Kai-shek's call for resistance after 1937, the Imperial Rule Assistance Association in Japan and the political leaders of India all shaped how far their people would go.[NEWLINE][NEWLINE]In this scenario the Great Prophet becomes the Great Leader. It can start a Golden Age, discover a technology, spread its nation's manpower through Encourage Emigration, or join a city as a specialist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_GREAT_PRIEST</Tag>
+		<English>Great Leader</English>
+		<French>Great Leader</French>
+		<German>Great Leader</German>
+		<Italian>Great Leader</Italian>
+		<Spanish>Great Leader</Spanish>
 	</TEXT>
 </Civ4GameText>
