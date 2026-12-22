@@ -1407,11 +1407,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MYITKYINA_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</English>
-		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</French>
-		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</German>
-		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</Italian>
-		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan. If the Allies succeed, the Ledo Road will be completed and China will be reinforced. If Japan succeeds, China's cities will fall into disorder.</Spanish>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_DONE_ALLIES_1</Tag>
@@ -1431,11 +1431,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1</Tag>
-		<English>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</English>
-		<French>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</French>
-		<German>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</German>
-		<Italian>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</Italian>
-		<Spanish>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements.</Spanish>
+		<English>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</English>
+		<French>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</French>
+		<German>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_CHINA_1</Tag>
@@ -1495,11 +1495,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_JAPAN_HELP_1</Tag>
-		<English>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</English>
-		<French>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</French>
-		<German>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</German>
-		<Italian>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</Italian>
-		<Spanish>All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses.</Spanish>
+		<English>Receive 2 veteran [COLOR_UNIT_TEXT]Japanese Infantry[COLOR_REVERT] at Mandalay. All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses. Every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</English>
+		<French>Receive 2 veteran [COLOR_UNIT_TEXT]Japanese Infantry[COLOR_REVERT] at Mandalay. All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses. Every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</French>
+		<German>Receive 2 veteran [COLOR_UNIT_TEXT]Japanese Infantry[COLOR_REVERT] at Mandalay. All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses. Every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</German>
+		<Italian>Receive 2 veteran [COLOR_UNIT_TEXT]Japanese Infantry[COLOR_REVERT] at Mandalay. All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses. Every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Italian>
+		<Spanish>Receive 2 veteran [COLOR_UNIT_TEXT]Japanese Infantry[COLOR_REVERT] at Mandalay. All Nationalist Chinese cities fall into disorder for 3 turns and lose their defenses. Every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MYITKYINA_DONE</Tag>
@@ -1516,6 +1516,55 @@
 		<German>You have lost "The Road to Myitkyina"!</German>
 		<Italian>You have lost "The Road to Myitkyina"!</Italian>
 		<Spanish>You have lost "The Road to Myitkyina"!</Spanish>
+	</TEXT>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): what each side gets or suffers when the Myitkyina quest ends -->
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LEDO_USA_REWARD</Tag>
+		<English>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</English>
+		<French>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</French>
+		<German>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</German>
+		<Italian>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</Italian>
+		<Spanish>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LEDO_UK_REWARD</Tag>
+		<English>Burma is within reach: a British and an Indian division of the Fourteenth Army are ready at %s1.</English>
+		<French>Burma is within reach: a British and an Indian division of the Fourteenth Army are ready at %s1.</French>
+		<German>Burma is within reach: a British and an Indian division of the Fourteenth Army are ready at %s1.</German>
+		<Italian>Burma is within reach: a British and an Indian division of the Fourteenth Army are ready at %s1.</Italian>
+		<Spanish>Burma is within reach: a British and an Indian division of the Fourteenth Army are ready at %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LEDO_JAPAN_REWARD</Tag>
+		<English>Myitkyina held: 2 veteran infantry units reinforce the 18th Division at %s1.</English>
+		<French>Myitkyina held: 2 veteran infantry units reinforce the 18th Division at %s1.</French>
+		<German>Myitkyina held: 2 veteran infantry units reinforce the 18th Division at %s1.</German>
+		<Italian>Myitkyina held: 2 veteran infantry units reinforce the 18th Division at %s1.</Italian>
+		<Spanish>Myitkyina held: 2 veteran infantry units reinforce the 18th Division at %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LEDO_JAPAN_UNREST</Tag>
+		<English>Myitkyina is lost, and with it the campaign in north Burma. As in July 1944, when Prime Minister Tojo fell, the home islands lose faith: 1 unhappy face in each home island city for %d1 turns.</English>
+		<French>Myitkyina is lost, and with it the campaign in north Burma. As in July 1944, when Prime Minister Tojo fell, the home islands lose faith: 1 unhappy face in each home island city for %d1 turns.</French>
+		<German>Myitkyina is lost, and with it the campaign in north Burma. As in July 1944, when Prime Minister Tojo fell, the home islands lose faith: 1 unhappy face in each home island city for %d1 turns.</German>
+		<Italian>Myitkyina is lost, and with it the campaign in north Burma. As in July 1944, when Prime Minister Tojo fell, the home islands lose faith: 1 unhappy face in each home island city for %d1 turns.</Italian>
+		<Spanish>Myitkyina is lost, and with it the campaign in north Burma. As in July 1944, when Prime Minister Tojo fell, the home islands lose faith: 1 unhappy face in each home island city for %d1 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LEDO_USA_UNREST</Tag>
+		<English>The road to China ends in the jungle at Myitkyina, and the newspapers ask what the men died for: 1 unhappy face in every city for %d1 turns.</English>
+		<French>The road to China ends in the jungle at Myitkyina, and the newspapers ask what the men died for: 1 unhappy face in every city for %d1 turns.</French>
+		<German>The road to China ends in the jungle at Myitkyina, and the newspapers ask what the men died for: 1 unhappy face in every city for %d1 turns.</German>
+		<Italian>The road to China ends in the jungle at Myitkyina, and the newspapers ask what the men died for: 1 unhappy face in every city for %d1 turns.</Italian>
+		<Spanish>The road to China ends in the jungle at Myitkyina, and the newspapers ask what the men died for: 1 unhappy face in every city for %d1 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_LEDO_UK_UNREST</Tag>
+		<English>Myitkyina stays in enemy hands, and India doubts that Burma will ever be retaken: 1 unhappy face in our Indian cities for %d1 turns.</English>
+		<French>Myitkyina stays in enemy hands, and India doubts that Burma will ever be retaken: 1 unhappy face in our Indian cities for %d1 turns.</French>
+		<German>Myitkyina stays in enemy hands, and India doubts that Burma will ever be retaken: 1 unhappy face in our Indian cities for %d1 turns.</German>
+		<Italian>Myitkyina stays in enemy hands, and India doubts that Burma will ever be retaken: 1 unhappy face in our Indian cities for %d1 turns.</Italian>
+		<Spanish>Myitkyina stays in enemy hands, and India doubts that Burma will ever be retaken: 1 unhappy face in our Indian cities for %d1 turns.</Spanish>
 	</TEXT>
 	<!-- WWII in the Pacific+ (Tigranes, build 30): German raiders for Japan -->
 	<TEXT>

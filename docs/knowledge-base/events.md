@@ -30,7 +30,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late February 1942 (turn 27)
 - **USA: Magic: JN-25 is broken**: From this turn there is a 20 percent chance each turn that U.S. codebreakers crack the Japanese naval code; it is certain by Late May 1942 at the latest. The Great Spy Joseph Rochefort appears at Pearl Harbor (or San Francisco if Pearl Harbor is lost), every American carrier plane aboard a ship gains Surprise, and Rochefort spots the Japanese fleet carriers.
-- **Japan or USA: Quest: Midway (if Japan holds neither Pearl Harbor nor Hilo)**: The race for Midway begins. Whoever holds Midway in Late June 1942 wins the quest.
+- **Japan or USA: Quest: Midway**: The race for Midway begins. It is decided in Early September 1942, and only if there was a fight.
 - **USA and Britain: Internment**: Executive Order 9066. San Francisco and Sacramento (USA) and Vancouver and Adelaide (Britain), if still Allied, each get a POW Barracks for the camps at Tanforan, Walerga, Hastings Park and Loveday: 1 unhappy and 2 unhealthy faces, +1 hammers on worked forest and jungle.
 
 ### Early March 1942 (turn 28)
@@ -47,9 +47,6 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 ### Late May 1942 (turn 33)
 - **USA: Fast battleships and USS Wasp**: The South Dakota-class battleship USS North Carolina (Radar), the Yorktown-class carrier USS Wasp (Radar) with a Wildcat, an Avenger and 2 Dauntlesses, the cruisers USS San Diego and San Juan, a destroyer and a transport.
 
-### Late June 1942 (turn 35)
-- **Japan or USA: Midway decided**: The holder of Midway is rewarded: Japan gets a Light Carrier and an A6M2 Zero at Tokyo, the USA a Light Carrier and a Wildcat at San Francisco.
-
 ### Early July 1942 (turn 36)
 - **Japan: the raider Thor**: The German auxiliary cruiser Thor (Hilfskreuzer) enters at the west edge of the map, south of Addu, under Japanese command.
 
@@ -61,6 +58,9 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 ### Late August 1942 (turn 39)
 - **USA: USS Washington and South Dakota**: Two South Dakota-class battleships (USS Washington with Radar, USS South Dakota) and the cruiser USS Juneau.
 - **Japan: Indian National Army (from now, if Japan holds Singapore)**: Indian prisoners take up arms "for the liberation of India": 2 Indian Infantry '41 at Singapore.
+
+### Early September 1942 (turn 40)
+- **Japan or USA: Midway decided**: Only if planes attacked Midway or a tile next to it since Late February (scouting does not count). Japan holds Midway: it gets Attu and Kiska with a Garrison '41 each, and every Jake gets radar (+1 sight). The USA holds Midway and the Kido Butai lost none of its six fleet carriers: Japan gets a Light Carrier and an A6M2 Zero. The USA holds Midway and at least one of the six was lost: the USA gets a Light Carrier, a Wildcat and a PBY Catalina.
 
 ### Late September 1942 (turn 41)
 - **USA: USS Indiana**: The South Dakota-class battleship USS Indiana, the cruiser USS Columbia and a destroyer.
@@ -77,9 +77,12 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **USA: USS Massachusetts**: The South Dakota-class battleship USS Massachusetts and five cruisers: USS Wichita, Cleveland, Montpelier, Denver and Santa Fe.
 - **Japan or the Allies: Guadalcanal decided**: If Japan holds Guadalcanal, the sea lanes to Australia are cut: Adelaide, Burketown, Townsville, Rockhampton and Brisbane lose 1 hammer and Melbourne and Sydney 2, for the rest of the war. If the Allies hold it, Nagasaki, Hiroshima and Osaka lose 1 hammer and Tokyo and Sendai 2.
 
+### Early February 1943 (turn 50)
+- **Japan, USA, Britain or China: Quest: The Road to Myitkyina (Early February to Early July 1943, if Japan holds Rangoon)**: The race for the railhead and airfield of north Burma, where the road from Ledo in Assam must pass. Whoever holds Myitkyina in Early August 1944 wins.
+
 ### Early April 1943 (turn 54)
 - **Britain: 9th Australian Division**: The Desert Rats of Tobruk and El Alamein (ANZAC Infantry '40) land at Perth (or Alice Springs). China receives a Garrison at Dinjan.
-- **Britain: Bengal Famine (from now, if Japan holds Rangoon and Mandalay)**: With Burma's rice cut off, famine sweeps Bengal: Calcutta -25 health, Cherrapunji and Akyab -15 health.
+- **Britain: Bengal Famine (from now, if Japan holds Rangoon and Mandalay)**: With Burma's rice cut off, famine sweeps Bengal: Calcutta -25 health, Cherrapunji and Visakhapatnam -15 health.
 
 ### Early May 1943 (turn 56)
 - **USA: USS Essex**: The first Essex-class carrier, USS Essex. With Reinforced Carrier Decks and Mechanical Bombsights she brings a Corsair, an Avenger and 2 Helldivers; without them a Wildcat, a Devastator and 2 Dauntlesses.
@@ -141,6 +144,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Britain: HMS Howe**: The King George V-class battleship HMS Howe. China receives an Artillery at Dinjan.
 
 ### Early August 1944 (turn 86)
+- **Japan or the Allies: The Road to Myitkyina decided**: If the USA, Britain or Nationalist China holds Myitkyina, the Ledo Road links Assam to the Burma Road, and China chooses X Force (4 veteran Chinese Infantry and 2 Artillery at Kunming) or the 14th Air Force (3 P-40s at Kunming and all its city defenses restored). The USA gets a B-24 Liberator at Dinjan, and Britain a veteran British Infantry and a veteran Indian Infantry there (else at Cherrapunji, Calcutta or the capital). The 8 cities of Japan's home islands get 1 unhappy face for 10 turns. If Japan or Siam holds it, Japan gets 2 veteran Japanese Infantry at Mandalay (else at Myitkyina), every Nationalist Chinese city falls into disorder for 3 turns and loses its defenses, and every American city and Britain's 9 cities in India get 1 unhappy face for 10 turns.
 - **Britain: East and West Africans (if Delhi is not Japanese)**: The 11th East African and 82nd West African Divisions (British Infantry '43) land at Delhi. China receives a Garrison at Dinjan.
 
 ### Early September 1944 (turn 88)

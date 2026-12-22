@@ -11,6 +11,7 @@
 #
 import CvUtil
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
+import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 from CvPythonExtensions import *
 
@@ -7415,7 +7416,90 @@ def getHelpReturnToManilaDone2(argsList):
 # Allied win: the Ledo Road is laid on 4 tiles from (22,67) to Myitkyina, linking Assam to the Burma Road, and
 # Nationalist China picks X Force or the 14th Air Force (EVENTTRIGGER_MYITKYINA_CHINA). Japanese win: every
 # Nationalist Chinese city falls into disorder for 3 turns and loses its defenses (Communist China is left out).
-# Cost: plot checks on turns 50-60 and 86 only; once, a pass over China's cities and 4 tiles.
+# Build 32 (Tigran, 22 Dec 2026: "yes up the stakes for everyone"): both ends now touch every side, whoever of the
+# Allies holds the town. Allied win: America gets a B-24 at Dinjan (B-24s hauled fuel over the Hump in 1944), the
+# Commonwealth a veteran British and a veteran Indian Infantry there (the Fourteenth Army), and the 8 home island
+# cities get 1 unhappy face for 10 turns (Tojo fell in July 1944). Japanese win: 2 veteran Japanese Infantry at
+# Mandalay (the 18th Division), and 1 unhappy face for 10 turns in every American city and in the Commonwealth's
+# cities in India. The end events are global, so each runs once a game.
+# Cost: plot checks on turns 50-60 and 86 only; once, a pass over the cities of the nations hit and 4 tiles.
+
+WW2_LEDO_UNREST_TURNS = 10
+# where the Allied units appear: Dinjan (Nationalist China's), Cherrapunji, Calcutta
+WW2_LEDO_ALLIED_PLOTS = ((23,68), (21,67), (17,63))
+# Mandalay, else Myitkyina
+WW2_LEDO_JAPAN_PLOTS = ((27,63), (27,66))
+# the cities of Quit India: Delhi, Indore, Bombay, Bangalore, Madras, Visakhapatnam, Kanpur, Calcutta, Cherrapunji
+WW2_LEDO_INDIA = ((6,70), (6,64), (3,59), (6,53), (9,55), (12,60), (11,67), (17,63), (21,67))
+# the landmass of Tokyo: Tokyo, Osaka, Hiroshima, Nagasaki, Sendai, Hakodate, Sapporo, Kushiro
+WW2_LEDO_HOME_ISLANDS = ((66,78), (63,76), (59,77), (57,75), (68,82), (67,86), (68,88), (71,87))
+
+
+def ww2LedoPlot(iPlayer, lPlots):
+	'The first city of the list that is the player\'s, a teammate\'s or a friend\'s with open borders; else the player\'s capital; None if it has none.'
+	iTeam = gc.getPlayer(iPlayer).getTeam()
+	for (iX, iY) in lPlots:
+		pPlot = gc.getMap().plot(iX, iY)
+		if not pPlot.isCity():
+			continue
+		iOwnerTeam = pPlot.getTeam()
+		if iOwnerTeam == iTeam:
+			return pPlot
+		if gc.getTeam(iTeam).isOpenBorders(iOwnerTeam) and not gc.getTeam(iTeam).isAtWar(iOwnerTeam):
+			return pPlot
+	pCapital = gc.getPlayer(iPlayer).getCapitalCity()
+	if pCapital is None or pCapital.isNone():
+		return None
+	return pCapital.plot()
+
+
+def ww2LedoInfantry(iPlayer, szUnit):
+	'The \'41, \'43 or \'45 level of an infantry type, by Assault Rifles and Mechanized Wave.'
+	team = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	if team.isHasTech(gc.getInfoTypeForString("TECH_MECHANIZED_WAVE")):
+		szUnit += "_3"
+	elif team.isHasTech(gc.getInfoTypeForString("TECH_ASSAULT_RIFLES")):
+		szUnit += "_2"
+	return gc.getInfoTypeForString(szUnit)
+
+
+def ww2LedoMessage(iPlayer, szKey, tArgs, szColor, iX, iY):
+	CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText(szKey, tArgs), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString(szColor), iX, iY, True, True)
+
+
+def ww2LedoReward(iPlayer, lUnits, eUnitAI, iExperience, lPlots, szKey):
+	'Gives the units and tells the player where they are.'
+	player = gc.getPlayer(iPlayer)
+	if not player.isAlive():
+		return
+	pPlot = ww2LedoPlot(iPlayer, lPlots)
+	if pPlot is None:
+		return
+	for iUnitType in lUnits:
+		unit = player.initUnit(iUnitType, pPlot.getX(), pPlot.getY(), eUnitAI, DirectionTypes.DIRECTION_SOUTH)
+		if iExperience > 0:
+			unit.setExperience(iExperience, iExperience)
+	ww2LedoMessage(iPlayer, szKey, (pPlot.getPlotCity().getName(),), "COLOR_GREEN", pPlot.getX(), pPlot.getY())
+	CvUtil.pyPrint("WW2 turn %d: Myitkyina quest: player %d gets %d units at %s" % (gc.getGame().getGameTurn(), iPlayer, len(lUnits), pPlot.getPlotCity().getName()))
+
+
+def ww2LedoCities(iPlayer, lPlots):
+	'The cities of the list that the player holds.'
+	lCities = []
+	for (iX, iY) in lPlots:
+		pPlot = gc.getMap().plot(iX, iY)
+		if pPlot.isCity() and pPlot.getOwner() == iPlayer:
+			lCities.append(pPlot.getPlotCity())
+	return lCities
+
+
+def ww2LedoAllCities(iPlayer):
+	lCities = []
+	(pCity, iter) = gc.getPlayer(iPlayer).firstCity(False)
+	while pCity:
+		lCities.append(pCity)
+		(pCity, iter) = gc.getPlayer(iPlayer).nextCity(iter, False)
+	return lCities
 
 def canTriggerMyitkyina(argsList):
 	kTriggeredData = argsList[0]
@@ -7488,6 +7572,12 @@ def applyMyitkyinaDoneAllies(argsList):
 	if pChina.isAlive():
 		pChina.trigger(gc.getInfoTypeForString("EVENTTRIGGER_MYITKYINA_CHINA"))
 
+	# build 32: America, the Commonwealth and Japan
+	ww2LedoReward(1, [gc.getInfoTypeForString("UNIT_B24")], UnitAITypes.NO_UNITAI, 0, WW2_LEDO_ALLIED_PLOTS, "TXT_KEY_WW2_LEDO_USA_REWARD")
+	ww2LedoReward(2, [ww2LedoInfantry(2, "UNIT_BRITISH_INFANTRY"), ww2LedoInfantry(2, "UNIT_COLONIAL_INFANTRY")], UnitAITypes.UNITAI_ATTACK, 5, WW2_LEDO_ALLIED_PLOTS, "TXT_KEY_WW2_LEDO_UK_REWARD")
+	if WW2Unrest.start(ww2LedoCities(0, WW2_LEDO_HOME_ISLANDS), WW2_LEDO_UNREST_TURNS) > 0:
+		ww2LedoMessage(0, "TXT_KEY_WW2_LEDO_JAPAN_UNREST", (WW2_LEDO_UNREST_TURNS,), "COLOR_RED", 27, 66)
+
 
 def getHelpMyitkyinaDoneAllies(argsList):
 	return localText.getText("TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1", ())
@@ -7504,6 +7594,14 @@ def applyMyitkyinaDoneJapan(argsList):
 		pCity.setOccupationTimer(3)
 		pCity.changeDefenseDamage(100)
 		(pCity, iter) = pChina.nextCity(iter, false)
+
+	# build 32: Japan, America and the Commonwealth
+	iInfantry = ww2JapaneseInfantry(0)
+	ww2LedoReward(0, [iInfantry, iInfantry], UnitAITypes.UNITAI_ATTACK, 5, WW2_LEDO_JAPAN_PLOTS, "TXT_KEY_WW2_LEDO_JAPAN_REWARD")
+	if WW2Unrest.start(ww2LedoAllCities(1), WW2_LEDO_UNREST_TURNS) > 0:
+		ww2LedoMessage(1, "TXT_KEY_WW2_LEDO_USA_UNREST", (WW2_LEDO_UNREST_TURNS,), "COLOR_RED", 27, 66)
+	if WW2Unrest.start(ww2LedoCities(2, WW2_LEDO_INDIA), WW2_LEDO_UNREST_TURNS) > 0:
+		ww2LedoMessage(2, "TXT_KEY_WW2_LEDO_UK_UNREST", (WW2_LEDO_UNREST_TURNS,), "COLOR_RED", 27, 66)
 
 
 def getHelpMyitkyinaDoneJapan(argsList):
