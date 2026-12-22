@@ -3796,6 +3796,12 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
+	// build 32: the AI Kido Butai takes a limited number of troops to Midway (CvPlayerAI::AI_ww2MidwayTroopsFull)
+	if (!isHuman() && getDomainType() == DOMAIN_LAND && getUnitType() != getWW2MacArthurType() && GET_PLAYER(getOwnerINLINE()).AI_ww2MidwayTroopsFull(pUnit))
+	{
+		return false;
+	}
+
 	if (pUnit->getTeam() != getTeam())
 	{
 		return false;

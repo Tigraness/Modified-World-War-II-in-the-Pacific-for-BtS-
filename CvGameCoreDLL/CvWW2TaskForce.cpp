@@ -967,6 +967,51 @@ bool CvPlayerAI::AI_ww2KidoButaiGoesSouth() const
 	return AI_ww2KidoButaiState() == 1 && AI_ww2KidoButaiPhase() == 0 && !ww2KidoButaiToTruk(*this);
 }
 
+// WWII in the Pacific+ (Tigranes, build 32; Tigran, on Midway: "needs to be 50-50"): the AI Kido Butai takes at most
+// WW2_AI_MIDWAY_JAPAN_TROOPS landing troops to Midway. In the 22 Dec 2026 games Japan never took it with 0 or 1, took it in 4
+// of 5 games with 2 and in all with 3, and every troop in Truk boarded. -1: no limit (another force, target or 0 troops).
+static int ww2MidwayTroopLimit(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF)
+{
+	int iLimit = GC.getDefineINT("WW2_AI_MIDWAY_JAPAN_TROOPS");
+	return ((kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) && kPlayer.AI_ww2KidoButaiPhase() == 1 && iLimit > 0) ? iLimit : -1;
+}
+
+// the landing troops aboard this force's transports on this plot
+static void ww2TroopsAboardAt(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvPlot* pPlot, std::vector<CvUnit*>& apTroops)
+{
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL || !pUnit->hasCargo() || pUnit->plot() != pPlot || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT)
+		{
+			continue;
+		}
+		std::vector<CvUnit*> aCargo;
+		pUnit->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (ww2IsLandingTroop(aCargo[j]))
+			{
+				apTroops.push_back(aCargo[j]);
+			}
+		}
+	}
+}
+
+// asked whenever an AI unit wants to board, so that no unit goes aboard on its own either
+bool CvPlayerAI::AI_ww2MidwayTroopsFull(const CvUnit* pTransport) const
+{
+	int iIndex = (pTransport != NULL && !isHuman()) ? AI_ww2TaskForceIndex(pTransport) : -1;
+	int iLimit = (iIndex >= 0) ? ww2MidwayTroopLimit(*this, m_aWW2TaskForces[iIndex]) : -1;
+	if (iLimit < 0 || ww2ShipClass(pTransport) != WW2SHIP_TRANSPORT)
+	{
+		return false;
+	}
+	std::vector<CvUnit*> apTroops;
+	ww2TroopsAboardAt(*this, m_aWW2TaskForces[iIndex], pTransport->plot(), apTroops);
+	return (int)apTroops.size() >= iLimit;
+}
+
 CvCity* CvPlayerAI::AI_ww2MidwayTroopPort() const
 {
 	int iWanted = GC.getDefineINT("WW2_AI_MIDWAY_JAPAN_TROOPS");
@@ -1948,6 +1993,12 @@ static CvUnit* ww2Flagship(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	return pBest;
 }
 
+// who boards first: Marines (Amphibious), then the strongest
+static int ww2BoardingValue(const CvUnit* pUnit)
+{
+	return pUnit->baseCombatStr() * 10 + (pUnit->isAmphib() ? 10000 : 0) - pUnit->getDamage();
+}
+
 // load landing troops standing in the staging port onto the task force's transports there: Marines first
 static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 {
@@ -1981,6 +2032,32 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 			}
 		}
 	}
+	// build 32: transports that arrive with troops of their own may bring more than the limit for Midway: the weakest go
+	// ashore, Marines stay aboard longest
+	int iLimit = ww2MidwayTroopLimit(kPlayer, kTF);
+	if (iLimit >= 0)
+	{
+		std::vector<CvUnit*> apAboard;
+		ww2TroopsAboardAt(kPlayer, kTF, pStaging, apAboard);
+		std::vector<std::pair<int, int> > aAboard; // (value, unit id)
+		for (size_t i = 0; i < apAboard.size(); i++)
+		{
+			aAboard.push_back(std::make_pair(ww2BoardingValue(apAboard[i]), apAboard[i]->getID()));
+		}
+		std::sort(aAboard.begin(), aAboard.end());
+		for (int i = 0; i < (int)aAboard.size() - iLimit; i++)
+		{
+			CvUnit* pTroop = kPlayer.getUnit(aAboard[i].second);
+			pTroop->setTransportUnit(NULL);
+			CvString szText;
+			szText.Format("%S goes ashore in %s: at most %d troops for Midway", pTroop->getName().GetCString(), ww2CityText(pStaging).GetCString(), iLimit);
+			kPlayer.AI_ww2TaskForceLog(kTF, szText);
+		}
+		if ((int)aAboard.size() >= iLimit)
+		{
+			return;
+		}
+	}
 	if (apTransports.empty())
 	{
 		return;
@@ -2005,8 +2082,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		{
 			continue;
 		}
-		int iValue = pLoopUnit->baseCombatStr() * 10 + (pLoopUnit->isAmphib() ? 10000 : 0) - pLoopUnit->getDamage();
-		aCandidates.push_back(std::make_pair(-iValue, pLoopUnit->getID()));
+		aCandidates.push_back(std::make_pair(-ww2BoardingValue(pLoopUnit), pLoopUnit->getID()));
 	}
 	if (aCandidates.empty())
 	{
@@ -4336,7 +4412,9 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				{
 					// build 25b: the Kido Butai sails when every fast transport still afloat is in port and loaded, or
 					// after WW2_AI_KIDO_BUTAI_MAX_WAIT turns with what is here (one loaded transport at least)
-					bIdeal = iKBExpected > 0 && kHere.aiClass[WW2SHIP_TRANSPORT] >= iKBExpected && kHere.iTroops >= kHere.iCapacity
+					int iFull = ww2MidwayTroopLimit(*this, kTF); // build 32: full with the troops it may take to Midway
+					iFull = (iFull < 0) ? kHere.iCapacity : std::min(iFull, kHere.iCapacity);
+					bIdeal = iKBExpected > 0 && kHere.aiClass[WW2SHIP_TRANSPORT] >= iKBExpected && kHere.iTroops >= iFull
 						&& kHere.aiClass[WW2SHIP_CARRIER] >= 2;
 					bMinimum = false;
 					bWaitLimit = !bIdeal && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MAX_WAIT", 12) && kHere.aiClass[WW2SHIP_TRANSPORT] >= 1
