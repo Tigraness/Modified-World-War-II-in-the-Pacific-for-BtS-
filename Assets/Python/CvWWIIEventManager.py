@@ -294,6 +294,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				iMarked += 1
 		CvUtil.pyPrint("WW2: %d starting Forts and Radar Stations kept from AI builds" % iMarked)
 
+		# build 31: the map starts America with a Standing Army (Tigran: "mass enlistment after 12-7 is a switch to draft").
+		# A human switches on the free first turn; a computer America goes to Drafted Army here, as it always started
+		pAmerica = gc.getPlayer(1)
+		if pAmerica.isAlive() and not pAmerica.isHuman():
+			pAmerica.setCivics(gc.getInfoTypeForString("CIVICOPTION_LEGAL"), gc.getInfoTypeForString("CIVIC_BARBARISM"))
+
 		# build 30 (Midway quest): the Kido Butai's six fleet carriers, by unit id, so turn 40 can tell whether one was lost
 		self.ww2NoteKidoButaiCarriers()
 
