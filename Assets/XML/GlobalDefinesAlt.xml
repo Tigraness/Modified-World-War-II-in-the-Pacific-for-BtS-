@@ -872,6 +872,72 @@
 		<DefineName>WW2_AI_BURMA_KEEP</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 31: after Rangoon the same army goes on to Mandalay (city 4) and Myitkyina (city 5), until turn NORTH_UNTIL, the last of the Myitkyina quest -->
+	<Define>
+		<DefineName>WW2_AI_BURMA_CITY_4</DefineName>
+		<DefineTextVal>27,63</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_CITY_5</DefineName>
+		<DefineTextVal>27,66</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_NORTH_UNTIL</DefineName>
+		<iDefineIntVal>86</iDefineIntVal>
+	</Define>
+	<!-- build 31: computer Japan in north Burma, from FIRST_TURN to LAST_TURN. While it holds Mandalay and Myitkyina, Tokyo's airlift (when neither Midway nor a captured victory city needs it) brings guns to Myitkyina until GUNS are there, then infantry until HOLD units are there, and they stay. If one is lost, an army of ARMY units within RANGE tiles gathers and takes it back by the rules of the Commonwealth's Burma army above. -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_FIRST_TURN</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_LAST_TURN</DefineName>
+		<iDefineIntVal>86</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_GUNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_HOLD</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_ARMY</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_RANGE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_TROOPS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_ALWAYS</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_RATIO</DefineName>
+		<iDefineIntVal>110</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_ATTACK</DefineName>
+		<iDefineIntVal>130</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_KEEP</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_CITY_1</DefineName>
+		<DefineTextVal>27,63</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_CITY_2</DefineName>
+		<DefineTextVal>27,66</DefineTextVal>
+	</Define>
 	<!-- WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Weipa: Port Moresby, Lae, Wewak, Hollandia -->
 	<Define>
 		<DefineName>WW2_AI_GUINEA_FIRST_TURN</DefineName>

@@ -838,6 +838,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(53, 53, false, true, true) # Cebu
 					unit.finishMoves()
 
+		# build 31: Myitkyina surrenders with Mandalay (AI Japan only; see the function)
+		if iGameTurn >= 24 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
+			self.ww2MyitkyinaSurrender(iGameTurn)
+
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
 			# if Aparri captured, throw everything at Manila (build 25: through turn 40, was 32)
@@ -2311,6 +2315,47 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			tJungle = (-1, -1)
 		CvUtil.pyPrint("WW2 turn %d: Java surrenders: %d Allied land units surrender, %d Dutch units withdraw into the jungle at (%d,%d), %s to Japan, 5 POWs for Japan in %s" % (iGameTurn, iLand, iWithdrawn, tJungle[0], tJungle[1], ", ".join(lNames), szWhere))
 		self.ww2MessageAll("TXT_KEY_WW2_JAVA_SURRENDER", 35, 36)
+
+	def ww2MyitkyinaSurrender(self, iGameTurn):
+		'Build 31 (Tigran, 22 Dec 2026: hand the entire Burma to Japanese AI from start and let them fight, the onus must be on Allies to win the quest; AI Japan only). Once, on the first of turns 24-40 when Japan holds Mandalay, Myitkyina (27,66) surrenders to Japan: its land units are lost, planes fly to India. One Japanese land unit marches in: the 18th Division if it stands within 8 tiles, else the one from the nearest city that keeps another. History: Myitkyina fell on 8 May 1942 and the 18th Division held it in 1944.'
+		if gc.getGame().getScriptData().find("<WW2_MYITKYINA_SURRENDER>") != -1:
+			return
+		pMandalay = gc.getMap().plot(27, 63).getPlotCity()
+		pCity = gc.getMap().plot(27, 66).getPlotCity()
+		if pMandalay.isNone() or pMandalay.getOwner() != 0 or pCity.isNone():
+			return
+		if pCity.getOwner() != 0 and not gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(pCity.getTeam()):
+			return
+		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_MYITKYINA_SURRENDER>")
+		if pCity.getOwner() == 0:
+			return
+		iPOW = gc.getInfoTypeForString("UNIT_POW")
+		lSources = []
+		(loopCity, iter) = gc.getPlayer(0).firstCity(False)
+		while loopCity:
+			iDist = plotDistance(27, 66, loopCity.getX(), loopCity.getY())
+			if iDist <= 8:
+				pPlot = loopCity.plot()
+				lUnits = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
+				lUnits = [u for u in lUnits if not u.isNone() and u.getOwner() == 0 and u.getDomainType() == DomainTypes.DOMAIN_LAND and u.getUnitType() != iPOW and u.baseCombatStr() > 0]
+				if len(lUnits) >= 2:
+					for unit in lUnits:
+						lSources.append((unit.getNameKey() != "18 Hoheishidan", iDist, unit.getID(), loopCity.getName()))
+			(loopCity, iter) = gc.getPlayer(0).nextCity(iter, False)
+		lSources.sort()
+		iLand = self.ww2SurrenderPlot(pCity.plot(), ((21, 67), (17, 63), (34, 67)))
+		gc.getPlayer(0).acquireCity(pCity, False, True)
+		WW2CityClaims.ww2CityClaims(gc.getMap().plot(27, 66), 0, "Myitkyina surrender")
+		iMarch = self.ww2MarchIn(27, 66)
+		szFrom = "nowhere"
+		if len(lSources) > 0:
+			unit = gc.getPlayer(0).getUnit(lSources[0][2])
+			unit.setXY(27, 66, False, True, True)
+			unit.finishMoves()
+			iMarch += 1
+			szFrom = lSources[0][3]
+		CvUtil.pyPrint("WW2 turn %d: Myitkyina surrenders with Mandalay: %d Allied land units lost, %d Japanese units march in (from %s)" % (iGameTurn, iLand, iMarch, szFrom))
+		self.ww2MessageAll("TXT_KEY_WW2_MYITKYINA_SURRENDER", 27, 66)
 
 	def ww2PadangPush(self, iGameTurn):
 		'Build 29 (Tigran, 19 Dec: add Padang to the Centrifugal Offensive; AI Japan only). Padang (29,42) fell in only 1 of 3 build 29 games (turn 94), since the Medan force stayed in Medan as its garrison. History: the Imperial Guards went on from Medan down Sumatra in March 1942, and the Dutch on Sumatra surrendered on 28 March. Turns 23-40, once, on the first turn Japan holds Medan (27,46) while Padang is not Japanese: (1) up to 2 Japanese Garrison \'41 (UNIT_MACHINE_GUN) move into Medan from the Japanese cities nearest it that hold at least 2 of them (each such city keeps one); (2) if Medan then still has a Japanese defender, the Japanese land units in Medan that can attack march to the hills next to Padang (28,43; else the jungle at 29,43, the first without Allied units) and Padang\'s defenses go to 0. Cost: one look at Japan\'s cities, once. Kept in the game script data.'

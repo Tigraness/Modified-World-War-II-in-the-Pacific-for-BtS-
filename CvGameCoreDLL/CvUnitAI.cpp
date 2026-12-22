@@ -22723,6 +22723,53 @@ bool CvUnitAI::AI_ww2Airlift()
 		return true;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 31; Tigran: "let's connect it with airlift. 15th army needs artillery
+	// reinforcements"): in 48 games only 33 guns were flown to Burma. While computer Japan's army before Myitkyina is short
+	// of guns (WW2_AI_JAPAN_BURMA_GUNS), Tokyo's guns go there and infantry leaves them the airlift; then infantry, until
+	// the army is complete (WW2_AI_JAPAN_BURMA_ARMY). Cost: one pass over Japan's units per unit that could be flown.
+	CvCity* pBurma = kOwner.AI_ww2FrontBase(2);
+	if (pBurma != NULL && pBurma != pSource && canAirliftAt(plot(), pBurma->getX_INLINE(), pBurma->getY_INLINE()))
+	{
+		int iGuns = 0;
+		int iTroops = kOwner.AI_ww2FrontTroops(2, &iGuns, false);
+		UnitAITypes eAI = AI_getUnitAIType();
+		bool bGun = (eAI == UNITAI_COLLATERAL);
+		bool bInfantry = (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER) && getUnitInfo().getInterceptionProbability() < 10;
+		bool bGo = false;
+		if (iGuns < GC.getDefineINT("WW2_AI_JAPAN_BURMA_GUNS"))
+		{
+			bGo = bGun;
+			CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+			while (pNode != NULL && !bGun)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = plot()->nextUnitNode(pNode);
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->AI_getUnitAIType() == UNITAI_COLLATERAL
+					&& !pLoopUnit->isCargo() && pLoopUnit->canAirlift(plot()))
+				{
+					return false; // the gun flies this turn
+				}
+			}
+		}
+		if (!bGo && bInfantry)
+		{
+			bGo = (iTroops < GC.getDefineINT((kOwner.AI_ww2FrontHold(2) != NULL) ? "WW2_AI_JAPAN_BURMA_HOLD" : "WW2_AI_JAPAN_BURMA_ARMY"));
+		}
+		if (bGo)
+		{
+			if (getGroup()->getNumUnits() > 1)
+			{
+				joinGroup(NULL);
+			}
+			if (airlift(pBurma->getX_INLINE(), pBurma->getY_INLINE()))
+			{
+				getGroup()->pushMission(MISSION_SKIP);
+				return true;
+			}
+			return false;
+		}
+	}
+
 	// WW2 build 21 (US assist 1): in the build 20 autorun the AI US flew 24 attack units and artillery to Bora
 	// Bora, the one US island with no Garrison (+40 for an undefended city), where no transport ever came. The
 	// AI US now flies its landing troops (attack, city attack, counter, artillery) to the front port, the staging

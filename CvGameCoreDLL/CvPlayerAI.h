@@ -178,6 +178,7 @@ public:
 	CvCity* AI_ww2AirliftCityFor(const CvUnit* pUnit) const;	// build 31: the Air Transport city this unit rallies at (NULL: none)
 	// build 31: the Commonwealth's land campaigns, front 0 Burma, 1 New Guinea
 	CvPlot* AI_ww2FrontTarget(int iFront) const;	// the city to take next ; NULL: no campaign
+	CvCity* AI_ww2FrontHold(int iFront) const;	// front 2, all its cities Japanese: the one its army holds (Myitkyina); NULL: none
 	CvCity* AI_ww2FrontBase(int iFront) const;	// the own city where its army gathers (NULL: no campaign)
 	int AI_ww2FrontOfCity(const CvCity* pCity) const;	// the front an own city feeds, -1 none
 	CvCity* AI_ww2FerryPort() const;	// Weipa, while it is an own city

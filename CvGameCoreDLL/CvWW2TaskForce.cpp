@@ -278,11 +278,16 @@ static int ww2DefinePlot(const char* szName)
 	return (pPlot != NULL) ? ww2PlotIndex(pPlot) : -1;
 }
 
-// build 31: a setting of the Commonwealth's land front 0 (Burma) or 1 (New Guinea)
+// build 31: a setting of the Commonwealth's land front 0 (Burma) or 1 (New Guinea), or of Japan's front 2 (north Burma)
+static const char* ww2FrontName(int iFront)
+{
+	return (iFront == 0) ? "BURMA" : ((iFront == 1) ? "GUINEA" : "JAPAN_BURMA");
+}
+
 static int ww2FrontDefine(int iFront, const char* szName, int iDefault)
 {
 	CvString szDefine;
-	szDefine.Format("WW2_AI_%s_%s", (iFront == 0) ? "BURMA" : "GUINEA", szName);
+	szDefine.Format("WW2_AI_%s_%s", ww2FrontName(iFront), szName);
 	return ww2Define(szDefine.GetCString(), iDefault);
 }
 
@@ -290,7 +295,7 @@ static int ww2FrontDefine(int iFront, const char* szName, int iDefault)
 static CvPlot* ww2FrontPlot(int iFront, int iCity)
 {
 	CvString szDefine;
-	szDefine.Format("WW2_AI_%s_CITY_%d", (iFront == 0) ? "BURMA" : "GUINEA", iCity + 1);
+	szDefine.Format("WW2_AI_%s_CITY_%d", ww2FrontName(iFront), iCity + 1);
 	int iPlot = ww2DefinePlot(szDefine.GetCString());
 	return (iPlot >= 0) ? GC.getMapINLINE().plotByIndexINLINE(iPlot) : NULL;
 }
@@ -7014,12 +7019,25 @@ static bool ww2IsFrontTroop(const CvUnit* pUnit)
 
 CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
 {
-	if (getID() != 2 || isHuman() || !isAlive() || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "FIRST_TURN", 34))
+	if (getID() != ((iFront == 2) ? 0 : 2) || isHuman() || !isAlive() || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "FIRST_TURN", 34))
+	{
+		return NULL;
+	}
+	// WWII in the Pacific+ (Tigranes, build 31; Tigran: "15th army needs artillery reinforcements"): front 2 is computer
+	// Japan's road from Mandalay to Myitkyina. The Allies won 30 of 33 quests there because Japan never marched north.
+	// Same rules as the Commonwealth's armies, until the quest's last turn; its guns and infantry come by Tokyo's one
+	// airlift a turn (AI_ww2Airlift). No city trains for it and no unit is given.
+	if (iFront == 2 && GC.getGameINLINE().getGameTurn() > ww2FrontDefine(iFront, "LAST_TURN", 86))
 	{
 		return NULL;
 	}
 	for (int i = 0; i < 8; i++)
 	{
+		// after Rangoon the Commonwealth goes on to Mandalay and Myitkyina, until the last turn of the Myitkyina quest
+		if (iFront == 0 && i >= 3 && GC.getGameINLINE().getGameTurn() > ww2FrontDefine(iFront, "NORTH_UNTIL", 86))
+		{
+			break;
+		}
 		CvPlot* pPlot = ww2FrontPlot(iFront, i);
 		if (pPlot != NULL && pPlot->getPlotCity() != NULL && atWar(pPlot->getTeam(), getTeam()))
 		{
@@ -7029,12 +7047,39 @@ CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
 	return NULL;
 }
 
+// WWII in the Pacific+ (Tigranes, build 31; Tigran: "hand the entire Burma to Japanese AI from start and let them fight"):
+// Myitkyina surrenders with Mandalay (CvWWIIEventManager.ww2MyitkyinaSurrender). While computer Japan holds both, its
+// guns and infantry are flown to Myitkyina and stay there until the quest's last turn.
+CvCity* CvPlayerAI::AI_ww2FrontHold(int iFront) const
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iFront != 2 || getID() != 0 || isHuman() || !isAlive() || iTurn < ww2FrontDefine(iFront, "FIRST_TURN", 34) || iTurn > ww2FrontDefine(iFront, "LAST_TURN", 86))
+	{
+		return NULL;
+	}
+	CvCity* pLast = NULL;
+	for (int i = 0; i < 8; i++)
+	{
+		CvPlot* pPlot = ww2FrontPlot(iFront, i);
+		if (pPlot == NULL)
+		{
+			continue;
+		}
+		if (pPlot->getPlotCity() == NULL || pPlot->getOwnerINLINE() != getID())
+		{
+			return NULL;
+		}
+		pLast = pPlot->getPlotCity();
+	}
+	return pLast;
+}
+
 CvCity* CvPlayerAI::AI_ww2FrontBase(int iFront) const
 {
 	CvPlot* pTarget = AI_ww2FrontTarget(iFront);
 	if (pTarget == NULL)
 	{
-		return NULL;
+		return AI_ww2FrontHold(iFront);
 	}
 	CvPlot* pFirst = ww2FrontPlot(iFront, 0);
 	CvCity* pBest = NULL;
@@ -7127,13 +7172,14 @@ int CvPlayerAI::AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const
 	int iTroops = 0;
 	int iGuns = 0;
 	CvCity* pBase = AI_ww2FrontBase(iFront);
+	CvCity* pHold = AI_ww2FrontHold(iFront); // only the units in the city that is held count
 	CvCity* pFerry = (bFeeders && iFront == 1) ? AI_ww2FerryPort() : NULL;
 	if (pBase != NULL || pFerry != NULL)
 	{
 		int iLoop;
 		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 		{
-			if (!pLoopUnit->isCargo() && ww2IsFrontTroop(pLoopUnit)
+			if (!pLoopUnit->isCargo() && ww2IsFrontTroop(pLoopUnit) && (pHold == NULL || pLoopUnit->plot() == pHold->plot())
 				&& (ww2InFrontRange(pLoopUnit->plot(), pBase, iFront) || (pFerry != NULL && pLoopUnit->getArea() == pFerry->getArea())))
 			{
 				iTroops++;
@@ -7147,7 +7193,7 @@ int CvPlayerAI::AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const
 		{
 			UnitAITypes eAI = pLoopCity->isProductionUnit() ? pLoopCity->getProductionUnitAI() : NO_UNITAI;
 			if ((eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER || eAI == UNITAI_COLLATERAL)
-				&& (ww2InFrontRange(pLoopCity->plot(), pBase, iFront) || (pFerry != NULL && pLoopCity->getArea() == pFerry->getArea())))
+				&& (pHold == NULL || pLoopCity == pHold) && (ww2InFrontRange(pLoopCity->plot(), pBase, iFront) || (pFerry != NULL && pLoopCity->getArea() == pFerry->getArea())))
 			{
 				iTroops++;
 				if (eAI == UNITAI_COLLATERAL)
@@ -7308,7 +7354,8 @@ static int ww2FrontSiege(const CvPlot* pTarget, PlayerTypes ePlayer, const CvPlo
 
 bool CvUnitAI::AI_ww2LandCampaignMove()
 {
-	if (getOwnerINLINE() != (PlayerTypes)2 || isHuman() || isCargo() || !ww2IsFrontTroop(this))
+	bool bJapan = (getOwnerINLINE() == (PlayerTypes)0);
+	if ((getOwnerINLINE() != (PlayerTypes)2 && !bJapan) || isHuman() || isCargo() || !ww2IsFrontTroop(this))
 	{
 		return false;
 	}
@@ -7319,8 +7366,43 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	bool bOwnCity = (pHere != NULL && pHere->getOwnerINLINE() == getOwnerINLINE());
 	CvPlot* pTarget = NULL;
 	CvCity* pBase = NULL;
-	int iFront = 0;
-	for (; iFront < 2; iFront++)
+	// Myitkyina's garrison: strikes at good odds, else stays; a unit too many in Mandalay joins it while it is short
+	CvCity* pHold = bJapan ? kOwner.AI_ww2FrontHold(2) : NULL;
+	if (pHold != NULL)
+	{
+		int iArmy = ww2FrontDefine(2, "HOLD", 8);
+		if (pHere == pHold)
+		{
+			// a surplus above the army (counted without this unit's order) follows the old rules
+			if (kOwner.AI_ww2FrontTroops(2, NULL, false) > iArmy + 2)
+			{
+				return false;
+			}
+			if (plot()->getNumDefenders(getOwnerINLINE()) > ww2FrontDefine(2, "KEEP", 2) && AI_anyAttack(1, 75))
+			{
+				return true;
+			}
+			getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
+			return true;
+		}
+		if (!bOwnCity || pHere->getArea() != pHold->getArea() || plotDistance(getX_INLINE(), getY_INLINE(), pHold->getX_INLINE(), pHold->getY_INLINE()) > 4
+			|| plot()->getNumDefenders(getOwnerINLINE()) <= ww2FrontDefine(2, "KEEP", 2) || kOwner.AI_getPlotDanger(plot(), 2, false) > 0
+			|| kOwner.AI_ww2FrontTroops(2, NULL, false) >= iArmy || !generatePath(pHold->plot(), 0, true, &iPathTurns) || iPathTurns > 6)
+		{
+			return false;
+		}
+		if (getGroup()->getNumUnits() > 1)
+		{
+			joinGroup(NULL);
+		}
+		CvString szHold;
+		szHold.Format("turn %d: %S walks from %s to hold %s\n", iTurn, CvWString(getName()).GetCString(), ww2CityText(plot()).GetCString(), ww2CityText(pHold->plot()).GetCString());
+		gDLL->logMsg("WW2_LandCampaign.log", szHold);
+		getGroup()->pushMission(MISSION_MOVE_TO, pHold->getX_INLINE(), pHold->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pHold->plot());
+		return true;
+	}
+	int iFront = bJapan ? 2 : 0;
+	for (; iFront < (bJapan ? 3 : 2); iFront++)
 	{
 		pTarget = kOwner.AI_ww2FrontTarget(iFront);
 		pBase = (pTarget != NULL) ? kOwner.AI_ww2FrontBase(iFront) : NULL;
@@ -7329,6 +7411,10 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			break;
 		}
 		pBase = NULL;
+	}
+	if (pBase == NULL && bJapan)
+	{
+		return false;
 	}
 	if (pBase == NULL)
 	{
