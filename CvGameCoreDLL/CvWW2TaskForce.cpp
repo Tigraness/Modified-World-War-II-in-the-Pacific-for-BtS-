@@ -825,6 +825,22 @@ namespace
 
 static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer); // below
 
+// WWII in the Pacific+ (Tigranes, build 31): bigger landings at Tokyo. In the 21 Dec long game the US went there with 8,
+// 5 and 2 troops against 5 to 9 defenders: beaten off, taken and lost again, beaten off. Tokyo's plot index, for
+// everyone but Japan (player 0), which may retake it with anything; -1 for Japan.
+static int ww2TokyoPlot(const CvPlayerAI& kPlayer)
+{
+	return (kPlayer.getID() == 0) ? -1 : ww2PlotIndex(GC.getMapINLINE().plot(66, 78));
+}
+
+// the troops a task force needs for Tokyo: WW2_AI_TF_TOKYO_TROOPS, or a full load where transports carry fewer
+static int ww2TokyoTroops(const CvPlayerAI& kPlayer, const WW2TaskForceCount& kCount)
+{
+	int iTransports = kCount.aiClass[WW2SHIP_TRANSPORT];
+	int iPerShip = (iTransports > 0) ? std::max(1, kCount.iCapacity / iTransports) : 1;
+	return std::min(ww2Define("WW2_AI_TF_TOKYO_TROOPS", 10), kPlayer.AI_ww2TaskForceTransports() * iPerShip);
+}
+
 // picks a target for task force iIndex. pFrom: the stack's position when it picks from sea (keeps its staging
 // port), NULL when it picks from port (the staging port is chosen with the target). Returns false if none.
 // Build 26: iExclude, a target plot it must not pick (the one whose defenses held); iMaxRange, a shorter reach
@@ -842,6 +858,18 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 		iMaxRange = std::min(iMaxRange, iRangeLimit);
 	}
 	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+
+	// build 31: with troops already aboard, no going on to Tokyo with leftovers
+	int iTokyoSkip = -1;
+	if (pFrom != NULL && ww2TokyoPlot(kPlayer) >= 0)
+	{
+		WW2TaskForceCount kAboard;
+		ww2CountTaskForce(kPlayer, kTF, NULL, kAboard);
+		if (kAboard.iTroops < ww2TokyoTroops(kPlayer, kAboard))
+		{
+			iTokyoSkip = ww2TokyoPlot(kPlayer);
+		}
+	}
 
 	// own staging ports: coastal cities on a real sea, not threatened
 	std::vector<CvCity*> apPorts;
@@ -1021,7 +1049,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				continue;
 			}
 			int iTargetIndex = ww2PlotIndex(pCityPlot);
-			if (std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() || iTargetIndex == iExclude)
+			if (std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() || iTargetIndex == iExclude || iTargetIndex == iTokyoSkip)
 			{
 				continue; // another task force of ours is on it (build 26: or its defenses just held)
 			}
@@ -3531,6 +3559,35 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				bool bWaitLimit = !bIdeal && !bMinimum && iWaited >= ww2Define("WW2_AI_TF_MAX_WAIT", 15)
 					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
 					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 1 && kHere.iTroops >= 2;
+				// build 31: Tokyo needs a full landing (WW2_AI_TF_TOKYO_TROOPS). Short of that it waits for more; after
+				// WW2_AI_TF_MAX_WAIT turns it takes another target, or goes anyway when Tokyo is the only one in reach.
+				if ((bIdeal || bMinimum || bWaitLimit) && kTF.iTargetPlot >= 0 && kTF.iTargetPlot == ww2TokyoPlot(*this)
+					&& kHere.iTroops < ww2TokyoTroops(*this, kHere))
+				{
+					CvString szText;
+					if (iWaited < ww2Define("WW2_AI_TF_MAX_WAIT", 15))
+					{
+						if (iWaited % 5 == 0)
+						{
+							szText.Format("Tokyo needs %d troops, only %d here: waits for more", ww2TokyoTroops(*this, kHere), kHere.iTroops);
+							AI_ww2TaskForceLog(kTF, szText);
+						}
+						bIdeal = false;
+						bMinimum = false;
+						bWaitLimit = false;
+					}
+					else if (ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, ww2TokyoPlot(*this)))
+					{
+						pTarget = ww2Plot(kTF.iTargetPlot);
+						szText.Format("too few troops for Tokyo (%d) after %d turns: takes %s instead", kHere.iTroops, iWaited, ww2CityText(pTarget).GetCString());
+						AI_ww2TaskForceLog(kTF, szText);
+					}
+					else
+					{
+						szText.Format("too few troops for Tokyo (%d) after %d turns, but no other target in reach: goes anyway", kHere.iTroops, iWaited);
+						AI_ww2TaskForceLog(kTF, szText);
+					}
+				}
 				if (kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI)
 				{
 					// build 25b: the Kido Butai sails when every fast transport still afloat is in port and loaded, or
