@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 9b69872, 11 Dec 2026).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` on branch `build-13` (commit 32627f2, 11 Dec 2026).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -148,8 +148,8 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  98 ####################n#n#n#############n#n#######n##########nnn######,*n,........,#,,..................,,,,,,,...........................................,,##nn#n#nn##^^n^n
  97 ###################n##nn##*###,#n###n#####n######n##########n####n##,#n,.......,,,,.....................................................................,nn,nn#n##n^##n*^n
  96 #############n##*####n#n^nnn########*###n#####n############nn#####n#,n#,,......,*,......................................................................,,nn,#*n######n^^n
- 95 #############nn####n##nnnn#########n#########nn##########nn###*n#nn#,n,#,.....,,,,.......................................................................,,,#,#n######^nn^
- 94 ###############nn###nnn######*#########n#######n####*###nn#####nnn#,,n,,,.....,#,..........................................................................,,,,nn####nn^n^
+ 95 #############nn####n##nnnn#########n#########nn#####*####nn###*n#nn#,n,#,.....,,,,.......................................................................,,,#,#n######^nn^
+ 94 ###############nn###nnn######*#########n#######n########nn#####nnn#,,n,,,.....,#,..........................................................................,,,,nn####nn^n^
  93 ##########n###,###nn###n#########n#n#nn##*#n########n########nnnn##,,n#,....,,,*,...........................................................................,n,*n###nn#n^n
  92 ################nnn#n#n#n#nnn######n#n#nn#n##n############n###nnnn,,,*,,....,#,,,...........................................................................,##n#n####^n*^
  91 ############nn#n##*#nn###nnnnn##n###n#nn####n################nnnnn,.,,,...,,,,,.............................................................................,###n#*#nnnnn#
@@ -261,6 +261,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Hakodate | 67,86 | 7 |
 | Hanoi | 35,62 | 7 |
 | Harbin | 54,90 | 9 |
+| Heihe | 52,95 | 4 |
 | Hiroshima | 59,77 | 8 |
 | Hsinking | 52,88 | 8 |
 | Hue | 37,57 | 4 |
@@ -274,7 +275,6 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Mukden | 51,86 | 11 |
 | Nagasaki | 57,75 | 8 |
 | NANKING | 46,73 | 12 |
-| Nunkiang | 52,94 | 4 |
 | OKINAWA | 55,68 | 3 |
 | Osaka | 63,76 | 18 |
 | Palau | 62,50 | 1 |
@@ -516,7 +516,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Cow (15)
 
-(22,101) Krasnoyarsk [pasture]; (30,70) Baiyu [pasture]; (30,96) Biger [pasture]; (32,98) Irkutsk [pasture]; (41,65) Canton [pasture]; (44,81) PEKING [pasture]; (47,88) Rehe [pasture]; (50,93) Nunkiang [pasture]; (54,86) Hsinking [pasture]; (54,89) Harbin [pasture]; (61,28) Darwin; (163,78) Los Angeles [pasture]; (164,87) Boise [pasture]; (167,92) Helena [pasture]; (168,99) Edmonton [pasture]
+(22,101) Krasnoyarsk [pasture]; (30,70) Baiyu [pasture]; (30,96) Biger [pasture]; (32,98) Irkutsk [pasture]; (41,65) Canton [pasture]; (44,81) PEKING [pasture]; (47,88) Rehe [pasture]; (50,93) Heihe [pasture]; (54,86) Hsinking [pasture]; (54,89) Harbin [pasture]; (61,28) Darwin; (163,78) Los Angeles [pasture]; (164,87) Boise [pasture]; (167,92) Helena [pasture]; (168,99) Edmonton [pasture]
 
 ### Crab (8)
 
@@ -544,7 +544,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Gold (31)
 
-(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Blagoveshchensk; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Nikolayevsk; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
+(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Heihe; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Nikolayevsk; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
 
 ### Horse (7)
 
@@ -637,7 +637,7 @@ H = on a real gold field of the era, P = plausible but loose or a duplicate, A =
 | 47,13 | Perth | H | Kalgoorlie-Coolgardie (Golden Mile), inland east of Perth |
 | 47,17 | Geraldton | H | Murchison field (Cue, Mount Magnet, Wiluna) inland from Geraldton |
 | 49,22 | Broome | H | Pilbara field (Marble Bar, Nullagine) |
-| 54,97 | Blagoveshchensk | H | Zeya / Amur gold fields near Blagoveshchensk |
+| 54,97 | Heihe | H | Zeya / Amur gold fields near Blagoveshchensk |
 | 58,22 | Alice Springs | H | Tennant Creek (1930s gold rush) / The Granites |
 | 61,110 | Okhotsk | H | Aldan gold field (1920s rush), inland from Okhotsk |
 | 63,100 | Nikolayevsk | H | Amgun / Kerbi placers by Nikolayevsk-on-Amur |

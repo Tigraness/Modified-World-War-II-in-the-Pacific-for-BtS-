@@ -6876,7 +6876,7 @@ def applyAugustStorm(argsList):
 		if unit.isHasPromotion(iGarP):
 			unit.setHasPromotion(iGarP, False)
 
-	pPlot = gc.getMap().plot(52, 94) # Nunkiang
+	pPlot = gc.getMap().plot(52, 95) # Heihe (Nunkiang before build 31)
 	for i in range(pPlot.getNumUnits()):
 		unit = pPlot.getUnit(i)
 		if unit.isHasPromotion(iGarP):
@@ -6906,7 +6906,7 @@ def applyAugustStorm(argsList):
 	player = gc.getPlayer(5)
 	lFronts = (
 		((44, 93), (('UNIT_T34', 4, 17), ('UNIT_IS_2', 2, 10), ('UNIT_RED_INFANTRY_3', 16, 10), ('UNIT_MOBILE_ARTILLERY', 3, 10), ('UNIT_PE2', 2, 10), ('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # Transbaikal, east of Barun Urt
-		((52, 96), (('UNIT_RED_INFANTRY_3', 8, 10), ('UNIT_MOBILE_ARTILLERY', 1, 10))), # 2nd Far Eastern, north of Nunkiang
+		((52, 97), (('UNIT_RED_INFANTRY_3', 8, 10), ('UNIT_MOBILE_ARTILLERY', 1, 10))), # 2nd Far Eastern, on the Amur north of Heihe
 		((52, 100), (('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # 2nd Far Eastern air, by Blagoveshchensk
 		((60, 87), (('UNIT_PE2', 2, 10), ('UNIT_LA7', 2, 10), ('UNIT_YAK9', 2, 10), ('UNIT_IS_2', 2, 10))), # 1st Far Eastern, Vladivostok
 		((56, 84), (('UNIT_T34', 4, 17), ('UNIT_RED_INFANTRY_3', 16, 10), ('UNIT_MOBILE_ARTILLERY', 2, 10))), # 1st Far Eastern, toward Korea
@@ -9410,7 +9410,7 @@ def applyRabaul(argsList):
 # and Rabaul ones. Every choice costs one pass over Japan's cities at most, once; nothing runs every turn.
 
 WW2_PEKING = (44, 83)                          # on the Asian mainland: its landmass is "the mainland"
-WW2_MANCHURIA = ((52, 88), (51, 86), (54, 90), (52, 94)) # Hsinking, Mukden (build 30), Harbin, Nunkiang
+WW2_MANCHURIA = ((52, 88), (51, 86), (54, 90), (52, 95)) # Hsinking, Mukden (build 30), Harbin, Heihe
 WW2_HOME_PORTS = ((57, 75), (59, 77), (66, 78), (63, 76)) # Nagasaki, Hiroshima, Tokyo, Osaka
 
 # Test only: set by ww2TestRivalryPopup from the Python console, never by the game. (trigger name, turn): that
@@ -9593,7 +9593,7 @@ def getHelpHiyoArmy(argsList):
 	return ww2RivalryHelp(lUnits, pCity)
 
 def ww2ArmyCVL(iPlayer):
-	# "Send the steel to Manchuria": Hsinking, Mukden, Harbin or Nunkiang first
+	# "Send the steel to Manchuria": Hsinking, Mukden, Harbin or Heihe first
 	return ([(ww2CivUnit(iPlayer, 'UNITCLASS_TANK'), 2)], ww2ArmyChinaCity(iPlayer, WW2_MANCHURIA))
 
 def applyJapanCVLConversionArmy(argsList):

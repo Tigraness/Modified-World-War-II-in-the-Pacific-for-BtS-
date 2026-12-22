@@ -48361,7 +48361,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=50,y=94
-	ImprovementType=IMPROVEMENT_VILLAGE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -49194,7 +49193,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=51,y=93
-	ImprovementType=IMPROVEMENT_FARM
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
@@ -50260,6 +50258,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=52,y=94
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,3,5,6,7,8,
+EndPlot
+BeginPlot
+	x=52,y=95
+	RiverNSDirection=2
+	isWOfRiver
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -50426,7 +50433,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=0
-		CityName=Nunkiang
+		CityName=Heihe
 		CityPopulation=4
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -50439,7 +50446,6 @@ BeginPlot
 		BuildingType=BUILDING_COLOSSEUM
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
-		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_HINDUISM
 		Player0Culture=100
 		Player3Culture=100
@@ -50447,20 +50453,9 @@ BeginPlot
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
-	x=52,y=95
-	RiverNSDirection=2
-	isWOfRiver
-	ImprovementType=IMPROVEMENT_FARM
-	RouteType=ROUTE_ROAD
-	TerrainType=TERRAIN_GRASS
-	PlotType=2
-	TeamReveal=0,1,3,5,6,7,8,
-EndPlot
-BeginPlot
 	x=52,y=96
 	RiverNSDirection=2
 	isWOfRiver
-	ImprovementType=IMPROVEMENT_TOWN
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -51361,7 +51356,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=53,y=93
-	ImprovementType=IMPROVEMENT_LUMBERMILL
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -52452,7 +52446,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=54,y=94
-	ImprovementType=IMPROVEMENT_FARM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
