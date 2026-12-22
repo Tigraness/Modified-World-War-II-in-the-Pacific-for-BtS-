@@ -170,7 +170,9 @@ public:
 	int AI_ww2NumTaskForces() const;
 	bool AI_ww2PortKeepsTroops(const CvPlot* pPlot) const;	// build 31: a task force forms here and has room for the troops here
 	CvCity* AI_ww2TaskForceTroopPort(const CvArea* pWaterArea = NULL) const;	// staging port of a forming task force short of troops
-	CvCity* AI_ww2HoldCity() const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
+	CvCity* AI_ww2HoldCity(const CvUnit* pFlyer = NULL) const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
+	CvCity* AI_ww2MagicMidway() const;	// build 31: Midway, while the AI US reinforces it after an early Magic event (NULL: no)
+	bool AI_ww2IsMidwayDefender(const CvUnit* pUnit) const;	// build 31: strong enough to be flown to Midway
 	CvCity* AI_ww2AirliftCityFor(const CvUnit* pUnit) const;	// build 31: the Air Transport city this unit rallies at (NULL: none)
 	// build 31: the Commonwealth's land campaigns, front 0 Burma, 1 New Guinea
 	CvPlot* AI_ww2FrontTarget(int iFront) const;	// the city to take next ; NULL: no campaign
@@ -230,6 +232,7 @@ public:
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	int AI_ww2KnownStrength(const CvPlot* pPlot) const;	// build 31: the defenders seen in a city now, else when last met; 0 unknown
 	void AI_ww2SetMetStrength(int iPlot, int iStrength);
+	int AI_ww2MetStrength(int iPlot) const;	// build 31: the stored number, 0 if none
 	void AI_ww2NotePortShips();	// build 31: remembers Japan's carriers and battleships seen in port
 	int AI_ww2KnownPortShips(const CvPlot* pPlot) const;	// build 31: how many are seen in that port now, else when last seen a few turns ago
 	// WWII in the Pacific+ (Tigranes, build 24): AI Allied resource gifts and trade with the USSR

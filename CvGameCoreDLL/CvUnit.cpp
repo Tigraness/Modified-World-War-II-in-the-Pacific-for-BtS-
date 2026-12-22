@@ -4471,8 +4471,9 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 			return false;
 		}
 		bool bDraftee = (getID() == kOwner.AI_ww2DraftFlyer() && GC.getGameINLINE().getGameTurn() <= 38 && kOwner.AI_ww2IsJapanAI());
-		CvCity* pHoldCity = bDraftee ? NULL : kOwner.AI_ww2HoldCity();
-		if (pHoldCity != NULL && (pHoldCity != pTargetCity || !canFight()))
+		CvCity* pHoldCity = bDraftee ? NULL : kOwner.AI_ww2HoldCity(this);
+		if (pHoldCity != NULL && (pHoldCity != pTargetCity || !canFight()
+			|| (pHoldCity == kOwner.AI_ww2MagicMidway() && !kOwner.AI_ww2IsMidwayDefender(this))))
 		{
 			return false;
 		}

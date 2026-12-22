@@ -1277,6 +1277,27 @@
 		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_WAIT</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"):
+	     when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least
+	     WW2_AI_MIDWAY_MAGIC_STRENGTH strength from San Francisco to Midway until WW2_AI_MIDWAY_MAGIC_UNITS of them stand there (it starts
+	     with one), and keeps them there through turn WW2_AI_MIDWAY_MAGIC_UNTIL, the quest's deadline. A later MAGIC_TURN helps the US more
+	     often: 29 is about half the games, 30 about 6 in 10, 33 all; 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_MAGIC_TURN</DefineName>
+		<iDefineIntVal>29</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_MAGIC_UNITS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_MAGIC_STRENGTH</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_MAGIC_UNTIL</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
 	<!-- build 27b: AI Japan's Yamato (the one ship of this name, not every Yamato-class battleship) keeps WW2_AI_YAMATO_ESCORTS escorts in her stack and leaves port only with all of them. Escorts come from free Japanese ships within WW2_AI_YAMATO_ESCORT_RANGE tiles of her port: a destroyer, a cruiser and a light carrier first (the ships named in WW2_AI_YAMATO_ESCORT_SHIPS before others), else any destroyer, cruiser or light carrier, else an older battleship. Fleet carriers and Kido Butai ships are never taken. She sails to the Kido Butai's rally (Saigon) and joins it there for Midway. -->
 	<Define>
 		<DefineName>WW2_AI_YAMATO_NAME</DefineName>

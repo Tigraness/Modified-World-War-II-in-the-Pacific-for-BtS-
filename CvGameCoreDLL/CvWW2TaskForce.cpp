@@ -524,6 +524,12 @@ int CvPlayerAI::AI_ww2KnownStrength(const CvPlot* pPlot) const
 	return (it != m_mapWW2MetStrength.end()) ? it->second : 0;
 }
 
+int CvPlayerAI::AI_ww2MetStrength(int iPlot) const
+{
+	std::map<int, int>::const_iterator it = m_mapWW2MetStrength.find(iPlot);
+	return (it != m_mapWW2MetStrength.end()) ? it->second : 0;
+}
+
 void CvPlayerAI::AI_ww2SetMetStrength(int iPlot, int iStrength)
 {
 	if (iStrength > 0)
@@ -918,17 +924,89 @@ static int ww2PortGarrison(const CvCity* pCity, int iDefault)
 	return std::max(iDefault, ww2Define("WW2_AI_VC_GARRISON", 5));
 }
 
+// WWII in the Pacific+ (Tigranes, build 31; Tigran: "USA must act on intelligence and reinforce the island with airlift
+// if Magic event fires early"). In 17 games Japan held Midway at the quest's deadline 15 times: one Marine division stood
+// there and nothing was ever flown in. When Magic came by WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies its next strong units
+// from San Francisco to Midway (ordinary airlifts of units it has), up to WW2_AI_MIDWAY_MAGIC_UNITS there, and they stay
+// until WW2_AI_MIDWAY_MAGIC_UNTIL. The game forgets an event after 2 turns, so its turn is kept (and saved) in the
+// table of met defenders under a number that is no tile.
+static const int WW2_MAGIC_TURN_KEY = -100;
+
+static void ww2RememberMagic(CvPlayerAI& kPlayer)
+{
+	if (!kPlayer.AI_isWW2America() || kPlayer.AI_ww2MetStrength(WW2_MAGIC_TURN_KEY) > 0)
+	{
+		return;
+	}
+	EventTypes eMagic = (EventTypes)GC.getInfoTypeForString("EVENT_MAGIC_1", true);
+	const EventTriggeredData* pMagic = (eMagic != NO_EVENT) ? kPlayer.getEventOccured(eMagic) : NULL;
+	if (pMagic == NULL)
+	{
+		return;
+	}
+	kPlayer.AI_ww2SetMetStrength(WW2_MAGIC_TURN_KEY, pMagic->m_iTurn);
+	CvString szLine;
+	szLine.Format("Turn %d: Magic came on turn %d: %s\n", GC.getGameINLINE().getGameTurn(), pMagic->m_iTurn,
+		(kPlayer.AI_ww2MagicMidway() != NULL) ? "the US flies reinforcements to Midway" : "too late to reinforce Midway");
+	gDLL->logMsg("WW2_TaskForce.log", szLine);
+}
+
+CvCity* CvPlayerAI::AI_ww2MagicMidway() const
+{
+	if (!AI_isWW2America() || GC.getGameINLINE().getGameTurn() > ww2Define("WW2_AI_MIDWAY_MAGIC_UNTIL", 40))
+	{
+		return NULL;
+	}
+	int iMagicTurn = AI_ww2MetStrength(WW2_MAGIC_TURN_KEY);
+	if (iMagicTurn <= 0 || iMagicTurn > GC.getDefineINT("WW2_AI_MIDWAY_MAGIC_TURN"))
+	{
+		return NULL;
+	}
+	CvPlot* pPlot = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY"));
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	return (pCity != NULL && pCity->getOwnerINLINE() == getID()) ? pCity : NULL;
+}
+
+// infantry, Marines and tanks; not artillery or flak, which would use up the one airlift a turn and hardly count
+// against a landing
+bool CvPlayerAI::AI_ww2IsMidwayDefender(const CvUnit* pUnit) const
+{
+	return pUnit != NULL && pUnit->getDomainType() == DOMAIN_LAND && pUnit->canFight() && !pUnit->isCargo()
+		&& pUnit->baseCombatStr() >= ww2Define("WW2_AI_MIDWAY_MAGIC_STRENGTH", 20);
+}
+
 // WWII in the Pacific+ (Tigranes, build 31; Tigran: "capturing VC should redirect airlifts there exclusively"). In the
 // 21 Dec long game the US took Tokyo with 5 troops left, flew nothing in and lost it again. The victory city this AI
 // nation captured last, while that was at most WW2_AI_VC_HOLD_TURNS turns ago and it holds fewer than
 // WW2_AI_VC_HOLD_UNITS of its land combat units; NULL if there is none. Cost: one pass over its own cities.
 // First come captured victory or surrender cities with fewer than WW2_AI_VC_GARRISON units, however long ago they fell
 // (Japan's enemies only), newest first; a city that got its airlift this turn is passed over for the next one.
-CvCity* CvPlayerAI::AI_ww2HoldCity() const
+// The AI US holds Midway the same way after an early Magic event (AI_ww2MagicMidway). pFlyer: a unit that may be flown
+// out; for it Midway no longer counts once enough defenders are there, so that the airlifts go back to normal.
+CvCity* CvPlayerAI::AI_ww2HoldCity(const CvUnit* pFlyer) const
 {
 	if (isHuman() || isBarbarian())
 	{
 		return NULL;
+	}
+	CvCity* pMidway = AI_ww2MagicMidway();
+	if (pMidway != NULL)
+	{
+		int iStrong = 0;
+		CLLNode<IDInfo>* pStrongNode = pMidway->plot()->headUnitNode();
+		while (pStrongNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pStrongNode->m_data);
+			pStrongNode = pMidway->plot()->nextUnitNode(pStrongNode);
+			if (AI_ww2IsMidwayDefender(pLoopUnit) && pLoopUnit->getOwnerINLINE() == getID())
+			{
+				iStrong++;
+			}
+		}
+		if (pFlyer == NULL || iStrong < ww2Define("WW2_AI_MIDWAY_MAGIC_UNITS", 3))
+		{
+			return pMidway;
+		}
 	}
 	int iTurn = GC.getGameINLINE().getGameTurn();
 	int iTurns = ww2Define("WW2_AI_VC_HOLD_TURNS", 10);
@@ -3679,6 +3757,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 {
 	PROFILE_FUNC();
 
+	ww2RememberMagic(*this); // build 31
 	ww2KidoButaiStart(*this); // build 25: AI Japan's Kido Butai task force forms before the others start (turn 32)
 	ww2YamatoEscorts(*this); // build 27b: Yamato keeps her escorts and sails only with them (CvUnitAI::AI_ww2YamatoHold)
 	if (AI_ww2KidoButaiState() == 1)

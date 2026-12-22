@@ -22692,7 +22692,7 @@ bool CvUnitAI::AI_ww2Airlift()
 	}
 
 	// build 31: a victory city just captured gets every airlift; units already in it stay (see AI_ww2HoldCity)
-	CvCity* pHoldCity = kOwner.AI_ww2HoldCity();
+	CvCity* pHoldCity = kOwner.AI_ww2HoldCity(this);
 	if (pHoldCity != NULL)
 	{
 		if (pHoldCity == pSource || !canAirliftAt(plot(), pHoldCity->getX_INLINE(), pHoldCity->getY_INLINE()))
