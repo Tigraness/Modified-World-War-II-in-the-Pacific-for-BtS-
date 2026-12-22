@@ -665,10 +665,25 @@ CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
 	return NULL;
 }
 
+// WWII in the Pacific+ (Tigranes, build 31): the land defenders a captured city keeps when ships load troops there. In
+// the 22 Dec 2026 game the US took Saipan, Kwajalein and Iwo Jima, sailed on with all but 1 to 3 units and lost all three
+// again. A victory or surrender city taken by an enemy of Japan now keeps WW2_AI_VC_GARRISON; any other iDefault.
+static int ww2PortGarrison(const CvCity* pCity, int iDefault)
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() == (PlayerTypes)0 || pCity->getPreviousOwner() == NO_PLAYER
+		|| pCity->getGameTurnAcquired() <= GC.getGameINLINE().getStartTurn() || !(pCity->isWW2Objective() || pCity->isWW2SurrenderCity()))
+	{
+		return iDefault;
+	}
+	return std::max(iDefault, ww2Define("WW2_AI_VC_GARRISON", 5));
+}
+
 // WWII in the Pacific+ (Tigranes, build 31; Tigran: "capturing VC should redirect airlifts there exclusively"). In the
 // 21 Dec long game the US took Tokyo with 5 troops left, flew nothing in and lost it again. The victory city this AI
 // nation captured last, while that was at most WW2_AI_VC_HOLD_TURNS turns ago and it holds fewer than
 // WW2_AI_VC_HOLD_UNITS of its land combat units; NULL if there is none. Cost: one pass over its own cities.
+// First come captured victory or surrender cities with fewer than WW2_AI_VC_GARRISON units, however long ago they fell
+// (Japan's enemies only), newest first; a city that got its airlift this turn is passed over for the next one.
 CvCity* CvPlayerAI::AI_ww2HoldCity() const
 {
 	if (isHuman() || isBarbarian())
@@ -680,11 +695,16 @@ CvCity* CvPlayerAI::AI_ww2HoldCity() const
 	int iUnits = ww2Define("WW2_AI_VC_HOLD_UNITS", 12);
 	CvCity* pBest = NULL;
 	int iBestAcquired = GC.getGameINLINE().getStartTurn(); // later than the start: a capture, not a map city
+	CvCity* pThin = NULL;
+	int iThinAcquired = iBestAcquired;
 	int iLoop;
 	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
 		int iAcquired = pLoopCity->getGameTurnAcquired();
-		if (iAcquired <= iBestAcquired || iTurn - iAcquired > iTurns || pLoopCity->getPreviousOwner() == NO_PLAYER || !pLoopCity->isWW2Objective())
+		int iGarrison = ww2PortGarrison(pLoopCity, 0);
+		bool bThin = (iGarrison > 0 && iAcquired > iThinAcquired && !pLoopCity->isAirliftTargeted());
+		bool bNew = (iAcquired > iBestAcquired && iTurn - iAcquired <= iTurns && pLoopCity->getPreviousOwner() != NO_PLAYER && pLoopCity->isWW2Objective());
+		if (!bThin && !bNew)
 		{
 			continue;
 		}
@@ -699,13 +719,18 @@ CvCity* CvPlayerAI::AI_ww2HoldCity() const
 				iHere++;
 			}
 		}
-		if (iHere < iUnits)
+		if (bThin && iHere < iGarrison)
+		{
+			iThinAcquired = iAcquired;
+			pThin = pLoopCity;
+		}
+		if (bNew && iHere < iUnits)
 		{
 			iBestAcquired = iAcquired;
 			pBest = pLoopCity;
 		}
 	}
-	return pBest;
+	return (pThin != NULL) ? pThin : pBest;
 }
 
 // tiles from a plot to the nearest city on the same land held by a nation this team fights, or by Japan (the Soviet
@@ -1492,7 +1517,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		{
 			continue;
 		}
-		if (pPort != NULL && !pPort->AI_isDefended(-1))
+		if (pPort != NULL && (!pPort->AI_isDefended(-1) || pStaging->getNumDefenders(kPlayer.getID()) - iLoaded <= ww2PortGarrison(pPort, 0)))
 		{
 			break;
 		}
@@ -5304,7 +5329,7 @@ bool CvUnitAI::AI_ww2USShuttleMove()
 				apTroops.push_back(pLoopUnit);
 			}
 		}
-		for (size_t i = 0; i < apTroops.size() && iDefenders > 1; i++)
+		for (size_t i = 0; i < apTroops.size() && iDefenders > ww2PortGarrison(plot()->getPlotCity(), 1); i++)
 		{
 			CvUnit* pTroop = apTroops[i];
 			if (cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
@@ -5541,7 +5566,7 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 				apTroops.push_back(pLoopUnit);
 			}
 		}
-		for (size_t i = 0; i < apTroops.size() && iDefenders > 2; i++)
+		for (size_t i = 0; i < apTroops.size() && iDefenders > ww2PortGarrison(plot()->getPlotCity(), 2); i++)
 		{
 			CvUnit* pTroop = apTroops[i];
 			if (cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
