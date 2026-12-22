@@ -634,6 +634,20 @@
 		<DefineName>WW2_AI_UK_WITHDRAW_RANGE</DefineName>
 		<iDefineIntVal>40</iDefineIntVal>
 	</Define>
+	<!-- build 31: no AI Commonwealth task force or invasion gathers in this city (Singapore). -->
+	<Define>
+		<DefineName>WW2_AI_UK_NO_STAGING</DefineName>
+		<DefineTextVal>34,43</DefineTextVal>
+	</Define>
+	<!-- build 31: the AI Commonwealth's rally port (Trincomalee, Ceylon); it counts as WW2_AI_UK_RALLY_TILES nearer to every target in a task force's reach. 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_UK_RALLY</DefineName>
+		<DefineTextVal>11,49</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_UK_RALLY_TILES</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<!-- build 31: a mine that strikes Uranium (1 in 10000 a turn) needs a second roll of 1 in this number. 1 or 0: no second roll. -->
 	<Define>
 		<DefineName>WW2_URANIUM_DISCOVERY_RARITY</DefineName>
