@@ -3729,7 +3729,14 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					&& kHere.aiClass[WW2SHIP_CRUISER] >= 1 && kHere.aiClass[WW2SHIP_DESTROYER] >= 1
 					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= AI_ww2TaskForceTransports()
 					&& kHere.iTroops >= kHere.iCapacity;
-				bool bMinimum = iWaited >= iFormTurns
+				// build 31: in the 22 Dec 2026 games US task forces with 8 to 11 warships and every transport loaded sat in
+				// port until turn WW2_AI_TF_FORM_TURNS (10), only because they had no destroyer or fewer transports than
+				// wanted. One like that now sails after WW2_AI_TF_LOADED_TURNS turns. The checks below still apply.
+				bool bLoaded = iWaited >= ww2Define("WW2_AI_TF_LOADED_TURNS", 5)
+					&& kHere.warships() >= ww2Define("WW2_AI_TF_LOADED_WARSHIPS", 8)
+					&& kHere.aiClass[WW2SHIP_CARRIER] >= 1
+					&& kHere.iTroops >= ww2Define("WW2_AI_TF_SURRENDER_TROOPS", 6) && kHere.iTroops >= kHere.iCapacity;
+				bool bMinimum = (iWaited >= iFormTurns || bLoaded)
 					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
 					&& (kHere.aiClass[WW2SHIP_BATTLESHIP] + kHere.aiClass[WW2SHIP_CRUISER]) >= 1
 					&& kHere.aiClass[WW2SHIP_TRANSPORT] >= 2 && kHere.iTroops >= 3;
@@ -3960,7 +3967,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				kTF.iLaunchWarships = kSail.warships();
 				CvString szText;
 				szText.Format("SAILS for %s after %d turns (%s): %s", ww2CityText(pTarget).GetCString(), iWaited,
-					bIdeal ? "full strength" : (bMinimum ? "waited long enough" : "wait limit reached, sails with what it has"), ww2CountText(kSail).GetCString());
+					bIdeal ? "full strength" : (bMinimum ? (iWaited < ww2Define("WW2_AI_TF_FORM_TURNS", 10) ? "strong and fully loaded" : "waited long enough") : "wait limit reached, sails with what it has"), ww2CountText(kSail).GetCString());
 				ww2SetState(*this, kTF, WW2TF_SAILING, szText);
 			}
 			break;
