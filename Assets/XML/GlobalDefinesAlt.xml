@@ -1291,9 +1291,14 @@
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<!-- build 27: AI Japan's Kido Butai. It forms in Tokyo (WW2_AI_KIDO_BUTAI_PORT) on turn 22 and from WW2_AI_KIDO_BUTAI_RALLY_TURN sails as one stack to the rally port (Saigon). Targets: Batavia (WW2_AI_KIDO_BUTAI_TARGET) and Singapore (WW2_AI_KIDO_BUTAI_TARGET2), the nearer enemy one first. -->
+	<!-- build 31 (Tigran: "Ok Truk it is"): the rally is Truk (78,49), the first port of WW2_AI_KIDO_BUTAI_MIDWAY_PORTS. With both the same the Kido Butai makes no trip south: it leaves Tokyo with Yamato, the fast transports go to Truk straight from their opening landings, and it sails for Midway from turn WW2_AI_KIDO_BUTAI_MIDWAY_SAIL_TURN. Saigon (36,53) here brings back Batavia and Singapore first. -->
 	<Define>
 		<DefineName>WW2_AI_KIDO_BUTAI_RALLY</DefineName>
-		<DefineTextVal>36,53</DefineTextVal>
+		<DefineTextVal>78,49</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_SAIL_TURN</DefineName>
+		<iDefineIntVal>32</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_KIDO_BUTAI_RALLY_TURN</DefineName>

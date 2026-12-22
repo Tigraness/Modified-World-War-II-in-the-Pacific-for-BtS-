@@ -22525,7 +22525,7 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 		int iRatio = std::max(100, GC.getDefineINT("WW2_AI_JAPAN_ASSAULT_RATIO"));
 		if (iT == 1)
 		{
-			if (kOwner.AI_ww2KidoButaiState() == 1)
+			if (kOwner.AI_ww2KidoButaiGoesSouth()) // build 31: not when it goes straight to Truk
 			{
 				if (!kOwner.AI_ww2KidoButaiLanding(pTarget))
 				{

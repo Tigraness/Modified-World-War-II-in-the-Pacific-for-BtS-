@@ -202,6 +202,7 @@ public:
 	std::vector<int>& AI_ww2YamatoEscortsOnWay() { return m_aiWW2YamatoEscortWay; }
 	const std::vector<int>& AI_ww2YamatoEscortsOnWay() const { return m_aiWW2YamatoEscortWay; }
 	bool AI_ww2KidoButaiLanding(const CvPlot* pTarget) const;
+	bool AI_ww2KidoButaiGoesSouth() const;							// build 31: it still has Batavia and Singapore to take
 	bool AI_ww2MacArthurMayBoard(const CvUnit* pTransport);			// build 30: MacArthur may board this task force transport
 	CvUnit* AI_ww2MacArthurTransportHere(const CvUnit* pMac);		// build 30: a task force transport he may board where he is
 	CvPlot* AI_ww2MacArthurStagingNear(const CvUnit* pMac);		// build 30: a nearby staging port of such a task force
