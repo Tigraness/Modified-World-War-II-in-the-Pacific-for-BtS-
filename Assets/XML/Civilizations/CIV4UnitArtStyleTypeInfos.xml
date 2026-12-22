@@ -50,14 +50,6 @@
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
-					<UnitType>UNIT_AT_INFANTRY</UnitType>
-					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</MiddleArtDefineTag>
-					</UnitMeshGroup>
-				</StyleUnit>
-				<StyleUnit>
 					<UnitType>UNIT_MARINE_3</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_KASHI_45</EarlyArtDefineTag>
@@ -136,14 +128,6 @@
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
-					<UnitType>UNIT_AT_INFANTRY</UnitType>
-					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_BAZOOKA</MiddleArtDefineTag>
-					</UnitMeshGroup>
-				</StyleUnit>
-				<StyleUnit>
 					<UnitType>UNIT_MOBILE_ARTILLERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PRIEST</EarlyArtDefineTag>
@@ -194,14 +178,6 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_UK</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WORKER_UK</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_UK</MiddleArtDefineTag>
-					</UnitMeshGroup>
-				</StyleUnit>
-				<StyleUnit>
-					<UnitType>UNIT_AT_INFANTRY</UnitType>
-					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_BRITISH_AT_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BRITISH_AT_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_BRITISH_AT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -354,14 +330,6 @@
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
-					<UnitType>UNIT_AT_INFANTRY</UnitType>
-					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</MiddleArtDefineTag>
-					</UnitMeshGroup>
-				</StyleUnit>
-				<StyleUnit>
 					<UnitType>UNIT_RECON_PLANE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PBY_CATALINA</EarlyArtDefineTag>
@@ -452,14 +420,6 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_MACHINE_GUN</MiddleArtDefineTag>
-					</UnitMeshGroup>
-				</StyleUnit>
-				<StyleUnit>
-					<UnitType>UNIT_AT_INFANTRY</UnitType>
-					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_CHINESE_AT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -571,14 +531,6 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_152_ARTILLERY</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_RUSSIAN_152_ARTILLERY</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_RUSSIAN_152_ARTILLERY</MiddleArtDefineTag>
-					</UnitMeshGroup>
-				</StyleUnit>
-				<StyleUnit>
-					<UnitType>UNIT_AT_INFANTRY</UnitType>
-					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_AT_INFANTRY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_RUSSIAN_AT_INFANTRY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_RUSSIAN_AT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
