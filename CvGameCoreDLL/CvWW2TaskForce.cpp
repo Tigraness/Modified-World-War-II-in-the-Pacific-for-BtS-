@@ -1846,7 +1846,7 @@ static void ww2BringFighters(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 
 // build 25: a forming task force short of troops after WW2_AI_TF_FORM_TURNS may move its staging port once, to
 // an own port in the same sea where at least two landing troops wait (more than here), no more than ten tiles
-// further from the target, within recruit range. In build 24 a Japanese task force waited 31 turns for troops
+// (build 31: 15, so Saipan's idle troops can go to Kwajalein, 11 tiles more than from Wake) further from the target, within recruit range. In build 24 a Japanese task force waited 31 turns for troops
 // that never came while other ports held some. Cost: one pass over the nation's cities, once per task force.
 static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, const CvPlot* pFrom)
 {
@@ -1881,7 +1881,7 @@ static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, con
 			continue;
 		}
 		int iToTarget = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
-		if (iToTarget > iStagingDistance + 10
+		if (iToTarget > iStagingDistance + 15
 			|| plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) > iRecruitRange)
 		{
 			continue;
@@ -1897,7 +1897,8 @@ static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, con
 				iTroops++;
 			}
 		}
-		iTroops--; // ww2LoadTroops leaves one where the port would have no other defender
+		// ww2LoadTroops leaves one where the port would have no other defender, more in a captured victory city (build 31)
+		iTroops -= std::max(1, ww2PortGarrison(pLoopCity, 0));
 		if (iTroops < 2 || iTroops <= iHereTroops)
 		{
 			continue;
@@ -5286,7 +5287,7 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 		// waited in San Francisco for 52 turns while the 2 Liberty shuttles made 26 trips in 100 turns and front Liberty
 		// ships sat empty. One more shuttle for every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP (8) landing troops waiting in
 		// mainland ports beyond the first 16, up to WW2_AI_US_SHUTTLE_LIBERTY_MAX (6), and always leaving the forward
-		// shuttles and 2 front ships. Cost: once a turn, a count of the units on the mainland ports' tiles.
+		// shuttles (build 31: no longer 2 front ships too; they waited empty while San Francisco held 59 units). Cost: once a turn, a count of the units on the mainland ports' tiles.
 		CvCity* pHubCity = AI_ww2USHub();
 		int iMaxShuttles = std::max(iShuttles, GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY_MAX"));
 		int iExtra = 0;
@@ -5303,7 +5304,7 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 			}
 			int iPerShip = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP"));
 			iExtra = std::max(0, (iMainlandTroops - 16) / iPerShip);
-			int iRoom = std::max(0, (int)aiLiberty.size() - iShuttles - iForward - 2);
+			int iRoom = std::max(0, (int)aiLiberty.size() - iShuttles - iForward);
 			iExtra = std::min(iExtra, std::min(iRoom, iMaxShuttles - iShuttles));
 			if (iExtra > 0)
 			{
@@ -5632,6 +5633,13 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 	{
 		pFront = NULL;
 	}
+	// build 31: a task force that waits for troops comes before the front port. In the 22 Dec 2026 game two US task forces
+	// waited at Wake from turn 75 to 90 with 1 to 4 troops while these ships carried every load to Saipan.
+	CvCity* pForcePort = kPlayer.AI_ww2TaskForceTroopPort(GC.getMapINLINE().getArea(ww2SeaArea(plot())));
+	if (pForcePort == pHub || kPlayer.AI_ww2IsUSMainland(pForcePort))
+	{
+		pForcePort = NULL;
+	}
 	CvCity* pHere = plot()->getPlotCity();
 	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
 	{
@@ -5672,10 +5680,14 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 	{
 		// build 30: the beachhead shuttle. The front staging port first, while it holds fewer troops than two task forces
 		// take (2 x WW2_AI_TF_TRANSPORTS_US); then, or with no front port, the best US port on a land front in reach.
-		CvCity* pDest = pFront;
+		CvCity* pDest = (pForcePort != NULL) ? pForcePort : pFront;
 		bool bBeachhead = false;
 		CvWString szFrontCities;
-		if (pFront == NULL || ww2IdleLandingTroops(pFront->plot(), getOwnerINLINE()) >= 2 * kPlayer.AI_ww2TaskForceTransports())
+		if (pForcePort != NULL)
+		{
+			// straight to the waiting task force
+		}
+		else if (pFront == NULL || ww2IdleLandingTroops(pFront->plot(), getOwnerINLINE()) >= 2 * kPlayer.AI_ww2TaskForceTransports())
 		{
 			CvCity* pBeach = kPlayer.AI_ww2BeachheadPort(this, szFrontCities);
 			if (pBeach != NULL)
@@ -5766,8 +5778,10 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 			}
 			else
 			{
-				m_iWW2BeachheadPlot = -1;
-				ww2ShuttleLog(this, "forward sails to", pDest, iAboard);
+				// a task force's port is kept as the goal like a beachhead, so the ship does not turn around at sea when
+				// the task force fills up or another one starts to wait
+				m_iWW2BeachheadPlot = (pForcePort != NULL) ? GC.getMapINLINE().plotNumINLINE(pDest->getX_INLINE(), pDest->getY_INLINE()) : -1;
+				ww2ShuttleLog(this, (pForcePort != NULL) ? "forward sails to the waiting task force at" : "forward sails to", pDest, iAboard);
 			}
 			getGroup()->pushMission(MISSION_MOVE_TO, pDest->getX_INLINE(), pDest->getY_INLINE());
 			return true;
