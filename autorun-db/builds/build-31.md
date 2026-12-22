@@ -44,6 +44,22 @@
 | 1324 | 1003527494 | 33 | Japan |
 | 1329 | 460777729 | 27 | Japan |
 
+## Truk rally games (4 short games, T22-T42, commit e79a1bb)
+- Asked for by Tigran on 22 Dec 2026 ("Yes play those 4"). 0 Python errors, all four finished.
+- Midway: Japan 3, America 1, the same as the four games before the Truk rally (1314-1329). Target 50-50, 40-60 is fine.
+- The Truk rally worked in 4 of 4: Kido Butai waited for Yamato in Tokyo on T23, left for Truk on T24 without a trip south, took a Marine aboard at Truk, and infantry flew from Tokyo to Truk on T28-T30.
+- 1406, the American win: Japan arrived on T34 with 2 troop units, bombarded for 7 turns and never landed, because its troops (6000) stayed weaker than the defenders (7164 to 8061). America flew in armor on T29 and T36.
+- Singapore did not fall in any of them and the surrender event (T27-T36) did not fire, although Japan cut the water on T23 in all four. In 43 runs of 21-22 Dec it became Japanese in 6, always by conquest, never before T50. The event needs a Japanese land unit next to the city; probable cause, not confirmed: none gets there.
+- Doolittle raid succeeded in 4 of 4, still with Surprise (evasion 75).
+- After these games, not in any game yet: B-25s without Surprise, Naval Air Stations no longer count as big ships, no atomic bombs on fleets outside the home islands.
+
+| Run | Seed | Magic turn | Midway at T42 | Batavia |
+|---|---|---|---|---|
+| 1406 | 2046565457 | 27 | US | not captured |
+| 1412 | 1287388938 | 29 | Japan T37 | Japan T28 |
+| 1417 | 194656732 | 31 | Japan T37 | not captured |
+| 1422 | 2145632734 | 27 | Japan T36 | Japan T28 |
+
 ## Next fixes
 - Midway balance with the Truk rally, then the Japanese surrender (target: about mid 1946, turn 130). See tools/handoff/build-31-send-off.md on build-31.
 
