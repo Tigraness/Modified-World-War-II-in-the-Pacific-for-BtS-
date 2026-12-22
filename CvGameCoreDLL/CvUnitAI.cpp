@@ -20177,6 +20177,12 @@ bool CvUnitAI::AI_allowGroup(const CvUnit* pUnit, UnitAITypes eUnitAI) const
 		return false;
 	}
 
+	// build 31: AI Japan's opening draftees go to Tokyo alone (CvPlayerAI::AI_ww2FreeOpeningDraftee)
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2IsOpeningDraftee(pUnit) || GET_PLAYER(getOwnerINLINE()).AI_ww2IsOpeningDraftee(this))
+	{
+		return false;
+	}
+
 	switch (pGroup->AI_getMissionAIType())
 	{
 	case MISSIONAI_GUARD_CITY:

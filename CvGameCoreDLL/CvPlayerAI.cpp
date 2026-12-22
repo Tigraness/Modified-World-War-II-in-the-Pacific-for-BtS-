@@ -18880,6 +18880,64 @@ bool CvPlayerAI::AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) c
 	return iDefenders < iWanted;
 }
 
+// build 31: one of the (at most two) opening draftees on its way to Tokyo or waiting there for its flight
+bool CvPlayerAI::AI_ww2IsOpeningDraftee(const CvUnit* pUnit) const
+{
+	if ((m_iWW2DraftFlyer == -1 && m_iWW2LastDraftee == -1) || pUnit->getOwnerINLINE() != getID())
+	{
+		return false;
+	}
+	return (pUnit->getID() == m_iWW2DraftFlyer || pUnit->getID() == m_iWW2LastDraftee)
+		&& GC.getGameINLINE().getGameTurn() <= 38 && AI_ww2IsJapanAI();
+}
+
+// build 31: a draftee inside another stack or aboard a ship never runs its own orders (CvUnitAI::AI_ww2OpeningDraftee is
+// for the head of a group). In most games of 20-22 Dec 2026 one got stuck like that, and no draftee flew until turn 33.
+void CvPlayerAI::AI_ww2FreeOpeningDraftee(int iID)
+{
+	CvUnit* pUnit = (iID != -1) ? getUnit(iID) : NULL;
+	if (pUnit == NULL)
+	{
+		return;
+	}
+	bool bCargo = pUnit->isCargo();
+	int iGroup = pUnit->getGroup()->getNumUnits();
+	if (!bCargo && iGroup <= 1)
+	{
+		return;
+	}
+	CvString szLine;
+	szLine.Format("Turn %d: draftee %S at %d,%d was %s (group of %d)", GC.getGameINLINE().getGameTurn(), pUnit->getName().GetCString(),
+		pUnit->getX_INLINE(), pUnit->getY_INLINE(), bCargo ? "aboard a ship" : "in another stack", iGroup);
+	if (bCargo && !pUnit->plot()->isCity())
+	{
+		szLine += ", at sea: an ordinary unit from now on\n";
+		if (iID == m_iWW2DraftFlyer)
+		{
+			m_iWW2DraftFlyer = -1;
+		}
+		else
+		{
+			m_iWW2LastDraftee = -1;
+		}
+	}
+	else
+	{
+		szLine += ", now free to go to Tokyo\n";
+		if (bCargo)
+		{
+			pUnit->setTransportUnit(NULL);
+		}
+		if (pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+		}
+		pUnit->getGroup()->clearMissionQueue();
+		pUnit->getGroup()->setActivityType(ACTIVITY_AWAKE);
+	}
+	gDLL->logMsg("WW2_JapanOpening.log", szLine);
+}
+
 // build 31: the opening draftee waits in this unit's city for its flight, so no other unit may use the airlift there
 bool CvPlayerAI::AI_ww2DraftFlyerReserves(const CvUnit* pUnit) const
 {
@@ -18965,6 +19023,8 @@ void CvPlayerAI::AI_ww2JapanOpeningDraft()
 	{
 		return;
 	}
+	AI_ww2FreeOpeningDraftee(m_iWW2DraftFlyer);
+	AI_ww2FreeOpeningDraftee(m_iWW2LastDraftee);
 	// last turn's draftee is the one to fly out now (a flyer that has not flown yet keeps its turn)
 	if (getUnit(m_iWW2DraftFlyer) == NULL)
 	{

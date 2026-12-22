@@ -179,6 +179,10 @@ static bool ww2IsLandingTroop(const CvUnit* pUnit)
 	{
 		return false;
 	}
+	if (GET_PLAYER(pUnit->getOwnerINLINE()).AI_ww2IsOpeningDraftee(pUnit))
+	{
+		return false; // build 31: it flies from Tokyo, no ship takes it before
+	}
 	switch (pUnit->AI_getUnitAIType())
 	{
 	case UNITAI_ATTACK:

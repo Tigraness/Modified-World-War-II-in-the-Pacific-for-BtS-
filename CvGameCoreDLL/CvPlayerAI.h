@@ -214,6 +214,8 @@ public:
 	int AI_ww2DraftFlyer() const { return m_iWW2DraftFlyer; }
 	void AI_ww2SetDraftFlyer(int iID) { m_iWW2DraftFlyer = iID; }
 	void AI_ww2EndOpeningDraft() { m_iWW2DraftFlyer = -1; m_iWW2LastDraftee = -1; }	// build 31: the last one flew to Tarawa
+	bool AI_ww2IsOpeningDraftee(const CvUnit* pUnit) const;	// build 31: no stack and no transport takes it
+	void AI_ww2FreeOpeningDraftee(int iID);	// build 31
 	bool AI_ww2DraftFlyerReserves(const CvUnit* pUnit) const;	// build 31: Tokyo's airlift is kept for the draftee
 	bool AI_ww2IsEmptyCity(const CvCity* pCity, const CvUnit* pIgnore) const;
 	CvCity* AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const;
