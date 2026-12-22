@@ -4670,7 +4670,6 @@ def applyUSCV1(argsList):
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_B25_SPECIAL')
 	for i in range(4):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_SURPRISE"), True)
 		unit.setTransportUnit(hornet)
 		unit.setMoves(0)
 
