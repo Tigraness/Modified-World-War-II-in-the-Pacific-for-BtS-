@@ -2008,6 +2008,49 @@ void CvCityAI::AI_chooseProduction()
     UnitTypes eBestAttackAircraft = NO_UNIT;
     UnitTypes eBestMissile = NO_UNIT;
     
+	// WW2 build 31: America's heavy bombers (B-24, B-29). The check below counts the upkeep of its battleships and
+	// carriers as army spending, so the US could stay over the limit and train no bombers. Up to WW2_AI_US_HEAVY_BOMBERS
+	// long-range bombers are checked against the share without that upkeep, like landing troops and transports (build 19).
+	// Normal price, building, technology and resources. Cost: one pass over the unit classes per US city choice.
+	if (!isHuman() && kPlayer.AI_isWW2America())
+	{
+		int iHeavyWanted = GC.getDefineINT("WW2_AI_US_HEAVY_BOMBERS");
+		int iHeavyRange = std::max(1, GC.getDefineINT("WW2_AI_HEAVY_BOMBER_RANGE"));
+		int iHeavyHave = 0;
+		if (iHeavyWanted > 0)
+		{
+			CvCivilizationInfo& kWW2Civ = GC.getCivilizationInfo(kPlayer.getCivilizationType());
+			for (int iC = 0; iC < GC.getNumUnitClassInfos(); iC++)
+			{
+				UnitTypes eHeavy = (UnitTypes)kWW2Civ.getCivilizationUnits(iC);
+				if (eHeavy != NO_UNIT && GC.getUnitInfo(eHeavy).getDomainType() == DOMAIN_AIR && !GC.getUnitInfo(eHeavy).isSuicide()
+					&& GC.getUnitInfo(eHeavy).getAirCombat() > 0 && GC.getUnitInfo(eHeavy).getAirRange() >= iHeavyRange)
+				{
+					iHeavyHave += kPlayer.getUnitClassCountPlusMaking((UnitClassTypes)iC);
+				}
+			}
+			UnitTypes eHeavyBest = NO_UNIT;
+			if (iHeavyHave < iHeavyWanted)
+			{
+				kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_AIR, this, &eHeavyBest);
+			}
+			bool bHeavyOK = (eHeavyBest != NO_UNIT && GC.getUnitInfo(eHeavyBest).getAirRange() >= iHeavyRange);
+			bool bHeavyTrain = (bHeavyOK && !bFinancialTrouble && iInvasionUnitCostPercentage < iMaxUnitSpending + 10);
+			if (bHeavyTrain || (isCapital() && GC.getGameINLINE().getGameTurn() % 5 == 0))
+			{
+				CvString szHeavy;
+				szHeavy.Format("turn %d player %d city %S heavy bombers %d of %d | can build here %d trains %d | upkeep share %d, without big ships %d, limit %d | money trouble %d\n",
+					GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), getName().GetCString(), iHeavyHave, iHeavyWanted, bHeavyOK ? 1 : 0,
+					bHeavyTrain ? 1 : 0, iUnitCostPercentage, iInvasionUnitCostPercentage, iMaxUnitSpending, bFinancialTrouble ? 1 : 0);
+				gDLL->logMsg("WW2_Production.log", szHeavy);
+			}
+			if (bHeavyTrain && AI_chooseUnit(eHeavyBest, UNITAI_ATTACK_AIR))
+			{
+				return;
+			}
+		}
+	}
+
 	if (iUnitCostPercentage < (iMaxUnitSpending + 4))
 	{
 		int iBestAirValue = kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_AIR, this, &eBestAttackAircraft);
