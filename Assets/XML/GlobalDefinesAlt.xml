@@ -393,10 +393,10 @@
 		<DefineName>WW2_MIDWAY_FIGHT</DefineName>
 		<DefineTextVal>107,70,27,40</DefineTextVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only. From turn WW2_AI_NUCLEAR_TURN (60, July 1943; 72 until build 31) every tech still missing on the way to the nuclear bomber (Atomic Bomb and Strategic Bombing and their prerequisites) is worth WW2_AI_NUCLEAR_TECH_PERCENT percent of its normal research value (1000 = ten times); the city with the most production builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and up to two nuclear bombers at a time (one until build 31); and if the Uranium tile WW2_AI_NUCLEAR_URANIUM (x,y) is American with no mine, it gets one. No free units. Turn 0 switches it off. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 27): the US nuclear project, AI America only. From turn WW2_AI_NUCLEAR_TURN (46, December 1942, the month of the first chain reaction in Chicago; 72 until build 31) every tech still missing on the way to the nuclear bomber (Atomic Bomb and Strategic Bombing and their prerequisites) is worth WW2_AI_NUCLEAR_TECH_PERCENT percent of its normal research value (1000 = ten times); the city with the most production builds the Atomic Research Complex, the Nuclear Reactor, the Manhattan Project and up to two nuclear bombers at a time (one until build 31); and if the Uranium tile WW2_AI_NUCLEAR_URANIUM (x,y) is American with no mine, it gets one. No free units. Turn 0 switches it off. -->
 	<Define>
 		<DefineName>WW2_AI_NUCLEAR_TURN</DefineName>
-		<iDefineIntVal>60</iDefineIntVal>
+		<iDefineIntVal>46</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_NUCLEAR_TECH_PERCENT</DefineName>
@@ -427,6 +427,11 @@
 	<Define>
 		<DefineName>WW2_AI_NUKE_HOME_WEIGHT</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<!-- build 31: each Japanese carrier or battleship the US sees in a home-island port adds this much to the city's size when AI America picks where to drop a bomb, twice as much with half its health or less. 0 = only the city's size counts. -->
+	<Define>
+		<DefineName>WW2_AI_NUKE_SHIP_SIZE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_NUCLEAR_URANIUM</DefineName>
@@ -614,6 +619,26 @@
 		<DefineName>WW2_AI_VC_HOLD_UNITS</DefineName>
 		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
+	<!-- build 31: the same limit for AI Japan, lower, so that its airlifts do not turn small islands such as Midway into fortresses. -->
+	<Define>
+		<DefineName>WW2_JAPAN_VC_HOLD_UNITS</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<!-- build 31: until this turn (46: early December 1942) the battleships, cruisers and destroyers of the AI Commonwealth withdraw to Addu Atoll and wait there, unless a task force needs them. 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_UK_WITHDRAW_UNTIL</DefineName>
+		<iDefineIntVal>46</iDefineIntVal>
+	</Define>
+	<!-- build 31: only ships within this many tiles of Addu Atoll withdraw there. -->
+	<Define>
+		<DefineName>WW2_AI_UK_WITHDRAW_RANGE</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<!-- build 31: a mine that strikes Uranium (1 in 10000 a turn) needs a second roll of 1 in this number. 1 or 0: no second roll. -->
+	<Define>
+		<DefineName>WW2_URANIUM_DISCOVERY_RARITY</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<!-- build 31: a victory or surrender city that an AI enemy of Japan has captured gets airlifts until it holds this many land combat units, however long ago it fell, and the troop ships leave this many behind. -->
 	<Define>
 		<DefineName>WW2_AI_VC_GARRISON</DefineName>
@@ -778,6 +803,188 @@
 	<Define>
 		<DefineName>WW2_AI_HEAVY_BOMBER_RANGE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- build 31: the Commonwealth's land campaign in Burma. From FIRST_TURN its attack troops and guns within RANGE tiles gather in the own city nearest the first enemy city of Calcutta, Akyab, Rangoon; its cities there train until the army has ARMY units. It marches with TROOPS units and RATIO % of the known defenders' strength, or with ALWAYS units, and storms the city with ATTACK % of the defenders' strength. -->
+	<Define>
+		<DefineName>WW2_AI_BURMA_FIRST_TURN</DefineName>
+		<iDefineIntVal>34</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_RANGE</DefineName>
+		<iDefineIntVal>24</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_TROOPS</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_ALWAYS</DefineName>
+		<iDefineIntVal>18</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_ARMY</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_RATIO</DefineName>
+		<iDefineIntVal>130</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_ATTACK</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_CITY_1</DefineName>
+		<DefineTextVal>17,63</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_CITY_2</DefineName>
+		<DefineTextVal>22,62</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_CITY_3</DefineName>
+		<DefineTextVal>26,58</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_KEEP</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Weipa: Port Moresby, Lae, Wewak, Hollandia -->
+	<Define>
+		<DefineName>WW2_AI_GUINEA_FIRST_TURN</DefineName>
+		<iDefineIntVal>24</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_RANGE</DefineName>
+		<iDefineIntVal>24</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_TROOPS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<!-- build 31: AI Commonwealth cities that make at least this many hammers a turn choose troops for Burma and New Guinea, and Canada its ships and planes, before food, wonders and other buildings. -->
+	<Define>
+		<DefineName>WW2_AI_LAND_CITY_HAMMERS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<!-- build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_US_ASSAULT_LIBERTY</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- build 31, the hunting fleet: from turn WW2_AI_CAPITAL_STRIKE_TURN, while Japan has more than WW2_AI_SURRENDER_MAX_SHIPS carriers and battleships, free warships of its AI enemies sail as one stack to one they see at sea at most WW2_AI_HUNT_TURNS (0 = off) turns away, if they are at least WW2_AI_HUNT_PERCENT percent as strong as the warships seen there (a damaged ship counts less), and attack at WW2_AI_HUNT_ODDS percent or better. Idle US warships gather in the port nearest Tokyo that is at least WW2_AI_HUNT_BASE_DISTANCE tiles from it. -->
+	<Define>
+		<DefineName>WW2_AI_HUNT_TURNS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_HUNT_PERCENT</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_HUNT_ODDS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_HUNT_BASE_DISTANCE</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_ALWAYS</DefineName>
+		<iDefineIntVal>14</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_ARMY</DefineName>
+		<iDefineIntVal>14</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_RATIO</DefineName>
+		<iDefineIntVal>130</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_ATTACK</DefineName>
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_KEEP</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_CITY_1</DefineName>
+		<DefineTextVal>74,33</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_CITY_2</DefineName>
+		<DefineTextVal>74,36</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_CITY_3</DefineName>
+		<DefineTextVal>71,38</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_GUINEA_CITY_4</DefineName>
+		<DefineTextVal>67,40</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_FERRY_FROM</DefineName>
+		<DefineTextVal>69,30</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_TF_UK_FRONT_SCORE</DefineName>
+		<iDefineIntVal>800</iDefineIntVal>
+	</Define>
+	<!-- WW2 build 31 (Tigranes): both campaigns: guns an army needs to march, city defenses it shells down to before it storms, strength assumed for a garrison nobody has seen -->
+	<Define>
+		<DefineName>WW2_AI_LAND_GUNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_LAND_STORM_DEFENSE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- build 31: with the city's defenses down to that and guns in the army, this percent of the defenders' strength is enough to storm it. -->
+	<Define>
+		<DefineName>WW2_AI_LAND_STORM_RATIO</DefineName>
+		<iDefineIntVal>110</iDefineIntVal>
+	</Define>
+	<!-- build 31: an AI US task force with 2 or more transports, less than half full after WW2_AI_US_PICKUP_TURNS turns in port, sails once per target to fetch troops waiting in another own port at most WW2_AI_US_PICKUP_RANGE tiles away. 0 turns = off. -->
+	<Define>
+		<DefineName>WW2_AI_US_PICKUP_TURNS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_US_PICKUP_RANGE</DefineName>
+		<iDefineIntVal>62</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_LAND_UNSEEN_STRENGTH</DefineName>
+		<iDefineIntVal>12000</iDefineIntVal>
+	</Define>
+	<!-- WW2 build 31 (Tigranes): the computer Commonwealth's cities on this tile's land (Vancouver) build warships and planes this percent of the time, up to so many warships in its navy and planes waiting there -->
+	<Define>
+		<DefineName>WW2_AI_CANADA_X</DefineName>
+		<iDefineIntVal>158</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CANADA_Y</DefineName>
+		<iDefineIntVal>96</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CANADA_PERCENT</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CANADA_SHIPS</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CANADA_PLANES</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- WW2 build 31 (Tigranes): paradrop range of all land combat units in a city with an Air Transport -->
+	<Define>
+		<DefineName>WW2_AIR_TRANSPORT_DROP_RANGE</DefineName>
+		<iDefineIntVal>9</iDefineIntVal>
 	</Define>
 	<!-- build 25: after this many turns in port a task force sails with what it has (the minimum warships, one transport, two troops); before that, once short of troops, it may move its staging port to a port where troops wait. -->
 	<Define>
