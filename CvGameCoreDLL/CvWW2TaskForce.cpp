@@ -696,6 +696,73 @@ CvCity* CvPlayerAI::AI_ww2HoldCity() const
 	return pBest;
 }
 
+// tiles from a plot to the nearest city on the same land held by a nation this team fights, or by Japan (the Soviet
+// Union masses against Japan before it declares war); MAX_INT if there is none
+static int ww2LandFrontDistance(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	int iBest = MAX_INT;
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() == eTeam || (iPlayer != 0 && !atWar(kPlayer.getTeam(), eTeam)))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->getArea() == pPlot->getArea())
+			{
+				iBest = std::min(iBest, plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));
+			}
+		}
+	}
+	return iBest;
+}
+
+// WWII in the Pacific+ (Tigranes, build 31; Tigran: "rally points for units must be the airlift city of course. One
+// time I saw Tokyo with 3 units and Sapporo with like 30"). The nearest Air Transport city of its team on the unit's
+// land, where idle troops gather. NULL while a land war is on there, and where the walk would lead away from the enemy
+// (Vladivostok to Omsk, Kunming to Dinjan). A teammate's city counts (Vancouver's troops use San Francisco), not a
+// human teammate's.
+CvCity* CvPlayerAI::AI_ww2AirliftCityFor(const CvUnit* pUnit) const
+{
+	AreaAITypes eAreaAI = pUnit->area()->getAreaAIType(getTeam());
+	if (eAreaAI == AREAAI_OFFENSIVE || eAreaAI == AREAAI_DEFENSIVE || eAreaAI == AREAAI_MASSING)
+	{
+		return NULL;
+	}
+	CvCity* pBest = NULL;
+	int iBestDistance = MAX_INT;
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() != getTeam() || (kPlayer.isHuman() && iPlayer != getID()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->getMaxAirlift() <= 0 || pLoopCity->getArea() != pUnit->getArea())
+			{
+				continue;
+			}
+			int iDistance = plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			if (iDistance < iBestDistance)
+			{
+				iBestDistance = iDistance;
+				pBest = pLoopCity;
+			}
+		}
+	}
+	if (pBest != NULL && ww2LandFrontDistance(pBest->plot(), getTeam()) > ww2LandFrontDistance(pUnit->plot(), getTeam()))
+	{
+		return NULL;
+	}
+	return pBest;
+}
+
 // where AI landing troops are flown: a forming task force's port, then (Japan) the city nearest the army focus
 // (Port Moresby), then (US) the build 21 front port
 CvCity* CvPlayerAI::AI_ww2TroopFront() const
@@ -4729,6 +4796,100 @@ bool CvUnitAI::AI_ww2TaskForceTroopMove()
 		return true;
 	}
 	return false;
+}
+
+// build 31: the troops that rally at an Air Transport city: landing troops and artillery
+static bool ww2IsRallyTroop(const CvUnit* pUnit)
+{
+	return ww2IsLandingTroop(pUnit) || (pUnit->getDomainType() == DOMAIN_LAND && pUnit->canFight() && pUnit->AI_getUnitAIType() == UNITAI_COLLATERAL);
+}
+
+// WWII in the Pacific+ (Tigranes, build 31): idle attack troops and guns in a quiet own city walk to the Air Transport
+// city on their land (AI_ww2AirliftCityFor), until WW2_AI_RALLY_CAP of them are there or on the way. The city they leave
+// keeps at least 2 defenders and what the AI wants there. A group goes together when it fits under the cap, else its
+// first unit goes alone. Cost: only for such units standing in a city, one pass over the nation's groups.
+bool CvUnitAI::AI_ww2RallyToAirlift()
+{
+	if (isHuman() || isBarbarian() || isCargo() || !ww2IsRallyTroop(this) || GC.getGameINLINE().getGameTurn() < ww2Define("WW2_AI_RALLY_FIRST_TURN", 34))
+	{
+		return false;
+	}
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere == NULL || pHere->getOwnerINLINE() != getOwnerINLINE() || pHere->getMaxAirlift() > 0 || getGroup()->headMissionQueueNode() != NULL)
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pAirliftCity = kOwner.AI_ww2AirliftCityFor(this);
+	if (pAirliftCity == NULL || kOwner.AI_ww2HoldCity() == pHere)
+	{
+		return false;
+	}
+	// a task force loads here, or wants troops in a port on this land: that comes first
+	for (int i = 0; i < kOwner.AI_ww2NumTaskForces(); i++)
+	{
+		if (kOwner.AI_ww2TaskForceAt(i)->iStagingPlot == ww2PlotIndex(plot()))
+		{
+			return false;
+		}
+	}
+	CvCity* pPort = kOwner.AI_ww2TaskForceTroopPort();
+	if (pPort != NULL && pPort != pAirliftCity && pPort->getArea() == getArea())
+	{
+		return false;
+	}
+	if (!pHere->AI_isDefended(0) || kOwner.AI_getPlotDanger(plot(), 2, false) > 0)
+	{
+		return false;
+	}
+
+	// troops there and on the way
+	int iThere = kOwner.AI_plotTargetMissionAIs(pAirliftCity->plot(), MISSIONAI_GROUP, getGroup());
+	CLLNode<IDInfo>* pNode = pAirliftCity->plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pAirliftCity->plot()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && !pLoopUnit->isCargo() && ww2IsRallyTroop(pLoopUnit))
+		{
+			iThere++;
+		}
+	}
+	int iRoom = ww2Define("WW2_AI_RALLY_CAP", 16) - iThere;
+	int iSpare = plot()->getNumDefenders(getOwnerINLINE()) - 2;
+	if (iRoom <= 0 || iSpare <= 0)
+	{
+		return false;
+	}
+	int iMoving = getGroup()->getNumUnits();
+	bool bWhole = (iMoving <= iRoom && iMoving <= iSpare);
+	pNode = getGroup()->headUnitNode();
+	while (pNode != NULL && bWhole)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && !ww2IsRallyTroop(pLoopUnit))
+		{
+			bWhole = false;
+		}
+	}
+	int iPathTurns;
+	if (!generatePath(pAirliftCity->plot(), 0, true, &iPathTurns))
+	{
+		return false;
+	}
+	if (!bWhole && iMoving > 1)
+	{
+		joinGroup(NULL);
+		iMoving = 1;
+	}
+	CvString szLine;
+	szLine.Format("turn %d player %d: %d unit(s), first %S, walk from %s to %s, %d turns; %d there or on the way before\n",
+		GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), iMoving, CvWString(getName()).GetCString(),
+		ww2CityText(plot()).GetCString(), ww2CityText(pAirliftCity->plot()).GetCString(), iPathTurns, iThere);
+	gDLL->logMsg("WW2_Rally.log", szLine);
+	getGroup()->pushMission(MISSION_MOVE_TO, pAirliftCity->getX_INLINE(), pAirliftCity->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pAirliftCity->plot());
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------------------------

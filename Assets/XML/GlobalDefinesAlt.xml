@@ -614,6 +614,16 @@
 		<DefineName>WW2_AI_VC_HOLD_UNITS</DefineName>
 		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
+	<!-- build 31: from this turn on (34: after Japan's scripted opening) idle AI attack troops and artillery in quiet cities walk to the Air Transport city on their land (Tokyo, San Francisco, Dinjan, Omsk), to be flown or shipped out. -->
+	<Define>
+		<DefineName>WW2_AI_RALLY_FIRST_TURN</DefineName>
+		<iDefineIntVal>34</iDefineIntVal>
+	</Define>
+	<!-- build 31: a nation's troops stop walking to the Air Transport city once this many of its attack troops and guns are there or on the way. -->
+	<Define>
+		<DefineName>WW2_AI_RALLY_CAP</DefineName>
+		<iDefineIntVal>16</iDefineIntVal>
+	</Define>
 	<!-- build 18: each AI nation picks this many invasion targets per turn (enemy victory cities, and Japan's oil cities for Japan), ranked by distance to its nearest port and by the defenders seen there. Its transports gather in that nearest port and sail only for these targets while one is in range. -->
 	<Define>
 		<DefineName>WW2_AI_INVASION_TARGETS</DefineName>

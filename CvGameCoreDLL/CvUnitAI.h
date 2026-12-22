@@ -303,6 +303,7 @@ protected:
 	bool AI_ww2StuckTransportHome();
 	bool AI_ww2BeachheadMove();	// WW2 build 30: beachhead ships carry surplus troops from crowded ports to a land front	// WW2 build 28: a loaded AI transport idle at sea for 5 turns goes home and unloads
 	bool AI_ww2TaskForceTroopMove();	// WW2 build 24
+	bool AI_ww2RallyToAirlift();	// WW2 build 31
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 

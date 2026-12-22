@@ -559,6 +559,12 @@ bool CvUnitAI::AI_update()
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 31): idle attack troops walk to the Air Transport city on their land.
+		if (AI_ww2RallyToAirlift())
+		{
+			return false;
+		}
+
 		// WWII in the Pacific+ (Tigranes, build 14): destroyers sweep enemy mines, bombers lay them
 		if (AI_ww2SweepMines())
 		{
@@ -18692,6 +18698,15 @@ bool CvUnitAI::AI_espionageSpy()
 
 bool CvUnitAI::AI_moveToStagingCity()
 {
+	// WWII in the Pacific+ (Tigranes, build 31): troops waiting in their Air Transport city stay there to be flown or
+	// shipped out; this function would walk them back to the city with the highest threat value.
+	if (!isHuman() && getDomainType() == DOMAIN_LAND && plot()->isCity() && plot()->getPlotCity()->getMaxAirlift() > 0
+		&& GET_PLAYER(getOwnerINLINE()).AI_ww2AirliftCityFor(this) == plot()->getPlotCity())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
 	CvCity* pLoopCity;
 	CvPlot* pBestPlot;
 
