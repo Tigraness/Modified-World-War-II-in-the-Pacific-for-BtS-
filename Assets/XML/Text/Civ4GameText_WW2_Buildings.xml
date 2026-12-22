@@ -100,4 +100,20 @@
 		<Tag>TXT_KEY_BUILDING_WW2_AIR_TRANSPORT_DROP_HELP</Tag>
 		<English>[ICON_BULLET]All land combat units that start their turn in this city can paradrop (range %d1)</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LABORATORY_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Laboratories[COLOR_REVERT] increase a city's scientific research, but also add unhealthiness.</English>
+		<French>Les [COLOR_BUILDING_TEXT]laboratoires[COLOR_REVERT] acc&#233;l&#232;rent la recherche scientifique, mais d&#233;t&#233;riorent la sant&#233; des citoyens.</French>
+		<German>[COLOR_BUILDING_TEXT]Labors[COLOR_REVERT] beschleunigen die wissenschaftliche Forschung, wirken sich aber negativ auf die Gesundheit der Bev&#246;lkerung aus.</German>
+		<Italian>I [COLOR_BUILDING_TEXT]laboratori[COLOR_REVERT] aumentano la ricerca scientifica della citt&#224;, ma generano infelicit&#224;.</Italian>
+		<Spanish>Los [COLOR_BUILDING_TEXT]Laboratorios[COLOR_REVERT] aumentan la investigaci&#243;n cient&#237;fica de la ciudad, pero tambi&#233;n le a&#241;aden insalubridad.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RUSSIAN_RESEARCH_INSTITUTE_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Research Institutes[COLOR_REVERT], the Russian replacements for [COLOR_BUILDING_TEXT]Laboratories[COLOR_REVERT], provide a free scientist to their city in addition to increasing scientific research.</English>
+		<French>Le [COLOR_BUILDING_TEXT]centre de recherche[COLOR_REVERT], version russe du [COLOR_BUILDING_TEXT]laboratoire[COLOR_REVERT], fournit gratuitement un savant &#224; la ville et acc&#233;l&#232;re la recherche scientifique.</French>
+		<German>Die russischen [COLOR_BUILDING_TEXT]Forschungsinstitute[COLOR_REVERT] ersetzen die [COLOR_BUILDING_TEXT]Labors[COLOR_REVERT]. Sie beschleunigen die wissenschaftliche Forschung und stellen einen Bonus-Wissenschaftler in der Stadt zur Verf&#252;gung.</German>
+		<Italian>Gli [COLOR_BUILDING_TEXT]istituti di ricerca[COLOR_REVERT], l'equivalente russo dei [COLOR_BUILDING_TEXT]laboratori[COLOR_REVERT], garantiscono uno scienziato extra alla propria citt&#224; e accelerano la ricerca scientifica.</Italian>
+		<Spanish>Los [COLOR_BUILDING_TEXT]Institutos de investigaci&#243;n[COLOR_REVERT], los equivalentes rusos de los [COLOR_BUILDING_TEXT]Laboratorios[COLOR_REVERT], otorgan un cient&#237;fico gratis a la ciudad adem&#225;s de aumentar la investigaci&#243;n cient&#237;fica.</Spanish>
+	</TEXT>
 </Civ4GameText>
