@@ -16917,6 +16917,18 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		return;
 	}
 
+	// build 32 (Tigran, 22 Dec 2026): the Python event gives the unit its name (UnitNames.py), so it comes first.
+	// It was the last step, after the "has been born" messages, the replay line and WW2_GreatPeople.log were
+	// already written, and they could only say "Great General".
+	{
+		CvPlot* pNamePlot = GC.getMapINLINE().plot(iX, iY);
+		CvCity* pNameCity = (pNamePlot != NULL) ? pNamePlot->getPlotCity() : NULL;
+		if (pNameCity != NULL)
+		{
+			CvEventReporter::getInstance().greatPersonBorn(pGreatPeopleUnit, getID(), pNameCity);
+		}
+	}
+
 	// build 29: every great person and Great General born, for the autorun reports
 	// build 30 (Tigran, 20 Dec: "stop logging all great people: just leaders and generals"): only Great Generals
 	// (UNITCLASS_GREAT_GENERAL) and Great Leaders (UNITCLASS_PROPHET, renamed in this mod)
@@ -17004,12 +17016,6 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
 			}
 		}
-	}
-
-	// Python Event
-	if (pCity)
-	{
-		CvEventReporter::getInstance().greatPersonBorn(pGreatPeopleUnit, getID(), pCity);
 	}
 
 }
