@@ -647,6 +647,10 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 31): the stock game deletes an AI unit without experience that stands safely in a
+	// city whose Barracks, Dry Dock or Airport trains better ones, whenever unit upkeep is above 0. On turn 24 that deleted
+	// the Commonwealth's four Transports in Bombay. Now only a nation at peace does it, as in AI_doMilitary.
+	bool bWW2AtWar = (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0);
 	CvPlot* pLastUpgradePlot = NULL;
 	for (iPass = 0; iPass < 4; iPass++)
 	{
@@ -700,7 +704,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 			if (bValid)
 			{
 				bool bKilled = false;
-				if (!bNoDisband)
+				if (!bNoDisband && !bWW2AtWar)
 				{
 					if (pLoopUnit->canFight())
 					{
