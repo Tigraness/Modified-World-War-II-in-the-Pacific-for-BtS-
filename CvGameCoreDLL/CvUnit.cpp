@@ -14259,9 +14259,28 @@ bool CvUnit::isSuicide() const
 	return (m_pUnitInfo->isSuicide() || getKamikazePercent() != 0);
 }
 
+// WWII in the Pacific+ (Tigranes, build 31): Tigran: "we can simply assign paradrop ability to Air Transport
+// building and place one for Commonwealth in Weipa". Every land combat unit in its own team's city with an Air Transport
+// can drop WW2_AIR_TRANSPORT_DROP_RANGE tiles away; canParadrop refuses units that have moved.
 int CvUnit::getDropRange() const
 {
-	return (m_pUnitInfo->getDropRange());
+	int iRange = m_pUnitInfo->getDropRange();
+	CvCity* pCity = (getDomainType() == DOMAIN_LAND && m_pUnitInfo->getCombat() > 0 && plot() != NULL) ? plot()->getPlotCity() : NULL;
+	if (pCity != NULL && pCity->getTeam() == getTeam())
+	{
+		static BuildingTypes eAirTransport = NO_BUILDING;
+		static bool bLookedUp = false;
+		if (!bLookedUp)
+		{
+			eAirTransport = (BuildingTypes)GC.getInfoTypeForString("BUILDING_AIR_TRANSPORT", true);
+			bLookedUp = true;
+		}
+		if (eAirTransport != NO_BUILDING && pCity->getNumActiveBuilding(eAirTransport) > 0)
+		{
+			iRange = std::max(iRange, GC.getDefineINT("WW2_AIR_TRANSPORT_DROP_RANGE"));
+		}
+	}
+	return iRange;
 }
 
 void CvUnit::getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int iOurStrength, int iOurFirepower, int& iTheirOdds, int& iTheirStrength, int& iOurDamage, int& iTheirDamage, CombatDetails* pTheirDetails) const

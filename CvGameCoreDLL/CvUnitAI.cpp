@@ -22513,6 +22513,13 @@ bool CvUnitAI::AI_ww2Airlift()
 	{
 		return false;
 	}
+	// WWII in the Pacific+ (Tigranes, build 31): Weipa's troops are for New Guinea. In the 22 Dec 2026 game every unit there
+	// was flown to Rangoon once that city was taken, while Port Moresby waited for troops and Townsville fell.
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2FerryPort() == pSource && GET_PLAYER(getOwnerINLINE()).AI_ww2FrontTarget(1) != NULL
+		&& GET_PLAYER(getOwnerINLINE()).AI_ww2FrontTroops(1, NULL, false) < GC.getDefineINT("WW2_AI_GUINEA_ARMY"))
+	{
+		return false;
+	}
 	switch (AI_getUnitAIType())
 	{
 	case UNITAI_ATTACK:

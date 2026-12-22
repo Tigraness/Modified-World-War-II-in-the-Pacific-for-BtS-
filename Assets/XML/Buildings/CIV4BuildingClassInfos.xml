@@ -850,7 +850,7 @@
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_AIR_TRANSPORT</Type>
 			<Description>Air Transport</Description>
-			<iMaxGlobalInstances>4</iMaxGlobalInstances>
+			<iMaxGlobalInstances>5</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
