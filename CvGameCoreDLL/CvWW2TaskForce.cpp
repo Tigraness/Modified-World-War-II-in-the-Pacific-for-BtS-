@@ -66,6 +66,47 @@ static bool ww2IsSurrenderTarget(const CvPlayer& kPlayer, const CvCity* pCity)
 		&& GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() == iJapanCiv && pCity->isWW2SurrenderCity();
 }
 
+static bool ww2IsBigShip(const CvUnit* pUnit);
+
+// build 31: true for AI America from turn WW2_AI_CAPITAL_STRIKE_TURN when Japan holds no surrender city any more and only its
+// carriers and battleships still keep it from surrendering. In game 13 that was so on turn 120: 16 of them were afloat, 7 US
+// warships hunted ("too weak"), and about 29 sailed with two task forces against cities the surrender does not need.
+static bool ww2OnlyShipsLeft(const CvPlayerAI& kPlayer)
+{
+	int iFirstTurn = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN");
+	if (!kPlayer.AI_isWW2America() || kPlayer.isHuman() || iFirstTurn <= 0 || GC.getDefineINT("WW2_AI_HUNT_TURNS") <= 0
+		|| GC.getGameINLINE().getGameTurn() < iFirstTurn)
+	{
+		return false;
+	}
+	int iBig = 0;
+	int iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (iJapanCiv < 0 || !kEnemy.isAlive() || kEnemy.getCivilizationType() != iJapanCiv || !atWar(kEnemy.getTeam(), kPlayer.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			if (ww2IsSurrenderTarget(kPlayer, pCity))
+			{
+				return false;
+			}
+		}
+		for (CvUnit* pUnit = kEnemy.firstUnit(&iLoop); pUnit != NULL; pUnit = kEnemy.nextUnit(&iLoop))
+		{
+			if (!pUnit->isDead() && ww2IsBigShip(pUnit))
+			{
+				iBig++;
+			}
+		}
+	}
+	return iBig > GC.getDefineINT("WW2_AI_SURRENDER_MAX_SHIPS");
+}
+
 // the class of a ship for task force purposes (NONE for work boats, mine ships and anything else)
 static int ww2ShipClass(const CvUnit* pUnit)
 {
@@ -3633,6 +3674,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 		}
 	}
 	int iTurn = GC.getGameINLINE().getGameTurn();
+	bool bOnlyShipsLeft = ww2OnlyShipsLeft(*this);
 
 	for (int iIndex = 0; iIndex < (int)m_aWW2TaskForces.size(); iIndex++)
 	{
@@ -3703,6 +3745,16 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				kTF.iTargetPlot = -1;
 				bTargetValid = false;
 			}
+		}
+
+		// build 31: with only Japan's big ships left to deal with, the US keeps one task force; another one in port ends and its
+		// warships join the hunting fleet (CvUnitAI::AI_ww2HuntBigShips)
+		if (bOnlyShipsLeft && kTF.iState == WW2TF_FORMING && m_aWW2TaskForces.size() > 1)
+		{
+			AI_ww2TaskForceLog(kTF, "only Japan's big ships are left: disbanded, its warships go hunting");
+			m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+			iIndex--;
+			continue;
 		}
 
 		WW2TaskForceCount kAll;
@@ -4336,6 +4388,10 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 
 	// a new task force: one before the second year of the war, two after (turn WW2_AI_TF_SECOND_TURN)
 	int iMax = (iTurn >= ww2Define("WW2_AI_TF_SECOND_TURN", 48)) ? ww2Define("WW2_AI_TF_MAX", 2) : 1;
+	if (bOnlyShipsLeft)
+	{
+		iMax = 1;
+	}
 	int iNormal = 0; // build 25b: the Combined Fleet does not take a place of the normal AI task forces
 	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
 	{
