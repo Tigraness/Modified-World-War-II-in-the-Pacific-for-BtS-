@@ -3475,6 +3475,34 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
 	BeginCity
 		CityOwner=2
 		CityName=Bombay
