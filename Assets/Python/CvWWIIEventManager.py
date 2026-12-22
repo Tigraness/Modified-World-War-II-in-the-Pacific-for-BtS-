@@ -2640,6 +2640,42 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 
 
+	def onProjectBuilt(self, argsList):
+		'Project Completed. Build 31: the AI gets its two test bombs with the Atomic Bomb Test'
+		self.parent.onProjectBuilt(self, argsList)
+		try:
+			self.ww2TestBombs(argsList[0], argsList[1])
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def ww2TestBombs(self, pCity, iProject):
+		"""Build 31 (Tigran, 22 Dec 2026): an AI USA or Britain that finishes the Atomic Bomb Test gets the two test
+		designs, Little Boy (uranium) and Fat Man (plutonium), as free atomic bombers in its city closest to Tokyo
+		with 2 or more defenders, even above the city's limit of planes. Later ones are trained as usual. Nothing
+		when a human plays on that team: humans train all of theirs."""
+		if iProject != gc.getInfoTypeForString("PROJECT_MANHATTAN_PROJECT"):
+			return
+		iOwner = pCity.getOwner()
+		pPlayer = gc.getPlayer(iOwner)
+		if iOwner not in WW2Surrender.BOMB_OWNERS or gc.getTeam(pPlayer.getTeam()).isHuman():
+			return
+		pBest = pCity
+		iBest = -1
+		(pLoop, iter) = pPlayer.firstCity(False)
+		while pLoop:
+			iDistance = plotDistance(pLoop.getX(), pLoop.getY(), tTokyo[0], tTokyo[1])
+			if pLoop.plot().getNumDefenders(iOwner) >= 2 and (iBest == -1 or iDistance < iBest):
+				pBest = pLoop
+				iBest = iDistance
+			(pLoop, iter) = pPlayer.nextCity(iter, False)
+		iUnit = gc.getInfoTypeForString("UNIT_ATOMIC")
+		for szName in ("Little Boy", "Fat Man"):
+			pUnit = pPlayer.initUnit(iUnit, pBest.getX(), pBest.getY(), UnitAITypes.UNITAI_ICBM, DirectionTypes.NO_DIRECTION)
+			pUnit.setName(szName)
+			WW2Surrender.onBombBuilt(pUnit) # free units are not in the game's count of units built
+		print("PY:WW2 test bombs, turn %d: player %d gets Little Boy and Fat Man at %d,%d, %d tiles from Tokyo" % (gc.getGame().getGameTurn(), iOwner, pBest.getX(), pBest.getY(), iBest))
+
 	def onUnitBuilt(self, argsList):
 		'Unit Completed'
 		self.parent.onUnitBuilt(self, argsList)
