@@ -2451,6 +2451,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 30: a Chinese city the Soviets conquer goes to the PRC once the resistance it would have had is over
 		if iNewOwner == 5 and bConquest:
 			self.ww2NoteSovietHandoverTurn(pCity)
+		# Build 31 (Tigran, 22 Dec 2026): no drafting of Japanese infantry by the USSR or either China
+		if iNewOwner in (3, 5, 7) and bConquest:
+			self.ww2DropJapaneseManpower(iNewOwner, pCity)
 		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings
 		try:
 			WW2Surrender.onCityAcquired(iNewOwner, pCity)
@@ -2458,6 +2461,16 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
+
+	def ww2DropJapaneseManpower(self, iNewOwner, pCity):
+		'Build 31 (Tigran, 22 Dec 2026): a city the USSR, Nationalist China or Communist China conquers loses its Japanese Manpower (RELIGION_JUDAISM) at once, because it lets the owner draft very strong Japanese infantry. The home islands (the landmass of Tokyo) keep theirs. Cost: one check a conquest.'
+		iJapanese = gc.getInfoTypeForString("RELIGION_JUDAISM")
+		if iJapanese < 0 or not pCity.isHasReligion(iJapanese):
+			return
+		if pCity.plot().getArea() == gc.getMap().plot(66, 78).getArea(): # Tokyo
+			return
+		pCity.setHasReligion(iJapanese, False, False, False)
+		CvUtil.pyPrint("WW2 turn %d: player %d took %s (%d,%d): Japanese Manpower removed" % (gc.getGame().getGameTurn(), iNewOwner, pCity.getName(), pCity.getX(), pCity.getY()))
 
 	def ww2AnarchyBase(self, pPlayer):
 		'The revolution timer a civic change sets, before its anarchy turns are added (CvPlayer::revolution)'
