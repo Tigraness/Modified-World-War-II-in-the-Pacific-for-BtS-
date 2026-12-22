@@ -548,7 +548,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TANK</Type>
 			<Button>,Art/Interface/Buttons/Units/Tank.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,11</Button>
-			<fScale>0.383</fScale>
+			<fScale>0.440</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5096,7 +5096,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_TANK</Type>
 			<Button>Art/Units/Britain/tank_vickers_e/vickers_e.dds</Button>
-			<fScale>0.448</fScale>
+			<fScale>0.515</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5131,7 +5131,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_STUART</Type>
 			<Button>Art/Units/America/M3A1_Stuart/m3a1_stuart.dds</Button>
-			<fScale>0.458</fScale>
+			<fScale>0.527</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5166,7 +5166,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HA_GO</Type>
 			<Button>Art/Units/Japan/type95/L640.dds</Button>
-			<fScale>0.428</fScale>
+			<fScale>0.492</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5201,7 +5201,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MATILDA</Type>
 			<Button>,Art/Interface/Buttons/Units/Tank.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,11</Button>
-			<fScale>0.338</fScale>
+			<fScale>0.389</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5236,7 +5236,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SHERMAN</Type>
 			<Button>,Art/Interface/Buttons/Units/Tank.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,11</Button>
-			<fScale>0.406</fScale>
+			<fScale>0.467</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5273,7 +5273,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ZIPPO</Type>
 			<Button>Art/Interface/Buttons/Units/WW2_Zippo.dds</Button>
-			<fScale>0.406</fScale>
+			<fScale>0.467</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5521,7 +5521,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TYPE97</Type>
 			<Button>Art/Units/Japan/Type97/type97.dds</Button>
-			<fScale>0.401</fScale>
+			<fScale>0.461</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5556,7 +5556,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PERSHING</Type>
 			<Button>Art/Units/America/M26_Pershing/m26_pershing.dds</Button>
-			<fScale>0.257</fScale>
+			<fScale>0.296</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5591,7 +5591,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CHURCHILL</Type>
 			<Button>Art/Units/Britain/tank_churchill/mk_iv_churchill.dds</Button>
-			<fScale>0.373</fScale>
+			<fScale>0.429</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5626,7 +5626,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CHI_NU</Type>
 			<Button>Art/Units/Japan/type3chinu/kv_2.dds</Button>
-			<fScale>0.397</fScale>
+			<fScale>0.457</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5661,7 +5661,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_T34</Type>
 			<Button>Art/Units/Russia/T_34_85/t_34_85.dds</Button>
-			<fScale>0.274</fScale>
+			<fScale>0.315</fScale>
 			<fInterfaceScale>0.91</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5731,7 +5731,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KV2</Type>
 			<Button>Art/Units/Japan/type3chinu/kv_2.dds</Button>
-			<fScale>0.371</fScale>
+			<fScale>0.427</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -9929,7 +9929,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BT7</Type>
 			<Button>Art/Interface/Buttons/Units/bt_7.dds</Button>
-			<fScale>0.398</fScale>
+			<fScale>0.458</fScale>
 			<fInterfaceScale>1.05</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -9964,7 +9964,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IS_2</Type>
 			<Button>Art/Interface/Buttons/Units/is_2.dds</Button>
-			<fScale>0.246</fScale>
+			<fScale>0.283</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
