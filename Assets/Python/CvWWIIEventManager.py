@@ -2631,6 +2631,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				eTrigger = gc.getInfoTypeForString(szTrigger)
 				if eTrigger >= 0:
 					gc.getPlayer(iNewOwner).trigger(eTrigger)
+		# Build 32 (Tigran, 22 Dec 2026): the 4th South Seas Garrison Unit goes from Hiroshima to Bougainville the turn Rabaul falls
+		if tPlot == (78, 38) and iNewOwner == 0:
+			self.ww2SouthSeasGarrison()
 		# Build 30: a Chinese city the Soviets conquer goes to the PRC once the resistance it would have had is over
 		if iNewOwner == 5 and bConquest:
 			self.ww2NoteSovietHandoverTurn(pCity)
@@ -2644,6 +2647,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
+
+	def ww2SouthSeasGarrison(self):
+		'Build 32 (Tigran, 22 Dec 2026): when Japan (computer or human) takes Rabaul, the 4th South Seas Garrison Unit moves the same turn from Hiroshima (59,77) to the fort in northern Bougainville (81,38). It has Immobile Garrison, so it is in Hiroshima until then and stays in the fort afterwards; once it has left Hiroshima nothing happens again. If an enemy unit stands in the fort it stays in Hiroshima. Cost: one look at Hiroshima when Rabaul changes hands.'
+		pFort = gc.getMap().plot(81, 38)
+		pHome = gc.getMap().plot(59, 77)
+		for unit in [pHome.getUnit(j) for j in range(pHome.getNumUnits())]:
+			if unit.isNone() or unit.getOwner() != 0 or unit.getNameKey() != "4th South Seas Garrison Unit": continue
+			for other in [pFort.getUnit(j) for j in range(pFort.getNumUnits())]:
+				if not other.isNone() and gc.getTeam(unit.getTeam()).isAtWar(other.getTeam()):
+					CvUtil.pyPrint("WW2 turn %d: 4th South Seas Garrison Unit stays in Hiroshima, an enemy holds the Bougainville fort" % gc.getGame().getGameTurn())
+					return
+			unit.setXY(81, 38, False, True, True)
+			unit.finishMoves()
+			CvUtil.pyPrint("WW2 turn %d: 4th South Seas Garrison Unit moves from Hiroshima to the Bougainville fort (81,38)" % gc.getGame().getGameTurn())
+			CyInterface().addMessage(0, True, 20, localText.getText("TXT_KEY_WW2_SOUTH_SEAS_GARRISON", ()), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), 81, 38, True, True)
+			return
 
 	def ww2DropJapaneseManpower(self, iNewOwner, pCity):
 		'Build 31 (Tigran, 22 Dec 2026): a city the USSR, Nationalist China or Communist China conquers loses its Japanese Manpower (RELIGION_JUDAISM) at once, because it lets the owner draft very strong Japanese infantry. The home islands (the landmass of Tokyo) keep theirs. Cost: one check a conquest.'

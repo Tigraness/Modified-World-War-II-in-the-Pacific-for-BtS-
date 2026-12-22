@@ -56945,6 +56945,17 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		UnitName=4th South Seas Garrison Unit
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=Hiroshima

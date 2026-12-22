@@ -1082,6 +1082,14 @@
 		<Spanish>Militarism supports a large army cheaply: 20% of the population counts as free support for military units, and war weariness drops by 25%. AI nations under Militarism get half that free support and pay 2 gold for every military unit they keep.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_SOUTH_SEAS_GARRISON</Tag>
+		<English>Rabaul is ours. The 4th South Seas Garrison Unit takes over the fort in northern Bougainville.</English>
+		<French>Rabaul is ours. The 4th South Seas Garrison Unit takes over the fort in northern Bougainville.</French>
+		<German>Rabaul is ours. The 4th South Seas Garrison Unit takes over the fort in northern Bougainville.</German>
+		<Italian>Rabaul is ours. The 4th South Seas Garrison Unit takes over the fort in northern Bougainville.</Italian>
+		<Spanish>Rabaul is ours. The 4th South Seas Garrison Unit takes over the fort in northern Bougainville.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_MANILA_OPEN_CITY</Tag>
 		<English>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</English>
 		<French>General MacArthur declares Manila an open city. The Philippine divisions withdraw to Bataan.</French>
