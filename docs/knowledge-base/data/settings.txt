@@ -636,12 +636,12 @@ WW2_AI_KIDO_BUTAI_MIDWAY_TRANSPORT_RANGE = 45
 # build 31: while no troops are aboard it waits up to this many turns more
 WW2_AI_KIDO_BUTAI_MIDWAY_WAIT_TROOPS = 2
 
-# build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard. More troops or an earlier turn helps Japan; 0 troops switches it off.
+# build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard. More troops or an earlier turn helps Japan; 0 troops switches it off. Build 32 (Tigran: "needs to be 50-50"): 2, was 5, and it is also the most that board for Midway (0: no limit).
 WW2_AI_MIDWAY_JAPAN_TROOPS_TURN = 28
-WW2_AI_MIDWAY_JAPAN_TROOPS = 5
+WW2_AI_MIDWAY_JAPAN_TROOPS = 2
 
-# build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"): when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least WW2_AI_MIDWAY_MAGIC_STRENGTH strength from San Francisco to Midway until WW2_AI_MIDWAY_MAGIC_UNITS of them stand there (it starts with one), and keeps them there through turn WW2_AI_MIDWAY_MAGIC_UNTIL, the quest's deadline. A later MAGIC_TURN helps the US more often: 29 is about half the games, 30 about 6 in 10, 33 all; 0 switches it off.
-WW2_AI_MIDWAY_MAGIC_TURN = 29
+# build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"): when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least WW2_AI_MIDWAY_MAGIC_STRENGTH strength from San Francisco to Midway until WW2_AI_MIDWAY_MAGIC_UNITS of them stand there (it starts with one), and keeps them there through turn WW2_AI_MIDWAY_MAGIC_UNTIL, the quest's deadline. A later MAGIC_TURN helps the US more often: 29 is about half the games, 30 about 6 in 10, 33 all; 0 switches it off. Build 32: 30, was 29.
+WW2_AI_MIDWAY_MAGIC_TURN = 30
 WW2_AI_MIDWAY_MAGIC_UNITS = 3
 WW2_AI_MIDWAY_MAGIC_STRENGTH = 20
 WW2_AI_MIDWAY_MAGIC_UNTIL = 40
