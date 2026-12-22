@@ -22325,6 +22325,9 @@ bool CvUnitAI::AI_ww2OpeningDraftee()
 		{
 			if (bFlyer)
 			{
+				CvString szNoPath;
+				szNoPath.Format("Turn %d: draftee %S at %d,%d finds no way to Tokyo, it does not fly\n", iTurn, getName().GetCString(), getX_INLINE(), getY_INLINE());
+				gDLL->logMsg("WW2_JapanOpening.log", szNoPath);
 				kOwner.AI_ww2SetDraftFlyer(-1); // no way to Tokyo: an ordinary unit again
 			}
 			return false;
@@ -22343,6 +22346,9 @@ bool CvUnitAI::AI_ww2OpeningDraftee()
 			CvCity* pTarget = kOwner.AI_ww2DraftFlyerTarget(this);
 			if (pTarget == NULL)
 			{
+				CvString szNoTarget;
+				szNoTarget.Format("Turn %d: draftee %S in Tokyo has no city to fly to\n", iTurn, getName().GetCString());
+				gDLL->logMsg("WW2_JapanOpening.log", szNoTarget);
 				kOwner.AI_ww2SetDraftFlyer(-1); // nowhere to go: an ordinary unit again
 				return false;
 			}
@@ -22351,7 +22357,7 @@ bool CvUnitAI::AI_ww2OpeningDraftee()
 				joinGroup(NULL);
 			}
 			CvString szLine;
-			bool bTarawa = (iTurn >= 34);
+			bool bTarawa = (iTurn >= 33);
 			szLine.Format("Turn %d: draftee %S flies from Tokyo to %S, %s\n", iTurn, getName().GetCString(),
 				CvWString(pTarget->getName()).GetCString(), bTarawa ? "to hold it" : "which had no defender");
 			gDLL->logMsg("WW2_JapanOpening.log", szLine);

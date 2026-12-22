@@ -18842,16 +18842,17 @@ bool CvPlayerAI::AI_ww2DraftFlyerReserves(const CvUnit* pUnit) const
 		return false;
 	}
 	CvUnit* pFlyer = getUnit(m_iWW2DraftFlyer);
-	return pFlyer != NULL && pFlyer->plot() == pUnit->plot();
+	// from turn 33 the flyer goes to Tarawa and Tokyo's airlift waits for it, also while it is still walking there
+	return pFlyer != NULL && (pFlyer->plot() == pUnit->plot() || (GC.getGameINLINE().getGameTurn() >= 33 && pUnit->atPlot(GC.getMapINLINE().plot(66, 78))));
 }
 
 // build 31 (Tigran: "there is never a fight for Tarawa: see to it that the scripted airlift extended by one turn and that
-// unit goes to Tarawa"): from turn 34 the flyer goes to Tarawa (98,44), whatever stands there.
+// unit goes to Tarawa"): from turn 33 the flyer goes to Tarawa (98,44), whatever stands there.
 // the defenderless Japanese city the flyer should go to: Palembang, then the other cities taken from the
 // Dutch, then the city nearest an enemy city; NULL when none can be reached by airlift from here
 CvCity* CvPlayerAI::AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const
 {
-	if (GC.getGameINLINE().getGameTurn() >= 34)
+	if (GC.getGameINLINE().getGameTurn() >= 33)
 	{
 		CvCity* pTarawa = GC.getMapINLINE().plot(98, 44)->getPlotCity();
 		return (pTarawa != NULL && pTarawa->getOwnerINLINE() == getID() && pUnit->canAirliftAt(pUnit->plot(), 98, 44)) ? pTarawa : NULL;
@@ -18921,7 +18922,7 @@ void CvPlayerAI::AI_ww2JapanOpeningDraft()
 	{
 		m_iWW2LastDraftee = -1;
 	}
-	if (m_iWW2LastDraftee != -1)
+	if (m_iWW2LastDraftee != -1 && iTurn != 33) // turn 33 always drafts for Tarawa
 	{
 		return; // the earlier flyer has not flown yet and a draftee already waits in Tokyo
 	}
@@ -18968,7 +18969,8 @@ void CvPlayerAI::AI_ww2JapanOpeningDraft()
 			{
 				continue;
 			}
-			if (std::find(m_aiWW2DraftedCities.begin(), m_aiWW2DraftedCities.end(), pCity->getID()) != m_aiWW2DraftedCities.end())
+			// for Tarawa simply the city nearest Tokyo: in game 13 the last draftees walked from Hokkaido and nobody flew
+			if (!bTarawa && std::find(m_aiWW2DraftedCities.begin(), m_aiWW2DraftedCities.end(), pCity->getID()) != m_aiWW2DraftedCities.end())
 			{
 				continue;
 			}
@@ -18999,6 +19001,15 @@ void CvPlayerAI::AI_ww2JapanOpeningDraft()
 	m_aiWW2DraftedCities.push_back(pDraft->getID());
 	if (pUnit == NULL)
 	{
+		return;
+	}
+	if (bTarawa)
+	{
+		// it flies first; older draftees still on their way become ordinary units
+		m_iWW2DraftFlyer = pUnit->getID();
+		m_iWW2LastDraftee = -1;
+		szLine.Format("Turn %d: drafted %S in %S for Tarawa, it flies from Tokyo\n", iTurn, pUnit->getName().GetCString(), CvWString(pDraft->getName()).GetCString());
+		gDLL->logMsg("WW2_JapanOpening.log", szLine);
 		return;
 	}
 	m_iWW2LastDraftee = pUnit->getID();
