@@ -177,6 +177,7 @@ public:
 	CvCity* AI_ww2FrontBase(int iFront) const;	// the own city where its army gathers (NULL: no campaign)
 	int AI_ww2FrontOfCity(const CvCity* pCity) const;	// the front an own city feeds, -1 none
 	CvCity* AI_ww2FerryPort() const;	// Weipa, while it is an own city
+	bool AI_ww2NoStagingPort(const CvCity* pCity) const;	// build 31: Singapore, for the AI Commonwealth
 	CvCity* AI_ww2FerryDestination() const;	// the own New Guinea city the ferry sails to
 	int AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const;	// attack troops and guns in those cities and around, built or in production
 	CvCity* AI_ww2TroopFront() const;	// where landing troops are flown (task force port, Japan's New Guinea front, US front port)

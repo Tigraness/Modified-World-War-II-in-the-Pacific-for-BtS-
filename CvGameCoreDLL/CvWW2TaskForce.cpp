@@ -1090,7 +1090,8 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	{
 		CvArea* pWater = pLoopCity->waterArea();
 		if (pWater != NULL && pWater->getNumTiles() >= 40 && kPlayer.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0
-			&& !kPlayer.AI_ww2IsUSMainland(pLoopCity)) // build 27d: AI US task forces form at the hub or further west
+			&& !kPlayer.AI_ww2IsUSMainland(pLoopCity) // build 27d: AI US task forces form at the hub or further west
+			&& !kPlayer.AI_ww2NoStagingPort(pLoopCity)) // build 31: Commonwealth ones never in Singapore
 		{
 			apPorts.push_back(pLoopCity);
 		}
@@ -1108,6 +1109,19 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			if (ww2IdleLandingTroops(apPorts[k]->plot(), kPlayer.getID()) < kPlayer.AI_ww2TaskForceTransports())
 			{
 				aiNoTroops[k] = iPenalty;
+			}
+		}
+	}
+	// build 31: Ceylon is the Commonwealth's rally port. It counts as WW2_AI_UK_RALLY_TILES nearer to a target in its reach;
+	// short of troops there, the task force then sails to the port where they wait (ww2PickupPort).
+	if (pFrom == NULL && kPlayer.getID() == 2)
+	{
+		int iRally = ww2DefinePlot("WW2_AI_UK_RALLY");
+		for (size_t k = 0; k < apPorts.size(); k++)
+		{
+			if (iRally >= 0 && ww2PlotIndex(apPorts[k]->plot()) == iRally)
+			{
+				aiNoTroops[k] = -std::max(0, GC.getDefineINT("WW2_AI_UK_RALLY_TILES"));
 			}
 		}
 	}
@@ -1369,7 +1383,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			{
 				iScore += std::min(3, ww2CapitalShipsInPort(pCityPlot, eTeam)) * std::max(0, GC.getDefineINT("WW2_AI_TF_PORT_SHIPS_SCORE"));
 			}
-			iScore -= 12 * (iBestDistance + iBestNoTroops); // build 30: targets within reach of waiting troops first
+			iScore -= 12 * (iBestDistance + std::max(0, iBestNoTroops)); // build 30: targets within reach of waiting troops first
 			int iSeen = ww2SeenDefenders(pCityPlot, eTeam);
 			if (iSeen < 0)
 			{
@@ -1993,7 +2007,7 @@ static CvCity* ww2PickupPort(CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, con
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
 		CvPlot* pPlot = pLoopCity->plot();
-		if (pPlot == pStaging || !ww2CityOnWater(pLoopCity, iArea) || kPlayer.AI_getPlotDanger(pPlot, 2, false) > 0)
+		if (pPlot == pStaging || kPlayer.AI_ww2NoStagingPort(pLoopCity) || !ww2CityOnWater(pLoopCity, iArea) || kPlayer.AI_getPlotDanger(pPlot, 2, false) > 0)
 		{
 			continue;
 		}
@@ -2056,7 +2070,7 @@ static int ww2NearestPort(CvPlayerAI& kPlayer, const CvPlot* pFrom)
 	int iLoop;
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
-		if (!ww2CityOnWater(pLoopCity, ww2SeaArea(pFrom))) // build 27: its sea, also in port
+		if (!ww2CityOnWater(pLoopCity, ww2SeaArea(pFrom)) || kPlayer.AI_ww2NoStagingPort(pLoopCity)) // build 27: its sea, also in port
 		{
 			continue;
 		}
@@ -6713,6 +6727,17 @@ static bool ww2InFrontRange(const CvPlot* pPlot, const CvCity* pBase, int iFront
 {
 	return pBase != NULL && pPlot->getArea() == pBase->getArea()
 		&& plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pBase->getX_INLINE(), pBase->getY_INLINE()) <= ww2FrontDefine(iFront, "RANGE", 24);
+}
+
+// build 31 (Tigran: "Singapore should not be task force forming spot. British must surrender it, remember? You can make
+// Ceylon rally point"): true for the port where no AI Commonwealth task force or invasion gathers (WW2_AI_UK_NO_STAGING)
+bool CvPlayerAI::AI_ww2NoStagingPort(const CvCity* pCity) const
+{
+	if (getID() != 2 || isHuman() || pCity == NULL)
+	{
+		return false;
+	}
+	return ww2PlotIndex(pCity->plot()) == ww2DefinePlot("WW2_AI_UK_NO_STAGING");
 }
 
 CvCity* CvPlayerAI::AI_ww2FerryPort() const

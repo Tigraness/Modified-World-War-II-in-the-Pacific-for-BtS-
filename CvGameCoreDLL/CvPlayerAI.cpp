@@ -17973,6 +17973,10 @@ void CvPlayerAI::AI_ww2InvasionTargets(std::vector<CvCity*>& apTargets, std::vec
 			{
 				continue; // build 27d: AI US invasions stage at the Pearl Harbor hub or further west
 			}
+			if (AI_ww2NoStagingPort(pLoopCity))
+			{
+				continue; // build 31: no Commonwealth invasion gathers in Singapore
+			}
 			apPorts.push_back(pLoopCity);
 		}
 
