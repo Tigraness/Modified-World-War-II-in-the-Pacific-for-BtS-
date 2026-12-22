@@ -4878,30 +4878,7 @@ void CvPlayerAI::AI_chooseResearch()
 	// normally takes over a teammate's current research. So the US mostly followed Commonwealth choices and the
 	// nuclear tech boost in AI_bestTech rarely counted (bomber techs only by turn 140-160 in build 27). While the
 	// US nuclear program runs, the US picks its own research.
-	// WWII in the Pacific+ (Tigranes, build 31): in the 21 Dec 2026 full game the US had the Atomic Bomb Test on turn 113
-	// but began Strategic Bombing (the B-29, without which no bomb is built) only on turn 111 and had it on turn 140, while
-	// the Commonwealth's research went to other things. The AI Commonwealth and the AI Dutch now research Strategic Bombing
-	// and what it needs while the US works on Fission and Atomic Bomb Design. Same team, same research points, only the
-	// order changes. Once it is known they follow the US again (below). Cost: one lookup each time a tech is finished.
-	if (AI_isWW2BomberTechHelper() && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
-	{
-		TechTypes eGoal = (TechTypes)GC.getInfoTypeForString("TECH_STRATEGIC_BOMBING", true);
-		if (eGoal != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eGoal) && canEverResearch(eGoal))
-		{
-			if (!pushResearch(eGoal) || getCurrentResearch() == NO_TECH)
-			{
-				clearResearchQueue();
-			}
-			else
-			{
-				CvString szLine;
-				szLine.Format("turn %d: %S research goes straight for TECH_STRATEGIC_BOMBING, now %s\n", GC.getGameINLINE().getGameTurn(), getCivilizationShortDescription(), GC.getTechInfo(getCurrentResearch()).getType());
-				gDLL->logMsg("WW2_Nuclear.log", szLine);
-			}
-		}
-	}
-
-	if (getCurrentResearch() == NO_TECH && !AI_isWW2NuclearProgram())
+	if (getCurrentResearch() == NO_TECH && !AI_isWW2NuclearProgram() && !AI_isWW2BomberTechHelper())
 	{
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -4928,7 +4905,10 @@ void CvPlayerAI::AI_chooseResearch()
 	// Bomb Design, then Strategic Bombing; pushResearch queues the missing prerequisites itself (the cheaper one
 	// where either of two will do). The Atomic Bomb tech itself comes from the Atomic Bomb Test, not research.
 	// Research speed is unchanged; only the order. Cost: three lookups each time a tech is finished.
-	if (getCurrentResearch() == NO_TECH && AI_isWW2NuclearProgram() && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
+	// WWII in the Pacific+ (Tigranes, build 31): the AI Commonwealth and the AI Dutch work on the same three goals in the
+	// same order, so the whole team is on one tech at a time and its research points add up. (In the 22 Dec 2026 game they
+	// went for Strategic Bombing while the US went for Fission: both came later, Fission on turn 109 instead of 97.)
+	if (getCurrentResearch() == NO_TECH && (AI_isWW2NuclearProgram() || AI_isWW2BomberTechHelper()) && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
 	{
 		const char* aszGoals[3] = {"TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_STRATEGIC_BOMBING"};
 		for (int iG = 0; iG < 3 && getCurrentResearch() == NO_TECH; iG++)
@@ -4944,7 +4924,7 @@ void CvPlayerAI::AI_chooseResearch()
 				continue;
 			}
 			CvString szLine;
-			szLine.Format("turn %d: US research goes straight for %s, now %s\n", GC.getGameINLINE().getGameTurn(), aszGoals[iG], GC.getTechInfo(getCurrentResearch()).getType());
+			szLine.Format("turn %d: %S research goes straight for %s, now %s\n", GC.getGameINLINE().getGameTurn(), getCivilizationShortDescription(), aszGoals[iG], GC.getTechInfo(getCurrentResearch()).getType());
 			gDLL->logMsg("WW2_Nuclear.log", szLine);
 		}
 	}
@@ -11288,6 +11268,34 @@ void CvPlayerAI::AI_doCommerce()
 				const int iMinScience = GC.getDefineINT("WW2_JAPAN_LATE_SCIENCE_MIN");
 				const int iStep = std::max(1, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
 				if (iMinScience > 0 && GC.getGameINLINE().getGameTurnYear() >= GC.getDefineINT("WW2_JAPAN_LATE_SCIENCE_YEAR"))
+				{
+					while (getCommercePercent(COMMERCE_RESEARCH) < iMinScience)
+					{
+						const int iBefore = getCommercePercent(COMMERCE_RESEARCH);
+						changeCommercePercent(COMMERCE_RESEARCH, iStep);
+						if (getCommercePercent(COMMERCE_RESEARCH) == iBefore)
+						{
+							break;
+						}
+						if (getGold() + iTargetTurns * calculateGoldRate() < 0)
+						{
+							changeCommercePercent(COMMERCE_RESEARCH, -iStep);
+							break;
+						}
+					}
+				}
+			}
+
+			// WWII in the Pacific+ (Tigranes, build 31): the same for the AI US, Commonwealth and Dutch while the US nuclear
+			// program runs and their team lacks Atomic Bomb Design or Strategic Bombing. They kept science at 50-60% and
+			// spent the rest on upgrades. At least WW2_AI_ALLIED_SCIENCE_MIN % science, with the same treasury check.
+			if ((AI_isWW2NuclearProgram() || AI_isWW2BomberTechHelper()) && !isNoResearchAvailable())
+			{
+				const TechTypes eDesign = (TechTypes)GC.getInfoTypeForString("TECH_ATOMIC_BOMB_DESIGN", true);
+				const TechTypes eBombing = (TechTypes)GC.getInfoTypeForString("TECH_STRATEGIC_BOMBING", true);
+				const int iMinScience = GC.getDefineINT("WW2_AI_ALLIED_SCIENCE_MIN");
+				const int iStep = std::max(1, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+				if ((eDesign != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eDesign)) || (eBombing != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eBombing)))
 				{
 					while (getCommercePercent(COMMERCE_RESEARCH) < iMinScience)
 					{
@@ -19239,6 +19247,13 @@ bool CvPlayerAI::AI_isWW2NuclearProgram() const
 bool CvPlayerAI::AI_isWW2BomberTechHelper() const
 {
 	if (isHuman() || !isAlive() || AI_isWW2NuclearProgram())
+	{
+		return false;
+	}
+	// only until the bomber can be built; after that these nations research as before
+	const TechTypes eDesign = (TechTypes)GC.getInfoTypeForString("TECH_ATOMIC_BOMB_DESIGN", true);
+	const TechTypes eBombing = (TechTypes)GC.getInfoTypeForString("TECH_STRATEGIC_BOMBING", true);
+	if ((eDesign == NO_TECH || GET_TEAM(getTeam()).isHasTech(eDesign)) && (eBombing == NO_TECH || GET_TEAM(getTeam()).isHasTech(eBombing)))
 	{
 		return false;
 	}
