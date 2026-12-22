@@ -7411,7 +7411,8 @@ def getHelpReturnToManilaDone2(argsList):
 ######## Quest - The Road to Myitkyina ###########
 # WWII in the Pacific+ (Tigranes, build 27, Tigran: "To show case your abilities to my friends"). Japan, America,
 # the Commonwealth and Nationalist China each race for Myitkyina (27,66), the north Burma railhead and airfield.
-# Starts on turns 50-60 while Japan holds Rangoon; whoever holds Myitkyina on turn 86 (August 1, 1944) wins.
+# Starts on turns 50-60 while Japan holds Rangoon; whoever holds Myitkyina on turn 86 (August 1, 1944) wins
+# (build 31: Siam holding it is a Japanese win; Nationalist China holding it is an Allied one).
 # Allied win: the Ledo Road is laid on 4 tiles from (22,67) to Myitkyina, linking Assam to the Burma Road, and
 # Nationalist China picks X Force or the 14th Air Force (EVENTTRIGGER_MYITKYINA_CHINA). Japanese win: every
 # Nationalist Chinese city falls into disorder for 3 turns and loses its defenses (Communist China is left out).
@@ -7465,7 +7466,8 @@ def canTriggerMyitkyinaDoneJapan(argsList):
 	if kTriggeredData.ePlayer != 0:
 		return False
 
-	if gc.getMap().plot(27,66).getOwner() != 0:
+	# build 31 (Tigran: "In unlikely event Siam holds it it's a win for Axis"): Siam (player 8) counts for Japan
+	if gc.getMap().plot(27,66).getOwner() not in (0, 8):
 		return False
 
 	return True
