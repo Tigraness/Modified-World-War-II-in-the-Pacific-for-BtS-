@@ -285,6 +285,7 @@ TECHNOLOGIES AND CIVICS
 - Free civics on the first turn (build 31; Tigran: "first turn civic change is free", "We can even let AI to enjoy first turn free civic choice"): on the first turn of a new game every nation, human or computer, can change any civics with no anarchy; a human can change them again that turn. From the second turn the usual 2 turns of anarchy apply. Computer nations choose at once instead of two turns later. Logs/WW2_Civics.log lists every civic change [DLL] [needs test]
 - America starts with a Standing Army (build 31; Tigran: "mass enlistment after 12-7 is a switch to draft"): the small pre-war draft; a human America can switch to Drafted Army free on the first turn. Computer America is put back on Drafted Army before its own first-turn choice [Python] [map] [needs test]
 - Japan starts with Drafted Army (build 31; Tigran: "starting with Draft shows Japan was already fighting a war for many years prior"); it was Standing Army. A human Japan can change it free on the first turn; computer Japan keeps it all game [map] [DLL] [needs test]
+- Chiang Kai-shek's favorite civic is Drafted Army (build 31; Tigran: "he prefers Guerilla warfare. Make draft his favorite"); it was Guerrilla War [XML] [needs test]
 - Build 29: a golden age from great people needs 2 of them for the first one (was 1); each later one still needs one more than the last (3, 4, ...) [needs test]
 
 RESOURCES
