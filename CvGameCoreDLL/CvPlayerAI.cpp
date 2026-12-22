@@ -18903,6 +18903,13 @@ CvCity* CvPlayerAI::AI_ww2DraftFlyerTarget(const CvUnit* pUnit) const
 		CvCity* pTarawa = GC.getMapINLINE().plot(98, 44)->getPlotCity();
 		return (pTarawa != NULL && pTarawa->getOwnerINLINE() == getID() && pUnit->canAirliftAt(pUnit->plot(), 98, 44)) ? pTarawa : NULL;
 	}
+	// Midway's landing troops come before cities without a defender: in five games of 22 Dec 2026 the draftees used
+	// Tokyo's one airlift on turns 28-32, the Kido Butai sailed with one unit and Midway never fell
+	CvCity* pMidwayPort = AI_ww2MidwayTroopPort();
+	if (pMidwayPort != NULL && pUnit->canAirliftAt(pUnit->plot(), pMidwayPort->getX_INLINE(), pMidwayPort->getY_INLINE()))
+	{
+		return pMidwayPort;
+	}
 	CvCity* pBest = NULL;
 	int iBestValue = MIN_INT;
 	int iLoop;

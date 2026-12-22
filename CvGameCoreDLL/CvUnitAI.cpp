@@ -22196,7 +22196,8 @@ static void countWW2LandingTroops(const CvPlot* pPlot, PlayerTypes eOwner, int& 
 	{
 		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = pPlot->nextUnitNode(pUnitNode);
-		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != eOwner || pLoopUnit->getDomainType() != DOMAIN_LAND)
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != eOwner || pLoopUnit->getDomainType() != DOMAIN_LAND
+			|| pLoopUnit->getUnitInfo().getInterceptionProbability() >= 10) // build 31: not Flak
 		{
 			continue;
 		}
@@ -22432,7 +22433,7 @@ bool CvUnitAI::AI_ww2OpeningDraftee()
 			CvString szLine;
 			bool bTarawa = (iTurn >= 33);
 			szLine.Format("Turn %d: draftee %S flies from Tokyo to %S, %s\n", iTurn, getName().GetCString(),
-				CvWString(pTarget->getName()).GetCString(), bTarawa ? "to hold it" : "which had no defender");
+				CvWString(pTarget->getName()).GetCString(), bTarawa ? "to hold it" : ((pTarget == kOwner.AI_ww2MidwayTroopPort()) ? "for the landing on Midway" : "which had no defender"));
 			gDLL->logMsg("WW2_JapanOpening.log", szLine);
 			if (bTarawa)
 			{
@@ -22692,7 +22693,12 @@ bool CvUnitAI::AI_ww2Airlift()
 	}
 
 	// build 31: a victory city just captured gets every airlift; units already in it stay (see AI_ww2HoldCity)
-	CvCity* pHoldCity = kOwner.AI_ww2HoldCity(this);
+	// Before that, AI Japan's Midway force gets its landing troops (AI_ww2MidwayTroopPort).
+	CvCity* pHoldCity = kOwner.AI_ww2MidwayTroopPort();
+	if (pHoldCity == NULL)
+	{
+		pHoldCity = kOwner.AI_ww2HoldCity(this);
+	}
 	if (pHoldCity != NULL)
 	{
 		if (pHoldCity == pSource || !canAirliftAt(plot(), pHoldCity->getX_INLINE(), pHoldCity->getY_INLINE()))
@@ -22727,7 +22733,8 @@ bool CvUnitAI::AI_ww2Airlift()
 	if (kOwner.AI_isWW2America() || kOwner.AI_ww2UsesTaskForces())
 	{
 		UnitAITypes eAI = AI_getUnitAIType();
-		bUSLander = (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER);
+		// build 31: Flak has the "counter" role but does not land
+		bUSLander = (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER) && getUnitInfo().getInterceptionProbability() < 10;
 		if (bUSLander)
 		{
 			pFront = kOwner.AI_ww2TroopFront();

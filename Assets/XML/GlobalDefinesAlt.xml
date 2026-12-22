@@ -1277,6 +1277,27 @@
 		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_WAIT</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 31: ordinary transports this near to Truk are called for Midway (none is ever free within 10 tiles of it) -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_TRANSPORT_RANGE</DefineName>
+		<iDefineIntVal>45</iDefineIntVal>
+	</Define>
+	<!-- build 31: while no troops are aboard it waits up to this many turns more -->
+	<Define>
+		<DefineName>WW2_AI_KIDO_BUTAI_MIDWAY_WAIT_TROOPS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway
+	     from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard.
+	     More troops or an earlier turn helps Japan; 0 troops switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_JAPAN_TROOPS_TURN</DefineName>
+		<iDefineIntVal>28</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MIDWAY_JAPAN_TROOPS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
 	<!-- build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"):
 	     when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least
 	     WW2_AI_MIDWAY_MAGIC_STRENGTH strength from San Francisco to Midway until WW2_AI_MIDWAY_MAGIC_UNITS of them stand there (it starts

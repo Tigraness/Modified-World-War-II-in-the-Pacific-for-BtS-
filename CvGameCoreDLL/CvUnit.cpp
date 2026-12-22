@@ -4471,6 +4471,12 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 			return false;
 		}
 		bool bDraftee = (getID() == kOwner.AI_ww2DraftFlyer() && GC.getGameINLINE().getGameTurn() <= 38 && kOwner.AI_ww2IsJapanAI());
+		// build 31: AI Japan's Midway force needs troops: Tokyo's airlift is theirs, before any captured city
+		CvCity* pMidwayPort = bDraftee ? NULL : kOwner.AI_ww2MidwayTroopPort();
+		if (pMidwayPort != NULL)
+		{
+			return (pMidwayPort == pTargetCity && kOwner.AI_ww2IsMidwayAttacker(this));
+		}
 		CvCity* pHoldCity = bDraftee ? NULL : kOwner.AI_ww2HoldCity(this);
 		if (pHoldCity != NULL && (pHoldCity != pTargetCity || !canFight()
 			|| (pHoldCity == kOwner.AI_ww2MagicMidway() && !kOwner.AI_ww2IsMidwayDefender(this))))

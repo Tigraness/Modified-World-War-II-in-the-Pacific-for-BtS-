@@ -171,9 +171,11 @@ static bool ww2IsInterceptor(const CvUnit* pUnit)
 }
 
 // the land units a task force carries: attack, city attack and counter units (no artillery, no garrison)
+// build 31: and no Flak. Its AI role is "counter", so in seven 22 Dec 2026 games Truk's Flak took the Kido Butai's only
+// place aboard, sailed against Midway as its landing troop and never got ashore.
 static bool ww2IsLandingTroop(const CvUnit* pUnit)
 {
-	if (pUnit->getDomainType() != DOMAIN_LAND || !pUnit->canFight())
+	if (pUnit->getDomainType() != DOMAIN_LAND || !pUnit->canFight() || pUnit->getUnitInfo().getInterceptionProbability() >= 10)
 	{
 		return false;
 	}
@@ -922,6 +924,64 @@ static int ww2PortGarrison(const CvCity* pCity, int iDefault)
 		return iDefault;
 	}
 	return std::max(iDefault, ww2Define("WW2_AI_VC_GARRISON", 5));
+}
+
+// WWII in the Pacific+ (Tigranes, build 31; Tigran, on Midway: "even the odds"). Truk, where the Kido Butai forms for
+// Midway, has one Marine unit, often gone by then, and Tokyo's one airlift a turn went to the newly taken cities in the
+// south. From turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until that force sails, Tokyo flies its Marines and infantry there
+// (ordinary airlifts of units it has) until WW2_AI_MIDWAY_JAPAN_TROOPS landing troops stand there or are aboard.
+// The port (NULL: no more needed).
+static CvPlot* ww2KidoButaiMidwayPort(const CvPlayerAI& kPlayer);
+
+CvCity* CvPlayerAI::AI_ww2MidwayTroopPort() const
+{
+	int iWanted = GC.getDefineINT("WW2_AI_MIDWAY_JAPAN_TROOPS");
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iPhase = AI_ww2KidoButaiPhase();
+	if (iWanted <= 0 || !AI_ww2IsJapanAI() || iPhase > 1 || iTurn > ww2Define("WW2_AI_MIDWAY_MAGIC_UNTIL", 40)
+		|| (iPhase == 0 && iTurn < ww2Define("WW2_AI_MIDWAY_JAPAN_TROOPS_TURN", 28)))
+	{
+		return NULL;
+	}
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		const CvWW2TaskForce& kTF = m_aWW2TaskForces[i];
+		if (!(kTF.iFlags & WW2TF_FLAG_KIDO_BUTAI) || (iPhase == 1 && kTF.iState != WW2TF_FORMING))
+		{
+			continue;
+		}
+		CvPlot* pStaging = (iPhase == 1) ? ww2Plot(kTF.iStagingPlot) : ww2KidoButaiMidwayPort(*this);
+		CvCity* pPort = (pStaging != NULL) ? pStaging->getPlotCity() : NULL;
+		if (pPort == NULL || pPort->getOwnerINLINE() != getID() || pPort->getMaxAirlift() > 0)
+		{
+			return NULL;
+		}
+		int iTroops = 0;
+		if (iPhase == 1) // before that, the troops aboard are for Singapore or Batavia
+		{
+			WW2TaskForceCount kCount;
+			ww2CountTaskForce(*this, kTF, NULL, kCount);
+			iTroops = kCount.iTroops;
+		}
+		CLLNode<IDInfo>* pUnitNode = pStaging->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pStaging->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && !pLoopUnit->isCargo() && ww2IsLandingTroop(pLoopUnit))
+			{
+				iTroops++;
+			}
+		}
+		return (iTroops < iWanted) ? pPort : NULL;
+	}
+	return NULL;
+}
+
+bool CvPlayerAI::AI_ww2IsMidwayAttacker(const CvUnit* pUnit) const
+{
+	// any landing troop: Japan's infantry has strength 14, and asking for 20 kept every unit from flying
+	return pUnit != NULL && ww2IsLandingTroop(pUnit) && !pUnit->isCargo();
 }
 
 // WWII in the Pacific+ (Tigranes, build 31; Tigran: "USA must act on intelligence and reinforce the island with airlift
@@ -1911,6 +1971,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	CvCity* pPort = pStaging->getPlotCity();
 	std::sort(aCandidates.begin(), aCandidates.end());
 	int iLoaded = 0;
+	CvWString szNames; // build 31: the log names them
 	// build 31: AI_isDefended counts only units with a city defence AI, so a port full of attack infantry with no Garrison
 	// never let anyone board (Onslow, 22 Dec 2026 game: 8 ANZAC Infantry). No enemy is within 2 tiles here: except for
 	// Japan, such a port now keeps 1 defender of any kind and the rest board.
@@ -1947,6 +2008,11 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 				pTroop->getGroup()->clearMissionQueue();
 				pTroop->setTransportUnit(pTransport);
 				iLoaded++;
+				if (!szNames.empty())
+				{
+					szNames += L", ";
+				}
+				szNames += pTroop->getName();
 				break;
 			}
 		}
@@ -1954,7 +2020,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	if (iLoaded > 0)
 	{
 		CvString szText;
-		szText.Format("%d troops board in %s", iLoaded, ww2CityText(pStaging).GetCString());
+		szText.Format("%d troops board in %s: %S", iLoaded, ww2CityText(pStaging).GetCString(), szNames.GetCString());
 		kPlayer.AI_ww2TaskForceLog(kTF, szText);
 	}
 }
@@ -2334,6 +2400,22 @@ static bool ww2IsFastTransport(const CvUnit* pUnit)
 	return s_iNav >= 0 && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT && pUnit->isHasPromotion((PromotionTypes)s_iNav);
 }
 
+// build 31: a landing troop is aboard this transport
+static bool ww2CarriesLandingTroop(const CvUnit* pTransport)
+{
+	CLLNode<IDInfo>* pUnitNode = pTransport->plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pTransport->plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getTransportUnit() == pTransport && ww2IsLandingTroop(pLoopUnit))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 // build 25b: every empty fast transport in the port's sea that is in no task force joins the Kido Butai (it sails to
 // the port on its own); one still carrying its opening troops is left to land them. Returns how many fast
 // transports the Kido Butai still expects: its members and the ones still busy, at most WW2_AI_KIDO_BUTAI_TRANSPORTS.
@@ -2366,7 +2448,9 @@ static int ww2KidoButaiGather(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, int iWat
 		{
 			continue;
 		}
-		if (pLoopUnit->hasCargo())
+		// build 31 (Tigran: "Kido Butai should really call all fast transports"): for Midway one still carrying landing
+		// troops is called too and brings them along; before that it lands them where it was going
+		if (pLoopUnit->hasCargo() && !(kPlayer.AI_ww2KidoButaiPhase() == 1 && ww2CarriesLandingTroop(pLoopUnit)))
 		{
 			iBusy++;
 		}
@@ -3116,19 +3200,36 @@ static void ww2KidoButaiRallyTransports(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF
 {
 	int iWanted = ww2Define("WW2_AI_KIDO_BUTAI_RALLY_TRANSPORTS", 3);
 	int iHave = 0;
+	int iFast = 0;
 	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
 	{
 		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
-		if (pUnit != NULL && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT && !ww2IsFastTransport(pUnit))
+		if (pUnit != NULL && ww2ShipClass(pUnit) == WW2SHIP_TRANSPORT)
 		{
-			iHave++;
+			if (ww2IsFastTransport(pUnit))
+			{
+				iFast++;
+			}
+			else
+			{
+				iHave++;
+			}
 		}
+	}
+	if (kPlayer.AI_ww2KidoButaiPhase() == 1)
+	{
+		// build 31: for Midway ordinary transports take the places of the fast ones that were sunk
+		iWanted = std::max(iWanted, ww2Define("WW2_AI_KIDO_BUTAI_TRANSPORTS", 5) - iFast);
 	}
 	if (pPort == NULL || iHave >= iWanted)
 	{
 		return;
 	}
 	int iRange = ww2Define("WW2_AI_KIDO_BUTAI_RALLY_TRANSPORT_RANGE", 10);
+	if (kPlayer.AI_ww2KidoButaiPhase() == 1)
+	{
+		iRange = ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_TRANSPORT_RANGE", 45); // build 31: no free transport is ever near Truk
+	}
 	int iArea = ww2SeaArea(pPort);
 	std::vector<std::pair<int, CvUnit*> > aFree;
 	int iLoop;
@@ -3366,9 +3467,10 @@ static bool ww2KidoButaiPlan(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* p
 				return false;
 			}
 		}
-		if (pStaging != NULL && pFlag != NULL && pFlag->atPlot(pStaging))
+		if (pStaging != NULL)
 		{
-			ww2KidoButaiRallyTransports(kPlayer, kTF, pStaging); // build 27c: troops for Midway too
+			// build 27c: troops for Midway too; build 31: called while the fleet is still on its way, so they arrive with it
+			ww2KidoButaiRallyTransports(kPlayer, kTF, pStaging);
 		}
 		// build 27b: Yamato joins at the rally with her escorts (they sail to Saigon together, ww2YamatoEscorts); build 27c:
 		// only if she was not in the Kido Butai from Tokyo
@@ -4169,7 +4271,27 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					{
 						// build 30: in the Midway port (Truk) troops board the turn it arrives; it waits at most
 						// WW2_AI_KIDO_BUTAI_MIDWAY_WAIT turns for more, then sails with what it has
-						bWaitLimit = !bIdeal && iWaited >= ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_WAIT", 2) && kHere.aiClass[WW2SHIP_CARRIER] >= 2;
+						// build 31: up to WW2_AI_KIDO_BUTAI_MIDWAY_WAIT_TROOPS turns more while no troops are aboard (it sailed
+						// empty in 4 of 5 games), one turn more for a called fast transport close to the port
+						int iWaitLimit = ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_WAIT", 2);
+						if (kHere.iTroops == 0)
+						{
+							iWaitLimit += ww2Define("WW2_AI_KIDO_BUTAI_MIDWAY_WAIT_TROOPS", 2);
+						}
+						else
+						{
+							for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+							{
+								CvUnit* pMember = getUnit(kTF.aiMembers[i]);
+								if (pMember != NULL && ww2ShipClass(pMember) == WW2SHIP_TRANSPORT && !pMember->atPlot(pStaging)
+									&& plotDistance(pMember->getX_INLINE(), pMember->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE()) <= 8)
+								{
+									iWaitLimit++;
+									break;
+								}
+							}
+						}
+						bWaitLimit = !bIdeal && iWaited >= iWaitLimit && kHere.aiClass[WW2SHIP_CARRIER] >= 2;
 					}
 				}
 				if (bCombinedLate && !bIdeal && !bMinimum && !bWaitLimit && kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
