@@ -930,6 +930,11 @@
 		<DefineName>WW2_AI_JAPAN_BURMA_KEEP</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 32: with this many defenders of any kind in Myitkyina, Tokyo's airlift sends no more there. -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_MAX</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_JAPAN_BURMA_CITY_1</DefineName>
 		<DefineTextVal>27,63</DefineTextVal>
