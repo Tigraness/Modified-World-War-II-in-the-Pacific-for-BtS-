@@ -15,6 +15,11 @@ OUT = 'Assets/Art/Terrain/Features/WW2Fallout/'
 GLOW = (16, 78, 18)            # colour one haze sheet adds at its brightest
 STAIN, STAIN_ALPHA = (52, 190, 40), 150
 SHEETS = ((13., 84., 0.), (26., 70., 2.1), (40., 52., 4.2))  # height, half width, turn of each haze sheet
+# See-through parts are drawn from the farthest to the nearest, by the centre of the bounding sphere stored in the file, and
+# most city buildings and streets count as see-through. With its true centre, low in the middle of the tile, the glow was
+# drawn first and the city painted over it. A sphere centred this much higher makes the glow the last thing drawn on its
+# tile; only the order changes, tall buildings still stick out of the haze.
+SORT_LIFT = 250.
 
 def s(t): return struct.pack('<I', len(t)) + t.encode()
 def net(name=''): return s(name) + struct.pack('<Ii', 0, -1)
@@ -38,7 +43,7 @@ def data(parts):
     v, uv, t, k = [], [], [], 0
     for a, b, c in parts: v.append(a); uv.append(b); t.append(c + k); k += len(a)
     v, uv, t = np.concatenate(v), np.concatenate(uv), np.concatenate(t)
-    mid = (v.min(0) + v.max(0)) / 2; rad = np.linalg.norm(v - mid, axis=1).max()
+    mid = (v.min(0) + v.max(0)) / 2 + [0, 0, SORT_LIFT]; rad = np.linalg.norm(v - mid, axis=1).max()
     nrm = np.tile([0., 0., 1.], (len(v), 1))
     return (struct.pack('<iHBBB', 0, len(v), 0, 0, 1) + v.astype('<f4').tobytes() + struct.pack('<HB', 1, 1)
             + nrm.astype('<f4').tobytes() + struct.pack('<4fB', *mid, rad, 0) + uv.astype('<f4').tobytes()
