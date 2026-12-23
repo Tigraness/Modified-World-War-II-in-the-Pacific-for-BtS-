@@ -541,7 +541,7 @@ BeginPlayer
 	AttitudePlayer=3, AttitudeExtra=1
 	AttitudePlayer=7, AttitudeExtra=10
 	AttitudePlayer=8, AttitudeExtra=-15
-	Handicap=HANDICAP_WARLORD
+	Handicap=HANDICAP_NOBLE
 EndPlayer
 BeginPlayer
 	Team=6
