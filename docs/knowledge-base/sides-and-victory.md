@@ -12,7 +12,7 @@
 | 6 | India (Gandhi) | 6 | no cities until independence (T159); neutral |
 | 7 | Communist China | 7 | starts with Yenan |
 | 8 | Siam (Phibunsongkhram) | 8 | Japan's vassal |
-| 9 | Vichy France (Petain) | 9 | Hanoi, Hue, Saigon, Phnom-Penh; Japan's vassal until T100, then at war with Japan and Siam and at peace with the Allies (build 32) |
+| 9 | Vichy France (Petain) | 9 | Hanoi, Hue, Saigon, Phnom-Penh, Vientiane; Japan's vassal until T100, then at war with Japan and Siam and at peace with the Allies (build 32) |
 | 18 | Tibet (barbarians) | | Lhasa |
 
 Wars and peaces at the start are permanent. City counts, sizes and units: `data/map.txt`.
