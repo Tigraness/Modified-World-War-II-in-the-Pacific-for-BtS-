@@ -3601,8 +3601,17 @@ DomainTypes CvSelectionGroup::getDomainType() const
 }
 
 
-RouteTypes CvSelectionGroup::getBestBuildRoute(CvPlot* pPlot, BuildTypes* peBestBuild) const
+RouteTypes CvSelectionGroup::getBestBuildRoute(CvPlot* pPlot, BuildTypes* peBestBuild, bool bWW2JungleRoad) const
 {
+	// WW2 build 32: who may build a road that kills the worker (jungle before Future Tech)? A worker under a human's own
+	// orders always; an automated one never; a computer nation's only on a road order marked for it (MOVE_WW2_JUNGLE_ROAD)
+	bool bWW2Deadly = (getAutomateType() == NO_AUTOMATE);
+	if (bWW2Deadly && getOwnerINLINE() != NO_PLAYER && !GET_PLAYER(getOwnerINLINE()).isHuman())
+	{
+		CLLNode<MissionData>* pWW2Mission = headMissionQueueNode();
+		bWW2Deadly = (bWW2JungleRoad || (pWW2Mission != NULL && pWW2Mission->m_data.eMissionType == MISSION_ROUTE_TO && (pWW2Mission->m_data.iFlags & MOVE_WW2_JUNGLE_ROAD) != 0));
+	}
+
 	PROFILE_FUNC();
 
 	CLLNode<IDInfo>* pUnitNode;
@@ -3634,9 +3643,7 @@ RouteTypes CvSelectionGroup::getBestBuildRoute(CvPlot* pPlot, BuildTypes* peBest
 
 			if (eRoute != NO_ROUTE)
 			{
-				// WW2 build 32: an automated worker walks through jungle without building the road that would kill it
-				// (computer players are stopped in CvPlayer::canBuild)
-				if (pLoopUnit->canBuild(pPlot, ((BuildTypes)iI)) && !(getAutomateType() != NO_AUTOMATE && pPlot->isWW2MalariaBuild((BuildTypes)iI, getTeam())))
+				if (pLoopUnit->canBuild(pPlot, ((BuildTypes)iI)) && (bWW2Deadly || !pPlot->isWW2MalariaBuild((BuildTypes)iI, getTeam()))) // WW2 build 32
 				{
 					iValue = GC.getRouteInfo(eRoute).getValue();
 

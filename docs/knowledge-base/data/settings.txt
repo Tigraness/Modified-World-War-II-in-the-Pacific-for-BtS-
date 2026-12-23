@@ -447,10 +447,12 @@ WW2_AI_CHINA_BURMA_FIRST_TURN = 23
 WW2_AI_CHINA_BURMA_LAST_TURN = 86
 WW2_AI_CHINA_BURMA_MARCH_TURN = 70
 WW2_AI_CHINA_BURMA_GUNS = 2
+
+# build 32: until this turn the computer Commonwealth's army holds its march on Myitkyina back while China's army, with the longer road, is ready in Kunming (for an army already on the road it waits longer). Both then arrive in the same turn.
+WW2_AI_CHINA_BURMA_WAIT_UNTIL = 80
 WW2_AI_CHINA_BURMA_ARMY = 9
 WW2_AI_CHINA_BURMA_RANGE = 10
 WW2_AI_CHINA_BURMA_TROOPS = 6
-WW2_AI_CHINA_BURMA_ALWAYS = 6
 WW2_AI_CHINA_BURMA_RATIO = 110
 WW2_AI_CHINA_BURMA_ATTACK = 130
 WW2_AI_CHINA_BURMA_KEEP = 4
@@ -771,3 +773,8 @@ WW2_RUIJIN_START_CULTURE = 2000
 WW2_JUNGLE_BUILD_TIME_PERCENT = 300
 WW2_DESERT_BUILD_TIME_PERCENT = 300
 WW2_TUNDRA_BUILD_TIME_PERCENT = 200
+
+# WWII in the Pacific+ (Tigranes, build 32): when a computer nation gives a worker's life for a jungle job (malaria, before Future Tech): the fewest workers it must have, how many such jobs at once, and the longest jungle gap in tiles it closes with a road
+WW2_AI_JUNGLE_MIN_WORKERS = 4
+WW2_AI_JUNGLE_MAX_JOBS = 1
+WW2_AI_JUNGLE_MAX_GAP = 3
