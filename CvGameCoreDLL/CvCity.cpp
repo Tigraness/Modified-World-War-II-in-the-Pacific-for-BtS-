@@ -222,7 +222,8 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 
 	if (lResult == 1)
 	{
-		if (pPlot->getFeatureType() != NO_FEATURE)
+		// WWII in the Pacific+ (Tigranes, build 32): capturing a city makes a new one here, which must not clean its fallout
+		if (pPlot->getFeatureType() != NO_FEATURE && !pPlot->isWW2Fallout())
 		{
 			pPlot->setFeatureType(NO_FEATURE);
 		}
@@ -3963,6 +3964,13 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 	}
 
 	updateBuildingCommerce();
+
+	// WWII in the Pacific+ (build 32): redraw the city bar at once when a POW Barracks comes or goes. The happiness and
+	// health changes above only do that for the active player's own cities, and rivals see the guard tower icon too.
+	if (eBuilding == getWW2PowBarracksType())
+	{
+		setInfoDirty(true);
+	}
 
 	setLayoutDirty(true);
 }

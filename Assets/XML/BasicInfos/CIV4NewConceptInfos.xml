@@ -219,5 +219,16 @@
 			<Description>TXT_KEY_CONCEPT_WW2_BOMBARD_KILLS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_BOMBARD_KILLS_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 32) -->
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_HARD_GROUND</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_HARD_GROUND</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_HARD_GROUND_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_RADIATION</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_RADIATION</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_RADIATION_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>

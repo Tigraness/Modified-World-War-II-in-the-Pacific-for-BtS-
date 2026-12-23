@@ -98,6 +98,13 @@ public:
 	DllExport bool isRiverCrossingFlowClockwise(DirectionTypes eDirection) const;
 	bool isRiverSide() const;																																		// Exposed to Python
 	bool isWW2ForestOrJungle() const; // WWII in the Pacific+ (Tigranes, build 29)
+	bool isWW2Jungle() const; // build 32: work in jungle, desert and tundra
+	int getWW2BuildTimePercent() const;
+	bool isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const;
+	bool isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const;
+	bool isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const;
+	bool isWW2Fallout() const; // build 32: radiation in nuked cities
+	int getWW2Radiation() const; // Exposed to Python
 	bool isRiver() const;																																				// Exposed to Python
 	bool isRiverConnection(DirectionTypes eDirection) const;																		// Exposed to Python
 
@@ -497,6 +504,7 @@ protected:
 	short m_iMinOriginalStartDist;
 	short m_iReconCount;
 	short m_iRiverCrossingCount;
+	short m_iWW2NukeCount; // build 32: atomic bombs that hit the city here since its fallout was last cleared
 
 	bool m_bStartingPlot:1;
 	bool m_bHills:1;

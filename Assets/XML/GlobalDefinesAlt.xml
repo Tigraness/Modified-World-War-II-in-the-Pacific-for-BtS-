@@ -885,6 +885,11 @@
 		<DefineName>WW2_AI_BURMA_NORTH_UNTIL</DefineName>
 		<iDefineIntVal>86</iDefineIntVal>
 	</Define>
+	<!-- build 32: from this turn until NORTH_UNTIL the computer Commonwealth's Burma army goes for Myitkyina (CITY_5) before Rangoon, together with China's army (CHINA_BURMA_MARCH_TURN) and Merrill's Marauders. -->
+	<Define>
+		<DefineName>WW2_AI_BURMA_NORTH_FIRST</DefineName>
+		<iDefineIntVal>70</iDefineIntVal>
+	</Define>
 	<!-- build 31: computer Japan in north Burma, from FIRST_TURN to LAST_TURN. While it holds Mandalay and Myitkyina, Tokyo's airlift (when neither Midway nor a captured victory city needs it) brings guns to Myitkyina until GUNS are there, then infantry until HOLD units are there, and they stay. If one is lost, an army of ARMY units within RANGE tiles gathers and takes it back by the rules of the Commonwealth's Burma army above. -->
 	<Define>
 		<DefineName>WW2_AI_JAPAN_BURMA_FIRST_TURN</DefineName>
@@ -930,6 +935,11 @@
 		<DefineName>WW2_AI_JAPAN_BURMA_KEEP</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 32: with this many defenders of any kind in Myitkyina, Tokyo's airlift sends no more there. -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_BURMA_MAX</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_JAPAN_BURMA_CITY_1</DefineName>
 		<DefineTextVal>27,63</DefineTextVal>
@@ -949,11 +959,16 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_MARCH_TURN</DefineName>
-		<iDefineIntVal>56</iDefineIntVal>
+		<iDefineIntVal>70</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_GUNS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- build 32: until this turn the computer Commonwealth's army holds its march on Myitkyina back while China's army, with the longer road, is ready in Kunming (for an army already on the road it waits longer). Both then arrive in the same turn. -->
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_WAIT_UNTIL</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_ARMY</DefineName>
@@ -966,10 +981,6 @@
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_TROOPS</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>WW2_AI_CHINA_BURMA_ALWAYS</DefineName>
-		<iDefineIntVal>9</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_RATIO</DefineName>
@@ -1716,6 +1727,57 @@
 	<Define>
 		<DefineName>WW2_DOOLITTLE_LANDING_FIELDS</DefineName>
 		<DefineTextVal>47,72</DefineTextVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): time worker jobs take on jungle, desert and tundra, in percent of the normal time (100 = the stock rule). It replaces the stock +25% on desert and tundra. The biggest job (a Well on jungle after Future Tech, 1400) must stay below 32767 after game speed. -->
+	<Define>
+		<DefineName>WW2_JUNGLE_BUILD_TIME_PERCENT</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_DESERT_BUILD_TIME_PERCENT</DefineName>
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_TUNDRA_BUILD_TIME_PERCENT</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): when a computer nation gives a worker's life for a jungle job (malaria,
+	     before Future Tech): the fewest workers it must have, how many such jobs at once, and the longest jungle gap in tiles
+	     it closes with a road -->
+	<Define>
+		<DefineName>WW2_AI_JUNGLE_MIN_WORKERS</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JUNGLE_MAX_JOBS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_JUNGLE_MAX_GAP</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): radiation. Percent of full health that every unit with strength in a city with fallout loses each turn -->
+	<Define>
+		<DefineName>WW2_RADIATION_DAMAGE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): radiation, computer nations: worker units sent to clear one city; percent of health a unit has lost when it leaves; defenders that always stay -->
+	<Define>
+		<DefineName>WW2_AI_RADIATION_WORKERS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_RADIATION_LEAVE_DAMAGE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_RADIATION_KEEP_DEFENDERS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): 1 = a computer nation with a radioactive city drops its research and goes straight for Fission, which workers need to clear the fallout. 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_FISSION_EMERGENCY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off. -->
 	<Define>

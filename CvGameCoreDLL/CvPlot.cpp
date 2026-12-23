@@ -171,6 +171,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iMinOriginalStartDist = -1;
 	m_iReconCount = 0;
 	m_iRiverCrossingCount = 0;
+	m_iWW2NukeCount = 0;
 
 	m_bStartingPlot = false;
 	m_bHills = false;
@@ -976,6 +977,32 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 					iNukedPopulation /= 100;
 
 					pLoopCity->changePopulation(-(std::min((pLoopCity->getPopulation() - 1), iNukedPopulation)));
+
+					// WWII in the Pacific+ (Tigranes, build 32): the city tile always gets fallout. Stock BtS never puts it on a
+					// city, and our atomic bomb hits a single tile, so until now it left no fallout at all. Each bomb adds one
+					// radiation sign (getWW2Radiation); the fallout stays until workers clear it.
+					FeatureTypes eWW2Fallout = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+					if (eWW2Fallout != NO_FEATURE)
+					{
+						pLoopPlot->m_iWW2NukeCount = (short)(pLoopPlot->getWW2Radiation() + 1);
+						pLoopPlot->setFeatureType(eWW2Fallout);
+						pLoopCity->setInfoDirty(true); // a second bomb changes only the number of signs
+						CvString szWW2Line;
+						szWW2Line.Format("turn %d radiation: fallout on %S at %d,%d, %d bomb(s) so far\n", GC.getGameINLINE().getGameTurn(),
+							pLoopCity->getName().GetCString(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pLoopPlot->getWW2Radiation());
+						gDLL->logMsg("WW2_Nuclear.log", szWW2Line);
+
+						// national emergency: without Fission nobody can clear it. A computer nation switches its research
+						// at once; a human player is told what is needed and stays free to choose.
+						CvPlayerAI& kWW2Owner = GET_PLAYER(pLoopCity->getOwnerINLINE());
+						TechTypes eWW2Tech = kWW2Owner.AI_ww2MissingFalloutTech();
+						if (eWW2Tech != NO_TECH && kWW2Owner.isHuman())
+						{
+							CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_FISSION_EMERGENCY", pLoopCity->getNameKey(), GC.getTechInfo(eWW2Tech).getTextKeyWide());
+							gDLL->getInterfaceIFace()->addMessage(pLoopCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, NULL, MESSAGE_TYPE_MAJOR_EVENT, GC.getTechInfo(eWW2Tech).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+						}
+						kWW2Owner.AI_ww2FissionEmergency();
+					}
 				}
 			}
 		}
@@ -1514,6 +1541,136 @@ bool CvPlot::isWW2ForestOrJungle() const
 	}
 	int iFeature = getFeatureType();
 	return (iFeature != NO_FEATURE && (iFeature == iWW2Forest || iFeature == iWW2Jungle));
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): work in jungle, desert and tundra. Tigran, 23 Dec 2026: "improvements must
+// cost triple on jungles and deserts, double for tundra", "ban railroads on jungle until future tech", and on malaria:
+// "make it simple. last guy dies for any improvement".
+bool CvPlot::isWW2Jungle() const
+{
+	static int iWW2Jungle = -2;
+	if (iWW2Jungle == -2)
+	{
+		iWW2Jungle = GC.getInfoTypeForString("FEATURE_JUNGLE", true);
+	}
+	return (getFeatureType() != NO_FEATURE && getFeatureType() == iWW2Jungle);
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): radiation. An atomic bomb always leaves fallout on the city tile it hits.
+bool CvPlot::isWW2Fallout() const
+{
+	static int iWW2Fallout = -2;
+	if (iWW2Fallout == -2)
+	{
+		iWW2Fallout = GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+	}
+	return (getFeatureType() != NO_FEATURE && getFeatureType() == iWW2Fallout);
+}
+
+// How many atomic bombs have hit the city on this tile since its fallout was last cleared; 0 = no radioactive city here.
+// One radiation sign is shown for each. Fallout put on a city by the WorldBuilder counts as one bomb.
+int CvPlot::getWW2Radiation() const
+{
+	if (!isWW2Fallout() || !isCity())
+	{
+		return 0;
+	}
+	return std::max(1, (int)m_iWW2NukeCount);
+}
+
+// How long worker jobs take on this tile, in percent of the normal time; 100 on all other ground. Jungle goes before terrain.
+int CvPlot::getWW2BuildTimePercent() const
+{
+	static int iJungle = -1;
+	static int iDesert = 300;
+	static int iTundra = 200;
+	static int iDesertTerrain = -1;
+	static int iTundraTerrain = -1;
+	if (iJungle == -1)
+	{
+		iJungle = 300;
+		GC.getDefinesVarSystem()->GetValue("WW2_JUNGLE_BUILD_TIME_PERCENT", iJungle);
+		GC.getDefinesVarSystem()->GetValue("WW2_DESERT_BUILD_TIME_PERCENT", iDesert);
+		GC.getDefinesVarSystem()->GetValue("WW2_TUNDRA_BUILD_TIME_PERCENT", iTundra);
+		iJungle = std::max(1, iJungle);
+		iDesert = std::max(1, iDesert);
+		iTundra = std::max(1, iTundra);
+		iDesertTerrain = GC.getInfoTypeForString("TERRAIN_DESERT", true);
+		iTundraTerrain = GC.getInfoTypeForString("TERRAIN_TUNDRA", true);
+	}
+	if (isWW2Jungle())
+	{
+		return iJungle;
+	}
+	if (getTerrainType() != NO_TERRAIN)
+	{
+		if (getTerrainType() == iDesertTerrain)
+		{
+			return iDesert;
+		}
+		if (getTerrainType() == iTundraTerrain)
+		{
+			return iTundra;
+		}
+	}
+	return 100;
+}
+
+// Future Tech repeats, so the game only counts it and never marks it known: isHasTechForFeatureBuild looks at the count.
+static bool isWW2JungleTamed(TeamTypes eTeam)
+{
+	static int iFutureTech = -2;
+	if (iFutureTech == -2)
+	{
+		iFutureTech = GC.getInfoTypeForString("TECH_FUTURE_TECH", true);
+	}
+	return (eTeam == NO_TEAM || iFutureTech < 0 || GET_TEAM(eTeam).isHasTechForFeatureBuild((TechTypes)iFutureTech));
+}
+
+// true if the unit that finishes eBuild here dies of malaria: any improvement or route on jungle before Future Tech
+bool CvPlot::isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const
+{
+	if (eBuild == NO_BUILD || !isWW2Jungle())
+	{
+		return false;
+	}
+	if (GC.getBuildInfo(eBuild).getRoute() == NO_ROUTE && GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT)
+	{
+		return false;
+	}
+	return !isWW2JungleTamed(eTeam);
+}
+
+// The four jungle jobs a computer nation may give a worker's life for (Tigran, 23 Dec 2026: "teach AI to build on
+// Jungle ... 4 things they can do"): a road, a Fort, a Radar Station, or a Camp on the resource it brings in. When it
+// is worth it is decided in CvUnitAI::AI_canWW2SpendLife and AI_hasWW2RouteWork.
+bool CvPlot::isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const
+{
+	if (GC.getBuildInfo(eBuild).getRoute() != NO_ROUTE)
+	{
+		return true;
+	}
+	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
+	if (isWW2ClaimImprovement(eImprovement))
+	{
+		return true;
+	}
+	BonusTypes eBonus = getNonObsoleteBonusType(eTeam);
+	return (eImprovement != NO_IMPROVEMENT && eBonus != NO_BONUS && GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus));
+}
+
+bool CvPlot::isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const
+{
+	static int iRailroad = -2;
+	if (iRailroad == -2)
+	{
+		iRailroad = GC.getInfoTypeForString("ROUTE_RAILROAD", true);
+	}
+	if (eBuild == NO_BUILD || iRailroad < 0 || GC.getBuildInfo(eBuild).getRoute() != iRailroad || !isWW2Jungle())
+	{
+		return false;
+	}
+	return !isWW2JungleTamed(eTeam);
 }
 
 bool CvPlot::isRiver() const
@@ -2444,7 +2601,14 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType());
 	}
 
-	iTime *= std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
+	// WWII in the Pacific+ (Tigranes, build 32): jungle and desert take 3 times as long, tundra twice. This replaces the
+	// stock terrain modifier there (+25% on desert and tundra), so the result is exactly 3 and 2 times.
+	int iWW2Percent = getWW2BuildTimePercent();
+	if (iWW2Percent == 100)
+	{
+		iWW2Percent = std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
+	}
+	iTime *= iWW2Percent;
 	iTime /= 100;
 
 	iTime *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getBuildPercent();
@@ -5294,8 +5458,16 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 			updateSeeFromSight(false, true);
 		}
 
+		bool bWW2WasFallout = isWW2Fallout(); // build 32
+
 		m_eFeatureType = eNewValue;
 		m_iFeatureVariety = iVariety;
+
+		// WWII in the Pacific+ (Tigranes, build 32): fallout cleared, so the signs go and the city tile (below) produces again
+		if (!isWW2Fallout())
+		{
+			m_iWW2NukeCount = 0;
+		}
 
 		updateYield();
 
@@ -5305,6 +5477,19 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		}
 
 		updateFeatureSymbol();
+
+		// build 32: redraw the city bar with or without its radiation signs, for rivals too
+		if (isCity() && bWW2WasFallout != isWW2Fallout())
+		{
+			getPlotCity()->setInfoDirty(true);
+			if (bWW2WasFallout)
+			{
+				CvString szWW2Line;
+				szWW2Line.Format("turn %d radiation: fallout cleared in %S at %d,%d\n", GC.getGameINLINE().getGameTurn(),
+					getPlotCity()->getName().GetCString(), getX_INLINE(), getY_INLINE());
+				gDLL->logMsg("WW2_Nuclear.log", szWW2Line);
+			}
+		}
 
 		if (((eOldFeature != NO_FEATURE) && (GC.getFeatureInfo(eOldFeature).getArtInfo()->isRiverArt())) || 
 			  ((getFeatureType() != NO_FEATURE) && (GC.getFeatureInfo(getFeatureType()).getArtInfo()->isRiverArt())))
@@ -6126,6 +6311,12 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	}
 
 	if (!isPotentialCityWork())
+	{
+		return 0;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 32): a radioactive city tile gives nothing, not even the city minimum
+	if (getWW2Radiation() > 0)
 	{
 		return 0;
 	}
@@ -8361,7 +8552,8 @@ void CvPlot::doFeature()
 	{
 		iProbability = GC.getFeatureInfo(getFeatureType()).getDisappearanceProbability();
 
-		if (iProbability > 0)
+		// build 32: fallout on a city stays until workers clear it; elsewhere it fades by itself as before
+		if (iProbability > 0 && getWW2Radiation() == 0)
 		{
 			if (GC.getGameINLINE().getSorenRandNum(10000, "Feature Disappearance") < iProbability)
 			{
@@ -8912,6 +9104,11 @@ void CvPlot::read(FDataStreamBase* pStream)
 	}
 
 	m_units.Read(pStream);
+
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iWW2NukeCount);
+	}
 }
 
 //
@@ -8922,7 +9119,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// WWII in the Pacific+ (build 32): 1 = atomic bombs on the city here, at the end
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -9145,6 +9342,8 @@ void CvPlot::write(FDataStreamBase* pStream)
 	}
 
 	m_units.Write(pStream);
+
+	pStream->Write(m_iWW2NukeCount);
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)

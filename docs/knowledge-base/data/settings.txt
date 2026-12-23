@@ -421,6 +421,9 @@ WW2_AI_BURMA_CITY_4 = 27,63
 WW2_AI_BURMA_CITY_5 = 27,66
 WW2_AI_BURMA_NORTH_UNTIL = 86
 
+# build 32: from this turn until NORTH_UNTIL the computer Commonwealth's Burma army goes for Myitkyina (CITY_5) before Rangoon, together with China's army (CHINA_BURMA_MARCH_TURN) and Merrill's Marauders.
+WW2_AI_BURMA_NORTH_FIRST = 70
+
 # build 31: computer Japan in north Burma, from FIRST_TURN to LAST_TURN. While it holds Mandalay and Myitkyina, Tokyo's airlift (when neither Midway nor a captured victory city needs it) brings guns to Myitkyina until GUNS are there, then infantry until HOLD units are there, and they stay. If one is lost, an army of ARMY units within RANGE tiles gathers and takes it back by the rules of the Commonwealth's Burma army above.
 WW2_AI_JAPAN_BURMA_FIRST_TURN = 25
 WW2_AI_JAPAN_BURMA_LAST_TURN = 86
@@ -433,18 +436,23 @@ WW2_AI_JAPAN_BURMA_ALWAYS = 12
 WW2_AI_JAPAN_BURMA_RATIO = 110
 WW2_AI_JAPAN_BURMA_ATTACK = 130
 WW2_AI_JAPAN_BURMA_KEEP = 2
+
+# build 32: with this many defenders of any kind in Myitkyina, Tokyo's airlift sends no more there.
+WW2_AI_JAPAN_BURMA_MAX = 12
 WW2_AI_JAPAN_BURMA_CITY_1 = 27,63
 WW2_AI_JAPAN_BURMA_CITY_2 = 27,66
 
 # WW2 build 31 (Tigranes): Nationalist China's named Burma divisions gather in Kunming (BASE) and march on Myitkyina (CITY_1) from MARCH_TURN with GUNS guns; Stilwell goes with them
 WW2_AI_CHINA_BURMA_FIRST_TURN = 23
 WW2_AI_CHINA_BURMA_LAST_TURN = 86
-WW2_AI_CHINA_BURMA_MARCH_TURN = 56
+WW2_AI_CHINA_BURMA_MARCH_TURN = 70
 WW2_AI_CHINA_BURMA_GUNS = 2
+
+# build 32: until this turn the computer Commonwealth's army holds its march on Myitkyina back while China's army, with the longer road, is ready in Kunming (for an army already on the road it waits longer). Both then arrive in the same turn.
+WW2_AI_CHINA_BURMA_WAIT_UNTIL = 80
 WW2_AI_CHINA_BURMA_ARMY = 9
 WW2_AI_CHINA_BURMA_RANGE = 10
 WW2_AI_CHINA_BURMA_TROOPS = 6
-WW2_AI_CHINA_BURMA_ALWAYS = 9
 WW2_AI_CHINA_BURMA_RATIO = 110
 WW2_AI_CHINA_BURMA_ATTACK = 130
 WW2_AI_CHINA_BURMA_KEEP = 4
@@ -757,6 +765,27 @@ WW2_DOOLITTLE_TOKYO = 66,78
 WW2_DOOLITTLE_OSAKA = 63,76
 WW2_DOOLITTLE_LAUNCH = 86,76
 WW2_DOOLITTLE_LANDING_FIELDS = 47,72
+
+# WWII in the Pacific+ (Tigranes, build 32): time worker jobs take on jungle, desert and tundra, in percent of the normal time (100 = the stock rule). It replaces the stock +25% on desert and tundra. The biggest job (a Well on jungle after Future Tech, 1400) must stay below 32767 after game speed.
+WW2_JUNGLE_BUILD_TIME_PERCENT = 300
+WW2_DESERT_BUILD_TIME_PERCENT = 300
+WW2_TUNDRA_BUILD_TIME_PERCENT = 200
+
+# WWII in the Pacific+ (Tigranes, build 32): when a computer nation gives a worker's life for a jungle job (malaria, before Future Tech): the fewest workers it must have, how many such jobs at once, and the longest jungle gap in tiles it closes with a road
+WW2_AI_JUNGLE_MIN_WORKERS = 4
+WW2_AI_JUNGLE_MAX_JOBS = 1
+WW2_AI_JUNGLE_MAX_GAP = 3
+
+# WWII in the Pacific+ (Tigranes, build 32): radiation. Percent of full health that every unit with strength in a city with fallout loses each turn
+WW2_RADIATION_DAMAGE = 10
+
+# WWII in the Pacific+ (Tigranes, build 32): radiation, computer nations: worker units sent to clear one city; percent of health a unit has lost when it leaves; defenders that always stay
+WW2_AI_RADIATION_WORKERS = 3
+WW2_AI_RADIATION_LEAVE_DAMAGE = 30
+WW2_AI_RADIATION_KEEP_DEFENDERS = 2
+
+# WWII in the Pacific+ (Tigranes, build 32): 1 = a computer nation with a radioactive city drops its research and goes straight for Fission, which workers need to clear the fallout. 0 switches it off.
+WW2_AI_FISSION_EMERGENCY = 1
 
 # build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off.
 WW2_RUIJIN_START_CULTURE = 2000

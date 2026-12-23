@@ -262,19 +262,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_AUGUST_STORM</Tag>
-		<English>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</English>
-		<French>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</French>
-		<German>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</German>
-		<Italian>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Italian>
-		<Spanish>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Spanish>
+		<English>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</English>
+		<French>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</French>
+		<German>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</German>
+		<Italian>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Italian>
+		<Spanish>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUGUST_STORM_HELP</Tag>
-		<English>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</English>
-		<French>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</French>
-		<German>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</German>
-		<Italian>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Italian>
-		<Spanish>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Spanish>
+		<English>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</English>
+		<French>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</French>
+		<German>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</German>
+		<Italian>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Italian>
+		<Spanish>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_GUADALCANAL_1</Tag>
@@ -646,11 +646,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUGUST_STORM</Tag>
-		<English>Russia has begun invading Manchuria.</English>
-		<French>Russia has begun invading Manchuria.</French>
-		<German>Russia has begun invading Manchuria.</German>
-		<Italian>Russia has begun invading Manchuria.</Italian>
-		<Spanish>Russia has begun invading Manchuria.</Spanish>
+		<English>The USSR has begun invading Manchuria.</English>
+		<French>The USSR has begun invading Manchuria.</French>
+		<German>The USSR has begun invading Manchuria.</German>
+		<Italian>The USSR has begun invading Manchuria.</Italian>
+		<Spanish>The USSR has begun invading Manchuria.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONUS_INVASION</Tag>
@@ -758,11 +758,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RUSSIA_DOW_JAPAN</Tag>
-		<English>Russia declares war on Japan.</English>
-		<French>Russia declares war on Japan.</French>
-		<German>Russia declares war on Japan.</German>
-		<Italian>Russia declares war on Japan.</Italian>
-		<Spanish>Russia declares war on Japan.</Spanish>
+		<English>The USSR declares war on Japan.</English>
+		<French>The USSR declares war on Japan.</French>
+		<German>The USSR declares war on Japan.</German>
+		<Italian>The USSR declares war on Japan.</Italian>
+		<Spanish>The USSR declares war on Japan.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_USA_MOBILIZE_NATL_GUARD</Tag>
@@ -1407,11 +1407,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MYITKYINA_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</English>
-		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</French>
-		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</German>
-		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Italian>
-		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Spanish>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and Army engineers (Seabees) and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and Army engineers (Seabees) and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and Army engineers (Seabees) and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and Army engineers (Seabees) and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture or defend Myitkyina until August 1, 1944. Nationalist China holding it counts for the Allies, Siam holding it counts for Japan.[NEWLINE]If the Allies win: the Ledo Road is completed, China is reinforced, America gets a B-24 Liberator and Army engineers (Seabees) and the Commonwealth 2 veteran infantry at Dinjan, and Japan's home islands get 1 unhappy face for 10 turns.[NEWLINE]If Japan wins: it gets 2 veteran infantry at Mandalay, China's cities fall into disorder and lose their defenses, and every American city and the Commonwealth's cities in India get 1 unhappy face for 10 turns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_DONE_ALLIES_1</Tag>
@@ -1431,11 +1431,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MYITKYINA_DONE_ALLIES_HELP_1</Tag>
-		<English>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</English>
-		<French>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</French>
-		<German>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</German>
-		<Italian>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</Italian>
-		<Spanish>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</Spanish>
+		<English>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the [COLOR_UNIT_TEXT]45th Engineer Regiment[COLOR_REVERT] (Seabees), and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</English>
+		<French>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the [COLOR_UNIT_TEXT]45th Engineer Regiment[COLOR_REVERT] (Seabees), and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</French>
+		<German>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the [COLOR_UNIT_TEXT]45th Engineer Regiment[COLOR_REVERT] (Seabees), and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the [COLOR_UNIT_TEXT]45th Engineer Regiment[COLOR_REVERT] (Seabees), and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Ledo Road[COLOR_REVERT] links Assam to the Burma Road. Nationalist China chooses its reinforcements. At Dinjan, America gets a [COLOR_UNIT_TEXT]B-24 Liberator[COLOR_REVERT] and the [COLOR_UNIT_TEXT]45th Engineer Regiment[COLOR_REVERT] (Seabees), and the Commonwealth a veteran [COLOR_UNIT_TEXT]British Infantry[COLOR_REVERT] and a veteran [COLOR_UNIT_TEXT]Indian Infantry[COLOR_REVERT]. The cities of Japan's home islands get 1 unhappy face for 10 turns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MYITKYINA_CHINA_1</Tag>
@@ -1520,11 +1520,11 @@
 	<!-- WWII in the Pacific+ (Tigranes, build 32): what each side gets or suffers when the Myitkyina quest ends -->
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LEDO_USA_REWARD</Tag>
-		<English>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</English>
-		<French>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</French>
-		<German>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</German>
-		<Italian>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</Italian>
-		<Spanish>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1.</Spanish>
+		<English>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1, and so is the 45th Engineer Regiment, which began the Ledo Road in December 1942.</English>
+		<French>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1, and so is the 45th Engineer Regiment, which began the Ledo Road in December 1942.</French>
+		<German>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1, and so is the 45th Engineer Regiment, which began the Ledo Road in December 1942.</German>
+		<Italian>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1, and so is the 45th Engineer Regiment, which began the Ledo Road in December 1942.</Italian>
+		<Spanish>The low route over the Hump is open: a B-24 Liberator of the Tenth Air Force is ready at %s1, and so is the 45th Engineer Regiment, which began the Ledo Road in December 1942.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LEDO_UK_REWARD</Tag>

@@ -691,7 +691,8 @@
 	</Define>
 	<Define>
 		<DefineName>NUKE_FALLOUT_PROB</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<!-- WWII in the Pacific+ (Tigranes, build 32): 50 -> 100, an atomic bomb on land always leaves fallout -->
+		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>NUKE_UNIT_DAMAGE_BASE</DefineName>

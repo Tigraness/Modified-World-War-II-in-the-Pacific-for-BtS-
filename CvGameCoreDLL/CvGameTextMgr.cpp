@@ -3146,6 +3146,15 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 
 	}
 
+	// build 32: radiation
+	if (pPlot->getWW2Radiation() > 0)
+	{
+		szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT")));
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_WW2_RADIATION_HELP", pPlot->getWW2Radiation(), GC.getDefineINT("WW2_RADIATION_DAMAGE")));
+		szString.append(CvWString::format( ENDCOLR));
+	}
+
 	if (pPlot->getFeatureType() != NO_FEATURE)
 	{
 		int iDamage = GC.getFeatureInfo(pPlot->getFeatureType()).getTurnDamage();
@@ -3256,6 +3265,15 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_WW2_CITY_BAR_CUT_OFF", pCity->getWW2TurnsCutOff()));
+	}
+
+	// build 32: radiation
+	if (pCity->plot()->getWW2Radiation() > 0)
+	{
+		szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT")));
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_WW2_RADIATION_HELP", pCity->plot()->getWW2Radiation(), GC.getDefineINT("WW2_RADIATION_DAMAGE")));
+		szString.append(CvWString::format( ENDCOLR));
 	}
 
 	bFirst = true;
@@ -12378,6 +12396,22 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 {
 	szBuffer.clear();
 
+	// WWII in the Pacific+ (build 32, Tigranes): a city with a POW Barracks carries a red-framed guard tower, first in the row
+	// above the city bar, for every player who can see the city (like the manpower flags). The picture is the cell right
+	// after POWER_CHAR in GameFont.tga and GameFont_75.tga. It is reached as POWER_CHAR + 1 instead of a new FontSymbols
+	// entry, because the exe's own symbol table is only known to have room for the original ones.
+	if (pCity->hasWW2PowBarracks())
+	{
+		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(POWER_CHAR) + 1));
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 32): one radiation sign for each atomic bomb that hit the city, until workers
+	// clear the fallout; every player sees them. The picture is the second cell after POWER_CHAR.
+	for (int iWW2Bomb = pCity->plot()->getWW2Radiation(); iWW2Bomb > 0; iWW2Bomb--)
+	{
+		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(POWER_CHAR) + 2));
+	}
+
 	// government center icon
 	if (pCity->isGovernmentCenter() && !(pCity->isCapital()))
 	{
@@ -14389,6 +14423,11 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 	{
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) gDLL->getSymbolID(iI));
 	}
+	// WWII in the Pacific+ (build 32, Tigranes): the POW Barracks guard tower, the cell after POWER_CHAR. The exe only loads the
+	// font pictures listed here, in cell order; one that is missing from the list is drawn as a question mark.
+	aacSymbols[aacSymbols.size() - 1].push_back((wchar) (gDLL->getSymbolID(POWER_CHAR) + 1));
+	// The radiation sign, the cell after the guard tower
+	aacSymbols[aacSymbols.size() - 1].push_back((wchar) (gDLL->getSymbolID(POWER_CHAR) + 2));
 }
 
 void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)

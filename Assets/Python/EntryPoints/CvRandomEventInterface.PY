@@ -7417,7 +7417,8 @@ def getHelpReturnToManilaDone2(argsList):
 # Nationalist China picks X Force or the 14th Air Force (EVENTTRIGGER_MYITKYINA_CHINA). Japanese win: every
 # Nationalist Chinese city falls into disorder for 3 turns and loses its defenses (Communist China is left out).
 # Build 32 (Tigran, 22 Dec 2026: "yes up the stakes for everyone"): both ends now touch every side, whoever of the
-# Allies holds the town. Allied win: America gets a B-24 at Dinjan (B-24s hauled fuel over the Hump in 1944), the
+# Allies holds the town. Allied win: America gets a B-24 at Dinjan (B-24s hauled fuel over the Hump in 1944) and
+# a named Seabees unit, the engineers of the road, the
 # Commonwealth a veteran British and a veteran Indian Infantry there (the Fourteenth Army), and the 8 home island
 # cities get 1 unhappy face for 10 turns (Tojo fell in July 1944). Japanese win: 2 veteran Japanese Infantry at
 # Mandalay (the 18th Division), and 1 unhappy face for 10 turns in every American city and in the Commonwealth's
@@ -7425,6 +7426,9 @@ def getHelpReturnToManilaDone2(argsList):
 # Cost: plot checks on turns 50-60 and 86 only; once, a pass over the cities of the nations hit and 4 tiles.
 
 WW2_LEDO_UNREST_TURNS = 10
+# America's Seabees in the Allied reward stand for the Army engineers who built the road (Tigran, 22 Dec 2026). The 45th
+# Engineer General Service Regiment, an African American unit, was one of the first two on it, in December 1942
+WW2_LEDO_ENGINEERS = "45th Engineer Regiment (Ledo Road)"
 # where the Allied units appear: Dinjan (Nationalist China's), Cherrapunji, Calcutta
 WW2_LEDO_ALLIED_PLOTS = ((23,68), (21,67), (17,63))
 # Mandalay, else Myitkyina
@@ -7467,8 +7471,8 @@ def ww2LedoMessage(iPlayer, szKey, tArgs, szColor, iX, iY):
 	CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText(szKey, tArgs), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString(szColor), iX, iY, True, True)
 
 
-def ww2LedoReward(iPlayer, lUnits, eUnitAI, iExperience, lPlots, szKey):
-	'Gives the units and tells the player where they are.'
+def ww2LedoReward(iPlayer, lUnits, eUnitAI, iExperience, lPlots, szKey, dNames = {}):
+	'Gives the units and tells the player where they are. dNames: a unit type and the name its unit gets.'
 	player = gc.getPlayer(iPlayer)
 	if not player.isAlive():
 		return
@@ -7479,6 +7483,8 @@ def ww2LedoReward(iPlayer, lUnits, eUnitAI, iExperience, lPlots, szKey):
 		unit = player.initUnit(iUnitType, pPlot.getX(), pPlot.getY(), eUnitAI, DirectionTypes.DIRECTION_SOUTH)
 		if iExperience > 0:
 			unit.setExperience(iExperience, iExperience)
+		if dNames.has_key(iUnitType):
+			unit.setName(dNames[iUnitType])
 	ww2LedoMessage(iPlayer, szKey, (pPlot.getPlotCity().getName(),), "COLOR_GREEN", pPlot.getX(), pPlot.getY())
 	CvUtil.pyPrint("WW2 turn %d: Myitkyina quest: player %d gets %d units at %s" % (gc.getGame().getGameTurn(), iPlayer, len(lUnits), pPlot.getPlotCity().getName()))
 
@@ -7573,7 +7579,8 @@ def applyMyitkyinaDoneAllies(argsList):
 		pChina.trigger(gc.getInfoTypeForString("EVENTTRIGGER_MYITKYINA_CHINA"))
 
 	# build 32: America, the Commonwealth and Japan
-	ww2LedoReward(1, [gc.getInfoTypeForString("UNIT_B24")], UnitAITypes.NO_UNITAI, 0, WW2_LEDO_ALLIED_PLOTS, "TXT_KEY_WW2_LEDO_USA_REWARD")
+	iSeabees = gc.getInfoTypeForString("UNIT_SEABEES")
+	ww2LedoReward(1, [gc.getInfoTypeForString("UNIT_B24"), iSeabees], UnitAITypes.NO_UNITAI, 0, WW2_LEDO_ALLIED_PLOTS, "TXT_KEY_WW2_LEDO_USA_REWARD", {iSeabees: WW2_LEDO_ENGINEERS})
 	ww2LedoReward(2, [ww2LedoInfantry(2, "UNIT_BRITISH_INFANTRY"), ww2LedoInfantry(2, "UNIT_COLONIAL_INFANTRY")], UnitAITypes.UNITAI_ATTACK, 5, WW2_LEDO_ALLIED_PLOTS, "TXT_KEY_WW2_LEDO_UK_REWARD")
 	if WW2Unrest.start(ww2LedoCities(0, WW2_LEDO_HOME_ISLANDS), WW2_LEDO_UNREST_TURNS) > 0:
 		ww2LedoMessage(0, "TXT_KEY_WW2_LEDO_JAPAN_UNREST", (WW2_LEDO_UNREST_TURNS,), "COLOR_RED", 27, 66)

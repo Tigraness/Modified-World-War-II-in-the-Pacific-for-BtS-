@@ -664,6 +664,11 @@ void CyPlot::setTerrainType(int /*TerrainTypes*/ eNewValue, bool bRecalculate, b
 		m_pPlot->setTerrainType((TerrainTypes)eNewValue, bRecalculate, bRebuildGraphics);
 }
 
+int CyPlot::getWW2Radiation()
+{
+	return m_pPlot ? m_pPlot->getWW2Radiation() : 0;
+}
+
 int /*FeatureTypes*/ CyPlot::getFeatureType()
 {
 	return m_pPlot ? m_pPlot->getFeatureType() : -1;
