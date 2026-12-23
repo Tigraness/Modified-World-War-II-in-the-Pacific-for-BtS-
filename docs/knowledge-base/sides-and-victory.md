@@ -29,6 +29,10 @@ Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Siam counts for Jap
    Real domination is off: the map enables only the time victory.
 3. **Time**: at T216 the side with more of the 20 wins; a tie is Japan's.
 
+**After a victory**: the game asks "one more turn?" (`CvGame::setGameState`). Going on sets GAMESTATE_EXTENDED. Python calls
+`setWinner` only while the state is GAMESTATE_ON, so there is no second victory, and Japan is no longer offered surrender (build 32).
+An autorun stops at the first victory: it writes "over", saves, and hands the nations back.
+
 **Surrender conditions** (`WW2Surrender.py`; `import WW2Surrender as S; S.why()` in the console prints pass or fail):
 T110 or later; Japan holds none of Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor;
 at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 2 atomic bombs built by the USA and Britain;

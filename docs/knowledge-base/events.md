@@ -129,6 +129,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late February 1944 (turn 75)
 - **USA: Merrill's Marauders (if Japan or Siam holds Myitkyina)**: The 5307th Composite Unit, an American G.I. '43 with Woodsman I, II and III, Commando and Box Defense, arrives at Dinjan (else Imphal or Calcutta) for the march on Myitkyina. Supplied by parachute from C-47s, it does not starve in a cut-off city or Fort, but malaria still wears it down in the jungle. It keeps these promotions when upgraded.
+- **Allies: Manus Base Garrison (from now, once Return to the Philippines has begun)**: A random Garrison, American if one can be spared, else from the Commonwealth or the Netherlands, leaves its city and occupies the Fort on Manus in the Admiralty Islands, as the 1st Cavalry Division did on 29 February 1944. The Fort heals slightly more than malaria takes, but only while it is supplied: cut off by a blockade or mines, the Garrison dies of disease and hunger. If the quest has not begun by then, it comes in Late July 1944 (turn 85). Japan can prevent it by keeping a unit on Manus until Late December 1944.
 
 ### Early March 1944 (turn 76)
 - **USA: USS Hornet and Wasp**: Two Essex-class carriers, the new USS Hornet and USS Wasp, each with a Hellcat, an Avenger and 2 Helldivers, and the cruiser USS Reno.
@@ -216,7 +217,7 @@ These events have no fixed date. They fire the moment their condition is met, on
 ### Quests
 - **Japan or USA: Midway (Late February to Late June 1942)**: Hold Midway in Late June 1942: a Light Carrier and a fighter.
 - **Japan, USA or Britain: Guadalcanal (Late July 1942 to Late January 1943)**: Hold Guadalcanal in Late January 1943: the enemy's cities lose hammers for the rest of the war.
-- **Japan or USA: Return to the Philippines (offered Late December 1943 to Early May 1944)**: Offered while Japan still holds Manila and Tokyo but has lost Kwajalein, Saipan, Midway and Guadalcanal. Whoever holds Manila in Late December 1944 chooses 4 infantry divisions or 3 Submarine IIs (at Tokyo or San Francisco).
+- **Japan or USA: Return to the Philippines (offered Late December 1943 to Early July 1944)**: Offered while Japan still holds Manila and Tokyo but does not hold at least one of Kwajalein, Saipan, Midway and Guadalcanal. Whoever holds Manila in Late December 1944 chooses 4 infantry divisions or 3 Submarine IIs (at Tokyo or San Francisco).
 
 ### Random events
 - **USA: Lend-Lease to China and the Soviet Union (from 1942, while a trade route exists; 3 requests a year each)**: The Soviet Union and China each ask once in every 4 months, on a random turn. If there is no trade route or no unit to send, the request comes as soon as there is, until the end of the year. The USA gives one of its own units, moved to the receiver's capital: China asks for an artillery unit or a fighter, the Soviet Union for a bomber (B-25 or Liberator class) or a land unit with 2 moves. The unit is taken from the continental USA first, else from anywhere. The USA may refuse; the receiver remembers the help or the refusal. An AI USA answers at random.

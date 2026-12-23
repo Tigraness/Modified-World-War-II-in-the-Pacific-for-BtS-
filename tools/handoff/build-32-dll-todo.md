@@ -11,17 +11,17 @@ The entries stay for their checks; put new changes under "Waiting".
 
 Wait for the coordinator's go: one merge and one DLL build with everything here, then the one full autorun Tigran asked for.
 
-Merged into GitHub's build-32, not pulled here yet (no DLL change reported):
-- **Manus Base Garrison** (PR 40), tied to the Return to the Philippines quest; jungle is back under the Fort at (73,41).
-  Check in a new game: the Garrison lands on Manus from turn 75 once the quest has started, or on turn 85 without it.
-- **Malaria can't kill that Garrison** (PR 41). A follow-up PR will undo this: Tigran took Medic I off the Garrison and
-  wants mines and blockades to be able to kill it. So don't check for the 1% health floor.
+Merged here on 23 Dec 2026, Python, text and map live at once, the DLL parts only after the next build:
+- **Manus Base Garrison** (PRs 40, 41 and 43), tied to the Return to the Philippines quest; jungle is back under the Fort at
+  (73,41). Check in a new game: PythonDbg.log says "Manus Base Garrison ... lands on Manus" on turn 75 if the quest has
+  started, or on turn 85 without it. Mines or a blockade can kill it, and it has no Medic I.
+- **Forts and Radar Stations add nothing to jungle and forest, and planes catch malaria in jungle Forts** (PR 42).
+  NEEDS THE DLL.
+- **Only the first victory counts** (PR 44, no DLL). Check: no second victory screen after "one more turn".
 
-Still being written in other threads:
-- The Manus correction above.
-- The Fort and Radar Station rule, with planes in jungle Forts (may need the DLL).
-- Playing on after victory.
-- Yamamoto on his flagships.
+Not here yet:
+- A save from a won game asks "one more turn?" again, plus the PBEM order at the 1950 victory: waits for Tigran's yes. DLL.
+- Yamamoto on his flagships: still being written. DLL.
 
 ## Installed 23 Dec 2026, to check in the next games
 

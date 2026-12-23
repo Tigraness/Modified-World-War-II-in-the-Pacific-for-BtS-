@@ -2974,7 +2974,10 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 		eImprovement = getImprovementType();
 	}
 
-	if (eImprovement != NO_IMPROVEMENT)
+	// WWII in the Pacific+ (Tigranes, build 32): Tigran, 23 Dec 2026: "forts should not clear features but will provide no
+	// bonus with features, same for RS". On a tile with a feature only the feature's own defense counts, the same test as
+	// for the yield in calculateImprovementYieldChange. One compare, no loop. The AI's defense checks all read this number.
+	if (eImprovement != NO_IMPROVEMENT && !(getFeatureType() != NO_FEATURE && isWW2ClaimImprovement(eImprovement)))
 	{
 		if (eDefender != NO_TEAM && (getTeam() == NO_TEAM || GET_TEAM(eDefender).isFriendlyTerritory(getTeam())))
 		{

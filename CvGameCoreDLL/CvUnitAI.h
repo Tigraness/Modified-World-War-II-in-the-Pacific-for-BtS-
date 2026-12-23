@@ -329,6 +329,7 @@ protected:
 	bool AI_ww2IsStilwell() const;
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
+	bool AI_ww2LeaveSickBase(); // build 32
 
 	bool AI_followBombard();
 

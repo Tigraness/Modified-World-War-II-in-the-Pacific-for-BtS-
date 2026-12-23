@@ -8154,6 +8154,11 @@ def applyJapaneseSurrender(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
+	# Build 32: already won another way while the offer waited for an answer; a second victory would end the game again
+	if gc.getGame().getGameState() != int(GameStateTypes.GAMESTATE_ON):
+		print("PY:WW2 Japanese surrender accepted, turn %d, but the game was already won: nothing changes" % gc.getGame().getGameTurn())
+		return
+
 	# Build 31: PythonDbg.log says so when the war ends this way, with every condition. The 21 Dec long game ended on
 	# turn 210 with nothing in the logs to show why.
 	print("PY:WW2 Japanese surrender accepted, turn %d: the USA wins" % gc.getGame().getGameTurn())
