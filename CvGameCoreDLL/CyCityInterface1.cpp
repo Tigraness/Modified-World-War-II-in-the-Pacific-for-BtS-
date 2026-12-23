@@ -368,6 +368,7 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 
 		.def("isTradeRoute", &CyCity::isTradeRoute, "bool ()")
 		.def("isEverOwned", &CyCity::isEverOwned, "bool ()")
+		.def("setEverOwned", &CyCity::setEverOwned, "void (int /*PlayerTypes*/ eIndex, bool bNewValue)")
 
 		.def("isRevealed", &CyCity::isRevealed, "bool (int /*TeamTypes*/ eIndex, bool bDebug)")
 		.def("setRevealed", &CyCity::setRevealed, "void (int /*TeamTypes*/ eIndex, bool bNewValue)")

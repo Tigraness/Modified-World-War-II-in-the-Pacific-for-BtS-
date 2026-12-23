@@ -2854,6 +2854,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		gc.getMap().plot(47, 69).setCulture(7, 0, True)
 		if pPlot.getScriptData().find("<WW2_ONCE_CPP>") == -1:
 			pPlot.setScriptData(pPlot.getScriptData() + "<WW2_ONCE_CPP>")
+		# the game's own "once owned by" flag: the CPP's AI values a city it once owned a little more as a target.
+		# A DLL built before this change has no setEverOwned; the start then goes on without the flag
+		pCity = pPlot.getPlotCity()
+		if hasattr(pCity, "setEverOwned"):
+			pCity.setEverOwned(7, True)
 		CvUtil.pyPrint("WW2: Ruijin starts with KMT culture %d percent, CPP %d percent" % (pPlot.calculateCulturePercent(3), pPlot.calculateCulturePercent(7)))
 
 	def ww2RuijinReturns(self, iNewOwner, pCity):
