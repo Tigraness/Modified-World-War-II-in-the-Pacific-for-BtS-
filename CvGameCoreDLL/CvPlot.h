@@ -101,6 +101,7 @@ public:
 	bool isWW2Jungle() const; // build 32: work in jungle, desert and tundra
 	int getWW2BuildTimePercent() const;
 	bool isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const;
+	bool isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isRiver() const;																																				// Exposed to Python
 	bool isRiverConnection(DirectionTypes eDirection) const;																		// Exposed to Python

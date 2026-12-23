@@ -768,3 +768,8 @@ WW2_DOOLITTLE_LANDING_FIELDS = 47,72
 WW2_JUNGLE_BUILD_TIME_PERCENT = 300
 WW2_DESERT_BUILD_TIME_PERCENT = 300
 WW2_TUNDRA_BUILD_TIME_PERCENT = 200
+
+# WWII in the Pacific+ (Tigranes, build 32): when a computer nation gives a worker's life for a jungle job (malaria, before Future Tech): the fewest workers it must have, how many such jobs at once, and the longest jungle gap in tiles it closes with a road
+WW2_AI_JUNGLE_MIN_WORKERS = 4
+WW2_AI_JUNGLE_MAX_JOBS = 1
+WW2_AI_JUNGLE_MAX_GAP = 3

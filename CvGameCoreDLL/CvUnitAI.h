@@ -244,7 +244,9 @@ protected:
 	bool AI_carrierSeaTransport();
 	bool AI_connectPlot(CvPlot* pPlot, int iRange = 0, bool bWW2TestOnly = false);
 	bool AI_canWW2Build(const CvPlot* pPlot, BuildTypes eBuild) const; // build 32
-	bool AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags) const; // build 32
+	bool AI_canWW2SpendLife() const; // build 32
+	bool AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags, bool* pbJungleRoad = NULL) const; // build 32
+	bool AI_ww2JungleRadar(); // build 32
 	bool AI_improveCity(CvCity* pCity);
 	bool AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity);
 	bool AI_nextCityToImprove(CvCity* pCity);

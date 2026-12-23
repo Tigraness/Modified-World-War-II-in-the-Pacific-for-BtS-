@@ -1592,6 +1592,24 @@ bool CvPlot::isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const
 	return !isWW2JungleTamed(eTeam);
 }
 
+// The four jungle jobs a computer nation may give a worker's life for (Tigran, 23 Dec 2026: "teach AI to build on
+// Jungle ... 4 things they can do"): a road, a Fort, a Radar Station, or a Camp on the resource it brings in. When it
+// is worth it is decided in CvUnitAI::AI_canWW2SpendLife and AI_hasWW2RouteWork.
+bool CvPlot::isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const
+{
+	if (GC.getBuildInfo(eBuild).getRoute() != NO_ROUTE)
+	{
+		return true;
+	}
+	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
+	if (isWW2ClaimImprovement(eImprovement))
+	{
+		return true;
+	}
+	BonusTypes eBonus = getNonObsoleteBonusType(eTeam);
+	return (eImprovement != NO_IMPROVEMENT && eBonus != NO_BONUS && GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus));
+}
+
 bool CvPlot::isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const
 {
 	static int iRailroad = -2;
