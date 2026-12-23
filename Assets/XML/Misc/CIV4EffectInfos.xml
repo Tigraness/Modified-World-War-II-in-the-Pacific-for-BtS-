@@ -468,9 +468,9 @@
 		<EffectInfo>
 			<Type>EFFECT_JETFIGHTER_NUKE_EXPLODE</Type>
 			<Description>Nuke Bomb Explosion</Description>
-			<fScale>0.6</fScale>
+			<fScale>0.1</fScale>
 			<fUpdateRate>1.0</fUpdateRate>
-			<Path>Art/Effects/explosion_nuke/fx_explosion_nuke.nif</Path>
+			<Path>Art/Effects/explosion_large_001/fx_explosion_large_001.NIF</Path>
 			<bIsProjectile>0</bIsProjectile>
 		</EffectInfo>
 		<EffectInfo>
