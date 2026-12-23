@@ -2904,7 +2904,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			CvUtil.pyPrint("WW2 turn %d: player %d changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtBegin[iPlayer] = iTimer
 		self.ww2DesertAttrition(iGameTurn, pPlayer)
-		# Build 32 (Tigran, 22 Dec 2026): Lend-Lease requests, 4 a year each for the USSR and China
+		# Build 32 (Tigran, 22 Dec 2026): Lend-Lease requests, 2 a year each for the USSR and China
 		try:
 			import CvRandomEventInterface
 			CvRandomEventInterface.ww2LendLeaseSchedule(iGameTurn, iPlayer)

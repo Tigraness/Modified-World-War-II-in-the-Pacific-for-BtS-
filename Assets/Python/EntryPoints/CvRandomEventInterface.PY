@@ -8331,9 +8331,9 @@ def getHelpConvoySunk(argsList):
 # picks at random among refuse and the give answers it has a unit for.
 # At most WW2_LEND_LEASE_PER_YEAR requests per receiver per game year (refusals count). The trigger does not
 # come at all while America has no unit to give that receiver.
-# Build 32 (Tigran, 22 Dec 2026: "4 random but guaranteed requests per year"): the requests came through the random
+# Build 32 (Tigran, 22 Dec 2026: 4 random but guaranteed requests a year, "2 each"): the requests came through the random
 # event draw and usually lost it (0 to 4 Soviet deliveries a game). ww2LendLeaseSchedule now asks at the start of
-# America's turn, from 1942 on: each receiver once in every quarter of the year, on a random turn of the quarter.
+# America's turn, from 1942 on: each receiver once in every half of the year, on a random turn of that half.
 # A request that cannot be made (no trade connection, or no unit to send) is tried every turn until the year ends.
 # Sending gives the receiver a "You gave us help." memory of America and refusing a "You refused to help us
 # during wartime!" memory (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at
@@ -8341,7 +8341,7 @@ def getHelpConvoySunk(argsList):
 # CIV4EventTriggerInfos.xml is 0, so the random draw never picks them).
 
 WW2_LEND_LEASE_MEMORY_MAX = 3
-WW2_LEND_LEASE_PER_YEAR = 4	# spread evenly: one in each quarter
+WW2_LEND_LEASE_PER_YEAR = 2	# spread evenly: one in each half of the year
 WW2_LEND_LEASE_FIRST_TURN = 24	# Early January 1942
 WW2_LEND_LEASE_TRIGGERS = {5: "EVENTTRIGGER_LEND_LEASE_USSR", 3: "EVENTTRIGGER_LEND_LEASE_CHINA"}
 WW2_LEND_LEASE_GIVER = 1	# America
@@ -8377,7 +8377,7 @@ def ww2LendLeaseCountRequest(iReceiver):
 
 def ww2LendLeaseSchedule(iGameTurn, iPlayer):
 	"""Called at the start of every player's turn: on America's, makes the requests that are due.
-	One per part of the year (a quarter), on a random turn of it; the last turn of the quarter is certain."""
+	One per part of the year (a half), on a random turn of it; the last turn of the part is certain."""
 	if iPlayer != WW2_LEND_LEASE_GIVER or iGameTurn < WW2_LEND_LEASE_FIRST_TURN:
 		return
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS) or not gc.getPlayer(iPlayer).isAlive():
