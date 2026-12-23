@@ -210,8 +210,8 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 These events have no fixed date. They fire the moment their condition is met, once per game unless noted.
 
 ### Death of a commander
-- **All: Operation Vengeance (if the ship carrying Admiral Yamamoto is sunk)**: Japan falls into anarchy for 3 turns, and every Japanese city has 1 more unhappiness for the rest of the game. Every player is told.
-- **All: MacArthur lost at sea (if the ship carrying General MacArthur is sunk)**: The United States falls into anarchy for 3 turns, and every American city has 1 more unhappiness for the rest of the game. Every player is told. Killed on land, he escapes instead.
+- **All: Operation Vengeance (if the ship carrying Admiral Yamamoto is sunk)**: Japan falls into anarchy for 3 turns, and every Japanese city has 1 more unhappiness for the rest of the game. Every player is told. (Photo: official portrait, National Diet Library of Japan, public domain.)
+- **All: MacArthur lost at sea (if the ship carrying General MacArthur is sunk)**: The United States falls into anarchy for 3 turns, and every American city has 1 more unhappiness for the rest of the game. Every player is told. Killed on land, he escapes instead. (Photo: Manila, 2 August 1945, U.S. Army Signal Corps, public domain.)
 
 ### Bases and conquests
 - **USA or Britain: Naval Base Ulithi**: The first Allied nation to capture Ulithi turns its lagoon into a fleet anchorage: a Naval Air Station and a Flak battery. The USA gets a Hellcat, an Avenger and a Helldiver; Britain a Corsair, a Seafire and a Tarpon.
