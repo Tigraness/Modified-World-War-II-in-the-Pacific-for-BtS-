@@ -991,6 +991,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		elif iGameTurn == 93:
 			self.ww2CBIArrive(1)
 
+		# build 32: an Allied Garrison occupies the Fort on Manus. The first check, at the end of turn 74, puts it there
+		# for turn 75, late February 1944
+		if iGameTurn >= 74 and iGameTurn < 95:
+			try:
+				self.ww2ManusGarrison(iGameTurn)
+			except:
+				import traceback
+				traceback.print_exc()
+
 		# Black Cats (build 16): decided once, when the Guadalcanal quest ends
 		if iGameTurn == 49:
 			self.ww2BlackCats()
@@ -2576,6 +2585,90 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if bGo and plotDistance(unit.getX(), unit.getY(), tTown[0], tTown[1]) == 1 and self.ww2CBIOdds(unit, tTown) >= 600:
 			unit.setUnitAIType(UnitAITypes.UNITAI_ATTACK)
 			CvUtil.pyPrint("WW2 turn %d: %s attacks (%d,%d) next turn" % (iGameTurn, szName, tTown[0], tTown[1]))
+
+	def ww2ManusGarrison(self, iGameTurn):
+		'Build 32 (Tigran, 23 Dec 2026: "we need to get it occupied", "scripted Allied Garrison relocation connected to some event", "The name of that random Garrison must be Manus Base Garrison"). Once the quest Return to the Philippines has begun, and not before late February 1944 (turn 75), one EXISTING Garrison picked at random moves to the empty Fort on Manus (73,41) and takes that name. History: the 1st Cavalry Division landed on 29 February 1944, and the fleet for Leyte gathered in Seeadler Harbor. Without the quest it moves by turn 85, right after the quest\'s last start date. It never lands on enemy units: it waits for the tile to be free until the quest is decided on turn 95, then the plan is dropped. An empty Fort in enemy hands is taken. America\'s Garrisons come first, then the Commonwealth\'s, then the Dutch: unnamed ones, at most half damaged, in cities with 2 or more other defenders and no enemy within 2 tiles. If there is none, America gets a new Garrison. Cost: one tile a turn on turns 74 to 94; one pass over at most three nations\' units, once.'
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_MANUS>") != -1:
+			return
+		pPlot = gc.getMap().plot(73, 41)
+		if pPlot.getImprovementType() != gc.getInfoTypeForString("IMPROVEMENT_FORT"):
+			return
+		if iGameTurn < 84:
+			iQuest = gc.getInfoTypeForString("EVENT_RETURN_TO_PHILIPPINES_1")
+			if gc.getPlayer(0).getEventOccured(iQuest) is None and gc.getPlayer(1).getEventOccured(iQuest) is None:
+				return
+		lOwners = [iPlayer for iPlayer in (1, 2, 4) if gc.getPlayer(iPlayer).isAlive()]
+		if len(lOwners) == 0:
+			return
+		iTeam = gc.getPlayer(lOwners[0]).getTeam()
+		pTeam = gc.getTeam(iTeam)
+		bHeld = False
+		for j in range(pPlot.getNumUnits()):
+			unit = pPlot.getUnit(j)
+			if pTeam.isAtWar(unit.getTeam()):
+				CvUtil.pyPrint("WW2 turn %d: enemy units hold Manus, the Garrison waits" % iGameTurn)
+				return
+			if unit.getTeam() == iTeam and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight():
+				bHeld = True
+		gc.getGame().setScriptData(szData + "<WW2_MANUS>")
+		if bHeld:
+			CvUtil.pyPrint("WW2 turn %d: the Allies already hold Manus, no Garrison is moved" % iGameTurn)
+			return
+
+		pGarrison = None
+		szFrom = ""
+		for iPlayer in lOwners:
+			lSpare = self.ww2SpareGarrisons(iPlayer)
+			if len(lSpare) > 0:
+				pGarrison = lSpare[gc.getGame().getSorenRandNum(len(lSpare), "WW2 Manus Garrison")]
+				szFrom = pGarrison.plot().getPlotCity().getName()
+				pGarrison.setXY(73, 41, False, True, True)
+				break
+		if pGarrison is None:
+			iPlayer = lOwners[0]
+			pGarrison = gc.getPlayer(iPlayer).initUnit(gc.getInfoTypeForString("UNIT_MACHINE_GUN"), 73, 41, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+		pGarrison.setName("Manus Base Garrison")
+		pGarrison.setHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC1"), True) # Tigran: "give that Garrison medic one so it won't die" (malaria takes 10% a turn in jungle)
+		pGarrison.finishMoves()
+		if not gc.getPlayer(iPlayer).isHuman():
+			pGarrison.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there, see ww2CBIMarch
+		CvUtil.pyPrint("WW2 turn %d: Manus Base Garrison of player %d lands on Manus, from %s, unit id %d" % (iGameTurn, iPlayer, szFrom or "nowhere (new unit)", pGarrison.getID()))
+		self.ww2MessageAll("TXT_KEY_WW2_MANUS_OCCUPIED", 73, 41, "COLOR_YELLOW")
+		# only its owner is told which city it left
+		if szFrom != "" and gc.getPlayer(iPlayer).isHuman():
+			CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_MANUS_FROM", (szFrom,)), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_YELLOW")), 73, 41, True, True)
+
+	def ww2SpareGarrisons(self, iPlayer):
+		'Build 32: the nation\'s unnamed Garrisons, at most half damaged, in cities that keep at least 2 other land defenders and have no enemy unit within 2 tiles.'
+		lTypes = [gc.getInfoTypeForString("UNIT_MACHINE_GUN"), gc.getInfoTypeForString("UNIT_MACHINE_GUN_44")]
+		pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+		dSafe = {}
+		lSpare = []
+		(unit, iter) = gc.getPlayer(iPlayer).firstUnit(False)
+		while unit:
+			if unit.getUnitType() in lTypes and not unit.isDead() and not unit.isCargo() and unit.getNameNoDesc() == "" and unit.getDamage() <= 50 and unit.plot().isCity():
+				tCity = (unit.getX(), unit.getY())
+				if tCity not in dSafe:
+					pCity = unit.plot()
+					iDefenders = 0
+					for j in range(pCity.getNumUnits()):
+						pOther = pCity.getUnit(j)
+						if pOther.getDomainType() == DomainTypes.DOMAIN_LAND and pOther.canFight() and not pOther.isCargo():
+							iDefenders += 1
+					dSafe[tCity] = iDefenders >= 3
+					for x in range(tCity[0] - 2, tCity[0] + 3):
+						for y in range(tCity[1] - 2, tCity[1] + 3):
+							pNear = gc.getMap().plot(x, y)
+							if pNear is None or pNear.isNone():
+								continue
+							for j in range(pNear.getNumUnits()):
+								if pTeam.isAtWar(pNear.getUnit(j).getTeam()):
+									dSafe[tCity] = False
+				if dSafe[tCity]:
+					lSpare.append(unit)
+			(unit, iter) = gc.getPlayer(iPlayer).nextUnit(iter, False)
+		return lSpare
 
 	lWW2BurmaDivisions = ["New 38th Division", "New 22nd Division", "200th Division", "New 30th Division", "14th Division", "50th Division"]
 	lWW2BurmaGuns = ["5th Artillery Regiment", "4th Artillery Regiment", "12th Artillery Regiment"]
