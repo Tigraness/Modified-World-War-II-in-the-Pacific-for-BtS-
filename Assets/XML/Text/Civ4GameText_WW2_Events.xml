@@ -262,19 +262,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_AUGUST_STORM</Tag>
-		<English>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</English>
-		<French>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</French>
-		<German>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</German>
-		<Italian>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Italian>
-		<Spanish>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Russian participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Spanish>
+		<English>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</English>
+		<French>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</French>
+		<German>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</German>
+		<Italian>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Italian>
+		<Spanish>[TAB]At Yalta, Stalin promised to enter the war against Japan three months after the defeat of Germany. On May 8, 1945, German forces surrendered unconditionally to the Allies and the war in Europe was over. The subsequent test of the atomic bomb made Soviet participation in the Pacific War unnecessary, but Stalin -- eager to gain territorial concessions and a say in the postwar administration of Japan -- instructed Soviet forces poised along Manchuria to attack on August 8.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUGUST_STORM_HELP</Tag>
-		<English>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</English>
-		<French>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</French>
-		<German>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</German>
-		<Italian>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Italian>
-		<Spanish>Russia declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Spanish>
+		<English>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</English>
+		<French>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</French>
+		<German>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</German>
+		<Italian>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Italian>
+		<Spanish>The USSR declares war on Japan.[NEWLINE]Red Army arrives.[NEWLINE]Manchurian Border Guards activated.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_GUADALCANAL_1</Tag>
@@ -646,11 +646,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUGUST_STORM</Tag>
-		<English>Russia has begun invading Manchuria.</English>
-		<French>Russia has begun invading Manchuria.</French>
-		<German>Russia has begun invading Manchuria.</German>
-		<Italian>Russia has begun invading Manchuria.</Italian>
-		<Spanish>Russia has begun invading Manchuria.</Spanish>
+		<English>The USSR has begun invading Manchuria.</English>
+		<French>The USSR has begun invading Manchuria.</French>
+		<German>The USSR has begun invading Manchuria.</German>
+		<Italian>The USSR has begun invading Manchuria.</Italian>
+		<Spanish>The USSR has begun invading Manchuria.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONUS_INVASION</Tag>
@@ -758,11 +758,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RUSSIA_DOW_JAPAN</Tag>
-		<English>Russia declares war on Japan.</English>
-		<French>Russia declares war on Japan.</French>
-		<German>Russia declares war on Japan.</German>
-		<Italian>Russia declares war on Japan.</Italian>
-		<Spanish>Russia declares war on Japan.</Spanish>
+		<English>The USSR declares war on Japan.</English>
+		<French>The USSR declares war on Japan.</French>
+		<German>The USSR declares war on Japan.</German>
+		<Italian>The USSR declares war on Japan.</Italian>
+		<Spanish>The USSR declares war on Japan.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_USA_MOBILIZE_NATL_GUARD</Tag>
