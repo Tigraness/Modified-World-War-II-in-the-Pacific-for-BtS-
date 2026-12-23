@@ -32197,6 +32197,7 @@ BeginPlot
 		BuildingType=BUILDING_FORGE
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_FRENCH_SALON
 		BuildingType=BUILDING_THEATRE
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_GROCER
