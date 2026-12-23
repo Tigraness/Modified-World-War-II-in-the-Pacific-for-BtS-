@@ -132,7 +132,7 @@ WW2_GIFT_NEVER_CITIES = 17,63;26,58;34,43;34,72;35,36;44,83;46,73;49,55;49,73;55
 # Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded).
 WW2_GIFT_CHINA_CITIES = 29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,88;52,95;50,82;37,81;51,86
 
-# India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded.
+# India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Imphal, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded.
 WW2_GIFT_INDIA_CITIES = 3,59;6,53;6,70;6,64;11,67;9,55;12,60;21,67;23,68;22,53
 
 # WWII in the Pacific+ (Tigranes, build 13): Fortifications floor. Bombardment cannot lower a city's building defense (Fortifications, palaces) below this percentage of its full value: +50% keeps at least +25%. The city still uses the higher of building and culture defense; culture defense can still be bombed to zero.
@@ -465,7 +465,7 @@ WW2_AI_CHINA_BURMA_KEEP = 4
 WW2_AI_CHINA_BURMA_BASE = 34,67
 WW2_AI_CHINA_BURMA_CITY_1 = 27,66
 
-# WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Weipa: Port Moresby, Lae, Wewak, Hollandia
+# WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Horn Island: Port Moresby, Lae, Wewak, Hollandia
 WW2_AI_GUINEA_FIRST_TURN = 24
 WW2_AI_GUINEA_RANGE = 24
 WW2_AI_GUINEA_TROOPS = 6
