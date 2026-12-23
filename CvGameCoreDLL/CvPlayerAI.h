@@ -144,6 +144,7 @@ public:
 	CvCity* AI_ww2USHub() const;	// Pearl Harbor while the AI US holds it, else NULL (hub rules off)
 	bool AI_ww2IsUSMainland(const CvCity* pCity) const;	// an AI US city on the capital's landmass, hub on
 	int AI_ww2USTransportRole(const CvUnit* pUnit) const;	// 0 none, 1 shuttle (mainland <-> hub), 2 front (based at the hub), 3 forward shuttle (hub <-> front port, build 28)
+	bool AI_ww2USWaitsForFirst(const CvUnit* pUnit) const; // build 32
 	bool AI_ww2USIsShuttle(const CvUnit* pUnit) const;
 	bool AI_ww2IsBeachheadShip(const CvUnit* pUnit) const;	// build 30: one of the up to 3 transports on beachhead duty (AI, not the US or Japan)
 	CvCity* AI_ww2BeachheadPort(const CvUnit* pShip, CvWString& szFront) const;	// build 30: best own port on a land front in reach, NULL if none	// build 28: role 1 or 3, never in a strike or a task force
@@ -530,6 +531,7 @@ protected:
 	mutable int m_iWW2ShuttleTurn;	// build 27d: the Liberty ships on shuttle duty, recounted once a turn; not saved
 	mutable std::vector<int> m_aiWW2ShuttleLiberty;
 	mutable std::vector<int> m_aiWW2ForwardLiberty;
+	mutable std::vector<int> m_aiWW2FirstLiberty;	// build 32: kept free for the first task force target; not saved
 	mutable int m_iWW2BeachheadTurn;	// build 30: the transports on beachhead duty, recounted once a turn; not saved
 	mutable std::vector<int> m_aiWW2BeachheadShips;	// build 28: the Liberty ships on the forward shuttle; not saved
 	mutable int m_iStrategyHashCacheTurn;

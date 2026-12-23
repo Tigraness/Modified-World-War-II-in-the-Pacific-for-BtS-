@@ -1039,6 +1039,11 @@
 		<DefineName>WW2_AI_US_FIRST_LIBERTY_UNTIL</DefineName>
 		<iDefineIntVal>48</iDefineIntVal>
 	</Define>
+	<!-- build 32: they are also kept before this turn while no enemy has ever held the city (28 = Early Mar 1942; Japan usually takes Guadalcanal on turn 23). 0 = only once an enemy holds it. -->
+	<Define>
+		<DefineName>WW2_AI_US_FIRST_LIBERTY_BEFORE</DefineName>
+		<iDefineIntVal>28</iDefineIntVal>
+	</Define>
 	<!-- build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off. -->
 	<Define>
 		<DefineName>WW2_AI_US_ASSAULT_LIBERTY</DefineName>

@@ -6096,6 +6096,8 @@ static bool ww2USNeedsAssaultShips(const CvPlayerAI& kPlayer)
 // free warships but no free transport, because the first five Liberty ships all became shuttles. The rule holds while an enemy
 // has the city, less the transports already in the task force formed for it, and ends when that force has sailed or on
 // turn WW2_AI_US_FIRST_LIBERTY_UNTIL.
+// The ships are also kept before that, from the first turn to WW2_AI_US_FIRST_LIBERTY_BEFORE, while no enemy has ever held
+// the city: Japan took Guadalcanal on turn 23, a turn after both had left for San Francisco empty (game of 23 Dec).
 static int ww2USFirstTargetShips(const CvPlayerAI& kPlayer)
 {
 	int iWanted = GC.getDefineINT("WW2_AI_US_FIRST_LIBERTY");
@@ -6117,7 +6119,35 @@ static int ww2USFirstTargetShips(const CvPlayerAI& kPlayer)
 			bEnemyHolds = (pCity->plot()->isRevealed(kPlayer.getTeam(), false) && ww2USFirstTarget(kPlayer, ww2PlotIndex(pCity->plot())) >= 0);
 		}
 	}
-	if (!bEnemyHolds)
+	bool bNotYetTaken = false;
+	if (!bEnemyHolds && GC.getGameINLINE().getGameTurn() < GC.getDefineINT("WW2_AI_US_FIRST_LIBERTY_BEFORE"))
+	{
+		for (int iP = 0; iP < MAX_CIV_PLAYERS && !bNotYetTaken; iP++)
+		{
+			CvPlayer& kHolder = GET_PLAYER((PlayerTypes)iP);
+			if (!kHolder.isAlive() || atWar(kHolder.getTeam(), kPlayer.getTeam()))
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pCity = kHolder.firstCity(&iLoop); pCity != NULL && !bNotYetTaken; pCity = kHolder.nextCity(&iLoop))
+			{
+				if (ww2USFirstTarget(kPlayer, ww2PlotIndex(pCity->plot())) < 0)
+				{
+					continue;
+				}
+				bNotYetTaken = true;
+				for (int iE = 0; iE < MAX_CIV_PLAYERS; iE++)
+				{
+					if (pCity->isEverOwned((PlayerTypes)iE) && atWar(GET_PLAYER((PlayerTypes)iE).getTeam(), kPlayer.getTeam()))
+					{
+						bNotYetTaken = false; // taken and won back: done
+					}
+				}
+			}
+		}
+	}
+	if (!bEnemyHolds && !bNotYetTaken)
 	{
 		return 0;
 	}
@@ -6188,6 +6218,7 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 		// build 32: the oldest ones (the two that start at Pearl Harbor) stay free for Guadalcanal, so a new ship never
 		// takes their place; the shuttle counts below see only the rest
 		int iFirst = std::min((int)aiLiberty.size(), ww2USFirstTargetShips(*this));
+		m_aiWW2FirstLiberty.assign(aiLiberty.begin(), aiLiberty.begin() + iFirst); // they wait at the hub (AI_ww2USShuttleMove)
 		if (iFirst > 0)
 		{
 			CvString szLine;
@@ -6272,6 +6303,13 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 	return 2;
 }
 
+// build 32: a Liberty ship kept free for the first task force target; it waits at the hub until that task force takes it
+bool CvPlayerAI::AI_ww2USWaitsForFirst(const CvUnit* pUnit) const
+{
+	return AI_ww2USTransportRole(pUnit) == 2
+		&& std::find(m_aiWW2FirstLiberty.begin(), m_aiWW2FirstLiberty.end(), pUnit->getID()) != m_aiWW2FirstLiberty.end();
+}
+
 bool CvPlayerAI::AI_ww2USIsShuttle(const CvUnit* pUnit) const
 {
 	int iRole = AI_ww2USTransportRole(pUnit);
@@ -6342,6 +6380,19 @@ bool CvUnitAI::AI_ww2USShuttleMove()
 	if (iRole == 3)
 	{
 		return AI_ww2USForwardShuttleMove(); // build 28
+	}
+	if (iRole == 2 && kPlayer.AI_ww2USWaitsForFirst(this))
+	{
+		// build 32: kept free for Guadalcanal, it waits at the hub instead of sailing off alone on other work
+		CvCity* pWaitPort = kPlayer.AI_ww2USHub();
+		if (!atPlot(pWaitPort->plot()) && generatePath(pWaitPort->plot(), 0, true))
+		{
+			ww2ShuttleLog(this, "kept for the first target, heads for", pWaitPort, getCargo());
+			getGroup()->pushMission(MISSION_MOVE_TO, pWaitPort->getX_INLINE(), pWaitPort->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
 	}
 	if (iRole != 1)
 	{
