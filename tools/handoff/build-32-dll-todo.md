@@ -19,8 +19,13 @@ Merged here on 23 Dec 2026, Python, text and map live at once, the DLL parts onl
   NEEDS THE DLL.
 - **Only the first victory counts** (PR 44, no DLL). Check: no second victory screen after "one more turn".
 
+- **A save of a won game asks "one more turn?" again, and in PBEM the victory is tested before the turn is sent on** (patch
+  from the project files, Tigran said yes). NEEDS THE DLL. Checks: the T187 final save of 23 Dec asks the question when
+  loaded, and yes lets the turns run on; the full autorun stops at the first victory and its final save asks the same.
+
+A trial compile of all this on 23 Dec 2026 gave 0 errors and 0 warnings. It is not installed.
+
 Not here yet:
-- A save from a won game asks "one more turn?" again, plus the PBEM order at the 1950 victory: waits for Tigran's yes. DLL.
 - Yamamoto on his flagships: still being written. DLL.
 
 ## Installed 23 Dec 2026, to check in the next games
