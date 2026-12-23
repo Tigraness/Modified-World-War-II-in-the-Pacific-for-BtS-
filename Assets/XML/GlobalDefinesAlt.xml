@@ -1834,4 +1834,21 @@
 		<DefineName>WW2_AI_FISSION_EMERGENCY</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): spies of computer nations: guards kept for good; most spies a nation trains for attacks; submarines that may carry spies; 1 = spies in an Air Transport city jump to any enemy city, 0 = off -->
+	<Define>
+		<DefineName>WW2_AI_SPY_GUARDS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_SPY_MAX</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_SPY_FERRIES</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_SPY_FLIGHTS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

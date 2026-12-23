@@ -817,3 +817,9 @@ WW2_AI_RADIATION_KEEP_DEFENDERS = 2
 
 # WWII in the Pacific+ (Tigranes, build 32): 1 = a computer nation with a radioactive city drops its research and goes straight for Fission, which workers need to clear the fallout. 0 switches it off.
 WW2_AI_FISSION_EMERGENCY = 1
+
+# WWII in the Pacific+ (Tigranes, build 32): spies of computer nations: guards kept for good; most spies a nation trains for attacks; submarines that may carry spies; 1 = spies in an Air Transport city jump to any enemy city, 0 = off
+WW2_AI_SPY_GUARDS = 2
+WW2_AI_SPY_MAX = 8
+WW2_AI_SPY_FERRIES = 2
+WW2_AI_SPY_FLIGHTS = 1

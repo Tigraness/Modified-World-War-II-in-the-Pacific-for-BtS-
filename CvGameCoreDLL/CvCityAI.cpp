@@ -2275,12 +2275,20 @@ void CvCityAI::AI_chooseProduction()
 	int iNumSpies = (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_SPY));
 	int iNeededSpies = iNumCitiesInArea / 3;
 	iNeededSpies += isCapital() ? 1 : 0;
+	if (!isHuman())
+	{
+		iNeededSpies = ww2NeededSpies(this, iNumCitiesInArea); // build 32: only where they can reach an enemy, plus guards
+	}
 	if (iNumSpies < iNeededSpies)
 	{
 		if (GC.getGameINLINE().getSorenRandNum(100, "AI Train Spy") < 5 + 50 / (1 + iNumSpies))
 		{
 			if (AI_chooseUnit(UNITAI_SPY))
 			{
+				if (!isHuman()) // build 32
+				{
+					gDLL->logMsg("WW2_Spies.log", CvString::format("turn %d | player %d | %S trains a spy\n", GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), getName().GetCString()).GetCString());
+				}
 				return;
 			}
 		}

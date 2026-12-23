@@ -17,6 +17,7 @@
 | File | What it does |
 |---|---|
 | `CvWW2TaskForce.cpp` | AI task forces, Kido Butai, Yamato, Midway; the plan is in the comment at the top |
+| `CvWW2Spies.cpp` | AI spies: how many, guard posts, submarine ferries, Air Transport flights (build 32) |
 | `CvUnit.cpp` | Bombing missions, bombard, mines, forts, Fukkaku, supply, one-shot sinking |
 | `CvUnitAI.cpp` | What single units do: transports, airlifts, shuttles, raiders |
 | `CvPlayerAI.cpp` | Targets, research, production, diplomacy, Doolittle, land campaigns |
@@ -32,5 +33,5 @@
 ## Logs (`My Games\Beyond the Sword\Logs`, logging on in the ini)
 Start with the run's `summary.md`. Then: `WW2_TaskForce` (fleets, Midway), `WW2_JapanOpening` (Manila, opening),
 `WW2_LandCampaign` (Burma, New Guinea), `WW2_Transports`, `WW2_Airlifts`, `WW2_Captures`, `WW2_Objectives` (victory
-cities by turn), `WW2_Nuclear`, `WW2_Doolittle`, `WW2_Diplomacy`, `WW2_Paranoid` (Stalin), `WW2_Raiders`, `WW2_Mines`,
+cities by turn), `WW2_Nuclear`, `WW2_Doolittle`, `WW2_Diplomacy`, `WW2_Paranoid` (Stalin), `WW2_Raiders`, `WW2_Spies`, `WW2_Mines`,
 `WW2_Fukkaku`, `WW2_MacArthur`, `WW2_IdleStacks`, `WW2_Loops` (loop guard), `PythonDbg` (events, economy, surrender, game over).

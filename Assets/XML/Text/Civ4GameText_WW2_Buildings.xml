@@ -94,7 +94,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AIR_TRANSPORT_STRATEGY</Tag>
-		<English>A world wonder that cannot be built: only five exist, placed on the scenario map at Omsk, Dinjan, Tokyo, San Francisco and Weipa. It is the only building that allows airlifts (one unit per turn) and adds room for one aircraft. Infantry, guns and tanks that start their turn in the city can also paradrop, like paratroopers, to any tile in sight within range, but not into an enemy city or onto an enemy unit. Enemy fighters on intercept duty near the landing tile attack every jump, so win the air first. It cannot be bombed or sabotaged, and a captured Air Transport changes hands with the city. The computer airlifts units from these cities to wherever they are needed.</English>
+		<English>A world wonder that cannot be built: only five exist, placed on the scenario map at Omsk, Dinjan, Tokyo, San Francisco and Weipa. It is the only building that allows airlifts (one unit per turn) and adds room for one aircraft. Infantry, guns and tanks that start their turn in the city can also paradrop, like paratroopers, to any tile in sight within range, but not into an enemy city or onto an enemy unit. Enemy fighters on intercept duty near the landing tile attack every jump, so win the air first. It cannot be bombed or sabotaged, and a captured Air Transport changes hands with the city. The computer airlifts units from these cities to wherever they are needed. A computer nation's Spy in one of these cities can also jump at once to any enemy city on the map; players' Spies cannot.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_AIR_TRANSPORT_DROP_HELP</Tag>
