@@ -8,6 +8,7 @@
 | `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime |
 | `CvGameUtils.py` | Score (victory cities), hover texts |
 | `WW2Unrest.py` | 1 unhappy face for some turns, then given back (Myitkyina quest); called from `WW2Surrender.onBeginPlayerTurn` |
+| `WW2Console.py` | Short console commands for Tigran: `more()`, `find("name")`. Add new ones here, in `install()` and `__all__` |
 | `WW2CityClaims.py` | Forts and radar stations follow a city handed over by Python |
 | `UnitNames.py`, `CivSpecificNameUtils.py` | Historical names |
 | `CvMainInterface.py`, `CvTechChooser.py`, `WW2TechIcons.py` | Screens |
