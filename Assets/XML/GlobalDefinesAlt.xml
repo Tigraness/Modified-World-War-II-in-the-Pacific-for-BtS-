@@ -1776,6 +1776,11 @@
 		<DefineName>WW2_AI_JUNGLE_MAX_GAP</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): an AI plane in a jungle Fort that is down this percent of full health or more flies to a city in range to recover -->
+	<Define>
+		<DefineName>WW2_AI_SICK_PLANE_DAMAGE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 32): radiation. Percent of full health that every unit with strength in a city with fallout loses each turn -->
 	<Define>
 		<DefineName>WW2_RADIATION_DAMAGE</DefineName>

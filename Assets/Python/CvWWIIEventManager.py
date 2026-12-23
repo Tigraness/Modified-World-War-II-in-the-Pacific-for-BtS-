@@ -2634,7 +2634,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iPlayer = lOwners[0]
 			pGarrison = gc.getPlayer(iPlayer).initUnit(gc.getInfoTypeForString("UNIT_MACHINE_GUN"), 73, 41, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
 		pGarrison.setName("Manus Base Garrison")
-		pGarrison.setHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC1"), True) # Tigran: "give that Garrison medic one so it won't die" (malaria takes 10% a turn in jungle)
 		pGarrison.finishMoves()
 		if not gc.getPlayer(iPlayer).isHuman():
 			pGarrison.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there, see ww2CBIMarch
@@ -2643,17 +2642,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# only its owner is told which city it left
 		if szFrom != "" and gc.getPlayer(iPlayer).isHuman():
 			CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_MANUS_FROM", (szFrom,)), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_YELLOW")), 73, 41, True, True)
-
-	def ww2ManusMalaria(self):
-		'Build 32 (Tigran, 23 Dec 2026: "dedicated Garrison should not die there"). Malaria takes 10 of 100 hit points when the owner\'s next turn starts (CvUnit::doTurn), and healing comes after it, or not at all while the Fort is cut off. So at the end of every nation\'s turn the Manus Base Garrison, while it is on Manus, keeps at least 1 hit point more than malaria can take. Combat can still kill it. After every nation, because an enemy may hurt it between its owner\'s turns. Cost: the units on one tile.'
-		pPlot = gc.getMap().plot(73, 41)
-		if pPlot.getNumUnits() == 0 or pPlot.getFeatureType() < 0:
-			return
-		iMost = 99 - gc.getFeatureInfo(pPlot.getFeatureType()).getTurnDamage()
-		for j in range(pPlot.getNumUnits()):
-			unit = pPlot.getUnit(j)
-			if unit.getNameNoDesc() == "Manus Base Garrison" and unit.getDamage() > iMost and unit.getDamage() < 100:
-				unit.setDamage(iMost, PlayerTypes.NO_PLAYER)
 
 	def ww2SpareGarrisons(self, iPlayer):
 		'Build 32: the nation\'s unnamed Garrisons, at most half damaged, in cities that keep at least 2 other land defenders and have no enemy unit within 2 tiles.'
@@ -3156,12 +3144,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			except:
 				import traceback
 				traceback.print_exc()
-		# build 32: disease never kills the Manus Base Garrison
-		try:
-			self.ww2ManusMalaria()
-		except:
-			import traceback
-			traceback.print_exc()
 		try:
 			WW2Surrender.onEndPlayerTurn(iGameTurn, iPlayer)
 		except:
