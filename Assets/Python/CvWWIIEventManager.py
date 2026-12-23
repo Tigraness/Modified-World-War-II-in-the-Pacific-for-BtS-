@@ -327,6 +327,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlot.setOwner(0)
 
 		self.ww2RuijinStart()
+		self.ww2KengtungStart()
 
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
@@ -3066,6 +3067,31 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlot.setScriptData(pPlot.getScriptData() + "<WW2_ONCE_CPP>")
 		CvUtil.pyPrint("WW2: Ruijin starts with KMT culture %d percent, CPP %d percent" % (pPlot.calculateCulturePercent(3), pPlot.calculateCulturePercent(7)))
 
+	def ww2KengtungStart(self):
+		'Build 32 (Tigran, 23 Dec 2026: "Thai were supposed to capture it on Turn one"): Kengtung (30,64) starts empty with the Thai Phayap Army next to it, but Britain rushed a Garrison there before Thailand moved, even with 200 gold, because a computer nation gets its income before its cities buy. The city now starts with 1 turn of resistance: a city in resistance can neither rush, draft nor produce, whatever the gold. The game counts it down at the end of the British turn, so it is over before Thailand moves.'
+		pPlot = gc.getMap().plot(30, 64)
+		if gc.getGame().getGameTurn() < 23 and pPlot.isCity() and pPlot.getOwner() == 2:
+			pPlot.getPlotCity().setOccupationTimer(1)
+			CvUtil.pyPrint("WW2: Kengtung starts with 1 turn of resistance, no rushed Garrison on turn one")
+
+	def ww2KengtungFalls(self):
+		'Build 32: the safety net of ww2KengtungStart. A computer Thailand normally walks into empty Kengtung by itself on turn 22. If it has not by the end of its turn, the Phayap Army marches in here. Nothing happens if anyone defends the city, or if Thailand is human.'
+		pPlot = gc.getMap().plot(30, 64)
+		pThai = gc.getPlayer(8)
+		if pThai.isHuman() or not pPlot.isCity() or pPlot.getOwner() != 2 or pPlot.getNumUnits() > 0:
+			return
+		if not gc.getTeam(pThai.getTeam()).isAtWar(gc.getPlayer(2).getTeam()):
+			return
+		for iX in range(28, 33):
+			for iY in range(62, 67):
+				pLoop = gc.getMap().plot(iX, iY)
+				for i in range(pLoop.getNumUnits()):
+					unit = pLoop.getUnit(i)
+					if unit.getOwner() == 8 and unit.getNameKey() == "Phayap Army":
+						unit.setXY(30, 64, false, true, true)
+						CvUtil.pyPrint("WW2 turn 22: the Phayap Army marched into empty Kengtung")
+						return
+
 	def ww2RuijinReturns(self, iNewOwner, pCity):
 		'Build 32: the first time Communist China gets the city tagged by ww2RuijinStart, everyone reads that the Red Army is back. A message only; the tag then goes.'
 		pPlot = pCity.plot()
@@ -3241,6 +3267,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlayer.changeAnarchyTurns(1)
 			CvUtil.pyPrint("WW2 turn %d: player %d (AI) changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtEnd[iPlayer] = pPlayer.getRevolutionTimer()
+		# build 32: Kengtung falls to Thailand on turn 22
+		if iPlayer == 8 and iGameTurn == 22:
+			self.ww2KengtungFalls()
 		# build 30: Chinese cities the Soviets take go to the PRC at the end of the Soviet turn
 		if iPlayer == 5:
 			self.ww2SovietHandover(iGameTurn)
