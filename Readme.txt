@@ -7,7 +7,7 @@ Credits
 - Tigranes: lead developer of WWII in the Pacific+, rules, maps and testing
 - Claude (Anthropic's AI): co-developer; new rules, the rebuilt game DLL and its cloud build
 - Dale: author of Dale's Combat Mod (DCM). DCM 2.6 is the base of the new DLL, and its air bombing missions and ranged bombardment are Dale's work
-- Chuggi: Asian Worker (Modern) model, used for Chinese, Siamese and Korean workers (build 12)
+- Chuggi: Asian Worker (Modern) model, used for Chinese, Thai and Korean workers (build 12)
 - CrossRFC: Morale Directorate building model (east_admiralty), from his Dawn of Civilization Cross Overhaul mod (build 30)
 - Kathy and merijn_v1: Channel Tunnel model (Kathy's original, improved by merijn_v1), via Leoreth's Dawn of Civilization; used for the Tunnel Complex (build 30)
 - Leoreth: Dawn of Civilization, the source of the rubber resource art, the Channel Tunnel model, the plague effect files (whose original author DoC does not name; their node names point to Fall from Heaven II) and the unit upgrade rule (builds 13 and 30)
