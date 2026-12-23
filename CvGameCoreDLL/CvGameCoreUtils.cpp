@@ -1055,7 +1055,17 @@ static void ww2MacArthurLostAtSea(CvUnit* pMac, PlayerTypes eKiller)
 	{
 		kOwner.changeExtraHappiness(-iUnhappy);
 	}
-	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_LOST"), "AS2D_DEATH", pMac->getX_INLINE(), pMac->getY_INLINE(), true);
+	// build 32 (Tigran, 23 Dec 2026): a proper event with his photograph and the penalty for every human player, in place
+	// of the plain popup; the message still goes to everyone
+	EventTriggerTypes eTrigger = (EventTriggerTypes)GC.getInfoTypeForString("EVENTTRIGGER_MACARTHUR_DEAD", true);
+	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_LOST"), "AS2D_DEATH", pMac->getX_INLINE(), pMac->getY_INLINE(), eTrigger == NO_EVENTTRIGGER);
+	for (int iP = 0; iP < MAX_CIV_PLAYERS && eTrigger != NO_EVENTTRIGGER; iP++)
+	{
+		if (GET_PLAYER((PlayerTypes)iP).isAlive() && GET_PLAYER((PlayerTypes)iP).isHuman())
+		{
+			GET_PLAYER((PlayerTypes)iP).trigger(eTrigger);
+		}
+	}
 }
 
 // Called first thing in CvUnit::kill for him. True: he was moved to safety and must not die.
