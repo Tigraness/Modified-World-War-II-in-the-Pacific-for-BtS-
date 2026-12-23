@@ -72194,7 +72194,7 @@ BeginPlot
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_STUART, UnitOwner=2
+		UnitType=UNIT_BRITISH_STUART, UnitOwner=2
 		UnitName=3rd Australian Tank Corps
 		Damage=0
 		Level=1, Experience=1
