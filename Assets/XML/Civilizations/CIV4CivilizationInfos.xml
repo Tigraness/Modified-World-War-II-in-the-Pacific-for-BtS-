@@ -1594,9 +1594,9 @@
 		</CivilizationInfo>
 		<CivilizationInfo>
 			<Type>CIVILIZATION_KHMER</Type>
-			<Description>Kingdom of Siam</Description>
-			<ShortDescription>Siam</ShortDescription>
-			<Adjective>Siamese</Adjective>
+			<Description>Kingdom of Thailand</Description>
+			<ShortDescription>Thailand</ShortDescription>
+			<Adjective>Thai</Adjective>
 			<Civilopedia>TXT_KEY_CIVILIZATION_SIAM_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_MIDDLE_BLUE</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_KHMER</ArtDefineTag>

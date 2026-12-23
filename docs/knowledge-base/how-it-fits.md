@@ -29,7 +29,7 @@ gives the team The Atomic Bomb tech. Bombs are built only in the city with the A
 Allied, Axis, Neutral and Comintern (each opens civics), Divine Wind (Kamikaze, Banzai, Fanaticism, Fukkaku), The Atomic Bomb.
 
 ## Civics that matter most
-Militarism (Axis tech, Japan and Siam): -25% gold, population rush, double upgrade cost. Democracy: gold rush.
+Militarism (Axis tech, Japan and Thailand): -25% gold, population rush, double upgrade cost. Democracy: gold rush.
 Drafted Army: 4 drafts a turn. Guerrilla War and Communism: population rush. Modernization has no effect in the XML.
 
 ## Defense

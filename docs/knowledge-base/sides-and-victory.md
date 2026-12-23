@@ -11,8 +11,8 @@
 | 5 | USSR (Stalin) | 5 | neutral until August Storm, T109 |
 | 6 | India (Gandhi) | 6 | no cities until independence (T159); neutral |
 | 7 | Communist China | 7 | starts with Yenan |
-| 8 | Siam (Phibunsongkhram) | 8 | Japan's vassal |
-| 9 | Vichy France (Petain) | 9 | Hanoi, Hue, Saigon, Phnom-Penh, Vientiane; Japan's vassal until T100, then at war with Japan and Siam and at peace with the Allies (build 32) |
+| 8 | Thailand (Phibunsongkhram) | 8 | Japan's vassal |
+| 9 | Vichy France (Petain) | 9 | Hanoi, Hue, Saigon, Phnom-Penh, Vientiane; Japan's vassal until T100, then at war with Japan and Thailand and at peace with the Allies (build 32) |
 | 18 | Tibet (barbarians) | | Lhasa |
 
 Wars and peaces at the start are permanent. City counts, sizes and units: `data/map.txt`.
@@ -24,7 +24,7 @@ T22 Early Dec 1941 (start), T48 Jan 1943, T72 Jan 1944, T96 Jan 1945, T100 Vichy
 ## Victory
 20 victory cities (list and coordinates in `CvWWIIEventManager.py`, tObjectivesList): Calcutta, Rangoon, Singapore,
 Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney,
-Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Siam counts for Japan, and so does Vichy France until T100 (then for the Allies; `WW2Vichy.py`); both Chinas and the USSR count for the Allies.
+Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Thailand counts for Japan, and so does Vichy France until T100 (then for the Allies; `WW2Vichy.py`); both Chinas and the USSR count for the Allies.
 1. **Conquest**: one side holds all 20.
 2. **Japanese surrender**: the Allies win. It is reported as VICTORY_DOMINATION, because the event calls `setWinner(1, 3)`.
    Real domination is off: the map enables only the time victory.

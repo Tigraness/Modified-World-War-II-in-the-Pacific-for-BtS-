@@ -620,9 +620,9 @@ BeginPlayer
 	Team=8
 	LeaderType=LEADER_SURYAVARMAN
 	LeaderName=Luang Phibunsongkhram
-	CivDesc=Kingdom of Siam
-	CivShortDesc=Siam
-	CivAdjective=Siamese
+	CivDesc=Kingdom of Thailand
+	CivShortDesc=Thailand
+	CivAdjective=Thai
 	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Siam.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_KHMER
