@@ -1193,22 +1193,6 @@ BeginPlot
 	x=0,y=75
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_BRITISH_INFANTRY_2, UnitOwner=2
-		UnitName=Chindits
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_MARCH
-		PromotionType=PROMOTION_COMMANDO
-		PromotionType=PROMOTION_WOODSMAN1
-		PromotionType=PROMOTION_WOODSMAN2
-		PromotionType=PROMOTION_WOODSMAN3
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_DRILL2
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot

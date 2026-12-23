@@ -36,6 +36,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 ### Early March 1942 (turn 28)
 - **Britain: Cruisers HMS Caradoc, Gambia and Dorsetshire**: Three cruisers and a destroyer. China receives an Artillery at Dinjan.
 - **Britain: Australian divisions recalled**: The 6th Australian Division (ANZAC Infantry '40) lands at Trincomalee (or Delhi if Ceylon is lost) and the 7th Australian Division at Perth (or Alice Springs). China receives a Garrison at Dinjan.
+- **Britain: Orde Wingate and the Chindits**: Orde Wingate is summoned to India to organize the Chindits, a British Infantry '43 with March, Commando and Woodsman I, II and III. They form at Kanpur (or Delhi, Indore, Calcutta or Imphal, the first of them in Commonwealth hands).
 
 ### Late March 1942 (turn 29)
 - **Britain: The old dreadnoughts**: Five Queen Elizabeth-class battleships (HMS Revenge, Resolution, Ramillies, Royal Sovereign and Valiant) and the cruiser HMS Devonshire. China receives an Artillery at Dinjan.

@@ -1274,6 +1274,14 @@
 		<Spanish>Mandalay has fallen and the Burma Road is cut. Myitkyina, the railhead and airfield of northern Burma, surrenders to Japan. The Allies will have to fight their way back.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_CHINDITS_FORMED</Tag>
+		<English>Orde Wingate has been summoned to India to organize the Chindits, a force for long-range raids behind Japanese lines in Burma!</English>
+		<French>Orde Wingate has been summoned to India to organize the Chindits, a force for long-range raids behind Japanese lines in Burma!</French>
+		<German>Orde Wingate has been summoned to India to organize the Chindits, a force for long-range raids behind Japanese lines in Burma!</German>
+		<Italian>Orde Wingate has been summoned to India to organize the Chindits, a force for long-range raids behind Japanese lines in Burma!</Italian>
+		<Spanish>Orde Wingate has been summoned to India to organize the Chindits, a force for long-range raids behind Japanese lines in Burma!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_MARAUDERS_ARRIVED</Tag>
 		<English>Merrill's Marauders have arrived in the CBI Theater!</English>
 		<French>Merrill's Marauders have arrived in the CBI Theater!</French>
