@@ -6905,7 +6905,7 @@ def applyAugustStorm(argsList):
 	# and Hsinking (the main blow); 2nd Far Eastern Front across the Amur; 1st Far Eastern Front from Primorye.
 	player = gc.getPlayer(5)
 	lFronts = (
-		((44, 93), (('UNIT_T34', 4, 17), ('UNIT_IS_2', 2, 10), ('UNIT_RED_INFANTRY_3', 16, 10), ('UNIT_MOBILE_ARTILLERY', 3, 10), ('UNIT_PE2', 2, 10), ('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # Transbaikal, east of Barun Urt
+		((44, 93), (('UNIT_T34', 4, 17), ('UNIT_IS_2', 2, 10), ('UNIT_RED_INFANTRY_3', 16, 10), ('UNIT_MOBILE_ARTILLERY', 3, 10), ('UNIT_PE2', 2, 10), ('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # Transbaikal, east of Choibalsan
 		((52, 97), (('UNIT_RED_INFANTRY_3', 8, 10), ('UNIT_MOBILE_ARTILLERY', 1, 10))), # 2nd Far Eastern, on the Amur north of Heihe
 		((52, 100), (('UNIT_LA7', 1, 10), ('UNIT_YAK9', 1, 10))), # 2nd Far Eastern air, by Blagoveshchensk
 		((60, 87), (('UNIT_PE2', 2, 10), ('UNIT_LA7', 2, 10), ('UNIT_YAK9', 2, 10), ('UNIT_IS_2', 2, 10))), # 1st Far Eastern, Vladivostok
@@ -7429,11 +7429,11 @@ WW2_LEDO_UNREST_TURNS = 10
 # America's Seabees in the Allied reward stand for the Army engineers who built the road (Tigran, 22 Dec 2026). The 45th
 # Engineer General Service Regiment, an African American unit, was one of the first two on it, in December 1942
 WW2_LEDO_ENGINEERS = "45th Engineer Regiment (Ledo Road)"
-# where the Allied units appear: Dinjan (Nationalist China's), Cherrapunji, Calcutta
+# where the Allied units appear: Dinjan (Nationalist China's), Imphal, Calcutta
 WW2_LEDO_ALLIED_PLOTS = ((23,68), (21,67), (17,63))
 # Mandalay, else Myitkyina
 WW2_LEDO_JAPAN_PLOTS = ((27,63), (27,66))
-# the cities of Quit India: Delhi, Indore, Bombay, Bangalore, Madras, Visakhapatnam, Kanpur, Calcutta, Cherrapunji
+# the cities of Quit India: Delhi, Indore, Bombay, Bangalore, Madras, Visakhapatnam, Kanpur, Calcutta, Imphal
 WW2_LEDO_INDIA = ((6,70), (6,64), (3,59), (6,53), (9,55), (12,60), (11,67), (17,63), (21,67))
 # the landmass of Tokyo: Tokyo, Osaka, Hiroshima, Nagasaki, Sendai, Hakodate, Sapporo, Kushiro
 WW2_LEDO_HOME_ISLANDS = ((66,78), (63,76), (59,77), (57,75), (68,82), (67,86), (68,88), (71,87))
@@ -7566,7 +7566,7 @@ def applyMyitkyinaDoneAllies(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 
-	# the Ledo Road: (22,67) already has a road to Cherrapunji and Dinjan; around the peak at (25,67) to Myitkyina
+	# the Ledo Road: (22,67) already has a road to Imphal and Dinjan; around the peak at (25,67) to Myitkyina
 	iRoad = gc.getInfoTypeForString("ROUTE_ROAD")
 	for (iX, iY) in ((23,67), (24,67), (25,66), (26,66)):
 		pPlot = gc.getMap().plot(iX, iY)
@@ -7907,7 +7907,7 @@ def applyBengal(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	gc.getMap().plot(17,63).getPlotCity().changeExtraHealth(-25) # Calcutta
-	gc.getMap().plot(21,67).getPlotCity().changeExtraHealth(-15) # Cherrapunji
+	gc.getMap().plot(21,67).getPlotCity().changeExtraHealth(-15) # Imphal
 	gc.getMap().plot(12,60).getPlotCity().changeExtraHealth(-15) # Visakhapatnam (build 15; Akyab dropped)
 
 
@@ -7940,7 +7940,7 @@ def applyQuitIndia(argsList):
 	gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(-15) # Visakhapatnam
 	gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(-15) # Kanpur
 	gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(-15) # Calcutta
-	gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(-10) # Cherrapunji
+	gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(-10) # Imphal
 
 	gc.getMap().plot(11,67).getPlotCity().setOccupationTimer(3) # Kanpur
 
@@ -8137,7 +8137,8 @@ def canTriggerJapaneseSurrender(argsList):
 	# Build 30: the conditions now live in WW2Surrender.surrenderChecks, which the console helper
 	# (import WW2Surrender as S; S.why()) prints one by one: turn 110 or later, no earlier refusal, Japan holds none
 	# of Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, Japan has 5 or
-	# fewer carriers and battleships, and the USA and Britain have built 2 or more atomic bombs
+	# fewer carriers and battleships, the USA and Britain have built 2 or more atomic bombs, and Japan has lost a
+	# city to the USSR (build 32)
 	return WW2Surrender.canSurrender()
 
 

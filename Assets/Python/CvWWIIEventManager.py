@@ -837,12 +837,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if unit.getNameKey() == "56 Hoheishidan":
 					unit.setXY(27, 63, false, true, true) # Mandalay
 					unit.finishMoves()
-			# Cebu
+			# Leyte
 			pPlot = CyMap().plot(47, 34) # Waingapoe
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
 				if unit.isNone(): continue
 				if unit.getNameKey() == "Kawaguchi Detachment":
-					unit.setXY(53, 53, false, true, true) # Cebu
+					unit.setXY(53, 53, false, true, true) # Leyte
 					unit.finishMoves()
 
 		# build 31: Myitkyina surrenders with Mandalay (AI Japan only; see the function)
@@ -911,7 +911,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
-			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Imphal
 
 		if iGameTurn == 47:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -922,7 +922,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
-			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Imphal
 
 		if iGameTurn == 51:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -933,7 +933,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
-			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Imphal
 
 		if iGameTurn == 55:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -944,7 +944,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
-			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Imphal
 
 		if iGameTurn == 59:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -955,7 +955,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
-			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Cherrapunji
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(1) # Imphal
 
 		if iGameTurn == 63:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
@@ -966,7 +966,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 			gc.getMap().plot(17,63).getPlotCity().changeExtraHappiness(2) # Calcutta
-			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Cherrapunji
+			gc.getMap().plot(21,67).getPlotCity().changeExtraHappiness(2) # Imphal
 
 		if iGameTurn == 67:
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(1) # Delhi
@@ -1108,7 +1108,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# handover above left every one of them with its old holder (the build 17 autorun: Britain kept
 		# all of them). A Fort or Radar Station of another nation now goes to India when an Indian city
 		# is its nearest city, at most 5 tiles away and strictly nearer than any other nation's city. A
-		# tie stays as it is (the Dhaka Fort, 2 tiles from both Calcutta and Cherrapunji, stays British).
+		# tie stays as it is (the Dhaka Fort, 2 tiles from both Calcutta and Imphal, stays British).
 		# Done before the units move, so troops standing in those Forts leave India too. One pass over
 		# the map; only Fort and Radar tiles do any work, against a list of city positions.
 		lClaimTypes = [gc.getInfoTypeForString("IMPROVEMENT_FORT"), gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION")]
@@ -2421,7 +2421,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			unit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)
 
 	def ww2CBIArrive(self, iUnit):
-		'Build 32 (Tigran, 22 Dec 2026: "Merrill\'s Marauders (5307th Composite Unit) is certainly the most famous American ground combat unit in the China-Burma-India (CBI) Theater"; "a simple yellow line announcing to all they have arrived is enough"; "Do the same work for MARS Task Force", "lets make them one unit but GI 45 instead"). One American unit at Myitkyina if its side holds it, else Dinjan, Cherrapunji or Calcutta. History: about 3,000 Marauders marched out of Ledo in late February 1944 and took the airfield of Myitkyina on 17 May; the MARS Task Force, built around their survivors, marched south from Myitkyina in November and December 1944 and reached the Burma Road on 17 January 1945.'
+		'Build 32 (Tigran, 22 Dec 2026: "Merrill\'s Marauders (5307th Composite Unit) is certainly the most famous American ground combat unit in the China-Burma-India (CBI) Theater"; "a simple yellow line announcing to all they have arrived is enough"; "Do the same work for MARS Task Force", "lets make them one unit but GI 45 instead"). One American unit at Myitkyina if its side holds it, else Dinjan, Imphal or Calcutta. History: about 3,000 Marauders marched out of Ledo in late February 1944 and took the airfield of Myitkyina on 17 May; the MARS Task Force, built around their survivors, marched south from Myitkyina in November and December 1944 and reached the Burma Road on 17 January 1945.'
 		(szName, szUnit, iLastTurn, lTowns, bOnlyIfEnemy, szKey) = self.lWW2CBIUnits[iUnit]
 		pUS = gc.getPlayer(1)
 		if not pUS.isAlive():
@@ -2434,7 +2434,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		pPlot = CvRandomEventInterface.ww2LedoPlot(1, lPlots)
 		# ww2LedoPlot falls back on the American capital, which is no use here
 		if pPlot is None or (pPlot.getX(), pPlot.getY()) not in lPlots:
-			CvUtil.pyPrint("WW2 CBI: Dinjan, Cherrapunji and Calcutta are all lost, %s does not come" % szName)
+			CvUtil.pyPrint("WW2 CBI: Dinjan, Imphal and Calcutta are all lost, %s does not come" % szName)
 			return
 		unit = pUS.initUnit(gc.getInfoTypeForString(szUnit), pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setName(szName)
@@ -2512,7 +2512,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return iBest
 
 	def ww2CBIShelters(self, unit):
-		'Build 32: Myitkyina, Dinjan, Cherrapunji and Calcutta while not in enemy hands, the nearest first, then Fort Hertz (28,68), which can only be reached around Myitkyina.'
+		'Build 32: Myitkyina, Dinjan, Imphal and Calcutta while not in enemy hands, the nearest first, then Fort Hertz (28,68), which can only be reached around Myitkyina.'
 		import CvRandomEventInterface
 		pTeam = gc.getTeam(gc.getPlayer(1).getTeam())
 		lCities = []
@@ -2586,7 +2586,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	lWW2BurmaGuns = ["5th Artillery Regiment", "4th Artillery Regiment", "12th Artillery Regiment"]
 
 	def ww2BurmaRoster(self, iGameTurn):
-		'Build 31 (Tigran, 22 Dec 2026: designate historically named KMT divisions with a couple of artillery to follow Stilwell; AI China only). The DLL (ww2IsBurmaRoster) knows the Burma army by these names. Names that no living unit bears go to EXISTING unnamed Chinese Infantry and guns, nearest to Kunming (34,67) first, within 10 tiles, in cities that keep at least 4 other defenders; no unit is given. All at once the first time, then one name a turn. The 200th Division, China\'s only motorized one, is the tank at Nanning and is never replaced. Cost: one pass over China\'s units a turn.'
+		'Build 31 (Tigran, 22 Dec 2026: designate historically named KMT divisions with a couple of artillery to follow Stilwell; AI China only). The DLL (ww2IsBurmaRoster) knows the Burma army by these names. Names that no living unit bears go to EXISTING unnamed Chinese Infantry and guns, nearest to Kunming (34,67) first, within 10 tiles, in cities that keep at least 4 other defenders; no unit is given. All at once the first time, then one name a turn. The 200th Division, China\'s only motorized one, is the tank at Kweilin and is never replaced. Cost: one pass over China\'s units a turn.'
 		pChina = gc.getPlayer(3)
 		lInfantry = [gc.getInfoTypeForString("UNIT_CHINESE_INFANTRY")]
 		iAttack = UnitAITypes.UNITAI_ATTACK
@@ -2852,9 +2852,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iNewOwner in (3, 5, 7) and bConquest:
 			self.ww2DropJapaneseManpower(iNewOwner, pCity)
 		self.ww2RuijinReturns(iNewOwner, pCity)
-		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings
+		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings.
+		# Build 32: the first city Japan loses to the USSR is remembered; Japan surrenders only after such a loss
 		try:
-			WW2Surrender.onCityAcquired(iNewOwner, pCity)
+			WW2Surrender.onCityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest)
 		except:
 			import traceback
 			traceback.print_exc()

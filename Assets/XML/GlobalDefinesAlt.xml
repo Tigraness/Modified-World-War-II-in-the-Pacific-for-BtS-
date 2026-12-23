@@ -276,9 +276,9 @@
 	<!-- Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded). -->
 	<Define>
 		<DefineName>WW2_GIFT_CHINA_CITIES</DefineName>
-		<DefineTextVal>29,71;39,71;25,73;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,67;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,88;52,95;50,82;37,81;51,86</DefineTextVal>
+		<DefineTextVal>29,71;39,71;25,75;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,66;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,88;52,95;50,82;37,81;51,86</DefineTextVal>
 	</Define>
-	<!-- India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Cherrapunji, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded. -->
+	<!-- India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Imphal, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded. -->
 	<Define>
 		<DefineName>WW2_GIFT_INDIA_CITIES</DefineName>
 		<DefineTextVal>3,59;6,53;6,70;6,64;11,67;9,55;12,60;21,67;23,68;22,53</DefineTextVal>
@@ -1012,7 +1012,7 @@
 		<DefineName>WW2_AI_CHINA_BURMA_CITY_1</DefineName>
 		<DefineTextVal>27,66</DefineTextVal>
 	</Define>
-	<!-- WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Weipa: Port Moresby, Lae, Wewak, Hollandia -->
+	<!-- WW2 build 31 (Tigranes): the computer Commonwealth's New Guinea campaign, fed from Horn Island: Port Moresby, Lae, Wewak, Hollandia -->
 	<Define>
 		<DefineName>WW2_AI_GUINEA_FIRST_TURN</DefineName>
 		<iDefineIntVal>24</iDefineIntVal>

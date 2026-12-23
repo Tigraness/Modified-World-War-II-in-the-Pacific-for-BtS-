@@ -17,7 +17,7 @@ Short on purpose. Numbers are in `data/`, full rules in "Complete List of New Fe
 - Carriers take only carrier planes (`SPECIALUNIT_CV_FIGHTER`): carrier fighters, dive and torpedo bombers, Jake.
   Land fighters, level bombers, patrol bombers and the Catalina fly from cities.
 - A city bases 2 planes, an Airbase adds 3, an Air Transport 1. Only the 5 Air Transport cities can airlift:
-  Omsk, Dinjan, Tokyo, San Francisco, Weipa.
+  Omsk, Dinjan, Tokyo, San Francisco, Horn Island.
 - Since build 30 planes upgrade along their lines, each nation into its own next model.
 
 ## Oil, Uranium and the bomb

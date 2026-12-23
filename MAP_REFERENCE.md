@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit efca2b3 (2026-12-23).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 62393a6 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -28,7 +28,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
 | Japan home islands (Kyushu, Honshu, Hokkaido as one landmass) | 61 | 57-71 | 73-90 | 8 |
-| Borneo | 59 | 38-47 | 39-48 | Ketapang, Sibu, Banjarmasin, Tarakan, Kudat |
+| Borneo | 59 | 38-47 | 39-48 | Ketapang, Sibu, Balikpapan, Tarakan, Kudat |
 | Sumatra | 35 | 25-34 | 38-47 | Medan, Padang, Palembang |
 | New Zealand (North Island only) | 19 | 98-103 | 0-8 | Auckland |
 | Celebes (Sulawesi) | 18 | 47-53 | 38-44 | Makassar |
@@ -38,7 +38,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | Mindanao | 11 | 50-54 | 48-51 | Davao |
 | Ceylon | 6 | 10-11 | 48-50 | Trincomalee |
 | Formosa (Taiwan) | 6 | 48-50 | 64-66 | Formosa |
-| Cebu / Visayas | 6 | 50-53 | 52-54 | Cebu |
+| Leyte / Visayas | 6 | 50-53 | 52-54 | Leyte |
 | New Britain | 6 | 75-79 | 37-40 | Rabaul |
 | Hainan | 4 | 38-39 | 60-61 | Hainan |
 | Ceram / Amboina | 4 | 56-58 | 38-39 | Amboina |
@@ -168,9 +168,9 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  78 ^^^^^^^^^nn#^nnnn#nnnn^nn##*#################n#n*,,..,#n#,,,,,nnn^*##,........................................................................................,nn###nn###n
  77 ^^^^n^^^^^^nnn^^^^nnnn^nnn###########*n###*#####,,...,##,,,*#n####n,,,........................................................................................,,#n*#n###n#
  76 ^^nnnn^^^^^^^nnnnnnnnnn^n#######*##n#n#######nn##,...,,,,,#,##,*#,,,...........................................................................................,,,#n######
- 75 nn###nn^^^^^^n^^^nnnnnnnn##n#####nnnnn#nn####n#n#,,.....,*nn,,,,,,...............................................................................................,,#######
+ 75 nn###nn^^^^^^n^^^nnnnnnnn*#n#####nnnnn#nn####n#n#,,.....,*nn,,,,,,...............................................................................................,,#######
  74 nn###n^^^^^nnnn^nnnnnnn^^n#^n###n#n#####nn########,.....,,#n,.....................................................................................................,#*n##*#
- 73 n#####n^^^^^^nnn^^*nnnn^n*##n################n*##*,......,#,,.....................................................................................................,,n#,###
+ 73 n#####n^^^^^^nnn^^*nnnn^n###n################n*##*,......,#,,.....................................................................................................,,n#,###
  72 n######nn^^^^^^nnnn^nnnn^n##nnn###*######*#######,,.....,,,,.......................................................................................................,##,,#n
  71 n#######nn^^^^^^^^^n^^^^^^n##*^n#nn####*,#####n#nn,.....,n,...............................................,,,......................................................,,n#,##
  70 n#####*##nn^n^^^^^^^^n^nn^^n##nn^nn##nn###*#n##nn#,....,,,,...............................................,*,,......................................................,,n,,#
@@ -307,7 +307,6 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Bethel | 119,115 | 1 |
 | Boise | 166,89 | 4 |
 | Bora Bora | 134,26 | 1 |
-| Cebu | 53,53 | 2 |
 | Davao | 53,49 | 4 |
 | Dutch Harbor | 113,101 | 1 |
 | Guam | 71,55 | 1 |
@@ -317,6 +316,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Juneau | 146,111 | 2 |
 | Kiska | 101,100 | 1 |
 | Las Vegas | 166,79 | 1 |
+| Leyte | 53,53 | 2 |
 | Los Angeles | 162,77 | 14 |
 | MANILA | 49,55 | 6 |
 | MIDWAY | 107,70 | 1 |
@@ -353,7 +353,6 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Calgary | 167,97 | 6 |
 | Canberra | 75,7 | 3 |
 | Canton Island | 113,38 | 1 |
-| Cherrapunji | 21,67 | 6 |
 | Darwin | 59,31 | 2 |
 | Delhi | 6,70 | 12 |
 | Edmonton | 168,101 | 5 |
@@ -363,6 +362,8 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Geraldton | 44,15 | 2 |
 | GUADALCANAL | 87,34 | 2 |
 | Hong Kong | 43,64 | 14 |
+| Horn Island | 69,30 | 1 |
+| Imphal | 21,67 | 6 |
 | Indore | 6,64 | 8 |
 | Kanpur | 11,67 | 11 |
 | Kengtung | 30,64 | 3 |
@@ -390,39 +391,38 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Trincomalee | 11,49 | 7 |
 | Vancouver | 158,96 | 8 |
 | Visakhapatnam | 12,60 | 8 |
-| Weipa | 69,30 | 1 |
 | Wewak | 71,38 | 2 |
 
 ### 3 Nationalist China (19 cities)
 
 | City | x,y | Pop |
 |---|---|---|
-| Baiyu | 29,71 | 8 |
 | Changde | 39,71 | 7 |
-| Changdu | 25,73 | 5 |
 | Changsha | 42,70 | 11 |
 | Chengdu | 32,76 | 11 |
 | CHUNGKING | 34,72 | 12 |
-| Darlag | 27,78 | 9 |
 | Dinjan | 23,68 | 1 |
 | Foochow | 47,69 | 8 |
 | Hami | 21,80 | 4 |
+| Kangting | 29,71 | 8 |
 | Kashgar | 5,84 | 5 |
 | Kunming | 34,67 | 8 |
+| Kweilin | 38,67 | 8 |
 | Lanchow | 32,80 | 10 |
-| Nanning | 38,67 | 8 |
 | Ningsia | 33,84 | 8 |
 | Ruijin | 45,69 | 2 |
 | Sian | 37,77 | 10 |
+| Sining | 27,78 | 9 |
 | Turfan | 15,86 | 4 |
 | Urumtsi | 18,91 | 5 |
+| Yushu | 25,75 | 5 |
 
 ### 4 Netherlands (16 cities)
 
 | City | x,y | Pop |
 |---|---|---|
 | Amboina | 56,39 | 3 |
-| Banjarmasin | 43,39 | 5 |
+| Balikpapan | 43,39 | 5 |
 | BATAVIA | 35,36 | 11 |
 | Hollandia | 67,40 | 4 |
 | Ketapang | 39,41 | 4 |
@@ -445,15 +445,15 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Aleksandrovsk | 69,98 | 3 |
 | Alma Ata | 7,87 | 4 |
 | Barnaul | 16,96 | 5 |
-| Barun Urt | 41,93 | 5 |
 | Biger | 29,94 | 5 |
 | Blagoveshchensk | 52,99 | 5 |
-| Bratsk | 31,109 | 3 |
 | Chita | 42,100 | 6 |
+| Choibalsan | 41,93 | 5 |
 | Darvi | 26,97 | 5 |
 | Irkutsk | 33,100 | 6 |
 | Karaganda | 7,95 | 5 |
 | Khabarovsk | 62,95 | 9 |
+| Kirensk | 31,109 | 3 |
 | Komsomolsk-on-Amur | 64,98 | 4 |
 | Krasnoyarsk | 24,102 | 7 |
 | Magadan | 75,113 | 3 |
@@ -495,7 +495,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Aluminum (8)
 
-(11,65) Kanpur [mine]; (12,68) Kanpur [mine]; (31,110) Bratsk [mine]; (34,62) Hanoi [mine]; (45,12) Perth [mine]; (69,29) Weipa [mine]; (164,88) Boise; (169,86) Salt Lake City [mine]
+(11,65) Kanpur [mine]; (12,68) Kanpur [mine]; (31,110) Kirensk [mine]; (34,62) Hanoi [mine]; (45,12) Perth [mine]; (69,29) Horn Island [mine]; (164,88) Boise; (169,86) Salt Lake City [mine]
 
 ### Banana (5)
 
@@ -511,7 +511,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Copper (26)
 
-(3,72) Delhi [mine]; (14,98) Barnaul [mine]; (18,66) CALCUTTA [mine]; (28,80) Darlag [mine]; (32,97) Irkutsk; (33,66) Kunming [mine]; (34,74) CHUNGKING; (35,95) Ulan Bator [mine]; (42,71) Changsha [mine]; (42,103) Chita; (44,17) Geraldton [mine]; (50,66) Formosa; (56,24) Alice Springs; (56,88) Harbin [mine]; (61,77) Hiroshima [mine]; (64,94) Khabarovsk; (67,8) Adelaide [mine]; (67,80) TOKYO [mine]; (78,17) Brisbane [mine]; (147,114) Juneau; (153,105) Prince Rupert; (155,96) Vancouver [mine]; (159,98) Vancouver [mine]; (162,97) Vancouver; (167,91) Helena [mine]; (169,97) Calgary [mine]
+(3,72) Delhi [mine]; (14,98) Barnaul [mine]; (18,66) CALCUTTA [mine]; (28,80) Sining [mine]; (32,97) Irkutsk; (33,66) Kunming [mine]; (34,74) CHUNGKING; (35,95) Ulan Bator [mine]; (42,71) Changsha [mine]; (42,103) Chita; (44,17) Geraldton [mine]; (50,66) Formosa; (56,24) Alice Springs; (56,88) Harbin [mine]; (61,77) Hiroshima [mine]; (64,94) Khabarovsk; (67,8) Adelaide [mine]; (67,80) TOKYO [mine]; (78,17) Brisbane [mine]; (147,114) Juneau; (153,105) Prince Rupert; (155,96) Vancouver [mine]; (159,98) Vancouver [mine]; (162,97) Vancouver; (167,91) Helena [mine]; (169,97) Calgary [mine]
 
 ### Corn (7)
 
@@ -519,7 +519,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Cow (15)
 
-(22,101) Krasnoyarsk [pasture]; (30,70) Baiyu [pasture]; (30,96) Biger [pasture]; (32,98) Irkutsk [pasture]; (41,65) Canton [pasture]; (44,81) PEKING [pasture]; (47,88) Rehe [pasture]; (50,93) Heihe [pasture]; (54,86) Hsinking [pasture]; (54,89) Harbin [pasture]; (61,28) Darwin; (163,78) Los Angeles [pasture]; (164,87) Boise [pasture]; (167,92) Helena [pasture]; (168,99) Edmonton [pasture]
+(22,101) Krasnoyarsk [pasture]; (30,70) Kangting [pasture]; (30,96) Biger [pasture]; (32,98) Irkutsk [pasture]; (41,65) Canton [pasture]; (44,81) PEKING [pasture]; (47,88) Rehe [pasture]; (50,93) Heihe [pasture]; (54,86) Hsinking [pasture]; (54,89) Harbin [pasture]; (61,28) Darwin; (163,78) Los Angeles [pasture]; (164,87) Boise [pasture]; (167,92) Helena [pasture]; (168,99) Edmonton [pasture]
 
 ### Crab (8)
 
@@ -527,15 +527,15 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Deer (19)
 
-(6,96) Karaganda; (14,114) Tomsk; (17,75) Lhasa [camp]; (17,103) Tomsk [camp]; (25,102) Krasnoyarsk [camp]; (25,107) Krasnoyarsk; (29,110) Bratsk [camp]; (57,103) Blagoveshchensk; (62,98) Komsomolsk-on-Amur; (68,113) Okhotsk [camp]; (76,13) SYDNEY; (82,100) Petropavlovsk [camp]; (82,103) Petropavlovsk; (83,102) Petropavlovsk [camp]; (86,106) Petropavlovsk; (161,81) SAN FRANCISCO; (161,91) Spokane; (166,102) Edmonton [camp]; (168,95) Calgary [camp]
+(6,96) Karaganda; (14,114) Tomsk; (17,75) Lhasa [camp]; (17,103) Tomsk [camp]; (25,102) Krasnoyarsk [camp]; (25,107) Krasnoyarsk; (29,110) Kirensk [camp]; (57,103) Blagoveshchensk; (62,98) Komsomolsk-on-Amur; (68,113) Okhotsk [camp]; (76,13) SYDNEY; (82,100) Petropavlovsk [camp]; (82,103) Petropavlovsk; (83,102) Petropavlovsk [camp]; (86,106) Petropavlovsk; (161,81) SAN FRANCISCO; (161,91) Spokane; (166,102) Edmonton [camp]; (168,95) Calgary [camp]
 
 ### Dye (9)
 
-(34,51) Phnom-Penh [plantation]; (37,65) Nanning [plantation]; (40,41) Ketapang [plantation]; (44,47) Kudat [plantation]; (45,45) Tarakan [plantation]; (50,56) MANILA [plantation]; (50,60) Aparri [plantation]; (59,42) Sansapor [plantation]; (76,37) Lae [plantation]
+(34,51) Phnom-Penh [plantation]; (37,65) Kweilin [plantation]; (40,41) Ketapang [plantation]; (44,47) Kudat [plantation]; (45,45) Tarakan [plantation]; (50,56) MANILA [plantation]; (50,60) Aparri [plantation]; (59,42) Sansapor [plantation]; (76,37) Lae [plantation]
 
 ### Fish (89)
 
-(0,62) Bombay [sea] [fishing_boats]; (1,61) Bombay [sea] [fishing_boats]; (2,56) Bombay [sea]; (2,58) Bombay [sea] [fishing_boats]; (4,53) Bangalore [sea] [fishing_boats]; (7,49) Trincomalee [sea]; (10,54) Madras [sea]; (10,55) Madras [sea] [fishing_boats]; (14,59) Visakhapatnam [sea] [fishing_boats]; (19,62) CALCUTTA [sea] [fishing_boats]; (20,62) Akyab [sea] [fishing_boats]; (25,56) RANGOON [sea] [fishing_boats]; (27,51) Phuket [sea] [fishing_boats]; (29,39) Padang [sea]; (30,55) Bangkok [sea] [fishing_boats]; (31,53) Phnom-Penh [sea] [fishing_boats]; (34,36) BATAVIA [sea] [fishing_boats]; (34,41) Palembang [sea] [fishing_boats]; (35,44) SINGAPORE [sea] [fishing_boats]; (36,50) Saigon [sea] [fishing_boats]; (36,59) Hue [sea] [fishing_boats]; (37,41) Ketapang [sea] [fishing_boats]; (37,52) Saigon [sea] [fishing_boats]; (39,54) Saigon [sea] [fishing_boats]; (40,46) Sibu [sea] [fishing_boats]; (42,21) Onslow [sea]; (42,63) Hong Kong [sea] [fishing_boats]; (43,11) Perth [sea] [fishing_boats]; (44,49) Kudat [sea] [fishing_boats]; (46,7) Perth [sea]; (46,39) Makassar [sea]; (47,81) Tsingtao [sea] [fishing_boats]; (48,55) MANILA [sea] [fishing_boats]; (48,68) Foochow [sea] [fishing_boats]; (49,61) Aparri [sea] [fishing_boats]; (49,76) Tsingtao [sea] [fishing_boats]; (50,73) SHANGHAI [sea] [fishing_boats]; (50,74) SHANGHAI [sea] [fishing_boats]; (51,57) MANILA [sea] [fishing_boats]; (51,65) Formosa [sea] [fishing_boats]; (52,81) Dairen [sea] [fishing_boats]; (53,47) Davao [sea]; (54,42) Ternate [sea]; (55,48) Davao [sea]; (57,74) Nagasaki [sea] [fishing_boats]; (58,78) Hiroshima [sea] [fishing_boats]; (59,86) Vladivostok [sea] [fishing_boats]; (60,74) Nagasaki [sea] [fishing_boats]; (61,78) Hiroshima [sea] [fishing_boats]; (61,86) Vladivostok [sea] [fishing_boats]; (62,9) Adelaide [sea]; (62,37) Sansapor [sea]; (62,75) Osaka [sea] [fishing_boats]; (62,76) Osaka [sea] [fishing_boats]; (64,75) Osaka [sea] [fishing_boats]; (65,76) Osaka [sea] [fishing_boats]; (65,80) TOKYO [sea] [fishing_boats]; (65,83) Sendai [sea] [fishing_boats]; (66,76) TOKYO [sea] [fishing_boats]; (67,76) TOKYO [sea] [fishing_boats]; (67,77) TOKYO [sea] [fishing_boats]; (67,88) Sapporo [sea] [fishing_boats]; (68,77) TOKYO [sea] [fishing_boats]; (69,83) Sendai [sea] [fishing_boats]; (70,111) Okhotsk [sea] [fishing_boats]; (71,31) Weipa [sea]; (72,3) Melbourne [sea] [fishing_boats]; (73,39) Wewak [sea]; (74,26) Townsville [sea]; (75,112) Magadan [sea] [fishing_boats]; (77,6) Canberra [sea]; (77,7) Canberra [sea] [fishing_boats]; (78,21) Rockhampton [sea]; (79,9) SYDNEY [sea] [fishing_boats]; (80,13) Brisbane [sea]; (80,17) Brisbane [sea] [fishing_boats]; (83,98) Petropavlovsk [sea]; (84,100) Petropavlovsk [sea] [fishing_boats]; (96,25) Espiritu Santo [sea]; (100,6) Auckland [sea] [fishing_boats]; (103,0) Auckland [sea]; (129,109) Anchorage [sea]; (130,115) Anchorage [sea]; (152,101) Prince Rupert [sea]; (155,84) Sacramento [sea] [fishing_boats]; (157,94) Vancouver [sea] [fishing_boats]; (158,78) SAN FRANCISCO [sea] [fishing_boats]; (163,73) San Diego [sea] [fishing_boats]; (167,102) Edmonton [sea]
+(0,62) Bombay [sea] [fishing_boats]; (1,61) Bombay [sea] [fishing_boats]; (2,56) Bombay [sea]; (2,58) Bombay [sea] [fishing_boats]; (4,53) Bangalore [sea] [fishing_boats]; (7,49) Trincomalee [sea]; (10,54) Madras [sea]; (10,55) Madras [sea] [fishing_boats]; (14,59) Visakhapatnam [sea] [fishing_boats]; (19,62) CALCUTTA [sea] [fishing_boats]; (20,62) Akyab [sea] [fishing_boats]; (25,56) RANGOON [sea] [fishing_boats]; (27,51) Phuket [sea] [fishing_boats]; (29,39) Padang [sea]; (30,55) Bangkok [sea] [fishing_boats]; (31,53) Phnom-Penh [sea] [fishing_boats]; (34,36) BATAVIA [sea] [fishing_boats]; (34,41) Palembang [sea] [fishing_boats]; (35,44) SINGAPORE [sea] [fishing_boats]; (36,50) Saigon [sea] [fishing_boats]; (36,59) Hue [sea] [fishing_boats]; (37,41) Ketapang [sea] [fishing_boats]; (37,52) Saigon [sea] [fishing_boats]; (39,54) Saigon [sea] [fishing_boats]; (40,46) Sibu [sea] [fishing_boats]; (42,21) Onslow [sea]; (42,63) Hong Kong [sea] [fishing_boats]; (43,11) Perth [sea] [fishing_boats]; (44,49) Kudat [sea] [fishing_boats]; (46,7) Perth [sea]; (46,39) Makassar [sea]; (47,81) Tsingtao [sea] [fishing_boats]; (48,55) MANILA [sea] [fishing_boats]; (48,68) Foochow [sea] [fishing_boats]; (49,61) Aparri [sea] [fishing_boats]; (49,76) Tsingtao [sea] [fishing_boats]; (50,73) SHANGHAI [sea] [fishing_boats]; (50,74) SHANGHAI [sea] [fishing_boats]; (51,57) MANILA [sea] [fishing_boats]; (51,65) Formosa [sea] [fishing_boats]; (52,81) Dairen [sea] [fishing_boats]; (53,47) Davao [sea]; (54,42) Ternate [sea]; (55,48) Davao [sea]; (57,74) Nagasaki [sea] [fishing_boats]; (58,78) Hiroshima [sea] [fishing_boats]; (59,86) Vladivostok [sea] [fishing_boats]; (60,74) Nagasaki [sea] [fishing_boats]; (61,78) Hiroshima [sea] [fishing_boats]; (61,86) Vladivostok [sea] [fishing_boats]; (62,9) Adelaide [sea]; (62,37) Sansapor [sea]; (62,75) Osaka [sea] [fishing_boats]; (62,76) Osaka [sea] [fishing_boats]; (64,75) Osaka [sea] [fishing_boats]; (65,76) Osaka [sea] [fishing_boats]; (65,80) TOKYO [sea] [fishing_boats]; (65,83) Sendai [sea] [fishing_boats]; (66,76) TOKYO [sea] [fishing_boats]; (67,76) TOKYO [sea] [fishing_boats]; (67,77) TOKYO [sea] [fishing_boats]; (67,88) Sapporo [sea] [fishing_boats]; (68,77) TOKYO [sea] [fishing_boats]; (69,83) Sendai [sea] [fishing_boats]; (70,111) Okhotsk [sea] [fishing_boats]; (71,31) Horn Island [sea]; (72,3) Melbourne [sea] [fishing_boats]; (73,39) Wewak [sea]; (74,26) Townsville [sea]; (75,112) Magadan [sea] [fishing_boats]; (77,6) Canberra [sea]; (77,7) Canberra [sea] [fishing_boats]; (78,21) Rockhampton [sea]; (79,9) SYDNEY [sea] [fishing_boats]; (80,13) Brisbane [sea]; (80,17) Brisbane [sea] [fishing_boats]; (83,98) Petropavlovsk [sea]; (84,100) Petropavlovsk [sea] [fishing_boats]; (96,25) Espiritu Santo [sea]; (100,6) Auckland [sea] [fishing_boats]; (103,0) Auckland [sea]; (129,109) Anchorage [sea]; (130,115) Anchorage [sea]; (152,101) Prince Rupert [sea]; (155,84) Sacramento [sea] [fishing_boats]; (157,94) Vancouver [sea] [fishing_boats]; (158,78) SAN FRANCISCO [sea] [fishing_boats]; (163,73) San Diego [sea] [fishing_boats]; (167,102) Edmonton [sea]
 
 ### Fur (14)
 
@@ -551,19 +551,19 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Horse (7)
 
-(26,77) Darlag [pasture]; (31,90) Noyon [pasture]; (53,91) Harbin [pasture]; (56,84) Pyongyang [pasture]; (73,12) Broken Hill [pasture]; (167,77) Las Vegas [pasture]; (167,85) Salt Lake City [pasture]
+(26,77) Sining [pasture]; (31,90) Noyon [pasture]; (53,91) Harbin [pasture]; (56,84) Pyongyang [pasture]; (73,12) Broken Hill [pasture]; (167,77) Las Vegas [pasture]; (167,85) Salt Lake City [pasture]
 
 ### Incense (6)
 
-(0,68) Delhi; (3,64) Indore [plantation]; (3,74) Delhi; (4,69) Delhi [plantation]; (17,72) Lhasa [plantation]; (20,65) Cherrapunji
+(0,68) Delhi; (3,64) Indore [plantation]; (3,74) Delhi; (4,69) Delhi [plantation]; (17,72) Lhasa [plantation]; (20,65) Imphal
 
 ### Iron (30)
 
-(4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Hanoi [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Barun Urt; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
+(4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Hanoi [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Choibalsan; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
 
 ### Ivory (4)
 
-(20,67) Cherrapunji [camp]; (22,64) Akyab [camp]; (29,64) Kengtung [camp]; (31,58) Bangkok [camp]
+(20,67) Imphal [camp]; (22,64) Akyab [camp]; (29,64) Kengtung [camp]; (31,58) Bangkok [camp]
 
 ### Marble (14)
 
@@ -575,7 +575,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Oil (23)
 
-(1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Darlag [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,42) Ketapang [well]; (39,44) Sibu [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Tarakan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
+(1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Sining [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,42) Ketapang [well]; (39,44) Sibu [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Tarakan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
 
 ### Pig (10)
 
@@ -583,15 +583,15 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Rice (34)
 
-(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
+(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Yushu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Yushu [farm]; (28,56) Bangkok [farm]; (28,70) Kangting [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Leyte [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
 ### Rubber (10)
 
-(10,50) Trincomalee [plantation]; (30,46) Kuala Lumpur [plantation]; (31,41) Padang [plantation]; (31,54) Bangkok [plantation]; (33,45) Kuala Lumpur [plantation]; (36,36) BATAVIA [plantation]; (37,36) BATAVIA [plantation]; (41,44) Sibu [plantation]; (43,40) Banjarmasin [plantation]; (72,35) Lae [plantation]
+(10,50) Trincomalee [plantation]; (30,46) Kuala Lumpur [plantation]; (31,41) Padang [plantation]; (31,54) Bangkok [plantation]; (33,45) Kuala Lumpur [plantation]; (36,36) BATAVIA [plantation]; (37,36) BATAVIA [plantation]; (41,44) Sibu [plantation]; (43,40) Balikpapan [plantation]; (72,35) Lae [plantation]
 
 ### Sheep (13)
 
-(15,94) Barnaul [pasture]; (16,74) Lhasa [pasture]; (18,74) Lhasa [pasture]; (29,92) Biger [pasture]; (37,94) Ulan Bator [pasture]; (38,100) Ulan Ude [pasture]; (41,94) Barun Urt [pasture]; (98,7) Auckland [pasture]; (98,8) Auckland [pasture]; (99,2) Auckland [pasture]; (101,3) Auckland [pasture]; (103,5) Auckland [pasture]; (161,88) Spokane [pasture]
+(15,94) Barnaul [pasture]; (16,74) Lhasa [pasture]; (18,74) Lhasa [pasture]; (29,92) Biger [pasture]; (37,94) Ulan Bator [pasture]; (38,100) Ulan Ude [pasture]; (41,94) Choibalsan [pasture]; (98,7) Auckland [pasture]; (98,8) Auckland [pasture]; (99,2) Auckland [pasture]; (101,3) Auckland [pasture]; (103,5) Auckland [pasture]; (161,88) Spokane [pasture]
 
 ### Silk (6)
 
@@ -603,15 +603,15 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Spices (12)
 
-(29,58) Bangkok [plantation]; (31,56) Bangkok [plantation]; (34,53) Phnom-Penh [plantation]; (39,35) Soerabaja [plantation]; (45,41) Banjarmasin [plantation]; (46,34) Waingapoe [plantation]; (47,40) Makassar [plantation]; (48,76) Tsingtao; (49,43) Tarakan; (51,35) Koepang [plantation]; (56,43) Ternate; (57,39) Amboina [plantation]
+(29,58) Bangkok [plantation]; (31,56) Bangkok [plantation]; (34,53) Phnom-Penh [plantation]; (39,35) Soerabaja [plantation]; (45,41) Balikpapan [plantation]; (46,34) Waingapoe [plantation]; (47,40) Makassar [plantation]; (48,76) Tsingtao; (49,43) Tarakan; (51,35) Koepang [plantation]; (56,43) Ternate; (57,39) Amboina [plantation]
 
 ### Stone (10)
 
-(9,71) Delhi [quarry]; (13,95) Barnaul; (28,64) Mandalay [quarry]; (30,99) Irkutsk; (40,68) Nanning [fort]; (49,86) Rehe [quarry]; (65,79) TOKYO [quarry]; (69,89) Sapporo [quarry]; (158,88) Portland [quarry]; (168,82) Salt Lake City [quarry]
+(9,71) Delhi [quarry]; (13,95) Barnaul; (28,64) Mandalay [quarry]; (30,99) Irkutsk; (40,68) Kweilin [fort]; (49,86) Rehe [quarry]; (65,79) TOKYO [quarry]; (69,89) Sapporo [quarry]; (158,88) Portland [quarry]; (168,82) Salt Lake City [quarry]
 
 ### Uranium (3)
 
-(39,94) Barun Urt; (58,19) Alice Springs; (165,82) Reno [mine]
+(39,94) Choibalsan; (58,19) Alice Springs; (165,82) Reno [mine]
 
 ### Whale (10)
 
@@ -619,7 +619,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Wheat (47)
 
-(3,58) Bombay [farm]; (3,60) Bombay [farm]; (4,58) Bombay [farm]; (4,63) Indore [farm]; (5,62) Indore [farm]; (5,68) Delhi [farm]; (6,54) Bangalore [farm]; (6,63) Indore [farm]; (6,72) Delhi [farm]; (7,52) Bangalore [farm]; (7,54) Bangalore [farm]; (7,65) Indore [farm]; (7,70) Delhi [farm]; (8,55) Madras [farm]; (8,56) Madras [farm]; (8,57) Madras [farm]; (10,68) Kanpur [farm]; (10,100) Omsk [farm]; (11,58) Visakhapatnam [farm]; (11,60) Visakhapatnam [farm]; (11,102) Omsk [farm]; (12,66) Kanpur [farm]; (13,61) Visakhapatnam [farm]; (15,62) CALCUTTA [farm]; (16,62) CALCUTTA [farm]; (17,65) CALCUTTA [farm]; (17,96) Barnaul [farm]; (17,102) Novosibirsk [farm]; (24,101) Krasnoyarsk [farm]; (33,101) Irkutsk [farm]; (36,99) Ulan Ude [farm]; (38,68) Nanning [farm]; (39,76) Sian [farm]; (42,82) Taiyuan [farm]; (43,100) Chita [farm]; (47,73) NANKING [farm]; (50,87) Mukden [farm]; (51,88) Hsinking [farm]; (52,98) Blagoveshchensk [farm]; (57,28) Darwin; (59,88) Vladivostok [farm]; (60,77) Hiroshima [farm]; (62,96) Khabarovsk [farm]; (157,92) Seattle [farm]; (159,81) SAN FRANCISCO [farm]; (159,86) Sacramento [farm]; (161,78) Los Angeles [farm]
+(3,58) Bombay [farm]; (3,60) Bombay [farm]; (4,58) Bombay [farm]; (4,63) Indore [farm]; (5,62) Indore [farm]; (5,68) Delhi [farm]; (6,54) Bangalore [farm]; (6,63) Indore [farm]; (6,72) Delhi [farm]; (7,52) Bangalore [farm]; (7,54) Bangalore [farm]; (7,65) Indore [farm]; (7,70) Delhi [farm]; (8,55) Madras [farm]; (8,56) Madras [farm]; (8,57) Madras [farm]; (10,68) Kanpur [farm]; (10,100) Omsk [farm]; (11,58) Visakhapatnam [farm]; (11,60) Visakhapatnam [farm]; (11,102) Omsk [farm]; (12,66) Kanpur [farm]; (13,61) Visakhapatnam [farm]; (15,62) CALCUTTA [farm]; (16,62) CALCUTTA [farm]; (17,65) CALCUTTA [farm]; (17,96) Barnaul [farm]; (17,102) Novosibirsk [farm]; (24,101) Krasnoyarsk [farm]; (33,101) Irkutsk [farm]; (36,99) Ulan Ude [farm]; (38,68) Kweilin [farm]; (39,76) Sian [farm]; (42,82) Taiyuan [farm]; (43,100) Chita [farm]; (47,73) NANKING [farm]; (50,87) Mukden [farm]; (51,88) Hsinking [farm]; (52,98) Blagoveshchensk [farm]; (57,28) Darwin; (59,88) Vladivostok [farm]; (60,77) Hiroshima [farm]; (62,96) Khabarovsk [farm]; (157,92) Seattle [farm]; (159,81) SAN FRANCISCO [farm]; (159,86) Sacramento [farm]; (161,78) Los Angeles [farm]
 
 ### Wine (3)
 

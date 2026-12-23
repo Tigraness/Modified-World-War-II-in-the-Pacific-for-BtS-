@@ -139,30 +139,59 @@ static int ww2SpyCityValue(const CvCity* pCity)
 	return (iValue > 0) ? iValue + pCity->getPopulation() : 0;
 }
 
-// the nation's own spy with the lowest number on a tile (not aboard a ship), -1 if none: it is the one on guard there
+// the post a spy guards or walks to, NULL if none
+static CvPlot* ww2SpyPost(const CvUnit* pSpy)
+{
+	CvSelectionGroup* pGroup = pSpy->getGroup();
+	return (pGroup != NULL && pGroup->AI_getMissionAIType() == MISSIONAI_GUARD_SPY) ? pGroup->AI_getMissionAIPlot() : NULL;
+}
+
+// the nation's own spy on guard on a tile (not aboard a ship), -1 if none: the one posted there, else the lowest number
 static int ww2FirstSpyAt(const CvPlot* pPlot, PlayerTypes ePlayer)
 {
 	int iFirst = -1;
+	bool bFirstPosted = false;
 	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
 	while (pNode != NULL)
 	{
 		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
 		pNode = pPlot->nextUnitNode(pNode);
-		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == ePlayer && pLoopUnit->isSpy() && !pLoopUnit->isCargo()
-			&& (iFirst == -1 || pLoopUnit->getID() < iFirst))
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != ePlayer || !pLoopUnit->isSpy() || pLoopUnit->isCargo())
+		{
+			continue;
+		}
+		// a spy passing through does not push the guard out of its post
+		bool bPosted = (ww2SpyPost(pLoopUnit) == pPlot);
+		if (iFirst == -1 || (bPosted && !bFirstPosted) || (bPosted == bFirstPosted && pLoopUnit->getID() < iFirst))
 		{
 			iFirst = pLoopUnit->getID();
+			bFirstPosted = bPosted;
 		}
 	}
 	return iFirst;
 }
 
-// the WW2_AI_SPY_GUARDS most valuable cities of a nation: each keeps one spy for good
+// The WW2_AI_SPY_GUARDS most valuable cities of a nation: each keeps one spy for good. A city that already has its main
+// guard, or one on the way, ranks higher: Factory cities differ only by their population, so the ranking changed every
+// few turns and the guard with it (23 Dec 2026 game: Peking, Kaifeng, Nanking, five moves in 16 turns). The bonus is
+// more than any population and less than the capital or the atomic bomb city, so a guard still moves up to those. The
+// main guards are the spies whose guard mission names themselves (AI_ww2SpyGuard); stranded spies get no bonus.
+static const int WW2_SPY_POST_KEEP = 60;
+
 static void ww2MainPosts(PlayerTypes ePlayer, std::vector<CvCity*>& aPosts)
 {
 	aPosts.clear();
 	std::vector<int> aiValues;
 	int iPosts = std::max(0, GC.getDefineINT("WW2_AI_SPY_GUARDS"));
+	std::vector<CvPlot*> aKept;
+	int iUnitLoop;
+	for (CvUnit* pLoopUnit = GET_PLAYER(ePlayer).firstUnit(&iUnitLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(ePlayer).nextUnit(&iUnitLoop))
+	{
+		if (pLoopUnit->isSpy() && ww2SpyPost(pLoopUnit) != NULL && pLoopUnit->getGroup()->AI_getMissionAIUnit() == pLoopUnit)
+		{
+			aKept.push_back(ww2SpyPost(pLoopUnit));
+		}
+	}
 	int iLoop;
 	for (CvCity* pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
 	{
@@ -170,6 +199,10 @@ static void ww2MainPosts(PlayerTypes ePlayer, std::vector<CvCity*>& aPosts)
 		if (iValue <= 0)
 		{
 			continue;
+		}
+		if (std::find(aKept.begin(), aKept.end(), pLoopCity->plot()) != aKept.end())
+		{
+			iValue += WW2_SPY_POST_KEEP;
 		}
 		int iSlot = (int)aPosts.size();
 		while (iSlot > 0 && iValue > aiValues[iSlot - 1])
@@ -368,10 +401,11 @@ bool CvUnitAI::AI_ww2SpyGuard(bool bMain)
 	CvCity* pHere = plot()->getPlotCity();
 	if (pHere != NULL && std::find(aPosts.begin(), aPosts.end(), pHere) != aPosts.end() && ww2FirstSpyAt(plot(), getOwnerINLINE()) == getID())
 	{
-		getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GUARD_SPY, plot());
+		getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GUARD_SPY, plot(), bMain ? this : NULL);
 		return true;
 	}
 
+	CvPlot* pOldPost = ww2SpyPost(this);
 	CvCity* pBest = NULL;
 	CvPlot* pBestStep = NULL;
 	int iBest = 0;
@@ -379,13 +413,17 @@ bool CvUnitAI::AI_ww2SpyGuard(bool bMain)
 	{
 		CvCity* pPost = aPosts[iPost];
 		int iPathTurns;
-		if (pPost == pHere || pPost->area() != area() || ww2FirstSpyAt(pPost->plot(), getOwnerINLINE()) != -1
+		if (pPost == pHere || pPost->area() != area() || (pPost->plot() != pOldPost && ww2FirstSpyAt(pPost->plot(), getOwnerINLINE()) != -1)
 			|| GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pPost->plot(), MISSIONAI_GUARD_SPY, getGroup()) > 0
 			|| !generatePath(pPost->plot(), 0, true, &iPathTurns))
 		{
 			continue;
 		}
 		int iValue = 100 * ww2SpyCityValue(pPost) / (3 + iPathTurns);
+		if (pPost->plot() == pOldPost)
+		{
+			iValue *= 2; // keep walking to the same post
+		}
 		if (iValue > iBest)
 		{
 			iBest = iValue;
@@ -397,11 +435,11 @@ bool CvUnitAI::AI_ww2SpyGuard(bool bMain)
 	{
 		return false;
 	}
-	if (getGroup()->AI_getMissionAIType() != MISSIONAI_GUARD_SPY || getGroup()->AI_getMissionAIPlot() != pBest->plot())
+	if (pOldPost != pBest->plot())
 	{
 		logWW2Spy(this, CvString::format("goes to guard %S", pBest->getName().GetCString()).GetCString());
 	}
-	getGroup()->pushMission(MISSION_MOVE_TO, pBestStep->getX_INLINE(), pBestStep->getY_INLINE(), 0, false, false, MISSIONAI_GUARD_SPY, pBest->plot());
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestStep->getX_INLINE(), pBestStep->getY_INLINE(), 0, false, false, MISSIONAI_GUARD_SPY, pBest->plot(), bMain ? this : NULL);
 	return true;
 }
 
