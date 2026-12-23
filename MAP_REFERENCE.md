@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit a35b928 (2026-12-23).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit ce42d03 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -495,7 +495,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (541)
+## Resources (542)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -591,9 +591,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Yushu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Yushu [farm]; (28,56) Bangkok [farm]; (28,70) Kangting [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Leyte [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
-### Rubber (10)
+### Rubber (11)
 
-(10,50) Trincomalee [plantation]; (30,46) Kuala Lumpur [plantation]; (31,41) Padang [plantation]; (31,54) Bangkok [plantation]; (33,45) Kuala Lumpur [plantation]; (36,36) BATAVIA [plantation]; (37,36) BATAVIA [plantation]; (41,44) Sibu [plantation]; (43,40) Balikpapan [plantation]; (72,35) Lae [plantation]
+(10,50) Trincomalee [plantation]; (30,46) Kuala Lumpur [plantation]; (31,41) Padang [plantation]; (31,54) Bangkok [plantation]; (33,45) Kuala Lumpur [plantation]; (36,36) BATAVIA [plantation]; (36,54) Saigon [plantation]; (37,36) BATAVIA [plantation]; (41,44) Sibu [plantation]; (43,40) Balikpapan [plantation]; (72,35) Lae [plantation]
 
 ### Sheep (13)
 
