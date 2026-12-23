@@ -1,6 +1,7 @@
 # Build 32: DLL changes waiting
 
-DLL changes are collected here and built together when Tigran asks. Nothing below is coded yet.
+DLL changes are collected here and built together when Tigran asks. Items 1 and 2 are being written in a cloud thread and
+will arrive as a patch once Tigran has approved it.
 All three come from Tigran's game of 23 Dec 2026, read at turn 74.
 
 1. **A US task force "sails" but never leaves port.** America TF1 (target Guadalcanal, 87,34) logged SAILS on turn 52 at
@@ -15,7 +16,14 @@ All three come from Tigran's game of 23 Dec 2026, read at turn 74.
    San Francisco. Keep them from the first turn, also while the first target is not yet in enemy hands.
    - Both later joined TF1 and were lost on turns 30 and 31, around the trip from Pearl Harbor to Samoa with troops. What
      sank them was not looked up.
-3. **Guard spies keep switching cities.** Japan's spy 6512887 moved between Peking, Kaifeng and Nanking five times in turns
+3. **Coded, not compiled:** **Guard spies keep switching cities.** Japan's spy 6512887 moved between Peking, Kaifeng and Nanking five times in turns
    48 to 64, and China's 1425534 went Darlag, Chengdu, Darlag in turns 41 to 44. Likely cause, not proven: cities with a
    Factory are worth nearly the same, so population changes swap which are the top WW2_AI_SPY_GUARDS. A guard should keep
    its post unless another city is clearly worth more (`CvWW2Spies.cpp`).
+   - The fix is PR 36, merged into GitHub's build-32 as 05d8d23 (only `CvWW2Spies.cpp`). Check after the next game: each
+     spy has only one or two "goes to guard" lines in WW2_Spies.log.
+
+## Also waiting on GitHub's build-32, no DLL needed
+
+4. **Japan surrenders only after the USSR has captured a Japanese city** (PR 37, Python and text). Pull it with the next
+   build, when Civ4 is closed. Check: `S.why()` shows the new condition.
