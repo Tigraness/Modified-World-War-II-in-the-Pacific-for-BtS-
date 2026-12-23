@@ -5953,6 +5953,14 @@ void CvGame::doTurn()
 		setWW2AutoPlayTurn(0);
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): in a PBEM game the code below may already send the turn to the next
+	// person, so the victory is tested first and travels with it; other games test it after, as before
+	bool bPbemGame = isPbem(); // kept: with one person left, the code below turns the game into a hotseat game
+	if (bPbemGame)
+	{
+		testVictory();
+	}
+
 	if (isMPOption(MPOPTION_SIMULTANEOUS_TURNS))
 	{
 		shuffleArray(aiShuffle, MAX_PLAYERS, getSorenRand());
@@ -6011,7 +6019,10 @@ void CvGame::doTurn()
 		}
 	}
 
-	testVictory();
+	if (!bPbemGame)
+	{
+		testVictory();
+	}
 
 	gDLL->getEngineIFace()->SetDirty(GlobePartialTexture_DIRTY_BIT, true);
 	gDLL->getEngineIFace()->DoTurn();
