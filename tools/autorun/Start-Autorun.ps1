@@ -348,6 +348,7 @@ if ($SavePath) {
     Write-Step "Nobody needs to touch the game: it will press PLAY NOW! and load $(Split-Path $SavePath -Leaf)"
 } elseif ($NewGame) {
     Write-Step "Nobody needs to touch the game: it will press PLAY NOW! and start the scenario (seat: Japan)"
+    Write-Host '  >>> Leave the mouse and keyboard alone until the turns are moving: the start menu has a button that unloads the mod. <<<' -ForegroundColor Yellow
 } else {
     Write-Host ''
     Write-Host '  >>> In the game: SINGLE PLAYER, then LOAD GAME, and pick your save. <<<' -ForegroundColor Yellow
@@ -361,6 +362,13 @@ $lastEnter = Get-Date
 function Get-OurGame {
     @(Get-Process -Name 'Civ4BeyondSword' -ErrorAction SilentlyContinue |
         Where-Object { $_.StartTime -ge $t0.AddSeconds(-5) })
+}
+# build 32 (23 Dec 2026): the one-button menu also has a button that unloads the mod. The game then restarts itself
+# as plain Beyond the Sword, with an empty mod on its command line (multiple mod="").
+function Test-NoMod($CommandLine) { [bool]($CommandLine -match 'mod="{1,3}\s*$') }
+function Get-UnmoddedGame {
+    @(Get-OurGame | Where-Object {
+        Test-NoMod (Get-CimInstance Win32_Process -Filter "ProcessId=$($_.Id)" -ErrorAction SilentlyContinue).CommandLine })
 }
 function Get-Status {
     foreach ($f in $StatusFiles) {
@@ -378,6 +386,7 @@ function Get-StatusTime {
 $result = $null; $fromTurn = 0; $doneTurn = 0; $endSeen = Get-Date
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''; $lastRestore = Get-Date
+$menuSince = $t0; $modRestarts = 0
 try {
 while ($true) {
     Start-Sleep -Seconds 5
@@ -386,10 +395,20 @@ while ($true) {
     if ($HandsFree -and (Test-Path -LiteralPath $ModIniBackup)) {
         if (@(Get-Status).Count) {
             Restore-ModStart
+        } elseif ($modRestarts -lt 3 -and @(Get-UnmoddedGame).Count) {
+            $modRestarts++
+            Write-Step "The game came up without the mod; closing it and starting it again with the mod (try $modRestarts of 3)"
+            foreach ($g in Get-OurGame) {
+                [void]$g.CloseMainWindow()
+                if (-not $g.WaitForExit(10000)) { Stop-Process -Id $g.Id -Force }
+            }
+            Start-Sleep -Seconds 2
+            $menuSince = Get-Date; $lastEnter = Get-Date   # init.log of the closed game must not count as the new menu
+            [void][System.Diagnostics.Process]::Start($psi)
         } elseif (((Get-Date) - $lastEnter).TotalSeconds -ge 10) {
             $g = Get-OurGame | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -Last 1
             $initLog = Join-Path $LogsDir 'init.log'
-            if ($g -and (Test-Path $initLog) -and (Get-Item $initLog).LastWriteTime -ge $t0 -and
+            if ($g -and (Test-Path $initLog) -and (Get-Item $initLog).LastWriteTime -ge $menuSince -and
                 (Select-String -LiteralPath $initLog -Pattern 'Begin MenuManager' -Quiet)) {
                 if ($wsh.AppActivate($g.Id)) { Start-Sleep -Milliseconds 500; $wsh.SendKeys('{ENTER}'); Write-Step 'Pressed PLAY NOW!' }
                 $lastEnter = Get-Date

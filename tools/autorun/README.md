@@ -15,6 +15,8 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
   `Saves\single\Claude\Autoruns\` (-KeepDir; moved there from C:\ on 16 Dec 2026 to keep game files together); the final autosave is moved into it and named "Claude Autorun ...".
   Since 16 Dec 2026 run folders and saves live in Saves\single\Claude\Autoruns, with the game files (Tigran's rule; nothing on C:\ outside the game). Without -Save the user loads the save from
   the menu. Run it with `powershell -ExecutionPolicy Bypass -File ...` (execution policy is the default).
+- If the game comes up without the mod (that menu also has a button that unloads it; seen 23 Dec 2026), the
+  script closes it and starts it again with the mod, up to 3 times. Keep hands off until the turns are moving.
 - What failed (12 Dec 2026): a save path given at start-up is ignored, with or without the mod (also with
   `Mod =` set in the ini); `/fxsload=` failed even on the scenario map; QuickStart = 1 still showed the
   main menu; ForceScenario with a `PrivateMaps\` path read as "" (it must be a bare name in PublicMaps).
