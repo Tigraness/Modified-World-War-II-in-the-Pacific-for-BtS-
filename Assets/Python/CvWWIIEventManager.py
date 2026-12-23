@@ -2834,9 +2834,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iNewOwner in (3, 5, 7) and bConquest:
 			self.ww2DropJapaneseManpower(iNewOwner, pCity)
 		self.ww2RuijinReturns(iNewOwner, pCity)
-		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings
+		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings.
+		# Build 32: the first city Japan loses to the USSR is remembered; Japan surrenders only after such a loss
 		try:
-			WW2Surrender.onCityAcquired(iNewOwner, pCity)
+			WW2Surrender.onCityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest)
 		except:
 			import traceback
 			traceback.print_exc()

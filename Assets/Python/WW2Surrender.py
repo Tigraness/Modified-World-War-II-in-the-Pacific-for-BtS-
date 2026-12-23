@@ -28,11 +28,13 @@ localText = CyTranslator()
 COUP_ANARCHY_TURNS = 12 # Tigran: "Make anarchy longer" (12 turns, about half a year at 2 turns a month)
 JAPAN = 0
 BOMB_OWNERS = (1, 2) # USA, Commonwealth
+USSR = 5
 HOME_ISLANDS_PLOT = (66, 78) # Tokyo; its landmass is the home islands
 
 TAG_REGIME = "<WW2_FANATIC_REGIME>"
 TAG_COUP_LEFT = "<WW2_COUP_LEFT=" # turn processings still to run in coup anarchy
 TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain
+TAG_SOVIETS = "<WW2_SOVIETS_TOOK_CITY=" # the turn the USSR first conquered a city from Japan
 
 lBombUnits = None # unit types of UNITCLASS_ATOMIC, filled once
 
@@ -126,6 +128,24 @@ def bigShips():
 		(pUnit, iIter) = pJapan.nextUnit(iIter, False)
 	return lShips
 
+def sovietBlow():
+	'''(passed, detail): has Japan lost a city to the USSR? Build 32 (Tigran, 23 Dec 2026: "Just add 'lost a city to
+	Soviets'"): Tokyo's last hope was Soviet mediation. Any city counts, and it still counts after the USSR hands it to
+	the PRC, or it is retaken or razed: onCityAcquired keeps the turn of the first one. A game from before this rule has
+	no such turn, so the cities on the map are asked which nations ever owned them (only while the two are at war).'''
+	iTurn = getTag(TAG_SOVIETS)
+	if iTurn >= 0:
+		return (True, "the first one fell on turn %d" % iTurn)
+	if gc.getTeam(gc.getPlayer(USSR).getTeam()).isAtWar(gc.getPlayer(JAPAN).getTeam()):
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			(pCity, iIter) = gc.getPlayer(iPlayer).firstCity(False)
+			while pCity:
+				# a Soviet city from the start counts only once the USSR has it back from Japan
+				if pCity.isEverOwned(JAPAN) and pCity.isEverOwned(USSR) and (iPlayer == USSR or pCity.getOriginalOwner() != USSR):
+					return (True, "%s was taken" % pCity.getName())
+				(pCity, iIter) = gc.getPlayer(iPlayer).nextCity(iIter, False)
+	return (False, "none yet")
+
 def surrenderChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for the Japanese Surrender event; with bStopAtFail it stops at the first
 	failed condition (the trigger's own use, every Japanese turn). A few lookups and 9 plots; Japan's units
@@ -161,6 +181,10 @@ def surrenderChecks(bStopAtFail):
 	(iAlive, iBuilt, iTag) = bombCounts()
 	iBombs = max(iAlive, iBuilt, iTag)
 	lChecks.append(("%d or more atomic bombs (USA, Britain)" % SURRENDER_MIN_BOMBS, iBombs >= SURRENDER_MIN_BOMBS, "%d: alive %d, built %d, own counter %d" % (iBombs, iAlive, iBuilt, iTag)))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
+	(bBlow, szBlow) = sovietBlow()
+	lChecks.append(("Japan has lost a city to the USSR", bBlow, szBlow))
 	return lChecks
 
 def canSurrender():
@@ -282,6 +306,9 @@ def onGoldenAge(iPlayer):
 	if iLeft > 0:
 		keepCoupAnarchy(gc.getPlayer(iPlayer), iLeft, gc.getGame().getGameTurn())
 
-def onCityAcquired(iNewOwner, pCity):
+def onCityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest):
+	if iPreviousOwner == JAPAN and iNewOwner == USSR and bConquest and getTag(TAG_SOVIETS) < 0:
+		setTag(TAG_SOVIETS, gc.getGame().getGameTurn())
+		CvUtil.pyPrint("WW2 turn %d: Japan loses its first city to the USSR: %s (%d,%d)" % (gc.getGame().getGameTurn(), pCity.getName(), pCity.getX(), pCity.getY()))
 	if iNewOwner == JAPAN and isRegime():
 		addRegimeBuildings(pCity)
