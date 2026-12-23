@@ -2,7 +2,7 @@
 
 ## Headline
 - Japanese home city whose capture triggered Divine Wind: not triggered.
-- Two full games. This page describes the first unless it says otherwise; the second has its own section at the end. First: (22 Dec 2026, run 1956, seed 912691241, commit 9ed7959). Japan surrendered on T111 (late August 1945), the earliest yet; build 31 surrendered on T125 to T149. One game does not show a trend.
+- Three full games. This page describes the first unless it says otherwise; the second and third have their own sections below. The third was played with the switch that makes Japan refuse to surrender. First: (22 Dec 2026, run 1956, seed 912691241, commit 9ed7959). Japan surrendered on T111 (late August 1945), the earliest yet; build 31 surrendered on T125 to T149. One game does not show a trend.
 - Stability: 0 Python errors, no crash, no hang. T22 to T111 took 32 minutes.
 - Victory cities, Japan : US : CW : China : Dutch = 6 : 8 : 4 : 1 : 1. Japan kept Singapore, Peking, Nanking, Shanghai, Tokyo and Guadalcanal.
 - Logs are not in raw/; they are in the run folder on the PC (Saves\single\Claude\Autoruns\2026-12-22 1956 T22-T111).
@@ -55,3 +55,25 @@ Not a normal game: run 2051 continued from its T62 save. On T69 an event gave My
 - Tokyo flew in 5 units T71 to T78 (2 Rikusentai, 2 Chi-Ha, 1 Ha-Go).
 - The Commonwealth held it on T86 and the Allies won the quest.
 - Cause: allies are counted only once they stand beside the town, and no army waits for another before it marches.
+
+## Third full game (23 Dec 2026, run 0048, seed 1768354623, commit 6e75982, switch -JapanRefuses)
+Not directly comparable with the first two: the switch makes Japan always refuse, so the game goes on after the surrender conditions are met.
+- Japanese home city whose capture triggered Divine Wind: not triggered (no line in the logs). The first home city captured was Tokyo, T150.
+- Result: the Allies won by conquest on T187 (late October 1948), when the Commonwealth took Guadalcanal, the last of the 20 victory cities. America 11, Commonwealth 6, Nationalist China 2, Dutch 1.
+- Stability: 0 Python errors, no crash, no hang. T22 to T187 took 2 h 41 min, about 58 s a turn.
+- Refusal: all conditions were met on T120 (early January 1946; on T115 only Midway was missing). Japan refused at once. The coup followed: 12 turns of anarchy, fanatic regime in 57 cities, 8 of them on the home islands. Anarchy ended T132. Japan never surrendered later.
+- Atomic bombs: 18 dropped, 1 met by fighters (Hiroshima T121). First Tokyo and Osaka, both T93. No bomb crashed the game. How the new cloud looks was not seen. Several late bombs hit ruined cities: Hakodate T161 and T164, Kushiro T167 and T170, all size 1.
+- August Storm (T109): the USSR took 8 cities in 12 turns, Heihe T110, Hsinking T111, Harbin T112, Mukden T113, Rehe T115, Dairen T116, Pyongyang T118, Seoul T121. Later Ruijin, Foochow, Kalgan, Peking T162, Taiyuan, Hanoi, Toyohara, Sapporo and Hue, 17 from Japan in all, and Phuket from Siam. Ten were handed to Communist China. Soviet losses 501, kills 99.
+- Myitkyina: surrendered to Japan T24. The attack was again not joint. On T75 China had 21 units at its base and 1 or 2 beside the town, still gathering. The Commonwealth took the town T76 (early March 1944) with 5 units beside it at 83 percent of Japan's strength, and "allies make it 100 percent" in the log means no ally was counted. The Marauders waited at Dinjan from T74 (odds 4 percent on T75, 55 on T76), marched T77 and entered the town T78.
+- MARS reached Myitkyina about T93. No American unit of the Burma theatre was left on T118.
+- Lend-Lease: China and the USSR each asked 21 times, 16 were sent and 5 refused. China was refused T49, T70, T115, T137, T148; the USSR T101, T110, T142, T180, T187.
+- Midway: American until Japan took it T112, retaken T119. Singapore surrendered T27. Java surrendered T28.
+- Guadalcanal: America's first invasion target for 164 turns from T24, and still Japanese until T187. Many American transports stayed empty.
+- Japan's economy: treasury 0 from T121 and 67 turns on strike; units 481 to 16, cities 57 to 20.
+- Losses / kills: Japan 1243 / 1764, America 236 / 481, Commonwealth 437 / 522, Nationalist China 702 / 425, Dutch 64 / 45, USSR 501 / 99, Communist China 253 / 179, Siam 155 / 89, Tibet 45 / 32.
+- Mines: Japan laid 29, 43 hits, 555 damage. America laid 155 and swept 61, the Commonwealth 815 and 32, the USSR 494, the Dutch 5; the Allied mines made 1 hit, 10 damage.
+- Workers, all nations: malaria 25, captured 2, disbanded on capture 33, killed 3, lost without a killer 92 (79 of them Japan's).
+- Stalin: 78 trades, 0 refused, 1 tech stolen, 0 spies caught, 9 Allied bribes. Fukkaku: 63 appeared, 33 killed, 14 Tunnel Complexes. MacArthur back in Manila T79.
+- India became independent T159 with 10 cities.
+- Logs are in the run folder on the PC (Saves\single\Claude\Autoruns\2026-12-23 0048 T22-T187), not in raw/.
+- Possible next fixes, not decided: America should land on Guadalcanal instead of only aiming at it; no atomic bombs on size 1 cities; armies should wait for each other at Myitkyina.

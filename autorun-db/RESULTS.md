@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 22 Dec 2026, after the Myitkyina test (run 2131, a replay of the second build 32 game with one test event).
+Last updated: 23 Dec 2026, after the third full build 32 game (run 0048, Japan always refuses to surrender).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -13,38 +13,39 @@ Last updated: 22 Dec 2026, after the Myitkyina test (run 2131, a replay of the s
 | 31  | 13 | 11 of 13 | 3 of 13 (T50, T51, T81) | 13 of 13, median T25 | 12 of 13, median T28 | 8 of 13 | Allies T149 (surrender), Allies T140 (surrender), Allies T144 (surrender), Allies T125 (surrender) |
 | 31 Midway tests (to T42) | 27 | 6 of 27 | 1 of 4 (T27) | 3 of 4, median T24 | 3 of 4, median T28 | too short | none |
 | 31 Truk rally tests (to T42) | 4 | 3 of 4 | 0 of 4 | 4 of 4, median T24 | 2 of 4, median T28 | too short | none |
-| 32  | 2 | 1 of 2 | 2 of 2 (T27, T27) | 2 of 2, median T24 | 0 of 2 | 1 of 2 | Allies T111 (surrender), Allies T111 (surrender) |
+| 32  | 3 | 1 of 3 | 3 of 3 (T27, T27, T27) | 3 of 3, median T24 | 1 of 3, median T28 | 2 of 3 | Allies T111 (surrender), Allies T111 (surrender), Allies T187 (conquest) |
 | 32 Myitkyina test (T62 to T114) | 1 | ? | ? | ? | ? | ? | Allies T114 (surrender) |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
 
 ## Who wins
-- Build 32, two games with different seeds: Japanese surrender on T111 (late August 1945) in both, the earliest so far and one turn after it is first allowed.
+- Build 32, two normal games with different seeds: Japanese surrender on T111 (late August 1945) in both, the earliest so far and one turn after it is first allowed.
+- Build 32, one game with the switch that makes Japan always refuse: conditions met and refused T120, then the coup, and the Allies won by conquest T187 with all 20 cities. Guadalcanal was the last.
 - **Build 31: all 4 games that were played out ended in a Japanese surrender**, on T125, T140, T144 and T149 (late March 1946 to late March 1947). Tigran's target is about T130, not in every game.
-- The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (only the time victory is on), and the surrender event is the only code that ends a game as "domination".
+- The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (the time victory is on, and run 0048 showed that conquest also ends a game), and the surrender event is the only code that ends a game as "domination".
 - Build 30: surrender T210, and one time victory at T216 for the Allies 12 : 8. Build 29 (Dec 18, not in games.csv) ended T216 with Japan ahead 15 : 5, build 24 with the Allies ahead 12 : 8.
 - Surrender needs T110 or later, Japan without Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, at most 5 carriers and battleships, and 2 atomic bombs built. In the T149 game the last city, Rangoon, fell on T148.
 
 ## Midway (target 50-50, 40-60 is fine)
 - Builds 27 to 29: America always kept it. Since the Kido Butai sails there (late build 30), Japan took it by T42 in 4 of 4 build 30 games and 11 of 13 long build 31 games.
 - 27 short tests while tuning: America 21, Japan 6. Settings changed between them. The last 8 on two fixed DLLs (4 before and 4 after the Truk rally): Japan 6, America 2. The newest 4 (22 Dec, f48bff1): Japan 3, America 1.
-- Build 32, two games: in one Japan took it T37 and America retook it T59; in the other America held it all game (Magic came T33, too late, but Japan sailed with 1 troop). Its changes: Japan sails with at most 2 troops, the Magic airlift counts to turn 30, and Midway starts with one more Garrison.
+- Build 32, three games: Japan took it early in one (T37, retaken T59). In another America held it all game (Magic came T33, too late, but Japan sailed with 1 troop). In the third Japan took it only T112 and lost it T119. Its changes: Japan sails with at most 2 troops, the Magic airlift counts to turn 30, and Midway starts with one more Garrison.
 - America usually takes it back between T59 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
 
 ## Singapore
 - It surrendered on T33 to T35 in every build 29 game and in the build 30 games up to d818275 (20 Dec). After e677088 (the build 30 change that sent the Kido Butai to Midway) it did not surrender early in any long game: the few captures there are conquests, T50 at the earliest.
-- That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that; in both its games Kuala Lumpur fell by T24 and Singapore surrendered T27.
+- That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that; in all three of its games Singapore surrendered T27.
 
 ## Other regular patterns
 - Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T71 and T146.
 - Batavia: Java surrenders on T28 in most build 30 and 31 games.
 - Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games, T65 to T142.
-- First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31, T91 and T97 in the build 32 games.
-- Myitkyina surrenders to Japan on T24 in both build 32 games. In one it stayed Japanese; in the other the Commonwealth retook it T32 and held it to the end. In a test that gave the town back to Japan on T69 with 12 units, China attacked alone and failed, and the Commonwealth took it T79 (`builds/build-32.md`).
+- First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31, T91, T93 and T97 in the build 32 games.
+- Myitkyina surrenders to Japan on T24 in all three build 32 games. In one it stayed Japanese; in the others the Commonwealth retook it T32 and T76, without China or the Marauders. In a test that gave the town back to Japan on T69 with 12 units, China attacked alone and failed, and the Commonwealth took it T79 (`builds/build-32.md`).
 - Doolittle raid: succeeded in 8 of 8 short games of build 31, before the B-25s lost Surprise, and in 3 of 4 after (in the fourth Japan killed the B-25s before they flew).
-- Stability: 0 Python errors in all build 31 games and both build 32 games. Last hang: build 27 (T169), fixed in 27d.
-- Speed: about 25 to 34 seconds a turn in build 31 full games.
+- Stability: 0 Python errors in all build 31 games and all three build 32 games. Last hang: build 27 (T169), fixed in 27d.
+- Speed: about 25 to 34 seconds a turn in build 31 full games; 58 in the long build 32 game to T187.
 
 ## Where the detail is
 - `games.csv` one row per game. `builds/build-NN.md` changes, runs and findings per build. `trends.md` older builds side by side.

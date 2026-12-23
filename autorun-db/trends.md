@@ -31,4 +31,4 @@ Full-game winners: build 20 at T122 Axis 13 : Allies 7; build 24 at T216 Allies 
 | 30 later | 3 (T46-T210) | 2/3 | 3/3 | 2/3 | 2/3 | 3/3 | ? | 51-63 (finished games) |
 | 31 long | 14 (T33-T149) | 8/14 | 14/14 | 7/14 | 10/14 | 12/14 | ? | 25-34 (finished games) |
 
-Later full-game winners: build 30 (Dec 21) Allies 14 : 6 by domination at T210. Build 31 (Dec 22) Allies by domination at T149 (17 : 3), T140 (15 : 5), T144 (17 : 3), T125 (15 : 5).
+Later full-game winners: build 30 (Dec 21) Allies 14 : 6 by domination at T210. Build 31 (Dec 22) Allies by domination at T149 (17 : 3), T140 (15 : 5), T144 (17 : 3), T125 (15 : 5). Build 32: Allies by surrender at T111 in two games, and by conquest at T187 (20 : 0) in the game where Japan always refuses (Dec 23).
