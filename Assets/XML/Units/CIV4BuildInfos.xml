@@ -619,7 +619,8 @@
 			<FeatureStructs>
 				<FeatureStruct>
 					<FeatureType>FEATURE_FALLOUT</FeatureType>
-					<PrereqTech>TECH_FISSION</PrereqTech>
+					<!-- WWII in the Pacific+ (Tigranes, build 32): was TECH_FISSION, which a bombed Japan never has -->
+					<PrereqTech>NONE</PrereqTech>
 					<iTime>1000</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>

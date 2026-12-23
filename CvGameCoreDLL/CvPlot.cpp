@@ -171,6 +171,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iMinOriginalStartDist = -1;
 	m_iReconCount = 0;
 	m_iRiverCrossingCount = 0;
+	m_iWW2NukeCount = 0;
 
 	m_bStartingPlot = false;
 	m_bHills = false;
@@ -976,6 +977,24 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 					iNukedPopulation /= 100;
 
 					pLoopCity->changePopulation(-(std::min((pLoopCity->getPopulation() - 1), iNukedPopulation)));
+
+					// WWII in the Pacific+ (Tigranes, build 32): the city tile always gets fallout. Stock BtS never puts it on a
+					// city, and our atomic bomb hits a single tile, so until now it left no fallout at all. Each bomb adds one
+					// radiation sign (getWW2Radiation); the fallout stays until workers clear it.
+					FeatureTypes eWW2Fallout = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+					if (eWW2Fallout != NO_FEATURE)
+					{
+						pLoopPlot->m_iWW2NukeCount = (short)(pLoopPlot->getWW2Radiation() + 1);
+						pLoopPlot->setFeatureType(eWW2Fallout);
+						pLoopCity->setInfoDirty(true); // a second bomb changes only the number of signs
+						if (GC.getLogging())
+						{
+							CvString szWW2Line;
+							szWW2Line.Format("turn %d radiation: fallout on %S at %d,%d, %d bomb(s) so far\n", GC.getGameINLINE().getGameTurn(),
+								pLoopCity->getName().GetCString(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pLoopPlot->getWW2Radiation());
+							gDLL->logMsg("WW2_Nuclear.log", szWW2Line);
+						}
+					}
 				}
 			}
 		}
@@ -1527,6 +1546,28 @@ bool CvPlot::isWW2Jungle() const
 		iWW2Jungle = GC.getInfoTypeForString("FEATURE_JUNGLE", true);
 	}
 	return (getFeatureType() != NO_FEATURE && getFeatureType() == iWW2Jungle);
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): radiation. An atomic bomb always leaves fallout on the city tile it hits.
+bool CvPlot::isWW2Fallout() const
+{
+	static int iWW2Fallout = -2;
+	if (iWW2Fallout == -2)
+	{
+		iWW2Fallout = GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+	}
+	return (getFeatureType() != NO_FEATURE && getFeatureType() == iWW2Fallout);
+}
+
+// How many atomic bombs have hit the city on this tile since its fallout was last cleared; 0 = no radioactive city here.
+// One radiation sign is shown for each. Fallout put on a city by the WorldBuilder counts as one bomb.
+int CvPlot::getWW2Radiation() const
+{
+	if (!isWW2Fallout() || !isCity())
+	{
+		return 0;
+	}
+	return std::max(1, (int)m_iWW2NukeCount);
 }
 
 // How long worker jobs take on this tile, in percent of the normal time; 100 on all other ground. Jungle goes before terrain.
@@ -5409,8 +5450,16 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 			updateSeeFromSight(false, true);
 		}
 
+		bool bWW2WasFallout = isWW2Fallout(); // build 32
+
 		m_eFeatureType = eNewValue;
 		m_iFeatureVariety = iVariety;
+
+		// WWII in the Pacific+ (Tigranes, build 32): fallout cleared, so the signs go and the city tile (below) produces again
+		if (!isWW2Fallout())
+		{
+			m_iWW2NukeCount = 0;
+		}
 
 		updateYield();
 
@@ -5420,6 +5469,19 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		}
 
 		updateFeatureSymbol();
+
+		// build 32: redraw the city bar with or without its radiation signs, for rivals too
+		if (isCity() && bWW2WasFallout != isWW2Fallout())
+		{
+			getPlotCity()->setInfoDirty(true);
+			if (bWW2WasFallout && GC.getLogging())
+			{
+				CvString szWW2Line;
+				szWW2Line.Format("turn %d radiation: fallout cleared in %S at %d,%d\n", GC.getGameINLINE().getGameTurn(),
+					getPlotCity()->getName().GetCString(), getX_INLINE(), getY_INLINE());
+				gDLL->logMsg("WW2_Nuclear.log", szWW2Line);
+			}
+		}
 
 		if (((eOldFeature != NO_FEATURE) && (GC.getFeatureInfo(eOldFeature).getArtInfo()->isRiverArt())) || 
 			  ((getFeatureType() != NO_FEATURE) && (GC.getFeatureInfo(getFeatureType()).getArtInfo()->isRiverArt())))
@@ -6241,6 +6303,12 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	}
 
 	if (!isPotentialCityWork())
+	{
+		return 0;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 32): a radioactive city tile gives nothing, not even the city minimum
+	if (getWW2Radiation() > 0)
 	{
 		return 0;
 	}
@@ -8476,7 +8544,8 @@ void CvPlot::doFeature()
 	{
 		iProbability = GC.getFeatureInfo(getFeatureType()).getDisappearanceProbability();
 
-		if (iProbability > 0)
+		// build 32: fallout on a city stays until workers clear it; elsewhere it fades by itself as before
+		if (iProbability > 0 && getWW2Radiation() == 0)
 		{
 			if (GC.getGameINLINE().getSorenRandNum(10000, "Feature Disappearance") < iProbability)
 			{
@@ -9027,6 +9096,11 @@ void CvPlot::read(FDataStreamBase* pStream)
 	}
 
 	m_units.Read(pStream);
+
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iWW2NukeCount);
+	}
 }
 
 //
@@ -9037,7 +9111,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 {
 	uint iI;
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// WWII in the Pacific+ (build 32): 1 = atomic bombs on the city here, at the end
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iX);
@@ -9260,6 +9334,8 @@ void CvPlot::write(FDataStreamBase* pStream)
 	}
 
 	m_units.Write(pStream);
+
+	pStream->Write(m_iWW2NukeCount);
 }
 
 void CvPlot::setLayoutDirty(bool bDirty)

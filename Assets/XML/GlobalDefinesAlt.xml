@@ -1756,4 +1756,22 @@
 		<DefineName>WW2_AI_JUNGLE_MAX_GAP</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): radiation. Percent of full health that every unit with strength in a city with fallout loses each turn -->
+	<Define>
+		<DefineName>WW2_RADIATION_DAMAGE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): radiation, computer nations: worker units sent to clear one city; percent of health a unit has lost when it leaves; defenders that always stay -->
+	<Define>
+		<DefineName>WW2_AI_RADIATION_WORKERS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_RADIATION_LEAVE_DAMAGE</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_RADIATION_KEEP_DEFENDERS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
 </Civ4Defines>
