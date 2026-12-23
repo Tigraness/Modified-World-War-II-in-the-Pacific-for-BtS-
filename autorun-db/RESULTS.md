@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 22 Dec 2026, after the second build 32 game (run 2051, commit 6da184f).
+Last updated: 22 Dec 2026, after the Myitkyina test (run 2131, a replay of the second build 32 game with one test event).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -14,6 +14,7 @@ Last updated: 22 Dec 2026, after the second build 32 game (run 2051, commit 6da1
 | 31 Midway tests (to T42) | 27 | 6 of 27 | 1 of 4 (T27) | 3 of 4, median T24 | 3 of 4, median T28 | too short | none |
 | 31 Truk rally tests (to T42) | 4 | 3 of 4 | 0 of 4 | 4 of 4, median T24 | 2 of 4, median T28 | too short | none |
 | 32  | 2 | 1 of 2 | 2 of 2 (T27, T27) | 2 of 2, median T24 | 0 of 2 | 1 of 2 | Allies T111 (surrender), Allies T111 (surrender) |
+| 32 Myitkyina test (T62 to T114) | 1 | ? | ? | ? | ? | ? | Allies T114 (surrender) |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
@@ -40,7 +41,7 @@ Counts only games that reached turn 42. "?" = not recorded. Build 31's 13 games 
 - Batavia: Java surrenders on T28 in most build 30 and 31 games.
 - Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games, T65 to T142.
 - First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31, T91 and T97 in the build 32 games.
-- Myitkyina surrenders to Japan on T24 in both build 32 games. In one it stayed Japanese; in the other the Commonwealth retook it T32 and held it to the end.
+- Myitkyina surrenders to Japan on T24 in both build 32 games. In one it stayed Japanese; in the other the Commonwealth retook it T32 and held it to the end. In a test that gave the town back to Japan on T69 with 12 units, China attacked alone and failed, and the Commonwealth took it T79 (`builds/build-32.md`).
 - Doolittle raid: succeeded in 8 of 8 short games of build 31, before the B-25s lost Surprise, and in 3 of 4 after (in the fourth Japan killed the B-25s before they flew).
 - Stability: 0 Python errors in all build 31 games and both build 32 games. Last hang: build 27 (T169), fixed in 27d.
 - Speed: about 25 to 34 seconds a turn in build 31 full games.

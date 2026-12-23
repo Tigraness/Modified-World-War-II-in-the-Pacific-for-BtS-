@@ -26,6 +26,7 @@ def group(r):
     run = r["run"]
     if "Midway test" in run: return "Midway tests (to T42)"
     if "Truk rally" in run: return "Truk rally tests (to T42)"
+    if "Myitkyina test" in run: return "Myitkyina test (T62 to T114)"
     return "games"
 
 def main():

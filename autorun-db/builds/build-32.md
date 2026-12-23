@@ -44,3 +44,14 @@ Different seed, and new rules since the first game: the joint attack on Myitkyin
 - Midway: Magic T33, too late for reinforcements. Japan sailed T32 with 1 troop, arrived T34 and turned back by T40.
 - Atomic bombs: Osaka T97, Tokyo T99, one met by fighters T98. Fukkaku: 11 Tunnel Complexes. MacArthur back in Manila T102.
 - Workers: malaria 0 (computer players do not build on jungle before Future Tech), 1 captured, 10 captured and disbanded, 22 lost without a killer. Siam lost 8 that way, one every few turns from T69, which fits the stock rule that disbands a worker with nothing to do nearby when a nation has more workers than cities and pays upkeep. No worker appears in the loop log; about 11 stood on one tile through the T62 to T102 saves, most of them in island cities.
+
+## Myitkyina test (22 Dec 2026, run 2131, commit 6da184f plus a temporary event, since deleted)
+Not a normal game: run 2051 continued from its T62 save. On T69 an event gave Myitkyina to Japan with 5 Flak, 3 Marine '42, 2 Japanese Infantry '43 and 2 Artillery; the 6 Allied units there moved to Mandalay. The land campaign, task force, city capture and air raid logs match run 2051 up to T68.
+- Stability: 0 Python errors, no crash, no hang. Japan surrendered on T114 (run 2051: T111).
+- The joint attack was not joint. "Allies make it 100 percent" in every log line means no ally stood beside the town when an army counted.
+- China (read from the march orders, the log does not name the nation): marched T70 with 7 units and 2 guns, stood beside the town T72 to T74 at 25 to 29 percent of Japan's strength. 5 Chinese infantry and 2 artillery were killed by Japan T74 to T75, very likely that army; the log gives no place.
+- Commonwealth: marched from Mandalay T78 with 11 units and 5 guns, took the town T79 (late April 1944) at 424 percent.
+- Marauders: arrived at Dinjan T75, waited at odds of 38 to 56 percent, marched T79 and entered the town T80, after it had fallen.
+- Tokyo flew in 5 units T71 to T78 (2 Rikusentai, 2 Chi-Ha, 1 Ha-Go).
+- The Commonwealth held it on T86 and the Allies won the quest.
+- Cause: allies are counted only once they stand beside the town, and no army waits for another before it marches.
