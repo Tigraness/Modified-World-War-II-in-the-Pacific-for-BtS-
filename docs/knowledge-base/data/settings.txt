@@ -259,7 +259,13 @@ WW2_AI_JAPAN_OIL_CITIES = 27,46;33,40;39,41;41,45;42,35;45,44;78,38;74,36
 WW2_AI_USA_TARGET_CITIES = 98,44;78,49;62,50;70,49;50,66
 
 # build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive").
-WW2_AI_JAPAN_TARGET_CITIES = 92,61;43,64;71,55;34,67;42,70;101,100;97,101
+WW2_AI_JAPAN_TARGET_CITIES = 92,61;43,64;71,55;34,67;42,70;101,100;97,101;35,62;36,53;37,57;33,53
+
+# build 32: the list above adds Hanoi, Saigon, Hue and Phnom-Penh, French since build 32. They count only while an enemy holds them, so for AI Japan from the break of March 1945 (or if the Allies take them earlier).
+
+# build 32: Vichy France in Indochina. WW2_VICHY_BREAK_TURN is the turn it stops being Japan's vassal and the Japanese attack (100 = early March 1945; the real coup was on 9 March). 0 = never. WW2_VICHY_HOLD: how many of AI Japan's city defenders and flak stay in each of its cities until then; the DLL reads it once, so restart the game after changing it.
+WW2_VICHY_BREAK_TURN = 100
+WW2_VICHY_HOLD = 4
 
 # build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu; America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only: the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin, Hsinking, Mukden, Dairen, Toyohara, Paramushiro, Beijing), the PRC (Taiyuan, Kalgan), Siam (Kengtung).
 WW2_AI_COMMONWEALTH_TARGET_CITIES = 78,38;74,36;43,64;31,45;27,63;22,62

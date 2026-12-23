@@ -86,7 +86,7 @@ MISSING=[
 ]
 DATE=subprocess.run(["git","-C",ROOT,"log","-1","--format=%cs"],capture_output=True,text=True).stdout.strip() or "?"
 REV=subprocess.run(["git","-C",ROOT,"rev-parse","--short","HEAD"],capture_output=True,text=True).stdout.strip() or "?"
-OWN={0:'Japan',1:'USA',2:'Britain/Commonwealth',3:'Nationalist China',4:'Netherlands',5:'USSR',6:'India',7:'Communist China',8:'Siam',18:'Barbarian (Tibet)'}
+OWN={0:'Japan',1:'USA',2:'Britain/Commonwealth',3:'Nationalist China',4:'Netherlands',5:'USSR',6:'India',7:'Communist China',8:'Siam',9:'Vichy France',18:'Barbarian (Tibet)'}
 NAMES={'Bombay':'Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka',
 'SAN FRANCISCO':'North America: Alaska, Canada, US West Coast',
 'SYDNEY':'Australia (incl. Cape York)','PORT MORESBY':'New Guinea','TOKYO':'Japan home islands (Kyushu, Honshu, Hokkaido as one landmass)',

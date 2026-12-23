@@ -263,6 +263,7 @@ public:
 	void foundCorporation(CorporationTypes eCorporation);																										// Exposed to Python
 
 	bool isWW2FreeCivicTurn() const;	// build 31: the first turn of the game
+	bool isWW2VichyVassal() const;	// build 32: French Indochina, while it is somebody's vassal
 	DllExport int getCivicAnarchyLength(CivicTypes* paeNewCivics) const;																	// Exposed to Python
 	DllExport int getReligionAnarchyLength() const;																												// Exposed to Python
 

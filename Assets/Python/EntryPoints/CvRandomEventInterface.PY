@@ -13,6 +13,7 @@ import CvUtil
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 import WW2Yamamoto # build 32: Admiral Yamamoto's death when his flagship is disbanded
+import WW2Vichy # build 32: which side Vichy France counts for
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 from CvPythonExtensions import *
 
@@ -6815,8 +6816,8 @@ def canTriggerJapanXDay(argsList):
 		#return false
 
 	# if any home island city falls, trigger
-	# WWII in the Pacific+ (Tigran, build 29): Saipan (72,58) counts as a home island too
-	if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) and (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
+	# WWII in the Pacific+ (Tigran, build 29): Saipan (72,58) counts as a home island too. Build 32: and Niigata (66,81)
+	if (gc.getMap().plot(72,58).getPlotCity().getOwner() == 0) and (gc.getMap().plot(66,78).getPlotCity().getOwner() == 0) and (gc.getMap().plot(59,77).getPlotCity().getOwner() == 0) and (gc.getMap().plot(57,75).getPlotCity().getOwner() == 0) and (gc.getMap().plot(63,76).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,82).getPlotCity().getOwner() == 0) and (gc.getMap().plot(66,81).getPlotCity().getOwner() == 0) and (gc.getMap().plot(68,88).getPlotCity().getOwner() == 0) and (gc.getMap().plot(71,87).getPlotCity().getOwner() == 0):
 		return false
 
 	return true
@@ -7426,7 +7427,7 @@ def getHelpReturnToManilaDone2(argsList):
 # Build 32 (Tigran, 22 Dec 2026: "yes up the stakes for everyone"): both ends now touch every side, whoever of the
 # Allies holds the town. Allied win: America gets a B-24 at Dinjan (B-24s hauled fuel over the Hump in 1944) and
 # a named Seabees unit, the engineers of the road, the
-# Commonwealth a veteran British and a veteran Indian Infantry there (the Fourteenth Army), and the 8 home island
+# Commonwealth a veteran British and a veteran Indian Infantry there (the Fourteenth Army), and the 9 home island
 # cities get 1 unhappy face for 10 turns (Tojo fell in July 1944). Japanese win: 2 veteran Japanese Infantry at
 # Mandalay (the 18th Division), and 1 unhappy face for 10 turns in every American city and in the Commonwealth's
 # cities in India. The end events are global, so each runs once a game.
@@ -7442,8 +7443,8 @@ WW2_LEDO_ALLIED_PLOTS = ((23,68), (21,67), (17,63))
 WW2_LEDO_JAPAN_PLOTS = ((27,63), (27,66))
 # the cities of Quit India: Delhi, Indore, Bombay, Bangalore, Madras, Visakhapatnam, Kanpur, Calcutta, Imphal
 WW2_LEDO_INDIA = ((6,70), (6,64), (3,59), (6,53), (9,55), (12,60), (11,67), (17,63), (21,67))
-# the landmass of Tokyo: Tokyo, Osaka, Hiroshima, Nagasaki, Sendai, Hakodate, Sapporo, Kushiro
-WW2_LEDO_HOME_ISLANDS = ((66,78), (63,76), (59,77), (57,75), (68,82), (67,86), (68,88), (71,87))
+# the landmass of Tokyo: Tokyo, Osaka, Hiroshima, Nagasaki, Sendai, Niigata, Hakodate, Sapporo, Kushiro
+WW2_LEDO_HOME_ISLANDS = ((66,78), (63,76), (59,77), (57,75), (68,82), (66,81), (67,86), (68,88), (71,87))
 
 
 def ww2LedoPlot(iPlayer, lPlots):
@@ -7563,7 +7564,7 @@ def canTriggerMyitkyinaDoneJapan(argsList):
 		return False
 
 	# build 31 (Tigran: "In unlikely event Siam holds it it's a win for Axis"): Siam (player 8) counts for Japan
-	if gc.getMap().plot(27,66).getOwner() not in (0, 8):
+	if gc.getMap().plot(27,66).getOwner() not in WW2Vichy.japaneseSide():
 		return False
 
 	return True

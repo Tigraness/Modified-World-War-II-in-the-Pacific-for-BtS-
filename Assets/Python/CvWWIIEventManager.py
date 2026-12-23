@@ -26,6 +26,7 @@ import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
 import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
+import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until March 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
@@ -601,14 +602,16 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# check for victory
 		iJapScore = 0
 		iAlliedScore = 0
+		tJapaneseSide = WW2Vichy.japaneseSide() # Japan, Siam, and Vichy France while it is Japan's vassal
+		tAlliedSide = WW2Vichy.alliedSide() # and Vichy France once it is free
 
 		for x in tObjectivesList:
                         # count the number of Japanese objectives
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 0 or gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() == 8:
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tJapaneseSide:
 				iJapScore += 1
                         # count the number of Allied objectives
 			# Allies: America, Britain, Nationalist China, Netherlands, Russia, Communist China
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in (1, 2, 3, 4, 5, 7):
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tAlliedSide:
 				iAlliedScore += 1
 
 		# Build 32 (Tigran, 23 Dec 2026: "game can continue even after victory"): the first victory is the only one.
@@ -988,6 +991,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 
+		# build 32: Vichy France breaks away from Japan and the Japanese attack it, for turn 100, early March 1945
+		try:
+			WW2Vichy.beginTurn(iGameTurn)
+		except:
+			import traceback
+			traceback.print_exc()
+
 		# Indian independence (build 15): late August 1947
 		if iGameTurn == 159:
 			self.ww2IndianIndependence()
@@ -1060,7 +1070,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		bQuest = szData.find("<WW2_GUADALCANAL_QUEST>") != -1
 		pPlot = gc.getMap().plot(87, 34)
-		bJapanHolds = pPlot.isCity() and pPlot.getPlotCity().getOwner() in (0, 8)
+		bJapanHolds = pPlot.isCity() and pPlot.getPlotCity().getOwner() in WW2Vichy.japaneseSide()
 		if bQuest and bJapanHolds:
 			gc.getGame().setScriptData(szData + "<WW2_NO_BLACK_CATS>")
 			return
@@ -1897,9 +1907,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iIndia = 0
 			for x in tObjectivesList:
 				iOwner = gc.getMap().plot(x[0], x[1]).getPlotCity().getOwner()
-				if iOwner in (0, 8):
+				if iOwner in WW2Vichy.japaneseSide():
 					iJapan += 1
-				elif iOwner in (1, 2, 3, 4, 5, 7):
+				elif iOwner in WW2Vichy.alliedSide():
 					iAllies += 1
 				elif iOwner == 6:
 					iIndia += 1
@@ -2507,7 +2517,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		pUS = gc.getPlayer(1)
 		if not pUS.isAlive():
 			return
-		if bOnlyIfEnemy and gc.getMap().plot(lTowns[0][0], lTowns[0][1]).getOwner() not in (0, 8):
+		if bOnlyIfEnemy and gc.getMap().plot(lTowns[0][0], lTowns[0][1]).getOwner() not in WW2Vichy.japaneseSide():
 			CvUtil.pyPrint("WW2 CBI: Japan does not hold Myitkyina, %s does not come" % szName)
 			return
 		import CvRandomEventInterface
@@ -3318,6 +3328,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			import traceback
 			traceback.print_exc()
+
+		# build 32: the Garrisons and Flak of Vichy France cannot leave their city while it is Japan's vassal
+		WW2Vichy.onUnitBuilt(unit)
 
 		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
 		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_RECON_PLANE") and gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:

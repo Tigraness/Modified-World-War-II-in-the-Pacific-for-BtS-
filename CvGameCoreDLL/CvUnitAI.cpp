@@ -344,6 +344,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// build 32: Japan's garrisons in French Indochina stay there
+	if (AI_ww2HoldIndochina())
+	{
+		return false;
+	}
+
 	// allow python to handle it (build 31: not a ship of a task force; the script would pull it out of a port near Addu)
 	if (getDomainType() != DOMAIN_SEA || GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) < 0)
 	{
@@ -16467,6 +16473,60 @@ bool CvUnitAI::AI_ww2CleanCity()
 	return true;
 }
 
+// build 32 (Tigran, 23 Dec 2026: "Keep Japanese starting units as is"): the computer's city defenders only guard cities of
+// their own nation, so once Saigon, Hanoi, Hue and Phnom-Penh are French the Japanese garrisons there would all walk away.
+// Up to WW2_VICHY_HOLD (4) of AI Japan's city defenders and flak in each city of its vassal Vichy France stay where they
+// are. They end their turn here; when France breaks away in March 1945 they are the ones who attack the city.
+bool CvUnitAI::AI_ww2HoldIndochina()
+{
+	if (isHuman() || isCargo() || getDomainType() != DOMAIN_LAND || !canDefend())
+	{
+		return false;
+	}
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getTeam() == getTeam() || !GET_PLAYER(pCity->getOwnerINLINE()).isWW2VichyVassal()
+		|| !GET_TEAM(pCity->getTeam()).isVassal(getTeam()) || !GET_PLAYER(getOwnerINLINE()).AI_ww2IsJapanAI())
+	{
+		return false;
+	}
+	UnitAITypes eAI = AI_getUnitAIType();
+	if (eAI != UNITAI_CITY_DEFENSE && eAI != UNITAI_CITY_SPECIAL && eAI != UNITAI_CITY_COUNTER
+		&& !(eAI == UNITAI_COUNTER && getUnitInfo().getInterceptionProbability() > 0))
+	{
+		return false;
+	}
+	// the longest there (lowest ids) stay, the rest are free to go
+	int iBefore = 0;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit == this || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->isCargo()
+			|| pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->getID() > getID())
+		{
+			continue;
+		}
+		UnitAITypes eLoopAI = pLoopUnit->AI_getUnitAIType();
+		if (eLoopAI == UNITAI_CITY_DEFENSE || eLoopAI == UNITAI_CITY_SPECIAL || eLoopAI == UNITAI_CITY_COUNTER
+			|| (eLoopAI == UNITAI_COUNTER && pLoopUnit->getUnitInfo().getInterceptionProbability() > 0))
+		{
+			iBefore++;
+		}
+	}
+	static int s_iHold = -1;
+	if (s_iHold < 0)
+	{
+		s_iHold = std::max(0, GC.getDefineINT("WW2_VICHY_HOLD"));
+	}
+	if (iBefore >= s_iHold)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
 // WWII in the Pacific+ (Tigranes, build 32): a computer nation's unit that has lost WW2_AI_RADIATION_LEAVE_DAMAGE percent of
 // its health in a radioactive city goes to the nearest clean city of its own to heal. Land units stay while an enemy is
 // near, and the WW2_AI_RADIATION_KEEP_DEFENDERS healthiest always stay, so the city is never given away. Ships of a task
@@ -18388,7 +18448,10 @@ bool CvUnitAI::AI_airOffensiveCity()
 
 		if (pLoopPlot->isCity(true, getTeam()))
 		{
-			if (pLoopPlot->getTeam() == getTeam()) // XXX team???
+			// build 32: the cities of Vichy France are bases for its master too (Saigon's bombers)
+			bool bWW2Indochina = (pLoopPlot->getPlotCity() != NULL && GET_PLAYER(pLoopPlot->getOwnerINLINE()).isWW2VichyVassal()
+				&& GET_TEAM(pLoopPlot->getTeam()).isVassal(getTeam()));
+			if (pLoopPlot->getTeam() == getTeam() || bWW2Indochina) // XXX team???
 			{
 				CvCity* pLoopCity = pLoopPlot->getPlotCity();
 				bool bValid = false;
@@ -18402,6 +18465,10 @@ bool CvUnitAI::AI_airOffensiveCity()
 				}
 				
 				int iDefenders = pLoopPlot->plotCount(PUF_canDefend, -1, -1, getOwnerINLINE());
+				if (bWW2Indochina) // the French garrison counts too
+				{
+					iDefenders += pLoopPlot->plotCount(PUF_canDefend, -1, -1, pLoopPlot->getOwnerINLINE());
+				}
 				
 				if (pLoopCity != NULL)
 				{
@@ -18520,6 +18587,13 @@ bool CvUnitAI::AI_airDefensiveCity()
 					getGroup()->pushMission(MISSION_AIRPATROL);
 					return true;
 				}
+			}
+			// build 32: up to 2 of Japan's fighters fly patrol over each city of Vichy France
+			else if (GET_PLAYER(pCity->getOwnerINLINE()).isWW2VichyVassal() && GET_TEAM(pCity->getTeam()).isVassal(getTeam())
+				&& plot()->plotCount(PUF_canAirDefend, -1, -1, getOwnerINLINE(), NO_TEAM, PUF_isDomainType, DOMAIN_AIR) <= 2)
+			{
+				getGroup()->pushMission(MISSION_AIRPATROL);
+				return true;
 			}
 		}
 	}

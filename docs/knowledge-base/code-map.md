@@ -5,6 +5,7 @@
 |---|---|
 | `CvWWIIEventManager.py` | Start-up and Japan's scripted opening (`onGameStart`, `ww2JapanOpening`), each turn (`onBeginGameTurn`: victory check, Quit India), Singapore, Java, Myitkyina and Manila surrenders, Burma army, Indian independence, Soviet handover, autorun code, log lines |
 | `EntryPoints/CvRandomEventInterface.PY` | Every scripted event: `canTrigger...`, `apply...`, `getHelp...`. The mod's part starts at `canTriggerAtomTest` |
+| `WW2Vichy.py` | Vichy France: which side it counts for, Immobile Garrison on what it builds, the break of March 1945. The DLL side is `isWW2VichyVassal` in `CvPlayer.cpp` (build limits), `doWW2VichyShipments` in `CvGame.cpp`, `AI_ww2HoldIndochina` in `CvUnitAI.cpp` |
 | `WW2Yamamoto.py` | Admiral Yamamoto as the Great General aboard Nagato, Yamato (turn 26) and Musashi (turn 50); his death. The DLL side is `isWW2YamamotoShip` in `CvGameCoreUtils.cpp` |
 | `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime |
 | `CvGameUtils.py` | Score (victory cities), hover texts |

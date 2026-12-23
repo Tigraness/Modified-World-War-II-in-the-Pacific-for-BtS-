@@ -487,6 +487,14 @@
                         <BackgroundKFM>art/LeaderHeads/Phibunsongkhram.dds</BackgroundKFM>
                 </LeaderheadArtInfo>
                 <LeaderheadArtInfo>
+                        <Type>ART_DEF_LEADER_STATIC_PETAIN</Type>
+                        <Button>Art/Interface/Buttons/LeaderHeads/petain.dds</Button>
+                        <NIF>art/LeaderHeads/petain.dds</NIF>
+                        <KFM>art/LeaderHeads/petain.dds</KFM>
+                        <NoShaderNIF>art/LeaderHeads/petain.dds</NoShaderNIF>
+                        <BackgroundKFM>art/LeaderHeads/petain.dds</BackgroundKFM>
+                </LeaderheadArtInfo>
+                <LeaderheadArtInfo>
                         <Type>ART_DEF_LEADER_STATIC_MONGOLIA</Type>
                         <Button>Art/Interface/Buttons/LeaderHeads/Bumtsend.dds</Button>
                         <NIF>art/LeaderHeads/Bumtsend.dds</NIF>

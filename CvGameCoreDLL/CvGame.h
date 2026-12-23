@@ -250,6 +250,7 @@ public:
 	int getWW2FortTurnsCutOff(const CvPlot* pPlot) const;	// WW2 build 27
 	void doWW2FortSupply();	// WW2 build 27: the supply rule for Forts, once a game turn
 	void doWW2ChinaOil();	// WW2 build 27: an AI ally gives Nationalist China 1 Oil when it has none
+	void doWW2VichyShipments();	// WW2 build 32: AI Vichy France sends Japan the resources Japan has none of
 	void doWW2NuclearProgram();	// WW2 build 27: the US uranium mine and the WW2_Nuclear.log line
 
 	DllExport unsigned int getInitialTime();

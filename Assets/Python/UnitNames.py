@@ -145,6 +145,26 @@ class UnitNames:
 								"GG" : (),
 								"GSPY" : ()
 							},
+							"CIVILIZATION_FRANCE_VICHY" :
+							{
+								"INFANTRY" : ("10e RMIC", "1er RTT", "3e RTT", "4e RTT", "16e RIC", "19e RMIC", "Regiment de Tirailleurs Cambodgiens", "Regiment de Tirailleurs Annamites", "9e DIC", "3e DIC", "2e DB (Infanterie)"),
+								"TANKS" : ("Detachement Motorise d'Annam", "1er REC", "5e Cuirassiers", "Regiment Blinde Colonial"),
+								"PARA" : ("1er RCP", "2e RCP", "1er BEP"),
+								"MARINE" : (),
+								"MECH" : (),
+                                                                "DD" : (),
+								"SS" : ("Le Heros", "Le Tonnant", "Le Conquerant", "Casabianca", "Archimede"),
+								"CV" : (),
+								"BB" : (),
+								"CA" : ("Gloire", "Montcalm", "Emile Bertin", "Suffren", "Duquesne", "Tourville", "Duguay-Trouin"),
+                                                                "GP" : (),
+								"GA" : (),
+								"GS" : (),
+								"GE" : (),
+								"GM" : (),
+								"GG" : ("Eugene Mordant", "Marcel Alessandri", "Gabriel Sabattier", "Philippe Leclerc"),
+								"GSPY" : ()
+							},
 							"CIVILIZATION_NETHERLANDS" :
 							{
 								"INFANTRY" : ("1e Divisie", "2e Divisie", "3e Divisie", "4e Divisie", "5e Divisie", "6e Divisie", "7e Divisie", "8e Divisie", "Ie Divisie Java", "IIe Divisie Java", "IIIe Divisie Java", "Peel Divisie", "9e Divisie", "10e Divisie", "11e Divisie", "12e Divisie", "13e Divisie", "14e Divisie", "15e Divisie", "16e Divisie", "IVe Divisie Java", "Ve Divisie Java", "VIe Divisie Java", "VII Divisie Java", "17e Divisie", "18e Divisie", "19e Divisie", "20e Divisie", "21e Divisie", "22e Divisie", "23e Divisie", "24e Divisie", "VIIIe Divisie Java", "IXe Divisie Java", "Xe Divisie Java", "25e Divisie", "26e Divisie", "27e Divisie", "28e Divisie", "29e Divisie", "30e Divisie"),
