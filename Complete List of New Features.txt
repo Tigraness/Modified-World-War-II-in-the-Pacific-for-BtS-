@@ -325,6 +325,7 @@ RESOURCES
 - Nuclear Fuel resource
 - Oil and Uranium matter more than in normal BtS: oil fuels ships, planes and tanks, and Uranium leads to Nuclear Fuel and the atomic bomb
 - Rubber (build 13): its own rubber-tree model and button by Leoreth, from Dawn of Civilization, instead of the Sugar art. The mod now carries the stock BtS bonus art file with this one entry added [*]
+- Rubber near Saigon (build 32; Tigran, 23 Dec 2026: "Add one in eastern Cochinchina if none"): a Rubber with a Plantation and a road stands north of Saigon at (36,54), in place of jungle. The red-earth estates of eastern Cochinchina grew most of Indochina's rubber, but the map had only the one in Cambodia by Phnom-Penh, which stays. New games only [Map] [*] [needs test]
 
 SCRIPTED EVENTS
 - Event pop-ups show their archive photo above the text again (Gaius's <EventArt>, read by the new DLL) [DLL] [*]
