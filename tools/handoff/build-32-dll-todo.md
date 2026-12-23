@@ -37,9 +37,6 @@ saves no longer load; start a new game. Nothing is waiting for a DLL now.**
   MacArthur in MANILA (event, 3 turns of anarchy, once only, no MacArthur in Brisbane), and Nagato as Japan (the Yamamoto
   event and penalty, once only).
 
-**On GitHub's build-32 but not on this PC: PR 47, Britain's Lend-Lease Stuart.** It adds a unit type, so saves made before it
-will not load afterwards. Merge it only when Tigran says so, with Civ4 closed. A fetch and merge for anything else brings it too.
-
 ## Installed 23 Dec 2026, to check in the next games
 
 All three come from Tigran's game of 23 Dec 2026, read at turn 74.
