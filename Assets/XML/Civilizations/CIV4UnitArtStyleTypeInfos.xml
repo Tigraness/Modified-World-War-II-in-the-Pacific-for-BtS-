@@ -62,6 +62,14 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -284,6 +292,14 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LANCASTER_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_LANCASTER_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_LANCASTER_ATOMIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -351,6 +367,14 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -428,6 +452,14 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -510,6 +542,14 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_JAPANESE_ALT_INFANTRY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_G8N_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_G8N_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_G8N_ATOMIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -613,6 +653,14 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_PE8_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_PE8_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_PE8_ATOMIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -690,6 +738,14 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -750,6 +806,14 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</EarlyArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_F2A_GENERIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ATOMIC</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBER_ATOMIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
