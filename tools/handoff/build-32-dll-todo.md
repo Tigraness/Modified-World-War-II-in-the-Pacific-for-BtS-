@@ -30,3 +30,6 @@ All three come from Tigran's game of 23 Dec 2026, read at turn 74.
 5. **10 city renames and an empty Fort on Manus (73,41)** (PR 38: map, event texts, Civilopedia, feature list). Pull it with
    the next build and expect merge conflicts there. Check in a new game: the new names show, and the Manus Fort is there.
    The map changed, so the map reference is remade after the merge.
+6. **Yushu moves from (25,73) to (25,75), and Canton's tile is corrected in the list of cities that can be given to
+   Communist China** (PR 39). Pull it with the next build. Check in a new game: Yushu stands at (25,75) under Nationalist
+   China with its 7 infantry, and Canton can be handed to Communist China.
