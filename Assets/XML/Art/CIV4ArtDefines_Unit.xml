@@ -571,14 +571,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TANK</Type>
-			<Button>,Art/Interface/Buttons/Units/Tank.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,11</Button>
-			<fScale>0.440</fScale>
+			<Button>Art/Interface/Buttons/Units/pzkfpw_iv.dds</Button>
+			<fScale>0.44</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Tank/Tank.nif</NIF>
-			<KFM>Art/Units/Tank/Tank.kfm</KFM>
-			<SHADERNIF>Art/Units/Tank/Tank_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Generic/MediumTankIV/pzkpfwiv.nif</NIF>
+			<KFM>Art/Units/Generic/MediumTankIV/pzkpfwiv.kfm</KFM>
+			<SHADERNIF>Art/Units/Generic/MediumTankIV/pzkpfwiv.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5085,14 +5085,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FLAK</Type>
-			<Button>Art/Interface/Buttons/TechTree/Artillery.dds</Button>
-			<fScale>0.65</fScale>
+			<Button>Art/Interface/Buttons/Units/bofors_aaa_40_mm.dds</Button>
+			<fScale>0.48</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Generic/AA_Gun/lightAA.nif</NIF>
-			<KFM>Art/Units/Artillery/Artillery.kfm</KFM>
-			<SHADERNIF>Art/Units/Generic/AA_Gun/lightAA.nif</SHADERNIF>
+			<NIF>Art/Units/Generic/Bofors/lightaa.nif</NIF>
+			<KFM>Art/Units/Generic/Bofors/lightaa.kfm</KFM>
+			<SHADERNIF>Art/Units/Generic/Bofors/lightaa.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ArtilleryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5119,18 +5119,18 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_TANK</Type>
-			<Button>Art/Units/Britain/tank_vickers_e/vickers_e.dds</Button>
-			<fScale>0.515</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<Button>Art/Interface/Buttons/Units/m3a1_stuart.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Generic/LightTank/vickers_e.nif</NIF>
-			<KFM>Art/Units/Generic/LightTank/vickers_e.kfm</KFM>
-			<SHADERNIF>Art/Units/Generic/LightTank/vickers_e.nif</SHADERNIF>
+			<NIF>Art/Units/Generic/LightTankM3/m3a1.nif</NIF>
+			<KFM>Art/Units/Generic/LightTankM3/m3a1.kfm</KFM>
+			<SHADERNIF>Art/Units/Generic/LightTankM3/m3a1_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>0.6</fShadowScale>
+				<fShadowScale>1.0</fShadowScale>
 			</ShadowDef>
 			<iDamageStates>4</iDamageStates>
 			<TrailDefinition>
@@ -5155,7 +5155,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_STUART</Type>
 			<Button>Art/Units/America/M3A1_Stuart/m3a1_stuart.dds</Button>
-			<fScale>0.527</fScale>
+			<fScale>0.493</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5190,7 +5190,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HA_GO</Type>
 			<Button>Art/Units/Japan/type95/L640.dds</Button>
-			<fScale>0.492</fScale>
+			<fScale>0.481</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5225,7 +5225,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MATILDA</Type>
 			<Button>,Art/Interface/Buttons/Units/Tank.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,11</Button>
-			<fScale>0.389</fScale>
+			<fScale>0.430</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5260,7 +5260,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SHERMAN</Type>
 			<Button>,Art/Interface/Buttons/Units/Tank.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,11</Button>
-			<fScale>0.467</fScale>
+			<fScale>0.518</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5297,7 +5297,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ZIPPO</Type>
 			<Button>Art/Interface/Buttons/Units/WW2_Zippo.dds</Button>
-			<fScale>0.467</fScale>
+			<fScale>0.518</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5545,7 +5545,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TYPE97</Type>
 			<Button>Art/Units/Japan/Type97/type97.dds</Button>
-			<fScale>0.461</fScale>
+			<fScale>0.520</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5580,7 +5580,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PERSHING</Type>
 			<Button>Art/Units/America/M26_Pershing/m26_pershing.dds</Button>
-			<fScale>0.296</fScale>
+			<fScale>0.386</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5615,7 +5615,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CHURCHILL</Type>
 			<Button>Art/Units/Britain/tank_churchill/mk_iv_churchill.dds</Button>
-			<fScale>0.429</fScale>
+			<fScale>0.446</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5650,7 +5650,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CHI_NU</Type>
 			<Button>Art/Units/Japan/type3chinu/kv_2.dds</Button>
-			<fScale>0.457</fScale>
+			<fScale>0.534</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5685,7 +5685,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_T34</Type>
 			<Button>Art/Units/Russia/T_34_85/t_34_85.dds</Button>
-			<fScale>0.315</fScale>
+			<fScale>0.420</fScale>
 			<fInterfaceScale>0.91</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5753,15 +5753,15 @@
 			<ActionSound>AS3D_UN_TANK_FORT</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_KV2</Type>
-			<Button>Art/Units/Japan/type3chinu/kv_2.dds</Button>
-			<fScale>0.427</fScale>
+			<Type>ART_DEF_UNIT_HEAVY_TANK</Type>
+			<Button>Art/Interface/Buttons/Units/pzkfpw_vi_tiger.dds</Button>
+			<fScale>0.46</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Russia/KV2/KV-2.nif</NIF>
-			<KFM>Art/Units/Russia/KV2/KV-2.kfm</KFM>
-			<SHADERNIF>Art/Units/Russia/KV2/KV-2.nif</SHADERNIF>
+			<NIF>Art/Units/Generic/HeavyTankVI/pzkpfwvi.nif</NIF>
+			<KFM>Art/Units/Generic/HeavyTankVI/pzkpfwvi.kfm</KFM>
+			<SHADERNIF>Art/Units/Generic/HeavyTankVI/pzkpfwvi.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5790,7 +5790,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HALFTRACK</Type>
 			<Button>Art/Interface/Buttons/Units/M3HT.dds</Button>
-			<fScale>0.353</fScale>
+			<fScale>0.430</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -5823,7 +5823,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_JEEP</Type>
 			<Button>Art/Interface/Buttons/Units/willys_mb.dds</Button>
-			<fScale>0.390</fScale>
+			<fScale>0.370</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -9953,7 +9953,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BT7</Type>
 			<Button>Art/Interface/Buttons/Units/bt_7.dds</Button>
-			<fScale>0.458</fScale>
+			<fScale>0.474</fScale>
 			<fInterfaceScale>1.05</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -9988,7 +9988,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IS_2</Type>
 			<Button>Art/Interface/Buttons/Units/is_2.dds</Button>
-			<fScale>0.283</fScale>
+			<fScale>0.414</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
