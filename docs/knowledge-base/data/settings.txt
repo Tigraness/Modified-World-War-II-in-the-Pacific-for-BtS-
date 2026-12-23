@@ -801,3 +801,9 @@ WW2_AI_FISSION_EMERGENCY = 1
 
 # build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off.
 WW2_RUIJIN_START_CULTURE = 2000
+
+# WWII in the Pacific+ (Tigranes, build 32): spies of computer nations: guards kept for good; most spies a nation trains for attacks; submarines that may carry spies; 1 = spies in an Air Transport city jump to any enemy city, 0 = off
+WW2_AI_SPY_GUARDS = 2
+WW2_AI_SPY_MAX = 8
+WW2_AI_SPY_FERRIES = 2
+WW2_AI_SPY_FLIGHTS = 1
