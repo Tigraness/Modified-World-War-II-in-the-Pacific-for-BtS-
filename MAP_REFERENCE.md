@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 113f486 (2026-12-22).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 4eec3c5 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -23,7 +23,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 
 | Landmass | Tiles | x | y | Cities |
 |---|---|---|---|---|
-| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 84 |
+| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 87 |
 | North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 20 |
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
@@ -145,10 +145,10 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
 101 ##########################nn#n####n,,,##n#nn#n#####n########nnnnn###,n,.........,#n*,,..........,*,,,,,.....,,,,,*,,,,..............................,#,,,nn#nn^n^nn^n#^#*#
 100 ################*###########n####*n,#*n#nn*###############n#n#nn#n##,#,,........,###,...........,,#,#*,,,,,,,##,,,,.................................,,#,,#nnnn#nnn#nn^^^nn
  99 ###################n#######n^nn##,,,##n#n#n#########*######n#nn#####,n#,........,##,,............,,,,,,#,,##,,,,.....................................,,,,,##nnnnn^nn#nn^n#
- 98 ####################n#n#n#############n#n#######n##########nnn######,*n,........,#,,..................,,,,,,,...........................................,,##nn#n#nn##^^n^n
+ 98 ####################*#n#n#############n#n#######n##########nnn##*###,*n,........,#,,..................,,,,,,,...........................................,,##nn#n#nn##^^n^n
  97 ###################n##nn##*###,#n###n#####n######n##########n####n##,#n,.......,,,,.....................................................................,nn,nn#n##n^##n*^n
  96 #############n##*####n#n^nnn########*###n#####n############nn#####n#,n#,,......,*,......................................................................,,nn,#*n######n^^n
- 95 #############nn####n##nnnn#########n#########nn#####*####nn###*n#nn#,n,#,.....,,,,.......................................................................,,,#,#n######^nn^
+ 95 #######*#####nn####n##nnnn#########n#########nn#####*####nn###*n#nn#,n,#,.....,,,,.......................................................................,,,#,#n######^nn^
  94 ###############nn###nnn######*#########n#######n########nn#####nnn#,,n,,,.....,#,..........................................................................,,,,nn####nn^n^
  93 ##########n###,###nn###n#########n#n#nn##*#n########n########nnnn##,,n#,....,,,*,...........................................................................,n,*n###nn#n^n
  92 ################nnn#n#n#n#nnn######n#n#nn#n##n############n###nnnn,,,*,,....,#,,,...........................................................................,##n#n####^n*^
@@ -246,7 +246,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
   0 ...................................................................................................,,#,...................................................................
 ```
 
-## Cities (191)
+## Cities (194)
 
 Capitalized names are victory objectives as named in the map. Pop is starting population.
 
@@ -438,7 +438,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Ternate | 56,43 | 3 |
 | Waingapoe | 47,34 | 3 |
 
-### 5 USSR (23 cities)
+### 5 USSR (26 cities)
 
 | City | x,y | Pop |
 |---|---|---|
@@ -452,7 +452,9 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Chita | 42,100 | 6 |
 | Darvi | 26,97 | 5 |
 | Irkutsk | 33,100 | 6 |
+| Karaganda | 7,95 | 5 |
 | Khabarovsk | 62,95 | 9 |
+| Komsomolsk-on-Amur | 64,98 | 4 |
 | Krasnoyarsk | 24,102 | 7 |
 | Magadan | 75,113 | 3 |
 | Nikolayevsk | 67,102 | 3 |
@@ -461,6 +463,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Okhotsk | 69,112 | 3 |
 | Omsk | 9,102 | 7 |
 | Petropavlovsk | 83,101 | 5 |
+| Stalinsk | 20,98 | 6 |
 | Tomsk | 19,103 | 7 |
 | Ulan Bator | 36,96 | 7 |
 | Ulan Ude | 37,100 | 4 |
@@ -486,7 +489,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (540)
+## Resources (541)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -502,9 +505,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (3,54) Bangalore [sea] [fishing_boats]; (13,59) Visakhapatnam [sea] [fishing_boats]; (17,62) CALCUTTA [sea] [fishing_boats]; (26,56) RANGOON [sea] [fishing_boats]; (30,54) Bangkok [sea] [fishing_boats]; (42,34) Soerabaja [sea] [fishing_boats]; (53,35) Koepang [sea] [fishing_boats]; (57,76) Nagasaki [sea] [fishing_boats]; (61,75) Osaka [sea] [fishing_boats]; (63,75) Osaka [sea] [fishing_boats]; (69,81) Sendai [sea] [fishing_boats]; (71,89) Kushiro [sea] [fishing_boats]; (128,63) PEARL HARBOR [sea] [fishing_boats]; (162,75) Los Angeles [sea] [fishing_boats]
 
-### Coal (29)
+### Coal (30)
 
-(10,59) Visakhapatnam [mine]; (15,68) Kanpur; (30,95) Biger [mine]; (33,71) CHUNGKING [mine]; (33,86) Ningsia [mine]; (34,60) Hanoi [mine]; (37,93) Ulan Bator [mine]; (38,77) Sian [mine]; (40,80) Taiyuan; (41,76) Kaifeng [mine]; (44,77) Kaifeng [mine]; (49,59) Aparri [mine]; (49,66) Formosa [mine]; (50,88) Hsinking [mine]; (52,49) Davao [mine]; (54,83) Pyongyang [mine]; (56,80) Seoul [mine]; (56,91) Harbin [mine]; (58,75) Nagasaki [mine]; (62,91) Khabarovsk; (69,93) Toyohara [mine]; (70,87) Kushiro [mine]; (73,4) Melbourne [mine]; (73,23) Townsville [mine]; (74,20) Rockhampton [mine]; (78,11) SYDNEY [mine]; (133,115) Anchorage [mine]; (159,85) Sacramento [mine]; (159,92) Seattle [mine]
+(8,96) Karaganda [mine]; (10,59) Visakhapatnam [mine]; (15,68) Kanpur; (30,95) Biger [mine]; (33,71) CHUNGKING [mine]; (33,86) Ningsia [mine]; (34,60) Hanoi [mine]; (37,93) Ulan Bator [mine]; (38,77) Sian [mine]; (40,80) Taiyuan; (41,76) Kaifeng [mine]; (44,77) Kaifeng [mine]; (49,59) Aparri [mine]; (49,66) Formosa [mine]; (50,88) Hsinking [mine]; (52,49) Davao [mine]; (54,83) Pyongyang [mine]; (56,80) Seoul [mine]; (56,91) Harbin [mine]; (58,75) Nagasaki [mine]; (62,91) Khabarovsk; (69,93) Toyohara [mine]; (70,87) Kushiro [mine]; (73,4) Melbourne [mine]; (73,23) Townsville [mine]; (74,20) Rockhampton [mine]; (78,11) SYDNEY [mine]; (133,115) Anchorage [mine]; (159,85) Sacramento [mine]; (159,92) Seattle [mine]
 
 ### Copper (26)
 
@@ -524,7 +527,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Deer (19)
 
-(6,96) Omsk; (14,114) Tomsk; (17,75) Lhasa [camp]; (17,103) Tomsk [camp]; (25,102) Krasnoyarsk [camp]; (25,107) Krasnoyarsk; (29,110) Bratsk [camp]; (57,103) Blagoveshchensk; (62,98) Khabarovsk; (68,113) Okhotsk [camp]; (76,13) SYDNEY; (82,100) Petropavlovsk [camp]; (82,103) Petropavlovsk; (83,102) Petropavlovsk [camp]; (86,106) Petropavlovsk; (161,81) SAN FRANCISCO; (161,91) Spokane; (166,102) Edmonton [camp]; (168,95) Calgary [camp]
+(6,96) Karaganda; (14,114) Tomsk; (17,75) Lhasa [camp]; (17,103) Tomsk [camp]; (25,102) Krasnoyarsk [camp]; (25,107) Krasnoyarsk; (29,110) Bratsk [camp]; (57,103) Blagoveshchensk; (62,98) Komsomolsk-on-Amur; (68,113) Okhotsk [camp]; (76,13) SYDNEY; (82,100) Petropavlovsk [camp]; (82,103) Petropavlovsk; (83,102) Petropavlovsk [camp]; (86,106) Petropavlovsk; (161,81) SAN FRANCISCO; (161,91) Spokane; (166,102) Edmonton [camp]; (168,95) Calgary [camp]
 
 ### Dye (9)
 
@@ -536,7 +539,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Fur (14)
 
-(11,104) Omsk [fort]; (18,105) Tomsk [camp]; (22,112) Tomsk; (23,105) Krasnoyarsk; (32,100) Irkutsk [camp]; (35,82) Yenan [camp]; (42,86) Kalgan [camp]; (65,98) Aleksandrovsk; (69,96) Aleksandrovsk; (129,116) Anchorage; (135,116) Anchorage; (145,112) Juneau; (152,105) Prince Rupert; (168,100) Edmonton [camp]
+(11,104) Omsk [fort]; (18,105) Tomsk [camp]; (22,112) Tomsk; (23,105) Krasnoyarsk; (32,100) Irkutsk [camp]; (35,82) Yenan [camp]; (42,86) Kalgan [camp]; (65,98) Komsomolsk-on-Amur; (69,96) Aleksandrovsk; (129,116) Anchorage; (135,116) Anchorage; (145,112) Juneau; (152,105) Prince Rupert; (168,100) Edmonton [camp]
 
 ### Gems (8)
 
@@ -544,7 +547,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Gold (31)
 
-(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Heihe; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Nikolayevsk; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
+(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Heihe; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Komsomolsk-on-Amur; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
 
 ### Horse (7)
 
@@ -596,7 +599,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Silver (13)
 
-(2,95) Alma Ata; (24,98) Darvi [mine]; (45,16) Geraldton [mine]; (53,23) Broome; (65,94) Khabarovsk; (71,12) Broken Hill [mine]; (76,11) SYDNEY [mine]; (149,115) Juneau; (153,108) Prince Rupert; (154,105) Prince Rupert; (156,103) Prince Rupert; (161,83) Sacramento [mine]; (162,101) Edmonton
+(2,95) Karaganda; (24,98) Darvi [mine]; (45,16) Geraldton [mine]; (53,23) Broome; (65,94) Khabarovsk; (71,12) Broken Hill [mine]; (76,11) SYDNEY [mine]; (149,115) Juneau; (153,108) Prince Rupert; (154,105) Prince Rupert; (156,103) Prince Rupert; (161,83) Sacramento [mine]; (162,101) Edmonton
 
 ### Spices (12)
 
@@ -640,7 +643,7 @@ H = on a real gold field of the era, P = plausible but loose or a duplicate, A =
 | 54,97 | Heihe | H | Zeya / Amur gold fields near Blagoveshchensk |
 | 58,22 | Alice Springs | H | Tennant Creek (1930s gold rush) / The Granites |
 | 61,110 | Okhotsk | H | Aldan gold field (1920s rush), inland from Okhotsk |
-| 63,100 | Nikolayevsk | H | Amgun / Kerbi placers by Nikolayevsk-on-Amur |
+| 63,100 | Komsomolsk-on-Amur | H | Amgun / Kerbi placers by Nikolayevsk-on-Amur |
 | 67,99 | Aleksandrovsk | H | Amgun / Kerbi placers on the mainland opposite Sakhalin |
 | 72,8 | Melbourne | H | Ballarat / Bendigo, Victoria |
 | 74,113 | Magadan | H | Kolyma fields (Dalstroy), the USSR's biggest gold source in WW2 |
