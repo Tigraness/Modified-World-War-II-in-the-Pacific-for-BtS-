@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 7a1c414 (2026-12-22).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit eddd334 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -176,7 +176,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  70 n#####*##nn^n^^^^^^^^n^nn^^n##nn^nn##nn###*#n##nn#,....,,,,...............................................,*,,......................................................,,n,,#
  69 #####n#####nnnn^^^n^^^n#nn^^n##^^n##n#nn##n##*#*#,,...,,n,................................................,,#,......................................................,##n,,
  68 ############n####nnnn#n*nn^^n###n^#####nnnnn#n##,,....,*,,.........,,,,....................................,,,......................................................,,,#n,
- 67 ####n######*#########*#nn^n^nn##n^*###*#####nn##,,,,..,,,..........,*,.........,,,.................................,,,................................................,,#,
+ 67 ####n######*#########*#nn^n^n###n^*###*#####nn##,,,,..,,,..........,*,.........,,,.................................,,,................................................,,#,
  66 ###nn########nn######nnn^##*^n###nn####n##*####,,#*,...............,,,,........,*,.................................,#,.................................................,#,
  65 ###n#######n##nn#####nnn^n#nnnn###nnn#########,,#n#,...........................,,,.................................,,,....,,,..........................................,,#
  64 ######*################n^n#nn#*###nnnnn###,*,,,,,#,,......................................................................,#,,,,........................................,,
@@ -580,7 +580,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Rice (34)
 
-(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (25,66) Myitkyina; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
+(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Changdu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Changdu [farm]; (28,56) Bangkok [farm]; (28,70) Baiyu [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Cebu [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
 ### Rubber (10)
 

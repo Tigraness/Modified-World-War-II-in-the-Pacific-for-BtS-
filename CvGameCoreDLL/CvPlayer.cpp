@@ -6137,6 +6137,18 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): no railroads on jungle before Future Tech (the button shows greyed out;
+	// railroads already there stay). The computer also never builds a road or any improvement there before Future
+	// Tech, because each one kills the worker that finishes it.
+	if (!bTestVisible && pPlot->isWW2JungleRailroadBanned(eBuild, getTeam()))
+	{
+		return false;
+	}
+	if (!isHuman() && pPlot->isWW2MalariaBuild(eBuild, getTeam()))
+	{
+		return false;
+	}
+
 	if (!bTestVisible)
 	{
 		if (pPlot->getFeatureType() != NO_FEATURE)

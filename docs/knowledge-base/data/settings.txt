@@ -757,3 +757,8 @@ WW2_DOOLITTLE_TOKYO = 66,78
 WW2_DOOLITTLE_OSAKA = 63,76
 WW2_DOOLITTLE_LAUNCH = 86,76
 WW2_DOOLITTLE_LANDING_FIELDS = 47,72
+
+# WWII in the Pacific+ (Tigranes, build 32): time worker jobs take on jungle, desert and tundra, in percent of the normal time (100 = the stock rule). It replaces the stock +25% on desert and tundra. The biggest job (a Well on jungle after Future Tech, 1400) must stay below 32767 after game speed.
+WW2_JUNGLE_BUILD_TIME_PERCENT = 300
+WW2_DESERT_BUILD_TIME_PERCENT = 300
+WW2_TUNDRA_BUILD_TIME_PERCENT = 200
