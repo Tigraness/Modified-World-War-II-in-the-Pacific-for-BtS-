@@ -1290,6 +1290,22 @@
 		<Spanish>The MARS Task Force has arrived in the CBI Theater!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_MANUS_OCCUPIED</Tag>
+		<English>The Allies have occupied Manus in the Admiralty Islands! Seeadler Harbor becomes their base for the return to the Philippines.</English>
+		<French>The Allies have occupied Manus in the Admiralty Islands! Seeadler Harbor becomes their base for the return to the Philippines.</French>
+		<German>The Allies have occupied Manus in the Admiralty Islands! Seeadler Harbor becomes their base for the return to the Philippines.</German>
+		<Italian>The Allies have occupied Manus in the Admiralty Islands! Seeadler Harbor becomes their base for the return to the Philippines.</Italian>
+		<Spanish>The Allies have occupied Manus in the Admiralty Islands! Seeadler Harbor becomes their base for the return to the Philippines.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MANUS_FROM</Tag>
+		<English>A Garrison from %s1 has moved to the Fort on Manus. It is now the Manus Base Garrison.</English>
+		<French>A Garrison from %s1 has moved to the Fort on Manus. It is now the Manus Base Garrison.</French>
+		<German>A Garrison from %s1 has moved to the Fort on Manus. It is now the Manus Base Garrison.</German>
+		<Italian>A Garrison from %s1 has moved to the Fort on Manus. It is now the Manus Base Garrison.</Italian>
+		<Spanish>A Garrison from %s1 has moved to the Fort on Manus. It is now the Manus Base Garrison.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_SINGAPORE_SURRENDER</Tag>
 		<English>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</English>
 		<French>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</French>
