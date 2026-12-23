@@ -965,6 +965,11 @@
 		<DefineName>WW2_AI_CHINA_BURMA_GUNS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 32: until this turn the computer Commonwealth's army holds its march on Myitkyina back while China's army, with the longer road, is ready in Kunming (for an army already on the road it waits longer). Both then arrive in the same turn. -->
+	<Define>
+		<DefineName>WW2_AI_CHINA_BURMA_WAIT_UNTIL</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_ARMY</DefineName>
 		<iDefineIntVal>9</iDefineIntVal>
@@ -975,10 +980,6 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_TROOPS</DefineName>
-		<iDefineIntVal>6</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>WW2_AI_CHINA_BURMA_ALWAYS</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
 	<Define>
