@@ -1,7 +1,10 @@
 # Build 32: DLL changes waiting
 
-DLL changes are collected here and built together when Tigran asks. Items 1 and 2 are being written in a cloud thread and
-will arrive as a patch once Tigran has approved it.
+DLL changes are collected here and built together when Tigran asks. All are coded, none compiled.
+
+**Order for the next build** (when Tigran asks and Civ4 is closed): merge GitHub's build-32 (PRs 36 to 39), then
+`git am --keep-cr --3way guadalcanal-fleet-3-fixes.patch`, then build the DLL. The patch is in the project's files under
+build-32/guadalcanal-fleet/ (sha1 e8c445d7).
 All three come from Tigran's game of 23 Dec 2026, read at turn 74.
 
 1. **A US task force "sails" but never leaves port.** America TF1 (target Guadalcanal, 87,34) logged SAILS on turn 52 at
@@ -16,7 +19,13 @@ All three come from Tigran's game of 23 Dec 2026, read at turn 74.
    San Francisco. Keep them from the first turn, also while the first target is not yet in enemy hands.
    - Both later joined TF1 and were lost on turns 30 and 31, around the trip from Pearl Harbor to Samoa with troops. What
      sank them was not looked up.
-3. **Coded, not compiled:** **Guard spies keep switching cities.** Japan's spy 6512887 moved between Peking, Kaifeng and Nanking five times in turns
+- **Items 1 and 2 are fixed by the patch** (three commits). Real cause of item 1: Pearl Harbor's two Naval Air Stations
+  counted as carriers and joined the task force, and a stack moves only when every unit in it can. The patch also makes
+  the Guadalcanal fleet gather at Pearl Harbor instead of Samoa.
+- Checks in WW2_TaskForce.log after the next play: "leaves: it cannot move" on the first turn if an older save still has a
+  station in a task force; no "still in port N turns after sailing" lines; in a new game "staging port PEARL HARBOR" for
+  Guadalcanal.
+3. **Coded:** **Guard spies keep switching cities.** Japan's spy 6512887 moved between Peking, Kaifeng and Nanking five times in turns
    48 to 64, and China's 1425534 went Darlag, Chengdu, Darlag in turns 41 to 44. Likely cause, not proven: cities with a
    Factory are worth nearly the same, so population changes swap which are the top WW2_AI_SPY_GUARDS. A guard should keep
    its post unless another city is clearly worth more (`CvWW2Spies.cpp`).
