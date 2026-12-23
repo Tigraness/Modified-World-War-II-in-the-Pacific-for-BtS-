@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 07778ac (2026-12-23).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit c25d865 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -23,7 +23,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 
 | Landmass | Tiles | x | y | Cities |
 |---|---|---|---|---|
-| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 87 |
+| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 88 |
 | North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 20 |
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
@@ -184,7 +184,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  62 ,,########n######,,,,,*nn##nnn##nn#*,,,,,,............................,,,..................,,,,.............................,,,,n,,,,....................................,
  61 .,##n#######n##,,,...,,#n###nn*##n#,,,#*,.......,,,,..................,#,,.................,*#,................................,,,n*,.....................................
  60 .,##n#n#####*#,,......,,#n###n##nnn#,,nn,.......,*#,..................,,n,.................,,,,..................................,n^,.....................................
- 59 .,,*nn#nn####,,........,,####n#n##n#,,,,,......,,nn,...................,,,.......................................,,,.............,,,,.....................................
+ 59 .,,*nn#nn####,,........,,####n#n#*n#,,,,,......,,nn,...................,,,.......................................,,,.............,,,,.....................................
  58 ..,#########,,.........,##*###nn##n##,,........,#n#,...................,*,.......................................,*,......................................................
  57 ..,#n#####,,,..........,##,##nnnn####*,,.......,##,,...................,n,.......................................,,,......................................................
  56 ..,,#n#n##,..........,,,,,,,#n*n#####nn,.......,###,,.................,,,,................................................................................................
@@ -246,7 +246,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
   0 ...................................................................................................,,#,...................................................................
 ```
 
-## Cities (195)
+## Cities (196)
 
 Capitalized names are victory objectives as named in the map. Pop is starting population.
 
@@ -480,7 +480,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Chiang Mai | 30,61 | 9 |
 | Phuket | 28,50 | 7 |
 
-### 9 Vichy France (4 cities)
+### 9 Vichy France (5 cities)
 
 | City | x,y | Pop |
 |---|---|---|
@@ -488,6 +488,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Hue | 37,57 | 4 |
 | Phnom-Penh | 33,53 | 6 |
 | Saigon | 36,53 | 8 |
+| Vientiane | 33,59 | 3 |
 
 ### 18 Barbarian (Tibet) (1 cities)
 
@@ -495,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (542)
+## Resources (543)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -513,7 +514,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Coal (30)
 
-(8,96) Karaganda [mine]; (10,59) Visakhapatnam [mine]; (15,68) Kanpur; (30,95) Biger [mine]; (33,71) CHUNGKING [mine]; (33,86) Ningsia [mine]; (34,60) Hanoi [mine]; (37,93) Ulan Bator [mine]; (38,77) Sian [mine]; (40,80) Taiyuan; (41,76) Kaifeng [mine]; (44,77) Kaifeng [mine]; (49,59) Aparri [mine]; (49,66) Formosa [mine]; (50,88) Hsinking [mine]; (52,49) Davao [mine]; (54,83) Pyongyang [mine]; (56,80) Seoul [mine]; (56,91) Harbin [mine]; (58,75) Nagasaki [mine]; (62,91) Khabarovsk; (69,93) Toyohara [mine]; (70,87) Kushiro [mine]; (73,4) Melbourne [mine]; (73,23) Townsville [mine]; (74,20) Rockhampton [mine]; (78,11) SYDNEY [mine]; (133,115) Anchorage [mine]; (159,85) Sacramento [mine]; (159,92) Seattle [mine]
+(8,96) Karaganda [mine]; (10,59) Visakhapatnam [mine]; (15,68) Kanpur; (30,95) Biger [mine]; (33,71) CHUNGKING [mine]; (33,86) Ningsia [mine]; (34,60) Vientiane [mine]; (37,93) Ulan Bator [mine]; (38,77) Sian [mine]; (40,80) Taiyuan; (41,76) Kaifeng [mine]; (44,77) Kaifeng [mine]; (49,59) Aparri [mine]; (49,66) Formosa [mine]; (50,88) Hsinking [mine]; (52,49) Davao [mine]; (54,83) Pyongyang [mine]; (56,80) Seoul [mine]; (56,91) Harbin [mine]; (58,75) Nagasaki [mine]; (62,91) Khabarovsk; (69,93) Toyohara [mine]; (70,87) Kushiro [mine]; (73,4) Melbourne [mine]; (73,23) Townsville [mine]; (74,20) Rockhampton [mine]; (78,11) SYDNEY [mine]; (133,115) Anchorage [mine]; (159,85) Sacramento [mine]; (159,92) Seattle [mine]
 
 ### Copper (26)
 
@@ -565,7 +566,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Iron (30)
 
-(4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Hanoi [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Choibalsan; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
+(4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Vientiane [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Choibalsan; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
 
 ### Ivory (4)
 
@@ -587,9 +588,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (28,52) Phuket [pasture]; (33,62) Hanoi [pasture]; (40,69) Changde [pasture]; (40,70) Changde [pasture]; (43,79) Kaifeng [pasture]; (43,84) PEKING [pasture]; (50,86) Mukden [pasture]; (68,5) Adelaide [pasture]; (70,23) Townsville [pasture]; (168,75) Phoenix [pasture]
 
-### Rice (34)
+### Rice (35)
 
-(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Yushu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Yushu [farm]; (28,56) Bangkok [farm]; (28,70) Kangting [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Hue [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Leyte [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
+(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Yushu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Yushu [farm]; (28,56) Bangkok [farm]; (28,70) Kangting [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,58) Vientiane [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Vientiane [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Leyte [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
 ### Rubber (11)
 

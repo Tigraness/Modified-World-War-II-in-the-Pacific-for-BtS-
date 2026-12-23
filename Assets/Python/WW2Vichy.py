@@ -1,7 +1,7 @@
 ## WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026: "Vichy france civ who can only build Garrisons as vassal
 ## of Japan who breaks free and Japanese attack them in 1945"; "Lets add them now")
 ##
-## Vichy France (player 9) holds Hanoi, Hue, Saigon and Phnom-Penh as Japan's vassal. History: Vichy let Japan base troops
+## Vichy France (player 9) holds Hanoi, Hue, Saigon, Phnom-Penh and Vientiane as Japan's vassal. History: Vichy let Japan base troops
 ## and planes in Indochina in 1940 and 1941 and kept running the colony itself. On 9 March 1945 the Japanese 38th Army
 ## struck the French garrisons without warning (Operation Bright Moon, Meigo Sakusen) and took the country in a few weeks.
 ##

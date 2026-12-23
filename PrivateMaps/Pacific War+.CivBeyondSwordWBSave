@@ -28235,7 +28235,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=32,y=59
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	ImprovementType=IMPROVEMENT_FARM
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -29437,7 +29437,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=33,y=57
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -29446,7 +29445,9 @@ BeginPlot
 	x=33,y=58
 	RiverNSDirection=2
 	isWOfRiver
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	BonusType=BONUS_RICE
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -29455,10 +29456,32 @@ BeginPlot
 	x=33,y=59
 	RiverNSDirection=2
 	isWOfRiver
-	ImprovementType=IMPROVEMENT_FARM
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=9
+		UnitName=Bataillon de Chasseurs Laotiens
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_GARRISON
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginCity
+		CityOwner=9
+		CityName=Vientiane
+		CityPopulation=3
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_COURTHOUSE
+		Player9Culture=200
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -30717,7 +30740,6 @@ BeginPlot
 	x=34,y=58
 	isNOfRiver
 	RiverWEDirection=1
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,

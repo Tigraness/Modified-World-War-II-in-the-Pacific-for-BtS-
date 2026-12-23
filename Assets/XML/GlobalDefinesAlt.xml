@@ -548,9 +548,9 @@
 	     all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive"). -->
 	<Define>
 		<DefineName>WW2_AI_JAPAN_TARGET_CITIES</DefineName>
-		<DefineTextVal>92,61;43,64;71,55;34,67;42,70;101,100;97,101;35,62;36,53;37,57;33,53</DefineTextVal>
+		<DefineTextVal>92,61;43,64;71,55;34,67;42,70;101,100;97,101;35,62;36,53;37,57;33,53;33,59</DefineTextVal>
 	</Define>
-	<!-- build 32: the list above adds Hanoi, Saigon, Hue and Phnom-Penh, French since build 32. They count only while an enemy holds
+	<!-- build 32: the list above adds Hanoi, Saigon, Hue, Phnom-Penh and Vientiane, French since build 32. They count only while an enemy holds
 	     them, so for AI Japan from the break of March 1945 (or if the Allies take them earlier). -->
 	<!-- build 32: Vichy France in Indochina. WW2_VICHY_BREAK_TURN is the turn it stops being Japan's vassal and the Japanese attack
 	     (100 = early March 1945; the real coup was on 9 March). 0 = never. WW2_VICHY_HOLD: how many of AI Japan's city defenders and
