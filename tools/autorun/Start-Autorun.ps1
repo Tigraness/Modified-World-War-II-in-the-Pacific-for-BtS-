@@ -65,6 +65,10 @@ A light autorun: faster, with speed-ups that change the game (the Soviet army sl
 Japan). Without -Light an autorun plays the game unchanged.
 
 .EXAMPLE
+.\Start-Autorun.ps1 -TargetTurn 216 -NewGame -JapanRefuses
+A full game to January 1950: when the surrender conditions are met, Japan always refuses.
+
+.EXAMPLE
 .\Start-Autorun.ps1 -StartSave
 Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in Saves\single\Claude\Autoruns as
 "Claude Japan T22 seed <seed> <time>" and closes the game. No turns are played.
@@ -119,7 +123,11 @@ param(
     [switch]$Light,
     # Build 30 (20 Dec 2026, Tigran: "autorun the game until anyone discovers Future tech for the first time"):
     # the run also ends on the turn the first nation learns Future Tech; give a -TargetTurn (216 = game end) too
-    [switch]$StopAtFutureTech
+    [switch]$StopAtFutureTech,
+    # Build 32 (23 Dec 2026, Tigran: "I need to ensure Japan will reject the surrender"): the AI Japan always
+    # refuses the Japanese Surrender event, so the coup follows and the game can run to January 1950. It is not
+    # kept in the saves: give it again when a run goes on from one
+    [switch]$JapanRefuses
 )
 
 $ErrorActionPreference = 'Stop'
@@ -264,6 +272,7 @@ if (-not $StartSave) {
 if ($Test) { $Request = @($Request) + "test=$Test" }
 if ($Light) { $Request = @($Request) + 'light=1' }
 if ($StopAtFutureTech) { $Request = @($Request) + 'stop=futuretech' }
+if ($JapanRefuses) { $Request = @($Request) + 'japanrefuses=1' }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 

@@ -7,15 +7,22 @@ rem (tools\autorun\Start-Autorun.ps1) closes the game at the end and keeps the l
 rem save and a summary in Saves\single\Claude\Autoruns. Close the game before starting this.
 rem Choice 2 makes a first-turn save as Japan instead (no turns played): about 30 seconds, then the
 rem game closes and the save is in Saves\single\Claude\Autoruns as "Claude Japan T22 seed <number> <time>".
+rem Choice 3 plays a full new game to January 1950 (about 4 hours, random seed); Japan always refuses to
+rem surrender (-JapanRefuses), so the war does not end early.
 title WWII in the Pacific+ autorun
 echo 1 = let the AI play a save for some turns
 echo 2 = make a new first-turn save as Japan (random seed), no turns played
-choice /c 12 /n /m "Press 1 or 2: "
+echo 3 = play a full new game to January 1950, about 4 hours; Japan always refuses to surrender
+choice /c 123 /n /m "Press 1, 2 or 3: "
+if errorlevel 3 goto fullgame
 if errorlevel 2 goto startsave
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1"
 goto end
 :startsave
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -StartSave
+goto end
+:fullgame
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame -JapanRefuses
 :end
 echo.
 pause

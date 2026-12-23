@@ -36,6 +36,17 @@ TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain
 
 lBombUnits = None # unit types of UNITCLASS_ATOMIC, filled once
 
+# Build 32 (Tigran, 23 Dec 2026: "I need to ensure Japan will reject the surrender"): an autorun started with
+# -JapanRefuses (japanrefuses=1 in autorun.txt) sets this, and the AI Japan is then not offered the surrender,
+# only the refusal, so a test game runs on to January 1950. The AI picks by a dice roll, 0-999 for surrender
+# against 0-99 for refusal, so otherwise it refuses only about 1 time in 20. Not kept in saves: every start or
+# load of a game clears it (CvWWIIEventManager.py), so other games keep the usual odds.
+bAIMustRefuse = False
+
+def canSurrenderBeChosen(iPlayer):
+	'False only for the AI Japan in an autorun with -JapanRefuses; a person always has both choices'
+	return not (bAIMustRefuse and iPlayer == JAPAN and not gc.getPlayer(iPlayer).isHuman())
+
 
 def getTag(szTag):
 	'Number stored after szTag in the game script data, or -1'

@@ -8141,6 +8141,13 @@ def canTriggerJapaneseSurrender(argsList):
 	return WW2Surrender.canSurrender()
 
 
+def canDoJapaneseSurrender(argsList):
+	'Build 32: EVENT_JAPANESE_SURRENDER_1 is closed to the AI Japan in an autorun with -JapanRefuses (see WW2Surrender.bAIMustRefuse)'
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	return WW2Surrender.canSurrenderBeChosen(kTriggeredData.ePlayer)
+
+
 def applyJapaneseSurrender(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]

@@ -253,6 +253,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onGameStart(self, argsList)
 		self.bKidoButaiSelected = False
 		self.bAutorunChecked = False
+		WW2Surrender.bAIMustRefuse = False # build 32: set again by ww2CheckAutorun for an autorun with -JapanRefuses
 
 		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
 		# exists to load that save, likely not on the Pacific map, so none of the scenario start-up runs
@@ -1524,6 +1525,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			szLine = szLine.strip().lower().replace(" ", "")
 			if szLine == "light=1":
 				self.bWW2AutorunLight = True
+				continue
+			if szLine == "japanrefuses=1": # build 32 (-JapanRefuses): the AI Japan always refuses to surrender
+				WW2Surrender.bAIMustRefuse = True
+				CvUtil.pyPrint("WW2 autorun: Japan will refuse to surrender (-JapanRefuses)")
 				continue
 			if szLine == "stop=futuretech":
 				self.bAutorunStopFuture = True
@@ -2797,6 +2802,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.iAutorunTarget = 0
 			self.szAutorunFolder = None
 		self.bAutorunChecked = False
+		WW2Surrender.bAIMustRefuse = False # build 32: as in onGameStart
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it

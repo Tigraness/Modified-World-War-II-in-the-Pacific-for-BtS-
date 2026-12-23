@@ -28,13 +28,16 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
 - `-StartSave` (build 26): no autoplay; starts the scenario as Japan and keeps the game's own first-turn save
   (AutoSave_Initial) as `Saves\single\Claude\Autoruns\Claude Japan T22 seed <seed> <time>`. Two start saves with the same seed still
   differ (the start-up draws random numbers before the mod can seed it); one save replays exactly with -Seed -1.
+- `-JapanRefuses` (build 32): writes `japanrefuses=1`; the AI Japan always refuses the Japanese Surrender event
+  (otherwise about 1 time in 20), so the coup follows and the game can run to T216. Not kept in saves: give it again
+  when a run goes on from one. PythonDbg.log says so at the start and at the refusal.
 - `Save Double-Click.cmd` (mod root, build 29): the user runs it once (1 on, 2 off); it points HKCU\Software\Classes\CivBeyondSwordSave_auto_file\shell\open\command at
   `tools/autorun/Open-Save.ps1`, which loads a save of this mod (header names Mods\<folder>\) the hands-free way with
   `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.
   HKCU changes made from Claude's own shell are virtualized, so the user has to run it.
 - `Mod At Start.cmd` (mod root, build 29): 1 sets `Mod = Mods\WWII in the Pacific+\` in My Games\Beyond the Sword\CivilizationIV.ini so the game starts straight into the mod; 2 sets `Mod = 0`. Same trick as We The People (Colonization).
 - `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 makes a start save
-  (-StartSave); runs Start-Autorun.ps1.
+  (-StartSave), 3 plays a full new game to T216 with -JapanRefuses; runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
 - Economy data (build 23): ww2LogEconomy in CvWWIIEventManager.py prints a "PY:WW2 economy turn ..." line per
