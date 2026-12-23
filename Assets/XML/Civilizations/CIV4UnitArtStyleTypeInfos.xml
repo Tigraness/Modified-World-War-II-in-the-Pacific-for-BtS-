@@ -520,9 +520,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_GREY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKER_GREY</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_GREY</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_GULAG</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WORKER_GULAG</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_GULAG</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>

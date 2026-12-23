@@ -4,3 +4,4 @@ Worker art for WWII in the Pacific+ (build 12)
 - UK and Grey textures: reskins of the stock worker shipped in the "WW II December 1941" mod; original artist not named there.
 - Seabees (olive drab) and Korean Laborers (dirty grey) textures: recoloured for this mod (Claude, for Tigranes).
 - POW texture (build 29): ragged, faded khaki Allied prisoner, painted for this mod from the Seabees texture (Claude, for Tigranes) on the stock ModernWorker.nif.
+- Gulag prisoner (build 32, Soviet Laborers): stock ModernWorker.nif with the cap, shirt and trouser bottoms reshaped into a fur cap, padded jacket and felt boots, and a new texture painted for this mod; face and hands from the UK texture (Claude, for Tigranes). Made by tools/art/gulag_worker.py.
