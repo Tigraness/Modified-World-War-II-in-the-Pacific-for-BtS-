@@ -8,6 +8,7 @@
 | `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime |
 | `CvGameUtils.py` | Score (victory cities), hover texts |
 | `WW2Unrest.py` | 1 unhappy face for some turns, then given back (Myitkyina quest); called from `WW2Surrender.onBeginPlayerTurn` |
+| `WW2Console.py` | Short console commands for Tigran: `more()`, `find("name")`. Add new ones here, in `install()` and `__all__` |
 | `WW2CityClaims.py` | Forts and radar stations follow a city handed over by Python |
 | `UnitNames.py`, `CivSpecificNameUtils.py` | Historical names |
 | `CvMainInterface.py`, `CvTechChooser.py`, `WW2TechIcons.py` | Screens |
@@ -22,6 +23,7 @@
 | `CvCityAI.cpp` | What cities build and draft |
 | `CvWW2Plague.cpp` | PX Sakusen and plague |
 | `CvGameCoreUtils.cpp` | `getWW2Define` (reads the settings), logging helpers |
+| `CvGameTextMgr.cpp` `buildCityBillboardIconString` | Icons above the city bar; the POW Barracks guard tower is the `GameFont.tga` cell after POWER_CHAR (build 32), the radiation sign the one after that (no free cell is left in that row) |
 
 ## XML
 `GlobalDefinesAlt.xml` holds the settings, each with a comment. Text: `Civ4GameText_WW2*.xml`; the event calendar is

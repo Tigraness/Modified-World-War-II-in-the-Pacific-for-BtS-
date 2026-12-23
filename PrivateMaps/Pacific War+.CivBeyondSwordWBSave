@@ -516,8 +516,8 @@ BeginPlayer
 	LeaderType=LEADER_STALIN
 	LeaderName=Stalin
 	CivDesc=Soviet Union
-	CivShortDesc=Russia
-	CivAdjective=Russian
+	CivShortDesc=USSR
+	CivAdjective=Soviet
 	FlagDecal=Art/Interface/TeamColor/FlagDECAL_BR_V_USSR.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_RUSSIA
@@ -21613,8 +21613,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=66
-	BonusType=BONUS_RICE
-	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -22552,7 +22551,7 @@ BeginPlot
 	x=26,y=65
 	RiverNSDirection=2
 	isWOfRiver
-	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -24380,6 +24379,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=28,y=65
+	ImprovementType=IMPROVEMENT_WINDMILL
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -24405,6 +24405,7 @@ BeginPlot
 	PlotType=1
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=2
+		UnitName=Fort Hertz Garrison
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_GARRISON1
@@ -25198,6 +25199,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=66
+	ImprovementType=IMPROVEMENT_WINDMILL
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -25205,8 +25207,11 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=67
+	BonusType=BONUS_RICE
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
-	PlotType=1
+	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -94769,10 +94774,21 @@ BeginPlot
 	PlotType=2
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
+		UnitName=Patrol Squadron 21
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_F2A, UnitOwner=1
+		UnitName=221st Marine Fighting Sqdn. (Det)
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_AMERICAN_NAVY_SEAL, UnitOwner=1
@@ -97435,6 +97451,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DEVASTATOR, UnitOwner=1
+		UnitName=Torpedo Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -97444,6 +97461,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Bombing Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -97453,6 +97471,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -97462,6 +97481,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_F2A, UnitOwner=1
+		UnitName=Fighting Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103893,6 +103913,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DEVASTATOR, UnitOwner=1
+		UnitName=Torpedo Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103902,6 +103923,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Bombing Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103911,6 +103933,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103920,6 +103943,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=Fighting Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -108458,6 +108482,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=231st Marine Scout Bombing Sqdn.
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
@@ -110871,6 +110896,7 @@ BeginPlot
 	PlotType=1
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
+		UnitName=Patrol Squadron 14
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
@@ -132541,7 +132567,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
-		UnitName=Alameda NAS
+		UnitName=Patrol Squadron 44
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
@@ -136863,6 +136889,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DEVASTATOR, UnitOwner=1
+		UnitName=Torpedo Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -136872,6 +136899,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Bombing Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -136881,6 +136909,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -136890,6 +136919,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=Fighting Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -137710,6 +137740,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=132nd Marine Scout Bombing Sqdn.
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
@@ -137718,6 +137749,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=121st Marine Fighting Squadron
 		Damage=0
 		Level=2, Experience=3
 		PromotionType=PROMOTION_COMBAT1

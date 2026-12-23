@@ -6137,6 +6137,18 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): no railroads on jungle before Future Tech (the button shows greyed out;
+	// railroads already there stay). Each job there kills the worker that finishes it, so the computer takes
+	// only the four that can be worth it (CvPlot::isWW2AIJungleBuild); its workers then check the limits in CvUnitAI.
+	if (!bTestVisible && pPlot->isWW2JungleRailroadBanned(eBuild, getTeam()))
+	{
+		return false;
+	}
+	if (!isHuman() && pPlot->isWW2MalariaBuild(eBuild, getTeam()) && (isBarbarian() || !pPlot->isWW2AIJungleBuild(eBuild, getTeam())))
+	{
+		return false;
+	}
+
 	if (!bTestVisible)
 	{
 		if (pPlot->getFeatureType() != NO_FEATURE)

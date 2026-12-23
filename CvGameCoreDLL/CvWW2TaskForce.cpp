@@ -7225,6 +7225,17 @@ CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
 		{
 			break;
 		}
+		// build 32 (Tigran said yes to computer Britain and China attacking Myitkyina with the Marauders): from
+		// WW2_AI_BURMA_NORTH_FIRST until the quest ends, with Calcutta and Akyab safe, Myitkyina comes before Rangoon
+		if (iFront == 0 && i == 2 && GC.getGameINLINE().getGameTurn() >= ww2FrontDefine(iFront, "NORTH_FIRST", 70)
+			&& GC.getGameINLINE().getGameTurn() <= ww2FrontDefine(iFront, "NORTH_UNTIL", 86))
+		{
+			CvPlot* pNorth = ww2FrontPlot(iFront, 4);
+			if (pNorth != NULL && pNorth->getPlotCity() != NULL && atWar(pNorth->getTeam(), getTeam()))
+			{
+				return pNorth;
+			}
+		}
 		CvPlot* pPlot = ww2FrontPlot(iFront, i);
 		if (pPlot != NULL && pPlot->getPlotCity() != NULL && atWar(pPlot->getTeam(), getTeam()))
 		{
@@ -7546,6 +7557,219 @@ static int ww2FrontSiege(const CvPlot* pTarget, PlayerTypes ePlayer, const CvPlo
 	return iCount;
 }
 
+// build 32: the strength of this group and of every other nation's troops next to the target that fight its owner, in percent
+// of the group's own (100: alone; at most 200, so an army half as strong as it should be never storms). Lets the
+// Commonwealth, China and America count on each other before Myitkyina. Cost: 8 tiles, once per group next to its target.
+static int ww2JointSiegePercent(const CvPlot* pTarget, const CvSelectionGroup* pGroup)
+{
+	int iOwn = 0;
+	int iOthers = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		if (pLoopPlot == NULL || pLoopPlot->isWater())
+		{
+			continue;
+		}
+		CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pLoopPlot->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->canFight())
+			{
+				continue;
+			}
+			if (pLoopUnit->getGroup() == pGroup)
+			{
+				iOwn += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+			else if (pLoopUnit->getOwnerINLINE() != pGroup->getOwnerINLINE() && atWar(pLoopUnit->getTeam(), pTarget->getTeam()))
+			{
+				iOthers += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+	return (iOwn > 0) ? std::min(200, 100 + (iOthers * 100) / iOwn) : 100;
+}
+
+// build 32: the strength of all other nations' troops next to the target that fight its owner
+static int ww2OtherSiegeStrength(const CvPlot* pTarget, PlayerTypes ePlayer)
+{
+	int iStrength = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		if (pLoopPlot == NULL || pLoopPlot->isWater())
+		{
+			continue;
+		}
+		CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pLoopPlot->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight()
+				&& pLoopUnit->getOwnerINLINE() != ePlayer && atWar(pLoopUnit->getTeam(), pTarget->getTeam()))
+			{
+				iStrength += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+	return iStrength;
+}
+
+// build 32 (Tigran said yes to China waiting in Kunming until Britain is ready): how many of its own turns, each with full
+// moves, a group needs to a tile next to the target. 0: it is there; -1: no way.
+static int ww2SiegeTurns(const CvUnit* pUnit, const CvPlot* pTarget)
+{
+	if (plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) <= 1)
+	{
+		return 0;
+	}
+	int iBest = -1;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		int iPathTurns = 0;
+		if (pLoopPlot == NULL || pLoopPlot->isWater() || pLoopPlot->isImpassable() || pLoopPlot->isCity()
+			|| pLoopPlot->getArea() != pUnit->getArea() || pLoopPlot->isVisibleEnemyUnit(pUnit)
+			|| !pUnit->generatePath(pLoopPlot, MOVE_MAX_MOVES, false, &iPathTurns))
+		{
+			continue;
+		}
+		if (iBest == -1 || iPathTurns < iBest)
+		{
+			iBest = iPathTurns;
+		}
+	}
+	return iBest;
+}
+
+// an army marches as fast as its slowest unit
+static const CvUnit* ww2SlowestUnit(const std::vector<CvUnit*>& apArmy)
+{
+	const CvUnit* pSlowest = NULL;
+	for (size_t i = 0; i < apArmy.size(); i++)
+	{
+		if (pSlowest == NULL || apArmy[i]->baseMoves() < pSlowest->baseMoves())
+		{
+			pSlowest = apArmy[i];
+		}
+	}
+	return pSlowest;
+}
+
+enum WW2PartnerState
+{
+	WW2PARTNER_NONE = 0,	// a human player, another target, no base or no way: it cannot come
+	WW2PARTNER_GATHERS,		// at its base, too few units or guns
+	WW2PARTNER_READY,		// at its base, enough units and guns to march
+	WW2PARTNER_COMING		// on the road, or next to the target
+};
+
+// build 32: what the other army of the joint attack on Myitkyina does: the computer Commonwealth's (front 0) for China, and
+// China's (front 3) for the Commonwealth. Everything is read from the map, so nothing has to be saved. Cost: one pass over
+// that nation's units and up to 8 short paths, only while both nations want the same town (turns 70 to 86).
+static int ww2JointPartner(PlayerTypes ePartner, const CvPlot* pTarget, int& iStrength, int& iTurns)
+{
+	iStrength = 0;
+	iTurns = -1;
+	CvPlayerAI& kPartner = GET_PLAYER(ePartner);
+	int iFront = (ePartner == (PlayerTypes)3) ? 3 : 0;
+	if (kPartner.AI_ww2FrontTarget(iFront) != pTarget)
+	{
+		return WW2PARTNER_NONE;
+	}
+	CvCity* pBase = kPartner.AI_ww2FrontBase(iFront);
+	if (pBase == NULL)
+	{
+		return WW2PARTNER_NONE;
+	}
+	int iBaseDistance = plotDistance(pBase->getX_INLINE(), pBase->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	std::vector<CvUnit*> apHome;
+	CvUnit* pField = NULL;
+	int iHome = 0;
+	int iFieldStrength = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPartner.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPartner.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->isCargo() || !ww2IsFrontTroop(pLoopUnit))
+		{
+			continue;
+		}
+		if (pLoopUnit->plot() == pBase->plot())
+		{
+			iHome++;
+			if (pLoopUnit->getDamage() < 40)
+			{
+				apHome.push_back(pLoopUnit);
+			}
+			continue;
+		}
+		CvSelectionGroup* pGroup = pLoopUnit->getGroup();
+		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		// an army that walks back to its base has the mission AI "group"
+		if (pLoopUnit->plot()->isCity() || iDistance > iBaseDistance || pGroup->getNumUnits() < 3 || pGroup->AI_getMissionAIType() == MISSIONAI_GROUP)
+		{
+			continue;
+		}
+		iFieldStrength += pLoopUnit->currCombatStr(NULL, NULL);
+		if (pField == NULL || pGroup->getNumUnits() > pField->getGroup()->getNumUnits())
+		{
+			pField = pLoopUnit;
+		}
+	}
+	if (pField != NULL)
+	{
+		iTurns = ww2SiegeTurns(pField, pTarget);
+		if (iTurns >= 0)
+		{
+			iStrength = iFieldStrength;
+			return WW2PARTNER_COMING;
+		}
+	}
+	const CvUnit* pSlowest = ww2SlowestUnit(apHome);
+	// the garrison stays in the city, as in AI_ww2LandCampaignMove
+	int iStay = std::max(0, ww2FrontDefine(iFront, "KEEP", 2) - (pBase->plot()->getNumDefenders(ePartner) - iHome)) - (iHome - (int)apHome.size());
+	while (iStay > 0 && !apHome.empty())
+	{
+		apHome.pop_back();
+		iStay--;
+	}
+	int iGuns = 0;
+	for (size_t i = 0; i < apHome.size(); i++)
+	{
+		iGuns += (apHome[i]->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
+		iStrength += apHome[i]->currCombatStr(NULL, NULL);
+	}
+	if (pSlowest == NULL || (int)apHome.size() < ww2FrontDefine(iFront, "TROOPS", 6) || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "MARCH_TURN", 0)
+		|| iGuns < ((iFront == 3) ? ww2FrontDefine(iFront, "GUNS", 2) : ww2Define("WW2_AI_LAND_GUNS", 3)))
+	{
+		iStrength = 0;
+		return WW2PARTNER_GATHERS;
+	}
+	iTurns = ww2SiegeTurns(pSlowest, pTarget);
+	if (iTurns <= 0)
+	{
+		iStrength = 0;
+		return WW2PARTNER_NONE;
+	}
+	return WW2PARTNER_READY;
+}
+
+// build 32: are both armies together strong enough? By the Commonwealth's own bar and what it knows of the garrison, for
+// both nations, so that one never sets out on a sum the other does not accept.
+static bool ww2JointStrongEnough(int iBothStrength, const CvPlot* pTarget)
+{
+	int iKnown = GET_PLAYER((PlayerTypes)2).AI_ww2KnownStrength(pTarget);
+	if (iKnown <= 0)
+	{
+		iKnown = ww2Define("WW2_AI_LAND_UNSEEN_STRENGTH", 12000);
+	}
+	return iBothStrength * 100 >= iKnown * ww2FrontDefine(0, "RATIO", 130);
+}
+
 bool CvUnitAI::AI_ww2LandCampaignMove()
 {
 	bool bJapan = (getOwnerINLINE() == (PlayerTypes)0);
@@ -7718,6 +7942,12 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		return true;
 	}
 
+	// build 32: Myitkyina is attacked by the Commonwealth and China together
+	bool bJoint = ((bChina || (iFront == 0 && getOwnerINLINE() == (PlayerTypes)2)) && pTarget == ww2FrontPlot(3, 0));
+	int iPartner = WW2PARTNER_NONE;
+	int iPartnerStrength = 0;
+	int iPartnerTurns = -1;
+
 	// 2. next to the target: bombard, attack, wait for the guns, or go back
 	if (!bOwnCity && iDistance <= 1)
 	{
@@ -7725,11 +7955,17 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 			return false;
 		}
+		if (bJoint)
+		{
+			iPartner = ww2JointPartner(bChina ? (PlayerTypes)2 : (PlayerTypes)3, pTarget, iPartnerStrength, iPartnerTurns);
+		}
+		bool bPartnerNear = (iPartner >= WW2PARTNER_READY && iPartnerTurns <= 2);
 		if (pTarget->isVisible(getTeam(), false))
 		{
 			kOwner.AI_ww2SetMetStrength(ww2PlotIndex(pTarget), iKnown);
 		}
-		int iCompare = getGroup()->AI_compareStacks(pTarget, true);
+		int iJoint = ww2JointSiegePercent(pTarget, getGroup());
+		int iCompare = (getGroup()->AI_compareStacks(pTarget, true) * iJoint) / 100; // build 32: with the allies next to it
 		int iOdds = getGroup()->AI_attackOdds(pTarget, true);
 		int iDefense = pTarget->getPlotCity()->getDefenseModifier(false);
 		int iGuns = 0;
@@ -7738,9 +7974,16 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			CvUnit* pGun = ::getUnit(pGunNode->m_data);
 			iGuns += (pGun != NULL && pGun->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
 		}
-		szLine.Format("turn %d: %d units (%d guns) next to %s, defenses %d, our strength %d percent of theirs, best odds %d\n", iTurn, iGroup, iGuns,
-			ww2CityText(pTarget).GetCString(), iDefense, iCompare, iOdds);
+		szLine.Format("turn %d: %d units (%d guns) next to %s, defenses %d, our strength %d percent of theirs (allies make it %d percent of our own), best odds %d\n", iTurn, iGroup, iGuns,
+			ww2CityText(pTarget).GetCString(), iDefense, iCompare, iJoint, iOdds);
 		gDLL->logMsg("WW2_LandCampaign.log", szLine);
+		// build 32: in the second build 32 game China's army shelled the town alone for three turns, at a quarter of its
+		// strength, and was destroyed. With no ally there or near it goes home before it is caught.
+		if (bChina && iCompare < 60 && iJoint <= 100 && !bPartnerNear && pBase != NULL && generatePath(pBase->plot(), 0, true, &iPathTurns) && iPathTurns <= 12)
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
+			return true;
+		}
 		// AI_bombardCity asks only the unit that leads the group, and infantry led: in the next game five guns stood beside
 		// Rangoon for seven turns without a shot. Any gun that can still lower the defenses fires now; the rest of the
 		// army keeps its moves and may storm in the same turn.
@@ -7768,7 +8011,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 			iAttack = std::min(iAttack, ww2Define("WW2_AI_LAND_STORM_RATIO", 110));
 		}
-		if ((bWallsDown || iGuns == 0 || iOdds >= 90) && AI_stackAttackCity(1, iAttack, true))
+		if ((bWallsDown || iGuns == 0 || iOdds >= 90) && AI_stackAttackCity(1, (iAttack * 100) / iJoint, true))
 		{
 			return true;
 		}
@@ -7776,7 +8019,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 			return true;
 		}
-		if ((iCompare < 60 || (iGuns == 0 && iCompare < iAttack)) && pBase != NULL && generatePath(pBase->plot(), 0, true, &iPathTurns) && iPathTurns <= 6)
+		if ((iCompare < 60 || (iGuns == 0 && iCompare < iAttack)) && !bPartnerNear && pBase != NULL && generatePath(pBase->plot(), 0, true, &iPathTurns) && iPathTurns <= 6)
 		{
 			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
 			return true;
@@ -7791,6 +8034,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	int iSiege = ww2FrontSiege(pTarget, getOwnerINLINE(), plot(), &iSiegeStrength, &iGuns);
 	int iStrength = iSiegeStrength;
 	std::vector<CvUnit*> apArmy;
+	const CvUnit* pSlowest = NULL;
 	if (bOwnCity)
 	{
 		if (AI_anyAttack(1, 75))
@@ -7814,6 +8058,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 				apArmy.push_back(pLoopUnit);
 			}
 		}
+		pSlowest = ww2SlowestUnit(apArmy);
 		// the garrison stays in the city
 		int iStay = std::max(0, iKeep - (plot()->getNumDefenders(getOwnerINLINE()) - iTroops)) - (iTroops - (int)apArmy.size());
 		while (iStay > 0 && apArmy.size() > 1)
@@ -7865,22 +8110,61 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	{
 		iGuns += (apArmy[i]->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
 	}
+	bool bSeen = (iKnown > 0);
 	if (iKnown <= 0)
 	{
 		iKnown = ww2Define("WW2_AI_LAND_UNSEEN_STRENGTH", 12000); // nobody has seen the garrison: it is not empty
 	}
+	if (bJoint)
+	{
+		iPartner = ww2JointPartner(bChina ? (PlayerTypes)2 : (PlayerTypes)3, pTarget, iPartnerStrength, iPartnerTurns);
+	}
+	bool bWait = false; // for the other army
 	bool bGo;
 	if (bOwnCity)
 	{
 		int iGunsNeeded = bChina ? ww2FrontDefine(iFront, "GUNS", 2) : ww2Define("WW2_AI_LAND_GUNS", 3);
-		bGo = iTurn >= ww2FrontDefine(iFront, "MARCH_TURN", 0) && getDamage() < 40 && iMarch >= 2 && (iGuns >= iGunsNeeded || iStrength >= iKnown * 3) && (iAll >= ww2FrontDefine(iFront, "ALWAYS", 16)
-			|| (iAll >= ww2FrontDefine(iFront, "TROOPS", 8) && iStrength * 100 >= iKnown * iRatio));
+		bool bReady = iTurn >= ww2FrontDefine(iFront, "MARCH_TURN", 0) && getDamage() < 40 && iMarch >= 2 && (iGuns >= iGunsNeeded || iStrength >= iKnown * 3);
+		bool bEnough = (iAll >= ww2FrontDefine(iFront, "TROOPS", 8));
+		bGo = bReady && (iAll >= ww2FrontDefine(iFront, "ALWAYS", 16) || (bEnough && iStrength * 100 >= iKnown * iRatio));
+		if (bJoint)
+		{
+			// build 32: in the second build 32 game China stood before Myitkyina alone from turn 72 and was destroyed; the
+			// Commonwealth came on turn 78. Now the army with the longer road leaves first and the other when it needs as
+			// many turns as the first still does, so both arrive in the same turn. The Commonwealth moves before China.
+			int iMyTurns = (pSlowest != NULL) ? ww2SiegeTurns(pSlowest, pTarget) : -1;
+			bool bTogether = (bReady && bEnough && iPartner >= WW2PARTNER_READY && ww2JointStrongEnough(iStrength + iPartnerStrength, pTarget));
+			if (bChina)
+			{
+				// Alone (a human Commonwealth, or one that cannot come) it goes only when it, with whoever is there already,
+				// can win. A garrison nobody has seen counts double: Tokyo keeps up to 12 units there.
+				int iTown = std::max(iKnown * (bSeen ? 1 : 2), GET_PLAYER((PlayerTypes)2).AI_ww2KnownStrength(pTarget));
+				bGo = (bReady && bEnough && (iStrength + ww2OtherSiegeStrength(pTarget, getOwnerINLINE())) * 100 >= iTown * iRatio);
+				if (!bGo && bTogether)
+				{
+					bGo = (iMyTurns > iPartnerTurns);
+					bWait = !bGo;
+				}
+			}
+			else
+			{
+				bGo = bGo || bTogether;
+				// it waits for China until WW2_AI_CHINA_BURMA_WAIT_UNTIL, longer only for an army already on the road
+				if (bGo && (bTogether || iPartner == WW2PARTNER_COMING) && iPartnerTurns > iMyTurns
+					&& (iPartner == WW2PARTNER_COMING || iTurn <= ww2FrontDefine(3, "WAIT_UNTIL", 80)))
+				{
+					bGo = false;
+					bWait = true;
+				}
+			}
+		}
 	}
 	else
 	{
-		bGo = iStrength * 100 >= iKnown * iRatio * 7 / 10; // already on the road: it turns back only when much too weak
-		// China's army goes all the way ("let them try at least"); next to the town it still turns back when too weak
-		bGo = bGo || (bChina && iMarch >= 4);
+		// already on the road: it turns back only when much too weak; the other army of the joint attack counts
+		bGo = (iStrength + iPartnerStrength) * 100 >= iKnown * iRatio * 7 / 10;
+		// China's army goes all the way ("let them try at least") while the Commonwealth's comes too
+		bGo = bGo || (bChina && iMarch >= 4 && iPartner >= WW2PARTNER_READY);
 	}
 
 	// the tile next to the target: reachable, no enemy on it, soonest, best cover, no river in between
@@ -7933,6 +8217,13 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 				pBestPlot = pLoopPlot;
 			}
 		}
+	}
+	if (bJoint && (pBestPlot != NULL || bWait || iTurn % 5 == 0))
+	{
+		static const char* s_aszPartner[4] = {"cannot come", "gathers", "is ready", "is on its way"};
+		szLine.Format("turn %d: joint attack on %s: the army of %s %s, strength %d, %d turns away%s\n", iTurn, ww2CityText(pTarget).GetCString(),
+			bChina ? "the Commonwealth" : "China", s_aszPartner[iPartner], iPartnerStrength, iPartnerTurns, bWait ? ": WAIT for it" : "");
+		gDLL->logMsg("WW2_LandCampaign.log", szLine);
 	}
 	if (pBestPlot != NULL || iTurn % 5 == 0)
 	{

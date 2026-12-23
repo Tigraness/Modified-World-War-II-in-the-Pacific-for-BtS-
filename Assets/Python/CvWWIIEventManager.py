@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
 gc = CyGlobalContext()
@@ -230,6 +231,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# initialize base class
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
+		WW2Console.install(self)
 		self.bKidoButaiSelected = False
 		self.bRadarSignsChecked = True
 		self.dWW2RevolutionTimerAtBegin = {} # build 29: minimum 2 turns of anarchy (onBeginPlayerTurn, onEndPlayerTurn)
@@ -980,6 +982,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn == 40:
 			self.ww2MidwayNoFight()
 
+		# build 32: Merrill's Marauders and the MARS Task Force. This runs at the end of turns 74 and 93, so they are
+		# there for turn 75, late February 1944, and turn 94, early December 1944
+		if iGameTurn == 74:
+			self.ww2CBIArrive(0)
+		elif iGameTurn == 93:
+			self.ww2CBIArrive(1)
+
 		# Black Cats (build 16): decided once, when the Guadalcanal quest ends
 		if iGameTurn == 49:
 			self.ww2BlackCats()
@@ -1597,6 +1606,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			except:
 				pass
 
+	def onNukeExplosion(self, argsList):
+		'Build 32 (Tigran: "Mashroom is sideways, not vertical"): the mushroom cloud of an atomic bomb. As a part of the falling bomb it leaned the way the bomb flew; started here, on the tile itself, it stands upright whatever side the plane came from. Looks only.'
+		pPlot, pNukeUnit = argsList
+		self.parent.onNukeExplosion(self, argsList)
+		if pNukeUnit and not pNukeUnit.isNone() and pPlot.isVisible(gc.getGame().getActiveTeam(), False):
+			iEffect = gc.getInfoTypeForString("EFFECT_ICBM_NUCLEAR_EXPLOSION")
+			if iEffect != -1:
+				CyEngine().triggerEffect(iEffect, pPlot.getPoint())
+
 	def onUnitKilled(self, argsList):
 		'Unit killed by another player. Build 30: a Hilfskreuzer that is sunk comes back once.'
 		# build 30 fix: this used to hang on onUnitLost, but BtS sends unitLost only with USE_ON_UNIT_LOST_CALLBACK = 1
@@ -2207,11 +2225,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				unit.finishMoves()
 		return iLand
 
-	def ww2MessageAll(self, szKey, x, y):
+	def ww2MessageAll(self, szKey, x, y, szColor = "COLOR_WHITE"):
 		szText = localText.getText(szKey, ())
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 			if gc.getPlayer(iPlayer).isAlive():
-				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), x, y, True, True)
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString(szColor)), x, y, True, True)
 
 	def ww2SingaporePush(self, iGameTurn):
 		'Build 31 (AI Japan only): turns 23-36, while Japan holds Kuala Lumpur (31,45) and Singapore is an enemy city, the Japanese troops in Kuala Lumpur cross to (33,44), the only land tile next to Singapore. The strongest one stays as garrison; from turn 27, when Singapore can surrender, a lone unit goes too. This used to run later in the turn than the surrender check, and by the next check the AI had taken the troops back, so Singapore surrendered only when the carrier fleet came with troops aboard, and never again once the fleet went to Midway first (no surrender in any run log from 20 Dec 2026 21:15 on). It also emptied Kuala Lumpur every turn. Cost: one tile, once a turn.'
@@ -2380,6 +2398,182 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			szFrom = lSources[0][3]
 		CvUtil.pyPrint("WW2 turn %d: Myitkyina surrenders with Mandalay: %d Allied land units lost, %d Japanese units march in (from %s)" % (iGameTurn, iLand, iMarch, szFrom))
 		self.ww2MessageAll("TXT_KEY_WW2_MYITKYINA_SURRENDER", 27, 66)
+
+	# build 32: the two American units of the CBI Theater. Name, unit, last turn AI America keeps it as garrison, the towns it marches
+	# on in order, whether it comes only while Japan or Siam holds the first of them, and its message
+	lWW2CBIUnits = [
+		("Merrill's Marauders (5307th)", "UNIT_GI_2", 86, ((27, 66),), True, "TXT_KEY_WW2_MARAUDERS_ARRIVED"),
+		("MARS Task Force (5332nd Brigade)", "UNIT_GI_3", 108, ((27, 66), (27, 63)), False, "TXT_KEY_WW2_MARS_ARRIVED")]
+	# Box Defense: they lived on C-47 parachute drops. March is left out on purpose: malaria wears them down
+	lWW2CBIPromotions = ["PROMOTION_WOODSMAN1", "PROMOTION_WOODSMAN2", "PROMOTION_WOODSMAN3", "PROMOTION_COMMANDO", "PROMOTION_WW2_BOX_DEFENSE"]
+	# camps next to Myitkyina and Mandalay, best first: jungle hills on the way there, then the other open sides
+	dWW2CBICamps = {(27, 66): ((26, 67), (26, 66), (27, 65), (28, 65)), (27, 63): ((27, 64), (28, 64), (26, 64), (26, 62))}
+
+	def ww2CBIPromote(self, unit):
+		for szPromotion in self.lWW2CBIPromotions:
+			unit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)
+
+	def ww2CBIArrive(self, iUnit):
+		'Build 32 (Tigran, 22 Dec 2026: "Merrill\'s Marauders (5307th Composite Unit) is certainly the most famous American ground combat unit in the China-Burma-India (CBI) Theater"; "a simple yellow line announcing to all they have arrived is enough"; "Do the same work for MARS Task Force", "lets make them one unit but GI 45 instead"). One American unit at Myitkyina if its side holds it, else Dinjan, Cherrapunji or Calcutta. History: about 3,000 Marauders marched out of Ledo in late February 1944 and took the airfield of Myitkyina on 17 May; the MARS Task Force, built around their survivors, marched south from Myitkyina in November and December 1944 and reached the Burma Road on 17 January 1945.'
+		(szName, szUnit, iLastTurn, lTowns, bOnlyIfEnemy, szKey) = self.lWW2CBIUnits[iUnit]
+		pUS = gc.getPlayer(1)
+		if not pUS.isAlive():
+			return
+		if bOnlyIfEnemy and gc.getMap().plot(lTowns[0][0], lTowns[0][1]).getOwner() not in (0, 8):
+			CvUtil.pyPrint("WW2 CBI: Japan does not hold Myitkyina, %s does not come" % szName)
+			return
+		import CvRandomEventInterface
+		lPlots = ((27, 66),) + CvRandomEventInterface.WW2_LEDO_ALLIED_PLOTS
+		pPlot = CvRandomEventInterface.ww2LedoPlot(1, lPlots)
+		# ww2LedoPlot falls back on the American capital, which is no use here
+		if pPlot is None or (pPlot.getX(), pPlot.getY()) not in lPlots:
+			CvUtil.pyPrint("WW2 CBI: Dinjan, Cherrapunji and Calcutta are all lost, %s does not come" % szName)
+			return
+		unit = pUS.initUnit(gc.getInfoTypeForString(szUnit), pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setName(szName)
+		self.ww2CBIPromote(unit)
+		if not pUS.isHuman():
+			unit.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # see ww2CBIMarch
+		if gc.getGame().getScriptData().find("<WW2_CBI_UNITS>") == -1:
+			gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_CBI_UNITS>")
+		CvUtil.pyPrint("WW2 CBI: %s arrives at (%d,%d), unit id %d" % (szName, pPlot.getX(), pPlot.getY(), unit.getID()))
+		self.ww2MessageAll(szKey, pPlot.getX(), pPlot.getY(), "COLOR_YELLOW")
+
+	def ww2CBITurn(self, iGameTurn):
+		'Build 32: end of each American turn while one of the two lives. An upgrade takes away promotions that can be earned (CvUnit::applyWW2UpgradeExperience); they get theirs back. Then AI America\'s march. Cost: one pass over America\'s units a turn, until both are lost.'
+		lFound = []
+		(unit, iter) = gc.getPlayer(1).firstUnit(False)
+		while unit:
+			if not unit.isDead():
+				szName = unit.getNameNoDesc()
+				for tUnit in self.lWW2CBIUnits:
+					if szName == tUnit[0]:
+						lFound.append((unit, tUnit))
+			(unit, iter) = gc.getPlayer(1).nextUnit(iter, False)
+		if len(lFound) == 0:
+			gc.getGame().setScriptData(gc.getGame().getScriptData().replace("<WW2_CBI_UNITS>", ""))
+			CvUtil.pyPrint("WW2 turn %d: no American CBI unit is left" % iGameTurn)
+			return
+		for (unit, tUnit) in lFound:
+			self.ww2CBIPromote(unit)
+			if not gc.getPlayer(1).isHuman():
+				self.ww2CBIMarch(unit, tUnit, iGameTurn)
+
+	def ww2CBIOdds(self, unit, tTown):
+		'Build 32: the unit\'s odds, of 1000, against the best defender of the town, also from a distance; 1000 if nobody defends it.'
+		pDefender = gc.getMap().plot(tTown[0], tTown[1]).getBestDefender(-1, 1, unit, True, False, False)
+		if pDefender.isNone():
+			return 1000
+		return getCombatOdds(unit, pDefender)
+
+	def ww2CBISiege(self, tTown):
+		'Build 32: the tiles next to the town where 3 or more land units of nations fighting its owner stand, the most first. The Marauders and the MARS Task Force join such a siege.'
+		iTownTeam = gc.getMap().plot(tTown[0], tTown[1]).getTeam()
+		lStacks = []
+		for x in range(tTown[0] - 1, tTown[0] + 2):
+			for y in range(tTown[1] - 1, tTown[1] + 2):
+				if (x, y) == tTown:
+					continue
+				pPlot = gc.getMap().plot(x, y)
+				iCount = 0
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight() and gc.getTeam(unit.getTeam()).isAtWar(iTownTeam):
+						iCount += 1
+				if iCount >= 3:
+					lStacks.append((-iCount, x, y))
+		lStacks.sort()
+		return [(x, y) for (iCount, x, y) in lStacks]
+
+	def ww2CBIApproach(self, tTown):
+		'Build 32: how many tiles from the town the nearest Allied army on its way there is (4 or more land units on one tile, not in a city or a fort, within 5 tiles); 99 if there is none.'
+		iTownTeam = gc.getMap().plot(tTown[0], tTown[1]).getTeam()
+		iFort = gc.getInfoTypeForString("IMPROVEMENT_FORT")
+		iBest = 99
+		for x in range(tTown[0] - 5, tTown[0] + 6):
+			for y in range(tTown[1] - 5, tTown[1] + 6):
+				pPlot = gc.getMap().plot(x, y)
+				if pPlot.getNumUnits() < 4 or pPlot.isCity() or pPlot.getImprovementType() == iFort:
+					continue
+				iCount = 0
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight() and gc.getTeam(unit.getTeam()).isAtWar(iTownTeam):
+						iCount += 1
+				if iCount >= 4:
+					iBest = min(iBest, plotDistance(x, y, tTown[0], tTown[1]))
+		return iBest
+
+	def ww2CBIShelters(self, unit):
+		'Build 32: Myitkyina, Dinjan, Cherrapunji and Calcutta while not in enemy hands, the nearest first, then Fort Hertz (28,68), which can only be reached around Myitkyina.'
+		import CvRandomEventInterface
+		pTeam = gc.getTeam(gc.getPlayer(1).getTeam())
+		lCities = []
+		for (x, y) in ((27, 66),) + CvRandomEventInterface.WW2_LEDO_ALLIED_PLOTS:
+			pPlot = gc.getMap().plot(x, y)
+			if pPlot.isCity() and not pTeam.isAtWar(pPlot.getTeam()):
+				lCities.append((plotDistance(unit.getX(), unit.getY(), x, y), x, y))
+		lCities.sort()
+		lShelters = [(x, y) for (iDist, x, y) in lCities]
+		pFort = gc.getMap().plot(28, 68)
+		if pFort.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_FORT") and pFort.getOwner() != -1 and not pTeam.isAtWar(pFort.getTeam()):
+			lShelters.append((28, 68))
+		return lShelters
+
+	def ww2CBIMarch(self, unit, tUnit, iGameTurn):
+		'Build 32, AI America only. With the AI type "unknown" the DLL lets the unit wait out its turn (CvUnitAI::AI_update), so it is not flown or shipped elsewhere; here, at the end of it, it uses its own unused moves. It waits in a friendly city (or Fort Hertz) while its odds against the first of its towns in enemy hands are under 60 percent or it is hurt. When Allied troops besiege the town (ww2CBISiege) it joins their stack at once, and attacks with them at 60 percent. When an Allied army is on its way (ww2CBIApproach) it sets out too, so as not to come after the battle as in the second build 32 game, but steps next to the town only once that army is within 3 tiles of it. At 60 percent or better it marches to a camp next to the town and gets the attack AI for one turn, so the assault itself is a normal AI attack; if the odds drop on the way it goes back. The first build 32 game had it camp at once, at odds of 0.3 and 9 percent: the Marauders were lost in 2 turns, and the MARS Task Force threw itself at the town as soon as its orders ended. So the orders now last as long as such a town is in enemy hands. With none left it garrisons the last one, through the last turn in the table; then the usual AI takes over.'
+		(szName, szUnit, iLastTurn, lTowns, bOnlyIfEnemy, szKey) = tUnit
+		pTeam = gc.getTeam(gc.getPlayer(1).getTeam())
+		tTown = None
+		for (x, y) in lTowns:
+			pPlot = gc.getMap().plot(x, y)
+			if pPlot.isCity() and pTeam.isAtWar(pPlot.getTeam()):
+				tTown = (x, y)
+				break
+		if tTown == None and iGameTurn > iLastTurn:
+			if unit.getUnitAIType() == UnitAITypes.UNITAI_UNKNOWN:
+				unit.setUnitAIType(UnitAITypes.UNITAI_ATTACK)
+			return
+		unit.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN)
+		if unit.isCargo():
+			return
+		tHere = (unit.getX(), unit.getY())
+		bGo = False
+		if tTown == None:
+			lTargets = [lTowns[-1]]
+		else:
+			iOdds = self.ww2CBIOdds(unit, tTown)
+			lSiege = self.ww2CBISiege(tTown)
+			iApproach = self.ww2CBIApproach(tTown)
+			bGo = (iOdds >= 600 or len(lSiege) > 0 or iApproach < 99) and unit.getDamage() <= 20
+			if len(lSiege) > 0 and bGo:
+				lTargets = lSiege
+			elif bGo:
+				lTargets = self.dWW2CBICamps[tTown]
+			else:
+				lTargets = self.ww2CBIShelters(unit)
+			CvUtil.pyPrint("WW2 turn %d: %s at (%d,%d), odds %d of 1000 against (%d,%d), damage %d" % (iGameTurn, szName, tHere[0], tHere[1], iOdds, tTown[0], tTown[1], unit.getDamage()))
+		if tHere not in lTargets and unit.movesLeft() > 0:
+			for (x, y) in lTargets:
+				if not unit.generatePath(gc.getMap().plot(x, y), 0, False, None):
+					continue
+				pEnd = unit.getPathEndTurnPlot()
+				(iX, iY) = (pEnd.getX(), pEnd.getY())
+				bEnemy = pEnd.isCity() and pTeam.isAtWar(pEnd.getTeam())
+				for j in range(pEnd.getNumUnits()):
+					if pTeam.isAtWar(pEnd.getUnit(j).getTeam()):
+						bEnemy = True
+				if bGo and iOdds < 600 and len(lSiege) == 0 and iApproach > 3 and plotDistance(iX, iY, tTown[0], tTown[1]) <= 1:
+					continue
+				if bEnemy or (iX, iY) == tHere:
+					continue
+				unit.setXY(iX, iY, False, True, True)
+				unit.finishMoves()
+				CvUtil.pyPrint("WW2 turn %d: %s marches to (%d,%d) on the way to (%d,%d)" % (iGameTurn, szName, iX, iY, x, y))
+				break
+		if bGo and plotDistance(unit.getX(), unit.getY(), tTown[0], tTown[1]) == 1 and self.ww2CBIOdds(unit, tTown) >= 600:
+			unit.setUnitAIType(UnitAITypes.UNITAI_ATTACK)
+			CvUtil.pyPrint("WW2 turn %d: %s attacks (%d,%d) next turn" % (iGameTurn, szName, tTown[0], tTown[1]))
 
 	lWW2BurmaDivisions = ["New 38th Division", "New 22nd Division", "200th Division", "New 30th Division", "14th Division", "50th Division"]
 	lWW2BurmaGuns = ["5th Artillery Regiment", "4th Artillery Regiment", "12th Artillery Regiment"]
@@ -2806,6 +3000,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 30: Chinese cities the Soviets take go to the PRC at the end of the Soviet turn
 		if iPlayer == 5:
 			self.ww2SovietHandover(iGameTurn)
+		# build 32: Merrill's Marauders and the MARS Task Force keep their promotions, and march in Burma for AI America
+		if iPlayer == 1 and gc.getGame().getScriptData().find("<WW2_CBI_UNITS>") != -1:
+			try:
+				self.ww2CBITurn(iGameTurn)
+			except:
+				import traceback
+				traceback.print_exc()
 		# build 31: General Stilwell keeps up with the Chinese divisions
 		if iPlayer == 3 and iGameTurn <= gc.getDefineINT("WW2_AI_CHINA_BURMA_LAST_TURN") and not gc.getPlayer(1).isHuman():
 			try:

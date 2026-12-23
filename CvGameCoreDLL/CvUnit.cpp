@@ -1266,6 +1266,23 @@ void CvUnit::doTurn()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): radiation. Every unit with strength in a city with fallout, planes and
+	// ships in port included and of any nation, loses WW2_RADIATION_DAMAGE percent of full health each turn and can die
+	// of it. It does not heal there (healRate). Unarmed workers have no health to lose and can clear the fallout.
+	if (plot()->getWW2Radiation() > 0 && !isDelayedDeath() && (canFight() || airBaseCombatStr() > 0))
+	{
+		int iRadiation = (maxHitPoints() * std::max(0, getWW2Define("WW2_RADIATION_DAMAGE", 10))) / 100;
+		if (iRadiation > 0)
+		{
+			if (getDamage() + iRadiation >= maxHitPoints())
+			{
+				CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_RADIATION_DEATH", getNameKey(), plot()->getPlotCity()->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+			}
+			changeDamage(iRadiation, NO_PLAYER);
+		}
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 14): a ship starting its turn in an enemy minefield is hit again
 	// (applied after all units have done their turn, in CvPlayer::doTurnUnits)
 	noteWW2MineStrike(this);
@@ -2268,7 +2285,8 @@ bool CvUnit::isActionRecommended(int iAction)
 			FAssert(eBuild != NO_BUILD);
 			FAssertMsg(eBuild < GC.getNumBuildInfos(), "Invalid Build");
 
-			if (canBuild(pPlot, eBuild))
+			// WW2 build 32: never recommend a job that kills the worker (malaria)
+			if (canBuild(pPlot, eBuild) && !pPlot->isWW2MalariaBuild(eBuild, getTeam()))
 			{
 				eImprovement = ((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement()));
 				eRoute = ((RouteTypes)(GC.getBuildInfo(eBuild).getRoute()));
@@ -4262,6 +4280,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	// WW2 build 30 (Tigran, 20 Dec: "ships are not supposed to heal anywhere except friendly port"): a ship heals
 	// nothing at sea, friendly waters included; a Medic aboard another ship (Shinano) adds only in port too.
 	if (isWW2ShipAwayFromPort(pPlot))
+	{
+		return 0;
+	}
+
+	// build 32: nothing heals in a radioactive city
+	if (pPlot->getWW2Radiation() > 0)
 	{
 		return 0;
 	}
@@ -7762,6 +7786,8 @@ bool CvUnit::build(BuildTypes eBuild)
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(plot(), eBuild)));
 
+	bool bWW2Malaria = plot()->isWW2MalariaBuild(eBuild, getTeam()); // build 32
+
 	bFinished = plot()->changeBuildProgress(eBuild, workRate(false), getTeam());
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
@@ -7777,6 +7803,15 @@ bool CvUnit::build(BuildTypes eBuild)
 
 		if (GC.getBuildInfo(eBuild).isKill())
 		{
+			kill(true);
+		}
+		// WWII in the Pacific+ (Tigranes, build 32): the worker that finishes a road or any improvement on jungle
+		// before Future Tech dies of malaria. Only the unit that finishes the job; others working with it live.
+		else if (bWW2Malaria)
+		{
+			CvWString szWW2Built = (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT) ? GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()).getDescription() : GC.getRouteInfo((RouteTypes)GC.getBuildInfo(eBuild).getRoute()).getDescription();
+			CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_MALARIA_DEATH", getNameKey(), szWW2Built.GetCString());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 			kill(true);
 		}
 	}

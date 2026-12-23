@@ -8728,7 +8728,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 					eBuild = ((BuildTypes)iJ);
 					if (GC.getBuildInfo(eBuild).getRoute() == eRoute)
 					{
-						if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild, false))
+						// WW2 build 32: a road for a better yield is not worth a worker's life
+						if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild, false) && !pPlot->isWW2MalariaBuild(eBuild, getTeam()))
 						{
 							//the value multiplier is based on the default time...
 							iValue = iTempValue * 5 * 300;
@@ -10022,6 +10023,11 @@ void CvCityAI::AI_updateWorkersNeededHere()
 	
 	iWorkersNeeded = std::max((iUnimprovedWorkedPlotCount + 1) / 2, iWorkersNeeded);
 	
+	if (plot()->getWW2Radiation() > 0 && GET_PLAYER(getOwnerINLINE()).AI_ww2MissingFalloutTech() == NO_TECH) // build 32: someone has to clear the fallout, once Fission is known
+	{
+		iWorkersNeeded++;
+	}
+
 	m_iWorkersNeeded = iWorkersNeeded;
 	m_iWorkersHave = iWorkersHave;
 }
