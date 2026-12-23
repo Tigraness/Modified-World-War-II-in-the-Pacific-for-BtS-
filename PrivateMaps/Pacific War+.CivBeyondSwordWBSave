@@ -674,7 +674,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SERFDOM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_FREE_MARKET
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_ORGANIZED_RELIGION
-	AttitudePlayer=0, AttitudeExtra=-2
+	AttitudePlayer=0, AttitudeExtra=6
 	AttitudePlayer=8, AttitudeExtra=-25
 	Handicap=HANDICAP_WARLORD
 EndPlayer
