@@ -58,7 +58,6 @@ BeginTeam
 	PermanentWarPeace=7
 	PermanentWarPeace=8
 	PermanentWarPeace=9
-	OpenBordersWithTeam=8
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -276,7 +275,6 @@ BeginTeam
 	PermanentWarPeace=7
 	PermanentWarPeace=8
 	PermanentWarPeace=9
-	OpenBordersWithTeam=0
 	VassalOfTeam=0
 	RevealMap=0
 	VassalPower=56
