@@ -16247,6 +16247,26 @@ void CvPlayer::read(FDataStreamBase* pStream)
 				m_listPopups.push_back(pInfo);
 			}
 		}
+
+		// WWII in the Pacific+ (Tigranes, build 32): a save of a finished game may lack the "one more turn?" question:
+		// an autorun's final save is made just before CvGame::setGameState asks it. Such a game stood still at
+		// "waiting for other civilizations" for good, so ask again. Runs once per nation and load.
+		if (isHuman() && GC.getGameINLINE().getGameState() == GAMESTATE_OVER)
+		{
+			bool bAsked = false;
+			for (CvPopupQueue::iterator it = m_listPopups.begin(); it != m_listPopups.end(); ++it)
+			{
+				if ((*it)->getButtonPopupType() == BUTTONPOPUP_EXTENDED_GAME)
+				{
+					bAsked = true;
+					break;
+				}
+			}
+			if (!bAsked)
+			{
+				addPopup(new CvPopupInfo(BUTTONPOPUP_EXTENDED_GAME));
+			}
+		}
 	}
 
 	{
