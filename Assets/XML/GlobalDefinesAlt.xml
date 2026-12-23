@@ -1774,4 +1774,9 @@
 		<DefineName>WW2_AI_RADIATION_KEEP_DEFENDERS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): 1 = a computer nation with a radioactive city drops its research and goes straight for Fission, which workers need to clear the fallout. 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_FISSION_EMERGENCY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

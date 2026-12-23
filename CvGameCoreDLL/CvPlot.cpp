@@ -987,13 +987,21 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 						pLoopPlot->m_iWW2NukeCount = (short)(pLoopPlot->getWW2Radiation() + 1);
 						pLoopPlot->setFeatureType(eWW2Fallout);
 						pLoopCity->setInfoDirty(true); // a second bomb changes only the number of signs
-						if (GC.getLogging())
+						CvString szWW2Line;
+						szWW2Line.Format("turn %d radiation: fallout on %S at %d,%d, %d bomb(s) so far\n", GC.getGameINLINE().getGameTurn(),
+							pLoopCity->getName().GetCString(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pLoopPlot->getWW2Radiation());
+						gDLL->logMsg("WW2_Nuclear.log", szWW2Line);
+
+						// national emergency: without Fission nobody can clear it. A computer nation switches its research
+						// at once; a human player is told what is needed and stays free to choose.
+						CvPlayerAI& kWW2Owner = GET_PLAYER(pLoopCity->getOwnerINLINE());
+						TechTypes eWW2Tech = kWW2Owner.AI_ww2MissingFalloutTech();
+						if (eWW2Tech != NO_TECH && kWW2Owner.isHuman())
 						{
-							CvString szWW2Line;
-							szWW2Line.Format("turn %d radiation: fallout on %S at %d,%d, %d bomb(s) so far\n", GC.getGameINLINE().getGameTurn(),
-								pLoopCity->getName().GetCString(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pLoopPlot->getWW2Radiation());
-							gDLL->logMsg("WW2_Nuclear.log", szWW2Line);
+							CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_FISSION_EMERGENCY", pLoopCity->getNameKey(), GC.getTechInfo(eWW2Tech).getTextKeyWide());
+							gDLL->getInterfaceIFace()->addMessage(pLoopCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, NULL, MESSAGE_TYPE_MAJOR_EVENT, GC.getTechInfo(eWW2Tech).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 						}
+						kWW2Owner.AI_ww2FissionEmergency();
 					}
 				}
 			}
@@ -5474,7 +5482,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		if (isCity() && bWW2WasFallout != isWW2Fallout())
 		{
 			getPlotCity()->setInfoDirty(true);
-			if (bWW2WasFallout && GC.getLogging())
+			if (bWW2WasFallout)
 			{
 				CvString szWW2Line;
 				szWW2Line.Format("turn %d radiation: fallout cleared in %S at %d,%d\n", GC.getGameINLINE().getGameTurn(),

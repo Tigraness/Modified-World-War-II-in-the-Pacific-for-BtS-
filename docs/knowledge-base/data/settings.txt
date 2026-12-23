@@ -783,3 +783,6 @@ WW2_RADIATION_DAMAGE = 10
 WW2_AI_RADIATION_WORKERS = 3
 WW2_AI_RADIATION_LEAVE_DAMAGE = 30
 WW2_AI_RADIATION_KEEP_DEFENDERS = 2
+
+# WWII in the Pacific+ (Tigranes, build 32): 1 = a computer nation with a radioactive city drops its research and goes straight for Fission, which workers need to clear the fallout. 0 switches it off.
+WW2_AI_FISSION_EMERGENCY = 1

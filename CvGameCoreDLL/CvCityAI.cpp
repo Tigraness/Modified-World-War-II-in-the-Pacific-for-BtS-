@@ -10023,7 +10023,7 @@ void CvCityAI::AI_updateWorkersNeededHere()
 	
 	iWorkersNeeded = std::max((iUnimprovedWorkedPlotCount + 1) / 2, iWorkersNeeded);
 	
-	if (plot()->getWW2Radiation() > 0) // build 32: someone has to clear the fallout
+	if (plot()->getWW2Radiation() > 0 && GET_PLAYER(getOwnerINLINE()).AI_ww2MissingFalloutTech() == NO_TECH) // build 32: someone has to clear the fallout, once Fission is known
 	{
 		iWorkersNeeded++;
 	}
