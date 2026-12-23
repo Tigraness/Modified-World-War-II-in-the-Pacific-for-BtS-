@@ -1,5 +1,5 @@
-"""Paints Britain's Lend-Lease Stuart and Churchill in one family camouflage with the Matilda: the Churchill's grey-green
-with the Matilda's sand and brown, toned down. Models and animations are copied from the plain originals, whose files stay
+"""Paints Britain's Lend-Lease Stuart, Matilda and Churchill in one family camouflage: the old Churchill's grey-green with
+the old Matilda's sand and brown, toned down. The Matilda keeps its own pattern and only changes shade. Models and animations are copied from the plain originals, whose files stay
 as they are. The tanks carry the marks of the British originals: the white number on the hull side (Matilda, Churchill),
 the yellow disc with a white 1 on the nose and the red arrowheads on the turret (Churchill). Then it draws the buttons of
 all three from their models, in one view and on one background.
@@ -13,7 +13,7 @@ import ddswrite, nif, r3
 A = 'Assets/Art/Units/'
 US, STUART = A + 'America/M3A1_Stuart', A + 'Britain/Stuart_LendLease'
 PLAIN, CHURCHILL = A + 'Britain/tank_churchill', A + 'Britain/Churchill_Camo'
-MATILDA = r3.ci('Assets', 'Art/Units/Britain/Matilda/Matilda.nif')
+BRIGHT, MATILDA = r3.ci('Assets', 'Art/Units/Britain/Matilda'), A + 'Britain/Matilda_Camo'
 BUTTONS = 'Assets/Art/Interface/Buttons/Units/'
 GREEN, SAND, BROWN = np.array([84, 92, 72.]), np.array([176, 150, 78.]), np.array([98, 66, 54.])
 N = 256
@@ -97,6 +97,26 @@ keep[212:222, 55:85] |= tex[212:222, 55:85].min(2) > 115                    # nu
 new[keep] = tex[keep]
 ddswrite.save(Image.fromarray(new.astype('uint8')), CHURCHILL + '/churchill.dds', 'DXT3')
 
+# --- Matilda: its own pattern, each of the three paints moved to the family shade
+os.makedirs(MATILDA, exist_ok=True)
+shutil.copyfile(r3.ci(BRIGHT, 'matilda.nif'), MATILDA + '/matilda.nif')
+tex = read(r3.ci(BRIGHT, 'matilda_tex.dds'))
+blank = tex.min(2) > 215                                                    # bare white sheet: fill from its surroundings
+while blank.any():
+    p = np.pad(np.where(blank[..., None], 0, tex), ((1, 1), (1, 1), (0, 0))); w = np.pad(~blank, 1).astype(float)
+    S = sum(p[1 + i:257 + i, 1 + j:257 + j] for i in (-1, 0, 1) for j in (-1, 0, 1))
+    W = sum(w[1 + i:257 + i, 1 + j:257 + j] for i in (-1, 0, 1) for j in (-1, 0, 1))
+    m = blank & (W > 0); tex[m] = S[m] / W[m][:, None]; blank &= ~m
+old = np.array([[232, 200, 60], [128, 78, 70], [78, 104, 40.]])             # its yellow, brown and green
+lum, own = tex @ [.3, .59, .11], old @ [.3, .59, .11]
+hue = lambda c: c / (c.sum(-1, keepdims=True) + 12)
+far = ((hue(tex)[:, :, None] - hue(old)[None, None]) ** 2).sum(3)
+w = np.exp(-(far - far.min(2, keepdims=True)) / .0012); w /= w.sum(2, keepdims=True)
+new = sum(w[..., k:k + 1] * c * np.clip(lum / own[k], 0, 1.5)[..., None] ** .9 for k, c in enumerate((SAND, BROWN, GREEN)))
+grey = np.clip((tex.max(2) - tex.min(2)) / (tex.max(2) + 1) / .22, 0, 1)[..., None]   # tracks, grilles and shadows stay
+new = new * grey + tex * (1 - grey)
+ddswrite.save(Image.fromarray(np.clip(new, 0, 255).astype('uint8')), MATILDA + '/matilda_tex.dds', 'DXT1')
+
 # --- buttons: same view, light, outline and background for all three; the frame is that of the other tank buttons
 frame = np.asarray(Image.open(US + '/m3a1_stuart.dds').convert('RGBA'))
 K = 4  # drawn four times larger, then reduced
@@ -125,5 +145,5 @@ def button(model, out, light, size):  # size: width in texels; the rear runs out
     ddswrite.save(o, out, 'DXT3')
 
 button(STUART + '/M3A1 Animated.nif', BUTTONS + 'lend_lease_stuart.dds', 1.35, 66)
-button(MATILDA, BUTTONS + 'matilda.dds', 0.95, 78)
+button(MATILDA + '/matilda.nif', BUTTONS + 'matilda.dds', 1.35, 78)
 button(CHURCHILL + '/churchill.nif', BUTTONS + 'churchill_camo.dds', 1.35, 80)
