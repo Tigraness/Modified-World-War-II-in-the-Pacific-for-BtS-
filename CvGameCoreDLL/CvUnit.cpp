@@ -1254,7 +1254,10 @@ void CvUnit::doTurn()
 		}
 	}
 
-	if (baseCombatStr() > 0)
+	// WWII in the Pacific+ (Tigranes, build 32): Tigran, 23 Dec 2026: "Do the planes get sick if based in jungle forts? See
+	// that they do at the same rate". Planes have an air strength instead of a combat strength, so the stock test skipped
+	// them. A plane aboard a carrier is on water and stays healthy.
+	if (baseCombatStr() > 0 || (getDomainType() == DOMAIN_AIR && airBaseCombatStr() > 0))
 	{
 		FeatureTypes eFeature = plot()->getFeatureType();
 		if (NO_FEATURE != eFeature)

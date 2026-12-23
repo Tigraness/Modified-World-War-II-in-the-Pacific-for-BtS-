@@ -7590,6 +7590,11 @@ void CvUnitAI::AI_carrierAirMove()
 	int iRange = 0;
 	// XXX maybe protect land troops?
 
+	if (AI_ww2LeaveSickBase()) // build 32
+	{
+		return;
+	}
+
 	if (getDamage() > 0)
 	{
 		getGroup()->pushMission(MISSION_SKIP);
@@ -17977,6 +17982,11 @@ bool CvUnitAI::AI_airOffensiveCity()
 				
 				int iAirBaseValue = (pLoopCity != NULL) ? 0 : GET_PLAYER(getOwnerINLINE()).AI_getPlotAirbaseValue(pLoopPlot);
 				iAirBaseValue /= 6;
+				// build 32: planes catch malaria in a jungle Fort, so it counts for half as a base
+				if (pLoopCity == NULL && pLoopPlot->getFeatureType() != NO_FEATURE && GC.getFeatureInfo(pLoopPlot->getFeatureType()).getTurnDamage() > 0)
+				{
+					iAirBaseValue /= 2;
+				}
 				
 				int iDefenders = pLoopPlot->plotCount(PUF_canDefend, -1, -1, getOwnerINLINE());
 				
@@ -19612,11 +19622,58 @@ bool CvUnitAI::AI_airRetreatFromCityDanger()
 	return false;
 }
 
+// WWII in the Pacific+ (Tigranes, build 32): planes based in a jungle Fort catch malaria like ground units (CvUnit::doTurn),
+// so resting there wins back only 2% a turn (the Fort heals 12%, malaria takes 10%). An AI plane that is down
+// WW2_AI_SICK_PLANE_DAMAGE percent there flies to the nearest city of its team in range that has room and is in no danger,
+// and rests there at the full rate. Cost: one pass over the team's cities, only for a damaged plane on such a tile. No path
+// search. Loop risk: low, the flight stays within air range (as in AI_airCarrier) and ends the plane's turn.
+bool CvUnitAI::AI_ww2LeaveSickBase()
+{
+	if (isHuman() || getDomainType() != DOMAIN_AIR || isCargo() || hasMoved() || plot()->getFeatureType() == NO_FEATURE
+		|| GC.getFeatureInfo(plot()->getFeatureType()).getTurnDamage() <= 0
+		|| getDamage() < std::max(1, GC.getDefineINT("WW2_AI_SICK_PLANE_DAMAGE")))
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
+	int iBestDist = airRange() + 1;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kFriend = GET_PLAYER((PlayerTypes)iP);
+		if (!kFriend.isAlive() || kFriend.getTeam() != getTeam())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kFriend.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kFriend.nextCity(&iLoop))
+		{
+			int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			if (iDist < iBestDist && pLoopCity->plot()->getWW2Radiation() == 0 && canMoveInto(pLoopCity->plot())
+				&& pLoopCity->AI_isDefended() && !pLoopCity->AI_isDanger())
+			{
+				iBestDist = iDist;
+				pBestPlot = pLoopCity->plot();
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
 bool CvUnitAI::AI_airAttackDamagedSkip()
 {
 	if (getDamage() == 0)
 	{
 		return false;
+	}
+
+	if (AI_ww2LeaveSickBase()) // build 32
+	{
+		return true;
 	}
 
 	bool bSkip = (currHitPoints() * 100 / maxHitPoints() < 40);
