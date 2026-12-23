@@ -1427,6 +1427,26 @@ static int ww2RecruitRange(const CvPlayerAI& kPlayer, int iTargetPlot)
 	return (ww2USFirstTarget(kPlayer, iTargetPlot) >= 0) ? 2 * iRange : iRange;
 }
 
+// build 32: the hub (Pearl Harbor), when a task force against this US first target gathers there and not in the port nearest
+// to it. In the game of 23 Dec it gathered in Samoa: ships and loaded transports sailed there one by one, and it lost 12 of them
+// on turns 27 to 36, among them both starting Liberty ships, and no troops came for 20 turns. The hub has the troops, and
+// the fleet leaves it as one stack. Guadalcanal is 52 tiles from it, inside WW2_AI_US_FIRST_HUB_RANGE (0 = off).
+static CvCity* ww2USFirstTargetHub(const CvPlayerAI& kPlayer, const CvPlot* pTarget)
+{
+	if (pTarget == NULL || ww2USFirstTarget(kPlayer, ww2PlotIndex(pTarget)) < 0)
+	{
+		return NULL;
+	}
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	if (pHub == NULL || pTarget->getPlotCity() == NULL || pHub->waterArea() == NULL || !ww2CityOnWater(pTarget->getPlotCity(), pHub->waterArea()->getID())
+		|| kPlayer.AI_getPlotDanger(pHub->plot(), 2, false) > 0
+		|| plotDistance(pHub->getX_INLINE(), pHub->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) > GC.getDefineINT("WW2_AI_US_FIRST_HUB_RANGE"))
+	{
+		return NULL;
+	}
+	return pHub;
+}
+
 // picks a target for task force iIndex. pFrom: the stack's position when it picks from sea (keeps its staging
 // port), NULL when it picks from port (the staging port is chosen with the target). Returns false if none.
 // Build 26: iExclude, a target plot it must not pick (the one whose defenses held); iMaxRange, a shorter reach
@@ -1636,7 +1656,16 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 					}
 				}
 			}
-			if (pBestPort == NULL || iBestDistance > iMaxRange)
+			// build 32: against a US first target the fleet gathers at the hub, also when that is further than iMaxRange
+			CvCity* pFirstHub = (pFrom == NULL && iRangeLimit <= 0) ? ww2USFirstTargetHub(kPlayer, pCityPlot) : NULL;
+			if (pFirstHub != NULL)
+			{
+				pBestPort = pFirstHub;
+				iBestArea = pFirstHub->waterArea()->getID();
+				iBestNoTroops = 0;
+				iBestDistance = plotDistance(pFirstHub->getX_INLINE(), pFirstHub->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+			}
+			if (pBestPort == NULL || (iBestDistance > iMaxRange && pFirstHub == NULL))
 			{
 				if (pBestPort == NULL)
 				{
@@ -4617,6 +4646,10 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 					}
 				}
 				bool bFarPickup = AI_isWW2America() && AI_ww2USHub() != NULL && kHere.aiClass[WW2SHIP_TRANSPORT] >= 2 && kHere.iTroops * 2 < kHere.iCapacity;
+				if (bFarPickup && ww2USFirstTargetHub(*this, pTarget) != NULL && pStaging == AI_ww2USHub()->plot())
+				{
+					bFarPickup = false; // build 32: the shuttles bring the troops to the hub, it does not leave early to look for them
+				}
 				if (!bIdeal && !bMinimum && !bWaitLimit && iWaited >= (bFarPickup ? ww2Define("WW2_AI_US_PICKUP_TURNS", 3) : iFormTurns) && kHere.iTroops < kHere.iCapacity
 					&& !(kTF.iFlags & (WW2TF_FLAG_PICKUP | WW2TF_FLAG_KIDO_BUTAI))) // build 27: the Kido Butai keeps its rally port
 				{

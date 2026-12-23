@@ -1044,6 +1044,11 @@
 		<DefineName>WW2_AI_US_FIRST_LIBERTY_BEFORE</DefineName>
 		<iDefineIntVal>28</iDefineIntVal>
 	</Define>
+	<!-- build 32: an AI US task force against a WW2_AI_US_FIRST_TARGETS city within this many tiles of Pearl Harbor (WW2_AI_US_HUB) gathers there and sails as one fleet (Guadalcanal is 52 tiles away). 0 = it gathers in the US port nearest to the target. -->
+	<Define>
+		<DefineName>WW2_AI_US_FIRST_HUB_RANGE</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
 	<!-- build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off. -->
 	<Define>
 		<DefineName>WW2_AI_US_ASSAULT_LIBERTY</DefineName>
