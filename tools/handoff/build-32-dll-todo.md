@@ -2,12 +2,26 @@
 
 DLL changes are collected here and built together when Tigran asks.
 
-**Nothing waits now.** Everything below was merged, compiled and installed on 23 Dec 2026 (DLL sha1 e0cf0d17), after Tigran
-closed his game at turn 142. None of it has been played. The entries stay for their checks; put new changes under "Waiting".
+Everything under "Installed" was merged, compiled and installed on 23 Dec 2026 (DLL sha1 e0cf0d17), after Tigran
+closed his game at turn 142. A test game reached only turn 38 before he had it stopped: no Python errors, both Liberty Ships
+stayed free, TF1 gathered at Pearl Harbor and logged SAILS for Guadalcanal on turn 36; not confirmed that it left port.
+The entries stay for their checks; put new changes under "Waiting".
 
 ## Waiting
 
-(none)
+Wait for the coordinator's go: one merge and one DLL build with everything here, then the one full autorun Tigran asked for.
+
+Merged into GitHub's build-32, not pulled here yet (no DLL change reported):
+- **Manus Base Garrison** (PR 40), tied to the Return to the Philippines quest; jungle is back under the Fort at (73,41).
+  Check in a new game: the Garrison lands on Manus from turn 75 once the quest has started, or on turn 85 without it.
+- **Malaria can't kill that Garrison** (PR 41). A follow-up PR will undo this: Tigran took Medic I off the Garrison and
+  wants mines and blockades to be able to kill it. So don't check for the 1% health floor.
+
+Still being written in other threads:
+- The Manus correction above.
+- The Fort and Radar Station rule, with planes in jungle Forts (may need the DLL).
+- Playing on after victory.
+- Yamamoto on his flagships.
 
 ## Installed 23 Dec 2026, to check in the next games
 
