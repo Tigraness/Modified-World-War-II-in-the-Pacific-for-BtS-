@@ -885,6 +885,11 @@
 		<DefineName>WW2_AI_BURMA_NORTH_UNTIL</DefineName>
 		<iDefineIntVal>86</iDefineIntVal>
 	</Define>
+	<!-- build 32: from this turn until NORTH_UNTIL the computer Commonwealth's Burma army goes for Myitkyina (CITY_5) before Rangoon, together with China's army (CHINA_BURMA_MARCH_TURN) and Merrill's Marauders. -->
+	<Define>
+		<DefineName>WW2_AI_BURMA_NORTH_FIRST</DefineName>
+		<iDefineIntVal>70</iDefineIntVal>
+	</Define>
 	<!-- build 31: computer Japan in north Burma, from FIRST_TURN to LAST_TURN. While it holds Mandalay and Myitkyina, Tokyo's airlift (when neither Midway nor a captured victory city needs it) brings guns to Myitkyina until GUNS are there, then infantry until HOLD units are there, and they stay. If one is lost, an army of ARMY units within RANGE tiles gathers and takes it back by the rules of the Commonwealth's Burma army above. -->
 	<Define>
 		<DefineName>WW2_AI_JAPAN_BURMA_FIRST_TURN</DefineName>
@@ -954,7 +959,7 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_MARCH_TURN</DefineName>
-		<iDefineIntVal>56</iDefineIntVal>
+		<iDefineIntVal>70</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_GUNS</DefineName>
@@ -974,7 +979,7 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_ALWAYS</DefineName>
-		<iDefineIntVal>9</iDefineIntVal>
+		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_CHINA_BURMA_RATIO</DefineName>

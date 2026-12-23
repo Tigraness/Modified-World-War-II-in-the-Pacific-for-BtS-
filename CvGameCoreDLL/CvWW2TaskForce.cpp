@@ -7221,6 +7221,17 @@ CvPlot* CvPlayerAI::AI_ww2FrontTarget(int iFront) const
 		{
 			break;
 		}
+		// build 32 (Tigran said yes to computer Britain and China attacking Myitkyina with the Marauders): from
+		// WW2_AI_BURMA_NORTH_FIRST until the quest ends, with Calcutta and Akyab safe, Myitkyina comes before Rangoon
+		if (iFront == 0 && i == 2 && GC.getGameINLINE().getGameTurn() >= ww2FrontDefine(iFront, "NORTH_FIRST", 70)
+			&& GC.getGameINLINE().getGameTurn() <= ww2FrontDefine(iFront, "NORTH_UNTIL", 86))
+		{
+			CvPlot* pNorth = ww2FrontPlot(iFront, 4);
+			if (pNorth != NULL && pNorth->getPlotCity() != NULL && atWar(pNorth->getTeam(), getTeam()))
+			{
+				return pNorth;
+			}
+		}
 		CvPlot* pPlot = ww2FrontPlot(iFront, i);
 		if (pPlot != NULL && pPlot->getPlotCity() != NULL && atWar(pPlot->getTeam(), getTeam()))
 		{
@@ -7542,6 +7553,42 @@ static int ww2FrontSiege(const CvPlot* pTarget, PlayerTypes ePlayer, const CvPlo
 	return iCount;
 }
 
+// build 32: the strength of this group and of every other nation's troops next to the target that fight its owner, in percent
+// of the group's own (100: alone; at most 200, so an army half as strong as it should be never storms). Lets the
+// Commonwealth, China and America count on each other before Myitkyina. Cost: 8 tiles, once per group next to its target.
+static int ww2JointSiegePercent(const CvPlot* pTarget, const CvSelectionGroup* pGroup)
+{
+	int iOwn = 0;
+	int iOthers = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
+		if (pLoopPlot == NULL || pLoopPlot->isWater())
+		{
+			continue;
+		}
+		CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pLoopPlot->nextUnitNode(pNode);
+			if (pLoopUnit == NULL || pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->canFight())
+			{
+				continue;
+			}
+			if (pLoopUnit->getGroup() == pGroup)
+			{
+				iOwn += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+			else if (pLoopUnit->getOwnerINLINE() != pGroup->getOwnerINLINE() && atWar(pLoopUnit->getTeam(), pTarget->getTeam()))
+			{
+				iOthers += pLoopUnit->currCombatStr(NULL, NULL);
+			}
+		}
+	}
+	return (iOwn > 0) ? std::min(200, 100 + (iOthers * 100) / iOwn) : 100;
+}
+
 bool CvUnitAI::AI_ww2LandCampaignMove()
 {
 	bool bJapan = (getOwnerINLINE() == (PlayerTypes)0);
@@ -7725,7 +7772,8 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 			kOwner.AI_ww2SetMetStrength(ww2PlotIndex(pTarget), iKnown);
 		}
-		int iCompare = getGroup()->AI_compareStacks(pTarget, true);
+		int iJoint = ww2JointSiegePercent(pTarget, getGroup());
+		int iCompare = (getGroup()->AI_compareStacks(pTarget, true) * iJoint) / 100; // build 32: with the allies next to it
 		int iOdds = getGroup()->AI_attackOdds(pTarget, true);
 		int iDefense = pTarget->getPlotCity()->getDefenseModifier(false);
 		int iGuns = 0;
@@ -7734,8 +7782,8 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			CvUnit* pGun = ::getUnit(pGunNode->m_data);
 			iGuns += (pGun != NULL && pGun->getUnitInfo().getBombardRate() > 0) ? 1 : 0;
 		}
-		szLine.Format("turn %d: %d units (%d guns) next to %s, defenses %d, our strength %d percent of theirs, best odds %d\n", iTurn, iGroup, iGuns,
-			ww2CityText(pTarget).GetCString(), iDefense, iCompare, iOdds);
+		szLine.Format("turn %d: %d units (%d guns) next to %s, defenses %d, our strength %d percent of theirs (allies make it %d percent of our own), best odds %d\n", iTurn, iGroup, iGuns,
+			ww2CityText(pTarget).GetCString(), iDefense, iCompare, iJoint, iOdds);
 		gDLL->logMsg("WW2_LandCampaign.log", szLine);
 		// AI_bombardCity asks only the unit that leads the group, and infantry led: in the next game five guns stood beside
 		// Rangoon for seven turns without a shot. Any gun that can still lower the defenses fires now; the rest of the
@@ -7764,7 +7812,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 			iAttack = std::min(iAttack, ww2Define("WW2_AI_LAND_STORM_RATIO", 110));
 		}
-		if ((bWallsDown || iGuns == 0 || iOdds >= 90) && AI_stackAttackCity(1, iAttack, true))
+		if ((bWallsDown || iGuns == 0 || iOdds >= 90) && AI_stackAttackCity(1, (iAttack * 100) / iJoint, true))
 		{
 			return true;
 		}
