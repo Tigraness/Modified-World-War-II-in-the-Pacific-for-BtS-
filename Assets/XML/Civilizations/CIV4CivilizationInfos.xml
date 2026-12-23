@@ -2630,6 +2630,10 @@
 			</Cities>
 			<Buildings>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
+					<BuildingType>BUILDING_FRENCH_SALON</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_ATOMIC_RESEARCH</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
