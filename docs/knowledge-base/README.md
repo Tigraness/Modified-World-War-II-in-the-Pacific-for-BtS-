@@ -27,7 +27,7 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 | Internal | In game |
 |---|---|
 | RELIGION_JUDAISM / CHRISTIANITY / ISLAM / HINDUISM / BUDDHISM / CONFUCIANISM / TAOISM | Japanese / American / British / Chinese / Soviet / ANZAC / Indian **Manpower** |
-| CIVILIZATION_ENGLAND, CIVILIZATION_KHMER | Britain (Commonwealth), Siam |
+| CIVILIZATION_ENGLAND, CIVILIZATION_KHMER, CIVILIZATION_FRANCE_VICHY | Britain (Commonwealth), Siam, Vichy France (Indochina) |
 | CIVILIZATION_CHINA, CIVILIZATION_COMMUNIST_CHINA | Nationalist China (KMT), Communist China (PRC, Yenan) |
 | TRAIT_CREATIVE | Paranoid (Stalin) |
 | CIVIC_HEREDITARY_RULE / POLICE_STATE / UNIVERSAL_SUFFRAGE | Paternal Autocrat / Militarism / Democracy |

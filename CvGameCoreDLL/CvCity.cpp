@@ -6998,7 +6998,8 @@ void CvCity::changeAirModifier(int iChange)
 
 int CvCity::getAirUnitCapacity(TeamTypes eTeam) const
 {
-	return (getTeam() == eTeam ? m_iAirUnitCapacity : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
+	// build 32: a vassal's airfields serve its master in full (Japan's planes in French Indochina)
+	return ((getTeam() == eTeam || (eTeam != NO_TEAM && GET_TEAM(getTeam()).isVassal(eTeam))) ? m_iAirUnitCapacity : GC.getDefineINT("CITY_AIR_UNIT_CAPACITY"));
 }
 
 void CvCity::changeAirUnitCapacity(int iChange)

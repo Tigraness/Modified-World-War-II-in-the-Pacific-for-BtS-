@@ -4138,6 +4138,23 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 	case TRADE_OPEN_BORDERS:
 		if (getTeam() != GET_PLAYER(eWhoTo).getTeam())
 		{
+			// build 32 (Tigran, 23 Dec 2026: "Enforce closed borders between Thailand and Japan"; "its possible to close borders
+			// with a vassal and still move forces there, but vassal can't cross Masters borders"): no open borders between a
+			// vassal and its master, nor between two vassals of one master (Siam and Vichy France)
+			{
+				CvTeam& kOurTeam = GET_TEAM(getTeam());
+				TeamTypes eTheirTeam = GET_PLAYER(eWhoTo).getTeam();
+				CvTeam& kTheirTeam = GET_TEAM(eTheirTeam);
+				bool bVassals = kOurTeam.isVassal(eTheirTeam) || kTheirTeam.isVassal(getTeam());
+				for (int iMaster = 0; !bVassals && iMaster < MAX_CIV_TEAMS; iMaster++)
+				{
+					bVassals = kOurTeam.isVassal((TeamTypes)iMaster) && kTheirTeam.isVassal((TeamTypes)iMaster);
+				}
+				if (bVassals)
+				{
+					break;
+				}
+			}
 			if (!atWar(getTeam(), GET_PLAYER(eWhoTo).getTeam()))
 			{
 				if (!(GET_TEAM(getTeam()).isOpenBorders(GET_PLAYER(eWhoTo).getTeam())))
@@ -5292,6 +5309,38 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 	if (GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eUnitClass) != eUnit)
 	{
 		return false;
+	}
+
+	// build 32 (Tigran, 23 Dec 2026: "Disable any military unit production, except for garrisons, Flaks (civil air defense),
+	// merchant ships until vassal breaks free in 1945"). Laborers are not military, so they stay. The computer player's
+	// choice of units comes through here too, and so does the draft
+	if (isWW2VichyVassal())
+	{
+		static const char* aszAllowed[] = {"UNITCLASS_MACHINE_GUN", "UNITCLASS_MACHINE_GUN_44", "UNITCLASS_FLAK", "UNITCLASS_WORKBOAT", "UNITCLASS_WORKER"};
+		static const int iNumAllowed = (int)(sizeof(aszAllowed) / sizeof(aszAllowed[0]));
+		static int aiAllowed[5];
+		static bool bInit = false;
+		if (!bInit)
+		{
+			for (iI = 0; iI < iNumAllowed; iI++)
+			{
+				aiAllowed[iI] = GC.getInfoTypeForString(aszAllowed[iI], true);
+			}
+			bInit = true;
+		}
+		bool bAllowed = false;
+		for (iI = 0; iI < iNumAllowed; iI++)
+		{
+			if (aiAllowed[iI] == (int)eUnitClass)
+			{
+				bAllowed = true;
+				break;
+			}
+		}
+		if (!bAllowed)
+		{
+			return false;
+		}
 	}
 
 	if (!bIgnoreCost)
@@ -7526,6 +7575,18 @@ void CvPlayer::foundCorporation(CorporationTypes eCorporation)
 bool CvPlayer::isWW2FreeCivicTurn() const
 {
 	return GC.getGameINLINE().getElapsedGameTurns() == 0;
+}
+
+// build 32 (Tigran, 23 Dec 2026): Vichy France holds Indochina as Japan's vassal until it breaks free in March 1945
+// (Assets/Python/WW2Vichy.py). True while it is a vassal
+bool CvPlayer::isWW2VichyVassal() const
+{
+	static int s_iVichy = -2;
+	if (s_iVichy == -2)
+	{
+		s_iVichy = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
+	}
+	return s_iVichy >= 0 && isAlive() && getCivilizationType() == (CivilizationTypes)s_iVichy && GET_TEAM(getTeam()).isAVassal();
 }
 
 int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const

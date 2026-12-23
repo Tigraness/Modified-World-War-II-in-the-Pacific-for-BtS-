@@ -255,6 +255,7 @@ protected:
 	bool AI_ww2JungleRadar(); // build 32
 	bool AI_ww2CleanCity(); // build 32
 	bool AI_ww2LeaveFallout(); // build 32
+	bool AI_ww2HoldIndochina(); // build 32: AI Japan's garrisons stay in Vichy France's cities
 	bool AI_improveCity(CvCity* pCity);
 	bool AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity);
 	bool AI_nextCityToImprove(CvCity* pCity);

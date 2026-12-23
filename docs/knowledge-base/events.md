@@ -187,6 +187,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Early March 1945 (turn 100)
 - **USA: USS Bon Homme Richard**: The Essex-class USS Bon Homme Richard with a Corsair, an Avenger and 2 Helldivers, and the Cruiser II USS Quincy (Radar).
+- **Japan and Vichy France: the coup in Indochina (if Vichy France is still Japan's vassal)**: Vichy France breaks free of Japan and the Japanese attack it, as on 9 March 1945. Japanese units step out of the French cities, the 38th Army (4 Japanese Infantry and 2 Artillery) appears beside Hanoi, Hue and Saigon, and French city defenses drop to zero. Siam follows Japan into the war. Vichy France makes peace with the Allies, opens its borders to them and may train any unit from now on.
 
 ### Late May 1945 (turn 105)
 - **USA: USS Antietam**: The Essex-class USS Antietam with a Corsair, an Avenger and 2 Helldivers.
