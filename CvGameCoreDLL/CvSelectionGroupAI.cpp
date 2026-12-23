@@ -350,6 +350,12 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot* pPlot, bool bP
 					if (bForce || pLoopUnit->canMoveInto(pPlot, /*bAttack*/ true, /*bDeclareWar*/ bPotentialEnemy))
 					{
 						iOdds = pLoopUnit->AI_attackOdds(pPlot, bPotentialEnemy);
+
+						// build 32: the AI risks Yamamoto's flagship only in an attack she is likely to win
+						if (!bIsHuman && isWW2YamamotoShip(pLoopUnit) && iOdds < GC.getDefineINT("WW2_AI_YAMAMOTO_ODDS"))
+						{
+							continue;
+						}
 						
 						iValue = iOdds;
 						FAssertMsg(iValue > 0, "iValue is expected to be greater than 0");
