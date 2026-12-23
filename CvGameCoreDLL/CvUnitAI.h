@@ -152,6 +152,11 @@ protected:
 	void AI_ww2MacArthurMove(); // build 30: AI MacArthur stays parked in a city of his team
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)
 	bool AI_ww2NavalLayMines(); // build 30
+	bool AI_ww2SpyHome(); // build 32: CvWW2Spies.cpp, the computer's spies
+	bool AI_ww2SpyGuard(bool bMain);
+	bool AI_ww2SpyFly();
+	CvPlot* AI_ww2SpyLanding(const CvUnit* pSpy, CvPlot*& pWater);
+	bool AI_ww2SpyFerry();
 	void AI_ww2RaiderMove(); // build 30: Hilfskreuzers and every Submarine I and II raid alone (WW2_Raiders.log)
 	bool AI_ww2RaiderAttack();
 	bool AI_ww2RaiderEvade();

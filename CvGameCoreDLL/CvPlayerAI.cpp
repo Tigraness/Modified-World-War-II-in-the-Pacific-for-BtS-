@@ -453,6 +453,7 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	}
 
 	AI_ww2LogRaiders(); // build 30: WW2_Raiders.log, human players too
+	logWW2SpyCount(getID()); // build 32: WW2_Spies.log
 
 	if (isHuman())
 	{

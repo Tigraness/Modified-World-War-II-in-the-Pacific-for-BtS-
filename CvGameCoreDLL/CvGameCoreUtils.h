@@ -452,6 +452,10 @@ int getWW2MinesPerMission(UnitTypes eUnit);
 class CvUnit;
 bool isWW2Raider(const CvUnit* pUnit); // build 30: a Hilfskreuzer or any Submarine I or II (not the I-400)
 void logWW2Raider(const CvUnit* pUnit, const char* szWhat); // build 30: one line in Logs/WW2_Raiders.log
+void logWW2Spy(const CvUnit* pSpy, const char* szWhat); // build 32: CvWW2Spies.cpp, Logs/WW2_Spies.log
+void logWW2SpyCount(PlayerTypes ePlayer);
+int ww2NeededSpies(const CvCity* pCity, int iCitiesInArea);
+bool ww2ShareEnemy(TeamTypes eTeam, TeamTypes eOther);
 void noteWW2MineStrike(const CvUnit* pUnit);
 void applyWW2MineStrikes();
 CvString getWW2MineLogHead(const char* szAction, const CvUnit* pUnit, const CvPlot* pPlot); // build 30: WW2_Mines.log

@@ -606,6 +606,10 @@ bool CvUnitAI::AI_update()
 			{
 				AI_setUnitAIType(UNITAI_PIRATE_SEA);
 			}
+			if (AI_ww2SpyFerry()) // build 32: a submarine on spy ferry duty
+			{
+				return false;
+			}
 			AI_ww2RaiderMove();
 			return false;
 		}
@@ -4776,6 +4780,20 @@ void CvUnitAI::AI_engineerMove()
 
 void CvUnitAI::AI_spyMove()
 {
+	// WWII in the Pacific+ (Tigranes, build 32): guard posts, Air Transport flights, submarines (CvWW2Spies.cpp)
+	if (!isHuman())
+	{
+		if (isCargo())
+		{
+			getGroup()->pushMission(MISSION_SKIP); // the submarine puts it ashore
+			return;
+		}
+		if (plot()->getTeam() == getTeam() && AI_ww2SpyHome())
+		{
+			return;
+		}
+	}
+
 	CvTeamAI& kTeam = GET_TEAM(getTeam());
 	int iEspionageChance = 0;
 	if (plot()->isOwned() && (plot()->getTeam() != getTeam()))
@@ -19103,6 +19121,12 @@ int CvUnitAI::AI_getEspionageTargetValue(CvPlot* pPlot, int iMaxPath)
 {
 	CvTeamAI& kTeam = GET_TEAM(getTeam());
 	int iValue = 0;
+
+	// build 32: a computer nation's spies leave nations fighting the same enemy alone, instead of walking into their cities
+	if (!isHuman() && ww2ShareEnemy(getTeam(), pPlot->getTeam()))
+	{
+		return 0;
+	}
 
 	if (pPlot->isOwned() && pPlot->getTeam() != getTeam() && !GET_TEAM(getTeam()).isVassal(pPlot->getTeam()))
 	{

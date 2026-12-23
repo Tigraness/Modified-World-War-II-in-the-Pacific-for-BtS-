@@ -2050,4 +2050,8 @@
 		<Italian>The Red Army is back in Ruijin, capital of the Chinese Soviet Republic from 1931 until the Long March of 1934.</Italian>
 		<Spanish>The Red Army is back in Ruijin, capital of the Chinese Soviet Republic from 1931 until the Long March of 1934.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPY_STRATEGY</Tag>
+		<English>Spies are unseen by other nations and may enter their land and cities, where they spend espionage points on missions such as sabotage or stealing technology. A Spy that waits in a city for a few turns pays less for its mission, and one that gets away returns to your capital. A Spy in one of your own cities helps to catch enemy Spies there. Submarines carry one Spy, the way to reach an island.[PARAGRAPH:2]Computer nations keep Spies on guard in their most valuable cities (the capital, the atomic bomb city, Factory cities), land others from submarines next to enemy ports, and from a city with an Air Transport their Spies jump at once to any enemy city on the map. Keep a Spy of your own in the cities you cannot afford to have sabotaged.</English>
+	</TEXT>
 </Civ4GameText>

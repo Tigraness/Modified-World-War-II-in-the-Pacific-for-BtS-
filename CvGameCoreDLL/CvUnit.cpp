@@ -7547,6 +7547,8 @@ bool CvUnit::espionage(EspionageMissionTypes eMission, int iData)
 
 		if (GET_PLAYER(getOwnerINLINE()).doEspionageMission(eMission, eTargetPlayer, plot(), iData, this))
 		{
+			logWW2Spy(this, CvString::format("mission done: %s", GC.getEspionageMissionInfo(eMission).getType()).GetCString()); // build 32
+
 			if (plot()->isActiveVisible(false))
 			{
 				NotifyEntity(MISSION_ESPIONAGE);
@@ -7638,6 +7640,7 @@ bool CvUnit::testSpyIntercepted(PlayerTypes eTargetPlayer, int iModifier)
 		NotifyEntity(MISSION_SURRENDER);
 	}
 
+	logWW2Spy(this, "caught"); // build 32
 	kill(true);
 
 	return true;
