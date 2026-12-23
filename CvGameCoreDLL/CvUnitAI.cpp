@@ -5313,6 +5313,11 @@ void CvUnitAI::AI_ww2MacArthurMove()
 	{
 		joinGroup(NULL);
 	}
+	if (isWW2MacArthurInTokyo(this)) // build 32: he governs occupied Japan
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (isCargo())
 	{
