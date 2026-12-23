@@ -42,6 +42,9 @@ def p_NiAlphaProperty(r, b): obj_net(r, b); r.u16(); r.u8()
 def p_NiSpecularProperty(r, b): obj_net(r, b); r.u16()
 def p_NiStencilProperty(r, b): obj_net(r, b); r.u8(); [r.u32() for _ in range(7)]  # 20.0.0.4: no flags field
 def p_NiStringExtraData(r, b): b['name'] = r.str(); b['value'] = r.str()
+def p_NiBinaryExtraData(r, b): b['name'] = r.str(); r.arr('u1', r.u32())
+def p_NiTextKeyExtraData(r, b): b['name'] = r.str(); b['keys'] = [(r.f(), r.str()) for _ in range(r.u32())]
+def p_NiStringsExtraData(r, b): b["name"] = r.str(); b["values"] = [r.str() for _ in range(r.u32())]
 def p_NiIntegerExtraData(r, b): b['name'] = r.str(); b['value'] = r.u32()
 def p_NiMultiTargetTransformController(r, b):
     time_ctrl(r, b); b['targets'] = [r.i32() for _ in range(r.u16())]

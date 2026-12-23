@@ -15,7 +15,7 @@ def load(p,texover=None,A=None):
     for q in nif.shapes(b):
         if q['hidden'] or q['tris'] is None: continue
         if 'death' in q['chain'].lower() or 'dam' in q['chain'].lower() and 'body' not in q['chain'].lower(): pass
-        t=[t for t in q['tex'] if t[0]=='base' and t[1]]
+        t=[t for t in q['tex'] if t[0]=='base' and t[1]] or [t for t in q['tex'] if t[0]=='detail' and t[1]]
         img=None
         if t and q['uv'] is not None:
             tp=ci(os.path.dirname(p),os.path.basename(t[0][1])) or (A and ci(A,t[0][1]))
