@@ -10162,7 +10162,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				// first turn; loading a save never calls this, so it does not come back on reload.
 				if (isHuman() && (getID() == GC.getGameINLINE().getActivePlayer()) && GC.getGameINLINE().getElapsedGameTurns() == 0)
 				{
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 30 (Hilfskreuzer Komet; Transports and Hilfskreuzer lay mines; Monuments need Marble; USS Ward event on the first turn)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), L"WWII Pacific+ test DLL, build 32 (Yamamoto on his flagships; MacArthur in Tokyo; Manus garrison; jungle malaria; radiation in bombed cities; smarter spies)", NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 				}
 // WWII Pacific+ (Tigranes) - pipeline test END
 			}
