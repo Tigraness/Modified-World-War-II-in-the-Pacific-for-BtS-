@@ -516,8 +516,8 @@ BeginPlayer
 	LeaderType=LEADER_STALIN
 	LeaderName=Stalin
 	CivDesc=Soviet Union
-	CivShortDesc=Russia
-	CivAdjective=Russian
+	CivShortDesc=USSR
+	CivAdjective=Soviet
 	FlagDecal=Art/Interface/TeamColor/FlagDECAL_BR_V_USSR.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_RUSSIA

@@ -255,10 +255,10 @@ WW2_AI_USA_TARGET_CITIES = 98,44;78,49;62,50;70,49;50,66
 # build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive").
 WW2_AI_JAPAN_TARGET_CITIES = 92,61;43,64;71,55;34,67;42,70;101,100;97,101
 
-# build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu; America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only: the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin, Hsinking, Mukden, Dairen, Toyohara, Paramushiro), the PRC (Taiyuan, Kalgan), Siam (Kengtung).
+# build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu; America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only: the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin, Hsinking, Mukden, Dairen, Toyohara, Paramushiro, Beijing), the PRC (Taiyuan, Kalgan), Siam (Kengtung).
 WW2_AI_COMMONWEALTH_TARGET_CITIES = 78,38;74,36;43,64;31,45;27,63;22,62
 WW2_AI_KMT_TARGET_CITIES = 41,72;42,66
-WW2_AI_USSR_TARGET_CITIES = 54,90;52,88;51,86;50,82;69,92;80,96
+WW2_AI_USSR_TARGET_CITIES = 54,90;52,88;51,86;50,82;69,92;80,96;44,83
 WW2_AI_PRC_TARGET_CITIES = 40,82;41,86
 WW2_AI_SIAM_TARGET_CITIES = 30,64
 
@@ -601,6 +601,18 @@ WW2_AI_JAPAN_ARMY_FOCUS = 74,33
 WW2_AI_JAPAN_ARMY_FOCUS_RANGE = 8
 
 # build 27: the supply rule (WW2_SUPPLY_GRACE_TURNS, WW2_STARVE_DAMAGE, WW2_STARVE_MAX_DAMAGE) also covers Forts with troops inside, map and player-built alike.
+
+# build 32: the reckless Soviet offensive (August Storm). 1 = while the AI USSR is at war with Japan its land attack units march on the nearest enemy city and storm it: no Forts, no healing stops, one unit left in each city. 0 = the usual attack AI.
+WW2_AI_STORM = 1
+
+# build 32: a Soviet stack next to a city attacks when its strength is at least this percent of the defenders' (the usual AI wants 110).
+WW2_AI_STORM_POWER = 30
+
+# build 32: below that, the best Soviet unit still attacks at these odds (percent) or better.
+WW2_AI_STORM_ODDS = 5
+
+# build 32: only a lone Soviet unit with at least this much damage (percent) may stop to heal.
+WW2_AI_STORM_HEAL_DAMAGE = 70
 
 # build 27: AI land units take an enemy Fort within this many tiles as a target, when no enemy city is as close: an empty one they walk into, a defended one they attack on good odds.
 WW2_AI_FORT_TARGET_RANGE = 3
