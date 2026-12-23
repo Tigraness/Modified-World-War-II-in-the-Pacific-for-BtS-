@@ -21735,6 +21735,20 @@ BeginPlot
 	x=25,y=73
 	isNOfRiver
 	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,3,5,6,7,8,
+EndPlot
+BeginPlot
+	x=25,y=74
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=0,1,3,5,6,7,8,
+EndPlot
+BeginPlot
+	x=25,y=75
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -21834,19 +21848,6 @@ BeginPlot
 		ReligionType=RELIGION_HINDUISM
 		Player3Culture=1000
 	EndCity
-	TeamReveal=0,1,3,5,6,7,8,
-EndPlot
-BeginPlot
-	x=25,y=74
-	RouteType=ROUTE_ROAD
-	TerrainType=TERRAIN_GRASS
-	PlotType=1
-	TeamReveal=0,1,3,5,6,7,8,
-EndPlot
-BeginPlot
-	x=25,y=75
-	TerrainType=TERRAIN_GRASS
-	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
