@@ -152,6 +152,12 @@ def p_NiSkinPartition(r, b):  # render data only: read past it (it is not always
         if r.u8(): r.arr('<u2', sum(lens) if ns else 3 * nt)
         if r.u8(): r.arr('u1', nv * nw)
 
+def p_NiTextureEffect(r, b):  # environment-map light on the worker tools
+    av_obj(r, b); r.u8(); b['affected'] = r.refs()
+    r.f(9); r.f(3); r.u32(); r.u32(); r.u32(); r.u32(); b['src'] = r.i32(); r.u8(); r.f(4)
+
+def p_NiDirectionalLight(r, b): av_obj(r, b); r.u8(); b['affected'] = r.refs(); r.f(10)
+
 def parse(path):
     d = open(path, 'rb').read()
     r = R(d, d.index(b'\n') + 1)
