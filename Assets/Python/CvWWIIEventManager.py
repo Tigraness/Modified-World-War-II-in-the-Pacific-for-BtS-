@@ -323,6 +323,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlot.setCulture(0, 2 * iOthers + 1000, True)
 			pPlot.setOwner(0)
 
+		self.ww2RuijinStart()
+
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
 		if gc.getGame().getGameTurn() < 23 and not gc.getPlayer(0).isHuman():
@@ -2831,6 +2833,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 31 (Tigran, 22 Dec 2026): no drafting of Japanese infantry by the USSR or either China
 		if iNewOwner in (3, 5, 7) and bConquest:
 			self.ww2DropJapaneseManpower(iNewOwner, pCity)
+		self.ww2RuijinReturns(iNewOwner, pCity)
 		# Build 30: a city Japan takes under the fanatic regime gets the regime's hidden buildings
 		try:
 			WW2Surrender.onCityAcquired(iNewOwner, pCity)
@@ -2838,6 +2841,35 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
+
+	def ww2RuijinStart(self):
+		'Build 32 (Tigran, 22 Dec 2026): Ruijin (45,69), KMT-held, starts half KMT and half CPP and remembers that it was the capital of the Chinese Soviet Republic (1931-34) before the Long March. The map gives the city 100 culture of each, but the nationality bar reads the culture of the TILE, where the map leaves only about one turn of growth, so the CPP half would fade in a few turns: both get WW2_RUIJIN_START_CULTURE there (0 = off). The tag on the tile lasts through saves and captures.'
+		iCulture = gc.getDefineINT("WW2_RUIJIN_START_CULTURE")
+		pPlot = gc.getMap().plot(45, 69)
+		if iCulture <= 0 or not pPlot.isCity() or pPlot.getOwner() != 3:
+			return
+		pPlot.setCulture(3, iCulture, True) # the KMT first, so it never trails in its own city
+		pPlot.setCulture(7, iCulture, True)
+		# Foochow (47,69), two tiles away, is no part of this: without this line it starts with some CPP culture and unhappiness
+		gc.getMap().plot(47, 69).setCulture(7, 0, True)
+		if pPlot.getScriptData().find("<WW2_ONCE_CPP>") == -1:
+			pPlot.setScriptData(pPlot.getScriptData() + "<WW2_ONCE_CPP>")
+		# the game's own "once owned by" flag: the CPP's AI values a city it once owned a little more as a target.
+		# A DLL built before this change has no setEverOwned; the start then goes on without the flag
+		pCity = pPlot.getPlotCity()
+		if hasattr(pCity, "setEverOwned"):
+			pCity.setEverOwned(7, True)
+		CvUtil.pyPrint("WW2: Ruijin starts with KMT culture %d percent, CPP %d percent" % (pPlot.calculateCulturePercent(3), pPlot.calculateCulturePercent(7)))
+
+	def ww2RuijinReturns(self, iNewOwner, pCity):
+		'Build 32: the first time Communist China gets the city tagged by ww2RuijinStart, everyone reads that the Red Army is back. A message only; the tag then goes.'
+		pPlot = pCity.plot()
+		szData = pPlot.getScriptData()
+		if iNewOwner != 7 or szData.find("<WW2_ONCE_CPP>") == -1:
+			return
+		pPlot.setScriptData(szData.replace("<WW2_ONCE_CPP>", ""))
+		self.ww2MessageAll("TXT_KEY_WW2_RUIJIN_RETURNS", pPlot.getX(), pPlot.getY())
+		CvUtil.pyPrint("WW2 turn %d: Ruijin is Communist again" % gc.getGame().getGameTurn())
 
 	def ww2DropJapaneseManpower(self, iNewOwner, pCity):
 		'Build 31 (Tigran, 22 Dec 2026): a city the USSR, Nationalist China or Communist China conquers loses its Japanese Manpower (RELIGION_JUDAISM) at once, because it lets the owner draft very strong Japanese infantry. The home islands (the landmass of Tokyo) keep theirs. Cost: one check a conquest.'

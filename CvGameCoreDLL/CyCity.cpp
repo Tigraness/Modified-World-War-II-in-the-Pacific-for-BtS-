@@ -1736,6 +1736,15 @@ bool CyCity::isEverOwned(int /*PlayerTypes*/ eIndex)
 	return m_pCity ? m_pCity->isEverOwned((PlayerTypes)eIndex) : false;
 }
 
+// WWII in the Pacific+ (Tigranes, build 32): lets Python mark a city as once owned by a player (Ruijin, Communist until 1934)
+void CyCity::setEverOwned(int /*PlayerTypes*/ eIndex, bool bNewValue)
+{
+	if (m_pCity && eIndex >= 0 && eIndex < MAX_PLAYERS)
+	{
+		m_pCity->setEverOwned((PlayerTypes)eIndex, bNewValue);
+	}
+}
+
 bool CyCity::isRevealed(int /*TeamTypes */eIndex, bool bDebug)
 {
 	return m_pCity ? m_pCity->isRevealed((TeamTypes)eIndex, bDebug) : false;

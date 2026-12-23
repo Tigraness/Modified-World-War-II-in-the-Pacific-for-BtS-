@@ -210,6 +210,7 @@ These events have no fixed date. They fire the moment their condition is met, on
 - **USA: Fall of Hawaii (if Japan holds both Pearl Harbor and Hilo)**: Panic on the West Coast. At Salt Lake City: 2 P-40s, an Avenger, a Dauntless, a B-17 and 3 Flak. If the USA has fewer than 4 fleet carriers, USS Ranger also sails from San Diego with a Wildcat, a Devastator and 2 Dauntlesses, plus 2 destroyers.
 - **USA: Mobilize the National Guard! (if Japan takes any city on the U.S. West Coast)**: At Salt Lake City: 10 American G.I. divisions, 4 M4 Shermans and 6 Artillery. The G.I. model ('41, '43 or '45) depends on Assault Rifles and Mechanized Wave.
 - **Japan: X-Day (if the Allies take any city in the Home Islands)**: The nation in arms: 10 Japanese Infantry divisions near Tokyo, and Divine Wind if Japan lacks it.
+- **Communist China: Return to Ruijin (the first time it takes Ruijin)**: Ruijin was the capital of the Chinese Soviet Republic from 1931 until the Red Army left on the Long March in October 1934. Nationalist China holds it in 1941, but the city starts half Communist and half Nationalist in culture. When the Communists return, every nation reads the news; there is no other effect.
 - **Any: Trinity**: When a team completes the Manhattan Project it learns the Atomic Bomb technology. "I am become Death, the destroyer of worlds."
 
 ### Quests
