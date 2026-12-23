@@ -5774,6 +5774,7 @@ def applyPHA(argsList):
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_P36')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("11th Fighter Squadron")
+	ww2MacArthurStaysSelected() # build 32
 
 
 
@@ -8797,6 +8798,13 @@ def applyMidgetPearl(argsList):
 	if not gc.getPlayer(iPlayer).isHuman() or iPlayer != gc.getGame().getActivePlayer():
 		return
 	CyCamera().JustLookAtPlot(ww2PearlHarborPlot())
+	ww2MacArthurStaysSelected()
+
+# Build 32 (Tigran, 23 Dec 2026): America's first active unit is MacArthur, also once an opening event has closed.
+# The camera stays where the event left it.
+def ww2MacArthurStaysSelected():
+	import CvEventInterface
+	CvEventInterface.getEventManager().ww2SelectMacArthur(False)
 
 # Build 29: Internment (Executive Order 9066, 19 Feb 1942), turn 27, every game (human or AI Japan).
 # America (1) and the Commonwealth (2) each get the popup if they hold one of their cities; each held city

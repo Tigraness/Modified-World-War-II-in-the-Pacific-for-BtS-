@@ -233,7 +233,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
 		WW2Console.install(self)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = [] # nations that got their first unit selected (ww2SelectFirstUnit), again after each start or load
 		self.bRadarSignsChecked = True
 		self.dWW2RevolutionTimerAtBegin = {} # build 29: minimum 2 turns of anarchy (onBeginPlayerTurn, onEndPlayerTurn)
 		self.dWW2RevolutionTimerAtEnd = {}
@@ -254,7 +254,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
 		self.parent.onGameStart(self, argsList)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = []
 		self.bAutorunChecked = False
 
 		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
@@ -1362,22 +1362,27 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
 			return
 
+		self.ww2SelectFirstUnit()
+
+	def ww2SelectFirstUnit(self):
+		'The unit a person starts the scenario with: a Kido Butai plane for Japan, MacArthur for America (build 32). On turn 22, once for each nation per game start or load, so a reloaded first turn, a hotseat seat and a PBEM player all get it.'
+		# scenario start, early December 1941. Each player on a shared computer has the active seat in turn
+		if gc.getGame().getGameTurn() != 22:
+			return
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer not in (0, 1) or iPlayer in self.lFirstUnitDone:
+			return
+		if not gc.getPlayer(iPlayer).isHuman() or not gc.getPlayer(iPlayer).isTurnActive():
+			return
+		self.lFirstUnitDone.append(iPlayer)
+
+		if iPlayer == 1:
+			# build 32 (Tigran, 23 Dec 2026): "if humans starts a game as America he will always see first unit active as MaCArthur"
+			self.ww2SelectMacArthur(True)
+			return
+
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
-		# Done once per game start or load, so a reloaded first turn gets it again.
-		if self.bKidoButaiSelected:
-			return
-		game = gc.getGame()
-		if game.getGameTurn() != 22: # scenario start, early December 1941
-			self.bKidoButaiSelected = True
-			return
-		if game.getActivePlayer() != 0:
-			return
-		pJapan = gc.getPlayer(0)
-		if not pJapan.isHuman() or not pJapan.isTurnActive():
-			return
-		self.bKidoButaiSelected = True
-
 		pPlot = CyMap().plot(123, 70)
 		for szType in ("UNIT_KATE", "UNIT_D3A1_VAL", "UNIT_A6M2_ZERO"):
 			iType = gc.getInfoTypeForString(szType)
@@ -1387,6 +1392,24 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					CyInterface().selectUnit(pUnit, True, False, False)
 					CyCamera().JustLookAtPlot(pPlot)
 					return
+
+	def ww2SelectMacArthur(self, bCamera):
+		'Build 32: selects MacArthur for the person playing America, on turn 22 while he can still move. Called again when an opening event closes (CvRandomEventInterface), which may have given the selection to another unit.'
+		if gc.getGame().getActivePlayer() != 1 or gc.getGame().getGameTurn() != 22:
+			return
+		pUS = gc.getPlayer(1)
+		if not pUS.isHuman() or not pUS.isTurnActive():
+			return
+		iMac = gc.getInfoTypeForString("UNIT_MACARTHUR")
+		(pUnit, iter) = pUS.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == iMac:
+				if pUnit.canMove():
+					CyInterface().selectUnit(pUnit, True, False, False)
+					if bCamera:
+						CyCamera().JustLookAtPlot(pUnit.plot())
+				return
+			(pUnit, iter) = pUS.nextUnit(iter, False)
 
 
 	# WWII in the Pacific+ (Tigranes, build 16): Ctrl+A autoplay, for testing. With cheat mode on, Ctrl+A
@@ -2904,7 +2927,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onLoadGame(self, argsList):
 		'Called when a saved game is loaded'
 		self.parent.onLoadGame(self, argsList)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = []
 		self.bRadarSignsChecked = False
 		# loading turns autoplay off, so an autorun going on stops here
 		if self.iAutorunTarget > 0:
