@@ -447,10 +447,12 @@ WW2_AI_CHINA_BURMA_FIRST_TURN = 23
 WW2_AI_CHINA_BURMA_LAST_TURN = 86
 WW2_AI_CHINA_BURMA_MARCH_TURN = 70
 WW2_AI_CHINA_BURMA_GUNS = 2
+
+# build 32: until this turn the computer Commonwealth's army holds its march on Myitkyina back while China's army, with the longer road, is ready in Kunming (for an army already on the road it waits longer). Both then arrive in the same turn.
+WW2_AI_CHINA_BURMA_WAIT_UNTIL = 80
 WW2_AI_CHINA_BURMA_ARMY = 9
 WW2_AI_CHINA_BURMA_RANGE = 10
 WW2_AI_CHINA_BURMA_TROOPS = 6
-WW2_AI_CHINA_BURMA_ALWAYS = 6
 WW2_AI_CHINA_BURMA_RATIO = 110
 WW2_AI_CHINA_BURMA_ATTACK = 130
 WW2_AI_CHINA_BURMA_KEEP = 4
