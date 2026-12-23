@@ -10670,6 +10670,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_DEFENSE_MODIFIER", info.getDefenseModifier()));
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): Forts and Radar Stations keep the feature and add nothing to it
+	if (isWW2ClaimImprovement(eImprovement))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_CLAIM_FEATURE_HELP"));
+	}
+
 	if (0 != info.getHappiness())
 	{
 		szBuffer.append(NEWLINE);
