@@ -9303,14 +9303,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_B29_ATOMIC</Type>
-			<Button>Art/Interface/Buttons/Units/atomic.dds</Button>
-			<fScale>0.5</fScale>
+			<Button>Art/Units/America/B-29/b_29.dds</Button>
+			<fScale>0.247</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/America/b29 nuke/b29_fx.nif</NIF>
-			<KFM>Art/Units/America/b29 nuke/Bomber.kfm</KFM>
-			<SHADERNIF>Art/Units/America/b29 nuke/b29_fx.nif</SHADERNIF>
+			<NIF>Art/Units/America/B-29/B-29.nif</NIF>
+			<KFM>Art/Units/America/b29 nuke/AtomicBomber.kfm</KFM>
+			<SHADERNIF>Art/Units/America/B-29/B-29_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BomberShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
