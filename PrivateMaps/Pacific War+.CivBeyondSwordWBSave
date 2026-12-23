@@ -24405,6 +24405,7 @@ BeginPlot
 	PlotType=1
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=2
+		UnitName=Fort Hertz Garrison
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_GARRISON1
@@ -94769,10 +94770,21 @@ BeginPlot
 	PlotType=2
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
+		UnitName=Patrol Squadron 21
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_F2A, UnitOwner=1
+		UnitName=221st Marine Fighting Sqdn. (Det)
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_AMERICAN_NAVY_SEAL, UnitOwner=1
@@ -97435,6 +97447,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DEVASTATOR, UnitOwner=1
+		UnitName=Torpedo Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -97444,6 +97457,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Bombing Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -97453,6 +97467,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -97462,6 +97477,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_F2A, UnitOwner=1
+		UnitName=Fighting Squadron 2
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103893,6 +103909,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DEVASTATOR, UnitOwner=1
+		UnitName=Torpedo Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103902,6 +103919,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Bombing Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103911,6 +103929,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -103920,6 +103939,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=Fighting Squadron 6
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -108458,6 +108478,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=231st Marine Scout Bombing Sqdn.
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
@@ -110871,6 +110892,7 @@ BeginPlot
 	PlotType=1
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
+		UnitName=Patrol Squadron 14
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
@@ -132541,7 +132563,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
-		UnitName=Alameda NAS
+		UnitName=Patrol Squadron 44
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
@@ -136863,6 +136885,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DEVASTATOR, UnitOwner=1
+		UnitName=Torpedo Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -136872,6 +136895,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Bombing Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -136881,6 +136905,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -136890,6 +136915,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=Fighting Squadron 3
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -137710,6 +137736,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=132nd Marine Scout Bombing Sqdn.
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
@@ -137718,6 +137745,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=121st Marine Fighting Squadron
 		Damage=0
 		Level=2, Experience=3
 		PromotionType=PROMOTION_COMBAT1
