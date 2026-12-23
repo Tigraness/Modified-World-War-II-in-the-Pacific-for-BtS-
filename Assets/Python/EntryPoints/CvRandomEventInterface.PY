@@ -12,6 +12,7 @@
 import CvUtil
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
+import WW2Vichy # build 32: which side Vichy France counts for
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 from CvPythonExtensions import *
 
@@ -7557,7 +7558,7 @@ def canTriggerMyitkyinaDoneJapan(argsList):
 		return False
 
 	# build 31 (Tigran: "In unlikely event Siam holds it it's a win for Axis"): Siam (player 8) counts for Japan
-	if gc.getMap().plot(27,66).getOwner() not in (0, 8):
+	if gc.getMap().plot(27,66).getOwner() not in WW2Vichy.japaneseSide():
 		return False
 
 	return True

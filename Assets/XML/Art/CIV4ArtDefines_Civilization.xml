@@ -49,6 +49,12 @@
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
+			<Type>ART_DEF_CIVILIZATION_FRANCE_VICHY</Type>
+			<Button>,Art/Interface/Buttons/Civilizations/VichyFrance.dds</Button>
+			<Path>Art/Interface/TeamColor/FlagDECAL_VichyFrance.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
+		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_MONGOL</Type>
 			<Button>,Art/Interface/Buttons/Civilizations/MongFlag.dds</Button>
 			<Path>Art/Interface/TeamColor/FlagDECAL_Mongolia.dds</Path>

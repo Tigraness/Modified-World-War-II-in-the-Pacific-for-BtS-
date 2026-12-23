@@ -186,6 +186,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: The Last Levy (if Tokyo is Japanese)**: One last levy, and both services claim it (photo: USS Bunker Hill hit by two kamikazes, 11 May 1945, U.S. Navy, public domain). Army, Ichi-Go: Japan takes a random Nationalist Chinese city on the front line (not its capital; Japanese land or a Japanese unit within 3 tiles; else the one nearest to a Japanese city), as if by treaty: no fight, no razing, and its defenders withdraw to the nearest tile. Navy: a random American, British or Dutch carrier (not a Naval Air Station) goes down with every plane aboard, and 2 Kamikaze appear in Japan's capital even without Divine Wind. Army-Navy rivalry: the computer picks either choice at random.
 
 ### Early March 1945 (turn 100)
+- **Japan and Vichy France: the coup in Indochina (if Vichy France is still Japan's vassal)**: Vichy France breaks free and Japan is at war with it. Japanese units step out of the French cities, the 38th Army (4 Infantry, 2 Artillery) appears beside Hanoi, Hue and Saigon, French city defenses drop to zero, Siam follows Japan, and Vichy France makes peace with the Allies and opens its borders to them. `WW2Vichy.py`, WW2_VICHY_BREAK_TURN.
 - **USA: USS Bon Homme Richard**: The Essex-class USS Bon Homme Richard with a Corsair, an Avenger and 2 Helldivers, and the Cruiser II USS Quincy (Radar).
 
 ### Late May 1945 (turn 105)

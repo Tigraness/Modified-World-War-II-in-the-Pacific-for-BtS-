@@ -910,7 +910,8 @@ void CvTeam::doTurn()
 	// it had as a vassal, or grew to half its master's land and population; canVassalRevolt). Siam's vassalage comes from the map,
 	// with no deal behind it, so nothing could ever end it. War and peace are fixed in this scenario, so the freed nation then makes
 	// peace with every nation it is at war with, and stays at peace for the rest of the game.
-	if (!isBarbarian() && isAVassal())
+	// build 32: not Vichy France, which breaks away in March 1945 and only then (Assets/Python/WW2Vichy.py)
+	if (!isBarbarian() && isAVassal() && !GET_PLAYER(getLeaderID()).isWW2VichyVassal())
 	{
 		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
 		{

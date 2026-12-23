@@ -5294,6 +5294,38 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		return false;
 	}
 
+	// build 32 (Tigran, 23 Dec 2026: "Disable any military unit production, except for garrisons, Flaks (civil air defense),
+	// merchant ships until vassal breaks free in 1945"). Laborers are not military, so they stay. The computer player's
+	// choice of units comes through here too, and so does the draft
+	if (isWW2VichyVassal())
+	{
+		static const char* aszAllowed[] = {"UNITCLASS_MACHINE_GUN", "UNITCLASS_MACHINE_GUN_44", "UNITCLASS_FLAK", "UNITCLASS_WORKBOAT", "UNITCLASS_WORKER"};
+		static const int iNumAllowed = (int)(sizeof(aszAllowed) / sizeof(aszAllowed[0]));
+		static int aiAllowed[5];
+		static bool bInit = false;
+		if (!bInit)
+		{
+			for (iI = 0; iI < iNumAllowed; iI++)
+			{
+				aiAllowed[iI] = GC.getInfoTypeForString(aszAllowed[iI], true);
+			}
+			bInit = true;
+		}
+		bool bAllowed = false;
+		for (iI = 0; iI < iNumAllowed; iI++)
+		{
+			if (aiAllowed[iI] == (int)eUnitClass)
+			{
+				bAllowed = true;
+				break;
+			}
+		}
+		if (!bAllowed)
+		{
+			return false;
+		}
+	}
+
 	if (!bIgnoreCost)
 	{
 		if (GC.getUnitInfo(eUnit).getProductionCost() == -1)
@@ -7526,6 +7558,18 @@ void CvPlayer::foundCorporation(CorporationTypes eCorporation)
 bool CvPlayer::isWW2FreeCivicTurn() const
 {
 	return GC.getGameINLINE().getElapsedGameTurns() == 0;
+}
+
+// build 32 (Tigran, 23 Dec 2026): Vichy France holds Indochina as Japan's vassal until it breaks free in March 1945
+// (Assets/Python/WW2Vichy.py). True while it is a vassal
+bool CvPlayer::isWW2VichyVassal() const
+{
+	static int s_iVichy = -2;
+	if (s_iVichy == -2)
+	{
+		s_iVichy = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
+	}
+	return s_iVichy >= 0 && isAlive() && getCivilizationType() == (CivilizationTypes)s_iVichy && GET_TEAM(getTeam()).isAVassal();
 }
 
 int CvPlayer::getCivicAnarchyLength(CivicTypes* paeNewCivics) const
