@@ -27,3 +27,6 @@ All three come from Tigran's game of 23 Dec 2026, read at turn 74.
 
 4. **Japan surrenders only after the USSR has captured a Japanese city** (PR 37, Python and text). Pull it with the next
    build, when Civ4 is closed. Check: `S.why()` shows the new condition.
+5. **10 city renames and an empty Fort on Manus (73,41)** (PR 38: map, event texts, Civilopedia, feature list). Pull it with
+   the next build and expect merge conflicts there. Check in a new game: the new names show, and the Manus Fort is there.
+   The map changed, so the map reference is remade after the merge.
