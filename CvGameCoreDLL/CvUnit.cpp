@@ -1265,7 +1265,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	bool bWW2Taken = false;
 	int iWW2Kind = WW2_WORKER_LOST;
 	CvString szWW2Unit;
-	CvString szWW2Reason = "no killer (disbanded, used up, or its nation gone)";
+	CvString szWW2Reason = "no killer (disbanded, or its nation gone)";
 	if (bWW2Worker)
 	{
 		szWW2Unit.Format("%s \"%S\" at %d,%d", m_pUnitInfo->getType(), getName().GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
@@ -7109,6 +7109,11 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 		NotifyEntity(MISSION_CONSTRUCT);
 	}
 
+	if (isWW2WorkerUnit(this)) // build 32: WW2_Workers.log
+	{
+		noteWW2WorkerReason(this, WW2_WORKER_LOST, CvString::format("used up: builds %s", GC.getBuildingInfo(eBuilding).getType()));
+	}
+
 	kill(true);
 
 	return true;
@@ -7331,6 +7336,11 @@ bool CvUnit::ww2RushProduction()
 	if (plot()->isActiveVisible(false))
 	{
 		NotifyEntity(MISSION_WW2_RUSH_PRODUCTION);
+	}
+
+	if (isWW2WorkerUnit(this)) // build 32: WW2_Workers.log
+	{
+		noteWW2WorkerReason(this, WW2_WORKER_LOST, "used up: Rush Production");
 	}
 
 	kill(true);
