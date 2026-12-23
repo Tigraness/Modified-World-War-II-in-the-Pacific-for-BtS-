@@ -56712,7 +56712,7 @@ BeginPlot
 	BeginUnit
 		UnitType=UNIT_YAMATO, UnitOwner=0
 		UnitName=IJN Yamato
-		Damage=0
+		Damage=75
 		Level=4, Experience=12
 		PromotionType=PROMOTION_COMBAT1
 		PromotionType=PROMOTION_COMBAT2
