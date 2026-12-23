@@ -14398,6 +14398,9 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 	{
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) gDLL->getSymbolID(iI));
 	}
+	// WWII in the Pacific+ (build 32, Tigranes): the POW Barracks guard tower, the cell after POWER_CHAR. The exe only loads the
+	// font pictures listed here, in cell order; one that is missing from the list is drawn as a question mark.
+	aacSymbols[aacSymbols.size() - 1].push_back((wchar) (gDLL->getSymbolID(POWER_CHAR) + 1));
 }
 
 void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iPadAmount)
