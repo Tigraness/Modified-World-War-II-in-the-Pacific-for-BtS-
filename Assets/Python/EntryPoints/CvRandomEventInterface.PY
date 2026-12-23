@@ -8727,9 +8727,20 @@ def canTriggerMusashi(argsList):
 
 	if gc.getGame().getGameTurn() == 37:
 		if kTriggeredData.ePlayer == 0:
-			return true
+			# build 32: with Yamamoto alive EVENTTRIGGER_MUSASHI_FLAGSHIP comes instead, the same event with a line on him
+			import WW2Yamamoto
+			return WW2Yamamoto.flagship() is None
 
 	return false
+
+
+# build 32 (Tigran, 23 Dec 2026): the Musashi event while Yamamoto's flagship is afloat
+def canTriggerMusashiFlagship(argsList):
+	kTriggeredData = argsList[0]
+	if gc.getGame().getGameTurn() != 37 or kTriggeredData.ePlayer != 0:
+		return False
+	import WW2Yamamoto
+	return WW2Yamamoto.flagship() is not None
 
 
 def applyMusashi(argsList):

@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
@@ -339,7 +340,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				gc.getPlayer(1).trigger(eTrigger)
 
 		# build 30 (Tigran, 20 Dec 2026: "Build it now"): Douglas MacArthur starts in Manila, every new game
+		# build 32 (Tigran, 23 Dec 2026): before him, Yamamoto aboard IJN Nagato and "Climb Mount Niitaka"
 		if gc.getGame().getGameTurn() < 23:
+			WW2Yamamoto.start()
 			self.ww2PlaceMacArthur()
 
 
@@ -590,6 +593,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if iStart == -1 or iGameTurn > iStart + 5 or szData.find("<WW2_DOO_DONE=") != -1 or szData.find("<WW2_DOO_FAIL=") != -1:
 				import CvRandomEventInterface
 				CvRandomEventInterface.ww2DoolittleReveal(False)
+
+		# build 32: Yamamoto's flag, to IJN Yamato on turn 26 and IJN Musashi on turn 50
+		WW2Yamamoto.beginTurn(iGameTurn)
 
 		# check for victory
 		iJapScore = 0
@@ -1642,6 +1648,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.ww2HilfskreuzerReturn(argsList[0])
 		except:
 			print "PY:WW2 Hilfskreuzer return failed"
+		WW2Yamamoto.killed(argsList[0], argsList[1]) # build 32: Yamamoto's flagship sunk
 
 	def ww2HilfskreuzerReturn(self, pUnit):
 		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'

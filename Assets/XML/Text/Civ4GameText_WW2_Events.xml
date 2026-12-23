@@ -1848,4 +1848,44 @@
 		<Italian>Japan already knows the Divine Wind technology, so this changes nothing.</Italian>
 		<Spanish>Japan already knows the Divine Wind technology, so this changes nothing.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MUSASHI_FLAGSHIP</Tag>
+		<English>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy. Once her trials are over, on 11 February 1943, Admiral Isoroku Yamamoto will raise his flag aboard her as flagship of the Combined Fleet.</English>
+		<French>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy. Once her trials are over, on 11 February 1943, Admiral Isoroku Yamamoto will raise his flag aboard her as flagship of the Combined Fleet.</French>
+		<German>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy. Once her trials are over, on 11 February 1943, Admiral Isoroku Yamamoto will raise his flag aboard her as flagship of the Combined Fleet.</German>
+		<Italian>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy. Once her trials are over, on 11 February 1943, Admiral Isoroku Yamamoto will raise his flag aboard her as flagship of the Combined Fleet.</Italian>
+		<Spanish>After four years of construction, the second battleship of the Yamato class, Musashi, is ready to join the Imperial Japanese Navy. Once her trials are over, on 11 February 1943, Admiral Isoroku Yamamoto will raise his flag aboard her as flagship of the Combined Fleet.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_YAMAMOTO_DEAD</Tag>
+		<English>Operation Vengeance: Admiral Isoroku Yamamoto, Commander-in-Chief of the Combined Fleet and the man behind Pearl Harbor, has gone down with his flagship. In our history American codebreakers learned his flight plan, and on 18 April 1943 P-38 Lightnings from Guadalcanal shot down his plane over Bougainville.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for Japan:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every Japanese city for the rest of the game.</English>
+		<French>Operation Vengeance: Admiral Isoroku Yamamoto, Commander-in-Chief of the Combined Fleet and the man behind Pearl Harbor, has gone down with his flagship. In our history American codebreakers learned his flight plan, and on 18 April 1943 P-38 Lightnings from Guadalcanal shot down his plane over Bougainville.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for Japan:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every Japanese city for the rest of the game.</French>
+		<German>Operation Vengeance: Admiral Isoroku Yamamoto, Commander-in-Chief of the Combined Fleet and the man behind Pearl Harbor, has gone down with his flagship. In our history American codebreakers learned his flight plan, and on 18 April 1943 P-38 Lightnings from Guadalcanal shot down his plane over Bougainville.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for Japan:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every Japanese city for the rest of the game.</German>
+		<Italian>Operation Vengeance: Admiral Isoroku Yamamoto, Commander-in-Chief of the Combined Fleet and the man behind Pearl Harbor, has gone down with his flagship. In our history American codebreakers learned his flight plan, and on 18 April 1943 P-38 Lightnings from Guadalcanal shot down his plane over Bougainville.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for Japan:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every Japanese city for the rest of the game.</Italian>
+		<Spanish>Operation Vengeance: Admiral Isoroku Yamamoto, Commander-in-Chief of the Combined Fleet and the man behind Pearl Harbor, has gone down with his flagship. In our history American codebreakers learned his flight plan, and on 18 April 1943 P-38 Lightnings from Guadalcanal shot down his plane over Bougainville.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for Japan:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every Japanese city for the rest of the game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YAMAMOTO_DEAD_1</Tag>
+		<English>There was only one Yamamoto.</English>
+		<French>There was only one Yamamoto.</French>
+		<German>There was only one Yamamoto.</German>
+		<Italian>There was only one Yamamoto.</Italian>
+		<Spanish>There was only one Yamamoto.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MACARTHUR_DEAD</Tag>
+		<English>General Douglas MacArthur is lost at sea with the ship that carried him. The defender of Bataan, who promised the Philippines "I shall return", will not come back again.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for the United States:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every American city for the rest of the game.</English>
+		<French>General Douglas MacArthur is lost at sea with the ship that carried him. The defender of Bataan, who promised the Philippines "I shall return", will not come back again.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for the United States:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every American city for the rest of the game.</French>
+		<German>General Douglas MacArthur is lost at sea with the ship that carried him. The defender of Bataan, who promised the Philippines "I shall return", will not come back again.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for the United States:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every American city for the rest of the game.</German>
+		<Italian>General Douglas MacArthur is lost at sea with the ship that carried him. The defender of Bataan, who promised the Philippines "I shall return", will not come back again.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for the United States:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every American city for the rest of the game.</Italian>
+		<Spanish>General Douglas MacArthur is lost at sea with the ship that carried him. The defender of Bataan, who promised the Philippines "I shall return", will not come back again.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Penalty for the United States:[COLOR_REVERT] 3 turns of anarchy, and 1 more unhappiness in every American city for the rest of the game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MACARTHUR_DEAD_1</Tag>
+		<English>Old soldiers never die; they just fade away.</English>
+		<French>Old soldiers never die; they just fade away.</French>
+		<German>Old soldiers never die; they just fade away.</German>
+		<Italian>Old soldiers never die; they just fade away.</Italian>
+		<Spanish>Old soldiers never die; they just fade away.</Spanish>
+	</TEXT>
 </Civ4GameText>
