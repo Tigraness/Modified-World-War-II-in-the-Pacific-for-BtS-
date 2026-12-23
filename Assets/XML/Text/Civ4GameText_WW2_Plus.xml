@@ -354,6 +354,62 @@
 		<Spanish>[TAB]Bombers, artillery and warships can wear an enemy down, but they rarely finished it. Air strikes, naval and artillery ranged fire and opportunity fire can take a land unit down to 25% health. They can kill it only when it is already broken (below 40% health) and open to that fire. Open ground is open to everything. A city without Fortifications is open to every bombardment; a city with Fortifications only to planes; a city with a Bunker to nothing. A Fort is never open. Spies cannot sabotage Forts, Fortifications or Bunkers. Fukkaku Garrisons cannot be taken below 75% health anywhere. Ships keep their own rules and can still be sunk.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_HARD_GROUND</Tag>
+		<English>Work in Jungle, Desert and Tundra</English>
+		<French>Work in Jungle, Desert and Tundra</French>
+		<German>Work in Jungle, Desert and Tundra</German>
+		<Italian>Work in Jungle, Desert and Tundra</Italian>
+		<Spanish>Work in Jungle, Desert and Tundra</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_HARD_GROUND_PEDIA</Tag>
+		<English>[TAB]More men on both sides in the Pacific were put out of action by disease than by bullets, and malaria led the list. On the Burma Railway and on the roads of New Guinea and northern Burma, the men who cut the way through the jungle paid for it with their lives.[NEWLINE][NEWLINE][TAB]Every worker job takes three times as long in jungle and desert, and twice as long on tundra. Until your nation has researched Future Tech, two more rules apply in jungle:[NEWLINE][ICON_BULLET]The worker unit that finishes a road or any improvement on a jungle tile dies of malaria. The work stays. If several units work together, only the one that finishes the job dies.[NEWLINE][ICON_BULLET]Railroads cannot be built on jungle tiles. Those already there keep working.[NEWLINE][NEWLINE][TAB]A road ordered across several jungle tiles costs one worker unit for each tile, so think before you order one. Automated workers and the computer's workers never take these jobs before Future Tech; they go around, or leave the gap. Future Tech ends malaria deaths, allows railroads and lets workers clear the jungle, but the work stays slow.</English>
+		<French>[TAB]More men on both sides in the Pacific were put out of action by disease than by bullets, and malaria led the list. On the Burma Railway and on the roads of New Guinea and northern Burma, the men who cut the way through the jungle paid for it with their lives.[NEWLINE][NEWLINE][TAB]Every worker job takes three times as long in jungle and desert, and twice as long on tundra. Until your nation has researched Future Tech, two more rules apply in jungle:[NEWLINE][ICON_BULLET]The worker unit that finishes a road or any improvement on a jungle tile dies of malaria. The work stays. If several units work together, only the one that finishes the job dies.[NEWLINE][ICON_BULLET]Railroads cannot be built on jungle tiles. Those already there keep working.[NEWLINE][NEWLINE][TAB]A road ordered across several jungle tiles costs one worker unit for each tile, so think before you order one. Automated workers and the computer's workers never take these jobs before Future Tech; they go around, or leave the gap. Future Tech ends malaria deaths, allows railroads and lets workers clear the jungle, but the work stays slow.</French>
+		<German>[TAB]More men on both sides in the Pacific were put out of action by disease than by bullets, and malaria led the list. On the Burma Railway and on the roads of New Guinea and northern Burma, the men who cut the way through the jungle paid for it with their lives.[NEWLINE][NEWLINE][TAB]Every worker job takes three times as long in jungle and desert, and twice as long on tundra. Until your nation has researched Future Tech, two more rules apply in jungle:[NEWLINE][ICON_BULLET]The worker unit that finishes a road or any improvement on a jungle tile dies of malaria. The work stays. If several units work together, only the one that finishes the job dies.[NEWLINE][ICON_BULLET]Railroads cannot be built on jungle tiles. Those already there keep working.[NEWLINE][NEWLINE][TAB]A road ordered across several jungle tiles costs one worker unit for each tile, so think before you order one. Automated workers and the computer's workers never take these jobs before Future Tech; they go around, or leave the gap. Future Tech ends malaria deaths, allows railroads and lets workers clear the jungle, but the work stays slow.</German>
+		<Italian>[TAB]More men on both sides in the Pacific were put out of action by disease than by bullets, and malaria led the list. On the Burma Railway and on the roads of New Guinea and northern Burma, the men who cut the way through the jungle paid for it with their lives.[NEWLINE][NEWLINE][TAB]Every worker job takes three times as long in jungle and desert, and twice as long on tundra. Until your nation has researched Future Tech, two more rules apply in jungle:[NEWLINE][ICON_BULLET]The worker unit that finishes a road or any improvement on a jungle tile dies of malaria. The work stays. If several units work together, only the one that finishes the job dies.[NEWLINE][ICON_BULLET]Railroads cannot be built on jungle tiles. Those already there keep working.[NEWLINE][NEWLINE][TAB]A road ordered across several jungle tiles costs one worker unit for each tile, so think before you order one. Automated workers and the computer's workers never take these jobs before Future Tech; they go around, or leave the gap. Future Tech ends malaria deaths, allows railroads and lets workers clear the jungle, but the work stays slow.</Italian>
+		<Spanish>[TAB]More men on both sides in the Pacific were put out of action by disease than by bullets, and malaria led the list. On the Burma Railway and on the roads of New Guinea and northern Burma, the men who cut the way through the jungle paid for it with their lives.[NEWLINE][NEWLINE][TAB]Every worker job takes three times as long in jungle and desert, and twice as long on tundra. Until your nation has researched Future Tech, two more rules apply in jungle:[NEWLINE][ICON_BULLET]The worker unit that finishes a road or any improvement on a jungle tile dies of malaria. The work stays. If several units work together, only the one that finishes the job dies.[NEWLINE][ICON_BULLET]Railroads cannot be built on jungle tiles. Those already there keep working.[NEWLINE][NEWLINE][TAB]A road ordered across several jungle tiles costs one worker unit for each tile, so think before you order one. Automated workers and the computer's workers never take these jobs before Future Tech; they go around, or leave the gap. Future Tech ends malaria deaths, allows railroads and lets workers clear the jungle, but the work stays slow.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MALARIA_DEATH</Tag>
+		<English>%s1 finished the %s2 in the jungle and died of malaria.</English>
+		<French>%s1 finished the %s2 in the jungle and died of malaria.</French>
+		<German>%s1 finished the %s2 in the jungle and died of malaria.</German>
+		<Italian>%s1 finished the %s2 in the jungle and died of malaria.</Italian>
+		<Spanish>%s1 finished the %s2 in the jungle and died of malaria.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MALARIA_WARNING</Tag>
+		<English>[COLOR_WARNING_TEXT]The unit that finishes this job in the jungle dies of malaria (until Future Tech)[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]The unit that finishes this job in the jungle dies of malaria (until Future Tech)[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]The unit that finishes this job in the jungle dies of malaria (until Future Tech)[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]The unit that finishes this job in the jungle dies of malaria (until Future Tech)[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]The unit that finishes this job in the jungle dies of malaria (until Future Tech)[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_JUNGLE_NO_RAILROAD</Tag>
+		<English>[COLOR_WARNING_TEXT]No railroads in the jungle before Future Tech[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]No railroads in the jungle before Future Tech[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]No railroads in the jungle before Future Tech[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]No railroads in the jungle before Future Tech[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]No railroads in the jungle before Future Tech[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SLOW_GROUND</Tag>
+		<English>%s1: work here takes %d2 percent of the normal time</English>
+		<French>%s1: work here takes %d2 percent of the normal time</French>
+		<German>%s1: work here takes %d2 percent of the normal time</German>
+		<Italian>%s1: work here takes %d2 percent of the normal time</Italian>
+		<Spanish>%s1: work here takes %d2 percent of the normal time</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_ROUTE_TO_JUNGLE</Tag>
+		<English>Before Future Tech, every jungle tile given a road on the way costs one worker unit (malaria)</English>
+		<French>Before Future Tech, every jungle tile given a road on the way costs one worker unit (malaria)</French>
+		<German>Before Future Tech, every jungle tile given a road on the way costs one worker unit (malaria)</German>
+		<Italian>Before Future Tech, every jungle tile given a road on the way costs one worker unit (malaria)</Italian>
+		<Spanish>Before Future Tech, every jungle tile given a road on the way costs one worker unit (malaria)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_WW2_NEVER_DIE</Tag>
 		<English>Nations Never Die</English>
 		<French>Nations Never Die</French>

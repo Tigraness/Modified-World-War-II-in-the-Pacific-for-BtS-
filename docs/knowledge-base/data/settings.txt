@@ -421,6 +421,9 @@ WW2_AI_BURMA_CITY_4 = 27,63
 WW2_AI_BURMA_CITY_5 = 27,66
 WW2_AI_BURMA_NORTH_UNTIL = 86
 
+# build 32: from this turn until NORTH_UNTIL the computer Commonwealth's Burma army goes for Myitkyina (CITY_5) before Rangoon, together with China's army (CHINA_BURMA_MARCH_TURN) and Merrill's Marauders.
+WW2_AI_BURMA_NORTH_FIRST = 70
+
 # build 31: computer Japan in north Burma, from FIRST_TURN to LAST_TURN. While it holds Mandalay and Myitkyina, Tokyo's airlift (when neither Midway nor a captured victory city needs it) brings guns to Myitkyina until GUNS are there, then infantry until HOLD units are there, and they stay. If one is lost, an army of ARMY units within RANGE tiles gathers and takes it back by the rules of the Commonwealth's Burma army above.
 WW2_AI_JAPAN_BURMA_FIRST_TURN = 25
 WW2_AI_JAPAN_BURMA_LAST_TURN = 86
@@ -433,18 +436,21 @@ WW2_AI_JAPAN_BURMA_ALWAYS = 12
 WW2_AI_JAPAN_BURMA_RATIO = 110
 WW2_AI_JAPAN_BURMA_ATTACK = 130
 WW2_AI_JAPAN_BURMA_KEEP = 2
+
+# build 32: with this many defenders of any kind in Myitkyina, Tokyo's airlift sends no more there.
+WW2_AI_JAPAN_BURMA_MAX = 12
 WW2_AI_JAPAN_BURMA_CITY_1 = 27,63
 WW2_AI_JAPAN_BURMA_CITY_2 = 27,66
 
 # WW2 build 31 (Tigranes): Nationalist China's named Burma divisions gather in Kunming (BASE) and march on Myitkyina (CITY_1) from MARCH_TURN with GUNS guns; Stilwell goes with them
 WW2_AI_CHINA_BURMA_FIRST_TURN = 23
 WW2_AI_CHINA_BURMA_LAST_TURN = 86
-WW2_AI_CHINA_BURMA_MARCH_TURN = 56
+WW2_AI_CHINA_BURMA_MARCH_TURN = 70
 WW2_AI_CHINA_BURMA_GUNS = 2
 WW2_AI_CHINA_BURMA_ARMY = 9
 WW2_AI_CHINA_BURMA_RANGE = 10
 WW2_AI_CHINA_BURMA_TROOPS = 6
-WW2_AI_CHINA_BURMA_ALWAYS = 9
+WW2_AI_CHINA_BURMA_ALWAYS = 6
 WW2_AI_CHINA_BURMA_RATIO = 110
 WW2_AI_CHINA_BURMA_ATTACK = 130
 WW2_AI_CHINA_BURMA_KEEP = 4
@@ -760,3 +766,8 @@ WW2_DOOLITTLE_LANDING_FIELDS = 47,72
 
 # build 32 (Tigran, 22 Dec 2026): Ruijin, capital of the Chinese Soviet Republic until the Long March of 1934, starts half KMT and half CPP. This much culture of each is put on the city's tile at the start of a new game; the higher it is, the slower the CPP half fades as KMT culture grows. 0 = off.
 WW2_RUIJIN_START_CULTURE = 2000
+
+# WWII in the Pacific+ (Tigranes, build 32): time worker jobs take on jungle, desert and tundra, in percent of the normal time (100 = the stock rule). It replaces the stock +25% on desert and tundra. The biggest job (a Well on jungle after Future Tech, 1400) must stay below 32767 after game speed.
+WW2_JUNGLE_BUILD_TIME_PERCENT = 300
+WW2_DESERT_BUILD_TIME_PERCENT = 300
+WW2_TUNDRA_BUILD_TIME_PERCENT = 200

@@ -3634,7 +3634,9 @@ RouteTypes CvSelectionGroup::getBestBuildRoute(CvPlot* pPlot, BuildTypes* peBest
 
 			if (eRoute != NO_ROUTE)
 			{
-				if (pLoopUnit->canBuild(pPlot, ((BuildTypes)iI)))
+				// WW2 build 32: an automated worker walks through jungle without building the road that would kill it
+				// (computer players are stopped in CvPlayer::canBuild)
+				if (pLoopUnit->canBuild(pPlot, ((BuildTypes)iI)) && !(getAutomateType() != NO_AUTOMATE && pPlot->isWW2MalariaBuild((BuildTypes)iI, getTeam())))
 				{
 					iValue = GC.getRouteInfo(eRoute).getValue();
 
