@@ -63406,10 +63406,57 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=66,y=81
-	ImprovementType=IMPROVEMENT_MINE
-	RouteType=ROUTE_ROAD
+	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		UnitName=Niigata Garrison
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FLAK, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=0
+		CityName=Niigata
+		CityPopulation=6
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_DRYDOCK
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_JAPANESE_SHALE_PLANT
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_PUBLIC_TRANSPORTATION
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_JUDAISM
+		Player0Culture=1000
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
