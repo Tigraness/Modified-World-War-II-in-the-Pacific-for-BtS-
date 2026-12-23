@@ -26,6 +26,8 @@ Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
 6. Closes the game it started (never one that was already running), copies the Logs folder, the
    final save and a log summary into Saves\single\Claude\Autoruns\<time> T<from>-T<to>\ (-KeepDir),
    and moves the final save to Saves\single\Claude\Autoruns as "Claude Autorun T<from>-T<to> <time>".
+   The run folder also gets a save every 40 turns, "Claude turn <turn> <time>" (-KeepEvery). While the
+   run goes on they are in "<time> in progress" next to it.
 
 Why the detour (tried 12 Dec 2026): the game ignores a save path given when it starts, with or
 without the mod loaded; /fxsload= failed even on the scenario map; QuickStart = 1 in CivilizationIV.ini
@@ -100,6 +102,10 @@ param(
     [string]$SaveTurnDir = '',
     # How long to wait for the mod's final save once the run has ended (a late game saves in seconds)
     [int]$SaveMinutes = 10,
+    # Build 32 (23 Dec 2026, Tigran: "keep saves every 40 turns"): also keep a save every this many turns after the
+    # start (40: turns 62, 102, 142 and 182 of a full game) in the run folder. A multiple of 10, since the mod
+    # saves every 10 turns; 0 = only the final save
+    [int]$KeepEvery = 40,
     # Leave the game running at the end instead of closing it
     [switch]$LeaveGameOpen,
     # Save to load with nobody at the PC: a full path, or a name in Saves\single or KeepDir (extension optional)
@@ -383,6 +389,44 @@ function Get-StatusTime {
     return Get-Date
 }
 
+# The mod's own save of the file named by "final=" (the engine may add the extension once more, or
+# put a bare name in Saves; a file is only taken once it was written during this run)
+function Find-ModSave {
+    if (-not $ModSave) { return $null }
+    $base = [IO.Path]::GetFileNameWithoutExtension($ModSave)
+    $c = @(foreach ($p in @($ModSave, ($ModSave + '.CivBeyondSwordSave'))) {
+        if (Test-Path -LiteralPath $p -PathType Leaf) { Get-Item -LiteralPath $p } })
+    if (-not $c.Count) {
+        $c = @(Get-ChildItem -LiteralPath (Join-Path $UserDir 'Saves') -Recurse -File -Filter ($base + '*') -ErrorAction SilentlyContinue)
+    }
+    $c | Where-Object { $_.LastWriteTime -ge $t0 } | Sort-Object LastWriteTime | Select-Object -Last 1
+}
+# build 32 (23 Dec 2026, Tigran: "keep saves every 40 turns"): the mod saves every 10 turns, but always over the
+# same file, so a finished run had only its last save. Every $KeepEvery turns after the start that file is copied
+# to $ProgressDir, which is there from the first copy on, so a run that is cut off still leaves them; a run that
+# ends by itself moves them into its run folder. Called every 5 seconds: a file is copied once its size stood still.
+$ProgressDir = Join-Path $KeepDir ('{0:yyyy-MM-dd HHmm} in progress' -f $t0)
+$script:keptTurn = 0; $script:keepSize = -1
+function Save-Progress($Status) {
+    if ($KeepEvery -le 0 -or $fromTurn -le 0) { return }
+    $line = @(@($Status) -match '^save \d+') | Select-Object -Last 1
+    if (-not ($line -match '^save (\d+) checkpoint')) { return }   # not -notmatch: with no line at all that is not true
+    $turn = [int]$Matches[1]
+    if ($turn -le $fromTurn -or $turn -eq $script:keptTurn -or ($turn - $fromTurn) % $KeepEvery -ne 0) { return }
+    $file = Find-ModSave
+    if (-not $file -or $file.Length -eq 0 -or $file.Length -ne $script:keepSize) {
+        $script:keepSize = if ($file) { $file.Length } else { -1 }
+        return
+    }
+    try {
+        New-Item -ItemType Directory -Path $ProgressDir -Force -ErrorAction Stop | Out-Null
+        $to = Join-Path $ProgressDir ('Claude turn {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $turn, $t0)
+        Copy-Item -LiteralPath $file.FullName -Destination $to -Force -ErrorAction Stop
+        $script:keptTurn = $turn; $script:keepSize = -1
+        Write-Step "Kept the save of turn $turn"
+    } catch { Write-Warning "The save of turn $turn could not be kept yet: $_" }   # tried again in 5 seconds
+}
+
 $result = $null; $fromTurn = 0; $doneTurn = 0; $endSeen = Get-Date
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''; $lastRestore = Get-Date
@@ -435,6 +479,7 @@ while ($true) {
     if ($last -ne $lastStatus) { Write-Step "Status: $last"; $lastStatus = $last }
     # the first line may be "loading <save>" (-Save), so look for the started line
     foreach ($line in $status) { if ($line -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] } }
+    Save-Progress $status
     if ($last -like 'failed*') { $result = 'failed'; break }
     # any line, not only the last: the mod's "save <turn> end" can follow "done" within a frame
     $endLine = @($status -match '^(done|over) \d+') | Select-Object -Last 1
@@ -468,18 +513,6 @@ while ($true) {
 
 # --- final save --------------------------------------------------------------------------------
 $finalSave = $null; $finalTurn = 0; $finalFrom = ''
-# The mod's own save of the file named by "final=" (the engine may add the extension once more, or
-# put a bare name in Saves; a file is only taken once it was written during this run)
-function Find-ModSave {
-    if (-not $ModSave) { return $null }
-    $base = [IO.Path]::GetFileNameWithoutExtension($ModSave)
-    $c = @(foreach ($p in @($ModSave, ($ModSave + '.CivBeyondSwordSave'))) {
-        if (Test-Path -LiteralPath $p -PathType Leaf) { Get-Item -LiteralPath $p } })
-    if (-not $c.Count) {
-        $c = @(Get-ChildItem -LiteralPath (Join-Path $UserDir 'Saves') -Recurse -File -Filter ($base + '*') -ErrorAction SilentlyContinue)
-    }
-    $c | Where-Object { $_.LastWriteTime -ge $t0 } | Sort-Object LastWriteTime | Select-Object -Last 1
-}
 if ($ModSave -and $fromTurn -gt 0 -and $result -ne 'failed') {
     Write-Step "Run ended ($result); waiting for the mod's final save"
     $waitUntil = (Get-Date).AddMinutes($SaveMinutes)
@@ -620,6 +653,13 @@ if ($finalSave) {
     Copy-Item -LiteralPath $finalSave.FullName -Destination (Join-Path $runDir ('Claude ' + $finalSave.Name))
     Move-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
+}
+# the saves kept every $KeepEvery turns go into the run folder with the rest
+if (Test-Path -LiteralPath $ProgressDir) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $ProgressDir -File)) {
+        try { Move-Item -LiteralPath $f.FullName -Destination $runDir -ErrorAction Stop } catch { Write-Warning "$($f.Name) stays in ${ProgressDir}: $_" }
+    }
+    if (-not @(Get-ChildItem -LiteralPath $ProgressDir -Force).Count) { Remove-Item -LiteralPath $ProgressDir -ErrorAction SilentlyContinue }
 }
 # the mod's working save has been copied (or there was none): the work folder is emptied of this run's file
 $mine = Find-ModSave

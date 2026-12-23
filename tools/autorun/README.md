@@ -25,6 +25,9 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
   run (the game autosaves turns that are multiples of it), so the only autosave is the final turn; the ini
   is put back byte for byte after the game closes. AutoSaveInterval = 0 or Quick Save (Python doControl,
   Shift+F5) gave no final save. -Turns from a save still needs AutoSaveInterval = 1.
+- Saves on the way (build 32): the mod saves every 10 turns over one file; the launcher copies it every 40 turns after
+  the start (`-KeepEvery`, a multiple of 10, 0 = off) as "Claude turn <turn> <time>". They wait in
+  "<time> in progress" and move into the run folder at the end; a run that is cut off leaves them there.
 - Needs CheatCode set in CivilizationIV.ini; HidePythonExceptions = 1 keeps
   error popups from pausing a run. The Python side is ww2CheckAutorun in CvWWIIEventManager.py.
 - `-StartSave` (build 26): no autoplay; starts the scenario as Japan and keeps the game's own first-turn save
