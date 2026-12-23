@@ -10746,6 +10746,17 @@ bool CvUnit::canJoinGroup(const CvPlot* pPlot, CvSelectionGroup* pSelectionGroup
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 32): a computer player's Naval Air Station (0 moves) and its ships never share
+		// a stack: a stack moves only when every unit in it can, so escorts that joined one stayed in port for good.
+		if (getDomainType() == DOMAIN_SEA && !isHuman())
+		{
+			CvUnit* pStackHead = pSelectionGroup->getHeadUnit();
+			if (pStackHead != NULL && (baseMoves() <= 0) != (pStackHead->baseMoves() <= 0))
+			{
+				return false;
+			}
+		}
+
 		// WWII in the Pacific+ (Tigranes, build 24): an AI task force keeps its roster. Its ships only group
 		// with ships of the same task force, and other ships never join its stack (CvWW2TaskForce.cpp).
 		if (getDomainType() == DOMAIN_SEA && !isHuman() && GET_PLAYER(getOwnerINLINE()).AI_ww2NumTaskForces() > 0)

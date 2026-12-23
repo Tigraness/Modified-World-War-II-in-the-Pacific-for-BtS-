@@ -108,7 +108,7 @@ static bool ww2OnlyShipsLeft(const CvPlayerAI& kPlayer)
 	return iBig > GC.getDefineINT("WW2_AI_SURRENDER_MAX_SHIPS");
 }
 
-// the class of a ship for task force purposes (NONE for work boats, mine ships and anything else)
+// the class of a ship for task force purposes (NONE for work boats, mine ships, air stations and anything else)
 static int ww2ShipClass(const CvUnit* pUnit)
 {
 	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_SEA)
@@ -118,6 +118,12 @@ static int ww2ShipClass(const CvUnit* pUnit)
 	// build 30: the raiders (Hilfskreuzers, every Submarine I and II) raid alone and never join a task force. In the long
 	// build 30 run Thor sailed in Japan's TF4 and U-188 in TF1. Every Submarine I and II is a raider now; the I-400 still joins.
 	if (isWW2Raider(pUnit))
+	{
+		return WW2SHIP_NONE;
+	}
+	// build 32: a Naval Air Station (0 moves) is a base, not a ship. The two in Pearl Harbor counted as carriers and joined
+	// America's first task force; a stack moves only when every unit in it can, so it never left port (game of 23 Dec).
+	if (pUnit->baseMoves() <= 0)
 	{
 		return WW2SHIP_NONE;
 	}
@@ -4084,10 +4090,59 @@ static void ww2YamatoLeavesWithEscorts(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF,
 	kPlayer.AI_ww2TaskForceLog(kTF, szText);
 }
 
+// build 32: a Naval Air Station that shares a stack with ships leaves it, so that they can move again (saves from before
+// CvUnit::canJoinGroup kept them apart). One pass over the units a turn.
+static void ww2ReleaseAirStations(CvPlayerAI& kPlayer)
+{
+	int iLoop;
+	for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->baseMoves() <= 0 && pLoopUnit->getGroup()->getNumUnits() > 1)
+		{
+			CvString szLine;
+			szLine.Format("Turn %d %S: %S (cannot move) leaves a stack of %d at %s\n", GC.getGameINLINE().getGameTurn(),
+				kPlayer.getCivilizationShortDescription(), pLoopUnit->getName().GetCString(), pLoopUnit->getGroup()->getNumUnits(),
+				ww2CityText(pLoopUnit->plot()).GetCString());
+			gDLL->logMsg("WW2_TaskForce.log", szLine);
+			pLoopUnit->joinGroup(NULL);
+		}
+	}
+}
+
+// build 32: why a task force that has sailed still stands in port (log only)
+static CvString ww2WhyInPort(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF, CvUnit* pFlag)
+{
+	CvString szText;
+	CLLNode<IDInfo>* pNode = pFlag->getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pFlag->getGroup()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && (pLoopUnit->baseMoves() <= 0 || pLoopUnit->getImmobileTimer() > 0))
+		{
+			szText.Format("%S cannot move and holds the stack of %d", pLoopUnit->getName().GetCString(), pFlag->getGroup()->getNumUnits());
+			return szText;
+		}
+	}
+	CvPlot* pBombard = ww2Plot(kTF.iBombardPlot);
+	if (pBombard == NULL)
+	{
+		return "no tile to attack from";
+	}
+	szText.Format("tile to attack from %s, %s enemy seen there, %s sea route, stack of %d", ww2CityText(pBombard).GetCString(),
+		ww2HasEnemyUnit(pBombard, kPlayer.getID()) ? "an" : "no", pFlag->generatePath(pBombard, 0, false) ? "there is a" : "NO",
+		pFlag->getGroup()->getNumUnits());
+	return szText;
+}
+
 void CvPlayerAI::AI_ww2DoTaskForces()
 {
 	PROFILE_FUNC();
 
+	if (!isHuman())
+	{
+		ww2ReleaseAirStations(*this); // build 32
+	}
 	ww2RememberMagic(*this); // build 31
 	ww2KidoButaiStart(*this); // build 25: AI Japan's Kido Butai task force forms before the others start (turn 32)
 	ww2YamatoEscorts(*this); // build 27b: Yamato keeps her escorts and sails only with them (CvUnitAI::AI_ww2YamatoHold)
@@ -4150,6 +4205,22 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				CvString szText;
 				szText.Format("ship %d lost", kTF.aiMembers[i]);
 				AI_ww2TaskForceLog(kTF, szText);
+				continue;
+			}
+			if (pUnit->baseMoves() <= 0)
+			{
+				// build 32: a Naval Air Station on the roster of an older save
+				CvString szText;
+				szText.Format("%S leaves: it cannot move", pUnit->getName().GetCString());
+				AI_ww2TaskForceLog(kTF, szText);
+				if (kTF.iFlagID == pUnit->getID())
+				{
+					kTF.iFlagID = -1;
+				}
+				if (kTF.iLaunchWarships > 0)
+				{
+					kTF.iLaunchWarships--; // it was counted as a warship when they sailed
+				}
 				continue;
 			}
 			if (kTF.iState != WW2TF_FORMING && pUnit->getDamage() * 2 > pUnit->maxHitPoints())
@@ -4741,6 +4812,19 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 						ww2SetState(*this, kTF, WW2TF_RETURNING, "no troops left for another target, back to port");
 					}
 					break;
+				}
+				if (kTF.iState == WW2TF_SAILING && pFlag != NULL && pStaging != NULL && pFlag->atPlot(pStaging) && iTurn > kTF.iStateTurn)
+				{
+					// build 32: it sailed on an earlier turn and is still in port. In the game of 23 Dec that lasted from turn 52 to
+					// 73 without a word in the log. Now it says why, and after 3 turns it forms again instead of waiting 20.
+					CvString szText;
+					szText.Format("still in port %d turns after sailing: %s", iTurn - kTF.iStateTurn, ww2WhyInPort(*this, kTF, pFlag).GetCString());
+					AI_ww2TaskForceLog(kTF, szText);
+					if (iTurn - kTF.iStateTurn >= 3)
+					{
+						ww2SetState(*this, kTF, WW2TF_RETURNING, "never left port, forms again");
+						break;
+					}
 				}
 				if (kTF.iState == WW2TF_SAILING)
 				{
