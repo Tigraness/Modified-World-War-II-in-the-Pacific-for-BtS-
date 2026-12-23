@@ -403,7 +403,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.ww2LuzonRecon(True)
 
 			# move the Kido Butai out of harm's way
-			pPlot = CyMap().plot(123, 70)
+			pPlot = CyMap().plot(124, 70) # build 32: one tile closer, for the Val's range 7
 			for i in range(pPlot.getNumUnits()):
 				unit = pPlot.getUnit(0)
 				unit.setXY(88, 73, false, true, true)
@@ -1387,7 +1387,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
-		pPlot = CyMap().plot(123, 70)
+		pPlot = CyMap().plot(124, 70) # build 32: one tile closer, for the Val's range 7
 		for szType in ("UNIT_KATE", "UNIT_D3A1_VAL", "UNIT_A6M2_ZERO"):
 			iType = gc.getInfoTypeForString(szType)
 			for i in range(pPlot.getNumUnits()):

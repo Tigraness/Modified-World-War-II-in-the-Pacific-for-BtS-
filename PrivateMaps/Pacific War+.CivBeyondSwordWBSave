@@ -106474,393 +106474,6 @@ BeginPlot
 	x=123,y=70
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
-	BeginUnit
-		UnitType=UNIT_KONGO, UnitOwner=0
-		UnitName=IJN Hiei
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KONGO, UnitOwner=0
-		UnitName=IJN Kirishima
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CRUISER, UnitOwner=0
-		UnitName=IJN Abukuma
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CRUISER, UnitOwner=0
-		UnitName=IJN Tone
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CRUISER, UnitOwner=0
-		UnitName=IJN Chikuma
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_DESTROYER, UnitOwner=0
-		UnitName=17 Kuchikukantai
-		Damage=0
-		Level=3, Experience=6
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_RESERVE_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_DESTROYER, UnitOwner=0
-		UnitName=18 Kuchikukantai
-		Damage=0
-		Level=3, Experience=7
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_RESERVE_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SHOKAKU, UnitOwner=0
-		UnitName=IJN Shokaku
-		Damage=0
-		Level=4, Experience=10
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SHOKAKU, UnitOwner=0
-		UnitName=IJN Zuikaku
-		Damage=0
-		Level=4, Experience=10
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SORYU, UnitOwner=0
-		UnitName=IJN Akagi
-		Damage=0
-		Level=4, Experience=10
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_DRILL2
-		PromotionType=PROMOTION_DRILL3
-		PromotionType=PROMOTION_HEAVY_CARRIER
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SORYU, UnitOwner=0
-		UnitName=IJN Soryu
-		Damage=0
-		Level=4, Experience=10
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SORYU, UnitOwner=0
-		UnitName=IJN Hiryu
-		Damage=0
-		Level=4, Experience=10
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_DRILL2
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SORYU, UnitOwner=0
-		UnitName=IJN Kaga
-		Damage=0
-		Level=4, Experience=10
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_KATE, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_D3A1_VAL, UnitOwner=0
-		Damage=0
-		Level=5, Experience=17
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_ACE
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
-		Damage=0
-		Level=5, Experience=20
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_COMBAT4
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
-		Damage=0
-		Level=5, Experience=20
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_COMBAT4
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
-		Damage=0
-		Level=5, Experience=18
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_COMBAT4
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
-		Damage=0
-		Level=5, Experience=22
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_COMBAT4
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
-		Damage=0
-		Level=5, Experience=19
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_COMBAT4
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
-		Damage=0
-		Level=5, Experience=22
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_COMBAT4
-		PromotionType=PROMOTION_SURPRISE
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -107565,6 +107178,393 @@ BeginPlot
 	x=124,y=70
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	BeginUnit
+		UnitType=UNIT_KONGO, UnitOwner=0
+		UnitName=IJN Hiei
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONGO, UnitOwner=0
+		UnitName=IJN Kirishima
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=0
+		UnitName=IJN Abukuma
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=0
+		UnitName=IJN Tone
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=0
+		UnitName=IJN Chikuma
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DESTROYER, UnitOwner=0
+		UnitName=17 Kuchikukantai
+		Damage=0
+		Level=3, Experience=6
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DESTROYER, UnitOwner=0
+		UnitName=18 Kuchikukantai
+		Damage=0
+		Level=3, Experience=7
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SHOKAKU, UnitOwner=0
+		UnitName=IJN Shokaku
+		Damage=0
+		Level=4, Experience=10
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SHOKAKU, UnitOwner=0
+		UnitName=IJN Zuikaku
+		Damage=0
+		Level=4, Experience=10
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SORYU, UnitOwner=0
+		UnitName=IJN Akagi
+		Damage=0
+		Level=4, Experience=10
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_DRILL2
+		PromotionType=PROMOTION_DRILL3
+		PromotionType=PROMOTION_HEAVY_CARRIER
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SORYU, UnitOwner=0
+		UnitName=IJN Soryu
+		Damage=0
+		Level=4, Experience=10
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SORYU, UnitOwner=0
+		UnitName=IJN Hiryu
+		Damage=0
+		Level=4, Experience=10
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_DRILL2
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SORYU, UnitOwner=0
+		UnitName=IJN Kaga
+		Damage=0
+		Level=4, Experience=10
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_D3A1_VAL, UnitOwner=0
+		Damage=0
+		Level=5, Experience=17
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_ACE
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
+		Damage=0
+		Level=5, Experience=20
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_COMBAT4
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
+		Damage=0
+		Level=5, Experience=20
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_COMBAT4
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
+		Damage=0
+		Level=5, Experience=18
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_COMBAT4
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
+		Damage=0
+		Level=5, Experience=22
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_COMBAT4
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
+		Damage=0
+		Level=5, Experience=19
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_COMBAT4
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_A6M2_ZERO, UnitOwner=0
+		Damage=0
+		Level=5, Experience=22
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_COMBAT4
+		PromotionType=PROMOTION_SURPRISE
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
