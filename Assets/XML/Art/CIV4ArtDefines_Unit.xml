@@ -5085,14 +5085,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FLAK</Type>
-			<Button>Art/Interface/Buttons/TechTree/Artillery.dds</Button>
-			<fScale>0.65</fScale>
+			<Button>Art/Interface/Buttons/Units/bofors_aaa_40_mm.dds</Button>
+			<fScale>0.48</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Generic/AA_Gun/lightAA.nif</NIF>
-			<KFM>Art/Units/Artillery/Artillery.kfm</KFM>
-			<SHADERNIF>Art/Units/Generic/AA_Gun/lightAA.nif</SHADERNIF>
+			<NIF>Art/Units/Generic/Bofors/lightaa.nif</NIF>
+			<KFM>Art/Units/Generic/Bofors/lightaa.kfm</KFM>
+			<SHADERNIF>Art/Units/Generic/Bofors/lightaa.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ArtilleryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
