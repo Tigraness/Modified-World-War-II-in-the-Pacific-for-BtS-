@@ -22552,7 +22552,7 @@ BeginPlot
 	x=26,y=65
 	RiverNSDirection=2
 	isWOfRiver
-	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -24380,6 +24380,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=28,y=65
+	ImprovementType=IMPROVEMENT_WINDMILL
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -25199,6 +25200,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=66
+	ImprovementType=IMPROVEMENT_WINDMILL
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
