@@ -42,6 +42,8 @@ These files have very long lines, so cut them: `grep -i "word" "Complete List of
 - Never change Python, the DLL or the map while Civ4 is running.
 - No autoruns or new investigations unless Tigran asks.
 - Teach the AI every feature that is added or changed.
+- "Workers" means all five land worker units: Laborer (`UNIT_WORKER`), Seabees, Korean Laborers, the Indian Fast Worker and
+  Allied POW. Say "Laborer" when only the basic unit is meant. Merchant Ships (`UNIT_WORKBOAT`) are not workers.
 - Mission, option and game-option entries are matched to the DLL by position in the XML. Never reorder them.
 - Keep files Windows-friendly: CRLF where the original has it (`sed -i` breaks it), no renamed asset paths.
 
