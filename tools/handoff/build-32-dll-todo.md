@@ -23,10 +23,14 @@ Merged here on 23 Dec 2026, Python, text and map live at once, the DLL parts onl
   from the project files, Tigran said yes). NEEDS THE DLL. Checks: the T187 final save of 23 Dec asks the question when
   loaded, and yes lets the turns run on; the full autorun stops at the first victory and its final save asks the same.
 
+- **Yamamoto on his flagships, DLL half** (patch from the project files, Tigran said yes). NEEDS THE DLL, and PR 45 with
+  it: its settings, texts, events and WW2Yamamoto.py are not here yet. Checks in WW2_TaskForce.log: Yamato joins no task
+  force before turn 26, and later "YAMATO joins in ... Yamamoto aboard".
+
 A trial compile of all this on 23 Dec 2026 gave 0 errors and 0 warnings. It is not installed.
 
 Not here yet:
-- Yamamoto on his flagships: still being written. DLL.
+- PR 45, the Python, XML and map half of Yamamoto: waits for Tigran's choice of two photos.
 
 ## Installed 23 Dec 2026, to check in the next games
 
