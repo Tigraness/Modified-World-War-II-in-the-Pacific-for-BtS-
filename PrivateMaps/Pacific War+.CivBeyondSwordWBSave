@@ -441,7 +441,7 @@ BeginPlayer
 	ArtStyle=ARTSTYLE_EUROPEAN
 	PlayableCiv=1
 	MinorNationStatus=0
-	StartingGold=1000
+	StartingGold=200
 	StartingX=32, StartingY=51
 	StateReligion=
 	StartingEra=ERA_INDUSTRIAL
@@ -504,7 +504,7 @@ BeginPlayer
 	ArtStyle=ARTSTYLE_EUROPEAN
 	PlayableCiv=1
 	MinorNationStatus=0
-	StartingGold=1000
+	StartingGold=100
 	StartingX=136, StartingY=84
 	StateReligion=
 	StartingEra=ERA_INDUSTRIAL
