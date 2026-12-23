@@ -3,7 +3,7 @@
 ##
 ## Admiral Yamamoto is not a unit. He is the Great General aboard one Japanese battleship, his flagship: the ship has the
 ## stock leader promotion and leader unit type, as if a Great General had joined it, and the mark MARK in its script data.
-## The DLL reads the same mark (CvGameCoreUtils.cpp, isWW2YamamotoShip): his name on the ship, no disbanding, the AI.
+## The DLL reads the same mark (CvGameCoreUtils.cpp, isWW2YamamotoShip): his name on the ship, her disbanding (his death too), the AI.
 ##
 ## IJN Nagato from the start, IJN Yamato from turn WW2_YAMAMOTO_YAMATO_TURN (26, Feb 12 1942), IJN Musashi from turn
 ## WW2_YAMAMOTO_MUSASHI_TURN (50, Feb 11 1943). Each move happens once, on its turn, wherever the ships are. If the next
@@ -122,8 +122,14 @@ def moveFlag(szName):
 		CyInterface().addMessage(JAPAN, False, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, pNew.getButton(), gc.getInfoTypeForString("COLOR_YELLOW"), pNew.getX(), pNew.getY(), True, True)
 	CvUtil.pyPrint("WW2 turn %d: Yamamoto moves his flag from %s to %s at %d,%d (health %d of %d)" % (iTurn, pOld.getNameKey(), szName, pNew.getX(), pNew.getY(), pNew.currHitPoints(), pNew.maxHitPoints()))
 
+def disbanded(iPlayer, iUnit):
+	'From the DLL (CvUnit::scrap), just before a human player disbands the flagship: he dies with her.'
+	pUnit = gc.getPlayer(iPlayer).getUnit(iUnit)
+	if pUnit and not pUnit.isNone():
+		killed(pUnit, -1)
+
 def killed(pUnit, iKiller):
-	'From onUnitKilled: a unit was destroyed by an enemy.'
+	'From onUnitKilled: a unit was destroyed by an enemy. iKiller -1: disbanded by her owner.'
 	if not isFlagship(pUnit) or gc.getGame().getScriptData().find(TAG_DEAD) != -1:
 		return
 	iTurn = gc.getGame().getGameTurn()
@@ -140,4 +146,4 @@ def killed(pUnit, iKiller):
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if iTrigger >= 0 and gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).isHuman():
 			gc.getPlayer(iPlayer).trigger(iTrigger)
-	CvUtil.pyPrint("WW2 turn %d: YAMAMOTO DEAD: %s sunk by player %d at %d,%d: %d turns of anarchy and %d unhappiness in every Japanese city" % (iTurn, pUnit.getNameKey(), iKiller, pUnit.getX(), pUnit.getY(), iAnarchy, iUnhappy))
+	CvUtil.pyPrint("WW2 turn %d: YAMAMOTO DEAD: %s sunk by player %d (-1: disbanded) at %d,%d: %d turns of anarchy and %d unhappiness in every Japanese city" % (iTurn, pUnit.getNameKey(), iKiller, pUnit.getX(), pUnit.getY(), iAnarchy, iUnhappy))

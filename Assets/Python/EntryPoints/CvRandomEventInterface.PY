@@ -12,6 +12,7 @@
 import CvUtil
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
+import WW2Yamamoto # build 32: Admiral Yamamoto's death when his flagship is disbanded
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 from CvPythonExtensions import *
 
@@ -20,6 +21,11 @@ localText = CyTranslator()
 
 
 ######## BLESSED SEA ###########
+
+def ww2YamamotoDisbanded(argsList):
+	'Called by the DLL (doWW2LeaderDisbanded) just before Yamamoto\'s flagship is disbanded.'
+	WW2Yamamoto.disbanded(argsList[0], argsList[1])
+	return 0
 
 def getHelpBlessedSea1(argsList):
 	iEvent = argsList[0]
