@@ -94776,6 +94776,16 @@ BeginPlot
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
+		UnitType=UNIT_F2A, UnitOwner=1
+		UnitName=221st Marine Fighting Sqdn. (Det)
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_AMERICAN_NAVY_SEAL, UnitOwner=1
 		UnitName=6th US Marine Defense Battalion
 		Damage=0
