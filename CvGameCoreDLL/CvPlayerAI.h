@@ -164,6 +164,8 @@ public:
 	void AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const;
 	void AI_ww2NeededTechs(const char* szGoal1, const char* szGoal2, std::vector<bool>& abNeeded) const; // build 30
 	bool AI_isWW2CatapultProgram() const; // build 30: AI Japan goes for Steam Catapults (the I-400's tech)
+	TechTypes AI_ww2MissingFalloutTech() const; // build 32: the tech (Fission) this nation still lacks to clear fallout
+	void AI_ww2FissionEmergency(); // build 32: a bombed computer nation drops its research for that tech
 	int AI_ww2TaskForceIndex(const CvUnit* pUnit) const;	// index of the task force the ship belongs to, -1 none
 	CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex);
 	const CvWW2TaskForce* AI_ww2TaskForceAt(int iIndex) const;

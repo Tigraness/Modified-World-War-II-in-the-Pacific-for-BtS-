@@ -225,5 +225,10 @@
 			<Description>TXT_KEY_CONCEPT_WW2_HARD_GROUND</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_HARD_GROUND_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_RADIATION</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_RADIATION</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_RADIATION_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>

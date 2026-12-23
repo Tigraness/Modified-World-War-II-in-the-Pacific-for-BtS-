@@ -11097,6 +11097,8 @@ void CvPlayerAI::AI_doResearch()
 {
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
+	AI_ww2FissionEmergency(); // build 32: before the normal choice
+
 	if (getCurrentResearch() == NO_TECH)
 	{
 		AI_chooseResearch();
@@ -19448,6 +19450,70 @@ bool CvPlayerAI::AI_isWW2BomberTechHelper() const
 		}
 	}
 	return false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): the tech needed to clear fallout (Fission, read from the Scrub Fallout order),
+// or NO_TECH if this nation's team already has it.
+TechTypes CvPlayerAI::AI_ww2MissingFalloutTech() const
+{
+	FeatureTypes eFallout = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+	for (int iI = 0; iI < GC.getNumBuildInfos() && eFallout != NO_FEATURE; iI++)
+	{
+		if (GC.getBuildInfo((BuildTypes)iI).isFeatureRemove(eFallout))
+		{
+			TechTypes eTech = (TechTypes)GC.getBuildInfo((BuildTypes)iI).getFeatureTech(eFallout);
+			if (eTech != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eTech))
+			{
+				return eTech;
+			}
+		}
+	}
+	return NO_TECH;
+}
+
+// WWII in the Pacific+ (Tigranes, build 32; Tigran: "Japanese must switch researching it upon bombing. It's national
+// emergency"): a computer nation that owns a radioactive city and cannot clear it drops its current research and goes
+// straight for Fission; pushResearch queues the missing prerequisites. Beakers already spent on the old tech are kept.
+// Called when the bomb falls and at the start of each of its turns. Cost and science rate are unchanged, only the order.
+// A human player's research is never changed. WW2_AI_FISSION_EMERGENCY 0 switches it off.
+void CvPlayerAI::AI_ww2FissionEmergency()
+{
+	if (isHuman() || !isAlive() || isBarbarian() || GC.getDefineINT("WW2_AI_FISSION_EMERGENCY") <= 0)
+	{
+		return;
+	}
+	TechTypes eTech = AI_ww2MissingFalloutTech();
+	if (eTech == NO_TECH || !canEverResearch(eTech))
+	{
+		return;
+	}
+	if (tailResearchQueueNode() != NULL && tailResearchQueueNode()->m_data == eTech)
+	{
+		return; // already on it
+	}
+
+	bool bRadiation = false;
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL && !bRadiation; pLoopCity = nextCity(&iLoop))
+	{
+		bRadiation = (pLoopCity->plot()->getWW2Radiation() > 0);
+	}
+	if (!bRadiation)
+	{
+		return;
+	}
+
+	TechTypes eOldResearch = getCurrentResearch();
+	clearResearchQueue();
+	if (!pushResearch(eTech) || getCurrentResearch() == NO_TECH)
+	{
+		clearResearchQueue(); // the normal choice follows on its turn
+		return;
+	}
+	CvString szLine;
+	szLine.Format("turn %d emergency: %S drops %s for %s, now %s\n", GC.getGameINLINE().getGameTurn(), getCivilizationShortDescription(),
+		(eOldResearch != NO_TECH) ? GC.getTechInfo(eOldResearch).getType() : "nothing", GC.getTechInfo(eTech).getType(), GC.getTechInfo(getCurrentResearch()).getType());
+	gDLL->logMsg("WW2_Nuclear.log", szLine);
 }
 
 // build 30: AI Japan's Steam Catapults program, from turn WW2_AI_JAPAN_CATAPULT_TURN (0 = off) until Japan's team

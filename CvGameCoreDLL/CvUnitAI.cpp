@@ -338,6 +338,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// build 32: badly hurt units get out of a radioactive city
+	if (AI_ww2LeaveFallout())
+	{
+		return false;
+	}
+
 	// allow python to handle it (build 31: not a ship of a task force; the script would pull it out of a port near Addu)
 	if (getDomainType() != DOMAIN_SEA || GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) < 0)
 	{
@@ -1738,6 +1744,11 @@ void CvUnitAI::AI_workerMove()
 		{
 			return;
 		}
+	}
+
+	if (AI_ww2CleanCity()) // build 32: before the danger check, since a threatened worker only waits in the city
+	{
+		return;
 	}
 
 	if (AI_ww2PowBarracks())
@@ -10714,6 +10725,11 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 		return AI_ww2ShipToPort((iDamagePercent == 0) ? 10 : iDamagePercent, std::min(iMaxPath, 12));
 	}
 	
+	if (plot()->getWW2Radiation() > 0) // build 32: nothing heals here
+	{
+		return false;
+	}
+
 	if (plot()->getFeatureType() != NO_FEATURE)
 	{
 		if (GC.getFeatureInfo(plot()->getFeatureType()).getTurnDamage() != 0)
@@ -10916,7 +10932,8 @@ bool CvUnitAI::AI_ww2ShipToPort(int iDamagePercent, int iMaxPath)
 		{
 			CvPlot* pCityPlot = pLoopCity->plot();
 			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
-			if (iDistance > iMaxDistance || iDistance >= aiNear[2] || !pCityPlot->isAdjacentToArea(area()) || pCityPlot->isVisibleEnemyUnit(this))
+			if (iDistance > iMaxDistance || iDistance >= aiNear[2] || !pCityPlot->isAdjacentToArea(area()) || pCityPlot->isVisibleEnemyUnit(this)
+				|| pCityPlot->getWW2Radiation() > 0) // build 32: no healing in a radioactive port
 			{
 				continue;
 			}
@@ -16278,6 +16295,188 @@ bool CvUnitAI::AI_ww2JungleRadar()
 	return true;
 }
 
+// WWII in the Pacific+ (Tigranes, build 32): workers run by the computer (a human's automated ones too) clear the fallout
+// of the nearest own radioactive city before any other job, at most WW2_AI_RADIATION_WORKERS units per city. An armed
+// worker (Seabees) at half health or less stays away. Costs nothing until the first atomic bomb. True if a mission was pushed.
+bool CvUnitAI::AI_ww2CleanCity()
+{
+	if (GC.getGameINLINE().getNukesExploded() <= 0 || (canFight() && getDamage() * 2 >= maxHitPoints()))
+	{
+		return false;
+	}
+	FeatureTypes eFallout = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+	BuildTypes eCleanBuild = NO_BUILD;
+	for (int iI = 0; iI < GC.getNumBuildInfos() && eFallout != NO_FEATURE; iI++)
+	{
+		if (m_pUnitInfo->getBuilds(iI) && GC.getBuildInfo((BuildTypes)iI).isFeatureRemove(eFallout))
+		{
+			eCleanBuild = (BuildTypes)iI;
+			break;
+		}
+	}
+	if (eCleanBuild == NO_BUILD)
+	{
+		return false;
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iMaxWorkers = std::max(1, getWW2JungleDefine("WW2_AI_RADIATION_WORKERS", 3));
+	CvPlot* pBestPlot = NULL;
+	int iBestTurns = 13; // a city further away than 12 turns is left to others
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		CvPlot* pLoopPlot = pLoopCity->plot();
+		if (pLoopPlot->getWW2Radiation() <= 0 || pLoopCity->area() != area() || pLoopPlot->isVisibleEnemyUnit(this)
+			|| !canBuild(pLoopPlot, eCleanBuild) || kOwner.AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup()) >= iMaxWorkers)
+		{
+			continue;
+		}
+		int iPathTurns = 0;
+		if ((atPlot(pLoopPlot) || generatePath(pLoopPlot, MOVE_SAFE_TERRITORY, true, &iPathTurns)) && iPathTurns < iBestTurns)
+		{
+			iBestTurns = iPathTurns;
+			pBestPlot = pLoopPlot;
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	if (!atPlot(pBestPlot))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pBestPlot);
+	}
+	getGroup()->pushMission(MISSION_BUILD, eCleanBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
+	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): a computer nation's unit that has lost WW2_AI_RADIATION_LEAVE_DAMAGE percent of
+// its health in a radioactive city goes to the nearest clean city of its own to heal. Land units stay while an enemy is
+// near, and the WW2_AI_RADIATION_KEEP_DEFENDERS healthiest always stay, so the city is never given away. Ships of a task
+// force follow the task force's own plan. Only units standing in a radioactive city get past the first check.
+bool CvUnitAI::AI_ww2LeaveFallout()
+{
+	if (plot()->getWW2Radiation() <= 0 || isHuman() || isCargo())
+	{
+		return false;
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	DomainTypes eDomain = getDomainType();
+	int iLeaveDamage = getWW2JungleDefine("WW2_AI_RADIATION_LEAVE_DAMAGE", 30);
+	if (eDomain == DOMAIN_LAND && kOwner.AI_getPlotDanger(plot(), 2) > 0)
+	{
+		return false;
+	}
+
+	// hurt members of a group led by a healthier unit get their own orders (a computer player's group order comes from its head)
+	if (eDomain != DOMAIN_SEA && getGroup()->getNumUnits() > 1)
+	{
+		std::vector<CvUnit*> aHurt;
+		CLLNode<IDInfo>* pEntityNode = getGroup()->headUnitNode();
+		while (pEntityNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pEntityNode->m_data);
+			pEntityNode = getGroup()->nextUnitNode(pEntityNode);
+			if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getDamage() * 100 >= pLoopUnit->maxHitPoints() * iLeaveDamage)
+			{
+				aHurt.push_back(pLoopUnit);
+			}
+		}
+		for (unsigned int iI = 0; iI < aHurt.size(); iI++)
+		{
+			aHurt[iI]->joinGroup(NULL);
+		}
+	}
+
+	if (!(canFight() || airBaseCombatStr() > 0) || getDamage() * 100 < maxHitPoints() * iLeaveDamage
+		|| (AI_getUnitAIType() == UNITAI_WORKER && getDamage() * 2 < maxHitPoints())) // Seabees clear it until half health
+	{
+		return false;
+	}
+
+	if (eDomain == DOMAIN_SEA && kOwner.AI_ww2TaskForceIndex(this) >= 0)
+	{
+		return false;
+	}
+	if (eDomain == DOMAIN_LAND)
+	{
+		int iStaying = 0;
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getTeam() == getTeam() && pLoopUnit->getDomainType() == DOMAIN_LAND
+				&& !pLoopUnit->isCargo() && !pLoopUnit->isDelayedDeath() && pLoopUnit->canDefend() && pLoopUnit->getDamage() <= getDamage())
+			{
+				iStaying++;
+			}
+		}
+		if (iStaying < getWW2JungleDefine("WW2_AI_RADIATION_KEEP_DEFENDERS", 2))
+		{
+			return false;
+		}
+	}
+
+	// the 3 nearest clean cities, then the one reached first
+	CvPlot* apNear[3] = {NULL, NULL, NULL};
+	int aiNear[3] = {MAX_INT, MAX_INT, MAX_INT};
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		CvPlot* pCityPlot = pLoopCity->plot();
+		int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+		if (iDistance >= aiNear[2] || pCityPlot == plot() || pCityPlot->getWW2Radiation() > 0 || pCityPlot->isVisibleEnemyUnit(this)
+			|| (eDomain == DOMAIN_LAND && pLoopCity->area() != area()) || (eDomain == DOMAIN_SEA && !pCityPlot->isCoastalLand())
+			|| (eDomain == DOMAIN_AIR && (pCityPlot->getNumDefenders(getOwnerINLINE()) == 0 || !canMoveInto(pCityPlot))))
+		{
+			continue;
+		}
+		int iSlot = 2;
+		while (iSlot > 0 && iDistance < aiNear[iSlot - 1])
+		{
+			aiNear[iSlot] = aiNear[iSlot - 1];
+			apNear[iSlot] = apNear[iSlot - 1];
+			iSlot--;
+		}
+		aiNear[iSlot] = iDistance;
+		apNear[iSlot] = pCityPlot;
+	}
+
+	CvPlot* pBestPlot = NULL;
+	int iBestTurns = 7; // further than 6 turns is no rescue
+	if (eDomain == DOMAIN_AIR)
+	{
+		pBestPlot = apNear[0];
+	}
+	else
+	{
+		for (int iI = 0; iI < 3; iI++)
+		{
+			int iPathTurns;
+			if (apNear[iI] != NULL && generatePath(apNear[iI], 0, true, &iPathTurns) && iPathTurns < iBestTurns)
+			{
+				iBestTurns = iPathTurns;
+				pBestPlot = apNear[iI];
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+
+	// a land unit or plane leaves its group (as in AI_heal), so that the healthy ones are not dragged along
+	if (eDomain != DOMAIN_SEA && getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
 // WWII in the Pacific+ (Tigranes, build 32): is there any tile on the way where this group can still build a route? Since
 // jungle tiles are skipped before Future Tech, a city behind jungle never gets connected, and without this check a
 // worker would walk to it and back for the rest of the game.
@@ -20324,7 +20523,8 @@ bool CvUnitAI::AI_moveIntoCity(int iRange)
 				{
 					if (pLoopPlot->isCity() || (pLoopPlot->isCity(true)))
 					{
-                        if (canMoveInto(pLoopPlot, false) && (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= 1)))
+                        // build 32: not into a radioactive city, units come here to heal
+                        if (pLoopPlot->getWW2Radiation() == 0 && canMoveInto(pLoopPlot, false) && (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= 1)))
                         {
                             iValue = 1;
                             if (pLoopPlot->getPlotCity() != NULL)

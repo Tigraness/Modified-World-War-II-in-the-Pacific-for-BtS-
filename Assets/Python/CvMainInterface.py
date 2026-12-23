@@ -98,6 +98,29 @@ g_iTimeTextCounter = 0
 
 g_pSelectedUnit = 0
 
+# WWII in the Pacific+ (build 32, Tigranes): radiation signs drawn over the city tile in the city screen, one per atomic
+# bomb, until the fallout is cleared. The camera always looks at the city there, so the place is a fixed part of the screen.
+WW2_RADIATION_MAX_SIGNS = 8
+WW2_RADIATION_SIZE = 48
+WW2_RADIATION_HEIGHT = 0.44	# middle of the signs, as a part of the screen height
+
+def ww2HideRadiation(screen):
+	for i in range( WW2_RADIATION_MAX_SIGNS ):
+		screen.hide( "WW2Radiation" + str(i) )
+
+def ww2ShowRadiation(screen, pCity):
+	pPlot = pCity.plot()
+	if not hasattr(pPlot, "getWW2Radiation"):	# a DLL from before build 32
+		return
+	iSigns = min( pPlot.getWW2Radiation(), WW2_RADIATION_MAX_SIGNS )
+	iX = (screen.getXResolution() - iSigns * WW2_RADIATION_SIZE) / 2
+	iY = int(screen.getYResolution() * WW2_RADIATION_HEIGHT) - WW2_RADIATION_SIZE / 2
+	for i in range( iSigns ):
+		szName = "WW2Radiation" + str(i)
+		screen.addDDSGFC( szName, "Art/Interface/WW2/Radiation.dds", iX + i * WW2_RADIATION_SIZE, iY, WW2_RADIATION_SIZE, WW2_RADIATION_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setHitTest( szName, HitTestTypes.HITTEST_NOHIT )
+		screen.show( szName )
+
 # WWII in the Pacific+ (build 30, Tigran): the Great Leader's Encourage Emigration button shows the manpower flag it
 # spreads (the same civilization -> manpower table as CvUnit::getWW2EmigrationReligion in the DLL; manpower = the renamed
 # religions, whose buttons are the manpower flags). Looked up only when the selected unit changes.
@@ -1840,6 +1863,7 @@ class CvMainInterface:
 
 		bShift = CyInterface().shiftKey()
 
+		ww2HideRadiation( screen )
 		screen.hide( "PopulationBar" )
 		screen.hide( "ProductionBar" )
 		screen.hide( "GreatPeopleBar" )
@@ -1972,6 +1996,8 @@ class CvMainInterface:
 				screen.setText( "CityNameText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512), 32, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_NAME, -1, -1 )
 				screen.setStyle( "CityNameText", "Button_Stone_Style" )
 				screen.show( "CityNameText" )
+
+				ww2ShowRadiation( screen, pHeadSelectedCity )
 
 				if ( (iFoodDifference != 0) or not (pHeadSelectedCity.isFoodProduction() ) ):
 					if (iFoodDifference > 0):
