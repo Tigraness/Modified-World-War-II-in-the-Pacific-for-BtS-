@@ -775,3 +775,14 @@ WW2_TUNDRA_BUILD_TIME_PERCENT = 200
 WW2_AI_JUNGLE_MIN_WORKERS = 4
 WW2_AI_JUNGLE_MAX_JOBS = 1
 WW2_AI_JUNGLE_MAX_GAP = 3
+
+# WWII in the Pacific+ (Tigranes, build 32): radiation. Percent of full health that every unit with strength in a city with fallout loses each turn
+WW2_RADIATION_DAMAGE = 10
+
+# WWII in the Pacific+ (Tigranes, build 32): radiation, computer nations: worker units sent to clear one city; percent of health a unit has lost when it leaves; defenders that always stay
+WW2_AI_RADIATION_WORKERS = 3
+WW2_AI_RADIATION_LEAVE_DAMAGE = 30
+WW2_AI_RADIATION_KEEP_DEFENDERS = 2
+
+# WWII in the Pacific+ (Tigranes, build 32): 1 = a computer nation with a radioactive city drops its research and goes straight for Fission, which workers need to clear the fallout. 0 switches it off.
+WW2_AI_FISSION_EMERGENCY = 1
