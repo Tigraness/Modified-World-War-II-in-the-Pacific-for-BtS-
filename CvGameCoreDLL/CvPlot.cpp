@@ -804,7 +804,9 @@ void CvPlot::verifyUnitValidPlot()
 				{
 					if (!(pLoopUnit->isCombat()))
 					{
-						if (!isValidDomainForLocation(*pLoopUnit) || !(pLoopUnit->canEnterArea(getTeam(), area())))
+						// build 32: MacArthur needs no open borders to govern Japan from an Ally's Tokyo (China's, say)
+						if ((!isValidDomainForLocation(*pLoopUnit) || !(pLoopUnit->canEnterArea(getTeam(), area())))
+							&& !(isWW2MacArthurInTokyo(pLoopUnit) && isWW2MacArthurTokyoHolder(getPlotCity())))
 						{
 							if (!pLoopUnit->jumpToNearestValidPlot())
 							{
@@ -844,7 +846,7 @@ void CvPlot::verifyUnitValidPlot()
 						{
 							if (isVisibleEnemyUnit(pLoopUnit))
 							{
-								if (!(pLoopUnit->isInvisible(getTeam(), false)))
+								if (!(pLoopUnit->isInvisible(getTeam(), false)) && !isWW2MacArthurOccupier(pLoopUnit)) // build 32
 								{
 									if (!pLoopUnit->jumpToNearestValidPlot())
 									{

@@ -433,6 +433,16 @@
 		<DefineName>WW2_AI_NUKE_SHIP_SIZE</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): computer nations do not drop an atomic bomb on a city smaller than this (2 = never on size 1, where a bomb kills nobody), unless they see Japanese carriers or battleships in its port on the home islands or it holds a stack of WW2_AI_NUKE_STACK_UNITS. 0 = any size. -->
+	<Define>
+		<DefineName>WW2_AI_NUKE_MIN_CITY_SIZE</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): tactical strike. A computer nation's atomic bomb goes first for the biggest enemy stack it can see in range with this many armed units or more (land units, ships and planes; not workers, not cargo aboard ships), in a city, in the open or at sea. 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_NUKE_STACK_UNITS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_NUCLEAR_URANIUM</DefineName>
 		<DefineTextVal>165,82</DefineTextVal>
@@ -1574,6 +1584,11 @@
 		<DefineName>WW2_AI_MACARTHUR_TF_RANGE</DefineName>
 		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
+	<!-- build 32 (Tigran, 23 Dec 2026: "make him occasionally load into transports and be part of task forces. Even with risk of death"): percent chance each turn, while such a task force forms in any port of his team, that the AI's MacArthur flies there and boards it (0 = never flies out). A task force forms for about 3 to 10 turns. -->
+	<Define>
+		<DefineName>WW2_AI_MACARTHUR_TF_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_MACARTHUR_ANARCHY</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
@@ -1593,6 +1608,11 @@
 	<Define>
 		<DefineName>WW2_MACARTHUR_MANILA</DefineName>
 		<DefineTextVal>49,55</DefineTextVal>
+	</Define>
+	<!-- build 32 (Tigran, 23 Dec 2026): Tokyo's tile. MacArthur moves there once any Ally but the Soviet Union holds it, or Japan accepts the surrender. -->
+	<Define>
+		<DefineName>WW2_MACARTHUR_TOKYO</DefineName>
+		<DefineTextVal>66,78</DefineTextVal>
 	</Define>
 	<!-- WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its
 	     odds are at least this many percent. -->

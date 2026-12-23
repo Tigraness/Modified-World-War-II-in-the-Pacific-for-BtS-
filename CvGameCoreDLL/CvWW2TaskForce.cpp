@@ -309,8 +309,9 @@ struct WW2TaskForceCount
 	int iCapacity;		// land cargo room of its transports
 	int iFighters;		// interceptors aboard its carriers
 	int iPlanes;		// all planes aboard its carriers
+	int iMacArthur;		// build 32: 1 with MacArthur aboard (his place is not in iCapacity)
 	std::vector<std::pair<int, int> > aiPlaneTypes; // build 26: (unit type, number) of the planes aboard, for the log
-	WW2TaskForceCount() : iTroops(0), iCapacity(0), iFighters(0), iPlanes(0)
+	WW2TaskForceCount() : iTroops(0), iCapacity(0), iFighters(0), iPlanes(0), iMacArthur(0)
 
 	{
 		for (int i = 0; i < NUM_WW2SHIP_CLASSES; i++)
@@ -349,6 +350,7 @@ static void ww2CountTaskForce(const CvPlayerAI& kPlayer, const CvWW2TaskForce& k
 			{
 				kCount.iCapacity--;
 				kCount.iTroops--;
+				kCount.iMacArthur = 1;
 			}
 		}
 		else if (iClass == WW2SHIP_CARRIER && pUnit->hasCargo())
@@ -1362,8 +1364,8 @@ static int ww2TokyoPlot(const CvPlayerAI& kPlayer)
 static int ww2TokyoTroops(const CvPlayerAI& kPlayer, const WW2TaskForceCount& kCount)
 {
 	int iTransports = kCount.aiClass[WW2SHIP_TRANSPORT];
-	int iPerShip = (iTransports > 0) ? std::max(1, kCount.iCapacity / iTransports) : 1;
-	return std::min(ww2Define("WW2_AI_TF_TOKYO_TROOPS", 10), kPlayer.AI_ww2TaskForceTransports() * iPerShip);
+	int iPerShip = (iTransports > 0) ? std::max(1, (kCount.iCapacity + kCount.iMacArthur) / iTransports) : 1; // build 32: MacArthur takes one place
+	return std::min(ww2Define("WW2_AI_TF_TOKYO_TROOPS", 10), kPlayer.AI_ww2TaskForceTransports() * iPerShip - kCount.iMacArthur);
 }
 
 // build 32 (Tigran, 23 Dec 2026: "Guadalcanal must be actually the very first Task Force target"): the place of a city in
@@ -2076,6 +2078,8 @@ static int ww2BoardingValue(const CvUnit* pUnit)
 }
 
 // load landing troops standing in the staging port onto the task force's transports there: Marines first
+static void ww2MacArthurJoins(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF);	// build 32, both further down
+static void ww2MacArthurAshore(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvCity* pCity);
 static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 {
 	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
@@ -4318,6 +4322,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				{
 					ww2Recruit(*this, kTF); // build 25: the Kido Butai takes no other ships
 				}
+				ww2MacArthurJoins(*this, kTF); // build 32: before the troops, so that he finds a place
 				ww2LoadTroops(*this, kTF);
 				ww2BringFighters(*this, kTF);
 				ww2LoadFighters(*this, kTF);
@@ -4692,6 +4697,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 							szText.Format("%s now held by %S without a landing by this task force (surrender, trade or another stack), %d defenders in it", ww2CityText(pTarget).GetCString(), GET_PLAYER(pTargetCity->getOwnerINLINE()).getCivilizationShortDescription(), iDefenders);
 						}
 						AI_ww2TaskForceLog(kTF, szText);
+						ww2MacArthurAshore(*this, kTF, pTargetCity); // build 32: before it takes its next target
 					}
 					else
 					{
@@ -7223,7 +7229,105 @@ int CvPlayerAI::AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore)
 	{
 		return 1;
 	}
-	return (pTF != NULL && pTF->iState == WW2TF_FORMING && ww2MacArthurTaskForceOK(*this, *pTF)) ? 1 : 0;
+	// build 32: he also stays aboard for the turn or two in which it looks for a new target
+	return (pTF != NULL && pTF->iState == WW2TF_FORMING && (pTF->iTargetPlot < 0 || ww2MacArthurTaskForceOK(*this, *pTF))) ? 1 : 0;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026: "make him occasionally load into transports and be part of
+// task forces. Even with risk of death"). In the logged games of builds 30 to 32 he never boarded once: US task forces
+// form at Wake, Johnston, Tarawa or Kwajalein, islands he could not walk to from Brisbane, San Francisco or Manila,
+// and their transports were full of troops. Now, each turn a strong task force forms (ww2MacArthurTaskForceOK), he
+// has a WW2_AI_MACARTHUR_TF_CHANCE percent chance to fly out to its port and go aboard; with no place free the
+// weakest troop stays behind in the port. Not once he governs Japan, and not to a port with enemies within 2 tiles.
+// Computer America only. Cost: a die roll and the task force's transports, on a turn it forms; no path search.
+// ------------------------------------------------------------------------------------------------------------------
+static void ww2MacArthurJoins(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
+{
+	if (!ww2MacArthurTaskForceOK(kPlayer, kTF))
+	{
+		return;
+	}
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac == NULL || pMac->getOwnerINLINE() != kPlayer.getID() || pMac->isCargo() || pMac->isCombat() || isWW2MacArthurInTokyo(pMac))
+	{
+		return;
+	}
+	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot); // a city of his team (ww2MacArthurTaskForceOK)
+	CvUnit* pShip = NULL;
+	CvUnit* pStays = NULL; // the weakest troop, and its ship, when every transport is full
+	CvUnit* pFullShip = NULL;
+	for (size_t i = 0; i < kTF.aiMembers.size() && pShip == NULL; i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit == NULL || pUnit->plot() != pStaging || ww2ShipClass(pUnit) != WW2SHIP_TRANSPORT)
+		{
+			continue;
+		}
+		if (pUnit->cargoSpaceAvailable(pMac->getSpecialUnitType(), DOMAIN_LAND) > 0)
+		{
+			pShip = pUnit;
+			continue;
+		}
+		std::vector<CvUnit*> aCargo;
+		pUnit->getCargoUnits(aCargo);
+		for (size_t j = 0; j < aCargo.size(); j++)
+		{
+			if (aCargo[j]->getDomainType() == DOMAIN_LAND && (pStays == NULL || ww2BoardingValue(aCargo[j]) < ww2BoardingValue(pStays)))
+			{
+				pStays = aCargo[j];
+				pFullShip = pUnit;
+			}
+		}
+	}
+	if (pShip == NULL && pStays == NULL)
+	{
+		return;
+	}
+	if (kPlayer.AI_getPlotDanger(pStaging, 2, false) > 0)
+	{
+		return;
+	}
+	if (GC.getGameINLINE().getSorenRandNum(100, "WW2 MacArthur joins a task force") >= ww2Define("WW2_AI_MACARTHUR_TF_CHANCE", 10))
+	{
+		return;
+	}
+	CvString szFrom = ww2CityText(pMac->plot());
+	CvString szStays;
+	if (pShip == NULL)
+	{
+		pShip = pFullShip;
+		szStays.Format(", %S stays behind", pStays->getName().GetCString());
+		pStays->setTransportUnit(NULL);
+	}
+	if (pMac->plot() != pStaging)
+	{
+		doWW2MacArthurMoveTo(pMac, pStaging->getPlotCity());
+	}
+	pMac->setTransportUnit(pShip);
+	if (pMac->getTransportUnit() == pShip)
+	{
+		CvPlot* pTarget = ww2Plot(kTF.iTargetPlot);
+		logWW2MacArthur(CvString::format("AI: MacArthur from %s boards %S in %s to sail with its task force for %s%s", szFrom.GetCString(),
+			pShip->getName().GetCString(), ww2CityText(pStaging).GetCString(), ww2CityText(pTarget).GetCString(), szStays.GetCString()));
+		kPlayer.AI_ww2TaskForceLog(kTF, "MacArthur is aboard");
+	}
+}
+
+// his task force's target is in his side's hands: he goes ashore into it, if his ship is next to it and it has a
+// defender. Done here because the task force picks its next target now and may sail on before he moves.
+static void ww2MacArthurAshore(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvCity* pCity)
+{
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac == NULL || kPlayer.isHuman() || pMac->getOwnerINLINE() != kPlayer.getID() || !pMac->isCargo() || pMac->isCombat()
+		|| kPlayer.AI_ww2TaskForceAt(kPlayer.AI_ww2TaskForceIndex(pMac->getTransportUnit())) != &kTF
+		|| stepDistance(pMac->getX_INLINE(), pMac->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) != 1
+		|| pCity->plot()->getNumDefenders(pCity->getOwnerINLINE()) <= 0)
+	{
+		return;
+	}
+	logWW2MacArthur(CvString::format("AI: MacArthur goes ashore from his task force into %s", ww2CityText(pCity->plot()).GetCString()));
+	doWW2MacArthurMoveTo(pMac, pCity);
 }
 
 // ------------------------------------------------------------------------------------------------------------------

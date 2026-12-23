@@ -4923,6 +4923,8 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 
 	if ((getWinner() != eNewWinner) || (getVictory() != eNewVictory))
 	{
+		doWW2MacArthurTokyo(); // build 32: before the game ends, so that the final save and the event log have it
+
 		m_eWinner = eNewWinner;
 		m_eVictory = eNewVictory;
 
@@ -5890,6 +5892,9 @@ void CvGame::doTurn()
 
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (uranium mine, log)
 	doWW2NuclearProgram();
+
+	// WWII in the Pacific+ (Tigranes, build 32): MacArthur goes to Tokyo once an Ally holds it (not the Soviets)
+	doWW2MacArthurTokyo();
 
 	// WWII in the Pacific+ (Tigranes, build 17): one map pass after a load, see doWW2ClaimOwnerPass
 	if (m_bWW2ClaimPassPending)

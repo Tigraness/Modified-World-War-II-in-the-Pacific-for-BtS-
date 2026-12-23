@@ -281,6 +281,12 @@ int getWW2MacArthurTrainingBonus(const CvCity* pCity, UnitTypes eUnit);
 bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller);
 void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner);
 bool isWW2MacArthurWLTK(const CvCity* pCity);
+// build 32: MacArthur goes to Tokyo and governs occupied Japan; the AI's joins task forces
+bool isWW2MacArthurInTokyo(const CvUnit* pUnit);
+bool isWW2MacArthurTokyoHolder(const CvCity* pTokyo);
+bool isWW2MacArthurOccupier(const CvUnit* pUnit);
+void doWW2MacArthurTokyo();
+void doWW2MacArthurMoveTo(CvUnit* pMac, CvCity* pCity);
 // build 30: the Doolittle raid, see CvGameCoreUtils.cpp
 bool getWW2DefinePlot(const char* szDefine, int& iX, int& iY);
 UnitTypes getWW2DoolittleType();

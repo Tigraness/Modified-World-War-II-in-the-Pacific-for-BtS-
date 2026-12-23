@@ -770,6 +770,8 @@ void logWW2ParanoidSpy(PlayerTypes eSpy, PlayerTypes eTarget, int iTech, int iCo
 /* - Manila (WW2_MACARTHUR_MANILA) retaken from the enemy by his team: once a game he is moved there, every American  */
 /*   city has We Love the King for WW2_MACARTHUR_WLTK_TURNS (3) turns, and America gets the old Philippines reward    */
 /*   choice (EVENTTRIGGER_RETURN_TO_PHILIPPINES_DONE). If he is dead, only the reward choice.                         */
+/* - Tokyo (build 32, WW2_MACARTHUR_TOKYO): once an Ally holds it, not the Soviets, or Japan surrenders, he is moved   */
+/*   there from wherever he is, once a game, with a popup: Supreme Commander in occupied Japan (doWW2MacArthurTokyo). */
 /* Every event goes to Logs/WW2_MacArthur.log. Game script data tags keep the once-only facts across saves.           */
 /* Cost: one cached unit lookup per check (a scan of all units at most once a turn while he is gone); no path search  */
 /* except his own AI's one path a turn when he is out of a city. No loops: each step runs once per event.            */
@@ -955,7 +957,7 @@ int getWW2MacArthurTrainingBonus(const CvCity* pCity, UnitTypes eUnit)
 }
 
 // moves him to pCity's tile, off any ship, in a group of his own, with full health and no moves left
-static void ww2MacArthurMoveTo(CvUnit* pMac, CvCity* pCity)
+void doWW2MacArthurMoveTo(CvUnit* pMac, CvCity* pCity)
 {
 	if (pMac->getTransportUnit() != NULL)
 	{
@@ -1080,7 +1082,7 @@ bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller)
 	s_bBusy = true;
 	logWW2MacArthur(CvString::format("killed in the field at (%d,%d) by player %d: moves to %S (%d,%d)", pMac->getX_INLINE(), pMac->getY_INLINE(), (int)eKiller,
 		pHaven->getName().GetCString(), pHaven->getX_INLINE(), pHaven->getY_INLINE()));
-	ww2MacArthurMoveTo(pMac, pHaven);
+	doWW2MacArthurMoveTo(pMac, pHaven);
 	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_ESCAPES", pHaven->getNameKey()), "AS2D_POSITIVE_DINK", pHaven->getX_INLINE(), pHaven->getY_INLINE(), false);
 	s_bBusy = false;
 	return true;
@@ -1110,7 +1112,12 @@ void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner)
 	int iTurn = GC.getGameINLINE().getGameTurn();
 	GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + "<WW2_MAC_RETURNED>");
 	CvUnit* pMac = getWW2MacArthur();
-	if (pMac != NULL && pMac->getOwnerINLINE() == eUS)
+	if (isWW2MacArthurInTokyo(pMac)) // build 32: he governs Japan by now and stays there
+	{
+		logWW2MacArthur(CvString::format("Manila retaken by player %d from player %d: MacArthur stays in Tokyo, reward choice only", (int)pCity->getOwnerINLINE(), (int)eOldOwner));
+		ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MANILA_LIBERATED"), "AS2D_POSITIVE_DINK", iX, iY, false);
+	}
+	else if (pMac != NULL && pMac->getOwnerINLINE() == eUS)
 	{
 		int iTurns = std::max(1, GC.getDefineINT("WW2_MACARTHUR_WLTK_TURNS"));
 		GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + CvString::format("<WW2_MAC_WLTK=%d>", iTurn + iTurns - 1).GetCString());
@@ -1118,7 +1125,7 @@ void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner)
 			(int)pCity->getOwnerINLINE(), (int)eOldOwner, pMac->getX_INLINE(), pMac->getY_INLINE(), iTurn + iTurns - 1));
 		if (!pMac->atPlot(pCity->plot()))
 		{
-			ww2MacArthurMoveTo(pMac, pCity);
+			doWW2MacArthurMoveTo(pMac, pCity);
 		}
 		int iLoop;
 		for (CvCity* pLoopCity = GET_PLAYER(eUS).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eUS).nextCity(&iLoop))
@@ -1138,6 +1145,89 @@ void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner)
 		GET_PLAYER(eUS).trigger(eDone);
 		logWW2MacArthur(CvString::format("Philippines reward choice offered to player %d (%s)", (int)eUS, GET_PLAYER(eUS).isTriggerFired(eDone) ? "fired" : "not fired"));
 	}
+}
+
+// WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026: "Relocate him to Tokyo from wherever and add a message
+// about him practically ruling Japan for next 5 years"). <WW2_MAC_TOKYO=turn> in the game script data: he went to Tokyo.
+// <WW2_JAPAN_SURRENDERED=turn>, written by applyJapaneseSurrender (Python): Japan accepted the surrender.
+static bool ww2IsTokyoPlot(const CvPlot* pPlot)
+{
+	int iX, iY;
+	return (pPlot != NULL && getWW2DefinePlot("WW2_MACARTHUR_TOKYO", iX, iY) && pPlot->getX_INLINE() == iX && pPlot->getY_INLINE() == iY);
+}
+
+// he has taken up his post in Tokyo and is still there (the AI's does not leave)
+bool isWW2MacArthurInTokyo(const CvUnit* pUnit)
+{
+	return (pUnit != NULL && pUnit->getUnitType() == getWW2MacArthurType() && ww2IsTokyoPlot(pUnit->plot()) && getWW2GameTagValue("<WW2_MAC_TOKYO=") >= 0);
+}
+
+// Tigran, 23 Dec 2026, when the Commonwealth had taken it: "Still his victory! Other than Soviets there, its an American
+// victory. Send him there to claim it as supreme Allied commander". So any nation but Japan, the Soviet Union and those
+// at war with America (Siam, the barbarians); the city stays with whoever took it.
+bool isWW2MacArthurTokyoHolder(const CvCity* pTokyo)
+{
+	PlayerTypes eUS = getWW2AmericaPlayer();
+	if (pTokyo == NULL || eUS == NO_PLAYER || pTokyo->getOwnerINLINE() == (PlayerTypes)0)
+	{
+		return false;
+	}
+	static int s_iSoviets = -2;
+	if (s_iSoviets == -2)
+	{
+		s_iSoviets = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+	}
+	return ((int)GET_PLAYER(pTokyo->getOwnerINLINE()).getCivilizationType() != s_iSoviets && !atWar(pTokyo->getTeam(), GET_PLAYER(eUS).getTeam()));
+}
+
+// after the surrender Tokyo is still a Japanese city and, for a player who goes on with "one more turn", the nations are
+// still at war. He lives there among the Japanese units, like a spy does: neither side pushes the other out of the city.
+bool isWW2MacArthurOccupier(const CvUnit* pUnit)
+{
+	return (pUnit != NULL && pUnit->getUnitType() == getWW2MacArthurType() && isWW2MacArthurInTokyo(pUnit) && getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") >= 0);
+}
+
+// Called once a turn (CvGame::doTurn) and when a nation wins (CvGame::setWinner). Once a game: when an Ally other
+// than the Soviets holds Tokyo, or Japan surrendered and still has it, he is moved there with a popup.
+// Not when he is dead. Cost: one tile and one script data lookup a turn, no loop.
+void doWW2MacArthurTokyo()
+{
+	int iX, iY;
+	if (!getWW2DefinePlot("WW2_MACARTHUR_TOKYO", iX, iY))
+	{
+		return;
+	}
+	CvCity* pTokyo = GC.getMapINLINE().plotINLINE(iX, iY)->getPlotCity();
+	PlayerTypes eUS = getWW2AmericaPlayer();
+	if (pTokyo == NULL || eUS == NO_PLAYER || !GET_PLAYER(eUS).isAlive())
+	{
+		return;
+	}
+	bool bHeld = isWW2MacArthurTokyoHolder(pTokyo);
+	if (!bHeld && (pTokyo->getOwnerINLINE() != (PlayerTypes)0 || getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") < 0))
+	{
+		return;
+	}
+	if (getWW2GameTagValue("<WW2_MAC_TOKYO=") >= 0)
+	{
+		return;
+	}
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac == NULL || pMac->getOwnerINLINE() != eUS || pMac->isCombat())
+	{
+		return;
+	}
+	// the tag first: it is what lets him share the city with Japanese units
+	GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + CvString::format("<WW2_MAC_TOKYO=%d>", GC.getGameINLINE().getGameTurn()).GetCString());
+	logWW2MacArthur(CvString::format("TOKYO: MacArthur moves from (%d,%d) to Tokyo (%d,%d), %s", pMac->getX_INLINE(), pMac->getY_INLINE(), iX, iY,
+		bHeld ? CvString::format("held by player %d", (int)pTokyo->getOwnerINLINE()).GetCString() : "Japan has surrendered"));
+	if (!pMac->atPlot(pTokyo->plot()))
+	{
+		doWW2MacArthurMoveTo(pMac, pTokyo);
+	}
+	CvWString szText = gDLL->getText("TXT_KEY_WW2_MACARTHUR_TOKYO");
+	ww2MacArthurTellAll(szText, "AS2D_POSITIVE_DINK", iX, iY, true);
+	GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, eUS, szText, iX, iY, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 }
 
 bool isWW2MacArthurWLTK(const CvCity* pCity)

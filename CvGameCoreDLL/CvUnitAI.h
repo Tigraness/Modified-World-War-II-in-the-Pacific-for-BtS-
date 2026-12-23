@@ -164,6 +164,7 @@ protected:
 	bool AI_ww2MidgetCarrierRaid(); // WWII in the Pacific+ (build 29): an AI submarine with a Ko-hyoteki aboard raids within 4 tiles
 	bool AI_ww2CounterBattery(); // WWII in the Pacific+ (build 28): AI guns in this group fire on enemy guns next to them
 	bool AI_ww2NukeForwardBase(bool bHomeOnly); // WWII in the Pacific+ (build 29): an AI America atomic bomb with no target picks a forward base
+	bool AI_ww2NukeBigStack(); // build 32: an AI atomic bomb goes for a stack of WW2_AI_NUKE_STACK_UNITS or more
 	int AI_ww2NukeHomeIslands(); // build 30: 1 dropped on the home islands, 2 holds for them, 0 stock rules
 	bool AI_ww2OpeningDraftee(); // WWII in the Pacific+ (build 25): AI Japan's opening draftees
 	bool AI_ww2StormActive() const; // WWII in the Pacific+ (build 32): the AI USSR at war with Japan attacks without stopping

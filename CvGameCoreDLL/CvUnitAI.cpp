@@ -5191,6 +5191,13 @@ void CvUnitAI::AI_ICBMMove()
 //		}
 //	}
 	
+	// build 32 (Tigran, 23 Dec 2026: tactical strikes on "stacks 25+ wherever they are"): before any city, and also while
+	// the bomb is held for the home islands
+	if (airRange() > 0 && AI_ww2NukeBigStack())
+	{
+		return;
+	}
+
 	// build 30 (Tigran: "Weight home islands"): an AI America bomb goes for Japan's home islands first, and is held
 	// for them (no drop elsewhere) for its first WW2_AI_NUKE_HOLD_TURNS turns
 	int iWW2Home = (airRange() > 0) ? AI_ww2NukeHomeIslands() : 0;
@@ -5298,6 +5305,87 @@ static CvArea* ww2NukeHomeArea()
 // build 31: the big Japanese ships seen in a port, as city size (CvWW2TaskForce.cpp)
 extern int ww2NukeShipValue(const CvPlot* pPlot, TeamTypes eTeam);
 
+// WWII in the Pacific+ (Tigranes, build 32). In the 22 Dec 2026 night game four of the 18 US bombs fell on Hakodate and
+// Kushiro when both were already down to size 1: a bomb never takes the last citizen, so they did next to nothing. A city
+// smaller than WW2_AI_NUKE_MIN_CITY_SIZE (2) is no longer a target for the AI, unless eTeam sees Japanese carriers or
+// battleships in its port on the home islands (build 31 rule), or it holds a big stack (AI_ww2NukeBigStack).
+static bool ww2NukeCityTooSmall(const CvCity* pCity, TeamTypes eTeam)
+{
+	static int s_iMinSize = -1;
+	if (s_iMinSize < 0)
+	{
+		s_iMinSize = std::max(0, GC.getDefineINT("WW2_AI_NUKE_MIN_CITY_SIZE"));
+	}
+	if (pCity->getPopulation() >= s_iMinSize)
+	{
+		return false;
+	}
+	return (pCity->area() != ww2NukeHomeArea() || ww2NukeShipValue(pCity->plot(), eTeam) <= 0);
+}
+
+// WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026: "authorize strikes against stacks 25+ wherever they are,
+// as tactical nuke strike"). Any AI atomic bomb drops on the biggest enemy stack in range with WW2_AI_NUKE_STACK_UNITS (25)
+// or more units: in a city of any size, in the open or at sea (so a fleet that big is a target too, the one exception to
+// "no bombs on fleets outside the home islands"). It comes before every city, because a stack moves on and a city does not.
+// Counted: land units, ships and planes with a strength that the team sees on a tile it sees now. Not counted: workers and
+// other unarmed units, and cargo aboard ships, which nobody can see. The bomb hits one tile, so its own troops next to the
+// stack are safe. canNukeAt still refuses a tile that belongs to, or holds units of, a nation it is not at war with.
+// Cost: one pass over the tiles in range, only for a bomb; almost all of them fail the first two tests. One mission, no loop.
+bool CvUnitAI::AI_ww2NukeBigStack()
+{
+	static int s_iMinUnits = -1;
+	if (s_iMinUnits < 0)
+	{
+		s_iMinUnits = std::max(0, GC.getDefineINT("WW2_AI_NUKE_STACK_UNITS"));
+	}
+	if (s_iMinUnits == 0)
+	{
+		return false;
+	}
+	CvPlot* pBestPlot = NULL;
+	int iBestCount = s_iMinUnits - 1;
+	const int iRange = airRange();
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->getNumUnits() <= iBestCount || !pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			int iCount = 0;
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && isEnemy(pLoopUnit->getTeam()) && (pLoopUnit->canFight() || pLoopUnit->airBaseCombatStr() > 0)
+					&& !pLoopUnit->isNukeImmune() && !pLoopUnit->isInvisible(getTeam(), false))
+				{
+					iCount++;
+				}
+			}
+			if (iCount > iBestCount && canNukeAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				iBestCount = iCount;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+	CvString szLine;
+	szLine.Format("turn %d: atomic bomb %d at %d,%d tactical strike on a stack of %d units at %d,%d (%s)\n", GC.getGameINLINE().getGameTurn(), getID(),
+		getX_INLINE(), getY_INLINE(), iBestCount, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(),
+		pBestPlot->isCity() ? "city" : (pBestPlot->isWater() ? "sea" : "open land"));
+	gDLL->logMsg("WW2_Nuclear.log", szLine);
+	getGroup()->pushMission(MISSION_NUKE, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	return true;
+}
+
 // WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026: "Weight home islands"). In game 3 the four US bombs went to
 // Addu, the safe base in reach of the big conquered cities of Southeast Asia, and fell on Palembang, Rangoon and
 // Phuket. Now, for AI America's bombs (the nuclear program player) while an enemy city stands on the home islands:
@@ -5333,7 +5421,7 @@ int CvUnitAI::AI_ww2NukeHomeIslands()
 		}
 		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
 		{
-			if (pCity->area() != pHome)
+			if (pCity->area() != pHome || ww2NukeCityTooSmall(pCity, getTeam())) // build 32: nor hold a bomb for a size 1 city
 			{
 				continue;
 			}
@@ -5402,7 +5490,7 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
 		{
 			bool bHome = (pHomeArea != NULL && pCity->area() == pHomeArea);
-			if (bHomeOnly && !bHome)
+			if ((bHomeOnly && !bHome) || ww2NukeCityTooSmall(pCity, getTeam())) // build 32: no base is chosen for a size 1 city
 			{
 				continue;
 			}
@@ -5725,6 +5813,11 @@ void CvUnitAI::AI_ww2MacArthurMove()
 	if (getGroup()->getNumUnits() > 1)
 	{
 		joinGroup(NULL);
+	}
+	if (isWW2MacArthurInTokyo(this)) // build 32: he governs occupied Japan
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
 	}
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	if (isCargo())
@@ -19053,6 +19146,10 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 			
 			if (pLoopPlot != NULL)
 			{
+				if (pLoopPlot->isCity() && ww2NukeCityTooSmall(pLoopPlot->getPlotCity(), getTeam())) // build 32
+				{
+					continue;
+				}
 				if (canNukeAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 				{
 					int iValue = -99;

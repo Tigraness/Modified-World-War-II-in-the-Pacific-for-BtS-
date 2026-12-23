@@ -8159,6 +8159,8 @@ def applyJapaneseSurrender(argsList):
 	for (szName, bPass, szDetail) in WW2Surrender.surrenderChecks(False):
 		print("PY:WW2 surrender condition: %s: %s (%s)" % (szName, bPass, szDetail))
 
+	# Build 32 (Tigran, 23 Dec 2026): with this tag setWinner moves MacArthur to Tokyo (CvGameCoreUtils doWW2MacArthurTokyo)
+	WW2Surrender.setTag("<WW2_JAPAN_SURRENDERED=", gc.getGame().getGameTurn())
 	gc.getGame().setWinner(1, 3)
 
 
