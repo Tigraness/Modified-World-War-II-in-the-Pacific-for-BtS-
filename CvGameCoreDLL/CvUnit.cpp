@@ -147,6 +147,83 @@ void logWW2Fukkaku(const CvUnit* pUnit, const char* szWhat)
 	gDLL->logMsg("WW2_Fukkaku.log", szLine);
 }
 
+// WWII in the Pacific+ (build 32; Tigran, 22 Dec 2026: "Would be nice to log total worker deaths and captures"):
+// Logs/WW2_Workers.log, one line per worker lost and, when they change, one line of running totals per nation. Log
+// only: nothing in the game reads it. "Worker" is any land unit that can work (Laborers, Coolies, Seabees, POWs).
+enum WW2WorkerLossTypes { WW2_WORKER_MALARIA, WW2_WORKER_CAPTURED, WW2_WORKER_DISBANDED, WW2_WORKER_KILLED, WW2_WORKER_LOST, NUM_WW2_WORKER_LOSS };
+static int s_aiWW2WorkerLoss[MAX_PLAYERS][NUM_WW2_WORKER_LOSS];
+static int s_aiWW2WorkerTaken[MAX_PLAYERS];
+static bool s_abWW2WorkerChanged[MAX_PLAYERS];
+static int s_iWW2WorkerTurn = -1;
+// kill(true) only marks a unit; it is removed later, by a second kill that no longer knows why. The reason waits here,
+// by owner and unit. "" = write no line (the unit was only changed into another type, or was a capture thrown away).
+static std::map<std::pair<int, int>, std::pair<int, CvString> > s_mapWW2WorkerReason;
+
+static bool isWW2WorkerUnit(const CvUnit* pUnit)
+{
+	return (pUnit->getUnitInfo().getWorkRate() > 0 && pUnit->getDomainType() == DOMAIN_LAND);
+}
+
+static CvString getWW2WorkerPlayer(PlayerTypes ePlayer)
+{
+	const char* szCiv = GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getType();
+	if (strncmp(szCiv, "CIVILIZATION_", 13) == 0)
+	{
+		szCiv += 13;
+	}
+	return CvString::format("player %d %s", (int)ePlayer, szCiv);
+}
+
+static void noteWW2WorkerReason(const CvUnit* pUnit, int iKind, const CvString& szReason)
+{
+	std::pair<int, int> kKey((int)pUnit->getOwnerINLINE(), pUnit->getID());
+	if (s_mapWW2WorkerReason.find(kKey) == s_mapWW2WorkerReason.end()) // the first reason is the real one
+	{
+		s_mapWW2WorkerReason[kKey] = std::make_pair(iKind, szReason);
+	}
+}
+
+static void logWW2WorkerLoss(PlayerTypes eOwner, PlayerTypes eCaptor, int iKind, const CvString& szUnit, const CvString& szReason)
+{
+	static const char* aszKind[NUM_WW2_WORKER_LOSS] = { "malaria", "captured", "captured and disbanded", "killed", "lost" };
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn < s_iWW2WorkerTurn) // another game was started or an older save loaded: count from zero
+	{
+		memset(s_aiWW2WorkerLoss, 0, sizeof(s_aiWW2WorkerLoss));
+		memset(s_aiWW2WorkerTaken, 0, sizeof(s_aiWW2WorkerTaken));
+		memset(s_abWW2WorkerChanged, 0, sizeof(s_abWW2WorkerChanged));
+	}
+	s_iWW2WorkerTurn = iTurn;
+	s_aiWW2WorkerLoss[eOwner][iKind]++;
+	s_abWW2WorkerChanged[eOwner] = true;
+	if (eCaptor != NO_PLAYER)
+	{
+		s_aiWW2WorkerTaken[eCaptor]++;
+		s_abWW2WorkerChanged[eCaptor] = true;
+	}
+	CvString szLine;
+	szLine.Format("turn %d | %s | %s | %s | %s\n", iTurn, aszKind[iKind], getWW2WorkerPlayer(eOwner).GetCString(), szUnit.GetCString(), szReason.GetCString());
+	gDLL->logMsg("WW2_Workers.log", szLine);
+}
+
+// called once a turn by CvGame::doTurn
+void ww2FlushWorkerTotals()
+{
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (s_abWW2WorkerChanged[iI])
+		{
+			s_abWW2WorkerChanged[iI] = false;
+			CvString szLine;
+			szLine.Format("turn %d | totals | %s | malaria %d | captured %d | captured and disbanded %d | killed %d | lost %d | took %d\n",
+				GC.getGameINLINE().getGameTurn(), getWW2WorkerPlayer((PlayerTypes)iI).GetCString(), s_aiWW2WorkerLoss[iI][WW2_WORKER_MALARIA],
+				s_aiWW2WorkerLoss[iI][WW2_WORKER_CAPTURED], s_aiWW2WorkerLoss[iI][WW2_WORKER_DISBANDED], s_aiWW2WorkerLoss[iI][WW2_WORKER_KILLED],
+				s_aiWW2WorkerLoss[iI][WW2_WORKER_LOST], s_aiWW2WorkerTaken[iI]);
+			gDLL->logMsg("WW2_Workers.log", szLine);
+		}
+	}
+}
+
 // WW2 build 29 (Tigran): bombardment kills only broken units in the open. "Open" depends on who fires:
 // - a city without Fortifications is open to every bombardment (planes, artillery, ships, opportunity fire);
 // - a city with Fortifications is open to planes only; a city with a Bunker is not open at all;
@@ -1004,6 +1081,10 @@ void CvUnit::convert(CvUnit* pUnit)
 
 	noteWW2PlagueUnitConverted(pUnit, this); // WW2 build 30: an upgraded Yozakura or I-400 is still THAT unit for PX Sakusen
 
+	if (isWW2WorkerUnit(pUnit)) // build 32: WW2_Workers.log, not a loss
+	{
+		noteWW2WorkerReason(pUnit, WW2_WORKER_LOST, "");
+	}
 	pUnit->kill(true);
 }
 
@@ -1085,6 +1166,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
 				}
 			}
+		}
+	}
+
+	if (bDelay && isWW2WorkerUnit(this)) // build 32: WW2_Workers.log
+	{
+		if (ePlayer != NO_PLAYER)
+		{
+			noteWW2WorkerReason(this, WW2_WORKER_KILLED, "by " + getWW2WorkerPlayer(ePlayer));
 		}
 	}
 
@@ -1171,6 +1260,30 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	eCapturingPlayer = getCapturingPlayer();
 	eCaptureUnitType = ((eCapturingPlayer != NO_PLAYER) ? getCaptureUnitType(GET_PLAYER(eCapturingPlayer).getCivilizationType()) : NO_UNIT);
 
+	// build 32: WW2_Workers.log; what is needed is kept here, because the unit is gone when the line is written
+	bool bWW2Worker = isWW2WorkerUnit(this);
+	bool bWW2Taken = false;
+	int iWW2Kind = WW2_WORKER_LOST;
+	CvString szWW2Unit;
+	CvString szWW2Reason = "no killer (disbanded, used up, or its nation gone)";
+	if (bWW2Worker)
+	{
+		szWW2Unit.Format("%s \"%S\" at %d,%d", m_pUnitInfo->getType(), getName().GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		if (ePlayer != NO_PLAYER)
+		{
+			iWW2Kind = WW2_WORKER_KILLED;
+			szWW2Reason = "by " + getWW2WorkerPlayer(ePlayer);
+		}
+		std::map<std::pair<int, int>, std::pair<int, CvString> >::iterator itWW2 = s_mapWW2WorkerReason.find(std::make_pair((int)eOwner, getID()));
+		if (itWW2 != s_mapWW2WorkerReason.end())
+		{
+			iWW2Kind = itWW2->second.first;
+			szWW2Reason = itWW2->second.second;
+			s_mapWW2WorkerReason.erase(itWW2);
+			bWW2Worker = !szWW2Reason.empty();
+		}
+	}
+
 	setXY(INVALID_PLOT_COORD, INVALID_PLOT_COORD, true);
 
 	joinGroup(NULL, false, false);
@@ -1181,6 +1294,11 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 
 	if ((eCapturingPlayer != NO_PLAYER) && (eCaptureUnitType != NO_UNIT) && !(GET_PLAYER(eCapturingPlayer).isBarbarian()))
 	{
+		if (bWW2Worker) // build 32: WW2_Workers.log, until the captor is seen to keep it
+		{
+			iWW2Kind = WW2_WORKER_DISBANDED;
+			szWW2Reason = "by " + getWW2WorkerPlayer(eCapturingPlayer);
+		}
 		if (GET_PLAYER(eCapturingPlayer).isHuman() || GET_PLAYER(eCapturingPlayer).AI_captureUnit(eCaptureUnitType, pPlot) || 0 == GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
 		{
 			CvUnit* pkCapturedUnit = GET_PLAYER(eCapturingPlayer).initUnit(eCaptureUnitType, pPlot->getX_INLINE(), pPlot->getY_INLINE());
@@ -1200,6 +1318,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 				gDLL->getEntityIFace()->AddMission(&kMission);
 
 				pkCapturedUnit->finishMoves();
+				bWW2Taken = true;
 
 				if (!GET_PLAYER(eCapturingPlayer).isHuman())
 				{
@@ -1208,12 +1327,27 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 					{
 						if (GET_PLAYER(eCapturingPlayer).AI_getPlotDanger(pPlot) && GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
 						{
+							if (isWW2WorkerUnit(pkCapturedUnit)) // the line below tells it
+							{
+								noteWW2WorkerReason(pkCapturedUnit, WW2_WORKER_LOST, "");
+							}
+							bWW2Taken = false;
 							pkCapturedUnit->kill(false);
 						}
 					}
 				}
 			}
 		}
+	}
+
+	if (bWW2Worker) // build 32: WW2_Workers.log. No member of this unit may be used here, it is already deleted
+	{
+		if (bWW2Taken)
+		{
+			iWW2Kind = WW2_WORKER_CAPTURED;
+			szWW2Reason += CvString(", now ") + GC.getUnitInfo(eCaptureUnitType).getType();
+		}
+		logWW2WorkerLoss(eOwner, (iWW2Kind == WW2_WORKER_CAPTURED) ? eCapturingPlayer : NO_PLAYER, iWW2Kind, szWW2Unit, szWW2Reason);
 	}
 }
 
@@ -7789,6 +7923,10 @@ bool CvUnit::build(BuildTypes eBuild)
 			CvWString szWW2Built = (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT) ? GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()).getDescription() : GC.getRouteInfo((RouteTypes)GC.getBuildInfo(eBuild).getRoute()).getDescription();
 			CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_MALARIA_DEATH", getNameKey(), szWW2Built.GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+			if (isWW2WorkerUnit(this)) // WW2_Workers.log
+			{
+				noteWW2WorkerReason(this, WW2_WORKER_MALARIA, CvString("after ") + GC.getBuildInfo(eBuild).getType());
+			}
 			kill(true);
 		}
 	}

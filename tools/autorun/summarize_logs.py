@@ -764,6 +764,26 @@ def main():
             w("- No new task force: %d lines; last: %s" % (len(nonew), nonew[-1].strip()))
     w("")
 
+    # build 32: workers lost and captured (Tigran 22 Dec 2026: "log total worker deaths and captures")
+    workers = read_lines(folder, "WW2_Workers.log")
+    w("## Workers lost and captured\n")
+    if workers is None:
+        w("WW2_Workers.log not found (no worker lost, or a build before 32).")
+    else:
+        kinds = ("malaria", "captured", "captured and disbanded", "killed", "lost")
+        lost, took = collections.defaultdict(collections.Counter), collections.Counter()
+        for line in workers:
+            m = re.search(r"turn (\d+) \| ([a-z ]+) \| player (\d+) \S+ \| (.*?) \| (.*)$", line)
+            if m and m.group(2) in kinds:
+                lost[m.group(3)][m.group(2)] += 1
+                c = re.match(r"by player (\d+) .*, now ", m.group(5))
+                if c:
+                    took[c.group(1)] += 1
+        for p_ in sorted(set(lost) | set(took), key=int):
+            w("- %s: %s; took %d from others." % (who(p_), ", ".join("%s %d" % (k, lost[p_][k]) for k in kinds), took[p_]))
+        w("- All nations: %s." % ", ".join("%s %d" % (k, sum(c[k] for c in lost.values())) for k in kinds))
+    w("")
+
     # build 30: mine warfare (Tigran 19 Dec 2026: "who when and how laid down mines, sweped them and mine damage")
     mines = read_lines(folder, "WW2_Mines.log")
     w("## Mines (WW2_Mines.log, build 30)")

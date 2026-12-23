@@ -34,6 +34,7 @@ extern bool g_bWW2GreatWallDraw;	// WW2 Great Wall, defined in CvPlot.cpp
 
 // build 30 log slimming: writes the finished turn's air raid totals (CvUnit.cpp)
 void ww2FlushAirRaidTotals();
+void ww2FlushWorkerTotals(); // CvUnit.cpp, WW2_Workers.log
 
 // Public Functions...
 
@@ -5870,6 +5871,7 @@ void CvGame::doTurn()
 
 	// END OF TURN
 	ww2FlushAirRaidTotals(); // build 30: one "raid totals" line per nation in WW2_AirRaids.log
+	ww2FlushWorkerTotals(); // build 32: worker deaths and captures so far, in WW2_Workers.log
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
 
 	doUpdateCacheOnTurn();
