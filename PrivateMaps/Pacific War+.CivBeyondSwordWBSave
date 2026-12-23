@@ -108450,6 +108450,20 @@ BeginPlot
 		UnitAIType=UNITAI_ASSAULT_SEA
 	EndUnit
 	BeginUnit
+		UnitType=UNIT_LIBERTY_SHIP, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIBERTY_SHIP, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_B17, UnitOwner=1
 		UnitName=19th Bombardment Group
 		Damage=0

@@ -1030,6 +1030,15 @@
 		<DefineName>WW2_AI_LAND_CITY_HAMMERS</DefineName>
 		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
+	<!-- build 32: while an enemy holds a WW2_AI_US_FIRST_TARGETS city (Guadalcanal) and no US task force has sailed for it, this many Liberty ships of the AI US, the oldest ones, stay free of shuttle runs for that task force. 0 = off. It ends on turn WW2_AI_US_FIRST_LIBERTY_UNTIL (48 = Early Jan 1943, when WW2_AI_US_ASSAULT_LIBERTY takes over). -->
+	<Define>
+		<DefineName>WW2_AI_US_FIRST_LIBERTY</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_US_FIRST_LIBERTY_UNTIL</DefineName>
+		<iDefineIntVal>48</iDefineIntVal>
+	</Define>
 	<!-- build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off. -->
 	<Define>
 		<DefineName>WW2_AI_US_ASSAULT_LIBERTY</DefineName>

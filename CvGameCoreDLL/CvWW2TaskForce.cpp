@@ -6007,6 +6007,59 @@ static bool ww2USNeedsAssaultShips(const CvPlayerAI& kPlayer)
 	return false;
 }
 
+// build 32 (Tigran, 23 Dec 2026): how many Liberty ships the AI US still keeps free of shuttle runs for its task force
+// against a first target (Guadalcanal). In the game of 23 Dec every US check from turn 23 to at least 41 found 8 to 29
+// free warships but no free transport, because the first five Liberty ships all became shuttles. The rule holds while an enemy
+// has the city, less the transports already in the task force formed for it, and ends when that force has sailed or on
+// turn WW2_AI_US_FIRST_LIBERTY_UNTIL.
+static int ww2USFirstTargetShips(const CvPlayerAI& kPlayer)
+{
+	int iWanted = GC.getDefineINT("WW2_AI_US_FIRST_LIBERTY");
+	if (iWanted <= 0 || GC.getGameINLINE().getGameTurn() >= GC.getDefineINT("WW2_AI_US_FIRST_LIBERTY_UNTIL"))
+	{
+		return 0;
+	}
+	bool bEnemyHolds = false;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS && !bEnemyHolds; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), kPlayer.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL && !bEnemyHolds; pCity = kEnemy.nextCity(&iLoop))
+		{
+			bEnemyHolds = (pCity->plot()->isRevealed(kPlayer.getTeam(), false) && ww2USFirstTarget(kPlayer, ww2PlotIndex(pCity->plot())) >= 0);
+		}
+	}
+	if (!bEnemyHolds)
+	{
+		return 0;
+	}
+	for (int i = 0; i < kPlayer.AI_ww2NumTaskForces(); i++)
+	{
+		const CvWW2TaskForce* pTF = kPlayer.AI_ww2TaskForceAt(i);
+		if (ww2USFirstTarget(kPlayer, pTF->iTargetPlot) < 0)
+		{
+			continue;
+		}
+		if (pTF->iState != WW2TF_FORMING)
+		{
+			return 0;
+		}
+		for (size_t k = 0; k < pTF->aiMembers.size(); k++)
+		{
+			const CvUnit* pMember = kPlayer.getUnit(pTF->aiMembers[k]);
+			if (pMember != NULL && ww2ShipClass(pMember) == WW2SHIP_TRANSPORT)
+			{
+				iWanted--;
+			}
+		}
+	}
+	return std::max(0, iWanted);
+}
+
 int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 {
 	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || pUnit->getDomainType() != DOMAIN_SEA
@@ -6048,6 +6101,16 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 			}
 		}
 		std::sort(aiLiberty.begin(), aiLiberty.end());
+		// build 32: the oldest ones (the two that start at Pearl Harbor) stay free for Guadalcanal, so a new ship never
+		// takes their place; the shuttle counts below see only the rest
+		int iFirst = std::min((int)aiLiberty.size(), ww2USFirstTargetShips(*this));
+		if (iFirst > 0)
+		{
+			CvString szLine;
+			szLine.Format("turn %d shuttles: %d of %d Liberty ships kept free for the first task force target\n", iTurn, iFirst, (int)aiLiberty.size());
+			gDLL->logMsg("WW2_Transports.log", szLine);
+			aiLiberty.erase(aiLiberty.begin(), aiLiberty.begin() + iFirst);
+		}
 		int iShuttles = std::max(0, GC.getDefineINT("WW2_AI_US_SHUTTLE_LIBERTY")); // 0 allowed: no Liberty ship shuttles
 		// build 28: the next WW2_AI_US_FORWARD_LIBERTY (3) ids run the forward shuttle, hub <-> front staging port
 		int iForward = std::max(0, GC.getDefineINT("WW2_AI_US_FORWARD_LIBERTY"));
