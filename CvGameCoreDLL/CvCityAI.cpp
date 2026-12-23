@@ -10023,6 +10023,11 @@ void CvCityAI::AI_updateWorkersNeededHere()
 	
 	iWorkersNeeded = std::max((iUnimprovedWorkedPlotCount + 1) / 2, iWorkersNeeded);
 	
+	if (plot()->getWW2Radiation() > 0) // build 32: someone has to clear the fallout
+	{
+		iWorkersNeeded++;
+	}
+
 	m_iWorkersNeeded = iWorkersNeeded;
 	m_iWorkersHave = iWorkersHave;
 }
