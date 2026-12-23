@@ -1,10 +1,16 @@
 # Build 32: DLL changes waiting
 
-DLL changes are collected here and built together when Tigran asks. All are coded, none compiled.
+DLL changes are collected here and built together when Tigran asks.
 
-**Order for the next build** (when Tigran asks and Civ4 is closed): merge GitHub's build-32 (PRs 36 to 39), then
-`git am --keep-cr --3way guadalcanal-fleet-3-fixes.patch`, then build the DLL. The patch is in the project's files under
-build-32/guadalcanal-fleet/ (sha1 e8c445d7).
+**Nothing waits now.** Everything below was merged, compiled and installed on 23 Dec 2026 (DLL sha1 e0cf0d17), after Tigran
+closed his game at turn 142. None of it has been played. The entries stay for their checks; put new changes under "Waiting".
+
+## Waiting
+
+(none)
+
+## Installed 23 Dec 2026, to check in the next games
+
 All three come from Tigran's game of 23 Dec 2026, read at turn 74.
 
 1. **A US task force "sails" but never leaves port.** America TF1 (target Guadalcanal, 87,34) logged SAILS on turn 52 at
@@ -32,13 +38,10 @@ All three come from Tigran's game of 23 Dec 2026, read at turn 74.
    - The fix is PR 36, merged into GitHub's build-32 as 05d8d23 (only `CvWW2Spies.cpp`). Check after the next game: each
      spy has only one or two "goes to guard" lines in WW2_Spies.log.
 
-## Also waiting on GitHub's build-32, no DLL needed
+## Installed the same day, no DLL needed
 
-4. **Japan surrenders only after the USSR has captured a Japanese city** (PR 37, Python and text). Pull it with the next
-   build, when Civ4 is closed. Check: `S.why()` shows the new condition.
-5. **10 city renames and an empty Fort on Manus (73,41)** (PR 38: map, event texts, Civilopedia, feature list). Pull it with
-   the next build and expect merge conflicts there. Check in a new game: the new names show, and the Manus Fort is there.
-   The map changed, so the map reference is remade after the merge.
+4. **Japan surrenders only after the USSR has captured a Japanese city** (PR 37, Python and text). Installed. Check: `S.why()` shows the new condition.
+5. **10 city renames and an empty Fort on Manus (73,41)** (PR 38: map, event texts, Civilopedia, feature list). Installed. Check in a new game: the new names show, and the Manus Fort is there.
 6. **Yushu moves from (25,73) to (25,75), and Canton's tile is corrected in the list of cities that can be given to
-   Communist China** (PR 39). Pull it with the next build. Check in a new game: Yushu stands at (25,75) under Nationalist
+   Communist China** (PR 39). Installed. Check in a new game: Yushu stands at (25,75) under Nationalist
    China with its 7 infantry, and Canton can be handed to Communist China.

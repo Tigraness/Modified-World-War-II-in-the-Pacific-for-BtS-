@@ -477,6 +477,12 @@ WW2_AI_LAND_CITY_HAMMERS = 15
 WW2_AI_US_FIRST_LIBERTY = 2
 WW2_AI_US_FIRST_LIBERTY_UNTIL = 48
 
+# build 32: they are also kept before this turn while no enemy has ever held the city (28 = Early Mar 1942; Japan usually takes Guadalcanal on turn 23). 0 = only once an enemy holds it.
+WW2_AI_US_FIRST_LIBERTY_BEFORE = 28
+
+# build 32: an AI US task force against a WW2_AI_US_FIRST_TARGETS city within this many tiles of Pearl Harbor (WW2_AI_US_HUB) gathers there and sails as one fleet (Guadalcanal is 52 tiles away). 0 = it gathers in the US port nearest to the target.
+WW2_AI_US_FIRST_HUB_RANGE = 60
+
 # build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off.
 WW2_AI_US_ASSAULT_LIBERTY = 3
 
