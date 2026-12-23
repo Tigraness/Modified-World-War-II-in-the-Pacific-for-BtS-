@@ -928,6 +928,10 @@
 					<UnitType>UNIT_AUDACIOUS</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_TANK</UnitClassType>
+					<UnitType>UNIT_BRITISH_STUART</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_TANK</UnitClassType>
 					<UnitType>UNIT_MATILDA</UnitType>
 				</Unit>

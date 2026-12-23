@@ -182,3 +182,4 @@ UNIT_SEABEES "Seabees" [SEABEES] LAND/NONE str8 mv2 cost150 mp=RELIGION_CHRISTIA
 UNIT_KOREAN_LABORERS "Korean Laborers" [KOREAN_LABORERS] LAND/NONE str0 mv2 cost80 iWorkRate=100
 UNIT_POW "Allied POWs" [POW] LAND/NONE str0 mv2 cost-1 iWorkRate=100
 UNIT_MACARTHUR "American Caesar" [MACARTHUR] LAND/NONE str0 mv2 cost-1 bNoCapture=1 maxGlobal=1
+UNIT_BRITISH_STUART "~Lend-Lease Stuart" [LIGHT_TANK] LAND/ARMOR str29 mv2 cost200 tech+=NONE,NONE,NONE bld=BUILDING_FACTORY bonus=BONUS_OIL orBonus=BONUS_RUBBER,NONE,NONE,NONE iCombatLimit=100 iCollateralDamageMaxUnits=5 iCollateralDamageLimit=50 iXPValueAttack=4 bNoDefensiveBonus=1 bIgnoreBuildingDefense=1 bMilitaryHappiness=1 bMechanized=1 FreePromotions=[BLITZ 1; MOBILITY 1] maxPlayer=12
