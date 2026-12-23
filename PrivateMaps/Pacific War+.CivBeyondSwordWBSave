@@ -33102,7 +33102,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=36,y=54
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	BonusType=BONUS_RUBBER
+	ImprovementType=IMPROVEMENT_PLANTATION
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
