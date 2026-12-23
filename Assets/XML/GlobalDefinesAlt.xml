@@ -1553,6 +1553,11 @@
 		<DefineName>WW2_AI_MACARTHUR_TF_RANGE</DefineName>
 		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
+	<!-- build 32 (Tigran, 23 Dec 2026: "make him occasionally load into transports and be part of task forces. Even with risk of death"): percent chance each turn, while such a task force forms in any port of his team, that the AI's MacArthur flies there and boards it (0 = never flies out). A task force forms for about 3 to 10 turns. -->
+	<Define>
+		<DefineName>WW2_AI_MACARTHUR_TF_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_MACARTHUR_ANARCHY</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
@@ -1572,6 +1577,11 @@
 	<Define>
 		<DefineName>WW2_MACARTHUR_MANILA</DefineName>
 		<DefineTextVal>49,55</DefineTextVal>
+	</Define>
+	<!-- build 32 (Tigran, 23 Dec 2026): Tokyo's tile. MacArthur moves there once any Ally but the Soviet Union holds it, or Japan accepts the surrender. -->
+	<Define>
+		<DefineName>WW2_MACARTHUR_TOKYO</DefineName>
+		<DefineTextVal>66,78</DefineTextVal>
 	</Define>
 	<!-- WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its
 	     odds are at least this many percent. -->

@@ -8934,6 +8934,11 @@ bool CvUnit::isGoldenAge() const
 
 bool CvUnit::canCoexistWithEnemyUnit(TeamTypes eTeam) const
 {
+	if (isWW2MacArthurOccupier(this)) // build 32: MacArthur in surrendered Tokyo
+	{
+		return true;
+	}
+
 	if (NO_TEAM == eTeam)
 	{
 		if(alwaysInvisible())
