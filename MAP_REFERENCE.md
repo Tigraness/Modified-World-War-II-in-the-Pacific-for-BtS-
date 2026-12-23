@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit de4cb8e (2026-12-23).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit a35b928 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -15,7 +15,7 @@ and regenerate or edit it whenever the map changes (see "Keeping this file curre
 - Terrain counts: ocean 12,187, coast 2,085, grassland 2,776, tundra 1,658, plains 818, desert 366. Land plots: 3,798 flat, 1,525 hills, 295 peaks.
 - Starting turn 22, max turns 194, resources not randomized.
 
-Players (owner numbers used below): 0 Japan, 1 USA, 2 Britain/Commonwealth, 3 Nationalist China, 4 Netherlands, 5 USSR, 6 India, 7 Communist China, 8 Siam, 18 Barbarian (Tibet).
+Players (owner numbers used below): 0 Japan, 1 USA, 2 Britain/Commonwealth, 3 Nationalist China, 4 Netherlands, 5 USSR, 6 India, 7 Communist China, 8 Siam, 9 Vichy France, 18 Barbarian (Tibet).
 
 ## Coarse outline of landmasses
 
@@ -27,7 +27,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 20 |
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
-| Japan home islands (Kyushu, Honshu, Hokkaido as one landmass) | 61 | 57-71 | 73-90 | 8 |
+| Japan home islands (Kyushu, Honshu, Hokkaido as one landmass) | 61 | 57-71 | 73-90 | 9 |
 | Borneo | 59 | 38-47 | 39-48 | Ketapang, Sibu, Balikpapan, Tarakan, Kudat |
 | Sumatra | 35 | 25-34 | 38-47 | Medan, Padang, Palembang |
 | New Zealand (North Island only) | 19 | 98-103 | 0-8 | Auckland |
@@ -162,7 +162,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  84 nn^^n*^nn########nnn#n^nnn^nnn###*######nnn######,,#nnn##,,......,,n#,.....................................................................................,nnn*^##*###n*n
  83 n^nn^nnn########nn###nnn^nnn^^nnn#######nn##*###,,#n#nn#,,.......,#n#,.....................................................................................,,####n##n###nn
  82 ^n^nn#########nnnn######n^^nnnnnn##n###n*n####,#,,*,,#*n,,.......,n#*,......................................................................................,#n#n^n###n#n^
- 81 ^n^^^########n#n########nnnnn,,nn#nn#*#nn#####,,,,,,,##n#,.....,,,nn#,......................................................................................,,###n^^###n#n
+ 81 ^n^^^########n#n########nnnnn,,nn#nn#*#nn#####,,,,,,,##n#,.....,,,*n#,......................................................................................,,###n^^###n#n
  80 n^^^^^#####nnn^n#####*###nnnnn##*###n###n######,,##,,,,*n,.....,#,nn#,.......................................................................................,*###nn^n#n#n
  79 ^^^^^^^#nn#n^^n^^#n#n#nn########################n#,,.,#nn,...,,,nnn##,.......................................................................................,,n##nn#n*###
  78 ^^^^^^^^^nn#^nnnn#nnnn^nn##*#################n#n*,,..,#n#,,,,,nnn^*##,........................................................................................,nn###nn###n
@@ -246,11 +246,11 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
   0 ...................................................................................................,,#,...................................................................
 ```
 
-## Cities (194)
+## Cities (195)
 
 Capitalized names are victory objectives as named in the map. Pop is starting population.
 
-### 0 Japan (42 cities)
+### 0 Japan (39 cities)
 
 | City | x,y | Pop |
 |---|---|---|
@@ -259,12 +259,10 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Formosa | 50,66 | 14 |
 | Hainan | 39,61 | 14 |
 | Hakodate | 67,86 | 7 |
-| Hanoi | 35,62 | 7 |
 | Harbin | 54,90 | 9 |
 | Heihe | 52,95 | 4 |
 | Hiroshima | 59,77 | 8 |
 | Hsinking | 52,88 | 8 |
-| Hue | 37,57 | 4 |
 | IWO JIMA | 68,67 | 1 |
 | Kaifeng | 42,77 | 8 |
 | Kalgan | 41,86 | 5 |
@@ -275,15 +273,14 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Mukden | 51,86 | 11 |
 | Nagasaki | 57,75 | 8 |
 | NANKING | 46,73 | 12 |
+| Niigata | 66,81 | 6 |
 | OKINAWA | 55,68 | 3 |
 | Osaka | 63,76 | 18 |
 | Palau | 62,50 | 1 |
 | Paramushiro | 80,96 | 1 |
 | PEKING | 44,83 | 14 |
-| Phnom-Penh | 33,53 | 6 |
 | Pyongyang | 54,82 | 8 |
 | Rehe | 47,86 | 5 |
-| Saigon | 36,53 | 8 |
 | SAIPAN | 72,58 | 2 |
 | Sapporo | 68,88 | 7 |
 | Sendai | 68,82 | 11 |
@@ -483,6 +480,15 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Chiang Mai | 30,61 | 9 |
 | Phuket | 28,50 | 7 |
 
+### 9 Vichy France (4 cities)
+
+| City | x,y | Pop |
+|---|---|---|
+| Hanoi | 35,62 | 7 |
+| Hue | 37,57 | 4 |
+| Phnom-Penh | 33,53 | 6 |
+| Saigon | 36,53 | 8 |
+
 ### 18 Barbarian (Tibet) (1 cities)
 
 | City | x,y | Pop |
@@ -511,7 +517,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Copper (26)
 
-(3,72) Delhi [mine]; (14,98) Barnaul [mine]; (18,66) CALCUTTA [mine]; (28,80) Sining [mine]; (32,97) Irkutsk; (33,66) Kunming [mine]; (34,74) CHUNGKING; (35,95) Ulan Bator [mine]; (42,71) Changsha [mine]; (42,103) Chita; (44,17) Geraldton [mine]; (50,66) Formosa; (56,24) Alice Springs; (56,88) Harbin [mine]; (61,77) Hiroshima [mine]; (64,94) Khabarovsk; (67,8) Adelaide [mine]; (67,80) TOKYO [mine]; (78,17) Brisbane [mine]; (147,114) Juneau; (153,105) Prince Rupert; (155,96) Vancouver [mine]; (159,98) Vancouver [mine]; (162,97) Vancouver; (167,91) Helena [mine]; (169,97) Calgary [mine]
+(3,72) Delhi [mine]; (14,98) Barnaul [mine]; (18,66) CALCUTTA [mine]; (28,80) Sining [mine]; (32,97) Irkutsk; (33,66) Kunming [mine]; (34,74) CHUNGKING; (35,95) Ulan Bator [mine]; (42,71) Changsha [mine]; (42,103) Chita; (44,17) Geraldton [mine]; (50,66) Formosa; (56,24) Alice Springs; (56,88) Harbin [mine]; (61,77) Hiroshima [mine]; (64,94) Khabarovsk; (67,8) Adelaide [mine]; (67,80) Niigata [mine]; (78,17) Brisbane [mine]; (147,114) Juneau; (153,105) Prince Rupert; (155,96) Vancouver [mine]; (159,98) Vancouver [mine]; (162,97) Vancouver; (167,91) Helena [mine]; (169,97) Calgary [mine]
 
 ### Corn (7)
 
@@ -535,7 +541,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Fish (89)
 
-(0,62) Bombay [sea] [fishing_boats]; (1,61) Bombay [sea] [fishing_boats]; (2,56) Bombay [sea]; (2,58) Bombay [sea] [fishing_boats]; (4,53) Bangalore [sea] [fishing_boats]; (7,49) Trincomalee [sea]; (10,54) Madras [sea]; (10,55) Madras [sea] [fishing_boats]; (14,59) Visakhapatnam [sea] [fishing_boats]; (19,62) CALCUTTA [sea] [fishing_boats]; (20,62) Akyab [sea] [fishing_boats]; (25,56) RANGOON [sea] [fishing_boats]; (27,51) Phuket [sea] [fishing_boats]; (29,39) Padang [sea]; (30,55) Bangkok [sea] [fishing_boats]; (31,53) Phnom-Penh [sea] [fishing_boats]; (34,36) BATAVIA [sea] [fishing_boats]; (34,41) Palembang [sea] [fishing_boats]; (35,44) SINGAPORE [sea] [fishing_boats]; (36,50) Saigon [sea] [fishing_boats]; (36,59) Hue [sea] [fishing_boats]; (37,41) Ketapang [sea] [fishing_boats]; (37,52) Saigon [sea] [fishing_boats]; (39,54) Saigon [sea] [fishing_boats]; (40,46) Sibu [sea] [fishing_boats]; (42,21) Onslow [sea]; (42,63) Hong Kong [sea] [fishing_boats]; (43,11) Perth [sea] [fishing_boats]; (44,49) Kudat [sea] [fishing_boats]; (46,7) Perth [sea]; (46,39) Makassar [sea]; (47,81) Tsingtao [sea] [fishing_boats]; (48,55) MANILA [sea] [fishing_boats]; (48,68) Foochow [sea] [fishing_boats]; (49,61) Aparri [sea] [fishing_boats]; (49,76) Tsingtao [sea] [fishing_boats]; (50,73) SHANGHAI [sea] [fishing_boats]; (50,74) SHANGHAI [sea] [fishing_boats]; (51,57) MANILA [sea] [fishing_boats]; (51,65) Formosa [sea] [fishing_boats]; (52,81) Dairen [sea] [fishing_boats]; (53,47) Davao [sea]; (54,42) Ternate [sea]; (55,48) Davao [sea]; (57,74) Nagasaki [sea] [fishing_boats]; (58,78) Hiroshima [sea] [fishing_boats]; (59,86) Vladivostok [sea] [fishing_boats]; (60,74) Nagasaki [sea] [fishing_boats]; (61,78) Hiroshima [sea] [fishing_boats]; (61,86) Vladivostok [sea] [fishing_boats]; (62,9) Adelaide [sea]; (62,37) Sansapor [sea]; (62,75) Osaka [sea] [fishing_boats]; (62,76) Osaka [sea] [fishing_boats]; (64,75) Osaka [sea] [fishing_boats]; (65,76) Osaka [sea] [fishing_boats]; (65,80) TOKYO [sea] [fishing_boats]; (65,83) Sendai [sea] [fishing_boats]; (66,76) TOKYO [sea] [fishing_boats]; (67,76) TOKYO [sea] [fishing_boats]; (67,77) TOKYO [sea] [fishing_boats]; (67,88) Sapporo [sea] [fishing_boats]; (68,77) TOKYO [sea] [fishing_boats]; (69,83) Sendai [sea] [fishing_boats]; (70,111) Okhotsk [sea] [fishing_boats]; (71,31) Horn Island [sea]; (72,3) Melbourne [sea] [fishing_boats]; (73,39) Wewak [sea]; (74,26) Townsville [sea]; (75,112) Magadan [sea] [fishing_boats]; (77,6) Canberra [sea]; (77,7) Canberra [sea] [fishing_boats]; (78,21) Rockhampton [sea]; (79,9) SYDNEY [sea] [fishing_boats]; (80,13) Brisbane [sea]; (80,17) Brisbane [sea] [fishing_boats]; (83,98) Petropavlovsk [sea]; (84,100) Petropavlovsk [sea] [fishing_boats]; (96,25) Espiritu Santo [sea]; (100,6) Auckland [sea] [fishing_boats]; (103,0) Auckland [sea]; (129,109) Anchorage [sea]; (130,115) Anchorage [sea]; (152,101) Prince Rupert [sea]; (155,84) Sacramento [sea] [fishing_boats]; (157,94) Vancouver [sea] [fishing_boats]; (158,78) SAN FRANCISCO [sea] [fishing_boats]; (163,73) San Diego [sea] [fishing_boats]; (167,102) Edmonton [sea]
+(0,62) Bombay [sea] [fishing_boats]; (1,61) Bombay [sea] [fishing_boats]; (2,56) Bombay [sea]; (2,58) Bombay [sea] [fishing_boats]; (4,53) Bangalore [sea] [fishing_boats]; (7,49) Trincomalee [sea]; (10,54) Madras [sea]; (10,55) Madras [sea] [fishing_boats]; (14,59) Visakhapatnam [sea] [fishing_boats]; (19,62) CALCUTTA [sea] [fishing_boats]; (20,62) Akyab [sea] [fishing_boats]; (25,56) RANGOON [sea] [fishing_boats]; (27,51) Phuket [sea] [fishing_boats]; (29,39) Padang [sea]; (30,55) Bangkok [sea] [fishing_boats]; (31,53) Phnom-Penh [sea] [fishing_boats]; (34,36) BATAVIA [sea] [fishing_boats]; (34,41) Palembang [sea] [fishing_boats]; (35,44) SINGAPORE [sea] [fishing_boats]; (36,50) Saigon [sea] [fishing_boats]; (36,59) Hue [sea] [fishing_boats]; (37,41) Ketapang [sea] [fishing_boats]; (37,52) Saigon [sea] [fishing_boats]; (39,54) Saigon [sea] [fishing_boats]; (40,46) Sibu [sea] [fishing_boats]; (42,21) Onslow [sea]; (42,63) Hong Kong [sea] [fishing_boats]; (43,11) Perth [sea] [fishing_boats]; (44,49) Kudat [sea] [fishing_boats]; (46,7) Perth [sea]; (46,39) Makassar [sea]; (47,81) Tsingtao [sea] [fishing_boats]; (48,55) MANILA [sea] [fishing_boats]; (48,68) Foochow [sea] [fishing_boats]; (49,61) Aparri [sea] [fishing_boats]; (49,76) Tsingtao [sea] [fishing_boats]; (50,73) SHANGHAI [sea] [fishing_boats]; (50,74) SHANGHAI [sea] [fishing_boats]; (51,57) MANILA [sea] [fishing_boats]; (51,65) Formosa [sea] [fishing_boats]; (52,81) Dairen [sea] [fishing_boats]; (53,47) Davao [sea]; (54,42) Ternate [sea]; (55,48) Davao [sea]; (57,74) Nagasaki [sea] [fishing_boats]; (58,78) Hiroshima [sea] [fishing_boats]; (59,86) Vladivostok [sea] [fishing_boats]; (60,74) Nagasaki [sea] [fishing_boats]; (61,78) Hiroshima [sea] [fishing_boats]; (61,86) Vladivostok [sea] [fishing_boats]; (62,9) Adelaide [sea]; (62,37) Sansapor [sea]; (62,75) Osaka [sea] [fishing_boats]; (62,76) Osaka [sea] [fishing_boats]; (64,75) Osaka [sea] [fishing_boats]; (65,76) Osaka [sea] [fishing_boats]; (65,80) Niigata [sea] [fishing_boats]; (65,83) Niigata [sea] [fishing_boats]; (66,76) TOKYO [sea] [fishing_boats]; (67,76) TOKYO [sea] [fishing_boats]; (67,77) TOKYO [sea] [fishing_boats]; (67,88) Sapporo [sea] [fishing_boats]; (68,77) TOKYO [sea] [fishing_boats]; (69,83) Sendai [sea] [fishing_boats]; (70,111) Okhotsk [sea] [fishing_boats]; (71,31) Horn Island [sea]; (72,3) Melbourne [sea] [fishing_boats]; (73,39) Wewak [sea]; (74,26) Townsville [sea]; (75,112) Magadan [sea] [fishing_boats]; (77,6) Canberra [sea]; (77,7) Canberra [sea] [fishing_boats]; (78,21) Rockhampton [sea]; (79,9) SYDNEY [sea] [fishing_boats]; (80,13) Brisbane [sea]; (80,17) Brisbane [sea] [fishing_boats]; (83,98) Petropavlovsk [sea]; (84,100) Petropavlovsk [sea] [fishing_boats]; (96,25) Espiritu Santo [sea]; (100,6) Auckland [sea] [fishing_boats]; (103,0) Auckland [sea]; (129,109) Anchorage [sea]; (130,115) Anchorage [sea]; (152,101) Prince Rupert [sea]; (155,84) Sacramento [sea] [fishing_boats]; (157,94) Vancouver [sea] [fishing_boats]; (158,78) SAN FRANCISCO [sea] [fishing_boats]; (163,73) San Diego [sea] [fishing_boats]; (167,102) Edmonton [sea]
 
 ### Fur (14)
 
@@ -547,7 +553,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Gold (31)
 
-(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Heihe; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Komsomolsk-on-Amur; (67,81) Sendai [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
+(8,59) Madras; (29,49) Phuket [mine]; (38,55) Hue [mine]; (38,98) Ulan Ude; (42,99) Chita [mine]; (47,13) Perth [mine]; (47,17) Geraldton; (48,39) Makassar [mine]; (49,22) Broome; (54,97) Heihe; (58,22) Alice Springs; (58,95) Khabarovsk; (61,110) Okhotsk; (63,95) Khabarovsk [mine]; (63,100) Komsomolsk-on-Amur; (67,81) Niigata [mine]; (67,99) Aleksandrovsk [mine]; (72,8) Melbourne [mine]; (74,113) Magadan [mine]; (76,9) SYDNEY [mine]; (76,18) Rockhampton [mine]; (99,7) Auckland [mine]; (100,4) Auckland [mine]; (143,115) Juneau; (147,112) Juneau [mine]; (151,109) Juneau; (159,97) Vancouver [mine]; (160,100) Vancouver; (162,94) Spokane [mine]; (163,80) Los Angeles [mine]; (168,94) Helena
 
 ### Horse (7)
 
@@ -658,7 +664,7 @@ H = on a real gold field of the era, P = plausible but loose or a duplicate, A =
 | 48,39 | Makassar | P | Celebes had gold, but the mines were in the north (Minahasa), not by Makassar |
 | 58,95 | Khabarovsk | P | Lower Amur; plausible but doubles the Khabarovsk tile at (63,95) |
 | 63,95 | Khabarovsk | P | Lower Amur near Khabarovsk; region had placer gold |
-| 67,81 | Sendai | P | Northern Honshu (Tohoku/Sado) gold; Sado and Konomai were the big Japanese mines |
+| 67,81 | Niigata | P | Northern Honshu (Tohoku/Sado) gold; Sado and Konomai were the big Japanese mines |
 | 76,9 | SYDNEY | P | NSW (Bathurst, Hill End); historic but small by 1941 |
 | 100,4 | Auckland | P | Second North Island tile; Thames/Coromandel field, overlaps (99,7) |
 | 162,94 | Spokane | P | Northern Idaho / NE Washington; Coeur d'Alene is mainly silver |
