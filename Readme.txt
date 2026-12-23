@@ -183,6 +183,9 @@ actual nuclear mission, so by default the nuclear bomber art is the regular B-29
 there is no mushroom cloud effect when you launch an atom bomb, but it is purely aesthetic and has no 
 other impact on the game.
 
+Update (build 32, Tigranes): the animation is repaired and switched on again, not yet tested in the game.
+See "Mushroom cloud for the Atomic Bomb" in "Complete List of New Features.txt", also for the way back.
+
 
 =======
 Contact
