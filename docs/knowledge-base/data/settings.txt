@@ -696,11 +696,17 @@ WW2_MACARTHUR_TRAINING = 25
 # build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): the AI's MacArthur boards a transport of an AI US task force forming in port with a target and at least this many warships, a carrier among them; he walks to such a staging port within WW2_AI_MACARTHUR_TF_RANGE tiles on his own land.
 WW2_AI_MACARTHUR_TF_WARSHIPS = 6
 WW2_AI_MACARTHUR_TF_RANGE = 12
+
+# build 32 (Tigran, 23 Dec 2026: "make him occasionally load into transports and be part of task forces. Even with risk of death"): percent chance each turn, while such a task force forms in any port of his team, that the AI's MacArthur flies there and boards it (0 = never flies out). A task force forms for about 3 to 10 turns.
+WW2_AI_MACARTHUR_TF_CHANCE = 10
 WW2_MACARTHUR_ANARCHY = 3
 WW2_MACARTHUR_UNHAPPY = 1
 WW2_MACARTHUR_WLTK_TURNS = 3
 WW2_MACARTHUR_HAVEN = 79,16
 WW2_MACARTHUR_MANILA = 49,55
+
+# build 32 (Tigran, 23 Dec 2026): Tokyo's tile. MacArthur moves there once any Ally but the Soviet Union holds it, or Japan accepts the surrender.
+WW2_MACARTHUR_TOKYO = 66,78
 
 # WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its odds are at least this many percent.
 WW2_AI_COUNTER_BATTERY_ODDS = 60

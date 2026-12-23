@@ -450,9 +450,10 @@ def main():
     if not mac:
         w("No WW2_MacArthur.log lines (no leap, relocation, Manila return or death; the log starts with build 30).")
     else:
-        w("Leaps %d, killed in the field and moved %d, Manila return %d, lost at sea %d." % (
+        w("Leaps %d, killed in the field and moved %d, Manila return %d, lost at sea %d, boarded a task force %d, moved to Tokyo %d." % (
             sum(1 for l in mac if " leap: " in l), sum(1 for l in mac if "killed in the field" in l),
-            sum(1 for l in mac if "Manila retaken" in l), sum(1 for l in mac if "LOST AT SEA" in l)))
+            sum(1 for l in mac if "Manila retaken" in l), sum(1 for l in mac if "LOST AT SEA" in l),
+            sum(1 for l in mac if " boards " in l), sum(1 for l in mac if "TOKYO: " in l)))
         for l in [x for x in mac if " leap: " not in x][:20]:
             w("- " + l)
     w("")
