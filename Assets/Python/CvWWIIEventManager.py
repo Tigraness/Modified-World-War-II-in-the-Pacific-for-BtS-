@@ -2904,6 +2904,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			CvUtil.pyPrint("WW2 turn %d: player %d changed civics with 1 turn of anarchy; made 2 (minimum)" % (iGameTurn, iPlayer))
 		self.dWW2RevolutionTimerAtBegin[iPlayer] = iTimer
 		self.ww2DesertAttrition(iGameTurn, pPlayer)
+		# Build 32 (Tigran, 22 Dec 2026): Lend-Lease requests on fixed dates, twice a year for the USSR and China
+		try:
+			import CvRandomEventInterface
+			CvRandomEventInterface.ww2LendLeaseSchedule(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
 		# Build 30: the coup anarchy after Japan refuses to surrender runs its full length
 		try:
 			WW2Surrender.onBeginPlayerTurn(iGameTurn, iPlayer)

@@ -71,8 +71,6 @@ EVENTTRIGGER_ULITHI_USA | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTrig
 EVENTTRIGGER_ULITHI_UK | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerUlithiUK | events: EVENT_ULITHI_UK_1 | tech: 
 EVENTTRIGGER_RABAUL | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerRabaul | events: EVENT_RABAUL_1,EVENT_RABAUL_ARMY | tech: 
 EVENTTRIGGER_CONVOY_SUNK | iWeight=250 iPercentGamesActive=100 bRecurring=1 PythonCanDo=canTriggerConvoySunk PythonCanDoCity=canTriggerConvoySunkcity bPickCity=1 | events: EVENT_CONVOY_SUNK_1 | tech: 
-EVENTTRIGGER_LEND_LEASE_CHINA | iWeight=200 iPercentGamesActive=100 bRecurring=1 PythonCanDo=canTriggerLendLeaseChina | events: EVENT_LEND_LEASE_CHINA_1,EVENT_LEND_LEASE_CHINA_3,EVENT_LEND_LEASE_CHINA_2 | tech: 
-EVENTTRIGGER_LEND_LEASE_USSR | iWeight=200 iPercentGamesActive=100 bRecurring=1 PythonCanDo=canTriggerLendLeaseUSSR | events: EVENT_LEND_LEASE_USSR_1,EVENT_LEND_LEASE_USSR_3,EVENT_LEND_LEASE_USSR_2 | tech: 
 EVENTTRIGGER_MAGIC | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMagic | events: EVENT_MAGIC_1 | tech: 
 EVENTTRIGGER_JAPAN_CVL_CONVERSION_1 | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerJapanCVLConversion1 | events: EVENT_JAPAN_CVL_CONVERSION_1,EVENT_JAPAN_CVL_ARMY | tech: 
 EVENTTRIGGER_MUSASHI | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMusashi | events: EVENT_MUSASHI_1,EVENT_MUSASHI_ARMY | tech: 
@@ -93,4 +91,4 @@ EVENTTRIGGER_MICHEL | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerM
 EVENTTRIGGER_MONSUN | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMonsun | events: EVENT_MONSUN_1 | tech: 
 EVENTTRIGGER_WW2_DEFENSE_ZONE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerDefenseZone | events: EVENT_WW2_DEFENSE_ZONE_NAVY,EVENT_WW2_DEFENSE_ZONE_ARMY | tech: 
 EVENTTRIGGER_WW2_LAST_LEVY | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerLastLevy | events: EVENT_WW2_LAST_LEVY_ARMY,EVENT_WW2_LAST_LEVY_NAVY | tech: 
-active 95
+active 93
