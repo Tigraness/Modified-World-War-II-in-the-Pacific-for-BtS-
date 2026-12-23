@@ -2268,7 +2268,8 @@ bool CvUnit::isActionRecommended(int iAction)
 			FAssert(eBuild != NO_BUILD);
 			FAssertMsg(eBuild < GC.getNumBuildInfos(), "Invalid Build");
 
-			if (canBuild(pPlot, eBuild))
+			// WW2 build 32: never recommend a job that kills the worker (malaria)
+			if (canBuild(pPlot, eBuild) && !pPlot->isWW2MalariaBuild(eBuild, getTeam()))
 			{
 				eImprovement = ((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement()));
 				eRoute = ((RouteTypes)(GC.getBuildInfo(eBuild).getRoute()));
@@ -7746,6 +7747,8 @@ bool CvUnit::build(BuildTypes eBuild)
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(GET_PLAYER(getOwnerINLINE()).getBuildCost(plot(), eBuild)));
 
+	bool bWW2Malaria = plot()->isWW2MalariaBuild(eBuild, getTeam()); // build 32
+
 	bFinished = plot()->changeBuildProgress(eBuild, workRate(false), getTeam());
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
@@ -7761,6 +7764,15 @@ bool CvUnit::build(BuildTypes eBuild)
 
 		if (GC.getBuildInfo(eBuild).isKill())
 		{
+			kill(true);
+		}
+		// WWII in the Pacific+ (Tigranes, build 32): the worker that finishes a road, Fort or Radar Station on jungle
+		// before Future Tech dies of malaria. Only the unit that finishes the job; others working with it live.
+		else if (bWW2Malaria)
+		{
+			CvWString szWW2Built = (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT) ? GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()).getDescription() : GC.getRouteInfo((RouteTypes)GC.getBuildInfo(eBuild).getRoute()).getDescription();
+			CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_MALARIA_DEATH", getNameKey(), szWW2Built.GetCString());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 			kill(true);
 		}
 	}

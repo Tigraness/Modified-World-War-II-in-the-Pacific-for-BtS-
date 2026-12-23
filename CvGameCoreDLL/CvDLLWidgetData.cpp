@@ -2476,6 +2476,12 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 				GAMETEXT.setEspionageMissionHelp(szBuffer, pHeadSelectedUnit);
 			}
+			// WWII in the Pacific+ (Tigranes, build 32): a road ordered across jungle costs a worker for every jungle tile
+			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_ROUTE_TO)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_ROUTE_TO_JUNGLE"));
+			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_BUILD)
 			{
 				eBuild = ((BuildTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionData()));
@@ -2636,6 +2642,23 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getTechInfo((TechTypes) GC.getBuildInfo(eBuild).getFeatureTech(pMissionPlot->getFeatureType())).getTextKeyWide()));
 						}
 					}
+				}
+
+				// WWII in the Pacific+ (Tigranes, build 32): work in jungle, desert and tundra, shown before the order is given
+				if (pMissionPlot->isWW2JungleRailroadBanned(eBuild, pHeadSelectedUnit->getTeam()))
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_WW2_JUNGLE_NO_RAILROAD"));
+				}
+				else if (pMissionPlot->isWW2MalariaBuild(eBuild, pHeadSelectedUnit->getTeam()))
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_WW2_MALARIA_WARNING"));
+				}
+				if (pMissionPlot->getWW2BuildTimePercent() != 100)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_WW2_SLOW_GROUND", (pMissionPlot->isWW2Jungle() ? GC.getFeatureInfo(pMissionPlot->getFeatureType()).getTextKeyWide() : GC.getTerrainInfo(pMissionPlot->getTerrainType()).getTextKeyWide()), pMissionPlot->getWW2BuildTimePercent()));
 				}
 
 				if (eImprovement != NO_IMPROVEMENT)

@@ -1284,6 +1284,11 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 						if ((pLoopPlot->getImprovementType() == NO_IMPROVEMENT) || !(GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION) && !(pLoopPlot->getImprovementType() == (GC.getDefineINT("RUINS_IMPROVEMENT")))))
 						{
 							iValue = pCity->AI_getBestBuildValue(iI);
+							// WW2 build 32: jobs on jungle, desert and tundra take longer, so they come later
+							if (iValue > 0)
+							{
+								iValue = std::max(1, iValue * 100 / pLoopPlot->getWW2BuildTimePercent());
+							}
 
 							if (iValue > iBestValue)
 							{
@@ -1298,7 +1303,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 										pBestPlot = pLoopPlot;
 										eBestBuild = eBuild;
 									}
-									else if (canBuild(pLoopPlot, eBuild))
+									else if (AI_canWW2Build(pLoopPlot, eBuild))
 									{
 										if (!(pLoopPlot->isVisibleEnemyUnit(this)))
 										{
@@ -1350,7 +1355,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 			{
 				FAssert(pBestPlot != NULL);
 				int iPathTurns;
-				if ((generatePath(pBestPlot, 0, true, &iPathTurns)) && canBuild(pBestPlot, eBestBuild)
+				if ((generatePath(pBestPlot, 0, true, &iPathTurns)) && AI_canWW2Build(pBestPlot, eBestBuild)
 					&& !(pBestPlot->isVisibleEnemyUnit(this)))
 				{
 					int iMaxWorkers = 1;
@@ -15724,8 +15729,38 @@ bool CvUnitAI::AI_carrierSeaTransport()
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 32): what a worker run by the computer may build. A human's automated worker does
+// not take jungle jobs that would kill it; a computer player's workers are already stopped in CvPlayer::canBuild.
+bool CvUnitAI::AI_canWW2Build(const CvPlot* pPlot, BuildTypes eBuild) const
+{
+	return (canBuild(pPlot, eBuild) && !pPlot->isWW2MalariaBuild(eBuild, getTeam()));
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): is there any tile on the way where this group can still build a route? Since
+// jungle tiles are skipped before Future Tech, a city behind jungle never gets connected, and without this check a
+// worker would walk to it and back for the rest of the game.
+bool CvUnitAI::AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags) const
+{
+	bool bFromHere = (pFromPlot == plot());
+	bool bFound = false;
+	if (getGroup()->generatePath(pFromPlot, pToPlot, iFlags, bFromHere))
+	{
+		for (FAStarNode* pNode = getGroup()->getPathLastNode(); pNode != NULL && !bFound; pNode = pNode->m_pParent)
+		{
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotSorenINLINE(pNode->m_iX, pNode->m_iY);
+			bFound = (pLoopPlot != NULL && getGroup()->getBestBuildRoute(pLoopPlot) != NO_ROUTE);
+		}
+	}
+	if (!bFromHere)
+	{
+		getGroup()->resetPath(); // the next search starts from this worker again and must not reuse this one
+	}
+	return bFound;
+}
+
 // Returns true if a mission was pushed...
-bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange)
+// bWW2TestOnly (build 32): only answers whether there is route work to do, and gives no order
+bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange, bool bWW2TestOnly)
 {
 	PROFILE_FUNC();
 
@@ -15748,13 +15783,23 @@ bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange)
 
 						if (plot()->getPlotGroup(getOwnerINLINE()) == pLoopCity->plot()->getPlotGroup(getOwnerINLINE()))
 						{
+							// WW2 build 32: the way is the same whichever city it is, so look at it once
+							if (!AI_hasWW2RouteWork(plot(), pPlot, MOVE_SAFE_TERRITORY))
+							{
+								break;
+							}
+							if (bWW2TestOnly)
+							{
+								return true;
+							}
 							getGroup()->pushMission(MISSION_ROUTE_TO, pPlot->getX_INLINE(), pPlot->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pPlot);
 							return true;
 						}
 					}
 				}
 
-				for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
+				int iWW2Tried = 0; // build 32: at most 3 cities, to keep the turn fast
+				for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL && iWW2Tried < 3; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
 				{
 					if (!(pPlot->isConnectedTo(pLoopCity)))
 					{
@@ -15764,6 +15809,17 @@ bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange)
 						{
 							if (generatePath(pLoopCity->plot(), MOVE_SAFE_TERRITORY, true))
 							{
+								// WW2 build 32: both legs of the walk, here to the city and the city to the plot
+								if (!AI_hasWW2RouteWork(plot(), pLoopCity->plot(), MOVE_SAFE_TERRITORY)
+									&& (atPlot(pPlot) || !AI_hasWW2RouteWork(pLoopCity->plot(), pPlot, MOVE_SAFE_TERRITORY)))
+								{
+									iWW2Tried++;
+									continue;
+								}
+								if (bWW2TestOnly)
+								{
+									return true;
+								}
 								if (atPlot(pPlot)) // need to test before moving...
 								{
 									getGroup()->pushMission(MISSION_ROUTE_TO, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pPlot);
@@ -15870,7 +15926,7 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 							{
 								if (((NULL == pIgnoreCity) || ((pCity->AI_getWorkersNeeded() > 0) && (pCity->AI_getWorkersHave() < (1 + pCity->AI_getWorkersNeeded() * 2 / 3)))) && (pCity->AI_getBestBuild(iIndex) != NO_BUILD))
 								{
-									if (canBuild(pLoopPlot, pCity->AI_getBestBuild(iIndex)))
+									if (AI_canWW2Build(pLoopPlot, pCity->AI_getBestBuild(iIndex)))
 									{
 										bool bAllowed = true;
 
@@ -15892,7 +15948,7 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 
 										if (bAllowed)
 										{
-											int iValue = pCity->AI_getBestBuildValue(iIndex);
+											int iValue = pCity->AI_getBestBuildValue(iIndex) * 100 / pLoopPlot->getWW2BuildTimePercent(); // WW2 build 32: slow ground later
 											int iPathTurns;
 											if (generatePath(pLoopPlot, 0, true, &iPathTurns))
 											{
@@ -16189,7 +16245,7 @@ bool CvUnitAI::AI_irrigateTerritory()
 										{
 											if (GC.getImprovementInfo((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement())).isCarriesIrrigation())
 											{
-												if (canBuild(pLoopPlot, eBuild))
+												if (AI_canWW2Build(pLoopPlot, eBuild))
 												{
 													iValue = 10000;
 
@@ -16308,7 +16364,7 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 								{
 								    if (GC.getImprovementInfo((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement())).getDefenseModifier() > 0)
 								    {
-                                        if (canBuild(pLoopPlot, eBuild))
+                                        if (AI_canWW2Build(pLoopPlot, eBuild))
                                         {
                                             iValue = 10000;
 
@@ -16481,7 +16537,7 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
                                 {
                                     if (GC.getImprovementInfo((ImprovementTypes) GC.getBuildInfo(eBuild).getImprovement()).isImprovementBonusTrade(eNonObsoleteBonus) || (!pLoopPlot->isCityRadius() && GC.getImprovementInfo((ImprovementTypes) GC.getBuildInfo(eBuild).getImprovement()).isActsAsCity()))
                                     {
-                                        if (canBuild(pLoopPlot, eBuild))
+                                        if (AI_canWW2Build(pLoopPlot, eBuild))
                                         {
                                         	if ((pLoopPlot->getFeatureType() == NO_FEATURE) || !GC.getBuildInfo(eBuild).isFeatureRemove(pLoopPlot->getFeatureType()) || !GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_LEAVE_FORESTS))
                                         	{
@@ -16577,7 +16633,8 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 											iValue *= 1000;
 											iValue /= (iPathTurns + 1);
 											
-											if (iValue > iBestValue)
+											// WW2 build 32: a resource cut off by jungle must not hide the other jobs
+											if (iValue > iBestValue && AI_connectPlot(pLoopPlot, 0, true))
 											{
 												iBestValue = iValue;
 												eBestBuild = NO_BUILD;
@@ -16758,7 +16815,7 @@ BuildTypes CvUnitAI::AI_betterPlotBuild(CvPlot* pPlot, BuildTypes eBuild)
 		RouteTypes eRoute = (RouteTypes)kBuildInfo.getRoute();
 		if ((bBuildRoute && (eRoute != NO_ROUTE)) || (bClearFeature && kBuildInfo.isFeatureRemove(eFeature)))
 		{
-			if (canBuild(pPlot, eBuild))
+			if (AI_canWW2Build(pPlot, eBuild))
 			{
 				int iValue = 10000;
 				
@@ -16948,7 +17005,9 @@ bool CvUnitAI::AI_routeCity()
 						{
 							if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pRouteToCity->plot(), MISSIONAI_BUILD, getGroup()) == 0)
 							{
-								if (generatePath(pRouteToCity->plot(), MOVE_SAFE_TERRITORY, true))
+								if (generatePath(pRouteToCity->plot(), MOVE_SAFE_TERRITORY, true)
+									&& (AI_hasWW2RouteWork(plot(), pLoopCity->plot(), MOVE_SAFE_TERRITORY)
+										|| AI_hasWW2RouteWork(pLoopCity->plot(), pRouteToCity->plot(), MOVE_SAFE_TERRITORY))) // build 32
 								{
 									getGroup()->pushMission(MISSION_ROUTE_TO, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pRouteToCity->plot());
 									getGroup()->pushMission(MISSION_ROUTE_TO, pRouteToCity->getX_INLINE(), pRouteToCity->getY_INLINE(), MOVE_SAFE_TERRITORY, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pRouteToCity->plot());
@@ -17024,6 +17083,12 @@ bool CvUnitAI::AI_routeTerritory(bool bImprovementOnly)
 						else
 						{
 							bValid = true;
+						}
+
+						// WW2 build 32: automated workers skip jungle roads
+						if (bValid && getGroup()->getBestBuildRoute(pLoopPlot) == NO_ROUTE)
+						{
+							bValid = false;
 						}
 
 						if (bValid)

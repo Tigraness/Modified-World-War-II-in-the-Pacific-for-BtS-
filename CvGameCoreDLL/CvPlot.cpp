@@ -1516,6 +1516,96 @@ bool CvPlot::isWW2ForestOrJungle() const
 	return (iFeature != NO_FEATURE && (iFeature == iWW2Forest || iFeature == iWW2Jungle));
 }
 
+// WWII in the Pacific+ (Tigranes, build 32): work in jungle, desert and tundra. Tigran, 23 Dec 2026: "improvements must
+// cost triple on jungles and deserts, double for tundra", "the worker units who finishes any of 3 allowed improvement
+// (road or radar or fort) on jungle before future tech die from malaria", "ban railroads on jungle until future tech".
+bool CvPlot::isWW2Jungle() const
+{
+	static int iWW2Jungle = -2;
+	if (iWW2Jungle == -2)
+	{
+		iWW2Jungle = GC.getInfoTypeForString("FEATURE_JUNGLE", true);
+	}
+	return (getFeatureType() != NO_FEATURE && getFeatureType() == iWW2Jungle);
+}
+
+// How long worker jobs take on this tile, in percent of the normal time; 100 on all other ground. Jungle goes before terrain.
+int CvPlot::getWW2BuildTimePercent() const
+{
+	static int iJungle = -1;
+	static int iDesert = 300;
+	static int iTundra = 200;
+	static int iDesertTerrain = -1;
+	static int iTundraTerrain = -1;
+	if (iJungle == -1)
+	{
+		iJungle = 300;
+		GC.getDefinesVarSystem()->GetValue("WW2_JUNGLE_BUILD_TIME_PERCENT", iJungle);
+		GC.getDefinesVarSystem()->GetValue("WW2_DESERT_BUILD_TIME_PERCENT", iDesert);
+		GC.getDefinesVarSystem()->GetValue("WW2_TUNDRA_BUILD_TIME_PERCENT", iTundra);
+		iJungle = std::max(1, iJungle);
+		iDesert = std::max(1, iDesert);
+		iTundra = std::max(1, iTundra);
+		iDesertTerrain = GC.getInfoTypeForString("TERRAIN_DESERT", true);
+		iTundraTerrain = GC.getInfoTypeForString("TERRAIN_TUNDRA", true);
+	}
+	if (isWW2Jungle())
+	{
+		return iJungle;
+	}
+	if (getTerrainType() != NO_TERRAIN)
+	{
+		if (getTerrainType() == iDesertTerrain)
+		{
+			return iDesert;
+		}
+		if (getTerrainType() == iTundraTerrain)
+		{
+			return iTundra;
+		}
+	}
+	return 100;
+}
+
+// Future Tech repeats, so the game only counts it and never marks it known: isHasTechForFeatureBuild looks at the count.
+static bool isWW2JungleTamed(TeamTypes eTeam)
+{
+	static int iFutureTech = -2;
+	if (iFutureTech == -2)
+	{
+		iFutureTech = GC.getInfoTypeForString("TECH_FUTURE_TECH", true);
+	}
+	return (eTeam == NO_TEAM || iFutureTech < 0 || GET_TEAM(eTeam).isHasTechForFeatureBuild((TechTypes)iFutureTech));
+}
+
+// true if the unit that finishes eBuild here dies of malaria: a route, Fort or Radar Station on jungle before Future Tech
+bool CvPlot::isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const
+{
+	if (eBuild == NO_BUILD || !isWW2Jungle())
+	{
+		return false;
+	}
+	if (GC.getBuildInfo(eBuild).getRoute() == NO_ROUTE && !isWW2ClaimImprovement((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()))
+	{
+		return false;
+	}
+	return !isWW2JungleTamed(eTeam);
+}
+
+bool CvPlot::isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const
+{
+	static int iRailroad = -2;
+	if (iRailroad == -2)
+	{
+		iRailroad = GC.getInfoTypeForString("ROUTE_RAILROAD", true);
+	}
+	if (eBuild == NO_BUILD || iRailroad < 0 || GC.getBuildInfo(eBuild).getRoute() != iRailroad || !isWW2Jungle())
+	{
+		return false;
+	}
+	return !isWW2JungleTamed(eTeam);
+}
+
 bool CvPlot::isRiver() const
 {
 	return (getRiverCrossingCount() > 0);
@@ -2444,7 +2534,14 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType());
 	}
 
-	iTime *= std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
+	// WWII in the Pacific+ (Tigranes, build 32): jungle and desert take 3 times as long, tundra twice. This replaces the
+	// stock terrain modifier there (+25% on desert and tundra), so the result is exactly 3 and 2 times.
+	int iWW2Percent = getWW2BuildTimePercent();
+	if (iWW2Percent == 100)
+	{
+		iWW2Percent = std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
+	}
+	iTime *= iWW2Percent;
 	iTime /= 100;
 
 	iTime *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getBuildPercent();
