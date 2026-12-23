@@ -2474,6 +2474,25 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		lStacks.sort()
 		return [(x, y) for (iCount, x, y) in lStacks]
 
+	def ww2CBIApproach(self, tTown):
+		'Build 32: how many tiles from the town the nearest Allied army on its way there is (4 or more land units on one tile, not in a city or a fort, within 5 tiles); 99 if there is none.'
+		iTownTeam = gc.getMap().plot(tTown[0], tTown[1]).getTeam()
+		iFort = gc.getInfoTypeForString("IMPROVEMENT_FORT")
+		iBest = 99
+		for x in range(tTown[0] - 5, tTown[0] + 6):
+			for y in range(tTown[1] - 5, tTown[1] + 6):
+				pPlot = gc.getMap().plot(x, y)
+				if pPlot.getNumUnits() < 4 or pPlot.isCity() or pPlot.getImprovementType() == iFort:
+					continue
+				iCount = 0
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight() and gc.getTeam(unit.getTeam()).isAtWar(iTownTeam):
+						iCount += 1
+				if iCount >= 4:
+					iBest = min(iBest, plotDistance(x, y, tTown[0], tTown[1]))
+		return iBest
+
 	def ww2CBIShelters(self, unit):
 		'Build 32: Myitkyina, Dinjan, Cherrapunji and Calcutta while not in enemy hands, the nearest first, then Fort Hertz (28,68), which can only be reached around Myitkyina.'
 		import CvRandomEventInterface
@@ -2491,7 +2510,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return lShelters
 
 	def ww2CBIMarch(self, unit, tUnit, iGameTurn):
-		'Build 32, AI America only. With the AI type "unknown" the DLL lets the unit wait out its turn (CvUnitAI::AI_update), so it is not flown or shipped elsewhere; here, at the end of it, it uses its own unused moves. It waits in a friendly city (or Fort Hertz) while its odds against the first of its towns in enemy hands are under 60 percent or it is hurt. When Allied troops besiege the town (ww2CBISiege) it joins their stack at once, and attacks with them at 60 percent. At 60 percent or better it marches to a camp next to the town and gets the attack AI for one turn, so the assault itself is a normal AI attack; if the odds drop on the way it goes back. The first build 32 game had it camp at once, at odds of 0.3 and 9 percent: the Marauders were lost in 2 turns, and the MARS Task Force threw itself at the town as soon as its orders ended. So the orders now last as long as such a town is in enemy hands. With none left it garrisons the last one, through the last turn in the table; then the usual AI takes over.'
+		'Build 32, AI America only. With the AI type "unknown" the DLL lets the unit wait out its turn (CvUnitAI::AI_update), so it is not flown or shipped elsewhere; here, at the end of it, it uses its own unused moves. It waits in a friendly city (or Fort Hertz) while its odds against the first of its towns in enemy hands are under 60 percent or it is hurt. When Allied troops besiege the town (ww2CBISiege) it joins their stack at once, and attacks with them at 60 percent. When an Allied army is on its way (ww2CBIApproach) it sets out too, so as not to come after the battle as in the second build 32 game, but steps next to the town only once that army is within 3 tiles of it. At 60 percent or better it marches to a camp next to the town and gets the attack AI for one turn, so the assault itself is a normal AI attack; if the odds drop on the way it goes back. The first build 32 game had it camp at once, at odds of 0.3 and 9 percent: the Marauders were lost in 2 turns, and the MARS Task Force threw itself at the town as soon as its orders ended. So the orders now last as long as such a town is in enemy hands. With none left it garrisons the last one, through the last turn in the table; then the usual AI takes over.'
 		(szName, szUnit, iLastTurn, lTowns, bOnlyIfEnemy, szKey) = tUnit
 		pTeam = gc.getTeam(gc.getPlayer(1).getTeam())
 		tTown = None
@@ -2514,7 +2533,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		else:
 			iOdds = self.ww2CBIOdds(unit, tTown)
 			lSiege = self.ww2CBISiege(tTown)
-			bGo = (iOdds >= 600 or len(lSiege) > 0) and unit.getDamage() <= 20
+			iApproach = self.ww2CBIApproach(tTown)
+			bGo = (iOdds >= 600 or len(lSiege) > 0 or iApproach < 99) and unit.getDamage() <= 20
 			if len(lSiege) > 0 and bGo:
 				lTargets = lSiege
 			elif bGo:
@@ -2532,6 +2552,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				for j in range(pEnd.getNumUnits()):
 					if pTeam.isAtWar(pEnd.getUnit(j).getTeam()):
 						bEnemy = True
+				if bGo and iOdds < 600 and len(lSiege) == 0 and iApproach > 3 and plotDistance(iX, iY, tTown[0], tTown[1]) <= 1:
+					continue
 				if bEnemy or (iX, iY) == tHere:
 					continue
 				unit.setXY(iX, iY, False, True, True)
