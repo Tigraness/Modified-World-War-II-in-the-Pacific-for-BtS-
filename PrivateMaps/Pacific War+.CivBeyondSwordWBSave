@@ -7111,9 +7111,41 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=95
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=5
+		UnitName=Karlag Garrison
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Karlag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=Karaganda
+		CityPopulation=5
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_BUDDHISM
+		Player5Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -7907,6 +7939,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=96
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -8739,6 +8774,7 @@ EndPlot
 BeginPlot
 	x=9,y=97
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -17065,6 +17101,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=19,y=98
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,
@@ -17843,9 +17880,42 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=98
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=5
+		UnitName=Siblag Garrison
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Siblag Stalinsk camp
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=Stalinsk
+		CityPopulation=6
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_BUDDHISM
+		Player5Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
@@ -61483,6 +61553,39 @@ BeginPlot
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=5
+		UnitName=Nizhamurlag Garrison
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		UnitName=Nizhamurlag
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=Komsomolsk-on-Amur
+		CityPopulation=4
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_BUDDHISM
+		Player5Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,
 EndPlot
 BeginPlot
