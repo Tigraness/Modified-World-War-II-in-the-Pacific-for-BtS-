@@ -1,0 +1,21 @@
+# Build 32: DLL changes waiting
+
+DLL changes are collected here and built together when Tigran asks. Nothing below is coded yet.
+All three come from Tigran's game of 23 Dec 2026, read at turn 74.
+
+1. **A US task force "sails" but never leaves port.** America TF1 (target Guadalcanal, 87,34) logged SAILS on turn 52 at
+   Pearl Harbor (125,63) with 14 warships and 2 transports. Its Liberty Ship 2105420 was still in Pearl Harbor, in the same
+   16-unit group, every turn through 71. On turn 73 the turn limit sent it back to forming.
+   - Suspect, not proven: in the SAILING case of `CvWW2TaskForce.cpp`, `generatePath` to the bombardment tile fails, and the
+     group then skips its turn without a log line.
+   - First add a log line when a sailing force doesn't move: where it is, the bombardment tile, whether an enemy stands
+     there, and whether a path was found. Then fix the cause, and don't let it wait for the turn limit.
+2. **The two starting Liberty Ships are kept free too late.** `ww2USFirstTargetShips` keeps ships only while an enemy holds
+   Guadalcanal, and Japan took it on turn 23. On turn 22 both ships (794720, 802913) had already left Pearl Harbor empty for
+   San Francisco. Keep them from the first turn, also while the first target is not yet in enemy hands.
+   - Both later joined TF1 and were lost on turns 30 and 31, around the trip from Pearl Harbor to Samoa with troops. What
+     sank them was not looked up.
+3. **Guard spies keep switching cities.** Japan's spy 6512887 moved between Peking, Kaifeng and Nanking five times in turns
+   48 to 64, and China's 1425534 went Darlag, Chengdu, Darlag in turns 41 to 44. Likely cause, not proven: cities with a
+   Factory are worth nearly the same, so population changes swap which are the top WW2_AI_SPY_GUARDS. A guard should keep
+   its post unless another city is clearly worth more (`CvWW2Spies.cpp`).
