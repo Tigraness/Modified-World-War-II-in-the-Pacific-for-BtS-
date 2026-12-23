@@ -7038,7 +7038,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=5
-		UnitName=Karlag
+		UnitName=Alma Ata Labor Colony No. 1
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=5
