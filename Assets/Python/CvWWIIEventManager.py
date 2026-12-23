@@ -2455,6 +2455,25 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return 1000
 		return getCombatOdds(unit, pDefender)
 
+	def ww2CBISiege(self, tTown):
+		'Build 32: the tiles next to the town where 3 or more land units of nations fighting its owner stand, the most first. The Marauders and the MARS Task Force join such a siege.'
+		iTownTeam = gc.getMap().plot(tTown[0], tTown[1]).getTeam()
+		lStacks = []
+		for x in range(tTown[0] - 1, tTown[0] + 2):
+			for y in range(tTown[1] - 1, tTown[1] + 2):
+				if (x, y) == tTown:
+					continue
+				pPlot = gc.getMap().plot(x, y)
+				iCount = 0
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight() and gc.getTeam(unit.getTeam()).isAtWar(iTownTeam):
+						iCount += 1
+				if iCount >= 3:
+					lStacks.append((-iCount, x, y))
+		lStacks.sort()
+		return [(x, y) for (iCount, x, y) in lStacks]
+
 	def ww2CBIShelters(self, unit):
 		'Build 32: Myitkyina, Dinjan, Cherrapunji and Calcutta while not in enemy hands, the nearest first, then Fort Hertz (28,68), which can only be reached around Myitkyina.'
 		import CvRandomEventInterface
@@ -2472,7 +2491,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return lShelters
 
 	def ww2CBIMarch(self, unit, tUnit, iGameTurn):
-		'Build 32, AI America only. With the AI type "unknown" the DLL lets the unit wait out its turn (CvUnitAI::AI_update), so it is not flown or shipped elsewhere; here, at the end of it, it uses its own unused moves. It waits in a friendly city (or Fort Hertz) while its odds against the first of its towns in enemy hands are under 60 percent or it is hurt. At 60 percent or better it marches to a camp next to the town and gets the attack AI for one turn, so the assault itself is a normal AI attack; if the odds drop on the way it goes back. The first build 32 game had it camp at once, at odds of 0.3 and 9 percent: the Marauders were lost in 2 turns, and the MARS Task Force threw itself at the town as soon as its orders ended. So the orders now last as long as such a town is in enemy hands. With none left it garrisons the last one, through the last turn in the table; then the usual AI takes over.'
+		'Build 32, AI America only. With the AI type "unknown" the DLL lets the unit wait out its turn (CvUnitAI::AI_update), so it is not flown or shipped elsewhere; here, at the end of it, it uses its own unused moves. It waits in a friendly city (or Fort Hertz) while its odds against the first of its towns in enemy hands are under 60 percent or it is hurt. When Allied troops besiege the town (ww2CBISiege) it joins their stack at once, and attacks with them at 60 percent. At 60 percent or better it marches to a camp next to the town and gets the attack AI for one turn, so the assault itself is a normal AI attack; if the odds drop on the way it goes back. The first build 32 game had it camp at once, at odds of 0.3 and 9 percent: the Marauders were lost in 2 turns, and the MARS Task Force threw itself at the town as soon as its orders ended. So the orders now last as long as such a town is in enemy hands. With none left it garrisons the last one, through the last turn in the table; then the usual AI takes over.'
 		(szName, szUnit, iLastTurn, lTowns, bOnlyIfEnemy, szKey) = tUnit
 		pTeam = gc.getTeam(gc.getPlayer(1).getTeam())
 		tTown = None
@@ -2494,8 +2513,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			lTargets = [lTowns[-1]]
 		else:
 			iOdds = self.ww2CBIOdds(unit, tTown)
-			bGo = iOdds >= 600 and unit.getDamage() <= 20
-			if bGo:
+			lSiege = self.ww2CBISiege(tTown)
+			bGo = (iOdds >= 600 or len(lSiege) > 0) and unit.getDamage() <= 20
+			if len(lSiege) > 0 and bGo:
+				lTargets = lSiege
+			elif bGo:
 				lTargets = self.dWW2CBICamps[tTown]
 			else:
 				lTargets = self.ww2CBIShelters(unit)

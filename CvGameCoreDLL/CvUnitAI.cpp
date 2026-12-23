@@ -22900,6 +22900,13 @@ bool CvUnitAI::AI_ww2Airlift()
 		{
 			continue; // close enough to walk
 		}
+		// build 32: in the first build 32 game Tokyo's airlift, with the army of Myitkyina complete, went on flying Flak and
+		// others there as a threatened city: 20 units on turn 74, against 8 wanted. It stops at WW2_AI_JAPAN_BURMA_MAX defenders.
+		if (pLoopCity == pBurma && kOwner.AI_ww2FrontHold(2) == pBurma && GC.getDefineINT("WW2_AI_JAPAN_BURMA_MAX") > 0
+			&& pLoopCity->plot()->getNumDefenders(getOwnerINLINE()) >= GC.getDefineINT("WW2_AI_JAPAN_BURMA_MAX"))
+		{
+			continue;
+		}
 		int iValue = 0;
 		int iDanger = kOwner.AI_getPlotDanger(pLoopCity->plot(), 3);
 		if (iDanger > 0)
