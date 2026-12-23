@@ -995,6 +995,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn == 40:
 			self.ww2MidwayNoFight()
 
+		# build 32: Orde Wingate's Chindits. This runs at the end of turn 27, so they are there for turn 28, early March 1942
+		if iGameTurn == 27:
+			self.ww2ChinditsArrive()
+
 		# build 32: Merrill's Marauders and the MARS Task Force. This runs at the end of turns 74 and 93, so they are
 		# there for turn 75, late February 1944, and turn 94, early December 1944
 		if iGameTurn == 74:
@@ -2444,6 +2448,39 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			szFrom = lSources[0][3]
 		CvUtil.pyPrint("WW2 turn %d: Myitkyina surrenders with Mandalay: %d Allied land units lost, %d Japanese units march in (from %s)" % (iGameTurn, iLand, iMarch, szFrom))
 		self.ww2MessageAll("TXT_KEY_WW2_MYITKYINA_SURRENDER", 27, 66)
+
+	# build 32: where the Chindits form, best first: Kanpur, Delhi, Indore, Calcutta, Imphal
+	lWW2ChinditPlots = ((11, 67), (6, 70), (6, 64), (17, 63), (21, 67))
+	# the promotions the unit had on the starting map
+	lWW2ChinditPromotions = ["PROMOTION_MARCH", "PROMOTION_COMMANDO", "PROMOTION_WOODSMAN1", "PROMOTION_WOODSMAN2", "PROMOTION_WOODSMAN3", "PROMOTION_CITY_GARRISON1", "PROMOTION_DRILL1", "PROMOTION_DRILL2"]
+
+	def ww2ChinditsArrive(self):
+		'Build 32 (Tigran, 23 Dec 2026: "for British player remove initial Chindits. no new event just announcement to this effect: Orde Wingate was summoned to organize CHindits March 1942 and then place a unit. no events"). The same British Infantry \'43 that used to stand on the map from the start, now in the first of these cities the Commonwealth holds. History: Wavell called Wingate to the theater early in 1942, he reached Burma in March, and his 77th Indian Infantry Brigade trained in the jungles of central India that summer.'
+		pBritain = gc.getPlayer(2)
+		if not pBritain.isAlive():
+			return
+		# a game started on the older map still has the first Chindits
+		(unit, iter) = pBritain.firstUnit(False)
+		while unit:
+			if not unit.isDead() and unit.getNameNoDesc() == "Chindits":
+				CvUtil.pyPrint("WW2 Chindits: already on the map, no second unit")
+				return
+			(unit, iter) = pBritain.nextUnit(iter, False)
+		for (x, y) in self.lWW2ChinditPlots:
+			pPlot = gc.getMap().plot(x, y)
+			if pPlot.isCity() and pPlot.getOwner() == 2:
+				break
+		else:
+			CvUtil.pyPrint("WW2 Chindits: the Commonwealth holds none of their cities, they do not come")
+			return
+		unit = pBritain.initUnit(gc.getInfoTypeForString("UNIT_BRITISH_INFANTRY_2"), x, y, UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setName("Chindits")
+		for szPromotion in self.lWW2ChinditPromotions:
+			unit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)
+		unit.setExperience(5, -1)
+		unit.setLevel(3)
+		CvUtil.pyPrint("WW2 Chindits: they form at (%d,%d), unit id %d" % (x, y, unit.getID()))
+		self.ww2MessageAll("TXT_KEY_WW2_CHINDITS_FORMED", x, y, "COLOR_YELLOW")
 
 	# build 32: the two American units of the CBI Theater. Name, unit, last turn AI America keeps it as garrison, the towns it marches
 	# on in order, whether it comes only while Japan or Siam holds the first of them, and its message
