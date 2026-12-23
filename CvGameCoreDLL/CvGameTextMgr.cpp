@@ -546,6 +546,13 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		szString.append(gDLL->getText("TXT_KEY_UNIT_HELP_IMMOBILE", pUnit->getImmobileTimer()));
 	}
 
+	if (!bOneLine && isWW2YamamotoShip(pUnit)) // build 32: under the first line of Yamamoto's flagship
+	{
+		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_WW2_YAMAMOTO_ABOARD").GetCString());
+		szString.append(NEWLINE);
+		szString.append(szTempBuffer);
+	}
+
 	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "new players can get confused as why does the unit refuse to
 	// leave a city with 1 MP"): right under the unit's first line, while the city-only rule holds it (in a friendly city
 	// or aboard a transport; CvUnit::canMoveInto). Cost: a type compare per hover.

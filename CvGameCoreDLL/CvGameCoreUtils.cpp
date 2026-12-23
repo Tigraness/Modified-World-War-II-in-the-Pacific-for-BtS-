@@ -801,6 +801,17 @@ bool isWW2Helicopter(UnitTypes eUnit)
 	return (s_iClass >= 0 && GC.getUnitInfo(eUnit).getUnitClassType() == s_iClass);
 }
 
+/* WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026): Admiral Yamamoto is the Great General aboard one     */
+/* Japanese battleship: IJN Nagato, IJN Yamato from turn 26, IJN Musashi from turn 50. Python (WW2Yamamoto.py) puts him */
+/* aboard, moves him and brings the penalty when she is sunk; the ship carries a leader unit type and the mark below in */
+/* her script data. Here: her name line, no disbanding, a gift or conversion keeps him, and the AI (CvWW2TaskForce.cpp,  */
+/* CvSelectionGroupAI). Cost: two integer compares for any other unit; only a ship with a Great General reads the text.  */
+bool isWW2YamamotoShip(const CvUnit* pUnit)
+{
+	return (pUnit != NULL && pUnit->getLeaderUnitType() != NO_UNIT && pUnit->getDomainType() == DOMAIN_SEA
+		&& pUnit->getScriptData().find("<WW2_YAMAMOTO>") != std::string::npos);
+}
+
 static PlayerTypes s_eWW2MacOwner = NO_PLAYER;
 static int s_iWW2MacID = -1;
 static int s_iWW2MacScanTurn = -1;

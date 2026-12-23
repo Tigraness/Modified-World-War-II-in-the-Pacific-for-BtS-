@@ -1064,6 +1064,11 @@ void CvUnit::convert(CvUnit* pUnit)
 
 	setName(pUnit->getNameNoDesc());
 	setLeaderUnitType(pUnit->getLeaderUnitType());
+	if (isWW2YamamotoShip(pUnit)) // build 32: Yamamoto stays aboard his flagship when she is given away
+	{
+		setScriptData(pUnit->getScriptData());
+		pUnit->setScriptData("");
+	}
 
 	CvUnit* pTransportUnit = pUnit->getTransportUnit();
 	if (pTransportUnit != NULL)
@@ -1156,7 +1161,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		}
 		CvEventReporter::getInstance().unitKilled(this, ePlayer);
 
-		if (NO_UNIT != getLeaderUnitType())
+		if (NO_UNIT != getLeaderUnitType() && !isWW2YamamotoShip(this)) // build 32: "Operation Vengeance" tells of him
 		{
 			for (int iI = 0; iI < MAX_PLAYERS; iI++)
 			{
@@ -3796,6 +3801,11 @@ bool CvUnit::canScrap() const
 	}
 
 	if (getUnitType() == getWW2MacArthurType()) // build 30: MacArthur cannot be disbanded
+	{
+		return false;
+	}
+
+	if (isWW2YamamotoShip(this)) // build 32: nor can Yamamoto's flagship
 	{
 		return false;
 	}

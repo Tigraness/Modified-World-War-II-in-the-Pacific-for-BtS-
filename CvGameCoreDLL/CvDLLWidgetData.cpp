@@ -2883,6 +2883,13 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 			if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_PROMOTION)
 			{
 				GAMETEXT.parsePromotionHelp(szBuffer, ((PromotionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData())));
+				// build 32 (Tigran: "great general promotion named Isoroku Yamamoto"): his name and what his death costs
+				if (GC.getPromotionInfo((PromotionTypes)GC.getActionInfo(widgetDataStruct.m_iData1).getCommandData()).isLeader()
+					&& isWW2YamamotoShip(gDLL->getInterfaceIFace()->getHeadSelectedUnit()))
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_WW2_YAMAMOTO_PROMOTION", GC.getDefineINT("WW2_YAMAMOTO_ANARCHY"), GC.getDefineINT("WW2_YAMAMOTO_UNHAPPY")));
+				}
 			}
 			else if (GC.getActionInfo(widgetDataStruct.m_iData1).getCommandType() == COMMAND_UPGRADE)
 			{
