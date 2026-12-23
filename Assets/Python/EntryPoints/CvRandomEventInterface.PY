@@ -8331,20 +8331,19 @@ def getHelpConvoySunk(argsList):
 # picks at random among refuse and the give answers it has a unit for.
 # At most WW2_LEND_LEASE_PER_YEAR requests per receiver per game year (refusals count). The trigger does not
 # come at all while America has no unit to give that receiver.
-# Build 32 (Tigran, 22 Dec 2026): the requests are no longer random. They came through the random event draw and
-# usually lost it (0 to 4 Soviet deliveries a game). ww2LendLeaseSchedule now asks at the start of America's turn
-# on fixed dates, from 1942 on: the USSR in Early January and Early July, China in Early April and Early October.
-# A request that cannot be made then (no trade connection, or no unit to send) is tried every turn until the year ends.
+# Build 32 (Tigran, 22 Dec 2026: "4 random but guaranteed requests per year"): the requests came through the random
+# event draw and usually lost it (0 to 4 Soviet deliveries a game). ww2LendLeaseSchedule now asks at the start of
+# America's turn, from 1942 on: each receiver once in every quarter of the year, on a random turn of the quarter.
+# A request that cannot be made (no trade connection, or no unit to send) is tried every turn until the year ends.
 # Sending gives the receiver a "You gave us help." memory of America and refusing a "You refused to help us
 # during wartime!" memory (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at
-# WW2_LEND_LEASE_MEMORY_MAX. When it comes: WW2_LEND_LEASE_DATES (iWeight of both triggers in
+# WW2_LEND_LEASE_MEMORY_MAX. When it comes: ww2LendLeaseSchedule (iWeight of both triggers in
 # CIV4EventTriggerInfos.xml is 0, so the random draw never picks them).
 
 WW2_LEND_LEASE_MEMORY_MAX = 3
-WW2_LEND_LEASE_PER_YEAR = 2
+WW2_LEND_LEASE_PER_YEAR = 4	# spread evenly: one in each quarter
 WW2_LEND_LEASE_FIRST_TURN = 24	# Early January 1942
-# receiver: (trigger, half-months of the year when it asks: 0 = Early January, 12 = Early July)
-WW2_LEND_LEASE_DATES = {5: ("EVENTTRIGGER_LEND_LEASE_USSR", (0, 12)), 3: ("EVENTTRIGGER_LEND_LEASE_CHINA", (6, 18))}
+WW2_LEND_LEASE_TRIGGERS = {5: "EVENTTRIGGER_LEND_LEASE_USSR", 3: "EVENTTRIGGER_LEND_LEASE_CHINA"}
 WW2_LEND_LEASE_GIVER = 1	# America
 WW2_LEND_LEASE_USA_PLOT = (158, 80)	# San Francisco: its landmass is continental USA (with Alaska and Canada)
 WW2_LEND_LEASE_TAG = "<WW2_LL "
@@ -8377,20 +8376,20 @@ def ww2LendLeaseCountRequest(iReceiver):
 	gc.getGame().setScriptData(gc.getGame().getScriptData() + szTag)
 
 def ww2LendLeaseSchedule(iGameTurn, iPlayer):
-	"""Called at the start of every player's turn: on America's, asks for the requests that are due this year."""
+	"""Called at the start of every player's turn: on America's, makes the requests that are due.
+	One per part of the year (a quarter), on a random turn of it; the last turn of the quarter is certain."""
 	if iPlayer != WW2_LEND_LEASE_GIVER or iGameTurn < WW2_LEND_LEASE_FIRST_TURN:
 		return
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS) or not gc.getPlayer(iPlayer).isAlive():
 		return
 	for iReceiver in (5, 3):
-		(szTrigger, tDates) = WW2_LEND_LEASE_DATES[iReceiver]
-		iDue = 0
-		for iDate in tDates:
-			if iGameTurn % 24 >= iDate:
-				iDue += 1
-		if ww2LendLeaseRequestsThisYear(iReceiver) < iDue:
+		iLength = 24 / WW2_LEND_LEASE_PER_YEAR
+		iPart = (iGameTurn % 24) / iLength
+		iTurnsLeft = iLength - (iGameTurn % 24) % iLength
+		iAsked = ww2LendLeaseRequestsThisYear(iReceiver)
+		if iAsked < iPart or (iAsked == iPart and gc.getGame().getSorenRandNum(iTurnsLeft, "WW2 Lend-Lease date") == 0):
 			# canTriggerLendLease... still refuses it without a trade connection or a unit to send
-			gc.getPlayer(iPlayer).trigger(gc.getInfoTypeForString(szTrigger))
+			gc.getPlayer(iPlayer).trigger(gc.getInfoTypeForString(WW2_LEND_LEASE_TRIGGERS[iReceiver]))
 
 def ww2LendLeaseIsKind(pUnit, iReceiver, iOption):
 	"""Whether this unit fits give option 1 or 2 for this receiver."""
