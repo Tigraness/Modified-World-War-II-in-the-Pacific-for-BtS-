@@ -24405,6 +24405,7 @@ BeginPlot
 	PlotType=1
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=2
+		UnitName=Fort Hertz Garrison
 		Damage=0
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_GARRISON1
