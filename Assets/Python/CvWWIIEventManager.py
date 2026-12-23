@@ -1604,6 +1604,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			except:
 				pass
 
+	def onNukeExplosion(self, argsList):
+		'Build 32 (Tigran: "Mashroom is sideways, not vertical"): the mushroom cloud of an atomic bomb. As a part of the falling bomb it leaned the way the bomb flew; started here, on the tile itself, it stands upright whatever side the plane came from. Looks only.'
+		pPlot, pNukeUnit = argsList
+		self.parent.onNukeExplosion(self, argsList)
+		if pNukeUnit and not pNukeUnit.isNone() and pPlot.isVisible(gc.getGame().getActiveTeam(), False):
+			iEffect = gc.getInfoTypeForString("EFFECT_ICBM_NUCLEAR_EXPLOSION")
+			if iEffect != -1:
+				CyEngine().triggerEffect(iEffect, pPlot.getPoint())
+
 	def onUnitKilled(self, argsList):
 		'Unit killed by another player. Build 30: a Hilfskreuzer that is sunk comes back once.'
 		# build 30 fix: this used to hang on onUnitLost, but BtS sends unitLost only with USE_ON_UNIT_LOST_CALLBACK = 1

@@ -238,7 +238,7 @@
 			<Help>TXT_KEY_MISSION_NUKE_HELP</Help>
 			<Waypoint>NONE</Waypoint>
 			<EntityEventType>ENTITY_EVENT_NUKE</EntityEventType>
-			<iTime>40</iTime>
+			<iTime>18</iTime>
 			<bTarget>0</bTarget>
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
