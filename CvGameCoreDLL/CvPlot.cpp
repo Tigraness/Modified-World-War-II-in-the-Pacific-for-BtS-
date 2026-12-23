@@ -1517,8 +1517,8 @@ bool CvPlot::isWW2ForestOrJungle() const
 }
 
 // WWII in the Pacific+ (Tigranes, build 32): work in jungle, desert and tundra. Tigran, 23 Dec 2026: "improvements must
-// cost triple on jungles and deserts, double for tundra", "the worker units who finishes any of 3 allowed improvement
-// (road or radar or fort) on jungle before future tech die from malaria", "ban railroads on jungle until future tech".
+// cost triple on jungles and deserts, double for tundra", "ban railroads on jungle until future tech", and on malaria:
+// "make it simple. last guy dies for any improvement".
 bool CvPlot::isWW2Jungle() const
 {
 	static int iWW2Jungle = -2;
@@ -1578,14 +1578,14 @@ static bool isWW2JungleTamed(TeamTypes eTeam)
 	return (eTeam == NO_TEAM || iFutureTech < 0 || GET_TEAM(eTeam).isHasTechForFeatureBuild((TechTypes)iFutureTech));
 }
 
-// true if the unit that finishes eBuild here dies of malaria: a route, Fort or Radar Station on jungle before Future Tech
+// true if the unit that finishes eBuild here dies of malaria: any improvement or route on jungle before Future Tech
 bool CvPlot::isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const
 {
 	if (eBuild == NO_BUILD || !isWW2Jungle())
 	{
 		return false;
 	}
-	if (GC.getBuildInfo(eBuild).getRoute() == NO_ROUTE && !isWW2ClaimImprovement((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()))
+	if (GC.getBuildInfo(eBuild).getRoute() == NO_ROUTE && GC.getBuildInfo(eBuild).getImprovement() == NO_IMPROVEMENT)
 	{
 		return false;
 	}

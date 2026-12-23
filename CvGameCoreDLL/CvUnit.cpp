@@ -7766,7 +7766,7 @@ bool CvUnit::build(BuildTypes eBuild)
 		{
 			kill(true);
 		}
-		// WWII in the Pacific+ (Tigranes, build 32): the worker that finishes a road, Fort or Radar Station on jungle
+		// WWII in the Pacific+ (Tigranes, build 32): the worker that finishes a road or any improvement on jungle
 		// before Future Tech dies of malaria. Only the unit that finishes the job; others working with it live.
 		else if (bWW2Malaria)
 		{
