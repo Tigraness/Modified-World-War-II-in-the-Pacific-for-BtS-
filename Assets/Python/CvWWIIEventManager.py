@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
 gc = CyGlobalContext()
@@ -230,6 +231,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# initialize base class
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
+		WW2Console.install(self)
 		self.bKidoButaiSelected = False
 		self.bRadarSignsChecked = True
 		self.dWW2RevolutionTimerAtBegin = {} # build 29: minimum 2 turns of anarchy (onBeginPlayerTurn, onEndPlayerTurn)
