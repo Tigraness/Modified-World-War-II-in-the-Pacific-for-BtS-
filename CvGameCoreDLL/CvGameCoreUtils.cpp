@@ -22,6 +22,7 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLEntityIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
+#include "CyArgsList.h"
 
 
 #define PATH_MOVEMENT_WEIGHT									(1000)
@@ -804,7 +805,7 @@ bool isWW2Helicopter(UnitTypes eUnit)
 /* WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026): Admiral Yamamoto is the Great General aboard one     */
 /* Japanese battleship: IJN Nagato, IJN Yamato from turn 26, IJN Musashi from turn 50. Python (WW2Yamamoto.py) puts him */
 /* aboard, moves him and brings the penalty when she is sunk; the ship carries a leader unit type and the mark below in */
-/* her script data. Here: her name line, no disbanding, a gift or conversion keeps him, and the AI (CvWW2TaskForce.cpp,  */
+/* her script data. Here: her name line, disbanding her is his death, a gift or conversion keeps him, and the AI (CvWW2TaskForce.cpp,  */
 /* CvSelectionGroupAI). Cost: two integer compares for any other unit; only a ship with a Great General reads the text.  */
 bool isWW2YamamotoShip(const CvUnit* pUnit)
 {
@@ -1048,15 +1049,15 @@ static CvCity* ww2MacArthurHaven(const CvUnit* pMac)
 	return pBest;
 }
 
-static void ww2MacArthurLostAtSea(CvUnit* pMac, PlayerTypes eKiller)
+static void ww2MacArthurLost(CvUnit* pMac, PlayerTypes eKiller, bool bDisbanded)
 {
 	PlayerTypes eOwner = pMac->getOwnerINLINE();
 	CvPlayer& kOwner = GET_PLAYER(eOwner);
 	int iAnarchy = std::max(0, GC.getDefineINT("WW2_MACARTHUR_ANARCHY"));
 	int iUnhappy = std::max(0, GC.getDefineINT("WW2_MACARTHUR_UNHAPPY"));
 	CvUnit* pShip = pMac->getTransportUnit();
-	logWW2MacArthur(CvString::format("LOST AT SEA at (%d,%d) aboard %S, sunk by player %d: %d turns of anarchy and %d unhappiness in every city of player %d for the rest of the game",
-		pMac->getX_INLINE(), pMac->getY_INLINE(), (pShip != NULL) ? pShip->getName().GetCString() : L"a ship", (int)eKiller, iAnarchy, iUnhappy, (int)eOwner));
+	logWW2MacArthur(CvString::format("%s at (%d,%d) aboard %S, sunk by player %d: %d turns of anarchy and %d unhappiness in every city of player %d for the rest of the game",
+		bDisbanded ? "DISBANDED" : "LOST AT SEA", pMac->getX_INLINE(), pMac->getY_INLINE(), (pShip != NULL) ? pShip->getName().GetCString() : (bDisbanded ? L"no ship" : L"a ship"), (int)eKiller, iAnarchy, iUnhappy, (int)eOwner));
 	GC.getGameINLINE().setScriptData(GC.getGameINLINE().getScriptData() + CvString::format("<WW2_MAC_LOST=%d>", GC.getGameINLINE().getGameTurn()).GetCString());
 	if (iAnarchy > 0)
 	{
@@ -1069,7 +1070,7 @@ static void ww2MacArthurLostAtSea(CvUnit* pMac, PlayerTypes eKiller)
 	// build 32 (Tigran, 23 Dec 2026): a proper event with his photograph and the penalty for every human player, in place
 	// of the plain popup; the message still goes to everyone
 	EventTriggerTypes eTrigger = (EventTriggerTypes)GC.getInfoTypeForString("EVENTTRIGGER_MACARTHUR_DEAD", true);
-	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_LOST"), "AS2D_DEATH", pMac->getX_INLINE(), pMac->getY_INLINE(), eTrigger == NO_EVENTTRIGGER);
+	ww2MacArthurTellAll(gDLL->getText(bDisbanded ? "TXT_KEY_WW2_MACARTHUR_DISBANDED" : "TXT_KEY_WW2_MACARTHUR_LOST"), "AS2D_DEATH", pMac->getX_INLINE(), pMac->getY_INLINE(), eTrigger == NO_EVENTTRIGGER);
 	for (int iP = 0; iP < MAX_CIV_PLAYERS && eTrigger != NO_EVENTTRIGGER; iP++)
 	{
 		if (GET_PLAYER((PlayerTypes)iP).isAlive() && GET_PLAYER((PlayerTypes)iP).isHuman())
@@ -1087,9 +1088,16 @@ bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller)
 	{
 		return false;
 	}
+	if (GC.getGameINLINE().getScriptData().find("<WW2_MAC_LOST=") != std::string::npos)
+	{
+		// build 32: his death is already told and paid for (disbanding kills a unit in two steps, so this runs twice)
+		s_eWW2MacOwner = NO_PLAYER;
+		s_iWW2MacID = -1;
+		return false;
+	}
 	if (pMac->plot()->isWater())
 	{
-		ww2MacArthurLostAtSea(pMac, eKiller);
+		ww2MacArthurLost(pMac, eKiller, false);
 		s_eWW2MacOwner = NO_PLAYER;
 		s_iWW2MacID = -1;
 		return false;
@@ -1107,6 +1115,31 @@ bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller)
 	ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MACARTHUR_ESCAPES", pHaven->getNameKey()), "AS2D_POSITIVE_DINK", pHaven->getX_INLINE(), pHaven->getY_INLINE(), false);
 	s_bBusy = false;
 	return true;
+}
+
+// build 32: called from CvUnit::scrap just before the unit goes. MacArthur: marked dead here, so doWW2MacArthurSurvive
+// lets him die instead of moving him to Brisbane. Yamamoto: Python (WW2Yamamoto.py) holds his death and penalty.
+void doWW2LeaderDisbanded(CvUnit* pUnit)
+{
+	if (pUnit == NULL)
+	{
+		return;
+	}
+	if (pUnit->getUnitType() == getWW2MacArthurType())
+	{
+		if (GC.getGameINLINE().getScriptData().find("<WW2_MAC_LOST=") == std::string::npos)
+		{
+			ww2MacArthurLost(pUnit, NO_PLAYER, true);
+		}
+	}
+	else if (isWW2YamamotoShip(pUnit))
+	{
+		long lResult = 0;
+		CyArgsList argsList;
+		argsList.add(pUnit->getOwnerINLINE());
+		argsList.add(pUnit->getID());
+		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, "ww2YamamotoDisbanded", argsList.makeFunctionArgs(), &lResult);
+	}
 }
 
 // Called from CvPlayer::acquireCity with the new city, before any raze. Manila retaken by MacArthur's team.

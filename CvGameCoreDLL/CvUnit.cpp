@@ -3800,16 +3800,6 @@ bool CvUnit::canScrap() const
 		return false;
 	}
 
-	if (getUnitType() == getWW2MacArthurType()) // build 30: MacArthur cannot be disbanded
-	{
-		return false;
-	}
-
-	if (isWW2YamamotoShip(this)) // build 32: nor can Yamamoto's flagship
-	{
-		return false;
-	}
-
 	return true;
 }
 
@@ -3819,6 +3809,17 @@ void CvUnit::scrap()
 	if (!canScrap())
 	{
 		return;
+	}
+
+	// build 32 (Tigran, 23 Dec 2026: "every unit is treated the same way"): MacArthur and Yamamoto's flagship can be
+	// disbanded too. It counts as the man's death, with his event and penalty; the computer never does it.
+	if (getUnitType() == getWW2MacArthurType() || isWW2YamamotoShip(this))
+	{
+		if (!isHuman())
+		{
+			return;
+		}
+		doWW2LeaderDisbanded(this);
 	}
 
 	kill(true);

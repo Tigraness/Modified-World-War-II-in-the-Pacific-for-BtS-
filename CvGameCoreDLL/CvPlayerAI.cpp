@@ -14262,7 +14262,7 @@ bool CvPlayerAI::AI_disbandUnit(int iExpThreshold, bool bObsolete)
 
 	for(pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 	{
-		if (!(pLoopUnit->hasCargo()))
+		if (!(pLoopUnit->hasCargo()) && !isWW2YamamotoShip(pLoopUnit) && pLoopUnit->getUnitType() != getWW2MacArthurType()) // build 32: never picked to save money
 		{
 			if (!(pLoopUnit->isGoldenAge()))
 			{

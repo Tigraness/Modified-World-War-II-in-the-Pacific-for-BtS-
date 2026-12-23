@@ -30,7 +30,12 @@ Merged here on 23 Dec 2026, Python, text and map live at once, the DLL parts onl
 **All of the above is installed since 23 Dec 2026, 1 pm EST** (DLL 83ce81c0, 0 errors, 0 warnings), with PR 45 (Yamamoto's
 Python, XML and map half) and PR 46 (Chindits arrive in March 1942). None of it has been played: Tigran called off the full
 test game. The first start of a new game is also the first test of the merged Python (look at PythonErr.log).
-Nothing is waiting for a DLL now.
+**Waiting for the next DLL, with the Stuart and Tigran's resizing (coordinator's go needed):**
+- **MacArthur and Yamamoto's flagship can be disbanded** (Tigran, 23 Dec 2026). NEEDS THE DLL. Written and compiled, not
+  installed. Disbanding is the man's death: same event and penalty as when he is lost, and MacArthur does not reappear in
+  Brisbane. Computer players never do it, and a money strike never picks them. Checks in a new game: disband
+  MacArthur in MANILA (event, 3 turns of anarchy, once only, no MacArthur in Brisbane), and Nagato as Japan (the Yamamoto
+  event and penalty, once only).
 
 **On GitHub's build-32 but not on this PC: PR 47, Britain's Lend-Lease Stuart.** It adds a unit type, so saves made before it
 will not load afterwards. Merge it only when Tigran says so, with Civ4 closed. A fetch and merge for anything else brings it too.

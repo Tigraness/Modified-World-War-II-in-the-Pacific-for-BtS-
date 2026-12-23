@@ -280,6 +280,7 @@ bool isWW2MacArthurOnPlot(const CvPlot* pPlot, TeamTypes eTeam);
 CvUnit* getWW2MacArthurLeap(const CvUnit* pAttacker, const CvPlot* pAttackedPlot);
 int getWW2MacArthurTrainingBonus(const CvCity* pCity, UnitTypes eUnit);
 bool doWW2MacArthurSurvive(CvUnit* pMac, PlayerTypes eKiller);
+void doWW2LeaderDisbanded(CvUnit* pUnit); // build 32: MacArthur or Yamamoto's flagship disbanded by a human player
 void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner);
 bool isWW2MacArthurWLTK(const CvCity* pCity);
 // build 32: MacArthur goes to Tokyo and governs occupied Japan; the AI's joins task forces
