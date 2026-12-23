@@ -15,7 +15,7 @@ and regenerate or edit it whenever the map changes (see "Keeping this file curre
 - Terrain counts: ocean 12,187, coast 2,085, grassland 2,776, tundra 1,658, plains 818, desert 366. Land plots: 3,798 flat, 1,525 hills, 295 peaks.
 - Starting turn 22, max turns 194, resources not randomized.
 
-Players (owner numbers used below): 0 Japan, 1 USA, 2 Britain/Commonwealth, 3 Nationalist China, 4 Netherlands, 5 USSR, 6 India, 7 Communist China, 8 Siam, 9 Vichy France, 18 Barbarian (Tibet).
+Players (owner numbers used below): 0 Japan, 1 USA, 2 Britain/Commonwealth, 3 Nationalist China, 4 Netherlands, 5 USSR, 6 India, 7 Communist China, 8 Thailand, 9 Vichy France, 18 Barbarian (Tibet).
 
 ## Coarse outline of landmasses
 
@@ -472,7 +472,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Yenan | 37,81 | 12 |
 
-### 8 Siam (3 cities)
+### 8 Thailand (3 cities)
 
 | City | x,y | Pop |
 |---|---|---|
