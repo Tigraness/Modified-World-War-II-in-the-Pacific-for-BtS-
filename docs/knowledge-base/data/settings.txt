@@ -202,6 +202,12 @@ WW2_AI_NUKE_HOME_WEIGHT = 4
 
 # build 31: each Japanese carrier or battleship the US sees in a home-island port adds this much to the city's size when AI America picks where to drop a bomb, twice as much with half its health or less. 0 = only the city's size counts.
 WW2_AI_NUKE_SHIP_SIZE = 5
+
+# WWII in the Pacific+ (Tigranes, build 32): computer nations do not drop an atomic bomb on a city smaller than this (2 = never on size 1, where a bomb kills nobody), unless they see Japanese carriers or battleships in its port on the home islands or it holds a stack of WW2_AI_NUKE_STACK_UNITS. 0 = any size.
+WW2_AI_NUKE_MIN_CITY_SIZE = 2
+
+# WWII in the Pacific+ (Tigranes, build 32): tactical strike. A computer nation's atomic bomb goes first for the biggest enemy stack it can see in range with this many armed units or more (land units, ships and planes; not workers, not cargo aboard ships), in a city, in the open or at sea. 0 = off.
+WW2_AI_NUKE_STACK_UNITS = 25
 WW2_AI_NUCLEAR_URANIUM = 165,82
 
 # build 15: when a city is captured, a ship inside with more than this percent of its hit points moves to a free water tile next to the city; any other ship is lost. 34 matches the red part of the health bar.

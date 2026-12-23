@@ -438,6 +438,7 @@ def main():
         w("Dropped %d, met by fighters %d, stopped by interception %d; forward-base moves %d." % (
             sum(1 for l in drops if l.endswith(": dropped")), sum(1 for l in drops if l.endswith("no drop")),
             sum(1 for l in drops if l.endswith("interception")), len(bases)))
+        w("Tactical strikes on big stacks: %d (build 32)." % sum(1 for l in nuc if " tactical strike on a stack " in l))
         for l in drops:
             w("- " + l)
     else:
