@@ -578,7 +578,7 @@
 		<FeatureInfo>
 			<Type>FEATURE_FALLOUT</Type>
 			<Description>TXT_KEY_FEATURE_FALLOUT</Description>
-			<Civilopedia>TXT_KEY_FEATURE_FALLOUT_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_FEATURE_WW2_FALLOUT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_FEATURE_FALLOUT</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>-3</iYieldChange>
