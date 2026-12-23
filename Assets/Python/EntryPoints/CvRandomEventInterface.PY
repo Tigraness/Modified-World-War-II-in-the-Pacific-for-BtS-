@@ -8137,7 +8137,8 @@ def canTriggerJapaneseSurrender(argsList):
 	# Build 30: the conditions now live in WW2Surrender.surrenderChecks, which the console helper
 	# (import WW2Surrender as S; S.why()) prints one by one: turn 110 or later, no earlier refusal, Japan holds none
 	# of Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, Japan has 5 or
-	# fewer carriers and battleships, and the USA and Britain have built 2 or more atomic bombs
+	# fewer carriers and battleships, the USA and Britain have built 2 or more atomic bombs, and Japan has lost a
+	# city to the USSR (build 32)
 	return WW2Surrender.canSurrender()
 
 

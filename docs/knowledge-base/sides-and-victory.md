@@ -32,4 +32,5 @@ Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Siam counts for Jap
 **Surrender conditions** (`WW2Surrender.py`; `import WW2Surrender as S; S.why()` in the console prints pass or fail):
 T110 or later; Japan holds none of Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor;
 at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 2 atomic bombs built by the USA and Britain;
+Japan has lost a city to the USSR (build 32: any city, once is enough, even if it changes hands again);
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
