@@ -81,10 +81,10 @@ def leave(pShip):
 	pShip.setScriptData(szData.replace(MARK_OWN, "").replace(MARK, "") + MARK_LEFT)
 	return lPromotions
 
-def tellAll(szText, szSound, szButton):
+def tellAll(szText, szSound, szButton, szColor = "COLOR_WHITE"):
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if gc.getPlayer(iPlayer).isAlive():
-			CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), szText, szSound, InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, szButton, gc.getInfoTypeForString("COLOR_WHITE"), -1, -1, False, False)
+			CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), szText, szSound, InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, szButton, gc.getInfoTypeForString(szColor), -1, -1, False, False)
 
 def start():
 	'New game: he is aboard IJN Nagato, and everyone reads his order for Pearl Harbor.'
@@ -97,7 +97,7 @@ def start():
 	iExperience = gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GREAT_GENERAL")).getLeaderExperience()
 	pShip.setExperience(pShip.getExperience() + iExperience, -1)
 	pShip.setPromotionReady(pShip.getExperience() >= pShip.experienceNeeded())
-	tellAll(localText.getText("TXT_KEY_WW2_YAMAMOTO_NIITAKA", ()), "", pShip.getButton())
+	tellAll(localText.getText("TXT_KEY_WW2_YAMAMOTO_NIITAKA", ()), "", pShip.getButton(), "COLOR_YELLOW")
 	CvUtil.pyPrint("WW2 Yamamoto: aboard IJN Nagato at %d,%d, unit id %d" % (pShip.getX(), pShip.getY(), pShip.getID()))
 
 def beginTurn(iGameTurn):
