@@ -5055,6 +5055,25 @@ static CvArea* ww2NukeHomeArea()
 // build 31: the big Japanese ships seen in a port, as city size (CvWW2TaskForce.cpp)
 extern int ww2NukeShipValue(const CvPlot* pPlot, TeamTypes eTeam);
 
+// WWII in the Pacific+ (Tigranes, build 32). In the 22 Dec 2026 night game four of the 18 US bombs fell on Hakodate and
+// Kushiro when both were already down to size 1: a bomb never takes the last citizen, so they did next to nothing. A city
+// smaller than WW2_AI_NUKE_MIN_CITY_SIZE (2) is no longer a target for the AI, unless eTeam sees Japanese carriers or
+// battleships in its port on the home islands (build 31 rule), or it holds a big stack (AI_ww2NukeBigStack).
+static bool ww2NukeCityTooSmall(const CvCity* pCity, TeamTypes eTeam)
+{
+	static int s_iMinSize = -1;
+	if (s_iMinSize < 0)
+	{
+		s_iMinSize = std::max(0, GC.getDefineINT("WW2_AI_NUKE_MIN_CITY_SIZE"));
+	}
+	if (pCity->getPopulation() >= s_iMinSize)
+	{
+		return false;
+	}
+	return (pCity->area() != ww2NukeHomeArea() || ww2NukeShipValue(pCity->plot(), eTeam) <= 0);
+}
+
+
 // WWII in the Pacific+ (build 30; Tigran, 20 Dec 2026: "Weight home islands"). In game 3 the four US bombs went to
 // Addu, the safe base in reach of the big conquered cities of Southeast Asia, and fell on Palembang, Rangoon and
 // Phuket. Now, for AI America's bombs (the nuclear program player) while an enemy city stands on the home islands:
@@ -5090,7 +5109,7 @@ int CvUnitAI::AI_ww2NukeHomeIslands()
 		}
 		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
 		{
-			if (pCity->area() != pHome)
+			if (pCity->area() != pHome || ww2NukeCityTooSmall(pCity, getTeam())) // build 32: nor hold a bomb for a size 1 city
 			{
 				continue;
 			}
@@ -5159,7 +5178,7 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
 		{
 			bool bHome = (pHomeArea != NULL && pCity->area() == pHomeArea);
-			if (bHomeOnly && !bHome)
+			if ((bHomeOnly && !bHome) || ww2NukeCityTooSmall(pCity, getTeam())) // build 32: no base is chosen for a size 1 city
 			{
 				continue;
 			}
@@ -18640,6 +18659,10 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 			
 			if (pLoopPlot != NULL)
 			{
+				if (pLoopPlot->isCity() && ww2NukeCityTooSmall(pLoopPlot->getPlotCity(), getTeam())) // build 32
+				{
+					continue;
+				}
 				if (canNukeAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 				{
 					int iValue = -99;
