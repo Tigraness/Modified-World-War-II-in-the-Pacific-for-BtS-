@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 22 Dec 2026, after the build 31 games (last run 1507, commit f48bff1). No build 32 games yet.
+Last updated: 22 Dec 2026, after the first build 32 game (run 1956, commit 9ed7959).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -13,11 +13,13 @@ Last updated: 22 Dec 2026, after the build 31 games (last run 1507, commit f48bf
 | 31  | 13 | 11 of 13 | 3 of 13 (T50, T51, T81) | 13 of 13, median T25 | 12 of 13, median T28 | 8 of 13 | Allies T149 (surrender), Allies T140 (surrender), Allies T144 (surrender), Allies T125 (surrender) |
 | 31 Midway tests (to T42) | 27 | 6 of 27 | 1 of 4 (T27) | 3 of 4, median T24 | 3 of 4, median T28 | too short | none |
 | 31 Truk rally tests (to T42) | 4 | 3 of 4 | 0 of 4 | 4 of 4, median T24 | 2 of 4, median T28 | too short | none |
+| 32  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 0 of 1 | 0 of 1 | Allies T111 (surrender) |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
 
 ## Who wins
+- Build 32, one game: Japanese surrender on T111 (late August 1945), the earliest so far and one turn after it is first allowed.
 - **Build 31: all 4 games that were played out ended in a Japanese surrender**, on T125, T140, T144 and T149 (late March 1946 to late March 1947). Tigran's target is about T130, not in every game.
 - The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (only the time victory is on), and the surrender event is the only code that ends a game as "domination".
 - Build 30: surrender T210, and one time victory at T216 for the Allies 12 : 8. Build 29 (Dec 18, not in games.csv) ended T216 with Japan ahead 15 : 5, build 24 with the Allies ahead 12 : 8.
@@ -26,25 +28,25 @@ Counts only games that reached turn 42. "?" = not recorded. Build 31's 13 games 
 ## Midway (target 50-50, 40-60 is fine)
 - Builds 27 to 29: America always kept it. Since the Kido Butai sails there (late build 30), Japan took it by T42 in 4 of 4 build 30 games and 11 of 13 long build 31 games.
 - 27 short tests while tuning: America 21, Japan 6. Settings changed between them. The last 8 on two fixed DLLs (4 before and 4 after the Truk rally): Japan 6, America 2. The newest 4 (22 Dec, f48bff1): Japan 3, America 1.
-- Build 32 changes this, not yet played: Japan sails with at most 2 troops, the Magic airlift counts to turn 30, and Midway starts with one more Garrison.
-- America usually takes it back between T70 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
+- Build 32, one game: Japan took it T37, America retook it T59. Its changes: Japan sails with at most 2 troops, the Magic airlift counts to turn 30, and Midway starts with one more Garrison.
+- America usually takes it back between T59 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
 
 ## Singapore
 - It surrendered on T33 to T35 in every build 29 game and in the build 30 games up to d818275 (20 Dec). After e677088 (the build 30 change that sent the Kido Butai to Midway) it did not surrender early in any long game: the few captures there are conquests, T50 at the earliest.
-- That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that, not yet played.
+- That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that; in its first game Kuala Lumpur fell T23 and Singapore surrendered T27.
 
 ## Other regular patterns
-- Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T75 and T146.
+- Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T71 and T146.
 - Batavia: Java surrenders on T28 in most build 30 and 31 games.
 - Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games, T65 to T142.
-- First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31.
+- First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31, T91 in the build 32 game.
 - Doolittle raid: succeeded in 8 of 8 short games of build 31, before the B-25s lost Surprise, and in 3 of 4 after (in the fourth Japan killed the B-25s before they flew).
-- Stability: 0 Python errors in all build 31 games. Last hang: build 27 (T169), fixed in 27d.
+- Stability: 0 Python errors in all build 31 games and the build 32 game. Last hang: build 27 (T169), fixed in 27d.
 - Speed: about 25 to 34 seconds a turn in build 31 full games.
 
 ## Where the detail is
 - `games.csv` one row per game. `builds/build-NN.md` changes, runs and findings per build. `trends.md` older builds side by side.
-- `map/` start map tables. `raw/` logs of the build 30 games; build 31 raw logs are only in the run folders on Tigran's PC.
+- `map/` start map tables. `raw/` logs of the build 30 games; build 31 and 32 raw logs are only in the run folders on Tigran's PC.
 
 ## After every batch of games
 1. Add the rows to `games.csv` (put quotes around any field with a comma) and the findings to `builds/build-NN.md`.
