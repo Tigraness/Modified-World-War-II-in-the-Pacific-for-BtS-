@@ -843,11 +843,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WW2_BOX_DEFENSE_HELP</Tag>
-		<English>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</English>
-		<French>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</French>
-		<German>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</German>
-		<Italian>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</Italian>
-		<Spanish>[ICON_BULLET]Indian Infantry only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</Spanish>
+		<English>[ICON_BULLET]Indian Infantry, Merrill's Marauders and the MARS Task Force only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</English>
+		<French>[ICON_BULLET]Indian Infantry, Merrill's Marauders and the MARS Task Force only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</French>
+		<German>[ICON_BULLET]Indian Infantry, Merrill's Marauders and the MARS Task Force only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</German>
+		<Italian>[ICON_BULLET]Indian Infantry, Merrill's Marauders and the MARS Task Force only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</Italian>
+		<Spanish>[ICON_BULLET]Indian Infantry, Merrill's Marauders and the MARS Task Force only (given free)[NEWLINE][ICON_BULLET]Takes no starvation damage in a cut-off city (it still cannot heal there unless it has March)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_SHIP_ESCAPED_CITY</Tag>
@@ -1120,6 +1120,22 @@
 		<German>Mandalay has fallen and the Burma Road is cut. Myitkyina, the railhead and airfield of northern Burma, surrenders to Japan. The Allies will have to fight their way back.</German>
 		<Italian>Mandalay has fallen and the Burma Road is cut. Myitkyina, the railhead and airfield of northern Burma, surrenders to Japan. The Allies will have to fight their way back.</Italian>
 		<Spanish>Mandalay has fallen and the Burma Road is cut. Myitkyina, the railhead and airfield of northern Burma, surrenders to Japan. The Allies will have to fight their way back.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MARAUDERS_ARRIVED</Tag>
+		<English>Merrill's Marauders have arrived in the CBI Theater!</English>
+		<French>Merrill's Marauders have arrived in the CBI Theater!</French>
+		<German>Merrill's Marauders have arrived in the CBI Theater!</German>
+		<Italian>Merrill's Marauders have arrived in the CBI Theater!</Italian>
+		<Spanish>Merrill's Marauders have arrived in the CBI Theater!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MARS_ARRIVED</Tag>
+		<English>The MARS Task Force has arrived in the CBI Theater!</English>
+		<French>The MARS Task Force has arrived in the CBI Theater!</French>
+		<German>The MARS Task Force has arrived in the CBI Theater!</German>
+		<Italian>The MARS Task Force has arrived in the CBI Theater!</Italian>
+		<Spanish>The MARS Task Force has arrived in the CBI Theater!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_SINGAPORE_SURRENDER</Tag>

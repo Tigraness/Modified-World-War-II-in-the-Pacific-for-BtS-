@@ -127,6 +127,9 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: Divine Wind (from now, if Saipan and Kwajalein are lost and at least one Philippine city is in Allied hands)**: Japan learns the Divine Wind technology: Kamikaze, Banzai and Fanaticism.
 - **Japan: Home Islands reinforcements (from now, while Tokyo holds)**: When Iwo Jima falls, 4 Japanese Infantry divisions are raised at Tokyo; when Okinawa falls, 6 more. Their model ('41, '43 or '45) depends on Assault Rifles and Mechanized Wave. Each also grants Divine Wind if Japan lacks it. Each time the Navy may take the steel instead: 2 submarines at Tokyo for Iwo Jima, 3 for Okinawa (Submarine II with Commerce Raiding, else Submarine I), each with a Ko-hyoteki midget aboard, and Divine Wind all the same. Army-Navy rivalry: the computer picks either choice at random.
 
+### Late February 1944 (turn 75)
+- **USA: Merrill's Marauders (if Japan or Siam holds Myitkyina)**: The 5307th Composite Unit, an American G.I. '43 with Woodsman I, II and III, Commando and Box Defense, arrives at Dinjan (else Cherrapunji or Calcutta) for the march on Myitkyina. Supplied by parachute from C-47s, it does not starve in a cut-off city or Fort, but malaria still wears it down in the jungle. It keeps these promotions when upgraded.
+
 ### Early March 1944 (turn 76)
 - **USA: USS Hornet and Wasp**: Two Essex-class carriers, the new USS Hornet and USS Wasp, each with a Hellcat, an Avenger and 2 Helldivers, and the cruiser USS Reno.
 - **Japan: Taiho, new flagship of the First Mobile Fleet**: Off Nagasaki the armored carrier IJN Taiho (Shokaku-class, Radar) is commissioned with a B6N Jill, a D4Y Judy and 2 A6M5 Zeros. A German Submarine II "U-boat Force" also reaches Medan (else Singapore, else Tokyo). Or the Army takes the planes: 2 Ki-84 Franks, even without the tech, in Japan's most populous city with Chinese Manpower on the mainland (else its capital), and no Taiho or U-boat. Army-Navy rivalry: the computer picks either choice at random.
@@ -157,6 +160,9 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **USA: USS Missouri**: The Iowa-class battleship USS Missouri, the old battleships USS Texas and New York (Pennsylvania-class, Radar) and the cruiser USS Flint.
 - **Britain: British Pacific Fleet**: The Implacable-class carrier HMS Indefatigable with 3 Seafires, the battleship HMS King George V, and the cruisers HMS Argonaut, Euryalus, Newfoundland and Ceylon. HMS Indomitable, if she is still afloat, takes on 2 F6F Hellcats (otherwise they land in the nearest British city). China receives an Artillery at Dinjan.
 - **Japan: Shinano (if Tokyo, Osaka or Nagasaki is Japanese)**: IJN Shinano is commissioned at Tokyo (else Osaka, else Nagasaki): a Carrier II with only the Heavy Carrier, Medic I and Medic II promotions and an A6M5 Zero aboard. What if she had not been sunk on her way to Kure. Or the Army objects: 2 Chi-Nu heavy tanks and a Mobile Artillery in Japan's most populous city with Chinese Manpower on the mainland (else its capital). Army-Navy rivalry: the computer picks either choice at random.
+
+### Early December 1944 (turn 94)
+- **USA: MARS Task Force**: The 5332nd Brigade, built around the surviving Marauders, for the march to the Burma Road: an American G.I. '45, even without the technology, with the same promotions as Merrill's Marauders. It arrives at Myitkyina if the Allies hold it, else at Dinjan, Cherrapunji or Calcutta.
 
 ### Late December 1944 (turn 95)
 - **USA: USS Randolph and Bennington**: Two Essex-class carriers: Randolph with a Hellcat, Bennington with a Corsair, each with an Avenger and 2 Helldivers.
