@@ -33,6 +33,7 @@
 #include "CvSelectionGroup.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "FProfiler.h"
+#include "FVariableSystem.h"
 
 enum WW2ShipClass
 {
@@ -1365,6 +1366,59 @@ static int ww2TokyoTroops(const CvPlayerAI& kPlayer, const WW2TaskForceCount& kC
 	return std::min(ww2Define("WW2_AI_TF_TOKYO_TROOPS", 10), kPlayer.AI_ww2TaskForceTransports() * iPerShip);
 }
 
+// build 32 (Tigran, 23 Dec 2026: "Guadalcanal must be actually the very first Task Force target"): the place of a city in
+// WW2_AI_US_FIRST_TARGETS ("x,y;x,y", only Guadalcanal now) for the AI US, 0 is first; -1 for any other city or nation.
+// Before this only the older invasion plan read that list. Task forces went by score, where the surrender cities get
+// 900 more, so in the long game of 23 Dec the first US one took Kwajalein and none tried Guadalcanal before turn 165.
+static int ww2USFirstTarget(const CvPlayerAI& kPlayer, int iPlot)
+{
+	if (iPlot < 0 || !kPlayer.AI_isWW2America() || kPlayer.isHuman())
+	{
+		return -1;
+	}
+	static bool s_bRead = false;
+	static std::vector<int> s_aiFirst;
+	if (!s_bRead)
+	{
+		s_bRead = true;
+		const char* szP = NULL;
+		if (!GC.getDefinesVarSystem()->GetValue("WW2_AI_US_FIRST_TARGETS", szP))
+		{
+			szP = NULL; // define missing: no first targets
+		}
+		while (szP != NULL && *szP != '\0')
+		{
+			int iX = -1;
+			int iY = -1;
+			if (sscanf(szP, "%d,%d", &iX, &iY) == 2 && GC.getMapINLINE().plot(iX, iY) != NULL)
+			{
+				s_aiFirst.push_back(ww2PlotIndex(GC.getMapINLINE().plot(iX, iY)));
+			}
+			szP = strchr(szP, ';');
+			if (szP != NULL)
+			{
+				szP++;
+			}
+		}
+	}
+	for (size_t i = 0; i < s_aiFirst.size(); i++)
+	{
+		if (s_aiFirst[i] == iPlot)
+		{
+			return (int)i;
+		}
+	}
+	return -1;
+}
+
+// build 32: how far from the staging port ships are called to a task force. Twice as far for a US first target: in the
+// 22 Dec game the first US one went to Midway because too few ships lay within 40 tiles of Samoa.
+static int ww2RecruitRange(const CvPlayerAI& kPlayer, int iTargetPlot)
+{
+	int iRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	return (ww2USFirstTarget(kPlayer, iTargetPlot) >= 0) ? 2 * iRange : iRange;
+}
+
 // picks a target for task force iIndex. pFrom: the stack's position when it picks from sea (keeps its staging
 // port), NULL when it picks from port (the staging port is chosen with the target). Returns false if none.
 // Build 26: iExclude, a target plot it must not pick (the one whose defenses held); iMaxRange, a shorter reach
@@ -1381,7 +1435,6 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	{
 		iMaxRange = std::min(iMaxRange, iRangeLimit);
 	}
-	int iRecruitRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
 	bool bOnlyShipsLeft = ww2OnlyShipsLeft(kPlayer); // build 31
 
 	// build 31: with troops already aboard, no going on to Tokyo with leftovers
@@ -1588,6 +1641,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				continue;
 			}
 			int iTargetIndex = ww2PlotIndex(pCityPlot);
+			int iRecruitRange = ww2RecruitRange(kPlayer, iTargetIndex); // build 32: further for a US first target
 			if ((std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() && !ww2NeedsTwoTaskForces(kPlayer, pCity)) // build 31: two together
 				|| iTargetIndex == iExclude || iTargetIndex == iTokyoSkip)
 			{
@@ -1804,10 +1858,32 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			break;
 		}
 	}
+	int iBombard, iLanding;
+	// build 32: a US task force choosing in port takes the first city of WW2_AI_US_FIRST_TARGETS that an enemy holds and
+	// that it can reach, whatever the scores. Not after WW2_AI_TF_SURRENDER_WAIT turns without sailing, not when the
+	// defenders known there are too many for a full task force, and not without a tile to attack from: then the scores decide.
+	bool bFirstTarget = false;
+	if (pFrom == NULL && !bOnlyShipsLeft
+		&& GC.getGameINLINE().getGameTurn() - kTF.iFormTurn < ww2Define("WW2_AI_TF_SURRENDER_WAIT", 20))
+	{
+		int iFull = kPlayer.AI_ww2TaskForceTransports() * 2 * ww2Define("WW2_AI_TF_TROOP_STRENGTH", 3000);
+		int iBestPlace = MAX_INT;
+		for (int i = 0; i < (int)aChoices.size(); i++)
+		{
+			int iPlace = ww2USFirstTarget(kPlayer, aChoices[i].iTarget);
+			if (iPlace >= 0 && iPlace < iBestPlace
+				&& kPlayer.AI_ww2KnownStrength(ww2Plot(aChoices[i].iTarget)) * 100 <= iFull * 80
+				&& ww2PickApproach(kPlayer, ww2Plot(aChoices[i].iTarget), aChoices[i].iWaterArea, ww2Plot(aChoices[i].iStaging), iBombard, iLanding))
+			{
+				iBestPlace = iPlace;
+				iPick = i;
+				bFirstTarget = true;
+			}
+		}
+	}
 	const WW2TargetChoice& kPick = aChoices[iPick];
 	CvPlot* pTargetPlot = ww2Plot(kPick.iTarget);
 	CvPlot* pStagingPlot = ww2Plot(kPick.iStaging);
-	int iBombard, iLanding;
 	if (!ww2PickApproach(kPlayer, pTargetPlot, kPick.iWaterArea, (pFrom != NULL) ? pFrom : pStagingPlot, iBombard, iLanding))
 	{
 		return false;
@@ -1821,8 +1897,8 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	kTF.iIdleTurns = 0;
 
 	CvString szText;
-	szText.Format("target %s (score %d of %d choices, defenders seen %d), staging port %s, landing tile %s",
-		ww2CityText(pTargetPlot).GetCString(), kPick.iScore, (int)aChoices.size(), ww2SeenDefenders(pTargetPlot, eTeam),
+	szText.Format("target %s%s (score %d of %d choices, defenders seen %d), staging port %s, landing tile %s",
+		bFirstTarget ? "(first US target) " : "", ww2CityText(pTargetPlot).GetCString(), kPick.iScore, (int)aChoices.size(), ww2SeenDefenders(pTargetPlot, eTeam),
 		ww2CityText(pStagingPlot).GetCString(), (iLanding >= 0) ? ww2CityText(ww2Plot(iLanding)).GetCString() : "none (all attack from the ships)");
 	kPlayer.AI_ww2TaskForceLog(kTF, szText);
 	return true;
@@ -1869,7 +1945,7 @@ static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	{
 		return;
 	}
-	int iRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
+	int iRange = ww2RecruitRange(kPlayer, kTF.iTargetPlot); // build 32: further for a US first target
 	// candidates, nearest first
 	std::vector<std::pair<int, int> > aCandidates; // (distance, unit id)
 	int iLoop;
