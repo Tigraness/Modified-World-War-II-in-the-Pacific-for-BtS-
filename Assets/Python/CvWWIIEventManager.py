@@ -604,7 +604,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in (1, 2, 3, 4, 5, 7):
 				iAlliedScore += 1
 
-		if iJapScore == 20:
+		# Build 32 (Tigran, 23 Dec 2026: "game can continue even after victory"): the first victory is the only one.
+		# CvGame::setWinner takes a second, different one, which would end a game that goes on after "one more turn"
+		if gc.getGame().getGameState() != int(GameStateTypes.GAMESTATE_ON):
+			pass
+
+		elif iJapScore == 20:
 			gc.getGame().setWinner(0, 2)
 
 		elif iAlliedScore == 20:

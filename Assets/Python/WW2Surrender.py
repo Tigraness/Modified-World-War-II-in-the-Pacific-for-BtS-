@@ -155,6 +155,15 @@ def surrenderChecks(bStopAtFail):
 	lChecks.append(("Turn %d or later" % SURRENDER_TURN, iTurn >= SURRENDER_TURN, "turn %d" % iTurn))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
+	# build 32: in a game that goes on after a victory ("one more turn") a surrender has nothing left to decide
+	bOpen = gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON)
+	if bOpen:
+		szOpen = "still open"
+	else:
+		szOpen = "the game was won or ended before"
+	lChecks.append(("Nobody has won the game yet", bOpen, szOpen))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
 	bRegime = isRegime()
 	if bRegime:
 		szRegime = "Japan refused before: the fanatic regime rules"
