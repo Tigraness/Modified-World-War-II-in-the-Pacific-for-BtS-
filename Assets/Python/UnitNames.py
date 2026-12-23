@@ -122,7 +122,7 @@ class UnitNames:
 								"GS" : ("Teiji Takagi", "Yoshio Nishina"),
 								"GE" : ("Sin-Itiro Tomonaga", "Hideki Yukawa"),
 								"GM" : ("Shozo Murata", "Fusanosuke Kuhara", "Aiichiro Fujiyama"),
-								"GG" : ("Isoroku Yamamoto", "Tomoyuki Yamashita", "Masaharu Homma", "Chuichi Nagumo", "Masanobu Tsuji", "Shunroku Hata", "Mineichi Koga", "Osami Nagano", "Yoshijiro Umezu", "Hisaichi Terauchi", "Mitsuo Fuchida", "Shigetaro Shimada", "Matome Ugaki", "Kenji Doihara"),
+								"GG" : ("Tomoyuki Yamashita", "Masaharu Homma", "Chuichi Nagumo", "Masanobu Tsuji", "Shunroku Hata", "Mineichi Koga", "Osami Nagano", "Yoshijiro Umezu", "Hisaichi Terauchi", "Mitsuo Fuchida", "Shigetaro Shimada", "Matome Ugaki", "Kenji Doihara"),
 								"GSPY" : ("Takeo Yoshikawa", "Toshio Miyazaki", "Iwaichi Fujiwara", "Velvalee Dickinson", "John Semer Farnsworth")
 							},
 							"CIVILIZATION_KHMER" :

@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
@@ -232,7 +233,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
 		WW2Console.install(self)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = [] # nations that got their first unit selected (ww2SelectFirstUnit), again after each start or load
 		self.bRadarSignsChecked = True
 		self.dWW2RevolutionTimerAtBegin = {} # build 29: minimum 2 turns of anarchy (onBeginPlayerTurn, onEndPlayerTurn)
 		self.dWW2RevolutionTimerAtEnd = {}
@@ -253,7 +254,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
 		self.parent.onGameStart(self, argsList)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = []
 		self.bAutorunChecked = False
 		WW2Surrender.bAIMustRefuse = False # build 32: set again by ww2CheckAutorun for an autorun with -JapanRefuses
 
@@ -340,7 +341,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				gc.getPlayer(1).trigger(eTrigger)
 
 		# build 30 (Tigran, 20 Dec 2026: "Build it now"): Douglas MacArthur starts in Manila, every new game
+		# build 32 (Tigran, 23 Dec 2026): before him, Yamamoto aboard IJN Nagato and "Climb Mount Niitaka"
 		if gc.getGame().getGameTurn() < 23:
+			WW2Yamamoto.start()
 			self.ww2PlaceMacArthur()
 
 
@@ -591,6 +594,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if iStart == -1 or iGameTurn > iStart + 5 or szData.find("<WW2_DOO_DONE=") != -1 or szData.find("<WW2_DOO_FAIL=") != -1:
 				import CvRandomEventInterface
 				CvRandomEventInterface.ww2DoolittleReveal(False)
+
+		# build 32: Yamamoto's flag, to IJN Yamato on turn 26 and IJN Musashi on turn 50
+		WW2Yamamoto.beginTurn(iGameTurn)
 
 		# check for victory
 		iJapScore = 0
@@ -990,6 +996,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn == 40:
 			self.ww2MidwayNoFight()
 
+		# build 32: Orde Wingate's Chindits. This runs at the end of turn 27, so they are there for turn 28, early March 1942
+		if iGameTurn == 27:
+			self.ww2ChinditsArrive()
+
 		# build 32: Merrill's Marauders and the MARS Task Force. This runs at the end of turns 74 and 93, so they are
 		# there for turn 75, late February 1944, and turn 94, early December 1944
 		if iGameTurn == 74:
@@ -1357,22 +1367,27 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
 			return
 
+		self.ww2SelectFirstUnit()
+
+	def ww2SelectFirstUnit(self):
+		'The unit a person starts the scenario with: a Kido Butai plane for Japan, MacArthur for America (build 32). On turn 22, once for each nation per game start or load, so a reloaded first turn, a hotseat seat and a PBEM player all get it.'
+		# scenario start, early December 1941. Each player on a shared computer has the active seat in turn
+		if gc.getGame().getGameTurn() != 22:
+			return
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer not in (0, 1) or iPlayer in self.lFirstUnitDone:
+			return
+		if not gc.getPlayer(iPlayer).isHuman() or not gc.getPlayer(iPlayer).isTurnActive():
+			return
+		self.lFirstUnitDone.append(iPlayer)
+
+		if iPlayer == 1:
+			# build 32 (Tigran, 23 Dec 2026): "if humans starts a game as America he will always see first unit active as MaCArthur"
+			self.ww2SelectMacArthur(True)
+			return
+
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
-		# Done once per game start or load, so a reloaded first turn gets it again.
-		if self.bKidoButaiSelected:
-			return
-		game = gc.getGame()
-		if game.getGameTurn() != 22: # scenario start, early December 1941
-			self.bKidoButaiSelected = True
-			return
-		if game.getActivePlayer() != 0:
-			return
-		pJapan = gc.getPlayer(0)
-		if not pJapan.isHuman() or not pJapan.isTurnActive():
-			return
-		self.bKidoButaiSelected = True
-
 		pPlot = CyMap().plot(123, 70)
 		for szType in ("UNIT_KATE", "UNIT_D3A1_VAL", "UNIT_A6M2_ZERO"):
 			iType = gc.getInfoTypeForString(szType)
@@ -1382,6 +1397,24 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					CyInterface().selectUnit(pUnit, True, False, False)
 					CyCamera().JustLookAtPlot(pPlot)
 					return
+
+	def ww2SelectMacArthur(self, bCamera):
+		'Build 32: selects MacArthur for the person playing America, on turn 22 while he can still move. Called again when an opening event closes (CvRandomEventInterface), which may have given the selection to another unit.'
+		if gc.getGame().getActivePlayer() != 1 or gc.getGame().getGameTurn() != 22:
+			return
+		pUS = gc.getPlayer(1)
+		if not pUS.isHuman() or not pUS.isTurnActive():
+			return
+		iMac = gc.getInfoTypeForString("UNIT_MACARTHUR")
+		(pUnit, iter) = pUS.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == iMac:
+				if pUnit.canMove():
+					CyInterface().selectUnit(pUnit, True, False, False)
+					if bCamera:
+						CyCamera().JustLookAtPlot(pUnit.plot())
+				return
+			(pUnit, iter) = pUS.nextUnit(iter, False)
 
 
 	# WWII in the Pacific+ (Tigranes, build 16): Ctrl+A autoplay, for testing. With cheat mode on, Ctrl+A
@@ -1647,6 +1680,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.ww2HilfskreuzerReturn(argsList[0])
 		except:
 			print "PY:WW2 Hilfskreuzer return failed"
+		WW2Yamamoto.killed(argsList[0], argsList[1]) # build 32: Yamamoto's flagship sunk
 
 	def ww2HilfskreuzerReturn(self, pUnit):
 		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'
@@ -2420,6 +2454,39 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CvUtil.pyPrint("WW2 turn %d: Myitkyina surrenders with Mandalay: %d Allied land units lost, %d Japanese units march in (from %s)" % (iGameTurn, iLand, iMarch, szFrom))
 		self.ww2MessageAll("TXT_KEY_WW2_MYITKYINA_SURRENDER", 27, 66)
 
+	# build 32: where the Chindits form, best first: Kanpur, Delhi, Indore, Calcutta, Imphal
+	lWW2ChinditPlots = ((11, 67), (6, 70), (6, 64), (17, 63), (21, 67))
+	# the promotions the unit had on the starting map
+	lWW2ChinditPromotions = ["PROMOTION_MARCH", "PROMOTION_COMMANDO", "PROMOTION_WOODSMAN1", "PROMOTION_WOODSMAN2", "PROMOTION_WOODSMAN3", "PROMOTION_CITY_GARRISON1", "PROMOTION_DRILL1", "PROMOTION_DRILL2"]
+
+	def ww2ChinditsArrive(self):
+		'Build 32 (Tigran, 23 Dec 2026: "for British player remove initial Chindits. no new event just announcement to this effect: Orde Wingate was summoned to organize CHindits March 1942 and then place a unit. no events"). The same British Infantry \'43 that used to stand on the map from the start, now in the first of these cities the Commonwealth holds. History: Wavell called Wingate to the theater early in 1942, he reached Burma in March, and his 77th Indian Infantry Brigade trained in the jungles of central India that summer.'
+		pBritain = gc.getPlayer(2)
+		if not pBritain.isAlive():
+			return
+		# a game started on the older map still has the first Chindits
+		(unit, iter) = pBritain.firstUnit(False)
+		while unit:
+			if not unit.isDead() and unit.getNameNoDesc() == "Chindits":
+				CvUtil.pyPrint("WW2 Chindits: already on the map, no second unit")
+				return
+			(unit, iter) = pBritain.nextUnit(iter, False)
+		for (x, y) in self.lWW2ChinditPlots:
+			pPlot = gc.getMap().plot(x, y)
+			if pPlot.isCity() and pPlot.getOwner() == 2:
+				break
+		else:
+			CvUtil.pyPrint("WW2 Chindits: the Commonwealth holds none of their cities, they do not come")
+			return
+		unit = pBritain.initUnit(gc.getInfoTypeForString("UNIT_BRITISH_INFANTRY_2"), x, y, UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setName("Chindits")
+		for szPromotion in self.lWW2ChinditPromotions:
+			unit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)
+		unit.setExperience(5, -1)
+		unit.setLevel(3)
+		CvUtil.pyPrint("WW2 Chindits: they form at (%d,%d), unit id %d" % (x, y, unit.getID()))
+		self.ww2MessageAll("TXT_KEY_WW2_CHINDITS_FORMED", x, y, "COLOR_YELLOW")
+
 	# build 32: the two American units of the CBI Theater. Name, unit, last turn AI America keeps it as garrison, the towns it marches
 	# on in order, whether it comes only while Japan or Siam holds the first of them, and its message
 	lWW2CBIUnits = [
@@ -2902,7 +2969,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onLoadGame(self, argsList):
 		'Called when a saved game is loaded'
 		self.parent.onLoadGame(self, argsList)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = []
 		self.bRadarSignsChecked = False
 		# loading turns autoplay off, so an autorun going on stops here
 		if self.iAutorunTarget > 0:
