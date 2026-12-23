@@ -543,7 +543,7 @@
 	<!-- build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu;
 	     America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only:
 	     the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin,
-	     Hsinking, Mukden, Dairen, Toyohara, Paramushiro), the PRC (Taiyuan, Kalgan), Siam (Kengtung). -->
+	     Hsinking, Mukden, Dairen, Toyohara, Paramushiro, Beijing), the PRC (Taiyuan, Kalgan), Siam (Kengtung). -->
 	<Define>
 		<DefineName>WW2_AI_COMMONWEALTH_TARGET_CITIES</DefineName>
 		<DefineTextVal>78,38;74,36;43,64;31,45;27,63;22,62</DefineTextVal>
@@ -554,7 +554,7 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_USSR_TARGET_CITIES</DefineName>
-		<DefineTextVal>54,90;52,88;51,86;50,82;69,92;80,96</DefineTextVal>
+		<DefineTextVal>54,90;52,88;51,86;50,82;69,92;80,96;44,83</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_PRC_TARGET_CITIES</DefineName>
