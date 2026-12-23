@@ -18470,7 +18470,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=2
-		CityName=Cherrapunji
+		CityName=Imphal
 		CityPopulation=6
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_GRANARY
@@ -21819,7 +21819,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=3
-		CityName=Changdu
+		CityName=Yushu
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
@@ -23701,7 +23701,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=3
-		CityName=Darlag
+		CityName=Sining
 		CityPopulation=9
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
@@ -25400,7 +25400,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=3
-		CityName=Baiyu
+		CityName=Kangting
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
@@ -27730,7 +27730,7 @@ BeginPlot
 	PlotType=2
 	BeginCity
 		CityOwner=5
-		CityName=Bratsk
+		CityName=Kirensk
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -35503,7 +35503,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=3
-		CityName=Nanning
+		CityName=Kweilin
 		CityPopulation=8
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_TRAINING_GROUNDS
@@ -38969,7 +38969,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=5
-		CityName=Barun Urt
+		CityName=Choibalsan
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -40757,7 +40757,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=4
-		CityName=Banjarmasin
+		CityName=Balikpapan
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -51193,7 +51193,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=1
-		CityName=Cebu
+		CityName=Leyte
 		CityPopulation=2
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -65739,7 +65739,7 @@ BeginPlot
 	PlotType=2
 	BeginCity
 		CityOwner=2
-		CityName=Weipa
+		CityName=Horn Island
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_MARKET
@@ -69266,7 +69266,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=73,y=41
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	ImprovementType=IMPROVEMENT_FORT
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,

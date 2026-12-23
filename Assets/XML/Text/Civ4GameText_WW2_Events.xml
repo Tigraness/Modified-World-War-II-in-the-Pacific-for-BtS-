@@ -558,11 +558,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BENGAL_FAMINE_1</Tag>
-		<English>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</English>
-		<French>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</French>
-		<German>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</German>
-		<Italian>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</Italian>
-		<Spanish>Food shortages begin in Calcutta, Cherrapunji, and Visakhapatnam.</Spanish>
+		<English>Food shortages begin in Calcutta and Visakhapatnam, and spread to Imphal.</English>
+		<French>Food shortages begin in Calcutta and Visakhapatnam, and spread to Imphal.</French>
+		<German>Food shortages begin in Calcutta and Visakhapatnam, and spread to Imphal.</German>
+		<Italian>Food shortages begin in Calcutta and Visakhapatnam, and spread to Imphal.</Italian>
+		<Spanish>Food shortages begin in Calcutta and Visakhapatnam, and spread to Imphal.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_QUIT_INDIA</Tag>

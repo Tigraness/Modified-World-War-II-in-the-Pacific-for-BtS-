@@ -52,7 +52,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late July 1942 (turn 37)
 - **Japan: Musashi and Hiyo**: The Yamato-class battleship IJN Musashi joins the fleet at Nagasaki, and the converted liner IJN Hiyo (Light Carrier, Heavy Carrier promotion) arrives off Nagasaki. Each is its own event with an Army choice instead: 2 Chi-Nu heavy tanks (10 experience) for the Musashi, 2 Japanese Infantry divisions for the Hiyo, in Japan's most populous city with Chinese Manpower on the mainland (else its capital). Army-Navy rivalry: the computer picks either choice at random.
-- **Britain: Quit India**: The Indian National Congress demands that Britain "Quit India". Every Indian city suffers heavy unhappiness (Delhi -16, most cities -15, Trincomalee -12, Cherrapunji -10, Akyab -8) and Kanpur is in revolt for 3 turns. The anger fades in steps from Late November 1942 to Late October 1943.
+- **Britain: Quit India**: The Indian National Congress demands that Britain "Quit India". Every Indian city suffers heavy unhappiness (Delhi -16, most cities -15, Trincomalee -12, Imphal -10, Akyab -8) and Kanpur is in revolt for 3 turns. The anger fades in steps from Late November 1942 to Late October 1943.
 - **Japan, USA or Britain: Quest: Guadalcanal (Late July to Early September 1942, if Japan holds Manila and Singapore)**: Both sides see the value of the island at the end of the Solomons. Whoever holds Guadalcanal in Late January 1943 wins.
 
 ### Late August 1942 (turn 39)
@@ -82,7 +82,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Early April 1943 (turn 54)
 - **Britain: 9th Australian Division**: The Desert Rats of Tobruk and El Alamein (ANZAC Infantry '40) land at Perth (or Alice Springs). China receives a Garrison at Dinjan.
-- **Britain: Bengal Famine (from now, if Japan holds Rangoon and Mandalay)**: With Burma's rice cut off, famine sweeps Bengal: Calcutta -25 health, Cherrapunji and Visakhapatnam -15 health.
+- **Britain: Bengal Famine (from now, if Japan holds Rangoon and Mandalay)**: With Burma's rice cut off, famine sweeps Bengal: Calcutta -25 health, Imphal and Visakhapatnam -15 health.
 
 ### Early May 1943 (turn 56)
 - **USA: USS Essex**: The first Essex-class carrier, USS Essex. With Reinforced Carrier Decks and Mechanical Bombsights she brings a Corsair, an Avenger and 2 Helldivers; without them a Wildcat, a Devastator and 2 Dauntlesses.
@@ -128,7 +128,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: Home Islands reinforcements (from now, while Tokyo holds)**: When Iwo Jima falls, 4 Japanese Infantry divisions are raised at Tokyo; when Okinawa falls, 6 more. Their model ('41, '43 or '45) depends on Assault Rifles and Mechanized Wave. Each also grants Divine Wind if Japan lacks it. Each time the Navy may take the steel instead: 2 submarines at Tokyo for Iwo Jima, 3 for Okinawa (Submarine II with Commerce Raiding, else Submarine I), each with a Ko-hyoteki midget aboard, and Divine Wind all the same. Army-Navy rivalry: the computer picks either choice at random.
 
 ### Late February 1944 (turn 75)
-- **USA: Merrill's Marauders (if Japan or Siam holds Myitkyina)**: The 5307th Composite Unit, an American G.I. '43 with Woodsman I, II and III, Commando and Box Defense, arrives at Dinjan (else Cherrapunji or Calcutta) for the march on Myitkyina. Supplied by parachute from C-47s, it does not starve in a cut-off city or Fort, but malaria still wears it down in the jungle. It keeps these promotions when upgraded.
+- **USA: Merrill's Marauders (if Japan or Siam holds Myitkyina)**: The 5307th Composite Unit, an American G.I. '43 with Woodsman I, II and III, Commando and Box Defense, arrives at Dinjan (else Imphal or Calcutta) for the march on Myitkyina. Supplied by parachute from C-47s, it does not starve in a cut-off city or Fort, but malaria still wears it down in the jungle. It keeps these promotions when upgraded.
 
 ### Early March 1944 (turn 76)
 - **USA: USS Hornet and Wasp**: Two Essex-class carriers, the new USS Hornet and USS Wasp, each with a Hellcat, an Avenger and 2 Helldivers, and the cruiser USS Reno.
@@ -147,7 +147,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Britain: HMS Howe**: The King George V-class battleship HMS Howe. China receives an Artillery at Dinjan.
 
 ### Early August 1944 (turn 86)
-- **Japan or the Allies: The Road to Myitkyina decided**: If the USA, Britain or Nationalist China holds Myitkyina, the Ledo Road links Assam to the Burma Road, and China chooses X Force (4 veteran Chinese Infantry and 2 Artillery at Kunming) or the 14th Air Force (3 P-40s at Kunming and all its city defenses restored). The USA gets a B-24 Liberator and the 45th Engineer Regiment (Seabees; US Army engineers, among the first to work on the road) at Dinjan, and Britain a veteran British Infantry and a veteran Indian Infantry there (else at Cherrapunji, Calcutta or the capital). The 8 cities of Japan's home islands get 1 unhappy face for 10 turns. If Japan or Siam holds it, Japan gets 2 veteran Japanese Infantry at Mandalay (else at Myitkyina), every Nationalist Chinese city falls into disorder for 3 turns and loses its defenses, and every American city and Britain's 9 cities in India get 1 unhappy face for 10 turns.
+- **Japan or the Allies: The Road to Myitkyina decided**: If the USA, Britain or Nationalist China holds Myitkyina, the Ledo Road links Assam to the Burma Road, and China chooses X Force (4 veteran Chinese Infantry and 2 Artillery at Kunming) or the 14th Air Force (3 P-40s at Kunming and all its city defenses restored). The USA gets a B-24 Liberator and the 45th Engineer Regiment (Seabees; US Army engineers, among the first to work on the road) at Dinjan, and Britain a veteran British Infantry and a veteran Indian Infantry there (else at Imphal, Calcutta or the capital). The 8 cities of Japan's home islands get 1 unhappy face for 10 turns. If Japan or Siam holds it, Japan gets 2 veteran Japanese Infantry at Mandalay (else at Myitkyina), every Nationalist Chinese city falls into disorder for 3 turns and loses its defenses, and every American city and Britain's 9 cities in India get 1 unhappy face for 10 turns.
 - **Britain: East and West Africans (if Delhi is not Japanese)**: The 11th East African and 82nd West African Divisions (British Infantry '43) land at Delhi. China receives a Garrison at Dinjan.
 
 ### Early September 1944 (turn 88)
@@ -162,7 +162,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: Shinano (if Tokyo, Osaka or Nagasaki is Japanese)**: IJN Shinano is commissioned at Tokyo (else Osaka, else Nagasaki): a Carrier II with only the Heavy Carrier, Medic I and Medic II promotions and an A6M5 Zero aboard. What if she had not been sunk on her way to Kure. Or the Army objects: 2 Chi-Nu heavy tanks and a Mobile Artillery in Japan's most populous city with Chinese Manpower on the mainland (else its capital). Army-Navy rivalry: the computer picks either choice at random.
 
 ### Early December 1944 (turn 94)
-- **USA: MARS Task Force**: The 5332nd Brigade, built around the surviving Marauders, for the march to the Burma Road: an American G.I. '45, even without the technology, with the same promotions as Merrill's Marauders. It arrives at Myitkyina if the Allies hold it, else at Dinjan, Cherrapunji or Calcutta.
+- **USA: MARS Task Force**: The 5332nd Brigade, built around the surviving Marauders, for the march to the Burma Road: an American G.I. '45, even without the technology, with the same promotions as Merrill's Marauders. It arrives at Myitkyina if the Allies hold it, else at Dinjan, Imphal or Calcutta.
 
 ### Late December 1944 (turn 95)
 - **USA: USS Randolph and Bennington**: Two Essex-class carriers: Randolph with a Hellcat, Bennington with a Corsair, each with an Avenger and 2 Helldivers.
