@@ -2818,6 +2818,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it
 
+		# build 32 (23 Dec 2026, Tigran: "I am unable to move a single unit" in an autorun's last save): that save
+		# is made the moment the game is won, before the game asks "one more turn?". A won game takes no
+		# orders until that is answered, and the question is not in the save, so it is asked again here.
+		pGame = gc.getGame()
+		if pGame.getGameState() == GameStateTypes.GAMESTATE_OVER and not pGame.isGameMultiPlayer():
+			popupInfo = CyPopupInfo()
+			popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_EXTENDED_GAME)
+			popupInfo.addPopup(pGame.getActivePlayer())
+
 	def onCityAcquired(self, argsList):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
 		self.parent.onCityAcquired(self, argsList)
