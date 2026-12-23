@@ -6261,6 +6261,13 @@ bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<T
 		}
 	}
 
+	// build 32 (Tigran, 23 Dec 2026: "they just need to be prevented from saying no and rebel before 1945"): a computer
+	// Vichy France gives Japan whatever it asks for and never ends a deal with it. What cannot be traded at all was refused above
+	if (!isHuman() && isWW2VichyVassal() && GET_TEAM(getTeam()).isVassal(GET_PLAYER(ePlayer).getTeam()))
+	{
+		return true;
+	}
+
 	if (GET_PLAYER(ePlayer).getTeam() == getTeam())
 	{
 		return true;

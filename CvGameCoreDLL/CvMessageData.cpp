@@ -1043,6 +1043,16 @@ void CvNetChangeWar::Execute()
 	if (m_ePlayer != NO_PLAYER)
 	{
 		FAssert(GET_PLAYER(m_ePlayer).getTeam() != m_eRivalTeam);
+
+		// build 32: a refused tribute demand declares war from here without asking canDeclareWar. Not between Japan and Vichy
+		// France while it is Japan's vassal: only the break of March 1945 (WW2Vichy.py) parts them
+		const TeamTypes eWW2OurTeam = GET_PLAYER(m_ePlayer).getTeam();
+		if (m_bWar && ((GET_TEAM(eWW2OurTeam).isVassal(m_eRivalTeam) && GET_PLAYER(GET_TEAM(eWW2OurTeam).getLeaderID()).isWW2VichyVassal())
+			|| (GET_TEAM(m_eRivalTeam).isVassal(eWW2OurTeam) && GET_PLAYER(GET_TEAM(m_eRivalTeam).getLeaderID()).isWW2VichyVassal())))
+		{
+			return;
+		}
+
 		CvWW2DiploCause kWW2Cause("chosen by the player in the game"); // build 30: WW2_Diplomacy.log
 		if (m_bWar)
 		{

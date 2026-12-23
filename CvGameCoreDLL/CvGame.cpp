@@ -5888,9 +5888,6 @@ void CvGame::doTurn()
 	// WWII in the Pacific+ (Tigranes, build 27): Allied Oil for Nationalist China
 	doWW2ChinaOil();
 
-	// WWII in the Pacific+ (Tigranes, build 32): Indochina's resources for Japan, while it is Japan's vassal
-	doWW2VichyShipments();
-
 	// WWII in the Pacific+ (Tigranes, build 27): the US nuclear project (uranium mine, log)
 	doWW2NuclearProgram();
 
@@ -8380,65 +8377,6 @@ void CvGame::doWW2ChinaOil()
 		szLine.Format("turn %d: player %d gives Nationalist China (player %d) 1 Oil, China had none\n", getGameTurn(), (int)eGiver, (int)eChina);
 		gDLL->logMsg("WW2_Diplomacy.log", szLine);
 		return;
-	}
-}
-
-// WWII in the Pacific+ (Tigranes, build 32): Indochina's mines and plantations went to Vichy France with its cities, and
-// Hanoi's Aluminum and Dye are the only ones Japan starts with. So, as the real Indochina did under the agreements of 1940 and
-// 1941, a computer-run Vichy France sends its master Japan 1 of every resource Japan has none of, for nothing. These are
-// ordinary deals: the war of March 1945 ends them all. Japan human or AI. Cost: a pass over the resource list once a turn.
-void CvGame::doWW2VichyShipments()
-{
-	static int iJapanCiv = -2;
-	if (iJapanCiv == -2)
-	{
-		iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
-	}
-	PlayerTypes eJapan = NO_PLAYER;
-	PlayerTypes eVichy = NO_PLAYER;
-	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
-		if (!kLoop.isAlive())
-		{
-			continue;
-		}
-		if (iJapanCiv >= 0 && kLoop.getCivilizationType() == iJapanCiv)
-		{
-			eJapan = (PlayerTypes)iI;
-		}
-		else if (kLoop.isWW2VichyVassal())
-		{
-			eVichy = (PlayerTypes)iI;
-		}
-	}
-	if (eJapan == NO_PLAYER || eVichy == NO_PLAYER || GET_PLAYER(eVichy).isHuman()
-		|| !GET_TEAM(GET_PLAYER(eVichy).getTeam()).isVassal(GET_PLAYER(eJapan).getTeam()))
-	{
-		return;
-	}
-	for (int iBonus = 0; iBonus < GC.getNumBonusInfos(); iBonus++)
-	{
-		if (GET_PLAYER(eJapan).getNumAvailableBonuses((BonusTypes)iBonus) > 0)
-		{
-			continue;
-		}
-		TradeData item;
-		item.m_eItemType = TRADE_RESOURCES;
-		item.m_iData = iBonus;
-		item.m_bOffering = false;
-		item.m_bHidden = false;
-		if (!GET_PLAYER(eVichy).canTradeItem(eJapan, item, false))
-		{
-			continue;
-		}
-		CLinkList<TradeData> ourList;
-		CLinkList<TradeData> theirList;
-		ourList.insertAtEnd(item);
-		implementDeal(eVichy, eJapan, &ourList, &theirList);
-		CvString szLine;
-		szLine.Format("turn %d: Vichy France (player %d) sends Japan (player %d) 1 %s, Japan had none\n", getGameTurn(), (int)eVichy, (int)eJapan, GC.getBonusInfo((BonusTypes)iBonus).getType());
-		gDLL->logMsg("WW2_Diplomacy.log", szLine);
 	}
 }
 
