@@ -1,5 +1,6 @@
 """Paints the Lend-Lease Stuart (UNIT_BRITISH_STUART) in British colours: the Churchill's grey-green with the Matilda's sand
-and brown toned down to it, without markings (Tigran: similar colours are enough). The model and animations
+and brown toned down to it, with the marks of those two tanks: the white
+number on the hull side (both), the yellow disc with a white 1 on the nose and the red arrowheads on the turret (Churchill). The model and animations
 are copied from the American Stuart; only the texture and the button are new.
 usage (from the mod folder): python tools/art/british_stuart.py"""
 import os, shutil, sys
@@ -14,8 +15,11 @@ TEX = 'M3A1 Stuart.dds'
 BUTTON = 'Assets/Art/Interface/Buttons/Units/lend_lease_stuart.dds'
 GREEN, SAND, BROWN = np.array([84, 92, 72.]), np.array([176, 150, 78.]), np.array([98, 66, 54.])
 N = 256
-# texel boxes of the yellow triangles and the numbers on the American skin, painted over
-OLD_MARKS = [(232, 100, 247, 118), (232, 186, 247, 204), (88, 133, 108, 146), (112, 201, 132, 214)]
+# texel boxes of the yellow triangles on the American skin, painted over; its hull numbers stay
+OLD_MARKS = [(232, 100, 247, 118), (232, 186, 247, 204)]
+NUMBERS = [(93, 137, 102, 142), (117, 205, 127, 212)]
+DISC = (54, 57)                          # nose plate (mirrored on the texture)
+ARROWS = [(236, 128), (236, 176)]        # rear half of the turret sides; up on the tank is left on the texture
 
 os.makedirs(UK, exist_ok=True)
 for f in os.listdir(US):
@@ -54,7 +58,18 @@ new[keep] = tex[keep]
 def blank(a, x0, y0, x1, y1):  # the old triangle or number goes: use the shade around it
     a[y0:y1, x0:x1] = np.median(a[y0:y1, [x0 - 1, x1]], axis=1)[:, None]
 for x0, y0, x1, y1 in OLD_MARKS: blank(new, x0, y0, x1, y1)
-ddswrite.save(Image.fromarray(new.astype('uint8')), os.path.join(UK, TEX), 'DXT1')
+for x0, y0, x1, y1 in NUMBERS:
+    t = tex[y0:y1, x0:x1]; m = t.min(2) > 95
+    new[y0:y1, x0:x1][m] = np.clip(t[m] * 1.25, 0, 255)
+big = Image.fromarray(new.astype('uint8')).resize((N * 8, N * 8), Image.NEAREST); d = ImageDraw.Draw(big)
+x, y = DISC
+d.ellipse([8 * (x - 4.5), 8 * (y - 4.5), 8 * (x + 4.5), 8 * (y + 4.5)], fill=(226, 196, 60))
+d.polygon([(8 * x, 8 * (y - 2.2)), (8 * (x + 2.4), 8 * (y + 1.8)), (8 * (x - 2.4), 8 * (y + 1.8))], fill=(40, 40, 34))
+d.rectangle([8 * (x - 9.6), 8 * (y - 4), 8 * (x - 8), 8 * (y + 4)], fill=(214, 212, 200))
+for x, y in ARROWS:
+    for k in (0, 5):
+        d.polygon([(8 * (x + k + u), 8 * (y + v)) for u, v in ((0, 0), (4, -3.2), (3.2, 0), (4, 3.2))], fill=(214, 62, 36))
+ddswrite.save(big.resize((N, N), Image.BOX), os.path.join(UK, TEX), 'DXT1')
 
 # button: the same colours over the hull and turret of the American Stuart's button
 b = np.asarray(Image.open(os.path.join(US, 'm3a1_stuart.dds')).convert('RGBA')).astype(float)
