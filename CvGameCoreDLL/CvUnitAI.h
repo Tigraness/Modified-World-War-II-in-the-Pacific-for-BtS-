@@ -166,6 +166,8 @@ protected:
 	bool AI_ww2NukeForwardBase(bool bHomeOnly); // WWII in the Pacific+ (build 29): an AI America atomic bomb with no target picks a forward base
 	int AI_ww2NukeHomeIslands(); // build 30: 1 dropped on the home islands, 2 holds for them, 0 stock rules
 	bool AI_ww2OpeningDraftee(); // WWII in the Pacific+ (build 25): AI Japan's opening draftees
+	bool AI_ww2StormActive() const; // WWII in the Pacific+ (build 32): the AI USSR at war with Japan attacks without stopping
+	bool AI_ww2StormMove();
 	CvCity* AI_ww2NearbyTarget(); // WWII in the Pacific+ (build 25): a far-off stack's nearby target
 	bool AI_ww2VeteranHome(); // WWII in the Pacific+ (build 25): AI Japan's veterans go home to upgrade
 	bool AI_ww2SweepMines(); // WWII in the Pacific+ (build 14)

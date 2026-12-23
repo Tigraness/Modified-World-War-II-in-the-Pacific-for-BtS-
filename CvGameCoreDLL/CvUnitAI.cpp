@@ -462,6 +462,12 @@ bool CvUnitAI::AI_update()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): the AI USSR at war with Japan storms city after city
+	if (AI_ww2StormMove())
+	{
+		return false;
+	}
+
 	if (AI_afterAttack())
 	{
 		return false;
@@ -2791,6 +2797,231 @@ CvCity* CvUnitAI::AI_ww2NearbyTarget()
 		gDLL->logMsg("WW2_NearbyTarget.log", szLine);
 	}
 	return pBest;
+}
+
+/* WWII in the Pacific+ (Tigranes, build 32), AI USSR only: the reckless offensive of August Storm. In the last  */
+/* build 32 test game the Red Army took one city by October 1945: on turn 112 about 17 single units left the     */
+/* road to Rehe and Mukden for one empty Fort, and others stopped to heal. While the USSR is at war with Japan   */
+/* its land attack units now have one plan: go to the nearest enemy city and storm it, whatever the odds.        */
+/* No Forts on the way, no healing stops (only a lone unit with WW2_AI_STORM_HEAL_DAMAGE or more damage), one    */
+/* unit left behind in each city. Units of the same kind and speed on one tile go as one stack.                  */
+bool CvUnitAI::AI_ww2StormActive() const
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || GC.getDefineINT("WW2_AI_STORM") <= 0)
+	{
+		return false;
+	}
+	static int s_iRussia = -2, s_iJapan = -2;
+	if (s_iRussia == -2)
+	{
+		s_iRussia = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	if (s_iRussia < 0 || s_iJapan < 0 || GET_PLAYER(getOwnerINLINE()).getCivilizationType() != (CivilizationTypes)s_iRussia)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (kLoop.isAlive() && kLoop.getCivilizationType() == (CivilizationTypes)s_iJapan && atWar(getTeam(), kLoop.getTeam()))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// Returns true if the group has its orders. Called from AI_update. No loop: every branch moves, attacks, joins a
+// larger number of units into one group (never the other way) or ends the turn.
+bool CvUnitAI::AI_ww2StormMove()
+{
+	if (!AI_ww2StormActive() || isCargo() || !canAttack())
+	{
+		return false;
+	}
+	switch (AI_getUnitAIType())
+	{
+	case UNITAI_ATTACK:
+	case UNITAI_ATTACK_CITY:
+	case UNITAI_ATTACK_CITY_LEMMING:
+	case UNITAI_COLLATERAL:
+	case UNITAI_PILLAGE:
+	case UNITAI_COUNTER:
+	case UNITAI_RESERVE:
+		break;
+	default:
+		return false;
+	}
+	int iHeal = GC.getDefineINT("WW2_AI_STORM_HEAL_DAMAGE");
+	if (iHeal > 0 && getGroup()->getNumUnits() == 1 && getDamage() >= iHeal)
+	{
+		return false; // nearly dead and alone: the usual AI lets it heal
+	}
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iEnemyCities = 0;
+
+	// 1. the three best enemy cities of this land mass: the nearest first, the USSR's own targets count as 3 tiles nearer
+	const int iMaxPick = 3;
+	CvCity* apPick[iMaxPick] = {NULL, NULL, NULL};
+	int aiPick[iMaxPick] = {MAX_INT, MAX_INT, MAX_INT};
+	CvCity* pAdjacent = NULL;
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			if (pCity->area() != area())
+			{
+				continue;
+			}
+			iEnemyCities++;
+			int iDistance = stepDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
+			if (iDistance <= 1)
+			{
+				pAdjacent = pCity;
+			}
+			int iValue = iDistance - (pCity->isWW2InvasionObjective(getOwnerINLINE()) ? 3 : 0);
+			for (int iI = 0; iI < iMaxPick; iI++)
+			{
+				if (iValue < aiPick[iI])
+				{
+					for (int iJ = iMaxPick - 1; iJ > iI; iJ--)
+					{
+						aiPick[iJ] = aiPick[iJ - 1];
+						apPick[iJ] = apPick[iJ - 1];
+					}
+					aiPick[iI] = iValue;
+					apPick[iI] = pCity;
+					break;
+				}
+			}
+		}
+	}
+	if (iEnemyCities == 0)
+	{
+		return false;
+	}
+
+	// 2. one unit stays in each own city, the rest goes on
+	bool bOwnCity = (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE());
+	if (bOwnCity)
+	{
+		bool bGuarded = false;
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL && !bGuarded)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			bGuarded = (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getGroup() != getGroup()
+				&& pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canDefend() && !pLoopUnit->isCargo());
+		}
+		if (!bGuarded)
+		{
+			CvUnit* pGuard = (getGroup()->getNumUnits() > 1) ? getGroup()->AI_ejectBestDefender(plot()) : this;
+			if (pGuard == NULL)
+			{
+				pGuard = this;
+			}
+			pGuard->getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GUARD_CITY, NULL);
+			if (pGuard == this)
+			{
+				return true;
+			}
+		}
+	}
+
+	// 3. join the units of the same kind and speed on this tile (not in a city just taken, where the city AI splits groups)
+	if (!bOwnCity || GC.getGameINLINE().getGameTurn() - plot()->getPlotCity()->getGameTurnAcquired() > 1)
+	{
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->isGroupHead() && pLoopUnit->getGroup() != getGroup()
+				&& pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isCargo() && pLoopUnit->canAttack() && pLoopUnit->canMove()
+				&& pLoopUnit->AI_getUnitAIType() == AI_getUnitAIType() && pLoopUnit->baseMoves() == baseMoves() && pLoopUnit->movesLeft() == movesLeft()
+				&& pLoopUnit->getGroup()->getActivityType() == ACTIVITY_AWAKE && pLoopUnit->getGroup()->getLengthMissionQueue() == 0)
+			{
+				getGroup()->mergeIntoGroup(pLoopUnit->getGroup());
+				return true;
+			}
+		}
+	}
+
+	// 4. next to an enemy city: shell it, then storm it; if that is hopeless even for this plan, wait there for the others
+	if (pAdjacent != NULL)
+	{
+		if (AI_bombardCity())
+		{
+			return true;
+		}
+		// the first form needs a leader that can still attack; the second lets the rest of the stack go in after it has
+		if (AI_stackAttackCity(1, std::max(1, GC.getDefineINT("WW2_AI_STORM_POWER")), true) ||
+			AI_stackAttackCity(1, std::max(1, GC.getDefineINT("WW2_AI_STORM_POWER"))))
+		{
+			return true;
+		}
+		if (AI_cityAttack(1, std::max(1, GC.getDefineINT("WW2_AI_STORM_ODDS")), true) ||
+			AI_cityAttack(1, std::max(1, GC.getDefineINT("WW2_AI_STORM_ODDS"))))
+		{
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// 5. march. The city chosen earlier is kept while it is still enemy and in reach.
+	int iGroup = getGroup()->getID();
+	int iKept = kOwner.AI_ww2NearbyTarget(iGroup);
+	CvCity* pKept = (iKept >= 0) ? GC.getMapINLINE().plotByIndexINLINE(iKept)->getPlotCity() : NULL;
+	if (pKept != NULL && (pKept->area() != area() || !atWar(pKept->getTeam(), getTeam())))
+	{
+		pKept = NULL;
+	}
+	for (int iI = (pKept != NULL) ? -1 : 0; iI < iMaxPick; iI++)
+	{
+		CvCity* pTarget = (iI < 0) ? pKept : apPick[iI];
+		if (pTarget == NULL || !generatePath(pTarget->plot(), 0, true))
+		{
+			continue;
+		}
+		int iFromX = getX_INLINE();
+		int iFromY = getY_INLINE();
+		int iUnits = getGroup()->getNumUnits();
+		int iDistance = stepDistance(iFromX, iFromY, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		CvWString szCity = pTarget->getName();
+		int iTargetPlot = GC.getMapINLINE().plotNumINLINE(pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		s_pWW2TargetOverride = pTarget;
+		bool bMoved = AI_targetCity();
+		s_pWW2TargetOverride = NULL;
+		if (bMoved)
+		{
+			if (iKept != iTargetPlot)
+			{
+				kOwner.AI_ww2SetNearbyTarget(iGroup, iTargetPlot);
+				CvString szLine;
+				szLine.Format("Turn %d: %d Soviet unit(s) at (%d,%d) march on %S, %d tiles away\n",
+					GC.getGameINLINE().getGameTurn(), iUnits, iFromX, iFromY, szCity.GetCString(), iDistance);
+				gDLL->logMsg("WW2_SovietStorm.log", szLine);
+			}
+			return true;
+		}
+	}
+
+	// 6. the road is blocked: attack what stands in the way
+	if (AI_anyAttack(1, std::max(1, GC.getDefineINT("WW2_AI_STORM_ODDS"))))
+	{
+		return true;
+	}
+	return false;
 }
 
 void CvUnitAI::AI_attackCityMove()
@@ -23826,6 +24057,10 @@ void CvUnitAI::AI_ww2ReleaseInvasionEscorts(const std::vector<int>& aiJoined)
 /* square of about 13x13 tiles of plain compares; a path is generated only for Fort/Radar tiles.     */
 bool CvUnitAI::AI_ww2CaptureClaim(int iMaxTurns)
 {
+	if (AI_ww2StormActive())
+	{
+		return false; // build 32: the Red Army does not stop for Forts
+	}
 	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || !canFight() || isNoCapture())
 	{
 		return false;
@@ -23894,6 +24129,10 @@ bool CvUnitAI::AI_ww2CaptureClaim(int iMaxTurns)
 /* unit or stack; a path is searched only for enemy Fort tiles in it (Forts are few). No loop.              */
 bool CvUnitAI::AI_ww2FortTarget()
 {
+	if (AI_ww2StormActive())
+	{
+		return false; // build 32: the Red Army does not stop for Forts
+	}
 	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || isCargo() || !canAttack() || isNoCapture())
 	{
 		return false;

@@ -1334,6 +1334,27 @@
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<!-- build 27: the supply rule (WW2_SUPPLY_GRACE_TURNS, WW2_STARVE_DAMAGE, WW2_STARVE_MAX_DAMAGE) also covers Forts with troops inside, map and player-built alike. -->
+	<!-- build 32: the reckless Soviet offensive (August Storm). 1 = while the AI USSR is at war with Japan its land attack units march on the nearest
+	     enemy city and storm it: no Forts, no healing stops, one unit left in each city. 0 = the usual attack AI. -->
+	<Define>
+		<DefineName>WW2_AI_STORM</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- build 32: a Soviet stack next to a city attacks when its strength is at least this percent of the defenders' (the usual AI wants 110). -->
+	<Define>
+		<DefineName>WW2_AI_STORM_POWER</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- build 32: below that, the best Soviet unit still attacks at these odds (percent) or better. -->
+	<Define>
+		<DefineName>WW2_AI_STORM_ODDS</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<!-- build 32: only a lone Soviet unit with at least this much damage (percent) may stop to heal. -->
+	<Define>
+		<DefineName>WW2_AI_STORM_HEAL_DAMAGE</DefineName>
+		<iDefineIntVal>70</iDefineIntVal>
+	</Define>
 	<!-- build 27: AI land units take an enemy Fort within this many tiles as a target, when no enemy city is as close: an empty one they walk into, a defended one they attack on good odds. -->
 	<Define>
 		<DefineName>WW2_AI_FORT_TARGET_RANGE</DefineName>
