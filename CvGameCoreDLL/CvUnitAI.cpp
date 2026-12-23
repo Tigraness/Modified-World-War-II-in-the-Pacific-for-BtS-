@@ -320,6 +320,18 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 32): early helicopters and the Garrison aboard one have their own orders
+	if (isWW2Helicopter(getUnitType()))
+	{
+		AI_ww2HelicopterMove();
+		return false;
+	}
+	if (getTransportUnit() != NULL && isWW2Helicopter(getTransportUnit()->getUnitType()))
+	{
+		getGroup()->pushMission(MISSION_SKIP); // the helicopter decides where it gets off
+		return false;
+	}
+
 	// build 31: the British starting fleet withdraws to Addu
 	if (AI_ww2FleetWithdraw())
 	{
@@ -5307,6 +5319,176 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 // and goes ashore into its target city once his side holds it; back in port with no such task force he steps off.
 // Outside a city he walks to the nearest one of his team. Cost: a pass over the US task forces and at most one path
 // search a turn. Every turn ends in MISSION_SKIP, one load or one MISSION_MOVE_TO, so it cannot loop.
+/* WWII in the Pacific+ (Tigranes, build 32; Tigran, 22 Dec: "med evac and land transports, not assault machines"):    */
+/* an AI early helicopter, in this order: with a Garrison aboard it flies to the own city within 3 turns that lacks    */
+/* defenders (threatened and close ones first) and sets it down there; in a city with a Garrison to spare it picks one  */
+/* up for such a city; otherwise it goes to the own city with the most wounded land units (Medic) and stays there as a */
+/* defender; outside a city it flies home. It never attacks, pillages or looks for Forts. Cost: at most 4 helicopters  */
+/* a nation, one pass over its cities each, and a path only for cities that qualify and can beat the best so far.      */
+void CvUnitAI::AI_ww2HelicopterMove()
+{
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+
+	// this helicopter (reserve AI) and the Garrison aboard both count as defenders of the tile, so 2 are taken off
+	if (hasCargo() && pHere != NULL && !pHere->AI_isDefended(-2))
+	{
+		unloadAll();
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+
+	// a Garrison this city can spare: whole, not dug in (Immobile Garrison), not moved this turn
+	CvUnit* pGarrison = NULL;
+	if (!hasCargo() && pHere != NULL && !isHurt() && pHere->AI_isDefended(-2) && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
+	{
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL && pGarrison == NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && !pLoopUnit->isCargo()
+				&& !pLoopUnit->isHurt() && pLoopUnit->maxMoves() > 0 && !pLoopUnit->hasMoved() && pLoopUnit->canLoadUnit(this, plot()))
+			{
+				pGarrison = pLoopUnit;
+			}
+		}
+	}
+
+	CvCity* pBest = NULL;
+	int iBestValue = 0;
+	int iLoop;
+	if (hasCargo() || pGarrison != NULL)
+	{
+		for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
+		{
+			if (pCity == pHere || pCity->area() != area() || plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) > 3 * baseMoves())
+			{
+				continue;
+			}
+			if (pCity->AI_isDefended() || kOwner.AI_plotTargetMissionAIs(pCity->plot(), MISSIONAI_GUARD_CITY, getGroup()) > 0)
+			{
+				continue; // enough defenders, or another unit is on its way to guard it
+			}
+			// the best this city could score is with a path of 0 turns: skip the path when that is not enough
+			int iValue = 10 + ((kOwner.AI_getPlotDanger(pCity->plot(), 2, false) > 0) ? 10 : 0);
+			if (iValue <= iBestValue)
+			{
+				continue;
+			}
+			int iPathTurns;
+			if (!generatePath(pCity->plot(), 0, true, &iPathTurns) || iPathTurns > 3)
+			{
+				continue;
+			}
+			iValue -= 2 * iPathTurns;
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBest = pCity;
+			}
+		}
+	}
+	if (pBest != NULL)
+	{
+		if (pGarrison != NULL)
+		{
+			pGarrison->setTransportUnit(this);
+		}
+		if (hasCargo())
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE(), 0, false, false, MISSIONAI_GUARD_CITY, pBest->plot());
+			return;
+		}
+	}
+	if (hasCargo())
+	{
+		// no city needs the Garrison any more: down in the nearest own city, or wait for a way home
+		if (pHere != NULL)
+		{
+			unloadAll();
+		}
+		else if (AI_retreatToCity())
+		{
+			return;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+
+	// medevac: the own city with the most wounded land units; the one it stands in wins unless another has 2 more
+	if (!isHurt())
+	{
+		pBest = NULL;
+		iBestValue = 0;
+		for (int iPass = 0; iPass < 2; iPass++)
+		{
+			for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
+			{
+				if ((iPass == 0) != (pCity == pHere) || pCity->area() != area()
+					|| plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) > 3 * baseMoves())
+				{
+					continue;
+				}
+				int iWounded = 0;
+				bool bHelicopter = false;
+				CLLNode<IDInfo>* pUnitNode = pCity->plot()->headUnitNode();
+				while (pUnitNode != NULL)
+				{
+					CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+					pUnitNode = pCity->plot()->nextUnitNode(pUnitNode);
+					if (pLoopUnit == NULL || pLoopUnit == this || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->getTeam() != getTeam())
+					{
+						continue;
+					}
+					if (isWW2Helicopter(pLoopUnit->getUnitType()))
+					{
+						bHelicopter = true;
+					}
+					else if (pLoopUnit->isHurt())
+					{
+						iWounded++;
+					}
+				}
+				if (iPass == 0)
+				{
+					iBestValue = iWounded + 1;
+					continue;
+				}
+				if (bHelicopter || iWounded <= iBestValue || kOwner.AI_plotTargetMissionAIs(pCity->plot(), MISSIONAI_GROUP, getGroup()) > 0)
+				{
+					continue; // one ambulance per city is enough
+				}
+				int iPathTurns;
+				if (generatePath(pCity->plot(), 0, true, &iPathTurns) && iPathTurns <= 3)
+				{
+					iBestValue = iWounded;
+					pBest = pCity;
+				}
+			}
+		}
+		if (pBest != NULL)
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBest->plot());
+			return;
+		}
+	}
+	if (pHere == NULL && AI_retreatToCity())
+	{
+		return;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+}
+
+
 void CvUnitAI::AI_ww2MacArthurMove()
 {
 	if (getGroup()->getNumUnits() > 1)

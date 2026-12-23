@@ -7192,6 +7192,10 @@ static bool ww2IsBurmaRoster(const CvUnit* pUnit)
 
 static bool ww2IsFrontTroop(const CvUnit* pUnit)
 {
+	if (isWW2Helicopter(pUnit->getUnitType()))
+	{
+		return false; // build 32: a medevac and Garrison transport, not a front troop (CvUnitAI::AI_ww2HelicopterMove)
+	}
 	if (pUnit->getOwnerINLINE() == (PlayerTypes)3)
 	{
 		return ww2IsBurmaRoster(pUnit);
