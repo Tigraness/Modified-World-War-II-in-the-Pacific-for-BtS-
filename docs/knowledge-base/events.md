@@ -8,6 +8,7 @@ Civilopedia text and rerun. Trigger names and Python functions: `data/event-trig
 The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Early" means the 1st to the 15th, "Late" the 16th to the end of the month. Reinforcement waves always arrive on their date, as long as the nation is still in the game. Events marked "if" need a condition on the map. Ships arrive off San Diego (USA) or off Ceylon (Britain) unless noted.
 
 ### Early December 1941 (turn 22, start)
+- **All: Climb Mount Niitaka**: From the battleship Nagato at Hiroshima Bay, Isoroku Yamamoto sends the coded order for Pearl Harbor. He is the Great General aboard IJN Nagato: she starts with the Great General promotion and 20 experience, and can take the promotions only a led unit can. She fights like any other ship, but if she is sunk he dies with her (see Turning Point Events). IJN Yamato starts at red health in Hiroshima and is ready for sea in Early February 1942.
 - **Japan: Tora! Tora! Tora!**: Every Japanese unit begins with the Surprise promotion. It is gone after the opening turn.
 - **USA: Aftermath of Pearl Harbor**: "A date which will live in infamy." Recruits flood the stations: +1 happiness in every city and 10 units of extra free unit support. At Pearl Harbor: a B-25 Mitchell (30th Bombardment Group) and 4 Flak batteries (64th, 97th, 98th and 251st Coastal Artillery). At Anchorage: a P-36 Hawk (11th Fighter Squadron).
 - **Japan (computer only): The Centrifugal Offensive**: When the computer plays Japan, the historical opening is scripted: Pearl Harbor is struck (each battleship takes its historical damage), the Kido Butai withdraws, and landings go in at Guam, Malaya, Hong Kong, the Philippines, Borneo, Tarawa, Amboina, Sansapor, Sibu and Ternate, with paratroopers poised for Palembang. HMS Prince of Wales and Repulse are sunk off Singapore. Follow-up landings (Lingayen, Wake, Rabaul, Celebes, Java, Timor, Burma, Guadalcanal and more) come over the next turns.
@@ -26,6 +27,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **All: Convoy war begins**: From now on a random "Convoy Sunk" event can strike any coastal city of Japan, the USA, Britain, China or the Netherlands that has 50 to 500 hammers stored: half the stored production is lost.
 
 ### Early February 1942 (turn 26)
+- **Japan: Yamamoto moves to Yamato**: On 12 February 1942 Admiral Yamamoto moves his flag from Nagato to IJN Yamato, wherever the two ships are. The Great General promotion and the promotions that need one (Leadership, Tactics, Combat VI, Morale, Medic III) go with him; level, experience and all other promotions stay with the old ship. If he is dead nothing happens; if Yamato is sunk he stays where he is.
 - **USA: USS Hornet and the Doolittle Raid**: The Yorktown-class carrier USS Hornet (Radar) with 4 Modified B-25 Mitchells on deck for a one-way raid on Japan, the cruisers USS Vincennes and Nashville and the destroyer USS Balch. A human America gets them at San Francisco; the computer gets them at its fleet nearest Japan (else Midway, else Pearl Harbor), sails the Hornet to open sea east of Honshu and sees Tokyo and Osaka for 6 turns. The B-25s fly strategic bombing only (range 28) and are lost after one strike. The raid was a propaganda blow more than a military one: if one B-25 gets past the interceptors over Tokyo or Osaka within 6 turns, whatever its bombs hit, America's 3 biggest cities celebrate (We Love the King Day) and every American city gets +1 happy for 10 turns. Japan takes revenge on the Chinese who sheltered the crews: +1 unhappy in every Nationalist Chinese city for 10 turns and a plague, which does not spread, in the Nationalist city nearest the landing fields around Chuchow. All four intercepted, or no strike in time: no reward and no reprisal. At San Francisco: a P-40 (8th Fighter Group) and a B-17 Flying Fortress (43rd Bombardment Group).
 
 ### Late February 1942 (turn 27)
@@ -52,7 +54,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: the raider Thor**: The German auxiliary cruiser Thor (Hilfskreuzer) enters at the west edge of the map, south of Addu, under Japanese command.
 
 ### Late July 1942 (turn 37)
-- **Japan: Musashi and Hiyo**: The Yamato-class battleship IJN Musashi joins the fleet at Nagasaki, and the converted liner IJN Hiyo (Light Carrier, Heavy Carrier promotion) arrives off Nagasaki. Each is its own event with an Army choice instead: 2 Chi-Nu heavy tanks (10 experience) for the Musashi, 2 Japanese Infantry divisions for the Hiyo, in Japan's most populous city with Chinese Manpower on the mainland (else its capital). Army-Navy rivalry: the computer picks either choice at random.
+- **Japan: Musashi and Hiyo**: The Yamato-class battleship IJN Musashi joins the fleet at Nagasaki, and the converted liner IJN Hiyo (Light Carrier, Heavy Carrier promotion) arrives off Nagasaki. Each is its own event with an Army choice instead: 2 Chi-Nu heavy tanks (10 experience) for the Musashi, 2 Japanese Infantry divisions for the Hiyo, in Japan's most populous city with Chinese Manpower on the mainland (else its capital). Army-Navy rivalry: the computer picks either choice at random. While Yamamoto is alive the event adds that he will raise his flag aboard her in February 1943.
 - **Britain: Quit India**: The Indian National Congress demands that Britain "Quit India". Every Indian city suffers heavy unhappiness (Delhi -16, most cities -15, Trincomalee -12, Imphal -10, Akyab -8) and Kanpur is in revolt for 3 turns. The anger fades in steps from Late November 1942 to Late October 1943.
 - **Japan, USA or Britain: Quest: Guadalcanal (Late July to Early September 1942, if Japan holds Manila and Singapore)**: Both sides see the value of the island at the end of the Solomons. Whoever holds Guadalcanal in Late January 1943 wins.
 
@@ -79,6 +81,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan or the Allies: Guadalcanal decided**: If Japan holds Guadalcanal, the sea lanes to Australia are cut: Adelaide, Burketown, Townsville, Rockhampton and Brisbane lose 1 hammer and Melbourne and Sydney 2, for the rest of the war. If the Allies hold it, Nagasaki, Hiroshima and Osaka lose 1 hammer and Tokyo and Sendai 2.
 
 ### Early February 1943 (turn 50)
+- **Japan: Yamamoto moves to Musashi**: On 11 February 1943 Admiral Yamamoto moves his flag to IJN Musashi, by the same rules as a year before. If he is dead nothing happens; if there is no Musashi (sunk, or the Army took the steel) he stays where he is. This is the last move: he is not killed in April 1943 as in history.
 - **Japan, USA, Britain or China: Quest: The Road to Myitkyina (Early February to Early July 1943, if Japan holds Rangoon)**: The race for the railhead and airfield of north Burma, where the road from Ledo in Assam must pass. Whoever holds Myitkyina in Early August 1944 wins.
 
 ### Early April 1943 (turn 54)
@@ -205,6 +208,10 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 ## Turning Point Events
 
 These events have no fixed date. They fire the moment their condition is met, once per game unless noted.
+
+### Death of a commander
+- **All: Operation Vengeance (if the ship carrying Admiral Yamamoto is sunk)**: Japan falls into anarchy for 3 turns, and every Japanese city has 1 more unhappiness for the rest of the game. Every player is told. (Photo: official portrait, National Diet Library of Japan, public domain.)
+- **All: MacArthur lost at sea (if the ship carrying General MacArthur is sunk)**: The United States falls into anarchy for 3 turns, and every American city has 1 more unhappiness for the rest of the game. Every player is told. Killed on land, he escapes instead. (Photo: Manila, 2 August 1945, U.S. Army Signal Corps, public domain.)
 
 ### Bases and conquests
 - **USA or Britain: Naval Base Ulithi**: The first Allied nation to capture Ulithi turns its lagoon into a fleet anchorage: a Naval Air Station and a Flak battery. The USA gets a Hellcat, an Avenger and a Helldiver; Britain a Corsair, a Seafire and a Tarpon.

@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
@@ -232,7 +233,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent = CvEventManager.CvEventManager
 		self.parent.__init__(self)
 		WW2Console.install(self)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = [] # nations that got their first unit selected (ww2SelectFirstUnit), again after each start or load
 		self.bRadarSignsChecked = True
 		self.dWW2RevolutionTimerAtBegin = {} # build 29: minimum 2 turns of anarchy (onBeginPlayerTurn, onEndPlayerTurn)
 		self.dWW2RevolutionTimerAtEnd = {}
@@ -253,7 +254,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
 		self.parent.onGameStart(self, argsList)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = []
 		self.bAutorunChecked = False
 
 		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
@@ -339,7 +340,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				gc.getPlayer(1).trigger(eTrigger)
 
 		# build 30 (Tigran, 20 Dec 2026: "Build it now"): Douglas MacArthur starts in Manila, every new game
+		# build 32 (Tigran, 23 Dec 2026): before him, Yamamoto aboard IJN Nagato and "Climb Mount Niitaka"
 		if gc.getGame().getGameTurn() < 23:
+			WW2Yamamoto.start()
 			self.ww2PlaceMacArthur()
 
 
@@ -590,6 +593,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if iStart == -1 or iGameTurn > iStart + 5 or szData.find("<WW2_DOO_DONE=") != -1 or szData.find("<WW2_DOO_FAIL=") != -1:
 				import CvRandomEventInterface
 				CvRandomEventInterface.ww2DoolittleReveal(False)
+
+		# build 32: Yamamoto's flag, to IJN Yamato on turn 26 and IJN Musashi on turn 50
+		WW2Yamamoto.beginTurn(iGameTurn)
 
 		# check for victory
 		iJapScore = 0
@@ -1360,22 +1366,27 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 						CvUtil.pyPrint("WW2 midget test: stopped by a Python error (see PythonErr.log)")
 			return
 
+		self.ww2SelectFirstUnit()
+
+	def ww2SelectFirstUnit(self):
+		'The unit a person starts the scenario with: a Kido Butai plane for Japan, MacArthur for America (build 32). On turn 22, once for each nation per game start or load, so a reloaded first turn, a hotseat seat and a PBEM player all get it.'
+		# scenario start, early December 1941. Each player on a shared computer has the active seat in turn
+		if gc.getGame().getGameTurn() != 22:
+			return
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer not in (0, 1) or iPlayer in self.lFirstUnitDone:
+			return
+		if not gc.getPlayer(iPlayer).isHuman() or not gc.getPlayer(iPlayer).isTurnActive():
+			return
+		self.lFirstUnitDone.append(iPlayer)
+
+		if iPlayer == 1:
+			# build 32 (Tigran, 23 Dec 2026): "if humans starts a game as America he will always see first unit active as MaCArthur"
+			self.ww2SelectMacArthur(True)
+			return
+
 		# *Tigranes: a human Japan starts the scenario with a Kido Butai plane
 		# selected and the camera on the carriers, instead of a tank in Malaya.
-		# Done once per game start or load, so a reloaded first turn gets it again.
-		if self.bKidoButaiSelected:
-			return
-		game = gc.getGame()
-		if game.getGameTurn() != 22: # scenario start, early December 1941
-			self.bKidoButaiSelected = True
-			return
-		if game.getActivePlayer() != 0:
-			return
-		pJapan = gc.getPlayer(0)
-		if not pJapan.isHuman() or not pJapan.isTurnActive():
-			return
-		self.bKidoButaiSelected = True
-
 		pPlot = CyMap().plot(123, 70)
 		for szType in ("UNIT_KATE", "UNIT_D3A1_VAL", "UNIT_A6M2_ZERO"):
 			iType = gc.getInfoTypeForString(szType)
@@ -1385,6 +1396,24 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					CyInterface().selectUnit(pUnit, True, False, False)
 					CyCamera().JustLookAtPlot(pPlot)
 					return
+
+	def ww2SelectMacArthur(self, bCamera):
+		'Build 32: selects MacArthur for the person playing America, on turn 22 while he can still move. Called again when an opening event closes (CvRandomEventInterface), which may have given the selection to another unit.'
+		if gc.getGame().getActivePlayer() != 1 or gc.getGame().getGameTurn() != 22:
+			return
+		pUS = gc.getPlayer(1)
+		if not pUS.isHuman() or not pUS.isTurnActive():
+			return
+		iMac = gc.getInfoTypeForString("UNIT_MACARTHUR")
+		(pUnit, iter) = pUS.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == iMac:
+				if pUnit.canMove():
+					CyInterface().selectUnit(pUnit, True, False, False)
+					if bCamera:
+						CyCamera().JustLookAtPlot(pUnit.plot())
+				return
+			(pUnit, iter) = pUS.nextUnit(iter, False)
 
 
 	# WWII in the Pacific+ (Tigranes, build 16): Ctrl+A autoplay, for testing. With cheat mode on, Ctrl+A
@@ -1646,6 +1675,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.ww2HilfskreuzerReturn(argsList[0])
 		except:
 			print "PY:WW2 Hilfskreuzer return failed"
+		WW2Yamamoto.killed(argsList[0], argsList[1]) # build 32: Yamamoto's flagship sunk
 
 	def ww2HilfskreuzerReturn(self, pUnit):
 		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'
@@ -2934,7 +2964,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onLoadGame(self, argsList):
 		'Called when a saved game is loaded'
 		self.parent.onLoadGame(self, argsList)
-		self.bKidoButaiSelected = False
+		self.lFirstUnitDone = []
 		self.bRadarSignsChecked = False
 		# loading turns autoplay off, so an autorun going on stops here
 		if self.iAutorunTarget > 0:

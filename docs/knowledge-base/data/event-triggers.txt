@@ -93,4 +93,5 @@ EVENTTRIGGER_MICHEL | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerM
 EVENTTRIGGER_MONSUN | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMonsun | events: EVENT_MONSUN_1 | tech: 
 EVENTTRIGGER_WW2_DEFENSE_ZONE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerDefenseZone | events: EVENT_WW2_DEFENSE_ZONE_NAVY,EVENT_WW2_DEFENSE_ZONE_ARMY | tech: 
 EVENTTRIGGER_WW2_LAST_LEVY | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerLastLevy | events: EVENT_WW2_LAST_LEVY_ARMY,EVENT_WW2_LAST_LEVY_NAVY | tech: 
-active 95
+EVENTTRIGGER_MUSASHI_FLAGSHIP | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMusashiFlagship | events: EVENT_MUSASHI_1,EVENT_MUSASHI_ARMY | tech: 
+active 96

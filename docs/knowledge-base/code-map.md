@@ -5,6 +5,7 @@
 |---|---|
 | `CvWWIIEventManager.py` | Start-up and Japan's scripted opening (`onGameStart`, `ww2JapanOpening`), each turn (`onBeginGameTurn`: victory check, Quit India), Singapore, Java, Myitkyina and Manila surrenders, Burma army, Indian independence, Soviet handover, autorun code, log lines |
 | `EntryPoints/CvRandomEventInterface.PY` | Every scripted event: `canTrigger...`, `apply...`, `getHelp...`. The mod's part starts at `canTriggerAtomTest` |
+| `WW2Yamamoto.py` | Admiral Yamamoto as the Great General aboard Nagato, Yamato (turn 26) and Musashi (turn 50); his death. The DLL side is `isWW2YamamotoShip` in `CvGameCoreUtils.cpp` |
 | `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime |
 | `CvGameUtils.py` | Score (victory cities), hover texts |
 | `WW2Unrest.py` | 1 unhappy face for some turns, then given back (Myitkyina quest); called from `WW2Surrender.onBeginPlayerTurn` |

@@ -1482,7 +1482,7 @@
 		<DefineName>WW2_AI_YAMATO_ESCORT_SHIPS</DefineName>
 		<DefineTextVal>IJN Hosho;IJN Oi</DefineTextVal>
 	</Define>
-	<!-- build 27c (Tigran: Tokyo rendezvous): Yamato and these Home Waters ships join the Kido Butai in Tokyo as members when it forms (if within WW2_AI_KIDO_BUTAI_HOME_RANGE tiles of Tokyo). It leaves Tokyo for Saigon once they are there, or WW2_AI_KIDO_BUTAI_HOME_WAIT turns after WW2_AI_KIDO_BUTAI_RALLY_TURN; one not there by then stays home. Japan's older battleships (Nagato, Mutsu, Ise, Hyuga, Fuso, Yamashiro), Kinu, Shoho, Zuiho, Taiyo and the other destroyers stay home. -->
+	<!-- build 27c (Tigran: Tokyo rendezvous): Yamato and these Home Waters ships join the Kido Butai in Tokyo as members when it forms (if within WW2_AI_KIDO_BUTAI_HOME_RANGE tiles of Tokyo). It leaves Tokyo for Saigon once they are there, or WW2_AI_KIDO_BUTAI_HOME_WAIT turns after WW2_AI_KIDO_BUTAI_RALLY_TURN; one not there by then stays home. Build 32: Yamato is repairing until WW2_AI_YAMATO_READY_TURN and joins in Truk instead. Japan's older battleships (Nagato, Mutsu, Ise, Hyuga, Fuso, Yamashiro), Kinu, Shoho, Zuiho, Taiyo and the other destroyers stay home. -->
 	<Define>
 		<DefineName>WW2_AI_KIDO_BUTAI_HOME_SHIPS</DefineName>
 		<DefineTextVal>IJN Yamato;IJN Hosho;IJN Kitakami;IJN Oi;13 Kuchikukantai;27 Kuchikukantai</DefineTextVal>
@@ -1592,6 +1592,39 @@
 	<Define>
 		<DefineName>WW2_MACARTHUR_TOKYO</DefineName>
 		<DefineTextVal>66,78</DefineTextVal>
+	</Define>
+	<!-- WWII in the Pacific+ (build 32; Tigran, 23 Dec 2026): Admiral Yamamoto, the Great General aboard one battleship
+	     (Assets/Python/WW2Yamamoto.py). IJN Nagato from the start; the turns he moves to IJN Yamato (26 = Feb 12 1942) and
+	     IJN Musashi (50 = Feb 11 1943). His flagship sunk: turns of anarchy and unhappiness in every Japanese city for the
+	     rest of the game, the same as WW2_MACARTHUR_ANARCHY and WW2_MACARTHUR_UNHAPPY. The texts of the two death events
+	     (TXT_KEY_EVENT_YAMAMOTO_DEAD, TXT_KEY_EVENT_MACARTHUR_DEAD) name these numbers: change them there too. -->
+	<Define>
+		<DefineName>WW2_YAMAMOTO_YAMATO_TURN</DefineName>
+		<iDefineIntVal>26</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_YAMAMOTO_MUSASHI_TURN</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_YAMAMOTO_ANARCHY</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_YAMAMOTO_UNHAPPY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- build 32 (Tigran: "ready be join by early February, make sure he doesnt join task force until then"): IJN Yamato starts
+	     at 25 percent health in Hiroshima, which heals 22 a turn. Until this turn the computer keeps her, and Yamamoto's
+	     flagship Nagato, in port and out of every task force; from then on his flagship sails and fights.
+	     WW2_AI_YAMAMOTO_ODDS: the computer attacks with his flagship only at this chance to win, in percent, or better. -->
+	<Define>
+		<DefineName>WW2_AI_YAMATO_READY_TURN</DefineName>
+		<iDefineIntVal>26</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_YAMAMOTO_ODDS</DefineName>
+		<iDefineIntVal>70</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (build 28): AI counter-battery fire. An AI gun attacks an enemy gun next to it when its
 	     odds are at least this many percent. -->
