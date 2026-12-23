@@ -32,6 +32,9 @@ Python, XML and map half) and PR 46 (Chindits arrive in March 1942). None of it 
 test game. The first start of a new game is also the first test of the merged Python (look at PythonErr.log).
 Nothing is waiting for a DLL now.
 
+**On GitHub's build-32 but not on this PC: PR 47, Britain's Lend-Lease Stuart.** It adds a unit type, so saves made before it
+will not load afterwards. Merge it only when Tigran says so, with Civ4 closed. A fetch and merge for anything else brings it too.
+
 ## Installed 23 Dec 2026, to check in the next games
 
 All three come from Tigran's game of 23 Dec 2026, read at turn 74.
