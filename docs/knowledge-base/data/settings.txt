@@ -473,6 +473,10 @@ WW2_AI_GUINEA_TROOPS = 6
 # build 31: AI Commonwealth cities that make at least this many hammers a turn choose troops for Burma and New Guinea, and Canada its ships and planes, before food, wonders and other buildings.
 WW2_AI_LAND_CITY_HAMMERS = 15
 
+# build 32: while an enemy holds a WW2_AI_US_FIRST_TARGETS city (Guadalcanal) and no US task force has sailed for it, this many Liberty ships of the AI US, the oldest ones, stay free of shuttle runs for that task force. 0 = off. It ends on turn WW2_AI_US_FIRST_LIBERTY_UNTIL (48 = Early Jan 1943, when WW2_AI_US_ASSAULT_LIBERTY takes over).
+WW2_AI_US_FIRST_LIBERTY = 2
+WW2_AI_US_FIRST_LIBERTY_UNTIL = 48
+
 # build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off.
 WW2_AI_US_ASSAULT_LIBERTY = 3
 
