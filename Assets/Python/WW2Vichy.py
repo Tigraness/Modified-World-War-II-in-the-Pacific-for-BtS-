@@ -35,6 +35,16 @@ ARMY = (
 	(SAIGON, "INFANTRY", "70 Konsei Ryodan"),
 	(SAIGON, "ARTILLERY", ""),
 )
+# What a computer Japan gets on top. Not a person (Tigran, 24 Dec 2026: "they need to plan ahead if they know history")
+ARMY_EXTRA = (
+	(HANOI, "ARTILLERY", ""),
+	(HANOI, "GARRISON", ""),
+	(HUE, "ARTILLERY", ""),
+	(HUE, "GARRISON", ""),
+	(SAIGON, "ARTILLERY", ""),
+	(SAIGON, "GARRISON", ""),
+)
+MARK = "<WW2_38TH_ARMY>" # in the script data of a computer Japan's Garrisons and Artillery until they are posted in a captured city
 
 def isHere():
 	'Vichy France is in this game and alive (not in saves from before build 32).'
@@ -67,8 +77,11 @@ def onUnitBuilt(pUnit):
 def beginTurn(iGameTurn):
 	'Called from onBeginGameTurn, which runs at the end of turn iGameTurn: the break is there for the turn after it.'
 	iBreak = gc.getDefineINT("WW2_VICHY_BREAK_TURN")
-	if iBreak > 0 and iGameTurn + 1 >= iBreak and isVassal():
-		breakFree(iGameTurn)
+	if iBreak > 0 and iGameTurn + 1 >= iBreak:
+		if isVassal():
+			breakFree(iGameTurn)
+		else:
+			postGarrisons()
 
 def cityPlots():
 	lPlots = []
@@ -142,10 +155,15 @@ def evict(pCityPlot):
 	return iMoved
 
 def unitType(szKind):
-	'Japan\'s best infantry by its techs (its artillery is one type).'
+	'Japan\'s best infantry (1945, else 1943, else 1941) and Garrison (1944, else 1941) by its techs. Its artillery is one type.'
 	if szKind == "ARTILLERY":
 		return gc.getInfoTypeForString("UNIT_ARTILLERY")
 	pTeam = gc.getTeam(gc.getPlayer(JAPAN).getTeam())
+	if szKind == "GARRISON":
+		iType = gc.getInfoTypeForString("UNIT_MACHINE_GUN_44")
+		if pTeam.isHasTech(gc.getUnitInfo(iType).getPrereqAndTech()):
+			return iType
+		return gc.getInfoTypeForString("UNIT_MACHINE_GUN")
 	for szType in ("UNIT_NIPPONESE_3", "UNIT_NIPPONESE_2"):
 		iType = gc.getInfoTypeForString(szType)
 		if pTeam.isHasTech(gc.getUnitInfo(iType).getPrereqAndTech()):
@@ -153,21 +171,68 @@ def unitType(szKind):
 	return gc.getInfoTypeForString("UNIT_NIPPONESE")
 
 def raiseArmy():
-	'The 38th Army: 4 infantry and 2 artillery beside Hanoi, Hue and Saigon, each only while that city is French.'
+	'''The 38th Army: 4 infantry and 2 artillery beside Hanoi, Hue and Saigon, each only while that city is French. A computer
+	Japan also gets 3 artillery and 3 Garrisons. The Garrisons are immobile: they hold the camp beside the city until
+	postGarrisons moves them in.'''
+	bHuman = gc.getPlayer(JAPAN).isHuman()
+	lArmy = ARMY
+	if not bHuman:
+		lArmy = ARMY + ARMY_EXTRA
 	iRaised = 0
-	for (tCity, szKind, szName) in ARMY:
+	for (tCity, szKind, szName) in lArmy:
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if not pCityPlot.isCity() or pCityPlot.getOwner() != VICHY:
 			continue
 		pTarget = tileOutside(pCityPlot, False)
 		if pTarget is None:
 			continue
-		pUnit = gc.getPlayer(JAPAN).initUnit(unitType(szKind), pTarget.getX(), pTarget.getY(), UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
-		pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
+		eAI = UnitAITypes.UNITAI_ATTACK_CITY
+		if szKind == "GARRISON":
+			eAI = UnitAITypes.UNITAI_CITY_SPECIAL
+		pUnit = gc.getPlayer(JAPAN).initUnit(unitType(szKind), pTarget.getX(), pTarget.getY(), eAI, DirectionTypes.DIRECTION_SOUTH)
+		if szKind == "GARRISON":
+			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
+		else:
+			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
+		if szKind != "INFANTRY" and not bHuman:
+			pUnit.setScriptData(MARK)
 		if szName:
 			pUnit.setName(szName)
 		iRaised += 1
 	return iRaised
+
+def postGarrisons():
+	'''Every turn after the break, for a computer Japan: once Hanoi, Hue or Saigon is Japanese, its 38th Army Garrison and 1 Artillery that is still
+	within 2 tiles move in and stay for good (Immobile Garrison). The rest of the artillery goes on with the war.'''
+	if gc.getPlayer(JAPAN).isHuman():
+		return
+	iFixed = gc.getInfoTypeForString("PROMOTION_GARRISON")
+	iArtillery = gc.getInfoTypeForString("UNIT_ARTILLERY")
+	for tCity in (HANOI, HUE, SAIGON):
+		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
+		if not pCityPlot.isCity() or pCityPlot.getOwner() != JAPAN:
+			continue
+		bNeedArtillery = True
+		for pUnit in unitsOn(pCityPlot):
+			if pUnit.getOwner() == JAPAN and pUnit.getUnitType() == iArtillery and pUnit.isHasPromotion(iFixed):
+				bNeedArtillery = False
+		for iDX in (0, -1, 1, -2, 2):
+			for iDY in (0, -1, 1, -2, 2):
+				pPlot = gc.getMap().plot(tCity[0] + iDX, tCity[1] + iDY)
+				if pPlot is None or pPlot.isNone():
+					continue
+				for pUnit in unitsOn(pPlot):
+					if pUnit.isNone() or pUnit.isDead() or pUnit.getOwner() != JAPAN or pUnit.isCargo() or pUnit.getScriptData() != MARK:
+						continue
+					if pUnit.getUnitType() == iArtillery:
+						if not bNeedArtillery:
+							continue
+						bNeedArtillery = False
+					pUnit.setScriptData("")
+					if iDX != 0 or iDY != 0:
+						pUnit.setXY(tCity[0], tCity[1], False, True, False)
+					pUnit.setHasPromotion(iFixed, True)
+					pUnit.setUnitAIType(UnitAITypes.UNITAI_CITY_SPECIAL)
 
 def setFixed(bFixed):
 	'War and peace between Vichy France and everybody else are fixed for the whole game (as onGameStart does for all), except while the break changes them.'
