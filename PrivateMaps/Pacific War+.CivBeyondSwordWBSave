@@ -47046,6 +47046,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=49,y=65
+	BonusType=BONUS_COPPER
 	ImprovementType=IMPROVEMENT_FORT
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
@@ -48038,7 +48039,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=50,y=66
-	BonusType=BONUS_COPPER
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
