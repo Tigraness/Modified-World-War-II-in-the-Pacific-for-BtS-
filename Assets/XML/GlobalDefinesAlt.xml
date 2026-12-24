@@ -320,6 +320,11 @@
 		<DefineName>WW2_STARVE_MAX_DAMAGE</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 32): 1 = a city that is cut off (supply rule above) cannot rush production with gold; 0 = off. -->
+	<Define>
+		<DefineName>WW2_RUSH_NEEDS_SUPPLY</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 13): Radar Station reach in tiles around the station. 1 = the 3x3 box, 2 = 5x5, 3 = 7x7 (the most allowed). -->
 	<Define>
 		<DefineName>WW2_RADAR_RANGE</DefineName>
