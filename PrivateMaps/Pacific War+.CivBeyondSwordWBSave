@@ -32127,6 +32127,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=2, Experience=2
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
@@ -32137,6 +32138,7 @@ BeginPlot
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=2, Experience=2
+		PromotionType=PROMOTION_GARRISON
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		FacingDirection=4
