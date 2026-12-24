@@ -906,7 +906,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
-						unit.setXY(39, 42, false, true, true)
+						unit.setXY(39, 41, false, true, true) # next to Pontianak (39,42); was (39,42) while the city was Ketapang at (39,41)
 						unit.finishMoves()
 				pPlot = CyMap().plot(49, 60)
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
@@ -2936,14 +2936,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return [u for u in lUnits if not u.isNone() and u.getOwner() == 0 and u.getUnitType() == iGarrison]
 
 	def ww2HanoiGarrisons(self, iGameTurn):
-		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo but only after Banjarmasin was secured", "and the other one in West Kalimantan"; AI Japan only). Banjarmasin (43,39) and Ketapang (39,41, West Kalimantan) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Banjarmasin: one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Ketapang once Japan holds it or an enemy leaves it without land defenders (it then takes the city, as the landings at Sibu and Kudat do). Each city gets one, once, kept in the game script data. A Garrison whose city never comes free stays in Hanoi; a dead one is not replaced. They keep Immobile Garrison. Cost: a few tile lookups a turn.'
+		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo but only after Banjarmasin was secured", "and the other one in West Kalimantan"; AI Japan only). Banjarmasin (43,39) and Pontianak (39,42, West Kalimantan; Ketapang at 39,41 before) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Banjarmasin: one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Pontianak once Japan holds it or an enemy leaves it without land defenders (it then takes the city, as the landings at Sibu and Kudat do). Each city gets one, once, kept in the game script data. A Garrison whose city never comes free stays in Hanoi; a dead one is not replaced. They keep Immobile Garrison. Cost: a few tile lookups a turn.'
 		pBanjarmasin = gc.getMap().plot(43, 39)
 		if not pBanjarmasin.isCity() or pBanjarmasin.getOwner() != 0:
 			return
 		iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
 		lUnits = [u for u in self.ww2HanoiGarrisonUnits() if u.isHasPromotion(iPromo)]
 		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
-		for (x, y, szTag) in ((43, 39, "<WW2_HANOI_TO_BANJARMASIN>"), (39, 41, "<WW2_HANOI_TO_KETAPANG>")):
+		for (x, y, szTag) in ((43, 39, "<WW2_HANOI_TO_BANJARMASIN>"), (39, 42, "<WW2_HANOI_TO_PONTIANAK>")):
 			if len(lUnits) == 0:
 				return
 			if gc.getGame().getScriptData().find(szTag) != -1:
