@@ -1792,6 +1792,13 @@ void CvDLLWidgetData::parseHurryHelp(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			szBuffer.append(gDLL->getText("TXT_KEY_MISC_UNIT_BUILDING_HURRY"));
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 32): why the gold rush button is grey in a city that is cut off
+		if (pHeadSelectedCity->isWW2GoldRushCutOff((HurryTypes)(widgetDataStruct.m_iData1)))
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_RUSH_CUT_OFF"));
+		}
+
 		if (!(GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).canHurry((HurryTypes)(widgetDataStruct.m_iData1))))
 		{
 			bFirst = true;

@@ -3068,9 +3068,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CvUtil.pyPrint("WW2: Ruijin starts with KMT culture %d percent, CPP %d percent" % (pPlot.calculateCulturePercent(3), pPlot.calculateCulturePercent(7)))
 
 	def ww2KengtungStart(self):
-		'Build 32 (Tigran, 23 Dec 2026: "Thai were supposed to capture it on Turn one"): Kengtung (30,64) starts empty with the Thai Phayap Army next to it, but Britain rushed a Garrison there before Thailand moved, even with 200 gold, because a computer nation gets its income before its cities buy. The city now starts with 1 turn of resistance: a city in resistance can neither rush, draft nor produce, whatever the gold. The game counts it down at the end of the British turn, so it is over before Thailand moves.'
+		'Build 32 (Tigran, 23 Dec 2026: "Thai were supposed to capture it on Turn one"): Kengtung (30,64) starts empty with the Thai Phayap Army next to it, but Britain rushed a Garrison there before Thailand moved, even with 200 gold, because a computer nation gets its income before its cities buy. The city now starts with 1 turn of resistance: a city in resistance can neither rush, draft nor produce, whatever the gold. The game counts it down at the end of the British turn, so it is over before Thailand moves. Only for a DLL without the rule "no gold rush in a city that is cut off" (it has isWW2Supplied): that rule does the job by itself.'
 		pPlot = gc.getMap().plot(30, 64)
-		if gc.getGame().getGameTurn() < 23 and pPlot.isCity() and pPlot.getOwner() == 2:
+		if gc.getGame().getGameTurn() < 23 and pPlot.isCity() and pPlot.getOwner() == 2 and not hasattr(pPlot.getPlotCity(), "isWW2Supplied"):
 			pPlot.getPlotCity().setOccupationTimer(1)
 			CvUtil.pyPrint("WW2: Kengtung starts with 1 turn of resistance, no rushed Garrison on turn one")
 

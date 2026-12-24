@@ -1736,7 +1736,13 @@ bool CyCity::isEverOwned(int /*PlayerTypes*/ eIndex)
 	return m_pCity ? m_pCity->isEverOwned((PlayerTypes)eIndex) : false;
 }
 
-// WW2 build 32 (Tigran, 22 Dec 2026): lets Python mark a city as once owned by a player (Ruijin and Communist China)
+// WWII in the Pacific+ (Tigranes, build 32): is the city connected to its capital (the supply rule)?
+bool CyCity::isWW2Supplied()
+{
+	return m_pCity ? m_pCity->isWW2Supplied() : false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 32): lets Python mark a city as once owned by a player (Ruijin, Communist until 1934)
 void CyCity::setEverOwned(int /*PlayerTypes*/ eIndex, bool bNewValue)
 {
 	if (m_pCity && eIndex >= 0 && eIndex < MAX_PLAYERS)
