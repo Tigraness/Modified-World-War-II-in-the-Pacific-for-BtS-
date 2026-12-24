@@ -749,6 +749,20 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.finishMoves()
 
 			# landings in Malaya
+			# build 32: the Takumi and Koba Detachments (18th Division, from Canton) are the second wave, in place of the
+			# Saigon and Phnom Penh Garrisons that left the map. Found by name, wherever the AI has put them since
+			lSecondWave = []
+			(loopUnit, iter) = gc.getPlayer(0).firstUnit(false)
+			while loopUnit:
+				if loopUnit.getNameKey() in ("Takumi Detachment", "Koba Detachment"):
+					lSecondWave.append(loopUnit)
+				(loopUnit, iter) = gc.getPlayer(0).nextUnit(iter, false)
+			for unit in lSecondWave:
+				if unit.getX() != 32 or unit.getY() != 46:
+					unit.setXY(32, 46, false, true, true)
+				unit.setUnitAIType(UnitAITypes.UNITAI_ATTACK_CITY)
+				unit.finishMoves()
+			CvUtil.pyPrint("WW2 turn %d: Malaya second wave, %d detachments land at (32,46)" % (iGameTurn, len(lSecondWave)))
 			pPlot = CyMap().plot(36, 53) # Saigon
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 				if unit.isNone(): continue

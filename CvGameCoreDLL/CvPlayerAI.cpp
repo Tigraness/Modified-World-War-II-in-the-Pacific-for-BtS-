@@ -11530,7 +11530,7 @@ void CvPlayerAI::AI_doCivics()
 
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
-	if (AI_getCivicTimer() > 0 && !isWW2FreeCivicTurn()) // build 31: the AI chooses on the free first turn, not two turns later
+	if (AI_getCivicTimer() > 0)
 	{
 		AI_changeCivicTimer(-1);
 		return;
@@ -11541,7 +11541,7 @@ void CvPlayerAI::AI_doCivics()
 		return;
 	}
 
-	FAssertMsg(AI_getCivicTimer() == 0 || isWW2FreeCivicTurn(), "AI Civic timer is expected to be 0");
+	FAssertMsg(AI_getCivicTimer() == 0, "AI Civic timer is expected to be 0");
 
 	paeBestCivic = new CivicTypes[GC.getNumCivicOptionInfos()];
 
@@ -11570,7 +11570,7 @@ void CvPlayerAI::AI_doCivics()
 	}
 
 	// build 31 (Tigran: "starting with Draft shows Japan was already fighting a war for many years prior"): AI Japan keeps the
-	// Drafted Army it starts with. In game 14 it went back to a Standing Army on the free first turn
+	// Drafted Army it starts with. In game 14 it went back to a Standing Army at its first choice of civics
 	if (AI_ww2IsJapanAI())
 	{
 		static int iWW2Draft = -2;

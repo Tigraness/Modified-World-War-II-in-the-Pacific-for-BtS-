@@ -478,7 +478,7 @@ BeginPlayer
 	StartingEra=ERA_INDUSTRIAL
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_HEREDITARY_RULE
-	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_VASSALAGE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BARBARISM
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SERFDOM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_FREE_MARKET
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_ORGANIZED_RELIGION
@@ -39779,6 +39779,28 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT1
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_PINCH
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=Takumi Detachment
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=Koba Detachment
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
 		PromotionType=PROMOTION_WOODSMAN1
 		FacingDirection=4
 		Sleep
