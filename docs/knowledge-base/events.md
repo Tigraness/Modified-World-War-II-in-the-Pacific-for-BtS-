@@ -121,7 +121,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **USA: USS Intrepid**: The Essex-class USS Intrepid with her air group, the cruisers USS Oakland and Biloxi, and the Cruiser II USS Boston (Radar).
 
 ### Late December 1943 (turn 71)
-- **Japan: Chitose and Chiyoda (from now, if Japan has 4 carriers or fewer and holds Tokyo)**: The seaplane tenders IJN Chitose and Chiyoda are recommissioned at Tokyo as Light Carriers (2 experience each), or the Army asks who will fly from them and takes 2 Type 97 tanks in Hsinking, Mukden, Harbin or Heihe (else Japan's most populous city with Chinese Manpower on the mainland, else its capital) instead. Army-Navy rivalry: the computer picks either choice at random.
+- **Japan: Chitose and Chiyoda (from now, if Japan has 4 carriers or fewer and holds Tokyo)**: The seaplane tenders IJN Chitose and Chiyoda are recommissioned at Tokyo as Light Carriers (2 experience each), or the Army asks who will fly from them and takes 2 Type 97 tanks in Hsinking, Mukden, Harbin or Qiqihar (else Japan's most populous city with Chinese Manpower on the mainland, else its capital) instead. Army-Navy rivalry: the computer picks either choice at random.
 
 ## Events 1944: Wind of the Gods
 
@@ -195,7 +195,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late July 1945 (turn 109)
 - **USA: USS Boxer**: The Essex-class USS Boxer with a Corsair, an Avenger and 2 Helldivers.
-- **USSR: August Storm**: The Soviet Union declares war on Japan. The Immobile Garrison is lifted from Japanese units in Hsinking, Mukden, Harbin, Heihe, Kalgan and Rehe. Two Soviet fronts strike Manchuria, each with 2 Pe-2s, 2 La-7s, 2 Yak-9s, 2 IS-2s, 4 T-34s, 20 Soviet Infantry '45 and 3 Self-Propelled Artillery.
+- **USSR: August Storm**: The Soviet Union declares war on Japan. The Immobile Garrison is lifted from Japanese units in Hsinking, Mukden, Harbin, Qiqihar, Kalgan and Rehe. Two Soviet fronts strike Manchuria, each with 2 Pe-2s, 2 La-7s, 2 Yak-9s, 2 IS-2s, 4 T-34s, 20 Soviet Infantry '45 and 3 Self-Propelled Artillery.
 
 ### Early August 1945 (turn 110)
 - **Japan: Unconditional surrender? (from now)**: If Japan has lost Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor (or never held them), has no more than 5 carriers and battleships left (Naval Air Stations do not count), the USA and Britain together have built at least 2 Atomic Bombs (dropped bombs count), and Japan has lost at least one city to the Soviet Union (any city, even if it later changes hands again), the Emperor must choose: surrender to the Allies (the game ends in an Allied victory) or fight to the bitter end. Fighting on means the young officers' coup succeeds: 12 turns of anarchy, then a fanatic regime to the end of the game (no research, -75% gold in every city, -4 happiness on the home islands) and Ketsu-Go (+50% defense and +25% bombard defense in home-island cities). Surrender is never offered again.

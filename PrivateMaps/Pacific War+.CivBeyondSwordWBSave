@@ -49418,9 +49418,191 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=51,y=93
-	RouteType=ROUTE_ROAD
+	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_NATE, UnitOwner=0
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=14 Hoheishidan
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_PINCH
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=23 Hoheishidan
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=8 Hoheishidan
+		Damage=0
+		Level=3, Experience=6
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=25 Hoheishidan
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
+		UnitName=Heilongjiang Guard Army
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_GUERILLA2
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_CITY_GARRISON2
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
+		UnitName=Heilongjiang Guard Army
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_GUERILLA2
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_CITY_GARRISON2
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
+		UnitName=Heilongjiang Guard Army
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_GUERILLA2
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_CITY_GARRISON2
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		UnitName=8 Border Guard
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		UnitName=4 Border Guard
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
+		UnitName=6 Border Guard
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_GARRISON
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CAVALRY, UnitOwner=0
+		Damage=0
+		Level=2, Experience=2
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FLAK, UnitOwner=0
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_INTERCEPTION1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=0
+		CityName=Qiqihar
+		CityPopulation=6
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_FORTIFICATIONS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_MORALE_DIRECTORATE
+		ReligionType=RELIGION_JUDAISM
+		ReligionType=RELIGION_HINDUISM
+		Player0Culture=1000
+		Player3Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -50492,189 +50674,10 @@ BeginPlot
 	x=52,y=95
 	RiverNSDirection=2
 	isWOfRiver
-	RouteType=ROUTE_RAILROAD
+	ImprovementType=IMPROVEMENT_VILLAGE
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_NATE, UnitOwner=0
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=14 Hoheishidan
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_PINCH
-		PromotionType=PROMOTION_WOODSMAN1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=23 Hoheishidan
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_WOODSMAN1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=8 Hoheishidan
-		Damage=0
-		Level=3, Experience=6
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_WOODSMAN1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=25 Hoheishidan
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_WOODSMAN1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
-		UnitName=Heilongjiang Guard Army
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_GUERILLA2
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_CITY_GARRISON2
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
-		UnitName=Heilongjiang Guard Army
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_GUERILLA2
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_CITY_GARRISON2
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CHINESE_INFANTRY_2, UnitOwner=0
-		UnitName=Heilongjiang Guard Army
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_GUERILLA2
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_CITY_GARRISON2
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
-		UnitName=8 Border Guard
-		Damage=0
-		Level=2, Experience=3
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
-		UnitName=4 Border Guard
-		Damage=0
-		Level=2, Experience=3
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
-		UnitName=6 Border Guard
-		Damage=0
-		Level=2, Experience=3
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CAVALRY, UnitOwner=0
-		Damage=0
-		Level=2, Experience=2
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_FLAK, UnitOwner=0
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_INTERCEPTION1
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_COUNTER
-	EndUnit
-	BeginCity
-		CityOwner=0
-		CityName=Heihe
-		CityPopulation=4
-		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_FORTIFICATIONS
-		BuildingType=BUILDING_GRANARY
-		BuildingType=BUILDING_FORGE
-		BuildingType=BUILDING_OBELISK
-		BuildingType=BUILDING_LIBRARY
-		BuildingType=BUILDING_THEATRE
-		BuildingType=BUILDING_COLOSSEUM
-		BuildingType=BUILDING_COURTHOUSE
-		BuildingType=BUILDING_MORALE_DIRECTORATE
-		ReligionType=RELIGION_HINDUISM
-		Player0Culture=100
-		Player3Culture=100
-	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -51597,7 +51600,6 @@ BeginPlot
 	x=53,y=95
 	isNOfRiver
 	RiverWEDirection=1
-	ImprovementType=IMPROVEMENT_VILLAGE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
