@@ -29334,18 +29334,6 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=Phnom Penh Garrison
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_WOODSMAN1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
@@ -32145,18 +32133,6 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=Hanoi Garrison
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_WOODSMAN1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=2, Experience=2
@@ -33035,18 +33011,6 @@ BeginPlot
 		PromotionType=PROMOTION_AMPHIBIOUS
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=Saigon Garrison
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_WOODSMAN1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
@@ -34024,18 +33988,6 @@ BeginPlot
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=Hue Garrison
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_WOODSMAN1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		FacingDirection=4
-		Sleep
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
