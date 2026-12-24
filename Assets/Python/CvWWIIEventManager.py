@@ -2953,11 +2953,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def ww2HanoiGarrisons(self, iGameTurn):
 		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo but only after Banjarmasin was secured", "and the other one in West Kalimantan"; AI Japan only). Banjarmasin (43,39) and Pontianak (39,42, West Kalimantan; Ketapang at 39,41 before) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Banjarmasin: one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Pontianak once Japan holds it or an enemy leaves it without land defenders (it then takes the city, as the landings at Sibu and Kudat do). Each city gets one, once, kept in the game script data. A Garrison whose city never comes free stays in Hanoi; a dead one is not replaced. They start with Immobile Garrison on the map, for a human Japan too, and keep it. Cost: a few tile lookups a turn.'
+		if not WW2Vichy.isVassal(): # from March 1945 a Garrison in Hanoi is part of the coup's garrison
+			return
+		szData = gc.getGame().getScriptData()
+		iLeft = 2 - szData.count("<WW2_HANOI_TO_BANJARMASIN>") - szData.count("<WW2_HANOI_TO_PONTIANAK>")
+		if iLeft <= 0:
+			return
+		# they used to be found by their promotion, so in a game or start save begun before it existed neither ever left
+		iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
+		lUnits = self.ww2HanoiGarrisonUnits()[:iLeft]
+		for unit in lUnits:
+			unit.setHasPromotion(iPromo, True)
 		pBanjarmasin = gc.getMap().plot(43, 39)
+		if iGameTurn % 12 == 0 or iGameTurn == 23:
+			CvUtil.pyPrint("WW2 turn %d: %d Garrisons in Hanoi wait for Borneo; Banjarmasin owner %d, Pontianak owner %d" % (iGameTurn, len(lUnits), pBanjarmasin.getOwner(), gc.getMap().plot(39, 42).getOwner()))
 		if not pBanjarmasin.isCity() or pBanjarmasin.getOwner() != 0:
 			return
-		iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
-		lUnits = [u for u in self.ww2HanoiGarrisonUnits() if u.isHasPromotion(iPromo)]
 		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
 		for (x, y, szTag) in ((43, 39, "<WW2_HANOI_TO_BANJARMASIN>"), (39, 42, "<WW2_HANOI_TO_PONTIANAK>")):
 			if len(lUnits) == 0:
