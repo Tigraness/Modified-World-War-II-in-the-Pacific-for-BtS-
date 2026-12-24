@@ -40874,7 +40874,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=4
-		CityName=Balikpapan
+		CityName=Banjarmasin
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -42893,62 +42893,10 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=45,y=44
+	ImprovementType=IMPROVEMENT_FORT
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_B25, UnitOwner=4
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_F2A, UnitOwner=4
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_ARTILLERY, UnitOwner=4
-		Damage=0
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_CITY
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=4
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginCity
-		CityOwner=4
-		CityName=Tarakan
-		CityPopulation=5
-		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
-		BuildingType=BUILDING_GRANARY
-		BuildingType=BUILDING_HOSPITAL
-		BuildingType=BUILDING_LIGHTHOUSE
-		BuildingType=BUILDING_HARBOR
-		BuildingType=BUILDING_CUSTOM_HOUSE
-		BuildingType=BUILDING_AIRPORT
-		BuildingType=BUILDING_FORGE
-		BuildingType=BUILDING_OBELISK
-		BuildingType=BUILDING_LIBRARY
-		BuildingType=BUILDING_MARKET
-		BuildingType=BUILDING_GROCER
-		BuildingType=BUILDING_COURTHOUSE
-		BuildingType=BUILDING_NETHERLANDS_DIKE
-		Player4Culture=100
-	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -43889,6 +43837,59 @@ BeginPlot
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_B25, UnitOwner=4
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_F2A, UnitOwner=4
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARTILLERY, UnitOwner=4
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_CITY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=4
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_SPECIAL
+	EndUnit
+	BeginCity
+		CityOwner=4
+		CityName=Balikpapan
+		CityPopulation=5
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_OBELISK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_NETHERLANDS_DIKE
+		Player4Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot

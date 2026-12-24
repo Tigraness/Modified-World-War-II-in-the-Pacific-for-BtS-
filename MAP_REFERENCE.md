@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit cd6b91d (2026-12-23).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 0efdb51 (2026-12-23).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -28,7 +28,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
 | Japan home islands (Kyushu, Honshu, Hokkaido as one landmass) | 61 | 57-71 | 73-90 | 9 |
-| Borneo | 59 | 38-47 | 39-48 | Ketapang, Sibu, Balikpapan, Tarakan, Kudat |
+| Borneo | 59 | 38-47 | 39-48 | Ketapang, Sibu, Banjarmasin, Kudat, Balikpapan |
 | Sumatra | 35 | 25-34 | 38-47 | Medan, Padang, Palembang |
 | New Zealand (North Island only) | 19 | 98-103 | 0-8 | Auckland |
 | Celebes (Sulawesi) | 18 | 47-53 | 38-44 | Makassar |
@@ -199,8 +199,8 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  47 .,#,.....,,,,.........,,,nn,,,nn#,........,,nnn#,..,,,,......................................,#,,,,,....................,,,,,,............................................
  46 .,,,....................,nn*,,#nn,,.....,,,nnn#,,............................................,,,.,#,.......................,#,............................................
  45 .,#,....................,,nn#,,*##,..,,,,*nn^#,,....,,,,,,.......................................,,,.......................,,,,,..........................................
- 44 .,,,.....................,,n##,,,n,,.,####n^^*#,,,,,,#,,n,.......................................,*,,........................,#,..........................................
- 43 .,,,......................,,n###,,*,.,###n^^n##,#nnn#,,#*,,,,,.............................,,,...,,#,,,......................,,,..........................................
+ 44 .,,,.....................,,n##,,,n,,.,####n^^n#,,,,,,#,,n,.......................................,*,,........................,#,..........................................
+ 43 .,,,......................,,n###,,*,.,###n^^n#*,#nnn#,,#*,,,,,.............................,,,...,,#,,,......................,,,..........................................
  42 .,*,.......................,,*###,,,.,#nnnnn###,n,,,,,,,,,,n*,,.,,,.....,,,................,n,....,,,#,...................................................................
  41 .,,,........................,,n###,,,,,*####n#,,nnn#,#,#,.,#nn,,,n,,,...,n,..,,,...........,,,.....,#,,........,,,........................................................
  40 .............................,nn#*#,,#,#####n,,#^nn,,,,,,,,,,n,,n#n*,,,,,,,..,#,,..................,,#,........,#,........................................................
@@ -419,7 +419,8 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | City | x,y | Pop |
 |---|---|---|
 | Amboina | 56,39 | 3 |
-| Balikpapan | 43,39 | 5 |
+| Balikpapan | 46,43 | 5 |
+| Banjarmasin | 43,39 | 5 |
 | BATAVIA | 35,36 | 11 |
 | Hollandia | 67,40 | 4 |
 | Ketapang | 39,41 | 4 |
@@ -431,7 +432,6 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Palembang | 33,40 | 8 |
 | Sansapor | 60,42 | 1 |
 | Soerabaja | 42,35 | 8 |
-| Tarakan | 45,44 | 5 |
 | Ternate | 56,43 | 3 |
 | Waingapoe | 47,34 | 3 |
 
@@ -538,7 +538,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Dye (9)
 
-(34,51) Phnom-Penh [plantation]; (37,65) Kweilin [plantation]; (40,41) Ketapang [plantation]; (44,47) Kudat [plantation]; (45,45) Tarakan [plantation]; (50,56) MANILA [plantation]; (50,60) Aparri [plantation]; (59,42) Sansapor [plantation]; (76,37) Lae [plantation]
+(34,51) Phnom-Penh [plantation]; (37,65) Kweilin [plantation]; (40,41) Ketapang [plantation]; (44,47) Kudat [plantation]; (45,45) Balikpapan [plantation]; (50,56) MANILA [plantation]; (50,60) Aparri [plantation]; (59,42) Sansapor [plantation]; (76,37) Lae [plantation]
 
 ### Fish (89)
 
@@ -582,7 +582,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Oil (23)
 
-(1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Sining [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,42) Ketapang [well]; (39,44) Sibu [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Tarakan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
+(1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Sining [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,42) Ketapang [well]; (39,44) Sibu [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Balikpapan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
 
 ### Pig (10)
 
@@ -594,7 +594,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Rubber (11)
 
-(10,50) Trincomalee [plantation]; (30,46) Kuala Lumpur [plantation]; (31,41) Padang [plantation]; (31,54) Bangkok [plantation]; (33,45) Kuala Lumpur [plantation]; (36,36) BATAVIA [plantation]; (36,54) Saigon [plantation]; (37,36) BATAVIA [plantation]; (41,44) Sibu [plantation]; (43,40) Balikpapan [plantation]; (72,35) Lae [plantation]
+(10,50) Trincomalee [plantation]; (30,46) Kuala Lumpur [plantation]; (31,41) Padang [plantation]; (31,54) Bangkok [plantation]; (33,45) Kuala Lumpur [plantation]; (36,36) BATAVIA [plantation]; (36,54) Saigon [plantation]; (37,36) BATAVIA [plantation]; (41,44) Sibu [plantation]; (43,40) Banjarmasin [plantation]; (72,35) Lae [plantation]
 
 ### Sheep (13)
 
@@ -610,7 +610,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Spices (12)
 
-(29,58) Bangkok [plantation]; (31,56) Bangkok [plantation]; (34,53) Phnom-Penh [plantation]; (39,35) Soerabaja [plantation]; (45,41) Balikpapan [plantation]; (46,34) Waingapoe [plantation]; (47,40) Makassar [plantation]; (48,76) Tsingtao; (49,43) Tarakan; (51,35) Koepang [plantation]; (56,43) Ternate; (57,39) Amboina [plantation]
+(29,58) Bangkok [plantation]; (31,56) Bangkok [plantation]; (34,53) Phnom-Penh [plantation]; (39,35) Soerabaja [plantation]; (45,41) Balikpapan [plantation]; (46,34) Waingapoe [plantation]; (47,40) Makassar [plantation]; (48,76) Tsingtao; (49,43) Balikpapan; (51,35) Koepang [plantation]; (56,43) Ternate; (57,39) Amboina [plantation]
 
 ### Stone (10)
 

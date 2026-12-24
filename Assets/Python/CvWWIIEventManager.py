@@ -737,7 +737,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 				if unit.isNone(): continue
 				if unit.getDomainType() == DomainTypes.DOMAIN_LAND:
-					unit.setXY(45, 44, false, true, true)
+					unit.setXY(46, 43, false, true, true) # Balikpapan (Tarakan at 45,44 before build 32)
 					unit.finishMoves()
 
 			# landings in Malaya
