@@ -1330,6 +1330,22 @@
 		<Spanish>General Percival surrenders Singapore. The ships in port flee, and about 80,000 British, Indian and Australian troops go into captivity.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_BANJARMASIN_FALLS</Tag>
+		<English>With Balikpapan lost, the Allied garrison of Banjarmasin gives up the city. A Japanese garrison from Hanoi moves in.</English>
+		<French>With Balikpapan lost, the Allied garrison of Banjarmasin gives up the city. A Japanese garrison from Hanoi moves in.</French>
+		<German>With Balikpapan lost, the Allied garrison of Banjarmasin gives up the city. A Japanese garrison from Hanoi moves in.</German>
+		<Italian>With Balikpapan lost, the Allied garrison of Banjarmasin gives up the city. A Japanese garrison from Hanoi moves in.</Italian>
+		<Spanish>With Balikpapan lost, the Allied garrison of Banjarmasin gives up the city. A Japanese garrison from Hanoi moves in.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_PONTIANAK_FALLS</Tag>
+		<English>With Balikpapan lost, the Allied garrison of Pontianak gives up the city. A Japanese garrison from Hanoi moves in.</English>
+		<French>With Balikpapan lost, the Allied garrison of Pontianak gives up the city. A Japanese garrison from Hanoi moves in.</French>
+		<German>With Balikpapan lost, the Allied garrison of Pontianak gives up the city. A Japanese garrison from Hanoi moves in.</German>
+		<Italian>With Balikpapan lost, the Allied garrison of Pontianak gives up the city. A Japanese garrison from Hanoi moves in.</Italian>
+		<Spanish>With Balikpapan lost, the Allied garrison of Pontianak gives up the city. A Japanese garrison from Hanoi moves in.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_JAVA_SURRENDER</Tag>
 		<English>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan and Dutch, British, Australian and American troops go into captivity, while a few KNIL bands withdraw into the jungle of central Java to fight on.</English>
 		<French>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan and Dutch, British, Australian and American troops go into captivity, while a few KNIL bands withdraw into the jungle of central Java to fight on.</French>
