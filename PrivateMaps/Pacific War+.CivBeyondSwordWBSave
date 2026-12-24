@@ -40874,7 +40874,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=4
-		CityName=Balikpapan
+		CityName=Banjarmasin
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
