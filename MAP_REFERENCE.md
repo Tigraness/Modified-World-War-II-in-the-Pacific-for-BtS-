@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 9767539 (2026-12-24).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 4d1942e (2026-12-24).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -518,7 +518,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Copper (26)
 
-(3,72) Delhi [mine]; (14,98) Barnaul [mine]; (18,66) CALCUTTA [mine]; (28,80) Sining [mine]; (32,97) Irkutsk; (33,66) Kunming [mine]; (34,74) CHUNGKING; (35,95) Ulan Bator [mine]; (42,71) Changsha [mine]; (42,103) Chita; (44,17) Geraldton [mine]; (50,66) Formosa; (56,24) Alice Springs; (56,88) Harbin [mine]; (61,77) Hiroshima [mine]; (64,94) Khabarovsk; (67,8) Adelaide [mine]; (67,80) Niigata [mine]; (78,17) Brisbane [mine]; (147,114) Juneau; (153,105) Prince Rupert; (155,96) Vancouver [mine]; (159,98) Vancouver [mine]; (162,97) Vancouver; (167,91) Helena [mine]; (169,97) Calgary [mine]
+(3,72) Delhi [mine]; (14,98) Barnaul [mine]; (18,66) CALCUTTA [mine]; (28,80) Sining [mine]; (32,97) Irkutsk; (33,66) Kunming [mine]; (34,74) CHUNGKING; (35,95) Ulan Bator [mine]; (42,71) Changsha [mine]; (42,103) Chita; (44,17) Geraldton [mine]; (49,65) Formosa [fort]; (56,24) Alice Springs; (56,88) Harbin [mine]; (61,77) Hiroshima [mine]; (64,94) Khabarovsk; (67,8) Adelaide [mine]; (67,80) Niigata [mine]; (78,17) Brisbane [mine]; (147,114) Juneau; (153,105) Prince Rupert; (155,96) Vancouver [mine]; (159,98) Vancouver [mine]; (162,97) Vancouver; (167,91) Helena [mine]; (169,97) Calgary [mine]
 
 ### Corn (7)
 
