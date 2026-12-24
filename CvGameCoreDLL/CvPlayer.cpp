@@ -7570,11 +7570,12 @@ void CvPlayer::foundCorporation(CorporationTypes eCorporation)
 }
 
 
-// build 31 (Tigran: "first turn civic change is free", "We can even let AI to enjoy first turn free civic choice"): on the first
-// turn of the game every nation picks its civics freely, instead of being held to the ones the scenario starts it with
+// build 31 (Tigran: "first turn civic change is free"): on the first turn of the game a human picks civics freely, instead of
+// being held to the ones the scenario starts with. Build 32 (Tigran, 23 Dec 2026: "free civic switch during the opening turn is
+// human privilege only, AI could abuse it"): computer nations pay the usual anarchy on that turn too
 bool CvPlayer::isWW2FreeCivicTurn() const
 {
-	return GC.getGameINLINE().getElapsedGameTurns() == 0;
+	return isHuman() && GC.getGameINLINE().getElapsedGameTurns() == 0;
 }
 
 // build 32 (Tigran, 23 Dec 2026): Vichy France holds Indochina as Japan's vassal until it breaks free in March 1945
