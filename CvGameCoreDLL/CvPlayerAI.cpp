@@ -11529,6 +11529,13 @@ void CvPlayerAI::AI_doCivics()
 
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
+	// build 32 (Tigran, 24 Dec 2026: Petain starts Paternal Autocrat, Standing Army, Free Market, Consumer Goods, Isolationism):
+	// computer Vichy France keeps its civics while it is Japan's vassal; free to choose once it breaks away in March 1945
+	if (isWW2VichyVassal())
+	{
+		return;
+	}
+
 	if (AI_getCivicTimer() > 0)
 	{
 		AI_changeCivicTimer(-1);
