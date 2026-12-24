@@ -216,11 +216,11 @@
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FORT</Type>
 			<bExtraAnimations>0</bExtraAnimations>
-			<fScale>0.5</fScale>
+			<fScale>1.5</fScale>
 			<fInterfaceScale>1.5</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Fort/eu_med_fort.nif</NIF>
+			<NIF>Art/Structures/Improvements/Bunker/Bunker.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
+			<Button>Art/Interface/Buttons/WW2/BunkerSystem.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FOREST_PRESERVE</Type>
