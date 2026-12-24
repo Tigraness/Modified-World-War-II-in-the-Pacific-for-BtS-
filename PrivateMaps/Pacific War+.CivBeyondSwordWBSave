@@ -36216,7 +36216,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=39,y=42
-	BonusType=BONUS_OIL
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
