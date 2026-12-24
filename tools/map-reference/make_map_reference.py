@@ -90,7 +90,7 @@ OWN={0:'Japan',1:'USA',2:'Britain/Commonwealth',3:'Nationalist China',4:'Netherl
 NAMES={'Bombay':'Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka',
 'SAN FRANCISCO':'North America: Alaska, Canada, US West Coast',
 'SYDNEY':'Australia (incl. Cape York)','PORT MORESBY':'New Guinea','TOKYO':'Japan home islands (Kyushu, Honshu, Hokkaido as one landmass)',
-'Tarakan':'Borneo','Medan':'Sumatra','Auckland':'New Zealand (North Island only)','Makassar':'Celebes (Sulawesi)',
+'Balikpapan':'Borneo','Medan':'Sumatra','Auckland':'New Zealand (North Island only)','Makassar':'Celebes (Sulawesi)',
 'Toyohara':'Sakhalin','BATAVIA':'Java','MANILA':'Luzon','Davao':'Mindanao','Trincomalee':'Ceylon','Formosa':'Formosa (Taiwan)',
 'Leyte':'Leyte / Visayas','Rabaul':'New Britain','Hainan':'Hainan','Amboina':'Ceram / Amboina','Noumea':'New Caledonia','Fiji':'Fiji (Viti Levu)',
 'Hilo':'Hawaii (Big Island)','Port Blair':'Andaman Islands','Koepang':'Timor','Ternate':'Halmahera','GUADALCANAL':'Guadalcanal','KWAJALEIN':'Kwajalein (Marshalls)',
