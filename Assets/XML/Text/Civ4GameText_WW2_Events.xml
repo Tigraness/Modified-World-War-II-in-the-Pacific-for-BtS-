@@ -878,11 +878,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_1</Tag>
-		<English>Game over!</English>
-		<French>Game over!</French>
-		<German>Game over!</German>
-		<Italian>Game over!</Italian>
-		<Spanish>Game over!</Spanish>
+		<English>The war ends in an [COLOR_WARNING_TEXT]Allied victory[COLOR_REVERT]. Every nation makes peace with Japan.[NEWLINE]Japan becomes a [COLOR_NEGATIVE_TEXT]vassal of America[COLOR_REVERT], loses its own vassals, and gets [COLOR_POSITIVE_TEXT]Allied Tech[COLOR_REVERT], which allows Democracy.[NEWLINE]General MacArthur arrives in TOKYO with an American battleship.</English>
+		<French>The war ends in an [COLOR_WARNING_TEXT]Allied victory[COLOR_REVERT]. Every nation makes peace with Japan.[NEWLINE]Japan becomes a [COLOR_NEGATIVE_TEXT]vassal of America[COLOR_REVERT], loses its own vassals, and gets [COLOR_POSITIVE_TEXT]Allied Tech[COLOR_REVERT], which allows Democracy.[NEWLINE]General MacArthur arrives in TOKYO with an American battleship.</French>
+		<German>The war ends in an [COLOR_WARNING_TEXT]Allied victory[COLOR_REVERT]. Every nation makes peace with Japan.[NEWLINE]Japan becomes a [COLOR_NEGATIVE_TEXT]vassal of America[COLOR_REVERT], loses its own vassals, and gets [COLOR_POSITIVE_TEXT]Allied Tech[COLOR_REVERT], which allows Democracy.[NEWLINE]General MacArthur arrives in TOKYO with an American battleship.</German>
+		<Italian>The war ends in an [COLOR_WARNING_TEXT]Allied victory[COLOR_REVERT]. Every nation makes peace with Japan.[NEWLINE]Japan becomes a [COLOR_NEGATIVE_TEXT]vassal of America[COLOR_REVERT], loses its own vassals, and gets [COLOR_POSITIVE_TEXT]Allied Tech[COLOR_REVERT], which allows Democracy.[NEWLINE]General MacArthur arrives in TOKYO with an American battleship.</Italian>
+		<Spanish>The war ends in an [COLOR_WARNING_TEXT]Allied victory[COLOR_REVERT]. Every nation makes peace with Japan.[NEWLINE]Japan becomes a [COLOR_NEGATIVE_TEXT]vassal of America[COLOR_REVERT], loses its own vassals, and gets [COLOR_POSITIVE_TEXT]Allied Tech[COLOR_REVERT], which allows Democracy.[NEWLINE]General MacArthur arrives in TOKYO with an American battleship.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_2</Tag>
