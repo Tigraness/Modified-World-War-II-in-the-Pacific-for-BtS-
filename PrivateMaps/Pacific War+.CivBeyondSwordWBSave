@@ -39785,6 +39785,28 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=Takumi Detachment
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=Koba Detachment
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=1, Experience=0
