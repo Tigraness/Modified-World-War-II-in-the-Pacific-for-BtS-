@@ -29614,7 +29614,7 @@
 			<VassalRefuseAttitudeThreshold>ATTITUDE_ANNOYED</VassalRefuseAttitudeThreshold>
 			<iVassalPowerModifier>-20</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
-			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
+			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
 			<bGraphicalOnly>0</bGraphicalOnly>
 			<Traits>
