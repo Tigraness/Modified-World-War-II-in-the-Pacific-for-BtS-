@@ -1722,6 +1722,18 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	doWW2PlagueCityAcquired(pNewCity);
 	doWW2MacArthurManila(pNewCity, eOldOwner); // build 30: Manila retaken, MacArthur returns
 
+	// WWII in the Pacific+ (Tigranes, build 32): the POW Barracks never survives a capture (bNeverCapture), so the freed
+	// prisoners join whoever takes the city as one Laborer. Conquest only, not trades, gifts or scripted handovers.
+	if (bConquest)
+	{
+		BuildingTypes ePowBarracks = CvCity::getWW2PowBarracksType();
+		UnitTypes eLaborer = (UnitTypes)GC.getInfoTypeForString("UNIT_WORKER", true);
+		if (ePowBarracks != NO_BUILDING && eLaborer != NO_UNIT && paiNumRealBuilding[ePowBarracks] > 0)
+		{
+			initUnit(eLaborer, pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), UNITAI_WORKER);
+		}
+	}
+
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
 
 	SAFE_DELETE_ARRAY(pabHasReligion);
