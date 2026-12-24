@@ -74,6 +74,16 @@ def onUnitBuilt(pUnit):
 	if pUnit.getUnitClassType() in [gc.getInfoTypeForString(s) for s in ("UNITCLASS_MACHINE_GUN", "UNITCLASS_MACHINE_GUN_44", "UNITCLASS_FLAK")]:
 		pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
 
+def nameSubmarine():
+	'At the start of the game: the map file has only plain letters, so the submarine Pegase in Saigon gets its accent here.'
+	if not isHere():
+		return
+	(pUnit, iter) = gc.getPlayer(VICHY).firstUnit(False)
+	while pUnit:
+		if pUnit.getNameKey() == "Pegase":
+			pUnit.setName(u"P\xe9gase")
+		(pUnit, iter) = gc.getPlayer(VICHY).nextUnit(iter, False)
+
 def beginTurn(iGameTurn):
 	'Called from onBeginGameTurn, which runs at the end of turn iGameTurn: the break is there for the turn after it.'
 	iBreak = gc.getDefineINT("WW2_VICHY_BREAK_TURN")
