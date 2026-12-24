@@ -3310,6 +3310,11 @@ bool CvCity::canHurry(HurryTypes eHurry, bool bTestVisible) const
 
 	if (!bTestVisible)
 	{
+		if (isWW2GoldRushCutOff(eHurry))
+		{
+			return false;
+		}
+
 		if (!isProductionUnit() && !isProductionBuilding())
 		{
 			return false;
@@ -3346,6 +3351,11 @@ bool CvCity::canHurryUnit(HurryTypes eHurry, UnitTypes eUnit, bool bIgnoreNew) c
 		return false;
 	}
 
+	if (isWW2GoldRushCutOff(eHurry))
+	{
+		return false;
+	}
+
 	if (GET_PLAYER(getOwnerINLINE()).getGold() < getHurryGold(eHurry, getHurryCost(false, eUnit, bIgnoreNew)))
 	{
 		return false;
@@ -3372,6 +3382,11 @@ bool CvCity::canHurryBuilding(HurryTypes eHurry, BuildingTypes eBuilding, bool b
 	}
 
 	if (getBuildingProduction(eBuilding) >= getProductionNeeded(eBuilding))
+	{
+		return false;
+	}
+
+	if (isWW2GoldRushCutOff(eHurry))
 	{
 		return false;
 	}
@@ -11980,7 +11995,9 @@ bool CvCity::isWW2Starving() const
 	return (m_iWW2TurnsCutOff > getWW2SupplyGraceTurns());
 }
 
-void CvCity::doWW2Supply()
+// Is this city supplied right now? A live test: the turn counter above only moves at the end of the city's turn,
+// after the AI has decided what to rush, so on the first turn it is still 0.
+bool CvCity::isWW2Supplied() const
 {
 	static BuildingTypes eAirTransport = NO_BUILDING;
 	static bool bLookedUp = false;
@@ -11990,17 +12007,32 @@ void CvCity::doWW2Supply()
 		bLookedUp = true;
 	}
 
-	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
-	bool bSupplied = true;
-	if (!isBarbarian() && !isCapital() && kOwner.getCapitalCity() != NULL)
+	if (!isBarbarian() && !isCapital() && GET_PLAYER(getOwnerINLINE()).getCapitalCity() != NULL)
 	{
 		if (eAirTransport == NO_BUILDING || getNumActiveBuilding(eAirTransport) <= 0)
 		{
-			bSupplied = isConnectedToCapital();
+			return isConnectedToCapital();
 		}
 	}
+	return true;
+}
 
-	if (bSupplied)
+// WWII in the Pacific+ (Tigranes, build 32): "money can buy you supplies only if you are connected to your empire".
+// A city that is cut off cannot rush production with gold. Rushing with population, an Allied POW or a Great Engineer
+// uses what is in the city, so it still works. WW2_RUSH_NEEDS_SUPPLY 0 = off. The AI asks the same canHurry tests.
+bool CvCity::isWW2GoldRushCutOff(HurryTypes eHurry) const
+{
+	static int iWW2RushNeedsSupply = -1;
+	if (iWW2RushNeedsSupply < 0)
+	{
+		iWW2RushNeedsSupply = std::max(0, getWW2CityDefine("WW2_RUSH_NEEDS_SUPPLY", 1));
+	}
+	return (iWW2RushNeedsSupply > 0 && GC.getHurryInfo(eHurry).getGoldPerProduction() > 0 && !isWW2Supplied());
+}
+
+void CvCity::doWW2Supply()
+{
+	if (isWW2Supplied())
 	{
 		m_iWW2TurnsCutOff = 0;
 		return;
