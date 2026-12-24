@@ -798,6 +798,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.finishMoves()
 
 
+		# build 32: Phnom-Penh's two Garrisons fly to Sibu and Kudat once Japan holds them (AI Japan only; see the function).
+		# After the follow-up above, which takes the landing troops out of both cities
+		if iGameTurn >= 22 and not gc.getPlayer(0).isHuman():
+			self.ww2PhnomPenhGarrisons(iGameTurn)
+
 		if iGameTurn == 23 and not gc.getPlayer(0).isHuman():
 			pPlot = CyMap().plot(33, 40)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
@@ -2945,10 +2950,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			tStage = (-1, -1)
 		CvUtil.pyPrint("WW2 turn %d: Padang push: %d Garrisons to Medan (from %s), %d units march from Medan to (%d,%d) next to Padang" % (iGameTurn, iMoved, ", ".join(lFrom), iMarched, tStage[0], tStage[1]))
 
-	def ww2HanoiGarrisonUnits(self):
-		'The Japanese Garrisons (UNIT_MACHINE_GUN) in Hanoi (35,62).'
+	def ww2JapaneseGarrisonsAt(self, x, y):
+		'The Japanese Garrisons (UNIT_MACHINE_GUN) on this tile.'
 		iGarrison = gc.getInfoTypeForString("UNIT_MACHINE_GUN")
-		pPlot = gc.getMap().plot(35, 62)
+		pPlot = gc.getMap().plot(x, y)
 		lUnits = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
 		return [u for u in lUnits if not u.isNone() and u.getOwner() == 0 and u.getUnitType() == iGarrison]
 
@@ -2962,7 +2967,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		# they used to be found by their promotion, so in a game or start save begun before it existed neither ever left
 		iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
-		lUnits = self.ww2HanoiGarrisonUnits()[:iLeft]
+		lUnits = self.ww2JapaneseGarrisonsAt(35, 62)[:iLeft]
 		for unit in lUnits:
 			unit.setHasPromotion(iPromo, True)
 		pBalikpapan = gc.getMap().plot(46, 43)
@@ -2984,6 +2989,26 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			unit.finishMoves()
 			gc.getGame().setScriptData(gc.getGame().getScriptData() + szTag)
 			CvUtil.pyPrint("WW2 turn %d: a Garrison from Hanoi moves to (%d,%d) on Borneo" % (iGameTurn, x, y))
+
+	def ww2PhnomPenhGarrisons(self, iGameTurn):
+		'Build 32 (Tigran, 24 Dec 2026: "Sibu and Kudat need to get Garrisons too, but AFTER capture. Fly them out of Phnom Pen"; AI Japan only). Both British cities fell on turn 22 in all 7 build 30 games, but the turn 22 follow-up sends the landing troops on to Waingapoe and Balikpapan, which left them empty: the Dutch walked into Sibu on turn 25 in 2 of the 7. From turn 22: once Japan holds Sibu (41,45), one of the two Japanese Garrisons in Phnom-Penh (33,53) is placed there, and the other in Kudat (45,48) once that is Japanese. Unlike the Hanoi pair they never take a city. They get Immobile Garrison on arrival, so the AI leaves them there. Each city gets one, once, kept in the game script data; a dead one is not replaced. Cost: a few tile lookups a turn until both have left.'
+		if not WW2Vichy.isVassal(): # from March 1945 they have left Phnom-Penh with the other Japanese troops
+			return
+		for (x, y, szTag) in ((41, 45, "<WW2_PHNOMPENH_TO_SIBU>"), (45, 48, "<WW2_PHNOMPENH_TO_KUDAT>")):
+			if gc.getGame().getScriptData().find(szTag) != -1:
+				continue
+			pPlot = gc.getMap().plot(x, y)
+			if not pPlot.isCity() or pPlot.getPlotCity().getOwner() != 0:
+				continue
+			lUnits = self.ww2JapaneseGarrisonsAt(33, 53)
+			if len(lUnits) == 0:
+				return
+			unit = lUnits[0]
+			unit.setXY(x, y, False, True, True)
+			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
+			unit.finishMoves()
+			gc.getGame().setScriptData(gc.getGame().getScriptData() + szTag)
+			CvUtil.pyPrint("WW2 turn %d: a Garrison from Phnom-Penh flies to %s (%d,%d)" % (iGameTurn, pPlot.getPlotCity().getName(), x, y))
 
 	def ww2WakeOpening(self):
 		'Build 30 (Tigran, 21 Dec 2026: "wake must be target in Centrifugal offensive, half way scripted but not 100% kill. analyze starting stacks and direct them from openning for AI Japan, as in history"). AI Japan only, at game start (part of ww2JapanOpening). History: on 8 Dec 1941 bombers of the Chitose Air Group from Roi (Kwajalein) wrecked 8 of the 12 Wildcats on Wake; the Wake Invasion Force of the 4th Fleet (light cruisers Yubari, Tenryu, Tatsuta, destroyers, transports with about 450 SNLF) was beaten off on 11 Dec, and the second landing with some 1,500 men and carrier support took Wake on 23 Dec. Here: (1) the Wildcats in Wake (92,61) start 60 percent damaged; (2) the Wake Invasion Force the map puts at sea at (93,56) (Yubari, Tenryu, Tatsuta, 23/29/30 Kuchikukantai, Kamakura Maru with the 51st Guards Force SNLF aboard) sails to the coast next to Wake (93,60) and waits there for turn 22. Build 30, 21 Dec (Tigran: "Remove script about landing there ... let\'s observe what will happen to Wake"): no scripted landing any more; from turn 23 the AI decides what the force does, and its SNLF, an Amphibious unit, attacks straight from the transport (CvUnitAI). Real units only; the US garrison stays as the map has it. Cost: a look at 2 tiles, once.'
