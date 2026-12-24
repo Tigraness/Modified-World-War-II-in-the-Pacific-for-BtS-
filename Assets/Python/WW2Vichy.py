@@ -135,6 +135,7 @@ def evict(pCityPlot):
 			pTarget = tileOutside(pCityPlot, iDomain == DomainTypes.DOMAIN_SEA)
 		if pTarget is None:
 			continue
+		pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), False) # a Hanoi Garrison still waiting for Borneo would be stuck outside
 		pUnit.setXY(pTarget.getX(), pTarget.getY(), False, True, False)
 		attackCity(pUnit)
 		iMoved += 1
