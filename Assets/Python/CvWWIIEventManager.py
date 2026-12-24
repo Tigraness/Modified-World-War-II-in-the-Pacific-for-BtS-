@@ -570,6 +570,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(56, 43, false, true, true) # Ternate
 					unit.finishMoves()
 
+			# build 32: the two Garrisons in Hanoi stay put until Banjarmasin falls (see ww2HanoiGarrisons)
+			iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
+			for unit in self.ww2HanoiGarrisonUnits():
+				unit.setHasPromotion(iPromo, True)
+
 			# sinking of the Prince of Wales and Repulse
 			pPlot = CyMap().plot(34, 43)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
@@ -658,6 +663,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 29: Padang joins the Centrifugal Offensive once Medan has fallen (AI Japan only; see the function)
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2PadangPush(iGameTurn)
+		# build 32: Hanoi's two Garrisons go to Borneo once Banjarmasin has fallen (AI Japan only; see the function)
+		if iGameTurn >= 23 and not gc.getPlayer(0).isHuman():
+			self.ww2HanoiGarrisons(iGameTurn)
 
 		# AI follow-up movements
 		# build 25: this block needs Aparri (49,60) Japanese. It now runs on the first of turns 22 to 24 when it is,
@@ -899,7 +907,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
 					if unit.isNone(): continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
-						unit.setXY(39, 42, false, true, true)
+						unit.setXY(39, 41, false, true, true) # next to Pontianak (39,42); was (39,42) while the city was Ketapang at (39,41)
 						unit.finishMoves()
 				pPlot = CyMap().plot(49, 60)
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
@@ -2924,6 +2932,46 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if tStage == None:
 			tStage = (-1, -1)
 		CvUtil.pyPrint("WW2 turn %d: Padang push: %d Garrisons to Medan (from %s), %d units march from Medan to (%d,%d) next to Padang" % (iGameTurn, iMoved, ", ".join(lFrom), iMarched, tStage[0], tStage[1]))
+
+	def ww2HanoiGarrisonUnits(self):
+		'The Japanese Garrisons (UNIT_MACHINE_GUN) in Hanoi (35,62).'
+		iGarrison = gc.getInfoTypeForString("UNIT_MACHINE_GUN")
+		pPlot = gc.getMap().plot(35, 62)
+		lUnits = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
+		return [u for u in lUnits if not u.isNone() and u.getOwner() == 0 and u.getUnitType() == iGarrison]
+
+	def ww2HanoiGarrisons(self, iGameTurn):
+		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo but only after Banjarmasin was secured", "and the other one in West Kalimantan"; AI Japan only). Banjarmasin (43,39) and Pontianak (39,42, West Kalimantan; Ketapang at 39,41 before) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Banjarmasin: one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Pontianak once Japan holds it or an enemy leaves it without land defenders (it then takes the city, as the landings at Sibu and Kudat do). Each city gets one, once, kept in the game script data. A Garrison whose city never comes free stays in Hanoi; a dead one is not replaced. They keep Immobile Garrison. Cost: a few tile lookups a turn.'
+		pBanjarmasin = gc.getMap().plot(43, 39)
+		if not pBanjarmasin.isCity() or pBanjarmasin.getOwner() != 0:
+			return
+		iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
+		lUnits = [u for u in self.ww2HanoiGarrisonUnits() if u.isHasPromotion(iPromo)]
+		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
+		for (x, y, szTag) in ((43, 39, "<WW2_HANOI_TO_BANJARMASIN>"), (39, 42, "<WW2_HANOI_TO_PONTIANAK>")):
+			if len(lUnits) == 0:
+				return
+			if gc.getGame().getScriptData().find(szTag) != -1:
+				continue
+			pPlot = gc.getMap().plot(x, y)
+			if not pPlot.isCity():
+				continue
+			if pPlot.getOwner() != 0:
+				if not pJapanTeam.isAtWar(pPlot.getTeam()):
+					continue
+				bDefended = False
+				for j in range(pPlot.getNumUnits()):
+					unit = pPlot.getUnit(j)
+					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.baseCombatStr() > 0:
+						bDefended = True
+						break
+				if bDefended:
+					continue
+			unit = lUnits.pop(0)
+			unit.setXY(x, y, False, True, True)
+			unit.finishMoves()
+			gc.getGame().setScriptData(gc.getGame().getScriptData() + szTag)
+			CvUtil.pyPrint("WW2 turn %d: a Garrison from Hanoi moves to (%d,%d) on Borneo" % (iGameTurn, x, y))
 
 	def ww2WakeOpening(self):
 		'Build 30 (Tigran, 21 Dec 2026: "wake must be target in Centrifugal offensive, half way scripted but not 100% kill. analyze starting stacks and direct them from openning for AI Japan, as in history"). AI Japan only, at game start (part of ww2JapanOpening). History: on 8 Dec 1941 bombers of the Chitose Air Group from Roi (Kwajalein) wrecked 8 of the 12 Wildcats on Wake; the Wake Invasion Force of the 4th Fleet (light cruisers Yubari, Tenryu, Tatsuta, destroyers, transports with about 450 SNLF) was beaten off on 11 Dec, and the second landing with some 1,500 men and carrier support took Wake on 23 Dec. Here: (1) the Wildcats in Wake (92,61) start 60 percent damaged; (2) the Wake Invasion Force the map puts at sea at (93,56) (Yubari, Tenryu, Tatsuta, 23/29/30 Kuchikukantai, Kamakura Maru with the 51st Guards Force SNLF aboard) sails to the coast next to Wake (93,60) and waits there for turn 22. Build 30, 21 Dec (Tigran: "Remove script about landing there ... let\'s observe what will happen to Wake"): no scripted landing any more; from turn 23 the AI decides what the force does, and its SNLF, an Amphibious unit, attacks straight from the transport (CvUnitAI). Real units only; the US garrison stays as the map has it. Cost: a look at 2 tiles, once.'

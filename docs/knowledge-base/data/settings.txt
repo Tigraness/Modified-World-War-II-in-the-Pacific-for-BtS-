@@ -255,8 +255,8 @@ WW2_AI_EMPTY_HULL_TURNS = 5
 WW2_AI_IDLE_STACK_TURNS = 8
 WW2_AI_IDLE_STACK_REST = 4
 
-# build 18: Japan's oil cities (Medan, Palembang, Ketapang, Sibu, Soerabaja, Balikpapan), x,y map coordinates separated by semicolons. For Japan only they count as victory cities when the AI picks attack and invasion targets. Build 19: Rabaul (78,38) added, Japan's extra target only (not a victory city). Build 24: Lae (74,36) added: it was no victory city and no Japanese target, so the AI never went for it.
-WW2_AI_JAPAN_OIL_CITIES = 27,46;33,40;39,41;41,45;42,35;46,43;78,38;74,36
+# build 18: Japan's oil cities (Medan, Palembang, Pontianak, Sibu, Soerabaja, Balikpapan), x,y map coordinates separated by semicolons. For Japan only they count as victory cities when the AI picks attack and invasion targets. Build 19: Rabaul (78,38) added, Japan's extra target only (not a victory city). Build 24: Lae (74,36) added: it was no victory city and no Japanese target, so the AI never went for it.
+WW2_AI_JAPAN_OIL_CITIES = 27,46;33,40;39,42;41,45;42,35;46,43;78,38;74,36
 
 # build 29: America's extra invasion targets, x,y separated by semicolons. For the AI USA only they count as victory cities when it picks invasion targets (not a victory city for anyone). Tarawa (98,44): in the Dec 16 game it stayed Japanese into 1946 (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943.
 WW2_AI_USA_TARGET_CITIES = 98,44;78,49;62,50;70,49;50,66
