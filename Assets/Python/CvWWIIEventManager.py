@@ -308,6 +308,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 30 (Midway quest): the Kido Butai's six fleet carriers, by unit id, so turn 40 can tell whether one was lost
 		self.ww2NoteKidoButaiCarriers()
 
+		# build 32: the accent in the name of the French submarine in Saigon
+		WW2Vichy.nameSubmarine()
+
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
 			if(gc.getPlayer(iPlayerLoop1).isAlive()):
@@ -3420,7 +3423,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
-		# build 32: the Garrisons and Flak of Vichy France cannot leave their city while it is Japan's vassal
+		# build 32: the Flak Vichy France builds cannot leave its city while it is Japan's vassal
 		WW2Vichy.onUnitBuilt(unit)
 
 		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
