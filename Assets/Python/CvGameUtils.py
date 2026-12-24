@@ -222,7 +222,23 @@ class CvGameUtils:
 	def AI_chooseTech(self,argsList):
 		ePlayer = argsList[0]
 		bFree = argsList[1]
+		# WWII in the Pacific+ (Tigranes, build 32; Tigran: "Make America and Co choose to research Total Mobilization
+		# from the start"): the computer America, Britain and Netherlands research it first, so Makalapa comes early
+		# in the war. Before, America began it in October 1944 to October 1945 (two test games). A free technology is not steered.
+		if not bFree and self.ww2WantsTotalMobilization(ePlayer):
+			return gc.getInfoTypeForString("TECH_WW2_TOTAL_MOBILIZATION")
 		return TechTypes.NO_TECH
+
+	def ww2WantsTotalMobilization(self, ePlayer):
+		'True for a computer player on America\'s team at the start (America, Britain, Netherlands) that can research it now'
+		pPlayer = gc.getPlayer(ePlayer)
+		if pPlayer.isHuman():
+			return False
+		lCivs = ["CIVILIZATION_AMERICA", "CIVILIZATION_ENGLAND", "CIVILIZATION_NETHERLANDS"]
+		if pPlayer.getCivilizationType() not in [gc.getInfoTypeForString(szCiv) for szCiv in lCivs]:
+			return False
+		iTech = gc.getInfoTypeForString("TECH_WW2_TOTAL_MOBILIZATION")
+		return iTech >= 0 and pPlayer.canResearch(iTech, False)
 
 	def AI_chooseProduction(self,argsList):
 		pCity = argsList[0]

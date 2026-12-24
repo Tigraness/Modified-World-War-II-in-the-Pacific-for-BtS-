@@ -573,11 +573,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(56, 43, false, true, true) # Ternate
 					unit.finishMoves()
 
-			# build 32: the two Garrisons in Hanoi stay put until Banjarmasin falls (see ww2HanoiGarrisons)
-			iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
-			for unit in self.ww2HanoiGarrisonUnits():
-				unit.setHasPromotion(iPromo, True)
-
 			# sinking of the Prince of Wales and Repulse
 			pPlot = CyMap().plot(34, 43)
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
@@ -670,7 +665,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 29: Padang joins the Centrifugal Offensive once Medan has fallen (AI Japan only; see the function)
 		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
 			self.ww2PadangPush(iGameTurn)
-		# build 32: Hanoi's two Garrisons go to Borneo once Banjarmasin has fallen (AI Japan only; see the function)
+		# build 32: Hanoi's two Garrisons go to Borneo once Balikpapan has fallen (AI Japan only; see the function)
 		if iGameTurn >= 23 and not gc.getPlayer(0).isHuman():
 			self.ww2HanoiGarrisons(iGameTurn)
 
@@ -924,15 +919,16 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() == 0:
 			# if the Philippines are secure, move into Borneo
+			# build 32: each landing only while its city is not Japanese; Hanoi's Garrisons usually take both on turn 23
 				pPlot = CyMap().plot(49, 55)
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
-					if unit.isNone(): continue
+					if unit.isNone() or gc.getMap().plot(39, 42).getOwner() == 0: continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(39, 41, false, true, true) # next to Pontianak (39,42); was (39,42) while the city was Ketapang at (39,41)
 						unit.finishMoves()
 				pPlot = CyMap().plot(49, 60)
 				for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
-					if unit.isNone(): continue
+					if unit.isNone() or gc.getMap().plot(43, 39).getOwner() == 0: continue
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(42, 39, false, true, true)
 						unit.finishMoves()
@@ -2962,12 +2958,23 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		return [u for u in lUnits if not u.isNone() and u.getOwner() == 0 and u.getUnitType() == iGarrison]
 
 	def ww2HanoiGarrisons(self, iGameTurn):
-		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo but only after Banjarmasin was secured", "and the other one in West Kalimantan"; AI Japan only). Banjarmasin (43,39) and Pontianak (39,42, West Kalimantan; Ketapang at 39,41 before) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Banjarmasin: one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Pontianak once Japan holds it or an enemy leaves it without land defenders (it then takes the city, as the landings at Sibu and Kudat do). Each city gets one, once, kept in the game script data. A Garrison whose city never comes free stays in Hanoi; a dead one is not replaced. They keep Immobile Garrison. Cost: a few tile lookups a turn.'
-		pBanjarmasin = gc.getMap().plot(43, 39)
-		if not pBanjarmasin.isCity() or pBanjarmasin.getOwner() != 0:
+		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo", "and the other one in West Kalimantan", "make the trigger the fall of Balikpapan"; AI Japan only). The trigger was Banjarmasin first, but Japan took it in only 3 of 7 build 30 games and in neither autorun of 24 Dec, while Balikpapan (Tarakan then) fell on turn 22 in all 7. Banjarmasin (43,39) and Pontianak (39,42, West Kalimantan; Ketapang at 39,41 before) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Balikpapan (46,43): one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Pontianak. It is placed inside the city, whoever holds it (Tigran: "place those Hanoi garrisons directly INSIDE Dutch cities, it will push defenders out"): the game then gives Japan the city and moves the defenders to the nearest free tile, as at Ternate. History: the Japanese took Pontianak in late January 1942 and Banjarmasin on 10 February, almost without a fight. Each city gets one, once, kept in the game script data. While Balikpapan is not Japanese they stay in Hanoi; a dead one is not replaced. They start with Immobile Garrison on the map, for a human Japan too, and keep it. Cost: a few tile lookups a turn.'
+		if not WW2Vichy.isVassal(): # from March 1945 a Garrison in Hanoi is part of the coup's garrison
 			return
+		szData = gc.getGame().getScriptData()
+		iLeft = 2 - szData.count("<WW2_HANOI_TO_BANJARMASIN>") - szData.count("<WW2_HANOI_TO_PONTIANAK>")
+		if iLeft <= 0:
+			return
+		# they used to be found by their promotion, so in a game or start save begun before it existed neither ever left
 		iPromo = gc.getInfoTypeForString("PROMOTION_GARRISON")
-		lUnits = [u for u in self.ww2HanoiGarrisonUnits() if u.isHasPromotion(iPromo)]
+		lUnits = self.ww2HanoiGarrisonUnits()[:iLeft]
+		for unit in lUnits:
+			unit.setHasPromotion(iPromo, True)
+		pBalikpapan = gc.getMap().plot(46, 43)
+		if iGameTurn % 12 == 0 or iGameTurn == 23:
+			CvUtil.pyPrint("WW2 turn %d: %d Garrisons in Hanoi for Borneo; owners: Balikpapan %d, Banjarmasin %d, Pontianak %d" % (iGameTurn, len(lUnits), pBalikpapan.getOwner(), gc.getMap().plot(43, 39).getOwner(), gc.getMap().plot(39, 42).getOwner()))
+		if not pBalikpapan.isCity() or pBalikpapan.getOwner() != 0:
+			return
 		pJapanTeam = gc.getTeam(gc.getPlayer(0).getTeam())
 		for (x, y, szTag) in ((43, 39, "<WW2_HANOI_TO_BANJARMASIN>"), (39, 42, "<WW2_HANOI_TO_PONTIANAK>")):
 			if len(lUnits) == 0:
@@ -2975,19 +2982,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if gc.getGame().getScriptData().find(szTag) != -1:
 				continue
 			pPlot = gc.getMap().plot(x, y)
-			if not pPlot.isCity():
+			if not pPlot.isCity() or (pPlot.getOwner() != 0 and not pJapanTeam.isAtWar(pPlot.getTeam())):
 				continue
-			if pPlot.getOwner() != 0:
-				if not pJapanTeam.isAtWar(pPlot.getTeam()):
-					continue
-				bDefended = False
-				for j in range(pPlot.getNumUnits()):
-					unit = pPlot.getUnit(j)
-					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.baseCombatStr() > 0:
-						bDefended = True
-						break
-				if bDefended:
-					continue
 			unit = lUnits.pop(0)
 			unit.setXY(x, y, False, True, True)
 			unit.finishMoves()
