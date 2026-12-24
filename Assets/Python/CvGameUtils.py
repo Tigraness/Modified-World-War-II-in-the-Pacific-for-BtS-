@@ -9,6 +9,7 @@ from CvPythonExtensions import *
 import CvEventInterface
 import WW2Vichy # build 32: which side Vichy France counts for
 import WW2TechIcons
+import WW2Surrender # build 32: peace with Japan before an Allied victory on time
 
 
 # globals
@@ -22,6 +23,7 @@ class CvGameUtils:
 	
 	def isVictoryTest(self):
 		if ( gc.getGame().getElapsedGameTurns() > 10 ):
+			WW2Surrender.beforeVictoryTest()
 			return True
 		else:
 			return False

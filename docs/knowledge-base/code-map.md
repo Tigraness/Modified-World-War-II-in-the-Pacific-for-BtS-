@@ -7,7 +7,7 @@
 | `EntryPoints/CvRandomEventInterface.PY` | Every scripted event: `canTrigger...`, `apply...`, `getHelp...`. The mod's part starts at `canTriggerAtomTest` |
 | `WW2Vichy.py` | Vichy France: which side it counts for, Immobile Garrison on the Flak it builds, the break of March 1945. The DLL side is `isWW2VichyVassal` in `CvPlayer.cpp` (build limits), `AI_ww2ConsiderOfferInner` in `CvPlayerAI.cpp` and `CvNetChangeWar` in `CvMessageData.cpp` (never refuses Japan, no war by refusal), `AI_ww2HoldIndochina` in `CvUnitAI.cpp` |
 | `WW2Yamamoto.py` | Admiral Yamamoto as the Great General aboard Nagato, Yamato (turn 26) and Musashi (turn 50); his death. The DLL side is `isWW2YamamotoShip` in `CvGameCoreUtils.cpp` |
-| `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime |
+| `WW2Surrender.py` | Japanese surrender conditions, refusal, fanatic regime, peace terms on any Allied victory (`endWar`) |
 | `CvGameUtils.py` | Score (victory cities), hover texts |
 | `WW2Unrest.py` | 1 unhappy face for some turns, then given back (Myitkyina quest); called from `WW2Surrender.onBeginPlayerTurn` |
 | `WW2Console.py` | Short console commands for Tigran: `more()`, `find("name")`. Add new ones here, in `install()` and `__all__` |
