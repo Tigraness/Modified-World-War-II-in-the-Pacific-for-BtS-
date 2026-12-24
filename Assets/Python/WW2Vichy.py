@@ -6,7 +6,7 @@
 ## struck the French garrisons without warning (Operation Bright Moon, Meigo Sakusen) and took the country in a few weeks.
 ##
 ## Until the break: the French may only build Garrisons, Flak, Merchant Ships and Laborers (CvPlayer::canTrain), and the
-## Garrisons and Flak they build get Immobile Garrison (onUnitBuilt). Their victory cities would count for Japan.
+## Flak they build gets Immobile Garrison (onUnitBuilt); the Garrisons they build can move between their cities. Their victory cities would count for Japan.
 ## The break, once, for turn WW2_VICHY_BREAK_TURN (100, early March 1945; 0 = never): see breakFree.
 ## Afterwards they build what they like, are at peace with every Ally and count for the Allied side.
 
@@ -68,10 +68,11 @@ def alliedSide():
 	return ALLIES
 
 def onUnitBuilt(pUnit):
-	'A Garrison or Flak built under Japan stays in its city, like the ones on the map.'
+	'''Flak built under Japan stays in its city, like the units on the map. Garrisons may move (Tigran, 24 Dec 2026: they cannot
+	capture cities and are "sometimes needed to reinforce Hanoi").'''
 	if pUnit.getOwner() != VICHY or not isVassal():
 		return
-	if pUnit.getUnitClassType() in [gc.getInfoTypeForString(s) for s in ("UNITCLASS_MACHINE_GUN", "UNITCLASS_MACHINE_GUN_44", "UNITCLASS_FLAK")]:
+	if pUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_FLAK"):
 		pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
 
 def nameSubmarine():

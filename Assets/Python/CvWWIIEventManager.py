@@ -3386,7 +3386,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
-		# build 32: the Garrisons and Flak of Vichy France cannot leave their city while it is Japan's vassal
+		# build 32: the Flak Vichy France builds cannot leave its city while it is Japan's vassal
 		WW2Vichy.onUnitBuilt(unit)
 
 		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
