@@ -25,8 +25,12 @@ HANOI = (35, 62)
 HUE = (37, 57)
 SAIGON = (36, 53)
 PHNOM_PENH = (33, 53)
+VIENTIANE = (33, 59)
 
 # The 38th Army on the night of the coup: city, unit names. Artillery has no name.
+# At Hanoi it appears next to the city, in the other four inside it (Tigran, 24 Dec 2026: "both for AI and humans only Hanoi gets
+# Japanese units next to city, the rest of the 4 French cities get operation units placed directly inside French cities pushing out
+# French units there who need to fight back (place one Garrison I with no XP inside Vientiane)"). GARRISON_41 is that Garrison.
 ARMY = (
 	(HANOI, "INFANTRY", "225 Hohei Rentai"),
 	(HANOI, "INFANTRY", "82 Hohei Rentai"),
@@ -34,6 +38,8 @@ ARMY = (
 	(HUE, "INFANTRY", "34 Konsei Ryodan"),
 	(SAIGON, "INFANTRY", "70 Konsei Ryodan"),
 	(SAIGON, "ARTILLERY", ""),
+	(PHNOM_PENH, "INFANTRY", ""),
+	(VIENTIANE, "GARRISON_41", ""),
 )
 # What a computer Japan gets on top. Not a person (Tigran, 24 Dec 2026: "they need to plan ahead if they know history")
 ARMY_EXTRA = (
@@ -169,6 +175,8 @@ def unitType(szKind):
 	'Japan\'s best infantry (1945, else 1943, else 1941) and Garrison (1944, else 1941) by its techs. Its artillery is one type.'
 	if szKind == "ARTILLERY":
 		return gc.getInfoTypeForString("UNIT_ARTILLERY")
+	if szKind == "GARRISON_41":
+		return gc.getInfoTypeForString("UNIT_MACHINE_GUN")
 	pTeam = gc.getTeam(gc.getPlayer(JAPAN).getTeam())
 	if szKind == "GARRISON":
 		iType = gc.getInfoTypeForString("UNIT_MACHINE_GUN_44")
@@ -182,33 +190,46 @@ def unitType(szKind):
 	return gc.getInfoTypeForString("UNIT_NIPPONESE")
 
 def raiseArmy():
-	'''The 38th Army: 4 infantry and 2 artillery beside Hanoi, Hue and Saigon, each only while that city is French. A computer
-	Japan also gets 3 artillery and 3 Garrisons. The Garrisons are immobile: they hold the camp beside the city until
-	postGarrisons moves them in.'''
+	'''The 38th Army, each unit only if its city is still French on that night. Called after Japan has declared war: at Hanoi the units
+	appear next to the city; in Hue, Saigon, Phnom-Penh and Vientiane they appear inside, which captures the city and pushes the
+	French troops out to the nearest free tiles (CvUnit::setXY). A computer Japan also gets 3 artillery and 3 Garrisons. Those
+	Garrisons are immobile: Hanoi's holds the camp beside the city until postGarrisons moves it in.'''
 	bHuman = gc.getPlayer(JAPAN).isHuman()
 	lArmy = ARMY
 	if not bHuman:
 		lArmy = ARMY + ARMY_EXTRA
 	iRaised = 0
-	for (tCity, szKind, szName) in lArmy:
+	lFrench = [] # noted first: the first unit inside a city makes it Japanese
+	for tCity in (HANOI, HUE, SAIGON, PHNOM_PENH, VIENTIANE):
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
-		if not pCityPlot.isCity() or pCityPlot.getOwner() != VICHY:
+		if pCityPlot.isCity() and pCityPlot.getOwner() == VICHY:
+			lFrench.append(tCity)
+	for (tCity, szKind, szName) in lArmy:
+		if tCity not in lFrench:
 			continue
-		pTarget = tileOutside(pCityPlot, False)
+		bInside = (tCity != HANOI)
+		if bInside:
+			pTarget = nearestJapaneseCity(tCity[0], tCity[1]) # it starts there and is moved in below, complete, as a normal capture
+		else:
+			pTarget = tileOutside(gc.getMap().plot(tCity[0], tCity[1]), False)
 		if pTarget is None:
 			continue
 		eAI = UnitAITypes.UNITAI_ATTACK_CITY
-		if szKind == "GARRISON":
+		if szKind in ("GARRISON", "GARRISON_41"):
 			eAI = UnitAITypes.UNITAI_CITY_SPECIAL
+		elif tCity == PHNOM_PENH:
+			eAI = UnitAITypes.UNITAI_CITY_DEFENSE # alone there: a computer Japan keeps it in the city
 		pUnit = gc.getPlayer(JAPAN).initUnit(unitType(szKind), pTarget.getX(), pTarget.getY(), eAI, DirectionTypes.DIRECTION_SOUTH)
 		if szKind == "GARRISON":
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
-		else:
+		elif szKind != "GARRISON_41":
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
-		if szKind != "INFANTRY" and not bHuman:
+		if szKind in ("GARRISON", "ARTILLERY") and not bHuman:
 			pUnit.setScriptData(MARK)
 		if szName:
 			pUnit.setName(szName)
+		if bInside and (pUnit.getX(), pUnit.getY()) != tCity:
+			pUnit.setXY(tCity[0], tCity[1], False, True, False)
 		iRaised += 1
 	return iRaised
 
@@ -256,9 +277,10 @@ def setFixed(bFixed):
 
 def breakFree(iGameTurn):
 	'''The Japanese coup of 9 March 1945, in this order: the Japanese garrisons step out of the French cities; Vichy France
-	stops being Japan's vassal; it makes peace with the Allies; the 38th Army appears; Japan is at war with it (Siam, Japan's
-	vassal, follows by the game's own rules, and every resource deal ends); the French cities are caught by surprise (city
-	defenses at zero, they repair as usual); French units lose Immobile Garrison; open borders with the Allies.'''
+	stops being Japan's vassal; it makes peace with the Allies; Japan is at war with it (Siam, Japan's vassal, follows by the
+	game's own rules, and every resource deal ends); the French cities are caught by surprise (city defenses at zero, they
+	repair as usual); French units lose Immobile Garrison; the 38th Army appears next to Hanoi and inside the other four
+	cities, which it takes; open borders with the Allies.'''
 	pVichy = gc.getPlayer(VICHY)
 	iVichyTeam = pVichy.getTeam()
 	iJapanTeam = gc.getPlayer(JAPAN).getTeam()
@@ -280,7 +302,6 @@ def breakFree(iGameTurn):
 		if pVichyTeam.isAtWar(iTeam):
 			pVichyTeam.makePeace(iTeam)
 
-	iRaised = raiseArmy()
 	gc.getTeam(iJapanTeam).declareWar(iVichyTeam, False, WarPlanTypes.WARPLAN_TOTAL)
 	setFixed(True)
 
@@ -294,6 +315,9 @@ def breakFree(iGameTurn):
 		pUnit.setHasPromotion(iGarrison, False)
 		(pUnit, iter) = pVichy.nextUnit(iter, False)
 
+	iRaised = raiseArmy() # last: the French must be free to move and Japan at war with them
+	postGarrisons()
+
 	for iTeam in lAlliedTeams:
 		pVichyTeam.signOpenBorders(iTeam)
 
@@ -301,4 +325,4 @@ def breakFree(iGameTurn):
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if gc.getPlayer(iPlayer).isAlive():
 			CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_DECLAREWAR", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WARNING_TEXT")), HANOI[0], HANOI[1], True, True)
-	CvUtil.pyPrint("WW2 turn %d: Vichy France breaks free of Japan with %d cities; %d Japanese units left them, 38th Army %d units" % (iGameTurn, len(lPlots), iMoved, iRaised))
+	CvUtil.pyPrint("WW2 turn %d: Vichy France breaks free of Japan with %d cities; %d Japanese units left them, 38th Army %d units, %d cities still French" % (iGameTurn, len(lPlots), iMoved, iRaised, pVichy.getNumCities()))

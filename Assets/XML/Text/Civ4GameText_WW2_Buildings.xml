@@ -10,7 +10,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_STRATEGY</Tag>
-		<English>Built only by an Allied POW, which is used up; cities cannot build it. Even a city still in resistance can have one. Gives +1 [ICON_PRODUCTION] on every forest and jungle tile the city works and halves the time the city stays in resistance. Overcrowded and unsanitary: 1 unhappy and 2 unhealthy faces. Always destroyed when the city changes hands. A guard tower icon in a red frame above the city bar marks every city that has one, for all players.</English>
+		<English>Built only by an Allied POW, which is used up; cities cannot build it. Even a city still in resistance can have one. Gives +1 [ICON_PRODUCTION] on every forest and jungle tile the city works and halves the time the city stays in resistance. Overcrowded and unsanitary: 1 unhappy and 2 unhealthy faces. Always destroyed when the city changes hands; if the city is captured in battle, the freed prisoners give the captor one free Laborer there. A guard tower icon in a red frame above the city bar marks every city that has one, for all players.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_PEDIA</Tag>

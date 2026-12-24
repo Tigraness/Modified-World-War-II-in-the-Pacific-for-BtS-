@@ -3056,43 +3056,7 @@
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Mine/Mine_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Mine/Mine_Modern.kfm</Attribute>
 		</ArtRef>
-		<!-- fort -->
-		<ArtRef Name="goal:IMPROVEMENT_FORT">
-			<Attribute Class="Improvement">IMPROVEMENT_FORT</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Fort/eu_an_fort.nif</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
-			<Attribute Class="Scalar">fCenterCut:70</Attribute>
-			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
-			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:shadow</Attribute>
-		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_FORT">
-			<Attribute Class="Improvement">IMPROVEMENT_FORT</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Fort/eu_med_fort.nif</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
-			<Attribute Class="Scalar">fCenterCut:70</Attribute>
-			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
-			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:shadow</Attribute>
-		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_FORT">
-			<Attribute Class="Improvement">IMPROVEMENT_FORT</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Fort/eu_mod_fort.nif</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
-			<Attribute Class="Scalar">fCenterCut:70</Attribute>
-			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
-			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:shadow</Attribute>
-		</ArtRef>
+		<!-- fort: no rule here, so the game draws the model in CIV4ArtDefines_Improvement.xml (as for the Radar Station) -->
 		
 		<!-- Pasture -->
 		<ArtRef Name="goal:IMPROVEMENT_PASTURE">
@@ -3164,11 +3128,11 @@
 	<!-- *************************************************************************** -->
 
 	<LProduction From="PLOT_ROOT">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_WATER_WORKED,!IMPROVEMENT_MINE,!IMPROVEMENT_PASTURE,!IMPROVEMENT_QUARRY,!IMPROVEMENT_WHALING_BOATS,!IMPROVEMENT_WINDMILL,!IMPROVEMENT_FORT</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_WATER_WORKED,!IMPROVEMENT_MINE,!IMPROVEMENT_PASTURE,!IMPROVEMENT_QUARRY,!IMPROVEMENT_WHALING_BOATS,!IMPROVEMENT_WINDMILL</Attribute>
 		<To Name="Node_12x12"/>
 	</LProduction>
 	<LProduction From="PLOT_ROOT">
-		<Attribute Class="Improvement">IMPROVEMENT_MINE,IMPROVEMENT_WINDMILL,IMPROVEMENT_FORT</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_MINE,IMPROVEMENT_WINDMILL</Attribute>
 		<Attribute Class="Bonus">BONUS_ALL</Attribute>
 		<To Name="Node_12x12"/>
 		<To Name="Leaf_LandImprovement_4x4"/>
@@ -3176,7 +3140,7 @@
 	<!-- *************************************************************************** -->
 	
 	<LProduction From="PLOT_ROOT" Name="LandImprovementProd">
-		<Attribute Class="Improvement">IMPROVEMENT_MINE,IMPROVEMENT_WINDMILL,IMPROVEMENT_FORT</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_MINE,IMPROVEMENT_WINDMILL</Attribute>
 		<Attribute Class="Bonus">NO_BONUS</Attribute>
 		<Attribute Class="Scalar">bNotBFS:1</Attribute>
 		<To Name="Leaf_LandImprovement_4x4"/>
@@ -3341,10 +3305,6 @@
 		<Attribute Class="Bonus">BONUS_SILK,BONUS_DYE</Attribute>
 		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
 		<Attribute Class="Scalar">bBonusImprovedOnly:0</Attribute>
-		<To Name="BLeaf_4x4"/>
-	</LProduction>
-	<LProduction From="Node_4x4">
-		<Attribute Class="Improvement">IMPROVEMENT_FORT</Attribute>
 		<To Name="BLeaf_4x4"/>
 	</LProduction>
 	<!-- *************************************************************************** -->
