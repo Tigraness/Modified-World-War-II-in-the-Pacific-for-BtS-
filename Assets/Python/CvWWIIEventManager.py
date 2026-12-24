@@ -608,6 +608,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 32: Yamamoto's flag, to IJN Yamato on turn 26 and IJN Musashi on turn 50
 		WW2Yamamoto.beginTurn(iGameTurn)
 
+		# build 32: peace in a game that Japan surrendered in before the peace terms existed
+		WW2Surrender.repairOldGame()
+
 		# check for victory
 		iJapScore = 0
 		iAlliedScore = 0
@@ -632,6 +635,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getGame().setWinner(0, 2)
 
 		elif iAlliedScore == 20:
+			WW2Surrender.endWar("the Allies hold all 20 victory cities") # build 32: peace first, then the victory
 			gc.getGame().setWinner(1, 2)
 
 		# remove the element of surprise after the first turn

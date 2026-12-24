@@ -30,6 +30,11 @@ Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Thailand counts for
    Real domination is off: the map enables only the time victory.
 3. **Time**: at T216 the side with more of the 20 wins; a tie is Japan's.
 
+**When the Allies win**, whichever way, `WW2Surrender.endWar` runs just before `setWinner` (build 32): peace between Japan's side
+and everybody, Japan's vassals go free, Japan becomes America's vassal and gets TECH_ALLIED (Democracy), USS Missouri or
+another US battleship goes to TOKYO, then `setWinner` brings MacArthur (DLL). Tag `<WW2_JAPAN_SURRENDERED=turn>`.
+For the time victory it is called from `CvGameUtils.isVictoryTest`. The two Chinas stay at war with each other.
+
 **After a victory**: the game asks "one more turn?" (`CvGame::setGameState`). Going on sets GAMESTATE_EXTENDED. Python calls
 `setWinner` only while the state is GAMESTATE_ON, so there is no second victory, and Japan is no longer offered surrender (build 32).
 An autorun stops at the first victory: it writes "over", saves, and hands the nations back.

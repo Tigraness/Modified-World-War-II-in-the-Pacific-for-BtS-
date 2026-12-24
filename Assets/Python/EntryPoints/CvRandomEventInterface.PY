@@ -6860,6 +6860,10 @@ def canTriggerAugustStorm(argsList):
 	if gc.getGame().getGameTurn() != 109:
 		return false
 
+	# build 32: not when Japan has already lost and the game goes on after "one more turn"
+	if WW2Surrender.hasSurrendered():
+		return false
+
 	return true
 
 
@@ -8173,8 +8177,9 @@ def applyJapaneseSurrender(argsList):
 	for (szName, bPass, szDetail) in WW2Surrender.surrenderChecks(False):
 		print("PY:WW2 surrender condition: %s: %s (%s)" % (szName, bPass, szDetail))
 
-	# Build 32 (Tigran, 23 Dec 2026): with this tag setWinner moves MacArthur to Tokyo (CvGameCoreUtils doWW2MacArthurTokyo)
-	WW2Surrender.setTag("<WW2_JAPAN_SURRENDERED=", gc.getGame().getGameTurn())
+	# Build 32 (Tigran, 24 Dec 2026): first the peace (Japan becomes America's vassal), then setWinner, which moves
+	# MacArthur to Tokyo (CvGameCoreUtils doWW2MacArthurTokyo)
+	WW2Surrender.endWar("Japan accepted the surrender")
 	gc.getGame().setWinner(1, 3)
 
 

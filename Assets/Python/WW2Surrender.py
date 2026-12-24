@@ -332,3 +332,160 @@ def onCityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest):
 		CvUtil.pyPrint("WW2 turn %d: Japan loses its first city to the USSR: %s (%d,%d)" % (gc.getGame().getGameTurn(), pCity.getName(), pCity.getX(), pCity.getY()))
 	if iNewOwner == JAPAN and isRegime():
 		addRegimeBuildings(pCity)
+
+
+## Build 32 (Tigran, 24 Dec 2026): Japan accepted the surrender, America won, MacArthur came to TOKYO, and the diplomacy
+## screen still showed everybody at war. "Lets specify what should happen upon Japan losing in any way: peace is granted
+## with Japan becoming American vassal and getting Allied Tech, so she can switch her civics. Only then MacArthur arrives,
+## together with some battleship in Tokyo (Missouri would be nice touch if still afloat)".
+## endWar does all of it, once a game, just BEFORE setWinner: setWinner itself moves MacArthur (doWW2MacArthurTokyo in the
+## DLL, which wants TAG_SURRENDERED) and an autorun makes its final save there. It is called on every road to an Allied
+## victory: the surrender event, all 20 victory cities (onBeginGameTurn) and January 1950 (beforeVictoryTest).
+## The two Chinas stay at war with each other: that war is not Japan's.
+
+AMERICA = 1
+TAG_SURRENDERED = "<WW2_JAPAN_SURRENDERED=" # the turn the war with Japan ended; the DLL reads it too
+MISSOURI = "USS Missouri" # the name applyUSBB9 gives her on turn 93
+BATTLESHIP_CLASSES = ("UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
+
+def hasSurrendered():
+	'The war with Japan is over (endWar has run)'
+	return getTag(TAG_SURRENDERED) >= 0
+
+def tellAll(szText, szSound):
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive():
+			CyInterface().addMessage(iPlayer, True, 20, szText, szSound, InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), HOME_ISLANDS_PLOT[0], HOME_ISLANDS_PLOT[1], True, True)
+
+def makePeaceAll(iTeam, iExceptTeam):
+	'Peace between iTeam and every nation it is at war with, but not iExceptTeam (-1 = nobody) and not the barbarians'
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		iOther = pPlayer.getTeam()
+		if pPlayer.isAlive() and iOther != iTeam and iOther != iExceptTeam and gc.getTeam(iTeam).isAtWar(iOther):
+			gc.getTeam(iTeam).makePeace(iOther)
+
+def endRegime():
+	'The occupation sweeps away the fanatic regime of an earlier refusal, and what is left of its coup anarchy'
+	if not isRegime():
+		return
+	pJapan = gc.getPlayer(JAPAN)
+	gc.getGame().setScriptData(gc.getGame().getScriptData().replace(TAG_REGIME, ""))
+	if getTag(TAG_COUP_LEFT) >= 0:
+		setTag(TAG_COUP_LEFT, -1)
+		if pJapan.getAnarchyTurns() > 0:
+			pJapan.changeAnarchyTurns(-pJapan.getAnarchyTurns())
+	for szBuilding in ("BUILDING_FANATIC_REGIME", "BUILDING_HOMELAND_MOBILIZATION"):
+		iBuilding = gc.getInfoTypeForString(szBuilding)
+		if iBuilding < 0:
+			continue
+		(pCity, iIter) = pJapan.firstCity(False)
+		while pCity:
+			pCity.setNumRealBuilding(iBuilding, 0)
+			(pCity, iIter) = pJapan.nextCity(iIter, False)
+
+def surrenderShip():
+	'USS Missouri if she is afloat, else the strongest American battleship (the least damaged of equals), else None'
+	lClasses = [gc.getInfoTypeForString(szClass) for szClass in BATTLESHIP_CLASSES]
+	pBest = None
+	tBest = None
+	(pUnit, iIter) = gc.getPlayer(AMERICA).firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitClassType() in lClasses and not pUnit.isDead():
+			tValue = (pUnit.getNameKey() == MISSOURI, pUnit.baseCombatStr(), -pUnit.getDamage())
+			if pBest is None or tValue > tBest:
+				pBest = pUnit
+				tBest = tValue
+		(pUnit, iIter) = gc.getPlayer(AMERICA).nextUnit(iIter, False)
+	return pBest
+
+def sendShip():
+	'''The battleship drops anchor in TOKYO, where MacArthur is about to arrive. Like him she stays away from a Soviet
+	TOKYO, and from one whose owner lets no American ship in. Returns what happened, for the log.'''
+	(iX, iY) = HOME_ISLANDS_PLOT
+	pPlot = gc.getMap().plot(iX, iY)
+	if not pPlot.isCity():
+		return "no ship: TOKYO is gone"
+	if not gc.getPlayer(AMERICA).isAlive():
+		return "no ship: America is gone"
+	pShip = surrenderShip()
+	if pShip is None:
+		return "no ship: America has no battleship left"
+	if pPlot.getOwner() == USSR or not pShip.canEnterArea(pPlot.getTeam(), pPlot.area(), False):
+		return "no ship: TOKYO is held by player %d" % pPlot.getOwner()
+	szName = pShip.getNameKey() # her own name, without the class that getName adds
+	if not szName:
+		szName = pShip.getName()
+	if pShip.getX() != iX or pShip.getY() != iY:
+		pShip.setXY(iX, iY, False, True, False)
+	pShip.finishMoves()
+	tellAll(localText.getText("TXT_KEY_WW2_SURRENDER_SHIP", (szName, )), "AS2D_POSITIVE_DINK")
+	return "%s is in TOKYO" % szName.encode("ascii", "replace")
+
+def endWar(szHow):
+	'''Japan has lost, whichever way. In this order: peace for Japan and its vassals with everybody else, the vassals go
+	free, Japan becomes America's vassal (that deal also ends the war with America's team, and lets American units stay
+	in Japan), Allied Tech, the battleship. MacArthur follows in setWinner.'''
+	if hasSurrendered():
+		return
+	iTurn = gc.getGame().getGameTurn()
+	setTag(TAG_SURRENDERED, iTurn)
+	iJapanTeam = gc.getPlayer(JAPAN).getTeam()
+	iUSTeam = gc.getPlayer(AMERICA).getTeam()
+	pJapanTeam = gc.getTeam(iJapanTeam)
+	bJapan = gc.getPlayer(JAPAN).isAlive()
+
+	# Thailand, and Vichy France until March 1945. First, while they are still in the war on Japan's side: America's new
+	# vassal would otherwise have to declare war on them
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		iTeam = gc.getPlayer(iPlayer).getTeam()
+		if iPlayer != JAPAN and gc.getPlayer(iPlayer).isAlive() and gc.getTeam(iTeam).isVassal(iJapanTeam):
+			makePeaceAll(iTeam, -1)
+			pJapanTeam.freeVassal(iTeam) # ends the deal, if there is one
+			if gc.getTeam(iTeam).isVassal(iJapanTeam): # a vassal from the map has no deal
+				gc.getTeam(iTeam).setVassal(iJapanTeam, False, False)
+
+	if bJapan and gc.getPlayer(AMERICA).isAlive():
+		makePeaceAll(iJapanTeam, iUSTeam)
+		gc.getTeam(iUSTeam).assignVassal(iJapanTeam, True)
+	if bJapan:
+		makePeaceAll(iJapanTeam, -1) # nothing is left to end, unless America is gone
+		endRegime()
+		pJapanTeam.setHasTech(gc.getInfoTypeForString("TECH_ALLIED"), True, JAPAN, False, False)
+		# a person chooses the new civics; the computer adopts Democracy at once
+		iDemocracy = gc.getInfoTypeForString("CIVIC_UNIVERSAL_SUFFRAGE")
+		if not gc.getPlayer(JAPAN).isHuman() and gc.getPlayer(JAPAN).canDoCivics(iDemocracy):
+			gc.getPlayer(JAPAN).setCivics(gc.getCivicInfo(iDemocracy).getCivicOptionType(), iDemocracy)
+		tellAll(localText.getText("TXT_KEY_WW2_JAPAN_PEACE", ()), "AS2D_WELOVEKING")
+	szShip = sendShip()
+
+	lWars = []
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if bJapan and gc.getPlayer(iPlayer).isAlive() and pJapanTeam.isAtWar(gc.getPlayer(iPlayer).getTeam()):
+			lWars.append(iPlayer)
+	CvUtil.pyPrint("WW2 turn %d: the war with Japan ends (%s): Japan alive %d, vassal of America %d, still at war with players %s; %s" % (iTurn, szHow, bJapan, pJapanTeam.isVassal(iUSTeam), lWars, szShip))
+
+def repairOldGame():
+	'''A game that Japan surrendered in before endWar existed has the tag but still the war: it gets its peace at the end of
+	the turn (from onBeginGameTurn). One script data lookup a turn; the rest runs only after a surrender.'''
+	if not hasSurrendered() or not gc.getPlayer(JAPAN).isAlive():
+		return
+	if gc.getTeam(gc.getPlayer(JAPAN).getTeam()).isAtWar(gc.getPlayer(AMERICA).getTeam()):
+		setTag(TAG_SURRENDERED, -1)
+		endWar("a surrender from before the peace terms")
+
+def beforeVictoryTest():
+	'''Called by CvGameUtils.isVictoryTest, once a turn, right after the game has updated the scores and right before it
+	looks for a winner. On the last turn, if the Allies are about to win on time (America alone ahead of every other team,
+	the same test as CvGame::testVictory), the war ends first. A Japanese win changes nothing.'''
+	pGame = gc.getGame()
+	if pGame.getMaxTurns() <= 0 or pGame.getElapsedGameTurns() < pGame.getMaxTurns():
+		return
+	if pGame.getGameState() != int(GameStateTypes.GAMESTATE_ON) or hasSurrendered() or not gc.getPlayer(AMERICA).isAlive():
+		return
+	iUSTeam = gc.getPlayer(AMERICA).getTeam()
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		iTeam = gc.getPlayer(iPlayer).getTeam()
+		if gc.getPlayer(iPlayer).isAlive() and iTeam != iUSTeam and pGame.getTeamScore(iTeam) >= pGame.getTeamScore(iUSTeam):
+			return
+	endWar("January 1950, the Allies hold more victory cities")
