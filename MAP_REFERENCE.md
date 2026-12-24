@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit d6f8e77 (2026-12-24).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 9767539 (2026-12-24).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (543)
+## Resources (542)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -580,9 +580,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (66,78) TOKYO; (162,77) Los Angeles; (166,79) Las Vegas
 
-### Oil (23)
+### Oil (22)
 
-(1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Sining [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,42) Pontianak; (39,44) Pontianak [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Balikpapan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
+(1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Sining [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,44) Pontianak [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Balikpapan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
 
 ### Pig (10)
 
