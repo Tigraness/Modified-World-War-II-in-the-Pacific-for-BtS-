@@ -15990,12 +15990,12 @@ ReligionTypes CvUnit::getWW2EmigrationReligion() const
 		{"CIVILIZATION_RUSSIA", "RELIGION_BUDDHISM"},			// Soviet Manpower
 		{"CIVILIZATION_INDIA", "RELIGION_TAOISM"},				// Indian Manpower
 		{"CIVILIZATION_KHMER", "RELIGION_TAOISM"},				// Siam: Indian influence
-		{"CIVILIZATION_NETHERLANDS", "RELIGION_TAOISM"},			// Indonesia: Indian influence
-		{"CIVILIZATION_FRANCE_VICHY", "RELIGION_TAOISM"}		// Indochina: as Siam (build 32)
+		{"CIVILIZATION_NETHERLANDS", "RELIGION_TAOISM"}			// Indonesia: Indian influence
+		// not Vichy France (Tigran, 24 Dec 2026): it has no manpower of its own to spread
 	};
 	static const int iNumMap = (int)(sizeof(aszMap) / sizeof(aszMap[0]));
-	static int aiCiv[10];
-	static int aiReligion[10];
+	static int aiCiv[iNumMap];
+	static int aiReligion[iNumMap];
 	static bool bInit = false;
 	if (!bInit)
 	{
