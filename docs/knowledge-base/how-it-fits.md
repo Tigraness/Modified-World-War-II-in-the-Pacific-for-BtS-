@@ -28,6 +28,10 @@ gives the team The Atomic Bomb tech. Bombs are built only in the city with the A
 ## Techs that only events or the map give
 Allied, Axis, Neutral and Comintern (each opens civics), Divine Wind (Kamikaze, Banzai, Fanaticism, Fukkaku), The Atomic Bomb.
 
+## First research
+Computer America, Britain and the Netherlands (one team) research Total Mobilization first, for an early Makalapa
+(`AI_chooseTech` in `CvGameUtils.py`). They are not given it, and human players choose freely.
+
 ## Civics that matter most
 Militarism (Axis tech, Japan and Thailand): -25% gold, population rush, double upgrade cost. Democracy: gold rush.
 Drafted Army: 4 drafts a turn. Guerrilla War and Communism: population rush. Modernization has no effect in the XML.
