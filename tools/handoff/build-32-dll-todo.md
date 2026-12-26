@@ -1,5 +1,8 @@
 # Build 32: DLL changes waiting
 
+**25 Dec 2026: nothing is waiting. Everything below is in the installed DLL (sha1 d3448de4), also the pieces marked
+"NEEDS THE DLL" or "wait for the coordinator's go". This file is kept for its checks; see build-32-send-off.md.**
+
 DLL changes are collected here and built together when Tigran asks.
 
 Everything under "Installed" was merged, compiled and installed on 23 Dec 2026 (DLL sha1 e0cf0d17), after Tigran
