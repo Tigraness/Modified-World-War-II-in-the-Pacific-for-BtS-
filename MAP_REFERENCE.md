@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 3712628 (2026-12-26).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 927bf29 (2026-12-26).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (540)
+## Resources (541)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -564,9 +564,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (0,68) Delhi; (3,64) Indore [plantation]; (3,74) Delhi; (4,69) Delhi [plantation]; (17,72) Lhasa [plantation]; (20,65) Imphal
 
-### Iron (30)
+### Iron (31)
 
-(4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Vientiane [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Choibalsan; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
+(4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Vientiane [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Choibalsan; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (91,22) Noumea [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
 
 ### Ivory (4)
 
