@@ -1,8 +1,8 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 15fe1a9; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 153ca9d; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
-DLL in the build and on Tigran's PC: sha1 93221e5beb75ccf370dc83ba376b570a1429a300 (built from b227e58, 0 errors).
+DLL in the build and on Tigran's PC: sha1 519af17f74741b2aa5129c3814ac8deda6a834d5 (built from 153ca9d, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
 
 ## For cloud threads: build 34
@@ -19,7 +19,12 @@ DLL in the build and on Tigran's PC: sha1 93221e5beb75ccf370dc83ba376b570a1429a3
 
 ## What changed (one commit each; details in "Complete List of New Features.txt")
 - Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 4 test games with the refusal switch;
-  division by zero in the AI city governor). Fixed in the DLL, sha1 93221e5b.
+  division by zero in the AI city governor). Fixed in the DLL.
+- Workers cost more: Laborer 200 (was 120), Fast Worker and Seabees 250 (was 150), Korean Laborers 150 (was 80).
+- Gift window: Shift+click a computer nation in the score list (Ctrl+Shift+click a person), choose the resource and how many.
+  A computer nation takes more than 1 copy only if a corporation there uses the resource. A person is asked first.
+  **Check in the game:** that it opens from the score list, that 10 copies make 10 deals, and that a person gets the question.
+  Shift+click on a resource in the trade screen is wired too, but the closed engine may ignore it or show it late.
 - The fanatic regime after the refusal: research -50% (was -500%, none). Gold still -75%.
 - Dud mines now say they are duds. "Laid 0 of 1 mine" was the 20% dud chance, not a bug.
 - Green message when your plane destroys a Fort or Radar Station.
@@ -54,10 +59,10 @@ DLL in the build and on Tigran's PC: sha1 93221e5beb75ccf370dc83ba376b570a1429a3
 | c. "Add Taedong River for me (couple of tiles)" | done |
 | d. Destroyed Radar Station message "must be in green"; "laid 0 of 1 mine" | done; the mine was a 20% dud |
 | e. "For AI Japan only: if they capture a city with a Barrack in it they turn it into POW Barracks"; no 75 hammers from Allied POW | done |
-| f. "I am also thinking about increasing the cost of worker units across the board" | **not done**: numbers suggested, Tigran decides |
+| f. "I am also thinking about increasing the cost of worker units across the board" | done ("No do both before 34") |
 | g. "Cancel hammer yields from forts and radar stations"; teach the AI their military value | done |
 | h. Jake's Pedia: never flew from carriers | done |
-| i. "if I click on wheat while holding Shift a little window must appear asking how many" | **not done**: see Decisions |
+| i. "if I click on wheat while holding Shift a little window must appear asking how many" | done from the score list; in the trade screen itself unproven |
 | j. "Rename Chinese corporation to Minsheng Co. and nerf culture part of the yield by 20%" | done |
 | k. "Great Leaders of France, Thailand, Tibet remove 1 religion (manpower) from 4 nearby cities" | done; Tibet has none |
 | l. "Phnom Penh's wonder now produces Great Merchant points" | done |
@@ -71,10 +76,6 @@ DLL in the build and on Tigran's PC: sha1 93221e5beb75ccf370dc83ba376b570a1429a3
 - The base game's strategy text for Angkor Wat may still speak of Great Prophets.
 
 ## Decisions waiting for Tigran
-- Worker costs, nothing changed. Now: Laborer 120, Indian Fast Worker 150, Seabees 150, Korean Laborers 80. They can put up
-  Airport 250, Fortifications 100, Bunker 100, Harbor 80. Suggested: Laborer 200, Indian and Seabees 250, Korean 150.
-- Gifts of many copies, nothing built. Extra copies only help a receiver whose corporation uses that resource. A Shift-click
-  in the trade screen is believed impossible (closed engine). A separate "gift N copies" window of our own is possible.
 - Research after the refusal: -50% is added to a city's other bonuses, so a city with a University loses less than half. Exactly
   half in every city needs a small DLL change. Offered, not answered.
 - Is (46,43) the right tile for Balikpapan?

@@ -1,5 +1,5 @@
-UNIT_WORKER "Laborer" [WORKER] LAND/NONE str0 mv2 cost120 iWorkRate=100 maxPlayer=16
-UNIT_INDIAN_FAST_WORKER "~UNIT_INDIAN_FAST_WORKER" [FAST_WORKER] LAND/NONE str0 mv3 cost150 mp=RELIGION_TAOISM iWorkRate=100
+UNIT_WORKER "Laborer" [WORKER] LAND/NONE str0 mv2 cost200 iWorkRate=100 maxPlayer=16
+UNIT_INDIAN_FAST_WORKER "~UNIT_INDIAN_FAST_WORKER" [FAST_WORKER] LAND/NONE str0 mv3 cost250 mp=RELIGION_TAOISM iWorkRate=100
 UNIT_SPY "~UNIT_SPY" [SPY] LAND/NONE str0 mv1 cost40 bld=BUILDING_INTELLIGENCE_AGENCY bInvisible=1 bRivalTerritory=1 FreePromotions=[COMMANDO 1]
 UNIT_EXECUTIVE_1 "General Mills Executive" [EXECUTIVE_1] LAND/NONE str0 mv2 cost100 corp=CORPORATION_1 maxPlayer=1
 UNIT_EXECUTIVE_2 "Vickers-Armstrongs Executive" [EXECUTIVE_2] LAND/NONE str0 mv2 cost100 corp=CORPORATION_2 maxPlayer=1
@@ -178,8 +178,8 @@ UNIT_MERCHANT "~UNIT_GREAT_MERCHANT" [MERCHANT] LAND/NONE str0 mv2 cost-1 bRival
 UNIT_ENGINEER "~UNIT_GREAT_ENGINEER" [ENGINEER] LAND/NONE str0 mv2 cost-1 
 UNIT_GREAT_GENERAL "~UNIT_GREAT_GENERAL" [GREAT_GENERAL] LAND/NONE str0 mv2 cost-1 iLeaderExperience=20
 UNIT_GREAT_SPY "~SPECIALIST_GREAT_SPY" [GREAT_SPY] LAND/NONE str0 mv2 cost-1 bInvisible=1 bRivalTerritory=1 FreePromotions=[COMMANDO 1]
-UNIT_SEABEES "Seabees" [SEABEES] LAND/NONE str8 mv2 cost150 mp=RELIGION_CHRISTIANITY iDropRange=9 bOnlyDefensive=1 iWorkRate=100
-UNIT_KOREAN_LABORERS "Korean Laborers" [KOREAN_LABORERS] LAND/NONE str0 mv2 cost80 iWorkRate=100
+UNIT_SEABEES "Seabees" [SEABEES] LAND/NONE str8 mv2 cost250 mp=RELIGION_CHRISTIANITY iDropRange=9 bOnlyDefensive=1 iWorkRate=100
+UNIT_KOREAN_LABORERS "Korean Laborers" [KOREAN_LABORERS] LAND/NONE str0 mv2 cost150 iWorkRate=100
 UNIT_POW "Allied POWs" [POW] LAND/NONE str0 mv2 cost-1 iWorkRate=100
 UNIT_MACARTHUR "American Caesar" [MACARTHUR] LAND/NONE str0 mv2 cost-1 bNoCapture=1 maxGlobal=1
 UNIT_EARLY_HELICOPTER "Early Helicopter" [HELICOPTER] LAND/HELICOPTER str24 mv4 cost240 tech=TECH_WW2_EARLY_HELICOPTERS tech+=NONE,NONE,NONE bld=BUILDING_INDUSTRIAL_PARK bonus=BONUS_OIL orBonus=NONE,NONE,NONE,NONE iCargo=1 SpecialCargo=SPECIALUNIT_GARRISON DomainCargo=DOMAIN_LAND iCombatLimit=100 iCollateralDamageMaxUnits=5 iCollateralDamageLimit=50 iXPValueAttack=4 bOnlyDefensive=1 bNoCapture=1 bNoDefensiveBonus=1 bIgnoreBuildingDefense=1 FreePromotions=[MEDIC1 1] UnitCombatMods=[ARMOR 25] maxPlayer=4
