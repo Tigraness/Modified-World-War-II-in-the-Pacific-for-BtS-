@@ -91,37 +91,33 @@ autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia
   Merge only with the .bik and the copied stock CIV4ArtDefines_Movie.xml plus the new entry (tools/movie/README.md).
 - Quote text: Tigran's words, with "to do damage" (his message read "to damage"; the rescript has "to do").
 
-## America Sues for Peace (OPEN, next thread; Tigran's override, 26 Dec 2026 22:23Z)
-His words: "ovrride. Build 34 was all about finalizing victories, so that I can play pre release build 35 and fix things I
-notice along the way. without hypothetical America sues for peace this will be incomplete. so craft the entire surrender
-(domination victory for Japan) event, mirroring events as much as possible. Like president tried to sue for peace but
-MaCArthur overthrow him starting anarchy. Bring him back to life if all other createria met. COme up with some cheaky text"
-and "also find a suitable hypothetical image".
-Build it as the mirror of the Japanese Surrender (Assets/Python/WW2Surrender.py: surrenderChecks/why/applyRefusal/
-keepCoupAnarchy/logSurrender/onBeginPlayerTurn/endWar; EVENT(TRIGGER)_JAPANESE_SURRENDER_1/_2 in Assets/XML/Events;
-texts in Civ4GameText_WW2_Events.xml and Civ4GameText_WW2_EventsPedia.xml; autorun switch -JapanRefuses in
-tools/autorun/Start-Autorun.ps1 line ~282 -> request 'japanrefuses=1').
-Suggested design (from the main chat's sketch; tell Tigran where the code makes you change it):
-- Offered to America (player 1) at the start of its turn, once a game, while all hold: turn <= 60 (July 1943; Jan 1942 =
-  T24, Jan 1943 = T48, Jan 1944 = T72); Chungking (34,72), Calcutta (17,63), Batavia (35,36), Singapore (34,43) and Manila
-  (49,55) held by Japan's side (WW2Vichy.japaneseSide(): Japan, Siam, vassal Vichy, same as the surrender rule); the USA
-  has few carriers left (mirror SURRENDER_MAX_SHIPS: e.g. 2 or fewer carriers, Naval Air Stations excluded; say the number).
-  Nobody has won yet. Console helper like S.why() (e.g. S.whyUS()).
-- Accept: the President sues for peace: peace everywhere as endWar does, Japan wins by Domination (setWinner(0, 3));
-  the DLL already plays the vanilla conquest movie for a Japanese win (CvVictoryInfo::getMovie, CvGame::isWW2JapaneseWinner).
-  Check what endWar/beforeVictoryTest/setWinner do on an Allied win (MacArthur to Tokyo, Japan vassal) and skip those.
-- Refuse: mirror the Kyujo coup: the President tries to sue for peace but General MacArthur (unit "American Caesar",
-  UNIT_MACARTHUR, see /channel_private/build30.md MacArthur notes) overthrows him: 12 turns of US anarchy (COUP_ANARCHY_TURNS),
-  then a "Caesar regime" mirroring the fanatic regime (fair penalties, your call, say what). If MacArthur is dead, bring
-  him back (new unit at the US capital) for the coup. Offer never returns. AI odds of accepting mirror the surrender event.
-- Autorun switch mirroring -JapanRefuses (e.g. -AmericaRefuses), the same logging, the game-over summary line.
-- Cheeky event texts in the mod's style (e.g. MacArthur "returns" to Washington this time); Pedia entry; features list;
-  Readme credit for any image.
-- Event art: a suitable hypothetical image (Tigran: "find a suitable hypothetical image"), e.g. a public-domain US Army
-  photo of MacArthur reframed or composited with the Capitol; say what it shows and where it came from. Matching button.
-- Rules: warn if taxing or could loop; push to build-34; close-Civ4 reminder; run tools/kb/make_data.py after data changes.
+## America Sues for Peace (done by the thread "America Sues for Peace", 26 Dec 2026; all untested)
+Tigran's override of 26 Dec 22:23Z ("craft the entire surrender (domination victory for Japan) event ... Bring him back to life
+if all other createria met. COme up with some cheaky text" and "also find a suitable hypothetical image").
+- de392a5 Assets/Python/WW2Peace.py (mirror of WW2Surrender.py, reuses its getTag/setTag/makePeaceAll/tellAll/keepCoupAnarchy),
+  EVENTTRIGGER_AMERICA_SUES_FOR_PEACE + EVENT_AMERICA_PEACE_1/_2 (inserted after the Japanese twins), callbacks in
+  CvRandomEventInterface.PY (canTriggerAmericaPeace, canDoAmericaPeace, applyAmericaPeace, applyAmericaCoup, help texts),
+  hooks in CvWWIIEventManager (begin/end player turn, golden age, city acquired, americarefuses=1, flag reset on start/load).
+  Conditions: T<=60; Japan's side holds Chungking (34,72), Calcutta (17,63), Batavia (35,36), Singapore (34,43), Manila (49,55);
+  America <= 2 fleet carriers (CARRIER/_2/MODERN_CARRIER classes, UNIT_CARRIER excluded, light carriers excluded); nobody won;
+  no earlier refusal. Console: import WW2Peace as P; P.why().
+  Accept: peace for Japan's team and its vassals with everybody, setWinner(Japan's team, VICTORY_DOMINATION). Tag <WW2_US_SUED_FOR_PEACE=t>.
+  Refuse: MacArthur to the US capital (San Francisco on this map), or a new UNIT_MACARTHUR there if dead, with <WW2_MAC_LOST=>
+  removed so the DLL treats him as alive again; 12 turns anarchy (<WW2_US_COUP_LEFT=>); <WW2_CAESAR_REGIME>; hidden buildings
+  BUILDING_CAESAR_REGIME (gold -50, research -25, art define ART_DEF_BUILDING_CAESAR_REGIME with MacArthur's button) in every
+  US city and BUILDING_MARTIAL_LAW (-3 happy, +25% military production) on San Francisco's landmass. Two buildings inserted
+  after Homeland Mobilization: saves from before de392a5 do not load.
+- 97bc406 autorun -AmericaRefuses; summarize_logs names a Domination winner and lists coups. Run Autorun.cmd unchanged.
+- 9ebd13d Art/Events/AmericanCaesar.dds: MacArthur at the microphones, Soldier Field, 25 Apr 1951 (USIA, NARA 306-PS-51(6988),
+  public domain). Previews: /mnt/project-files/pacific-war-mod/art/america-sues-for-peace/.
+- Pedia (Events, Any time page; Victory concept), feature list, Readme credit, knowledge base. autorun-db 2a8916e (make_results labels).
+- Not done (say if wanted): the computer Japan is not taught to aim for Chungking and Calcutta by T60 (a DLL AI change);
+  in the autorun database the AI Japan never held Chungking before T84, so the offer is mostly for a human Japan.
+- Small known limits: if the DLL already scanned for MacArthur this turn, his new unit counts for his bonuses from the next turn;
+  his second death shows the message but maybe not the death event's popup (the trigger may count as fired).
 
 ## Check first in the game
+0. America Sues for Peace: in Worldbuilder give Japan the five cities before T60 and sink US carriers to 2, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
 1. A new game loads (new unit types, new DLL). Then the build 33 list in build-33-send-off.md.
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
 3. French units' art: Legion textures, Panhard size, Toucan size next to the B-24 and its three propellers.
