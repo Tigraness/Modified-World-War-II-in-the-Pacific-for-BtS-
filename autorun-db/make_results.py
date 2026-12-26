@@ -54,8 +54,8 @@ def main():
         s_gu = "%d of %d" % (n, len(gu)) if gu and g == "games" else "?" if not gu else "too short"
         wins = []
         for r in rows:
-            k = re.search(r"(Allies|Japan|Axis) (DOMINATION|time|conquest) victory", r["result"], re.I)
-            if k: wins.append("%s T%s%s" % (k.group(1), r["end_turn"], (" (America sued for peace)" if k.group(1) == "Japan" else " (surrender)") if k.group(2).upper() == "DOMINATION" else " (" + k.group(2).lower() + ")"))
+            k = re.search(r"(Allies|Allied|Japan|Axis) (DOMINATION|time|conquest)( victory| T\d+)", r["result"], re.I)  # "Allied conquest T190" too (builds 33-34)
+            if k: wins.append("%s T%s%s" % (k.group(1).replace("Allied", "Allies"), r["end_turn"], (" (America sued for peace)" if k.group(1) == "Japan" else " (surrender)") if k.group(2).upper() == "DOMINATION" else " (" + k.group(2).lower() + ")"))
         L.append("| %d %s | %d | %s | %s | %s | %s | %s | %s |" % (b, g if g != "games" else "", len(rows), s_mid, s_sin, cells[0], cells[1], s_gu, ", ".join(wins) or "none"))
     table = "\n".join(L)
     p = os.path.join(HERE, "RESULTS.md")
