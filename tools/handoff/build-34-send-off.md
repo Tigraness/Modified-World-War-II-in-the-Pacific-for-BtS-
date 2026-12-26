@@ -1,7 +1,7 @@
 # Build 34 send-off (started 26 Dec 2026)
 
 Branch `build-34`, made in the cloud from `build-33` at e121f18 (frozen). Tigran pulls with TortoiseGit and plays.
-DLL in the build: sha1 b5fb3ad1f90738b43be3278cc4c167f4939ed16e (built in the cloud, 0 errors, 750524c).
+DLL in the build: sha1 39bee4e20fc9c84aa5a7d34fabf3ff98f58c0310 (built in the cloud, 0 errors, 19f11fa).
 The build 33 DLL it replaces was f5fb8869268e5e339c2cd1d1b173e5b148025fe1 (checked before work started).
 **Nothing in build 34 has been tested in the game.** Build 33 has not been played yet either, so its "Check first in the
 game" list in build-33-send-off.md still stands.
@@ -62,6 +62,12 @@ Done 26 Dec afternoon, second thread (one commit each, pushed):
   regenerated; autorun-db 000cf21 has the new map tables (and Japan on Noble, as Tigran set on 25 Dec).
 - 7816096 + 750524c (DLL): the city bar keeps one radiation sign per bomb that ever hit the city after the fallout is
   cleared (CvPlot::getWW2NukeStrikes; m_iWW2NukeCount is no longer reset).
+Two fixes from the 25 Dec game's mine log (Tigran: "Add both as fixes"), DLL 19f11fa:
+- AI fleets on a known enemy minefield split off their destroyers to sweep and sail out to a free tile; a destroyer in a
+  fleet of 3+ without cargo leaves it to sweep a minefield in own waters within 4 tiles (CvUnitAI AI_ww2LeaveOrSweepMinefield,
+  AI_ww2DetachSweeper; "leave" and "detach" lines in WW2_Mines.log, counted by summarize_logs.py). Risk: a fleet whose
+  orders end on the mined tile may sail back in; AI paths only avoid passing through minefields.
+- Aerial Mining is the 4th goal of the AI US research beeline (was researched on T180, first drops T182).
 Tigran's answers, 26 Dec: the Wallis Garrison stays a Garrison '41 ("keep it garrison I", as built); France does not join
 the Allied team ("they were treated more like China barely making to VJ ceremony"), so nothing changed for either.
 **Check in the game:** the three French units' art (Legion textures, Panhard size, Toucan size and propellers), and a
