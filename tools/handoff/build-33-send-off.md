@@ -1,8 +1,8 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 32321b2; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 378159f; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
-DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1a8 (built from 7ae1176, 0 errors).
+DLL in the build and on Tigran's PC: sha1 ba0b06b014f884293bd319026e1089805db6488d (built from 378159f, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
 
 ## For cloud threads: build 34
@@ -48,7 +48,9 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 0. A game with Run Autorun choice 3 goes on past Japan's refusal and the 12 turns of anarchy.
 1. The coup: De Gaulle's portrait and name, the event photo, both islands French, Allied units still standing there, no
    PythonErr.log. The log line ends "2 islands returned".
-2. TOKYO works the west coast Fish at (65,80) from the first turn and does not starve. The estimate is about +5 food at size 22. Niigata keeps the Fish at (65,83).
+2. TOKYO works the Fish at (65,80), from Niigata, and at (65,76), from Osaka, from the first turn and does not starve. With the
+   first alone the game showed -3 food at size 22; with both the estimate is about +4. Look at Osaka's food too.
+   Japan can sign open borders with Thailand and French Indochina, and trade routes appear. Their units may then enter Japan.
 3. AI Japan has ground units and planes at Munda.
 4. AI Japan captures a city with Barracks: it becomes a POW Barracks.
 5. AI Britain still reinforces New Guinea without paradrops.
@@ -59,7 +61,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 | Request, in Tigran's words | State |
 |---|---|
 | a. Munda: "We need to get a fort there and ensure AI Japan presence both ground and air." | done |
-| b. "Tokyo is starving in the start. Rearrange the tiles." | tiles rearranged, then put back on Tigran's word; TOKYO takes the west coast Fish from Niigata instead (Python, `ww2TokyoFish`) |
+| b. "Tokyo is starving in the start. Rearrange the tiles." | tiles rearranged, then put back on Tigran's word; TOKYO takes one Fish from Niigata and one from Osaka instead (Python, `ww2TokyoFish`) |
 | c. "Add Taedong River for me (couple of tiles)" | done |
 | d. Destroyed Radar Station message "must be in green"; "laid 0 of 1 mine" | done; the mine was a 20% dud |
 | e. "For AI Japan only: if they capture a city with a Barrack in it they turn it into POW Barracks"; no 75 hammers from Allied POW | done |
