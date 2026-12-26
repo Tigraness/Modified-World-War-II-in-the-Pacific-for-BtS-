@@ -2672,6 +2672,14 @@
 					<UnitType>UNIT_PANHARD_178</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_TANK</UnitClassType>
+					<UnitType>UNIT_CHAR_B1</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_HEAVY_TANK</UnitClassType>
+					<UnitType>UNIT_CHAR_2C</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
 					<UnitType>UNIT_TOUCAN</UnitType>
 				</Unit>
