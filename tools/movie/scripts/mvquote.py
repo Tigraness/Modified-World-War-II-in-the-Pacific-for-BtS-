@@ -1,12 +1,12 @@
 import numpy as np; from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 W,H=720,468
-LINES=["\u201cThe enemy has begun to employ a new and most cruel bomb,",
-       "the power of which to do damage is indeed incalculable,",
-       "taking the toll of many innocent lives. Should we continue",
-       "to fight, it would not only result in an ultimate collapse",
-       "and obliteration of the Japanese nation, but also it would",
-       "lead to the total extinction of human civilization.\u201d"]
+LINES=["\u201c... Moreover, the enemy has begun to employ a new and most cruel",
+       "bomb, the power of which to do damage is indeed incalculable,",
+       "taking the toll of many innocent lives. Should we continue to fight,",
+       "it would not only result in an ultimate collapse and obliteration",
+       "of the Japanese nation, but also it would lead to the total",
+       "extinction of human civilization.\u201d"]
 ATTR="Emperor Hirohito, Imperial Rescript, 15 August 1945"
 def render(top=309, size=15, lead=20, ss=4):
     f=ImageFont.truetype('/home/user/fonts/TenorSans.ttf',size*ss)
