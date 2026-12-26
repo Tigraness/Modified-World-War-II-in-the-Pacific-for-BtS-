@@ -11,6 +11,7 @@
 #
 import CvUtil
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event
+import WW2Peace # build 34: America Sues for Peace, the Japanese Domination victory
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 import WW2Yamamoto # build 32: Admiral Yamamoto's death when his flagship is disbanded
 import WW2Vichy # build 32: which side Vichy France counts for
@@ -8204,6 +8205,50 @@ def getHelpJapaneseRefusal(argsList):
 	kTriggeredData = argsList[1]
 
 	return localText.getText("TXT_KEY_EVENT_HELP_JAPANESE_SURRENDER_2", (WW2Surrender.COUP_ANARCHY_TURNS, ))
+
+
+
+###### America Sues for Peace (build 34) ######
+
+def canTriggerAmericaPeace(argsList):
+	'Build 34 (Tigran, 26 Dec 2026): the mirror of the Japanese Surrender, offered to America. WW2Peace.peaceChecks has the conditions; console: import WW2Peace as P; P.why()'
+	kTriggeredData = argsList[0]
+	if kTriggeredData.ePlayer != WW2Peace.AMERICA:
+		return False
+	return WW2Peace.canSueForPeace()
+
+
+def canDoAmericaPeace(argsList):
+	'EVENT_AMERICA_PEACE_1 is closed to the AI America in an autorun with -AmericaRefuses (see WW2Peace.bAIMustRefuse)'
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	return WW2Peace.canPeaceBeChosen(kTriggeredData.ePlayer)
+
+
+def applyAmericaPeace(argsList):
+	'The President sues for peace: Japan wins by Domination'
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	WW2Peace.acceptPeace(kTriggeredData.ePlayer)
+
+
+def getHelpAmericaPeace(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	return localText.getText("TXT_KEY_EVENT_HELP_AMERICA_PEACE_1", ())
+
+
+def applyAmericaCoup(argsList):
+	'MacArthur overthrows the President. WW2Peace.py has the rules.'
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	WW2Peace.applyRefusal(kTriggeredData.ePlayer)
+
+
+def getHelpAmericaCoup(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	return localText.getText("TXT_KEY_EVENT_HELP_AMERICA_PEACE_2", (WW2Peace.COUP_ANARCHY_TURNS, ))
 
 
 

@@ -25,6 +25,7 @@ import time # autorun final save: how often autorun_save.txt is looked for
 import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
+import WW2Peace # build 34: America Sues for Peace, the Japanese Domination victory (MacArthur's coup, Caesar regime)
 import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
 import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until early 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
@@ -262,6 +263,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.lFirstUnitDone = []
 		self.bAutorunChecked = False
 		WW2Surrender.bAIMustRefuse = False # build 32: set again by ww2CheckAutorun for an autorun with -JapanRefuses
+		WW2Peace.bAIMustRefuse = False # build 34: the same for -AmericaRefuses
 
 		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
 		# exists to load that save, likely not on the Pacific map, so none of the scenario start-up runs
@@ -1633,6 +1635,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if szLine == "japanrefuses=1": # build 32 (-JapanRefuses): the AI Japan always refuses to surrender
 				WW2Surrender.bAIMustRefuse = True
 				CvUtil.pyPrint("WW2 autorun: Japan will refuse to surrender (-JapanRefuses)")
+				continue
+			if szLine == "americarefuses=1": # build 34 (-AmericaRefuses): the AI America never sues for peace
+				WW2Peace.bAIMustRefuse = True
+				CvUtil.pyPrint("WW2 autorun: America will refuse to sue for peace (-AmericaRefuses)")
 				continue
 			if szLine == "stop=futuretech":
 				self.bAutorunStopFuture = True
@@ -3103,6 +3109,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.szAutorunFolder = None
 		self.bAutorunChecked = False
 		WW2Surrender.bAIMustRefuse = False # build 32: as in onGameStart
+		WW2Peace.bAIMustRefuse = False # build 34: as in onGameStart
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it
@@ -3151,6 +3158,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 32: the first city Japan loses to the USSR is remembered; Japan surrenders only after such a loss
 		try:
 			WW2Surrender.onCityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest)
+		except:
+			import traceback
+			traceback.print_exc()
+		# Build 34: a city America takes under the Caesar regime gets the regime's hidden buildings
+		try:
+			WW2Peace.onCityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest)
 		except:
 			import traceback
 			traceback.print_exc()
@@ -3367,6 +3380,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 30: the coup anarchy after Japan refuses to surrender runs its full length
 		try:
 			WW2Surrender.onBeginPlayerTurn(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
+		# Build 34: the same for America after MacArthur's coup
+		try:
+			WW2Peace.onBeginPlayerTurn(iGameTurn, iPlayer)
 		except:
 			import traceback
 			traceback.print_exc()
@@ -3603,12 +3622,22 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			import traceback
 			traceback.print_exc()
+		try:
+			WW2Peace.onEndPlayerTurn(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def onGoldenAge(self, argsList):
 		'Golden Age. Build 30: a golden age wipes anarchy, so the coup anarchy is put back at once (WW2Surrender)'
 		self.parent.onGoldenAge(self, argsList)
 		try:
 			WW2Surrender.onGoldenAge(argsList[0])
+		except:
+			import traceback
+			traceback.print_exc()
+		try:
+			WW2Peace.onGoldenAge(argsList[0])
 		except:
 			import traceback
 			traceback.print_exc()

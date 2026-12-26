@@ -901,6 +901,62 @@
 		<Spanish>[COLOR_WARNING_TEXT]Coup in TOKYO! Army fanatics have seized the Imperial Palace, and Japan fights on to the bitter end.[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_AMERICA_PEACE</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]America sues for peace! The Greater East Asia Co-Prosperity Sphere stands.[COLOR_REVERT]</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]America sues for peace! The Greater East Asia Co-Prosperity Sphere stands.[COLOR_REVERT]</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]America sues for peace! The Greater East Asia Co-Prosperity Sphere stands.[COLOR_REVERT]</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]America sues for peace! The Greater East Asia Co-Prosperity Sphere stands.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]America sues for peace! The Greater East Asia Co-Prosperity Sphere stands.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_AMERICA_PEACE</Tag>
+		<English>[TAB]Summer 1943. The Rising Sun flies over Manila, Singapore and Batavia, and the oil of the Indies flows to Japan. Chungking has fallen and China is out of the war; in Calcutta the Raj is finished. Most of the Pacific Fleet's carriers lie on the bottom of the sea, and the newspapers have stopped printing maps of the Pacific because nobody wants to look at them. Admiral Yamamoto promised to run wild for six months and then hope for a negotiated peace. He ran wild for a year and a half, and now Japan's envoys in Lisbon are waiting by the telephone. The President has drafted a radio speech about peace with honor in the Pacific. General Douglas MacArthur has drafted a reply. It is twelve pages long, and it does not mention the President once.</English>
+		<French>[TAB]Summer 1943. The Rising Sun flies over Manila, Singapore and Batavia, and the oil of the Indies flows to Japan. Chungking has fallen and China is out of the war; in Calcutta the Raj is finished. Most of the Pacific Fleet's carriers lie on the bottom of the sea, and the newspapers have stopped printing maps of the Pacific because nobody wants to look at them. Admiral Yamamoto promised to run wild for six months and then hope for a negotiated peace. He ran wild for a year and a half, and now Japan's envoys in Lisbon are waiting by the telephone. The President has drafted a radio speech about peace with honor in the Pacific. General Douglas MacArthur has drafted a reply. It is twelve pages long, and it does not mention the President once.</French>
+		<German>[TAB]Summer 1943. The Rising Sun flies over Manila, Singapore and Batavia, and the oil of the Indies flows to Japan. Chungking has fallen and China is out of the war; in Calcutta the Raj is finished. Most of the Pacific Fleet's carriers lie on the bottom of the sea, and the newspapers have stopped printing maps of the Pacific because nobody wants to look at them. Admiral Yamamoto promised to run wild for six months and then hope for a negotiated peace. He ran wild for a year and a half, and now Japan's envoys in Lisbon are waiting by the telephone. The President has drafted a radio speech about peace with honor in the Pacific. General Douglas MacArthur has drafted a reply. It is twelve pages long, and it does not mention the President once.</German>
+		<Italian>[TAB]Summer 1943. The Rising Sun flies over Manila, Singapore and Batavia, and the oil of the Indies flows to Japan. Chungking has fallen and China is out of the war; in Calcutta the Raj is finished. Most of the Pacific Fleet's carriers lie on the bottom of the sea, and the newspapers have stopped printing maps of the Pacific because nobody wants to look at them. Admiral Yamamoto promised to run wild for six months and then hope for a negotiated peace. He ran wild for a year and a half, and now Japan's envoys in Lisbon are waiting by the telephone. The President has drafted a radio speech about peace with honor in the Pacific. General Douglas MacArthur has drafted a reply. It is twelve pages long, and it does not mention the President once.</Italian>
+		<Spanish>[TAB]Summer 1943. The Rising Sun flies over Manila, Singapore and Batavia, and the oil of the Indies flows to Japan. Chungking has fallen and China is out of the war; in Calcutta the Raj is finished. Most of the Pacific Fleet's carriers lie on the bottom of the sea, and the newspapers have stopped printing maps of the Pacific because nobody wants to look at them. Admiral Yamamoto promised to run wild for six months and then hope for a negotiated peace. He ran wild for a year and a half, and now Japan's envoys in Lisbon are waiting by the telephone. The President has drafted a radio speech about peace with honor in the Pacific. General Douglas MacArthur has drafted a reply. It is twelve pages long, and it does not mention the President once.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_AMERICA_PEACE_1</Tag>
+		<English>Sue for peace (the President goes on the radio).</English>
+		<French>Sue for peace (the President goes on the radio).</French>
+		<German>Sue for peace (the President goes on the radio).</German>
+		<Italian>Sue for peace (the President goes on the radio).</Italian>
+		<Spanish>Sue for peace (the President goes on the radio).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_AMERICA_PEACE_2</Tag>
+		<English>Never! (General MacArthur returns, to Washington this time, and he brings the Army)</English>
+		<French>Never! (General MacArthur returns, to Washington this time, and he brings the Army)</French>
+		<German>Never! (General MacArthur returns, to Washington this time, and he brings the Army)</German>
+		<Italian>Never! (General MacArthur returns, to Washington this time, and he brings the Army)</Italian>
+		<Spanish>Never! (General MacArthur returns, to Washington this time, and he brings the Army)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_HELP_AMERICA_PEACE_1</Tag>
+		<English>The war ends in a [COLOR_WARNING_TEXT]Japanese victory[COLOR_REVERT]. Every nation at war with Japan, Siam or Vichy France makes peace.[NEWLINE]The Co-Prosperity Sphere is real, and the history books will be written in Tokyo.</English>
+		<French>The war ends in a [COLOR_WARNING_TEXT]Japanese victory[COLOR_REVERT]. Every nation at war with Japan, Siam or Vichy France makes peace.[NEWLINE]The Co-Prosperity Sphere is real, and the history books will be written in Tokyo.</French>
+		<German>The war ends in a [COLOR_WARNING_TEXT]Japanese victory[COLOR_REVERT]. Every nation at war with Japan, Siam or Vichy France makes peace.[NEWLINE]The Co-Prosperity Sphere is real, and the history books will be written in Tokyo.</German>
+		<Italian>The war ends in a [COLOR_WARNING_TEXT]Japanese victory[COLOR_REVERT]. Every nation at war with Japan, Siam or Vichy France makes peace.[NEWLINE]The Co-Prosperity Sphere is real, and the history books will be written in Tokyo.</Italian>
+		<Spanish>The war ends in a [COLOR_WARNING_TEXT]Japanese victory[COLOR_REVERT]. Every nation at war with Japan, Siam or Vichy France makes peace.[NEWLINE]The Co-Prosperity Sphere is real, and the history books will be written in Tokyo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_HELP_AMERICA_PEACE_2</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]Coup in Washington: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]General MacArthur takes charge in the American capital. If he is dead, he comes back for this.[NEWLINE]Then the Caesar regime to the end of the war: [COLOR_NEGATIVE_TEXT]-25%% research, -50%% gold[COLOR_REVERT] in every city, and martial law on the continental US: [COLOR_NEGATIVE_TEXT]-3 happiness[COLOR_REVERT] but [COLOR_POSITIVE_TEXT]+25%% military production[COLOR_REVERT].[NEWLINE]Peace will not be on the table again.</English>
+		<French>[COLOR_NEGATIVE_TEXT]Coup in Washington: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]General MacArthur takes charge in the American capital. If he is dead, he comes back for this.[NEWLINE]Then the Caesar regime to the end of the war: [COLOR_NEGATIVE_TEXT]-25%% research, -50%% gold[COLOR_REVERT] in every city, and martial law on the continental US: [COLOR_NEGATIVE_TEXT]-3 happiness[COLOR_REVERT] but [COLOR_POSITIVE_TEXT]+25%% military production[COLOR_REVERT].[NEWLINE]Peace will not be on the table again.</French>
+		<German>[COLOR_NEGATIVE_TEXT]Coup in Washington: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]General MacArthur takes charge in the American capital. If he is dead, he comes back for this.[NEWLINE]Then the Caesar regime to the end of the war: [COLOR_NEGATIVE_TEXT]-25%% research, -50%% gold[COLOR_REVERT] in every city, and martial law on the continental US: [COLOR_NEGATIVE_TEXT]-3 happiness[COLOR_REVERT] but [COLOR_POSITIVE_TEXT]+25%% military production[COLOR_REVERT].[NEWLINE]Peace will not be on the table again.</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Coup in Washington: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]General MacArthur takes charge in the American capital. If he is dead, he comes back for this.[NEWLINE]Then the Caesar regime to the end of the war: [COLOR_NEGATIVE_TEXT]-25%% research, -50%% gold[COLOR_REVERT] in every city, and martial law on the continental US: [COLOR_NEGATIVE_TEXT]-3 happiness[COLOR_REVERT] but [COLOR_POSITIVE_TEXT]+25%% military production[COLOR_REVERT].[NEWLINE]Peace will not be on the table again.</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Coup in Washington: anarchy for %d1 turns[COLOR_REVERT] (no production, growth or commerce; the armed forces fight on with no upkeep).[NEWLINE]General MacArthur takes charge in the American capital. If he is dead, he comes back for this.[NEWLINE]Then the Caesar regime to the end of the war: [COLOR_NEGATIVE_TEXT]-25%% research, -50%% gold[COLOR_REVERT] in every city, and martial law on the continental US: [COLOR_NEGATIVE_TEXT]-3 happiness[COLOR_REVERT] but [COLOR_POSITIVE_TEXT]+25%% military production[COLOR_REVERT].[NEWLINE]Peace will not be on the table again.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_AMERICA_COUP</Tag>
+		<English>[COLOR_WARNING_TEXT]Coup in Washington! General MacArthur has relieved the President of command, and America fights on.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Coup in Washington! General MacArthur has relieved the President of command, and America fights on.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Coup in Washington! General MacArthur has relieved the President of command, and America fights on.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Coup in Washington! General MacArthur has relieved the President of command, and America fights on.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Coup in Washington! General MacArthur has relieved the President of command, and America fights on.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_FALL_OF_HAWAII</Tag>
 		<English>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</English>
 		<French>The loss of the Hawaiian Islands has sent waves of panic throughout America's west coast.</French>

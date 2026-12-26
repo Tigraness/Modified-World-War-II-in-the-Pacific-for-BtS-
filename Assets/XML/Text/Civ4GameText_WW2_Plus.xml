@@ -1668,6 +1668,38 @@
 		<Spanish>Ketsu-Go: +50% defense and +25% bombard defense, but -4 happiness, in every Japanese city on the home islands (Kyushu, Honshu and Hokkaido), to the end of the game. Appears by itself with the Fanatic Regime when Japan refuses to surrender. Never captured.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_AMERICA_PEACE</Tag>
+		<English>The war in the Pacific is over. America has sued for peace, and every nation is at peace with Japan. Admiral Yamamoto's six months of running wild turned out to be enough.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MACARTHUR_RISES</Tag>
+		<English>Reports of his death were greatly exaggerated: General MacArthur walks into %s1 and takes command. He said he would return. He never said from where.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CAESAR_REGIME</Tag>
+		<English>Caesar Regime</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CAESAR_REGIME_PEDIA</Tag>
+		<English>[TAB]In April 1951 President Truman relieved General Douglas MacArthur of his command in Korea. The general came home to ticker-tape parades and a speech to a joint meeting of Congress that ended: "Old soldiers never die; they just fade away." Some Republicans had wanted him for President since 1944, and President Roosevelt is said to have called him one of the two most dangerous men in America. MacArthur faded away, and the Republic held.[PARAGRAPH:2]In this game the order is reversed. If America refuses the peace its President wants, the general relieves the President. Congress meets when it is told to, the newspapers print what they are given, and the arsenal of democracy becomes the arsenal of one man. The factories work harder than ever; the banks and laboratories do not.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CAESAR_REGIME_STRATEGY</Tag>
+		<English>-50% gold and -25% research in every American city, to the end of the game. Appears by itself in every American city when America refuses to sue for peace, and in any city America takes after that. Never captured.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MARTIAL_LAW</Tag>
+		<English>Martial Law</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MARTIAL_LAW_PEDIA</Tag>
+		<English>[TAB]On the afternoon of 7 December 1941 the Territory of Hawaii was put under martial law, and it stayed there until October 1944: Army officers set curfews, wages and prices, and military courts tried civilians. On the mainland the Army removed about 120,000 Japanese Americans from the West Coast.[PARAGRAPH:2]In this game, under MacArthur, the whole continental United States gets the Hawaiian treatment: curfews, censorship and military tribunals, and factories that never stop for the war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MARTIAL_LAW_STRATEGY</Tag>
+		<English>+25% military production but -3 happiness in every American city on the continental US, to the end of the game. Appears by itself with the Caesar Regime when America refuses to sue for peace. Never captured.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_PX_SAKUSEN_SUBMARINE</Tag>
 		<English>PX Sakusen: a damaged I-400 with the Yozakura aboard surfaces off %s1_CityName.</English>
 		<French>PX Sakusen: a damaged I-400 with the Yozakura aboard surfaces off %s1_CityName.</French>
