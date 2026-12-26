@@ -361,4 +361,9 @@ def breakFree(iGameTurn):
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if gc.getPlayer(iPlayer).isAlive():
 			CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_DECLAREWAR", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WARNING_TEXT")), HANOI[0], HANOI[1], True, True)
+	# the photograph, for every person playing (build 33; Tigran: "Create proper event with photo to be seen by any human player")
+	iTrigger = gc.getInfoTypeForString("EVENTTRIGGER_BRIGHT_MOON")
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if iTrigger >= 0 and gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).isHuman():
+			gc.getPlayer(iPlayer).trigger(iTrigger)
 	CvUtil.pyPrint("WW2 turn %d: Vichy France breaks free of Japan with %d cities; %d Japanese units left them, 38th Army %d units, %d cities still French" % (iGameTurn, len(lPlots), iMoved, iRaised, pVichy.getNumCities()))
