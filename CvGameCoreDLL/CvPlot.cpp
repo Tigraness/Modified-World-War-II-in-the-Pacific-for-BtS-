@@ -2974,10 +2974,10 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 		eImprovement = getImprovementType();
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 32): Tigran, 23 Dec 2026: "forts should not clear features but will provide no
-	// bonus with features, same for RS". On a tile with a feature only the feature's own defense counts, the same test as
-	// for the yield in calculateImprovementYieldChange. One compare, no loop. The AI's defense checks all read this number.
-	if (eImprovement != NO_IMPROVEMENT && !(getFeatureType() != NO_FEATURE && isWW2ClaimImprovement(eImprovement)))
+	// WWII in the Pacific+ (Tigranes, build 33): Tigran, 25 Dec 2026: "change 50% from Forest and Jungle into 25%, and instead
+	// count 25% Fort bonus in any situation". A Fort's 25% adds to the feature's 25% and the hills' 25% (build 32 dropped it on
+	// a tile with a feature). The AI's defense checks all read this number.
+	if (eImprovement != NO_IMPROVEMENT)
 	{
 		if (eDefender != NO_TEAM && (getTeam() == NO_TEAM || GET_TEAM(eDefender).isFriendlyTerritory(getTeam())))
 		{
