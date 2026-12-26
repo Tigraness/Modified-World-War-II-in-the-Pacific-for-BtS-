@@ -23,7 +23,7 @@
 			<iNumCultureCities>0</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>0</iVictoryDelayTurns>
-			<VictoryMovie/>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 		<VictoryInfo>
 			<Type>VICTORY_TIME</Type>
@@ -42,7 +42,7 @@
 			<iNumCultureCities>0</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>0</iVictoryDelayTurns>
-			<VictoryMovie/>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 		<VictoryInfo>
 			<Type>VICTORY_CONQUEST</Type>
@@ -61,7 +61,7 @@
 			<iNumCultureCities>0</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>0</iVictoryDelayTurns>
-			<VictoryMovie>ART_DEF_MOVIE_VICTORY_CONQUEST</VictoryMovie>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 		<VictoryInfo>
 			<Type>VICTORY_DOMINATION</Type>
@@ -80,7 +80,7 @@
 			<iNumCultureCities>0</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>0</iVictoryDelayTurns>
-			<VictoryMovie>ART_DEF_MOVIE_VICTORY_DOMINATION</VictoryMovie>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 		<VictoryInfo>
 			<Type>VICTORY_CULTURAL</Type>
@@ -99,7 +99,7 @@
 			<iNumCultureCities>3</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>0</iVictoryDelayTurns>
-			<VictoryMovie>ART_DEF_MOVIE_VICTORY_CULTURAL</VictoryMovie>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 		<VictoryInfo>
 			<Type>VICTORY_SPACE_RACE</Type>
@@ -118,7 +118,7 @@
 			<iNumCultureCities>0</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>10</iVictoryDelayTurns>
-			<VictoryMovie>ART_DEF_MOVIE_VICTORY_SPACE_RACE</VictoryMovie>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 		<VictoryInfo>
 			<Type>VICTORY_DIPLOMATIC</Type>
@@ -137,7 +137,7 @@
 			<iNumCultureCities>0</iNumCultureCities>
 			<iTotalCultureRatio>0</iTotalCultureRatio>
 			<iVictoryDelayTurns>0</iVictoryDelayTurns>
-			<VictoryMovie/>
+			<VictoryMovie>ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS</VictoryMovie>
 		</VictoryInfo>
 	</VictoryInfos>
 </Civ4VictoryInfo>
