@@ -432,6 +432,7 @@ DEER,83,102,TUNDRA,CAMP,Petropavlovsk,USSR,1
 FISH,84,100,COAST,FISHING_BOATS,Petropavlovsk,USSR,1
 WHALE,86,102,OCEAN,,Petropavlovsk,USSR,3
 DEER,86,106,TUNDRA,,Petropavlovsk,USSR,5
+IRON,91,22,GRASS,MINE,Noumea,Commonwealth,1
 MARBLE,92,42,PLAINS,CITY_RUINS,Tarawa,Commonwealth,6
 FISH,96,25,OCEAN,,Noumea,Commonwealth,4
 WHALE,97,4,OCEAN,WHALING_BOATS,Auckland,Commonwealth,2
