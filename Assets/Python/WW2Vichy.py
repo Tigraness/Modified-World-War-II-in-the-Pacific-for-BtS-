@@ -51,13 +51,14 @@ TRINCOMALEE = (11, 49)
 # build 34 (Tigran, 26 Dec 2026, "in what if scenario of Japan not surrendering"): Free French reinforcements, by turn.
 # Each entry: the turn, the text key of its name, the place ("SAIGON" = Saigon if France or an Ally holds it, else
 # Trincomalee, else Noumea; "TRINCOMALEE"; "HANOI" = beside Hanoi, else as SAIGON) and the units (type, how many).
-# A type that is not in the game falls back to the second name.
+# A type that is not in the game falls back to the second name (None: no fallback). The Panhard 178B, AAC.1 Toucan and
+# Foreign Legion '45 are France's own units since build 34 (CIV4UnitInfos.xml), so they need no stand-in.
 REINFORCEMENTS = (
 	(105, "TXT_KEY_WW2_FR_REINF_5E_RIC", "TRINCOMALEE", (("UNIT_INFANTRY_3", None, 1), ("UNIT_DESTROYER_2", None, 1))),
-	(114, "TXT_KEY_WW2_FR_REINF_CEFEO", "SAIGON", (("UNIT_GREAT_GENERAL", None, 1), ("UNIT_PANHARD_178", "UNIT_LIGHT_TANK", 1), ("UNIT_MOTORIZED_INFANTRY", None, 1))),
-	(117, "TXT_KEY_WW2_FR_REINF_TOUCAN", "SAIGON", (("UNIT_TOUCAN", "UNIT_BOMBER", 2),)),
+	(114, "TXT_KEY_WW2_FR_REINF_CEFEO", "SAIGON", (("UNIT_GREAT_GENERAL", None, 1), ("UNIT_PANHARD_178", None, 1), ("UNIT_MOTORIZED_INFANTRY", None, 1))),
+	(117, "TXT_KEY_WW2_FR_REINF_TOUCAN", "SAIGON", (("UNIT_TOUCAN", None, 2),)),
 	(118, "TXT_KEY_WW2_FR_REINF_9E_DIC", "SAIGON", (("UNIT_INFANTRY_3", None, 2), ("UNIT_ARTILLERY", None, 1))),
-	(122, "TXT_KEY_WW2_FR_REINF_ALESSANDRI", "HANOI", (("UNIT_FOREIGN_LEGION", "UNIT_INFANTRY_3", 2),)),
+	(122, "TXT_KEY_WW2_FR_REINF_ALESSANDRI", "HANOI", (("UNIT_FOREIGN_LEGION", None, 2),)),
 	(124, "TXT_KEY_WW2_FR_REINF_3E_DIC", "SAIGON", (("UNIT_INFANTRY_3", None, 2),)),
 )
 RICHELIEU_TURN = 114 # Richelieu, with Britain since turn 78 (applyUKships8a), joins France with the CEFEO
