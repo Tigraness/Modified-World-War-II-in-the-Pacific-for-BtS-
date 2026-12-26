@@ -1,6 +1,6 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 8bc1dc3; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 32321b2; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
 DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1a8 (built from 7ae1176, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
