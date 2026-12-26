@@ -98,7 +98,8 @@ if all other createria met. COme up with some cheaky text" and "also find a suit
   EVENTTRIGGER_AMERICA_SUES_FOR_PEACE + EVENT_AMERICA_PEACE_1/_2 (inserted after the Japanese twins), callbacks in
   CvRandomEventInterface.PY (canTriggerAmericaPeace, canDoAmericaPeace, applyAmericaPeace, applyAmericaCoup, help texts),
   hooks in CvWWIIEventManager (begin/end player turn, golden age, city acquired, americarefuses=1, flag reset on start/load).
-  Conditions: T<=60; Japan's side holds Chungking (34,72), Calcutta (17,63), Batavia (35,36), Singapore (34,43), Manila (49,55);
+  Conditions: T<=60 (Tigran to decide whether to move it, see below); Japan's side holds all victory cities but Sydney, Pearl Harbor
+  and San Francisco (Tigran: "mirror 6 allowed cities condition with only 3 allowed");
   America <= 5 carriers and battleships (WW2Surrender's SURRENDER_SHIP_CLASSES/NOT_SHIPS/MAX_SHIPS, Tigran's "mirror" ask);
   America's team has no Atomic Bomb Design and no Manhattan Project, and the USA and Britain built no bomb (Tigran: "no American nukes"); nobody won;
   no earlier refusal. Console: import WW2Peace as P; P.why().
@@ -113,12 +114,14 @@ if all other createria met. COme up with some cheaky text" and "also find a suit
   public domain). Previews: /mnt/project-files/pacific-war-mod/art/america-sues-for-peace/.
 - Pedia (Events, Any time page; Victory concept), feature list, Readme credit, knowledge base. autorun-db 2a8916e (make_results labels).
 - Not done (say if wanted): the computer Japan is not taught to aim for Chungking and Calcutta by T60 (a DLL AI change);
-  in the autorun database the AI Japan never held Chungking before T84, so the offer is mostly for a human Japan.
+  in the autorun database Japan's side peaked at 14 of 20 victory cities (T39 and T80), so the offer is mostly for a human Japan.
+- PENDING (Tigran's word): with 17 cities needed, T60 is probably too early; suggested T96 (Early January 1945) or no turn limit,
+  letting the no-bomb condition be the clock.
 - Small known limits: if the DLL already scanned for MacArthur this turn, his new unit counts for his bonuses from the next turn;
   his second death shows the message but maybe not the death event's popup (the trigger may count as fired).
 
 ## Check first in the game
-0. America Sues for Peace: in Worldbuilder give Japan the five cities before T60 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
+0. America Sues for Peace: in Worldbuilder give Japan's side the 17 victory cities other than Sydney, Pearl Harbor and San Francisco before T60 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
 1. A new game loads (new unit types, new DLL). Then the build 33 list in build-33-send-off.md.
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
 3. French units' art: Legion textures, Panhard size, Toucan size next to the B-24 and its three propellers.

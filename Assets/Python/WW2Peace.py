@@ -10,7 +10,9 @@
 ## shipyards bury Japan. EVENTTRIGGER_AMERICA_SUES_FOR_PEACE is offered to America (player 1), once a game, at its turn,
 ## while every line of peaceChecks passes:
 ##   turn 60 (Early July 1943) or earlier; nobody has won; America has not refused before; Japan's side (Japan, Siam,
-##   Vichy France while it is Japan's vassal) holds Chungking, Calcutta, Batavia, Singapore and Manila; America has 5 or
+##   Vichy France while it is Japan's vassal) holds every victory city but Sydney, Pearl Harbor and San Francisco (Tigran,
+##   26 Dec 2026: "mirror 6 allowed cities condition with only 3 allowed: Sydney, Pearl Harbor and San Francisco. ( It's
+##   twice harder for Japan)": the surrender lets Japan keep 6 of the 20, this lets the Allies keep 3); America has 5 or
 ##   fewer carriers and battleships (the surrender's own fleet check, same classes and limit; light carriers and Naval Air
 ##   Stations do not count); America cannot build the bomb yet (Tigran, 26 Dec 2026: "no American nukes (project is not
 ##   yet available to build). She would not surrender with them"): its team has neither Atomic Bomb Design nor the
@@ -29,7 +31,7 @@
 ## AI odds as for Japan: the AI picks by a dice roll, 0-999 for peace against 0-99 for the coup (about 1 in 20 refuses).
 ## An autorun with -AmericaRefuses (americarefuses=1) closes the peace to the AI America.
 ##
-## Cost: until turn 60, at the start of America's turn, a script-data lookup, then the turn, 5 plots and the bomb lookups;
+## Cost: until turn 60, at the start of America's turn, a script-data lookup, then the turn, up to 17 plots and the bomb lookups;
 ## America's units are looped over only once everything else has passed. After turn 60 one integer compare. The city loop runs once, on
 ## refusal. No loop can run on: every loop is over a fixed list of cities or units.
 
@@ -53,7 +55,12 @@ TAG_PEACE = "<WW2_US_SUED_FOR_PEACE=" # the turn America accepted
 TAG_MAC_LOST = "<WW2_MAC_LOST=" # the DLL's mark that MacArthur is dead (CvGameCoreUtils ww2MacArthurLost)
 
 PEACE_TURN = 60 # Early July 1943 (Jan 1943 = T48, Jan 1944 = T72): "before American shipyards bury Japan"
-PEACE_CITIES = ((34, 72, "Chungking"), (17, 63, "Calcutta"), (35, 36, "Batavia"), (34, 43, "Singapore"), (49, 55, "Manila"))
+# every victory city but the three the Allies may keep (Sydney, Pearl Harbor, San Francisco); the 20 are tObjectivesList in
+# CvWWIIEventManager.py. Ordered roughly by how late Japan tends to take them, so the trigger's check stops early
+PEACE_CITIES = ((107, 70, "Midway"), (74, 33, "Port Moresby"), (34, 72, "Chungking"), (17, 63, "Calcutta"), (87, 34, "Guadalcanal"),
+	(26, 58, "Rangoon"), (49, 55, "Manila"), (34, 43, "Singapore"), (35, 36, "Batavia"), (93, 50, "Kwajalein"), (72, 58, "Saipan"),
+	(68, 67, "Iwo Jima"), (55, 68, "Okinawa"), (66, 78, "Tokyo"), (44, 83, "Peking"), (46, 73, "Nanking"), (49, 73, "Shanghai"))
+PEACE_ALLIED_CITIES = ("Sydney", "Pearl Harbor", "San Francisco") # for the texts only
 # Tigran, 26 Dec 2026: "Make mirror condition about American BB and fleet CV count": the surrender's own classes and limit
 PEACE_SHIP_CLASSES = WW2Surrender.SURRENDER_SHIP_CLASSES # fleet carriers and battleships
 PEACE_NOT_SHIPS = WW2Surrender.SURRENDER_NOT_SHIPS # Naval Air Stations
