@@ -3198,6 +3198,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		pFort = gc.getMap().plot(83, 35)
 		if pFort.getImprovementType() != gc.getInfoTypeForString("IMPROVEMENT_FORT"):
 			return
+		if pFort.getFeatureType() != -1: # jungle: planes there catch malaria and the DLL lets them leave, so none are sent
+			return
 		bHeld = False
 		iFighters = 0
 		for j in range(pFort.getNumUnits()):

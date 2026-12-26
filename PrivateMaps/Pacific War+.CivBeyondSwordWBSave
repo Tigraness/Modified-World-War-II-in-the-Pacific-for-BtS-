@@ -73519,6 +73519,7 @@ EndPlot
 BeginPlot
 	x=78,y=40
 	ImprovementType=IMPROVEMENT_FORT
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -75910,6 +75911,7 @@ EndPlot
 BeginPlot
 	x=81,y=38
 	ImprovementType=IMPROVEMENT_FORT
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -77311,6 +77313,7 @@ EndPlot
 BeginPlot
 	x=83,y=35
 	ImprovementType=IMPROVEMENT_FORT
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
