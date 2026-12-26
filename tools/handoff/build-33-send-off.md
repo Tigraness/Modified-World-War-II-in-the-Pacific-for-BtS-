@@ -1,9 +1,12 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 92177cc; this note comes on top. Not pushed.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 15fe1a9; this note comes on top. Not pushed.
 Tigran says when. **Nothing in this build has been tested in the game. It needs a new game.**
 
 ## What changed (one commit each; details in "Complete List of New Features.txt")
+- Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 3 test games with the refusal switch;
+  division by zero in the AI city governor). Fixed in the DLL, sha1 93221e5b.
+- The fanatic regime after the refusal: research -50% (was -500%, none). Gold still -75%.
 - Dud mines now say they are duds. "Laid 0 of 1 mine" was the 20% dud chance, not a bug.
 - Green message when your plane destroys a Fort or Radar Station.
 - Planes in a jungle Fort lose 10% every turn, so one left there dies on the tenth. Ground units there still heal 12%.
@@ -19,6 +22,7 @@ Tigran says when. **Nothing in this build has been tested in the game. It needs 
   and the Allies give Noumea and Bora Bora to France, also when a person holds them (Tigran: "Yes, always").
 
 ## Check first in the game
+0. A game with Run Autorun choice 3 goes on past Japan's refusal and the 12 turns of anarchy.
 1. The coup: De Gaulle's portrait and name, the event photo, both islands French, Allied units still standing there, no
    PythonErr.log. The log line ends "2 islands returned".
 2. TOKYO grows in the first turns. The estimate was about +14 food and -20 commerce.
