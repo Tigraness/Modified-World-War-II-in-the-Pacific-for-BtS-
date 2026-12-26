@@ -939,7 +939,7 @@
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Units/GreatProphet.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,1</Button>
+			<Button>Art/Interface/Buttons/Units/GreatLeader.dds</Button>
 		</MissionInfo>
 		<!-- WWII in the Pacific+ (build 30): Allied POW Rush Production; must stay in this place, to match MISSION_WW2_RUSH_PRODUCTION
 			in CvEnums.h. Not used since build 33: the POW's iBaseHurry is 0, so the action never shows. Button: a brick building going up behind barbed wire, gold hammer. -->

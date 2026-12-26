@@ -123,8 +123,8 @@ def ww2ShowRadiation(screen, pCity):
 
 # WWII in the Pacific+ (build 30, Tigran): the Great Leader's Encourage Emigration button shows the manpower flag it
 # spreads (the same civilization -> manpower table as CvUnit::getWW2EmigrationReligion in the DLL; manpower = the renamed
-# religions, whose buttons are the manpower flags). France and Thailand (build 33) take manpower away, so they keep the
-# plain Great Leader button. Looked up only when the selected unit changes.
+# religions, whose buttons are the manpower flags). France and Thailand (build 33) take manpower away, so they show the
+# Great Leader unit's own button (build 34; before, the mission's stock Great Prophet picture). Looked up only when the selected unit changes.
 WW2_EMIGRATION_MANPOWER = {
 	"CIVILIZATION_JAPAN": "RELIGION_JUDAISM",			# Japanese Manpower
 	"CIVILIZATION_AMERICA": "RELIGION_CHRISTIANITY",		# American Manpower
@@ -143,7 +143,9 @@ def ww2ActionButton(iAction, pUnit):
 	try:
 		szCiv = gc.getCivilizationInfo(gc.getPlayer(pUnit.getOwner()).getCivilizationType()).getType()
 		if not WW2_EMIGRATION_MANPOWER.has_key(szCiv):
-			return szButton
+			# build 34 (Tigran, 26 Dec 2026: "thai, tibet and france must use great leader art and button from our mod, not stock
+			# game"): France and Thailand take manpower away, so they show the Great Leader's own button, not the stock Great Prophet
+			return pUnit.getButton()
 		iReligion = gc.getInfoTypeForString(WW2_EMIGRATION_MANPOWER[szCiv])
 		if iReligion >= 0:
 			return gc.getReligionInfo(iReligion).getButton()
