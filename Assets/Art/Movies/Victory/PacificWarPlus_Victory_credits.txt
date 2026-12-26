@@ -1,0 +1,12 @@
+PacificWarPlus_Victory.bik - credits and licence
+
+Picture: kiwitt's intro movie for his BtS scenario The Road to War, reworked for Pacific War+ (title and quote added).
+Lettering: Tenor Sans and Cormorant Garamond (SIL Open Font License).
+Music: the original Road to War intro music.
+Voice: Emperor Hirohito, surrender broadcast, 15 August 1945.
+  Original recording: https://commons.wikimedia.org/wiki/File:Imperial_Rescript_on_the_Termination_of_the_War.ogg
+  Noise-removed version by Bcxfu75k (Wikimedia Commons), licensed CC BY-SA 4.0:
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: one passage cut out, levelled and mixed over the music.
+The movie's soundtrack is adapted CC BY-SA 4.0 material and is shared under the same licence.
+Made in the cloud (tools/movie in the mod's repository).
