@@ -25,4 +25,6 @@ goto end
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame -JapanRefuses
 :end
 echo.
-pause
+rem Tigran, 26 Dec 2026: closes by itself after 5 minutes, so the PC can go to sleep (a key closes it sooner)
+echo This window closes by itself in 5 minutes. Press any key to close it now.
+timeout /t 300 >nul
