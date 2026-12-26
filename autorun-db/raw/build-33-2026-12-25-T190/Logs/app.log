@@ -1,0 +1,11 @@
+[24259.906] FBMode = FBMODE_MULTISAMPLES_2
+[24261.203] CvApp::OnActivate
+[24263.750] Shader Version - vertex:30 pixel:30 level:2 mem:-18874368 HWTnL=1
+[30700.500] CvApp::OnDeactivate
+[31292.703] CvApp::OnActivate
+[31300.766] CvApp::OnDeactivate
+[31451.484] CvApp::OnActivate
+[31490.453] CvApp::OnDeactivate
+[31628.297] CvApp::OnActivate
+[31816.531] CvApp::OnDeactivate
+[32635.750] CvApp::OnActivate

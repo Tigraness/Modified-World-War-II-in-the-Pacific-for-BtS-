@@ -1,0 +1,105 @@
+[24563.922] turn 46: Salt Lake City starts the Atomic Research Complex
+[24608.719] turn 50: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=100000 researching none | complex 0 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[24614.719] turn 51: America research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[24615.844] turn 51: Commonwealth research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[24694.891] turn 60: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=100000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[24819.094] turn 70: America research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_AIR_DROP_TANKS
+[24819.141] turn 70: Sacramento starts the Nuclear Reactor
+[24821.547] turn 70: Commonwealth research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_AIR_DROP_TANKS
+[24823.531] turn 70: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=110000 researching TECH_AIR_DROP_TANKS | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+[24981.063] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=110000 researching TECH_MECHANICAL_BOMBSIGHTS | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[25164.672] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[25230.172] turn 94: America research goes straight for TECH_STRATEGIC_BOMBING, now TECH_ASSAULT_RIFLES
+[25230.891] turn 94: Sacramento starts the Manhattan Project
+[25238.078] turn 94: Commonwealth research goes straight for TECH_STRATEGIC_BOMBING, now TECH_ASSAULT_RIFLES
+[25260.625] turn 95: Sacramento starts the Manhattan Project
+[25299.766] turn 96: Netherlands research goes straight for TECH_STRATEGIC_BOMBING, now TECH_REINFORCED_CARRIER_DECKS
+[25400.094] turn 100: atomic bomb 5177406 at 93,50: held for the home islands (turn 2 of 15): no home-island city in range here
+[25400.109] turn 100: atomic bomb 5177406 at 93,50 rebases to RANGOON (26,58), the base closest to the home islands (39 tiles, range 27)
+[25400.109] turn 100: atomic bomb 5185720 at 93,50: held for the home islands (turn 2 of 15): no home-island city in range here
+[25400.109] turn 100: atomic bomb 5185720 at 93,50 rebases to RANGOON (26,58), the base closest to the home islands (39 tiles, range 27)
+[25414.047] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_REINFORCED_CARRIER_DECKS | complex 1 reactor 1 Manhattan 1 bombers 2 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[25423.438] turn 101: atomic bomb 5177406 at 26,58: held for the home islands (turn 3 of 15): no home-island city in range here
+[25423.438] turn 101: atomic bomb 5177406 at 26,58: waits at the base closest to the home islands (39 tiles, range 27)
+[25423.438] turn 101: atomic bomb 5185720 at 26,58: held for the home islands (turn 3 of 15): no home-island city in range here
+[25423.438] turn 101: atomic bomb 5185720 at 26,58: waits at the base closest to the home islands (39 tiles, range 27)
+[25448.000] turn 102: atomic bomb 5177406 at 26,58 tactical strike on a stack of 27 units at 41,72 (city)
+[25448.000] turn 102: player 1 atomic bomb 5177406 from 26,58 at Wuhan (41,72) owner 0: dropped
+[25448.016] turn 102 radiation: fallout on Wuhan at 41,72, 1 bomb(s) so far
+[25448.016] turn 102 emergency: Japan drops TECH_SEMI_AUTOMATIC_TANK_GUNS for TECH_FISSION, now TECH_ATOMIC_RESEARCH_INITIATIVE
+[25448.594] turn 102: atomic bomb 5185720 at 26,58: held for the home islands (turn 4 of 15): no home-island city in range here
+[25448.594] turn 102: atomic bomb 5185720 at 26,58: waits at the base closest to the home islands (39 tiles, range 27)
+[25474.234] turn 103: atomic bomb 5185720 at 26,58: held for the home islands (turn 5 of 15): no home-island city in range here
+[25474.234] turn 103: atomic bomb 5185720 at 26,58 rebases to IWO JIMA (68,67), score 1069 (here 0)
+[25505.328] turn 104: atomic bomb 5185720 at 68,67 goes for the home islands: TOKYO (66,78), size 23, big ships count 0
+[25505.328] turn 104: player 1 atomic bomb 5185720 from 68,67 at TOKYO (66,78) owner 0: dropped
+[25505.344] turn 104 radiation: fallout on TOKYO at 66,78, 1 bomb(s) so far
+[25769.484] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_SUPERCHARGED_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[26103.000] turn 118: Salt Lake City starts a nuclear bomber
+[26233.875] turn 120: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_SELF_PROPELLED_ARTILLERY | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[26407.969] turn 124: Salt Lake City starts a nuclear bomber
+[26451.906] turn 125: atomic bomb 6349220 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[26451.906] turn 125: atomic bomb 6349220 at 168,84 rebases to Dinjan (23,68), the base closest to the home islands (37 tiles, range 27)
+[26522.531] turn 126: atomic bomb 6349220 at 23,68: held for the home islands (turn 3 of 15): no home-island city in range here
+[26522.531] turn 126: atomic bomb 6349220 at 23,68 rebases to OKINAWA (55,68), score 718 (here 0)
+[26528.484] turn 126: Salt Lake City starts a nuclear bomber
+[26579.734] turn 127: atomic bomb 6349220 at 55,68 goes for the home islands: Osaka (63,76), size 17, big ships count 0
+[26579.734] turn 127: player 1 atomic bomb 6349220 from 55,68 at Osaka (63,76) owner 0: met by fighters, no drop
+[26617.422] turn 128 radiation: fallout cleared in Wuhan at 41,72
+[26629.625] turn 128 radiation: fallout cleared in TOKYO at 66,78
+[26748.547] turn 130: Salt Lake City starts a nuclear bomber
+[26771.078] turn 130: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_SEMI_AUTOMATIC_TANK_GUNS | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[26797.328] turn 131: atomic bomb 6570422 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[26797.328] turn 131: atomic bomb 6570422 at 168,84 rebases to SAIPAN (72,58), score 569 (here 0)
+[26872.844] turn 132: atomic bomb 6570422 at 72,58 tactical strike on a stack of 27 units at 66,78 (city)
+[26872.844] turn 132: player 1 atomic bomb 6570422 from 72,58 at TOKYO (66,78) owner 0: met by fighters, no drop
+[26937.281] turn 133: atomic bomb 6570422 at 72,58 tactical strike on a stack of 25 units at 49,60 (city)
+[26937.281] turn 133: player 1 atomic bomb 6570422 from 72,58 at Aparri (49,60) owner 0: dropped
+[26937.297] turn 133 radiation: fallout on Aparri at 49,60, 1 bomb(s) so far
+[27170.469] turn 136: Salt Lake City starts a nuclear bomber
+[27228.078] turn 137: atomic bomb 6791621 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[27228.078] turn 137: atomic bomb 6791621 at 168,84 rebases to IWO JIMA (68,67), score 718 (here 0)
+[27251.172] turn 137 radiation: fallout cleared in Aparri at 49,60
+[27305.547] turn 138: atomic bomb 6791621 at 68,67 goes for the home islands: Hakodate (67,86), size 15, big ships count 0
+[27305.547] turn 138: player 1 atomic bomb 6791621 from 68,67 at Hakodate (67,86) owner 0: dropped
+[27305.547] turn 138 radiation: fallout on Hakodate at 67,86, 1 bomb(s) so far
+[27486.422] turn 140: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_MECHANIZED_WAVE | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[27589.328] turn 142: Salt Lake City starts a nuclear bomber
+[27644.813] turn 143: atomic bomb 7045589 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[27644.813] turn 143: atomic bomb 7045589 at 168,84 rebases to SAIPAN (72,58), score 569 (here 0)
+[27735.188] turn 144: atomic bomb 7045589 at 72,58 goes for the home islands: Hiroshima (59,77), size 14, big ships count 0
+[27735.203] turn 144: player 1 atomic bomb 7045589 from 72,58 at Hiroshima (59,77) owner 0: dropped
+[27735.203] turn 144 radiation: fallout on Hiroshima at 59,77, 1 bomb(s) so far
+[27798.953] turn 145 radiation: fallout cleared in Hakodate at 67,86
+[28143.453] turn 149: Salt Lake City starts a nuclear bomber
+[28206.906] turn 150: atomic bomb 7291370 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[28206.906] turn 150: atomic bomb 7291370 at 168,84 rebases to Tsingtao (48,78), score 398 (here 0)
+[28305.234] turn 150: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_NAVAL_ARTILLERY_RADAR | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[28332.500] turn 151: atomic bomb 7291370 at 48,78 goes for the home islands: TOKYO (66,78), size 13, big ships count 0
+[28332.500] turn 151: player 1 atomic bomb 7291370 from 48,78 at TOKYO (66,78) owner 0: dropped
+[28332.516] turn 151 radiation: fallout on TOKYO at 66,78, 1 bomb(s) so far
+[28410.219] turn 152 radiation: fallout cleared in Hiroshima at 59,77
+[28731.625] turn 155 radiation: fallout cleared in TOKYO at 66,78
+[29372.391] turn 160: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_ADVANCED_HULL_CONSTRUCTION | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[29418.609] turn 161: Salt Lake City starts a nuclear bomber
+[29481.859] turn 162: atomic bomb 7725575 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[29481.859] turn 162: atomic bomb 7725575 at 168,84 rebases to OKINAWA (55,68), score 192 (here 0)
+[29667.844] turn 163: atomic bomb 7725575 at 55,68 goes for the home islands: Kushiro (71,87), size 11, big ships count 0
+[29667.844] turn 163: player 1 atomic bomb 7725575 from 55,68 at Kushiro (71,87) owner 0: dropped
+[29667.844] turn 163 radiation: fallout on Kushiro at 71,87, 1 bomb(s) so far
+[30125.000] turn 167 radiation: fallout cleared in Kushiro at 71,87
+[30548.531] turn 170: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_STEAM_CATAPULTS | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[30580.469] turn 172: Salt Lake City starts a nuclear bomber
+[30591.125] turn 173: atomic bomb 8012309 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[30591.125] turn 173: atomic bomb 8012309 at 168,84 rebases to SAIPAN (72,58), score 115 (here 0)
+[30605.609] turn 174: atomic bomb 8012309 at 72,58 goes for the home islands: Osaka (63,76), size 10, big ships count 0
+[30605.609] turn 174: player 1 atomic bomb 8012309 from 72,58 at Osaka (63,76) owner 0: dropped
+[30605.625] turn 174 radiation: fallout on Osaka at 63,76, 1 bomb(s) so far
+[31092.875] turn 180: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_WW2_AERIAL_MINING | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[31243.453] turn 182: Salt Lake City starts a nuclear bomber
+[31366.031] turn 183: atomic bomb 8479290 at 168,84: held for the home islands (turn 2 of 15): no home-island city in range here
+[31366.031] turn 183: atomic bomb 8479290 at 168,84 rebases to IWO JIMA (68,67), score 6 (here 0)
+[31515.125] turn 184: atomic bomb 8479290 at 68,67 goes for the home islands: Sapporo (68,88), size 2, big ships count 0
+[31515.125] turn 184: player 1 atomic bomb 8479290 from 68,67 at Sapporo (68,88) owner 0: dropped
+[31515.141] turn 184 radiation: fallout on Sapporo at 68,88, 1 bomb(s) so far
+[32634.188] turn 190: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_JET_ENGINES | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1

@@ -1,0 +1,523 @@
+[24295.984] turn 22 | player 0 | Canton trains a spy
+[24352.875] turn 25 | player 0 Japan | count: 2 spies, 0 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24383.391] turn 27 | player 0 Japan | spy 3989990 | at 125,63 PEARL HARBOR | caught
+[24402.219] turn 28 | player 0 Japan | spy 4177924 | at 33,70  | caught
+[24429.453] turn 30 | player 2 | Canberra trains a spy
+[24440.688] turn 31 | player 1 | Spokane trains a spy
+[24458.063] turn 33 | player 1 America | spy 1982611 | at 162,91 Spokane | goes to guard SAN FRANCISCO
+[24475.422] turn 35 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24476.828] turn 35 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24484.078] turn 36 | player 1 | Sacramento trains a spy
+[24497.781] turn 38 | player 1 America | spy 2179206 | at 159,84 Sacramento | goes to guard Los Angeles
+[24511.500] turn 40 | player 1 America | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24512.813] turn 40 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24515.422] turn 40 | player 8 | Chiang Mai trains a spy
+[24532.266] turn 42 | player 8 Thailand | spy 286742 | at 30,61 Chiang Mai | goes to guard Bangkok
+[24532.281] turn 42 | player 8 | Bangkok trains a spy
+[24537.047] turn 43 | player 0 | Canton trains a spy
+[24541.422] turn 43 | player 8 | Bangkok trains a spy
+[24544.453] turn 44 | player 0 | Canton trains a spy
+[24546.422] turn 44 | player 1 | Salt Lake City trains a spy
+[24548.922] turn 44 | player 8 Thailand | spy 311321 | at 30,56 Bangkok | goes to guard Phuket
+[24549.203] turn 45 | player 0 Japan | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24552.266] turn 45 | player 1 America | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24553.984] turn 45 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24555.469] turn 45 | player 8 Thailand | count: 3 spies, 2 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[24560.922] turn 46 | player 0 Japan | spy 5988400 | at 38,70  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[24570.859] turn 47 | player 0 Japan | spy 6070489 | at 36,65  | goes to guard PEKING
+[24572.391] turn 47 | player 1 America | spy 2392107 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[24581.922] turn 48 | player 0 Japan | spy 6070489 | at 40,70  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[24585.469] turn 48 | player 8 Thailand | spy 319514 | at 20,64  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[24589.484] turn 49 | player 0 Japan | spy 6070489 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[24595.641] turn 50 | player 0 Japan | count: 2 spies, 1 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24598.516] turn 50 | player 1 America | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24605.906] turn 50 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24608.453] turn 50 | player 8 Thailand | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24614.781] turn 51 | player 1 | Sacramento trains a spy
+[24628.594] turn 53 | player 1 America | spy 2179206 | at 162,77 Los Angeles | goes to guard Salt Lake City
+[24628.594] turn 53 | player 1 America | spy 2605213 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[24638.125] turn 55 | player 0 Japan | count: 2 spies, 1 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24640.469] turn 55 | player 0 Japan | spy 6070489 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[24640.672] turn 55 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24642.281] turn 55 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24644.781] turn 55 | player 8 Thailand | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24648.594] turn 56 | player 0 Japan | spy 6070489 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[24654.234] turn 56 | player 8 Thailand | spy 319514 | at 34,68  | caught
+[24685.406] turn 60 | player 0 Japan | count: 2 spies, 1 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24685.406] turn 60 | player 0 Japan | spy 6070489 | at 158,80 SAN FRANCISCO | caught
+[24690.641] turn 60 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24690.641] turn 60 | player 1 America | spy 2392107 | at 66,78 TOKYO | caught
+[24691.484] turn 60 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24694.609] turn 60 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24697.688] turn 61 | player 0 | Canton trains a spy
+[24697.688] turn 61 | player 0 | Canton trains a spy
+[24713.266] turn 62 | player 0 Japan | spy 7184523 | at 42,66 Canton | goes to guard Kaifeng
+[24725.109] turn 63 | player 0 Japan | spy 7233596 | at 42,66 Canton | goes to guard Kaifeng
+[24732.516] turn 63 | player 8 | Chiang Mai trains a spy
+[24747.703] turn 65 | player 0 Japan | count: 3 spies, 1 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24747.719] turn 65 | player 0 Japan | spy 7184523 | at 40,70  | caught
+[24752.219] turn 65 | player 0 | Canton trains a spy
+[24752.375] turn 65 | player 1 America | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24754.594] turn 65 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24758.141] turn 65 | player 8 Thailand | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24769.422] turn 66 | player 8 Thailand | spy 434177 | at 41,69  | caught
+[24774.063] turn 67 | player 0 Japan | spy 7798816 | at 42,66 Canton | goes to guard Kaifeng
+[24780.484] turn 67 | player 1 | Spokane trains a spy
+[24794.891] turn 68 | player 1 | Sacramento trains a spy
+[24808.891] turn 70 | player 0 Japan | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24815.484] turn 70 | player 1 America | count: 5 spies, 3 on guard, 1 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[24818.297] turn 70 | player 1 America | spy 3448992 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[24818.547] turn 70 | player 1 America | spy 3424467 | at 158,80 SAN FRANCISCO | flies to Hanoi (35,62) of player 9
+[24819.188] turn 70 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24823.203] turn 70 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24823.250] turn 70 | player 8 | Phuket trains a spy
+[24840.172] turn 72 | player 1 | Spokane trains a spy
+[24866.266] turn 74 | player 0 Japan | spy 7233596 | at 36,78  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[24876.141] turn 75 | player 0 Japan | count: 3 spies, 2 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[24878.422] turn 75 | player 0 Japan | spy 7233596 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[24879.922] turn 75 | player 1 America | count: 6 spies, 2 on guard, 3 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[24883.750] turn 75 | player 1 America | spy 3686638 | at 158,80 SAN FRANCISCO | flies to Rehe (47,86) of player 0
+[24884.250] turn 75 | player 2 Commonwealth | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24888.859] turn 75 | player 3 | CHUNGKING trains a spy
+[24889.484] turn 75 | player 8 Thailand | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24894.125] turn 76 | player 1 America | spy 3424467 | at 35,62 Hanoi | caught
+[24899.203] turn 76 | player 1 | Sacramento trains a spy
+[24903.922] turn 76 | player 8 Thailand | spy 507915 | at 22,62 Akyab | caught
+[24911.375] turn 77 | player 0 | TOKYO trains a spy
+[24911.531] turn 77 | player 1 America | spy 3448992 | at 66,78 TOKYO | caught
+[24920.828] turn 77 | player 2 | Kanpur trains a spy
+[24936.313] turn 78 | player 1 America | spy 3932423 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[24946.297] turn 79 | player 0 Japan | spy 8921590 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[24946.859] turn 79 | player 1 America | spy 3686638 | at 47,86 Rehe | caught
+[24946.875] turn 79 | player 1 America | spy 3932423 | at 66,78 TOKYO | caught
+[24952.563] turn 79 | player 1 | Phoenix trains a spy
+[24958.984] turn 79 | player 2 Commonwealth | spy 3916005 | at 11,67 Kanpur | goes to guard Indore
+[24962.547] turn 80 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24967.500] turn 80 | player 1 America | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24976.063] turn 80 | player 2 Commonwealth | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24977.969] turn 80 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24980.078] turn 80 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[24984.422] turn 81 | player 0 Japan | spy 7233596 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[24991.422] turn 81 | player 2 | Madras trains a spy
+[24999.328] turn 82 | player 0 Japan | spy 7233596 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[25004.328] turn 82 | player 1 America | spy 4153626 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[25014.500] turn 83 | player 0 Japan | spy 8921590 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25029.188] turn 84 | player 0 Japan | spy 8921590 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[25040.297] turn 85 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25040.313] turn 85 | player 0 Japan | spy 8921590 | at 158,80 SAN FRANCISCO | caught
+[25044.547] turn 85 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25048.219] turn 85 | player 2 Commonwealth | count: 3 spies, 3 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25050.609] turn 85 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25052.672] turn 85 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25057.844] turn 86 | player 0 | Pyongyang trains a spy
+[25102.688] turn 88 | player 0 Japan | spy 7233596 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[25102.922] turn 88 | player 0 | Rehe trains a spy
+[25102.938] turn 88 | player 0 | Pyongyang trains a spy
+[25131.547] turn 89 | player 0 Japan | spy 9626162 | at 58,86  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[25131.969] turn 89 | player 0 Japan | spy 7233596 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[25132.344] turn 89 | player 0 | Mukden trains a spy
+[25132.359] turn 89 | player 0 | Pyongyang trains a spy
+[25146.516] turn 89 | player 2 | Kanpur trains a spy
+[25150.406] turn 90 | player 0 Japan | count: 8 spies, 4 on guard, 1 abroad, 0 aboard, 3 other at home, 0 ferry submarines
+[25155.563] turn 90 | player 0 Japan | spy 9626162 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[25156.219] turn 90 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25158.609] turn 90 | player 2 Commonwealth | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25162.172] turn 90 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25163.734] turn 90 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25197.094] turn 93 | player 0 Japan | spy 9757031 | at 40,80  | caught
+[25202.969] turn 93 | player 0 Japan | spy 9764900 | at 39,67  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[25218.234] turn 94 | player 0 Japan | spy 9764900 | at 66,78 TOKYO | flies to Canberra (75,7) of player 2
+[25218.625] turn 94 | player 0 Japan | spy 9879563 | at 39,67  | caught
+[25244.016] turn 95 | player 0 Japan | count: 6 spies, 2 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25253.781] turn 95 | player 0 Japan | spy 7233596 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25253.781] turn 95 | player 0 Japan | spy 7233596 | at 158,80 SAN FRANCISCO | caught
+[25254.234] turn 95 | player 0 Japan | spy 9871541 | at 38,65  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[25254.375] turn 95 | player 0 | Taiyuan trains a spy
+[25254.484] turn 95 | player 0 | Foochow trains a spy
+[25254.484] turn 95 | player 0 | Foochow trains a spy
+[25254.563] turn 95 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25260.672] turn 95 | player 2 Commonwealth | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25262.859] turn 95 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25268.844] turn 95 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25284.203] turn 96 | player 0 Japan | spy 9871541 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[25284.719] turn 96 | player 0 Japan | spy 9626162 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25311.547] turn 97 | player 0 Japan | spy 9626162 | at 66,78 TOKYO | flies to Hanoi (35,62) of player 9
+[25333.625] turn 97 | player 8 | Chiang Mai trains a spy
+[25361.172] turn 98 | player 5 | Krasnoyarsk trains a spy
+[25362.688] turn 99 | player 0 Japan | spy 11010063 | at 40,80  | caught
+[25369.391] turn 99 | player 0 Japan | spy 11075688 | at 39,67  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[25369.875] turn 99 | player 0 Japan | spy 9764900 | at 75,7 Canberra | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25390.281] turn 100 | player 0 Japan | count: 7 spies, 2 on guard, 3 abroad, 0 aboard, 2 other at home, 0 ferry submarines
+[25390.297] turn 100 | player 0 Japan | spy 10928619 | at 38,63  | caught
+[25396.766] turn 100 | player 0 Japan | spy 9764900 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[25397.328] turn 100 | player 0 Japan | spy 11075688 | at 66,78 TOKYO | flies to Canberra (75,7) of player 2
+[25398.781] turn 100 | player 0 | Rehe trains a spy
+[25398.844] turn 100 | player 0 | Foochow trains a spy
+[25399.922] turn 100 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25402.578] turn 100 | player 1 | Phoenix trains a spy
+[25402.609] turn 100 | player 2 Commonwealth | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25405.422] turn 100 | player 2 | Canberra trains a spy
+[25405.438] turn 100 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25411.828] turn 100 | player 8 Thailand | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25413.438] turn 100 | player 8 Thailand | spy 925717 | at 25,60  | caught
+[25419.875] turn 101 | player 0 | Foochow trains a spy
+[25440.063] turn 102 | player 0 Japan | spy 11075688 | at 75,7 Canberra | caught
+[25440.078] turn 102 | player 0 Japan | spy 9764900 | at 34,72 CHUNGKING | caught
+[25445.234] turn 102 | player 0 Japan | spy 9871541 | at 158,80 SAN FRANCISCO | caught
+[25446.047] turn 102 | player 0 | Kaifeng trains a spy
+[25446.047] turn 102 | player 0 | SHANGHAI trains a spy
+[25453.672] turn 102 | player 1 | Salt Lake City trains a spy
+[25471.891] turn 103 | player 0 Japan | spy 9626162 | at 35,62 Hanoi | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25472.438] turn 103 | player 0 Japan | spy 11436577 | at 38,77  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[25472.828] turn 103 | player 1 America | spy 4153626 | at 67,86 Hakodate | caught
+[25500.625] turn 104 | player 0 Japan | spy 9626162 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[25501.250] turn 104 | player 0 Japan | spy 11436577 | at 66,78 TOKYO | flies to Yenan (37,81) of player 7
+[25501.891] turn 104 | player 0 Japan | spy 11558923 | at 39,67  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[25511.219] turn 104 | player 1 America | spy 5398839 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[25511.766] turn 104 | player 1 America | spy 5390493 | at 158,80 SAN FRANCISCO | flies to Kaifeng (42,77) of player 0
+[25511.953] turn 104 | player 1 | Sacramento trains a spy
+[25516.047] turn 104 | player 2 Commonwealth | spy 5627966 | at 69,30 Horn Island | flies to Bangkok (30,56) of player 8
+[25527.109] turn 105 | player 0 Japan | count: 5 spies, 2 on guard, 3 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25532.156] turn 105 | player 1 America | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25535.797] turn 105 | player 2 Commonwealth | count: 5 spies, 2 on guard, 3 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25543.859] turn 105 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25549.578] turn 105 | player 5 | Ulan Bator trains a spy
+[25549.766] turn 105 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25569.500] turn 106 | player 1 America | spy 5472290 | at 158,80 SAN FRANCISCO | flies to PEKING (44,83) of player 0
+[25570.563] turn 106 | player 2 Commonwealth | spy 4776049 | at 37,57 Hue | caught
+[25605.688] turn 107 | player 1 | Spokane trains a spy
+[25605.688] turn 107 | player 1 | Salt Lake City trains a spy
+[25615.500] turn 107 | player 5 USSR | spy 1630357 | at 36,96 Ulan Bator | goes to guard Vladivostok
+[25630.406] turn 108 | player 1 | Salt Lake City trains a spy
+[25646.703] turn 108 | player 5 | Vladivostok trains a spy
+[25660.359] turn 109 | player 0 | Kushiro trains a spy
+[25729.656] turn 110 | player 0 Japan | count: 5 spies, 1 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25736.563] turn 110 | player 0 Japan | spy 9626162 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[25737.250] turn 110 | player 0 Japan | spy 11436577 | at 37,81 Yenan | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25738.250] turn 110 | player 1 America | count: 8 spies, 2 on guard, 3 abroad, 0 aboard, 3 other at home, 0 ferry submarines
+[25752.672] turn 110 | player 1 America | spy 5677432 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[25753.328] turn 110 | player 1 America | spy 5652561 | at 158,80 SAN FRANCISCO | flies to Kalgan (41,86) of player 0
+[25754.313] turn 110 | player 2 Commonwealth | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25759.438] turn 110 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25763.297] turn 110 | player 5 USSR | count: 2 spies, 1 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[25768.406] turn 110 | player 5 USSR | spy 1630357 | at 62,91  | goes to guard Novosibirsk
+[25768.625] turn 110 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25779.766] turn 111 | player 0 Japan | spy 11436577 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[25784.234] turn 111 | player 1 America | spy 5726589 | at 158,80 SAN FRANCISCO | flies to Hakodate (67,86) of player 0
+[25789.891] turn 111 | player 2 | Edmonton trains a spy
+[25809.859] turn 112 | player 0 Japan | spy 11747431 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[25810.828] turn 112 | player 1 America | spy 5472290 | at 44,83 PEKING | caught
+[25814.109] turn 112 | player 1 | Juneau trains a spy
+[25841.703] turn 113 | player 0 Japan | spy 11747431 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[25909.406] turn 114 | player 2 | Kanpur trains a spy
+[25921.391] turn 115 | player 0 Japan | count: 5 spies, 2 on guard, 3 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25928.016] turn 115 | player 0 | Kaifeng trains a spy
+[25928.672] turn 115 | player 1 America | count: 8 spies, 3 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25944.234] turn 115 | player 2 Commonwealth | count: 5 spies, 2 on guard, 2 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[25950.984] turn 115 | player 2 Commonwealth | spy 6455643 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[25951.938] turn 115 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25960.688] turn 115 | player 5 USSR | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25970.031] turn 115 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[25985.813] turn 116 | player 0 Japan | spy 7798816 | at 42,77 Kaifeng | goes to guard Kalgan
+[25986.375] turn 116 | player 1 America | spy 5398839 | at 30,56 Bangkok | caught
+[25995.891] turn 116 | player 1 | Spokane trains a spy
+[26001.328] turn 116 | player 2 | Edmonton trains a spy
+[26053.781] turn 117 | player 0 Japan | spy 11436577 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[26054.672] turn 117 | player 0 Japan | spy 11747431 | at 34,72 CHUNGKING | caught
+[26093.500] turn 118 | player 0 Japan | spy 13762791 | at 41,71  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[26094.406] turn 118 | player 0 Japan | spy 11436577 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[26101.047] turn 118 | player 1 America | spy 5898514 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[26101.969] turn 118 | player 1 America | spy 6045918 | at 158,80 SAN FRANCISCO | flies to PEKING (44,83) of player 0
+[26140.406] turn 119 | player 0 Japan | spy 13762791 | at 66,78 TOKYO | flies to Vladivostok (60,87) of player 5
+[26172.797] turn 120 | player 0 Japan | count: 5 spies, 2 on guard, 2 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[26188.641] turn 120 | player 0 | PEKING trains a spy
+[26188.734] turn 120 | player 1 America | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26206.797] turn 120 | player 2 Commonwealth | count: 7 spies, 2 on guard, 4 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[26211.828] turn 120 | player 2 Commonwealth | spy 6848603 | at 158,80 SAN FRANCISCO | flies to PEKING (44,83) of player 0
+[26213.078] turn 120 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26215.531] turn 120 | player 5 USSR | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26228.609] turn 120 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26248.125] turn 121 | player 1 America | spy 5726589 | at 67,86 Hakodate | caught
+[26291.094] turn 122 | player 0 | Taiyuan trains a spy
+[26343.375] turn 123 | player 0 | Kalgan trains a spy
+[26350.734] turn 123 | player 1 | Spokane trains a spy
+[26354.828] turn 123 | player 2 | Canberra trains a spy
+[26393.016] turn 124 | player 0 Japan | spy 14696729 | at 34,73  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[26394.141] turn 124 | player 0 Japan | spy 11436577 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_DESTROY_PRODUCTION
+[26430.156] turn 125 | player 0 Japan | count: 8 spies, 2 on guard, 2 abroad, 0 aboard, 4 other at home, 0 ferry submarines
+[26448.031] turn 125 | player 0 Japan | spy 13762791 | at 60,87 Vladivostok | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[26449.203] turn 125 | player 0 Japan | spy 11436577 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[26450.359] turn 125 | player 0 Japan | spy 14696729 | at 66,78 TOKYO | flies to Canberra (75,7) of player 2
+[26451.828] turn 125 | player 1 America | count: 8 spies, 3 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26451.844] turn 125 | player 1 America | spy 5652561 | at 41,86 Kalgan | caught
+[26465.781] turn 125 | player 1 | Las Vegas trains a spy
+[26465.813] turn 125 | player 2 Commonwealth | count: 8 spies, 2 on guard, 5 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[26475.219] turn 125 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26485.031] turn 125 | player 5 USSR | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26493.078] turn 125 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26514.063] turn 126 | player 0 Japan | spy 13762791 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[26526.781] turn 126 | player 1 America | spy 6341027 | at 158,80 SAN FRANCISCO | flies to Kalgan (41,86) of player 0
+[26557.906] turn 127 | player 0 Japan | spy 14696729 | at 75,7 Canberra | caught
+[26589.609] turn 127 | player 1 | Phoenix trains a spy
+[26596.281] turn 127 | player 2 Commonwealth | spy 7250277 | at 69,30 Horn Island | flies to Kalgan (41,86) of player 0
+[26629.891] turn 128 | player 0 | Aparri trains a spy
+[26630.375] turn 128 | player 1 America | spy 5390493 | at 47,69 Foochow | caught
+[26641.250] turn 128 | player 1 | Boise trains a spy
+[26686.781] turn 129 | player 1 America | spy 6488497 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[26718.984] turn 130 | player 0 Japan | count: 7 spies, 2 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26736.750] turn 130 | player 1 America | count: 8 spies, 2 on guard, 5 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[26746.969] turn 130 | player 1 America | spy 6504759 | at 158,80 SAN FRANCISCO | flies to Hiroshima (59,77) of player 0
+[26748.578] turn 130 | player 2 Commonwealth | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26756.859] turn 130 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26758.797] turn 130 | player 5 USSR | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26769.547] turn 130 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[26795.641] turn 131 | player 0 Japan | spy 11436577 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_DESTROY_PRODUCTION
+[26797.250] turn 131 | player 1 America | spy 6488497 | at 66,78 TOKYO | caught
+[26797.266] turn 131 | player 1 America | spy 5677432 | at 57,75 Nagasaki | caught
+[26806.906] turn 131 | player 1 | Helena trains a spy
+[26806.938] turn 131 | player 2 Commonwealth | spy 6848603 | at 44,83 PEKING | caught
+[26862.063] turn 132 | player 0 Japan | spy 11599938 | at 32,80 Lanchow | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[26863.500] turn 132 | player 0 Japan | spy 13762791 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[26864.891] turn 132 | player 0 Japan | spy 11436577 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[26928.938] turn 133 | player 0 Japan | spy 15098271 | at 32,81  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[26930.344] turn 133 | player 0 Japan | spy 11599938 | at 66,78 TOKYO | flies to Canberra (75,7) of player 2
+[26931.781] turn 133 | player 0 Japan | spy 13762791 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[26947.516] turn 133 | player 1 | Phoenix trains a spy
+[26947.547] turn 133 | player 2 Commonwealth | spy 7250277 | at 41,86 Kalgan | caught
+[26988.656] turn 134 | player 0 Japan | spy 13762791 | at 34,72 CHUNGKING | caught
+[27006.844] turn 134 | player 0 Japan | spy 15098271 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[27008.359] turn 134 | player 0 Japan | spy 11599938 | at 75,7 Canberra | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[27032.125] turn 134 | player 1 America | spy 6660541 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[27063.547] turn 135 | player 0 Japan | count: 7 spies, 2 on guard, 4 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[27083.688] turn 135 | player 0 Japan | spy 11599938 | at 66,78 TOKYO | flies to Canberra (75,7) of player 2
+[27084.594] turn 135 | player 1 America | count: 8 spies, 3 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27096.859] turn 135 | player 2 Commonwealth | count: 6 spies, 2 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27108.078] turn 135 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27114.969] turn 135 | player 5 USSR | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27128.656] turn 135 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27132.063] turn 136 | player 0 Japan | spy 15098271 | at 34,72 CHUNGKING | caught
+[27169.563] turn 136 | player 1 America | spy 6717890 | at 158,80 SAN FRANCISCO | flies to NANKING (46,73) of player 0
+[27170.500] turn 136 | player 2 Commonwealth | spy 6455643 | at 66,78 TOKYO | caught
+[27208.875] turn 136 | player 5 | Krasnoyarsk trains a spy
+[27226.125] turn 137 | player 0 Japan | spy 16031974 | at 49,55 MANILA | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[27239.063] turn 137 | player 2 Commonwealth | spy 5627966 | at 30,56 Bangkok | caught
+[27293.500] turn 138 | player 0 Japan | spy 14811238 | at 32,81  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[27295.141] turn 138 | player 0 Japan | spy 11436577 | at 158,80 SAN FRANCISCO | caught
+[27296.797] turn 138 | player 0 Japan | spy 16031974 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[27376.688] turn 139 | player 0 Japan | spy 14811238 | at 66,78 TOKYO | flies to CHUNGKING (34,72) of player 3
+[27404.047] turn 139 | player 3 | Lanchow trains a spy
+[27415.719] turn 140 | player 0 Japan | count: 5 spies, 2 on guard, 3 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27427.641] turn 140 | player 1 America | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27447.922] turn 140 | player 2 Commonwealth | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27465.078] turn 140 | player 3 Nationalist China | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27471.047] turn 140 | player 5 USSR | count: 3 spies, 2 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[27480.563] turn 140 | player 5 | Ulan Ude trains a spy
+[27480.797] turn 140 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27491.578] turn 141 | player 0 Japan | spy 11599938 | at 75,7 Canberra | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[27493.453] turn 141 | player 0 Japan | spy 16031974 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[27522.422] turn 141 | player 2 | Edmonton trains a spy
+[27542.609] turn 141 | player 3 Nationalist China | spy 6004808 | at 32,80 Lanchow | goes to guard Sining
+[27560.984] turn 142 | player 0 Japan | spy 11599938 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[27562.953] turn 142 | player 0 Japan | spy 16031974 | at 66,78 TOKYO | flies to Salt Lake City (168,84) of player 1
+[27629.391] turn 142 | player 5 USSR | spy 4219064 | at 37,83  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[27633.875] turn 143 | player 0 Japan | spy 11599938 | at 158,80 SAN FRANCISCO | caught
+[27673.891] turn 143 | player 2 | Bangalore trains a spy
+[27744.734] turn 144 | player 1 | Sacramento trains a spy
+[27790.234] turn 145 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27796.984] turn 145 | player 0 Japan | spy 14811238 | at 34,72 CHUNGKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[27799.125] turn 145 | player 1 America | count: 7 spies, 2 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27830.125] turn 145 | player 2 Commonwealth | count: 6 spies, 3 on guard, 2 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[27846.828] turn 145 | player 2 Commonwealth | spy 8610214 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[27847.766] turn 145 | player 3 Nationalist China | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27866.141] turn 145 | player 5 USSR | count: 4 spies, 2 on guard, 1 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[27875.188] turn 145 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[27884.250] turn 146 | player 0 Japan | spy 14811238 | at 66,78 TOKYO | flies to Canberra (75,7) of player 2
+[27904.844] turn 146 | player 1 America | spy 7152093 | at 158,80 SAN FRANCISCO | flies to Kaifeng (42,77) of player 0
+[27957.734] turn 147 | player 0 Japan | spy 16031974 | at 168,84 Salt Lake City | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[28046.688] turn 148 | player 0 Japan | spy 16031974 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[28109.094] turn 148 | player 5 USSR | spy 4219064 | at 42,77 Kaifeng | caught
+[28120.031] turn 148 | player 5 USSR | spy 4530278 | at 53,85  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[28195.625] turn 150 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28205.734] turn 150 | player 1 America | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28205.734] turn 150 | player 1 America | spy 7152093 | at 42,77 Kaifeng | caught
+[28230.500] turn 150 | player 2 Commonwealth | count: 6 spies, 2 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28247.875] turn 150 | player 3 Nationalist China | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28270.672] turn 150 | player 5 USSR | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28300.641] turn 150 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28324.609] turn 151 | player 0 | Kuala Lumpur trains a spy
+[28347.766] turn 151 | player 1 | Boise trains a spy
+[28347.813] turn 151 | player 2 Commonwealth | spy 4260070 | at 43,64 Hong Kong | caught
+[28407.953] turn 152 | player 0 Japan | spy 14811238 | at 75,7 Canberra | caught
+[28425.547] turn 152 | player 1 | Helena trains a spy
+[28519.063] turn 153 | player 1 America | spy 6045918 | at 47,86 Rehe | caught
+[28542.344] turn 153 | player 1 America | spy 7356909 | at 158,80 SAN FRANCISCO | flies to TOKYO (66,78) of player 0
+[28604.094] turn 154 | player 0 Japan | spy 16031974 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[28656.938] turn 154 | player 1 America | spy 7389681 | at 158,80 SAN FRANCISCO | flies to Foochow (47,69) of player 0
+[28659.797] turn 154 | player 1 | Spokane trains a spy
+[28720.875] turn 155 | player 0 Japan | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28731.859] turn 155 | player 1 America | count: 8 spies, 3 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28731.859] turn 155 | player 1 America | spy 6341027 | at 41,86 Kalgan | caught
+[28760.297] turn 155 | player 1 | Boise trains a spy
+[28760.328] turn 155 | player 2 Commonwealth | count: 5 spies, 2 on guard, 3 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28760.344] turn 155 | player 2 Commonwealth | spy 8610214 | at 30,56 Bangkok | caught
+[28793.797] turn 155 | player 3 Nationalist China | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28811.453] turn 155 | player 5 USSR | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28829.500] turn 155 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[28877.375] turn 156 | player 1 America | spy 7455221 | at 158,80 SAN FRANCISCO | flies to Kaifeng (42,77) of player 0
+[28933.266] turn 157 | player 1 America | spy 7455221 | at 42,77 Kaifeng | caught
+[28962.531] turn 157 | player 1 America | spy 7512568 | at 158,80 SAN FRANCISCO | flies to Saigon (36,53) of player 0
+[28963.078] turn 157 | player 1 | Boise trains a spy
+[28982.922] turn 157 | player 3 | Ningsia trains a spy
+[29020.250] turn 158 | player 0 | Soerabaja trains a spy
+[29183.281] turn 159 | player 1 America | spy 7585961 | at 158,80 SAN FRANCISCO | flies to Kalgan (41,86) of player 0
+[29203.203] turn 159 | player 2 | Indore trains a spy
+[29244.297] turn 160 | player 0 Japan | count: 3 spies, 3 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29255.766] turn 160 | player 1 America | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29295.859] turn 160 | player 2 Commonwealth | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29333.141] turn 160 | player 2 | Canberra trains a spy
+[29333.219] turn 160 | player 3 Nationalist China | count: 3 spies, 2 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[29349.938] turn 160 | player 5 USSR | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29366.641] turn 160 | player 7 | Qiqihar trains a spy
+[29366.656] turn 160 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29431.453] turn 161 | player 2 | Canberra trains a spy
+[29574.813] turn 162 | player 2 Commonwealth | spy 9888066 | at 75,7 Canberra | goes to guard Perth
+[29575.609] turn 162 | player 2 | Edmonton trains a spy
+[29743.016] turn 163 | player 7 | Qiqihar trains a spy
+[29792.703] turn 164 | player 2 | BATAVIA trains a spy
+[29845.328] turn 165 | player 0 Japan | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29848.672] turn 165 | player 1 America | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29848.688] turn 165 | player 1 America | spy 6717890 | at 46,73 NANKING | caught
+[29876.688] turn 165 | player 1 | Los Angeles trains a spy
+[29876.813] turn 165 | player 2 Commonwealth | count: 6 spies, 2 on guard, 3 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[29935.063] turn 165 | player 2 | Melbourne trains a spy
+[29935.094] turn 165 | player 3 Nationalist China | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29955.625] turn 165 | player 5 USSR | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29979.344] turn 165 | player 7 Communist China | count: 2 spies, 1 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[29982.453] turn 165 | player 7 Communist China | spy 1327107 | at 51,93 Qiqihar | goes to guard Yenan
+[29982.469] turn 165 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[29997.891] turn 166 | player 1 America | spy 5898514 | at 30,56 Bangkok | caught
+[30018.141] turn 166 | player 1 | Anchorage trains a spy
+[30038.297] turn 166 | player 2 Commonwealth | spy 9986290 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[30112.563] turn 166 | player 7 Communist China | spy 1327107 | at 44,85  | caught
+[30115.547] turn 166 | player 7 | Hsinking trains a spy
+[30115.563] turn 166 | player 7 | Qiqihar trains a spy
+[30129.625] turn 167 | player 1 America | spy 7823379 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[30133.094] turn 167 | player 2 Commonwealth | spy 8700320 | at 27,63 Mandalay | caught
+[30195.953] turn 167 | player 6 | Bangalore trains a spy
+[30212.047] turn 168 | player 1 America | spy 7512568 | at 36,53 Saigon | caught
+[30232.516] turn 168 | player 1 | Las Vegas trains a spy
+[30324.328] turn 168 | player 3 | Ningsia trains a spy
+[30346.609] turn 168 | player 7 Communist China | spy 1368125 | at 52,88 Hsinking | goes to guard Yenan
+[30357.391] turn 169 | player 1 America | spy 7389681 | at 47,69 Foochow | caught
+[30368.563] turn 169 | player 1 America | spy 7873038 | at 158,80 SAN FRANCISCO | flies to Sendai (68,82) of player 0
+[30371.531] turn 169 | player 1 America | spy 7356909 | at 66,78 TOKYO | flies to PEKING (44,83) of player 0
+[30374.813] turn 169 | player 1 | Spokane trains a spy
+[30402.891] turn 169 | player 2 Commonwealth | spy 10141918 | at 69,30 Horn Island | flies to Sendai (68,82) of player 0
+[30456.453] turn 169 | player 6 India | spy 409627 | at 6,53 Bangalore | goes to guard Delhi
+[30456.469] turn 169 | player 6 | Kanpur trains a spy
+[30456.563] turn 169 | player 7 Communist China | spy 1368125 | at 42,83  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[30463.031] turn 170 | player 0 Japan | count: 2 spies, 1 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30463.375] turn 170 | player 0 Japan | spy 16031974 | at 66,78 TOKYO | caught
+[30466.859] turn 170 | player 0 | Soerabaja trains a spy
+[30466.891] turn 170 | player 1 America | count: 8 spies, 3 on guard, 4 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[30480.922] turn 170 | player 2 Commonwealth | count: 7 spies, 2 on guard, 5 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30491.219] turn 170 | player 3 Nationalist China | count: 4 spies, 3 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30510.688] turn 170 | player 5 USSR | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30529.453] turn 170 | player 6 India | count: 1 spies, 0 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[30529.516] turn 170 | player 7 Communist China | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30532.766] turn 170 | player 7 Communist China | spy 1376318 | at 45,74  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[30538.922] turn 170 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30567.391] turn 171 | player 1 America | spy 7897585 | at 158,80 SAN FRANCISCO | flies to Canton (42,66) of player 0
+[30574.000] turn 171 | player 5 | Karaganda trains a spy
+[30574.109] turn 171 | player 6 India | spy 466985 | at 11,67 Kanpur | goes to guard Madras
+[30576.344] turn 172 | player 1 America | spy 7897585 | at 42,66 Canton | caught
+[30579.797] turn 172 | player 1 America | spy 7840227 | at 158,80 SAN FRANCISCO | flies to Kaifeng (42,77) of player 0
+[30580.469] turn 172 | player 1 | Phoenix trains a spy
+[30581.906] turn 172 | player 2 | Canberra trains a spy
+[30590.531] turn 173 | player 1 America | spy 7823379 | at 30,56 Bangkok | caught
+[30593.250] turn 173 | player 1 | Sacramento trains a spy
+[30607.797] turn 174 | player 2 Commonwealth | spy 9986290 | at 30,56 Bangkok | caught
+[30610.563] turn 174 | player 2 | Edmonton trains a spy
+[30612.656] turn 174 | player 5 USSR | spy 6340745 | at 9,102 Omsk | flies to Bangkok (30,56) of player 8
+[30616.297] turn 175 | player 1 America | count: 8 spies, 3 on guard, 4 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[30618.328] turn 175 | player 1 America | spy 8102428 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[30618.484] turn 175 | player 1 America | spy 8069658 | at 158,80 SAN FRANCISCO | flies to Palembang (33,40) of player 0
+[30619.828] turn 175 | player 2 Commonwealth | count: 7 spies, 2 on guard, 4 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[30624.438] turn 175 | player 3 Nationalist China | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30627.000] turn 175 | player 5 USSR | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30628.641] turn 175 | player 6 India | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30628.719] turn 175 | player 7 Communist China | count: 3 spies, 1 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30629.000] turn 175 | player 7 Communist China | spy 1368125 | at 37,81 Yenan | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[30629.188] turn 175 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[30630.422] turn 176 | player 1 America | spy 7873038 | at 68,82 Sendai | caught
+[30630.438] turn 176 | player 1 America | spy 8102428 | at 30,56 Bangkok | caught
+[30630.438] turn 176 | player 1 America | spy 8069658 | at 33,40 Palembang | caught
+[30635.703] turn 176 | player 1 | Phoenix trains a spy
+[30637.656] turn 176 | player 2 Commonwealth | spy 10428914 | at 69,30 Horn Island | flies to Bangkok (30,56) of player 8
+[30642.125] turn 176 | player 7 Communist China | spy 1376318 | at 37,81 Yenan | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[30642.313] turn 176 | player 7 Communist China | spy 1368125 | at 51,93 Qiqihar | goes to guard Mukden
+[30674.391] turn 177 | player 1 | Phoenix trains a spy
+[30674.563] turn 177 | player 2 Commonwealth | spy 10428914 | at 30,56 Bangkok | caught
+[30766.547] turn 178 | player 1 America | spy 7840227 | at 42,77 Kaifeng | caught
+[30790.078] turn 178 | player 1 | Reno trains a spy
+[30790.078] turn 178 | player 1 | Reno trains a spy
+[30795.297] turn 178 | player 2 Commonwealth | spy 10527226 | at 158,80 SAN FRANCISCO | flies to Palembang (33,40) of player 0
+[30798.984] turn 178 | player 2 | Calgary trains a spy
+[30882.969] turn 178 | player 5 USSR | spy 6340745 | at 30,56 Bangkok | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[30910.578] turn 179 | player 1 America | spy 8282664 | at 158,80 SAN FRANCISCO | flies to Sendai (68,82) of player 0
+[30914.266] turn 179 | player 1 America | spy 8257816 | at 158,80 SAN FRANCISCO | flies to Bangkok (30,56) of player 8
+[30914.703] turn 179 | player 2 Commonwealth | spy 10527226 | at 33,40 Palembang | caught
+[30987.609] turn 180 | player 1 America | count: 7 spies, 2 on guard, 4 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[31011.000] turn 180 | player 1 America | spy 8299050 | at 158,80 SAN FRANCISCO | flies to Vientiane (33,59) of player 0
+[31015.453] turn 180 | player 2 Commonwealth | count: 7 spies, 3 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31028.375] turn 180 | player 3 Nationalist China | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31051.547] turn 180 | player 5 USSR | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31073.859] turn 180 | player 5 USSR | spy 6340745 | at 50,85  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[31073.969] turn 180 | player 6 India | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31074.094] turn 180 | player 7 Communist China | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31081.594] turn 180 | player 7 Communist China | spy 1376318 | at 55,80 Seoul | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[31081.625] turn 180 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31093.859] turn 181 | player 1 America | spy 7585961 | at 41,86 Kalgan | caught
+[31093.859] turn 181 | player 1 America | spy 8299050 | at 33,59 Vientiane | caught
+[31093.859] turn 181 | player 1 America | spy 7356909 | at 44,83 PEKING | caught
+[31115.047] turn 181 | player 1 America | spy 8397364 | at 158,80 SAN FRANCISCO | flies to Kalgan (41,86) of player 0
+[31118.891] turn 181 | player 1 | Las Vegas trains a spy
+[31118.906] turn 181 | player 1 | Phoenix trains a spy
+[31118.938] turn 181 | player 2 Commonwealth | spy 10141918 | at 68,82 Sendai | caught
+[31139.078] turn 181 | player 2 Commonwealth | spy 10658309 | at 158,80 SAN FRANCISCO | flies to Sendai (68,82) of player 0
+[31143.000] turn 181 | player 2 | Calgary trains a spy
+[31238.984] turn 182 | player 1 America | spy 8438326 | at 158,80 SAN FRANCISCO | flies to Phuket (28,50) of player 8
+[31243.438] turn 182 | player 1 | Sacramento trains a spy
+[31332.500] turn 182 | player 5 | Biger trains a spy
+[31386.422] turn 183 | player 1 America | spy 8462734 | at 158,80 SAN FRANCISCO | flies to Davao (53,49) of player 0
+[31390.281] turn 183 | player 1 America | spy 8446519 | at 158,80 SAN FRANCISCO | flies to Saigon (36,53) of player 0
+[31569.188] turn 184 | player 2 | Calgary trains a spy
+[31660.188] turn 185 | player 1 America | count: 8 spies, 2 on guard, 6 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31660.203] turn 185 | player 1 America | spy 8438326 | at 28,50 Phuket | caught
+[31689.750] turn 185 | player 1 | Las Vegas trains a spy
+[31689.813] turn 185 | player 2 Commonwealth | count: 6 spies, 2 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31720.609] turn 185 | player 3 Nationalist China | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31737.344] turn 185 | player 5 USSR | count: 5 spies, 2 on guard, 3 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31758.328] turn 185 | player 6 India | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31773.984] turn 185 | player 7 Communist China | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31778.109] turn 185 | player 7 Communist China | spy 1376318 | at 44,83 PEKING | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[31778.125] turn 185 | player 7 Communist China | spy 1376318 | at 44,83 PEKING | caught
+[31778.219] turn 185 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[31809.766] turn 186 | player 1 America | spy 8585795 | at 158,80 SAN FRANCISCO | flies to Phuket (28,50) of player 8
+[31837.859] turn 186 | player 3 Nationalist China | spy 7889054 | at 54,82 Pyongyang | caught
+[31949.844] turn 187 | player 2 Commonwealth | spy 10895897 | at 158,80 SAN FRANCISCO | flies to Kalgan (41,86) of player 0
+[32042.688] turn 187 | player 5 USSR | spy 6996093 | at 39,80  | caught
+[32127.203] turn 188 | player 2 | Prince Rupert trains a spy
+[32195.609] turn 188 | player 5 | Chita trains a spy
+[32251.297] turn 189 | player 2 Commonwealth | spy 3916005 | at 45,74  | caught
+[32447.203] turn 190 | player 1 America | count: 8 spies, 2 on guard, 5 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[32447.219] turn 190 | player 1 America | spy 8257816 | at 30,56 Bangkok | caught
+[32487.125] turn 190 | player 1 America | spy 8282664 | at 66,78 TOKYO | flies to Bangkok (30,56) of player 8
+[32491.563] turn 190 | player 1 | Spokane trains a spy
+[32491.719] turn 190 | player 2 Commonwealth | count: 7 spies, 3 on guard, 4 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[32544.625] turn 190 | player 2 | Canberra trains a spy
+[32544.703] turn 190 | player 3 Nationalist China | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[32559.000] turn 190 | player 5 USSR | count: 5 spies, 3 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[32594.625] turn 190 | player 6 India | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[32623.828] turn 190 | player 7 Communist China | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[32628.578] turn 190 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
