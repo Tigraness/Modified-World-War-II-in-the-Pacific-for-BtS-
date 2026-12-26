@@ -12,7 +12,7 @@
 | 6 | India (Gandhi) | 6 | no cities until independence (T159); neutral |
 | 7 | Communist China | 7 | starts with Yenan |
 | 8 | Thailand (Phibunsongkhram) | 8 | Japan's vassal |
-| 9 | Vichy France (Petain; Free France under De Gaulle after the coup) | 9 | Hanoi, Hue, Saigon, Phnom-Penh, Vientiane; Japan's vassal until a random turn from 95 to 105, then at war with Japan and Thailand and at peace with the Allies (build 32) |
+| 9 | Vichy France (Petain; Free France under De Gaulle after the coup) | 9 | Hanoi, Hue, Saigon, Phnom-Penh, Vientiane; Japan's vassal until a random turn from 95 to 105, then at war with Japan and Thailand and at peace with the Allies (build 32), who then give it Noumea and Bora Bora (build 33) |
 | 18 | Tibet (barbarians) | | Lhasa |
 
 Wars and peaces at the start are permanent. City counts, sizes and units: `data/map.txt`.

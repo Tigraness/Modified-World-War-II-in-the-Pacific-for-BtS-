@@ -14,6 +14,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import WW2CityClaims
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -41,6 +42,9 @@ HUE = (37, 57)
 SAIGON = (36, 53)
 PHNOM_PENH = (33, 53)
 VIENTIANE = (33, 59)
+# The French islands of the Pacific, in Allied hands until the coup (returnIslands)
+NOUMEA = (92, 21)
+BORA_BORA = (134, 26)
 
 # The 38th Army on the night of the coup: city, unit names. Artillery has no name.
 # At Hanoi it appears next to the city, in the other four inside it (Tigran, 24 Dec 2026: "both for AI and humans only Hanoi gets
@@ -308,13 +312,43 @@ def changeLeader():
 		pVichy.AI_setAttitudeExtra(iPlayer, iHis)
 		gc.getPlayer(iPlayer).AI_setAttitudeExtra(VICHY, iTheirs)
 
+def returnIslands():
+	'''The Allies give Noumea and Bora Bora back to France, now Free France (build 33; Tigran, 24 Dec 2026: "Allies will return to
+	French Indochina her pacific possessions"; 25 Dec: always, also from a person). An island Japan or Thailand holds stays with them.
+	Called after the open borders are signed, so Allied units there stay as guests. Returns the names of the islands.'''
+	pVichy = gc.getPlayer(VICHY)
+	lNames = []
+	for tCity in (NOUMEA, BORA_BORA):
+		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
+		if not pCityPlot.isCity() or pCityPlot.getOwner() not in ALLIES:
+			continue
+		iOld = pCityPlot.getOwner()
+		pVichy.acquireCity(pCityPlot.getPlotCity(), False, True)
+		if not pCityPlot.isCity() or pCityPlot.getOwner() != VICHY:
+			continue
+		pCity = pCityPlot.getPlotCity()
+		# the old holder's culture becomes French, in the city and on its land: no revolts, and the land follows the city
+		pCity.setCulture(VICHY, pCity.getCulture(VICHY) + pCity.getCulture(iOld), False)
+		pCity.setCulture(iOld, 0, False)
+		for i in range(21):
+			pLand = pCity.getCityIndexPlot(i)
+			if pLand is None or pLand.isNone() or pLand.getOwner() not in (iOld, VICHY):
+				continue
+			if pLand.isCity() and (pLand.getX(), pLand.getY()) != tCity:
+				continue
+			pLand.setCulture(VICHY, pLand.getCulture(VICHY) + pLand.getCulture(iOld) + 1, False)
+			pLand.setCulture(iOld, 0, True)
+		WW2CityClaims.ww2CityClaims(pCityPlot, VICHY, "French islands returned")
+		lNames.append(pCity.getName())
+	return lNames
 
 def breakFree(iGameTurn):
 	'''The Japanese coup of 9 March 1945, in this order: the Japanese garrisons step out of the French cities; Vichy France
 	stops being Japan's vassal; it makes peace with the Allies; Japan is at war with it (Siam, Japan's vassal, follows by the
 	game's own rules, and every resource deal ends); the French cities are caught by surprise (city defenses at zero, they
 	repair as usual); French units lose Immobile Garrison; the 38th Army appears next to Hanoi and inside the other four
-	cities, which it takes; open borders with the Allies; De Gaulle replaces Petain.'''
+	cities, which it takes; open borders with the Allies; De Gaulle replaces Petain; the Allies give
+	Noumea and Bora Bora back.'''
 	pVichy = gc.getPlayer(VICHY)
 	iVichyTeam = pVichy.getTeam()
 	iJapanTeam = gc.getPlayer(JAPAN).getTeam()
@@ -356,14 +390,17 @@ def breakFree(iGameTurn):
 		pVichyTeam.signOpenBorders(iTeam)
 
 	changeLeader()
+	lIslands = returnIslands()
 
 	szText = localText.getText("TXT_KEY_WW2_VICHY_BREAK", ())
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if gc.getPlayer(iPlayer).isAlive():
 			CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_DECLAREWAR", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WARNING_TEXT")), HANOI[0], HANOI[1], True, True)
+			for szIsland in lIslands:
+				CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_VICHY_ISLAND", (szIsland, )), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), -1, -1, False, False)
 	# the photograph, for every person playing (build 33; Tigran: "Create proper event with photo to be seen by any human player")
 	iTrigger = gc.getInfoTypeForString("EVENTTRIGGER_BRIGHT_MOON")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if iTrigger >= 0 and gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).isHuman():
 			gc.getPlayer(iPlayer).trigger(iTrigger)
-	CvUtil.pyPrint("WW2 turn %d: Vichy France breaks free of Japan with %d cities; %d Japanese units left them, 38th Army %d units, %d cities still French" % (iGameTurn, len(lPlots), iMoved, iRaised, pVichy.getNumCities()))
+	CvUtil.pyPrint("WW2 turn %d: Vichy France breaks free of Japan with %d cities; %d Japanese units left them, 38th Army %d units, %d cities now French, %d islands returned" % (iGameTurn, len(lPlots), iMoved, iRaised, pVichy.getNumCities(), len(lIslands)))
