@@ -1,8 +1,8 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 9079d96; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 7ae1176; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
-DLL in the build and on Tigran's PC: sha1 fab566a6e59de0b750e54eccdacbf49eba7cadbd (built from 9079d96, 0 errors).
+DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1a8 (built from 7ae1176, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
 
 ## For cloud threads: build 34
@@ -22,7 +22,7 @@ DLL in the build and on Tigran's PC: sha1 fab566a6e59de0b750e54eccdacbf49eba7cad
   division by zero in the AI city governor). Fixed in the DLL.
 - Workers cost more: Laborer 200 (was 120), Fast Worker and Seabees 250 (was 150), Korean Laborers 150 (was 80).
 - Gift window: Shift+click a computer nation in the score list (Ctrl+Shift+click a person), choose the resource and how many.
-  A computer nation takes more than 1 copy only if a corporation there uses the resource. A person is asked first.
+  Any resource, any number: corporations do not matter in this window ("override corporation use"). A person is asked first.
   **Check in the game:** that it opens from the score list, that 10 copies make 10 deals, and that a person gets the question.
 - The same window takes resources ("I also need what should we take from"): its first button turns it around. An AI nation decides
   by the game's rules for a request for help and then gives nothing more for a while. **Check in the game:** taking from an AI
