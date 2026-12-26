@@ -289,7 +289,7 @@ public:
 	int AI_ww2ParanoidHumanPrice(PlayerTypes ePlayer, int iValue) const; // build 30
 	int AI_ww2AttitudeValForLog(PlayerTypes ePlayer) const; // build 30: WW2_Diplomacy.log, leaves the AI's caches as they were
 	CvString AI_ww2AttitudeBreakdown(PlayerTypes ePlayer) const; // build 30: the same, its parts as text
-	bool AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const; // build 30
+	bool AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange, bool bIgnoreDenial = false) const; // build 30
 	bool AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange = 1) const;
 	bool AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, CLinkList<TradeData>* pTheirInventory, CLinkList<TradeData>* pOurInventory, CLinkList<TradeData>* pTheirCounter, CLinkList<TradeData>* pOurCounter) const;
 
@@ -302,6 +302,7 @@ public:
 	int AI_baseBonusVal(BonusTypes eBonus) const;
 	int AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const;
 	DenialTypes AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const;
+	DenialTypes AI_ww2BonusTrade(BonusTypes eBonus, PlayerTypes ePlayer, bool bIgnoreCorporations) const; // build 33
 	int AI_corporationBonusVal(BonusTypes eBonus) const;
 
 	int AI_cityTradeVal(CvCity* pCity) const;

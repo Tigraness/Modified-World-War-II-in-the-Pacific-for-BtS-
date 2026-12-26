@@ -2440,11 +2440,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_GIFT_NOTHING</Tag>
-		<English>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</English>
-		<French>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</French>
-		<German>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</German>
-		<Italian>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</Italian>
-		<Spanish>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</Spanish>
+		<English>There is nothing we can give to %s1 now: no spare resource, no trade route, or they are not talking to us.</English>
+		<French>There is nothing we can give to %s1 now: no spare resource, no trade route, or they are not talking to us.</French>
+		<German>There is nothing we can give to %s1 now: no spare resource, no trade route, or they are not talking to us.</German>
+		<Italian>There is nothing we can give to %s1 now: no spare resource, no trade route, or they are not talking to us.</Italian>
+		<Spanish>There is nothing we can give to %s1 now: no spare resource, no trade route, or they are not talking to us.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_GIFT_HOW_MANY</Tag>

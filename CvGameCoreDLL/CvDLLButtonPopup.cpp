@@ -2382,7 +2382,7 @@ static bool isWW2TakeAccepted(PlayerTypes eFrom, PlayerTypes eTo, BonusTypes eBo
 	{
 		asked.insertAtEnd(item);
 	}
-	return GET_PLAYER(eFrom).AI_ww2ConsiderOfferInner(eTo, &nothing, &asked, 1);
+	return GET_PLAYER(eFrom).AI_ww2ConsiderOfferInner(eTo, &nothing, &asked, 1, true);
 }
 
 // how many copies the active player can give this player now, or get from this player for nothing (bTake)
@@ -2412,7 +2412,9 @@ static int getWW2GiftMax(PlayerTypes eOther, BonusTypes eBonus, bool bTake)
 
 	TradeData item;
 	setTradeItem(&item, TRADE_RESOURCES, eBonus);
-	if (!kFrom.canTradeItem(eTo, item) || kFrom.getTradeDenial(eTo, item) != NO_DENIAL)
+	// any resource, food and luxuries too, in any number, whether or not a corporation uses it (Tigran, 25 Dec 2026: "saying we
+	// can only take 1 Wheat but we can see he has 24"; "override corporation use, because sometimes it's needed")
+	if (!kFrom.canTradeItem(eTo, item) || kFrom.AI_ww2BonusTrade(eBonus, eTo, true) != NO_DENIAL)
 	{
 		return 0;
 	}
@@ -2431,11 +2433,6 @@ static int getWW2GiftMax(PlayerTypes eOther, BonusTypes eBonus, bool bTake)
 	{
 		iMax--; // a computer player keeps its last copy (the same rule as in canTradeItem)
 	}
-	if (kTo.AI_corporationBonusVal(eBonus) <= 0)
-	{
-		iMax = std::min(iMax, 1); // no corporation there uses it: a second copy is worth nothing
-	}
-
 	if (bTake)
 	{
 		// the largest number it agrees to; halving the range keeps this to a few checks

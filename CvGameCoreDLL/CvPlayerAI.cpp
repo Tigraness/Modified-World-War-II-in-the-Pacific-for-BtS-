@@ -6233,7 +6233,7 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 	return bAccept;
 }
 
-bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const
+bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange, bool bIgnoreDenial) const
 {
 	CLLNode<TradeData>* pNode;
 	int iThreshold;
@@ -6251,7 +6251,7 @@ bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<T
 		return false;
 	}
 
-	if (iChange > -1)
+	if (iChange > -1 && !bIgnoreDenial)
 	{
 		for (pNode = pOurList->head(); pNode; pNode = pOurList->next(pNode))
 		{
@@ -7383,6 +7383,14 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 
 DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const
 {
+	return AI_ww2BonusTrade(eBonus, ePlayer, false);
+}
+
+
+// build 33 (Tigran, 25 Dec 2026: "override corporation use, because sometimes it's needed"): with bIgnoreCorporations, for the
+// gift window only, it no longer matters whether a corporation on either side uses the resource
+DenialTypes CvPlayerAI::AI_ww2BonusTrade(BonusTypes eBonus, PlayerTypes ePlayer, bool bIgnoreCorporations) const
+{
 	PROFILE_FUNC();
 
 	AttitudeTypes eAttitude;
@@ -7411,7 +7419,7 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		return NO_DENIAL;
 	}
 
-	if (GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0)
+	if (!bIgnoreCorporations && GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0)
 	{
 		return (GET_PLAYER(ePlayer).isHuman() ? DENIAL_JOKING : DENIAL_NO_GAIN);
 	}
@@ -7426,7 +7434,7 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		return DENIAL_WORST_ENEMY;
 	}
 
-	if (AI_corporationBonusVal(eBonus) > 0)
+	if (!bIgnoreCorporations && AI_corporationBonusVal(eBonus) > 0)
 	{
 		return DENIAL_JOKING;
 	}
