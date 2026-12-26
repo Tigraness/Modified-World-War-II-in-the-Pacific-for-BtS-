@@ -82,6 +82,8 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
 ## Victory movie (done: build-34 d0a56fb, .bik made with /Bink1Old; not yet seen in the game)
+- By winner (DLL, 7ffb277/9261bd4): Allied win = Pacific War+ movie; Japanese win = vanilla ART_DEF_MOVIE_VICTORY_CONQUEST,
+  also shown to a human Siam or vassal Vichy France. Only 3 victories happen: Conquest, Domination (surrender), Time.
 - tools/movie/PacificWarPlus_Victory.mp4 (aaf60a0): kiwitt's Road to War intro with "Pacific War+" and the Hirohito quote,
   43.6 s, caption "surrender broadcast", Hirohito's own voice reading the passage (Bcxfu75k's noise-removed Commons
   file, CC BY-SA 4.0, credits in tools/movie/README.md). Civ4 needs Bink 1; www.radgametools.com is blocked from the cloud, so RAD Video Tools must run on the PC.
