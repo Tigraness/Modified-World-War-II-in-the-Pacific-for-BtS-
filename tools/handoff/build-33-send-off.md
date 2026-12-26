@@ -1,8 +1,8 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 153ca9d; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 9079d96; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
-DLL in the build and on Tigran's PC: sha1 519af17f74741b2aa5129c3814ac8deda6a834d5 (built from 153ca9d, 0 errors).
+DLL in the build and on Tigran's PC: sha1 fab566a6e59de0b750e54eccdacbf49eba7cadbd (built from 9079d96, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
 
 ## For cloud threads: build 34
@@ -24,7 +24,10 @@ DLL in the build and on Tigran's PC: sha1 519af17f74741b2aa5129c3814ac8deda6a834
 - Gift window: Shift+click a computer nation in the score list (Ctrl+Shift+click a person), choose the resource and how many.
   A computer nation takes more than 1 copy only if a corporation there uses the resource. A person is asked first.
   **Check in the game:** that it opens from the score list, that 10 copies make 10 deals, and that a person gets the question.
-  Shift+click on a resource in the trade screen is wired too, but the closed engine may ignore it or show it late.
+- The same window takes resources ("I also need what should we take from"): its first button turns it around. An AI nation decides
+  by the game's rules for a request for help and then gives nothing more for a while. **Check in the game:** taking from an AI
+  nation, and that a person is asked.
+- Shift+click on a resource in the trade screen is wired to the give side, but the closed engine may ignore it or show it late.
 - The fanatic regime after the refusal: research -50% (was -500%, none). Gold still -75%.
 - Dud mines now say they are duds. "Laid 0 of 1 mine" was the 20% dud chance, not a bug.
 - Green message when your plane destroys a Fort or Radar Station.
