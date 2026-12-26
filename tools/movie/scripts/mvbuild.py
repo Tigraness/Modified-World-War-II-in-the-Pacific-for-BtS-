@@ -1,7 +1,7 @@
 import sys,os; sys.path.insert(0,'/home/user/glscripts')
 import numpy as np; from PIL import Image
 from mvcomp import fix_plate, fade
-HOLD=int(os.environ.get('HOLD','325'))
+HOLD=int(os.environ.get('HOLD','630'))
 OUT=os.environ.get('OUT','/home/user/mv/out')
 ONLY=os.environ.get('ONLY')
 os.makedirs(OUT,exist_ok=True)

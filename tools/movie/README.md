@@ -11,13 +11,31 @@ What changed against the original
 - "Pacific War+" is drawn in the same place, size and silver style (font: Tenor Sans, SIL Open Font License,
   widened to match the original lettering), fading in with the plate.
 - The quote (Emperor Hirohito's surrender broadcast of 15 August 1945) appears line by line under the plate, then an
-  attribution line (Cormorant Garamond italic, SIL OFL). The static red part is held 13 seconds longer so the
-  quote can be read: 31.4 s in all (the original is 18.4 s).
-- Sound: the original music, unchanged; it ends at 17.4 s, the rest is silent while the quote is read.
+  attribution line (Cormorant Garamond italic, SIL OFL). The static red part is held 25 seconds longer so the
+  quote can be read and heard: 43.6 s in all (the original is 18.4 s).
+- Sound: the original music, lowered under the voice from 9.4 s until it ends at 17.4 s; from 9.4 s to 39.0 s,
+  Emperor Hirohito reading the same passage in the 1945 broadcast: 加之敵ハ新ニ殘虐ナル爆彈ヲ使用シテ ...
+  人類ノ文明ヲモ破却スヘシ (95.09 to 124.27 s of the source file), cut, levelled and mixed, nothing else changed.
+
+Voice credit and licence
+- Recording: Emperor Hirohito's surrender broadcast (Gyokuon-hoso), 15 August 1945. Original file on Wikimedia
+  Commons: https://commons.wikimedia.org/wiki/File:Imperial_Rescript_on_the_Termination_of_the_War.ogg
+- Noise-removed version used here: by Bcxfu75k on Wikimedia Commons (file 玉音放送ノイズ除去版.ogg),
+  licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+- Changes: one passage cut out, compressed and raised in level, mixed over kiwitt's music.
+- Because the voice track is adapted CC BY-SA material, the movie's soundtrack is shared under the same licence,
+  CC BY-SA 4.0. This does not change the licence of anything else in the mod.
+
+How the passage was found (no speech recognition in the cloud): the whole rescript was written out in kana
+(scripts/text.py, 1195 morae, 74 phrases), the speech in the file was split at its pauses (scripts/vad.py), and
+the phrases were matched to the speech by length (scripts/align.py). Two settings gave the same result. Checks:
+the three parallel phrases 朕カ陸海將兵ノ勇戰 / 朕カ百僚有司ノ勵精 / 朕カ一億衆庶ノ奉公 land on three
+equal speech blocks; the passage starts and ends at 1.0 s and 1.2 s pauses (sentence breaks); and the Commons
+player shows the English subtitle "Moreover, the enemy..." at 97.6 s, two seconds after the cut starts.
 
 Files
 - PacificWarPlus_Victory.mp4: the finished movie (H.264, near lossless), to be turned into Bink.
-- scripts/: how the frames were made (Python; paths point to the cloud workspace, kept as a record).
+- scripts/: how the frames and the voice track were made (Python and ffmpeg; paths point to the cloud workspace, kept as a record).
 
 Turning it into Bink (Civ4 plays only Bink 1 .bik movies). This has to be done on the PC: RAD Game Tools'
 site cannot be reached from the cloud.

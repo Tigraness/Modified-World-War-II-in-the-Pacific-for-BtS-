@@ -82,7 +82,8 @@ autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia
 
 ## Victory movie (open, waits on the PC)
 - tools/movie/PacificWarPlus_Victory.mp4 (aaf60a0): kiwitt's Road to War intro with "Pacific War+" and the Hirohito quote,
-  31.4 s. Civ4 needs Bink 1; www.radgametools.com is blocked from the cloud, so RAD Video Tools must run on the PC.
+  43.6 s, caption "surrender broadcast", Hirohito's own voice reading the passage (Bcxfu75k's noise-removed Commons
+  file, CC BY-SA 4.0, credits in tools/movie/README.md). Civ4 needs Bink 1; www.radgametools.com is blocked from the cloud, so RAD Video Tools must run on the PC.
 - Branch victory-movie (draft PR #86 into build-34): all seven victory types point at ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS.
   Merge only with the .bik and the copied stock CIV4ArtDefines_Movie.xml plus the new entry (tools/movie/README.md).
 - Quote text: Tigran's words, with "to do damage" (his message read "to damage"; the rescript has "to do").
