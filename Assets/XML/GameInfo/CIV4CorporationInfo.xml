@@ -209,7 +209,7 @@
 		</CorporationInfo>
 		<CorporationInfo>
 			<Type>CORPORATION_7</Type>
-			<Description>Chung Hing Coal Corp.</Description>
+			<Description>Minsheng Co.</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
@@ -230,7 +230,7 @@
 			<CommercesProduced>
 				<iCommerceProduced>0</iCommerceProduced>
 				<iCommerceProduced>0</iCommerceProduced>
-				<iCommerceProduced>400</iCommerceProduced>
+				<iCommerceProduced>320</iCommerceProduced>
 			</CommercesProduced>
 			<YieldsProduced>
 				<iYieldProduced>0</iYieldProduced>

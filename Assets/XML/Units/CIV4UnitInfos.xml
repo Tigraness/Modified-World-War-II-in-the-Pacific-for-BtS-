@@ -33644,12 +33644,7 @@
 					<bGreatPeople>1</bGreatPeople>
 				</GreatPeople>
 			</GreatPeoples>
-			<Buildings>
-				<Building>
-					<BuildingType>BUILDING_CORPORATION_7</BuildingType>
-					<bBuilding>1</bBuilding>
-				</Building>
-			</Buildings>
+			<Buildings/>
 			<ForceBuildings/>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34027,6 +34022,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_CORPORATION_2</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_CORPORATION_7</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 			</Buildings>
