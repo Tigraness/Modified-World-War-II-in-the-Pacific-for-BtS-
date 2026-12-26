@@ -42,7 +42,7 @@ French batch ("ok implement all here"):
 - 9125b5c Chinese-Manpower cities taken by 1, 2, 4, 6 or 9 go to KMT after 10 turns, Japanese manpower and culture removed.
 - 41873b7 French unique units, appended to CIV4UnitInfos.xml (no unit renumbered), mapped in France's <Units>: UNIT_FOREIGN_LEGION
   (Infantry '45 class, str 26, free Medic I; art Art/Units/France/ForeignLegion, 1939 mod, with beretta.dds copied in),
-  UNIT_PANHARD_178 (Light Tank class, str 22, 3 moves; Art/Units/France/Panhard178, 1939 mod sdkfz222 model),
+  UNIT_PANHARD_178 (Light Tank class, str 22, 3 moves; Art/Units/France/Panhard178: dailidgleb's Panhard 178B, made by tools/art/panhard178.py on the 1939 mod's sdkfz222 skeleton),
   UNIT_TOUCAN (Bomber II class, air str 11, range 20; Art/Units/France/Toucan, mechaerik's Ju 52, fScale 0.39). Pedia texts.
 - 3712628 the reinforcements bring these units, no stand-ins. T105, T118, T124 stay plain Infantry '45, as in Tigran's table.
 - b91c708 Barracks removed from 17 cities: IWO JIMA, Paramushiro, Kushiro, Attu, Kiska, Bethel, Guam, GUADALCANAL, Tarawa, Sibu,

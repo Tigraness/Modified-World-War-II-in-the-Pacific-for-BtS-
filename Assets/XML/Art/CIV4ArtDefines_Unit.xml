@@ -5188,9 +5188,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/France/Panhard178/sdkfz222.nif</NIF>
+			<NIF>Art/Units/France/Panhard178/panhard178.nif</NIF>
 			<KFM>Art/Units/France/Panhard178/sdkfz222.kfm</KFM>
-			<SHADERNIF>Art/Units/France/Panhard178/sdkfz222.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/France/Panhard178/panhard178.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
