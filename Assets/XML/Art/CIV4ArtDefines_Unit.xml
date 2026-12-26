@@ -5254,15 +5254,15 @@
 			<ActionSound>AS3D_UN_TANK_FORT</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CHAR_2C</Type>
-			<Button>Art/Units/France/Char2C/char_2c.dds</Button>
-			<fScale>0.489</fScale>
+			<Type>ART_DEF_UNIT_ARL_44</Type>
+			<Button>Art/Units/France/ARL44/arl44_button.dds</Button>
+			<fScale>0.46</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/France/Char2C/charbis.nif</NIF>
-			<KFM>Art/Units/France/Char2C/charbis.kfm</KFM>
-			<SHADERNIF>Art/Units/France/Char2C/charbis.nif</SHADERNIF>
+			<NIF>Art/Units/France/ARL44/arl44.nif</NIF>
+			<KFM>Art/Units/Generic/HeavyTankVI/pzkpfwvi.kfm</KFM>
+			<SHADERNIF>Art/Units/France/ARL44/arl44.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

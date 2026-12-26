@@ -1,6 +1,6 @@
-"""Gives the Char B1 bis and Char 2C the round French flag of the Panhard 178B, in the very shape it has there, in place of
-the rectangular flag: on both sides of their turrets, none on the nose. Also paints out the white square on the Char 2C's rear deck.
-Reads the 1939 mod's 256 x 256 textures and doubles them, so that the small flag stays sharp.
+"""Gives the Char B1 bis the round French flag of the Panhard 178B, in the very shape it has there, in place of
+the rectangular flag: on both sides of its turret, none on the nose. The ARL 44's flag is painted by arl44.py.
+Reads the 1939 mod's 256 x 256 texture and doubles it, so that the small flag stays sharp.
 usage: python tools/art/french_roundels.py "<1939 mod>/Assets/Art/units" """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,22 +50,14 @@ def flag(img, corners, texels, centre, radius):
         out += (kind == k).reshape(512, n, 512, n).mean((1, 3))[..., None] * np.array(c)
     return out
 
-for folder, his, fmt in (('CharB1', 'char_b1', 'DXT1'), ('Char2C', 'char_2c', 'DXT3')):
-    im = Image.open(os.path.join(SRC, his, 'charbis.dds')).convert('RGBA'); assert im.size == (256, 256)
-    a = np.asarray(im).copy(); src = a.copy()
-    if folder == 'Char2C':                              # bare nose: the plain paint on its right, mirrored
-        a[Y0:Y1, X0:X1] = src[Y0:Y1, X1:2 * X1 - X0][:, ::-1]
-    else:                                               # green from above, sand from the right, and the dark line that
-        for y in range(Y0, Y1):                         # parts them, from its end above the old flag to its end below
-            mid = 53 - (y - Y0) * 7 / 12
-            for x in range(X0, X1):
-                a[y, x] = src[max(2 * Y0 - 3 - y, 165), min(x, 49)] if x < mid else src[y, min(2 * X1 - 1 - x, 61)]
-                if abs(x - mid) < 1.3: a[y, x, :3] = (66, 73, 41)
-    if folder == 'Char2C':                              # white square: the paint on its left runs over into that on its right
-        for x in range(50, 68):
-            t = np.clip((x - 55) / 7, 0, 1)
-            a[22:41, x] = src[22:41, x - 11 if x < 60 else x - 20] * (1 - t) + src[22:41, x + 11 if x > 56 else x + 18] * t
-    big = np.asarray(Image.fromarray(a).resize((512, 512), Image.BICUBIC)).astype(float)
-    for plate in PLATES: big[..., :3] = flag(big[..., :3], *plate)
-    ddswrite.save(Image.fromarray(big.round().clip(0, 255).astype(np.uint8)), os.path.join(DST, folder, 'charbis.dds'), fmt)
-    print(folder, 'done')
+im = Image.open(os.path.join(SRC, 'char_b1', 'charbis.dds')).convert('RGBA'); assert im.size == (256, 256)
+a = np.asarray(im).copy(); src = a.copy()
+for y in range(Y0, Y1):                                 # green from above, sand from the right, and the dark line that
+    mid = 53 - (y - Y0) * 7 / 12                        # parts them, from its end above the old flag to its end below
+    for x in range(X0, X1):
+        a[y, x] = src[max(2 * Y0 - 3 - y, 165), min(x, 49)] if x < mid else src[y, min(2 * X1 - 1 - x, 61)]
+        if abs(x - mid) < 1.3: a[y, x, :3] = (66, 73, 41)
+big = np.asarray(Image.fromarray(a).resize((512, 512), Image.BICUBIC)).astype(float)
+for plate in PLATES: big[..., :3] = flag(big[..., :3], *plate)
+ddswrite.save(Image.fromarray(big.round().clip(0, 255).astype(np.uint8)), os.path.join(DST, 'CharB1', 'charbis.dds'), 'DXT1')
+print('CharB1 done')

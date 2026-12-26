@@ -3751,7 +3751,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_ENGLAND")):
 				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BRITISH_STUART")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MATILDA")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHURCHILL"))
 			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY")):
-				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_PANHARD_178")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHAR_B1")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHAR_2C"))
+				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_PANHARD_178")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_CHAR_B1")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ARL_44"))
 			elif (iCivilizationType == gc.getInfoTypeForString("CIVILIZATION_RUSSIA")):
 				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_BT7")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_T34")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_HEAVY_TANK"))
 			else:

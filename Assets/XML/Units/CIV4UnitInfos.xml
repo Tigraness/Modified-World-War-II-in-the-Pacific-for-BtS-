@@ -13706,10 +13706,10 @@
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
-		<!-- build 34 patches (Tigran, 26 Dec 2026, override): France's Heavy Tank, the 1939 mod's Char 2C (its Char B1 model with the 2C paint) -->
+		<!-- build 34 patches (Tigran, 26 Dec 2026, override): France's Heavy Tank, the ARL 44, our own model (tools/art/arl44.py) -->
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_TANK</Class>
-			<Type>UNIT_CHAR_2C</Type>
+			<Type>UNIT_ARL_44</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
@@ -13718,9 +13718,9 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>Char 2C</Description>
-			<Civilopedia>TXT_KEY_UNIT_WW2_CHAR_2C_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_WW2_CHAR_2C_STRATEGY</Strategy>
+			<Description>ARL 44</Description>
+			<Civilopedia>TXT_KEY_UNIT_WW2_ARL_44_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WW2_ARL_44_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -13879,7 +13879,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CHAR_2C</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_ARL_44</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>

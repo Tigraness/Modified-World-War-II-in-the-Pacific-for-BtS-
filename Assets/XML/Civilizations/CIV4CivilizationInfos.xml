@@ -2677,7 +2677,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_HEAVY_TANK</UnitClassType>
-					<UnitType>UNIT_CHAR_2C</UnitType>
+					<UnitType>UNIT_ARL_44</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
