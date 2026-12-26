@@ -16331,7 +16331,9 @@ bool CvUnit::isWW2EmigrationRemover() const
 }
 
 // The manpower this Great Leader would add to (or, for France and Thailand, take from) the city; NO_RELIGION if none.
-// Taken away: the manpower of the city's owner if the city has it, otherwise the first other one it has.
+// Taken away: only the manpower of the city owner's own nation (build 34; Tigran, 26 Dec 2026: "religions (manpower) can be
+// only removed from their civ cities anywhere in the world"), so Japanese manpower from a Japanese city, never the Chinese
+// manpower of a Japanese-held Chinese city; never in its founding (holy) city.
 ReligionTypes CvUnit::getWW2EmigrationTarget(const CvCity* pCity) const
 {
 	if (!isWW2EmigrationRemover())
@@ -16343,13 +16345,6 @@ ReligionTypes CvUnit::getWW2EmigrationTarget(const CvCity* pCity) const
 	if (eOwn != NO_RELIGION && pCity->isHasReligion(eOwn) && !pCity->isHolyCity(eOwn))
 	{
 		return eOwn;
-	}
-	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
-	{
-		if (pCity->isHasReligion((ReligionTypes)iI) && !pCity->isHolyCity((ReligionTypes)iI))
-		{
-			return (ReligionTypes)iI;
-		}
 	}
 	return NO_RELIGION;
 }
@@ -16427,7 +16422,13 @@ bool CvUnit::canWW2EncourageEmigration(const CvPlot* pPlot, bool bTestVisible) c
 	{
 		return false;
 	}
-	if (!bTestVisible && !canMove())
+	// build 34 (Tigran, 26 Dec 2026: "if none is eligible encourage emigration button is grayed out"): every Great Leader
+	// with something to spread or take away shows the button; it can be pressed only while a city qualifies.
+	if (bTestVisible)
+	{
+		return (isWW2EmigrationRemover() || getWW2EmigrationReligion() != NO_RELIGION);
+	}
+	if (!canMove())
 	{
 		return false;
 	}
