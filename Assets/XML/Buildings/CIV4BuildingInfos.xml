@@ -14383,7 +14383,7 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
-		<!-- WWII in the Pacific+ (Tigranes, build 30): Fanatic Regime. Hidden, never built: put in every Japanese city when Japan refuses to surrender (WW2Surrender.py), to the end of the game. Gold -75%, research -500% (no research; the largest research bonus a city can have is +350%). Never captured. -->
+		<!-- WWII in the Pacific+ (Tigranes, build 30): Fanatic Regime. Hidden, never built: put in every Japanese city when Japan refuses to surrender (WW2Surrender.py), to the end of the game. Gold -75%, research -50% (build 33; was -500%, no research at all). Never captured. -->
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_FANATIC_REGIME</BuildingClass>
 			<Type>BUILDING_FANATIC_REGIME</Type>
@@ -14513,7 +14513,7 @@
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers>
 				<iCommerce>-75</iCommerce>
-				<iCommerce>-500</iCommerce>
+				<iCommerce>-50</iCommerce>
 			</CommerceModifiers>
 			<GlobalCommerceModifiers/>
 			<SpecialistExtraCommerces/>

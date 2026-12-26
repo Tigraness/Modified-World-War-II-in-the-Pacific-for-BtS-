@@ -1613,11 +1613,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FANATIC_REGIME_STRATEGY</Tag>
-		<English>No research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</English>
-		<French>No research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</French>
-		<German>No research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</German>
-		<Italian>No research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Italian>
-		<Spanish>No research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Spanish>
+		<English>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</English>
+		<French>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</French>
+		<German>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</German>
+		<Italian>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Italian>
+		<Spanish>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOMELAND_MOBILIZATION</Tag>
