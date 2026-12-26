@@ -45,6 +45,12 @@ These files have very long lines, so cut them: `grep -i "word" "Complete List of
 - "Workers" means all five land worker units: Laborer (`UNIT_WORKER`), Seabees, Korean Laborers, the Indian Fast Worker and
   Allied POW. Say "Laborer" when only the basic unit is meant. Merchant Ships (`UNIT_WORKBOAT`) are not workers.
 - Mission, option and game-option entries are matched to the DLL by position in the XML. Never reorder them.
+- New units go in their logical place in `CIV4UnitInfos.xml` (next to their class or nation's kin: infantry with infantry,
+  light tanks with light tanks, bombers with bombers, workers after the Laborer), never appended at the end, because the
+  WorldBuilder grid shows units in file order. `UNIT_WORKER` stays first (the DLL creates unit 0 in a debug path) and
+  `UNIT_MACARTHUR` (American Caesar) stays the last unit. Tigran, 26 Dec 2026: "arrange the order of new units in such a way
+  that in Woldbuilder the icons go to their logical places, not at the end of the grid, and keep it as a working rule."
+  Moving units changes their numbers, so old saves stop loading: say so when it happens.
 - Keep files Windows-friendly: CRLF where the original has it (`sed -i` breaks it), no renamed asset paths.
 
 ## Before a build is called done
