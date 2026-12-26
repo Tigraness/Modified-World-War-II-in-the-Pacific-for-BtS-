@@ -2664,6 +2664,18 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_INFANTRY_3</UnitClassType>
+					<UnitType>UNIT_FOREIGN_LEGION</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_TANK</UnitClassType>
+					<UnitType>UNIT_PANHARD_178</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_BOMBER</UnitClassType>
+					<UnitType>UNIT_TOUCAN</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_RECON_PLANE</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
