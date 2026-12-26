@@ -722,6 +722,23 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetDataStruct )
 		break;
 
 	case WIDGET_TRADE_ITEM:
+		// build 33: Shift+click on one of our own resources in the trade screen asks how many copies to give
+		if (gDLL->shiftKey() && widgetDataStruct.m_iData1 == TRADE_RESOURCES && !widgetDataStruct.m_bOption)
+		{
+			int iTo = NO_PLAYER;
+			if (gDLL->isDiplomacy())
+			{
+				iTo = gDLL->getDiplomacyPlayer();
+			}
+			else if (gDLL->isMPDiplomacyScreenUp())
+			{
+				iTo = gDLL->getMPDiplomacyPlayer();
+			}
+			if (iTo != NO_PLAYER)
+			{
+				gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_VASSAL_DEMAND_TRIBUTE, iTo, widgetDataStruct.m_iData2, 2), GC.getGameINLINE().getActivePlayer(), true);
+			}
+		}
 		break;
 
 	case WIDGET_UNIT_MODEL:
@@ -1255,6 +1272,16 @@ void CvDLLWidgetData::doContactCiv(CvWidgetDataStruct &widgetDataStruct)
 			gDLL->getInterfaceIFace()->toggleScoresMinimized();
 		}
 
+		return;
+	}
+
+	// build 33: Shift+click on a computer nation, Ctrl+Shift+click on a person: the gift window (many copies of a resource)
+	if (gDLL->shiftKey() && !gDLL->altKey() && (gDLL->ctrlKey() || !GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).isHuman()))
+	{
+		if (GET_PLAYER(GC.getGameINLINE().getActivePlayer()).canContact((PlayerTypes)widgetDataStruct.m_iData1))
+		{
+			gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_VASSAL_DEMAND_TRIBUTE, widgetDataStruct.m_iData1, -1, 1), GC.getGameINLINE().getActivePlayer(), true);
+		}
 		return;
 	}
 
@@ -3266,6 +3293,12 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_CANNOT_DECLARE_WAR"));
 			}
 		}
+	}
+
+	if (GET_PLAYER(GC.getGameINLINE().getActivePlayer()).canContact((PlayerTypes)widgetDataStruct.m_iData1))
+	{
+		szBuffer.append(NEWLINE); // build 33: the gift window
+		szBuffer.append(gDLL->getText(GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).isHuman() ? "TXT_KEY_WW2_GIFT_HELP_HUMAN" : "TXT_KEY_WW2_GIFT_HELP_AI"));
 	}
 
 	if (GET_PLAYER((PlayerTypes)widgetDataStruct.m_iData1).isHuman())

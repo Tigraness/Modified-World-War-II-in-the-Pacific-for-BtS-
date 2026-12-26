@@ -62,6 +62,8 @@ private:
 	bool launchKickedPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchVassalDemandTributePopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchVassalGrantTributePopup(CvPopup* pPopup, CvPopupInfo &info);
+	bool launchWW2GiftPopup(CvPopup* pPopup, CvPopupInfo &info); // build 33: gift many copies of a resource
+	void doWW2GiftPopup(PopupReturn* pPopupReturn, CvPopupInfo &info);
 	bool launchEventPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchFreeColonyPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchLaunchPopup(CvPopup* pPopup, CvPopupInfo &info);

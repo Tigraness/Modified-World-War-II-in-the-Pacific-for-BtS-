@@ -619,7 +619,11 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		break;
 
 	case BUTTONPOPUP_VASSAL_DEMAND_TRIBUTE:
-		if (pPopupReturn->getButtonClicked() < GC.getNumBonusInfos())
+		if (info.getData3() > 0) // build 33: the gift window
+		{
+			doWW2GiftPopup(pPopupReturn, info);
+		}
+		else if (pPopupReturn->getButtonClicked() < GC.getNumBonusInfos())
 		{
 			PlayerTypes eVassal = (PlayerTypes)info.getData1();
 			if (GET_PLAYER(eVassal).isHuman())
@@ -917,7 +921,7 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 		bLaunched = launchKickedPopup(pPopup, info);
 		break;
 	case BUTTONPOPUP_VASSAL_DEMAND_TRIBUTE:
-		bLaunched = launchVassalDemandTributePopup(pPopup, info);
+		bLaunched = (info.getData3() > 0) ? launchWW2GiftPopup(pPopup, info) : launchVassalDemandTributePopup(pPopup, info);
 		break;
 	case BUTTONPOPUP_VASSAL_GRANT_TRIBUTE:
 		bLaunched = launchVassalGrantTributePopup(pPopup, info);
@@ -2349,6 +2353,194 @@ bool CvDLLButtonPopup::launchVassalDemandTributePopup(CvPopup* pPopup, CvPopupIn
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 
 	return true;
+}
+
+// WWII in the Pacific+ build 33 (Tigran, 25 Dec 2026: "if I want to gift America 10 Wheat as Commonwealth I don't want to
+// offer those one by one ten times"): gift many copies of a resource in one go. It borrows the vassal tribute popup, because
+// the engine knows only its own popup types; data3 says which step this is (the tribute popup leaves it at -1):
+// 1 = choose the resource, 2 = choose how many, 3 = the person who is offered the gift says yes or no.
+// data1 = the other player, data2 = the resource, flags = the number (step 3). Every copy travels as a normal deal message,
+// so all computers in a multiplayer game do the same, and each deal is checked again there.
+
+// how many copies the active player can give this player now
+static int getWW2GiftMax(PlayerTypes eTo, BonusTypes eBonus)
+{
+	const PlayerTypes eMe = GC.getGameINLINE().getActivePlayer();
+	if (eMe == NO_PLAYER || eTo < 0 || eTo >= MAX_CIV_PLAYERS || eBonus < 0 || eBonus >= GC.getNumBonusInfos())
+	{
+		return 0;
+	}
+
+	CvPlayerAI& kMe = GET_PLAYER(eMe);
+	CvPlayerAI& kTo = GET_PLAYER(eTo);
+	if (!kMe.canContact(eTo) || atWar(kMe.getTeam(), kTo.getTeam()))
+	{
+		return 0;
+	}
+
+	const int iHave = kMe.getNumTradeableBonuses(eBonus);
+	if (iHave <= 0)
+	{
+		return 0;
+	}
+
+	TradeData item;
+	setTradeItem(&item, TRADE_RESOURCES, eBonus);
+	if (!kMe.canTradeItem(eTo, item) || kMe.getTradeDenial(eTo, item) != NO_DENIAL)
+	{
+		return 0;
+	}
+
+	if (!kTo.isHuman())
+	{
+		if (!kTo.AI_isWillingToTalk(eMe) || isWW2LifelongEnemies(kMe.getTeam(), kTo.getTeam()))
+		{
+			return 0;
+		}
+		if (kTo.AI_corporationBonusVal(eBonus) <= 0)
+		{
+			return 1; // no corporation there uses it: a second copy is worth nothing to them
+		}
+	}
+
+	return iHave;
+}
+
+bool CvDLLButtonPopup::launchWW2GiftPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	const PlayerTypes eOther = (PlayerTypes)info.getData1();
+	if (eOther < 0 || eOther >= MAX_CIV_PLAYERS || eOther == GC.getGameINLINE().getActivePlayer())
+	{
+		return false;
+	}
+
+	CvPlayer& kOther = GET_PLAYER(eOther);
+	const BonusTypes eBonus = (BonusTypes)info.getData2();
+	CvWString szButton;
+
+	if (info.getData3() == 1)
+	{
+		int iFound = 0;
+		for (int iBonus = 0; iBonus < GC.getNumBonusInfos(); iBonus++)
+		{
+			const int iMax = getWW2GiftMax(eOther, (BonusTypes)iBonus);
+			if (iMax > 0)
+			{
+				if (iFound == 0)
+				{
+					gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_WW2_GIFT_WHAT", kOther.getCivilizationShortDescriptionKey()));
+				}
+				szButton.Format(L"%s (%d)", GC.getBonusInfo((BonusTypes)iBonus).getDescription(), iMax);
+				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szButton, GC.getBonusInfo((BonusTypes)iBonus).getButton(), iBonus + 1, WIDGET_GENERAL, iBonus + 1, -1, true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+				iFound++;
+			}
+		}
+		if (iFound == 0)
+		{
+			gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_WW2_GIFT_NOTHING", kOther.getCivilizationShortDescriptionKey()));
+		}
+	}
+	else if (eBonus < 0 || eBonus >= GC.getNumBonusInfos())
+	{
+		return false;
+	}
+	else if (info.getData3() == 2)
+	{
+		const int iMax = getWW2GiftMax(eOther, eBonus);
+		if (iMax <= 0)
+		{
+			return false;
+		}
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_WW2_GIFT_HOW_MANY", GC.getBonusInfo(eBonus).getTextKeyWide(), kOther.getCivilizationShortDescriptionKey(), iMax));
+		// 1 to 10, then every fifth, and always the whole stock
+		for (int iCount = 1; iCount <= iMax; iCount++)
+		{
+			if (iCount <= 10 || iCount == iMax || (iCount % 5 == 0 && iCount <= 30))
+			{
+				szButton.Format(L"%d", iCount);
+				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szButton, GC.getBonusInfo(eBonus).getButton(), iCount, WIDGET_GENERAL, iCount, -1, true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+			}
+		}
+	}
+	else
+	{
+		gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_WW2_GIFT_OFFER", kOther.getCivilizationShortDescriptionKey(), GC.getBonusInfo(eBonus).getTextKeyWide(), info.getFlags()));
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_WW2_GIFT_ACCEPT"), GC.getBonusInfo(eBonus).getButton(), 1, WIDGET_GENERAL);
+	}
+
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText(info.getData3() == 3 ? "TXT_KEY_WW2_GIFT_REFUSE" : "TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), 0, WIDGET_GENERAL);
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+	return true;
+}
+
+void CvDLLButtonPopup::doWW2GiftPopup(PopupReturn* pPopupReturn, CvPopupInfo &info)
+{
+	const int iClicked = pPopupReturn->getButtonClicked();
+	const PlayerTypes eMe = GC.getGameINLINE().getActivePlayer();
+	const PlayerTypes eOther = (PlayerTypes)info.getData1();
+	if (iClicked <= 0 || eMe == NO_PLAYER || eOther < 0 || eOther >= MAX_CIV_PLAYERS)
+	{
+		return; // never mind
+	}
+
+	if (info.getData3() == 1)
+	{
+		if (iClicked <= GC.getNumBonusInfos())
+		{
+			gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_VASSAL_DEMAND_TRIBUTE, eOther, iClicked - 1, 2), eMe, true);
+		}
+		return;
+	}
+
+	const BonusTypes eBonus = (BonusTypes)info.getData2();
+	if (eBonus < 0 || eBonus >= GC.getNumBonusInfos())
+	{
+		return;
+	}
+
+	const bool bAccepting = (info.getData3() == 3);
+	int iCount = 0;
+	if (bAccepting)
+	{
+		// the giver may have lost or given away some of them since
+		iCount = std::min(info.getFlags(), GET_PLAYER(eOther).getNumTradeableBonuses(eBonus));
+	}
+	else
+	{
+		iCount = std::min(iClicked, getWW2GiftMax(eOther, eBonus));
+	}
+	if (iCount <= 0)
+	{
+		return;
+	}
+
+	if (!bAccepting && GET_PLAYER(eOther).isHuman())
+	{
+		// a person is asked first
+		CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_VASSAL_DEMAND_TRIBUTE, eMe, eBonus, 3, iCount);
+		gDLL->sendPopup(eOther, pInfo);
+		gDLL->getInterfaceIFace()->addMessage(eMe, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_GIFT_ASKED", GET_PLAYER(eOther).getCivilizationShortDescriptionKey(), GC.getBonusInfo(eBonus).getTextKeyWide(), iCount));
+		return;
+	}
+
+	TradeData item;
+	setTradeItem(&item, TRADE_RESOURCES, eBonus);
+	for (int iI = 0; iI < iCount; iI++)
+	{
+		CLinkList<TradeData> ourList;
+		CLinkList<TradeData> theirList;
+		if (bAccepting)
+		{
+			theirList.insertAtEnd(item);
+		}
+		else
+		{
+			ourList.insertAtEnd(item);
+		}
+		gDLL->sendImplementDealMessage(eOther, &ourList, &theirList); // one deal per copy, so each can be ended by itself
+	}
+
+	gDLL->getInterfaceIFace()->addMessage(eMe, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(bAccepting ? "TXT_KEY_WW2_GIFT_RECEIVED" : "TXT_KEY_WW2_GIFT_GIVEN", GET_PLAYER(eOther).getCivilizationShortDescriptionKey(), GC.getBonusInfo(eBonus).getTextKeyWide(), iCount));
 }
 
 bool CvDLLButtonPopup::launchVassalGrantTributePopup(CvPopup* pPopup, CvPopupInfo &info)

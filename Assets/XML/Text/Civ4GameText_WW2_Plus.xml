@@ -2430,4 +2430,92 @@
 		<Italian>The salons of Paris, where writers, painters and thinkers met in private houses, shaped French culture from the 17th century on. The colonial government carried the taste for them to Indochina. The Indochina College of Fine Arts, opened in Hanoi in 1925 by the painter Victor Tardieu, taught a generation of Vietnamese artists to join European painting with lacquer and silk. It worked on through the Japanese occupation until 1945.[PARAGRAPH:2][BOLD]In this scenario[\BOLD][NEWLINE][ICON_BULLET]The French Salon replaces the Observatory for Vichy France. Like it, it costs 150 production, needs a city of size 4, gives +25% research and lets 1 citizen be a Scientist. It also gives 1 free Artist.[NEWLINE][ICON_BULLET]Hanoi has one at the start.[PARAGRAPH:2]Added by Tigranes; the building is France's own in Beyond the Sword.</Italian>
 		<Spanish>The salons of Paris, where writers, painters and thinkers met in private houses, shaped French culture from the 17th century on. The colonial government carried the taste for them to Indochina. The Indochina College of Fine Arts, opened in Hanoi in 1925 by the painter Victor Tardieu, taught a generation of Vietnamese artists to join European painting with lacquer and silk. It worked on through the Japanese occupation until 1945.[PARAGRAPH:2][BOLD]In this scenario[\BOLD][NEWLINE][ICON_BULLET]The French Salon replaces the Observatory for Vichy France. Like it, it costs 150 production, needs a city of size 4, gives +25% research and lets 1 citizen be a Scientist. It also gives 1 free Artist.[NEWLINE][ICON_BULLET]Hanoi has one at the start.[PARAGRAPH:2]Added by Tigranes; the building is France's own in Beyond the Sword.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_WHAT</Tag>
+		<English>What shall we give to %s1? The number is how many copies they can take. Each copy is a lasting gift, one deal each.</English>
+		<French>What shall we give to %s1? The number is how many copies they can take. Each copy is a lasting gift, one deal each.</French>
+		<German>What shall we give to %s1? The number is how many copies they can take. Each copy is a lasting gift, one deal each.</German>
+		<Italian>What shall we give to %s1? The number is how many copies they can take. Each copy is a lasting gift, one deal each.</Italian>
+		<Spanish>What shall we give to %s1? The number is how many copies they can take. Each copy is a lasting gift, one deal each.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_NOTHING</Tag>
+		<English>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</English>
+		<French>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</French>
+		<German>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</German>
+		<Italian>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</Italian>
+		<Spanish>There is nothing we can give to %s1 now: no spare resource, no trade route, or no use for it there.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_HOW_MANY</Tag>
+		<English>How many copies of %s1 shall we give to %s2? We can give %d3.</English>
+		<French>How many copies of %s1 shall we give to %s2? We can give %d3.</French>
+		<German>How many copies of %s1 shall we give to %s2? We can give %d3.</German>
+		<Italian>How many copies of %s1 shall we give to %s2? We can give %d3.</Italian>
+		<Spanish>How many copies of %s1 shall we give to %s2? We can give %d3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_OFFER</Tag>
+		<English>%s1 offers us a gift. Resource: %s2. Copies: %d3.</English>
+		<French>%s1 offers us a gift. Resource: %s2. Copies: %d3.</French>
+		<German>%s1 offers us a gift. Resource: %s2. Copies: %d3.</German>
+		<Italian>%s1 offers us a gift. Resource: %s2. Copies: %d3.</Italian>
+		<Spanish>%s1 offers us a gift. Resource: %s2. Copies: %d3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_ACCEPT</Tag>
+		<English>We accept the gift.</English>
+		<French>We accept the gift.</French>
+		<German>We accept the gift.</German>
+		<Italian>We accept the gift.</Italian>
+		<Spanish>We accept the gift.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_REFUSE</Tag>
+		<English>No, thank you.</English>
+		<French>No, thank you.</French>
+		<German>No, thank you.</German>
+		<Italian>No, thank you.</Italian>
+		<Spanish>No, thank you.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_ASKED</Tag>
+		<English>%s1 has been offered our gift: %d3 x %s2. It starts when they accept.</English>
+		<French>%s1 has been offered our gift: %d3 x %s2. It starts when they accept.</French>
+		<German>%s1 has been offered our gift: %d3 x %s2. It starts when they accept.</German>
+		<Italian>%s1 has been offered our gift: %d3 x %s2. It starts when they accept.</Italian>
+		<Spanish>%s1 has been offered our gift: %d3 x %s2. It starts when they accept.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_GIVEN</Tag>
+		<English>Our gift to %s1: %d3 x %s2.</English>
+		<French>Our gift to %s1: %d3 x %s2.</French>
+		<German>Our gift to %s1: %d3 x %s2.</German>
+		<Italian>Our gift to %s1: %d3 x %s2.</Italian>
+		<Spanish>Our gift to %s1: %d3 x %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_RECEIVED</Tag>
+		<English>Gift from %s1 accepted: %d3 x %s2.</English>
+		<French>Gift from %s1 accepted: %d3 x %s2.</French>
+		<German>Gift from %s1 accepted: %d3 x %s2.</German>
+		<Italian>Gift from %s1 accepted: %d3 x %s2.</Italian>
+		<Spanish>Gift from %s1 accepted: %d3 x %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_HELP_AI</Tag>
+		<English>Shift+Click to gift several copies of a resource</English>
+		<French>Shift+Click to gift several copies of a resource</French>
+		<German>Shift+Click to gift several copies of a resource</German>
+		<Italian>Shift+Click to gift several copies of a resource</Italian>
+		<Spanish>Shift+Click to gift several copies of a resource</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GIFT_HELP_HUMAN</Tag>
+		<English>Ctrl+Shift+Click to gift several copies of a resource</English>
+		<French>Ctrl+Shift+Click to gift several copies of a resource</French>
+		<German>Ctrl+Shift+Click to gift several copies of a resource</German>
+		<Italian>Ctrl+Shift+Click to gift several copies of a resource</Italian>
+		<Spanish>Ctrl+Shift+Click to gift several copies of a resource</Spanish>
+	</TEXT>
 </Civ4GameText>
