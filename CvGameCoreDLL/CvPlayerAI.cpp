@@ -4927,8 +4927,10 @@ void CvPlayerAI::AI_chooseResearch()
 	// went for Strategic Bombing while the US went for Fission: both came later, Fission on turn 109 instead of 97.)
 	if (getCurrentResearch() == NO_TECH && (AI_isWW2NuclearProgram() || AI_isWW2BomberTechHelper()) && GC.getDefineINT("WW2_AI_NUCLEAR_BEELINE") > 0)
 	{
-		const char* aszGoals[3] = {"TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_STRATEGIC_BOMBING"};
-		for (int iG = 0; iG < 3 && getCurrentResearch() == NO_TECH; iG++)
+		// Build 34 (Tigran, 26 Dec 2026, "Add both as fixes"): Aerial Mining comes fourth. In the 25 Dec 2026 game the Allies
+		// researched it only on turn 180 and dropped their first mines on turn 182; pushResearch adds Advanced Hull Construction.
+		const char* aszGoals[4] = {"TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_STRATEGIC_BOMBING", "TECH_WW2_AERIAL_MINING"};
+		for (int iG = 0; iG < 4 && getCurrentResearch() == NO_TECH; iG++)
 		{
 			TechTypes eGoal = (TechTypes)GC.getInfoTypeForString(aszGoals[iG], true);
 			if (eGoal == NO_TECH || GET_TEAM(getTeam()).isHasTech(eGoal) || !canEverResearch(eGoal))
