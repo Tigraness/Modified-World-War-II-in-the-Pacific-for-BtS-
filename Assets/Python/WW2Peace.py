@@ -10,8 +10,11 @@
 ## shipyards bury Japan. EVENTTRIGGER_AMERICA_SUES_FOR_PEACE is offered to America (player 1), once a game, at its turn,
 ## while every line of peaceChecks passes:
 ##   turn 60 (Early July 1943) or earlier; nobody has won; America has not refused before; Japan's side (Japan, Siam,
-##   Vichy France while it is Japan's vassal) holds Chungking, Calcutta, Batavia, Singapore and Manila; America has 2 or
-##   fewer fleet carriers (light carriers and Naval Air Stations do not count).
+##   Vichy France while it is Japan's vassal) holds Chungking, Calcutta, Batavia, Singapore and Manila; America has 5 or
+##   fewer carriers and battleships (the surrender's own fleet check, same classes and limit; light carriers and Naval Air
+##   Stations do not count); America cannot build the bomb yet (Tigran, 26 Dec 2026: "no American nukes (project is not
+##   yet available to build). She would not surrender with them"): its team has neither Atomic Bomb Design nor the
+##   Manhattan Project, and the USA and Britain have built no atomic bomb.
 ## Accept (EVENT_AMERICA_PEACE_1): the President sues for peace. Every nation at war with Japan's side makes peace, and
 ##   Japan wins by Domination (setWinner(Japan's team, VICTORY_DOMINATION)); the DLL shows the vanilla conquest movie
 ##   for a Japanese win. Nothing of the Allied victory runs: no vassal, no MacArthur in Tokyo, no battleship.
@@ -26,8 +29,8 @@
 ## AI odds as for Japan: the AI picks by a dice roll, 0-999 for peace against 0-99 for the coup (about 1 in 20 refuses).
 ## An autorun with -AmericaRefuses (americarefuses=1) closes the peace to the AI America.
 ##
-## Cost: until turn 60, at the start of America's turn, a script-data lookup, then the turn and 5 plots; America's units
-## are looped over only once all five cities are Japanese. After turn 60 one integer compare. The city loop runs once, on
+## Cost: until turn 60, at the start of America's turn, a script-data lookup, then the turn, 5 plots and the bomb lookups;
+## America's units are looped over only once everything else has passed. After turn 60 one integer compare. The city loop runs once, on
 ## refusal. No loop can run on: every loop is over a fixed list of cities or units.
 
 from CvPythonExtensions import *
@@ -51,9 +54,12 @@ TAG_MAC_LOST = "<WW2_MAC_LOST=" # the DLL's mark that MacArthur is dead (CvGameC
 
 PEACE_TURN = 60 # Early July 1943 (Jan 1943 = T48, Jan 1944 = T72): "before American shipyards bury Japan"
 PEACE_CITIES = ((34, 72, "Chungking"), (17, 63, "Calcutta"), (35, 36, "Batavia"), (34, 43, "Singapore"), (49, 55, "Manila"))
-PEACE_CARRIER_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER")
-PEACE_NOT_CARRIERS = ("UNIT_CARRIER",) # Naval Air Stations share UNITCLASS_CARRIER but are bases
-PEACE_MAX_CARRIERS = 2
+# Tigran, 26 Dec 2026: "Make mirror condition about American BB and fleet CV count": the surrender's own classes and limit
+PEACE_SHIP_CLASSES = WW2Surrender.SURRENDER_SHIP_CLASSES # fleet carriers and battleships
+PEACE_NOT_SHIPS = WW2Surrender.SURRENDER_NOT_SHIPS # Naval Air Stations
+PEACE_MAX_SHIPS = WW2Surrender.SURRENDER_MAX_SHIPS # 5
+BOMB_TECH = "TECH_ATOMIC_BOMB_DESIGN" # what lets a team build the Manhattan Project
+BOMB_PROJECT = "PROJECT_MANHATTAN_PROJECT"
 
 # Mirror of WW2Surrender.bAIMustRefuse: set by an autorun with -AmericaRefuses, cleared at every start or load
 bAIMustRefuse = False
@@ -69,13 +75,13 @@ def hasSuedForPeace():
 	return WW2Surrender.getTag(TAG_PEACE) >= 0
 
 
-def fleetCarriers():
-	'America\'s fleet carriers as a list of units, without light carriers and Naval Air Stations'
+def bigShips():
+	'America\'s fleet carriers and battleships as a list of units, without Naval Air Stations (the surrender\'s rule)'
 	lClasses = []
-	for szClass in PEACE_CARRIER_CLASSES:
+	for szClass in PEACE_SHIP_CLASSES:
 		lClasses.append(gc.getInfoTypeForString(szClass))
 	lNot = []
-	for szUnit in PEACE_NOT_CARRIERS:
+	for szUnit in PEACE_NOT_SHIPS:
 		lNot.append(gc.getInfoTypeForString(szUnit))
 	lShips = []
 	pUS = gc.getPlayer(AMERICA)
@@ -85,6 +91,18 @@ def fleetCarriers():
 			lShips.append(pUnit)
 		(pUnit, iIter) = pUS.nextUnit(iIter, False)
 	return lShips
+
+def bombBlocked():
+	'''(passed, detail): America's team has neither Atomic Bomb Design nor the Manhattan Project, and the USA and Britain have
+	built no atomic bomb (counted as the surrender counts them: alive, built, or our own counter)'''
+	pTeam = gc.getTeam(gc.getPlayer(AMERICA).getTeam())
+	iTech = gc.getInfoTypeForString(BOMB_TECH)
+	iProject = gc.getInfoTypeForString(BOMB_PROJECT)
+	bTech = iTech >= 0 and pTeam.isHasTech(iTech)
+	bProject = iProject >= 0 and pTeam.getProjectCount(iProject) > 0
+	iBombs = WW2Surrender.countAtomicBombs()
+	szDetail = "Atomic Bomb Design %d, Manhattan Project %d, atomic bombs %d" % (bTech, bProject, iBombs)
+	return (not bTech and not bProject and iBombs == 0, szDetail)
 
 def peaceChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for America Sues for Peace; with bStopAtFail it stops at the first failed condition
@@ -126,8 +144,12 @@ def peaceChecks(bStopAtFail):
 		lChecks.append(("%s (%d,%d) held by Japan's side" % (szName, iX, iY), iOwner in tJapaneseSide, szDetail))
 		if bStopAtFail and not lChecks[-1][1]:
 			return lChecks
-	iShips = len(fleetCarriers())
-	lChecks.append(("America has %d or fewer fleet carriers" % PEACE_MAX_CARRIERS, iShips <= PEACE_MAX_CARRIERS, "%d (classes %s)" % (iShips, ", ".join(PEACE_CARRIER_CLASSES))))
+	(bBomb, szBomb) = bombBlocked()
+	lChecks.append(("America cannot build the bomb yet", bBomb, szBomb))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
+	iShips = len(bigShips())
+	lChecks.append(("America has %d or fewer carriers and battleships" % PEACE_MAX_SHIPS, iShips <= PEACE_MAX_SHIPS, "%d (classes %s)" % (iShips, ", ".join(PEACE_SHIP_CLASSES))))
 	return lChecks
 
 def canSueForPeace():
@@ -137,7 +159,7 @@ def canSueForPeace():
 	return True
 
 def why():
-	'Console: prints each condition of America Sues for Peace with PASS or FAIL, and the carriers that count'
+	'Console: prints each condition of America Sues for Peace with PASS or FAIL, and the ships that count'
 	lLines = []
 	for (szName, bPass, szDetail) in peaceChecks(False):
 		if bPass:
@@ -147,7 +169,7 @@ def why():
 		lLines.append("%s  %s: %s" % (szResult, szName, szDetail))
 	pUS = gc.getPlayer(AMERICA)
 	if pUS.isAlive():
-		for pUnit in fleetCarriers():
+		for pUnit in bigShips():
 			lLines.append("      counts: %s (%s) at %d,%d" % (pUnit.getName(), gc.getUnitClassInfo(pUnit.getUnitClassType()).getDescription(), pUnit.getX(), pUnit.getY()))
 	lFired = []
 	for szEvent in ("EVENT_AMERICA_PEACE_1", "EVENT_AMERICA_PEACE_2"):

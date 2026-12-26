@@ -48,8 +48,9 @@ Japan has lost a city to the USSR (build 32: any city, once is enough, even if i
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
 
 **America Sues for Peace conditions** (build 34, `WW2Peace.py`; `import WW2Peace as P; P.why()` in the console):
-T60 (Early July 1943) or earlier; Japan's side holds Chungking, Calcutta, Batavia, Singapore and Manila; America has at most 2
-fleet carriers (UNITCLASS_CARRIER, _2, MODERN_CARRIER; light carriers and Naval Air Stations don't count); nobody has won;
+T60 (Early July 1943) or earlier; Japan's side holds Chungking, Calcutta, Batavia, Singapore and Manila; America has at most 5
+carriers and battleships (the surrender's own classes and limit; light carriers and Naval Air Stations don't count);
+America's team has no TECH_ATOMIC_BOMB_DESIGN and no Manhattan Project, and the USA and Britain built no atomic bomb; nobody has won;
 America has not refused before. Refusing: MacArthur to the US capital (brought back if dead; the DLL's `<WW2_MAC_LOST=>` tag
 is removed), 12 turns of US anarchy (`<WW2_US_COUP_LEFT=>`), then the Caesar Regime (`<WW2_CAESAR_REGIME>`): hidden
 BUILDING_CAESAR_REGIME (gold -50%, research -25%) in every US city and BUILDING_MARTIAL_LAW (-3 happiness, +25% military

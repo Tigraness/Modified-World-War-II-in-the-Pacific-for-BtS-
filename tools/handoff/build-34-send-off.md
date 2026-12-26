@@ -99,7 +99,8 @@ if all other createria met. COme up with some cheaky text" and "also find a suit
   CvRandomEventInterface.PY (canTriggerAmericaPeace, canDoAmericaPeace, applyAmericaPeace, applyAmericaCoup, help texts),
   hooks in CvWWIIEventManager (begin/end player turn, golden age, city acquired, americarefuses=1, flag reset on start/load).
   Conditions: T<=60; Japan's side holds Chungking (34,72), Calcutta (17,63), Batavia (35,36), Singapore (34,43), Manila (49,55);
-  America <= 2 fleet carriers (CARRIER/_2/MODERN_CARRIER classes, UNIT_CARRIER excluded, light carriers excluded); nobody won;
+  America <= 5 carriers and battleships (WW2Surrender's SURRENDER_SHIP_CLASSES/NOT_SHIPS/MAX_SHIPS, Tigran's "mirror" ask);
+  America's team has no Atomic Bomb Design and no Manhattan Project, and the USA and Britain built no bomb (Tigran: "no American nukes"); nobody won;
   no earlier refusal. Console: import WW2Peace as P; P.why().
   Accept: peace for Japan's team and its vassals with everybody, setWinner(Japan's team, VICTORY_DOMINATION). Tag <WW2_US_SUED_FOR_PEACE=t>.
   Refuse: MacArthur to the US capital (San Francisco on this map), or a new UNIT_MACARTHUR there if dead, with <WW2_MAC_LOST=>
@@ -117,7 +118,7 @@ if all other createria met. COme up with some cheaky text" and "also find a suit
   his second death shows the message but maybe not the death event's popup (the trigger may count as fired).
 
 ## Check first in the game
-0. America Sues for Peace: in Worldbuilder give Japan the five cities before T60 and sink US carriers to 2, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
+0. America Sues for Peace: in Worldbuilder give Japan the five cities before T60 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
 1. A new game loads (new unit types, new DLL). Then the build 33 list in build-33-send-off.md.
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
 3. French units' art: Legion textures, Panhard size, Toucan size next to the B-24 and its three propellers.
