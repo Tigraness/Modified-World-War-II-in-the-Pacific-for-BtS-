@@ -64,6 +64,11 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
 - (after this note's first version) Great Leader model: the Marxist Political Theorist from the RFC Dawn of Civilization
   Cross Overhaul mod for every nation but India (Art/Units/Marxist_Leader, branch fedora-art merged; art entry
   ART_DEF_UNIT_PROPHET; spy_128.dds copied in from the 1939 mod; credits in Readme.txt and the Pedia).
+- Build 34 patches thread: fedora Great Leader (a319502 art, then the switch commit after it; Tigran: "Switch to the fedora").
+  Art/Units/Great_Leader_Fedora: the Marxist NIF with only the 38 hat vertices (353-390) moved into a fedora (skin, UVs,
+  animations untouched) and Diplomat_256.dds with only the hat (charcoal felt, black band), moustache (salt-and-pepper) and
+  glasses (dark frames) blocks re-encoded. ART_DEF_UNIT_PROPHET points there; Art/Units/Marxist_Leader is the fallback
+  (switch the two paths back). Previews: /mnt/project-files/pacific-war-mod/art/great-leader-fedora/.
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
 ## Check first in the game
@@ -71,18 +76,11 @@ autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
 3. French units' art: Legion textures, Panhard size, Toucan size next to the B-24 and its three propellers.
 4. A French or Thai Great Leader: its button picture, and the button grayed with no enemy city of a nation with manpower.
-5. The Great Leader model (Marxist Political Theorist) in the field: textures not pink, animations play.
+5. The Great Leader model (fedora version) in the field: textures not pink, animations play, hat sits right on the head.
 6. A nuked city after workers clear the fallout: the signs stay.
 7. Mines: WW2_Mines.log shows "leave"/"detach" lines and earlier Allied air mining (Aerial Mining research after Strategic Bombing).
 
 ## Still open
-- Great Leader model, fedora version: MADE, waiting for Tigran's yes (Build 34 patches thread, a319502). New folder
-  Assets/Art/Units/Great_Leader_Fedora: the Marxist NIF with only the 38 hat vertices (353-390) moved into a fedora (lower
-  creased crown, pinched front, wider brim, front down, back up; skin, UVs and animations untouched) and Diplomat_256.dds
-  with only the hat (charcoal felt, black band), moustache (salt-and-pepper) and glasses (dark frames) blocks re-encoded.
-  Not wired in: on his yes, point ART_DEF_UNIT_PROPHET's NIF and SHADERNIF at
-  Art/Units/Great_Leader_Fedora/Great_Leader_Fedora_FX.nif. Art/Units/Marxist_Leader is the fallback.
-  Previews: /mnt/project-files/pacific-war-mod/art/great-leader-fedora/great-leader-fedora-preview.png (software renders).
 - Risk: a computer fleet whose orders end on a mined tile may sail back in (paths only avoid passing through minefields).
 
 ## Open bugs
