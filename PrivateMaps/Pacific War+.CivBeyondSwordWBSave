@@ -22864,7 +22864,6 @@ BeginPlot
 		CityName=Darvi
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_FORGE
@@ -24333,7 +24332,6 @@ BeginPlot
 		CityName=Phuket
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_KHMER_BARAY
 		BuildingType=BUILDING_HOSPITAL
@@ -26684,7 +26682,6 @@ BeginPlot
 		CityName=Noyon
 		CityPopulation=4
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -27745,7 +27742,6 @@ BeginPlot
 		CityName=Kirensk
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_FORGE
 		BuildingType=BUILDING_OBELISK
@@ -38353,7 +38349,6 @@ BeginPlot
 		CityName=Sibu
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_LIGHTHOUSE
 		BuildingType=BUILDING_HARBOR
@@ -53982,7 +53977,6 @@ BeginPlot
 		CityName=Ternate
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HARBOR
@@ -63996,7 +63990,6 @@ BeginPlot
 		CityName=Merauke
 		CityPopulation=4
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_HARBOR
@@ -65198,7 +65191,6 @@ BeginPlot
 		CityName=IWO JIMA
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -67746,7 +67738,6 @@ BeginPlot
 		CityName=Guam
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_AIRPORT
 		BuildingType=BUILDING_COURTHOUSE
@@ -67986,7 +67977,6 @@ BeginPlot
 		CityName=Kushiro
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_HOSPITAL
@@ -71520,7 +71510,6 @@ BeginPlot
 		CityName=Magadan
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_FORGE
@@ -75549,7 +75538,6 @@ BeginPlot
 		CityName=Paramushiro
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -80195,7 +80183,6 @@ BeginPlot
 		CityName=GUADALCANAL
 		CityPopulation=2
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
@@ -87994,7 +87981,6 @@ BeginPlot
 		CityName=Attu
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -88383,7 +88369,6 @@ BeginPlot
 		CityName=Tarawa
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_AIRPORT
 		BuildingType=BUILDING_COURTHOUSE
@@ -90961,7 +90946,6 @@ BeginPlot
 		CityName=Kiska
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_HARBOR
 		BuildingType=BUILDING_CUSTOM_HOUSE
 		BuildingType=BUILDING_AIRPORT
@@ -104022,7 +104006,6 @@ BeginPlot
 		CityName=Bethel
 		CityPopulation=1
 		ProductionProcess=PROCESS_WEALTH
-		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_AIRPORT
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BROADCAST_TOWER
