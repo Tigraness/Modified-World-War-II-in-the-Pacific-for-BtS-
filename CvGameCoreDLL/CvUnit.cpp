@@ -54,6 +54,61 @@ static bool hasWW2Surprise(const CvUnit* pUnit)
 	return (eSurprise != NO_PROMOTION && pUnit->isHasPromotion(eSurprise));
 }
 
+// WWII in the Pacific+ (build 34; Tigran, 26 Dec 2026: "the main problem is that America does not know how to capitalize
+// on the intel from Magic. They might waste surprise promotion against some stupid targets. Perhaps AI USA should keep
+// surprise for the designated planes until they attempt to attack ANY carrier (regardless of outcome)"). True when this
+// plane of the computer United States still has Surprise (from Magic) and pTarget holds no enemy carrier: it then makes
+// no air strike or bombing mission there. Its Surprise goes after its first strike on a tile with a carrier, as for any
+// plane. When the enemy has no carriers left anywhere, the hold ends. Cost: nothing for planes without Surprise; else one
+// pass over the units of one tile and, only if none is a carrier, a count over the players.
+static bool isWW2SurpriseHeldFor(const CvUnit* pUnit, const CvPlot* pTarget)
+{
+	if (pTarget == NULL || !hasWW2Surprise(pUnit) || !GET_PLAYER(pUnit->getOwnerINLINE()).AI_isWW2America())
+	{
+		return false;
+	}
+	static int aiCarrier[4] = {-2, -2, -2, -2};
+	if (aiCarrier[0] == -2)
+	{
+		const char* aszClass[4] = {"UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER", "UNITCLASS_LIGHT_CARRIER"};
+		for (int iI = 0; iI < 4; iI++)
+		{
+			aiCarrier[iI] = GC.getInfoTypeForString(aszClass[iI], true);
+		}
+	}
+	CLLNode<IDInfo>* pUnitNode = pTarget->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		const CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pTarget->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && atWar(pLoopUnit->getTeam(), pUnit->getTeam()))
+		{
+			for (int iI = 0; iI < 4; iI++)
+			{
+				if (aiCarrier[iI] >= 0 && pLoopUnit->getUnitClassType() == (UnitClassTypes)aiCarrier[iI])
+				{
+					return false;
+				}
+			}
+		}
+	}
+	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kEnemy.isAlive() && atWar(kEnemy.getTeam(), pUnit->getTeam()))
+		{
+			for (int iI = 0; iI < 4; iI++)
+			{
+				if (aiCarrier[iI] >= 0 && kEnemy.getUnitClassCount((UnitClassTypes)aiCarrier[iI]) > 0)
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
 // WWII in the Pacific+ (Tigranes, build 20): Surprise is for the first strike only. Called right after an air
 // strike or an air bombing mission has been carried out (the strike's own rolls have already used Surprise).
 // A plane shot down on the way is skipped. Cost: one promotion check per strike.
@@ -5371,6 +5426,10 @@ bool CvUnit::canAirBomb(const CvPlot* pPlot) const
 
 bool CvUnit::canAirBombAt(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvCity* pCity;
 	CvPlot* pTargetPlot;
 
@@ -13983,6 +14042,11 @@ bool CvUnit::canAirStrike(const CvPlot* pPlot) const
 		return false;
 	}
 
+	if (isWW2SurpriseHeldFor(this, pPlot)) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
+
 	if (airStrikeTarget(pPlot) == NULL)
 	{
 		return false;
@@ -14984,6 +15048,10 @@ bool CvUnit::canAirBomb1(const CvPlot* pPlot) const
 
 bool CvUnit::canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvCity* pCity;
 	CvPlot* pTargetPlot;
 
@@ -15316,6 +15384,10 @@ bool CvUnit::canAirBomb2(const CvPlot* pPlot) const
 
 bool CvUnit::canAirBomb2At(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvCity* pCity;
 	CvPlot* pTargetPlot;
 	if (!canAirBomb2(pPlot))
@@ -15494,6 +15566,10 @@ bool CvUnit::canAirBomb3(const CvPlot* pPlot) const
 // WWII in the Pacific+: any visible enemy city in range is a target (DCM 2.6 needed a factory in the city).
 bool CvUnit::canAirBomb3At(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvPlot* pTargetPlot;
 	if (!canAirBomb3(pPlot))
 	{
@@ -15702,6 +15778,10 @@ bool CvUnit::canAirBomb4(const CvPlot* pPlot) const
 
 bool CvUnit::canAirBomb4At(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvCity* pCity;
 	CvPlot* pTargetPlot;
 	CvUnit* pLoopUnit;
@@ -16425,6 +16505,10 @@ bool CvUnit::canAirBomb5(const CvPlot* pPlot) const
 }
 bool CvUnit::canAirBomb5At(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvCity* pCity;
 	CvPlot* pTargetPlot;
 	if (!canAirBomb5(pPlot))
@@ -16575,6 +16659,10 @@ bool CvUnit::canAirBomb6(const CvPlot* pPlot) const
 }
 bool CvUnit::canAirBomb6At(const CvPlot* pPlot, int iX, int iY) const
 {
+	if (isWW2SurpriseHeldFor(this, GC.getMapINLINE().plotINLINE(iX, iY))) // build 34: AI America keeps Magic's Surprise for carriers
+	{
+		return false;
+	}
 	CvCity* pCity;
 	CvPlot* pTargetPlot;
 	CvUnit* pLoopUnit;
