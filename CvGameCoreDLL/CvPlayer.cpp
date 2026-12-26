@@ -4140,14 +4140,13 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 	case TRADE_OPEN_BORDERS:
 		if (getTeam() != GET_PLAYER(eWhoTo).getTeam())
 		{
-			// build 32 (Tigran, 23 Dec 2026: "Enforce closed borders between Thailand and Japan"; "its possible to close borders
-			// with a vassal and still move forces there, but vassal can't cross Masters borders"): no open borders between a
-			// vassal and its master, nor between two vassals of one master (Siam and Vichy France)
+			// build 32 forbade open borders between a vassal and its master too. Build 33 (Tigran, 25 Dec 2026: "enable
+			// possibility to open borders with vassals, because otherwise there is no trade roads with them") allows that again:
+			// trade routes need open borders. Two vassals of one master (Siam and Vichy France) still cannot sign them
 			{
 				CvTeam& kOurTeam = GET_TEAM(getTeam());
-				TeamTypes eTheirTeam = GET_PLAYER(eWhoTo).getTeam();
-				CvTeam& kTheirTeam = GET_TEAM(eTheirTeam);
-				bool bVassals = kOurTeam.isVassal(eTheirTeam) || kTheirTeam.isVassal(getTeam());
+				CvTeam& kTheirTeam = GET_TEAM(GET_PLAYER(eWhoTo).getTeam());
+				bool bVassals = false;
 				for (int iMaster = 0; !bVassals && iMaster < MAX_CIV_TEAMS; iMaster++)
 				{
 					bVassals = kOurTeam.isVassal((TeamTypes)iMaster) && kTheirTeam.isVassal((TeamTypes)iMaster);

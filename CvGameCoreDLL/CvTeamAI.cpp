@@ -2244,7 +2244,8 @@ DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 		return NO_DENIAL;
 	}
 
-	if (isVassal(eTeam))
+	// build 33: a computer master never refuses its own vassal either (trade routes with Siam and Vichy France)
+	if (isVassal(eTeam) || GET_TEAM(eTeam).isVassal(getID()))
 	{
 		return NO_DENIAL;
 	}
