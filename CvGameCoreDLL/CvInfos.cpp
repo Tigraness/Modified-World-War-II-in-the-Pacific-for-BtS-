@@ -10017,6 +10017,13 @@ bool CvVictoryInfo::isPermanent() const
 
 const char* CvVictoryInfo::getMovie() const
 {
+	// build 34 (Tigran, 26 Dec 2026): an Allied win plays the Pacific War+ movie (Hirohito's broadcast), a Japanese win the
+	// vanilla conquest movie, for each of the three victories. Read only when a victory movie starts (showEndGameSequence and
+	// the victory movie screen), so this costs nothing during play
+	if (!m_szMovie.empty() && GC.getGameINLINE().isWW2JapaneseWinner())
+	{
+		return "ART_DEF_MOVIE_VICTORY_CONQUEST";
+	}
 	return m_szMovie;
 }
 

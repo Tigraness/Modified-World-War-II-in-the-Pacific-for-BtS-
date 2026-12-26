@@ -247,6 +247,7 @@ public:
 	void ww2LogObjectives();	// WW2 build 21: Logs/WW2_Objectives.log, owner of each victory city once per turn
 	void ww2LogStalinAttitudes();	// WW2 build 30: Logs/WW2_Diplomacy.log, Stalin's attitude changes once per turn
 	bool isWW2FortStarving(const CvPlot* pPlot) const;	// WW2 build 27: a cut-off Fort whose grace turns are over
+	bool isWW2JapaneseWinner() const;	// WW2 build 34: Japan won (Conquest, Domination or Time); picks the victory movie
 	int getWW2FortTurnsCutOff(const CvPlot* pPlot) const;	// WW2 build 27
 	void doWW2FortSupply();	// WW2 build 27: the supply rule for Forts, once a game turn
 	void doWW2ChinaOil();	// WW2 build 27: an AI ally gives Nationalist China 1 Oil when it has none

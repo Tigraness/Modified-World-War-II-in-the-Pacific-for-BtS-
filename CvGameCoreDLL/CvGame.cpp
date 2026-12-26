@@ -8307,6 +8307,15 @@ int CvGame::getWW2FortTurnsCutOff(const CvPlot* pPlot) const
 	return it->second % 65536;
 }
 
+// build 34 (Tigran, 26 Dec 2026: "if Japan or Thailand happen to win we can use the vanila conquest movie for all 3 cases"):
+// the mod has three victories, Conquest (all 20 victory cities), Domination (the Japanese surrender event, an Allied win) and
+// Time (a tally at the last turn, a tie going to Japan). Siam's and Vichy France's victory cities count for Japan, so on
+// the Japanese side only Japan's team can be the winner. Used by CvVictoryInfo::getMovie and showEndGameSequence
+bool CvGame::isWW2JapaneseWinner() const
+{
+	return getWinner() != NO_TEAM && getWinner() == GET_PLAYER((PlayerTypes)0).getTeam();
+}
+
 bool CvGame::isWW2FortStarving(const CvPlot* pPlot) const
 {
 	return getWW2FortTurnsCutOff(pPlot) > std::max(0, ww2FortDefine("WW2_SUPPLY_GRACE_TURNS", 2));
@@ -8608,7 +8617,15 @@ void CvGame::showEndGameSequence()
 				player.addPopup(pInfo);
 			}
 
-			if (getWinner() == player.getTeam())
+			// build 34: a Japanese win is a win for its whole side, so a human Siam, or Vichy France while it is a vassal, sees
+			// the victory movie too (the vanilla conquest movie, CvVictoryInfo::getMovie)
+			static int s_iSiam = -2;
+			if (s_iSiam == -2)
+			{
+				s_iSiam = GC.getInfoTypeForString("CIVILIZATION_KHMER", true);
+			}
+			bool bWW2JapaneseSide = isWW2JapaneseWinner() && ((s_iSiam >= 0 && player.getCivilizationType() == (CivilizationTypes)s_iSiam) || player.isWW2VichyVassal());
+			if (getWinner() == player.getTeam() || bWW2JapaneseSide)
 			{
 				if (!CvString(GC.getVictoryInfo(getVictory()).getMovie()).empty())
 				{
