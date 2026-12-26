@@ -1,7 +1,7 @@
 # Build 34 send-off (started 26 Dec 2026)
 
 Branch `build-34`, made in the cloud from `build-33` at e121f18 (frozen). Tigran pulls with TortoiseGit and plays.
-DLL in the build: sha1 39bee4e20fc9c84aa5a7d34fabf3ff98f58c0310 (built in the cloud, 0 errors, 19f11fa).
+DLL in the build: sha1 d955b15aa9f93eb753d5005b905be5820411030e (built in the cloud, 0 errors, 3c048d9).
 The build 33 DLL it replaces was f5fb8869268e5e339c2cd1d1b173e5b148025fe1 (checked before work started).
 **Nothing in build 34 has been tested in the game.** Build 33 has not been played yet either, so its "Check first in the
 game" list in build-33-send-off.md still stands.
@@ -68,6 +68,14 @@ Two fixes from the 25 Dec game's mine log (Tigran: "Add both as fixes"), DLL 19f
   AI_ww2DetachSweeper; "leave" and "detach" lines in WW2_Mines.log, counted by summarize_logs.py). Risk: a fleet whose
   orders end on the mined tile may sail back in; AI paths only avoid passing through minefields.
 - Aerial Mining is the 4th goal of the AI US research beeline (was researched on T180, first drops T182).
+Patches of 26 Dec evening (his message: Thai/Tibet/France Great Leader art, manpower rule, New Caledonia, Bora Bora oil, Bright Moon text):
+- 66cd086 the Encourage Emigration button of French and Thai Great Leaders shows the unit's own button (was the stock Great
+  Prophet from CIV4MissionInfos); the mission button is now GreatLeader.dds. Tibet is barbarian, has no Great Leaders.
+  The Great Leader model (stock GreatProphet.nif) is the same for every nation but India; not changed.
+- 8c396b7 removers take only the owner's own nation's manpower; the action shows grayed while no city qualifies (all GLs).
+- 2914ee5 hill (91,22) next to Noumea: no jungle, Iron, Mine, Road. autorun-db map tables rerun.
+- f2017af Oil on the Bora Bora city tile after the break if France or an Ally holds it; event text "In Hanoi the French flag
+  still flies, but for how long?".
 Tigran's answers, 26 Dec: the Wallis Garrison stays a Garrison '41 ("keep it garrison I", as built); France does not join
 the Allied team ("they were treated more like China barely making to VJ ceremony"), so nothing changed for either.
 **Check in the game:** the three French units' art (Legion textures, Panhard size, Toucan size and propellers), and a
