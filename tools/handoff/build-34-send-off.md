@@ -80,6 +80,13 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
   Preview: /mnt/project-files/pacific-war-mod/art/french-tanks/french-tanks-preview.png. Check in game: art, size, animations.
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
+## Victory movie (open, waits on the PC)
+- tools/movie/PacificWarPlus_Victory.mp4 (aaf60a0): kiwitt's Road to War intro with "Pacific War+" and the Hirohito quote,
+  31.4 s. Civ4 needs Bink 1; www.radgametools.com is blocked from the cloud, so RAD Video Tools must run on the PC.
+- Branch victory-movie (draft PR #86 into build-34): all seven victory types point at ART_DEF_MOVIE_VICTORY_PACIFIC_WAR_PLUS.
+  Merge only with the .bik and the copied stock CIV4ArtDefines_Movie.xml plus the new entry (tools/movie/README.md).
+- Quote text: Tigran's words, with "to do damage" (his message read "to damage"; the rescript has "to do").
+
 ## Check first in the game
 1. A new game loads (new unit types, new DLL). Then the build 33 list in build-33-send-off.md.
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
