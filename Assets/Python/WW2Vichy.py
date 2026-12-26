@@ -144,6 +144,33 @@ def beginTurn(iGameTurn):
 	else:
 		postGarrisons()
 		reinforce(iNext)
+		if isHere() and not isVassal():
+			alliedTechs()
+
+def alliedTechs():
+	'''Build 34 (Tigran, 26 Dec 2026: "After Bright Moon French Indochina civ counts allied in every meaningful way and gets all
+	allied techs for free"): every tech that America, Britain or the Netherlands know, and Allied Tech (TECH_ALLIED, the Allied
+	civics, as Japan gets it after it surrenders). Called at the break and then every turn. Cost: 36 techs, 3 teams, a turn.'''
+	pVichyTeam = gc.getTeam(gc.getPlayer(VICHY).getTeam())
+	lTeams = []
+	for iPlayer in (1, 2, 4):
+		if gc.getPlayer(iPlayer).isAlive():
+			lTeams.append(gc.getTeam(gc.getPlayer(iPlayer).getTeam()))
+	iAllied = gc.getInfoTypeForString("TECH_ALLIED")
+	iNew = 0
+	for iTech in range(gc.getNumTechInfos()):
+		if pVichyTeam.isHasTech(iTech):
+			continue
+		bGive = (iTech == iAllied)
+		for pTeam in lTeams:
+			if pTeam.isHasTech(iTech):
+				bGive = True
+				break
+		if bGive:
+			pVichyTeam.setHasTech(iTech, True, VICHY, False, False)
+			iNew += 1
+	if iNew > 0:
+		CvUtil.pyPrint("WW2 turn %d: Free France gets %d Allied techs" % (gc.getGame().getGameTurn(), iNew))
 
 def isFree():
 	'Vichy France has broken with Japan (it is alive and no longer Japan\'s vassal) and the war with Japan goes on.'
@@ -508,6 +535,7 @@ def breakFree(iGameTurn):
 		pVichyTeam.signOpenBorders(iTeam)
 
 	changeLeader()
+	alliedTechs() # build 34
 	lIslands = returnIslands()
 	if placeWallis():
 		CvUtil.pyPrint("WW2 turn %d: a French Fort with the Wallis Garrison stands on Wallis (108,30)" % iGameTurn)
