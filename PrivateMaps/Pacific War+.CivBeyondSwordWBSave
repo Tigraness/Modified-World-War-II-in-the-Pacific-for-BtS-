@@ -51477,6 +51477,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=53,y=82
+	isNOfRiver
+	RiverWEDirection=3
 	BonusType=BONUS_RICE
 	ImprovementType=IMPROVEMENT_FARM
 	RouteType=ROUTE_ROAD
@@ -52252,6 +52254,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=54,y=82
+	isNOfRiver
+	RiverWEDirection=3
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -53435,6 +53439,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=55,y=82
+	isNOfRiver
+	RiverWEDirection=3
 	ImprovementType=IMPROVEMENT_HAMLET
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
