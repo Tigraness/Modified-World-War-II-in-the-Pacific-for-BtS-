@@ -76,14 +76,13 @@ autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia
 7. Mines: WW2_Mines.log shows "leave"/"detach" lines and earlier Allied air mining (Aerial Mining research after Strategic Bombing).
 
 ## Still open
-- Great Leader model, fedora version (Tigran, 26 Dec: "real fedora and salt and pepper mustaches with nice glasses like
-  button has"): every nation's Great Leader but India's now uses the Marxist Political Theorist (merged from fedora-art
-  785d7bb; wired in ART_DEF_UNIT_PROPHET; see "Done"). That figure wears a top hat and a dark moustache. Tigran wants it to
-  match the button GreatLeader.dds: a real fedora, a salt-and-pepper moustache, glasses. NOT started. Moustache colour and
-  glasses may be doable on the texture Art/Units/Marxist_Leader/Diplomat_256.dds; the fedora means reshaping the hat mesh
-  in Great_Spy_Modern_FX.nif (Gamebryo 20.0.0.4; try a NIF library such as pyffi). Keep the current files as a fallback
-  (new file names, then switch the art entry), render previews from a few angles to /mnt/project-files for Tigran to
-  judge before it goes in, and tell him plainly what could and could not be done.
+- Great Leader model, fedora version: MADE, waiting for Tigran's yes (Build 34 patches thread, a319502). New folder
+  Assets/Art/Units/Great_Leader_Fedora: the Marxist NIF with only the 38 hat vertices (353-390) moved into a fedora (lower
+  creased crown, pinched front, wider brim, front down, back up; skin, UVs and animations untouched) and Diplomat_256.dds
+  with only the hat (charcoal felt, black band), moustache (salt-and-pepper) and glasses (dark frames) blocks re-encoded.
+  Not wired in: on his yes, point ART_DEF_UNIT_PROPHET's NIF and SHADERNIF at
+  Art/Units/Great_Leader_Fedora/Great_Leader_Fedora_FX.nif. Art/Units/Marxist_Leader is the fallback.
+  Previews: /mnt/project-files/pacific-war-mod/art/great-leader-fedora/great-leader-fedora-preview.png (software renders).
 - Risk: a computer fleet whose orders end on a mined tile may sail back in (paths only avoid passing through minefields).
 
 ## Open bugs
