@@ -15228,8 +15228,8 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 	}
 }
 
-// WW2 build 30: a bomb destroyed the Fort or Radar Station on pPlot (call before the improvement changes): a yellow
-// line for the bomber's owner and for the tile's owner (or, on an unowned tile, the owner of a unit there), and a
+// WW2 build 30: a bomb destroyed the Fort or Radar Station on pPlot (call before the improvement changes): a green
+// line for the bomber's owner (build 33; was yellow), a yellow one for the tile's owner (or, on an unowned tile, the owner of a unit there), and a
 // line in WW2_BombardKills.log. A Fort leaves City Ruins (its ImprovementPillage); units there lose its protection.
 void CvUnit::reportWW2ClaimImprovementBombed(CvPlot* pPlot, int iChance)
 {
@@ -15254,7 +15254,7 @@ void CvUnit::reportWW2ClaimImprovementBombed(CvPlot* pPlot, int iChance)
 		szBuffer += L" ";
 		szBuffer += gDLL->getText("TXT_KEY_WW2_AIRBOMB_FORT_RUINS");
 	}
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), eYellow, pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 	if (eVictim != NO_PLAYER && eVictim != getOwnerINLINE())
 	{
