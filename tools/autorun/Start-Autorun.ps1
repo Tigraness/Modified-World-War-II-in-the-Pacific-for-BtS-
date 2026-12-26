@@ -202,8 +202,9 @@ if ($Turns -le 0 -and $TargetTurn -le 0 -and -not $StartSave) {
         if (-not [int]::TryParse($answer, [ref]$Turns) -or $Turns -lt 1) { throw "Not a number of turns: $answer" }
     } else { $Turns = 10 }
     if (-not $Save -and -not $NewGame) {
-        $Save = Read-Host "Save in Saves\single or Saves\single\Claude\Autoruns to load, NEW for the scenario start (seat: Japan), or Enter to load it yourself"
-        if ($Save -eq 'new') { $Save = ''; $NewGame = $true }
+        $Save = Read-Host "Enter for a new game from the scenario start (seat: Japan), the name of a save in Saves\single or Saves\single\Claude\Autoruns, or SELF to load a save yourself"
+        if (-not $Save -or $Save -eq 'new') { $Save = ''; $NewGame = $true }
+        elseif ($Save -eq 'self') { $Save = '' }
     }
 }
 if ($StartSave) { $Request = 'start=save' }
