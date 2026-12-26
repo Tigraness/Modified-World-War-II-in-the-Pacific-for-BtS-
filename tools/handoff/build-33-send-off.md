@@ -20,7 +20,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 ## What changed (one commit each; details in "Complete List of New Features.txt")
 - Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 4 test games with the refusal switch;
   division by zero in the AI city governor). Fixed in the DLL.
-- Workers cost more: Laborer 200 (was 120), Fast Worker and Seabees 250 (was 150), Korean Laborers 150 (was 80). XML numbers: a human pays 1.2 times that in the game (Laborer 240).
+- Workers cost more, in game prices: Laborer 200 (was 144), Fast Worker and Seabees 250 (was 180), Korean Laborers 149 (was 96). XML: 167, 209, 125.
 - Gift window: Shift+click a computer nation in the score list (Ctrl+Shift+click a person), choose the resource and how many.
   Any resource, any number: corporations do not matter in this window ("override corporation use"). A person is asked first.
   **Check in the game:** that it opens from the score list, that 10 copies make 10 deals, and that a person gets the question.
