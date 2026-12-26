@@ -20,6 +20,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 ## What changed (one commit each; details in "Complete List of New Features.txt")
 - Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 4 test games with the refusal switch;
   division by zero in the AI city governor). Fixed in the DLL.
+- Japan starts at medium difficulty (Captain) again; it was the highest since 18 Dec 2026.
 - Workers cost more, in game prices: Laborer 200 (was 144), Fast Worker and Seabees 250 (was 180), Korean Laborers 149 (was 96). XML: 167, 209, 125.
 - Gift window: Shift+click a computer nation in the score list (Ctrl+Shift+click a person), choose the resource and how many.
   Any resource, any number: corporations do not matter in this window ("override corporation use"). A person is asked first.
