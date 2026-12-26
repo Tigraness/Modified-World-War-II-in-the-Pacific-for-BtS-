@@ -834,6 +834,14 @@
 		<Spanish>Remove 1 mine from this tile (2 once you have Aerial Mining). Ends the destroyer's turn.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_MINES_ALL_DUDS</Tag>
+		<English>Your %s1_UnitName dropped %d2 [NUM2:mine:mines], but [NUM2:it was a dud:they were all duds]; the minefield still holds %d3.</English>
+		<French>Your %s1_UnitName dropped %d2 [NUM2:mine:mines], but [NUM2:it was a dud:they were all duds]; the minefield still holds %d3.</French>
+		<German>Your %s1_UnitName dropped %d2 [NUM2:mine:mines], but [NUM2:it was a dud:they were all duds]; the minefield still holds %d3.</German>
+		<Italian>Your %s1_UnitName dropped %d2 [NUM2:mine:mines], but [NUM2:it was a dud:they were all duds]; the minefield still holds %d3.</Italian>
+		<Spanish>Your %s1_UnitName dropped %d2 [NUM2:mine:mines], but [NUM2:it was a dud:they were all duds]; the minefield still holds %d3.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_MINES_LAID</Tag>
 		<English>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</English>
 		<French>Your %s1_UnitName laid %d2 of %d3 [NUM3:mine:mines]; the minefield now holds %d4.</French>

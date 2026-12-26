@@ -16080,8 +16080,10 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 		}
 	}
 
-	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_LAID", getNameKey(), iArmed, iDropped, iNewCount);
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+	// Build 33 (Tigran, 25 Dec 2026: "Your Komet laid 0 of 1 mine; the minefield now holds 0"): the mines were duds, so say so, in yellow
+	CvWString szBuffer = (iArmed > 0) ? gDLL->getText("TXT_KEY_WW2_MINES_LAID", getNameKey(), iArmed, iDropped, iNewCount)
+		: gDLL->getText("TXT_KEY_WW2_MINES_ALL_DUDS", getNameKey(), iDropped, iNewCount);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString((iArmed > 0) ? "COLOR_GREEN" : "COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 	if (pPlot->isOwned() && pPlot->getTeam() != getTeam() && iNewCount > iOldCount)
 	{
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
