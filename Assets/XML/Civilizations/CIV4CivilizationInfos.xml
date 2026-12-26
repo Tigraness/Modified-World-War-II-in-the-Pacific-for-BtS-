@@ -2068,7 +2068,7 @@
 			<ShortDescription>TXT_KEY_CIV_RUSSIA_SHORT_DESC</ShortDescription>
 			<Adjective>TXT_KEY_CIV_RUSSIA_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_RUSSIA_PEDIA</Civilopedia>
-			<DefaultPlayerColor>PLAYERCOLOR_DARK_RED</DefaultPlayerColor>
+			<DefaultPlayerColor>PLAYERCOLOR_LIGHT_ORANGE</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_RUSSIA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_RUSSIAN</UnitArtStyleType>

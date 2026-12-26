@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit bbb9ebc (2026-12-24).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 337b80e (2026-12-24).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (542)
+## Resources (540)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -588,9 +588,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (28,52) Phuket [pasture]; (33,62) Hanoi [pasture]; (40,69) Changde [pasture]; (40,70) Changde [pasture]; (43,79) Kaifeng [pasture]; (43,84) PEKING [pasture]; (50,86) Mukden [pasture]; (68,5) Adelaide [pasture]; (70,23) Townsville [pasture]; (168,75) Phoenix [pasture]
 
-### Rice (35)
+### Rice (33)
 
-(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,60) Akyab [farm]; (24,73) Yushu [farm]; (25,61) Mandalay [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Yushu [farm]; (28,56) Bangkok [farm]; (28,70) Kangting [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,58) Vientiane [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Vientiane [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Leyte [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
+(20,64) Akyab [farm]; (21,63) Akyab [farm]; (24,73) Yushu [farm]; (26,59) RANGOON [farm]; (26,63) Mandalay [farm]; (26,74) Yushu [farm]; (28,56) Bangkok [farm]; (28,70) Kangting [farm]; (29,51) Phuket [farm]; (29,67) Myitkyina [farm]; (32,73) CHUNGKING [farm]; (33,58) Vientiane [farm]; (33,80) Lanchow [farm]; (34,68) Kunming [farm]; (35,58) Vientiane [farm]; (35,63) Hanoi [farm]; (36,55) Saigon [farm]; (37,63) Hanoi [farm]; (37,82) Yenan [farm]; (38,54) Saigon [farm]; (41,67) Canton [farm]; (42,65) Canton [farm]; (43,73) Wuhan [farm]; (46,84) PEKING [farm]; (49,56) MANILA [farm]; (52,52) Leyte [farm]; (53,82) Pyongyang [farm]; (54,78) Seoul [farm]; (65,77) TOKYO [farm]; (67,82) Sendai [farm]; (67,87) Hakodate [farm]; (68,80) Sendai [farm]; (70,88) Kushiro [farm]
 
 ### Rubber (11)
 

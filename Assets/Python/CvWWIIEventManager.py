@@ -937,7 +937,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
 						unit.setXY(42, 39, false, true, true)
 						unit.finishMoves()
-
+			pPlot = CyMap().plot(68, 82) # Sendai
+			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
+				if unit.isNone(): continue
+				if unit.getNameKey() == "4 Hoheishidan (Depot)":
+					unit.setXY(29, 42, false, true, true) # Padang
+					unit.finishMoves()
 			pPlot = CyMap().plot(68, 82) # Sendai
 			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
 				if unit.isNone(): continue
