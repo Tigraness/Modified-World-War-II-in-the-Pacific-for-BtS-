@@ -15708,7 +15708,7 @@ int CvPlayerAI::AI_averageGreatPeopleMultiplier() const
 	{
 		AI_calculateAverages();
 	}
-	return m_iAverageGreatPeopleMultiplier;	
+	return std::max(1, m_iAverageGreatPeopleMultiplier); // WWII in the Pacific+ build 33: callers divide by this	
 }
 
 //"100 eCommerce is worth (return) raw YIELD_COMMERCE

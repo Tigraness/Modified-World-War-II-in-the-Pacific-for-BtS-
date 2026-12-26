@@ -5738,7 +5738,7 @@ void CvCityAI::AI_updateBestBuild()
 	
 	//in short in an OCC the relative multipliers should *never* make a difference
 	//so this indeed equals "100" for the iNumCities == 0 case.
-	iProductionAdvantage = ((iProductionAdvantage * (iNumCities - 1) + 200) / (iNumCities + 1));
+	iProductionAdvantage = std::max(1, ((iProductionAdvantage * (iNumCities - 1) + 200) / (iNumCities + 1))); // build 33: divided by below, never 0
 	
 	iProductionMultiplier *= iProductionAdvantage;
 	iProductionMultiplier /= 100;
@@ -9490,7 +9490,9 @@ int CvCityAI::AI_yieldMultiplier(YieldTypes eYield)
 		iMultiplier += (getCommerceRateModifier(COMMERCE_CULTURE) * 15) / 100;
 	}
 	
-	return iMultiplier;	
+	// WWII in the Pacific+ build 33: the governor divides by this. The coup's Fanatic Regime (gold and research
+	// penalties) could make it exactly 0, and the game crashed on Japan's next turn (3 test games, 24-25 Dec 2026)
+	return std::max(10, iMultiplier);	
 }
 //this should be called before doing governor stuff.
 //This is the function which replaces emphasis
