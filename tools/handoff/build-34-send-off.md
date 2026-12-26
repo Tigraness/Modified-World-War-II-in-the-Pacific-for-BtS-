@@ -35,9 +35,11 @@ game" list in build-33-send-off.md still stands.
   `isWW2SurpriseHeldFor` in CvUnit.cpp, checked in canAirStrike and canAirBomb(1-6)At. **Check in the game (log or
   Worldbuilder):** US carrier planes keep Surprise after turn 27-33 until they strike at a Japanese carrier.
 
+- Run Autorun.cmd closes its window by itself 5 minutes after a run (was "press any key"), so the PC can sleep.
+
 ## Still waiting for Tigran
-- Nothing from build 33. The logs of his first fanatic regime game (26 Dec, "it went through") are on his PC; none were
-  pushed to autorun-db (newest there is 25 Dec), so they have not been read.
+- Nothing. The build 33 refusal game of 25 Dec (to T190) is in autorun-db (f0229f0, builds/build-33.md): 0 errors, no
+  crash or hang, refusal T135, Allied conquest T190.
 
 ## Open bugs
 - From build 32: America's Guadalcanal fleet staying in port has a fix nobody has seen work.
