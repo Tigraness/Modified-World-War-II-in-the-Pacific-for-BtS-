@@ -28,7 +28,7 @@ Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Thailand counts for
 1. **Conquest**: one side holds all 20.
 2. **Domination**, reported as VICTORY_DOMINATION (real domination is off: the map enables only the time victory):
    - **Japanese surrender** (T110+): the Allies win; the event calls `setWinner(1, 3)`.
-   - **America Sues for Peace** (build 34, until T60): Japan wins; `WW2Peace.acceptPeace` makes peace for Japan's side
+   - **America Sues for Peace** (build 34, until T70): Japan wins; `WW2Peace.acceptPeace` makes peace for Japan's side
      with everybody, then `setWinner(Japan's team, 3)`. No vassal, no MacArthur to Tokyo. Tag `<WW2_US_SUED_FOR_PEACE=turn>`.
 3. **Time**: at T216 the side with more of the 20 wins; a tie is Japan's.
 
@@ -48,7 +48,7 @@ Japan has lost a city to the USSR (build 32: any city, once is enough, even if i
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
 
 **America Sues for Peace conditions** (build 34, `WW2Peace.py`; `import WW2Peace as P; P.why()` in the console):
-T60 (Early July 1943) or earlier; Japan's side holds every victory city except Sydney, Pearl Harbor and San Francisco; America has at most 5
+T70 (Early December 1943) or earlier; Japan's side holds every victory city except Sydney, Pearl Harbor and San Francisco; America has at most 5
 carriers and battleships (the surrender's own classes and limit; light carriers and Naval Air Stations don't count);
 America's team has no TECH_ATOMIC_BOMB_DESIGN and no Manhattan Project, and the USA and Britain built no atomic bomb; nobody has won;
 America has not refused before. Refusing: MacArthur to the US capital (brought back if dead; the DLL's `<WW2_MAC_LOST=>` tag

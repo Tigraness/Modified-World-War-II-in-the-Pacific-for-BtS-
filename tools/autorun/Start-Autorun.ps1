@@ -72,7 +72,7 @@ A full game to January 1950: when the surrender conditions are met, Japan always
 
 .EXAMPLE
 .\Start-Autorun.ps1 -TargetTurn 216 -NewGame -JapanRefuses -AmericaRefuses
-The same, and when the America Sues for Peace conditions are met (by July 1943), America always refuses too.
+The same, and when the America Sues for Peace conditions are met (by December 1943), America always refuses too.
 
 .EXAMPLE
 .\Start-Autorun.ps1 -StartSave
