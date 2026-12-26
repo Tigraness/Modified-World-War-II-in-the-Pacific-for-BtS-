@@ -400,6 +400,7 @@ public:
 	int getWW2TurnsCutOff() const;
 	bool isWW2Starving() const;
 	bool isWW2Supplied() const;	// build 32: connected to the capital right now (Exposed to Python)
+	bool isWW2HalfResearch() const;	// build 34: the Fanatic Regime halves this city's research
 	bool isWW2GoldRushCutOff(HurryTypes eHurry) const;	// build 32: no gold rush in a city that is cut off
 	// WWII in the Pacific+ (build 30): the game turn a POW last rushed production here (one POW per city per turn)
 	bool isWW2PowRushedThisTurn() const;

@@ -8275,6 +8275,12 @@ void CvCity::updateCommerce(CommerceTypes eIndex)
 	{
 		iNewCommerce = (getBaseCommerceRateTimes100(eIndex) * getTotalCommerceRateModifier(eIndex)) / 100;
 		iNewCommerce += getYieldRate(YIELD_PRODUCTION) * getProductionToCommerceModifier(eIndex);
+		// WWII in the Pacific+ (build 34; Tigran, 26 Dec 2026): the Fanatic Regime takes exactly half of the city's
+		// research, after every other bonus, so a University no longer softens it
+		if (eIndex == COMMERCE_RESEARCH && isWW2HalfResearch())
+		{
+			iNewCommerce /= 2;
+		}
 	}
 
 	if (iOldCommerce != iNewCommerce)
@@ -11970,6 +11976,20 @@ void CvCity::setWW2PowRushedThisTurn()
 bool CvCity::isWW2Starving() const
 {
 	return (m_iWW2TurnsCutOff > getWW2SupplyGraceTurns());
+}
+
+// WWII in the Pacific+ (build 34): the hidden Fanatic Regime (Japan after it refused to surrender) halves this city's
+// research. One cached lookup and one array read, so it costs nothing per city update.
+bool CvCity::isWW2HalfResearch() const
+{
+	static BuildingTypes eRegime = NO_BUILDING;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eRegime = (BuildingTypes)GC.getInfoTypeForString("BUILDING_FANATIC_REGIME", true);
+		bLookedUp = true;
+	}
+	return (eRegime != NO_BUILDING && getNumActiveBuilding(eRegime) > 0);
 }
 
 // Is this city supplied right now? A live test: the turn counter above only moves at the end of the city's turn,

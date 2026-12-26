@@ -1629,11 +1629,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FANATIC_REGIME_STRATEGY</Tag>
-		<English>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</English>
-		<French>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</French>
-		<German>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</German>
-		<Italian>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Italian>
-		<Spanish>-50% research and -75% gold in every Japanese city, to the end of the game. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Spanish>
+		<English>Half of the research and -75% gold in every Japanese city, to the end of the game. The research is halved after every other bonus, so a University or Laboratory does not soften it. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</English>
+		<French>Half of the research and -75% gold in every Japanese city, to the end of the game. The research is halved after every other bonus, so a University or Laboratory does not soften it. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</French>
+		<German>Half of the research and -75% gold in every Japanese city, to the end of the game. The research is halved after every other bonus, so a University or Laboratory does not soften it. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</German>
+		<Italian>Half of the research and -75% gold in every Japanese city, to the end of the game. The research is halved after every other bonus, so a University or Laboratory does not soften it. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Italian>
+		<Spanish>Half of the research and -75% gold in every Japanese city, to the end of the game. The research is halved after every other bonus, so a University or Laboratory does not soften it. Appears by itself in every Japanese city when Japan refuses to surrender, and in any city Japan takes after that. Never captured.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_HELP_FANATIC_HALF_RESEARCH</Tag>
+		<English>[ICON_BULLET]-50%%%F1_CommerceChar from the Fanatic Regime, after all other bonuses</English>
+		<French>[ICON_BULLET]-50%%%F1_CommerceChar from the Fanatic Regime, after all other bonuses</French>
+		<German>[ICON_BULLET]-50%%%F1_CommerceChar from the Fanatic Regime, after all other bonuses</German>
+		<Italian>[ICON_BULLET]-50%%%F1_CommerceChar from the Fanatic Regime, after all other bonuses</Italian>
+		<Spanish>[ICON_BULLET]-50%%%F1_CommerceChar from the Fanatic Regime, after all other bonuses</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOMELAND_MOBILIZATION</Tag>

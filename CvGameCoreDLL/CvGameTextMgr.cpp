@@ -11977,6 +11977,14 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 		iModYield += iProductionToCommerce;
 	}
 
+	// WWII in the Pacific+ (build 34): the Fanatic Regime halves research after every other bonus
+	if (eCommerceType == COMMERCE_RESEARCH && city.isWW2HalfResearch())
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_FANATIC_HALF_RESEARCH", info.getChar()));
+		szBuffer.append(NEWLINE);
+		iModYield /= 2;
+	}
+
 	if (eCommerceType == COMMERCE_CULTURE && GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE))
 	{
 		int iEspionageToCommerce = city.getCommerceRateTimes100(COMMERCE_CULTURE) - iModYield;

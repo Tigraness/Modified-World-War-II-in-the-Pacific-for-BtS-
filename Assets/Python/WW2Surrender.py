@@ -8,7 +8,7 @@
 ##   1. Japan falls into anarchy for COUP_ANARCHY_TURNS turns (no production, growth or commerce; unit and
 ##      civic upkeep are also zero in anarchy, so the treasury does not drain and no unit strikes).
 ##   2. Then the fanatic regime, to the end of the game: hidden building BUILDING_FANATIC_REGIME in every
-##      Japanese city (research -50%, gold -75%), and BUILDING_HOMELAND_MOBILIZATION in every
+##      Japanese city (half the research, done in the DLL since build 34; gold -75%), and BUILDING_HOMELAND_MOBILIZATION in every
 ##      Japanese city on the home islands (Tokyo's landmass: Kyushu, Honshu, Hokkaido): -4 happiness.
 ##      Both buildings are never captured; a city Japan takes later gets them too (onCityAcquired).
 ##   3. The offer never comes back (the trigger is not recurring, and canTrigger checks TAG_REGIME too).
