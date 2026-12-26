@@ -155,7 +155,7 @@ void CvSelectionGroup::doTurn()
 	if (getNumUnits() > 0)
 	{
 		bool bHurt = false;
-		bool bWW2CannotHeal = false;	// WW2 build 30: a hurt ship away from port
+		bool bWW2CannotHeal = false;	// WW2 build 30: a hurt ship away from port; build 33: a plane in a jungle Fort
 		
 		// do unit's turns (checking for damage)
 		pUnitNode = headUnitNode();
@@ -169,7 +169,7 @@ void CvSelectionGroup::doTurn()
 			if (pLoopUnit->isHurt())
 			{
 				bHurt = true;
-				if (pLoopUnit->isWW2ShipAwayFromPort(pLoopUnit->plot()))
+				if (pLoopUnit->isWW2ShipAwayFromPort(pLoopUnit->plot()) || pLoopUnit->isWW2PlaneInSickBase(pLoopUnit->plot()))
 				{
 					bWW2CannotHeal = true;
 				}

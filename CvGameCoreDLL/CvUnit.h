@@ -478,6 +478,7 @@ public:
 	bool isWW2KoHyoteki() const;
 	bool isWW2CargoShip() const;	// WW2 build 29: Transport, Liberty Ship or Merchant Ship
 	bool isWW2ShipAwayFromPort(const CvPlot* pPlot) const;	// WW2 build 30: ships heal only in port
+	bool isWW2PlaneInSickBase(const CvPlot* pPlot) const;	// WW2 build 33: planes do not heal in a jungle Fort
 	void applyWW2LandingPenalty(const CvPlot* pLandingPlot);	// WW2 build 30: Gaius's landing rule
 	bool isWW2Battleship() const;	// WW2 build 29: any battleship class
 	bool isWW2EscortedCargoShip() const;	// WW2 build 29: a cargo ship with a warship of its owner on its tile

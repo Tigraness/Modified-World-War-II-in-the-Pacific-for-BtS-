@@ -4373,6 +4373,17 @@ bool CvUnit::isWW2ShipAwayFromPort(const CvPlot* pPlot) const
 	return (pCity == NULL || isEnemy(pCity->getTeam(), pPlot));
 }
 
+// Build 33 (Tigran, 24 Dec 2026: "That 43rd group was parked on jungle fort for many turns now but health doesn't decay
+// much"): true for a plane on a tile with malaria (jungle) and no city. The Fort's 12% healing hid the 10% it loses a turn.
+bool CvUnit::isWW2PlaneInSickBase(const CvPlot* pPlot) const
+{
+	if (getDomainType() != DOMAIN_AIR || pPlot == NULL || pPlot->getFeatureType() == NO_FEATURE || pPlot->isCity())
+	{
+		return false;
+	}
+	return (GC.getFeatureInfo(pPlot->getFeatureType()).getTurnDamage() > 0);
+}
+
 bool CvUnit::canHeal(const CvPlot* pPlot) const
 {
 	if (!isHurt())
@@ -4428,6 +4439,12 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	// WW2 build 30 (Tigran, 20 Dec: "ships are not supposed to heal anywhere except friendly port"): a ship heals
 	// nothing at sea, friendly waters included; a Medic aboard another ship (Shinano) adds only in port too.
 	if (isWW2ShipAwayFromPort(pPlot))
+	{
+		return 0;
+	}
+
+	// build 33: planes based in a jungle Fort only get sicker
+	if (isWW2PlaneInSickBase(pPlot))
 	{
 		return 0;
 	}

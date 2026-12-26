@@ -18458,10 +18458,10 @@ bool CvUnitAI::AI_airOffensiveCity()
 				
 				int iAirBaseValue = (pLoopCity != NULL) ? 0 : GET_PLAYER(getOwnerINLINE()).AI_getPlotAirbaseValue(pLoopPlot);
 				iAirBaseValue /= 6;
-				// build 32: planes catch malaria in a jungle Fort, so it counts for half as a base
+				// build 32: planes catch malaria in a jungle Fort, so it counts for less as a base (build 33: a quarter, was half)
 				if (pLoopCity == NULL && pLoopPlot->getFeatureType() != NO_FEATURE && GC.getFeatureInfo(pLoopPlot->getFeatureType()).getTurnDamage() > 0)
 				{
-					iAirBaseValue /= 2;
+					iAirBaseValue /= 4;
 				}
 				
 				int iDefenders = pLoopPlot->plotCount(PUF_canDefend, -1, -1, getOwnerINLINE());
@@ -20110,14 +20110,13 @@ bool CvUnitAI::AI_airRetreatFromCityDanger()
 }
 
 // WWII in the Pacific+ (Tigranes, build 32): planes based in a jungle Fort catch malaria like ground units (CvUnit::doTurn),
-// so resting there wins back only 2% a turn (the Fort heals 12%, malaria takes 10%). An AI plane that is down
+// and since build 33 they do not heal there, so they lose 10% every turn and die in ten. An AI plane that is down
 // WW2_AI_SICK_PLANE_DAMAGE percent there flies to the nearest city of its team in range that has room and is in no danger,
 // and rests there at the full rate. Cost: one pass over the team's cities, only for a damaged plane on such a tile. No path
 // search. Loop risk: low, the flight stays within air range (as in AI_airCarrier) and ends the plane's turn.
 bool CvUnitAI::AI_ww2LeaveSickBase()
 {
-	if (isHuman() || getDomainType() != DOMAIN_AIR || isCargo() || hasMoved() || plot()->getFeatureType() == NO_FEATURE
-		|| GC.getFeatureInfo(plot()->getFeatureType()).getTurnDamage() <= 0
+	if (isHuman() || isCargo() || hasMoved() || !isWW2PlaneInSickBase(plot())
 		|| getDamage() < std::max(1, GC.getDefineINT("WW2_AI_SICK_PLANE_DAMAGE")))
 	{
 		return false;
