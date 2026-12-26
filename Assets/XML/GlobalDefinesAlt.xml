@@ -791,10 +791,10 @@
 		<DefineName>WW2_AI_TF_IDEAL_WARSHIPS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
-	<!-- build 31: the cities Japan must lose before it can surrender (x,y; the same list as SURRENDER_CITIES in WW2Surrender.py: Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor). While Japan holds one, it is worth WW2_AI_TF_SURRENDER_SCORE more as a target for the task forces of Japan's enemies. A landing there waits for WW2_AI_TF_SURRENDER_TROOPS troops (or a full load, if less) until turn WW2_AI_TF_SURRENDER_WAIT of forming, then goes with what it has. -->
+	<!-- build 31: the cities Japan must lose before it can surrender (x,y; the same list as SURRENDER_CITIES in WW2Surrender.py: Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor; build 34 adds Chungking, Port Moresby, Sydney, Guadalcanal, San Francisco, so every victory city but the six Japan held in August 1945). While Japan holds one, it is worth WW2_AI_TF_SURRENDER_SCORE more as a target for the task forces of Japan's enemies. A landing there waits for WW2_AI_TF_SURRENDER_TROOPS troops (or a full load, if less) until turn WW2_AI_TF_SURRENDER_WAIT of forming, then goes with what it has. -->
 	<Define>
 		<DefineName>WW2_AI_SURRENDER_CITIES</DefineName>
-		<DefineTextVal>55,68;68,67;72,58;93,50;49,55;26,58;17,63;107,70;125,63</DefineTextVal>
+		<DefineTextVal>55,68;68,67;72,58;93,50;49,55;26,58;17,63;107,70;125,63;34,72;74,33;77,9;87,34;158,80</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_TF_SURRENDER_SCORE</DefineName>

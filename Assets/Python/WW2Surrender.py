@@ -21,6 +21,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
+import WW2Vichy # build 34: Japan's side (Japan, Siam, Vichy France while it is Japan's vassal)
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -114,8 +115,13 @@ def countAtomicBombs():
 ##     import WW2Surrender as S; S.why()
 
 SURRENDER_TURN = 110
+# Build 34 (Tigran, 26 Dec 2026: "Japan must only hold no victory cities except, possibly, ...", the list taken from history):
+# every victory city except the six Japan still held at the real surrender in August 1945 (Tokyo, Peking, Nanking, Shanghai,
+# Singapore, Batavia). A city held by Siam, or by Vichy France while it is Japan's vassal, counts as Japanese, as in the
+# 20-city victory check. WW2_AI_SURRENDER_CITIES in GlobalDefinesAlt.xml is the AI's copy of this list: keep the two the same
 SURRENDER_CITIES = ((55, 68, "Okinawa"), (68, 67, "Iwo Jima"), (72, 58, "Saipan"), (93, 50, "Kwajalein"), (49, 55, "Manila"),
-	(26, 58, "Rangoon"), (17, 63, "Calcutta"), (107, 70, "Midway"), (125, 63, "Pearl Harbor"))
+	(26, 58, "Rangoon"), (17, 63, "Calcutta"), (107, 70, "Midway"), (125, 63, "Pearl Harbor"), (34, 72, "Chungking"),
+	(74, 33, "Port Moresby"), (77, 9, "Sydney"), (87, 34, "Guadalcanal"), (158, 80, "San Francisco"))
 SURRENDER_SHIP_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER",
 	"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
 SURRENDER_NOT_SHIPS = ("UNIT_CARRIER",) # Naval Air Stations share UNITCLASS_CARRIER but are bases (Tigran, 22 Dec 2026)
@@ -159,8 +165,8 @@ def sovietBlow():
 
 def surrenderChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for the Japanese Surrender event; with bStopAtFail it stops at the first
-	failed condition (the trigger's own use, every Japanese turn). A few lookups and 9 plots; Japan's units
-	are looped over only once the turn and the 9 cities have passed.'''
+	failed condition (the trigger's own use, every Japanese turn). A few lookups and 14 plots; Japan's units
+	are looped over only once the turn and the 14 cities have passed.'''
 	lChecks = []
 	iTurn = gc.getGame().getGameTurn()
 	lChecks.append(("Turn %d or later" % SURRENDER_TURN, iTurn >= SURRENDER_TURN, "turn %d" % iTurn))
@@ -183,6 +189,7 @@ def surrenderChecks(bStopAtFail):
 	lChecks.append(("No earlier refusal", not bRegime, szRegime))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
+	tJapaneseSide = WW2Vichy.japaneseSide()
 	for (iX, iY, szName) in SURRENDER_CITIES:
 		pPlot = gc.getMap().plot(iX, iY)
 		if pPlot.isCity():
@@ -191,7 +198,7 @@ def surrenderChecks(bStopAtFail):
 		else:
 			iOwner = -1
 			szDetail = "no city there"
-		lChecks.append(("%s (%d,%d) not Japanese" % (szName, iX, iY), iOwner != JAPAN, szDetail))
+		lChecks.append(("%s (%d,%d) not held by Japan's side" % (szName, iX, iY), not iOwner in tJapaneseSide, szDetail))
 		if bStopAtFail and not lChecks[-1][1]:
 			return lChecks
 	iShips = len(bigShips())

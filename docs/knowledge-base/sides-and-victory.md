@@ -40,7 +40,7 @@ For the time victory it is called from `CvGameUtils.isVictoryTest`. The two Chin
 An autorun stops at the first victory: it writes "over", saves, and hands the nations back.
 
 **Surrender conditions** (`WW2Surrender.py`; `import WW2Surrender as S; S.why()` in the console prints pass or fail):
-T110 or later; Japan holds none of Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor;
+T110 or later; Japan's side (Japan, Siam, vassal Vichy France) holds no victory city except Tokyo, Peking, Nanking, Shanghai, Singapore, Batavia (build 34);
 at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 2 atomic bombs built by the USA and Britain;
 Japan has lost a city to the USSR (build 32: any city, once is enough, even if it changes hands again);
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
