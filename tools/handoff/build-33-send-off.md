@@ -1,11 +1,20 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: e2525e4; only notes and reference files come after it.
-Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 749eac0; only notes and reference files come after it.
+Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34", and closed the same day: "BUild 33 is now histor!".
+**Build 33 is frozen. Nothing more goes on it, bug fixes included; everything new goes on `build-34`.**
 DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025fe1 (built from e2525e4, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
 
-## For cloud threads: build 34
+## For Claude Duet's cloud threads: build 34
+First steps, in this order:
+1. `git fetch origin build-33`, then `git checkout -b build-34 origin/build-33`. Nobody has made `build-34` yet.
+2. Check that `sha1sum Assets/CvGameCoreDLL.dll` gives the sha1 above.
+3. Ask Tigran how their first build 33 game went (the list "Check first in the game" below). Bugs come before new requests.
+4. There is no list of build 34 requests yet. The open questions are under "Decisions waiting for Tigran"; ask, don't guess.
+5. When the first build 34 commit is made, start `tools/handoff/build-34-send-off.md` and keep it current.
+
+How it works:
 - Build 34 is made in the cloud, on a new branch `build-34` from `build-33`. Tigran only pulls with TortoiseGit and plays.
 - Read CLAUDE.md, this note, then what the task needs. Project memory on the PC is not visible in the cloud; the rules that matter
   are at the end of this note.
@@ -41,11 +50,14 @@ DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025f
   +50%; the jungle, desert and tundra times no longer apply to Forts. A Fort holds 8 land fighting units free, then 2 gold a
   turn for each one over that, as in cities. **Check in the game:** the percent and turns on the Fort button, the defense shown
   on a Fort tile in jungle, and the F2 supply line.
+- Jungle stands on the Forts at Munda (83,35), in northern Bougainville (81,38) and north of Rabaul (78,40), 25 Dec 2026. Planes
+  catch malaria there, so AI Japan sends its Garrison to Munda but no fighters while the jungle stands (Python,
+  `ww2MundaFighters`).
 - Air Transport gives no paradrop at all, to players or the AI (Tigran: "remove paradrop completely"). Paratroopers and
   Seabees keep their own drop. AI Britain moves one unit a turn by air from Horn Island and otherwise relies on its fleet.
 - Drafting needs 40% culture. Minsheng Co. replaces the Chinese corporation, culture -20%, founded by a Great Merchant.
 - Angkor Wat gives Great Merchant points. Jake's Pedia text explains the carrier liberty.
-- Map: Taedong River, Fort at Munda (AI Japan moves units there, none are free).
+- Map: Taedong River, Fort at Munda (AI Japan moves a Garrison there, nothing is free).
 - The Indochina coup comes on a random turn from 95 to 105. De Gaulle takes over, every person sees an event with a photo,
   and the Allies give Noumea and Bora Bora to France, also when a person holds them (Tigran: "Yes, always").
 
@@ -56,7 +68,7 @@ DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025f
 2. TOKYO works the Fish at (65,80), from Niigata, and at (65,76), from Osaka, from the first turn and does not starve. With the
    first alone the game showed -3 food at size 22; with both the estimate is about +4. Look at Osaka's food too.
    Japan can sign open borders with Thailand and French Indochina, and trade routes appear. Their units may then enter Japan.
-3. AI Japan has ground units and planes at Munda.
+3. AI Japan has a Garrison at Munda after it takes Rabaul or GUADALCANAL, and it stays healthy in the jungle. No planes there now.
 4. AI Japan captures a city with Barracks: it becomes a POW Barracks.
 5. AI Britain still reinforces New Guinea without paradrops.
 6. A plane in a jungle Fort loses 10% a turn; a Fort kill shows green.
@@ -65,7 +77,7 @@ DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025f
 ## Build 33 requests
 | Request, in Tigran's words | State |
 |---|---|
-| a. Munda: "We need to get a fort there and ensure AI Japan presence both ground and air." | done |
+| a. Munda: "We need to get a fort there and ensure AI Japan presence both ground and air." | ground done; the air part is off since the Fort stands in jungle |
 | b. "Tokyo is starving in the start. Rearrange the tiles." | tiles rearranged, then put back on Tigran's word; TOKYO takes one Fish from Niigata and one from Osaka instead (Python, `ww2TokyoFish`) |
 | c. "Add Taedong River for me (couple of tiles)" | done |
 | d. Destroyed Radar Station message "must be in green"; "laid 0 of 1 mine" | done; the mine was a 20% dud |
@@ -80,6 +92,8 @@ DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025f
 | m. "Halve the paradrop range of Air Transport", then "remove paradrop completely"; "double culture share required to make drafts" | done |
 | From build 32: Run Autorun with Enter and SELF; malaria for planes; Bright Moon, all 4 parts | done |
 | "Add it as bug 1" (games ending on turn 112); "Let's just half research", "Not virtual zero" | done |
+| Fort defense, building time and supply gold; "Forts are excluded from Jungle 16 turn rules" | done |
+| "place jungle on these 3 tiles with forts" | done |
 
 ## Open bugs
 - None found in this build's own work. From build 32: America's Guadalcanal fleet staying in port has a fix nobody has seen work.
@@ -87,6 +101,7 @@ DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025f
 - The base game's strategy text for Angkor Wat may still speak of Great Prophets.
 
 ## Decisions waiting for Tigran
+- Munda: jungle on the Fort, or fighters there? It cannot have both while planes catch malaria.
 - Research after the refusal: -50% is added to a city's other bonuses, so a city with a University loses less than half. Exactly
   half in every city needs a small DLL change. Offered, not answered.
 - Is (46,43) the right tile for Balikpapan?
