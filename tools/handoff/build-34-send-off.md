@@ -34,7 +34,7 @@ France, already in build 33; Doolittle 75-25 per plane, already so; research aft
   (isWW2SurpriseHeldFor, CvUnit.cpp), until turn 40 or until the enemy has no carriers.
 - c2dfd6a Run Autorun.cmd closes its window 5 minutes after a run.
 French batch ("ok implement all here"):
-- f53640a Free France at the break (Bright Moon, random T95-105): Espiritu Santo returned too; French Fort on Wallis (108,30) with the
+- 7d2164b Free France at the break (Bright Moon, random T95-105): Espiritu Santo returned too; French Fort on Wallis (108,30) with the
   Wallis Garrison (Garrison '41, City Garrison II, Medic I; Tigran: "keep it garrison I"); reinforcements T105, 114, 117, 118, 122, 124
   (REINFORCEMENTS in WW2Vichy.py, message "French reinforcements have arrived ..."); Richelieu Britain -> France on T114.
 - 40fcc14 the first unit a script sends to a jungle Fort gets Medic I.
@@ -61,6 +61,9 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
 - 2914ee5 New Caledonia's hill (91,22): no jungle, Iron, Mine, Road.
 - f2017af Oil on the Bora Bora city tile after the break if France or an Ally holds it (Tigran's override of the no-resource-
   under-cities rule); Bright Moon text opens "In Hanoi the French flag still flies, but for how long?", no Saigon.
+- (after this note's first version) Great Leader model: the Marxist Political Theorist from the RFC Dawn of Civilization
+  Cross Overhaul mod for every nation but India (Art/Units/Marxist_Leader, branch fedora-art merged; art entry
+  ART_DEF_UNIT_PROPHET; spy_128.dds copied in from the 1939 mod; credits in Readme.txt and the Pedia).
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
 ## Check first in the game
@@ -68,15 +71,19 @@ autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
 3. French units' art: Legion textures, Panhard size, Toucan size next to the B-24 and its three propellers.
 4. A French or Thai Great Leader: its button picture, and the button grayed with no enemy city of a nation with manpower.
-5. A nuked city after workers clear the fallout: the signs stay.
-6. Mines: WW2_Mines.log shows "leave"/"detach" lines and earlier Allied air mining (Aerial Mining research after Strategic Bombing).
+5. The Great Leader model (Marxist Political Theorist) in the field: textures not pink, animations play.
+6. A nuked city after workers clear the fallout: the signs stay.
+7. Mines: WW2_Mines.log shows "leave"/"detach" lines and earlier Allied air mining (Aerial Mining research after Strategic Bombing).
 
 ## Still open
-- Great Leader model: Tigran says the mod has new art for all, "our edited marxist with fedora". The art entry
-  ART_DEF_UNIT_PROPHET uses Art/Units/GreatPeople/Prophet/GreatProphet.nif and button GreatLeader.dds (fedora picture), and every
-  nation but India (Hindu Missionary, his build 30 choice) uses it, French and Thai included. The edited model file is not on
-  GitHub (no branch has it, no "fedora-art" branch was pushed by 26 Dec 17:30 UTC) nor in the Pacific War Mod project files:
-  probably uncommitted in his mod folder. Asked him where it is. When it reaches git, check the art entry points to it.
+- Great Leader model, fedora version (Tigran, 26 Dec: "real fedora and salt and pepper mustaches with nice glasses like
+  button has"): every nation's Great Leader but India's now uses the Marxist Political Theorist (merged from fedora-art
+  785d7bb; wired in ART_DEF_UNIT_PROPHET; see "Done"). That figure wears a top hat and a dark moustache. Tigran wants it to
+  match the button GreatLeader.dds: a real fedora, a salt-and-pepper moustache, glasses. NOT started. Moustache colour and
+  glasses may be doable on the texture Art/Units/Marxist_Leader/Diplomat_256.dds; the fedora means reshaping the hat mesh
+  in Great_Spy_Modern_FX.nif (Gamebryo 20.0.0.4; try a NIF library such as pyffi). Keep the current files as a fallback
+  (new file names, then switch the art entry), render previews from a few angles to /mnt/project-files for Tigran to
+  judge before it goes in, and tell him plainly what could and could not be done.
 - Risk: a computer fleet whose orders end on a mined tile may sail back in (paths only avoid passing through minefields).
 
 ## Open bugs
