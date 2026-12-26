@@ -66,6 +66,7 @@ EVENTTRIGGER_BENGAL_FAMINE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canT
 EVENTTRIGGER_QUIT_INDIA | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerQuitIndia | events: EVENT_QUIT_INDIA_1 | tech: 
 EVENTTRIGGER_CHINESE_PARTISANS | iWeight=-1 iPercentGamesActive=100 bRecurring=1 PythonCanDo=canTriggerChinesePartisans PythonCanDoCity=canTriggerChinesePartisansCity bPickCity=1 | events: EVENT_CHINESE_PARTISANS_1 | tech: 
 EVENTTRIGGER_JAPANESE_SURRENDER | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerJapaneseSurrender | events: EVENT_JAPANESE_SURRENDER_1,EVENT_JAPANESE_SURRENDER_2 | tech: 
+EVENTTRIGGER_AMERICA_SUES_FOR_PEACE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerAmericaPeace | events: EVENT_AMERICA_PEACE_1,EVENT_AMERICA_PEACE_2 | tech: 
 EVENTTRIGGER_FALL_OF_HAWAII | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerFallHawaii | events: EVENT_FALL_OF_HAWAII_1 | tech: 
 EVENTTRIGGER_ULITHI_USA | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerUlithiUSA | events: EVENT_ULITHI_USA_1 | tech: 
 EVENTTRIGGER_ULITHI_UK | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerUlithiUK | events: EVENT_ULITHI_UK_1 | tech: 
@@ -92,4 +93,4 @@ EVENTTRIGGER_MONSUN | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerM
 EVENTTRIGGER_WW2_DEFENSE_ZONE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerDefenseZone | events: EVENT_WW2_DEFENSE_ZONE_NAVY,EVENT_WW2_DEFENSE_ZONE_ARMY | tech: 
 EVENTTRIGGER_WW2_LAST_LEVY | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerLastLevy | events: EVENT_WW2_LAST_LEVY_ARMY,EVENT_WW2_LAST_LEVY_NAVY | tech: 
 EVENTTRIGGER_MUSASHI_FLAGSHIP | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMusashiFlagship | events: EVENT_MUSASHI_1,EVENT_MUSASHI_ARMY | tech: 
-active 94
+active 95

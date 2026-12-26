@@ -26,8 +26,10 @@ T22 Early Dec 1941 (start), T48 Jan 1943, T72 Jan 1944, T96 Jan 1945, T95 to T10
 Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney,
 Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Thailand counts for Japan, and so does Vichy France until the coup, a random turn from 95 to 105 (then for the Allies; `WW2Vichy.py`); both Chinas and the USSR count for the Allies.
 1. **Conquest**: one side holds all 20.
-2. **Japanese surrender**: the Allies win. It is reported as VICTORY_DOMINATION, because the event calls `setWinner(1, 3)`.
-   Real domination is off: the map enables only the time victory.
+2. **Domination**, reported as VICTORY_DOMINATION (real domination is off: the map enables only the time victory):
+   - **Japanese surrender** (T110+): the Allies win; the event calls `setWinner(1, 3)`.
+   - **America Sues for Peace** (build 34, until T60): Japan wins; `WW2Peace.acceptPeace` makes peace for Japan's side
+     with everybody, then `setWinner(Japan's team, 3)`. No vassal, no MacArthur to Tokyo. Tag `<WW2_US_SUED_FOR_PEACE=turn>`.
 3. **Time**: at T216 the side with more of the 20 wins; a tie is Japan's.
 
 **When the Allies win**, whichever way, `WW2Surrender.endWar` runs just before `setWinner` (build 32): peace between Japan's side
@@ -44,3 +46,11 @@ T110 or later; Japan's side (Japan, Siam, vassal Vichy France) holds no victory 
 at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 2 atomic bombs built by the USA and Britain;
 Japan has lost a city to the USSR (build 32: any city, once is enough, even if it changes hands again);
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
+
+**America Sues for Peace conditions** (build 34, `WW2Peace.py`; `import WW2Peace as P; P.why()` in the console):
+T60 (Early July 1943) or earlier; Japan's side holds Chungking, Calcutta, Batavia, Singapore and Manila; America has at most 2
+fleet carriers (UNITCLASS_CARRIER, _2, MODERN_CARRIER; light carriers and Naval Air Stations don't count); nobody has won;
+America has not refused before. Refusing: MacArthur to the US capital (brought back if dead; the DLL's `<WW2_MAC_LOST=>` tag
+is removed), 12 turns of US anarchy (`<WW2_US_COUP_LEFT=>`), then the Caesar Regime (`<WW2_CAESAR_REGIME>`): hidden
+BUILDING_CAESAR_REGIME (gold -50%, research -25%) in every US city and BUILDING_MARTIAL_LAW (-3 happiness, +25% military
+production) on San Francisco's landmass. Autorun switch -AmericaRefuses (`americarefuses=1`).

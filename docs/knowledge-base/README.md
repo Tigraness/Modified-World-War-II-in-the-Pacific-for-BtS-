@@ -64,7 +64,7 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 | PROMOTION_KAMIKAZE, PROMOTION_BOMBER_ACE, PROMOTION_GARRISON | Banzai, Armor-Piercing Bombs, Immobile Garrison |
 
 ## Traps
-- "Domination" in a log or report means Japan surrendered (see sides-and-victory.md).
+- "Domination" in a log or report means Japan surrendered (winner 1) or, since build 34, America sued for peace (winner 0); see sides-and-victory.md.
 - The US has UNITCLASS_CARRIER twice in its unique units (Yorktown and Naval Air Station). That is on purpose.
 - Missions and options are matched to the DLL by position in the XML, not by name. Never reorder them.
 - The civilization list in the XML marks "NONE" for units a nation cannot build.
