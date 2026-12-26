@@ -177,6 +177,8 @@ protected:
 	CvCity* AI_ww2NearbyTarget(); // WWII in the Pacific+ (build 25): a far-off stack's nearby target
 	bool AI_ww2VeteranHome(); // WWII in the Pacific+ (build 25): AI Japan's veterans go home to upgrade
 	bool AI_ww2SweepMines(); // WWII in the Pacific+ (build 14)
+	bool AI_ww2LeaveOrSweepMinefield(); // build 34
+	bool AI_ww2DetachSweeper(); // build 34
 	bool AI_goldenAge();
 	bool AI_spreadReligion();
 	bool AI_spreadCorporation();

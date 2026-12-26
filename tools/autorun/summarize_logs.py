@@ -798,6 +798,12 @@ def main():
         teams = {}   # "team N" -> its players, for mines laid by a team of several nations
         unread = 0
         for line in mines:
+            # build 34: AI fleets sailing out of a minefield, destroyers leaving their fleet to sweep
+            e = re.search(r"turn (\d+) (leave|detach) player (\d+):", line)
+            if e:
+                stat[e.group(3)]["fleets left a minefield" if e.group(2) == "leave" else "destroyers sent to sweep"] += 1
+                first.setdefault((e.group(3), e.group(2)), int(e.group(1)))
+                continue
             m = RE_MINE.search(line)
             if not m:
                 unread += 1 if line.strip() else 0
@@ -847,12 +853,12 @@ def main():
             w("- %d lines not read." % unread)
         order = ("lay missions by aircraft", "lay missions by ship", "lay intercepted", "mines dropped", "mines armed",
                  "mines added", "sweeps", "mines swept", "hits taken", "damage taken", "ships sunk by mines", "lucky passages",
-                 "hits inflicted", "damage inflicted", "ships sunk with mines")
+                 "hits inflicted", "damage inflicted", "ships sunk with mines", "fleets left a minefield", "destroyers sent to sweep")
         for p_ in sorted(stat, key=lambda k: int(k) if k.isdigit() else 99):
             s = stat[p_]
             name_ = who(p_) if p_ not in teams else "%s (%s; mines of any of them)" % (p_, ", ".join(who(m) for m in teams[p_]))
             w("- %s: %s." % (name_, ", ".join("%s %d" % (k, s[k]) for k in order if s[k])))
-            starts = ", ".join("%s turn %d" % (a, first[(p_, a)]) for a in ("lay", "sweep", "hit") if (p_, a) in first)
+            starts = ", ".join("%s turn %d" % (a, first[(p_, a)]) for a in ("lay", "sweep", "hit", "leave", "detach") if (p_, a) in first)
             if starts:
                 w("  - first: %s" % starts)
         for x in sunk_list[:20]:

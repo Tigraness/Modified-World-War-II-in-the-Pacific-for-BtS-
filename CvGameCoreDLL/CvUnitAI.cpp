@@ -23234,8 +23234,176 @@ bool CvUnitAI::AI_ww2RaiderPatrol()
 	return false;
 }
 
+// WWII in the Pacific+ (Tigranes, build 34; Tigran, 26 Dec 2026, "Add both as fixes"): in the 25 Dec 2026 game a British
+// fleet lay off Trincomalee on one Japanese mine from turn 78 to 97 and took 35 hits, 8 ships on turn 96, because only a
+// lone destroyer at the head of its own group ever swept, and a fleet that stays on a tile never looks at the mines under
+// it. Now, on a tile with an enemy minefield, every destroyer of the group is split off and sweeps there, and the rest of
+// the group sails to a free water tile next to it (an own port first). AI paths already keep out of minefields they know
+// (pathValid), so the fleet does not come back through it. Cost: on an unmined tile, one feature test; on a mined one, a
+// look at the group and the 8 tiles around. Each unit moves or sweeps once, so it cannot loop.
+bool CvUnitAI::AI_ww2LeaveOrSweepMinefield()
+{
+	CvPlot* pPlot = plot();
+	if (getDomainType() != DOMAIN_SEA || isCargo() || !isWW2KnownMinedAgainst(pPlot, getTeam()))
+	{
+		return false;
+	}
+	CvSelectionGroup* pGroup = getGroup();
+	std::vector<CvUnit*> aSweepers;
+	std::vector<CvUnit*> aOthers;
+	CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		if (pLoopUnit->canWW2SweepMines(pPlot, false))
+		{
+			aSweepers.push_back(pLoopUnit);
+		}
+		else
+		{
+			aOthers.push_back(pLoopUnit);
+		}
+	}
+	if (aOthers.empty())
+	{
+		if (aSweepers.empty())
+		{
+			return false;
+		}
+		pGroup->pushMission(MISSION_WW2_SWEEP_MINES);
+		return true;
+	}
+
+	// The rest of the group leaves: the best free water tile next to this one, an own city first
+	CvUnit* pLeader = aOthers[0];
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = 0;
+	if (pLeader->canMove())
+	{
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+		{
+			CvPlot* pLoopPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iDir);
+			if (pLoopPlot == NULL || isWW2KnownMinedAgainst(pLoopPlot, getTeam()) || pLoopPlot->isVisibleEnemyUnit(pLeader))
+			{
+				continue;
+			}
+			if (!pLoopPlot->isWater() && !(pLoopPlot->isCity() && pLoopPlot->getTeam() == getTeam()))
+			{
+				continue;
+			}
+			if (!pLeader->canMoveInto(pLoopPlot))
+			{
+				continue;
+			}
+			int iValue = 10;
+			if (pLoopPlot->isCity())
+			{
+				iValue = 100;
+			}
+			else if (pLoopPlot->getTeam() == getTeam())
+			{
+				iValue = 20;
+			}
+			iValue += GC.getGameINLINE().getSorenRandNum(5, "AI leave minefield");
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestPlot = pLoopPlot;
+			}
+		}
+	}
+	if (aSweepers.empty() && pBestPlot == NULL)
+	{
+		return false; // nothing to do here; the normal AI goes on
+	}
+
+	// Destroyers stay and sweep, each on its own
+	for (uint iI = 0; iI < aSweepers.size(); iI++)
+	{
+		aSweepers[iI]->joinGroup(NULL);
+		aSweepers[iI]->getGroup()->pushMission(MISSION_WW2_SWEEP_MINES);
+	}
+	if (pBestPlot != NULL && pLeader->getGroup() != NULL)
+	{
+		CvString szLine;
+		szLine.Format("turn %d leave player %d: %d ship(s) led by %S at %d,%d sail out of the minefield to %d,%d, %d destroyer(s) sweep\n",
+			GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), (int)aOthers.size(), pLeader->getName().GetCString(),
+			getX_INLINE(), getY_INLINE(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), (int)aSweepers.size());
+		gDLL->logMsg("WW2_Mines.log", szLine);
+		pLeader->getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	}
+	return true;
+}
+
+// Build 34: a destroyer that sails with a fleet (no cargo aboard, at least 2 other ships) leaves it to sweep an enemy
+// minefield in its own team's waters within 4 tiles, so mines next to a home port no longer lie there for 20 turns.
+// The destroyer's own search (AI_ww2SweepMines) then takes it there. Cost: only for a group with a destroyer.
+bool CvUnitAI::AI_ww2DetachSweeper()
+{
+	CvSelectionGroup* pGroup = getGroup();
+	if (getDomainType() != DOMAIN_SEA || isCargo() || pGroup->getNumUnits() < 3 || pGroup->hasCargo())
+	{
+		return false;
+	}
+	CvUnit* pSweeper = NULL;
+	CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit != this && isWW2MineSweeper(pLoopUnit->getUnitType()) && pLoopUnit->canMove()
+			&& pLoopUnit->getDamage() * 2 <= pLoopUnit->maxHitPoints())
+		{
+			pSweeper = pLoopUnit;
+			break;
+		}
+	}
+	if (pSweeper == NULL)
+	{
+		return false;
+	}
+	const int iSearch = 4;
+	for (int iDX = -iSearch; iDX <= iSearch; iDX++)
+	{
+		for (int iDY = -iSearch; iDY <= iSearch; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->getTeam() != getTeam() || !isWW2KnownMinedAgainst(pLoopPlot, getTeam())
+				|| pLoopPlot->area() != area() || pLoopPlot->isVisibleEnemyUnit(this))
+			{
+				continue;
+			}
+			if (!pSweeper->generatePath(pLoopPlot, 0, false))
+			{
+				continue;
+			}
+			pSweeper->joinGroup(NULL);
+			pSweeper->getGroup()->pushMission(MISSION_MOVE_TO, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			CvString szLine;
+			szLine.Format("turn %d detach player %d: %S leaves its fleet at %d,%d to sweep %d,%d\n", GC.getGameINLINE().getGameTurn(),
+				getOwnerINLINE(), pSweeper->getName().GetCString(), getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			gDLL->logMsg("WW2_Mines.log", szLine);
+			return false; // the fleet itself goes on with its own orders
+		}
+	}
+	return false;
+}
+
 bool CvUnitAI::AI_ww2SweepMines()
 {
+	if (AI_ww2LeaveOrSweepMinefield())
+	{
+		return true;
+	}
+	if (getDomainType() == DOMAIN_SEA && !isWW2MineSweeper(getUnitType()))
+	{
+		AI_ww2DetachSweeper();
+	}
 	if (getDomainType() != DOMAIN_SEA || !isWW2MineSweeper(getUnitType()) || !canMove())
 	{
 		return false;
