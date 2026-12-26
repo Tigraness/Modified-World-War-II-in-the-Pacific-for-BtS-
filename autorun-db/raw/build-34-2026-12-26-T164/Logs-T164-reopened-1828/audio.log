@@ -1,0 +1,41 @@
+[91321.156] Audio Manager: Loading Audio Defines file XML\Audio\AudioDefines.xml...
+[91321.234] Audio Manager: Successfully loaded Audio Defines file XML\Audio\AudioDefines.xml.
+[91321.234] Audio Manager: Loading 2D Scripts file XML\Audio\Audio2DScripts.xml...
+[91321.343] Audio Manager: Successfully loaded 2D scripts file XML\Audio\Audio2DScripts.xml.
+[91321.359] Audio Manager: Loading 3D Scripts file XML\Audio\Audio3DScripts.xml...
+[91321.468] ERR: FAudioManager::GetAudioTagIndex(): Could not find string AS3D_UN_FLAMETHROWER SND_FLAMETHROWER GAME_SFX 90 100 -7000 7000 0 0 0 NONE NONE 0 0 0 0 500 1000 7000 7000 0 0 1.0 1.0 0.5 0.5 0 of TagId 0
+[91321.468] ERR: FAudioManager::GetAudioTagIndex(): Could not find string AS3D_UN_FLAMETHROWER SND_FLAMETHROWER GAME_SFX 90 100 -7000 7000 0 0 0 NONE NONE 0 0 0 0 500 1000 7000 7000 0 0 1.0 1.0 0.5 0.5 0 of TagId 2
+[91321.468] ERR: FAudioManager::GetAudioTagIndex(): Could not find string AS3D_UN_FLAMETHROWER SND_FLAMETHROWER GAME_SFX 90 100 -7000 7000 0 0 0 NONE NONE 0 0 0 0 500 1000 7000 7000 0 0 1.0 1.0 0.5 0.5 0 of TagId 6
+[91321.468] ERR: FAudioManager::GetAudioTagIndex(): Could not find string AS3D_UN_FLAMETHROWER SND_FLAMETHROWER GAME_SFX 90 100 -7000 7000 0 0 0 NONE NONE 0 0 0 0 500 1000 7000 7000 0 0 1.0 1.0 0.5 0.5 0 of TagId 6
+[91321.468] Audio Manager: Successfully loaded 3D scripts file XML\Audio\Audio3DScripts.xml.
+[91321.484] Audio Manager: Successfully loaded Soundscape scripts file XML\Audio\AudioSoundscapeScripts.xml.
+[91321.484] Audio Manager: Initializing
+[91321.484] Audio Manager: Attempting to initialize the audio system.
+[91321.484] Audio System: Initializing Miles Audio System...
+[91321.484] Audio System: redistribution directory: ..\Miles\win32
+[91321.484] Audio System: Starting Miles.
+[91321.656] Audio System: Opening the sound driver.
+[91322.015] Audio System: CAPS: Total HW Bytes: 0
+[91322.015] Audio System: CAPS: Max Contiguous Free HW Bytes: 0
+[91322.015] Audio System: CAPS: Total HW 3D Buffers: 0
+[91322.015] Audio System: CAPS: Static HW 3D Buffers: 0
+[91322.015] Audio System: CAPS: Streaming HW 3D Buffers: 0
+[91322.015] Audio System: CAPS: Total Mixing HW 3D Buffers: 1
+[91322.015] Audio System: CAPS: Static Mixing HW 3D Buffers: 1
+[91322.015] Audio System: CAPS: Streaming Mixing HW 3D Buffers: 1
+[91322.015] Audio System: SPEAKER CONFIG: 
+[91322.015] No configuration determined/n
+[91322.015] Audio System: Initializing base audio system...
+[91322.015] Audio System: Calculating and distributing voices.
+[91322.015] Audio System: VOICES: Total: 128
+[91322.015] Audio System: VOICES: Streams: 10
+[91322.015] Audio System: VOICES: 2D: 54
+[91322.015] Audio System: VOICES: 3D: 64
+[91322.015] Audio System: Initializing 2D samples...
+[91322.015] Audio System: Successfully initialized 2D samples.
+[91322.015] Audio System: Initializing 3D samples...
+[91322.015] Audio System: Successfully initialized 3D samples.
+[91322.015] Audio System: Successfully initialized base audio system.
+[91322.015] Audio System: Successfully initialized Miles Audio System.
+[91322.015] AudioManager: Successfully initialized the audio system.
+[91322.015] AudioManager: Successfully initialized the audio manager.

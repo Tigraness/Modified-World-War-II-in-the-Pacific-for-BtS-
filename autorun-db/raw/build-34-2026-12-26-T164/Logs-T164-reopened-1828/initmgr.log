@@ -1,0 +1,7 @@
+[91356.188] InitMgr elapsed time = 4.81
+[91356.188] DBG: Total Frame MS: 4806.0  FPS: 000  Min:000 Max:000 Avg:000  SampleFilter:0.010000
+ Time   :   Ave  :  Min% :  Max% : Num : Profile Name
+-----------------------------------------------------
+--------------------------------------------------
+[91356.188] RELEASE build, World size=Huge
+

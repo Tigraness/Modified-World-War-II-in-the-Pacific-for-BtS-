@@ -1,0 +1,501 @@
+Initializing Python
+1. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\email
+2. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\encodings
+3. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx
+4. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\build
+5. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib
+6. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale
+7. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\py
+8. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\tools
+9. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\colourchooser
+10. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\editor
+11. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\floatcanvas
+12. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\masked
+13. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\mixins
+14. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\ogl
+15. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\af
+16. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ca
+17. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\cs
+18. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\da
+19. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\de
+20. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\el
+21. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\es
+22. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\eu
+23. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fi
+24. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fr
+25. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hi
+26. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hu
+27. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\id
+28. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\it
+29. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ja
+30. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\lv
+31. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nb
+32. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nl
+33. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pl
+34. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pt_BR
+35. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ru
+36. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sl
+37. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sv
+38. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\tr
+39. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\uk
+40. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_CN
+41. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_TW
+42. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\af\LC_MESSAGES
+43. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ca\LC_MESSAGES
+44. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\cs\LC_MESSAGES
+45. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\da\LC_MESSAGES
+46. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\de\LC_MESSAGES
+47. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\el\LC_MESSAGES
+48. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\es\LC_MESSAGES
+49. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\eu\LC_MESSAGES
+50. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fi\LC_MESSAGES
+51. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fr\LC_MESSAGES
+52. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hi\LC_MESSAGES
+53. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hu\LC_MESSAGES
+54. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\id\LC_MESSAGES
+55. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\it\LC_MESSAGES
+56. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ja\LC_MESSAGES
+57. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\lv\LC_MESSAGES
+58. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nb\LC_MESSAGES
+59. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nl\LC_MESSAGES
+60. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pl\LC_MESSAGES
+61. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pt_BR\LC_MESSAGES
+62. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ru\LC_MESSAGES
+63. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sl\LC_MESSAGES
+64. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sv\LC_MESSAGES
+65. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\tr\LC_MESSAGES
+66. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\uk\LC_MESSAGES
+67. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_CN\LC_MESSAGES
+68. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_TW\LC_MESSAGES
+69. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\py\tests
+70. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\tools\XRCed
+71. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\tools\XRCed\src-images
+72. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM
+sys.path =
+ 
+['..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\email', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\encodings', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\build', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\py', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\tools', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\colourchooser', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\editor', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\floatcanvas', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\masked', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\mixins', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\ogl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\af', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ca', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\cs', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\da', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\de', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\el', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\es', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\eu', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fi', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fr', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hi', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hu', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\id', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\it', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ja', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\lv', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nb', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pt_BR', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ru', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sv', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\tr', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\uk', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_CN', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_TW', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\af\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ca\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\cs\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\da\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\de\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\el\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\es\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\eu\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fi\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fr\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hi\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hu\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\id\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\it\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ja\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\lv\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nb\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nl\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pl\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pt_BR\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ru\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sl\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sv\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\tr\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\uk\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_CN\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_TW\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\py\\tests', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\tools\\XRCed', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\tools\\XRCed\\src-images', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM']
+
+
+sys.modules =
+ 
+{'zipimport': <module 'zipimport' (built-in)>, 'signal': <module 'signal' (built-in)>, '__builtin__': <module '__builtin__' (built-in)>, 'sys': <module 'sys' (built-in)>, '__main__': <module '__main__' (built-in)>, 'exceptions': <module 'exceptions' (built-in)>, 'CvPythonExtensions': <module 'CvPythonExtensions' (built-in)>}
+
+
+sys.builtin_module_names =
+ 
+('CvPythonExtensions', '__builtin__', '__main__', '_bisect', '_codecs', '_codecs_cn', '_codecs_hk', '_codecs_iso2022', '_codecs_jp', '_codecs_kr', '_codecs_tw', '_csv', '_heapq', '_hotshot', '_locale', '_multibytecodec', '_random', '_sre', '_subprocess', '_symtable', '_weakref', '_winreg', 'array', 'audioop', 'binascii', 'cPickle', 'cStringIO', 'cmath', 'collections', 'datetime', 'errno', 'exceptions', 'gc', 'imageop', 'imp', 'itertools', 'marshal', 'math', 'md5', 'mmap', 'msvcrt', 'nt', 'operator', 'parser', 'regex', 'rgbimg', 'sha', 'signal', 'strop', 'struct', 'sys', 'thread', 'time', 'xxsubtype', 'zipimport')
+
+1. Using moduleSearchDirs: python\entrypoints\
+2. Using moduleSearchDirs: python\screens\
+3. Using moduleSearchDirs: python\
+4. Using moduleSearchDirs: python\pywb\
+5. Using moduleSearchDirs: python\pitboss\
+6. Using moduleSearchDirs: python\pyhelper\
+7. Using moduleSearchDirs: python\pyunit\
+8. Using moduleSearchDirs: python\_debugtools\
+9. Using moduleSearchDirs: 
+EntryPoint module:cvrandomeventinterface
+EntryPoint module:cveventinterface
+EntryPoint module:cvtranslator
+EntryPoint module:cvgameinterface
+EntryPoint module:cvoptionsscreencallbackinterface
+EntryPoint module:cvscreensinterface
+EntryPoint module:cvwbinterface
+EntryPoint module:pbmain
+EntryPoint module:cvappinterface
+EntryPoint module:hemispheres
+EntryPoint module:arboria
+EntryPoint module:highlands
+EntryPoint module:rainforest
+EntryPoint module:terra
+EntryPoint module:donut
+EntryPoint module:tectonics
+EntryPoint module:randomscriptmap
+EntryPoint module:big_and_small
+EntryPoint module:boreal
+EntryPoint module:earth2
+EntryPoint module:medium_and_small
+EntryPoint module:team_battleground
+EntryPoint module:global_highlands
+EntryPoint module:cvgameinterfacefile
+EntryPoint module:cvmapscriptinterface
+EntryPoint module:islands
+EntryPoint module:great_plains
+EntryPoint module:continents
+EntryPoint module:fantasy_realm
+EntryPoint module:archipelago
+EntryPoint module:wheel
+EntryPoint module:lakes
+EntryPoint module:tilted_axis
+EntryPoint module:inland_sea
+EntryPoint module:mirror
+EntryPoint module:fractal
+EntryPoint module:oasis
+EntryPoint module:pangaea
+EntryPoint module:hub
+EntryPoint module:balanced
+EntryPoint module:maze
+EntryPoint module:custom_continents
+EntryPoint module:shuffle
+EntryPoint module:ring
+EntryPoint module:cvunitcontrolinterface
+EntryPoint module:cvdiplomacyinterface
+EntryPoint module:cvdebuginterface
+EntryPoint module:cvpopupinterface
+EntryPoint module:cvscreenutilsinterface
+EntryPoint module:adebugmap
+EntryPoint module:ice_age
+load_module CvEventInterface
+
+load_module CvUtil
+
+load_module traceback
+
+load_module CvWWIIEventManager
+
+load_module CvScreensInterface
+
+load_module CvMainInterface
+
+load_module ScreenInput
+
+load_module CvScreenEnums
+
+load_module time
+
+load_module CvDomesticAdvisor
+
+load_module CvTechChooser
+
+load_module CvForeignAdvisor
+
+load_module math
+
+load_module CvExoticForeignAdvisor
+
+load_module IconGrid
+
+load_module DomPyHelpers
+
+load_module PyHelpers
+
+load_module TechTree
+
+load_module re
+
+load_module CvMilitaryAdvisor
+
+load_module CvFinanceAdvisor
+
+load_module CvReligionScreen
+
+load_module CvCorporationScreen
+
+load_module CvCivicsScreen
+
+load_module string
+
+load_module CvVictoryScreen
+
+load_module CvEspionageAdvisor
+
+load_module CvOptionsScreen
+
+load_module CvReplayScreen
+
+load_module CvHallOfFameScreen
+
+load_module CvDanQuayle
+
+load_module CvGameUtils
+
+load_module WW2Vichy
+
+load_module WW2CityClaims
+
+load_module WW2TechIcons
+
+load_module WW2Surrender
+
+load_module WW2Unrest
+
+load_module CvUnVictoryScreen
+
+load_module CvDawnOfMan
+
+load_module CvTechSplashScreen
+
+load_module CvTopCivs
+
+load_module random
+
+load_module CvInfoScreen
+
+load_module CvIntroMovieScreen
+
+load_module CvVictoryMovieScreen
+
+load_module CvWonderMovieScreen
+
+load_module CvEraMovieScreen
+
+load_module CvSpaceShipScreen
+
+load_module CvPediaMain
+
+load_module CvPediaScreen
+
+load_module CvScreen
+
+load_module CvPediaTech
+
+load_module CvPediaUnit
+
+load_module CvPediaBuilding
+
+load_module CvPediaPromotion
+
+load_module CvPediaUnitChart
+
+load_module CvPediaBonus
+
+load_module CvPediaTerrain
+
+load_module CvPediaFeature
+
+load_module CvPediaImprovement
+
+load_module CvPediaCivic
+
+load_module CvPediaCivilization
+
+load_module CvPediaLeader
+
+load_module CvPediaSpecialist
+
+load_module CvPediaHistory
+
+load_module CvPediaProject
+
+load_module CvPediaReligion
+
+load_module CvPediaCorporation
+
+load_module CvWorldBuilderScreen
+
+load_module Popup
+
+load_module CvWorldBuilderDiplomacyScreen
+
+load_module CvDebugTools
+
+load_module CvDebugInfoScreen
+
+load_module CvMapGeneratorUtil
+
+load_module CvGFCScreen
+
+load_module CvPopupInterface
+
+load_module CvScreenUtilsInterface
+
+load_module CvScreenUtils
+
+init-ing world builder screen
+
+load_module CvWBPopups
+
+load_module CvCameraControls
+
+load_module CvEventManager
+
+load_module CvAdvisorUtils
+
+load_module CivSpecificNameUtils
+
+load_module pickle
+
+load_module UnitNames
+
+load_module encodings
+
+load_module encodings.cp1252
+
+load_module WW2MidgetTest
+
+load_module WW2Yamamoto
+
+load_module WW2Console
+
+PY:OnInit
+load_module CvAppInterface
+
+load_module aDebugMap
+
+load_module Archipelago
+
+load_module Balanced
+
+load_module Continents
+
+load_module Custom_Continents
+
+load_module Fantasy_Realm
+
+load_module Fractal
+
+load_module Great_Plains
+
+load_module Highlands
+
+load_module Hub
+
+load_module Ice_Age
+
+load_module Inland_Sea
+
+load_module Islands
+
+load_module Lakes
+
+load_module Maze
+
+load_module Mirror
+
+load_module Oasis
+
+load_module Pangaea
+
+load_module Ring
+
+load_module Shuffle
+
+load_module Team_Battleground
+
+load_module Terra
+
+load_module Tilted_Axis
+
+load_module Wheel
+
+load_module Arboria
+
+load_module Big_and_Small
+
+load_module Boreal
+
+load_module Donut
+
+load_module Earth2
+
+load_module Global_Highlands
+
+load_module Hemispheres
+
+load_module Medium_and_Small
+
+load_module Rainforest
+
+load_module RandomScriptMap
+
+load_module Tectonics
+
+load_module encodings.string_escape
+
+load_module encodings.latin_1
+
+8500 - gold
+
+8501 - research
+
+8502 - culture
+
+8503 - espionage
+
+8483 - food
+
+8484 - production
+
+8485 - commerce
+
+8550 - japanese manpower
+
+8551 - japanese manpower
+
+8552 - american manpower
+
+8553 - american manpower
+
+8554 - british manpower
+
+8555 - british manpower
+
+8556 - chinese manpower
+
+8557 - chinese manpower
+
+8558 - soviet manpower
+
+8559 - soviet manpower
+
+8560 - anzac manpower
+
+8561 - anzac manpower
+
+8562 - indian manpower
+
+8563 - indian manpower
+
+3 SCREEN TURNED ON
+
+99 SCREEN TURNED ON
+
+load_module CvWBInterface
+
+load_module CvWBDesc
+
+load_module array
+
+PY:saveDesc:C:\Users\tigra\OneDrive\Documents\My Games\beyond the sword\Saves\WorldBuilder\WBQuickSave, curDir:C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword
+WBSave done
+
+2 SCREEN TURNED ON
+
+load_module CvGameInterface
+
+load_module CvGameInterfaceFile
+
+SCREEN OFF
+
+PY:WW2 turn 163: desert attrition: 4 units of player 5 lose 5 percent health
+load_module CvRandomEventInterface
+
+PY:WW2 turn 163: player 5 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:City Dinjan's culture has expanded
+PY:WW2 turn 163: player 7 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:Kengtung has grown
+PY:WW2 economy turn 163 player 0 Japan | gold 0 net 236 | income 558 costs 322 unitcost 0 citycost 109 | tax 100 science 0 beakers 5 | commerce 383 production 150 | cities 29 pop 71 units 29 | strike 1 | techs 23 future 0 | weariness 0
+PY:WW2 economy turn 163 player 1 America | gold 195 net 957 | income 2298 costs 1341 unitcost 401 citycost 296 | tax 60 science 40 beakers 2199 | commerce 1688 production 1193 | cities 38 pop 347 units 523 | strike 0 | techs 29 future 0 | weariness 0
+PY:WW2 economy turn 163 player 2 Commonwealth | gold 20 net 1051 | income 2429 costs 1378 unitcost 280 citycost 287 | tax 60 science 40 beakers 1714 | commerce 1878 production 1752 | cities 46 pop 430 units 618 | strike 0 | techs 29 future 0 | weariness 0
+PY:WW2 economy turn 163 player 3 Nationalist China | gold 1153 net 92 | income 494 costs 402 unitcost 52 citycost 103 | tax 30 science 50 beakers 829 | commerce 604 production 967 | cities 25 pop 194 units 188 | strike 0 | techs 12 future 0 | weariness 45
+PY:WW2 economy turn 163 player 4 Netherlands | gold 199 net 13 | income 13 costs 0 unitcost 0 citycost 0 | tax 10 science 70 beakers 100 | commerce 68 production 25 | cities 1 pop 10 units 13 | strike 0 | techs 29 future 0 | weariness 0
+PY:WW2 economy turn 163 player 5 USSR | gold 919 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 50 science 50 beakers 1 | commerce 215 production 1185 | cities 33 pop 260 units 183 | strike 0 | techs 23 future 0 | weariness 0
+PY:WW2 economy turn 163 player 6 India | gold 18 net 150 | income 247 costs 97 unitcost 0 citycost 19 | tax 30 science 70 beakers 777 | commerce 398 production 568 | cities 10 pop 140 units 30 | strike 0 | techs 30 future 0 | weariness 0
+PY:WW2 economy turn 163 player 7 Communist China | gold 387 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 20 science 60 beakers 1 | commerce 60 production 210 | cities 6 pop 68 units 95 | strike 0 | techs 6 future 0 | weariness 10
+PY:WW2 economy turn 163 player 8 Thailand | gold 2234 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 95 | commerce 50 production 39 | cities 2 pop 10 units 9 | strike 0 | techs 22 future 0 | weariness 0
+PY:WW2 economy turn 163 player 9 Free France | gold 42 net 15 | income 50 costs 35 unitcost 4 citycost 12 | tax 20 science 60 beakers 177 | commerce 187 production 69 | cities 5 pop 18 units 27 | strike 0 | techs 31 future 0 | weariness 0
+PY:WW2 atomic turn 163 player 0 Japan | researching - | has atomic_research_initiative, fission | atomic research buildings 1 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 163 player 1 America | researching - | has atomic_research_initiative, fission, atomic_bomb_design, atomic_bomb | atomic research buildings 1 | Manhattan Project 1 | atomic bombs 1 | building Atomic Bomb in Los Angeles (249/600)
+PY:WW2 atomic turn 163 player 2 Commonwealth | researching - | has atomic_research_initiative, fission, atomic_bomb_design, atomic_bomb | atomic research buildings 0 | Manhattan Project 1 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 163 player 4 Netherlands | researching - | has atomic_research_initiative, fission, atomic_bomb_design, atomic_bomb | atomic research buildings 0 | Manhattan Project 1 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 163 player 5 USSR | researching - | has atomic_research_initiative, fission | atomic research buildings 1 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 163 player 6 India | researching - | has atomic_research_initiative, fission, atomic_bomb_design, atomic_bomb | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 163 player 9 Free France | researching - | has atomic_research_initiative, fission, atomic_bomb_design, atomic_bomb | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 163 player 1 America | EVENT_LEND_LEASE_USSR_1 | trigger EVENTTRIGGER_LEND_LEASE_USSR | quest 0 | fired turn 163
+PY:OnPreSave
+0 SCREEN TURNED ON
+
+14 SCREEN TURNED ON
+
+PY:OnUnInit
+UnInit Python

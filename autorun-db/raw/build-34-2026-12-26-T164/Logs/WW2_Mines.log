@@ -1,0 +1,138 @@
+[83254.016] turn 23 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83296.047] turn 25 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 80,11 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[83310.984] turn 26 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 80,11 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83322.625] turn 27 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 74,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83359.281] turn 30 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 72,3 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[83369.141] turn 31 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 72,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83396.203] turn 34 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 77,5 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83420.406] turn 37 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 79,10 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83468.422] turn 43 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 76,4 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83468.422] turn 43 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 23,52 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[83489.453] turn 45 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 64,7 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83489.469] turn 45 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 17,61 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[83499.219] turn 46 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 17,61 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83524.891] turn 48 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 9,49 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83551.422] turn 50 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 12,58 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[83565.469] turn 51 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 77,6 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83587.953] turn 53 hit player 1 AMERICA: UNIT_SOUTH_DAKOTA "USS Guam (South Dakota-class Battleship)" at 79,10 waters player 2 ENGLAND | damage 15 | health 85 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[83636.625] turn 58 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 43,23 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83661.906] turn 60 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 43,11 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[83700.813] turn 63 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 43,9 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[83845.844] turn 73 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 25,56 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[84348.359] turn 97 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 9,49 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[84348.516] turn 97 sweep player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 9,49 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[85979.891] turn 132 hit player 2 ENGLAND: UNIT_DESTROYER_2 "26th Destroyer Flotilla (Destroyer II)" at 25,56 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[85980.047] turn 132 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "26th Destroyer Flotilla (Destroyer II)" at 25,56 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[87370.344] turn 151 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 30,55 waters player 8 KHMER | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87370.563] turn 151 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 49,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[87370.766] turn 151 lay player 2 ENGLAND: UNIT_SWORDFISH "Fairey Swordfish" at 78,39 waters player 0 JAPAN | by aircraft | dropped 2 armed 2 | mines 0 -> 2
+[87370.969] turn 151 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 34,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87371.172] turn 151 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,36 waters player 0 JAPAN | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[87371.375] turn 151 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 49,78 waters player 0 JAPAN | by aircraft | dropped 3 armed 1 | mines 0 -> 1
+[87441.969] turn 152 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 77,38 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87465.922] turn 152 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 40,62 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87466.141] turn 152 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 41,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87466.344] turn 152 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,34 waters player 0 JAPAN | by aircraft | dropped 5 armed 1 | mines 0 -> 1
+[87466.531] turn 152 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 39,62 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87526.594] turn 152 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 99,99 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[87554.063] turn 153 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 49,77 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[87573.813] turn 153 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 42,34 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87574.016] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 40,61 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87574.219] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 38,62 waters player 0 JAPAN | by aircraft | dropped 5 armed 1 | mines 0 -> 1
+[87574.422] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 40,60 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87574.672] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,36 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87574.875] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,63 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87575.078] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,35 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87575.281] turn 153 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,46 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[87633.906] turn 153 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 97,99 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[87659.156] turn 154 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 77,39 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87659.359] turn 154 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 48,68 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87659.578] turn 154 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 41,46 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87671.469] turn 154 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 40,46 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87671.672] turn 154 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,47 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[87671.859] turn 154 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 28,47 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87672.063] turn 154 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 44,49 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87672.266] turn 154 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 40,45 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87672.469] turn 154 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 45,49 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87672.672] turn 154 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 46,49 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87672.859] turn 154 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 44,48 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87740.859] turn 154 lay player 4 NETHERLANDS: UNIT_TRANSPORT "Transport" at 99,100 waters player 0 JAPAN | by ship | dropped 1 armed 1 | mines 0 -> 1
+[87760.234] turn 155 lay player 1 AMERICA: UNIT_B17 "19th Bombardment Group (B-17 Flying Fortress)" at 81,67 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[87762.969] turn 155 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 28,46 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87780.453] turn 155 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 37,52 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87780.656] turn 155 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 44,64 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87780.891] turn 155 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 54,54 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87854.797] turn 155 hit player 8 KHMER: UNIT_DESTROYER_2 "Destroyer II" at 30,55 waters player 8 KHMER | damage 10 | health 90 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[87854.813] turn 155 hit player 8 KHMER: UNIT_DESTROYER_2 "Destroyer II" at 42,36 waters player 0 JAPAN | damage 10 | health 80 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[87861.375] turn 156 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 54,53 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87882.109] turn 156 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 44,63 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87882.313] turn 156 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 78,37 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[87882.516] turn 156 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 38,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87882.703] turn 156 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 47,35 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[87978.141] turn 157 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 54,52 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87978.375] turn 157 lay player 1 AMERICA: UNIT_B17 "43rd Bombardment Group (B-17 Flying Fortress)" at 81,66 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87988.719] turn 157 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 32,52 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87988.906] turn 157 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 79,37 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[87989.109] turn 157 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,64 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[87989.328] turn 157 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 28,42 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[88067.984] turn 158 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 56,40 waters player 0 JAPAN | by aircraft | dropped 3 armed 1 | mines 0 -> 1
+[88125.797] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 43,63 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88125.984] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 29,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88126.156] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[88126.359] turn 158 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 32,53 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[88126.359] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 38,62 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 1 -> 5
+[88126.359] turn 158 lay player 2 ENGLAND: UNIT_SWORDFISH "Fairey Swordfish" at 78,37 waters player 0 JAPAN | by aircraft | dropped 2 armed 1 | mines 2 -> 3
+[88126.563] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 37,58 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88126.766] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 53,52 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88126.953] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 52,53 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88127.125] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 52,54 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88127.313] turn 158 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 38,58 waters player 0 JAPAN | by aircraft | dropped 3 armed 1 | mines 0 -> 1
+[88127.500] turn 158 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 80,97 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88195.516] turn 159 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 57,40 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88198.234] turn 159 lay player 1 AMERICA: UNIT_B17 "19th Bombardment Group (B-17 Flying Fortress)" at 48,77 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[88214.172] turn 159 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 38,57 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88214.172] turn 159 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,41 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 2 -> 5
+[88214.172] turn 159 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 38,58 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 1 -> 4
+[88214.359] turn 159 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 71,50 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[88214.359] turn 159 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 28,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 2 -> 5
+[88214.547] turn 159 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 54,48 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88214.750] turn 159 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 57,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88282.547] turn 160 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 79,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88282.719] turn 160 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 57,43 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[88282.719] turn 160 lay player 1 AMERICA: UNIT_B17 "43rd Bombardment Group (B-17 Flying Fortress)" at 81,65 waters player 0 JAPAN | by aircraft | dropped 3 armed 0 | mines 0 -> 0
+[88282.734] turn 160 lay player 1 AMERICA: UNIT_B17 "19th Bombardment Group (B-17 Flying Fortress)" at 49,78 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 1 -> 4
+[88296.484] turn 160 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 32,53 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 3 -> 5
+[88296.500] turn 160 lay player 2 ENGLAND: UNIT_SWORDFISH "Fairey Swordfish" at 78,39 waters player 0 JAPAN | by aircraft | dropped 2 armed 2 | mines 2 -> 4
+[88296.500] turn 160 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 27,47 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 3 -> 5
+[88296.688] turn 160 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 47,43 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88296.875] turn 160 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 80,94 waters player 0 JAPAN | by aircraft | dropped 5 armed 3 | mines 0 -> 3
+[88296.906] turn 160 hit player 2 ENGLAND: UNIT_DESTROYER_2 "26th Destroyer Flotilla (Destroyer II)" at 17,61 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[88297.078] turn 160 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "26th Destroyer Flotilla (Destroyer II)" at 17,61 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[88323.156] turn 160 hit player 0 JAPAN: UNIT_DESTROYER_2 "56 Kuchikukantai (Destroyer II)" at 27,47 waters player 2 ENGLAND | damage 10 | health 66 of 100 | sunk 0 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[88413.953] turn 161 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 57,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88443.391] turn 161 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 32,52 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 3 -> 5
+[88443.578] turn 161 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 59,43 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[88443.578] turn 161 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 44,48 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 3 -> 5
+[88443.766] turn 161 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 80,93 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88478.625] turn 161 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters none | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[88478.625] turn 161 hit player 8 KHMER: UNIT_WORKBOAT "Merchant Ship" at 30,55 waters none | damage 100 | health 0 of 100 | sunk 1 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[88517.719] turn 161 sweep player 5 RUSSIA: UNIT_DESTROYER_2 "2. Flotiliya Esmintsev (Destroyer II)" at 27,47 waters player 2 ENGLAND | removed 1 | mines 5 -> 4 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[88545.813] turn 162 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 56,38 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[88545.813] turn 162 lay player 1 AMERICA: UNIT_B17 "19th Bombardment Group (B-17 Flying Fortress)" at 48,77 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 2 -> 4
+[88579.828] turn 162 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 39,62 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 3 -> 5
+[88580.031] turn 162 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 60,43 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 0 -> 2
+[88580.031] turn 162 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 38,57 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 4 -> 5
+[88580.219] turn 162 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 55,38 waters player 0 JAPAN | by aircraft | dropped 5 armed 2 | mines 0 -> 2
+[88580.406] turn 162 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 56,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88580.641] turn 162 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 46,35 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88580.641] turn 162 lay player 2 ENGLAND: UNIT_WELLINGTON "Vickers Wellington" at 41,46 waters player 0 JAPAN | by aircraft | dropped 3 armed 2 | mines 3 -> 5
+[88628.797] turn 162 sweep player 5 RUSSIA: UNIT_DESTROYER_2 "2. Flotiliya Esmintsev (Destroyer II)" at 27,47 waters player 2 ENGLAND | removed 1 | mines 4 -> 3 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS
+[88656.641] turn 163 lay player 1 AMERICA: UNIT_B29 "B-29 Superfortress" at 57,44 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88656.844] turn 163 lay player 1 AMERICA: UNIT_B24 "B-24 Liberator" at 48,34 waters player 0 JAPAN | by aircraft | dropped 3 armed 3 | mines 0 -> 3
+[88656.844] turn 163 lay player 1 AMERICA: UNIT_B17 "19th Bombardment Group (B-17 Flying Fortress)" at 49,77 waters player 0 JAPAN | by aircraft | dropped 3 armed 1 | mines 3 -> 4
+[88669.000] turn 163 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 40,60 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 4 -> 5
+[88669.000] turn 163 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 42,46 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 3 -> 5
+[88669.203] turn 163 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 55,42 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88669.406] turn 163 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 81,65 waters player 0 JAPAN | by aircraft | dropped 5 armed 4 | mines 0 -> 4
+[88669.609] turn 163 lay player 2 ENGLAND: UNIT_LANCASTER "Avro Lancaster" at 47,44 waters player 0 JAPAN | by aircraft | dropped 5 armed 5 | mines 0 -> 5
+[88722.438] turn 163 sweep player 5 RUSSIA: UNIT_DESTROYER_2 "2. Flotiliya Esmintsev (Destroyer II)" at 27,47 waters player 2 ENGLAND | removed 1 | mines 3 -> 2 | laid by team 1: player 1 AMERICA, player 2 ENGLAND, player 4 NETHERLANDS

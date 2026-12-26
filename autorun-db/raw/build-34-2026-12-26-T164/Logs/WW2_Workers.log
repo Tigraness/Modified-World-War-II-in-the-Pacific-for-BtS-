@@ -1,0 +1,177 @@
+[83221.000] turn 22 | captured | player 2 ENGLAND | UNIT_WORKER "22 Fortress Coy RE (Laborer)" at 43,64 | by player 0 JAPAN, now UNIT_POW
+[83245.719] turn 22 | lost | player 0 JAPAN | UNIT_WORKER "23 Engineer Regiment (Laborer)" at 38,64 | no killer (disbanded, or its nation gone)
+[83247.703] turn 22 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 1
+[83247.703] turn 22 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 0 | took 0
+[83256.469] turn 23 | lost | player 4 NETHERLANDS | UNIT_WORKER "KNIL Genie (Laborer)" at 36,35 | no killer (disbanded, or its nation gone)
+[83270.500] turn 23 | lost | player 0 JAPAN | UNIT_WORKER "15 Engineer Regiment (Laborer)" at 39,64 | no killer (disbanded, or its nation gone)
+[83272.141] turn 23 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 2 | took 1
+[83272.141] turn 23 | totals | player 4 NETHERLANDS | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[83278.938] turn 24 | captured and disbanded | player 1 AMERICA | UNIT_WORKER "809th Engineer Co (Aviation) (Laborer)" at 49,55 | by player 0 JAPAN
+[83292.438] turn 24 | totals | player 1 AMERICA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[83333.531] turn 27 | lost | player 2 ENGLAND | UNIT_WORKER "Singapore Fortress RE (Laborer)" at 34,43 | no killer (disbanded, or its nation gone)
+[83334.703] turn 28 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 31,45 | used up: builds BUILDING_JAIL
+[83347.297] turn 28 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 3 | took 1
+[83347.297] turn 28 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[83479.531] turn 44 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 27,66 | used up: builds BUILDING_JAIL
+[83487.469] turn 44 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 4 | took 1
+[83527.672] turn 48 | malaria | player 0 JAPAN | UNIT_POW "Allied POWs" at 29,64 | after BUILD_ROAD
+[83532.125] turn 48 | malaria | player 2 ENGLAND | UNIT_INDIAN_FAST_WORKER "Fast Worker" at 15,68 | after BUILD_FORT
+[83534.484] turn 48 | totals | player 0 JAPAN | malaria 1 | captured 0 | captured and disbanded 0 | killed 0 | lost 4 | took 1
+[83534.484] turn 48 | totals | player 2 ENGLAND | malaria 1 | captured 1 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[83573.547] turn 51 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Central China Railway (Laborer)" at 43,75 | by player 7 COMMUNIST_CHINA
+[83574.656] turn 51 | totals | player 0 JAPAN | malaria 1 | captured 0 | captured and disbanded 1 | killed 0 | lost 4 | took 1
+[83583.438] turn 53 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 41,86 | used up: builds BUILDING_JAIL
+[83593.031] turn 53 | totals | player 0 JAPAN | malaria 1 | captured 0 | captured and disbanded 1 | killed 0 | lost 5 | took 1
+[83616.813] turn 56 | malaria | player 0 JAPAN | UNIT_POW "Allied POWs" at 24,57 | after BUILD_FORT
+[83624.359] turn 56 | totals | player 0 JAPAN | malaria 2 | captured 0 | captured and disbanded 1 | killed 0 | lost 5 | took 1
+[83685.906] turn 61 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 28,65 | by player 3 CHINA
+[83687.203] turn 61 | totals | player 0 JAPAN | malaria 2 | captured 0 | captured and disbanded 2 | killed 0 | lost 5 | took 1
+[83722.969] turn 64 | lost | player 1 AMERICA | UNIT_SEABEES "Seabees" at 164,83 | no killer (disbanded, or its nation gone)
+[83727.734] turn 64 | totals | player 1 AMERICA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[83772.484] turn 68 | malaria | player 0 JAPAN | UNIT_WORKER "4 Engineer Regiment (Laborer)" at 65,40 | after BUILD_RADAR_STATION
+[83780.172] turn 68 | totals | player 0 JAPAN | malaria 3 | captured 0 | captured and disbanded 2 | killed 0 | lost 5 | took 1
+[83946.578] turn 78 | malaria | player 9 FRANCE_VICHY | UNIT_WORKER "Laborer" at 34,61 | after BUILD_RADAR_STATION
+[83946.891] turn 78 | totals | player 9 FRANCE_VICHY | malaria 1 | captured 0 | captured and disbanded 0 | killed 0 | lost 0 | took 0
+[83952.625] turn 79 | malaria | player 0 JAPAN | UNIT_POW "Allied POWs" at 40,35 | after BUILD_RADAR_STATION
+[83960.875] turn 79 | totals | player 0 JAPAN | malaria 4 | captured 0 | captured and disbanded 2 | killed 0 | lost 5 | took 1
+[84040.719] turn 84 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "1 Army Engineers (Laborer)" at 42,83 | by player 7 COMMUNIST_CHINA
+[84042.219] turn 84 | totals | player 0 JAPAN | malaria 4 | captured 0 | captured and disbanded 3 | killed 0 | lost 5 | took 1
+[84104.828] turn 87 | lost | player 3 CHINA | UNIT_WORKER "Laborer" at 29,71 | no killer (disbanded, or its nation gone)
+[84108.563] turn 87 | totals | player 3 CHINA | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[84113.984] turn 88 | captured and disbanded | player 2 ENGLAND | UNIT_WORKER "Laborer" at 24,60 | by player 0 JAPAN
+[84143.688] turn 88 | totals | player 2 ENGLAND | malaria 1 | captured 1 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[84214.578] turn 92 | malaria | player 0 JAPAN | UNIT_POW "Allied POWs" at 50,58 | after BUILD_RADAR_STATION
+[84227.828] turn 92 | malaria | player 2 ENGLAND | UNIT_WORKER "Burma PWD (Laborer)" at 14,62 | after BUILD_FORT
+[84230.766] turn 92 | totals | player 0 JAPAN | malaria 5 | captured 0 | captured and disbanded 3 | killed 0 | lost 5 | took 1
+[84230.766] turn 92 | totals | player 2 ENGLAND | malaria 2 | captured 1 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[84270.922] turn 94 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "38 Engineer Regiment (Laborer)" at 45,66 | by player 7 COMMUNIST_CHINA
+[84273.438] turn 94 | totals | player 0 JAPAN | malaria 5 | captured 0 | captured and disbanded 4 | killed 0 | lost 5 | took 1
+[84318.250] turn 96 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "1 Railway Regiment (Laborer)" at 67,40 | by player 2 ENGLAND
+[84318.250] turn 96 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 67,40 | by player 2 ENGLAND
+[84318.250] turn 96 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 67,40 | by player 2 ENGLAND
+[84323.047] turn 96 | totals | player 0 JAPAN | malaria 5 | captured 0 | captured and disbanded 7 | killed 0 | lost 5 | took 1
+[84365.031] turn 98 | lost | player 9 FRANCE_VICHY | UNIT_WORKER "Laborer" at 34,54 | no killer (disbanded, or its nation gone)
+[84371.531] turn 98 | captured and disbanded | player 9 FRANCE_VICHY | UNIT_WORKER "Laborer" at 34,52 | by player 0 JAPAN
+[84397.141] turn 98 | totals | player 9 FRANCE_VICHY | malaria 1 | captured 0 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[84423.531] turn 99 | malaria | player 2 ENGLAND | UNIT_WORKER "Laborer" at 23,65 | after BUILD_FORT
+[84427.375] turn 99 | totals | player 2 ENGLAND | malaria 3 | captured 1 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[84434.000] turn 100 | captured and disbanded | player 9 FRANCE_VICHY | UNIT_WORKER "Laborer" at 34,62 | by player 0 JAPAN
+[84459.656] turn 100 | totals | player 9 FRANCE_VICHY | malaria 1 | captured 0 | captured and disbanded 2 | killed 0 | lost 1 | took 0
+[84518.766] turn 102 | captured and disbanded | player 0 JAPAN | UNIT_KOREAN_LABORERS "Korean Laborers" at 46,69 | by player 7 COMMUNIST_CHINA
+[84518.781] turn 102 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 47,68 | by player 7 COMMUNIST_CHINA
+[84520.313] turn 102 | totals | player 0 JAPAN | malaria 5 | captured 0 | captured and disbanded 9 | killed 0 | lost 5 | took 1
+[84563.531] turn 104 | malaria | player 0 JAPAN | UNIT_WORKER "Laborer" at 46,48 | after BUILD_RADAR_STATION
+[84586.703] turn 104 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 9 | killed 0 | lost 5 | took 1
+[84619.391] turn 106 | captured and disbanded | player 0 JAPAN | UNIT_KOREAN_LABORERS "Takao Labor Corps (Korean Laborers)" at 50,66 | by player 1 AMERICA
+[84660.719] turn 106 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 10 | killed 0 | lost 5 | took 1
+[84677.094] turn 107 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "3 Engineer Regiment (Laborer)" at 44,66 | by player 3 CHINA
+[84677.094] turn 107 | captured and disbanded | player 0 JAPAN | UNIT_KOREAN_LABORERS "Korean Laborers" at 46,69 | by player 3 CHINA
+[84677.094] turn 107 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 46,69 | by player 3 CHINA
+[84677.094] turn 107 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 46,69 | by player 3 CHINA
+[84677.094] turn 107 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 46,69 | by player 3 CHINA
+[84685.672] turn 107 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 15 | killed 0 | lost 5 | took 1
+[84711.547] turn 108 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "South Manchuria Railway (Laborer)" at 44,73 | by player 3 CHINA
+[84720.359] turn 108 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 16 | killed 0 | lost 5 | took 1
+[84744.969] turn 109 | malaria | player 2 ENGLAND | UNIT_INDIAN_FAST_WORKER "Fast Worker" at 23,70 | after BUILD_FORT
+[84761.031] turn 109 | lost | player 0 JAPAN | UNIT_KOREAN_LABORERS "Keijo Labor Corps (Korean Laborers)" at 55,94 | no killer (disbanded, or its nation gone)
+[84794.922] turn 109 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 16 | killed 0 | lost 6 | took 1
+[84794.922] turn 109 | totals | player 2 ENGLAND | malaria 4 | captured 1 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[84801.125] turn 110 | captured and disbanded | player 5 RUSSIA | UNIT_WORKER "Kraslag (Laborer)" at 51,96 | by player 0 JAPAN
+[84831.484] turn 110 | totals | player 5 RUSSIA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[84876.094] turn 112 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 35,36 | by player 1 AMERICA
+[84876.094] turn 112 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 35,36 | by player 1 AMERICA
+[84876.094] turn 112 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 35,36 | by player 1 AMERICA
+[84876.094] turn 112 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 35,36 | by player 1 AMERICA
+[84906.469] turn 112 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 20 | killed 0 | lost 6 | took 1
+[85054.594] turn 116 | captured and disbanded | player 1 AMERICA | UNIT_WORKER "Laborer" at 36,35 | by player 0 JAPAN
+[85106.328] turn 116 | totals | player 1 AMERICA | malaria 0 | captured 0 | captured and disbanded 2 | killed 0 | lost 1 | took 0
+[85201.141] turn 118 | malaria | player 2 ENGLAND | UNIT_WORKER "Laborer" at 69,39 | after BUILD_ROAD
+[85226.375] turn 118 | totals | player 2 ENGLAND | malaria 5 | captured 1 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[85284.766] turn 119 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "North China Transport Co. (Laborer)" at 42,84 | by player 7 COMMUNIST_CHINA
+[85284.766] turn 119 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 42,84 | by player 7 COMMUNIST_CHINA
+[85288.422] turn 119 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 22 | killed 0 | lost 6 | took 1
+[85346.594] turn 120 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 40,85 | by player 7 COMMUNIST_CHINA
+[85349.125] turn 120 | totals | player 0 JAPAN | malaria 6 | captured 0 | captured and disbanded 23 | killed 0 | lost 6 | took 1
+[85359.328] turn 121 | malaria | player 0 JAPAN | UNIT_WORKER "Laborer" at 38,53 | after BUILD_RADAR_STATION
+[85394.250] turn 121 | totals | player 0 JAPAN | malaria 7 | captured 0 | captured and disbanded 23 | killed 0 | lost 6 | took 1
+[85964.016] turn 132 | malaria | player 0 JAPAN | UNIT_WORKER "Laborer" at 33,54 | after BUILD_RADAR_STATION
+[85987.047] turn 132 | captured and disbanded | player 18 BARBARIAN | UNIT_WORKER "Laborer" at 17,74 | by player 3 CHINA
+[86005.125] turn 132 | totals | player 0 JAPAN | malaria 8 | captured 0 | captured and disbanded 23 | killed 0 | lost 6 | took 1
+[86005.125] turn 132 | totals | player 18 BARBARIAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[86054.203] turn 133 | captured and disbanded | player 7 COMMUNIST_CHINA | UNIT_WORKER "Laborer" at 37,77 | by player 3 CHINA
+[86076.844] turn 133 | totals | player 7 COMMUNIST_CHINA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[86217.500] turn 136 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 31,46 | no killer (disbanded, or its nation gone)
+[86234.656] turn 136 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Kwantung Army Railway Command (Laborer)" at 42,84 | by player 3 CHINA
+[86258.109] turn 136 | totals | player 0 JAPAN | malaria 8 | captured 0 | captured and disbanded 24 | killed 0 | lost 7 | took 1
+[86430.375] turn 139 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 46,80 | by player 3 CHINA
+[86453.109] turn 139 | captured | player 0 JAPAN | UNIT_WORKER "Laborer" at 71,87 | by player 5 RUSSIA, now UNIT_WORKER
+[86464.250] turn 139 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 7 | took 1
+[86464.250] turn 139 | totals | player 5 RUSSIA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 1
+[86583.703] turn 141 | malaria | player 2 ENGLAND | UNIT_INDIAN_FAST_WORKER "Fast Worker" at 4,73 | after BUILD_ROAD
+[86619.813] turn 141 | totals | player 2 ENGLAND | malaria 6 | captured 1 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[86636.375] turn 142 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 31,46 | no killer (disbanded, or its nation gone)
+[86680.344] turn 142 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 8 | took 1
+[86743.438] turn 144 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 39,61 | no killer (disbanded, or its nation gone)
+[86809.219] turn 144 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 9 | took 1
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_KOREAN_LABORERS "Korean Laborers" at 42,86 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 62,77 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 42,84 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_KOREAN_LABORERS "Korean Laborers" at 43,84 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 42,86 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 31,41 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 43,84 | no killer (disbanded, or its nation gone)
+[86811.563] turn 145 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 52,49 | no killer (disbanded, or its nation gone)
+[86907.578] turn 145 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 17 | took 1
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 37,57 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 48,76 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "4 Fleet Construction Dept (Laborer)" at 78,49 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 32,47 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 69,92 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 31,41 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 62,77 | no killer (disbanded, or its nation gone)
+[86912.063] turn 146 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 36,53 | no killer (disbanded, or its nation gone)
+[87014.344] turn 146 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 25 | took 1
+[87104.938] turn 148 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 42,66 | no killer (disbanded, or its nation gone)
+[87104.938] turn 148 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 40,82 | no killer (disbanded, or its nation gone)
+[87104.938] turn 148 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 43,64 | no killer (disbanded, or its nation gone)
+[87168.953] turn 148 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 28 | took 1
+[87171.547] turn 149 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 31,54 | no killer (disbanded, or its nation gone)
+[87171.547] turn 149 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 52,49 | no killer (disbanded, or its nation gone)
+[87238.328] turn 149 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 30 | took 1
+[87431.141] turn 151 | lost | player 7 COMMUNIST_CHINA | UNIT_WORKER "359 Brigade (Laborer)" at 37,81 | no killer (disbanded, or its nation gone)
+[87440.438] turn 151 | totals | player 7 COMMUNIST_CHINA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 1 | took 0
+[87552.703] turn 153 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 48,79 | no killer (disbanded, or its nation gone)
+[87552.703] turn 153 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 42,66 | no killer (disbanded, or its nation gone)
+[87657.953] turn 153 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 25 | killed 0 | lost 32 | took 1
+[87658.313] turn 154 | lost | player 0 JAPAN | UNIT_KOREAN_LABORERS "Korean Laborers" at 54,78 | no killer (disbanded, or its nation gone)
+[87658.313] turn 154 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 41,40 | no killer (disbanded, or its nation gone)
+[87659.969] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87659.969] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87659.984] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87659.984] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87659.984] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87659.984] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87659.984] turn 154 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 49,60 | by player 1 AMERICA
+[87756.234] turn 154 | captured and disbanded | player 2 ENGLAND | UNIT_WORKER "Laborer" at 28,52 | by player 8 KHMER
+[87758.781] turn 154 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 32 | killed 0 | lost 34 | took 1
+[87758.781] turn 154 | totals | player 2 ENGLAND | malaria 6 | captured 1 | captured and disbanded 2 | killed 0 | lost 1 | took 0
+[87759.063] turn 155 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 48,79 | no killer (disbanded, or its nation gone)
+[87859.797] turn 155 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 32 | killed 0 | lost 35 | took 1
+[87860.406] turn 156 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 48,79 | no killer (disbanded, or its nation gone)
+[87860.406] turn 156 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 41,40 | no killer (disbanded, or its nation gone)
+[87977.078] turn 156 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 32 | killed 0 | lost 37 | took 1
+[87977.328] turn 157 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 44,83 | no killer (disbanded, or its nation gone)
+[87977.328] turn 157 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 48,79 | no killer (disbanded, or its nation gone)
+[88011.313] turn 157 | malaria | player 2 ENGLAND | UNIT_WORKER "Laborer" at 25,69 | after BUILD_FORT
+[88063.656] turn 157 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 32 | killed 0 | lost 39 | took 1
+[88063.656] turn 157 | totals | player 2 ENGLAND | malaria 7 | captured 1 | captured and disbanded 2 | killed 0 | lost 1 | took 0
+[88063.875] turn 158 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 41,44 | no killer (disbanded, or its nation gone)
+[88063.875] turn 158 | lost | player 0 JAPAN | UNIT_WORKER "Laborer" at 40,82 | no killer (disbanded, or its nation gone)
+[88194.594] turn 158 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 32 | killed 0 | lost 41 | took 1
+[88250.984] turn 159 | captured and disbanded | player 8 KHMER | UNIT_WORKER "Laborer" at 30,57 | by player 3 CHINA
+[88250.984] turn 159 | captured and disbanded | player 8 KHMER | UNIT_WORKER "Laborer" at 30,57 | by player 3 CHINA
+[88275.063] turn 159 | totals | player 8 KHMER | malaria 0 | captured 0 | captured and disbanded 2 | killed 0 | lost 0 | took 0
+[88282.750] turn 160 | killed | player 0 JAPAN | UNIT_WORKER "Laborer" at 42,77 | by player 1 AMERICA
+[88412.813] turn 160 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 32 | killed 1 | lost 41 | took 1
+[88478.094] turn 161 | captured and disbanded | player 0 JAPAN | UNIT_POW "Allied POWs" at 27,63 | by player 2 ENGLAND
+[88544.500] turn 161 | totals | player 0 JAPAN | malaria 8 | captured 1 | captured and disbanded 33 | killed 1 | lost 41 | took 1
