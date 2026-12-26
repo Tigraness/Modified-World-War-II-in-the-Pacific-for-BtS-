@@ -1,10 +1,24 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 15fe1a9; this note comes on top. Not pushed.
-Tigran says when. **Nothing in this build has been tested in the game. It needs a new game.**
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 15fe1a9; only notes and reference files come after it.
+Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
+DLL in the build and on Tigran's PC: sha1 93221e5beb75ccf370dc83ba376b570a1429a300 (built from b227e58, 0 errors).
+**Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
+
+## For cloud threads: build 34
+- Build 34 is made in the cloud, on a new branch `build-34` from `build-33`. Tigran only pulls with TortoiseGit and plays.
+- Read CLAUDE.md, this note, then what the task needs. Project memory on the PC is not visible in the cloud; the rules that matter
+  are at the end of this note.
+- The cloud builds the DLL: `tools/setup-wine.sh`, `tools/setup-toolchain.sh`, then `tools/build-dll.sh`. See `docs/dll.md`. The
+  toolkit is saved in ~/civ4sdk; if it is not there, the script downloads it again. Commit the DLL with its source and
+  write its sha1 in the build 34 note.
+- The cloud cannot see the PC. Whether Civ4 is running, the game's logs and the saves must come from Tigran. Ask them to close
+  the game before they pull.
+- Never commit: `WWII in the Pacific+.ini.bak` and `tools/autorun/reports/`. Never touch `main`. PRs 1 (bombing rules) and 10
+  (Anti-Tank Infantry) are left out on purpose.
 
 ## What changed (one commit each; details in "Complete List of New Features.txt")
-- Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 3 test games with the refusal switch;
+- Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 4 test games with the refusal switch;
   division by zero in the AI city governor). Fixed in the DLL, sha1 93221e5b.
 - The fanatic regime after the refusal: research -50% (was -500%, none). Gold still -75%.
 - Dud mines now say they are duds. "Laid 0 of 1 mine" was the 20% dud chance, not a bug.
@@ -32,8 +46,28 @@ Tigran says when. **Nothing in this build has been tested in the game. It needs 
 6. A plane in a jungle Fort loses 10% a turn; a Fort kill shows green.
 7. The older checks in build-32-send-off.md still stand.
 
+## Build 33 requests
+| Request, in Tigran's words | State |
+|---|---|
+| a. Munda: "We need to get a fort there and ensure AI Japan presence both ground and air." | done |
+| b. "Tokyo is starving in the start. Rearrange the tiles." | done |
+| c. "Add Taedong River for me (couple of tiles)" | done |
+| d. Destroyed Radar Station message "must be in green"; "laid 0 of 1 mine" | done; the mine was a 20% dud |
+| e. "For AI Japan only: if they capture a city with a Barrack in it they turn it into POW Barracks"; no 75 hammers from Allied POW | done |
+| f. "I am also thinking about increasing the cost of worker units across the board" | **not done**: numbers suggested, Tigran decides |
+| g. "Cancel hammer yields from forts and radar stations"; teach the AI their military value | done |
+| h. Jake's Pedia: never flew from carriers | done |
+| i. "if I click on wheat while holding Shift a little window must appear asking how many" | **not done**: see Decisions |
+| j. "Rename Chinese corporation to Minsheng Co. and nerf culture part of the yield by 20%" | done |
+| k. "Great Leaders of France, Thailand, Tibet remove 1 religion (manpower) from 4 nearby cities" | done; Tibet has none |
+| l. "Phnom Penh's wonder now produces Great Merchant points" | done |
+| m. "Halve the paradrop range of Air Transport", then "remove paradrop completely"; "double culture share required to make drafts" | done |
+| From build 32: Run Autorun with Enter and SELF; malaria for planes; Bright Moon, all 4 parts | done |
+| "Add it as bug 1" (games ending on turn 112); "Let's just half research", "Not virtual zero" | done |
+
 ## Open bugs
 - None found in this build's own work. From build 32: America's Guadalcanal fleet staying in port has a fix nobody has seen work.
+- The PC has a crash dump of 23 Dec (0xc0000005 at 0x79365e, inside the game's own exe). Not investigated.
 - The base game's strategy text for Angkor Wat may still speak of Great Prophets.
 
 ## Decisions waiting for Tigran
@@ -41,10 +75,27 @@ Tigran says when. **Nothing in this build has been tested in the game. It needs 
   Airport 250, Fortifications 100, Bunker 100, Harbor 80. Suggested: Laborer 200, Indian and Seabees 250, Korean 150.
 - Gifts of many copies, nothing built. Extra copies only help a receiver whose corporation uses that resource. A Shift-click
   in the trade screen is believed impossible (closed engine). A separate "gift N copies" window of our own is possible.
-- The open questions in build-32-send-off.md, except Noumea and Bora Bora.
+- Research after the refusal: -50% is added to a city's other bonuses, so a city with a University loses less than half. Exactly
+  half in every city needs a small DLL change. Offered, not answered.
+- Is (46,43) the right tile for Balikpapan?
+- Is Doolittle's 75-25 per plane or for the whole raid?
+- Midway "needs to be 50-50". In 7 long build 32 games Japan held it on T42 in 2. Tune it or leave it?
 
-## Left for the end of the build
-- autorun-db was not updated: recent games in games.csv, make_results.py, and parsemap.py for the changed map.
+## Database and map
+- `autorun-db` has the 4 long games of 24 and 25 Dec and the build 33 map tables. No build 33 game exists yet.
 - Cities on a resource, same four as before: TOKYO, Los Angeles and Las Vegas (Music), Ternate (Spices).
 
-Tigran's rules are at the end of build-32-send-off.md. They all still hold.
+## Tigran's rules
+- "we only push in the end of the build so please dont ask this again and dont repeat nothing is pushed everytime"
+- "no more test games until i say so"
+- "No we have no signs as a rule."
+- "(and always warn me if city is sitting on resource)"
+- "Workers are an umbrella term": all five land worker units. The basic one is the Laborer.
+- "no new cheating for AI and keep 16 transport cap" (America's cap is 20 since build 30).
+- Victory cities in ALL CAPS in messages, events, quests, choices and help; the Civilopedia keeps normal case.
+- They are low on credits: keep work lean, and answers short and plain, bugs first. Offer choices as buttons.
+- Warn them when something is taxing on the DLL or could loop forever.
+- Never edit Python, XML, the DLL or the map in the mod folder while Civ4 runs. Don't close their game.
+- One fix per commit, titles end "(Tigranes)". Keep CRLF, never sed -i. Keep "Complete List of New Features.txt" and the
+  Civilopedia current.
+- Older rules: the end of build-30-send-off.md.
