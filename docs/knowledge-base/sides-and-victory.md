@@ -19,12 +19,12 @@ Wars and peaces at the start are permanent. City counts, sizes and units: `data/
 
 ## Dates
 Two turns a month. Year = 1941 + turn // 24; turn % 24 = 0 is Early January, 1 Late January, and so on.
-T22 Early Dec 1941 (start), T48 Jan 1943, T72 Jan 1944, T96 Jan 1945, T100 Vichy France breaks free, T109 August Storm, T120 Jan 1946, T216 Jan 1950 (end).
+T22 Early Dec 1941 (start), T48 Jan 1943, T72 Jan 1944, T96 Jan 1945, T95 to T105 (random) Vichy France breaks free, T109 August Storm, T120 Jan 1946, T216 Jan 1950 (end).
 
 ## Victory
 20 victory cities (list and coordinates in `CvWWIIEventManager.py`, tObjectivesList): Calcutta, Rangoon, Singapore,
 Chungking, Batavia, Peking, Nanking, Manila, Shanghai, Okinawa, Tokyo, Iwo Jima, Saipan, Port Moresby, Sydney,
-Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Thailand counts for Japan, and so does Vichy France until T100 (then for the Allies; `WW2Vichy.py`); both Chinas and the USSR count for the Allies.
+Guadalcanal, Kwajalein, Midway, Pearl Harbor, San Francisco. Thailand counts for Japan, and so does Vichy France until the coup, a random turn from 95 to 105 (then for the Allies; `WW2Vichy.py`); both Chinas and the USSR count for the Allies.
 1. **Conquest**: one side holds all 20.
 2. **Japanese surrender**: the Allies win. It is reported as VICTORY_DOMINATION, because the event calls `setWinner(1, 3)`.
    Real domination is off: the map enables only the time victory.
