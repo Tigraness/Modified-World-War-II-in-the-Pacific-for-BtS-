@@ -7041,13 +7041,6 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_AIRLIFT", kBuilding.getAirlift()));
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 31): the Air Transport lets land units paradrop, see CvUnit::getDropRange
-	if (eBuilding == (BuildingTypes)GC.getInfoTypeForString("BUILDING_AIR_TRANSPORT", true))
-	{
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_WW2_AIR_TRANSPORT_DROP_HELP", GC.getDefineINT("WW2_AIR_TRANSPORT_DROP_RANGE")));
-	}
-
 	if (kBuilding.getAirModifier() != 0)
 	{
 		szBuffer.append(NEWLINE);

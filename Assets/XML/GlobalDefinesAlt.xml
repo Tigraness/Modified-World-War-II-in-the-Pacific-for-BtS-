@@ -1187,11 +1187,6 @@
 		<DefineName>WW2_AI_RADAR_ENEMY_RANGE</DefineName>
 		<iDefineIntVal>14</iDefineIntVal>
 	</Define>
-	<!-- WW2 build 31 (Tigranes): paradrop range of all land combat units in a city with an Air Transport -->
-	<Define>
-		<DefineName>WW2_AIR_TRANSPORT_DROP_RANGE</DefineName>
-		<iDefineIntVal>9</iDefineIntVal>
-	</Define>
 	<!-- build 25: after this many turns in port a task force sails with what it has (the minimum warships, one transport, two troops); before that, once short of troops, it may move its staging port to a port where troops wait. -->
 	<Define>
 		<DefineName>WW2_AI_TF_MAX_WAIT</DefineName>

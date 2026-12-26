@@ -7604,7 +7604,7 @@ static void ww2MacArthurAshore(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvCity*
 // AI Commonwealth (player 2) only, from WW2_AI_BURMA_FIRST_TURN, while Japan or another enemy holds a city of the chain
 // Calcutta - Akyab - Rangoon (WW2_AI_BURMA_CITY_1 to 3):
 // - the same rules serve New Guinea (front 1: Port Moresby - Lae - Wewak - Hollandia; Tigran: "New Guinea and Burma must
-//   be the main Commonwealth preoccupation"), fed from Australia by the airfields of Weipa (ww2JumpToCity).
+//   be the main Commonwealth preoccupation"), fed from Australia by the Air Transport of Horn Island (ww2FlyToCity).
 // - target: the first enemy city of the chain; base: the own city nearest to it on the same land.
 // - attack troops, guns and reserves in own cities within WW2_AI_BURMA_RANGE of the base walk to the base; every city
 //   keeps 2 defenders. Its airlifts go there too (AI_ww2TroopFront), and its cities there train for it (CvCityAI).
@@ -7861,117 +7861,21 @@ int CvPlayerAI::AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const
 	return iTroops;
 }
 
-// WWII in the Pacific+ (Tigranes, build 31): the computer Commonwealth uses the Air Transport of Weipa
-// (CvUnit::getDropRange) by the same paradrop rules as everyone. Tigran: "we can simply assign paradrop ability to Air
-// Transport building and place one for Commonwealth in Weipa". The city keeps 2 defenders.
-// Port Moresby or another city of New Guinea is held: one unit at a time while the army there is short.
-static bool ww2JumpToCity(CvUnitAI* pUnit, CvCity* pTo)
+// WWII in the Pacific+ (Tigranes, build 33): the computer Commonwealth flies its New Guinea army over from Horn Island by the
+// ordinary airlift, one unit a turn, while the army there is short. Until build 32 land units could paradrop from a city with
+// an Air Transport; Tigran, 25 Dec 2026: "remove paradrop completely". The city keeps 2 defenders.
+static bool ww2FlyToCity(CvUnitAI* pUnit, CvCity* pTo)
 {
-	if (pUnit->plot()->getNumDefenders(pUnit->getOwnerINLINE()) <= 2 || !pUnit->canParadropAt(pUnit->plot(), pTo->getX_INLINE(), pTo->getY_INLINE()))
+	if (pUnit->plot()->getNumDefenders(pUnit->getOwnerINLINE()) <= 2 || !pUnit->canAirliftAt(pUnit->plot(), pTo->getX_INLINE(), pTo->getY_INLINE()))
 	{
 		return false;
 	}
 	CvString szLine;
-	szLine.Format("turn %d: %S jumps from %s to %s\n", GC.getGameINLINE().getGameTurn(), CvWString(pUnit->getName()).GetCString(),
+	szLine.Format("turn %d: %S flies from %s to %s\n", GC.getGameINLINE().getGameTurn(), CvWString(pUnit->getName()).GetCString(),
 		ww2CityText(pUnit->plot()).GetCString(), ww2CityText(pTo->plot()).GetCString());
 	gDLL->logMsg("WW2_LandCampaign.log", szLine);
 	pUnit->joinGroup(NULL);
-	return pUnit->paradrop(pTo->getX_INLINE(), pTo->getY_INLINE());
-}
-
-// all of New Guinea is lost: together to a tile next to the target, when strong enough and the tile is in sight
-static bool ww2JumpAssault(CvUnitAI* pUnit, CvPlayerAI& kOwner, CvPlot* pTarget)
-{
-	CvPlot* pFrom = pUnit->plot();
-	PlayerTypes eOwner = pUnit->getOwnerINLINE();
-	if (!pUnit->canParadrop(pFrom))
-	{
-		return false;
-	}
-	int iSpare = pFrom->getNumDefenders(eOwner) - 2;
-	int iStrength = 0;
-	std::vector<int> aiArmy;
-	CLLNode<IDInfo>* pNode = pFrom->headUnitNode();
-	while (pNode != NULL)
-	{
-		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
-		pNode = pFrom->nextUnitNode(pNode);
-		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == eOwner && !pLoopUnit->isCargo() && ww2IsFrontTroop(pLoopUnit)
-			&& pLoopUnit->getDamage() < 40 && pLoopUnit->canParadrop(pFrom) && (int)aiArmy.size() < iSpare)
-		{
-			aiArmy.push_back(pLoopUnit->getID());
-			iStrength += pLoopUnit->currCombatStr(NULL, NULL);
-		}
-	}
-	int iKnown = kOwner.AI_ww2KnownStrength(pTarget);
-	if ((int)aiArmy.size() < ww2FrontDefine(1, "TROOPS", 6) || iStrength * 100 < iKnown * ww2FrontDefine(1, "RATIO", 110))
-	{
-		return false;
-	}
-	CvPlot* pBestPlot = NULL;
-	int iBest = MIN_INT;
-	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
-	{
-		CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
-		if (pLoopPlot == NULL || pLoopPlot->isWater() || pLoopPlot->isCity() || !pUnit->canParadropAt(pFrom, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
-		{
-			continue;
-		}
-		int iScore = pLoopPlot->defenseModifier(pUnit->getTeam(), false) - (pLoopPlot->isRiverCrossing(directionXY(pLoopPlot, pTarget)) ? 40 : 0);
-		if (iScore > iBest)
-		{
-			iBest = iScore;
-			pBestPlot = pLoopPlot;
-		}
-	}
-	// a fighter on intercept duty reaches every jump and costs a unit half its health on average: under fighters that
-	// this nation can see, the army has to be twice as strong
-	CvUnit* pFighter = (pBestPlot != NULL) ? pUnit->bestInterceptor(pBestPlot) : NULL;
-	bool bFighters = (pFighter != NULL && pFighter->plot()->isVisible(pUnit->getTeam(), false));
-	if (bFighters && iStrength * 100 < 2 * iKnown * ww2FrontDefine(1, "RATIO", 110))
-	{
-		pBestPlot = NULL;
-	}
-	CvString szLine;
-	szLine.Format("turn %d: %d units at %s, strength %d against %d known at %s: %s\n", GC.getGameINLINE().getGameTurn(), (int)aiArmy.size(),
-		ww2CityText(pFrom).GetCString(), iStrength, iKnown, ww2CityText(pTarget).GetCString(), (pBestPlot != NULL) ? "JUMP" : (bFighters ? "enemy fighters, wait" : "no landing tile in sight"));
-	gDLL->logMsg("WW2_LandCampaign.log", szLine);
-	if (pBestPlot == NULL)
-	{
-		return false;
-	}
-	for (size_t i = 0; i < aiArmy.size(); i++)
-	{
-		CvUnit* pLoopUnit = kOwner.getUnit(aiArmy[i]);
-		if (pLoopUnit != NULL)
-		{
-			pLoopUnit->joinGroup(NULL);
-			pLoopUnit->paradrop(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
-		}
-	}
-	// one stack on the ground (a plane may have been shot down)
-	CvSelectionGroup* pGroup = NULL;
-	for (size_t i = 0; i < aiArmy.size(); i++)
-	{
-		CvUnit* pLoopUnit = kOwner.getUnit(aiArmy[i]);
-		if (pLoopUnit == NULL || pLoopUnit->isDelayedDeath() || pLoopUnit->plot() != pBestPlot)
-		{
-			continue;
-		}
-		if (pGroup == NULL)
-		{
-			pGroup = pLoopUnit->getGroup();
-		}
-		else
-		{
-			pLoopUnit->joinGroup(pGroup);
-		}
-	}
-	if (pGroup != NULL)
-	{
-		pGroup->pushMission(MISSION_SKIP);
-	}
-	return true;
+	return pUnit->airlift(pTo->getX_INLINE(), pTo->getY_INLINE());
 }
 
 // this nation's troops already on the tiles next to the target
@@ -8299,7 +8203,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 		// the base next to the fighting first (Lae once it is ours, "major staging ground as in real life"), else Port Moresby
 		CvCity* pTo = kOwner.AI_ww2FrontBase(1);
-		if (pTo == NULL || !canParadropAt(plot(), pTo->getX_INLINE(), pTo->getY_INLINE()))
+		if (pTo == NULL)
 		{
 			pTo = kOwner.AI_ww2FerryDestination();
 		}
@@ -8307,19 +8211,20 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		{
 			if (pTo == NULL)
 			{
-				return ww2JumpAssault(this, kOwner, pTarget); // or the fleet takes them
+				return false; // all of New Guinea is lost: the fleet takes them
 			}
 			if (kOwner.AI_ww2FrontTroops(1, NULL, false) >= ww2FrontDefine(1, "ARMY", 16))
 			{
 				return false; // for the fleet
 			}
-			if (!hasMoved() && ww2JumpToCity(this, pTo))
+			if (!hasMoved() && ww2FlyToCity(this, pTo))
 			{
 				return true;
 			}
-			if (plot()->getNumDefenders(getOwnerINLINE()) > 2 && !hasMoved())
+			if (plot()->getNumDefenders(getOwnerINLINE()) > 2 && !hasMoved()
+				&& (pHere->getMaxAirlift() <= 0 || ww2IdleLandingTroops(plot(), getOwnerINLINE()) > 4))
 			{
-				return false; // no airfields here: the old rules
+				return false; // no airlift here, or more than the next few flights need: the fleet and the old rules
 			}
 			getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP, plot());
 			return true;
