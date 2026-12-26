@@ -1,7 +1,7 @@
 # Build 34 send-off (started 26 Dec 2026)
 
 Branch `build-34`, made in the cloud from `build-33` at e121f18 (frozen). Tigran pulls with TortoiseGit and plays.
-DLL in the build: sha1 3bd8fea6b0c99f7a5b3dba446b2e6b15cc03f29b (built in the cloud from 44db07d, 0 errors).
+DLL in the build: sha1 e44aab66e38d29aa6854480573749862384d189a (built in the cloud, 0 errors).
 The build 33 DLL it replaces was f5fb8869268e5e339c2cd1d1b173e5b148025fe1 (checked before work started).
 **Nothing in build 34 has been tested in the game.** Build 33 has not been played yet either, so its "Check first in the
 game" list in build-33-send-off.md still stands.
@@ -31,7 +31,7 @@ game" list in build-33-send-off.md still stands.
   original Garrison should clearly have medic 1, or else they will die there." No fighters while the jungle stands.
 - Midway: Tigran wants it toward 50-50 ("America does not know how to capitalize on the intel from Magic"). A computer
   US plane with Magic's Surprise now strikes or bombs only tiles with an enemy carrier, so its Surprise is spent on a
-  carrier (44db07d, DLL 9b79dda). Patrols and intercepts unchanged; the hold ends when the enemy has no carriers left.
+  carrier (44db07d, DLL 9b79dda). Patrols and intercepts unchanged; the hold ends after turn 40 (Tigran: "End it on turn 40") or when the enemy has no carriers left.
   `isWW2SurpriseHeldFor` in CvUnit.cpp, checked in canAirStrike and canAirBomb(1-6)At. **Check in the game (log or
   Worldbuilder):** US carrier planes keep Surprise after turn 27-33 until they strike at a Japanese carrier.
 
