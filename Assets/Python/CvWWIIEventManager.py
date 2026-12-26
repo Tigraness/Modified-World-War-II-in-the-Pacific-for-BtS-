@@ -630,32 +630,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 32: peace in a game that Japan surrendered in before the peace terms existed
 		WW2Surrender.repairOldGame()
 
-		# check for victory
-		iJapScore = 0
-		iAlliedScore = 0
-		tJapaneseSide = WW2Vichy.japaneseSide() # Japan, Siam, and Vichy France while it is Japan's vassal
-		tAlliedSide = WW2Vichy.alliedSide() # and Vichy France once it is free
-
-		for x in tObjectivesList:
-                        # count the number of Japanese objectives
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tJapaneseSide:
-				iJapScore += 1
-                        # count the number of Allied objectives
-			# Allies: America, Britain, Nationalist China, Netherlands, Russia, Communist China
-			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tAlliedSide:
-				iAlliedScore += 1
-
-		# Build 32 (Tigran, 23 Dec 2026: "game can continue even after victory"): the first victory is the only one.
-		# CvGame::setWinner takes a second, different one, which would end a game that goes on after "one more turn"
-		if gc.getGame().getGameState() != int(GameStateTypes.GAMESTATE_ON):
-			pass
-
-		elif iJapScore == 20:
-			gc.getGame().setWinner(0, 2)
-
-		elif iAlliedScore == 20:
-			WW2Surrender.endWar("the Allies hold all 20 victory cities") # build 32: peace first, then the victory
-			gc.getGame().setWinner(1, 2)
+		# check for the Conquest victory (all 20 victory cities). Build 34 (Tigran, 26 Dec 2026: "make conquest possible anytime"):
+		# also checked the moment a victory city changes hands (onCityAcquired), WorldBuilder included
+		self.ww2CheckConquest()
 
 		# remove the element of surprise after the first turn
 		if iGameTurn <= 24:
@@ -3177,7 +3154,40 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			import traceback
 			traceback.print_exc()
+		# Build 34: the 20th victory city wins at once, not at the start of the next turn
+		if (pCity.getX(), pCity.getY()) in tObjectivesList:
+			self.ww2CheckConquest()
 
+
+	def ww2CheckConquest(self):
+		'''Build 34: the Conquest victory, all 20 victory cities held by one side. Before, this ran only at the start of a game turn,
+		so a side that took its 20th city won only when the next turn began (cities given in WorldBuilder counted only then too).
+		Now it runs then and whenever a victory city changes hands. Cost: 20 plot reads.'''
+		iJapScore = 0
+		iAlliedScore = 0
+		tJapaneseSide = WW2Vichy.japaneseSide() # Japan, Siam, and Vichy France while it is Japan's vassal
+		tAlliedSide = WW2Vichy.alliedSide() # and Vichy France once it is free
+
+		for x in tObjectivesList:
+                        # count the number of Japanese objectives
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tJapaneseSide:
+				iJapScore += 1
+                        # count the number of Allied objectives
+			# Allies: America, Britain, Nationalist China, Netherlands, Russia, Communist China
+			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tAlliedSide:
+				iAlliedScore += 1
+
+		# Build 32 (Tigran, 23 Dec 2026: "game can continue even after victory"): the first victory is the only one.
+		# CvGame::setWinner takes a second, different one, which would end a game that goes on after "one more turn"
+		if gc.getGame().getGameState() != int(GameStateTypes.GAMESTATE_ON):
+			pass
+
+		elif iJapScore == 20:
+			gc.getGame().setWinner(0, 2)
+
+		elif iAlliedScore == 20:
+			WW2Surrender.endWar("the Allies hold all 20 victory cities") # build 32: peace first, then the victory
+			gc.getGame().setWinner(1, 2)
 
 	def ww2MundaBase(self):
 		'Build 33 (Tigran, 25 Dec 2026, on Munda and New Georgia: "We need to get a fort there and ensure AI Japan presence both ground and air."). When the computer Japan takes Rabaul or GUADALCANAL, one EXISTING unnamed Garrison goes to the Fort at Munda (83,35), from Truk if Truk can spare one, else from the nearest city that can, and two existing fighters follow. If an enemy holds the Fort or no Garrison can be spared, the other of the two captures is a second chance. History: the Japanese built Munda airfield in November and December 1942. Nothing is created. Cost: one pass over the units of Japan at most twice a game.'
