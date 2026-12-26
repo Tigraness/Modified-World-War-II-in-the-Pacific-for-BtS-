@@ -1,8 +1,8 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 378159f; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: e2525e4; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
-DLL in the build and on Tigran's PC: sha1 ba0b06b014f884293bd319026e1089805db6488d (built from 378159f, 0 errors).
+DLL in the build and on Tigran's PC: sha1 f5fb8869268e5e339c2cd1d1b173e5b148025fe1 (built from e2525e4, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
 
 ## For cloud threads: build 34
@@ -36,6 +36,11 @@ DLL in the build and on Tigran's PC: sha1 ba0b06b014f884293bd319026e1089805db648
 - Allied POWs add no 75 hammers. AI Japan turns a captured Barracks into a POW Barracks.
 - French and Thai Great Leaders remove 1 manpower from 4 nearby enemy cities. Tibet is barbarian and has none.
 - Forts and Radar Stations give no production. The AI values them as military posts and does not build over them in war.
+- Fort rules, 25 Dec 2026: jungle and forest give 25% defense everywhere (was 50%); a Fort's 25% always adds to trees and hills
+  (up to 75%). A Fort's building time follows its defense only: open ground normal, jungle, forest or hill +25%, forested hill
+  +50%; the jungle, desert and tundra times no longer apply to Forts. A Fort holds 8 land fighting units free, then 2 gold a
+  turn for each one over that, as in cities. **Check in the game:** the percent and turns on the Fort button, the defense shown
+  on a Fort tile in jungle, and the F2 supply line.
 - Air Transport gives no paradrop at all, to players or the AI (Tigran: "remove paradrop completely"). Paratroopers and
   Seabees keep their own drop. AI Britain moves one unit a turn by air from Horn Island and otherwise relies on its fleet.
 - Drafting needs 40% culture. Minsheng Co. replaces the Chinese corporation, culture -20%, founded by a Great Merchant.
