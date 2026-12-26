@@ -221,9 +221,10 @@ public:
 	int calculateUnitCost() const;																																				// Exposed to Python
 	int calculateUnitSupply(int& iPaidUnits, int& iBaseSupplyCost) const;																	// Exposed to Python
 	int calculateUnitSupply() const;																																			// Exposed to Python
-	int getWW2CrowdedUnits() const;	// WW2 build 30: units over the capacity of their cities (counted once a turn)
+	int getWW2CrowdedUnits() const;	// WW2 build 30: units over the capacity of their cities and Forts (counted once a turn)
 	int getWW2CrowdedSupplyCost() const;	// WW2 build 30: their supply gold, part of calculateUnitSupply
 	void updateWW2CrowdedUnits(bool bLog) const;
+	bool isWW2CrowdExemptPlot(const CvPlot* pPlot) const;	// a land front (an enemy city on this landmass) or enemy units within WW2_CROWD_DANGER_RANGE (2) tiles
 	int calculatePreInflatedCosts() const;																																// Exposed to Python
 	int calculateInflationRate() const;																																		// Exposed to Python
 	int calculateInflatedCosts() const;																																		// Exposed to Python

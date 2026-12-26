@@ -7266,30 +7266,7 @@ int CvCity::countWW2CrowdUnits(bool bGrace) const
 
 bool CvCity::isWW2CrowdExempt() const
 {
-	// a land front: an enemy holds a city on this landmass (China, Burma, Luzon, New Guinea), so the stack there can
-	// march and fight. The idle stacks of the long runs all stood on land with no enemy city (Australia, Hawaii, the
-	// West Coast, Canada). A few reads per player.
-	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
-	{
-		if (GET_PLAYER((PlayerTypes)iP).isAlive() && GET_TEAM(getTeam()).isAtWar(GET_PLAYER((PlayerTypes)iP).getTeam())
-			&& area()->getCitiesPerPlayer((PlayerTypes)iP) > 0)
-		{
-			return true;
-		}
-	}
-	int iRange = std::max(0, GC.getDefineINT("WW2_CROWD_DANGER_RANGE"));
-	for (int iDX = -iRange; iDX <= iRange; iDX++)
-	{
-		for (int iDY = -iRange; iDY <= iRange; iDY++)
-		{
-			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot != NULL && pLoopPlot->isVisibleEnemyUnit(getOwnerINLINE()))
-			{
-				return true;
-			}
-		}
-	}
-	return false;
+	return GET_PLAYER(getOwnerINLINE()).isWW2CrowdExemptPlot(plot()); // build 33: the same test serves Forts
 }
 
 int CvCity::getDefenseModifier(bool bIgnoreBuilding) const

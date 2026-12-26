@@ -6520,10 +6520,41 @@ int CvPlayer::calculateUnitSupply() const
 	return calculateUnitSupply(iPaidUnits, iBaseSupplyCost);
 }
 
+// WWII in the Pacific+ (Tigranes, build 30): is the stack on this city or Fort tile free of the crowding charge?
+bool CvPlayer::isWW2CrowdExemptPlot(const CvPlot* pPlot) const
+{
+	// a land front: an enemy holds a city on this landmass (China, Burma, Luzon, New Guinea), so the stack there can
+	// march and fight. The idle stacks of the long runs all stood on land with no enemy city (Australia, Hawaii, the
+	// West Coast, Canada). A few reads per player.
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		if (GET_PLAYER((PlayerTypes)iP).isAlive() && GET_TEAM(getTeam()).isAtWar(GET_PLAYER((PlayerTypes)iP).getTeam())
+			&& pPlot->area()->getCitiesPerPlayer((PlayerTypes)iP) > 0)
+		{
+			return true;
+		}
+	}
+	int iRange = std::max(0, GC.getDefineINT("WW2_CROWD_DANGER_RANGE"));
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && pLoopPlot->isVisibleEnemyUnit(getID()))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 // WWII in the Pacific+ (Tigranes, build 30): units crowded in cities (see CvCity::getWW2CrowdCapacity). Counted once per
 // game turn and kept; the count before the gold is paid each turn is fresh (doTurn). Humans pay too unless
 // WW2_CROWD_HUMANS is 0. Cost: once a turn, one pass over the cities and the units on their tiles, and for a city over
 // its capacity a look at the 25 tiles around it. No loop risk: bookkeeping only.
+// Build 33 (Tigran: "Apply the same supply penalty for huge stacks in cities and in forts"): his own Forts too. A Fort has no
+// population, so it holds WW2_CROWD_FREE_BASE (8) free. Cost: one more pass over the player's units, once a turn.
 void CvPlayer::updateWW2CrowdedUnits(bool bLog) const
 {
 	m_iWW2CrowdTurn = GC.getGameINLINE().getGameTurn();
@@ -6550,6 +6581,39 @@ void CvPlayer::updateWW2CrowdedUnits(bool bLog) const
 			szCity.Format("%s%S %d/%d", (iListed > 0) ? ", " : "", CvWString(pLoopCity->getName()).GetCString(), iUnits, iCapacity);
 			szCities += szCity;
 			iListed++;
+		}
+	}
+	ImprovementTypes eFort = getWW2FortImprovement();
+	if (eFort != NO_IMPROVEMENT)
+	{
+		int iFortCapacity = std::max(0, GC.getDefineINT("WW2_CROWD_FREE_BASE"));
+		int iGraceTurns = std::max(0, GC.getDefineINT("WW2_CROWD_GRACE_TURNS"));
+		std::map<int, int> aFortUnits; // tile number, units that count there
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			CvPlot* pPlot = pLoopUnit->plot();
+			if (pPlot != NULL && pPlot->getImprovementType() == eFort && pPlot->getOwnerINLINE() == getID() && !pPlot->isCity()
+				&& pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight() && !pLoopUnit->isCargo()
+				&& m_iWW2CrowdTurn - pLoopUnit->getWW2PlotTurn() >= iGraceTurns)
+			{
+				aFortUnits[GC.getMapINLINE().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE())]++;
+			}
+		}
+		for (std::map<int, int>::iterator it = aFortUnits.begin(); it != aFortUnits.end(); ++it)
+		{
+			CvPlot* pPlot = GC.getMapINLINE().plotByIndexINLINE(it->first);
+			if (it->second <= iFortCapacity || pPlot == NULL || isWW2CrowdExemptPlot(pPlot))
+			{
+				continue;
+			}
+			m_iWW2CrowdUnits += it->second - iFortCapacity;
+			if (bLog && iListed < 8)
+			{
+				CvString szFort;
+				szFort.Format("%sFort (%d,%d) %d/%d", (iListed > 0) ? ", " : "", pPlot->getX_INLINE(), pPlot->getY_INLINE(), it->second, iFortCapacity);
+				szCities += szFort;
+				iListed++;
+			}
 		}
 	}
 	if (bLog && m_iWW2CrowdUnits > 0)

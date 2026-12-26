@@ -10279,6 +10279,15 @@ int CvUnitAI::AI_getPlotDefendersNeeded(CvPlot* pPlot, int iExtra)
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 33): guards beyond what a Fort holds free would cost supply gold, unless the stack
+	// there is exempt. AI_guardFort keeps one unit more than the number returned, so this stops one short.
+	int iFree = std::max(1, GC.getDefineINT("WW2_CROWD_FREE_BASE") - 1);
+	if (iNeeded > iFree && !pPlot->isCity() && pPlot->getImprovementType() != NO_IMPROVEMENT && pPlot->getImprovementType() == getWW2FortImprovement()
+		&& !GET_PLAYER(getOwnerINLINE()).isWW2CrowdExemptPlot(pPlot))
+	{
+		iNeeded = iFree;
+	}
+
 	return iNeeded;
 }
 
