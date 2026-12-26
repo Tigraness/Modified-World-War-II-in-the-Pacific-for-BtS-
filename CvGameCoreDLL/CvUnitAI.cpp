@@ -350,6 +350,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// build 33: AI fighters based in a Fort (Munda) guard it from the air
+	if (AI_ww2FortFighters())
+	{
+		return false;
+	}
+
 	// allow python to handle it (build 31: not a ship of a task force; the script would pull it out of a port near Addu)
 	if (getDomainType() != DOMAIN_SEA || GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) < 0)
 	{
@@ -16494,6 +16500,38 @@ bool CvUnitAI::AI_ww2HoldIndochina()
 		return false;
 	}
 	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+// build 33 (Tigran, 25 Dec 2026, on Munda: "ensure AI Japan presence both ground and air"): the computer's air code only
+// knows cities, so a fighter based in a Fort flew off to a city the next turn. Now a computer nation's fighter in a Fort
+// that one of its own land units holds stays there: on air patrol, or resting while it has lost 40% or more. Without a land unit, or
+// in a jungle Fort (malaria), it is free to leave. No other AI code sends planes to a Fort, so in practice this is Munda, where
+// ww2MundaBase in CvWWIIEventManager.py puts two fighters. Cost: integer checks for AI planes; one tile's units in a Fort.
+bool CvUnitAI::AI_ww2FortFighters()
+{
+	if (getDomainType() != DOMAIN_AIR || isHuman() || isCargo() || plot()->isCity() || !plot()->isCity(true, getTeam())
+		|| plot()->getFeatureType() != NO_FEATURE || !canAirDefend())
+	{
+		return false;
+	}
+	bool bHeld = false;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canDefend())
+		{
+			bHeld = true;
+			break;
+		}
+	}
+	if (!bHeld)
+	{
+		return false;
+	}
+	getGroup()->pushMission((getDamage() * 100 >= maxHitPoints() * 40 || !canAirPatrol(plot())) ? MISSION_SKIP : MISSION_AIRPATROL);
 	return true;
 }
 

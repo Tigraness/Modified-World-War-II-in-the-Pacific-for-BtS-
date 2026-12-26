@@ -1053,6 +1053,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		elif iGameTurn == 93:
 			self.ww2CBIArrive(1)
 
+		# build 33: AI Japan's fighters at Munda are topped up to two every 5th turn while its Garrison holds the Fort
+		if iGameTurn % 5 == 0 and gc.getGame().getScriptData().find("<WW2_MUNDA>") != -1:
+			try:
+				self.ww2MundaFighters()
+			except:
+				import traceback
+				traceback.print_exc()
+
 		# build 32: an Allied Garrison occupies the Fort on Manus. The first check, at the end of turn 74, puts it there
 		# for turn 75, late February 1944
 		if iGameTurn >= 74 and iGameTurn < 95:
@@ -3115,6 +3123,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 32 (Tigran, 22 Dec 2026): the 4th South Seas Garrison Unit goes from Hiroshima to Bougainville the turn Rabaul falls
 		if tPlot == (78, 38) and iNewOwner == 0:
 			self.ww2SouthSeasGarrison()
+		# Build 33: AI Japan occupies the Fort at Munda, New Georgia, once it holds Rabaul or Guadalcanal
+		if tPlot in ((78, 38), (87, 34)) and iNewOwner == 0:
+			self.ww2MundaBase()
 		# Build 30: a Chinese city the Soviets conquer goes to the PRC once the resistance it would have had is over
 		if iNewOwner == 5 and bConquest:
 			self.ww2NoteSovietHandoverTurn(pCity)
@@ -3130,6 +3141,76 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
+
+	def ww2MundaBase(self):
+		'Build 33 (Tigran, 25 Dec 2026, on Munda and New Georgia: "We need to get a fort there and ensure AI Japan presence both ground and air."). When the computer Japan takes Rabaul or GUADALCANAL, one EXISTING unnamed Garrison goes to the Fort at Munda (83,35), from Truk if Truk can spare one, else from the nearest city that can, and two existing fighters follow. If an enemy holds the Fort or no Garrison can be spared, the other of the two captures is a second chance. History: the Japanese built Munda airfield in November and December 1942. Nothing is created. Cost: one pass over the units of Japan at most twice a game.'
+		if gc.getPlayer(0).isHuman():
+			return
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_MUNDA>") != -1:
+			return
+		pFort = gc.getMap().plot(83, 35)
+		if pFort.getImprovementType() != gc.getInfoTypeForString("IMPROVEMENT_FORT"):
+			return
+		for j in range(pFort.getNumUnits()):
+			if gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(pFort.getUnit(j).getTeam()):
+				CvUtil.pyPrint("WW2 turn %d: an enemy holds Munda, no Japanese Garrison is sent" % gc.getGame().getGameTurn())
+				return
+		lSpare = [(plotDistance(unit.getX(), unit.getY(), 78, 49), unit.getID()) for unit in self.ww2SpareGarrisons(0)]
+		if len(lSpare) == 0:
+			CvUtil.pyPrint("WW2 turn %d: Japan has no Garrison to spare for Munda" % gc.getGame().getGameTurn())
+			return
+		lSpare.sort()
+		unit = gc.getPlayer(0).getUnit(lSpare[0][1])
+		tFrom = (unit.getX(), unit.getY())
+		unit.setXY(83, 35, False, True, True)
+		unit.setName("Munda Garrison")
+		unit.finishMoves()
+		unit.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there, see ww2ManusGarrison
+		gc.getGame().setScriptData(szData + "<WW2_MUNDA>")
+		CvUtil.pyPrint("WW2 turn %d: Munda Garrison goes to New Georgia (83,35) from (%d,%d)" % (gc.getGame().getGameTurn(), tFrom[0], tFrom[1]))
+		self.ww2MundaFighters()
+
+	def ww2MundaFighters(self):
+		'Build 33: keeps two fighters of the computer Japan in the Fort at Munda while a Japanese land unit holds it. They are existing, unhurt, unnamed fighters from the nearest cities that keep two more. In the DLL (CvUnitAI::AI_ww2FortFighters) they stay there on air patrol. Called at the capture and then every 5th turn. Cost: one tile; one pass over the units of Japan only when a fighter is missing.'
+		if gc.getPlayer(0).isHuman() or not gc.getPlayer(0).isAlive():
+			return
+		pFort = gc.getMap().plot(83, 35)
+		if pFort.getImprovementType() != gc.getInfoTypeForString("IMPROVEMENT_FORT"):
+			return
+		bHeld = False
+		iFighters = 0
+		for j in range(pFort.getNumUnits()):
+			unit = pFort.getUnit(j)
+			if unit.getOwner() == 0:
+				if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight():
+					bHeld = True
+				elif unit.getDomainType() == DomainTypes.DOMAIN_AIR:
+					iFighters += 1
+		if not bHeld or iFighters >= 2:
+			return
+		dCities = {}
+		(unit, iter) = gc.getPlayer(0).firstUnit(False)
+		while unit:
+			if unit.getDomainType() == DomainTypes.DOMAIN_AIR and unit.getUnitAIType() == UnitAITypes.UNITAI_DEFENSE_AIR and not unit.isDead() and not unit.isCargo() and unit.plot().isCity():
+				dCities.setdefault((unit.getX(), unit.getY()), []).append(unit)
+			(unit, iter) = gc.getPlayer(0).nextUnit(iter, False)
+		lCities = [(plotDistance(tCity[0], tCity[1], 83, 35), tCity) for tCity in dCities.keys()]
+		lCities.sort()
+		for iDistance, tCity in lCities:
+			iSpare = len(dCities[tCity]) - 2
+			for unit in dCities[tCity]:
+				if iFighters >= 2 or iSpare <= 0:
+					break
+				if unit.getDamage() > 0 or unit.getNameNoDesc() != "":
+					continue
+				unit.setXY(83, 35, False, True, True)
+				unit.finishMoves()
+				iFighters += 1
+				iSpare -= 1
+				CvUtil.pyPrint("WW2 turn %d: %s flies to Munda from (%d,%d)" % (gc.getGame().getGameTurn(), gc.getUnitInfo(unit.getUnitType()).getType(), tCity[0], tCity[1]))
+			if iFighters >= 2:
+				break
 
 	def ww2SouthSeasGarrison(self):
 		'Build 32 (Tigran, 22 Dec 2026): when Japan (computer or human) takes Rabaul, the 4th South Seas Garrison Unit moves the same turn from Hiroshima (59,77) to the fort in northern Bougainville (81,38). It has Immobile Garrison, so it is in Hiroshima until then and stays in the fort afterwards; once it has left Hiroshima nothing happens again. If an enemy unit stands in the fort it stays in Hiroshima. Cost: one look at Hiroshima when Rabaul changes hands.'
