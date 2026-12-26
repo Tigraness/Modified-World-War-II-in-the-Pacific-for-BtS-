@@ -43,8 +43,11 @@ for folder, his, fmt in (('CharB1', 'char_b1', 'DXT1'), ('Char2C', 'char_2c', 'D
     tx = np.floor(AX[0] * right + AX[1] * up + AX[2] - TX).astype(int)
     ty = np.floor(AY[0] * right + AY[1] * up + AY[2] - TY).astype(int)
     disc = np.hypot(right, up) <= AR
-    grid = np.pad(np.array([list(r) for r in TEXELS]), 1, constant_values='.')
-    kind = np.where(disc, grid[(ty + 1).clip(0, 10), (tx + 1).clip(0, 9)], ' ')
+    # Tigran, 26 Dec 2026: "make thosat blue circle a circle". The rings keep the Panhard flag's shares of red, white and
+    # blue (37.5 / 52.2 / 10.2 per cent of the disc), now as true circles round the centre: blue out to 0.32 of the radius,
+    # white to 0.79, red to the edge
+    rr = np.hypot(right, up) / AR
+    kind = np.where(~disc, ' ', np.where(rr <= .32, 'b', np.where(rr <= .79, 'w', '.')))
     out = big[..., :3] * (1 - disc.reshape(512, n, 512, n).mean((1, 3)))[..., None]
     for k, c in (('.', RED), ('w', WHITE), ('b', BLUE)):
         out += (kind == k).reshape(512, n, 512, n).mean((1, 3))[..., None] * np.array(c)
