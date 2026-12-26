@@ -15,6 +15,7 @@ Last updated: 25 Dec 2026, after 7 long build 32 games. No build 33 game has bee
 | 31 Truk rally tests (to T42) | 4 | 3 of 4 | 0 of 4 | 4 of 4, median T24 | 2 of 4, median T28 | too short | none |
 | 32  | 7 | 2 of 7 | 5 of 7 (T27, T27, T27, T27, T27) | 7 of 7, median T24 | 5 of 7, median T24 | 6 of 7 | Allies T111 (surrender), Allies T111 (surrender), Allies T187 (conquest) |
 | 32 Myitkyina test (T62 to T114) | 1 | ? | ? | ? | ? | ? | Allies T114 (surrender) |
+| 33  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T25 | 1 of 1, median T24 | 1 of 1 | none |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32) are left out. Three of build 32's 7 games crashed and one was stopped at T99, so only 3 have a winner. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
