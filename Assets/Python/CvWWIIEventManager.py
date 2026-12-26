@@ -3185,6 +3185,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		tFrom = (unit.getX(), unit.getY())
 		unit.setXY(83, 35, False, True, True)
 		unit.setName("Munda Garrison")
+		# build 34 (Tigran, 26 Dec 2026: "the original Garrison should clearly have medic 1, or else they will die there"): Medic I heals it in the jungle Fort
+		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC1"), True)
 		unit.finishMoves()
 		unit.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there, see ww2ManusGarrison
 		gc.getGame().setScriptData(szData + "<WW2_MUNDA>")
