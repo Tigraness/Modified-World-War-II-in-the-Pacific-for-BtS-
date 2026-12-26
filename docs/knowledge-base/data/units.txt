@@ -7,7 +7,7 @@ UNIT_EXECUTIVE_3 "Kawasaki Executive" [EXECUTIVE_3] LAND/NONE str0 mv2 cost100 c
 UNIT_EXECUTIVE_4 "Ford Motor Co. Executive" [EXECUTIVE_4] LAND/NONE str0 mv2 cost100 corp=CORPORATION_4 maxPlayer=1
 UNIT_EXECUTIVE_5 "Mitsubishi Executive" [EXECUTIVE_5] LAND/NONE str0 mv2 cost100 corp=CORPORATION_5 maxPlayer=1
 UNIT_EXECUTIVE_6 "De Havilland Executive" [EXECUTIVE_6] LAND/NONE str0 mv2 cost100 corp=CORPORATION_6 maxPlayer=1
-UNIT_EXECUTIVE_7 "Chung Hing Executive" [EXECUTIVE_7] LAND/NONE str0 mv2 cost100 corp=CORPORATION_7 maxPlayer=1
+UNIT_EXECUTIVE_7 "Minsheng Executive" [EXECUTIVE_7] LAND/NONE str0 mv2 cost100 corp=CORPORATION_7 maxPlayer=1
 UNIT_AT_INFANTRY "~UNIT_AT_INFANTRY" [AT_INFANTRY] LAND/GUN str14 mv1 cost120 bld=BUILDING_MILITARY_ACADEMY iCombatLimit=100 iXPValueAttack=4 bMilitaryHappiness=1 FreePromotions=[AMBUSH 1] UnitCombatMods=[ARMOR 100]
 UNIT_INFANTRY "~Infantry '41" [INFANTRY] LAND/GUN str14 mv1 cost100 tech+=NONE,NONE,NONE iCombatLimit=100 iXPValueAttack=4 bMilitaryHappiness=1 UnitClassUpgrades=[INFANTRY_2 1] UnitCombatMods=[GUN 25]
 UNIT_NIPPONESE "~Japanese Infantry '41" [INFANTRY] LAND/GUN str20 mv1 cost140 tech+=NONE,NONE,NONE mp=RELIGION_JUDAISM iCombatLimit=100 iChanceFirstStrikes=1 iXPValueAttack=4 bMilitaryHappiness=1 UnitClassUpgrades=[INFANTRY_2 1] FreePromotions=[WOODSMAN1 1; AMPHIBIOUS 0] UnitCombatMods=[GUN 25]

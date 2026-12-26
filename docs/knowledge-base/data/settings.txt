@@ -266,8 +266,9 @@ WW2_AI_JAPAN_TARGET_CITIES = 92,61;43,64;71,55;34,67;42,70;101,100;97,101;35,62;
 
 # build 32: the list above adds Hanoi, Saigon, Hue, Phnom-Penh and Vientiane, French since build 32. They count only while an enemy holds them, so for AI Japan from the break of March 1945 (or if the Allies take them earlier). Pontianak (39,42) moved here from the oil cities when its Oil was removed, so that Japan still goes for all of Borneo.
 
-# build 32: Vichy France in Indochina. WW2_VICHY_BREAK_TURN is the turn it stops being Japan's vassal and the Japanese attack (100 = early March 1945; the real coup was on 9 March). 0 = never. WW2_VICHY_HOLD: how many of AI Japan's city defenders and flak stay in each of its cities until then; the DLL reads it once, so restart the game after changing it.
+# build 32: Vichy France in Indochina. WW2_VICHY_BREAK_TURN is the turn it stops being Japan's vassal and the Japanese attack (100 = early March 1945; the real coup was on 9 March). 0 = never. Since build 33 the turn is random: up to WW2_VICHY_BREAK_SPREAD turns before or after it, all equally likely (0 = always on the turn itself). WW2_VICHY_HOLD: how many of AI Japan's city defenders and flak stay in each of its cities until then; the DLL reads it once, so restart the game after changing it.
 WW2_VICHY_BREAK_TURN = 100
+WW2_VICHY_BREAK_SPREAD = 5
 WW2_VICHY_HOLD = 4
 
 # build 30 (Tigran, 21 Dec 2026): more extra targets. Japan above adds Hong Kong, Guam, Kunming, Changsha, Kiska and Attu; America above adds Truk, Palau, Ulithi and Formosa. Each list below works the same way for that nation's AI only: the Commonwealth (Rabaul, Lae, Hong Kong, Kuala Lumpur, Mandalay, Akyab), the KMT (Wuhan, Canton), the USSR (Harbin, Hsinking, Mukden, Dairen, Toyohara, Paramushiro, Beijing), the PRC (Taiyuan, Kalgan), Siam (Kengtung).
@@ -531,8 +532,8 @@ WW2_AI_CANADA_PERCENT = 80
 WW2_AI_CANADA_SHIPS = 20
 WW2_AI_CANADA_PLANES = 10
 
-# WW2 build 31 (Tigranes): paradrop range of all land combat units in a city with an Air Transport
-WW2_AIR_TRANSPORT_DROP_RANGE = 9
+# WW2 build 33 (Tigranes): at war, the AI builds a Radar Station on open coast by a city with an enemy city this near
+WW2_AI_RADAR_ENEMY_RANGE = 14
 
 # build 25: after this many turns in port a task force sails with what it has (the minimum warships, one transport, two troops); before that, once short of troops, it may move its staging port to a port where troops wait.
 WW2_AI_TF_MAX_WAIT = 15

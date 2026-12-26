@@ -77,7 +77,7 @@ BUILDING_CORPORATION_3 "~Kawasaki" [CORPORATION_3] WW iGreatPeopleRateChange=1 b
 BUILDING_CORPORATION_4 "~Ford Motor Co." [CORPORATION_4] WW iGreatPeopleRateChange=1 bNukeImmune=1 iConquestProb=100 TechTypes=[NONE; NONE; NONE]
 BUILDING_CORPORATION_5 "~Mitsubishi" [CORPORATION_5] WW iGreatPeopleRateChange=1 bNukeImmune=1 iConquestProb=100 TechTypes=[NONE; NONE; NONE]
 BUILDING_CORPORATION_6 "~De Havilland" [CORPORATION_6] WW iGreatPeopleRateChange=1 bNukeImmune=1 iConquestProb=100 TechTypes=[NONE; NONE; NONE]
-BUILDING_CORPORATION_7 "~Chung Hing" [CORPORATION_7] WW iGreatPeopleRateChange=1 bNukeImmune=1 iConquestProb=100 TechTypes=[NONE; NONE; NONE]
+BUILDING_CORPORATION_7 "~Minsheng Co." [CORPORATION_7] WW iGreatPeopleRateChange=1 bNukeImmune=1 iConquestProb=100 TechTypes=[NONE; NONE; NONE]
 BUILDING_PLAGUE "Plague" [PLAGUE]  iHealth=-6 bNukeImmune=1 bCenterInCity=1 iConquestProb=100
 BUILDING_FANATIC_REGIME "Fanatic Regime" [FANATIC_REGIME]  bNeverCapture=1 bNukeImmune=1 CommerceModifiers=[-75; -500]
 BUILDING_HOMELAND_MOBILIZATION "Homeland Mobilization" [HOMELAND_MOBILIZATION]  iHappiness=-4 iDefense=50 iBombardDefense=25 bNeverCapture=1 bNukeImmune=1
