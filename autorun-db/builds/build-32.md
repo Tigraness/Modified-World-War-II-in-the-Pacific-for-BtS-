@@ -77,3 +77,15 @@ Not directly comparable with the first two: the switch makes Japan always refuse
 - India became independent T159 with 10 cities.
 - Logs are in the run folder on the PC (Saves\single\Claude\Autoruns\2026-12-23 0048 T22-T187), not in raw/.
 - Possible next fixes, not decided: America should land on Guadalcanal instead of only aiming at it; no atomic bombs on size 1 cities; armies should wait for each other at Myitkyina.
+
+## Four more games (24 and 25 Dec 2026, runs 0133, 1521, 2237 and 1939)
+The commit of each game was not recorded. Three used the switch that makes Japan refuse; run 2237 was a normal game to T99 as asked. Rows are in games.csv.
+- **Crash: all three switch games died one turn after the refusal** (refused T117, T150, T120; crashed T118, T151, T121). Run 0048 of 23 Dec used the same switch and did not crash, so it is 3 of 4 refusals. Cause, from three crash dumps: the penalties of the fanatic regime brought a city's multiplier to zero and the AI city governor divided by it. Fixed in build 33 (b227e58), not played yet.
+- 0 Python errors in all four.
+- Victory cities at the end, Japan : Allies: 7 : 13 (T118), 4 : 16 (T151), 10 : 10 (T99), 4 : 16 (T121).
+- Same in all four: Guadalcanal lost T23 and retaken by America T41; Batavia conquered by Japan T24; Rabaul lost T22.
+- Singapore surrendered T27 in two. In the other two it stayed British all game; Kuala Lumpur never fell in either, so there was no siege.
+- Midway: Japan took it in run 0133 only (T39, retaken T67).
+- Run 1521: Japan took Sydney twice; the Commonwealth had it back for good on T80. Port Moresby changed hands four times.
+- 11 short runs of 24 Dec stop at T32 and are not counted.
+- Logs are in the run folders on the PC (Saves\single\Claude\Autoruns), not in raw/.
