@@ -123,7 +123,8 @@ def ww2ShowRadiation(screen, pCity):
 
 # WWII in the Pacific+ (build 30, Tigran): the Great Leader's Encourage Emigration button shows the manpower flag it
 # spreads (the same civilization -> manpower table as CvUnit::getWW2EmigrationReligion in the DLL; manpower = the renamed
-# religions, whose buttons are the manpower flags). Looked up only when the selected unit changes.
+# religions, whose buttons are the manpower flags). France and Thailand (build 33) take manpower away, so they keep the
+# plain Great Leader button. Looked up only when the selected unit changes.
 WW2_EMIGRATION_MANPOWER = {
 	"CIVILIZATION_JAPAN": "RELIGION_JUDAISM",			# Japanese Manpower
 	"CIVILIZATION_AMERICA": "RELIGION_CHRISTIANITY",		# American Manpower
@@ -132,7 +133,6 @@ WW2_EMIGRATION_MANPOWER = {
 	"CIVILIZATION_COMMUNIST_CHINA": "RELIGION_HINDUISM",
 	"CIVILIZATION_RUSSIA": "RELIGION_BUDDHISM",			# Soviet Manpower
 	"CIVILIZATION_INDIA": "RELIGION_TAOISM",			# Indian Manpower
-	"CIVILIZATION_KHMER": "RELIGION_TAOISM",
 	"CIVILIZATION_NETHERLANDS": "RELIGION_TAOISM",
 }
 

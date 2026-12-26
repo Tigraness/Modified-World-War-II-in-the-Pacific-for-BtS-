@@ -16198,7 +16198,10 @@ bool CvUnit::sweepWW2Mines()
 /* its owner's manpower (the renamed religions) to the nearest cities of its team that lack it, at most  */
 /* WW2_EMIGRATION_CITIES (4). Cost: one pass over the team's cities, only when a Great Prophet is         */
 /* selected or the AI moves one.                                                                       */
-ReligionTypes CvUnit::getWW2EmigrationReligion() const
+/* Build 33 (Tigran, 25 Dec 2026: "Rather than add manpower, Great Leaders of France, Thailand, Tibet remove 1   */
+/* manpower from 4 nearby cities"): France and Thailand take one manpower away from each of the 4 nearest     */
+/* cities of nations they are at war with. Tibet is barbarian in this mod, so it has no Great Leaders.        */
+static ReligionTypes ww2CivManpower(int eCiv)
 {
 	// civilization -> manpower; looked up once (XML types never change during a session)
 	static const char* aszMap[][2] = {
@@ -16209,9 +16212,8 @@ ReligionTypes CvUnit::getWW2EmigrationReligion() const
 		{"CIVILIZATION_COMMUNIST_CHINA", "RELIGION_HINDUISM"},
 		{"CIVILIZATION_RUSSIA", "RELIGION_BUDDHISM"},			// Soviet Manpower
 		{"CIVILIZATION_INDIA", "RELIGION_TAOISM"},				// Indian Manpower
-		{"CIVILIZATION_KHMER", "RELIGION_TAOISM"},				// Siam: Indian influence
 		{"CIVILIZATION_NETHERLANDS", "RELIGION_TAOISM"}			// Indonesia: Indian influence
-		// not Vichy France (Tigran, 24 Dec 2026): it has no manpower of its own to spread
+		// not France (Tigran, 24 Dec 2026) nor Thailand (25 Dec 2026): they take the enemy's away instead
 	};
 	static const int iNumMap = (int)(sizeof(aszMap) / sizeof(aszMap[0]));
 	static int aiCiv[iNumMap];
@@ -16230,7 +16232,6 @@ ReligionTypes CvUnit::getWW2EmigrationReligion() const
 		}
 		bInit = true;
 	}
-	int eCiv = GET_PLAYER(getOwnerINLINE()).getCivilizationType();
 	for (int iM = 0; iM < iNumMap; iM++)
 	{
 		if (aiCiv[iM] == eCiv && eCiv != NO_CIVILIZATION)
@@ -16241,10 +16242,56 @@ ReligionTypes CvUnit::getWW2EmigrationReligion() const
 	return NO_RELIGION;
 }
 
+ReligionTypes CvUnit::getWW2EmigrationReligion() const
+{
+	return ww2CivManpower(GET_PLAYER(getOwnerINLINE()).getCivilizationType());
+}
+
+bool CvUnit::isWW2EmigrationRemover() const
+{
+	static int iFrance = -2;
+	static int iThailand = -2;
+	if (iFrance == -2)
+	{
+		if (GC.getNumCivilizationInfos() == 0)
+		{
+			return false;
+		}
+		iFrance = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
+		iThailand = GC.getInfoTypeForString("CIVILIZATION_KHMER", true);
+	}
+	int eCiv = GET_PLAYER(getOwnerINLINE()).getCivilizationType();
+	return (eCiv != NO_CIVILIZATION && (eCiv == iFrance || eCiv == iThailand));
+}
+
+// The manpower this Great Leader would add to (or, for France and Thailand, take from) the city; NO_RELIGION if none.
+// Taken away: the manpower of the city's owner if the city has it, otherwise the first other one it has.
+ReligionTypes CvUnit::getWW2EmigrationTarget(const CvCity* pCity) const
+{
+	if (!isWW2EmigrationRemover())
+	{
+		ReligionTypes eReligion = getWW2EmigrationReligion();
+		return ((eReligion != NO_RELIGION && !pCity->isHasReligion(eReligion)) ? eReligion : NO_RELIGION);
+	}
+	ReligionTypes eOwn = ww2CivManpower(GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType());
+	if (eOwn != NO_RELIGION && pCity->isHasReligion(eOwn) && !pCity->isHolyCity(eOwn))
+	{
+		return eOwn;
+	}
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (pCity->isHasReligion((ReligionTypes)iI) && !pCity->isHolyCity((ReligionTypes)iI))
+		{
+			return (ReligionTypes)iI;
+		}
+	}
+	return NO_RELIGION;
+}
+
 int CvUnit::findWW2EmigrationCities(const CvPlot* pPlot, CvCity** apCities) const
 {
-	ReligionTypes eReligion = getWW2EmigrationReligion();
-	if (eReligion == NO_RELIGION || pPlot == NULL)
+	bool bRemove = isWW2EmigrationRemover();
+	if (pPlot == NULL || (!bRemove && getWW2EmigrationReligion() == NO_RELIGION))
 	{
 		return 0;
 	}
@@ -16254,14 +16301,14 @@ int CvUnit::findWW2EmigrationCities(const CvPlot* pPlot, CvCity** apCities) cons
 	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
 	{
 		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
-		if (!kPlayer.isAlive() || kPlayer.getTeam() != getTeam())
+		if (!kPlayer.isAlive() || (bRemove ? !atWar(kPlayer.getTeam(), getTeam()) : (kPlayer.getTeam() != getTeam())))
 		{
 			continue;
 		}
 		int iLoop;
 		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 		{
-			if (pLoopCity->isHasReligion(eReligion))
+			if (getWW2EmigrationTarget(pLoopCity) == NO_RELIGION)
 			{
 				continue;
 			}
@@ -16329,19 +16376,39 @@ bool CvUnit::encourageWW2Emigration()
 	}
 	CvCity* apCities[8];
 	int iFound = findWW2EmigrationCities(plot(), apCities);
-	ReligionTypes eReligion = getWW2EmigrationReligion();
+	bool bRemove = isWW2EmigrationRemover();
+	ReligionTypes eReligion = NO_RELIGION;
+	CvWString szCities;
 	for (int iI = 0; iI < iFound; iI++)
 	{
-		apCities[iI]->setHasReligion(eReligion, true, true, true);
+		CvCity* pCity = apCities[iI];
+		eReligion = getWW2EmigrationTarget(pCity);
+		if (eReligion == NO_RELIGION)
+		{
+			continue;
+		}
+		pCity->setHasReligion(eReligion, !bRemove, true, true);
+		if (bRemove)
+		{
+			szCities.append((iI > 0) ? L", " : L"");
+			szCities.append(pCity->getName());
+			CvWString szLost = gDLL->getText("TXT_KEY_WW2_EMIGRATION_LOST", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), pCity->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szLost, "AS2D_CITY_REVOLT", MESSAGE_TYPE_INFO, GC.getReligionInfo(eReligion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+		}
 	}
-	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_EMIGRATION_DONE", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), iFound);
+	if (eReligion == NO_RELIGION)
+	{
+		return false;
+	}
+	CvWString szBuffer = bRemove ? gDLL->getText("TXT_KEY_WW2_EMIGRATION_REMOVED", getNameKey(), szCities.GetCString())
+		: gDLL->getText("TXT_KEY_WW2_EMIGRATION_DONE", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), iFound);
 	// build 29 (Tigran: who will Encourage Emigration): one line per use in WW2_Emigration.log
 	{
 		CvWString szWW2Unit = getName();
 		CvWString szWW2Manpower = GC.getReligionInfo(eReligion).getDescription();
 		CvString szWW2Line;
-		szWW2Line.Format("turn %d player %d %s emigration %S at (%d,%d) manpower %S cities %d\n",
-			GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), isHuman() ? "human" : "AI", szWW2Unit.GetCString(),
+		szWW2Line.Format("turn %d player %d %s %s %S at (%d,%d) manpower %S cities %d\n",
+			GC.getGameINLINE().getGameTurn(), (int)getOwnerINLINE(), isHuman() ? "human" : "AI", bRemove ? "removal" : "emigration", szWW2Unit.GetCString(),
 			getX_INLINE(), getY_INLINE(), szWW2Manpower.GetCString(), iFound);
 		gDLL->logMsg("WW2_Emigration.log", szWW2Line);
 	}

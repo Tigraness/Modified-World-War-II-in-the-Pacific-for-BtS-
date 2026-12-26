@@ -820,6 +820,8 @@ public:
 	bool sweepWW2Mines();
 	// WWII in the Pacific+ (build 15): Great Prophet "Encourage Emigration"
 	ReligionTypes getWW2EmigrationReligion() const;
+	bool isWW2EmigrationRemover() const;	// WW2 build 33: France and Thailand take manpower away from the enemy
+	ReligionTypes getWW2EmigrationTarget(const CvCity* pCity) const;	// WW2 build 33
 	int findWW2EmigrationCities(const CvPlot* pPlot, CvCity** apCities) const;
 	bool canWW2EncourageEmigration(const CvPlot* pPlot, bool bTestVisible) const;
 	bool encourageWW2Emigration();
