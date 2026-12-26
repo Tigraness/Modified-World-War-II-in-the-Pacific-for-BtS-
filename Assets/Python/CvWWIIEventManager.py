@@ -26,7 +26,7 @@ import CivSpecificNameUtils
 import WW2MidgetTest # build 26 patch: the midget submarine test (-Test midget)
 import WW2Surrender # build 30: the harsher refusal of the Japanese Surrender event (coup, anarchy, fanatic regime)
 import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
-import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until March 1945, and which side it counts for
+import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until early 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 	
@@ -1027,7 +1027,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
 
-		# build 32: Vichy France breaks away from Japan and the Japanese attack it, for turn 100, early March 1945
+		# build 32: Vichy France breaks away from Japan and the Japanese attack it, on a random turn from 95 to 105
 		try:
 			WW2Vichy.beginTurn(iGameTurn)
 		except:
@@ -2977,7 +2977,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def ww2HanoiGarrisons(self, iGameTurn):
 		'Build 32 (Tigran, 24 Dec 2026: "Give those 2 unnamed Garrisons in Hanoi Immobile promotion and script them to relocate into last 2 remaining cities in Borneo", "and the other one in West Kalimantan", "make the trigger the fall of Balikpapan"; AI Japan only). The trigger was Banjarmasin first, but Japan took it in only 3 of 7 build 30 games and in neither autorun of 24 Dec, while Balikpapan (Tarakan then) fell on turn 22 in all 7. Banjarmasin (43,39) and Pontianak (39,42, West Kalimantan; Ketapang at 39,41 before) are the last two Borneo cities of the Centrifugal Offensive. From turn 23, while Japan holds Balikpapan (46,43): one Garrison with Immobile Garrison goes from Hanoi to Banjarmasin, the other to Pontianak. It is placed inside the city, whoever holds it (Tigran: "place those Hanoi garrisons directly INSIDE Dutch cities, it will push defenders out"): the game then gives Japan the city and moves the defenders to the nearest free tile, as at Ternate. History: the Japanese took Pontianak in late January 1942 and Banjarmasin on 10 February, almost without a fight. Each city gets one, once, kept in the game script data. While Balikpapan is not Japanese they stay in Hanoi; a dead one is not replaced. They start with Immobile Garrison on the map, for a human Japan too, and keep it. Cost: a few tile lookups a turn.'
-		if not WW2Vichy.isVassal(): # from March 1945 a Garrison in Hanoi is part of the coup's garrison
+		if not WW2Vichy.isVassal(): # from the break on a Garrison in Hanoi is part of the coup's garrison
 			return
 		szData = gc.getGame().getScriptData()
 		iLeft = 2 - szData.count("<WW2_HANOI_TO_BANJARMASIN>") - szData.count("<WW2_HANOI_TO_PONTIANAK>")
@@ -3010,7 +3010,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def ww2PhnomPenhGarrisons(self, iGameTurn):
 		'Build 32 (Tigran, 24 Dec 2026: "Sibu and Kudat need to get Garrisons too, but AFTER capture. Fly them out of Phnom Pen"; AI Japan only). Both British cities fell on turn 22 in all 7 build 30 games, but the turn 22 follow-up sends the landing troops on to Waingapoe and Balikpapan, which left them empty: the Dutch walked into Sibu on turn 25 in 2 of the 7. From turn 22: once Japan holds Sibu (41,45), one of the two Japanese Garrisons in Phnom-Penh (33,53) is placed there, and the other in Kudat (45,48) once that is Japanese. Unlike the Hanoi pair they never take a city. They get Immobile Garrison on arrival, so the AI leaves them there. Each city gets one, once, kept in the game script data; a dead one is not replaced. Cost: a few tile lookups a turn until both have left.'
-		if not WW2Vichy.isVassal(): # from March 1945 they have left Phnom-Penh with the other Japanese troops
+		if not WW2Vichy.isVassal(): # from the break on they have left Phnom-Penh with the other Japanese troops
 			return
 		for (x, y, szTag) in ((41, 45, "<WW2_PHNOMPENH_TO_SIBU>"), (45, 48, "<WW2_PHNOMPENH_TO_KUDAT>")):
 			if gc.getGame().getScriptData().find(szTag) != -1:

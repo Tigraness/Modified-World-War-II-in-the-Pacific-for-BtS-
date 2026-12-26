@@ -559,11 +559,16 @@
 	     them, so for AI Japan from the break of March 1945 (or if the Allies take them earlier). Pontianak (39,42) moved here from the
 	     oil cities when its Oil was removed, so that Japan still goes for all of Borneo. -->
 	<!-- build 32: Vichy France in Indochina. WW2_VICHY_BREAK_TURN is the turn it stops being Japan's vassal and the Japanese attack
-	     (100 = early March 1945; the real coup was on 9 March). 0 = never. WW2_VICHY_HOLD: how many of AI Japan's city defenders and
+	     (100 = early March 1945; the real coup was on 9 March). 0 = never. Since build 33 the turn is random: up to
+	     WW2_VICHY_BREAK_SPREAD turns before or after it, all equally likely (0 = always on the turn itself). WW2_VICHY_HOLD: how many of AI Japan's city defenders and
 	     flak stay in each of its cities until then; the DLL reads it once, so restart the game after changing it. -->
 	<Define>
 		<DefineName>WW2_VICHY_BREAK_TURN</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_VICHY_BREAK_SPREAD</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_VICHY_HOLD</DefineName>

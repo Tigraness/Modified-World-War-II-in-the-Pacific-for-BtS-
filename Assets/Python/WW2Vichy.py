@@ -7,7 +7,9 @@
 ##
 ## Until the break: the French may only build Garrisons, Flak, Merchant Ships and Laborers (CvPlayer::canTrain), and the
 ## Flak they build gets Immobile Garrison (onUnitBuilt); the Garrisons they build can move between their cities. Their victory cities would count for Japan.
-## The break, once, for turn WW2_VICHY_BREAK_TURN (100, early March 1945; 0 = never): see breakFree.
+## The break, once, on a random turn no more than WW2_VICHY_BREAK_SPREAD (5) turns before or after WW2_VICHY_BREAK_TURN (100, early
+## March 1945; 0 = never), so from late December 1944 to late May 1945 (build 33; Tigran, 24 Dec 2026: "Make it random instead, so
+## that nobody can exploit it"): see beginTurn and breakFree.
 ## Afterwards they build what they like, are at peace with every Ally and count for the Allied side.
 
 from CvPythonExtensions import *
@@ -94,11 +96,20 @@ def nameSubmarine():
 def beginTurn(iGameTurn):
 	'Called from onBeginGameTurn, which runs at the end of turn iGameTurn: the break is there for the turn after it.'
 	iBreak = gc.getDefineINT("WW2_VICHY_BREAK_TURN")
-	if iBreak > 0 and iGameTurn + 1 >= iBreak:
-		if isVassal():
+	if iBreak <= 0:
+		return
+	iSpread = max(0, gc.getDefineINT("WW2_VICHY_BREAK_SPREAD"))
+	iNext = iGameTurn + 1
+	if iNext < iBreak - iSpread:
+		return
+	if isVassal():
+		# One turn in as many as are left in the window, so every turn of it is equally likely and the last one is certain.
+		# The game's own shared dice: the same on every computer of a multiplayer game, and no turn is stored that a save could give away.
+		iLeft = iBreak + iSpread - iNext + 1
+		if iLeft <= 1 or gc.getGame().getSorenRandNum(iLeft, "WW2 Operation Bright Moon") == 0:
 			breakFree(iGameTurn)
-		else:
-			postGarrisons()
+	else:
+		postGarrisons()
 
 def cityPlots():
 	lPlots = []
