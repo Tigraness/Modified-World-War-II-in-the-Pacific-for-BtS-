@@ -2737,6 +2737,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			unit.setUnitAIType(UnitAITypes.UNITAI_ATTACK)
 			CvUtil.pyPrint("WW2 turn %d: %s attacks (%d,%d) next turn" % (iGameTurn, szName, tTown[0], tTown[1]))
 
+	def ww2JungleFortMedic(self, unit):
+		'''Build 34 (Tigran, 26 Dec 2026: "if a script is sending any unit to jungled fort the very first one always given Medic I
+		promotion (to survive)"; and of Munda: "the original Garrison should clearly have medic 1, or else they will die there").
+		Every script that sends the first unit to a Fort calls this after the move: in jungle it gets Medic I.'''
+		pPlot = unit.plot()
+		if pPlot.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_FORT") and pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_JUNGLE"):
+			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC1"), True)
+			CvUtil.pyPrint("WW2: %s gets Medic I in the jungle Fort at (%d,%d)" % (unit.getName(), pPlot.getX(), pPlot.getY()))
+
 	def ww2ManusGarrison(self, iGameTurn):
 		'Build 32 (Tigran, 23 Dec 2026: "we need to get it occupied", "scripted Allied Garrison relocation connected to some event", "The name of that random Garrison must be Manus Base Garrison"). Once the quest Return to the Philippines has begun, and not before late February 1944 (turn 75), one EXISTING Garrison picked at random moves to the empty Fort on Manus (73,41) and takes that name. History: the 1st Cavalry Division landed on 29 February 1944, and the fleet for Leyte gathered in Seeadler Harbor. Without the quest it moves by turn 85, right after the quest\'s last start date. It never lands on enemy units: it waits for the tile to be free until the quest is decided on turn 95, then the plan is dropped. An empty Fort in enemy hands is taken. America\'s Garrisons come first, then the Commonwealth\'s, then the Dutch: unnamed ones, at most half damaged, in cities with 2 or more other defenders and no enemy within 2 tiles. If there is none, America gets a new Garrison. Cost: one tile a turn on turns 74 to 94; one pass over at most three nations\' units, once.'
 		szData = gc.getGame().getScriptData()
@@ -2780,6 +2789,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iPlayer = lOwners[0]
 			pGarrison = gc.getPlayer(iPlayer).initUnit(gc.getInfoTypeForString("UNIT_MACHINE_GUN"), 73, 41, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
 		pGarrison.setName("Manus Base Garrison")
+		self.ww2JungleFortMedic(pGarrison) # build 34: Medic I if Manus is ever in jungle
 		pGarrison.finishMoves()
 		if not gc.getPlayer(iPlayer).isHuman():
 			pGarrison.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there, see ww2CBIMarch
@@ -3185,8 +3195,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		tFrom = (unit.getX(), unit.getY())
 		unit.setXY(83, 35, False, True, True)
 		unit.setName("Munda Garrison")
-		# build 34 (Tigran, 26 Dec 2026: "the original Garrison should clearly have medic 1, or else they will die there"): Medic I heals it in the jungle Fort
-		unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC1"), True)
+		self.ww2JungleFortMedic(unit) # build 34: Medic I in the jungle Fort
 		unit.finishMoves()
 		unit.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there, see ww2ManusGarrison
 		gc.getGame().setScriptData(szData + "<WW2_MUNDA>")
