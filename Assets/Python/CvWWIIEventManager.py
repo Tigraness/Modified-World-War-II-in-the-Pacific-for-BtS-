@@ -360,20 +360,23 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 
 	def ww2TokyoFish(self):
-		'Build 33 (Tigran: "teach Tokyo to work West coast Fish used by Niigata"): the Fish at 65,80 touches Niigata, so the game gave it to Niigata. TOKYO claims it once, at game start, as a click on the tile in its city screen does. Same for a human and the AI; the save keeps it.'
+		'Build 33 (Tigran: "teach Tokyo to work West coast Fish used by Niigata"; "Make Tokyo work that Osaka fish from the start"): the Fish at 65,80 touches Niigata and the Fish at 65,76 touches Osaka, so the game gave them to those cities. TOKYO claims both once, at game start, as a click on the tile in its city screen does. Same for a human and the AI; the save keeps it.'
 		pTokyo = CyMap().plot(66, 78).getPlotCity()
-		pFish = CyMap().plot(65, 80)
-		if pTokyo is None or pTokyo.isNone() or pTokyo.getOwner() != 0 or pFish.getOwner() != 0:
+		if pTokyo is None or pTokyo.isNone() or pTokyo.getOwner() != 0:
 			return
-		pWorker = pFish.getWorkingCity()
-		if pWorker is not None and not pWorker.isNone() and pWorker.getID() == pTokyo.getID():
-			return # already TOKYO's: another click would take a citizen off it
-		for iIndex in range(gc.getNUM_CITY_PLOTS()):
-			pPlot = pTokyo.getCityIndexPlot(iIndex)
-			if pPlot is not None and not pPlot.isNone() and pPlot.getX() == 65 and pPlot.getY() == 80:
-				pTokyo.alterWorkingPlot(iIndex)
-				CvUtil.pyPrint("WW2: TOKYO takes the Fish at 65,80 from Niigata")
-				return
+		for (iX, iY, szFrom) in ((65, 80, "Niigata"), (65, 76, "Osaka")):
+			pFish = CyMap().plot(iX, iY)
+			if pFish.getOwner() != 0:
+				continue
+			pWorker = pFish.getWorkingCity()
+			if pWorker is not None and not pWorker.isNone() and pWorker.getID() == pTokyo.getID():
+				continue # already TOKYO's: another click would take a citizen off it
+			for iIndex in range(gc.getNUM_CITY_PLOTS()):
+				pPlot = pTokyo.getCityIndexPlot(iIndex)
+				if pPlot is not None and not pPlot.isNone() and pPlot.getX() == iX and pPlot.getY() == iY:
+					pTokyo.alterWorkingPlot(iIndex)
+					CvUtil.pyPrint("WW2: TOKYO takes the Fish at %d,%d from %s" % (iX, iY, szFrom))
+					break
 
 	def ww2JapanOpening(self):
 		'Build 19: the historical Dec. 1941 opening moves of AI Japan. Runs at game start when Japan is AI, or once when Ctrl+A autoplay takes over a human Japan before turn 23.'
