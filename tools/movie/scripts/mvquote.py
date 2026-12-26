@@ -7,7 +7,7 @@ LINES=["\u201c... Moreover, the enemy has begun to employ a new and most cruel",
        "it would not only result in an ultimate collapse and obliteration",
        "of the Japanese nation, but also it would lead to the total",
        "extinction of human civilization.\u201d"]
-ATTR="Emperor Hirohito, Imperial Rescript, 15 August 1945"
+ATTR="Emperor Hirohito, surrender broadcast, 15 August 1945"
 def render(top=309, size=15, lead=20, ss=4):
     f=ImageFont.truetype('/home/user/fonts/TenorSans.ttf',size*ss)
     fa=ImageFont.truetype('/home/user/fonts/CormorantItalic.ttf',int(size*1.05)*ss)

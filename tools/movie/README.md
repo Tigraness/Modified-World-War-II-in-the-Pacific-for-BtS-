@@ -10,7 +10,7 @@ What changed against the original
   scene behind the old letters was filled from the clean frames before the plate appears).
 - "Pacific War+" is drawn in the same place, size and silver style (font: Tenor Sans, SIL Open Font License,
   widened to match the original lettering), fading in with the plate.
-- The quote (Emperor Hirohito's rescript of 15 August 1945) appears line by line under the plate, then an
+- The quote (Emperor Hirohito's surrender broadcast of 15 August 1945) appears line by line under the plate, then an
   attribution line (Cormorant Garamond italic, SIL OFL). The static red part is held 13 seconds longer so the
   quote can be read: 31.4 s in all (the original is 18.4 s).
 - Sound: the original music, unchanged; it ends at 17.4 s, the rest is silent while the quote is read.
