@@ -1581,8 +1581,30 @@ int CvPlot::getWW2Radiation() const
 	return std::max(1, (int)m_iWW2NukeCount);
 }
 
+static bool isWW2FortBuild(BuildTypes eBuild)
+{
+	return (eBuild != NO_BUILD && GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT && GC.getBuildInfo(eBuild).getImprovement() == getWW2FortImprovement());
+}
+
+// WWII in the Pacific+ (Tigranes, build 33): Tigran, 25 Dec 2026: "whatever time we had for open terrain fort construction gets
+// 25% longer if built in Jungle, Forest or hill, and another 25% if built on forested hill". The extra time is the defense the
+// trees and the hills give there, read from the XML, so the two stay in step. No loop.
+int CvPlot::getWW2FortTimeExtra(BuildTypes eBuild) const
+{
+	if (!isWW2FortBuild(eBuild))
+	{
+		return 0;
+	}
+	int iExtra = (getFeatureType() != NO_FEATURE) ? std::max(0, GC.getFeatureInfo(getFeatureType()).getDefenseModifier()) : 0;
+	if (isHills())
+	{
+		iExtra += std::max(0, GC.getHILLS_EXTRA_DEFENSE());
+	}
+	return iExtra;
+}
+
 // How long worker jobs take on this tile, in percent of the normal time; 100 on all other ground. Jungle goes before terrain.
-int CvPlot::getWW2BuildTimePercent() const
+int CvPlot::getWW2BuildTimePercent(BuildTypes eBuild) const
 {
 	static int iJungle = -1;
 	static int iDesert = 300;
@@ -1601,7 +1623,8 @@ int CvPlot::getWW2BuildTimePercent() const
 		iDesertTerrain = GC.getInfoTypeForString("TERRAIN_DESERT", true);
 		iTundraTerrain = GC.getInfoTypeForString("TERRAIN_TUNDRA", true);
 	}
-	if (isWW2Jungle())
+	// build 33: a Fort in jungle pays for its defense instead (getWW2FortTimeExtra)
+	if (isWW2Jungle() && !isWW2FortBuild(eBuild))
 	{
 		return iJungle;
 	}
@@ -2606,12 +2629,14 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 
 	// WWII in the Pacific+ (Tigranes, build 32): jungle and desert take 3 times as long, tundra twice. This replaces the
 	// stock terrain modifier there (+25% on desert and tundra), so the result is exactly 3 and 2 times.
-	int iWW2Percent = getWW2BuildTimePercent();
+	int iWW2Percent = getWW2BuildTimePercent(eBuild);
 	if (iWW2Percent == 100)
 	{
 		iWW2Percent = std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
 	}
 	iTime *= iWW2Percent;
+	iTime /= 100;
+	iTime *= 100 + getWW2FortTimeExtra(eBuild);
 	iTime /= 100;
 
 	iTime *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getBuildPercent();

@@ -2689,7 +2689,16 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					szBuffer.append(NEWLINE);
 					szBuffer.append(gDLL->getText("TXT_KEY_WW2_MALARIA_WARNING"));
 				}
-				if (pMissionPlot->getWW2BuildTimePercent() != 100)
+				if (eImprovement != NO_IMPROVEMENT && eImprovement == getWW2FortImprovement())
+				{
+					int iFortPercent = (pMissionPlot->getWW2BuildTimePercent(eBuild) * (100 + pMissionPlot->getWW2FortTimeExtra(eBuild))) / 100;
+					if (iFortPercent != 100)
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_WW2_FORT_TIME", iFortPercent));
+					}
+				}
+				else if (pMissionPlot->getWW2BuildTimePercent() != 100)
 				{
 					szBuffer.append(NEWLINE);
 					szBuffer.append(gDLL->getText("TXT_KEY_WW2_SLOW_GROUND", (pMissionPlot->isWW2Jungle() ? GC.getFeatureInfo(pMissionPlot->getFeatureType()).getTextKeyWide() : GC.getTerrainInfo(pMissionPlot->getTerrainType()).getTextKeyWide()), pMissionPlot->getWW2BuildTimePercent()));

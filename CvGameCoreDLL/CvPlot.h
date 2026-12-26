@@ -99,7 +99,8 @@ public:
 	bool isRiverSide() const;																																		// Exposed to Python
 	bool isWW2ForestOrJungle() const; // WWII in the Pacific+ (Tigranes, build 29)
 	bool isWW2Jungle() const; // build 32: work in jungle, desert and tundra
-	int getWW2BuildTimePercent() const;
+	int getWW2BuildTimePercent(BuildTypes eBuild = NO_BUILD) const;	// a Fort skips the jungle rule
+	int getWW2FortTimeExtra(BuildTypes eBuild) const;	// build 33: percent more time for a Fort on defensive ground, 0 for other jobs
 	bool isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const;
