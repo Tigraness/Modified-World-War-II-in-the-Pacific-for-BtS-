@@ -23,6 +23,19 @@ SIAM = 8
 VICHY = 9
 ALLIES = (1, 2, 3, 4, 5, 7) # America, Britain, Nationalist China, Netherlands, Soviet Union, Communist China
 
+# Attitudes from the night of the coup (build 33; Tigran, 24 Dec 2026: "new leader De Gaulle ... with new personality and
+# traits and attitudes across the world"): player: (what De Gaulle feels about them, what they feel about him).
+# America is cooler than the rest: Roosevelt did not want the French back. Siam stays at -25 both ways, as on the map.
+DE_GAULLE_ATTITUDES = {
+	JAPAN: (-20, -10),
+	1: (2, 1), # America
+	2: (6, 5), # Britain
+	3: (4, 3), # Nationalist China
+	4: (6, 6), # Netherlands
+	5: (3, 3), # Soviet Union
+	7: (1, 1), # Communist China
+}
+
 HANOI = (35, 62)
 HUE = (37, 57)
 SAIGON = (36, 53)
@@ -286,12 +299,22 @@ def setFixed(bFixed):
 			gc.getTeam(iVichyTeam).setPermanentWarPeace(iTeam, bFixed)
 			gc.getTeam(iTeam).setPermanentWarPeace(iVichyTeam, bFixed)
 
+def changeLeader():
+	'''De Gaulle takes over from Petain, and Vichy France becomes Free France (CvPlayer::ww2ChangeLeader in the DLL).'''
+	pVichy = gc.getPlayer(VICHY)
+	pVichy.ww2ChangeLeader(gc.getInfoTypeForString("LEADER_DE_GAULLE"), u"Free France")
+	for iPlayer in DE_GAULLE_ATTITUDES.keys():
+		(iHis, iTheirs) = DE_GAULLE_ATTITUDES[iPlayer]
+		pVichy.AI_setAttitudeExtra(iPlayer, iHis)
+		gc.getPlayer(iPlayer).AI_setAttitudeExtra(VICHY, iTheirs)
+
+
 def breakFree(iGameTurn):
 	'''The Japanese coup of 9 March 1945, in this order: the Japanese garrisons step out of the French cities; Vichy France
 	stops being Japan's vassal; it makes peace with the Allies; Japan is at war with it (Siam, Japan's vassal, follows by the
 	game's own rules, and every resource deal ends); the French cities are caught by surprise (city defenses at zero, they
 	repair as usual); French units lose Immobile Garrison; the 38th Army appears next to Hanoi and inside the other four
-	cities, which it takes; open borders with the Allies.'''
+	cities, which it takes; open borders with the Allies; De Gaulle replaces Petain.'''
 	pVichy = gc.getPlayer(VICHY)
 	iVichyTeam = pVichy.getTeam()
 	iJapanTeam = gc.getPlayer(JAPAN).getTeam()
@@ -331,6 +354,8 @@ def breakFree(iGameTurn):
 
 	for iTeam in lAlliedTeams:
 		pVichyTeam.signOpenBorders(iTeam)
+
+	changeLeader()
 
 	szText = localText.getText("TXT_KEY_WW2_VICHY_BREAK", ())
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):

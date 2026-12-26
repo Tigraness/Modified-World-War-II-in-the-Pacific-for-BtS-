@@ -649,6 +649,8 @@ public:
 																																															
 	LeaderHeadTypes getPersonalityType() const;																												// Exposed to Python									
 	void setPersonalityType(LeaderHeadTypes eNewValue);																					// Exposed to Python									
+	void ww2ProcessTrait(TraitTypes eTrait, int iChange); // WWII Pacific+ (Tigranes, build 33)
+	void ww2ChangeLeader(LeaderHeadTypes eLeader, CvWString szCivShortDesc); // WWII Pacific+ (Tigranes, build 33); exposed to Python
 																																																				
 	DllExport EraTypes getCurrentEra() const;																										// Exposed to Python									
 	void setCurrentEra(EraTypes eNewValue);																											

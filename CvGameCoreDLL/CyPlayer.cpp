@@ -1437,6 +1437,13 @@ void CyPlayer::setPersonalityType(int /*LeaderHeadTypes*/ eNewValue)
 		m_pPlayer->setPersonalityType((LeaderHeadTypes) eNewValue);
 }
 
+// WWII Pacific+ (Tigranes, build 33)
+void CyPlayer::ww2ChangeLeader(int /*LeaderHeadTypes*/ eLeader, std::wstring szCivShortDesc)
+{
+	if (m_pPlayer)
+		m_pPlayer->ww2ChangeLeader((LeaderHeadTypes) eLeader, CvWString(szCivShortDesc));
+}
+
 int /*ErasTypes*/ CyPlayer::getCurrentEra()
 {
 	return m_pPlayer ? (int) m_pPlayer->getCurrentEra() : NO_ERA;

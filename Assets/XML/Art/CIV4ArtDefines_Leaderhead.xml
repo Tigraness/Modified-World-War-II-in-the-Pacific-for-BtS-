@@ -320,11 +320,11 @@
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_DE_GAULLE</Type>
-			<Button>,Art/interface/LeaderHeads/Btn_LH_France_Napoleon.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,1</Button>
-			<NIF>art/LeaderHeads/Charles De Gaulle/Charles De Gaulle.nif</NIF>
-			<KFM>art/LeaderHeads/Charles De Gaulle/Charles De Gaulle.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Charles De Gaulle/Charles De Gaulle_NONSHADER.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Charles De Gaulle/Charles De Gaulle_BG.kfm</BackgroundKFM>
+			<Button>Art/Interface/Buttons/LeaderHeads/de_gaulle.dds</Button>
+			<NIF>art/LeaderHeads/de_gaulle.dds</NIF>
+			<KFM>art/LeaderHeads/de_gaulle.dds</KFM>
+			<NoShaderNIF>art/LeaderHeads/de_gaulle.dds</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/de_gaulle.dds</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_DARIUS</Type>

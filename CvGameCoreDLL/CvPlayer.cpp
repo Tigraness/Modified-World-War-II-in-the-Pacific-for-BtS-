@@ -211,42 +211,7 @@ void CvPlayer::init(PlayerTypes eID)
 		{
 			if (hasTrait((TraitTypes)iI))
 			{
-				changeExtraHealth(GC.getTraitInfo((TraitTypes)iI).getHealth());
-				changeExtraHappiness(GC.getTraitInfo((TraitTypes)iI).getHappiness());
-
-				for (iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
-				{
-					changeExtraBuildingHappiness((BuildingTypes)iJ, GC.getBuildingInfo((BuildingTypes)iJ).getHappinessTraits(iI));
-				}
-
-				changeUpkeepModifier(GC.getTraitInfo((TraitTypes)iI).getUpkeepModifier());
-				changeLevelExperienceModifier(GC.getTraitInfo((TraitTypes)iI).getLevelExperienceModifier());
-				changeGreatPeopleRateModifier(GC.getTraitInfo((TraitTypes)iI).getGreatPeopleRateModifier());
-				changeGreatGeneralRateModifier(GC.getTraitInfo((TraitTypes)iI).getGreatGeneralRateModifier());
-				changeDomesticGreatGeneralRateModifier(GC.getTraitInfo((TraitTypes)iI).getDomesticGreatGeneralRateModifier());
-
-				changeMaxGlobalBuildingProductionModifier(GC.getTraitInfo((TraitTypes)iI).getMaxGlobalBuildingProductionModifier());
-				changeMaxTeamBuildingProductionModifier(GC.getTraitInfo((TraitTypes)iI).getMaxTeamBuildingProductionModifier());
-				changeMaxPlayerBuildingProductionModifier(GC.getTraitInfo((TraitTypes)iI).getMaxPlayerBuildingProductionModifier());
-
-				for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
-				{
-					changeTradeYieldModifier(((YieldTypes)iJ), GC.getTraitInfo((TraitTypes)iI).getTradeYieldModifier(iJ));
-				}
-
-				for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
-				{
-					changeFreeCityCommerce(((CommerceTypes)iJ), GC.getTraitInfo((TraitTypes)iI).getCommerceChange(iJ));
-					changeCommerceRateModifier(((CommerceTypes)iJ), GC.getTraitInfo((TraitTypes)iI).getCommerceModifier(iJ));
-				}
-
-				for (iJ = 0; iJ < GC.getNumCivicOptionInfos(); iJ++)
-				{
-					if (GC.getCivicOptionInfo((CivicOptionTypes) iJ).getTraitNoUpkeep(iI))
-					{
-						changeNoCivicUpkeepCount(((CivicOptionTypes)iJ), 1);
-					}
-				}
+				ww2ProcessTrait((TraitTypes)iI, 1); // build 33: shared with ww2ChangeLeader
 			}
 		}
 
@@ -10526,6 +10491,109 @@ void CvPlayer::setPersonalityType(LeaderHeadTypes eNewValue)
 {
 	m_ePersonalityType = eNewValue;
 }
+
+
+// WWII Pacific+ (Tigranes, build 33) START
+// Everything a leader's trait adds to the player as a running total: iChange 1 when the leader has it, -1 when it goes.
+// (Production bonuses, free promotions of new units and the like are looked up from the leader when needed.)
+void CvPlayer::ww2ProcessTrait(TraitTypes eTrait, int iChange)
+{
+	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	int iJ;
+
+	changeExtraHealth(kTrait.getHealth() * iChange);
+	changeExtraHappiness(kTrait.getHappiness() * iChange);
+
+	for (iJ = 0; iJ < GC.getNumBuildingInfos(); iJ++)
+	{
+		changeExtraBuildingHappiness((BuildingTypes)iJ, GC.getBuildingInfo((BuildingTypes)iJ).getHappinessTraits(eTrait) * iChange);
+	}
+
+	changeUpkeepModifier(kTrait.getUpkeepModifier() * iChange);
+	changeLevelExperienceModifier(kTrait.getLevelExperienceModifier() * iChange);
+	changeGreatPeopleRateModifier(kTrait.getGreatPeopleRateModifier() * iChange);
+	changeGreatGeneralRateModifier(kTrait.getGreatGeneralRateModifier() * iChange);
+	changeDomesticGreatGeneralRateModifier(kTrait.getDomesticGreatGeneralRateModifier() * iChange);
+
+	changeMaxGlobalBuildingProductionModifier(kTrait.getMaxGlobalBuildingProductionModifier() * iChange);
+	changeMaxTeamBuildingProductionModifier(kTrait.getMaxTeamBuildingProductionModifier() * iChange);
+	changeMaxPlayerBuildingProductionModifier(kTrait.getMaxPlayerBuildingProductionModifier() * iChange);
+
+	for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+	{
+		changeTradeYieldModifier(((YieldTypes)iJ), kTrait.getTradeYieldModifier(iJ) * iChange);
+	}
+
+	for (iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
+	{
+		changeFreeCityCommerce(((CommerceTypes)iJ), kTrait.getCommerceChange(iJ) * iChange);
+		changeCommerceRateModifier(((CommerceTypes)iJ), kTrait.getCommerceModifier(iJ) * iChange);
+	}
+
+	for (iJ = 0; iJ < GC.getNumCivicOptionInfos(); iJ++)
+	{
+		if (GC.getCivicOptionInfo((CivicOptionTypes) iJ).getTraitNoUpkeep(eTrait))
+		{
+			changeNoCivicUpkeepCount(((CivicOptionTypes)iJ), iChange);
+		}
+	}
+}
+
+
+// A nation gets a new leader in the middle of the game (Tigran, 24 Dec 2026: "Leoreth's mod has dynamic leader feature,
+// apply it for French Indochina getting new leader De Gaulle"): picture, name, personality and traits. An empty
+// szCivShortDesc keeps the nation's name. The leader, the names and the totals are all in the save already.
+void CvPlayer::ww2ChangeLeader(LeaderHeadTypes eLeader, CvWString szCivShortDesc)
+{
+	const LeaderHeadTypes eOldLeader = getLeaderType();
+	if (eLeader < 0 || eLeader >= GC.getNumLeaderHeadInfos() || eOldLeader == NO_LEADER || eLeader == eOldLeader)
+	{
+		return;
+	}
+
+	// a person who typed a name of their own keeps it
+	const bool bRename = !isHuman() || CvWString(getNameKey()) == CvWString(GC.getLeaderHeadInfo(eOldLeader).getTextKeyWide());
+
+	int iI;
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (GC.getLeaderHeadInfo(eOldLeader).hasTrait(iI))
+		{
+			ww2ProcessTrait((TraitTypes)iI, -1);
+		}
+	}
+
+	GC.getInitCore().setLeader(getID(), eLeader);
+	setPersonalityType(eLeader);
+	if (bRename)
+	{
+		GC.getInitCore().setLeaderName(getID(), GC.getLeaderHeadInfo(eLeader).getTextKeyWide());
+	}
+	if (!szCivShortDesc.empty())
+	{
+		GC.getInitCore().setCivShortDesc(getID(), szCivShortDesc);
+	}
+
+	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if (hasTrait((TraitTypes)iI))
+		{
+			ww2ProcessTrait((TraitTypes)iI, 1);
+		}
+	}
+
+	updateMaxAnarchyTurns();
+	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
+	{
+		updateExtraYieldThreshold((YieldTypes)iI);
+	}
+	updateYield();
+
+	gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
+	gDLL->getInterfaceIFace()->setDirty(CityInfo_DIRTY_BIT, true);
+	gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
+}
+// WWII Pacific+ (Tigranes, build 33) END
 
 
 EraTypes CvPlayer::getCurrentEra() const
