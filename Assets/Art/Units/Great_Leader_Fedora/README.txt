@@ -14,6 +14,6 @@ hat felt charcoal grey with a black band (was black with a red band), moustache 
 grey (was dark), glasses frames dark tortoiseshell (were gold). Alpha is unchanged.
 spy_128.dds and timebomb.dds are unchanged copies (the NIF names them next to itself).
 
-Not used by any XML until Tigran approves it: then ART_DEF_UNIT_PROPHET's NIF and SHADERNIF point to
+In use since Tigran's "Switch to the fedora" (26 Dec 2026): ART_DEF_UNIT_PROPHET's NIF and SHADERNIF point to
 Art/Units/Great_Leader_Fedora/Great_Leader_Fedora_FX.nif. Previews were rendered with a simple
 software renderer, not the game; not tested in game.
