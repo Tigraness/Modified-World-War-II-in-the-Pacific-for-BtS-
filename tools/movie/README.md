@@ -40,7 +40,10 @@ Files
 Turning it into Bink (Civ4 plays only Bink 1 .bik movies). This has to be done on the PC: RAD Game Tools'
 site cannot be reached from the cloud.
 1. Install RAD Video Tools (free) from https://www.radgametools.com/bnkdown.htm
-2. Open RAD Video Tools, select tools\movie\PacificWarPlus_Victory.mp4, press "Bink it!".
+2. Done on 26 Dec 2026 (build-34 d0a56fb) from the command line:
+       radvideo64.exe binkc <mp4> <bik> /Bink1Old /SoundCompress1 /DataRate600000
+   /Bink1Old is required: without it RAD Video Tools makes Bink 2, which Civ4 (Bink player 1.8) cannot play.
+   In the window ("Bink it!") pick the old Bink 1 format for the same reason.
 3. Output file: Assets\Art\Movies\Victory\PacificWarPlus_Victory.bik (Bink 1, ending .bik, not .bk2),
    keep "Compress audio" on, quality as offered, press "Bink".
 4. Merge the branch victory-movie (it points every victory type at the movie), after step 5.
