@@ -1732,6 +1732,31 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		{
 			initUnit(eLaborer, pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), UNITAI_WORKER);
 		}
+
+		// Build 33 (Tigran, 25 Dec 2026: "For AI Japan only: if they capture a city with a Barrack in it they turn it into
+		// POW Barracks"). Any building of the Barracks class counts, so China's Training Grounds too.
+		if (ePowBarracks != NO_BUILDING && !isHuman() && getCivilizationType() == (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_JAPAN", true))
+		{
+			BuildingClassTypes eBarracksClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_BARRACKS", true);
+			bool bHadBarracks = false;
+			for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
+			{
+				if (paiNumRealBuilding[iBuilding] > 0 && GC.getBuildingInfo((BuildingTypes)iBuilding).getBuildingClassType() == eBarracksClass)
+				{
+					bHadBarracks = true;
+					break;
+				}
+			}
+			if (bHadBarracks)
+			{
+				BuildingTypes eOwnBarracks = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBarracksClass);
+				if (eOwnBarracks != NO_BUILDING)
+				{
+					pNewCity->setNumRealBuilding(eOwnBarracks, 0);
+				}
+				pNewCity->setNumRealBuilding(ePowBarracks, 1);
+			}
+		}
 	}
 
 	CvEventReporter::getInstance().cityAcquired(eOldOwner, getID(), pNewCity, bConquest, bTrade);
