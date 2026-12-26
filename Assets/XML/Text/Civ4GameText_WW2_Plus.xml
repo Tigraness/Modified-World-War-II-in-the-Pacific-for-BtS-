@@ -2335,6 +2335,70 @@
 		<Spanish>The Japanese 38th Army strikes the French garrisons of Indochina by night! Vichy France breaks with Japan and is at war with Japan and Thailand. It has made peace with the Allies and opened its borders to them. General Charles de Gaulle now leads it as Free France.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF</Tag>
+		<English>French reinforcements have arrived in %s2: %s1, with %s3.</English>
+		<French>French reinforcements have arrived in %s2: %s1, with %s3.</French>
+		<German>French reinforcements have arrived in %s2: %s1, with %s3.</German>
+		<Italian>French reinforcements have arrived in %s2: %s1, with %s3.</Italian>
+		<Spanish>French reinforcements have arrived in %s2: %s1, with %s3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF_5E_RIC</Tag>
+		<English>the 5th Colonial Infantry Regiment (5e RIC) and the destroyer Le Triomphant</English>
+		<French>the 5th Colonial Infantry Regiment (5e RIC) and the destroyer Le Triomphant</French>
+		<German>the 5th Colonial Infantry Regiment (5e RIC) and the destroyer Le Triomphant</German>
+		<Italian>the 5th Colonial Infantry Regiment (5e RIC) and the destroyer Le Triomphant</Italian>
+		<Spanish>the 5th Colonial Infantry Regiment (5e RIC) and the destroyer Le Triomphant</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF_CEFEO</Tag>
+		<English>the French Far East Expeditionary Corps (CEFEO) of General Leclerc, with Massu's armored group</English>
+		<French>the French Far East Expeditionary Corps (CEFEO) of General Leclerc, with Massu's armored group</French>
+		<German>the French Far East Expeditionary Corps (CEFEO) of General Leclerc, with Massu's armored group</German>
+		<Italian>the French Far East Expeditionary Corps (CEFEO) of General Leclerc, with Massu's armored group</Italian>
+		<Spanish>the French Far East Expeditionary Corps (CEFEO) of General Leclerc, with Massu's armored group</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF_TOUCAN</Tag>
+		<English>a group of AAC.1 Toucan bomber-transports</English>
+		<French>a group of AAC.1 Toucan bomber-transports</French>
+		<German>a group of AAC.1 Toucan bomber-transports</German>
+		<Italian>a group of AAC.1 Toucan bomber-transports</Italian>
+		<Spanish>a group of AAC.1 Toucan bomber-transports</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF_9E_DIC</Tag>
+		<English>the 9th Colonial Infantry Division (9e DIC) of General Valluy</English>
+		<French>the 9th Colonial Infantry Division (9e DIC) of General Valluy</French>
+		<German>the 9th Colonial Infantry Division (9e DIC) of General Valluy</German>
+		<Italian>the 9th Colonial Infantry Division (9e DIC) of General Valluy</Italian>
+		<Spanish>the 9th Colonial Infantry Division (9e DIC) of General Valluy</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF_ALESSANDRI</Tag>
+		<English>General Alessandri's men, back from China</English>
+		<French>General Alessandri's men, back from China</French>
+		<German>General Alessandri's men, back from China</German>
+		<Italian>General Alessandri's men, back from China</Italian>
+		<Spanish>General Alessandri's men, back from China</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_REINF_3E_DIC</Tag>
+		<English>the 3rd Colonial Infantry Division (3e DIC), landing at Haiphong</English>
+		<French>the 3rd Colonial Infantry Division (3e DIC), landing at Haiphong</French>
+		<German>the 3rd Colonial Infantry Division (3e DIC), landing at Haiphong</German>
+		<Italian>the 3rd Colonial Infantry Division (3e DIC), landing at Haiphong</Italian>
+		<Spanish>the 3rd Colonial Infantry Division (3e DIC), landing at Haiphong</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FR_RICHELIEU</Tag>
+		<English>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</English>
+		<French>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</French>
+		<German>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</German>
+		<Italian>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</Italian>
+		<Spanish>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_VICHY_ISLAND</Tag>
 		<English>The Allies return %s1 to Free France. Allied units may stay there as guests.</English>
 		<French>The Allies return %s1 to Free France. Allied units may stay there as guests.</French>

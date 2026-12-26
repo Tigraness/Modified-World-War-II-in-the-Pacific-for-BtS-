@@ -45,6 +45,22 @@ VIENTIANE = (33, 59)
 # The French islands of the Pacific, in Allied hands until the coup (returnIslands)
 NOUMEA = (92, 21)
 BORA_BORA = (134, 26)
+ESPIRITU_SANTO = (92, 28) # build 34: British at the start, French after the break
+WALLIS = (108, 30) # build 34: empty island; a French Fort with a Garrison appears there at the break
+TRINCOMALEE = (11, 49)
+# build 34 (Tigran, 26 Dec 2026, "in what if scenario of Japan not surrendering"): Free French reinforcements, by turn.
+# Each entry: the turn, the text key of its name, the place ("SAIGON" = Saigon if France or an Ally holds it, else
+# Trincomalee, else Noumea; "TRINCOMALEE"; "HANOI" = beside Hanoi, else as SAIGON) and the units (type, how many).
+# A type that is not in the game falls back to the second name.
+REINFORCEMENTS = (
+	(105, "TXT_KEY_WW2_FR_REINF_5E_RIC", "TRINCOMALEE", (("UNIT_INFANTRY_3", None, 1), ("UNIT_DESTROYER_2", None, 1))),
+	(114, "TXT_KEY_WW2_FR_REINF_CEFEO", "SAIGON", (("UNIT_GREAT_GENERAL", None, 1), ("UNIT_PANHARD_178", "UNIT_LIGHT_TANK", 1), ("UNIT_MOTORIZED_INFANTRY", None, 1))),
+	(117, "TXT_KEY_WW2_FR_REINF_TOUCAN", "SAIGON", (("UNIT_TOUCAN", "UNIT_BOMBER", 2),)),
+	(118, "TXT_KEY_WW2_FR_REINF_9E_DIC", "SAIGON", (("UNIT_INFANTRY_3", None, 2), ("UNIT_ARTILLERY", None, 1))),
+	(122, "TXT_KEY_WW2_FR_REINF_ALESSANDRI", "HANOI", (("UNIT_FOREIGN_LEGION", "UNIT_INFANTRY_3", 2),)),
+	(124, "TXT_KEY_WW2_FR_REINF_3E_DIC", "SAIGON", (("UNIT_INFANTRY_3", None, 2),)),
+)
+RICHELIEU_TURN = 114 # Richelieu, with Britain since turn 78 (applyUKships8a), joins France with the CEFEO
 
 # The 38th Army on the night of the coup: city, unit names. Artillery has no name.
 # At Hanoi it appears next to the city, in the other four inside it (Tigran, 24 Dec 2026: "both for AI and humans only Hanoi gets
@@ -127,6 +143,108 @@ def beginTurn(iGameTurn):
 			breakFree(iGameTurn)
 	else:
 		postGarrisons()
+		reinforce(iNext)
+
+def isFree():
+	'Vichy France has broken with Japan (it is alive and no longer Japan\'s vassal) and the war with Japan goes on.'
+	import WW2Surrender
+	return isHere() and not isVassal() and not WW2Surrender.hasSurrendered()
+
+def reinforcementPlot(szPlace):
+	'Where a French reinforcement lands (see REINFORCEMENTS). None if nowhere fits.'
+	if szPlace == "HANOI":
+		pHanoi = gc.getMap().plot(HANOI[0], HANOI[1])
+		for iDX in range(-1, 2):
+			for iDY in range(-1, 2):
+				pPlot = gc.getMap().plot(HANOI[0] + iDX, HANOI[1] + iDY)
+				if pPlot.isNone() or pPlot.isWater() or pPlot.isImpassable() or pPlot.isPeak():
+					continue
+				if pPlot.isCity() and pPlot.getOwner() not in alliedSide():
+					continue
+				if pPlot.getNumUnits() > 0 and pPlot.getUnit(0).getOwner() not in alliedSide():
+					continue
+				return pPlot
+		szPlace = "SAIGON"
+	lPlaces = [TRINCOMALEE, NOUMEA]
+	if szPlace == "SAIGON":
+		lPlaces = [SAIGON, TRINCOMALEE, NOUMEA]
+	for tCity in lPlaces:
+		pPlot = gc.getMap().plot(tCity[0], tCity[1])
+		if pPlot.isCity() and pPlot.getOwner() in alliedSide():
+			return pPlot
+	return None
+
+def reinforce(iTurn):
+	'''Free French reinforcements (build 34; Tigran, 26 Dec 2026): on the turns in REINFORCEMENTS, only after the break and only
+	while the war with Japan goes on. Every player sees "French reinforcements have arrived". Cost: one list look-up a turn.'''
+	if not isFree():
+		return
+	pVichy = gc.getPlayer(VICHY)
+	for (iWhen, szKey, szPlace, tUnits) in REINFORCEMENTS:
+		if iWhen != iTurn:
+			continue
+		pPlot = reinforcementPlot(szPlace)
+		if pPlot is None:
+			CvUtil.pyPrint("WW2 turn %d: French reinforcements (%s) have nowhere to land" % (iTurn, szKey))
+			continue
+		lNames = []
+		for (szType, szFallback, iCount) in tUnits:
+			iType = gc.getInfoTypeForString(szType)
+			if iType < 0 and szFallback is not None:
+				iType = gc.getInfoTypeForString(szFallback)
+			if iType < 0:
+				continue
+			for i in range(iCount):
+				pVichy.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			lNames.append("%d %s" % (iCount, gc.getUnitInfo(iType).getDescription()))
+		szWhere = pPlot.isCity() and pPlot.getPlotCity().getName() or gc.getMap().plot(HANOI[0], HANOI[1]).getPlotCity().getName()
+		szText = localText.getText("TXT_KEY_WW2_FR_REINF", (localText.getText(szKey, ()), szWhere, ", ".join(lNames)))
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), pPlot.getX(), pPlot.getY(), True, True)
+		CvUtil.pyPrint("WW2 turn %d: French reinforcements %s at (%d,%d): %s" % (iTurn, szKey, pPlot.getX(), pPlot.getY(), ", ".join(lNames)))
+	if iTurn == RICHELIEU_TURN:
+		joinRichelieu()
+
+def joinRichelieu():
+	'Richelieu, if Britain still has her, passes to France where she is, with her damage, experience and promotions.'
+	pBritain = gc.getPlayer(2)
+	(pUnit, iter) = pBritain.firstUnit(False)
+	while pUnit:
+		if pUnit.getNameNoDesc() == "Richelieu":
+			if pUnit.isCargo() or pUnit.plot().isCity() and pUnit.plot().getOwner() not in alliedSide():
+				break
+			pNew = gc.getPlayer(VICHY).initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			pNew.setName("Richelieu")
+			pNew.setDamage(pUnit.getDamage(), -1)
+			pNew.setExperience(pUnit.getExperience(), -1)
+			pNew.setLevel(pUnit.getLevel())
+			for iPromotion in range(gc.getNumPromotionInfos()):
+				if pUnit.isHasPromotion(iPromotion):
+					pNew.setHasPromotion(iPromotion, True)
+			pUnit.kill(False, -1)
+			CvUtil.pyPrint("WW2 turn %d: Richelieu passes from Britain to France at (%d,%d)" % (gc.getGame().getGameTurn(), pNew.getX(), pNew.getY()))
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				if gc.getPlayer(iPlayer).isAlive():
+					CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_FR_RICHELIEU", ()), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), pNew.getX(), pNew.getY(), True, True)
+			return
+		(pUnit, iter) = pBritain.nextUnit(iter, False)
+
+def placeWallis():
+	'''Build 34 (Tigran, 26 Dec 2026): a French Fort on Wallis (108,30), held by a Garrison '41 with Garrison II and Medic I.
+	Only if the tile is still empty land.'''
+	pPlot = gc.getMap().plot(WALLIS[0], WALLIS[1])
+	if pPlot.isNone() or pPlot.isWater() or pPlot.isCity() or pPlot.getNumUnits() > 0:
+		return False
+	pPlot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_FORT"))
+	if pPlot.getOwner() == -1:
+		pPlot.setOwner(VICHY)
+	pUnit = gc.getPlayer(VICHY).initUnit(gc.getInfoTypeForString("UNIT_MACHINE_GUN"), WALLIS[0], WALLIS[1], UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+	pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_CITY_GARRISON2"), True)
+	pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC1"), True)
+	pUnit.setName("Wallis Garrison")
+	pUnit.setUnitAIType(UnitAITypes.UNITAI_UNKNOWN) # the computer leaves it there
+	return True
 
 def cityPlots():
 	lPlots = []
@@ -318,7 +436,7 @@ def returnIslands():
 	Called after the open borders are signed, so Allied units there stay as guests. Returns the names of the islands.'''
 	pVichy = gc.getPlayer(VICHY)
 	lNames = []
-	for tCity in (NOUMEA, BORA_BORA):
+	for tCity in (NOUMEA, BORA_BORA, ESPIRITU_SANTO): # build 34: Espiritu Santo too
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if not pCityPlot.isCity() or pCityPlot.getOwner() not in ALLIES:
 			continue
@@ -391,6 +509,8 @@ def breakFree(iGameTurn):
 
 	changeLeader()
 	lIslands = returnIslands()
+	if placeWallis():
+		CvUtil.pyPrint("WW2 turn %d: a French Fort with the Wallis Garrison stands on Wallis (108,30)" % iGameTurn)
 
 	szText = localText.getText("TXT_KEY_WW2_VICHY_BREAK", ())
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
