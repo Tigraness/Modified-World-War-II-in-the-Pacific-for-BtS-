@@ -2496,26 +2496,98 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_GIFT_RECEIVED</Tag>
-		<English>Gift from %s1 accepted: %d3 x %s2.</English>
-		<French>Gift from %s1 accepted: %d3 x %s2.</French>
-		<German>Gift from %s1 accepted: %d3 x %s2.</German>
-		<Italian>Gift from %s1 accepted: %d3 x %s2.</Italian>
-		<Spanish>Gift from %s1 accepted: %d3 x %s2.</Spanish>
+		<English>We receive from %s1: %d3 x %s2.</English>
+		<French>We receive from %s1: %d3 x %s2.</French>
+		<German>We receive from %s1: %d3 x %s2.</German>
+		<Italian>We receive from %s1: %d3 x %s2.</Italian>
+		<Spanish>We receive from %s1: %d3 x %s2.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_GIFT_HELP_AI</Tag>
-		<English>Shift+Click to gift several copies of a resource</English>
-		<French>Shift+Click to gift several copies of a resource</French>
-		<German>Shift+Click to gift several copies of a resource</German>
-		<Italian>Shift+Click to gift several copies of a resource</Italian>
-		<Spanish>Shift+Click to gift several copies of a resource</Spanish>
+		<English>Shift+Click to give or take several copies of a resource</English>
+		<French>Shift+Click to give or take several copies of a resource</French>
+		<German>Shift+Click to give or take several copies of a resource</German>
+		<Italian>Shift+Click to give or take several copies of a resource</Italian>
+		<Spanish>Shift+Click to give or take several copies of a resource</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_GIFT_HELP_HUMAN</Tag>
-		<English>Ctrl+Shift+Click to gift several copies of a resource</English>
-		<French>Ctrl+Shift+Click to gift several copies of a resource</French>
-		<German>Ctrl+Shift+Click to gift several copies of a resource</German>
-		<Italian>Ctrl+Shift+Click to gift several copies of a resource</Italian>
-		<Spanish>Ctrl+Shift+Click to gift several copies of a resource</Spanish>
+		<English>Ctrl+Shift+Click to give or take several copies of a resource</English>
+		<French>Ctrl+Shift+Click to give or take several copies of a resource</French>
+		<German>Ctrl+Shift+Click to give or take several copies of a resource</German>
+		<Italian>Ctrl+Shift+Click to give or take several copies of a resource</Italian>
+		<Spanish>Ctrl+Shift+Click to give or take several copies of a resource</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_WHAT</Tag>
+		<English>What shall we take from %s1? The number is how many copies they would give us for nothing. Each copy is one lasting deal.</English>
+		<French>What shall we take from %s1? The number is how many copies they would give us for nothing. Each copy is one lasting deal.</French>
+		<German>What shall we take from %s1? The number is how many copies they would give us for nothing. Each copy is one lasting deal.</German>
+		<Italian>What shall we take from %s1? The number is how many copies they would give us for nothing. Each copy is one lasting deal.</Italian>
+		<Spanish>What shall we take from %s1? The number is how many copies they would give us for nothing. Each copy is one lasting deal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_NOTHING</Tag>
+		<English>There is nothing %s1 would give us for nothing now. They may have no spare resource or no trade route to us, like us too little, or have been asked recently.</English>
+		<French>There is nothing %s1 would give us for nothing now. They may have no spare resource or no trade route to us, like us too little, or have been asked recently.</French>
+		<German>There is nothing %s1 would give us for nothing now. They may have no spare resource or no trade route to us, like us too little, or have been asked recently.</German>
+		<Italian>There is nothing %s1 would give us for nothing now. They may have no spare resource or no trade route to us, like us too little, or have been asked recently.</Italian>
+		<Spanish>There is nothing %s1 would give us for nothing now. They may have no spare resource or no trade route to us, like us too little, or have been asked recently.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_HOW_MANY</Tag>
+		<English>How many copies of %s1 shall we take from %s2? They can give us %d3.</English>
+		<French>How many copies of %s1 shall we take from %s2? They can give us %d3.</French>
+		<German>How many copies of %s1 shall we take from %s2? They can give us %d3.</German>
+		<Italian>How many copies of %s1 shall we take from %s2? They can give us %d3.</Italian>
+		<Spanish>How many copies of %s1 shall we take from %s2? They can give us %d3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_REQUEST</Tag>
+		<English>%s1 asks us for a gift. Resource: %s2. Copies: %d3.</English>
+		<French>%s1 asks us for a gift. Resource: %s2. Copies: %d3.</French>
+		<German>%s1 asks us for a gift. Resource: %s2. Copies: %d3.</German>
+		<Italian>%s1 asks us for a gift. Resource: %s2. Copies: %d3.</Italian>
+		<Spanish>%s1 asks us for a gift. Resource: %s2. Copies: %d3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_AGREE</Tag>
+		<English>We agree to give it.</English>
+		<French>We agree to give it.</French>
+		<German>We agree to give it.</German>
+		<Italian>We agree to give it.</Italian>
+		<Spanish>We agree to give it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_REFUSE</Tag>
+		<English>No, we cannot spare it.</English>
+		<French>No, we cannot spare it.</French>
+		<German>No, we cannot spare it.</German>
+		<Italian>No, we cannot spare it.</Italian>
+		<Spanish>No, we cannot spare it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAKE_ASKED</Tag>
+		<English>We have asked %s1 for %d3 x %s2. It starts when they agree.</English>
+		<French>We have asked %s1 for %d3 x %s2. It starts when they agree.</French>
+		<German>We have asked %s1 for %d3 x %s2. It starts when they agree.</German>
+		<Italian>We have asked %s1 for %d3 x %s2. It starts when they agree.</Italian>
+		<Spanish>We have asked %s1 for %d3 x %s2. It starts when they agree.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TURN_TO_TAKE</Tag>
+		<English>Take from %s1 instead</English>
+		<French>Take from %s1 instead</French>
+		<German>Take from %s1 instead</German>
+		<Italian>Take from %s1 instead</Italian>
+		<Spanish>Take from %s1 instead</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TURN_TO_GIVE</Tag>
+		<English>Give to %s1 instead</English>
+		<French>Give to %s1 instead</French>
+		<German>Give to %s1 instead</German>
+		<Italian>Give to %s1 instead</Italian>
+		<Spanish>Give to %s1 instead</Spanish>
 	</TEXT>
 </Civ4GameText>
