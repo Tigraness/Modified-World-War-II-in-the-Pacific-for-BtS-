@@ -526,7 +526,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_STRATEGY</Tag>
-		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Laborer, with the same speed and the same builds, and has no cap. A POW can also Rush Production: in its owner's own city it is used up to add 75 [ICON_PRODUCTION] to the building the city is constructing (any building, wonders included; not units or projects), one POW per city per turn. Japan also gets a POW when it captures a Laborer or Seabees of America, the Commonwealth, the Netherlands or the USSR. Whoever captures or frees a POW gets a Laborer.</English>
+		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Laborer, with the same speed and the same builds, and has no cap. Japan also gets a POW when it captures a Laborer or Seabees of America, the Commonwealth, the Netherlands or the USSR. Whoever captures or frees a POW gets a Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_PEDIA</Tag>

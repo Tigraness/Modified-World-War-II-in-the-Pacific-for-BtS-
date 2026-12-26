@@ -7313,6 +7313,7 @@ bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 	return true;
 }
 
+// Build 33: scrapped (Tigran, 25 Dec 2026). The POW's iBaseHurry is 0, so this always returns false.
 // WWII in the Pacific+ (build 30, Tigran): Rush Production, the Allied POW's own action (MISSION_WW2_RUSH_PRODUCTION).
 // Same as the stock hurry (buildings only, wonders too, never a unit or project; the amount is getHurryProduction),
 // but only in the POW owner's own city and only one POW per city per turn.
