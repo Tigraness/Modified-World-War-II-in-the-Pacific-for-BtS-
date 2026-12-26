@@ -1,6 +1,6 @@
 # Build 33 send-off (25 Dec 2026)
 
-Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 7ae1176; only notes and reference files come after it.
+Branch `build-33`, made from build-32 at 7d5c27a. Last game change: 8bc1dc3; only notes and reference files come after it.
 Pushed to GitHub on 25 Dec 2026, on Tigran's words "I think build 33 is ready. Prepare transition to cloud build 34".
 DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1a8 (built from 7ae1176, 0 errors).
 **Nothing in this build has been tested in the game. It needs a new game.** The XML parses and the DLL compiles, no more.
@@ -20,7 +20,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 ## What changed (one commit each; details in "Complete List of New Features.txt")
 - Bug 1: the game crashed on Japan's next turn after it refused to surrender (3 of 4 test games with the refusal switch;
   division by zero in the AI city governor). Fixed in the DLL.
-- Workers cost more: Laborer 200 (was 120), Fast Worker and Seabees 250 (was 150), Korean Laborers 150 (was 80).
+- Workers cost more: Laborer 200 (was 120), Fast Worker and Seabees 250 (was 150), Korean Laborers 150 (was 80). XML numbers: a human pays 1.2 times that in the game (Laborer 240).
 - Gift window: Shift+click a computer nation in the score list (Ctrl+Shift+click a person), choose the resource and how many.
   Any resource, any number: corporations do not matter in this window ("override corporation use"). A person is asked first.
   **Check in the game:** that it opens from the score list, that 10 copies make 10 deals, and that a person gets the question.
@@ -39,7 +39,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
   Seabees keep their own drop. AI Britain moves one unit a turn by air from Horn Island and otherwise relies on its fleet.
 - Drafting needs 40% culture. Minsheng Co. replaces the Chinese corporation, culture -20%, founded by a Great Merchant.
 - Angkor Wat gives Great Merchant points. Jake's Pedia text explains the carrier liberty.
-- Map: TOKYO's tiles, Taedong River, Fort at Munda (AI Japan moves units there, none are free).
+- Map: Taedong River, Fort at Munda (AI Japan moves units there, none are free).
 - The Indochina coup comes on a random turn from 95 to 105. De Gaulle takes over, every person sees an event with a photo,
   and the Allies give Noumea and Bora Bora to France, also when a person holds them (Tigran: "Yes, always").
 
@@ -47,7 +47,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 0. A game with Run Autorun choice 3 goes on past Japan's refusal and the 12 turns of anarchy.
 1. The coup: De Gaulle's portrait and name, the event photo, both islands French, Allied units still standing there, no
    PythonErr.log. The log line ends "2 islands returned".
-2. TOKYO grows in the first turns. The estimate was about +14 food and -20 commerce.
+2. TOKYO works the west coast Fish at (65,80) from the first turn and does not starve. The estimate is about +5 food at size 22. Niigata keeps the Fish at (65,83).
 3. AI Japan has ground units and planes at Munda.
 4. AI Japan captures a city with Barracks: it becomes a POW Barracks.
 5. AI Britain still reinforces New Guinea without paradrops.
@@ -58,7 +58,7 @@ DLL in the build and on Tigran's PC: sha1 77abd690de1bd42bc6e515d5b9072e5dd1a8b1
 | Request, in Tigran's words | State |
 |---|---|
 | a. Munda: "We need to get a fort there and ensure AI Japan presence both ground and air." | done |
-| b. "Tokyo is starving in the start. Rearrange the tiles." | done |
+| b. "Tokyo is starving in the start. Rearrange the tiles." | tiles rearranged, then put back on Tigran's word; TOKYO takes the west coast Fish from Niigata instead (Python, `ww2TokyoFish`) |
 | c. "Add Taedong River for me (couple of tiles)" | done |
 | d. Destroyed Radar Station message "must be in green"; "laid 0 of 1 mine" | done; the mine was a 20% dud |
 | e. "For AI Japan only: if they capture a city with a Barrack in it they turn it into POW Barracks"; no 75 hammers from Allied POW | done |
