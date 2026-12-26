@@ -36,6 +36,9 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
 - `-JapanRefuses` (build 32): writes `japanrefuses=1`; the AI Japan always refuses the Japanese Surrender event
   (otherwise about 1 time in 20), so the coup follows and the game can run to T216. Not kept in saves: give it again
   when a run goes on from one. PythonDbg.log says so at the start and at the refusal.
+- `-AmericaRefuses` (build 34): writes `americarefuses=1`; the mirror for America: the AI America always refuses the
+  America Sues for Peace event (otherwise about 1 time in 20), so MacArthur's coup follows and Japan cannot win by
+  Domination. Not kept in saves. PythonDbg.log says so at the start ("WW2 autorun: America will refuse").
 - `Save Double-Click.cmd` (mod root, build 29): the user runs it once (1 on, 2 off); it points HKCU\Software\Classes\CivBeyondSwordSave_auto_file\shell\open\command at
   `tools/autorun/Open-Save.ps1`, which loads a save of this mod (header names Mods\<folder>\) the hands-free way with
   `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.

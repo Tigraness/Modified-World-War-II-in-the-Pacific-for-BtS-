@@ -96,7 +96,7 @@ def victory_report(dbg, owners):
         tally = (last, count["j"], count["a"], count["i"], count["o"], sum(count.values()))
 
     if over:
-        winner, kind = over.group(2), {"VICTORY_TIME": "Time", "VICTORY_CONQUEST": "Conquest", "NO_VICTORY": ""}.get(over.group(4), over.group(4))
+        winner, kind = over.group(2), {"VICTORY_TIME": "Time", "VICTORY_CONQUEST": "Conquest", "VICTORY_DOMINATION": "Domination", "NO_VICTORY": ""}.get(over.group(4), over.group(4))
         turn = int(over.group(1))
     elif victory:
         winner, kind, turn = victory.group(1), victory.group(2).strip(), None
@@ -124,6 +124,11 @@ def victory_report(dbg, owners):
         of = tally[5] if tally else 20
         if kind == "Conquest":
             lines.append("**%s won by capturing all %d victory cities %s.**" % (name, of, when))
+        elif kind == "Domination" and winner == "0":
+            # build 34: the America Sues for Peace event (WW2Peace.py)
+            lines.append("**Japan won a Domination victory %s: America sued for peace.**" % when)
+        elif kind == "Domination" and winner == "1":
+            lines.append("**%s won a Domination victory %s: Japan accepted the surrender.**" % (name, when))
         elif kind == "Time":
             if n is not None:
                 lines.append("**%s won a Time victory %s, holding %d of %d victory cities.**" % (name, when, n, of))
@@ -131,6 +136,14 @@ def victory_report(dbg, owners):
                 lines.append("**%s won a Time victory %s.**" % (name, when))
         else:
             lines.append("**%s won a %s victory %s.**" % (name, kind, when))
+    # build 34: a refused offer is part of how the game ended (WW2Surrender.py and WW2Peace.py write these lines)
+    for line in dbg:
+        for key in ("Japan refused to surrender (coup)", "America refused to sue for peace (MacArthur's coup)"):
+            i = line.find(key)
+            if i != -1:
+                j = line.find("WW2 turn ")
+                lines.append("")
+                lines.append("Coup: %s" % line[j if j != -1 else i:].strip())
     if tally:
         lines.append("")
         src = "at the end of the game" if over else "at the last logged turn, %d (%s)" % (tally[0], turn_date(tally[0]))

@@ -71,6 +71,10 @@ Japan). Without -Light an autorun plays the game unchanged.
 A full game to January 1950: when the surrender conditions are met, Japan always refuses.
 
 .EXAMPLE
+.\Start-Autorun.ps1 -TargetTurn 216 -NewGame -JapanRefuses -AmericaRefuses
+The same, and when the America Sues for Peace conditions are met (by July 1943), America always refuses too.
+
+.EXAMPLE
 .\Start-Autorun.ps1 -StartSave
 Starts the scenario as Japan with a new random seed, saves its first turn (Dec 1941) in Saves\single\Claude\Autoruns as
 "Claude Japan T22 seed <seed> <time>" and closes the game. No turns are played.
@@ -133,7 +137,10 @@ param(
     # Build 32 (23 Dec 2026, Tigran: "I need to ensure Japan will reject the surrender"): the AI Japan always
     # refuses the Japanese Surrender event, so the coup follows and the game can run to January 1950. It is not
     # kept in the saves: give it again when a run goes on from one
-    [switch]$JapanRefuses
+    [switch]$JapanRefuses,
+    # Build 34 (26 Dec 2026): the mirror for America. The AI America always refuses the America Sues for Peace event
+    # (MacArthur's coup follows), so a Japanese Domination victory cannot end the run early. Not kept in the saves either
+    [switch]$AmericaRefuses
 )
 
 $ErrorActionPreference = 'Stop'
@@ -280,6 +287,7 @@ if ($Test) { $Request = @($Request) + "test=$Test" }
 if ($Light) { $Request = @($Request) + 'light=1' }
 if ($StopAtFutureTech) { $Request = @($Request) + 'stop=futuretech' }
 if ($JapanRefuses) { $Request = @($Request) + 'japanrefuses=1' }
+if ($AmericaRefuses) { $Request = @($Request) + 'americarefuses=1' }
 Set-Content -LiteralPath $RequestFile -Value $Request -Encoding Ascii
 Write-Step "Wrote $RequestFile ($($Request -join '; '))"
 
