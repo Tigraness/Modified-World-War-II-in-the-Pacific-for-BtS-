@@ -254,7 +254,7 @@ protected:
 	bool AI_canWW2Build(const CvPlot* pPlot, BuildTypes eBuild) const; // build 32
 	bool AI_canWW2SpendLife() const; // build 32
 	bool AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags, bool* pbJungleRoad = NULL) const; // build 32
-	bool AI_ww2JungleRadar(); // build 32
+	bool AI_ww2BuildRadar(bool bJungle); // builds 32 and 33
 	bool AI_ww2CleanCity(); // build 32
 	bool AI_ww2LeaveFallout(); // build 32
 	bool AI_ww2HoldIndochina(); // build 32: AI Japan's garrisons stay in Vichy France's cities

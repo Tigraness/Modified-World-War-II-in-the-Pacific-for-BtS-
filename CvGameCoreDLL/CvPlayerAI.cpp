@@ -17709,7 +17709,10 @@ int CvPlayerAI::AI_getPlotAirbaseValue(CvPlot* pPlot) const
 				{
 					if (pLoopPlot->isOwned())
 					{
-						if (pLoopPlot->isCity(false))
+						// WWII in the Pacific+ (Tigranes, build 33): a Fort faces an enemy or a possible one; the city of
+						// a nation that fights the same war beside us (both at war, not with each other) does not count
+						if (pLoopPlot->isCity(false) && (atWar(getTeam(), pLoopPlot->getTeam())
+							|| GET_TEAM(getTeam()).getAtWarCount(true) == 0 || GET_TEAM(pLoopPlot->getTeam()).getAtWarCount(true) == 0))
 						{
 							if (iDistance < iMinOtherCityDistance)
 							{

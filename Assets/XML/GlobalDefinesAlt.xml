@@ -1182,6 +1182,11 @@
 		<DefineName>WW2_AI_CANADA_PLANES</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<!-- WW2 build 33 (Tigranes): at war, the AI builds a Radar Station on open coast by a city with an enemy city this near -->
+	<Define>
+		<DefineName>WW2_AI_RADAR_ENEMY_RANGE</DefineName>
+		<iDefineIntVal>14</iDefineIntVal>
+	</Define>
 	<!-- WW2 build 31 (Tigranes): paradrop range of all land combat units in a city with an Air Transport -->
 	<Define>
 		<DefineName>WW2_AIR_TRANSPORT_DROP_RANGE</DefineName>

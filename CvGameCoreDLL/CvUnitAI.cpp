@@ -1937,6 +1937,11 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
+	if (AI_ww2BuildRadar(false)) // WW2 build 33: a front-line city gets its Radar Station before more Farms and Mines
+	{
+		return;
+	}
+
 	if ((pCity == NULL) || (pCity->AI_getWorkersNeeded() == 0) || ((pCity->AI_getWorkersHave() > (pCity->AI_getWorkersNeeded() + 1))))
 	{
 		if ((pBestBonusPlot != NULL) && (iBestBonusValue >= 15))
@@ -2023,7 +2028,7 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
-	if (AI_ww2JungleRadar()) // WW2 build 32
+	if (AI_ww2BuildRadar(true)) // WW2 build 32
 	{
 		return;
 	}
@@ -16278,8 +16283,14 @@ bool CvUnitAI::AI_canWW2Build(const CvPlot* pPlot, BuildTypes eBuild) const
 
 // WWII in the Pacific+ (Tigranes, build 32): a Radar Station on a jungle coast tile that one of our cities can work, for a
 // computer nation at war, where no station of our team stands within 3 tiles. True if a mission was pushed.
-bool CvUnitAI::AI_ww2JungleRadar()
+// Build 33 (bJungle false; Tigran: "teach AI their strategic military value, not be seen replacement of mines"): the same on
+// open coast, for a city with an enemy city within WW2_AI_RADAR_ENEMY_RANGE tiles. Cheap: only own cities near the worker.
+bool CvUnitAI::AI_ww2BuildRadar(bool bJungle)
 {
+	if (isHuman())
+	{
+		return false;
+	}
 	ImprovementTypes eRadar = getWW2RadarImprovement();
 	if (eRadar == NO_IMPROVEMENT || GET_TEAM(getTeam()).getAtWarCount(true) == 0)
 	{
@@ -16294,7 +16305,7 @@ bool CvUnitAI::AI_ww2JungleRadar()
 			break;
 		}
 	}
-	if (eRadarBuild == NO_BUILD || !AI_canWW2SpendLife())
+	if (eRadarBuild == NO_BUILD || (bJungle && !AI_canWW2SpendLife()))
 	{
 		return false;
 	}
@@ -16308,12 +16319,39 @@ bool CvUnitAI::AI_ww2JungleRadar()
 		{
 			continue;
 		}
+		if (!bJungle)
+		{
+			if (!pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())
+				|| stepDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) > 14)
+			{
+				continue;
+			}
+			int iRange = GC.getDefineINT("WW2_AI_RADAR_ENEMY_RANGE");
+			bool bEnemyNear = false;
+			for (int iP = 0; iP < MAX_CIV_PLAYERS && !bEnemyNear; iP++)
+			{
+				CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+				if (!kEnemy.isAlive() || !atWar(getTeam(), kEnemy.getTeam()))
+				{
+					continue;
+				}
+				int iEnemyLoop;
+				for (CvCity* pEnemyCity = kEnemy.firstCity(&iEnemyLoop); pEnemyCity != NULL && !bEnemyNear; pEnemyCity = kEnemy.nextCity(&iEnemyLoop))
+				{
+					bEnemyNear = (plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pEnemyCity->getX_INLINE(), pEnemyCity->getY_INLINE()) <= iRange);
+				}
+			}
+			if (!bEnemyNear)
+			{
+				continue;
+			}
+		}
 		for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
 		{
 			CvPlot* pLoopPlot = plotCity(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iI);
-			if (pLoopPlot == NULL || !pLoopPlot->isWW2Jungle() || pLoopPlot->getOwnerINLINE() != getOwnerINLINE()
+			if (pLoopPlot == NULL || pLoopPlot->isWW2Jungle() != bJungle || pLoopPlot->getOwnerINLINE() != getOwnerINLINE()
 				|| pLoopPlot->getImprovementType() != NO_IMPROVEMENT || pLoopPlot->getNonObsoleteBonusType(getTeam()) != NO_BONUS
-				|| !pLoopPlot->isWW2MalariaBuild(eRadarBuild, getTeam()) || !AI_plotValid(pLoopPlot) || !canBuild(pLoopPlot, eRadarBuild)
+				|| pLoopPlot->isWW2MalariaBuild(eRadarBuild, getTeam()) != bJungle || !AI_plotValid(pLoopPlot) || !canBuild(pLoopPlot, eRadarBuild)
 				|| stepDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > 12 // keeps the turn fast
 				|| pLoopPlot->isVisibleEnemyUnit(this)
 				|| GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup(), 3) > 0)
@@ -17242,13 +17280,13 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 								    {
                                         if (AI_canWW2Build(pLoopPlot, eBuild))
                                         {
-                                            iValue = 10000;
+                                            // WWII in the Pacific+ (Tigranes, build 33): kept apart from iValue. The stock code wrote it
+                                            // over the military value of the place, so the nearest place always won.
+                                            int iTempBuildValue = 10000 / (GC.getBuildInfo(eBuild).getTime() + 1);
 
-                                            iValue /= (GC.getBuildInfo(eBuild).getTime() + 1);
-
-                                            if (iValue < iBestTempBuildValue)
+                                            if (iTempBuildValue < iBestTempBuildValue)
                                             {
-                                                iBestTempBuildValue = iValue;
+                                                iBestTempBuildValue = iTempBuildValue;
                                                 eBestTempBuild = eBuild;
                                             }
                                         }
