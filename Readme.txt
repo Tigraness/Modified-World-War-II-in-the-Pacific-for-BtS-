@@ -10,6 +10,7 @@ Credits
 - Chuggi: Asian Worker (Modern) model, used for Chinese, Thai and Korean workers (build 12)
 - CrossRFC: Morale Directorate building model (east_admiralty), from his Dawn of Civilization Cross Overhaul mod (build 30)
 - RFC Dawn of Civilization Cross Overhaul (CrossRFC's mod): the Marxist Political Theorist model, used for the Great Leader of every nation but India (build 34; reshaped here with a fedora, salt-and-pepper moustache and dark glasses). The mod's credits do not name the model's maker
+- World War II - 1939 mod: models, animations and buttons of the generic Light, Medium and Heavy Tank, the Chi-Nu, Ha-Go, T-34-85 and Pershing, the Bofors Flak and the bunker Fort (build 32), and of France's Foreign Legion, Panhard 178B, Char B1 bis and Char 2C (build 34)
 - Kathy and merijn_v1: Channel Tunnel model (Kathy's original, improved by merijn_v1), via Leoreth's Dawn of Civilization; used for the Tunnel Complex (build 30)
 - Leoreth: Dawn of Civilization, the source of the rubber resource art, the Channel Tunnel model, the plague effect files (whose original author DoC does not name; their node names point to Fall from Heaven II) and the unit upgrade rule (builds 13 and 30)
 - Savy: Ko-hyoteki midget submarine 3D model (CC BY 4.0), drawn for the midget submarine button (build 26)
