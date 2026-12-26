@@ -5,7 +5,7 @@ Top commit when this note was written: see `git log -1` (this note's own commit,
 DLL in the build: sha1 d955b15aa9f93eb753d5005b905be5820411030e (built in the cloud, 0 errors, commit 3c048d9).
 The build 33 DLL it replaced was f5fb8869268e5e339c2cd1d1b173e5b148025fe1.
 **Nothing in build 34 has been tested in the game.** Build 33 has not been played either, so its "Check first in the game"
-list in build-33-send-off.md still stands. Older saves will not load (new unit types).
+list in build-33-send-off.md still stands. Older saves will not load (new unit types, and the unit order changed in 8005d16).
 
 Everything the first Build 34 thread left for a next thread is done; nothing from the "Build 34 ideas" Doc is waiting.
 The Doc's "Sent to the thread" part lists every item as done.
@@ -69,6 +69,12 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
   animations untouched) and Diplomat_256.dds with only the hat (charcoal felt, black band), moustache (salt-and-pepper) and
   glasses (dark frames) blocks re-encoded. ART_DEF_UNIT_PROPHET points there; Art/Units/Marxist_Leader is the fallback
   (switch the two paths back). Previews: /mnt/project-files/pacific-war-mod/art/great-leader-fedora/.
+- Build 34 patches, Tigran's screenshot of 26 Dec: 486692c Foreign Legion faces were pink (buddhist_missionary_128.dds and
+  Environment_Light-1.dds missing from its folder; copied from British Infantry, same head mesh, and from Gloster). The
+  fixed-function marines.nif still names the stock \\modernscientist_128.dds (only matters with shaders off).
+  e56ea36 Great Leader's hair salt-and-pepper (texture only; the button's hair was already grey).
+  8005d16 unit order: new units moved to their logical places, UNIT_MACARTHUR last, UNIT_WORKER first (working rule now in
+  CLAUDE.md). Saves from before 8005d16 do not load, including autorun -Save runs.
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
 ## Check first in the game
