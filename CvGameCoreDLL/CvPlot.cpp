@@ -1623,8 +1623,12 @@ int CvPlot::getWW2BuildTimePercent(BuildTypes eBuild) const
 		iDesertTerrain = GC.getInfoTypeForString("TERRAIN_DESERT", true);
 		iTundraTerrain = GC.getInfoTypeForString("TERRAIN_TUNDRA", true);
 	}
-	// build 33: a Fort in jungle pays for its defense instead (getWW2FortTimeExtra)
-	if (isWW2Jungle() && !isWW2FortBuild(eBuild))
+	// build 33 (Tigran: Forts "must follow above rules only"): no jungle, desert or tundra rule, only getWW2FortTimeExtra
+	if (isWW2FortBuild(eBuild))
+	{
+		return 100;
+	}
+	if (isWW2Jungle())
 	{
 		return iJungle;
 	}
@@ -2630,7 +2634,7 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 	// WWII in the Pacific+ (Tigranes, build 32): jungle and desert take 3 times as long, tundra twice. This replaces the
 	// stock terrain modifier there (+25% on desert and tundra), so the result is exactly 3 and 2 times.
 	int iWW2Percent = getWW2BuildTimePercent(eBuild);
-	if (iWW2Percent == 100)
+	if (iWW2Percent == 100 && !isWW2FortBuild(eBuild))
 	{
 		iWW2Percent = std::max(0, (GC.getTerrainInfo(getTerrainType()).getBuildModifier() + 100));
 	}
