@@ -11,7 +11,8 @@ brim turned down at the front and up at the back. Same vertex count, triangles, 
 and bones, so the stock Great Spy animations still fit.
 Diplomat_256.dds: the same texture with only these 4x4 blocks re-encoded (DXT3, both mip levels):
 hat felt charcoal grey with a black band (was black with a red band), moustache salt-and-pepper
-grey (was dark), glasses frames dark tortoiseshell (were gold). Alpha is unchanged.
+grey (was dark), glasses frames dark tortoiseshell (were gold),
+head hair salt-and-pepper grey (Tigran: "make his head hair salt and pepper also, to match mustashes"). Alpha is unchanged.
 spy_128.dds and timebomb.dds are unchanged copies (the NIF names them next to itself).
 
 In use since Tigran's "Switch to the fedora" (26 Dec 2026): ART_DEF_UNIT_PROPHET's NIF and SHADERNIF point to
