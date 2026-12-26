@@ -67,6 +67,11 @@ static bool isWW2SurpriseHeldFor(const CvUnit* pUnit, const CvPlot* pTarget)
 	{
 		return false;
 	}
+	// Tigran, 26 Dec 2026: "End it on turn 40" (the Midway quest's deadline); from turn 41 these planes strike anything
+	if (GC.getGameINLINE().getGameTurn() > getWW2Define("WW2_AI_MIDWAY_MAGIC_UNTIL", 40))
+	{
+		return false;
+	}
 	static int aiCarrier[4] = {-2, -2, -2, -2};
 	if (aiCarrier[0] == -2)
 	{
