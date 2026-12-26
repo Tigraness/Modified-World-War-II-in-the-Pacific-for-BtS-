@@ -2399,6 +2399,14 @@
 		<Spanish>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_KMT_HANDOVER</Tag>
+		<English>An Ally hands a liberated Chinese city back to Nationalist China.</English>
+		<French>An Ally hands a liberated Chinese city back to Nationalist China.</French>
+		<German>An Ally hands a liberated Chinese city back to Nationalist China.</German>
+		<Italian>An Ally hands a liberated Chinese city back to Nationalist China.</Italian>
+		<Spanish>An Ally hands a liberated Chinese city back to Nationalist China.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_VICHY_ISLAND</Tag>
 		<English>The Allies return %s1 to Free France. Allied units may stay there as guests.</English>
 		<French>The Allies return %s1 to Free France. Allied units may stay there as guests.</French>

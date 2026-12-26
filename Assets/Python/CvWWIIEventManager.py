@@ -60,6 +60,10 @@ tGuadalcanal = (87, 34)
 tKwajalein = (93, 50)
 tMidway = (107, 70)
 # build 30: the Kido Butai's six fleet carriers (Midway quest)
+# build 34: Allies that give conquered cities with Chinese Manpower back to Nationalist China (not the USSR, which gives
+# them to the PRC, nor the two Chinas), and after how many turns
+WW2_KMT_GIVERS = (1, 2, 4, 6, 9)
+WW2_KMT_HANDOVER_TURNS = 10
 WW2_KB_CARRIER_NAMES = ("IJN Akagi", "IJN Kaga", "IJN Soryu", "IJN Hiryu", "IJN Shokaku", "IJN Zuikaku")
 tPearlHarbor = (125, 63)
 tSanFrancisco = (158, 80)
@@ -3159,6 +3163,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 30: a Chinese city the Soviets conquer goes to the PRC once the resistance it would have had is over
 		if iNewOwner == 5 and bConquest:
 			self.ww2NoteSovietHandoverTurn(pCity)
+		# Build 34: a Chinese city another Ally conquers goes back to Nationalist China 10 turns later
+		if iNewOwner in WW2_KMT_GIVERS and bConquest:
+			self.ww2NoteKMTHandoverTurn(pCity)
 		# Build 31 (Tigran, 22 Dec 2026): no drafting of Japanese infantry by the USSR or either China
 		if iNewOwner in (3, 5, 7) and bConquest:
 			self.ww2DropJapaneseManpower(iNewOwner, pCity)
@@ -3374,6 +3381,88 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				return 0
 		return 0
 
+	def ww2NoteKMTHandoverTurn(self, pCity):
+		'''Build 34 (Tigran, 26 Dec 2026: "similar to Soviet handover of cities with Chinese manpower to CPP, any other civ capturing
+		a city with Chinese manpower(religion) will hand it back to KMT, with any Japanese manpower removed (after 10 turns, just like
+		Soviets are doing now). Completely replace the existing Japanese culture with KMT."). Notes the turn the handover is due.'''
+		iChinese = gc.getInfoTypeForString("RELIGION_HINDUISM")
+		if iChinese < 0 or not pCity.isHasReligion(iChinese):
+			return
+		iDue = gc.getGame().getGameTurn() + WW2_KMT_HANDOVER_TURNS
+		pCity.setScriptData("WW2KMTHandoverTurn=%d" % iDue)
+		CvUtil.pyPrint("WW2 turn %d: player %d takes %s (%d,%d), a city with Chinese Manpower: handover to Nationalist China due turn %d" % (gc.getGame().getGameTurn(), pCity.getOwner(), pCity.getName(), pCity.getX(), pCity.getY(), iDue))
+
+	def ww2KMTHandover(self, iPlayer, iGameTurn):
+		'''Build 34: at the end of the turn of an Ally other than the USSR and the two Chinas, each city it conquered with Chinese
+		Manpower (noted in ww2NoteKMTHandoverTurn) goes to Nationalist China once 10 turns have passed, while the two are at peace.
+		The city loses its Japanese Manpower, all Japanese culture there and on its tiles becomes Nationalist culture, the giver's
+		units step out, and a Nationalist infantry unit with City Garrison II holds it. Cost: one pass over this player's cities.'''
+		pGiver = gc.getPlayer(iPlayer)
+		pKMT = gc.getPlayer(3)
+		if not pKMT.isAlive() or gc.getTeam(pGiver.getTeam()).isAtWar(pKMT.getTeam()):
+			return
+		lCities = []
+		(pCity, iter) = pGiver.firstCity(False)
+		while pCity:
+			szData = pCity.getScriptData()
+			if szData.startswith("WW2KMTHandoverTurn="):
+				try:
+					iDue = int(szData[len("WW2KMTHandoverTurn="):])
+				except ValueError:
+					iDue = 0
+				if iGameTurn >= iDue:
+					lCities.append((pCity.getX(), pCity.getY()))
+			(pCity, iter) = pGiver.nextCity(iter, False)
+		if not lCities:
+			return
+		pCivKMT = gc.getCivilizationInfo(pKMT.getCivilizationType())
+		iUnit = -1
+		for szClass in ("UNITCLASS_INFANTRY_3", "UNITCLASS_INFANTRY_2", "UNITCLASS_INFANTRY"):
+			iClass = gc.getInfoTypeForString(szClass)
+			if iClass < 0: continue
+			iLoop = pCivKMT.getCivilizationUnits(iClass)
+			if iLoop >= 0 and (pKMT.canTrain(iLoop, False, False) or szClass == "UNITCLASS_INFANTRY"):
+				iUnit = iLoop
+				break
+		iJapanese = gc.getInfoTypeForString("RELIGION_JUDAISM")
+		for (x, y) in lCities:
+			pPlot = gc.getMap().plot(x, y)
+			szName = pPlot.getPlotCity().getName()
+			pKMT.acquireCity(pPlot.getPlotCity(), False, True)
+			WW2CityClaims.ww2CityClaims(pPlot, 3, "handover to Nationalist China")
+			pCity = pPlot.getPlotCity()
+			if pCity.isNone() or pCity.getOwner() != 3:
+				CvUtil.pyPrint("WW2 turn %d: handover of %s to Nationalist China failed" % (iGameTurn, szName))
+				continue
+			pCity.setScriptData("")
+			if iJapanese >= 0 and pCity.isHasReligion(iJapanese):
+				pCity.setHasReligion(iJapanese, False, False, False)
+			iCulture = pCity.getCulture(0)
+			if iCulture > 0:
+				pCity.setCulture(0, 0, False)
+				pCity.changeCulture(3, iCulture, False)
+			iTiles = 0
+			for i in range(21):
+				pLoopPlot = pCity.getCityIndexPlot(i)
+				if pLoopPlot.isNone(): continue
+				iPlotCulture = pLoopPlot.getCulture(0)
+				if iPlotCulture > 0:
+					pLoopPlot.setCulture(0, 0, False)
+					pLoopPlot.changeCulture(3, iPlotCulture, True)
+					iTiles += 1
+			iMoved = 0
+			for pUnit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+				if not pUnit.isNone() and pUnit.getOwner() == iPlayer and not pUnit.isCargo():
+					pUnit.jumpToNearestValidPlot()
+					iMoved += 1
+			if iUnit >= 0:
+				pNew = pKMT.initUnit(iUnit, x, y, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+				for szPromo in ("PROMOTION_CITY_GARRISON1", "PROMOTION_CITY_GARRISON2"):
+					if gc.getInfoTypeForString(szPromo) >= 0:
+						pNew.setHasPromotion(gc.getInfoTypeForString(szPromo), True)
+			self.ww2MessageAll("TXT_KEY_WW2_KMT_HANDOVER", x, y)
+			CvUtil.pyPrint("WW2 turn %d: handover: player %d gives %s (%d,%d) to Nationalist China; Japanese Manpower and culture removed (city %d, %d tiles); %d units moved out" % (iGameTurn, iPlayer, szName, x, y, iCulture, iTiles, iMoved))
+
 	def ww2SovietHandover(self, iGameTurn):
 		'Build 30 (Tigran, 20 Dec, override: "automatically gifting any city with Chinese power captured by Soviets back to PRC", "yes for Dalian" (Dairen stays Soviet), "all Japanese culture gets converted" and a Garrison II unit for the PRC). At the end of each Soviet turn, every Soviet city with Chinese Manpower (RELIGION_HINDUISM) that the USSR did not found goes to the PRC (player 7), as by trade: Dairen (50,82) stays Soviet, and Pyongyang (54,82) and Seoul (55,80) are Korean and stay too. Only while the PRC is alive and not at war with the USSR; otherwise the city waits and goes at a later Soviet turn end. Japanese culture in the city and on its 21 tiles becomes PRC culture; the PRC gets its best infantry it can train (Chinese Infantry III, II or I) in the city with City Garrison I and II; Soviet units in the city move to the nearest tile they may hold. Works for a human USSR too (a scenario rule). Victory cities: the USSR and the PRC both count for the Allies, so the tally does not change. Logged in PythonDbg.log; WW2_Captures.log has the trade line. Cost: one pass over the Soviet cities a Soviet turn.'
 		pUSSR = gc.getPlayer(5)
@@ -3482,6 +3571,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 30: Chinese cities the Soviets take go to the PRC at the end of the Soviet turn
 		if iPlayer == 5:
 			self.ww2SovietHandover(iGameTurn)
+		# build 34: Chinese cities other Allies take go back to Nationalist China at the end of their turn
+		if iPlayer in WW2_KMT_GIVERS:
+			self.ww2KMTHandover(iPlayer, iGameTurn)
 		# build 32: Merrill's Marauders and the MARS Task Force keep their promotions, and march in Burma for AI America
 		if iPlayer == 1 and gc.getGame().getScriptData().find("<WW2_CBI_UNITS>") != -1:
 			try:
