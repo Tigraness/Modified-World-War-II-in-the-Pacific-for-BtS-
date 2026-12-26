@@ -37,6 +37,31 @@ game" list in build-33-send-off.md still stands.
 
 - Run Autorun.cmd closes its window by itself 5 minutes after a run (was "press any key"), so the PC can sleep.
 
+## Batch of 26 Dec 2026 afternoon (from his "Build 34 ideas" Doc; his words "ok implement all here")
+Done (Python only, the DLL did not change; one commit each):
+- f53640a Free France: Espiritu Santo (92,28) also returned at the break; French Fort on Wallis (108,30) with the Wallis
+  Garrison (UNIT_MACHINE_GUN, City Garrison II, Medic I); REINFORCEMENTS table in WW2Vichy.py (T105, 114, 117, 118, 122,
+  124), message TXT_KEY_WW2_FR_REINF; Richelieu Britain -> France on T114 (joinRichelieu). Only while isFree() (broke
+  with Japan, Japan not surrendered). Panhard, Toucan, Foreign Legion fall back to UNIT_LIGHT_TANK, UNIT_BOMBER,
+  UNIT_INFANTRY_3 until those units exist (types UNIT_PANHARD_178, UNIT_TOUCAN, UNIT_FOREIGN_LEGION).
+- 40fcc14 ww2JungleFortMedic: the first unit a script sends to a jungle Fort gets Medic I (Munda, Manus).
+- 550156a alliedTechs(): Free France gets every tech of America, Britain, the Netherlands and TECH_ALLIED, at the break
+  and every turn.
+- 9125b5c ww2KMTHandover: Chinese-Manpower cities conquered by 1, 2, 4, 6 or 9 go to KMT after 10 turns
+  (WW2_KMT_GIVERS, WW2_KMT_HANDOVER_TURNS), Japanese Manpower and culture removed, KMT garrison with City Garrison II.
+Not done yet (next thread):
+- French units: Foreign Legion '45 (replaces Infantry '45 for France; str 26, free Medic I; 1939 mod art
+  Art/units/french/french_foreign_legion, button french_foreign_legion_ii.dds), Panhard 178B (replaces Light Tank for France;
+  str 22, 3 moves; art Art/units/french/panhard_178, button panhard_178.dds), AAC.1 Toucan ("an improved version of a
+  Generic bomber II"; mechaerik's Ju 52 in French markings). The 1939 mod is unpacked in Tigran's plain project "Pacific War
+  Mod" (chan_014EjJqxjvNZ3wSqQbVY8uk5), path "World War II - 1939 Mod/World War II - 1939 Mod/Assets/..."; use
+  read_original_project_file with find, not a full listing (the listing is huge). The Toucan art the main chat said is in
+  /mnt/project-files art/toucan is NOT there (checked 26 Dec): ask the main chat where it is.
+- "check every city with barracks on the map and remove those were there was no meaningful military presence/recruitment
+  in Dec 1941 (such as remove barracks from Guadalcanal)": map edit, then make_map_reference.py and parsemap.py.
+- "even after fallout is cleared from city tile -- city bar retains nuclear symbol (or symbols if more than one)".
+Questions for Tigran: see the thread report of 26 Dec (Garrison II meaning, how far "allied in every meaningful way" goes).
+
 ## Still waiting for Tigran
 - Nothing. The build 33 refusal game of 25 Dec (to T190) is in autorun-db (f0229f0, builds/build-33.md): 0 errors, no
   crash or hang, refusal T135, Allied conquest T190.
