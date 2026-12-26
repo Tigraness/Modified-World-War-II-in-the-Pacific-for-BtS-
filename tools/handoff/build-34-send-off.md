@@ -1,7 +1,7 @@
 # Build 34 send-off (started 26 Dec 2026)
 
 Branch `build-34`, made in the cloud from `build-33` at e121f18 (frozen). Tigran pulls with TortoiseGit and plays.
-DLL in the build: sha1 e44aab66e38d29aa6854480573749862384d189a (built in the cloud, 0 errors).
+DLL in the build: sha1 b5fb3ad1f90738b43be3278cc4c167f4939ed16e (built in the cloud, 0 errors, 750524c).
 The build 33 DLL it replaces was f5fb8869268e5e339c2cd1d1b173e5b148025fe1 (checked before work started).
 **Nothing in build 34 has been tested in the game.** Build 33 has not been played yet either, so its "Check first in the
 game" list in build-33-send-off.md still stands.
@@ -49,18 +49,23 @@ Done (Python only, the DLL did not change; one commit each):
   and every turn.
 - 9125b5c ww2KMTHandover: Chinese-Manpower cities conquered by 1, 2, 4, 6 or 9 go to KMT after 10 turns
   (WW2_KMT_GIVERS, WW2_KMT_HANDOVER_TURNS), Japanese Manpower and culture removed, KMT garrison with City Garrison II.
-Not done yet (next thread):
-- French units: Foreign Legion '45 (replaces Infantry '45 for France; str 26, free Medic I; 1939 mod art
-  Art/units/french/french_foreign_legion, button french_foreign_legion_ii.dds), Panhard 178B (replaces Light Tank for France;
-  str 22, 3 moves; art Art/units/french/panhard_178, button panhard_178.dds), AAC.1 Toucan ("an improved version of a
-  Generic bomber II"; mechaerik's Ju 52 in French markings). The 1939 mod is unpacked in Tigran's plain project "Pacific War
-  Mod" (chan_014EjJqxjvNZ3wSqQbVY8uk5), path "World War II - 1939 Mod/World War II - 1939 Mod/Assets/..."; use
-  read_original_project_file with find, not a full listing (the listing is huge). The Toucan art the main chat said is in
-  /mnt/project-files art/toucan is NOT there (checked 26 Dec): ask the main chat where it is.
-- "check every city with barracks on the map and remove those were there was no meaningful military presence/recruitment
-  in Dec 1941 (such as remove barracks from Guadalcanal)": map edit, then make_map_reference.py and parsemap.py.
-- "even after fallout is cleared from city tile -- city bar retains nuclear symbol (or symbols if more than one)".
-Questions for Tigran: see the thread report of 26 Dec (Garrison II meaning, how far "allied in every meaningful way" goes).
+Done 26 Dec afternoon, second thread (one commit each, pushed):
+- 41873b7 French unique units, at the end of CIV4UnitInfos.xml (no unit renumbered), France's <Units> list maps them:
+  UNIT_FOREIGN_LEGION (class Infantry '45, str 26, free Medic I, art Art/Units/France/ForeignLegion from the 1939 mod),
+  UNIT_PANHARD_178 (class Light Tank, str 22, 3 moves, art Art/Units/France/Panhard178, the 1939 mod's sdkfz222 model),
+  UNIT_TOUCAN (class Bomber II, air str 11 instead of 10, range 20 instead of 18; art Art/Units/France/Toucan, mechaerik's
+  Ju 52 in French markings, from the Pacific War Mod project files art/toucan; fScale 0.39). Pedia and strategy texts.
+  The Legion's NIF also wants beretta.dds; a copy from the 1939 mod's Art/Shared sits in its folder.
+- 3712628 REINFORCEMENTS: no stand-ins any more. T105, T118, T124 stay plain Infantry '45, as in Tigran's table.
+- b91c708 Barracks removed from 17 cities (IWO JIMA, Paramushiro, Kushiro, Attu, Kiska, Bethel, Guam, GUADALCANAL,
+  Tarawa, Sibu, Merauke, Ternate, Kirensk, Magadan, Darvi, Noyon, Phuket). MAP_REFERENCE.md and the knowledge base
+  regenerated; autorun-db 000cf21 has the new map tables (and Japan on Noble, as Tigran set on 25 Dec).
+- 7816096 + 750524c (DLL): the city bar keeps one radiation sign per bomb that ever hit the city after the fallout is
+  cleared (CvPlot::getWW2NukeStrikes; m_iWW2NukeCount is no longer reset).
+Tigran's answers, 26 Dec: the Wallis Garrison stays a Garrison '41 ("keep it garrison I", as built); France does not join
+the Allied team ("they were treated more like China barely making to VJ ceremony"), so nothing changed for either.
+**Check in the game:** the three French units' art (Legion textures, Panhard size, Toucan size and propellers), and a
+nuked city's signs after workers clear the fallout. Older saves will not load (new unit types).
 
 ## Still waiting for Tigran
 - Nothing. The build 33 refusal game of 25 Dec (to T190) is in autorun-db (f0229f0, builds/build-33.md): 0 errors, no
