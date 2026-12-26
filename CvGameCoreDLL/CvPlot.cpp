@@ -987,7 +987,7 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 					FeatureTypes eWW2Fallout = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FALLOUT", true);
 					if (eWW2Fallout != NO_FEATURE)
 					{
-						pLoopPlot->m_iWW2NukeCount = (short)(pLoopPlot->getWW2Radiation() + 1);
+						pLoopPlot->m_iWW2NukeCount = (short)(pLoopPlot->getWW2NukeStrikes() + 1); // build 34: counts every bomb, also after a clean-up
 						pLoopPlot->setFeatureType(eWW2Fallout);
 						pLoopCity->setInfoDirty(true); // a second bomb changes only the number of signs
 						CvString szWW2Line;
@@ -1579,6 +1579,18 @@ int CvPlot::getWW2Radiation() const
 		return 0;
 	}
 	return std::max(1, (int)m_iWW2NukeCount);
+}
+
+// WWII in the Pacific+ (Tigranes, build 34): how many atomic bombs ever hit the city on this tile, whether or not its fallout
+// has been cleared since; 0 = never. One radiation sign stays above the city bar for each (a memorial). Fallout put on a
+// city by the WorldBuilder counts as one bomb while it lies there. No loop.
+int CvPlot::getWW2NukeStrikes() const
+{
+	if (!isCity())
+	{
+		return 0;
+	}
+	return std::max((int)m_iWW2NukeCount, getWW2Radiation());
 }
 
 static bool isWW2FortBuild(BuildTypes eBuild)
@@ -5498,11 +5510,9 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		m_eFeatureType = eNewValue;
 		m_iFeatureVariety = iVariety;
 
-		// WWII in the Pacific+ (Tigranes, build 32): fallout cleared, so the signs go and the city tile (below) produces again
-		if (!isWW2Fallout())
-		{
-			m_iWW2NukeCount = 0;
-		}
+		// WWII in the Pacific+ (Tigranes, build 32): fallout cleared, so the city tile (below) produces again. Build 34 (Tigran,
+		// 26 Dec 2026: "even after fallout is cleared from city tile -- city bar retains nuclear symbol (or symbols if more than
+		// one) indicating there was a tragedy there once"): the count of bombs is kept, so the signs stay (getWW2NukeStrikes).
 
 		updateYield();
 

@@ -106,6 +106,7 @@ public:
 	bool isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isWW2Fallout() const; // build 32: radiation in nuked cities
 	int getWW2Radiation() const; // Exposed to Python
+	int getWW2NukeStrikes() const; // build 34: atomic bombs that ever hit the city here, fallout or not
 	bool isRiver() const;																																				// Exposed to Python
 	bool isRiverConnection(DirectionTypes eDirection) const;																		// Exposed to Python
 
@@ -505,7 +506,7 @@ protected:
 	short m_iMinOriginalStartDist;
 	short m_iReconCount;
 	short m_iRiverCrossingCount;
-	short m_iWW2NukeCount; // build 32: atomic bombs that hit the city here since its fallout was last cleared
+	short m_iWW2NukeCount; // build 32: atomic bombs that hit the city here (build 34: ever, kept when the fallout is cleared)
 
 	bool m_bStartingPlot:1;
 	bool m_bHills:1;

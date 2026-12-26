@@ -12425,9 +12425,9 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(POWER_CHAR) + 1));
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 32): one radiation sign for each atomic bomb that hit the city, until workers
-	// clear the fallout; every player sees them. The picture is the second cell after POWER_CHAR.
-	for (int iWW2Bomb = pCity->plot()->getWW2Radiation(); iWW2Bomb > 0; iWW2Bomb--)
+	// WWII in the Pacific+ (Tigranes, build 32): one radiation sign for each atomic bomb that hit the city; every player sees
+	// them. Build 34: they stay after workers clear the fallout, in memory of the tragedy. The second cell after POWER_CHAR.
+	for (int iWW2Bomb = pCity->plot()->getWW2NukeStrikes(); iWW2Bomb > 0; iWW2Bomb--)
 	{
 		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(POWER_CHAR) + 2));
 	}
