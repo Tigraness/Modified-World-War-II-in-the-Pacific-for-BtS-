@@ -458,6 +458,20 @@ def changeLeader():
 		pVichy.AI_setAttitudeExtra(iPlayer, iHis)
 		gc.getPlayer(iPlayer).AI_setAttitudeExtra(VICHY, iTheirs)
 
+def placeBoraBoraOil():
+	'''Build 34 (Tigran, 26 Dec 2026: "after bright moon event place one oil in bora bora directly"; his reason: the French Pacific
+	territories that rallied to Free France were Allied staging and fuel hubs, with fuel farms, station tankers and oilers). One
+	Oil on the Bora Bora city tile itself, his override of the rule against resources under cities, once France or an Ally
+	holds it after the break; not if Japan or Thailand holds it. Returns True if placed.'''
+	pPlot = gc.getMap().plot(BORA_BORA[0], BORA_BORA[1])
+	if not pPlot.isCity() or pPlot.getOwner() not in alliedSide():
+		return False
+	iOil = gc.getInfoTypeForString("BONUS_OIL")
+	if iOil < 0 or pPlot.getBonusType(-1) != -1:
+		return False
+	pPlot.setBonusType(iOil)
+	return True
+
 def returnIslands():
 	'''The Allies give Noumea and Bora Bora back to France, now Free France (build 33; Tigran, 24 Dec 2026: "Allies will return to
 	French Indochina her pacific possessions"; 25 Dec: always, also from a person). An island Japan or Thailand holds stays with them.
@@ -540,6 +554,8 @@ def breakFree(iGameTurn):
 	lIslands = returnIslands()
 	if placeWallis():
 		CvUtil.pyPrint("WW2 turn %d: a French Fort with the Wallis Garrison stands on Wallis (108,30)" % iGameTurn)
+	if placeBoraBoraOil():
+		CvUtil.pyPrint("WW2 turn %d: Oil on the Bora Bora city tile (134,26)" % iGameTurn)
 
 	szText = localText.getText("TXT_KEY_WW2_VICHY_BREAK", ())
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
