@@ -75,6 +75,9 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
   e56ea36 Great Leader's hair salt-and-pepper (texture only; the button's hair was already grey).
   8005d16 unit order: new units moved to their logical places, UNIT_MACARTHUR last, UNIT_WORKER first (working rule now in
   CLAUDE.md). Saves from before 8005d16 do not load, including autorun -Save runs.
+- Build 34 patches: French Medium and Heavy Tank (Tigran's override): UNIT_CHAR_B1 (34 str, 1 move) and UNIT_CHAR_2C (42, 1 move),
+  1939 mod Char B1 bis model for both (the 1939 mod's Char 2C is that model with the 2C paint), fScale 0.480 and 0.489.
+  Preview: /mnt/project-files/pacific-war-mod/art/french-tanks/french-tanks-preview.png. Check in game: art, size, animations.
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
 ## Check first in the game
