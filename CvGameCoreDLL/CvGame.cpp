@@ -8617,15 +8617,25 @@ void CvGame::showEndGameSequence()
 				player.addPopup(pInfo);
 			}
 
-			// build 34: a Japanese win is a win for its whole side, so a human Siam, or Vichy France while it is a vassal, sees
-			// the victory movie too (the vanilla conquest movie, CvVictoryInfo::getMovie)
-			static int s_iSiam = -2;
+			// build 34: a win is a win for its whole side. When Japan wins, a human Siam, or Vichy France while it is a vassal, sees
+			// the victory movie too (the vanilla conquest movie, CvVictoryInfo::getMovie). When the American team wins, a human
+			// Nationalist China, Russia, Communist China, or Vichy France once free, sees the Pacific War+ movie too (Tigran,
+			// 26 Dec 2026: "Show it to them too"); these are the sides of the 20-city victory check (Assets/Python/WW2Vichy.py)
+			static int s_iSiam = -2, s_iKMT = -2, s_iUSSR = -2, s_iPRC = -2, s_iVichy = -2;
 			if (s_iSiam == -2)
 			{
 				s_iSiam = GC.getInfoTypeForString("CIVILIZATION_KHMER", true);
+				s_iKMT = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+				s_iUSSR = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+				s_iPRC = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+				s_iVichy = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
 			}
-			bool bWW2JapaneseSide = isWW2JapaneseWinner() && ((s_iSiam >= 0 && player.getCivilizationType() == (CivilizationTypes)s_iSiam) || player.isWW2VichyVassal());
-			if (getWinner() == player.getTeam() || bWW2JapaneseSide)
+			int iWW2Civ = (int)player.getCivilizationType();
+			bool bWW2JapaneseSide = isWW2JapaneseWinner() && ((s_iSiam >= 0 && iWW2Civ == s_iSiam) || player.isWW2VichyVassal());
+			bool bWW2AlliedWin = getWinner() != NO_TEAM && getWinner() == GET_PLAYER((PlayerTypes)1).getTeam();
+			bool bWW2AlliedSide = bWW2AlliedWin && ((s_iKMT >= 0 && iWW2Civ == s_iKMT) || (s_iUSSR >= 0 && iWW2Civ == s_iUSSR)
+				|| (s_iPRC >= 0 && iWW2Civ == s_iPRC) || (s_iVichy >= 0 && iWW2Civ == s_iVichy && !player.isWW2VichyVassal()));
+			if (getWinner() == player.getTeam() || bWW2JapaneseSide || bWW2AlliedSide)
 			{
 				if (!CvString(GC.getVictoryInfo(getVictory()).getMovie()).empty())
 				{
