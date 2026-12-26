@@ -34,7 +34,7 @@ def colorize(m,k,nl):
     sh=np.clip(sh*1.0,0,0.85)
     return col,sh
 if __name__=='__main__':
-    ms=render(); out=[]
+    ms=render(top=306, size=13, lead=16.5); out=[]   # build 34: smaller, so Civ4's 16:9 crop (about 31 px off top and bottom) keeps every line
     for k,m in enumerate(ms):
         col,sh=colorize(m,k,len(ms)-1); out.append((m,col,sh))
     np.savez_compressed('/home/user/mv/work/quote.npz',m=np.stack([o[0] for o in out]),col=np.stack([o[1] for o in out]).astype(np.float16),sh=np.stack([o[2] for o in out]).astype(np.float16))
