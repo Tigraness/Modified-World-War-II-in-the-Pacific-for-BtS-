@@ -10479,9 +10479,28 @@ int CvUnit::evasionProbability() const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 34; Tigran, 27 Dec 2026: "make 20% withdrawal chance to Zippos and all 45 marines",
+// as a beaten landing that goes back aboard): a land unit attacking from a ship has no withdrawal chance in the stock game,
+// except the Marine '45 class (Marine '45, U.S. Marine '45, ANZAC Infantry '45) and the Zippo, which keep theirs (20) and
+// stay aboard when they withdraw. Cost: one cached class compare, only for land units on water.
+static bool isWW2WithdrawsFromShip(const CvUnit* pUnit)
+{
+	static UnitClassTypes eMarine = NO_UNITCLASS;
+	static UnitClassTypes eZippo = NO_UNITCLASS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eMarine = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MARINE_3", true);
+		eZippo = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_ZIPPO", true);
+		bLookedUp = true;
+	}
+	UnitClassTypes eClass = pUnit->getUnitClassType();
+	return (eClass != NO_UNITCLASS && (eClass == eMarine || eClass == eZippo));
+}
+
 int CvUnit::withdrawalProbability() const
 {
-	if (getDomainType() == DOMAIN_LAND && plot()->isWater())
+	if (getDomainType() == DOMAIN_LAND && plot()->isWater() && !isWW2WithdrawsFromShip(this))
 	{
 		return 0;
 	}
