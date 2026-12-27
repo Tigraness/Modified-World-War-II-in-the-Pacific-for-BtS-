@@ -8824,7 +8824,8 @@ void CvPlayer::setHighestUnitLevel(int iNewValue)
 // civics in force (Drafted Army 4; the world-size modifier no longer applies, see getWorldSizeMaxConscript), plus
 // WW2_DRAFT_TECH_BONUS (2) once the team has TECH_WW2_TOTAL_MOBILIZATION, only while some civic allows drafting.
 // Worked out from the civics each time instead of m_iMaxConscript, so a save made while Huge maps gave 7 counts 4
-// at once. Cost: a look at the 5 civic options.
+// at once. Build 34: Japan gets WW2_DRAFT_DIVINE_WIND_BONUS (1) more with Divine Wind (getWW2DivineWindDraftBonus).
+// Cost: a look at the 5 civic options.
 int CvPlayer::getMaxConscript() const
 {
 	int iMax = 0;
@@ -8839,6 +8840,7 @@ int CvPlayer::getMaxConscript() const
 	if (iMax > 0)
 	{
 		iMax += getWW2DraftTechBonus(getTeam());
+		iMax += getWW2DivineWindDraftBonus(getID()); // build 34: Japan's youth conscription
 	}
 	return iMax;
 }

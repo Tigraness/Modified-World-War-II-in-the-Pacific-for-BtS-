@@ -244,6 +244,7 @@ ImprovementTypes finalImprovementUpgrade(ImprovementTypes eImprovement, int iCou
 
 int getWorldSizeMaxConscript(CivicTypes eCivic);								// Exposed to Python
 int getWW2DraftTechBonus(TeamTypes eTeam);	// build 30
+int getWW2DivineWindDraftBonus(PlayerTypes ePlayer);	// build 34: +1 draft for Japan with Divine Wind
 TechTypes getWW2DraftTech();	// build 30
 bool isWW2ParanoidPlayer(PlayerTypes ePlayer);	// build 30
 bool isWW2ParanoidTeam(TeamTypes eTeam);	// build 30

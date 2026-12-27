@@ -467,6 +467,30 @@ int getWW2DraftTechBonus(TeamTypes eTeam)
 	return iBonus;
 }
 
+// WWII in the Pacific+ (Tigranes, build 34; Tigran, 27 Dec 2026: "Enable one additional draft ability with Devine Wind
+// (conscription of youth)"): extra drafts a turn for Japan (the civilization) once its team has TECH_DIVINE_WIND
+// (WW2_DRAFT_DIVINE_WIND_BONUS, 1). Like Total Mobilization's, only counted while a civic allows drafting
+// (CvPlayer::getMaxConscript), and each draft makes citizens unhappy as usual. No save change: worked out each time.
+// Cost: two cached lookups and a tech check.
+int getWW2DivineWindDraftBonus(PlayerTypes ePlayer)
+{
+	static int iTech = -2;
+	static int iJapan = -2;
+	static int iBonus = 0;
+	if (iTech == -2)
+	{
+		iTech = GC.getInfoTypeForString("TECH_DIVINE_WIND", true);
+		iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		iBonus = std::max(0, GC.getDefineINT("WW2_DRAFT_DIVINE_WIND_BONUS"));
+	}
+	if (iTech < 0 || iJapan < 0 || ePlayer == NO_PLAYER || GET_PLAYER(ePlayer).getCivilizationType() != (CivilizationTypes)iJapan
+		|| !GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isHasTech((TechTypes)iTech))
+	{
+		return 0;
+	}
+	return iBonus;
+}
+
 // WWII in the Pacific+ (build 30): the Paranoid trait (the stock TRAIT_CREATIVE, reshaped; Stalin). Tigran, 20 Dec:
 // "no resistance upon capturing a city and other civilizations value their techs 50% cheaper on base value for trade
 // and espionage purposes". Keyed on the trait, so any leader with it gets these. Cost: a lookup in the leader's info.

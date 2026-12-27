@@ -946,6 +946,14 @@
 		<Spanish>[ICON_BULLET]+2 drafts per turn with Drafted Army</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TECH_DIVINE_WIND_HELP</Tag>
+		<English>[ICON_BULLET]+1 draft per turn with Drafted Army (conscription of youth)</English>
+		<French>[ICON_BULLET]+1 draft per turn with Drafted Army (conscription of youth)</French>
+		<German>[ICON_BULLET]+1 draft per turn with Drafted Army (conscription of youth)</German>
+		<Italian>[ICON_BULLET]+1 draft per turn with Drafted Army (conscription of youth)</Italian>
+		<Spanish>[ICON_BULLET]+1 draft per turn with Drafted Army (conscription of youth)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_CIVIC_DRAFT_TECH</Tag>
 		<English>[ICON_BULLET]+%d1 drafts per turn with %s2</English>
 		<French>[ICON_BULLET]+%d1 drafts per turn with %s2</French>

@@ -100,6 +100,9 @@ WW2_PX_LAST_TURN = 109
 # Build 30 (Tigran, 20 Dec): drafts a turn are the civic's own number (Drafted Army 4; the Huge world-size bonus no longer applies), plus this many with TECH_WW2_TOTAL_MOBILIZATION while Drafted Army is in force
 WW2_DRAFT_TECH_BONUS = 2
 
+# Build 34 (Tigran, 27 Dec 2026: "Enable one additional draft ability with Devine Wind (conscription of youth)"): this many more drafts a turn for Japan once it has TECH_DIVINE_WIND, while Drafted Army is in force. 0 = none.
+WW2_DRAFT_DIVINE_WIND_BONUS = 1
+
 # Build 30, Paranoid trait (Stalin): an AI with it values what it gives a human in a trade at this percent (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged
 WW2_PARANOID_HUMAN_TRADE_PERCENT = 200
 

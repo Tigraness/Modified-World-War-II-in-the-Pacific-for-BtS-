@@ -1722,7 +1722,7 @@
 			<Type>TECH_DIVINE_WIND</Type>
 			<Description>Divine Wind</Description>
 			<Civilopedia>TXT_KEY_TECH_DIVINE_WIND_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_DIVINE_WIND_HELP</Help>
 			<Strategy>TXT_KEY_TECH_ADVANCED_FLIGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
