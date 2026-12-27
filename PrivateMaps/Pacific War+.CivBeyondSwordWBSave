@@ -104180,6 +104180,38 @@ BeginPlot
 		UnitAIType=UNITAI_RESERVE_SEA
 	EndUnit
 	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=1
+		UnitName=USS Chester
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_RADAR
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=1
+		UnitName=USS Northampton
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_RADAR
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=1
+		UnitName=USS Salt Lake City
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_YORKTOWN, UnitOwner=1
 		UnitName=USS Enterprise
 		Damage=0
@@ -109713,38 +109745,6 @@ BeginPlot
 	x=126,y=62
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	BeginUnit
-		UnitType=UNIT_CRUISER, UnitOwner=1
-		UnitName=USS Salt Lake City
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CRUISER, UnitOwner=1
-		UnitName=USS Northampton
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_RADAR
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_CRUISER, UnitOwner=1
-		UnitName=USS Chester
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_RADAR
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
 	BeginUnit
 		UnitType=UNIT_CRUISER, UnitOwner=1
 		UnitName=USS Minneapolis
