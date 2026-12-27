@@ -1,0 +1,51 @@
+[167170.063] turn 22 player 0 Hirohito: new plan on Kuala Lumpur (31,45), owner player 2: 8 troops next to it, defenses 0
+[167170.063] turn 22 player 0 Hirohito: plan on Kuala Lumpur (31,45), turn 1 of it: defenses 0, 8 troops next to it, 7 bombers and 0 ships in range
+[167190.672] turn 22 player 8 Luang Phibunsongkhram: new plan on Kengtung (30,64), owner player 2: 2 troops next to it, defenses 20
+[167190.672] turn 22 player 8 Luang Phibunsongkhram: plan on Kengtung (30,64), turn 1 of it: defenses 20, 2 troops next to it, 0 bombers and 0 ships in range
+[167194.547] turn 23 player 0 Hirohito: plan on Kuala Lumpur (31,45), turn 2 of it: defenses 0, 9 troops next to it, 7 bombers and 0 ships in range
+[167214.922] turn 23 player 8 Luang Phibunsongkhram: plan on Kengtung (30,64) ends: the city is now held by player 8 (1 turns, troops waited 0)
+[167218.719] turn 24 player 0 Hirohito: plan on Kuala Lumpur (31,45) ends: the city is now held by player 0 (2 turns, troops waited 0)
+[167218.719] turn 24 player 0 Hirohito: new plan on MANILA (49,55), owner player 1: 4 troops next to it, defenses 25
+[167218.719] turn 24 player 0 Hirohito: plan on MANILA (49,55), turn 1 of it: defenses 25, 4 troops next to it, 9 bombers and 0 ships in range
+[167223.625] turn 24 player 0 Hirohito: troops wait at MANILA (49,55): defenses still 25(wait 1 of 2)
+[167239.266] turn 25 player 0 Hirohito: plan on MANILA (49,55), turn 2 of it: defenses 25, 3 troops next to it, 8 bombers and 0 ships in range
+[167242.953] turn 25 player 0 Hirohito: troops wait at MANILA (49,55): defenses still 25(wait 2 of 2)
+[167255.547] turn 25 player 4 Wilhelmina: new plan on Pontianak (39,42), owner player 0: 2 troops next to it, defenses 25
+[167255.547] turn 25 player 4 Wilhelmina: plan on Pontianak (39,42), turn 1 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[167257.281] turn 26 player 0 Hirohito: plan on MANILA (49,55) ends: the city is now held by player 0 (2 turns, troops waited 2)
+[167257.281] turn 26 player 0 Hirohito: new plan on SINGAPORE (34,43), owner player 2: 3 troops next to it, defenses 25
+[167257.281] turn 26 player 0 Hirohito: plan on SINGAPORE (34,43), turn 1 of it: defenses 25, 3 troops next to it, 3 bombers and 0 ships in range
+[167260.078] turn 26 player 0 Hirohito: troops wait at SINGAPORE (34,43): defenses still 25(wait 1 of 2)
+[167270.656] turn 26 player 3 Chiang Kai-shek: new plan on Wuhan (41,72), owner player 0: 5 troops next to it, defenses 65
+[167270.656] turn 26 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 1 of it: defenses 65, 5 troops next to it, 0 bombers and 0 ships in range
+[167271.266] turn 26 player 4 Wilhelmina: plan on Pontianak (39,42), turn 2 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[167272.500] turn 27 player 0 Hirohito: plan on SINGAPORE (34,43), turn 2 of it: defenses 25, 4 troops next to it, 3 bombers and 1 ships in range
+[167274.906] turn 27 player 0 Hirohito: IJN Ashigara (Cruiser I) from (34,42) fires on SINGAPORE (defenses 25)
+[167275.703] turn 27 player 0 Hirohito: troops wait at SINGAPORE (34,43): defenses still 25(wait 2 of 2)
+[167283.750] turn 27 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 2 of it: defenses 65, 4 troops next to it, 0 bombers and 0 ships in range
+[167284.109] turn 27 player 4 Wilhelmina: plan on Pontianak (39,42), turn 3 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[167285.375] turn 28 player 0 Hirohito: plan on SINGAPORE (34,43) ends: the city is now held by player 0 (2 turns, troops waited 2)
+[167294.531] turn 28 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 3 of it: defenses 65, 0 troops next to it, 0 bombers and 0 ships in range
+[167295.266] turn 28 player 4 Wilhelmina: plan on Pontianak (39,42), turn 4 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[167304.703] turn 29 player 3 Chiang Kai-shek: plan on Wuhan (41,72) ends: too few troops next to it for 2 turns (3 turns, troops waited 0)
+[167305.094] turn 29 player 4 Wilhelmina: plan on Pontianak (39,42), turn 5 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[167316.266] turn 30 player 4 Wilhelmina: plan on Pontianak (39,42), turn 6 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167327.766] turn 31 player 4 Wilhelmina: plan on Pontianak (39,42), turn 7 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167338.984] turn 32 player 4 Wilhelmina: plan on Pontianak (39,42), turn 8 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167347.641] turn 33 player 4 Wilhelmina: plan on Pontianak (39,42), turn 9 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167359.766] turn 34 player 4 Wilhelmina: plan on Pontianak (39,42), turn 10 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167366.688] turn 35 player 4 Wilhelmina: plan on Pontianak (39,42), turn 11 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167375.281] turn 36 player 4 Wilhelmina: plan on Pontianak (39,42), turn 12 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[167382.781] turn 37 player 4 Wilhelmina: plan on Pontianak (39,42), turn 13 of it: defenses 45, 1 troops next to it, 0 bombers and 0 ships in range
+[167391.125] turn 38 player 4 Wilhelmina: plan on Pontianak (39,42) ends: too few troops next to it for 2 turns (13 turns, troops waited 0)
+[167411.984] turn 41 player 0 Hirohito: new plan on Changsha (42,70), owner player 3: 2 troops next to it, defenses 60
+[167411.984] turn 41 player 0 Hirohito: plan on Changsha (42,70), turn 1 of it: defenses 60, 2 troops next to it, 9 bombers and 0 ships in range
+[167412.203] turn 41 player 0 Hirohito: H8K2 Emily from (45,69) bombs the defenses of Changsha (60before)
+[167412.203] turn 41 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (45,69) bombs the defenses of Changsha (60before)
+[167412.203] turn 41 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (60before)
+[167412.203] turn 41 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (42,66) bombs the defenses of Changsha (60before)
+[167412.219] turn 41 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (42,66) bombs the defenses of Changsha (60before)
+[167412.219] turn 41 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (42,66) bombs the defenses of Changsha (60before)
+[167412.219] turn 41 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (39,61) bombs the defenses of Changsha (60before)
+[167412.219] turn 41 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (39,61) bombs the defenses of Changsha (60before)
+[167414.219] turn 41 player 0 Hirohito: troops wait at Changsha (42,70): defenses still 60(wait 1 of 2)
