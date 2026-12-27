@@ -104241,26 +104241,6 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
-	BeginUnit
-		UnitType=UNIT_DAUNTLESS, UnitOwner=1
-		UnitName=Scouting Squadron 6
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_WILDCAT, UnitOwner=1
-		UnitName=Fighting Squadron 6
-		Damage=0
-		Level=3, Experience=5
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -108780,20 +108760,37 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_RECON_PLANE, UnitOwner=1
-		UnitName=Patrol Wing 4
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_CARRIER_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_RECON_PLANE, UnitOwner=1
 		UnitName=Patrol Wing 1
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=6
 		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_P40, UnitOwner=1
+		UnitName=18th Interceptor Group
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_P36, UnitOwner=1
+		UnitName=15th Pursuit Group
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_P36, UnitOwner=1
+		UnitName=18th Interceptor Squadron
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_DAUNTLESS, UnitOwner=1
@@ -108822,37 +108819,31 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_P40, UnitOwner=1
-		UnitName=18th Interceptor Group
+		UnitType=UNIT_WILDCAT, UnitOwner=1
+		UnitName=Fighting Squadron 6
 		Damage=0
-		Level=2, Experience=2
+		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=6
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_P36, UnitOwner=1
-		UnitName=15th Fighter Group
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=6
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_P36, UnitOwner=1
-		UnitName=14th Pursuit Wing
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
 		FacingDirection=4
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_P36, UnitOwner=1
-		UnitName=15th Pursuit Group
+		UnitType=UNIT_DAUNTLESS, UnitOwner=1
+		UnitName=Scouting Squadron 6
 		Damage=0
-		Level=1, Experience=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_F2A, UnitOwner=1
+		UnitName=221st Marine Fighting Squadron
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
 		FacingDirection=4
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
@@ -115100,13 +115091,13 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_P36, UnitOwner=1
-		UnitName=18th Interceptor Squadron
+		UnitType=UNIT_RECON_PLANE, UnitOwner=1
+		UnitName=Patrol Wing 4
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
 		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
+		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_GI, UnitOwner=1
@@ -138045,15 +138036,6 @@ BeginPlot
 		UnitName=121st Marine Fighting Squadron
 		Damage=0
 		Level=2, Experience=3
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_DEFENSE_AIR
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_F2A, UnitOwner=1
-		UnitName=221st Marine Fighting Squadron
-		Damage=0
-		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
 		FacingDirection=4
 		UnitAIType=UNITAI_DEFENSE_AIR
