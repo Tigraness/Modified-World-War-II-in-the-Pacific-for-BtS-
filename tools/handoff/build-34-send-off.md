@@ -2,7 +2,7 @@
 
 Branch `build-34`, made in the cloud from `build-33` at e121f18 (build 33 is frozen). Tigran pulls with TortoiseGit and plays.
 Top commit when this note was written: see `git log -1` (this note's own commit, after d70f1b2).
-DLL in the build: sha1 d955b15aa9f93eb753d5005b905be5820411030e (built in the cloud, 0 errors, commit 3c048d9).
+DLL in the build: sha1 26c4d55ec164467f056903eb2a9598ad91092bc2 (built in the cloud, 0 errors, commit b0fa7ac, 27 Dec: ferries and Divine Wind draft).
 The build 33 DLL it replaced was f5fb8869268e5e339c2cd1d1b173e5b148025fe1.
 **Nothing in build 34 has been tested in the game.** Build 33 has not been played either, so its "Check first in the game"
 list in build-33-send-off.md still stands. Older saves will not load (new unit types, and the unit order changed in 8005d16).
@@ -126,26 +126,31 @@ d9a2178 KMT handover after the conqueror's would-be resistance (ww2WouldBeResist
 fa043a7 Radar Station at Bora Bora (133,26) (autorun-db map tables not rerun: the radar is not in them; rerun after item 1's map edit);
 dbc3d0a WW2_AI_USA_TARGET_CITIES + Guam 71,55, Leyte 53,53, Hollandia 67,40 (Ulithi 70,49 and Palau/Peleliu 62,50 were already there);
 c62482d Magic sends one spare continental-US Flak to Midway (ww2MagicFlakToMidway in CvRandomEventInterface.PY).
-LEFT FOR THE NEXT THREAD (DLL work, the thread ran out of room):
-1. Port Moresby ferry. His words: "2 transports start in Port Morsbey for Commonwealth and for AI lock them into ferry duty between
-   Australia and New Guinea. If one gets sunk another one joins ferry." Map: 2 Commonwealth UNIT_TRANSPORT in PORT MORESBY (74,33)
-   (then MAP_REFERENCE, kb make_data, autorun-db parsemap + CRLF, copy tables to /mnt/project-files). AI: two ferry slots, a mark in
-   unit script data (e.g. <WW2_FERRY=PM>); each sails loaded from the Australian east-coast port with the most waiting landing troops
-   (Townsville/Brisbane/Horn Island area) to Port Moresby and back; a lost ship's slot is filled by the nearest free Commonwealth
-   transport at its next turn. Build on the beachhead shuttle (WW2_AI_BEACHHEAD_SHIPS) and the AI US hub shuttle code in
-   CvWW2TaskForce.cpp; exclude ferry ships from task forces, strikes and other shuttles. Guard: sail only when loaded or empty-return,
-   at most one path search per ship per turn, wait in port if the other end is enemy-held. Dec 26 game: 51 British units idle on Horn
-   Island for 44 turns; the ferry should take them to the New Guinea front.
-2. Pearl Harbor - Saipan ferry for the AI US once the US holds SAIPAN (72,58): one EXISTING Liberty ship (assign, do not spawn: fewer
-   new experiences), from the hub shuttle pool, same marks and guards. Dec 26 game: up to 42 US units idle in Pearl Harbor for 68 turns.
-3. Divine Wind gives Japan one more draft (his override, "conscription of youth"): Python cannot change iMaxConscript (CyPlayer has only
-   getMaxConscript). Simplest: in CvPlayer::getMaxConscript add +1 when the player's team has TECH_DIVINE_WIND and the player is Japan
-   (cached tech id), so it shows in the civics screen and needs no save change; drafting keeps the normal draft unhappiness. Pedia,
-   feature list, AI uses it through the normal draft code. Build the DLL from the toolchain.
+Then done by the thread "Build 34 ferries and draft" (27 Dec, all pushed, all untested):
+- 5559d41 Map: two Commonwealth UNIT_TRANSPORTs in PORT MORESBY (74,33) (Commonwealth 6 -> 8). autorun-db ecb4326 (map tables).
+- b3d07dd AI ferries (CvWW2TaskForce.cpp, AI_ww2FerryMove / AI_ww2IsFerryShip / AI_ww2UpdateFerries; mark = unit script data
+  <WW2_FERRY>, no save change). Commonwealth: 2 Transports (WW2_AI_CW_FERRY_SHIPS; a sunk one replaced next turn by the free
+  Transport nearest Port Moresby) load troops and guns in Australian ports on Horn Island's landmass within 12 tiles of Port
+  Moresby (WW2_AI_CW_FERRY_RANGE: Horn Island, Townsville, Burketown), carry them to AI_ww2FrontBase(1), else Port Moresby / next
+  own New Guinea city. They sail only while the New Guinea campaign is on and its army < 2 x WW2_AI_GUINEA_ARMY, or a task force
+  waits for troops in New Guinea; otherwise they wait in port. US: while it holds SAIPAN (WW2_AI_US_FERRY_TO), 1 Liberty ship
+  (WW2_AI_US_FERRY_SHIPS; highest free id, never a first-target one) Pearl Harbor -> Saipan; Saipan lost: back to the pool.
+  Excluded from task forces, strikes, beachhead, shuttles (AI_ww2USIsShuttle) and the stuck-transport rule.
+  Log "ferry ..." in WW2_Transports.log; summarize_logs.py prints a "Ferries (build 34)" line.
+- 6172840 Divine Wind draft: CvPlayer::getMaxConscript + getWW2DivineWindDraftBonus (WW2_DRAFT_DIVINE_WIND_BONUS 1) for the
+  Japanese civ with TECH_DIVINE_WIND, only with a draft civic (Drafted Army 4 -> 5, 7 with Total Mobilization). Tech help text.
+- b0fa7ac DLL rebuilt in the cloud (0 errors, 0 warnings), sha1 26c4d55ec164467f056903eb2a9598ad91092bc2.
+What the 26 Dec game says about them (autorun-db build-34): Japan held no New Guinea city after Hollandia fell on T96, and the
+Horn Island pile (12 units T120 to 51 T163) came after that, so the Commonwealth ferry would have waited then; it works while
+Japan holds Port Moresby, Lae, Wewak or Hollandia (T22-96 in that game). A Transport carries 1 unit, a Liberty ship 2: the
+Saipan ferry adds 2 units a round trip (the 3 forward shuttles already ran Pearl - Saipan with 2 each), and Saipan itself was
+over its crowd capacity late (15/10 on T163). PENDING (asked Tigran): add Rabaul (78,38, Japanese to the end) as the next
+New Guinea campaign target, so the ferry and the army have somewhere to go after New Guinea is clear.
 Rules as before: warn of anything taxing or loop-prone, one fix per commit, push, "Close Civ4 and pull build-34", links in reports.
 
 ## Check first in the game
 0. America Sues for Peace: in Worldbuilder give Japan's side the 17 victory cities other than Sydney, Pearl Harbor and San Francisco before T70 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
+0b. Ferries: WW2_Transports.log "joins ferry duty" for the two Port Moresby Transports on the first turn; "ferry sails to" lines while New Guinea is contested; a US Liberty ship joins once Saipan is American. Divine Wind: Japan's draft count 5 (civics screen / city draft button).
 1. A new game loads (new unit types, new DLL). Then the build 33 list in build-33-send-off.md.
 2. Bright Moon (Worldbuilder or wait to ~T100): event text, Oil on Bora Bora, Wallis Fort, Espiritu Santo French, Allied techs.
 3. French units' art: Legion textures, Panhard size, Toucan size next to the B-24 and its three propellers.
