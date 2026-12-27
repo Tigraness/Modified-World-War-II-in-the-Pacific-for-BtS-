@@ -9801,8 +9801,8 @@ bool CvPlayerAI::AI_ww2StrikePlanHolds(const CvUnit* pUnit)
 // planes in the stock AI order, and the midget AI already strikes a ship next to it), then every Kido Butai plane at
 // 124,70 flies Port Airbomb on Pearl Harbor (125,63), Kates, then Vals, then Zeros, then the whole Kido Butai withdraws
 // to 88,73 (the scripted withdrawal, now after the raid). The Kido Butai's ships wait at 124,70 until the planes have
-// flown (CvUnitAI::AI_ww2OpeningStrikeMove). Force Z, at sea next to Singapore (35,44): Japan's Bettys, Kates and (WW2_AI_FORCE_Z_PLANES 2)
-// Sallys in range fly Air Strike on it (Port Airbomb if it is in Singapore), with its tile seen for the raid only and, with
+// flown (CvUnitAI::AI_ww2OpeningStrikeMove). Force Z, in Singapore's port (34,43): Japan's Bettys, Kates and (WW2_AI_FORCE_Z_PLANES 2)
+// Sallys in range fly Port Airbomb on it (Air Strike if it is at sea near Singapore), with its tile seen for the raid only and, with
 // WW2_AI_FORCE_Z_SURPRISE 1, the Surprise promotion (Python takes it away again at the start of turn 23).
 // Cost: once a game, one plot and one pass over Japan's units. No loops: done once (m_iWW2OpeningTurn), and every raid
 // is one direct call that uses up the plane's attack.
@@ -9922,10 +9922,10 @@ void CvPlayerAI::AI_ww2OpeningStrikes()
 		ww2OpeningLog(szLine.GetCString());
 	}
 
-	// 3. Force Z: build 35 (Tigran, 27 Dec 2026: "place z force right outside singapore, they sailed without air cover on dec 8.
-	// rework target location in our scripted air attack scripts"): the map starts Force Z at sea next to Singapore (35,44).
-	// Its tile is the one within 2 of Singapore (34,43) with the strongest enemy fleet; at sea the bombers fly Air Strike, in
-	// port (if it is ever back there) Port Airbomb. The bombers are Japan's Bettys, Kates (Genzan's torpedo bombers) and,
+	// 3. Force Z: build 35 (Tigran, 27 Dec 2026: "return Z force back to Singapore and rededicate it as target"): the map starts
+	// Force Z in Singapore's port (34,43), and the bombers fly Port Airbomb on it. Singapore comes first whenever enemy ships
+	// are in its port; only with none there is it the tile within 2 with the strongest enemy fleet, struck at sea with Air
+	// Strike (the map had Force Z at 35,44 for a few hours that day). The bombers are Japan's Bettys, Kates (Genzan's torpedo bombers) and,
 	// with WW2_AI_FORCE_Z_PLANES 2, Sallys in range of that tile, torpedo bombers first; the tile is seen for the raid only.
 	CvPlot* pForceZ = NULL;
 	int iBestFleet = 0;
@@ -9948,6 +9948,10 @@ void CvPlayerAI::AI_ww2OpeningStrikes()
 				{
 					iFleet += pLoopUnit->baseCombatStr();
 				}
+			}
+			if (iFleet > 0 && iDX == 0 && iDY == 0)
+			{
+				iFleet = MAX_INT; // Singapore's own port is the target
 			}
 			if (iFleet > iBestFleet)
 			{

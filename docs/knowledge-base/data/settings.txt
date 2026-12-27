@@ -4,7 +4,7 @@ DCM_RANGE_BOMBARD = 1
 # WWII in the Pacific+ (Tigranes): One-shot. Every plane can damage ships to 100% (sunk; build 35 dropped the air combat limit). After each air strike on a ship, planes other than fighters roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship.
 WW2_ONE_SHOT_CHANCE = 5
 WW2_ONE_SHOT_SURPRISE_CHANCE</DefineName>
-		<!-- build 35 (Tigran, 27 Dec 2026, "20%"): 10 -> 20, as in the 2011 DLL, so the raid on Force Z at sea favours Japan -->
+		<!-- build 35 (Tigran, 27 Dec 2026, "20%"): 10 -> 20, as in the 2011 DLL, chosen when Force Z started at sea (it is back in SINGAPORE's port, where WW2_PORT_ONE_SHOT_SURPRISE_CHANCE counts) -->
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
@@ -171,7 +171,7 @@ WW2_RADAR_RANGE = 1
 # WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships sink (build 30: unless lucky, WW2_MINE_MERCHANT_LUCK).
 WW2_MINE_DUD_CHANCE = 20
 
-# WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on the first turn, in place of the scripted sinkings. The Kido Butai's planes fly Port Airbomb on Pearl Harbor after the midgets; Japan's bombers in range fly Port Airbomb on Force Z in Singapore: WW2_AI_FORCE_Z_PLANES 1 = Bettys, 2 = Bettys and Sallys; WW2_AI_FORCE_Z_SURPRISE 1 gives them Surprise for that raid. WW2_AI_OPENING_STRIKES_OFF 1 switches the raids off (nothing is then scripted at all). Logs/WW2_JapanOpening.log and WW2_AirRaids.log.
+# WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on the first turn, in place of the scripted sinkings. The Kido Butai's planes fly Port Airbomb on Pearl Harbor after the midgets; Japan's bombers in range fly Port Airbomb on Force Z in Singapore: WW2_AI_FORCE_Z_PLANES 1 = Bettys and Kates, 2 = Sallys too; WW2_AI_FORCE_Z_SURPRISE 1 gives them Surprise for that raid. WW2_AI_OPENING_STRIKES_OFF 1 switches the raids off (nothing is then scripted at all). Logs/WW2_JapanOpening.log and WW2_AirRaids.log.
 WW2_AI_FORCE_Z_PLANES = 2
 WW2_AI_FORCE_Z_SURPRISE = 1
 WW2_AI_OPENING_STRIKES_OFF = 0
