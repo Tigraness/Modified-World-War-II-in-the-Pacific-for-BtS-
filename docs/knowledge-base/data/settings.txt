@@ -511,6 +511,14 @@ WW2_AI_GUINEA_CITY_2 = 74,36
 WW2_AI_GUINEA_CITY_3 = 71,38
 WW2_AI_GUINEA_CITY_4 = 67,40
 WW2_AI_FERRY_FROM = 69,30
+
+# build 34 (Tigran, 27 Dec 2026: "lock them into ferry duty between Australia and New Guinea"): the computer Commonwealth keeps this many Transports (the two that start in Port Moresby; a sunk one is replaced by the free one nearest Port Moresby) on ferry duty. They load troops and guns in its ports on the landmass of WW2_AI_FERRY_FROM within WW2_AI_CW_FERRY_RANGE tiles of Port Moresby and carry them to the New Guinea army, while the campaign there is on and short of troops (or a task force waits for troops in New Guinea). 0 = no ferry.
+WW2_AI_CW_FERRY_SHIPS = 2
+WW2_AI_CW_FERRY_RANGE = 12
+
+# build 34 (Tigran: "Once Saipan is captured create the same ferry with one liberty ship with Pearl"): while the computer USA holds this city, this many Liberty ships (free ones, highest id first) carry landing troops from the hub (WW2_AI_US_HUB) to it. 0 = no ferry.
+WW2_AI_US_FERRY_TO = 72,58
+WW2_AI_US_FERRY_SHIPS = 1
 WW2_AI_TF_UK_FRONT_SCORE = 800
 
 # WW2 build 31 (Tigranes): both campaigns: guns an army needs to march, city defenses it shells down to before it storms, strength assumed for a garrison nobody has seen

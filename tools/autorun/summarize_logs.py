@@ -1072,6 +1072,19 @@ def main():
         w("- Extra US mainland shuttles on %d turns, up to %d Liberty ships (2 before)." % (len(sh), mx))
     else:
         w("- Extra US mainland shuttles: never needed.")
+    # build 34: the ferries (Commonwealth: Australia - New Guinea; US: Pearl Harbor - Saipan)
+    fer = collections.Counter()
+    fer_troops = collections.Counter()
+    for x in tl:
+        m = re.search(r"ferry sails to (.+?), troops aboard (\d+)", x)
+        if m:
+            fer[m.group(1)] += 1
+            fer_troops[m.group(1)] += int(m.group(2))
+    if fer:
+        w("- Ferries (build 34): " + ", ".join("to %s %d trips, %d units" % (k, n, fer_troops[k]) for k, n in fer.most_common(6))
+          + "; %d ships joined, %d duties ended." % (count(tl, "joins ferry duty"), count(tl, "ferry duty ends")))
+    else:
+        w("- Ferries (build 34): no trip (%d ships joined)." % count(tl, "joins ferry duty"))
     w("")
 
     text = "\n".join(out)

@@ -6249,7 +6249,7 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 	{
 		return 0;
 	}
-	if (AI_ww2USHub() == NULL || AI_ww2TaskForceIndex(pUnit) >= 0)
+	if (AI_ww2USHub() == NULL || AI_ww2TaskForceIndex(pUnit) >= 0 || AI_ww2IsFerryShip(pUnit)) // build 34: the Saipan ferry is in no pool
 	{
 		return 0;
 	}
@@ -6277,7 +6277,7 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 		{
 			if (pLoopUnit->getUnitType() == (UnitTypes)s_iLiberty && pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA
-				&& AI_ww2TaskForceIndex(pLoopUnit) < 0)
+				&& AI_ww2TaskForceIndex(pLoopUnit) < 0 && !AI_ww2IsFerryShip(pLoopUnit))
 			{
 				aiLiberty.push_back(pLoopUnit->getID());
 			}
@@ -6382,7 +6382,8 @@ bool CvPlayerAI::AI_ww2USIsShuttle(const CvUnit* pUnit) const
 {
 	int iRole = AI_ww2USTransportRole(pUnit);
 	// build 30: beachhead ships too (other AI nations), so they never join a strike or a task force either
-	return (iRole == 1 || iRole == 3 || AI_ww2IsBeachheadShip(pUnit));
+	// build 34: and the ferries (Commonwealth: Australia - New Guinea; US: Pearl Harbor - Saipan)
+	return (iRole == 1 || iRole == 3 || AI_ww2IsBeachheadShip(pUnit) || AI_ww2IsFerryShip(pUnit));
 }
 
 // landing troops on a tile that are not aboard a ship
@@ -7008,7 +7009,8 @@ bool CvPlayerAI::AI_ww2IsBeachheadShip(const CvUnit* pUnit) const
 		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 		{
 			if (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA
-				&& ww2ShipClass(pLoopUnit) == WW2SHIP_TRANSPORT && !pLoopUnit->isCargo() && AI_ww2TaskForceIndex(pLoopUnit) < 0)
+				&& ww2ShipClass(pLoopUnit) == WW2SHIP_TRANSPORT && !pLoopUnit->isCargo() && AI_ww2TaskForceIndex(pLoopUnit) < 0
+				&& !AI_ww2IsFerryShip(pLoopUnit)) // build 34: not the ferries
 			{
 				aiFree.push_back(pLoopUnit->getID());
 			}
@@ -7390,6 +7392,427 @@ bool CvUnitAI::AI_ww2BeachheadMove()
 		}
 		getGroup()->pushMission(MISSION_MOVE_TO, pPickup->getX_INLINE(), pPickup->getY_INLINE());
 		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 34; Tigran, 27 Dec 2026: "2 transports start in Port Morsbey for Commonwealth and
+// for AI lock them into ferry duty between Australia and New Guinea. If one gets sunk another one joins ferry. Once Saipan
+// is captured create the same ferry with one liberty ship with Pearl."). Two ferries for computer nations:
+// - Commonwealth: WW2_AI_CW_FERRY_SHIPS (2) Transports, the two that start in Port Moresby. They load landing troops and
+//   guns in the Commonwealth's Australian ports (on the landmass of WW2_AI_FERRY_FROM, Horn Island, within WW2_AI_CW_FERRY_RANGE
+//   (12) tiles of Port Moresby: Horn Island, Townsville, Burketown), the port with the most waiting first, leaving it 2
+//   defenders, and carry them to the New Guinea army's base (AI_ww2FrontBase(1), Lae once it is ours), else Port Moresby
+//   or the next own New Guinea city (AI_ww2FerryDestination). They sail while the New Guinea campaign is on (an enemy
+//   city in the chain Port Moresby - Lae - Wewak - Hollandia) and that army has fewer than 2 x WW2_AI_GUINEA_ARMY troops,
+//   or while a forming task force waits for troops in a New Guinea port; otherwise they wait in port, still on duty.
+//   A sunk ferry is replaced at the next turn by the free Commonwealth Transport nearest Port Moresby (empty, not in a
+//   task force, on that sea).
+// - USA, while it holds WW2_AI_US_FERRY_TO (Saipan): WW2_AI_US_FERRY_SHIPS (1) Liberty ship from the free ones (empty,
+//   not in a task force), the one with the highest id, so no mainland or forward shuttle changes its job and the ships
+//   kept for the first target stay kept. It loads at the hub (Pearl Harbor), leaving it 2 defenders, and carries them to
+//   Saipan. If Saipan is lost, its duty ends and it goes back to the Liberty pool.
+// The mark is the ship's script data <WW2_FERRY> (saved with the unit; no change to saves). Ferry ships never join a
+// task force, a strike, the beachhead or the shuttles (AI_ww2USIsShuttle), and the stuck-transport rule leaves them
+// alone. They sail loaded to the far end and empty back; every decision pushes a move or a skip, so a ship cannot
+// loop, with at most one path search per decision. Loaded with nowhere to go for WW2_AI_STUCK_TRANSPORT_TURNS (5) turns,
+// or in a port with no reason to sail, it puts its troops ashore. Logged in WW2_Transports.log as "ferry ...".
+// Cost: once a turn a pass over the nation's units; a pass over its cities when a ferry looks for an Australian port.
+// ------------------------------------------------------------------------------------------------------------------
+static const char* WW2_FERRY_MARK = "<WW2_FERRY>";
+
+// the ship type of this nation's ferry, -1 for a nation with none (human, or not the Commonwealth or the USA)
+static int ww2FerryUnitType(const CvPlayerAI& kPlayer)
+{
+	static int s_iTransport = -2;
+	static int s_iLiberty = -2;
+	if (s_iTransport == -2)
+	{
+		s_iTransport = GC.getInfoTypeForString("UNIT_TRANSPORT", true);
+		s_iLiberty = GC.getInfoTypeForString("UNIT_LIBERTY_SHIP", true);
+	}
+	if (kPlayer.isHuman() || !kPlayer.isAlive())
+	{
+		return -1;
+	}
+	if (kPlayer.getID() == (PlayerTypes)2)
+	{
+		return s_iTransport;
+	}
+	return kPlayer.AI_isWW2America() ? s_iLiberty : -1;
+}
+
+// the US ferry's far end: Saipan while the US holds it and the hub (NULL otherwise)
+static CvCity* ww2USFerryEnd(const CvPlayerAI& kPlayer)
+{
+	static int s_iPlot = -2; // read once: the define does not change during a game
+	if (s_iPlot == -2)
+	{
+		s_iPlot = ww2DefinePlot("WW2_AI_US_FERRY_TO");
+	}
+	CvPlot* pPlot = ww2Plot(s_iPlot);
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	CvCity* pHub = kPlayer.AI_ww2USHub();
+	return (pCity != NULL && pCity->getOwnerINLINE() == kPlayer.getID() && pHub != NULL && pHub != pCity) ? pCity : NULL;
+}
+
+// the Commonwealth ferry's far end: the New Guinea army's base, else Port Moresby or the next own New Guinea city
+static CvCity* ww2CWFerryEnd(const CvPlayerAI& kPlayer)
+{
+	CvCity* pTo = kPlayer.AI_ww2FrontBase(1);
+	if (pTo == NULL || !pTo->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+	{
+		pTo = kPlayer.AI_ww2FerryDestination();
+	}
+	return pTo;
+}
+
+// does New Guinea want troops now? (the campaign is on and its army is short, or a task force waits for troops there)
+static bool ww2CWFerryNeeded(const CvPlayerAI& kPlayer, const CvCity* pTo)
+{
+	if (pTo == NULL)
+	{
+		return false;
+	}
+	if (kPlayer.AI_ww2FrontTarget(1) != NULL && kPlayer.AI_ww2FrontTroops(1, NULL, false) < 2 * ww2FrontDefine(1, "ARMY", 16))
+	{
+		return true;
+	}
+	CvCity* pForce = kPlayer.AI_ww2TaskForceTroopPort();
+	return (pForce != NULL && pForce->getArea() == pTo->getArea());
+}
+
+// is this own city one of the Commonwealth ferry's Australian ports on this sea?
+static bool ww2IsCWFerryPickup(const CvPlayerAI& kPlayer, const CvCity* pCity, int iSea)
+{
+	static int s_iFrom = -2;
+	static int s_iMoresby = -2;
+	if (s_iFrom == -2)
+	{
+		s_iFrom = ww2DefinePlot("WW2_AI_FERRY_FROM");
+		s_iMoresby = ww2DefinePlot("WW2_AI_GUINEA_CITY_1");
+	}
+	CvPlot* pFrom = ww2Plot(s_iFrom);
+	CvPlot* pMoresby = ww2Plot(s_iMoresby);
+	if (pCity == NULL || pFrom == NULL || pMoresby == NULL || pCity->getOwnerINLINE() != kPlayer.getID() || pCity->getArea() != pFrom->getArea()
+		|| stepDistance(pCity->getX_INLINE(), pCity->getY_INLINE(), pMoresby->getX_INLINE(), pMoresby->getY_INLINE()) > ww2Define("WW2_AI_CW_FERRY_RANGE", 12))
+	{
+		return false;
+	}
+	return ww2CityOnWater(pCity, iSea);
+}
+
+// the Australian port with the most landing troops waiting (ties: nearest to the far end); NULL if none
+static CvCity* ww2CWFerryPickup(const CvPlayerAI& kPlayer, int iSea, const CvCity* pTo, const CvCity* pExclude, int& iTroops)
+{
+	iTroops = -1;
+	CvCity* pBest = NULL;
+	int iBestDistance = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		if (pLoopCity == pExclude || !ww2IsCWFerryPickup(kPlayer, pLoopCity, iSea))
+		{
+			continue;
+		}
+		int iHere = ww2IdleLandingTroops(pLoopCity->plot(), kPlayer.getID());
+		int iDistance = (pTo != NULL) ? stepDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pTo->getX_INLINE(), pTo->getY_INLINE()) : 0;
+		if (iHere > iTroops || (iHere == iTroops && iDistance < iBestDistance))
+		{
+			iTroops = iHere;
+			iBestDistance = iDistance;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
+bool CvPlayerAI::AI_ww2IsFerryShip(const CvUnit* pUnit) const
+{
+	if (pUnit == NULL || pUnit->getOwnerINLINE() != getID() || pUnit->getDomainType() != DOMAIN_SEA)
+	{
+		return false;
+	}
+	int iType = ww2FerryUnitType(*this);
+	if (iType < 0 || pUnit->getUnitType() != (UnitTypes)iType)
+	{
+		return false;
+	}
+	AI_ww2UpdateFerries();
+	return pUnit->getScriptData() == WW2_FERRY_MARK;
+}
+
+// once a turn: count the ferry ships, end the US ferry when Saipan is not ours, fill an empty place
+void CvPlayerAI::AI_ww2UpdateFerries() const
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2FerryTurn == iTurn)
+	{
+		return;
+	}
+	m_iWW2FerryTurn = iTurn;
+	int iType = ww2FerryUnitType(*this);
+	if (iType < 0)
+	{
+		return;
+	}
+	bool bUS = AI_isWW2America();
+	CvCity* pHome = NULL; // a new ferry ship is the free one nearest this city (US: the hub, where it loads)
+	int iWant = 0;
+	if (bUS)
+	{
+		if (ww2USFerryEnd(*this) != NULL)
+		{
+			iWant = std::max(0, GC.getDefineINT("WW2_AI_US_FERRY_SHIPS"));
+			pHome = AI_ww2USHub();
+		}
+	}
+	else
+	{
+		iWant = std::max(0, GC.getDefineINT("WW2_AI_CW_FERRY_SHIPS"));
+		pHome = AI_ww2FerryDestination();
+		if (pHome == NULL)
+		{
+			pHome = AI_ww2FerryPort();
+		}
+	}
+	int iHave = 0;
+	std::vector<int> aiFree; // US: the free Liberty ships, to keep the ones held for the first target
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getUnitType() != (UnitTypes)iType)
+		{
+			continue;
+		}
+		if (pLoopUnit->getScriptData() == WW2_FERRY_MARK)
+		{
+			if (iHave >= iWant)
+			{
+				// Saipan lost (or fewer wanted): back to the pool
+				pLoopUnit->setScriptData("");
+				ww2ShuttleLog(pLoopUnit, "ferry duty ends, back to the pool:", NULL, pLoopUnit->getCargo());
+				continue;
+			}
+			iHave++;
+		}
+		else if (bUS && pLoopUnit->AI_getUnitAIType() == UNITAI_ASSAULT_SEA && AI_ww2TaskForceIndex(pLoopUnit) < 0)
+		{
+			aiFree.push_back(pLoopUnit->getID());
+		}
+	}
+	if (iHave >= iWant || pHome == NULL)
+	{
+		return;
+	}
+	std::sort(aiFree.begin(), aiFree.end());
+	int iFirst = bUS ? std::min((int)aiFree.size(), ww2USFirstTargetShips(*this)) : 0; // the oldest stay kept for the first target
+	while (iHave < iWant)
+	{
+		CvUnit* pBest = NULL;
+		int iBestValue = MAX_INT;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getUnitType() != (UnitTypes)iType || pLoopUnit->AI_getUnitAIType() != UNITAI_ASSAULT_SEA || pLoopUnit->isCargo()
+				|| pLoopUnit->hasCargo() || !pLoopUnit->getScriptData().empty() || AI_ww2TaskForceIndex(pLoopUnit) >= 0
+				|| !ww2CityOnWater(pHome, ww2SeaArea(pLoopUnit->plot())))
+			{
+				continue;
+			}
+			if (iFirst > 0 && std::find(aiFree.begin(), aiFree.begin() + iFirst, pLoopUnit->getID()) != aiFree.begin() + iFirst)
+			{
+				continue;
+			}
+			int iValue = bUS ? -pLoopUnit->getID() : stepDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pHome->getX_INLINE(), pHome->getY_INLINE());
+			if (iValue < iBestValue)
+			{
+				iBestValue = iValue;
+				pBest = pLoopUnit;
+			}
+		}
+		if (pBest == NULL)
+		{
+			return; // none free now: looked for again next turn
+		}
+		pBest->setScriptData(WW2_FERRY_MARK);
+		ww2ShuttleLog(pBest, "joins ferry duty, base", pHome, 0);
+		iHave++;
+	}
+}
+
+// load the landing troops (bGuns: and the artillery) on the ship's tile, leaving the city iKeep land defenders (not those
+// flown to Midway)
+static void ww2FerryLoad(CvUnit* pShip, int iKeep, bool bGuns)
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(pShip->getOwnerINLINE());
+	int iDefenders = 0;
+	std::vector<CvUnit*> apTroops;
+	CLLNode<IDInfo>* pNode = pShip->plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pShip->plot()->nextUnitNode(pNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != pShip->getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->isCargo())
+		{
+			continue;
+		}
+		if (pLoopUnit->canDefend())
+		{
+			iDefenders++;
+		}
+		if ((bGuns ? ww2IsRallyTroop(pLoopUnit) : ww2IsLandingTroop(pLoopUnit)) && !kPlayer.AI_ww2WantedAtMidway(pLoopUnit))
+		{
+			apTroops.push_back(pLoopUnit);
+		}
+	}
+	for (size_t i = 0; i < apTroops.size() && iDefenders > iKeep; i++)
+	{
+		CvUnit* pTroop = apTroops[i];
+		if (pShip->cargoSpaceAvailable(pTroop->getSpecialUnitType(), DOMAIN_LAND) <= 0)
+		{
+			break;
+		}
+		if (!pTroop->canLoadUnit(pShip, pShip->plot()))
+		{
+			continue;
+		}
+		if (pTroop->getGroup()->getNumUnits() > 1)
+		{
+			pTroop->joinGroup(NULL);
+		}
+		pTroop->getGroup()->clearMissionQueue();
+		pTroop->setTransportUnit(pShip);
+		if (pTroop->canDefend())
+		{
+			iDefenders--;
+		}
+	}
+}
+
+bool CvUnitAI::AI_ww2FerryMove()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!kPlayer.AI_ww2IsFerryShip(this))
+	{
+		return false;
+	}
+	bool bUS = kPlayer.AI_isWW2America();
+	int iSea = ww2SeaArea(plot());
+	CvCity* pTo = bUS ? ww2USFerryEnd(kPlayer) : ww2CWFerryEnd(kPlayer);
+	if (pTo != NULL && !ww2CityOnWater(pTo, iSea))
+	{
+		pTo = NULL;
+	}
+	CvCity* pHub = bUS ? kPlayer.AI_ww2USHub() : NULL;
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iStuckTurns = std::max(1, GC.getDefineINT("WW2_AI_STUCK_TRANSPORT_TURNS"));
+	int iTroops;
+
+	// repairs in port first
+	if (pHere != NULL && getDamage() * 4 >= maxHitPoints())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// at the far end: put the troops ashore and sail back empty
+	if (pHere != NULL && pHere == pTo)
+	{
+		int iUnloaded = ww2UnloadLandCargo(this);
+		m_iWW2GatherTurn = -1;
+		CvCity* pBack = bUS ? pHub : ww2CWFerryPickup(kPlayer, iSea, pTo, NULL, iTroops);
+		if (pBack != NULL && pBack != pHere && generatePath(pBack->plot(), 0, true))
+		{
+			ww2ShuttleLog(this, (iUnloaded > 0) ? "ferry unloaded, back to" : "ferry back to", pBack, iUnloaded);
+			getGroup()->pushMission(MISSION_MOVE_TO, pBack->getX_INLINE(), pBack->getY_INLINE());
+			return true;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// in a port where it loads (US: the hub; Commonwealth: an Australian port)
+	if (pHere != NULL && (bUS ? (pHere == pHub) : ww2IsCWFerryPickup(kPlayer, pHere, iSea)))
+	{
+		if (pTo == NULL || (!bUS && !ww2CWFerryNeeded(kPlayer, pTo)))
+		{
+			// nowhere to go, or New Guinea needs nobody now: wait here, on duty, with nobody aboard
+			if (hasCargo())
+			{
+				int iUnloaded = ww2UnloadLandCargo(this);
+				ww2ShuttleLog(this, "ferry waits, unloaded in", pHere, iUnloaded);
+			}
+			m_iWW2GatherTurn = -1;
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
+		ww2FerryLoad(this, ww2PortGarrison(pHere, 2), !bUS); // the New Guinea army takes its guns along; US artillery stays (build 24)
+		int iAboard = getCargo();
+		if (iAboard > 0 && m_iWW2GatherTurn < 0)
+		{
+			m_iWW2GatherTurn = iTurn;
+		}
+		bool bFull = (cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) <= 0);
+		int iWait = std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_WAIT"));
+		if (iAboard > 0 && (bFull || iTurn - m_iWW2GatherTurn >= iWait))
+		{
+			if (generatePath(pTo->plot(), 0, true))
+			{
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "ferry sails to", pTo, iAboard);
+				getGroup()->pushMission(MISSION_MOVE_TO, pTo->getX_INLINE(), pTo->getY_INLINE());
+				return true;
+			}
+			if (iTurn - m_iWW2GatherTurn >= iStuckTurns)
+			{
+				int iUnloaded = ww2UnloadLandCargo(this);
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "ferry has no way there, unloaded in", pHere, iUnloaded);
+			}
+		}
+		else if (iAboard == 0 && !bUS)
+		{
+			// nothing here: another Australian port with at least two more troops waiting
+			CvCity* pOther = ww2CWFerryPickup(kPlayer, iSea, pTo, pHere, iTroops);
+			if (pOther != NULL && iTroops >= ww2IdleLandingTroops(plot(), getOwnerINLINE()) + 2 && generatePath(pOther->plot(), 0, true))
+			{
+				m_iWW2GatherTurn = -1;
+				ww2ShuttleLog(this, "ferry to pick up in", pOther, 0);
+				getGroup()->pushMission(MISSION_MOVE_TO, pOther->getX_INLINE(), pOther->getY_INLINE());
+				return true;
+			}
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// at sea or in another port: loaded to the far end, otherwise to a port where it loads
+	m_iWW2GatherTurn = -1;
+	CvCity* pGoal = (hasCargo() && pTo != NULL) ? pTo : (bUS ? pHub : ww2CWFerryPickup(kPlayer, iSea, pTo, NULL, iTroops));
+	if (pGoal != NULL && pGoal != pHere && generatePath(pGoal->plot(), 0, true))
+	{
+		if (pHere != NULL) // log departures from a port, not every new order at sea
+		{
+			ww2ShuttleLog(this, "ferry heads for", pGoal, getCargo());
+		}
+		getGroup()->pushMission(MISSION_MOVE_TO, pGoal->getX_INLINE(), pGoal->getY_INLINE());
+		return true;
+	}
+	if (pHere != NULL && hasCargo())
+	{
+		int iUnloaded = ww2UnloadLandCargo(this); // no way on from this port
+		ww2ShuttleLog(this, "ferry cannot sail on, unloaded in", pHere, iUnloaded);
 	}
 	getGroup()->pushMission(MISSION_SKIP);
 	return true;

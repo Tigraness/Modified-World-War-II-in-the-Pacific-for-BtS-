@@ -401,6 +401,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 34): ferries, Australia - New Guinea and Pearl Harbor - Saipan
+	if (AI_ww2FerryMove())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 27d): AI US shuttle transports, mainland ports <-> Pearl Harbor
 	if (AI_ww2USShuttleMove())
 	{

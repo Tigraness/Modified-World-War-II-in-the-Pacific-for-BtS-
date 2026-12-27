@@ -1,1 +1,1 @@
-Generated from the mod files as of commit c62482d, 2026-12-27.
+Generated from the mod files as of commit 5559d41, 2026-12-27.
