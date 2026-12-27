@@ -4017,11 +4017,10 @@ void CvGame::ww2SaveGame(const CvString& szFile)
 // go to eNewHuman; the old seat becomes a computer player with the standard AI difficulty (STANDARD_HANDICAP,
 // Noble, which is also Japan's in the map). Turns are not touched: a nation whose turn is up plays it as the AI, as
 // Ctrl+A autoplay does. Once, at game start; no loop beyond the slot swap.
-// Fix (27 Dec 2026, Tigran's first try: "RuntimeError: unidentifiable C++ exception" in onGameStart): this also called
-// setActivePlayer(eNewHuman, true), the hot-seat hand-over, which asks the game for the new seat's password and sends
-// player options and missed messages through the interface; in onGameStart the game screen is not up yet and the
-// game crashed there. Now only data changes here; Python makes eNewHuman the active player on the first game update
-// with setActivePlayer(eNewHuman, false), which only redraws the map (the network ids are swapped here instead).
+// Only data changes here; Python makes eNewHuman the active player on the first game update with
+// setActivePlayer(eNewHuman, false), which only redraws the map (the network ids are swapped here instead). (The first
+// version also did the hot-seat hand-over, setActivePlayer(eNewHuman, true), in onGameStart; it was taken out after the
+// first crash, which turned out to be the STANDARD_HANDICAP read below.)
 bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
 {
 	PlayerTypes eOld = getActivePlayer();
@@ -4046,8 +4045,11 @@ bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
 	}
 	CvInitCore& kInit = GC.getInitCore();
 	HandicapTypes eHumanHandicap = kInit.getHandicap(eOld);
-	HandicapTypes eAIHandicap = (HandicapTypes)GC.getInfoTypeForString(GC.getDefineSTRING("STANDARD_HANDICAP"));
-	if (eAIHandicap == NO_HANDICAP)
+	// Fix (27 Dec 2026, second crash): STANDARD_HANDICAP is kept as a number once the XML is read (CvInitCore and CvTeam
+	// read it with getDefineINT). getDefineSTRING found no text for it and gave NULL, and getInfoTypeForString(NULL)
+	// crashed the game ("unidentifiable C++ exception" in onGameStart, both tries)
+	HandicapTypes eAIHandicap = (HandicapTypes)GC.getDefineINT("STANDARD_HANDICAP");
+	if (eAIHandicap < 0 || eAIHandicap >= GC.getNumHandicapInfos())
 	{
 		eAIHandicap = kInit.getHandicap(eNewHuman);
 	}
