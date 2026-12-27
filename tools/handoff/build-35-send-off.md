@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 f2885b5e523bc415b300f05672e4267b647a1862 (cloud, 0 errors, commit 7f05b20).
+DLL in the build: sha1 6626c775eadd444378d5c268192a09029a59ada3 (cloud, 0 errors, commit c87a91b).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -50,6 +50,12 @@ After batch 2 (Tigran's pick "Every 3 turns", 27 Dec 09:41Z):
   was not checked: the change only acts once it is. Then (his yes, 09:54Z): WW2Vichy.annoyJapanWithVassals, called from
   onGameStart, sets Japan's attitude toward 8 and 9 to -6 through AI_changeAttitudeExtra (bounded steps). PythonDbg.log line
   "Japan's attitude toward player N set at the start". Peace and shared-war bonuses may lift her to Cautious later.
+
+Hover help (Tigran 27 Dec 10:05Z, screenshot of a P-36 over damaged midget subs): CvUnit::getWW2StrikeBlockReasons +
+  CvGameTextMgr::getWW2StrikeBlockHelp, case INTERFACEMODE_AIRSTRIKE / INTERFACEMODE_BOMBARD in the mouse-over help.
+  Open question to Tigran: CvPlot::getBestDefender (stock rule) skips a ship whose damage is at or past the plane's
+  air combat limit (50 for every plane), while airStrike lets a plane with limit >= 50 damage a ship to 100%: a ship
+  below 50% health can't be air struck again by anyone, fighters and bombers alike. Not changed until he decides.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
