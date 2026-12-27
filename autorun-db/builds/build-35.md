@@ -54,3 +54,22 @@ Fixes come in batches from his "Build 35 ideas" Doc.
 - 60c7179: Force Z starts at sea at 35,44; Genzan Naval Air Group is a Kate; AI opening raid = Air Strike on Force Z tile. Model 39% at least one sunk, 6% both (one-shot 10% at sea). DLL 4ae507c. Map data regenerated.
 - Surprise one-shot at sea 10->20% (his pick): Force Z model 64% at least one sunk, 21% both.
 - Ulithi: TF landing never entered empty cities from ships (canMoveInto attack flag); fixed. Listed targets now tier 2 (60% bonus). In next autorun: WW2_TaskForce.log "attack Ulithi (70,49) from the ships" / WW2_Captures Ulithi.
+
+## Midway batch, 27 Dec 2026: 5 games, random seeds, T22 to T42, build-35 at dbf93f5
+Seeds 837939425, 1816643878, 7251428, 403211756, 1290119274. Normal speed, new games. Logs in raw/build-35-2026-12-27-midway-game-N-seed-S.
+- Stability: 5 of 5 finished, 0 Python errors, no crash, no hang. Divine Wind: not triggered in any.
+- Average victory cities Japan 13.6, Allies 6.4 (US 2.4, CW 3, China 1, Dutch 0).
+- Same in 5 of 5: GUADALCANAL and Kuala Lumpur Japan T23, BATAVIA and RANGOON T24, SINGAPORE surrender T27, Akyab taken T24 and back to the CW T26. Lae, PORT MORESBY never taken.
+- MIDWAY Japan in 4 of 5 (T36, T38, T39, T38), above the 40-60% target. Japan sailed T32 with 2 troops every time. MANILA Japan in 4 of 5 (not game 3).
+- BUG, strike plans: 251 Japanese raids (64, 8, 80, 42, 57) to bomb city defenses never lowered them: Changsha 60%, Sian 60%, Ruijin 50%, also CW on RANGOON and Mandalay 45%.
+  Cause: AI_ww2StrikePlanMove (CvUnitAI.cpp, about line 22297) sends MISSION_AIRBOMB. With the DCM air bombing option on, CvUnit::airBomb on a city
+  only rolls for population loss (CvUnit.cpp, about 5790); defenses are lowered only by MISSION_AIRBOMB1 (airBomb1). The defense never reaches 0, so the
+  planes never go on to strike the defenders. Read in the code, not yet fixed or tested. The task force planes use the same mission (CvWW2TaskForce.cpp, about 5824).
+- US passive: 0 landings in 5 games. First transport target GUADALCANAL, transports often empty. Games 2-4 formed no task force ("short of free ships near the port",
+  4 warships and 2 assault transports). Game 1 formed one T40; game 5's waited 15 turns in PEARL HARBOR with 16 warships and 3 of 3 troops.
+- Pearl raid: 21 port raids T22 in every game. US battleships lost on T22: 1, 0, 2, 0, 2 (average 1.0, model 1.5; not split by weapon).
+- Force Z: a King George V-class and a Queen Elizabeth-class battleship lost on T22 in 5 of 5 (model 64%; not split by weapon).
+- Works: Malaya 8th Australian move, mine cost (exactly 10 health, 23 missions), Hilfskreuzer healing at sea.
+- Unexplained: Thor logged "lost: sunk by player 2" T37 in 4 of 5 games, then alive T38 at (0,0) with 50 health.
+- Untested: Ulithi and second-tier targets (no US landing), atomic bombs, Fukkaku in combat, air rule not checked in this batch.
+- Log format bug: "45before" and "45(wait": the percent sign is lost.
