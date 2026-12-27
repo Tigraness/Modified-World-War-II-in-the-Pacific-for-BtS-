@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 57dfe9f6994a879a3e86b8564cec0e44659b2068 (cloud, 0 errors, commit 9e875a6).
+DLL in the build: sha1 dda21fef34afffe0ae03697e97dd4786b4c81245 (cloud, 0 errors, commit 320f59f).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -64,6 +64,12 @@ No air combat limit (Tigran 27 Dec 10:15Z: "any plane now allowed to bombard/str
   task force strike check no longer looks at the limit; AI_ww2CapitalShipStrike no longer needs the limit. Define
   WW2_SHIP_SINK_MIN_AIR_LIMIT removed (unused). Hover help: SHIP_LIMIT/LAND_LIMIT gone, new AIR_FLOOR (Fort/Bunker city).
   Fighters still never roll the one-shot (sea or port).
+
+Mines and the Hilfskreuzer (Tigran 27 Dec 16:42Z): layWW2Mines costs WW2_MINE_LAY_HEALTH_COST (10) percent of full
+  health after a mission that is not intercepted; canWW2LayMines needs more health than that. WW2_Mines.log "cost" lines,
+  summarize_logs.py counts "health lost laying mines". Hilfskreuzer: March gone from its free promotions;
+  isWW2HealsAtSea/isWW2ShipBarredFromHealing in healRate, promotion half-heal and the Fortify Until Healed check (the
+  landing penalty keeps isWW2ShipAwayFromPort). Raider AI heals at sea when AI_getPlotDanger(range 2) is 0.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
