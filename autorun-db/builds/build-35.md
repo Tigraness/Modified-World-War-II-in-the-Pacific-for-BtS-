@@ -49,3 +49,4 @@ Fixes come in batches from his "Build 35 ideas" Doc.
 - dd041c8: AI Japan opening moves the 8th Australian Division from Kuala Lumpur to Singapore (game 1: KL held all game).
 - e0f673d: AI strike plan (every AI nation): one target city, bombers bomb defenses then strike, ships range bombard, troops wait up to 2 turns while defenses can be lowered. Logs/WW2_StrikePlan.log. DLL 00871966 (47563e9). Untested.
 - d7e0149: AI Japan opening raids replace scripted sinkings: midgets, then 21 Kido Butai planes Port Airbomb Pearl; 3 Bettys + 3 Sallys with Surprise Port Airbomb Force Z. Model: 1.5 BB sunk at Pearl, Force Z 56% at least one sunk. DLL 1f827066 (7f7310f). Untested.
+- 6ca64ef: Run Autorun.cmd choice 2 starts a new game for Tigran to play as a nation he picks (0-8, not India), full screen, random seed; DLL setWW2HumanSeat (9eb4830). New Game icon now gets a random seed too. Untested.
