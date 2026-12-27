@@ -1950,6 +1950,28 @@ static int ww2YamatoEscortCount(const CvPlayerAI& kPlayer, const CvUnit* pYamato
 static void ww2YamatoJoinTaskForce(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF, CvUnit* pYamato, const char* szWhere); // build 27b
 
 static bool ww2YamatoReady(); // build 32
+
+// build 35: a ship in the stack that carries the Doolittle B-25s while the raid is on. No task force takes it. In 4 of the 5
+// games of 27 Dec 2026 America's first one took the Hornet, whose orders come after a task force's, and the raid never flew.
+static bool ww2IsDoolittleShip(const CvUnit* pUnit)
+{
+	if (!isWW2DoolittleWindow())
+	{
+		return false;
+	}
+	CLLNode<IDInfo>* pNode = pUnit->plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pUnit->plot()->nextUnitNode(pNode);
+		if (isWW2DoolittleBomber(pLoopUnit) && pLoopUnit->getTransportUnit() != NULL && pLoopUnit->getTransportUnit()->getGroup() == pUnit->getGroup())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 {
 	CvPlot* pStaging = ww2Plot(kTF.iStagingPlot);
@@ -2026,6 +2048,10 @@ static void ww2Recruit(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		if (ww2IsYamatoEscort(kPlayer, pLoopUnit))
 		{
 			continue; // build 27b: Yamato's escorts stay with her
+		}
+		if (ww2IsDoolittleShip(pLoopUnit))
+		{
+			continue; // build 35: the raid comes first, she joins later
 		}
 		int iDistance = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pStaging->getX_INLINE(), pStaging->getY_INLINE());
 		if (iDistance > iRange || kPlayer.AI_ww2TaskForceIndex(pLoopUnit) >= 0)
