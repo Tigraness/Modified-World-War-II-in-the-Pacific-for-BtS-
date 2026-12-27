@@ -258,8 +258,8 @@ WW2_AI_IDLE_STACK_REST = 4
 # build 18: Japan's oil cities (Medan, Palembang, Sibu, Soerabaja, Balikpapan), x,y map coordinates separated by semicolons. For Japan only they count as victory cities when the AI picks attack and invasion targets. Build 19: Rabaul (78,38) added, Japan's extra target only (not a victory city). Build 24: Lae (74,36) added: it was no victory city and no Japanese target, so the AI never went for it.
 WW2_AI_JAPAN_OIL_CITIES = 27,46;33,40;41,45;42,35;46,43;78,38;74,36
 
-# build 29: America's extra invasion targets, x,y separated by semicolons. For the AI USA only they count as victory cities when it picks invasion targets (not a victory city for anyone). Tarawa (98,44): in the Dec 16 game it stayed Japanese into 1946 (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943.
-WW2_AI_USA_TARGET_CITIES = 98,44;78,49;62,50;70,49;50,66
+# build 29: America's extra invasion targets, x,y separated by semicolons. For the AI USA only they count as victory cities when it picks invasion targets (not a victory city for anyone). Tarawa (98,44): in the Dec 16 game it stayed Japanese into 1946 (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943. Build 30 added Truk (78,49), Palau (62,50; Peleliu), Ulithi (70,49) and Formosa (50,66). Build 34 (Tigran, 27 Dec 2026: "Add some historical places like Ulithi and Pelalu"): Guam (71,55, retaken July 1944), Leyte (53,53, October 1944) and Hollandia (67,40, April 1944). A city counts only while an enemy holds it.
+WW2_AI_USA_TARGET_CITIES = 98,44;78,49;62,50;70,49;50,66;71,55;53,53;67,40
 
 # build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty all game in every autorun to build 30 (Tigran: "wake must be target in Centrifugal offensive").
 WW2_AI_JAPAN_TARGET_CITIES = 92,61;43,64;71,55;34,67;42,70;101,100;97,101;35,62;36,53;37,57;33,53;33,59;39,42

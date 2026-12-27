@@ -543,10 +543,13 @@
 	</Define>
 	<!-- build 29: America's extra invasion targets, x,y separated by semicolons. For the AI USA only they count as victory cities when
 	     it picks invasion targets (not a victory city for anyone). Tarawa (98,44): in the Dec 16 game it stayed Japanese into 1946
-	     (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943. -->
+	     (Tigran: "make us interested in tarawa"); historically the Gilberts opened the Central Pacific drive in November 1943.
+	     Build 30 added Truk (78,49), Palau (62,50; Peleliu), Ulithi (70,49) and Formosa (50,66). Build 34 (Tigran, 27 Dec 2026: "Add some
+	     historical places like Ulithi and Pelalu"): Guam (71,55, retaken July 1944), Leyte (53,53, October 1944) and Hollandia
+	     (67,40, April 1944). A city counts only while an enemy holds it. -->
 	<Define>
 		<DefineName>WW2_AI_USA_TARGET_CITIES</DefineName>
-		<DefineTextVal>98,44;78,49;62,50;70,49;50,66</DefineTextVal>
+		<DefineTextVal>98,44;78,49;62,50;70,49;50,66;71,55;53,53;67,40</DefineTextVal>
 	</Define>
 	<!-- build 30: AI Japan's extra invasion targets, x,y separated by semicolons. For the AI Japan only they count like its oil cities
 	     when it picks attack and invasion targets (not a victory city for anyone). Wake (92,61): it stayed American and often empty
