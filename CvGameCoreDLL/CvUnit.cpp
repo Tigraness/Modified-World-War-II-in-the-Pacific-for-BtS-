@@ -9998,10 +9998,10 @@ int CvUnit::airMaxCombatStr(const CvUnit* pOther) const
 		iModifier += getKamikazePercent();
 	}
 
-	if (getExtraCombatPercent() != 0)
-	{
-		iModifier += getExtraCombatPercent();
-	}
+	// build 35 (bug, Tigran 27 Dec 2026: "leave the promotions alone, unless this is happening with planes without surprise
+	// across the game"): getExtraCombatPercent was added a second time here, so a plane's Combat promotions counted double
+	// in every air strike, port raid and dogfight, for every plane (Combat III gave +60%, not +30%). Counted once now, as on
+	// land and at sea.
 
 	if (NULL != pOther)
 	{
