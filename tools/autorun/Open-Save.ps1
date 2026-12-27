@@ -24,6 +24,10 @@ $ModName = Split-Path $ModDir -Leaf
 $BtsDir = Split-Path (Split-Path $ModDir -Parent) -Parent
 $Exe = Join-Path $BtsDir 'Civ4BeyondSword.exe'
 
+Add-Type -Namespace OpenSave -Name Window -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr hWnd, int nCmdShow);
+'@
 function Show-Message($Text) {
     Add-Type -AssemblyName System.Windows.Forms
     [void][System.Windows.Forms.MessageBox]::Show($Text, 'WWII in the Pacific+')
@@ -121,6 +125,15 @@ try {
         $status = @(Get-Status)
         if ($status.Count) { Restore-ModStart }
         if ($status -match '^(playing|failed)') { break }
+        # build 35 (Tigran, 27 Dec 2026: "while loading full screen gets minimizeed"): a full-screen game that loses the
+        # focus minimizes itself, and the game restarts itself once at start-up, so its new window can come up behind
+        # another one. Until the person's turn is up, a minimized game window is brought back (as Start-Autorun.ps1 does).
+        foreach ($g in ($games | Where-Object { $_.MainWindowHandle -ne 0 })) {
+            if ([OpenSave.Window]::IsIconic($g.MainWindowHandle)) {
+                [void][OpenSave.Window]::ShowWindow($g.MainWindowHandle, 9)   # SW_RESTORE
+                [void]$wsh.AppActivate($g.Id)
+            }
+        }
         # PLAY NOW!: the game restarts itself once at start-up, so wait for a window whose init.log reached the menu
         if (-not $status.Count -and ((Get-Date) - $lastEnter).TotalSeconds -ge 10) {
             $g = $games | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -Last 1

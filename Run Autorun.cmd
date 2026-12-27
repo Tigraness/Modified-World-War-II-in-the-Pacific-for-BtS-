@@ -39,8 +39,9 @@ set /a SEAT=%errorlevel%-1
 if %SEAT% GEQ 6 set /a SEAT=%SEAT%+1
 echo.
 echo Starting the game. Leave the mouse and keyboard alone until the map shows.
-echo This window closes by itself once your turn is up.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Open-Save.ps1" -NewGame -Player %SEAT%
+echo This window hides now and closes by itself.
+rem build 35 fix: the window hides itself while the game starts, so it cannot take the focus from the full-screen game
+powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0tools\autorun\Open-Save.ps1" -NewGame -Player %SEAT%
 exit
 :fullgame
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame -JapanRefuses
