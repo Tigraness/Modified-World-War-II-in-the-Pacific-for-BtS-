@@ -51,6 +51,7 @@ Fixes come in batches from his "Build 35 ideas" Doc.
 - d7e0149: AI Japan opening raids replace scripted sinkings: midgets, then 21 Kido Butai planes Port Airbomb Pearl; 3 Bettys + 3 Sallys with Surprise Port Airbomb Force Z. Model: 1.5 BB sunk at Pearl, Force Z 56% at least one sunk. DLL 1f827066 (7f7310f). Untested.
 - 6ca64ef: Run Autorun.cmd choice 2 starts a new game for Tigran to play as a nation he picks (0-8, not India), full screen, random seed; DLL setWW2HumanSeat (9eb4830). New Game icon now gets a random seed too. Untested.
 - dd7084d: human Japan Indochina Bettys/Sallys start with Surprise. Correction: AI Force Z raid uses 3 Bettys + 4 Sallys; model 62% at least one sunk, 21% both. 401e731/f6bb0dc: choice 2 crash fixed (STANDARD_HANDICAP read as text); ba1ad63 launcher no longer minimizes game.
+- 1892e6b: Force Z back in SINGAPORE (34,43), the opening raid is Port Airbomb there again. Not played. Replaces the next line.
 - 60c7179: Force Z starts at sea at 35,44; Genzan Naval Air Group is a Kate; AI opening raid = Air Strike on Force Z tile. Model 39% at least one sunk, 6% both (one-shot 10% at sea). DLL 4ae507c. Map data regenerated.
 - Surprise one-shot at sea 10->20% (his pick): Force Z model 64% at least one sunk, 21% both.
 - Ulithi: TF landing never entered empty cities from ships (canMoveInto attack flag); fixed. Listed targets now tier 2 (60% bonus). In next autorun: WW2_TaskForce.log "attack Ulithi (70,49) from the ships" / WW2_Captures Ulithi.
@@ -64,7 +65,7 @@ Seeds 837939425, 1816643878, 7251428, 403211756, 1290119274. Normal speed, new g
 - BUG, strike plans: 251 Japanese raids (64, 8, 80, 42, 57) to bomb city defenses never lowered them: Changsha 60%, Sian 60%, Ruijin 50%, also CW on RANGOON and Mandalay 45%.
   Cause: AI_ww2StrikePlanMove (CvUnitAI.cpp, about line 22297) sends MISSION_AIRBOMB. With the DCM air bombing option on, CvUnit::airBomb on a city
   only rolls for population loss (CvUnit.cpp, about 5790); defenses are lowered only by MISSION_AIRBOMB1 (airBomb1). The defense never reaches 0, so the
-  planes never go on to strike the defenders. Read in the code, not yet fixed or tested. The task force planes use the same mission (CvWW2TaskForce.cpp, about 5824).
+  planes never go on to strike the defenders. Fixed in the source in 621abc3d (27 Dec, Airbomb Defenses for AI bombers); needs a DLL build, not tested. The task force planes use the same mission (CvWW2TaskForce.cpp, about 5824).
 - US passive: 0 landings in 5 games. First transport target GUADALCANAL, transports often empty. Games 2-4 formed no task force ("short of free ships near the port",
   4 warships and 2 assault transports). Game 1 formed one T40; game 5's waited 15 turns in PEARL HARBOR with 16 warships and 3 of 3 troops.
 - Pearl raid: 21 port raids T22 in every game. US battleships lost on T22: 1, 0, 2, 0, 2 (average 1.0, model 1.5; not split by weapon).
