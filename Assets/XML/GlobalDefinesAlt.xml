@@ -20,7 +20,8 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_ONE_SHOT_SURPRISE_CHANCE</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<!-- build 35 (Tigran, 27 Dec 2026, "20%"): 10 -> 20, as in the 2011 DLL, so the raid on Force Z at sea favours Japan -->
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_SINK_SHIP_XP</DefineName>

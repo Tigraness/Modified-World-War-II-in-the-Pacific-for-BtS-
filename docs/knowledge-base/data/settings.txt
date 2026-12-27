@@ -3,8 +3,12 @@ DCM_RANGE_BOMBARD = 1
 
 # WWII in the Pacific+ (Tigranes): One-shot. Every plane can damage ships to 100% (sunk; build 35 dropped the air combat limit). After each air strike on a ship, planes other than fighters roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship.
 WW2_ONE_SHOT_CHANCE = 5
-WW2_ONE_SHOT_SURPRISE_CHANCE = 10
-WW2_SINK_SHIP_XP = 2
+WW2_ONE_SHOT_SURPRISE_CHANCE</DefineName>
+		<!-- build 35 (Tigran, 27 Dec 2026, "20%"): 10 -> 20, as in the 2011 DLL, so the raid on Force Z at sea favours Japan -->
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_SINK_SHIP_XP = 2
 
 # WWII in the Pacific+ (Tigranes): Port Airbomb. Percent chance of a one-shot: the bombed ship (damaged or not) sinks outright (second value with Surprise), and that a raid on a city kills 1 population.
 WW2_PORT_ONE_SHOT_CHANCE = 10

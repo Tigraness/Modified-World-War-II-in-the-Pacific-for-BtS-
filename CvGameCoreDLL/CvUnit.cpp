@@ -14157,7 +14157,7 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 /* Replaces DCM 2.6's "critical hit" (Ninja2), whose defines the mod never set.                 */
 /* Build 35: every plane can damage a ship all the way to 100%, so ships can be sunk; planes    */
 /* other than fighters also get a one-shot roll that sinks the ship outright: WW2_ONE_SHOT_CHANCE (5%), or  */
-/* WW2_ONE_SHOT_SURPRISE_CHANCE (10%) if the plane has the Surprise promotion (2011: 10/20%).  */
+/* WW2_ONE_SHOT_SURPRISE_CHANCE (20% since build 35) with the Surprise promotion (2011: 10/20%). */
 /* Same rule as Gaius Octavius's 2011 DLL, except the plane now gets the kill and experience.  */
 /************************************************************************************************/
 	// build 35 (Tigran): no air combat limit any more: a plane can damage any unit all the way, ships included; the floors
