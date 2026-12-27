@@ -147,6 +147,11 @@ Saipan ferry adds 2 units a round trip (the 3 forward shuttles already ran Pearl
 over its crowd capacity late (15/10 on T163). DONE later (0e59835): Rabaul (78,38, Japanese to the end) is the next
 New Guinea campaign target, so the ferry and the army have somewhere to go after New Guinea is clear.
 Rules as before: warn of anything taxing or loop-prone, one fix per commit, push, "Close Civ4 and pull build-34", links in reports.
+- 27 Dec 03:30Z: range bombard button grayed out when no target in range could take anything (CvUnit::isWW2RangedBombardOfUse at
+  the end of canBombardAtRanged; hasWW2RangedBombardTarget; CvGame::canHandleAction grays INTERFACEMODE_BOMBARD when !bTestVisible).
+  AI skips the same tiles. DLL sha1 f2c32a03b794c32efaf07ff78fada20db2a0544f. Check in game: button gray next to a city at its Fortifications floor with
+  only units at 75%; normal next to a fresh target; B key does nothing while gray.
+- This thread ("Ferries and Divine Wind draft", cmsg_01HPj9rH6c5RHrz4wC52Jp3n6cmP2T1m6ww1Z7ryTNC8VD) is near 200K tokens: next patches go to a new thread.
 Later on 27 Dec, same thread:
 - 17b3eea mines: every non-merchant ship 20% luck per hit (WW2_MINE_LUCK); unlucky destroyers -10 flat, other ships -10 per mine
   on the tile (WW2_MINE_DAMAGE 10, was 15 flat); 710dc68 paths: WW2_MINE_PATH_COST 4 per mine, max 20; DLL 470cd50 sha1 6629c847...
