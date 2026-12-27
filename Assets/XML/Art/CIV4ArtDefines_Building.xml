@@ -294,7 +294,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.64</fScale>
 			<fInterfaceScale>0.42</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
+			<NIF>Art/Structures/Buildings/AirTransport/air_transport.nif</NIF><!-- build 35: own model (cargo airfield with two transports), was the stock modern Airport -->
 			<KFM/>
 			<Button>Art/Interface/Buttons/WW2/AirTransport.dds</Button><!-- build 18: own button (Air Transport), no longer the Airbase one -->
 		</BuildingArtInfo>
