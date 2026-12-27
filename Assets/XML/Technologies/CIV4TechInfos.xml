@@ -1723,7 +1723,7 @@
 			<Description>Divine Wind</Description>
 			<Civilopedia>TXT_KEY_TECH_DIVINE_WIND_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_DIVINE_WIND_HELP</Help>
-			<Strategy>TXT_KEY_TECH_ADVANCED_FLIGHT_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_TECH_DIVINE_WIND_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
@@ -1783,7 +1783,7 @@
 			<Description>Airborne Warfare</Description>
 			<Civilopedia>TXT_KEY_TECH_AIRBORNE_WARFARE_PEDIA</Civilopedia>
 			<Help/>
-			<Strategy>TXT_KEY_TECH_ADVANCED_FLIGHT_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_TECH_AIRBORNE_WARFARE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
@@ -1845,7 +1845,7 @@
 			<Description>Jet Engines</Description>
 			<Civilopedia>TXT_KEY_TECH_JET_ENGINES_PEDIA</Civilopedia>
 			<Help/>
-			<Strategy>TXT_KEY_TECH_ADVANCED_FLIGHT_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_TECH_JET_ENGINES_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
@@ -1915,7 +1915,7 @@
 			<Description>Nuclear Bomb Design</Description>
 			<Civilopedia>TXT_KEY_TECH_FISSION_PEDIA</Civilopedia>
 			<Help/>
-			<Strategy>TXT_KEY_TECH_FISSION_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_TECH_ATOMIC_BOMB_DESIGN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>

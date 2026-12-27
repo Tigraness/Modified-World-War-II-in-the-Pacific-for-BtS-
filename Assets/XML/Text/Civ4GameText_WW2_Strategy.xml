@@ -1,0 +1,1052 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+: strategy tips ("Sid's Tips" in the hover help) for keys the mod did not define before build 35. -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ACADEMY_STRATEGY</Tag>
+		<English>Only a Great Scientist can build it (the Great Scientist is used up); it raises research in its city by half. Put it in your best research city.</English>
+		<French>Only a Great Scientist can build it (the Great Scientist is used up); it raises research in its city by half. Put it in your best research city.</French>
+		<German>Only a Great Scientist can build it (the Great Scientist is used up); it raises research in its city by half. Put it in your best research city.</German>
+		<Italian>Only a Great Scientist can build it (the Great Scientist is used up); it raises research in its city by half. Put it in your best research city.</Italian>
+		<Spanish>Only a Great Scientist can build it (the Great Scientist is used up); it raises research in its city by half. Put it in your best research city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AIRPORT_STRATEGY</Tag>
+		<English>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</English>
+		<French>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</French>
+		<German>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</German>
+		<Italian>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</Italian>
+		<Spanish>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ANGKOR_WAT_STRATEGY</Tag>
+		<English>Cannot be built: it stands in Phnom-Penh. Every Morale Officer of its owner and team gives extra production until the owner learns Total Mobilization, which makes it obsolete.</English>
+		<French>Cannot be built: it stands in Phnom-Penh. Every Morale Officer of its owner and team gives extra production until the owner learns Total Mobilization, which makes it obsolete.</French>
+		<German>Cannot be built: it stands in Phnom-Penh. Every Morale Officer of its owner and team gives extra production until the owner learns Total Mobilization, which makes it obsolete.</German>
+		<Italian>Cannot be built: it stands in Phnom-Penh. Every Morale Officer of its owner and team gives extra production until the owner learns Total Mobilization, which makes it obsolete.</Italian>
+		<Spanish>Cannot be built: it stands in Phnom-Penh. Every Morale Officer of its owner and team gives extra production until the owner learns Total Mobilization, which makes it obsolete.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BANK_STRATEGY</Tag>
+		<English>A big gold boost for rich cities; enough Banks open Wall Street. The Commonwealth builds the Stock Exchange instead.</English>
+		<French>A big gold boost for rich cities; enough Banks open Wall Street. The Commonwealth builds the Stock Exchange instead.</French>
+		<German>A big gold boost for rich cities; enough Banks open Wall Street. The Commonwealth builds the Stock Exchange instead.</German>
+		<Italian>A big gold boost for rich cities; enough Banks open Wall Street. The Commonwealth builds the Stock Exchange instead.</Italian>
+		<Spanish>A big gold boost for rich cities; enough Banks open Wall Street. The Commonwealth builds the Stock Exchange instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Tag>
+		<English>New land units start with enough experience for a promotion. Both Chinas build Training Grounds instead, which have no city size limit and also train land units faster.</English>
+		<French>New land units start with enough experience for a promotion. Both Chinas build Training Grounds instead, which have no city size limit and also train land units faster.</French>
+		<German>New land units start with enough experience for a promotion. Both Chinas build Training Grounds instead, which have no city size limit and also train land units faster.</German>
+		<Italian>New land units start with enough experience for a promotion. Both Chinas build Training Grounds instead, which have no city size limit and also train land units faster.</Italian>
+		<Spanish>New land units start with enough experience for a promotion. Both Chinas build Training Grounds instead, which have no city size limit and also train land units faster.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BROADCAST_TOWER_STRATEGY</Tag>
+		<English>Propaganda and culture: citizens grow happier as the espionage slider rises, Hit Singles add more, and the extra culture helps hold borders.</English>
+		<French>Propaganda and culture: citizens grow happier as the espionage slider rises, Hit Singles add more, and the extra culture helps hold borders.</French>
+		<German>Propaganda and culture: citizens grow happier as the espionage slider rises, Hit Singles add more, and the extra culture helps hold borders.</German>
+		<Italian>Propaganda and culture: citizens grow happier as the espionage slider rises, Hit Singles add more, and the extra culture helps hold borders.</Italian>
+		<Spanish>Propaganda and culture: citizens grow happier as the espionage slider rises, Hit Singles add more, and the extra culture helps hold borders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BUNKER_STRATEGY</Tag>
+		<English>Troops in a city with a Bunker cannot be killed by bombardment or air strikes, however hard they are hit. Needs Fortifications; never captured or sabotaged; any worker can be used up to build it at once.</English>
+		<French>Troops in a city with a Bunker cannot be killed by bombardment or air strikes, however hard they are hit. Needs Fortifications; never captured or sabotaged; any worker can be used up to build it at once.</French>
+		<German>Troops in a city with a Bunker cannot be killed by bombardment or air strikes, however hard they are hit. Needs Fortifications; never captured or sabotaged; any worker can be used up to build it at once.</German>
+		<Italian>Troops in a city with a Bunker cannot be killed by bombardment or air strikes, however hard they are hit. Needs Fortifications; never captured or sabotaged; any worker can be used up to build it at once.</Italian>
+		<Spanish>Troops in a city with a Bunker cannot be killed by bombardment or air strikes, however hard they are hit. Needs Fortifications; never captured or sabotaged; any worker can be used up to build it at once.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COAL_PLANT_STRATEGY</Tag>
+		<English>Powers the city's Factory for extra production, but only with Coal, and the dirty power costs health.</English>
+		<French>Powers the city's Factory for extra production, but only with Coal, and the dirty power costs health.</French>
+		<German>Powers the city's Factory for extra production, but only with Coal, and the dirty power costs health.</German>
+		<Italian>Powers the city's Factory for extra production, but only with Coal, and the dirty power costs health.</Italian>
+		<Spanish>Powers the city's Factory for extra production, but only with Coal, and the dirty power costs health.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COLOSSEUM_STRATEGY</Tag>
+		<English>Happiness for any city, and a little more as the espionage slider rises: a steady answer to war weariness.</English>
+		<French>Happiness for any city, and a little more as the espionage slider rises: a steady answer to war weariness.</French>
+		<German>Happiness for any city, and a little more as the espionage slider rises: a steady answer to war weariness.</German>
+		<Italian>Happiness for any city, and a little more as the espionage slider rises: a steady answer to war weariness.</Italian>
+		<Spanish>Happiness for any city, and a little more as the espionage slider rises: a steady answer to war weariness.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COURTHOUSE_STRATEGY</Tag>
+		<English>Halves the city's maintenance; most useful in distant or newly captured cities far from the capital.</English>
+		<French>Halves the city's maintenance; most useful in distant or newly captured cities far from the capital.</French>
+		<German>Halves the city's maintenance; most useful in distant or newly captured cities far from the capital.</German>
+		<Italian>Halves the city's maintenance; most useful in distant or newly captured cities far from the capital.</Italian>
+		<Spanish>Halves the city's maintenance; most useful in distant or newly captured cities far from the capital.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CUSTOM_HOUSE_STRATEGY</Tag>
+		<English>Raises income from trade routes with foreign cities; worth it in ports that trade with allies.</English>
+		<French>Raises income from trade routes with foreign cities; worth it in ports that trade with allies.</French>
+		<German>Raises income from trade routes with foreign cities; worth it in ports that trade with allies.</German>
+		<Italian>Raises income from trade routes with foreign cities; worth it in ports that trade with allies.</Italian>
+		<Spanish>Raises income from trade routes with foreign cities; worth it in ports that trade with allies.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DRYDOCK_STRATEGY</Tag>
+		<English>Needed to build destroyers, cruisers, submarines and light carriers, and new ships start with a promotion. A Shipyard, for battleships and fleet carriers, needs one in the city.</English>
+		<French>Needed to build destroyers, cruisers, submarines and light carriers, and new ships start with a promotion. A Shipyard, for battleships and fleet carriers, needs one in the city.</French>
+		<German>Needed to build destroyers, cruisers, submarines and light carriers, and new ships start with a promotion. A Shipyard, for battleships and fleet carriers, needs one in the city.</German>
+		<Italian>Needed to build destroyers, cruisers, submarines and light carriers, and new ships start with a promotion. A Shipyard, for battleships and fleet carriers, needs one in the city.</Italian>
+		<Spanish>Needed to build destroyers, cruisers, submarines and light carriers, and new ships start with a promotion. A Shipyard, for battleships and fleet carriers, needs one in the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ENGLISH_STOCK_EXCHANGE_STRATEGY</Tag>
+		<English>Commonwealth only, in place of the Bank: a bigger gold bonus.</English>
+		<French>Commonwealth only, in place of the Bank: a bigger gold bonus.</French>
+		<German>Commonwealth only, in place of the Bank: a bigger gold bonus.</German>
+		<Italian>Commonwealth only, in place of the Bank: a bigger gold bonus.</Italian>
+		<Spanish>Commonwealth only, in place of the Bank: a bigger gold bonus.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FACTORY_STRATEGY</Tag>
+		<English>Needed for tanks and for an Aircraft Plant or power plant in the city; power raises its production bonus. America builds the Manufacturing Plant instead (American tanks need it), with more Engineer slots. A target for Strategic Airbomb.</English>
+		<French>Needed for tanks and for an Aircraft Plant or power plant in the city; power raises its production bonus. America builds the Manufacturing Plant instead (American tanks need it), with more Engineer slots. A target for Strategic Airbomb.</French>
+		<German>Needed for tanks and for an Aircraft Plant or power plant in the city; power raises its production bonus. America builds the Manufacturing Plant instead (American tanks need it), with more Engineer slots. A target for Strategic Airbomb.</German>
+		<Italian>Needed for tanks and for an Aircraft Plant or power plant in the city; power raises its production bonus. America builds the Manufacturing Plant instead (American tanks need it), with more Engineer slots. A target for Strategic Airbomb.</Italian>
+		<Spanish>Needed for tanks and for an Aircraft Plant or power plant in the city; power raises its production bonus. America builds the Manufacturing Plant instead (American tanks need it), with more Engineer slots. A target for Strategic Airbomb.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GRANARY_STRATEGY</Tag>
+		<English>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</English>
+		<French>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</French>
+		<German>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</German>
+		<Italian>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</Italian>
+		<Spanish>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GROCER_STRATEGY</Tag>
+		<English>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</English>
+		<French>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</French>
+		<German>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</German>
+		<Italian>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</Italian>
+		<Spanish>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HARBOR_STRATEGY</Tag>
+		<English>Speeds up ship building and adds trade route income and health from seafood. Any worker can be used up to build it at once.</English>
+		<French>Speeds up ship building and adds trade route income and health from seafood. Any worker can be used up to build it at once.</French>
+		<German>Speeds up ship building and adds trade route income and health from seafood. Any worker can be used up to build it at once.</German>
+		<Italian>Speeds up ship building and adds trade route income and health from seafood. Any worker can be used up to build it at once.</Italian>
+		<Spanish>Speeds up ship building and adds trade route income and health from seafood. Any worker can be used up to build it at once.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HEROIC_EPIC_STRATEGY</Tag>
+		<English>Speeds up military units in its city; build it where you train most of your army.</English>
+		<French>Speeds up military units in its city; build it where you train most of your army.</French>
+		<German>Speeds up military units in its city; build it where you train most of your army.</German>
+		<Italian>Speeds up military units in its city; build it where you train most of your army.</Italian>
+		<Spanish>Speeds up military units in its city; build it where you train most of your army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLLYWOOD_STRATEGY</Tag>
+		<English>Cannot be built: it stands in Los Angeles. It gives its owner Hit Movies (happiness in every city, more with a Cinema) to use or trade, and more culture in its city.</English>
+		<French>Cannot be built: it stands in Los Angeles. It gives its owner Hit Movies (happiness in every city, more with a Cinema) to use or trade, and more culture in its city.</French>
+		<German>Cannot be built: it stands in Los Angeles. It gives its owner Hit Movies (happiness in every city, more with a Cinema) to use or trade, and more culture in its city.</German>
+		<Italian>Cannot be built: it stands in Los Angeles. It gives its owner Hit Movies (happiness in every city, more with a Cinema) to use or trade, and more culture in its city.</Italian>
+		<Spanish>Cannot be built: it stands in Los Angeles. It gives its owner Hit Movies (happiness in every city, more with a Cinema) to use or trade, and more culture in its city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOSPITAL_STRATEGY</Tag>
+		<English>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</English>
+		<French>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</French>
+		<German>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</German>
+		<Italian>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</Italian>
+		<Spanish>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HYDRO_PLANT_STRATEGY</Tag>
+		<English>Clean power for the city's Factory, with no health cost; only river cities can build it.</English>
+		<French>Clean power for the city's Factory, with no health cost; only river cities can build it.</French>
+		<German>Clean power for the city's Factory, with no health cost; only river cities can build it.</German>
+		<Italian>Clean power for the city's Factory, with no health cost; only river cities can build it.</Italian>
+		<Spanish>Clean power for the city's Factory, with no health cost; only river cities can build it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_INDIAN_MAUSOLEUM_STRATEGY</Tag>
+		<English>India only, in place of the POW Barracks: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</English>
+		<French>India only, in place of the POW Barracks: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</French>
+		<German>India only, in place of the POW Barracks: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</German>
+		<Italian>India only, in place of the POW Barracks: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</Italian>
+		<Spanish>India only, in place of the POW Barracks: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_INTELLIGENCE_AGENCY_STRATEGY</Tag>
+		<English>Needed to train Spies. It adds espionage for spy missions and Spy slots; enough of them open the Signals Intelligence Center.</English>
+		<French>Needed to train Spies. It adds espionage for spy missions and Spy slots; enough of them open the Signals Intelligence Center.</French>
+		<German>Needed to train Spies. It adds espionage for spy missions and Spy slots; enough of them open the Signals Intelligence Center.</German>
+		<Italian>Needed to train Spies. It adds espionage for spy missions and Spy slots; enough of them open the Signals Intelligence Center.</Italian>
+		<Spanish>Needed to train Spies. It adds espionage for spy missions and Spy slots; enough of them open the Signals Intelligence Center.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_IRONWORKS_STRATEGY</Tag>
+		<English>A big production boost in its city when it has Coal and Iron, plus Engineer slots; build it in your main industrial city.</English>
+		<French>A big production boost in its city when it has Coal and Iron, plus Engineer slots; build it in your main industrial city.</French>
+		<German>A big production boost in its city when it has Coal and Iron, plus Engineer slots; build it in your main industrial city.</German>
+		<Italian>A big production boost in its city when it has Coal and Iron, plus Engineer slots; build it in your main industrial city.</Italian>
+		<Spanish>A big production boost in its city when it has Coal and Iron, plus Engineer slots; build it in your main industrial city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_JAPANESE_SHALE_PLANT_STRATEGY</Tag>
+		<English>Japan only, in place of the Coal Plant: powers the city's Factory without needing Coal and adds a little production, but the dirty power costs health.</English>
+		<French>Japan only, in place of the Coal Plant: powers the city's Factory without needing Coal and adds a little production, but the dirty power costs health.</French>
+		<German>Japan only, in place of the Coal Plant: powers the city's Factory without needing Coal and adds a little production, but the dirty power costs health.</German>
+		<Italian>Japan only, in place of the Coal Plant: powers the city's Factory without needing Coal and adds a little production, but the dirty power costs health.</Italian>
+		<Spanish>Japan only, in place of the Coal Plant: powers the city's Factory without needing Coal and adds a little production, but the dirty power costs health.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KHMER_BARAY_STRATEGY</Tag>
+		<English>Thailand only, in place of the Sewer System: the same health from a smaller city size, plus extra food.</English>
+		<French>Thailand only, in place of the Sewer System: the same health from a smaller city size, plus extra food.</French>
+		<German>Thailand only, in place of the Sewer System: the same health from a smaller city size, plus extra food.</German>
+		<Italian>Thailand only, in place of the Sewer System: the same health from a smaller city size, plus extra food.</Italian>
+		<Spanish>Thailand only, in place of the Sewer System: the same health from a smaller city size, plus extra food.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KREMLIN_STRATEGY</Tag>
+		<English>Cannot be built: it stands in Omsk. It doubles research and espionage there and adds a large espionage income.</English>
+		<French>Cannot be built: it stands in Omsk. It doubles research and espionage there and adds a large espionage income.</French>
+		<German>Cannot be built: it stands in Omsk. It doubles research and espionage there and adds a large espionage income.</German>
+		<Italian>Cannot be built: it stands in Omsk. It doubles research and espionage there and adds a large espionage income.</Italian>
+		<Spanish>Cannot be built: it stands in Omsk. It doubles research and espionage there and adds a large espionage income.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LEVEE_STRATEGY</Tag>
+		<English>Extra production from the city's river tiles; only river cities can build it.</English>
+		<French>Extra production from the city's river tiles; only river cities can build it.</French>
+		<German>Extra production from the city's river tiles; only river cities can build it.</German>
+		<Italian>Extra production from the city's river tiles; only river cities can build it.</Italian>
+		<Spanish>Extra production from the city's river tiles; only river cities can build it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LIBRARY_STRATEGY</Tag>
+		<English>The basic research building, with Scientist slots; a University needs one. Lost when the city is captured.</English>
+		<French>The basic research building, with Scientist slots; a University needs one. Lost when the city is captured.</French>
+		<German>The basic research building, with Scientist slots; a University needs one. Lost when the city is captured.</German>
+		<Italian>The basic research building, with Scientist slots; a University needs one. Lost when the city is captured.</Italian>
+		<Spanish>The basic research building, with Scientist slots; a University needs one. Lost when the city is captured.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LIGHTHOUSE_STRATEGY</Tag>
+		<English>More food from the city's sea tiles; best in coastal cities with little farmland.</English>
+		<French>More food from the city's sea tiles; best in coastal cities with little farmland.</French>
+		<German>More food from the city's sea tiles; best in coastal cities with little farmland.</German>
+		<Italian>More food from the city's sea tiles; best in coastal cities with little farmland.</Italian>
+		<Spanish>More food from the city's sea tiles; best in coastal cities with little farmland.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MARKET_STRATEGY</Tag>
+		<English>More gold and Merchant slots, and fur, ivory, silk, whales and dye give extra happiness with it.</English>
+		<French>More gold and Merchant slots, and fur, ivory, silk, whales and dye give extra happiness with it.</French>
+		<German>More gold and Merchant slots, and fur, ivory, silk, whales and dye give extra happiness with it.</German>
+		<Italian>More gold and Merchant slots, and fur, ivory, silk, whales and dye give extra happiness with it.</Italian>
+		<Spanish>More gold and Merchant slots, and fur, ivory, silk, whales and dye give extra happiness with it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MONUMENT_STRATEGY</Tag>
+		<English>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</English>
+		<French>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</French>
+		<German>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</German>
+		<Italian>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</Italian>
+		<Spanish>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MT_RUSHMORE_STRATEGY</Tag>
+		<English>Cuts war weariness in every city of its owner, which matters more the longer the war lasts.</English>
+		<French>Cuts war weariness in every city of its owner, which matters more the longer the war lasts.</French>
+		<German>Cuts war weariness in every city of its owner, which matters more the longer the war lasts.</German>
+		<Italian>Cuts war weariness in every city of its owner, which matters more the longer the war lasts.</Italian>
+		<Spanish>Cuts war weariness in every city of its owner, which matters more the longer the war lasts.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NATIONAL_SECURITY_STRATEGY</Tag>
+		<English>Strong protection against enemy spies for a big city, plus espionage and Spy slots.</English>
+		<French>Strong protection against enemy spies for a big city, plus espionage and Spy slots.</French>
+		<German>Strong protection against enemy spies for a big city, plus espionage and Spy slots.</German>
+		<Italian>Strong protection against enemy spies for a big city, plus espionage and Spy slots.</Italian>
+		<Spanish>Strong protection against enemy spies for a big city, plus espionage and Spy slots.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NETHERLANDS_DIKE_STRATEGY</Tag>
+		<English>Dutch East Indies only, in place of the Levee: extra production from both river and sea tiles, and a coastal city can build it too.</English>
+		<French>Dutch East Indies only, in place of the Levee: extra production from both river and sea tiles, and a coastal city can build it too.</French>
+		<German>Dutch East Indies only, in place of the Levee: extra production from both river and sea tiles, and a coastal city can build it too.</German>
+		<Italian>Dutch East Indies only, in place of the Levee: extra production from both river and sea tiles, and a coastal city can build it too.</Italian>
+		<Spanish>Dutch East Indies only, in place of the Levee: extra production from both river and sea tiles, and a coastal city can build it too.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OBSERVATORY_STRATEGY</Tag>
+		<English>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</English>
+		<French>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</French>
+		<German>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</German>
+		<Italian>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</Italian>
+		<Spanish>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY</Tag>
+		<English>Doubles research in its city; build it in your best research city.</English>
+		<French>Doubles research in its city; build it in your best research city.</French>
+		<German>Doubles research in its city; build it in your best research city.</German>
+		<Italian>Doubles research in its city; build it in your best research city.</Italian>
+		<Spanish>Doubles research in its city; build it in your best research city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PALACE_STRATEGY</Tag>
+		<English>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</English>
+		<French>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</French>
+		<German>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</German>
+		<Italian>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</Italian>
+		<Spanish>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PUBLIC_TRANSPORTATION_STRATEGY</Tag>
+		<English>Health for big industrial cities, with a little more where the city has Oil.</English>
+		<French>Health for big industrial cities, with a little more where the city has Oil.</French>
+		<German>Health for big industrial cities, with a little more where the city has Oil.</German>
+		<Italian>Health for big industrial cities, with a little more where the city has Oil.</Italian>
+		<Spanish>Health for big industrial cities, with a little more where the city has Oil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RED_CROSS_STRATEGY</Tag>
+		<English>Units trained in its city start with the Medic I promotion where they can take it, so troops sharing their tile heal faster.</English>
+		<French>Units trained in its city start with the Medic I promotion where they can take it, so troops sharing their tile heal faster.</French>
+		<German>Units trained in its city start with the Medic I promotion where they can take it, so troops sharing their tile heal faster.</German>
+		<Italian>Units trained in its city start with the Medic I promotion where they can take it, so troops sharing their tile heal faster.</Italian>
+		<Spanish>Units trained in its city start with the Medic I promotion where they can take it, so troops sharing their tile heal faster.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SHWEDAGON_PAYA_STRATEGY</Tag>
+		<English>Cannot be built: it stands in Rangoon. Every city of its owner and team on that continent gets an extra happy face.</English>
+		<French>Cannot be built: it stands in Rangoon. Every city of its owner and team on that continent gets an extra happy face.</French>
+		<German>Cannot be built: it stands in Rangoon. Every city of its owner and team on that continent gets an extra happy face.</German>
+		<Italian>Cannot be built: it stands in Rangoon. Every city of its owner and team on that continent gets an extra happy face.</Italian>
+		<Spanish>Cannot be built: it stands in Rangoon. Every city of its owner and team on that continent gets an extra happy face.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SUPERMARKET_STRATEGY</Tag>
+		<English>Extra food, and cattle, deer, pigs and sheep give health with it; for larger cities that already have a Grocer.</English>
+		<French>Extra food, and cattle, deer, pigs and sheep give health with it; for larger cities that already have a Grocer.</French>
+		<German>Extra food, and cattle, deer, pigs and sheep give health with it; for larger cities that already have a Grocer.</German>
+		<Italian>Extra food, and cattle, deer, pigs and sheep give health with it; for larger cities that already have a Grocer.</Italian>
+		<Spanish>Extra food, and cattle, deer, pigs and sheep give health with it; for larger cities that already have a Grocer.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TAJ_MAHAL_STRATEGY</Tag>
+		<English>Cannot be built: it stands in Delhi. It works as a second Palace, cutting distance maintenance in the cities around it, and changes hands with the city.</English>
+		<French>Cannot be built: it stands in Delhi. It works as a second Palace, cutting distance maintenance in the cities around it, and changes hands with the city.</French>
+		<German>Cannot be built: it stands in Delhi. It works as a second Palace, cutting distance maintenance in the cities around it, and changes hands with the city.</German>
+		<Italian>Cannot be built: it stands in Delhi. It works as a second Palace, cutting distance maintenance in the cities around it, and changes hands with the city.</Italian>
+		<Spanish>Cannot be built: it stands in Delhi. It works as a second Palace, cutting distance maintenance in the cities around it, and changes hands with the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_UNIVERSITY_STRATEGY</Tag>
+		<English>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</English>
+		<French>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</French>
+		<German>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</German>
+		<Italian>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</Italian>
+		<Spanish>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WALL_STREET_STRATEGY</Tag>
+		<English>Doubles gold in its city; build it in your richest city.</English>
+		<French>Doubles gold in its city; build it in your richest city.</French>
+		<German>Doubles gold in its city; build it in your richest city.</German>
+		<Italian>Doubles gold in its city; build it in your richest city.</Italian>
+		<Spanish>Doubles gold in its city; build it in your richest city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WEST_POINT_STRATEGY</Tag>
+		<English>All units trained in its city start with extra experience; build it in the city that trains your army.</English>
+		<French>All units trained in its city start with extra experience; build it in the city that trains your army.</French>
+		<German>All units trained in its city start with extra experience; build it in the city that trains your army.</German>
+		<Italian>All units trained in its city start with extra experience; build it in the city that trains your army.</Italian>
+		<Spanish>All units trained in its city start with extra experience; build it in the city that trains your army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_CENTRAL_BUREAU_STRATEGY</Tag>
+		<English>Only a Great Spy can build it (the Great Spy is used up); it doubles espionage in its city.</English>
+		<French>Only a Great Spy can build it (the Great Spy is used up); it doubles espionage in its city.</French>
+		<German>Only a Great Spy can build it (the Great Spy is used up); it doubles espionage in its city.</German>
+		<Italian>Only a Great Spy can build it (the Great Spy is used up); it doubles espionage in its city.</Italian>
+		<Spanish>Only a Great Spy can build it (the Great Spy is used up); it doubles espionage in its city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Tag>
+		<English>Cannot be built: each company's headquarters is already on the map. Its owner earns gold from every city in the world that has the company, and it changes hands with the city.</English>
+		<French>Cannot be built: each company's headquarters is already on the map. Its owner earns gold from every city in the world that has the company, and it changes hands with the city.</French>
+		<German>Cannot be built: each company's headquarters is already on the map. Its owner earns gold from every city in the world that has the company, and it changes hands with the city.</German>
+		<Italian>Cannot be built: each company's headquarters is already on the map. Its owner earns gold from every city in the world that has the company, and it changes hands with the city.</Italian>
+		<Spanish>Cannot be built: each company's headquarters is already on the map. Its owner earns gold from every city in the world that has the company, and it changes hands with the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_FORTIFICATIONS_STRATEGY</Tag>
+		<English>Bombardment can never strip more than half of its defense, and troops inside can be finished off only by planes, not by shells. Tanks, artillery, ships and planes ignore it in combat. Never captured or sabotaged; any worker can be used up to build it at once.</English>
+		<French>Bombardment can never strip more than half of its defense, and troops inside can be finished off only by planes, not by shells. Tanks, artillery, ships and planes ignore it in combat. Never captured or sabotaged; any worker can be used up to build it at once.</French>
+		<German>Bombardment can never strip more than half of its defense, and troops inside can be finished off only by planes, not by shells. Tanks, artillery, ships and planes ignore it in combat. Never captured or sabotaged; any worker can be used up to build it at once.</German>
+		<Italian>Bombardment can never strip more than half of its defense, and troops inside can be finished off only by planes, not by shells. Tanks, artillery, ships and planes ignore it in combat. Never captured or sabotaged; any worker can be used up to build it at once.</Italian>
+		<Spanish>Bombardment can never strip more than half of its defense, and troops inside can be finished off only by planes, not by shells. Tanks, artillery, ships and planes ignore it in combat. Never captured or sabotaged; any worker can be used up to build it at once.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_NUCLEAR_REACTOR_STRATEGY</Tag>
+		<English>Gives its owner Nuclear Fuel, which Atomic Bombs need and which speeds up the Atomic Bomb Test. India, Thailand and French Indochina cannot build it.</English>
+		<French>Gives its owner Nuclear Fuel, which Atomic Bombs need and which speeds up the Atomic Bomb Test. India, Thailand and French Indochina cannot build it.</French>
+		<German>Gives its owner Nuclear Fuel, which Atomic Bombs need and which speeds up the Atomic Bomb Test. India, Thailand and French Indochina cannot build it.</German>
+		<Italian>Gives its owner Nuclear Fuel, which Atomic Bombs need and which speeds up the Atomic Bomb Test. India, Thailand and French Indochina cannot build it.</Italian>
+		<Spanish>Gives its owner Nuclear Fuel, which Atomic Bombs need and which speeds up the Atomic Bomb Test. India, Thailand and French Indochina cannot build it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_SEWER_SYSTEM_STRATEGY</Tag>
+		<English>Health for big cities, worth it once Factories, power plants and Oil start making citizens sick. Thailand builds the Baray instead.</English>
+		<French>Health for big cities, worth it once Factories, power plants and Oil start making citizens sick. Thailand builds the Baray instead.</French>
+		<German>Health for big cities, worth it once Factories, power plants and Oil start making citizens sick. Thailand builds the Baray instead.</German>
+		<Italian>Health for big cities, worth it once Factories, power plants and Oil start making citizens sick. Thailand builds the Baray instead.</Italian>
+		<Spanish>Health for big cities, worth it once Factories, power plants and Oil start making citizens sick. Thailand builds the Baray instead.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_SHIPYARD_STRATEGY</Tag>
+		<English>Needed to build battleships and fleet carriers. It needs a Drydock in the city and enough Drydocks across your nation for each Shipyard. A target for Strategic Airbomb.</English>
+		<French>Needed to build battleships and fleet carriers. It needs a Drydock in the city and enough Drydocks across your nation for each Shipyard. A target for Strategic Airbomb.</French>
+		<German>Needed to build battleships and fleet carriers. It needs a Drydock in the city and enough Drydocks across your nation for each Shipyard. A target for Strategic Airbomb.</German>
+		<Italian>Needed to build battleships and fleet carriers. It needs a Drydock in the city and enough Drydocks across your nation for each Shipyard. A target for Strategic Airbomb.</Italian>
+		<Spanish>Needed to build battleships and fleet carriers. It needs a Drydock in the city and enough Drydocks across your nation for each Shipyard. A target for Strategic Airbomb.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_SIGNALS_INTELLIGENCE_STRATEGY</Tag>
+		<English>Your nation's codebreaking center: a large espionage income for spy missions, extra protection against enemy spies and a free Spy specialist.</English>
+		<French>Your nation's codebreaking center: a large espionage income for spy missions, extra protection against enemy spies and a free Spy specialist.</French>
+		<German>Your nation's codebreaking center: a large espionage income for spy missions, extra protection against enemy spies and a free Spy specialist.</German>
+		<Italian>Your nation's codebreaking center: a large espionage income for spy missions, extra protection against enemy spies and a free Spy specialist.</Italian>
+		<Spanish>Your nation's codebreaking center: a large espionage income for spy missions, extra protection against enemy spies and a free Spy specialist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_SYNTHETIC_OIL_PLANT_STRATEGY</Tag>
+		<English>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</English>
+		<French>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</French>
+		<German>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</German>
+		<Italian>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</Italian>
+		<Spanish>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BARBARISM_STRATEGY</Tag>
+		<English>Turns city population into instant troops; Japan drafts one more a turn with Divine Wind, and every draft angers the city for a while.</English>
+		<French>Turns city population into instant troops; Japan drafts one more a turn with Divine Wind, and every draft angers the city for a while.</French>
+		<German>Turns city population into instant troops; Japan drafts one more a turn with Divine Wind, and every draft angers the city for a while.</German>
+		<Italian>Turns city population into instant troops; Japan drafts one more a turn with Divine Wind, and every draft angers the city for a while.</Italian>
+		<Spanish>Turns city population into instant troops; Japan drafts one more a turn with Divine Wind, and every draft angers the city for a while.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BUREAUCRACY_STRATEGY</Tag>
+		<English>Professional army: every new unit gets extra experience and some units are supported free, at high upkeep and with no drafting.</English>
+		<French>Professional army: every new unit gets extra experience and some units are supported free, at high upkeep and with no drafting.</French>
+		<German>Professional army: every new unit gets extra experience and some units are supported free, at high upkeep and with no drafting.</German>
+		<Italian>Professional army: every new unit gets extra experience and some units are supported free, at high upkeep and with no drafting.</Italian>
+		<Spanish>Professional army: every new unit gets extra experience and some units are supported free, at high upkeep and with no drafting.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_STRATEGY</Tag>
+		<English>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</English>
+		<French>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</French>
+		<German>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</German>
+		<Italian>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</Italian>
+		<Spanish>Peacetime economy at low upkeep: your largest cities stay content and every specialist gives extra research.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Tag>
+		<English>Cheap to run: corporations cost half as much and each city gets an extra trade route.</English>
+		<French>Cheap to run: corporations cost half as much and each city gets an extra trade route.</French>
+		<German>Cheap to run: corporations cost half as much and each city gets an extra trade route.</German>
+		<Italian>Cheap to run: corporations cost half as much and each city gets an extra trade route.</Italian>
+		<Spanish>Cheap to run: corporations cost half as much and each city gets an extra trade route.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HEREDITARY_RULE_STRATEGY</Tag>
+		<English>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</English>
+		<French>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</French>
+		<German>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</German>
+		<Italian>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</Italian>
+		<Spanish>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MERCANTILISM_STRATEGY</Tag>
+		<English>Neutral nations only: Cottages and Hamlets give +1 production.</English>
+		<French>Neutral nations only: Cottages and Hamlets give +1 production.</French>
+		<German>Neutral nations only: Cottages and Hamlets give +1 production.</German>
+		<Italian>Neutral nations only: Cottages and Hamlets give +1 production.</Italian>
+		<Spanish>Neutral nations only: Cottages and Hamlets give +1 production.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MOBILIZATION_STRATEGY</Tag>
+		<English>War economy: military units are built faster and war weariness falls, at high upkeep.</English>
+		<French>War economy: military units are built faster and war weariness falls, at high upkeep.</French>
+		<German>War economy: military units are built faster and war weariness falls, at high upkeep.</German>
+		<Italian>War economy: military units are built faster and war weariness falls, at high upkeep.</Italian>
+		<Spanish>War economy: military units are built faster and war weariness falls, at high upkeep.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ORGANIZED_RELIGION_STRATEGY</Tag>
+		<English>More units supported free and an extra trade route in every city, at high upkeep.</English>
+		<French>More units supported free and an extra trade route in every city, at high upkeep.</French>
+		<German>More units supported free and an extra trade route in every city, at high upkeep.</German>
+		<Italian>More units supported free and an extra trade route in every city, at high upkeep.</Italian>
+		<Spanish>More units supported free and an extra trade route in every city, at high upkeep.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PAGANISM_STRATEGY</Tag>
+		<English>Neutral nations only: your largest cities stay content, but war weariness doubles.</English>
+		<French>Neutral nations only: your largest cities stay content, but war weariness doubles.</French>
+		<German>Neutral nations only: your largest cities stay content, but war weariness doubles.</German>
+		<Italian>Neutral nations only: your largest cities stay content, but war weariness doubles.</Italian>
+		<Spanish>Neutral nations only: your largest cities stay content, but war weariness doubles.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_STRATEGY</Tag>
+		<English>Communist nations only: no city upkeep for distance or number of cities, better Workshops and Watermills and War Requisition, but corporations do nothing.</English>
+		<French>Communist nations only: no city upkeep for distance or number of cities, better Workshops and Watermills and War Requisition, but corporations do nothing.</French>
+		<German>Communist nations only: no city upkeep for distance or number of cities, better Workshops and Watermills and War Requisition, but corporations do nothing.</German>
+		<Italian>Communist nations only: no city upkeep for distance or number of cities, better Workshops and Watermills and War Requisition, but corporations do nothing.</Italian>
+		<Spanish>Communist nations only: no city upkeep for distance or number of cities, better Workshops and Watermills and War Requisition, but corporations do nothing.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_THEOCRACY_STRATEGY</Tag>
+		<English>Japan only, after Divine Wind: faster Great Generals, cheaper army support and less war weariness, and Fukkaku Garrisons need it to build Tunnel Complexes.</English>
+		<French>Japan only, after Divine Wind: faster Great Generals, cheaper army support and less war weariness, and Fukkaku Garrisons need it to build Tunnel Complexes.</French>
+		<German>Japan only, after Divine Wind: faster Great Generals, cheaper army support and less war weariness, and Fukkaku Garrisons need it to build Tunnel Complexes.</German>
+		<Italian>Japan only, after Divine Wind: faster Great Generals, cheaper army support and less war weariness, and Fukkaku Garrisons need it to build Tunnel Complexes.</Italian>
+		<Spanish>Japan only, after Divine Wind: faster Great Generals, cheaper army support and less war weariness, and Fukkaku Garrisons need it to build Tunnel Complexes.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_UNIVERSAL_SUFFRAGE_STRATEGY</Tag>
+		<English>Allied government: buy production with gold, and Towns give +1 production.</English>
+		<French>Allied government: buy production with gold, and Towns give +1 production.</French>
+		<German>Allied government: buy production with gold, and Towns give +1 production.</German>
+		<Italian>Allied government: buy production with gold, and Towns give +1 production.</Italian>
+		<Spanish>Allied government: buy production with gold, and Towns give +1 production.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VASSALAGE_STRATEGY</Tag>
+		<English>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</English>
+		<French>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</French>
+		<German>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</German>
+		<Italian>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</Italian>
+		<Spanish>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_CULTURE_STRATEGY</Tag>
+		<English>Turns the city's production into culture, which raises its defense, pushes its borders and helps a captured city reach the culture share it needs before it can draft.</English>
+		<French>Turns the city's production into culture, which raises its defense, pushes its borders and helps a captured city reach the culture share it needs before it can draft.</French>
+		<German>Turns the city's production into culture, which raises its defense, pushes its borders and helps a captured city reach the culture share it needs before it can draft.</German>
+		<Italian>Turns the city's production into culture, which raises its defense, pushes its borders and helps a captured city reach the culture share it needs before it can draft.</Italian>
+		<Spanish>Turns the city's production into culture, which raises its defense, pushes its borders and helps a captured city reach the culture share it needs before it can draft.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_RESEARCH_STRATEGY</Tag>
+		<English>Turns the city's production into research when nothing useful is left to build.</English>
+		<French>Turns the city's production into research when nothing useful is left to build.</French>
+		<German>Turns the city's production into research when nothing useful is left to build.</German>
+		<Italian>Turns the city's production into research when nothing useful is left to build.</Italian>
+		<Spanish>Turns the city's production into research when nothing useful is left to build.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_WEALTH_STRATEGY</Tag>
+		<English>Turns the city's production into gold when nothing useful is left to build; gold pays for upgrades and, under Democracy, rushes production elsewhere.</English>
+		<French>Turns the city's production into gold when nothing useful is left to build; gold pays for upgrades and, under Democracy, rushes production elsewhere.</French>
+		<German>Turns the city's production into gold when nothing useful is left to build; gold pays for upgrades and, under Democracy, rushes production elsewhere.</German>
+		<Italian>Turns the city's production into gold when nothing useful is left to build; gold pays for upgrades and, under Democracy, rushes production elsewhere.</Italian>
+		<Spanish>Turns the city's production into gold when nothing useful is left to build; gold pays for upgrades and, under Democracy, rushes production elsewhere.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_HULL_CONSTRUCTION_STRATEGY</Tag>
+		<English>The last battleships of America and the Commonwealth and Japan's Unryu-class carriers; with Semi-Automatic Tank Guns also the Marines '45.</English>
+		<French>The last battleships of America and the Commonwealth and Japan's Unryu-class carriers; with Semi-Automatic Tank Guns also the Marines '45.</French>
+		<German>The last battleships of America and the Commonwealth and Japan's Unryu-class carriers; with Semi-Automatic Tank Guns also the Marines '45.</German>
+		<Italian>The last battleships of America and the Commonwealth and Japan's Unryu-class carriers; with Semi-Automatic Tank Guns also the Marines '45.</Italian>
+		<Spanish>The last battleships of America and the Commonwealth and Japan's Unryu-class carriers; with Semi-Automatic Tank Guns also the Marines '45.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_SONAR_TRACKING_STRATEGY</Tag>
+		<English>Destroyer II for every nation, a stronger escort that sees submarines and fights them at +50%. Leads to Commerce Raiding and Naval Artillery Radar.</English>
+		<French>Destroyer II for every nation, a stronger escort that sees submarines and fights them at +50%. Leads to Commerce Raiding and Naval Artillery Radar.</French>
+		<German>Destroyer II for every nation, a stronger escort that sees submarines and fights them at +50%. Leads to Commerce Raiding and Naval Artillery Radar.</German>
+		<Italian>Destroyer II for every nation, a stronger escort that sees submarines and fights them at +50%. Leads to Commerce Raiding and Naval Artillery Radar.</Italian>
+		<Spanish>Destroyer II for every nation, a stronger escort that sees submarines and fights them at +50%. Leads to Commerce Raiding and Naval Artillery Radar.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AIRBORNE_WARFARE_STRATEGY</Tag>
+		<English>Paratroopers '42, which drop from a friendly city onto ground behind the lines (at most 6 per nation); with Mechanized Wave, Paratroopers '45. Japan starts with it.</English>
+		<French>Paratroopers '42, which drop from a friendly city onto ground behind the lines (at most 6 per nation); with Mechanized Wave, Paratroopers '45. Japan starts with it.</French>
+		<German>Paratroopers '42, which drop from a friendly city onto ground behind the lines (at most 6 per nation); with Mechanized Wave, Paratroopers '45. Japan starts with it.</German>
+		<Italian>Paratroopers '42, which drop from a friendly city onto ground behind the lines (at most 6 per nation); with Mechanized Wave, Paratroopers '45. Japan starts with it.</Italian>
+		<Spanish>Paratroopers '42, which drop from a friendly city onto ground behind the lines (at most 6 per nation); with Mechanized Wave, Paratroopers '45. Japan starts with it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AIR_DROP_TANKS_STRATEGY</Tag>
+		<English>Fighter II for every nation and the Range I promotion (+1 air range) for planes.</English>
+		<French>Fighter II for every nation and the Range I promotion (+1 air range) for planes.</French>
+		<German>Fighter II for every nation and the Range I promotion (+1 air range) for planes.</German>
+		<Italian>Fighter II for every nation and the Range I promotion (+1 air range) for planes.</Italian>
+		<Spanish>Fighter II for every nation and the Range I promotion (+1 air range) for planes.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AMPHIBIOUS_OPERATIONS_STRATEGY</Tag>
+		<English>Marines '42 for beach landings, Japan's Yamato-class battleship and the Yawata Steel Works wonder, which raises production in every city of the team that builds it.</English>
+		<French>Marines '42 for beach landings, Japan's Yamato-class battleship and the Yawata Steel Works wonder, which raises production in every city of the team that builds it.</French>
+		<German>Marines '42 for beach landings, Japan's Yamato-class battleship and the Yawata Steel Works wonder, which raises production in every city of the team that builds it.</German>
+		<Italian>Marines '42 for beach landings, Japan's Yamato-class battleship and the Yawata Steel Works wonder, which raises production in every city of the team that builds it.</Italian>
+		<Spanish>Marines '42 for beach landings, Japan's Yamato-class battleship and the Yawata Steel Works wonder, which raises production in every city of the team that builds it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ASSAULT_RIFLES_STRATEGY</Tag>
+		<English>Infantry '43 for every nation; with Self-Propelled Artillery also the Garrison '44 and Motorized Infantry.</English>
+		<French>Infantry '43 for every nation; with Self-Propelled Artillery also the Garrison '44 and Motorized Infantry.</French>
+		<German>Infantry '43 for every nation; with Self-Propelled Artillery also the Garrison '44 and Motorized Infantry.</German>
+		<Italian>Infantry '43 for every nation; with Self-Propelled Artillery also the Garrison '44 and Motorized Infantry.</Italian>
+		<Spanish>Infantry '43 for every nation; with Self-Propelled Artillery also the Garrison '44 and Motorized Infantry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ATOMIC_BOMB_DESIGN_STRATEGY</Tag>
+		<English>Opens the Atomic Bomb Test; completing it gives your team, and only your team, the Atomic Bomb technology. It cannot be traded.</English>
+		<French>Opens the Atomic Bomb Test; completing it gives your team, and only your team, the Atomic Bomb technology. It cannot be traded.</French>
+		<German>Opens the Atomic Bomb Test; completing it gives your team, and only your team, the Atomic Bomb technology. It cannot be traded.</German>
+		<Italian>Opens the Atomic Bomb Test; completing it gives your team, and only your team, the Atomic Bomb technology. It cannot be traded.</Italian>
+		<Spanish>Opens the Atomic Bomb Test; completing it gives your team, and only your team, the Atomic Bomb technology. It cannot be traded.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ATOMIC_BOMB_STRATEGY</Tag>
+		<English>Cannot be researched: your team learns it when it completes the Atomic Bomb Test. With Strategic Bombing, the city with your Atomic Research Complex can then build Atomic Bombs, which need Nuclear Fuel.</English>
+		<French>Cannot be researched: your team learns it when it completes the Atomic Bomb Test. With Strategic Bombing, the city with your Atomic Research Complex can then build Atomic Bombs, which need Nuclear Fuel.</French>
+		<German>Cannot be researched: your team learns it when it completes the Atomic Bomb Test. With Strategic Bombing, the city with your Atomic Research Complex can then build Atomic Bombs, which need Nuclear Fuel.</German>
+		<Italian>Cannot be researched: your team learns it when it completes the Atomic Bomb Test. With Strategic Bombing, the city with your Atomic Research Complex can then build Atomic Bombs, which need Nuclear Fuel.</Italian>
+		<Spanish>Cannot be researched: your team learns it when it completes the Atomic Bomb Test. With Strategic Bombing, the city with your Atomic Research Complex can then build Atomic Bombs, which need Nuclear Fuel.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ATOMIC_RESEARCH_INITIATIVE_STRATEGY</Tag>
+		<English>First step to the bomb: opens the Atomic Research Complex, a large research boost and the only building where Atomic Bombs are built. It cannot be traded; the Allies, the USSR and India start with it.</English>
+		<French>First step to the bomb: opens the Atomic Research Complex, a large research boost and the only building where Atomic Bombs are built. It cannot be traded; the Allies, the USSR and India start with it.</French>
+		<German>First step to the bomb: opens the Atomic Research Complex, a large research boost and the only building where Atomic Bombs are built. It cannot be traded; the Allies, the USSR and India start with it.</German>
+		<Italian>First step to the bomb: opens the Atomic Research Complex, a large research boost and the only building where Atomic Bombs are built. It cannot be traded; the Allies, the USSR and India start with it.</Italian>
+		<Spanish>First step to the bomb: opens the Atomic Research Complex, a large research boost and the only building where Atomic Bombs are built. It cannot be traded; the Allies, the USSR and India start with it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CARRIER_WARFARE_STRATEGY</Tag>
+		<English>Carrier II fleet carriers and the Carrier Fighter I, for the nations that build carrier fleets. Japan starts with it; it leads to Amphibious Operations.</English>
+		<French>Carrier II fleet carriers and the Carrier Fighter I, for the nations that build carrier fleets. Japan starts with it; it leads to Amphibious Operations.</French>
+		<German>Carrier II fleet carriers and the Carrier Fighter I, for the nations that build carrier fleets. Japan starts with it; it leads to Amphibious Operations.</German>
+		<Italian>Carrier II fleet carriers and the Carrier Fighter I, for the nations that build carrier fleets. Japan starts with it; it leads to Amphibious Operations.</Italian>
+		<Spanish>Carrier II fleet carriers and the Carrier Fighter I, for the nations that build carrier fleets. Japan starts with it; it leads to Amphibious Operations.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_COMPUTERS_STRATEGY</Tag>
+		<English>Lets workers build Radar Stations, which claim their tile and report enemy ships and planes passing nearby, and gives ships the Radar promotion (+1 sight). The Allies, the USSR and India start with it.</English>
+		<French>Lets workers build Radar Stations, which claim their tile and report enemy ships and planes passing nearby, and gives ships the Radar promotion (+1 sight). The Allies, the USSR and India start with it.</French>
+		<German>Lets workers build Radar Stations, which claim their tile and report enemy ships and planes passing nearby, and gives ships the Radar promotion (+1 sight). The Allies, the USSR and India start with it.</German>
+		<Italian>Lets workers build Radar Stations, which claim their tile and report enemy ships and planes passing nearby, and gives ships the Radar promotion (+1 sight). The Allies, the USSR and India start with it.</Italian>
+		<Spanish>Lets workers build Radar Stations, which claim their tile and report enemy ships and planes passing nearby, and gives ships the Radar promotion (+1 sight). The Allies, the USSR and India start with it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CONSTRUCTION_STRATEGY</Tag>
+		<English>Every nation starts with it. It holds the scenario's basic rules: faster workers and roads, bridges, an extra trade route, and tech, map, gold and open-borders trading.</English>
+		<French>Every nation starts with it. It holds the scenario's basic rules: faster workers and roads, bridges, an extra trade route, and tech, map, gold and open-borders trading.</French>
+		<German>Every nation starts with it. It holds the scenario's basic rules: faster workers and roads, bridges, an extra trade route, and tech, map, gold and open-borders trading.</German>
+		<Italian>Every nation starts with it. It holds the scenario's basic rules: faster workers and roads, bridges, an extra trade route, and tech, map, gold and open-borders trading.</Italian>
+		<Spanish>Every nation starts with it. It holds the scenario's basic rules: faster workers and roads, bridges, an extra trade route, and tech, map, gold and open-borders trading.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CRYPTOGRAPHY_STRATEGY</Tag>
+		<English>Opens the Intercept Station and the Signals Intelligence Center, which produce espionage points for spying on your enemies and guarding against theirs. The Allies, the USSR and India start with it.</English>
+		<French>Opens the Intercept Station and the Signals Intelligence Center, which produce espionage points for spying on your enemies and guarding against theirs. The Allies, the USSR and India start with it.</French>
+		<German>Opens the Intercept Station and the Signals Intelligence Center, which produce espionage points for spying on your enemies and guarding against theirs. The Allies, the USSR and India start with it.</German>
+		<Italian>Opens the Intercept Station and the Signals Intelligence Center, which produce espionage points for spying on your enemies and guarding against theirs. The Allies, the USSR and India start with it.</Italian>
+		<Spanish>Opens the Intercept Station and the Signals Intelligence Center, which produce espionage points for spying on your enemies and guarding against theirs. The Allies, the USSR and India start with it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DEMOCRACY_STRATEGY</Tag>
+		<English>Cannot be researched or traded: the Allies and India start with it, Japan gets it if it surrenders and France once it breaks with Japan. It opens Democracy and America's Airship.</English>
+		<French>Cannot be researched or traded: the Allies and India start with it, Japan gets it if it surrenders and France once it breaks with Japan. It opens Democracy and America's Airship.</French>
+		<German>Cannot be researched or traded: the Allies and India start with it, Japan gets it if it surrenders and France once it breaks with Japan. It opens Democracy and America's Airship.</German>
+		<Italian>Cannot be researched or traded: the Allies and India start with it, Japan gets it if it surrenders and France once it breaks with Japan. It opens Democracy and America's Airship.</Italian>
+		<Spanish>Cannot be researched or traded: the Allies and India start with it, Japan gets it if it surrenders and France once it breaks with Japan. It opens Democracy and America's Airship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DIVINE_WIND_STRATEGY</Tag>
+		<English>Japan only; cannot be researched. Events grant it when Japan loses Saipan, Iwo Jima, Okinawa or a Home Islands city. It opens Kamikaze planes, the Banzai promotion and Fanaticism, the Fukkaku Garrison with Self-Propelled Artillery and PX Sakusen with Steam Catapults.</English>
+		<French>Japan only; cannot be researched. Events grant it when Japan loses Saipan, Iwo Jima, Okinawa or a Home Islands city. It opens Kamikaze planes, the Banzai promotion and Fanaticism, the Fukkaku Garrison with Self-Propelled Artillery and PX Sakusen with Steam Catapults.</French>
+		<German>Japan only; cannot be researched. Events grant it when Japan loses Saipan, Iwo Jima, Okinawa or a Home Islands city. It opens Kamikaze planes, the Banzai promotion and Fanaticism, the Fukkaku Garrison with Self-Propelled Artillery and PX Sakusen with Steam Catapults.</German>
+		<Italian>Japan only; cannot be researched. Events grant it when Japan loses Saipan, Iwo Jima, Okinawa or a Home Islands city. It opens Kamikaze planes, the Banzai promotion and Fanaticism, the Fukkaku Garrison with Self-Propelled Artillery and PX Sakusen with Steam Catapults.</Italian>
+		<Spanish>Japan only; cannot be researched. Events grant it when Japan loses Saipan, Iwo Jima, Okinawa or a Home Islands city. It opens Kamikaze planes, the Banzai promotion and Fanaticism, the Fukkaku Garrison with Self-Propelled Artillery and PX Sakusen with Steam Catapults.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FASCISM_STRATEGY</Tag>
+		<English>Cannot be researched or traded: Japan, Thailand and Vichy France start with it. It opens Militarism, the only government Japan can choose.</English>
+		<French>Cannot be researched or traded: Japan, Thailand and Vichy France start with it. It opens Militarism, the only government Japan can choose.</French>
+		<German>Cannot be researched or traded: Japan, Thailand and Vichy France start with it. It opens Militarism, the only government Japan can choose.</German>
+		<Italian>Cannot be researched or traded: Japan, Thailand and Vichy France start with it. It opens Militarism, the only government Japan can choose.</Italian>
+		<Spanish>Cannot be researched or traded: Japan, Thailand and Vichy France start with it. It opens Militarism, the only government Japan can choose.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FISSION_STRATEGY</Tag>
+		<English>Opens the Nuclear Reactor, which turns Uranium into the Nuclear Fuel every Atomic Bomb needs. Needed for Nuclear Bomb Design.</English>
+		<French>Opens the Nuclear Reactor, which turns Uranium into the Nuclear Fuel every Atomic Bomb needs. Needed for Nuclear Bomb Design.</French>
+		<German>Opens the Nuclear Reactor, which turns Uranium into the Nuclear Fuel every Atomic Bomb needs. Needed for Nuclear Bomb Design.</German>
+		<Italian>Opens the Nuclear Reactor, which turns Uranium into the Nuclear Fuel every Atomic Bomb needs. Needed for Nuclear Bomb Design.</Italian>
+		<Spanish>Opens the Nuclear Reactor, which turns Uranium into the Nuclear Fuel every Atomic Bomb needs. Needed for Nuclear Bomb Design.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FLIGHT_STRATEGY</Tag>
+		<English>Every nation starts with Flight. It covers the aircraft of 1941, Light Carriers and the first fleet carriers, Flak and the Airbase.</English>
+		<French>Every nation starts with Flight. It covers the aircraft of 1941, Light Carriers and the first fleet carriers, Flak and the Airbase.</French>
+		<German>Every nation starts with Flight. It covers the aircraft of 1941, Light Carriers and the first fleet carriers, Flak and the Airbase.</German>
+		<Italian>Every nation starts with Flight. It covers the aircraft of 1941, Light Carriers and the first fleet carriers, Flak and the Airbase.</Italian>
+		<Spanish>Every nation starts with Flight. It covers the aircraft of 1941, Light Carriers and the first fleet carriers, Flak and the Airbase.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FUTURE_TECH_STRATEGY</Tag>
+		<English>Repeatable last technology. The first one ends the plague for good, lets workers clear and build on jungle without dying of malaria and lay railroads there, and allows Forest Preserves; each one cuts unit upgrade costs by 5% (up to 50%).</English>
+		<French>Repeatable last technology. The first one ends the plague for good, lets workers clear and build on jungle without dying of malaria and lay railroads there, and allows Forest Preserves; each one cuts unit upgrade costs by 5% (up to 50%).</French>
+		<German>Repeatable last technology. The first one ends the plague for good, lets workers clear and build on jungle without dying of malaria and lay railroads there, and allows Forest Preserves; each one cuts unit upgrade costs by 5% (up to 50%).</German>
+		<Italian>Repeatable last technology. The first one ends the plague for good, lets workers clear and build on jungle without dying of malaria and lay railroads there, and allows Forest Preserves; each one cuts unit upgrade costs by 5% (up to 50%).</Italian>
+		<Spanish>Repeatable last technology. The first one ends the plague for good, lets workers clear and build on jungle without dying of malaria and lay railroads there, and allows Forest Preserves; each one cuts unit upgrade costs by 5% (up to 50%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_JET_ENGINES_STRATEGY</Tag>
+		<English>The Jet Fighter for every nation, by far the strongest interceptor but short-ranged, needing Oil and Aluminum. With Mechanized Wave it leads to Early Helicopters.</English>
+		<French>The Jet Fighter for every nation, by far the strongest interceptor but short-ranged, needing Oil and Aluminum. With Mechanized Wave it leads to Early Helicopters.</French>
+		<German>The Jet Fighter for every nation, by far the strongest interceptor but short-ranged, needing Oil and Aluminum. With Mechanized Wave it leads to Early Helicopters.</German>
+		<Italian>The Jet Fighter for every nation, by far the strongest interceptor but short-ranged, needing Oil and Aluminum. With Mechanized Wave it leads to Early Helicopters.</Italian>
+		<Spanish>The Jet Fighter for every nation, by far the strongest interceptor but short-ranged, needing Oil and Aluminum. With Mechanized Wave it leads to Early Helicopters.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MECHANICAL_BOMBSIGHTS_STRATEGY</Tag>
+		<English>Bomber II, the Patrol Bombers and the Armor-Piercing Bombs promotion (+25% against ships); with Armored Flight Decks also the second generation of carrier planes. Needed for Nuclear Bomb Design.</English>
+		<French>Bomber II, the Patrol Bombers and the Armor-Piercing Bombs promotion (+25% against ships); with Armored Flight Decks also the second generation of carrier planes. Needed for Nuclear Bomb Design.</French>
+		<German>Bomber II, the Patrol Bombers and the Armor-Piercing Bombs promotion (+25% against ships); with Armored Flight Decks also the second generation of carrier planes. Needed for Nuclear Bomb Design.</German>
+		<Italian>Bomber II, the Patrol Bombers and the Armor-Piercing Bombs promotion (+25% against ships); with Armored Flight Decks also the second generation of carrier planes. Needed for Nuclear Bomb Design.</Italian>
+		<Spanish>Bomber II, the Patrol Bombers and the Armor-Piercing Bombs promotion (+25% against ships); with Armored Flight Decks also the second generation of carrier planes. Needed for Nuclear Bomb Design.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MECHANIZED_WAVE_STRATEGY</Tag>
+		<English>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</English>
+		<French>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</French>
+		<German>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</German>
+		<Italian>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Italian>
+		<Spanish>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MONARCHY_STRATEGY</Tag>
+		<English>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</English>
+		<French>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</French>
+		<German>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</German>
+		<Italian>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</Italian>
+		<Spanish>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_NAVAL_ARTILLERY_RADAR_STRATEGY</Tag>
+		<English>Cruiser II for every nation. Needed for Advanced Hull Construction and its last-generation capital ships.</English>
+		<French>Cruiser II for every nation. Needed for Advanced Hull Construction and its last-generation capital ships.</French>
+		<German>Cruiser II for every nation. Needed for Advanced Hull Construction and its last-generation capital ships.</German>
+		<Italian>Cruiser II for every nation. Needed for Advanced Hull Construction and its last-generation capital ships.</Italian>
+		<Spanish>Cruiser II for every nation. Needed for Advanced Hull Construction and its last-generation capital ships.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_RAIDER_PATROL_STRATEGY</Tag>
+		<English>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</English>
+		<French>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</French>
+		<German>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</German>
+		<Italian>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</Italian>
+		<Spanish>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_REINFORCED_CARRIER_DECKS_STRATEGY</Tag>
+		<English>With Mechanical Bombsights it gives the second generation of carrier planes: Carrier Fighter II, Dive Bomber II and Torpedo Bomber II. Leads to Supercharged Engines and Advanced Hull Construction.</English>
+		<French>With Mechanical Bombsights it gives the second generation of carrier planes: Carrier Fighter II, Dive Bomber II and Torpedo Bomber II. Leads to Supercharged Engines and Advanced Hull Construction.</French>
+		<German>With Mechanical Bombsights it gives the second generation of carrier planes: Carrier Fighter II, Dive Bomber II and Torpedo Bomber II. Leads to Supercharged Engines and Advanced Hull Construction.</German>
+		<Italian>With Mechanical Bombsights it gives the second generation of carrier planes: Carrier Fighter II, Dive Bomber II and Torpedo Bomber II. Leads to Supercharged Engines and Advanced Hull Construction.</Italian>
+		<Spanish>With Mechanical Bombsights it gives the second generation of carrier planes: Carrier Fighter II, Dive Bomber II and Torpedo Bomber II. Leads to Supercharged Engines and Advanced Hull Construction.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_REINFORCED_TANK_ARMOR_STRATEGY</Tag>
+		<English>Medium tanks for every nation (at most 6 each) and America's Zippo flame tank. Leads to Self-Propelled Artillery and is needed for Experimental Nuclear Reactor.</English>
+		<French>Medium tanks for every nation (at most 6 each) and America's Zippo flame tank. Leads to Self-Propelled Artillery and is needed for Experimental Nuclear Reactor.</French>
+		<German>Medium tanks for every nation (at most 6 each) and America's Zippo flame tank. Leads to Self-Propelled Artillery and is needed for Experimental Nuclear Reactor.</German>
+		<Italian>Medium tanks for every nation (at most 6 each) and America's Zippo flame tank. Leads to Self-Propelled Artillery and is needed for Experimental Nuclear Reactor.</Italian>
+		<Spanish>Medium tanks for every nation (at most 6 each) and America's Zippo flame tank. Leads to Self-Propelled Artillery and is needed for Experimental Nuclear Reactor.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SELF_PROPELLED_ARTILLERY_STRATEGY</Tag>
+		<English>Self-Propelled Artillery (at most 10 per nation); with Assault Rifles also the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</English>
+		<French>Self-Propelled Artillery (at most 10 per nation); with Assault Rifles also the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</French>
+		<German>Self-Propelled Artillery (at most 10 per nation); with Assault Rifles also the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</German>
+		<Italian>Self-Propelled Artillery (at most 10 per nation); with Assault Rifles also the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</Italian>
+		<Spanish>Self-Propelled Artillery (at most 10 per nation); with Assault Rifles also the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SEMI_AUTOMATIC_TANK_GUNS_STRATEGY</Tag>
+		<English>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</English>
+		<French>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</French>
+		<German>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</German>
+		<Italian>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</Italian>
+		<Spanish>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STEAM_CATAPULTS_STRATEGY</Tag>
+		<English>Carrier III for America and the Commonwealth and Japan's I-400, a submarine that carries a plane; with Divine Wind it opens PX Sakusen for Japan. Leads to Jet Engines and Future Tech.</English>
+		<French>Carrier III for America and the Commonwealth and Japan's I-400, a submarine that carries a plane; with Divine Wind it opens PX Sakusen for Japan. Leads to Jet Engines and Future Tech.</French>
+		<German>Carrier III for America and the Commonwealth and Japan's I-400, a submarine that carries a plane; with Divine Wind it opens PX Sakusen for Japan. Leads to Jet Engines and Future Tech.</German>
+		<Italian>Carrier III for America and the Commonwealth and Japan's I-400, a submarine that carries a plane; with Divine Wind it opens PX Sakusen for Japan. Leads to Jet Engines and Future Tech.</Italian>
+		<Spanish>Carrier III for America and the Commonwealth and Japan's I-400, a submarine that carries a plane; with Divine Wind it opens PX Sakusen for Japan. Leads to Jet Engines and Future Tech.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STRATEGIC_BOMBING_STRATEGY</Tag>
+		<English>Bomber III heavy bombers for long-range raids on cities and ports, and America's Firebombing promotion; with the Atomic Bomb technology also the Atomic Bomb.</English>
+		<French>Bomber III heavy bombers for long-range raids on cities and ports, and America's Firebombing promotion; with the Atomic Bomb technology also the Atomic Bomb.</French>
+		<German>Bomber III heavy bombers for long-range raids on cities and ports, and America's Firebombing promotion; with the Atomic Bomb technology also the Atomic Bomb.</German>
+		<Italian>Bomber III heavy bombers for long-range raids on cities and ports, and America's Firebombing promotion; with the Atomic Bomb technology also the Atomic Bomb.</Italian>
+		<Spanish>Bomber III heavy bombers for long-range raids on cities and ports, and America's Firebombing promotion; with the Atomic Bomb technology also the Atomic Bomb.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SUPERCHARGED_ENGINES_STRATEGY</Tag>
+		<English>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</English>
+		<French>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</French>
+		<German>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</German>
+		<Italian>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</Italian>
+		<Spanish>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_UTOPIA_STRATEGY</Tag>
+		<English>Cannot be researched or traded: the USSR and Communist China start with it. It opens Communism.</English>
+		<French>Cannot be researched or traded: the USSR and Communist China start with it. It opens Communism.</French>
+		<German>Cannot be researched or traded: the USSR and Communist China start with it. It opens Communism.</German>
+		<Italian>Cannot be researched or traded: the USSR and Communist China start with it. It opens Communism.</Italian>
+		<Spanish>Cannot be researched or traded: the USSR and Communist China start with it. It opens Communism.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_THIRD_ROUND_BUILDING_MILITARY_ACADEMY_STRATEGY</Tag>
+		<English>Only a Great General can build it (used up); Tokyo, Pearl Harbor and Chengdu start with one. Marines, Paratroopers, Cavalry and Anti-Tank Infantry can be trained only in a city with one (ANZAC Infantry needs none), and it speeds up military units.</English>
+		<French>Only a Great General can build it (used up); Tokyo, Pearl Harbor and Chengdu start with one. Marines, Paratroopers, Cavalry and Anti-Tank Infantry can be trained only in a city with one (ANZAC Infantry needs none), and it speeds up military units.</French>
+		<German>Only a Great General can build it (used up); Tokyo, Pearl Harbor and Chengdu start with one. Marines, Paratroopers, Cavalry and Anti-Tank Infantry can be trained only in a city with one (ANZAC Infantry needs none), and it speeds up military units.</German>
+		<Italian>Only a Great General can build it (used up); Tokyo, Pearl Harbor and Chengdu start with one. Marines, Paratroopers, Cavalry and Anti-Tank Infantry can be trained only in a city with one (ANZAC Infantry needs none), and it speeds up military units.</Italian>
+		<Spanish>Only a Great General can build it (used up); Tokyo, Pearl Harbor and Chengdu start with one. Marines, Paratroopers, Cavalry and Anti-Tank Infantry can be trained only in a city with one (ANZAC Infantry needs none), and it speeds up military units.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AIRSHIP_STRATEGY</Tag>
+		<English>America only. A slow patrol craft that sees submarines: use it to watch the sea lanes and spot fleets near your coast. It can bomb defenses but is easy prey for fighters. Needs no Aircraft Plant.</English>
+		<French>America only. A slow patrol craft that sees submarines: use it to watch the sea lanes and spot fleets near your coast. It can bomb defenses but is easy prey for fighters. Needs no Aircraft Plant.</French>
+		<German>America only. A slow patrol craft that sees submarines: use it to watch the sea lanes and spot fleets near your coast. It can bomb defenses but is easy prey for fighters. Needs no Aircraft Plant.</German>
+		<Italian>America only. A slow patrol craft that sees submarines: use it to watch the sea lanes and spot fleets near your coast. It can bomb defenses but is easy prey for fighters. Needs no Aircraft Plant.</Italian>
+		<Spanish>America only. A slow patrol craft that sees submarines: use it to watch the sea lanes and spot fleets near your coast. It can bomb defenses but is easy prey for fighters. Needs no Aircraft Plant.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AT_INFANTRY_STRATEGY</Tag>
+		<English>Tank killer: cheap, with a big bonus against armour and the Ambush promotion, but weak against infantry, so stack it with your foot soldiers where enemy tanks can strike. Needs a Military Academy.</English>
+		<French>Tank killer: cheap, with a big bonus against armour and the Ambush promotion, but weak against infantry, so stack it with your foot soldiers where enemy tanks can strike. Needs a Military Academy.</French>
+		<German>Tank killer: cheap, with a big bonus against armour and the Ambush promotion, but weak against infantry, so stack it with your foot soldiers where enemy tanks can strike. Needs a Military Academy.</German>
+		<Italian>Tank killer: cheap, with a big bonus against armour and the Ambush promotion, but weak against infantry, so stack it with your foot soldiers where enemy tanks can strike. Needs a Military Academy.</Italian>
+		<Spanish>Tank killer: cheap, with a big bonus against armour and the Ambush promotion, but weak against infantry, so stack it with your foot soldiers where enemy tanks can strike. Needs a Military Academy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Tag>
+		<English>Heavy guns: range bombard knocks down city defenses and hits troops 1 tile away (Yamato, Iowa and Vanguard class: 2), and its attacks also hurt other units on the tile. The 1941 classes cannot be built. In port, Port Airbomb picks battleships far more often than smaller ships. Battleships left count in the surrender terms.</English>
+		<French>Heavy guns: range bombard knocks down city defenses and hits troops 1 tile away (Yamato, Iowa and Vanguard class: 2), and its attacks also hurt other units on the tile. The 1941 classes cannot be built. In port, Port Airbomb picks battleships far more often than smaller ships. Battleships left count in the surrender terms.</French>
+		<German>Heavy guns: range bombard knocks down city defenses and hits troops 1 tile away (Yamato, Iowa and Vanguard class: 2), and its attacks also hurt other units on the tile. The 1941 classes cannot be built. In port, Port Airbomb picks battleships far more often than smaller ships. Battleships left count in the surrender terms.</German>
+		<Italian>Heavy guns: range bombard knocks down city defenses and hits troops 1 tile away (Yamato, Iowa and Vanguard class: 2), and its attacks also hurt other units on the tile. The 1941 classes cannot be built. In port, Port Airbomb picks battleships far more often than smaller ships. Battleships left count in the surrender terms.</Italian>
+		<Spanish>Heavy guns: range bombard knocks down city defenses and hits troops 1 tile away (Yamato, Iowa and Vanguard class: 2), and its attacks also hurt other units on the tile. The 1941 classes cannot be built. In port, Port Airbomb picks battleships far more often than smaller ships. Battleships left count in the surrender terms.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMBER_STRATEGY</Tag>
+		<English>Land-based bombers: Strategic Airbomb wrecks factories, buildings and production, and they also bomb defenses, ports and airfields and attack troops, hurting several units at once. Most are poor against ships. Escort them with fighters. Bomber II and III fly farther and hit harder; older models upgrade to their nation's next one.</English>
+		<French>Land-based bombers: Strategic Airbomb wrecks factories, buildings and production, and they also bomb defenses, ports and airfields and attack troops, hurting several units at once. Most are poor against ships. Escort them with fighters. Bomber II and III fly farther and hit harder; older models upgrade to their nation's next one.</French>
+		<German>Land-based bombers: Strategic Airbomb wrecks factories, buildings and production, and they also bomb defenses, ports and airfields and attack troops, hurting several units at once. Most are poor against ships. Escort them with fighters. Bomber II and III fly farther and hit harder; older models upgrade to their nation's next one.</German>
+		<Italian>Land-based bombers: Strategic Airbomb wrecks factories, buildings and production, and they also bomb defenses, ports and airfields and attack troops, hurting several units at once. Most are poor against ships. Escort them with fighters. Bomber II and III fly farther and hit harder; older models upgrade to their nation's next one.</Italian>
+		<Spanish>Land-based bombers: Strategic Airbomb wrecks factories, buildings and production, and they also bomb defenses, ports and airfields and attack troops, hurting several units at once. Most are poor against ships. Escort them with fighters. Bomber II and III fly farther and hit harder; older models upgrade to their nation's next one.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CAVALRY_STRATEGY</Tag>
+		<English>Cheap fast raiders for open country: 2 moves, a good chance to withdraw from a lost fight, and its attack also hurts several other units on the tile. It gets no terrain defense and Garrisons get +50% against it. Needs Horses and a Military Academy; upgrades to Motorized Infantry.</English>
+		<French>Cheap fast raiders for open country: 2 moves, a good chance to withdraw from a lost fight, and its attack also hurts several other units on the tile. It gets no terrain defense and Garrisons get +50% against it. Needs Horses and a Military Academy; upgrades to Motorized Infantry.</French>
+		<German>Cheap fast raiders for open country: 2 moves, a good chance to withdraw from a lost fight, and its attack also hurts several other units on the tile. It gets no terrain defense and Garrisons get +50% against it. Needs Horses and a Military Academy; upgrades to Motorized Infantry.</German>
+		<Italian>Cheap fast raiders for open country: 2 moves, a good chance to withdraw from a lost fight, and its attack also hurts several other units on the tile. It gets no terrain defense and Garrisons get +50% against it. Needs Horses and a Military Academy; upgrades to Motorized Infantry.</Italian>
+		<Spanish>Cheap fast raiders for open country: 2 moves, a good chance to withdraw from a lost fight, and its attack also hurts several other units on the tile. It gets no terrain defense and Garrisons get +50% against it. Needs Horses and a Military Academy; upgrades to Motorized Infantry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DESTROYER_STRATEGY</Tag>
+		<English>The fleet's escort and submarine hunter: it sees submarines and the Hilfskreuzer, has +50% against submarines and can sweep enemy mines on its tile. Range-bombards 1 tile; Kamikazes hit it hard.</English>
+		<French>The fleet's escort and submarine hunter: it sees submarines and the Hilfskreuzer, has +50% against submarines and can sweep enemy mines on its tile. Range-bombards 1 tile; Kamikazes hit it hard.</French>
+		<German>The fleet's escort and submarine hunter: it sees submarines and the Hilfskreuzer, has +50% against submarines and can sweep enemy mines on its tile. Range-bombards 1 tile; Kamikazes hit it hard.</German>
+		<Italian>The fleet's escort and submarine hunter: it sees submarines and the Hilfskreuzer, has +50% against submarines and can sweep enemy mines on its tile. Range-bombards 1 tile; Kamikazes hit it hard.</Italian>
+		<Spanish>The fleet's escort and submarine hunter: it sees submarines and the Hilfskreuzer, has +50% against submarines and can sweep enemy mines on its tile. Range-bombards 1 tile; Kamikazes hit it hard.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Tag>
+		<English>Trained in a city that has its company; a nation can have one Executive of each company at a time. It spreads the company to another city that has at least one of the resources the company uses, and is used up; the spread costs gold. There the company turns those resources into production or commerce, for a maintenance cost.</English>
+		<French>Trained in a city that has its company; a nation can have one Executive of each company at a time. It spreads the company to another city that has at least one of the resources the company uses, and is used up; the spread costs gold. There the company turns those resources into production or commerce, for a maintenance cost.</French>
+		<German>Trained in a city that has its company; a nation can have one Executive of each company at a time. It spreads the company to another city that has at least one of the resources the company uses, and is used up; the spread costs gold. There the company turns those resources into production or commerce, for a maintenance cost.</German>
+		<Italian>Trained in a city that has its company; a nation can have one Executive of each company at a time. It spreads the company to another city that has at least one of the resources the company uses, and is used up; the spread costs gold. There the company turns those resources into production or commerce, for a maintenance cost.</Italian>
+		<Spanish>Trained in a city that has its company; a nation can have one Executive of each company at a time. It spreads the company to another city that has at least one of the resources the company uses, and is used up; the spread costs gold. There the company turns those resources into production or commerce, for a maintenance cost.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FIGHTER_STRATEGY</Tag>
+		<English>Wins the air: on Intercept it attacks enemy planes flying into its range; left parked it can be destroyed on the ground by Hangar Airbomb. It also strafes troops, ships (no lucky-hit sinking) and parked planes. Pre-war models cannot be built; older models upgrade to their nation's next fighter.</English>
+		<French>Wins the air: on Intercept it attacks enemy planes flying into its range; left parked it can be destroyed on the ground by Hangar Airbomb. It also strafes troops, ships (no lucky-hit sinking) and parked planes. Pre-war models cannot be built; older models upgrade to their nation's next fighter.</French>
+		<German>Wins the air: on Intercept it attacks enemy planes flying into its range; left parked it can be destroyed on the ground by Hangar Airbomb. It also strafes troops, ships (no lucky-hit sinking) and parked planes. Pre-war models cannot be built; older models upgrade to their nation's next fighter.</German>
+		<Italian>Wins the air: on Intercept it attacks enemy planes flying into its range; left parked it can be destroyed on the ground by Hangar Airbomb. It also strafes troops, ships (no lucky-hit sinking) and parked planes. Pre-war models cannot be built; older models upgrade to their nation's next fighter.</Italian>
+		<Spanish>Wins the air: on Intercept it attacks enemy planes flying into its range; left parked it can be destroyed on the ground by Hangar Airbomb. It also strafes troops, ships (no lucky-hit sinking) and parked planes. Pre-war models cannot be built; older models upgrade to their nation's next fighter.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_ARTIST_STRATEGY</Tag>
+		<English>Use it for a Great Work, a burst of culture that pushes a city's borders out (useful in a newly taken city), to start a Golden Age, to discover a technology, or join a city as a specialist.</English>
+		<French>Use it for a Great Work, a burst of culture that pushes a city's borders out (useful in a newly taken city), to start a Golden Age, to discover a technology, or join a city as a specialist.</French>
+		<German>Use it for a Great Work, a burst of culture that pushes a city's borders out (useful in a newly taken city), to start a Golden Age, to discover a technology, or join a city as a specialist.</German>
+		<Italian>Use it for a Great Work, a burst of culture that pushes a city's borders out (useful in a newly taken city), to start a Golden Age, to discover a technology, or join a city as a specialist.</Italian>
+		<Spanish>Use it for a Great Work, a burst of culture that pushes a city's borders out (useful in a newly taken city), to start a Golden Age, to discover a technology, or join a city as a specialist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_ENGINEER_STRATEGY</Tag>
+		<English>Hurry the building or wonder a city is constructing (it works even in a cut-off city), start a Golden Age, discover a technology or join a city as a specialist.</English>
+		<French>Hurry the building or wonder a city is constructing (it works even in a cut-off city), start a Golden Age, discover a technology or join a city as a specialist.</French>
+		<German>Hurry the building or wonder a city is constructing (it works even in a cut-off city), start a Golden Age, discover a technology or join a city as a specialist.</German>
+		<Italian>Hurry the building or wonder a city is constructing (it works even in a cut-off city), start a Golden Age, discover a technology or join a city as a specialist.</Italian>
+		<Spanish>Hurry the building or wonder a city is constructing (it works even in a cut-off city), start a Golden Age, discover a technology or join a city as a specialist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_GENERAL_STRATEGY</Tag>
+		<English>Join a unit to lead it (experience, leader promotions and free upgrades), settle in a city to give its new units experience, or be used up to build a Military Academy, which Marines, Paratroopers, Cavalry and Anti-Tank units need.</English>
+		<French>Join a unit to lead it (experience, leader promotions and free upgrades), settle in a city to give its new units experience, or be used up to build a Military Academy, which Marines, Paratroopers, Cavalry and Anti-Tank units need.</French>
+		<German>Join a unit to lead it (experience, leader promotions and free upgrades), settle in a city to give its new units experience, or be used up to build a Military Academy, which Marines, Paratroopers, Cavalry and Anti-Tank units need.</German>
+		<Italian>Join a unit to lead it (experience, leader promotions and free upgrades), settle in a city to give its new units experience, or be used up to build a Military Academy, which Marines, Paratroopers, Cavalry and Anti-Tank units need.</Italian>
+		<Spanish>Join a unit to lead it (experience, leader promotions and free upgrades), settle in a city to give its new units experience, or be used up to build a Military Academy, which Marines, Paratroopers, Cavalry and Anti-Tank units need.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_MERCHANT_STRATEGY</Tag>
+		<English>Make a trade mission in a city of another team for a large sum of gold, start a Golden Age, discover a technology or join a city as a specialist.</English>
+		<French>Make a trade mission in a city of another team for a large sum of gold, start a Golden Age, discover a technology or join a city as a specialist.</French>
+		<German>Make a trade mission in a city of another team for a large sum of gold, start a Golden Age, discover a technology or join a city as a specialist.</German>
+		<Italian>Make a trade mission in a city of another team for a large sum of gold, start a Golden Age, discover a technology or join a city as a specialist.</Italian>
+		<Spanish>Make a trade mission in a city of another team for a large sum of gold, start a Golden Age, discover a technology or join a city as a specialist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Tag>
+		<English>Discover a technology at once, start a Golden Age, join a city as a specialist, or be used up to build an Academy, which raises research in its city by half.</English>
+		<French>Discover a technology at once, start a Golden Age, join a city as a specialist, or be used up to build an Academy, which raises research in its city by half.</French>
+		<German>Discover a technology at once, start a Golden Age, join a city as a specialist, or be used up to build an Academy, which raises research in its city by half.</German>
+		<Italian>Discover a technology at once, start a Golden Age, join a city as a specialist, or be used up to build an Academy, which raises research in its city by half.</Italian>
+		<Spanish>Discover a technology at once, start a Golden Age, join a city as a specialist, or be used up to build an Academy, which raises research in its city by half.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_SPY_STRATEGY</Tag>
+		<English>Unseen like a Spy: infiltrate an enemy city for a large espionage bonus, be used up to build a Central Bureau, which doubles espionage in its city, start a Golden Age or join a city as a specialist.</English>
+		<French>Unseen like a Spy: infiltrate an enemy city for a large espionage bonus, be used up to build a Central Bureau, which doubles espionage in its city, start a Golden Age or join a city as a specialist.</French>
+		<German>Unseen like a Spy: infiltrate an enemy city for a large espionage bonus, be used up to build a Central Bureau, which doubles espionage in its city, start a Golden Age or join a city as a specialist.</German>
+		<Italian>Unseen like a Spy: infiltrate an enemy city for a large espionage bonus, be used up to build a Central Bureau, which doubles espionage in its city, start a Golden Age or join a city as a specialist.</Italian>
+		<Spanish>Unseen like a Spy: infiltrate an enemy city for a large espionage bonus, be used up to build a Central Bureau, which doubles espionage in its city, start a Golden Age or join a city as a specialist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INFANTRY_STRATEGY</Tag>
+		<English>The backbone of every army: it holds cities and Forts and takes ground. National infantry needs its own nation's Manpower in the city, so it is raised at home; under Drafted Army it can be drafted. Each version upgrades to the next.</English>
+		<French>The backbone of every army: it holds cities and Forts and takes ground. National infantry needs its own nation's Manpower in the city, so it is raised at home; under Drafted Army it can be drafted. Each version upgrades to the next.</French>
+		<German>The backbone of every army: it holds cities and Forts and takes ground. National infantry needs its own nation's Manpower in the city, so it is raised at home; under Drafted Army it can be drafted. Each version upgrades to the next.</German>
+		<Italian>The backbone of every army: it holds cities and Forts and takes ground. National infantry needs its own nation's Manpower in the city, so it is raised at home; under Drafted Army it can be drafted. Each version upgrades to the next.</Italian>
+		<Spanish>The backbone of every army: it holds cities and Forts and takes ground. National infantry needs its own nation's Manpower in the city, so it is raised at home; under Drafted Army it can be drafted. Each version upgrades to the next.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JET_FIGHTER_STRATEGY</Tag>
+		<English>The late-war jet: by far the strongest fighter, hard to hit and with a bonus against other planes. It flies from land bases only and needs Oil and Aluminum.</English>
+		<French>The late-war jet: by far the strongest fighter, hard to hit and with a bonus against other planes. It flies from land bases only and needs Oil and Aluminum.</French>
+		<German>The late-war jet: by far the strongest fighter, hard to hit and with a bonus against other planes. It flies from land bases only and needs Oil and Aluminum.</German>
+		<Italian>The late-war jet: by far the strongest fighter, hard to hit and with a bonus against other planes. It flies from land bases only and needs Oil and Aluminum.</Italian>
+		<Spanish>The late-war jet: by far the strongest fighter, hard to hit and with a bonus against other planes. It flies from land bases only and needs Oil and Aluminum.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MECHANIZED_INFANTRY_STRATEGY</Tag>
+		<English>Fast infantry with 2 moves and March, so it heals on the move: follow the tanks, hold what they take and plug gaps. Motorized Infantry cannot enter jungle; Mechanized Infantry can. Each nation can field only a few.</English>
+		<French>Fast infantry with 2 moves and March, so it heals on the move: follow the tanks, hold what they take and plug gaps. Motorized Infantry cannot enter jungle; Mechanized Infantry can. Each nation can field only a few.</French>
+		<German>Fast infantry with 2 moves and March, so it heals on the move: follow the tanks, hold what they take and plug gaps. Motorized Infantry cannot enter jungle; Mechanized Infantry can. Each nation can field only a few.</German>
+		<Italian>Fast infantry with 2 moves and March, so it heals on the move: follow the tanks, hold what they take and plug gaps. Motorized Infantry cannot enter jungle; Mechanized Infantry can. Each nation can field only a few.</Italian>
+		<Spanish>Fast infantry with 2 moves and March, so it heals on the move: follow the tanks, hold what they take and plug gaps. Motorized Infantry cannot enter jungle; Mechanized Infantry can. Each nation can field only a few.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PARATROOPER_STRATEGY</Tag>
+		<English>Airborne infantry: from a friendly city or Fort it drops onto any visible tile within its drop range that holds no enemy unit or city (an enemy Fort held only by planes is fair game); enemy fighters can intercept the drop. +50% against Garrisons. Needs a Military Academy.</English>
+		<French>Airborne infantry: from a friendly city or Fort it drops onto any visible tile within its drop range that holds no enemy unit or city (an enemy Fort held only by planes is fair game); enemy fighters can intercept the drop. +50% against Garrisons. Needs a Military Academy.</French>
+		<German>Airborne infantry: from a friendly city or Fort it drops onto any visible tile within its drop range that holds no enemy unit or city (an enemy Fort held only by planes is fair game); enemy fighters can intercept the drop. +50% against Garrisons. Needs a Military Academy.</German>
+		<Italian>Airborne infantry: from a friendly city or Fort it drops onto any visible tile within its drop range that holds no enemy unit or city (an enemy Fort held only by planes is fair game); enemy fighters can intercept the drop. +50% against Garrisons. Needs a Military Academy.</Italian>
+		<Spanish>Airborne infantry: from a friendly city or Fort it drops onto any visible tile within its drop range that holds no enemy unit or city (an enemy Fort held only by planes is fair game); enemy fighters can intercept the drop. +50% against Garrisons. Needs a Military Academy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Tag>
+		<English>Hidden: only destroyers, submarines, torpedo bombers and patrol planes see it. Strong against battleships, carriers and transports, it often withdraws from a lost fight. Sink merchant and troop ships and blockade enemy ports to cut their supply. Carries one Spy or Ko-hyoteki midget. Heals only in port.</English>
+		<French>Hidden: only destroyers, submarines, torpedo bombers and patrol planes see it. Strong against battleships, carriers and transports, it often withdraws from a lost fight. Sink merchant and troop ships and blockade enemy ports to cut their supply. Carries one Spy or Ko-hyoteki midget. Heals only in port.</French>
+		<German>Hidden: only destroyers, submarines, torpedo bombers and patrol planes see it. Strong against battleships, carriers and transports, it often withdraws from a lost fight. Sink merchant and troop ships and blockade enemy ports to cut their supply. Carries one Spy or Ko-hyoteki midget. Heals only in port.</German>
+		<Italian>Hidden: only destroyers, submarines, torpedo bombers and patrol planes see it. Strong against battleships, carriers and transports, it often withdraws from a lost fight. Sink merchant and troop ships and blockade enemy ports to cut their supply. Carries one Spy or Ko-hyoteki midget. Heals only in port.</Italian>
+		<Spanish>Hidden: only destroyers, submarines, torpedo bombers and patrol planes see it. Strong against battleships, carriers and transports, it often withdraws from a lost fight. Sink merchant and troop ships and blockade enemy ports to cut their supply. Carries one Spy or Ko-hyoteki midget. Heals only in port.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TRANSPORT_STRATEGY</Tag>
+		<English>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</English>
+		<French>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</French>
+		<German>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</German>
+		<Italian>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</Italian>
+		<Spanish>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORK_BOAT_STRATEGY</Tag>
+		<English>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</English>
+		<French>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</French>
+		<German>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</German>
+		<Italian>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</Italian>
+		<Spanish>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Tag>
+		<English>The fleet's fighter: it flies from carriers and land bases. On Intercept it guards the fleet or its airfield against enemy planes; it also escorts strikes and strafes troops, ships and parked planes. The pre-war models cannot be built; older models upgrade to their nation's next carrier fighter.</English>
+		<French>The fleet's fighter: it flies from carriers and land bases. On Intercept it guards the fleet or its airfield against enemy planes; it also escorts strikes and strafes troops, ships and parked planes. The pre-war models cannot be built; older models upgrade to their nation's next carrier fighter.</French>
+		<German>The fleet's fighter: it flies from carriers and land bases. On Intercept it guards the fleet or its airfield against enemy planes; it also escorts strikes and strafes troops, ships and parked planes. The pre-war models cannot be built; older models upgrade to their nation's next carrier fighter.</German>
+		<Italian>The fleet's fighter: it flies from carriers and land bases. On Intercept it guards the fleet or its airfield against enemy planes; it also escorts strikes and strafes troops, ships and parked planes. The pre-war models cannot be built; older models upgrade to their nation's next carrier fighter.</Italian>
+		<Spanish>The fleet's fighter: it flies from carriers and land bases. On Intercept it guards the fleet or its airfield against enemy planes; it also escorts strikes and strafes troops, ships and parked planes. The pre-war models cannot be built; older models upgrade to their nation's next carrier fighter.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_I400_STRATEGY</Tag>
+		<English>Japan only: a big hidden submarine that carries one carrier plane instead of a Spy, so a single plane can strike far from any carrier. It sees other submarines and is strong against battleships and carriers. Heals only in port.</English>
+		<French>Japan only: a big hidden submarine that carries one carrier plane instead of a Spy, so a single plane can strike far from any carrier. It sees other submarines and is strong against battleships and carriers. Heals only in port.</French>
+		<German>Japan only: a big hidden submarine that carries one carrier plane instead of a Spy, so a single plane can strike far from any carrier. It sees other submarines and is strong against battleships and carriers. Heals only in port.</German>
+		<Italian>Japan only: a big hidden submarine that carries one carrier plane instead of a Spy, so a single plane can strike far from any carrier. It sees other submarines and is strong against battleships and carriers. Heals only in port.</Italian>
+		<Spanish>Japan only: a big hidden submarine that carries one carrier plane instead of a Spy, so a single plane can strike far from any carrier. It sees other submarines and is strong against battleships and carriers. Heals only in port.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_INDIAN_INFANTRY_STRATEGY</Tag>
+		<English>Raised in cities with Indian Manpower by Britain, India and Japan. Box Defense: it does not starve in a cut-off city or Fort, though it cannot heal there, so it is the unit to hold an isolated outpost. Each version upgrades to the next.</English>
+		<French>Raised in cities with Indian Manpower by Britain, India and Japan. Box Defense: it does not starve in a cut-off city or Fort, though it cannot heal there, so it is the unit to hold an isolated outpost. Each version upgrades to the next.</French>
+		<German>Raised in cities with Indian Manpower by Britain, India and Japan. Box Defense: it does not starve in a cut-off city or Fort, though it cannot heal there, so it is the unit to hold an isolated outpost. Each version upgrades to the next.</German>
+		<Italian>Raised in cities with Indian Manpower by Britain, India and Japan. Box Defense: it does not starve in a cut-off city or Fort, though it cannot heal there, so it is the unit to hold an isolated outpost. Each version upgrades to the next.</Italian>
+		<Spanish>Raised in cities with Indian Manpower by Britain, India and Japan. Box Defense: it does not starve in a cut-off city or Fort, though it cannot heal there, so it is the unit to hold an isolated outpost. Each version upgrades to the next.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_LIGHT_TANK_STRATEGY</Tag>
+		<English>Fast, cheap armour: Blitz and Mobility let it strike more than once a turn and cross rough ground quickly. Use it to exploit a gap, raid and chase broken units; it is too weak to storm a strong city and gets no terrain defense. A nation can field more light tanks than heavier ones.</English>
+		<French>Fast, cheap armour: Blitz and Mobility let it strike more than once a turn and cross rough ground quickly. Use it to exploit a gap, raid and chase broken units; it is too weak to storm a strong city and gets no terrain defense. A nation can field more light tanks than heavier ones.</French>
+		<German>Fast, cheap armour: Blitz and Mobility let it strike more than once a turn and cross rough ground quickly. Use it to exploit a gap, raid and chase broken units; it is too weak to storm a strong city and gets no terrain defense. A nation can field more light tanks than heavier ones.</German>
+		<Italian>Fast, cheap armour: Blitz and Mobility let it strike more than once a turn and cross rough ground quickly. Use it to exploit a gap, raid and chase broken units; it is too weak to storm a strong city and gets no terrain defense. A nation can field more light tanks than heavier ones.</Italian>
+		<Spanish>Fast, cheap armour: Blitz and Mobility let it strike more than once a turn and cross rough ground quickly. Use it to exploit a gap, raid and chase broken units; it is too weak to storm a strong city and gets no terrain defense. A nation can field more light tanks than heavier ones.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_NAVAL_AIR_STATION_STRATEGY</Tag>
+		<English>A fixed island air base, not a ship: it cannot move and holds 3 carrier planes. The map and events place them. It does not count as a carrier in the surrender terms, and if Port Airbomb sinks it, the planes aboard are lost.</English>
+		<French>A fixed island air base, not a ship: it cannot move and holds 3 carrier planes. The map and events place them. It does not count as a carrier in the surrender terms, and if Port Airbomb sinks it, the planes aboard are lost.</French>
+		<German>A fixed island air base, not a ship: it cannot move and holds 3 carrier planes. The map and events place them. It does not count as a carrier in the surrender terms, and if Port Airbomb sinks it, the planes aboard are lost.</German>
+		<Italian>A fixed island air base, not a ship: it cannot move and holds 3 carrier planes. The map and events place them. It does not count as a carrier in the surrender terms, and if Port Airbomb sinks it, the planes aboard are lost.</Italian>
+		<Spanish>A fixed island air base, not a ship: it cannot move and holds 3 carrier planes. The map and events place them. It does not count as a carrier in the surrender terms, and if Port Airbomb sinks it, the planes aboard are lost.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_RECON_PLANE_STRATEGY</Tag>
+		<English>Maritime patrol: long range, it sees submarines and has a bonus against ships, but is almost useless against land units. Use it to find fleets and hunt submarines; recon flights risk damage. The Jake can fly from carriers and the I-400, the Catalina only from land.</English>
+		<French>Maritime patrol: long range, it sees submarines and has a bonus against ships, but is almost useless against land units. Use it to find fleets and hunt submarines; recon flights risk damage. The Jake can fly from carriers and the I-400, the Catalina only from land.</French>
+		<German>Maritime patrol: long range, it sees submarines and has a bonus against ships, but is almost useless against land units. Use it to find fleets and hunt submarines; recon flights risk damage. The Jake can fly from carriers and the I-400, the Catalina only from land.</German>
+		<Italian>Maritime patrol: long range, it sees submarines and has a bonus against ships, but is almost useless against land units. Use it to find fleets and hunt submarines; recon flights risk damage. The Jake can fly from carriers and the I-400, the Catalina only from land.</Italian>
+		<Spanish>Maritime patrol: long range, it sees submarines and has a bonus against ships, but is almost useless against land units. Use it to find fleets and hunt submarines; recon flights risk damage. The Jake can fly from carriers and the I-400, the Catalina only from land.</Spanish>
+	</TEXT>
+</Civ4GameText>

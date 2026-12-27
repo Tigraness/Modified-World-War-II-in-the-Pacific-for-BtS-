@@ -6877,7 +6877,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Indian Infantry '41</Description>
 			<Civilopedia>TXT_KEY_UNIT_INDIAN_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_INDIAN_INFANTRY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -7071,7 +7071,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Indian Infantry '43</Description>
 			<Civilopedia>TXT_KEY_UNIT_INDIAN_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_INDIAN_INFANTRY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -7265,7 +7265,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Indian Infantry '45</Description>
 			<Civilopedia>TXT_KEY_UNIT_INDIAN_INFANTRY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_INFANTRY_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_INDIAN_INFANTRY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -10269,7 +10269,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Light Tank</Description>
 			<Civilopedia>TXT_KEY_UNIT_LIGHT_TANK_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_LIGHT_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -10463,7 +10463,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>M3 Stuart</Description>
 			<Civilopedia>TXT_KEY_UNIT_LIGHT_TANK_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_LIGHT_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -10657,7 +10657,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Type 95 Ha-Go</Description>
 			<Civilopedia>TXT_KEY_UNIT_LIGHT_TANK_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_LIGHT_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -10851,7 +10851,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Lend-Lease Stuart</Description>
 			<Civilopedia>TXT_KEY_UNIT_BRITISH_STUART_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_LIGHT_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -11045,7 +11045,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>BT-7</Description>
 			<Civilopedia>TXT_KEY_UNIT_LIGHT_TANK_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TANK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_LIGHT_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -20138,7 +20138,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>I-400 class Submarine</Description>
 			<Civilopedia>TXT_KEY_UNIT_I400_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_I400_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -20374,7 +20374,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Naval Air Station</Description>
 			<Civilopedia>TXT_KEY_UNIT_CARRIER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CARRIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_NAVAL_AIR_STATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -25998,7 +25998,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Pre-war Carrier Fighter</Description>
 			<Civilopedia>TXT_KEY_UNIT_FIGHTER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26181,7 +26181,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>F2A Buffalo</Description>
 			<Civilopedia>TXT_KEY_UNIT_F2A_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26363,7 +26363,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>A5M Claude</Description>
 			<Civilopedia>TXT_KEY_UNIT_A5M_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26545,7 +26545,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Carrier Fighter I</Description>
 			<Civilopedia>TXT_KEY_UNIT_FIGHTER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26727,7 +26727,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>F4F Wildcat</Description>
 			<Civilopedia>TXT_KEY_UNIT_WILDCAT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -26909,7 +26909,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>A6M2 Zero</Description>
 			<Civilopedia>TXT_KEY_UNIT_ZERO_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27091,7 +27091,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Fairey Fulmar</Description>
 			<Civilopedia>TXT_KEY_UNIT_FULMAR_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27273,7 +27273,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Carrier Fighter II</Description>
 			<Civilopedia>TXT_KEY_UNIT_FIGHTER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27459,7 +27459,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>F4U Corsair</Description>
 			<Civilopedia>TXT_KEY_UNIT_CORSAIR_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27645,7 +27645,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>A6M5 Zero</Description>
 			<Civilopedia>TXT_KEY_UNIT_ZERO_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -27831,7 +27831,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Supermarine Seafire</Description>
 			<Civilopedia>TXT_KEY_UNIT_SEAFIRE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -28017,7 +28017,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Carrier Fighter III</Description>
 			<Civilopedia>TXT_KEY_UNIT_FIGHTER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -31425,7 +31425,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>PBY Catalina</Description>
 			<Civilopedia>TXT_KEY_UNIT_CATALINA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_RECON_PLANE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>
@@ -31608,7 +31608,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>E13A1 Jake</Description>
 			<Civilopedia>TXT_KEY_UNIT_JAKE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_WW2_RECON_PLANE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bFood>0</bFood>

@@ -710,7 +710,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Fortifications</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FORTIFICATIONS_PEDIA</Civilopedia>
-			<Strategy/>
+			<Strategy>TXT_KEY_BUILDING_WW2_FORTIFICATIONS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_PILLBOX</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -1387,7 +1387,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Sewer System</Description>
 			<Civilopedia>TXT_KEY_BUILDING_AQUEDUCT_PEDIA</Civilopedia>
-			<Strategy/>
+			<Strategy>TXT_KEY_BUILDING_WW2_SEWER_SYSTEM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SEWER_SYSTEM</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -2597,7 +2597,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Shipyard</Description>
 			<Civilopedia>TXT_KEY_BUILDING_DRYDOCK_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_DRYDOCK_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_SHIPYARD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_LARGE_SHIPYARD</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -10098,7 +10098,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Central Bureau</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CENTRAL_BUREAU_PEDIA</Civilopedia>
-			<Strategy/>
+			<Strategy>TXT_KEY_BUILDING_WW2_CENTRAL_BUREAU_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BLETCHLEY_PARK</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -12425,7 +12425,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Nuclear Reactor</Description>
 			<Civilopedia>TXT_KEY_PROJECT_MANHATTAN_PROJECT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_ATOMIC_RESEARCH_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_NUCLEAR_REACTOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_ATOMIC_PLANT</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -12618,7 +12618,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Synthetic Oil Plant</Description>
 			<Civilopedia>TXT_KEY_BUILDING_SYNTHETIC_OIL_PLANT_PEDIA</Civilopedia>
-			<Strategy/>
+			<Strategy>TXT_KEY_BUILDING_WW2_SYNTHETIC_OIL_PLANT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SYNTHETIC_OIL_PLANT</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -12797,7 +12797,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Signals Intelligence Center</Description>
 			<Civilopedia>TXT_KEY_BUILDING_NATIONAL_INTELLIGENCE_PEDIA</Civilopedia>
-			<Strategy/>
+			<Strategy>TXT_KEY_BUILDING_WW2_SIGNALS_INTELLIGENCE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_ENIGMA</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -12985,7 +12985,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>General Mills</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_1</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -13163,7 +13163,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Vickers-Armstrongs</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_2</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -13341,7 +13341,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Kawasaki</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_3</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -13519,7 +13519,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Ford Motor Co.</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_4</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -13697,7 +13697,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Mitsubishi</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_5</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -13875,7 +13875,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>De Havilland</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_6</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -14053,7 +14053,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Minsheng Co.</Description>
 			<Civilopedia>TXT_KEY_CORPORATION_ALL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_EXECUTIVE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_WW2_CORPORATION_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORPORATION_7</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>

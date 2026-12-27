@@ -10,7 +10,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_STRATEGY</Tag>
-		<English>Built only by an Allied POW, which is used up; cities cannot build it. Even a city still in resistance can have one. Gives +1 [ICON_PRODUCTION] on every forest and jungle tile the city works and halves the time the city stays in resistance. Overcrowded and unsanitary: 1 unhappy and 2 unhealthy faces. Always destroyed when the city changes hands; if the city is captured in battle, the freed prisoners give the captor one free Laborer there. A guard tower icon in a red frame above the city bar marks every city that has one, for all players.</English>
+		<English>Only an Allied POW can build it (the POW is used up), even in a city in resistance: more production from worked forest and jungle and half the resistance time, at a cost in health and happiness. Destroyed when the city changes hands; a captor who takes it in battle gets a free Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_PEDIA</Tag>
@@ -26,7 +26,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPERIAL_PALACE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Imperial Palace[COLOR_REVERT] grants defense bonuses to the civilization that controls it and increases its city's chances of generating [COLOR_UNIT_TEXT]Great Spies[COLOR_REVERT].</English>
+		<English>Cannot be built: it stands in Tokyo. It adds defense to every city of its owner and team, and much more to Tokyo itself, makes Great Leader points and changes hands with the city.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOLDEN_GATE_PEDIA</Tag>
@@ -34,7 +34,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOLDEN_GATE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Golden Gate Bridge[COLOR_REVERT] adds one specialist to every city on the continent on which it is built and increases its city's chances of generating [COLOR_UNIT_TEXT]Great Engineers[COLOR_REVERT].</English>
+		<English>Cannot be built: it stands in San Francisco. Every city of its owner and team on that continent gets one free specialist.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREAT_DAM_PEDIA</Tag>
@@ -42,11 +42,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREAT_DAM_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Hoover Dam[COLOR_REVERT] provides clean power to all cities on the same continent, which is needed to increase the production of the [COLOR_BUILDING_TEXT]Factory[COLOR_REVERT]. It increases the odds that its city will generate a [COLOR_UNIT_TEXT]Great Engineer[COLOR_REVERT].</English>
+		<English>Cannot be built: it stands in Las Vegas. Every city of its owner and team on that continent has clean power, so Factories there get the power bonus without a power plant.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ATOMIC_RESEARCH_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Atomic Research Complex[COLOR_REVERT] greatly increases the scientific output of its city. It is also required for your civilization to build [COLOR_UNIT_TEXT]Atomic Bombs[COLOR_REVERT].</English>
+		<English>Atomic Bombs can be built only in a city with this building (and they need Nuclear Fuel); it also doubles research there. India, Thailand and French Indochina cannot build it.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CORPORATION_ALL_PEDIA</Tag>
@@ -66,11 +66,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FOUNDRY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Foundry[COLOR_REVERT] allows cities to produce units and buildings faster, but also adds to unhealthiness. It is required to produce all artillery and motorized infantry units.</English>
+		<English>Needed to build artillery, flak and motorised or mechanised infantry, and it speeds up all production in the city.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AIRCRAFT_PLANT_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Aircraft Plants[COLOR_REVERT] are specialized production facilities dedicated to plane manufacturing. Without them, your civilization cannot produce any air units.</English>
+		<English>Every plane except Kamikazes and airships can only be built in a city with an Aircraft Plant. It needs a Factory, adds Engineers and costs health; a target for Strategic Airbomb.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MANUFACTURING_PLANT_PEDIA</Tag>
@@ -94,22 +94,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AIR_TRANSPORT_STRATEGY</Tag>
-		<English>A world wonder that cannot be built: only five exist, placed on the scenario map at Omsk, Dinjan, Tokyo, San Francisco and Horn Island. It is the only building that allows airlifts (one unit per turn) and adds room for one aircraft. It cannot be bombed or sabotaged, and a captured Air Transport changes hands with the city. The computer airlifts units from these cities to wherever they are needed. A computer nation's Spy in one of these cities can also jump at once to any enemy city on the map; players' Spies cannot.</English>
+		<English>Cannot be built: only five exist (Tokyo, San Francisco, Omsk, Dinjan, Horn Island). It flies one unit a turn to any city of its team, keeps its city always supplied, cannot be bombed or sabotaged, and changes hands with the city.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LABORATORY_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Laboratories[COLOR_REVERT] increase a city's scientific research, but also add unhealthiness.</English>
-		<French>Les [COLOR_BUILDING_TEXT]laboratoires[COLOR_REVERT] acc&#233;l&#232;rent la recherche scientifique, mais d&#233;t&#233;riorent la sant&#233; des citoyens.</French>
-		<German>[COLOR_BUILDING_TEXT]Labors[COLOR_REVERT] beschleunigen die wissenschaftliche Forschung, wirken sich aber negativ auf die Gesundheit der Bev&#246;lkerung aus.</German>
-		<Italian>I [COLOR_BUILDING_TEXT]laboratori[COLOR_REVERT] aumentano la ricerca scientifica della citt&#224;, ma generano infelicit&#224;.</Italian>
-		<Spanish>Los [COLOR_BUILDING_TEXT]Laboratorios[COLOR_REVERT] aumentan la investigaci&#243;n cient&#237;fica de la ciudad, pero tambi&#233;n le a&#241;aden insalubridad.</Spanish>
+		<English>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor.</English>
+		<French>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor.</French>
+		<German>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor.</German>
+		<Italian>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor.</Italian>
+		<Spanish>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RUSSIAN_RESEARCH_INSTITUTE_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Research Institutes[COLOR_REVERT], the Soviet replacements for [COLOR_BUILDING_TEXT]Laboratories[COLOR_REVERT], provide a free scientist to their city in addition to increasing scientific research.</English>
-		<French>Le [COLOR_BUILDING_TEXT]centre de recherche[COLOR_REVERT], version russe du [COLOR_BUILDING_TEXT]laboratoire[COLOR_REVERT], fournit gratuitement un savant &#224; la ville et acc&#233;l&#232;re la recherche scientifique.</French>
-		<German>Die russischen [COLOR_BUILDING_TEXT]Forschungsinstitute[COLOR_REVERT] ersetzen die [COLOR_BUILDING_TEXT]Labors[COLOR_REVERT]. Sie beschleunigen die wissenschaftliche Forschung und stellen einen Bonus-Wissenschaftler in der Stadt zur Verf&#252;gung.</German>
-		<Italian>Gli [COLOR_BUILDING_TEXT]istituti di ricerca[COLOR_REVERT], l'equivalente russo dei [COLOR_BUILDING_TEXT]laboratori[COLOR_REVERT], garantiscono uno scienziato extra alla propria citt&#224; e accelerano la ricerca scientifica.</Italian>
-		<Spanish>Los [COLOR_BUILDING_TEXT]Institutos de investigaci&#243;n[COLOR_REVERT], los equivalentes rusos de los [COLOR_BUILDING_TEXT]Laboratorios[COLOR_REVERT], otorgan un cient&#237;fico gratis a la ciudad adem&#225;s de aumentar la investigaci&#243;n cient&#237;fica.</Spanish>
+		<English>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</English>
+		<French>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</French>
+		<German>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</German>
+		<Italian>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</Italian>
+		<Spanish>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</Spanish>
 	</TEXT>
 </Civ4GameText>

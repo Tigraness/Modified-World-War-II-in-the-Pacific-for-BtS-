@@ -62,59 +62,59 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TORPEDO_BOMBER_STRATEGY</Tag>
-		<English>[COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT] are dedicated anti-ship aircraft. They cause significant damage when attacking enemy naval vessels, especially slow battleships, and are capable of operating from carrier decks. They can also carry out conventional strikes against ground targets, although not very effectively.</English>
-		<French>[COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT] are dedicated anti-ship aircraft. They cause significant damage when attacking enemy naval vessels, especially slow battleships, and are capable of operating from carrier decks. They can also carry out conventional strikes against ground targets, although not very effectively.</French>
-		<German>[COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT] are dedicated anti-ship aircraft. They cause significant damage when attacking enemy naval vessels, especially slow battleships, and are capable of operating from carrier decks. They can also carry out conventional strikes against ground targets, although not very effectively.</German>
-		<Italian>[COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT] are dedicated anti-ship aircraft. They cause significant damage when attacking enemy naval vessels, especially slow battleships, and are capable of operating from carrier decks. They can also carry out conventional strikes against ground targets, although not very effectively.</Italian>
-		<Spanish>[COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT] are dedicated anti-ship aircraft. They cause significant damage when attacking enemy naval vessels, especially slow battleships, and are capable of operating from carrier decks. They can also carry out conventional strikes against ground targets, although not very effectively.</Spanish>
+		<English>The ship killer: big bonus against ships, best of all against battleships, weak against land units. Striking a fleet at sea it goes for a fleet carrier first; it also sees submarines and hits ships in port. With Aerial Mining it can lay mines.</English>
+		<French>The ship killer: big bonus against ships, best of all against battleships, weak against land units. Striking a fleet at sea it goes for a fleet carrier first; it also sees submarines and hits ships in port. With Aerial Mining it can lay mines.</French>
+		<German>The ship killer: big bonus against ships, best of all against battleships, weak against land units. Striking a fleet at sea it goes for a fleet carrier first; it also sees submarines and hits ships in port. With Aerial Mining it can lay mines.</German>
+		<Italian>The ship killer: big bonus against ships, best of all against battleships, weak against land units. Striking a fleet at sea it goes for a fleet carrier first; it also sees submarines and hits ships in port. With Aerial Mining it can lay mines.</Italian>
+		<Spanish>The ship killer: big bonus against ships, best of all against battleships, weak against land units. Striking a fleet at sea it goes for a fleet carrier first; it also sees submarines and hits ships in port. With Aerial Mining it can lay mines.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DIVE_BOMBER_STRATEGY</Tag>
-		<English>[COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT] are light attack aircraft that can operate from carriers. They are effective against both land and sea targets.</English>
-		<French>[COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT] are light attack aircraft that can operate from carriers. They are effective against both land and sea targets.</French>
-		<German>[COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT] are light attack aircraft that can operate from carriers. They are effective against both land and sea targets.</German>
-		<Italian>[COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT] are light attack aircraft that can operate from carriers. They are effective against both land and sea targets.</Italian>
-		<Spanish>[COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT] are light attack aircraft that can operate from carriers. They are effective against both land and sea targets.</Spanish>
+		<English>Carrier strike plane for land and sea targets: striking a fleet at sea it goes for a fleet carrier first, with a bonus against carriers, and it also raids ports, airfields and defenses. Harder to shoot down than most bombers.</English>
+		<French>Carrier strike plane for land and sea targets: striking a fleet at sea it goes for a fleet carrier first, with a bonus against carriers, and it also raids ports, airfields and defenses. Harder to shoot down than most bombers.</French>
+		<German>Carrier strike plane for land and sea targets: striking a fleet at sea it goes for a fleet carrier first, with a bonus against carriers, and it also raids ports, airfields and defenses. Harder to shoot down than most bombers.</German>
+		<Italian>Carrier strike plane for land and sea targets: striking a fleet at sea it goes for a fleet carrier first, with a bonus against carriers, and it also raids ports, airfields and defenses. Harder to shoot down than most bombers.</Italian>
+		<Spanish>Carrier strike plane for land and sea targets: striking a fleet at sea it goes for a fleet carrier first, with a bonus against carriers, and it also raids ports, airfields and defenses. Harder to shoot down than most bombers.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CARRIER_STRATEGY</Tag>
-		<English>[COLOR_UNIT_TEXT]Carriers[COLOR_REVERT] are moderately-powerful naval units in themselves, but their primary ability is to carry [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], [COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT], and [COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT]. These aircraft can defend the stack against enemy planes, run scouting missions, and bomb enemy units and cities.</English>
-		<French>[COLOR_UNIT_TEXT]Carriers[COLOR_REVERT] are moderately-powerful naval units in themselves, but their primary ability is to carry [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], [COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT], and [COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT]. These aircraft can defend the stack against enemy planes, run scouting missions, and bomb enemy units and cities.</French>
-		<German>[COLOR_UNIT_TEXT]Carriers[COLOR_REVERT] are moderately-powerful naval units in themselves, but their primary ability is to carry [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], [COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT], and [COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT]. These aircraft can defend the stack against enemy planes, run scouting missions, and bomb enemy units and cities.</German>
-		<Italian>[COLOR_UNIT_TEXT]Carriers[COLOR_REVERT] are moderately-powerful naval units in themselves, but their primary ability is to carry [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], [COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT], and [COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT]. These aircraft can defend the stack against enemy planes, run scouting missions, and bomb enemy units and cities.</Italian>
-		<Spanish>[COLOR_UNIT_TEXT]Carriers[COLOR_REVERT] are moderately-powerful naval units in themselves, but their primary ability is to carry [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], [COLOR_UNIT_TEXT]Dive Bombers[COLOR_REVERT], and [COLOR_UNIT_TEXT]Torpedo Bombers[COLOR_REVERT]. These aircraft can defend the stack against enemy planes, run scouting missions, and bomb enemy units and cities.</Spanish>
+		<English>A floating airfield for carrier planes only; land planes cannot use it. Keep fighters aboard on Intercept: enemy dive and torpedo bombers striking a fleet at sea go for a fleet carrier first, and planes aboard sink with it. The Light Carrier, which any nation can build, holds 1 plane. Fleet carriers left count in the surrender terms.</English>
+		<French>A floating airfield for carrier planes only; land planes cannot use it. Keep fighters aboard on Intercept: enemy dive and torpedo bombers striking a fleet at sea go for a fleet carrier first, and planes aboard sink with it. The Light Carrier, which any nation can build, holds 1 plane. Fleet carriers left count in the surrender terms.</French>
+		<German>A floating airfield for carrier planes only; land planes cannot use it. Keep fighters aboard on Intercept: enemy dive and torpedo bombers striking a fleet at sea go for a fleet carrier first, and planes aboard sink with it. The Light Carrier, which any nation can build, holds 1 plane. Fleet carriers left count in the surrender terms.</German>
+		<Italian>A floating airfield for carrier planes only; land planes cannot use it. Keep fighters aboard on Intercept: enemy dive and torpedo bombers striking a fleet at sea go for a fleet carrier first, and planes aboard sink with it. The Light Carrier, which any nation can build, holds 1 plane. Fleet carriers left count in the surrender terms.</Italian>
+		<Spanish>A floating airfield for carrier planes only; land planes cannot use it. Keep fighters aboard on Intercept: enemy dive and torpedo bombers striking a fleet at sea go for a fleet carrier first, and planes aboard sink with it. The Light Carrier, which any nation can build, holds 1 plane. Fleet carriers left count in the surrender terms.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MARINE_STRATEGY</Tag>
-		<English>Build this strong modern infantry unit to counter [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] and [COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT]. It starts with the [COLOR_HIGHLIGHT_TEXT]Amphibious[COLOR_REVERT] promotion so use them from ships and across rivers.</English>
-		<French>Build this strong modern infantry unit to counter [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] and [COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT]. It starts with the [COLOR_HIGHLIGHT_TEXT]Amphibious[COLOR_REVERT] promotion so use them from ships and across rivers.</French>
-		<German>Build this strong modern infantry unit to counter [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] and [COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT]. It starts with the [COLOR_HIGHLIGHT_TEXT]Amphibious[COLOR_REVERT] promotion so use them from ships and across rivers.</German>
-		<Italian>Build this strong modern infantry unit to counter [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] and [COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT]. It starts with the [COLOR_HIGHLIGHT_TEXT]Amphibious[COLOR_REVERT] promotion so use them from ships and across rivers.</Italian>
-		<Spanish>Build this strong modern infantry unit to counter [COLOR_UNIT_TEXT]Artillery[COLOR_REVERT] and [COLOR_UNIT_TEXT]Garrisons[COLOR_REVERT]. It starts with the [COLOR_HIGHLIGHT_TEXT]Amphibious[COLOR_REVERT] promotion so use them from ships and across rivers.</Spanish>
+		<English>Assault infantry for landings: Amphibious lets it attack from ships and across rivers without penalty, and it gets +50% against Garrisons. Marines '45 can withdraw from a lost attack, even back aboard. Needs a Military Academy (ANZAC Infantry does not); U.S. Marines and ANZAC Infantry also need their nation's Manpower.</English>
+		<French>Assault infantry for landings: Amphibious lets it attack from ships and across rivers without penalty, and it gets +50% against Garrisons. Marines '45 can withdraw from a lost attack, even back aboard. Needs a Military Academy (ANZAC Infantry does not); U.S. Marines and ANZAC Infantry also need their nation's Manpower.</French>
+		<German>Assault infantry for landings: Amphibious lets it attack from ships and across rivers without penalty, and it gets +50% against Garrisons. Marines '45 can withdraw from a lost attack, even back aboard. Needs a Military Academy (ANZAC Infantry does not); U.S. Marines and ANZAC Infantry also need their nation's Manpower.</German>
+		<Italian>Assault infantry for landings: Amphibious lets it attack from ships and across rivers without penalty, and it gets +50% against Garrisons. Marines '45 can withdraw from a lost attack, even back aboard. Needs a Military Academy (ANZAC Infantry does not); U.S. Marines and ANZAC Infantry also need their nation's Manpower.</Italian>
+		<Spanish>Assault infantry for landings: Amphibious lets it attack from ships and across rivers without penalty, and it gets +50% against Garrisons. Marines '45 can withdraw from a lost attack, even back aboard. Needs a Military Academy (ANZAC Infantry does not); U.S. Marines and ANZAC Infantry also need their nation's Manpower.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Tank[COLOR_REVERT] is a magnificent offensive weapon. It starts with [COLOR_HIGHLIGHT_TEXT]Blitz[COLOR_REVERT] and can attack multiple times per turn, depending on its movement rate. Tanks can hunt down and destroy unescorted infantry at will but receive no terrain bonuses when defending.</English>
-		<French>The [COLOR_UNIT_TEXT]Tank[COLOR_REVERT] is a magnificent offensive weapon. It starts with [COLOR_HIGHLIGHT_TEXT]Blitz[COLOR_REVERT] and can attack multiple times per turn, depending on its movement rate. Tanks can hunt down and destroy unescorted infantry at will but receive no terrain bonuses when defending.</French>
-		<German>The [COLOR_UNIT_TEXT]Tank[COLOR_REVERT] is a magnificent offensive weapon. It starts with [COLOR_HIGHLIGHT_TEXT]Blitz[COLOR_REVERT] and can attack multiple times per turn, depending on its movement rate. Tanks can hunt down and destroy unescorted infantry at will but receive no terrain bonuses when defending.</German>
-		<Italian>The [COLOR_UNIT_TEXT]Tank[COLOR_REVERT] is a magnificent offensive weapon. It starts with [COLOR_HIGHLIGHT_TEXT]Blitz[COLOR_REVERT] and can attack multiple times per turn, depending on its movement rate. Tanks can hunt down and destroy unescorted infantry at will but receive no terrain bonuses when defending.</Italian>
-		<Spanish>The [COLOR_UNIT_TEXT]Tank[COLOR_REVERT] is a magnificent offensive weapon. It starts with [COLOR_HIGHLIGHT_TEXT]Blitz[COLOR_REVERT] and can attack multiple times per turn, depending on its movement rate. Tanks can hunt down and destroy unescorted infantry at will but receive no terrain bonuses when defending.</Spanish>
+		<English>The armoured spearhead: Blitz lets it attack more than once a turn, and it ignores the defense of city buildings such as Fortifications. It gets no terrain defense, so keep infantry with it. Heavy tanks hit hardest but have only 1 move; each nation can field only a few of each.</English>
+		<French>The armoured spearhead: Blitz lets it attack more than once a turn, and it ignores the defense of city buildings such as Fortifications. It gets no terrain defense, so keep infantry with it. Heavy tanks hit hardest but have only 1 move; each nation can field only a few of each.</French>
+		<German>The armoured spearhead: Blitz lets it attack more than once a turn, and it ignores the defense of city buildings such as Fortifications. It gets no terrain defense, so keep infantry with it. Heavy tanks hit hardest but have only 1 move; each nation can field only a few of each.</German>
+		<Italian>The armoured spearhead: Blitz lets it attack more than once a turn, and it ignores the defense of city buildings such as Fortifications. It gets no terrain defense, so keep infantry with it. Heavy tanks hit hardest but have only 1 move; each nation can field only a few of each.</Italian>
+		<Spanish>The armoured spearhead: Blitz lets it attack more than once a turn, and it ignores the defense of city buildings such as Fortifications. It gets no terrain defense, so keep infantry with it. Heavy tanks hit hardest but have only 1 move; each nation can field only a few of each.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_STRATEGY</Tag>
-		<English>Build [COLOR_UNIT_TEXT]Flak[COLOR_REVERT], potent anti-aircraft artillery, to defend cities and strategic positions from enemy bombers.</English>
-		<French>Build [COLOR_UNIT_TEXT]Flak[COLOR_REVERT], potent anti-aircraft artillery, to defend cities and strategic positions from enemy bombers.</French>
-		<German>Build [COLOR_UNIT_TEXT]Flak[COLOR_REVERT], potent anti-aircraft artillery, to defend cities and strategic positions from enemy bombers.</German>
-		<Italian>Build [COLOR_UNIT_TEXT]Flak[COLOR_REVERT], potent anti-aircraft artillery, to defend cities and strategic positions from enemy bombers.</Italian>
-		<Spanish>Build [COLOR_UNIT_TEXT]Flak[COLOR_REVERT], potent anti-aircraft artillery, to defend cities and strategic positions from enemy bombers.</Spanish>
+		<English>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</English>
+		<French>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</French>
+		<German>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</German>
+		<Italian>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</Italian>
+		<Spanish>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Tag>
-		<English>A [COLOR_UNIT_TEXT]Garrison[COLOR_REVERT] is not a division or a brigade like the regular infantry, but a combined-arms defensive force of three infantry battalions and one machine gun battalion, hence its look. That is enough to hold a city or a fort, but too small to attack, so it cannot capture cities. Use Garrisons to hold key positions while your divisions fight elsewhere. An early helicopter can carry one.</English>
-		<French>A [COLOR_UNIT_TEXT]Garrison[COLOR_REVERT] is not a division or a brigade like the regular infantry, but a combined-arms defensive force of three infantry battalions and one machine gun battalion, hence its look. That is enough to hold a city or a fort, but too small to attack, so it cannot capture cities. Use Garrisons to hold key positions while your divisions fight elsewhere. An early helicopter can carry one.</French>
-		<German>A [COLOR_UNIT_TEXT]Garrison[COLOR_REVERT] is not a division or a brigade like the regular infantry, but a combined-arms defensive force of three infantry battalions and one machine gun battalion, hence its look. That is enough to hold a city or a fort, but too small to attack, so it cannot capture cities. Use Garrisons to hold key positions while your divisions fight elsewhere. An early helicopter can carry one.</German>
-		<Italian>A [COLOR_UNIT_TEXT]Garrison[COLOR_REVERT] is not a division or a brigade like the regular infantry, but a combined-arms defensive force of three infantry battalions and one machine gun battalion, hence its look. That is enough to hold a city or a fort, but too small to attack, so it cannot capture cities. Use Garrisons to hold key positions while your divisions fight elsewhere. An early helicopter can carry one.</Italian>
-		<Spanish>A [COLOR_UNIT_TEXT]Garrison[COLOR_REVERT] is not a division or a brigade like the regular infantry, but a combined-arms defensive force of three infantry battalions and one machine gun battalion, hence its look. That is enough to hold a city or a fort, but too small to attack, so it cannot capture cities. Use Garrisons to hold key positions while your divisions fight elsewhere. An early helicopter can carry one.</Spanish>
+		<English>A small defensive force, not a division: it only defends, so it cannot attack or capture cities. The cheap way to hold cities, Forts and key positions while your divisions fight elsewhere. Upgrades to Garrison '44; an Early Helicopter can carry one.</English>
+		<French>A small defensive force, not a division: it only defends, so it cannot attack or capture cities. The cheap way to hold cities, Forts and key positions while your divisions fight elsewhere. Upgrades to Garrison '44; an Early Helicopter can carry one.</French>
+		<German>A small defensive force, not a division: it only defends, so it cannot attack or capture cities. The cheap way to hold cities, Forts and key positions while your divisions fight elsewhere. Upgrades to Garrison '44; an Early Helicopter can carry one.</German>
+		<Italian>A small defensive force, not a division: it only defends, so it cannot attack or capture cities. The cheap way to hold cities, Forts and key positions while your divisions fight elsewhere. Upgrades to Garrison '44; an Early Helicopter can carry one.</Italian>
+		<Spanish>A small defensive force, not a division: it only defends, so it cannot attack or capture cities. The cheap way to hold cities, Forts and key positions while your divisions fight elsewhere. Upgrades to Garrison '44; an Early Helicopter can carry one.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ATOMIC_BOMB_PEDIA</Tag>
@@ -126,11 +126,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KAMIKAZE_STRATEGY</Tag>
-		<English>[COLOR_UNIT_TEXT]Kamikazes[COLOR_REVERT] are suicide aircraft available only to Japan. They cause considerable damage when attacking enemy units, especially ships.</English>
-		<French>[COLOR_UNIT_TEXT]Kamikazes[COLOR_REVERT] are suicide aircraft available only to Japan. They cause considerable damage when attacking enemy units, especially ships.</French>
-		<German>[COLOR_UNIT_TEXT]Kamikazes[COLOR_REVERT] are suicide aircraft available only to Japan. They cause considerable damage when attacking enemy units, especially ships.</German>
-		<Italian>[COLOR_UNIT_TEXT]Kamikazes[COLOR_REVERT] are suicide aircraft available only to Japan. They cause considerable damage when attacking enemy units, especially ships.</Italian>
-		<Spanish>[COLOR_UNIT_TEXT]Kamikazes[COLOR_REVERT] are suicide aircraft available only to Japan. They cause considerable damage when attacking enemy units, especially ships.</Spanish>
+		<English>Japan only, from Divine Wind, in cities with Japanese Manpower; needs no Aircraft Plant and takes no airfield room. A one-way strike that is always lost, deadliest against fleet carriers, then light carriers and destroyers; it can also hit ships in port. Short range.</English>
+		<French>Japan only, from Divine Wind, in cities with Japanese Manpower; needs no Aircraft Plant and takes no airfield room. A one-way strike that is always lost, deadliest against fleet carriers, then light carriers and destroyers; it can also hit ships in port. Short range.</French>
+		<German>Japan only, from Divine Wind, in cities with Japanese Manpower; needs no Aircraft Plant and takes no airfield room. A one-way strike that is always lost, deadliest against fleet carriers, then light carriers and destroyers; it can also hit ships in port. Short range.</German>
+		<Italian>Japan only, from Divine Wind, in cities with Japanese Manpower; needs no Aircraft Plant and takes no airfield room. A one-way strike that is always lost, deadliest against fleet carriers, then light carriers and destroyers; it can also hit ships in port. Short range.</Italian>
+		<Spanish>Japan only, from Divine Wind, in cities with Japanese Manpower; needs no Aircraft Plant and takes no airfield room. A one-way strike that is always lost, deadliest against fleet carriers, then light carriers and destroyers; it can also hit ships in port. Short range.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_NUKE_BOMBER</Tag>
@@ -146,11 +146,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ATOMIC_BOMB_STRATEGY</Tag>
-		<English>Use the Atomic Bomb to launch devastating nuclear strikes against your enemies. It is carried by the nation's own heavy bomber: the B-29 Superfortress for America, the Lancaster for Britain, the G8N Rita for Japan, the Pe-8 for the Soviet Union and Bomber III for everyone else. The bomber reaches 27 tiles, drops a single bomb, and a mushroom cloud rises over the target. Each bomb also leaves radioactive fallout on the city: its city tile gives nothing and every unit in it, yours too if you capture it, loses 10 percent health a turn until workers clear it, which needs Fission. Beware of big stacks: a computer nation with a bomb strikes any enemy stack of 25 or more armed units it can see in range, in a city, in the open or at sea, before it looks at cities. It spares cities of size 1.</English>
-		<French>Use the Atomic Bomb to launch devastating nuclear strikes against your enemies. It is carried by the nation's own heavy bomber: the B-29 Superfortress for America, the Lancaster for Britain, the G8N Rita for Japan, the Pe-8 for the Soviet Union and Bomber III for everyone else. The bomber reaches 27 tiles, drops a single bomb, and a mushroom cloud rises over the target. Each bomb also leaves radioactive fallout on the city: its city tile gives nothing and every unit in it, yours too if you capture it, loses 10 percent health a turn until workers clear it, which needs Fission. Beware of big stacks: a computer nation with a bomb strikes any enemy stack of 25 or more armed units it can see in range, in a city, in the open or at sea, before it looks at cities. It spares cities of size 1.</French>
-		<German>Use the Atomic Bomb to launch devastating nuclear strikes against your enemies. It is carried by the nation's own heavy bomber: the B-29 Superfortress for America, the Lancaster for Britain, the G8N Rita for Japan, the Pe-8 for the Soviet Union and Bomber III for everyone else. The bomber reaches 27 tiles, drops a single bomb, and a mushroom cloud rises over the target. Each bomb also leaves radioactive fallout on the city: its city tile gives nothing and every unit in it, yours too if you capture it, loses 10 percent health a turn until workers clear it, which needs Fission. Beware of big stacks: a computer nation with a bomb strikes any enemy stack of 25 or more armed units it can see in range, in a city, in the open or at sea, before it looks at cities. It spares cities of size 1.</German>
-		<Italian>Use the Atomic Bomb to launch devastating nuclear strikes against your enemies. It is carried by the nation's own heavy bomber: the B-29 Superfortress for America, the Lancaster for Britain, the G8N Rita for Japan, the Pe-8 for the Soviet Union and Bomber III for everyone else. The bomber reaches 27 tiles, drops a single bomb, and a mushroom cloud rises over the target. Each bomb also leaves radioactive fallout on the city: its city tile gives nothing and every unit in it, yours too if you capture it, loses 10 percent health a turn until workers clear it, which needs Fission. Beware of big stacks: a computer nation with a bomb strikes any enemy stack of 25 or more armed units it can see in range, in a city, in the open or at sea, before it looks at cities. It spares cities of size 1.</Italian>
-		<Spanish>Use the Atomic Bomb to launch devastating nuclear strikes against your enemies. It is carried by the nation's own heavy bomber: the B-29 Superfortress for America, the Lancaster for Britain, the G8N Rita for Japan, the Pe-8 for the Soviet Union and Bomber III for everyone else. The bomber reaches 27 tiles, drops a single bomb, and a mushroom cloud rises over the target. Each bomb also leaves radioactive fallout on the city: its city tile gives nothing and every unit in it, yours too if you capture it, loses 10 percent health a turn until workers clear it, which needs Fission. Beware of big stacks: a computer nation with a bomb strikes any enemy stack of 25 or more armed units it can see in range, in a city, in the open or at sea, before it looks at cities. It spares cities of size 1.</Spanish>
+		<English>Built only in a city with an Atomic Research Complex and Nuclear Fuel, after your own team's Atomic Bomb Test; it can be shot down. A city it hits keeps fallout: its tile yields nothing and every unit there loses 10% health a turn, until workers who know Experimental Nuclear Reactor clear it. Bombs built by the USA and Britain count toward Japan's surrender.</English>
+		<French>Built only in a city with an Atomic Research Complex and Nuclear Fuel, after your own team's Atomic Bomb Test; it can be shot down. A city it hits keeps fallout: its tile yields nothing and every unit there loses 10% health a turn, until workers who know Experimental Nuclear Reactor clear it. Bombs built by the USA and Britain count toward Japan's surrender.</French>
+		<German>Built only in a city with an Atomic Research Complex and Nuclear Fuel, after your own team's Atomic Bomb Test; it can be shot down. A city it hits keeps fallout: its tile yields nothing and every unit there loses 10% health a turn, until workers who know Experimental Nuclear Reactor clear it. Bombs built by the USA and Britain count toward Japan's surrender.</German>
+		<Italian>Built only in a city with an Atomic Research Complex and Nuclear Fuel, after your own team's Atomic Bomb Test; it can be shot down. A city it hits keeps fallout: its tile yields nothing and every unit there loses 10% health a turn, until workers who know Experimental Nuclear Reactor clear it. Bombs built by the USA and Britain count toward Japan's surrender.</Italian>
+		<Spanish>Built only in a city with an Atomic Research Complex and Nuclear Fuel, after your own team's Atomic Bomb Test; it can be shot down. A city it hits keeps fallout: its tile yields nothing and every unit there loses 10% health a turn, until workers who know Experimental Nuclear Reactor clear it. Bombs built by the USA and Britain count toward Japan's surrender.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Tag>
@@ -170,11 +170,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CRUISER_STRATEGY</Tag>
-		<English>Cruisers are fast surface warships that can bombard one square away; they are stronger and more heavily armed than destroyers, and are useful as screening vessels.</English>
-		<French>Cruisers are fast surface warships that can bombard one square away; they are stronger and more heavily armed than destroyers, and are useful as screening vessels.</French>
-		<German>Cruisers are fast surface warships that can bombard one square away; they are stronger and more heavily armed than destroyers, and are useful as screening vessels.</German>
-		<Italian>Cruisers are fast surface warships that can bombard one square away; they are stronger and more heavily armed than destroyers, and are useful as screening vessels.</Italian>
-		<Spanish>Cruisers are fast surface warships that can bombard one square away; they are stronger and more heavily armed than destroyers, and are useful as screening vessels.</Spanish>
+		<English>The fleet's gunship and screen: it range-bombards city defenses and troops 1 tile away and can shoot down planes attacking its tile. It cannot see submarines, so sail with destroyers.</English>
+		<French>The fleet's gunship and screen: it range-bombards city defenses and troops 1 tile away and can shoot down planes attacking its tile. It cannot see submarines, so sail with destroyers.</French>
+		<German>The fleet's gunship and screen: it range-bombards city defenses and troops 1 tile away and can shoot down planes attacking its tile. It cannot see submarines, so sail with destroyers.</German>
+		<Italian>The fleet's gunship and screen: it range-bombards city defenses and troops 1 tile away and can shoot down planes attacking its tile. It cannot see submarines, so sail with destroyers.</Italian>
+		<Spanish>The fleet's gunship and screen: it range-bombards city defenses and troops 1 tile away and can shoot down planes attacking its tile. It cannot see submarines, so sail with destroyers.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_PEDIA</Tag>
@@ -482,7 +482,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SEABEES_STRATEGY</Tag>
-		<English>America's construction battalions. Seabees need American Manpower in the city that trains them, and America's own cities with American Manpower train Seabees instead of Laborers (America builds Laborers everywhere else). Seabees build roads, railroads, airfields and every other improvement exactly like a Laborer, cost 150 and have no cap. They have strength 8 and defend themselves, but never attack. A beaten Seabee captured by Japan becomes an Allied POW; captured by anyone else it stays a Seabee. Unlike a Laborer, Seabees can be flown from a city to any visible tile within 9 tiles (the Paradrop order, same range as the early Paratrooper), to start an airfield or road on a newly taken island at once.</English>
+		<English>America only: in its cities with American Manpower Seabees replace the Laborer. Same jobs and instant buildings, strength 8 to defend themselves (they never attack), and they can paradrop from a friendly city to a visible tile up to 9 tiles away to start an airfield at once; the flight can be intercepted. Japan turns captured Seabees into Allied POWs.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ZIPPO</Tag>
@@ -494,7 +494,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ZIPPO_STRATEGY</Tag>
-		<English>America only, at most 3 at a time. A Sherman with a flame gun: the same strength, moves and requirements, 50 hammers more, and it starts with the Amphibious promotion, so it attacks from a ship without the landing penalty. It takes every promotion a tank can take. Its flames also damage up to 5 other units on the tile it attacks (50 percent collateral damage, down to half strength), like artillery: fire and smoke reached men in caves and bunkers that shells could not.</English>
+		<English>America only, at most 3. A Sherman with a flame gun and the Amphibious promotion: it attacks from ships without the landing penalty, its flames also burn up to 5 other units on the tile, and it may withdraw from a lost attack, even back aboard.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KO_HYOTEKI</Tag>
@@ -506,7 +506,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KO_HYOTEKI_STRATEGY</Tag>
-		<English>Japan only, at most 5 at a time. Needs a Drydock and Oil, like the Submarine I. A Submarine I or II carries one midget, in place of a spy. Strength 20 aboard a submarine or in a city, but on open land it is a beached boat with only 10 percent of that. It attacks only ships, +50 percent against them, and the ship gets no harbour or city defense bonus: a battleship on a coast tile next to it or in an enemy port next to it, picked at random, else any ship there, never troops or planes, and never on open ocean. A warship is left with at least 25 percent of its health, but a Transport, Liberty Ship or Merchant Ship with no warship beside it can be sunk. It attacks from the submarine carrying it or from a city, once, and is always lost, win or lose. AI Japan builds a few too, in coastal cities with a submarine in port or enemy ships near, and sends them in aboard its submarines.</English>
+		<English>Japan only, at most 5; a Submarine carries one in place of a Spy. It attacks once, from that submarine or a city, and is always lost, striking a ship on an adjacent coast tile or enemy port, a battleship first. A warship keeps at least 25% health, but a lone transport or Merchant Ship can be sunk.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Tag>
@@ -518,7 +518,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_STRATEGY</Tag>
-		<English>A Japanese worker unit that can only be trained in Seoul and Pyongyang, and only while Japan holds them. It has the same abilities and speed as a Laborer but costs a third less, as forced labour was cheap, and it has no cap. In Seoul and Pyongyang Japan trains only Korean Laborers; everywhere else it trains Laborers. Captured, it stays a Korean Laborer.</English>
+		<English>Japan only: trained only in Seoul and Pyongyang while Japan holds them, where it replaces the Laborer. A cheaper Laborer with the same jobs and instant buildings and no cap; captured, it stays a Korean Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW</Tag>
@@ -526,7 +526,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_STRATEGY</Tag>
-		<English>Allied soldiers taken prisoner and put to work for Japan. A POW cannot be trained: they come only when an Allied garrison surrenders, and each unit stands for about 10,000 prisoners. It works like a Laborer, with the same speed and the same builds, and has no cap. Japan also gets a POW when it captures a Laborer or Seabees of America, the Commonwealth, the Netherlands or the USSR. Whoever captures or frees a POW gets a Laborer.</English>
+		<English>Cannot be trained: Japan gets them from the Bataan, Singapore and Java surrenders and by capturing Allied Laborers or Seabees. Works like a Laborer, and can be used up to rush a building in its city (once per city per turn) or to build a POW Barracks. Whoever captures or frees one gets a Laborer.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_PEDIA</Tag>
@@ -554,11 +554,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_STRATEGY</Tag>
-		<English>The basic worker unit: builds roads, railroads, airfields and improvements and repairs war damage. Every nation can train Laborers except India, which trains Fast Workers instead. A nation may train Laborers only while it has fewer than 16; captures can take it past 16. Japan capturing a Laborer of America, the Commonwealth, the Netherlands or the USSR gets an Allied POW; any other capture keeps it a Laborer.</English>
+		<English>The basic worker: builds roads, railroads, Forts, Radar Stations and improvements, and can be used up to build an Airbase, Fortifications, Bunker or Harbor in a city at once. Until Future Tech, the worker that finishes a road or improvement in jungle dies of malaria. Japan turns a captured Allied Laborer into an Allied POW.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INDIAN_FAST_WORKER_STRATEGY</Tag>
-		<English>India's worker unit, with 3 moves instead of 2. Any nation can train Fast Workers in a city with Indian Manpower; they cost 150 and have no cap. India cannot train Laborers. Captured, a Fast Worker stays a Fast Worker.</English>
+		<English>A Laborer with 3 moves instead of 2: same jobs and instant buildings. Any nation can train it in a city with Indian Manpower, with no cap; India trains no Laborers. Captured, it stays a Fast Worker.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_PEDIA</Tag>

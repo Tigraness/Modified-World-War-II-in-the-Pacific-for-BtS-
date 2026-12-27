@@ -806,7 +806,7 @@
 			<Type>CIVIC_FREE_MARKET</Type>
 			<Description>Mobilization</Description>
 			<Civilopedia>TXT_KEY_CIVIC_MOBILIZATION_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_CIVIC_MOBILIZATION_STRATEGY</Strategy>
 			<Button>Art/Interface/Buttons/Civics/Mobilization.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
