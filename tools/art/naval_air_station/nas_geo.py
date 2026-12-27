@@ -7,7 +7,7 @@ from scipy.spatial import Delaunay
 rng = np.random.RandomState(1941)
 PLATEAU = 3.4                                # land height
 COAST_Z = 1.2                                # height of the shore line
-FRINGE = 6.0                                 # width of the shallow-water skirt outside the shore (slopes under the water)
+FRINGE = 6.0                                 # width of the skirt outside the shore, painted in the map's own sea colour
 X0, X1, Y0, Y1 = -50.0, 50.0, -98.0, 98.0    # area of the top-down texture (top half of the image)
 
 # ---- outline (y along the island, x across) ----
@@ -93,7 +93,7 @@ def terrain_z(pts):
     rel = np.where(on_rw | on_ap, PLATEAU, rel)
     s = np.clip(-d / 4.5, 0, 1); s = s * s * (3 - 2 * s)
     land = COAST_Z + (rel - COAST_Z) * s
-    sea = COAST_Z - (COAST_Z + .8) * np.clip(d / FRINGE, 0, 1)       # skirt slopes from the shore to under the water
+    sea = COAST_Z - (COAST_Z - .15) * np.clip(d / 2.5, 0, 1)         # skirt: down from the shore, then flat just above the water
     return np.where(d <= 0, land, sea)
 
 # ---- mesh builder ----

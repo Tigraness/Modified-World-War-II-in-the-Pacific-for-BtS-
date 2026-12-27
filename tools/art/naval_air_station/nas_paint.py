@@ -33,7 +33,7 @@ PAL = dict(
     sand=hexc(205, 190, 152), wet=hexc(150, 140, 112), concrete=hexc(196, 191, 176), runway=hexc(168, 163, 150),
     road=hexc(176, 170, 155), canopy=hexc(46, 82, 44), canopy2=hexc(70, 108, 52),
     roof_white=hexc(214, 210, 196), roof_grey=hexc(150, 148, 140), roof_red=hexc(146, 82, 62), roof_dark=hexc(92, 88, 80),
-    shallow=hexc(128, 200, 186), lagoon=hexc(40, 104, 124), tank=hexc(210, 210, 204), plane=hexc(96, 102, 110))
+    shallow=hexc(94, 152, 160), ocean=hexc(47, 88, 116), fleck=hexc(90, 130, 158), tank=hexc(210, 210, 204), plane=hexc(96, 102, 110))
 
 def paint(variant='A', S=2):
     V, T, K, UV = G.build()
@@ -169,14 +169,19 @@ def paint(variant='A', S=2):
     # ---- shallow-water skirt ----
     sea = ~land
     t = np.clip(D / G.FRINGE, 0, 1)
-    wc = PAL['shallow'] * (1 - t[..., None]) + PAL['lagoon'] * t[..., None]
-    wc = wc * (1 + .10 * n(4, 19)[..., None])
+    # the map's sea, sampled from Tigran's screenshot off Yokosuka (27 Dec 2026): median (47, 88, 116), light flecks
+    # about (90, 130, 158); only a narrow shallow band at the shore stays lighter, so the outer edge disappears in the sea
+    ocean = PAL['ocean'] * (1 + .06 * n(3, 20)[..., None])
+    fleck = np.clip((n(.9, 21) + .6 * n(.45, 22) - .16) * 5, 0, 1) * np.clip(n(6, 23) + .75, 0, 1)
+    ocean = ocean * (1 - fleck[..., None]) + PAL['fleck'] * fleck[..., None]
+    band = np.clip(1 - D / 1.6, 0, 1) ** 1.5                           # shallow water right at the shore
+    wc = ocean * (1 - band[..., None]) + PAL['shallow'] * band[..., None]
     img[sea] = wc[sea] * light[sea][:, None]
     for kind in ('pier', 'pier_top'):
         s2 = (Km == kind) & sea; img[s2] = PAL['concrete'] * .85
     # Civ4 paints the owner's colour wherever a unit texture is not fully opaque, so the texture has no alpha at all
     # (build 35: the first versions faded the rim out with alpha and showed a red band for Japan).
-    wet_gloss = np.where(sea, np.clip(1 - t, 0, 1) * .9, 0)
+    wet_gloss = np.where(sea, .7, 0.0)
     top = np.dstack([img.clip(0, 255), np.full((H, W), 255)]).astype(np.uint8)
     top = Image.fromarray(top, 'RGBA').resize((512, 256), Image.LANCZOS)
     wet_gloss = np.asarray(Image.fromarray((wet_gloss * 255).astype(np.uint8)).resize((512, 256), Image.BILINEAR), float) / 255
