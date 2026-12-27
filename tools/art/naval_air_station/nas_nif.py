@@ -22,7 +22,7 @@ TEX, GLOSS, DAMAGE = b'naval_air_station.dds', b'naval_air_station_gloss.dds', b
 def write(out, variant):
     os.makedirs(out, exist_ok=True)
     tex, gloss, (V, T, K, UV) = P.paint(variant)
-    ddswrite.save(tex, os.path.join(out, TEX.decode()), 'DXT3')
+    ddswrite.save(tex, os.path.join(out, TEX.decode()), 'DXT1')     # opaque: no owner colour
     ddswrite.save(gloss.convert('RGBA'), os.path.join(out, GLOSS.decode()), 'DXT1')
     shutil.copy(os.path.join(SRC, 'carrier_damaged_all.dds'), os.path.join(out, DAMAGE.decode()))
     V, T = G.orient(V, T); NO = R.vnormals(V, T)

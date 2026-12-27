@@ -33,7 +33,7 @@ PAL = dict(
     sand=hexc(205, 190, 152), wet=hexc(150, 140, 112), concrete=hexc(196, 191, 176), runway=hexc(168, 163, 150),
     road=hexc(176, 170, 155), canopy=hexc(46, 82, 44), canopy2=hexc(70, 108, 52),
     roof_white=hexc(214, 210, 196), roof_grey=hexc(150, 148, 140), roof_red=hexc(146, 82, 62), roof_dark=hexc(92, 88, 80),
-    shallow=hexc(128, 200, 186), lagoon=hexc(46, 142, 140), tank=hexc(210, 210, 204), plane=hexc(96, 102, 110))
+    shallow=hexc(128, 200, 186), lagoon=hexc(40, 104, 124), tank=hexc(210, 210, 204), plane=hexc(96, 102, 110))
 
 def paint(variant='A', S=2):
     V, T, K, UV = G.build()
@@ -174,12 +174,12 @@ def paint(variant='A', S=2):
     img[sea] = wc[sea] * light[sea][:, None]
     for kind in ('pier', 'pier_top'):
         s2 = (Km == kind) & sea; img[s2] = PAL['concrete'] * .85
-    alpha = np.ones((H, W))
-    a_sea = np.clip(1 - t, 0, 1) ** 1.3 * .92
-    alpha[sea] = a_sea[sea]
-    alpha[(Km == 'pier_top') | (Km == 'pier')] = 1
-    top = np.dstack([img.clip(0, 255), alpha * 255]).astype(np.uint8)
+    # Civ4 paints the owner's colour wherever a unit texture is not fully opaque, so the texture has no alpha at all
+    # (build 35: the first versions faded the rim out with alpha and showed a red band for Japan).
+    wet_gloss = np.where(sea, np.clip(1 - t, 0, 1) * .9, 0)
+    top = np.dstack([img.clip(0, 255), np.full((H, W), 255)]).astype(np.uint8)
     top = Image.fromarray(top, 'RGBA').resize((512, 256), Image.LANCZOS)
+    wet_gloss = np.asarray(Image.fromarray((wet_gloss * 255).astype(np.uint8)).resize((512, 256), Image.BILINEAR), float) / 255
 
     # ---- patches (bottom half) ----
     bot = np.zeros((256, 512, 4), np.uint8); bot[..., 3] = 255
@@ -217,7 +217,7 @@ def paint(variant='A', S=2):
     patch(7, tower)
     tex = Image.new('RGBA', (512, 512)); tex.paste(top, (0, 0)); tex.paste(Image.fromarray(bot, 'RGBA'), (0, 256))
     # gloss: water skirt and tank tops a little shiny, everything else dull
-    gl = np.zeros((256, 512)); a = np.asarray(top)[..., 3] / 255.0; gl[a < .99] = 90 * a[a < .99]
+    gl = 90 * wet_gloss
     gloss = np.zeros((512, 512, 4), np.uint8); gloss[:256, :, 0] = gloss[:256, :, 1] = gloss[:256, :, 2] = gl; gloss[..., 3] = 255
     gloss = Image.fromarray(gloss, 'RGBA').resize((128, 128), Image.BILINEAR)
     return tex, gloss, (V, T, K, UV)

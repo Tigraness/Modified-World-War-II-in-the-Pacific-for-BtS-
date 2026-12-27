@@ -7730,7 +7730,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_NAVAL_AIR_STATION</Type>
 			<Button>Art/Interface/Buttons/Units/naval_air_station.dds</Button>
-			<fScale>0.8</fScale>
+			<fScale>0.64</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
