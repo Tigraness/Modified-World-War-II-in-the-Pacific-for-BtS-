@@ -269,7 +269,7 @@ Added German U-boats event
 Added Japanese ship commissioning and carrier conversion events
 Added Radar promotion
 Added Rubber resource
-Reduced Flak range to 1 tile
+Reduced Flak range to 1 tile (its own tile: Flak shoots only at planes that strike or bomb the tile it stands on)
 Tweaked espionage mission costs
 Changed locations of oil and rubber plots to actual 1941 locations
 Added Nuclear Fuel resource, Nuclear Reactor national wonder
