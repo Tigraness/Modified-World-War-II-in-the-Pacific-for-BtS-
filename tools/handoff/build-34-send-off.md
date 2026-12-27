@@ -147,6 +147,14 @@ Saipan ferry adds 2 units a round trip (the 3 forward shuttles already ran Pearl
 over its crowd capacity late (15/10 on T163). PENDING (asked Tigran): add Rabaul (78,38, Japanese to the end) as the next
 New Guinea campaign target, so the ferry and the army have somewhere to go after New Guinea is clear.
 Rules as before: warn of anything taxing or loop-prone, one fix per commit, push, "Close Civ4 and pull build-34", links in reports.
+Later on 27 Dec, same thread:
+- 17b3eea mines: every non-merchant ship 20% luck per hit (WW2_MINE_LUCK); unlucky destroyers -10 flat, other ships -10 per mine
+  on the tile (WW2_MINE_DAMAGE 10, was 15 flat); 710dc68 paths: WW2_MINE_PATH_COST 4 per mine, max 20; DLL 470cd50 sha1 6629c847...
+- 26b2f98 Forbidden Palace (1) and Imperial Palace (2) give Great Leader points instead of Great Spy points (XML).
+- 76d74e0 Bora Bora radar is on the map from turn 1 (fa043a7); feature line names Operation Bobcat.
+- 26df214 console P.ww2TestCaveFire(x=68, y=67): Tunnel Complex + Fukkaku + US Liberty ship with 2 Marines '45 next to the city.
+- NOT DONE, asked Tigran: "give all 45 marines same withdrawal chance as Zippo". The Zippo has 0% withdrawal, and
+  CvUnit::withdrawalProbability gives 0 to any land unit attacking from a water tile, so it would change nothing as asked.
 
 ## Check first in the game
 0. America Sues for Peace: in Worldbuilder give Japan's side the 17 victory cities other than Sydney, Pearl Harbor and San Francisco before T70 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
