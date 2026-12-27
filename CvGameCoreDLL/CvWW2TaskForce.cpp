@@ -5818,9 +5818,9 @@ bool CvUnitAI::AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF)
 			return true;
 		}
 	}
-	if (canAirBombAt(plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+	if (getWW2DefenseRaidCut(pTarget) > 0) // build 35: Airbomb Defenses; the general airbomb only rolls for population
 	{
-		getGroup()->pushMission(MISSION_AIRBOMB, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		getGroup()->pushMission(MISSION_AIRBOMB1, pTarget->getX_INLINE(), pTarget->getY_INLINE());
 		return true;
 	}
 	getGroup()->pushMission(MISSION_SKIP);
@@ -9736,9 +9736,9 @@ CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
 		int iDist = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
 		if (pLoopUnit->getDomainType() == DOMAIN_AIR)
 		{
-			// only bombers that can bomb this city's defenses from where they are (not a city it cannot bomb, as with a Bunker)
-			if (pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_AIR && !pLoopUnit->isSuicide() && pLoopUnit->airBombBaseRate() > 0 && iDist <= pLoopUnit->airRange()
-				&& pLoopUnit->canAirBombAt(pLoopUnit->plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+			// only bombers whose Airbomb Defenses raid from where they are would lower this city's defenses
+			if (pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_AIR && !pLoopUnit->isSuicide() && iDist <= pLoopUnit->airRange()
+				&& pLoopUnit->getWW2DefenseRaidCut(pTarget) > 0)
 			{
 				iPlanes++;
 			}
@@ -9771,7 +9771,8 @@ bool CvPlayerAI::AI_ww2StrikePlanHolds(const CvUnit* pUnit)
 	{
 		return false;
 	}
-	if (m_iWW2PlanAssets <= 0 || pTarget->getPlotCity() == NULL || pTarget->getPlotCity()->getDefenseModifier(false) <= 0)
+	// no wait once bombardment can lower nothing more (0, or the Fortifications floor)
+	if (m_iWW2PlanAssets <= 0 || pTarget->getPlotCity() == NULL || !pTarget->getPlotCity()->isBombardable(pUnit))
 	{
 		return false;
 	}

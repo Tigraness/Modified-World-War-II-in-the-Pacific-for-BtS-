@@ -19097,14 +19097,17 @@ bool CvUnitAI::AI_airBombDefenses()
 				{
 					iValue = 0;
 
-					if (canAirBombAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+					// WWII in the Pacific+ (Tigranes, build 35): the AI flew the general airbomb here, which under DCM only rolls
+					// for population; Airbomb Defenses (MISSION_AIRBOMB1) is the mission that lowers a city's defenses
+					int iWW2Cut = getWW2DefenseRaidCut(pLoopPlot);
+					if (iWW2Cut > 0)
 					{
 						iPotentialAttackers = GET_PLAYER(getOwnerINLINE()).AI_adjacentPotentialAttackers(pLoopPlot);
 						iPotentialAttackers += std::max(0, GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCity->plot(), NO_MISSIONAI, getGroup(), 2) - 4);
 
 						if (iPotentialAttackers > 1)
 						{
-							iValue += std::max(0, (std::min((pCity->getDefenseDamage() + airBombCurrRate()), GC.getMAX_CITY_DEFENSE_DAMAGE()) - pCity->getDefenseDamage()));
+							iValue += iWW2Cut;
 
 							iValue *= 4 + iPotentialAttackers;
 
@@ -19149,7 +19152,7 @@ bool CvUnitAI::AI_airBombDefenses()
 
 	if (pBestPlot != NULL)
 	{
-		getGroup()->pushMission(MISSION_AIRBOMB, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		getGroup()->pushMission(MISSION_AIRBOMB1, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
 		return true;
 	}
 
@@ -22291,13 +22294,15 @@ bool CvUnitAI::AI_ww2StrikePlanMove()
 			return false;
 		}
 		int iDefense = pCity->getDefenseModifier(false);
-		if (iDefense > 0 && canAirBombAt(plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+		// Airbomb Defenses (MISSION_AIRBOMB1): the general airbomb used at first only rolls for population, so 251 raids in
+		// five games lowered nothing. At the Fortifications floor the planes go on to strike the defenders
+		if (getWW2DefenseRaidCut(pTarget) > 0)
 		{
 			m_iWW2PlanActTurn = iTurn;
 			szLine.Format("%S from (%d,%d) bombs the defenses of %S (%d%% before)", getName().GetCString(), getX_INLINE(), getY_INLINE(),
 				pCity->getName().GetCString(), iDefense);
 			kPlayer.AI_ww2StrikePlanLog(szLine.GetCString());
-			getGroup()->pushMission(MISSION_AIRBOMB, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			getGroup()->pushMission(MISSION_AIRBOMB1, pTarget->getX_INLINE(), pTarget->getY_INLINE());
 			return true;
 		}
 		if (canMoveInto(pTarget, true))

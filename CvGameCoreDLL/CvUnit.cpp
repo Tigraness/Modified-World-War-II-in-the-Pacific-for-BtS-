@@ -15263,6 +15263,25 @@ bool CvUnit::canAirBomb1At(const CvPlot* pPlot, int iX, int iY) const
 	return true;
 }
 
+// WWII in the Pacific+ (Tigranes, build 35): the defense damage one Airbomb Defenses raid by this plane would do to the
+// city on that tile, or 0 if it cannot fly the raid or the raid would not take at least one point off the city's defense.
+// The AI asks this before it bombs defenses. Cost: integer checks on one city; no search.
+int CvUnit::getWW2DefenseRaidCut(const CvPlot* pTargetPlot) const
+{
+	CvCity* pCity = (pTargetPlot != NULL) ? pTargetPlot->getPlotCity() : NULL;
+	if (pCity == NULL || !canAirBomb1At(plot(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()))
+	{
+		return 0;
+	}
+	int iCut = (airBombCurrRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100; // as in airBomb1
+	iCut = std::min(iCut, GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage());
+	if (iCut <= 0 || iCut * pCity->getTotalDefense(false) < GC.getMAX_CITY_DEFENSE_DAMAGE())
+	{
+		return 0;
+	}
+	return iCut;
+}
+
 bool CvUnit::airBomb1(int iX, int iY)
 {
 	CvCity* pCity;

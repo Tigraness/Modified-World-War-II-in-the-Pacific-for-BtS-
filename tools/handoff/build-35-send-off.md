@@ -102,6 +102,17 @@ Thread "Build 35 patches" (cmsg_01HPj9rH6c5RHrz4wC52Jp3n8W5ogHeAyarzGt9XyoSCWd),
   getText in CvUnit, mines, plague, disband; CyUnit.getWW2LogName (Yamamoto message). getNameKey unchanged (name compares).
   Pedia CONCEPT_WW2_UNIT_TAGS. Untested.
 
+Bombing of city defenses, and Force Z back in port (Tigran 27 Dec 21:05Z; source only, DLL NOT rebuilt, build it on his PC
+when he asks):
+- Force Z is back in SINGAPORE (34,43) on the map; the opening raid flies Port Airbomb on it. This part already works
+  with the DLL in the build. Genzan stays a Kate, the 20% Surprise one-shot at sea stays.
+- AI bombers gave MISSION_AIRBOMB, which under DCM only rolls for population on a city (251 raids, no defense lowered).
+  Now MISSION_AIRBOMB1 (Airbomb Defenses) in AI_airBombDefenses, AI_ww2StrikePlanMove and the task force planes, through
+  CvUnit::getWW2DefenseRaidCut (0 = the raid would not take a point off). At the Fortifications floor the strike plan's
+  planes go on to air strikes and its troops stop waiting (isBombardable instead of defense > 0). NEEDS A DLL BUILD.
+- After the DLL build, check WW2_StrikePlan.log: the "(NN% before)" figure must fall from raid to raid, then "flies an air
+  strike" lines. WW2_JapanOpening.log T22: "Force Z strike: N Port Airbomb raids on 34,43".
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
