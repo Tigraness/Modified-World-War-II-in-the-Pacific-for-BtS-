@@ -170,8 +170,11 @@ WW2_MINES_TORPEDO_BOMBER = 2
 
 # build 30: mines an empty Transport or German transport lays on its own tile in one turn
 WW2_MINES_SHIP = 1
-WW2_MINE_DAMAGE = 15
+WW2_MINE_DAMAGE = 10
 WW2_MINE_DAMAGE_DESTROYER = 10
+
+# build 34 (Tigran, 27 Dec 2026: "Add 20% luck to all across the board, even destroyers"): percent chance that any other ship hit by a mine slips through untouched. Unlucky, a destroyer (both classes) loses WW2_MINE_DAMAGE_DESTROYER of 100 whatever the number of mines; every other ship, submarines included, loses WW2_MINE_DAMAGE for each mine on the tile (1 mine 10, 2 mines 20 ... 5 mines 50; was 15 flat).
+WW2_MINE_LUCK = 20
 
 # build 30 (Tigran 21 Dec 2026): percent chance that a Merchant Ship (Work Boat) hit by a mine slips through untouched instead of sinking
 WW2_MINE_MERCHANT_LUCK = 20

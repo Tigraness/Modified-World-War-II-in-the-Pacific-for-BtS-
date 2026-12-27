@@ -105,7 +105,7 @@ class CvPediaFeature:
 			iMines = int(szType[len("FEATURE_WW2_MINES_"):])
 			# a destroyer sweeps 1 mine a turn, or 2 with Aerial Mining
 			szRules = localText.getText("TXT_KEY_WW2_FEATURE_MINES_RULES_SWEEP", (iMines, iMines, (iMines + 1) // 2))
-			szRules += localText.getText("TXT_KEY_WW2_FEATURE_MINES_RULES_HIT", (gc.getDefineINT("WW2_MINE_MERCHANT_LUCK"), gc.getDefineINT("WW2_MINE_DAMAGE_DESTROYER"), gc.getDefineINT("WW2_MINE_DAMAGE")))
+			szRules += localText.getText("TXT_KEY_WW2_FEATURE_MINES_RULES_HIT", (gc.getDefineINT("WW2_MINE_MERCHANT_LUCK"), gc.getDefineINT("WW2_MINE_LUCK"), gc.getDefineINT("WW2_MINE_DAMAGE_DESTROYER"), gc.getDefineINT("WW2_MINE_DAMAGE"), gc.getDefineINT("WW2_MINE_DAMAGE") * iMines))
 			szRules += localText.getText("TXT_KEY_WW2_FEATURE_MINES_RULES_LAY", (gc.getDefineINT("WW2_MINES_HEAVY_BOMBER"), gc.getDefineINT("WW2_MINES_BOMBER"), gc.getDefineINT("WW2_MINES_TORPEDO_BOMBER"), gc.getDefineINT("WW2_MINES_SHIP"), gc.getDefineINT("WW2_MINE_DUD_CHANCE")))
 			return szRules
 

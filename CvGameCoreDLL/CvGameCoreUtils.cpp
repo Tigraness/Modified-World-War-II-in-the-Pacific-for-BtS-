@@ -4193,13 +4193,34 @@ void applyWW2MineStrikes()
 			}
 			iDamage = pUnit->maxHitPoints();	// otherwise a Merchant Ship never survives a minefield
 		}
-		else if (isWW2MineSweeper(pUnit->getUnitType()))
-		{
-			iDamage = getWW2MineDefine("WW2_MINE_DAMAGE_DESTROYER", 10);
-		}
 		else
 		{
-			iDamage = getWW2MineDefine("WW2_MINE_DAMAGE", 15);
+			// build 34 (Tigran, 27 Dec 2026: "Add 20% luck to all across the board, even destroyers. For all ships except both
+			// destroyer classes and merchant ships, If unlucky ,One mine now gives 10% flat damage from full health numbers,
+			// 2 -- 20% , 3-30%, etc. ... Destroyers follow same old rules of taking 10% regardless of of number of mines but
+			// now with 80%."): every other ship has a WW2_MINE_LUCK percent chance to slip through each hit (one synced roll,
+			// as for Merchant Ships). Unlucky, a destroyer (both classes) loses WW2_MINE_DAMAGE_DESTROYER (10) points of its
+			// 100 whatever the mines on the tile; any other ship WW2_MINE_DAMAGE (10) for each mine on the tile (1 to 5, the
+			// minefield's number; hits use no mines up). So a ship with 10 points left sinks 80% of the time.
+			int iLuck = getWW2MineDefine("WW2_MINE_LUCK", 20);
+			if (iLuck > 0 && GC.getGameINLINE().getSorenRandNum(100, "WW2 mine luck") < iLuck)
+			{
+				CvString szDetail;
+				szDetail.Format("damage 0 | health %d of %d | luck %d%% | laid by %s", pUnit->currHitPoints(), pUnit->maxHitPoints(),
+					iLuck, getWW2MineLogTeam(eLayer).GetCString());
+				logWW2Mines(getWW2MineLogHead("lucky", pUnit, pPlot), szDetail);
+				szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_LUCKY", pUnit->getNameKey());
+				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				continue;
+			}
+			if (isWW2MineSweeper(pUnit->getUnitType()))
+			{
+				iDamage = getWW2MineDefine("WW2_MINE_DAMAGE_DESTROYER", 10);
+			}
+			else
+			{
+				iDamage = getWW2MineDefine("WW2_MINE_DAMAGE", 10) * std::max(1, getWW2MineCount(pPlot));
+			}
 		}
 		int iNewDamage = std::min(pUnit->maxHitPoints(), pUnit->getDamage() + std::max(0, iDamage));
 		if (iNewDamage <= pUnit->getDamage())
