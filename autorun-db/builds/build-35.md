@@ -13,3 +13,8 @@ Fixes come in batches from his "Build 35 ideas" Doc.
   America Sues for Peace, got the win text but no movie); 56e8f57 the offer opens "Less than two years after Pearl Harbor"
   instead of "1943.". Then every human sees the winner's movie (a losing Japan too) and the losing side gets
   "You have been defeated!" after the win text. DLL a01d1a66 (461635f). Untested.
+- Batch 2 (27 Dec): b58d5b7 AI midgets value unbuildable battleships (40 x strength), so they strike Pearl Harbor;
+  9fba98e Task Force 8 cruisers start with Enterprise; 8a248c5 port raids weigh a Naval Air Station as a destroyer;
+  Pearl Harbor plane swap with carrier planes listed last so 3 board each station; Ivory at 26,65; Tora! Tora! Tora!
+  text; 9d26b4e Combat promotions counted once in air combat (were doubled for every plane). DLL e603d942 (8c3977f).
+  Compare with older builds: AI midget targets and Pearl results change from build 35 on. Untested.
