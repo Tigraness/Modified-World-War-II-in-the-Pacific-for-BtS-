@@ -44,8 +44,11 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
   `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.
   HKCU changes made from Claude's own shell are virtualized, so the user has to run it.
 - `Mod At Start.cmd` (mod root, build 29): 1 sets `Mod = Mods\WWII in the Pacific+\` in My Games\Beyond the Sword\CivilizationIV.ini so the game starts straight into the mod; 2 sets `Mod = 0`. Same trick as We The People (Colonization).
-- `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 makes a start save
-  (-StartSave), 3 plays a full new game to T216 with -JapanRefuses; runs Start-Autorun.ps1.
+- `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 (build 35) asks which nation
+  (0 Japan ... 8 Siam; India is not offered: no cities until independence, which only comes to a computer India) and
+  starts a new game for the user to play, full screen, random seed, no autoplay (Open-Save.ps1 -NewGame -Player N;
+  autorun.txt `play=1`, `seed=`, `seat=`; the mod moves the seat from Japan in onGameStart with CyGame.setWW2HumanSeat and
+  writes "starting <turn>", then "playing <turn> as <nation>"; the window closes at "playing"), 3 plays a full new game to T216 with -JapanRefuses; runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
 - Economy data (build 23): ww2LogEconomy in CvWWIIEventManager.py prints a "PY:WW2 economy turn ..." line per

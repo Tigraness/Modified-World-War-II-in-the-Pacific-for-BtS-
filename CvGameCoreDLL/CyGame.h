@@ -143,6 +143,7 @@ public:
 	int getWW2AutoPlayTurn() const;
 	void setWW2AutoPlayTurn(int iTurn);
 	bool ww2SaveGame(std::string szFile);	// WW2 autorun final save
+	bool setWW2HumanSeat(int /*PlayerTypes*/ ePlayer);	// WW2 build 35: play a new game as another nation
 
 	bool isScoreDirty() const;
 	void setScoreDirty(bool bNewValue);

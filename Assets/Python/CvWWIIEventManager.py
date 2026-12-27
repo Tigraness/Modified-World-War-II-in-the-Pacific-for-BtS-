@@ -208,6 +208,24 @@ def ww2AutorunStartSave(szText):
 		return (False, -1)
 	return (True, iSeed)
 
+def ww2AutorunPlay(szText):
+	'Build 35 (Run Autorun.cmd choice 2): (play, seat, seed) of a request to start a game for the person to play: play is True for a "play=1" line, seat the "seat=" player (-1 when none) and seed the "seed=" number (-1 when none).'
+	bPlay = False
+	iSeat = -1
+	iSeed = -1
+	for szLine in szText.splitlines():
+		szLine = szLine.strip().lower().replace(" ", "")
+		try:
+			if szLine.startswith("play="):
+				bPlay = True
+			elif szLine.startswith("seat="):
+				iSeat = int(szLine[5:])
+			elif szLine.startswith("seed="):
+				iSeed = int(szLine[5:])
+		except:
+			pass
+	return (bPlay, iSeat, iSeed)
+
 def ww2AutorunFolders():
 	'Folders that may be the mod folder: the game runs from the Beyond the Sword folder.'
 	lFolders = []
@@ -276,11 +294,28 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# itself (AutoSave_Initial) on its first update, before the turn is up, so the new seed goes in now,
 		# before the scenario start-up below
 		bStartSave, iSeed = ww2AutorunStartSave(szText)
+		# build 35 (Tigran, 27 Dec 2026: "when selected it will ask to select 0 to 8 and start a new game with random seed in
+		# full screen mod for the player matching that number"): "play=1" starts a game for the person to play (Run Autorun.cmd
+		# choice 2, the New Game desktop icon). "seat=<player>" moves the person's seat from Japan to that nation now, before the
+		# start-up below, which treats every nation but the person's as the computer (Pearl Harbor raid, US draft, and so on)
+		bPlay, iSeat, iPlaySeed = ww2AutorunPlay(szText)
+		if bPlay and szFolder != None:
+			# the launcher stops pressing Enter (PLAY NOW!) at this line: the person's turn may come only after the AI turns
+			ww2AutorunWriteStatus(szFolder, "starting %d" % gc.getGame().getGameTurn())
+		if bPlay and iSeat >= 0 and iSeat != gc.getGame().getActivePlayer():
+			if gc.getGame().setWW2HumanSeat(iSeat):
+				CvUtil.pyPrint("WW2: new game, the person plays %s (player %d)" % (gc.getPlayer(iSeat).getCivilizationDescription(0), iSeat))
+			else:
+				CvUtil.pyPrint("WW2: new game, could not move the person's seat to player %d; Japan stays" % iSeat)
 		if bStartSave and iSeed >= 0:
 			gc.getGame().getSorenRand().init(iSeed)
 			gc.getGame().getMapRand().init(iSeed)
 			CvUtil.pyPrint("WW2 autorun: start save, seed %d put in at game start, turn %d" % (iSeed, gc.getGame().getGameTurn()))
-		elif not szText.strip():
+		elif bPlay and iPlaySeed >= 0:
+			gc.getGame().getSorenRand().init(iPlaySeed)
+			gc.getGame().getMapRand().init(iPlaySeed)
+			CvUtil.pyPrint("WW2: new game, seed %d from the launcher" % iPlaySeed)
+		elif not szText.strip() or bPlay: # build 35: the New Game icon's "play=1" game too (it kept the map's seed)
 			# build 29: the scenario map starts every new game with the same random seed, so the same battles
 			# came out the same way every game (a midget sank USS Maryland at Pearl Harbor each time). An
 			# ordinary new game (no autorun request) now takes its seed from the clock; autoruns are unchanged.
@@ -1572,7 +1607,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# no autoplay
 		for szLine in szText.splitlines():
 			if szLine.strip().lower().startswith("play="):
-				ww2AutorunWriteStatus(szFolder, "playing %d" % iTurn)
+				iActive = gc.getGame().getActivePlayer()
+				ww2AutorunWriteStatus(szFolder, "playing %d as %s" % (iTurn, gc.getPlayer(iActive).getCivilizationDescription(0)))
+				# build 35: a seat moved at game start (seat=) leaves the camera on Japan; look at the person's capital
+				pCapital = gc.getPlayer(iActive).getCapitalCity()
+				if iActive != 0 and pCapital is not None and not pCapital.isNone():
+					CyCamera().JustLookAtPlot(pCapital.plot())
 				return
 
 		# build 26 (-StartSave): the seed went in at game start (onGameStart) and the game has saved the first

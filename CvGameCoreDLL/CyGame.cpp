@@ -568,6 +568,12 @@ bool CyGame::ww2SaveGame(std::string szFile)
 	return true;
 }
 
+// WW2 build 35: moves the person's seat to ePlayer at game start (see CvGame::setWW2HumanSeat)
+bool CyGame::setWW2HumanSeat(int /*PlayerTypes*/ ePlayer)
+{
+	return (NULL != m_pGame ? m_pGame->setWW2HumanSeat((PlayerTypes)ePlayer) : false);
+}
+
 bool CyGame::isScoreDirty() const
 {
 	return m_pGame ? m_pGame->isScoreDirty() : false;

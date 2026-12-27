@@ -10,8 +10,14 @@ and the PublicMaps copy are put back as soon as the mod answers. CivilizationIV.
 Any other save is opened as before: Civ4BeyondSword.exe "<save>".
 -NewGame (desktop icon "WWII in the Pacific+ New Game", 19 Dec 2026): no save, the same way into a new
 game of the scenario as Japan (PLAY NOW! always seats Japan), turn 22.
+-Player (build 35, Run Autorun.cmd choice 2, 27 Dec 2026, Tigran: "start a new game with random seed in full screen
+mod for the player matching that number and stay open, with terminal closing itself once game is up and running"):
+with -NewGame, the person plays that nation (players.csv: 0 Japan ... 8 Siam). The mod moves the seat from Japan at
+game start (autorun.txt "seat=", CvGame::setWW2HumanSeat). A new game always gets a new random seed ("seed=").
+The game plays full screen: an autorun cut off before it put CivilizationIV.ini back is put back first, and
+FullScreen = 0 there becomes 1 (Tigran: "I never use window mode"). This script ends once the person's turn is up.
 #>
-param([string]$Save = '', [switch]$NewGame)
+param([string]$Save = '', [switch]$NewGame, [int]$Player = -1)
 $ErrorActionPreference = 'Stop'
 $ModDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $ModName = Split-Path $ModDir -Leaf
@@ -66,7 +72,26 @@ Restore-ModStart   # left over from a run that was cut off
 if (Test-Path -LiteralPath $PublicMaps) { Show-Message "$PublicMaps is in the way; the save cannot be opened this way."; return }
 foreach ($f in $StatusFiles + $RequestFiles) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f } }
 
-if ($NewGame) { $request = @('play=1') } else { $request = @("load=$((Resolve-Path -LiteralPath $Save).Path)", 'play=1') }
+# build 35: the game plays full screen (Start-Autorun.ps1 sets window mode for a run and puts it back at its end)
+$userDir0 = @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond the Sword'),
+    (Join-Path $env:USERPROFILE 'OneDrive\Documents\My Games\Beyond the Sword'),
+    (Join-Path $env:USERPROFILE 'Documents\My Games\Beyond the Sword')) |
+    Where-Object { Test-Path (Join-Path $_ 'CivilizationIV.ini') } | Select-Object -First 1
+if ($userDir0) {
+    $userIni = Join-Path $userDir0 'CivilizationIV.ini'
+    if (Test-Path -LiteralPath ($userIni + '.autorun-backup')) {
+        Copy-Item -LiteralPath ($userIni + '.autorun-backup') -Destination $userIni -Force
+        Remove-Item -LiteralPath ($userIni + '.autorun-backup')
+    }
+    $iniText = [IO.File]::ReadAllText($userIni)
+    $fullIni = $iniText -replace '(?m)^([ \t]*FullScreen[ \t]*=)[ \t]*0[ \t]*(\r?)$', '${1} 1$2'
+    if ($fullIni -ne $iniText) { [IO.File]::WriteAllText($userIni, $fullIni) }
+}
+
+if ($NewGame) {
+    $request = @('play=1', ('seed=' + (Get-Random -Minimum 1 -Maximum 2147483647)))
+    if ($Player -ge 0) { $request += "seat=$Player" }
+} else { $request = @("load=$((Resolve-Path -LiteralPath $Save).Path)", 'play=1') }
 Set-Content -LiteralPath $RequestFile -Value $request -Encoding Ascii
 Copy-Item -LiteralPath $ModIni -Destination $ModIniBackup
 $text = [IO.File]::ReadAllText($ModIni)

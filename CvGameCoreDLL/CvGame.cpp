@@ -4011,6 +4011,39 @@ void CvGame::ww2SaveGame(const CvString& szFile)
 }
 
 
+// WWII in the Pacific+ (build 35, Tigran: "start a new game with random seed in full screen mod for the player
+// matching that number"): PLAY NOW! always seats Japan, so the mod's Python moves the person's seat at game start
+// (CvWWIIEventManager.onGameStart, autorun.txt "seat=<player>"). The seat's slot, its difficulty and the active
+// player go to eNewHuman; the old seat becomes a computer player with the standard AI difficulty (STANDARD_HANDICAP,
+// Noble, which is also Japan's in the map). Turns are not touched: a nation whose turn is up plays it as the AI, as
+// Ctrl+A autoplay does. Once, at game start; no loop beyond the slot swap.
+bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
+{
+	PlayerTypes eOld = getActivePlayer();
+	if (eNewHuman < 0 || eNewHuman >= MAX_CIV_PLAYERS || eNewHuman == eOld || eOld == NO_PLAYER)
+	{
+		return false;
+	}
+	if (!GET_PLAYER(eNewHuman).isAlive() || GET_PLAYER(eNewHuman).isBarbarian() || !GET_PLAYER(eOld).isHuman())
+	{
+		return false;
+	}
+	CvInitCore& kInit = GC.getInitCore();
+	HandicapTypes eHumanHandicap = kInit.getHandicap(eOld);
+	HandicapTypes eAIHandicap = (HandicapTypes)GC.getInfoTypeForString(GC.getDefineSTRING("STANDARD_HANDICAP"));
+	if (eAIHandicap == NO_HANDICAP)
+	{
+		eAIHandicap = kInit.getHandicap(eNewHuman);
+	}
+	kInit.setHandicap(eNewHuman, eHumanHandicap);
+	kInit.setHandicap(eOld, eAIHandicap);
+	kInit.setSlotStatus(eNewHuman, SS_TAKEN);	// both call CvPlayer::updateHuman
+	kInit.setSlotStatus(eOld, SS_COMPUTER);
+	setActivePlayer(eNewHuman, true);	// as the debug player switch (nextActivePlayer) does: net ids follow the seat
+	return GET_PLAYER(eNewHuman).isHuman() && !GET_PLAYER(eOld).isHuman();
+}
+
+
 // WW2: every AI diplomacy popup (demands, offers, declarations, first contact) goes through here
 // instead of straight to gDLL->beginDiplomacy. While the Ctrl+A autoplay or an autorun plays a nation a
 // person plays, a popup to that nation would stop the run until someone answers it (seen on 12 Dec

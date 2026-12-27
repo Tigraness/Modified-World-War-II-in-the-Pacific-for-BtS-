@@ -5,13 +5,17 @@ rem question for a new game, type a save's name to load it, or SELF to load one 
 rem Load Game). From then on the AI plays by itself, and the script
 rem (tools\autorun\Start-Autorun.ps1) closes the game at the end and keeps the logs, the final
 rem save and a summary in Saves\single\Claude\Autoruns. Close the game before starting this.
-rem Choice 2 makes a first-turn save as Japan instead (no turns played): about 30 seconds, then the
-rem game closes and the save is in Saves\single\Claude\Autoruns as "Claude Japan T22 seed <number> <time>".
+rem Choice 2 (build 35, Tigran: "ask to select 0 to 8 and start a new game with random seed in full screen mod for
+rem the player matching that number and stay open, with terminal closing itself once game is up and running"):
+rem pick a nation, and a new game starts for you to play it, full screen, with a new random seed and no autoplay
+rem (tools\autorun\Open-Save.ps1 -NewGame -Player). This window closes by itself once your first turn is up.
+rem India cannot be picked: it has no cities until independence in 1947, which only comes to a computer India.
+rem (The first-turn save as Japan that choice 2 used to make: Start-Autorun.ps1 -StartSave.)
 rem Choice 3 plays a full new game to January 1950 (about 4 hours, random seed); Japan always refuses to
 rem surrender (-JapanRefuses), so the war does not end early.
 title WWII in the Pacific+ autorun
 echo 1 = let the AI play a save for some turns
-echo 2 = make a new first-turn save as Japan (random seed), no turns played
+echo 2 = start a new game for you to play (you pick the nation)
 echo 3 = play a full new game to January 1950, about 4 hours; Japan always refuses to surrender
 choice /c 123 /n /m "Press 1, 2 or 3: "
 if errorlevel 3 goto fullgame
@@ -19,8 +23,25 @@ if errorlevel 2 goto startsave
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1"
 goto end
 :startsave
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -StartSave
-goto end
+echo.
+echo Which nation will you play?
+echo   0 = Japan
+echo   1 = USA
+echo   2 = Commonwealth
+echo   3 = KMT
+echo   4 = Netherlands
+echo   5 = USSR
+echo   6 = India (cannot be played: no cities until independence)
+echo   7 = PRC
+echo   8 = Siam
+choice /c 01234578 /n /m "Press a number: "
+set /a SEAT=%errorlevel%-1
+if %SEAT% GEQ 6 set /a SEAT=%SEAT%+1
+echo.
+echo Starting the game. Leave the mouse and keyboard alone until the map shows.
+echo This window closes by itself once your turn is up.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Open-Save.ps1" -NewGame -Player %SEAT%
+exit
 :fullgame
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame -JapanRefuses
 :end

@@ -132,6 +132,7 @@ void CyGamePythonInterface()
 		.def("getWW2AutoPlayTurn", &CyGame::getWW2AutoPlayTurn, "int () - WW2 build 16: Ctrl+A autoplay target turn, 0 when off")
 		.def("setWW2AutoPlayTurn", &CyGame::setWW2AutoPlayTurn, "void (int iTurn) - WW2 build 16: autoplay every human nation until iTurn; 0 stops")
 		.def("ww2SaveGame", &CyGame::ww2SaveGame, "bool (string szFile) - WW2 autorun: save the game to this file (full path)")
+		.def("setWW2HumanSeat", &CyGame::setWW2HumanSeat, "bool (int ePlayer) - WW2 build 35: at game start, the person plays ePlayer instead of Japan")
 
 		.def("isScoreDirty", &CyGame::isScoreDirty, "bool ()")
 		.def("setScoreDirty", &CyGame::setScoreDirty)
