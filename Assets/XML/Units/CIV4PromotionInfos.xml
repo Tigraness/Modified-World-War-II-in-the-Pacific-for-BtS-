@@ -4250,6 +4250,7 @@
 		<PromotionInfo>
 			<Type>PROMOTION_SURPRISE</Type>
 			<Description>Surprise</Description>
+			<Help>TXT_KEY_PROMOTION_WW2_SURPRISE_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<LayerAnimationPath>NONE</LayerAnimationPath>
 			<PromotionPrereq>NONE</PromotionPrereq>
