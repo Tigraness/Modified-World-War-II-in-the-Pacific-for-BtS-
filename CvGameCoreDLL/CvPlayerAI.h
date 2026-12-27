@@ -246,6 +246,9 @@ public:
 	CvPlot* AI_ww2StrikePlanTarget();	// build 35: the one enemy city this AI softens before its troops attack, NULL none
 	bool AI_ww2StrikePlanHolds(const CvUnit* pUnit);	// build 35: this land attacker waits next to the target this turn
 	void AI_ww2StrikePlanLog(const char* szText) const;	// build 35: Logs/WW2_StrikePlan.log
+	bool AI_ww2OpeningStrikesPending() const;	// build 35: AI Japan's Pearl Harbor and Force Z raids are still to fly this turn
+	bool AI_ww2OpeningPlanesReady() const;	// build 35: a Kido Butai plane at 124,70 can still raid Pearl Harbor
+	void AI_ww2OpeningStrikes();	// build 35: the raids and the Kido Butai's withdrawal, once
 	int AI_ww2KnownStrength(const CvPlot* pPlot) const;	// build 31: the defenders seen in a city now, else when last met; 0 unknown
 	void AI_ww2SetMetStrength(int iPlot, int iStrength);
 	int AI_ww2MetStrength(int iPlot) const;	// build 31: the stored number, 0 if none
@@ -546,6 +549,7 @@ protected:
 	int m_iWW2PlanHoldTurn;	// last turn they waited
 	int m_iWW2PlanAssets;	// planes and ships that can bring the city's defenses down, counted this turn
 	int m_iWW2PlanNoTroops;	// turns in a row with too few troops next to the target
+	int m_iWW2OpeningTurn;	// build 35: turn AI Japan's opening raids were flown, -1 none (not saved; the planes' used attacks stop a repeat)
 	mutable int m_iWW2FerryTurn;	// build 34: the turn the ferries were last counted; not saved (the mark is the ship's script data)
 	mutable int m_iWW2BeachheadTurn;	// build 30: the transports on beachhead duty, recounted once a turn; not saved
 	mutable std::vector<int> m_aiWW2BeachheadShips;	// build 28: the Liberty ships on the forward shuttle; not saved

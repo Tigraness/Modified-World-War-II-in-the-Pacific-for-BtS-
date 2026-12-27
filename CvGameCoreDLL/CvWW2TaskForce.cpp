@@ -9786,3 +9786,175 @@ bool CvPlayerAI::AI_ww2StrikePlanHolds(const CvUnit* pUnit)
 	}
 	return true;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 35; Tigran, 27 Dec 2026: "remove scripted death of Z force and Pearl Harbor
+// battleships. instead teach AI proper Pearl Harbor attack according to the document that was produced for the best
+// human plan to attack pearl harbour. for Z force direct Betties to port airbomb ... each time things could go
+// differently but odds must favor Japanese"): AI Japan's opening strikes, on the scenario's first turn only.
+// The plan (27 Dec 2026 strike-plan task): the two midgets attack Pearl Harbor first (their submarines move before the
+// planes in the stock AI order, and the midget AI already strikes a ship next to it), then every Kido Butai plane at
+// 124,70 flies Port Airbomb on Pearl Harbor (125,63), Kates, then Vals, then Zeros, then the whole Kido Butai withdraws
+// to 88,73 (the scripted withdrawal, now after the raid). The Kido Butai's ships wait at 124,70 until the planes have
+// flown (CvUnitAI::AI_ww2OpeningStrikeMove). Force Z: Japan's Bettys (and Sallys, WW2_AI_FORCE_Z_PLANES 2) in range of
+// Singapore (34,43) fly Port Airbomb on it, with Singapore seen for the raid only (reconnaissance) and, with
+// WW2_AI_FORCE_Z_SURPRISE 1, the Surprise promotion (Python takes it away again at the start of turn 23).
+// Cost: once a game, one plot and one pass over Japan's units. No loops: done once (m_iWW2OpeningTurn), and every raid
+// is one direct call that uses up the plane's attack.
+// ---------------------------------------------------------------------------------------------------------------
+static bool ww2IsOpeningJapan(const CvPlayerAI& kPlayer)
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	return (!kPlayer.isHuman() && kPlayer.getCivilizationType() == s_iJapan && GC.getGameINLINE().getGameTurn() == GC.getGameINLINE().getStartTurn()
+		&& GC.getDefineINT("WW2_AI_OPENING_STRIKES_OFF") <= 0);
+}
+
+static void ww2OpeningLog(const char* szText)
+{
+	CvString szLine;
+	szLine.Format("Turn %d: %s\n", GC.getGameINLINE().getGameTurn(), szText);
+	gDLL->logMsg("WW2_JapanOpening.log", szLine);
+}
+
+bool CvPlayerAI::AI_ww2OpeningStrikesPending() const
+{
+	return (ww2IsOpeningJapan(*this) && m_iWW2OpeningTurn != GC.getGameINLINE().getGameTurn());
+}
+
+// a Kido Butai plane at 124,70 that can still raid Pearl Harbor
+bool CvPlayerAI::AI_ww2OpeningPlanesReady() const
+{
+	CvPlot* pKB = GC.getMapINLINE().plotINLINE(124, 70);
+	if (pKB == NULL)
+	{
+		return false;
+	}
+	CLLNode<IDInfo>* pNode = pKB->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pKB->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_AIR && pLoopUnit->canAirBomb4At(pKB, 125, 63))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+static int ww2OpeningPlaneOrder(const CvUnit* pUnit)
+{
+	// Kates first, then Vals, then fighters (fighters never sink a ship outright, they finish off damaged ones)
+	if (pUnit->getUnitInfo().getInterceptionProbability() > 0) // a fighter (as isWW2Fighter in CvUnit.cpp)
+	{
+		return 2;
+	}
+	return (pUnit->getUnitInfo().getDomainModifier(DOMAIN_SEA) >= 100) ? 0 : 1;
+}
+
+void CvPlayerAI::AI_ww2OpeningStrikes()
+{
+	if (!AI_ww2OpeningStrikesPending())
+	{
+		return;
+	}
+	m_iWW2OpeningTurn = GC.getGameINLINE().getGameTurn();
+	CvString szLine;
+
+	// 1. Pearl Harbor: every Kido Butai plane at 124,70, Kates, Vals, then Zeros
+	CvPlot* pKB = GC.getMapINLINE().plotINLINE(124, 70);
+	CvPlot* pPearl = GC.getMapINLINE().plotINLINE(125, 63);
+	if (pKB != NULL && pPearl != NULL)
+	{
+		std::vector<CvUnit*> aPlanes[3];
+		CLLNode<IDInfo>* pNode = pKB->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pKB->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				aPlanes[ww2OpeningPlaneOrder(pLoopUnit)].push_back(pLoopUnit);
+			}
+		}
+		int iRaids = 0;
+		for (int iOrder = 0; iOrder < 3; iOrder++)
+		{
+			for (size_t i = 0; i < aPlanes[iOrder].size(); i++)
+			{
+				CvUnit* pPlane = aPlanes[iOrder][i];
+				if (pPlane->canAirBomb4At(pKB, 125, 63) && pPlane->airBomb4(125, 63))
+				{
+					iRaids++;
+				}
+			}
+		}
+		szLine.Format("Pearl Harbor strike: %d Port Airbomb raids from the Kido Butai at (124,70)", iRaids);
+		ww2OpeningLog(szLine.GetCString());
+
+		// 2. the Kido Butai withdraws (the old scripted move, now after the raid): every ship at 124,70, with its planes aboard
+		std::vector<CvUnit*> aShips;
+		pNode = pKB->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			pNode = pKB->nextUnitNode(pNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && !pLoopUnit->isCargo())
+			{
+				aShips.push_back(pLoopUnit);
+			}
+		}
+		for (size_t i = 0; i < aShips.size(); i++)
+		{
+			aShips[i]->setXY(88, 73, false, true, true);
+			aShips[i]->finishMoves();
+		}
+		szLine.Format("the Kido Butai withdraws from (124,70) to (88,73): %d ships", (int)aShips.size());
+		ww2OpeningLog(szLine.GetCString());
+	}
+
+	// 3. Force Z in Singapore: the Bettys (and Sallys) in range fly Port Airbomb
+	CvPlot* pSingapore = GC.getMapINLINE().plotINLINE(34, 43);
+	if (pSingapore != NULL && pSingapore->isCity() && atWar(pSingapore->getTeam(), getTeam()))
+	{
+		UnitTypes eBetty = (UnitTypes)GC.getInfoTypeForString("UNIT_BETTY", true);
+		UnitTypes eSally = (UnitTypes)GC.getInfoTypeForString("UNIT_SALLY", true);
+		bool bSallys = (GC.getDefineINT("WW2_AI_FORCE_Z_PLANES") >= 2);
+		bool bSurprise = (GC.getDefineINT("WW2_AI_FORCE_Z_SURPRISE") > 0);
+		PromotionTypes eSurprise = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SURPRISE", true);
+		pSingapore->changeVisibilityCount(getTeam(), 1, NO_INVISIBLE, false); // reconnaissance over Singapore, for the raid only
+		std::vector<CvUnit*> aBombers;
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			if (pLoopUnit->getDomainType() != DOMAIN_AIR || (pLoopUnit->getUnitType() != eBetty && (!bSallys || pLoopUnit->getUnitType() != eSally)))
+			{
+				continue;
+			}
+			if (plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), 34, 43) <= pLoopUnit->airRange())
+			{
+				aBombers.push_back(pLoopUnit);
+			}
+		}
+		int iRaids = 0;
+		for (size_t i = 0; i < aBombers.size(); i++)
+		{
+			CvUnit* pBomber = aBombers[i];
+			if (bSurprise && eSurprise != NO_PROMOTION)
+			{
+				pBomber->setHasPromotion(eSurprise, true);
+			}
+			if (pBomber->canAirBomb4At(pBomber->plot(), 34, 43) && pBomber->airBomb4(34, 43))
+			{
+				iRaids++;
+			}
+		}
+		pSingapore->changeVisibilityCount(getTeam(), -1, NO_INVISIBLE, false);
+		szLine.Format("Force Z strike: %d Port Airbomb raids on Singapore (34,43) by %d bombers in range", iRaids, (int)aBombers.size());
+		ww2OpeningLog(szLine.GetCString());
+	}
+}

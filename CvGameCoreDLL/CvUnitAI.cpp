@@ -321,6 +321,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on Pearl Harbor and Force Z, first turn only
+	if (AI_ww2OpeningStrikeMove())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 32): early helicopters and the Garrison aboard one have their own orders
 	if (isWW2Helicopter(getUnitType()))
 	{
@@ -22212,6 +22218,39 @@ static int ww2PlanSurvival()
 {
 	int iValue = GC.getDefineINT("WW2_AI_STRIKE_PLAN_SURVIVAL");
 	return (iValue > 0) ? iValue : 60;
+}
+
+// WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids (CvPlayerAI::AI_ww2OpeningStrikes). On the
+// scenario's first turn the Kido Butai's ships at 124,70 wait until their planes have raided Pearl Harbor; the first
+// Japanese plane to move flies all the raids (Pearl Harbor and Force Z), which also withdraws the Kido Butai. Cheap:
+// integer checks on that one turn only; nothing repeats (the raids run once).
+bool CvUnitAI::AI_ww2OpeningStrikeMove()
+{
+	if (isHuman())
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!kPlayer.AI_ww2OpeningStrikesPending())
+	{
+		return false;
+	}
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		kPlayer.AI_ww2OpeningStrikes();
+		return isMadeAttack(); // this plane flew one of the raids: its turn is over
+	}
+	if (getDomainType() == DOMAIN_SEA && !isCargo() && getX_INLINE() == 124 && getY_INLINE() == 70)
+	{
+		if (kPlayer.AI_ww2OpeningPlanesReady())
+		{
+			getGroup()->pushMission(MISSION_SKIP); // wait for the planes; the raid then moves the whole Kido Butai
+			return true;
+		}
+		kPlayer.AI_ww2OpeningStrikes(); // no plane can fly (none left, or Pearl Harbor not seen): just withdraw
+		return true;
+	}
+	return false;
 }
 
 // WWII in the Pacific+ (Tigranes, build 35): this unit's part in its owner's strike plan (see CvPlayerAI::

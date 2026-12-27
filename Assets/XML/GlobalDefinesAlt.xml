@@ -341,6 +341,19 @@
 		<DefineName>WW2_MINE_DUD_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on the first turn, in place of the scripted sinkings. The Kido Butai's planes fly Port Airbomb on Pearl Harbor after the midgets; Japan's bombers in range fly Port Airbomb on Force Z in Singapore: WW2_AI_FORCE_Z_PLANES 1 = Bettys, 2 = Bettys and Sallys; WW2_AI_FORCE_Z_SURPRISE 1 gives them Surprise for that raid. WW2_AI_OPENING_STRIKES_OFF 1 switches the raids off (nothing is then scripted at all). Logs/WW2_JapanOpening.log and WW2_AirRaids.log. -->
+	<Define>
+		<DefineName>WW2_AI_FORCE_Z_PLANES</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_FORCE_Z_SURPRISE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_OPENING_STRIKES_OFF</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 35): the AI strike plan. Each AI nation picks one enemy city with at least WW2_AI_STRIKE_PLAN_TROOPS of its land attackers next to it; its bombers in range bomb the city's defenses, then fly air strikes, its warships in range fire range bombardment, and only then do the troops attack. The troops wait while defenses are left and bombers or ships can bring them down, at most WW2_AI_STRIKE_PLAN_WAIT turns per target. Bombers go only where at least WW2_AI_STRIKE_PLAN_SURVIVAL percent of raids get through. WW2_AI_STRIKE_PLAN_OFF 1 switches the plan off. Logs/WW2_StrikePlan.log. -->
 	<Define>
 		<DefineName>WW2_AI_STRIKE_PLAN_TROOPS</DefineName>

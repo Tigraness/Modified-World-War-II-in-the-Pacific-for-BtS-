@@ -227,6 +227,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iWW2PlanHoldTurn = -1;
 	m_iWW2PlanAssets = 0;
 	m_iWW2PlanNoTroops = 0;
+	m_iWW2OpeningTurn = -1; // build 35, not saved
 	m_aiWW2BeachheadShips.clear();
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();

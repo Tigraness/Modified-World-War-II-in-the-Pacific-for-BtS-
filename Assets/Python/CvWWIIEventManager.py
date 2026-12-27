@@ -390,44 +390,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Build 19: the historical Dec. 1941 opening moves of AI Japan. Runs at game start when Japan is AI, or once when Ctrl+A autoplay takes over a human Japan before turn 23.'
 		if True:
 
-			# attack on Pearl Harbor
-			pPlot = CyMap().plot(125, 63)
-			for z in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(z)
-				if unit.getNameKey() == "USS Arizona":
-					unit.setDamage(100, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Oklahoma":
-					unit.setDamage(100, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS West Virginia":
-					unit.setDamage(99, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS California":
-					unit.setDamage(99, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Maryland":
-					unit.setDamage(50, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Tennessee":
-					unit.setDamage(40, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Nevada":
-					unit.setDamage(75, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Pennsylvania":
-					unit.setDamage(20, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Helena":
-					unit.setDamage(65, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Raleigh":
-					unit.setDamage(35, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS New Orleans":
-					unit.setDamage(5, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS Honolulu":
-					unit.setDamage(3, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "USS St. Louis":
-					unit.setDamage(2, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "2nd Destroyer Division":
-					unit.setDamage(2, PlayerTypes.NO_PLAYER) # Aylwin
-				if unit.getNameKey() == "5th Destroyer Division":
-					unit.setDamage(50, PlayerTypes.NO_PLAYER) # Cassin, Downes
-				if unit.getNameKey() == "6th Destroyer Division":
-					unit.setDamage(28, PlayerTypes.NO_PLAYER) # Shaw, Cummings
-				if unit.getNameKey() == "7th Destroyer Division":
-					unit.setDamage(10, PlayerTypes.NO_PLAYER) # Bagley, Henley, Helm
+			# attack on Pearl Harbor: build 35 (Tigran, 27 Dec 2026: "remove scripted death of Z force and Pearl Harbor battleships.
+			# instead teach AI proper Pearl Harbor attack"): no set damage any more. The midgets attack first, then every Kido Butai
+			# plane flies Port Airbomb on Pearl Harbor in the AI's own turn (DLL, CvPlayerAI::AI_ww2OpeningStrikes), so each game
+			# can go differently. Until build 34 the battleships took their historical damage here (Arizona and Oklahoma sunk).
+			gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_OPENING_DONE>") # the opening ran (ww2JapanOpeningDone)
 
 			# build 29 (Tigran: "lets make it a proper unit"): AI Japan keeps the two Ko-hyoteki midget submarines
 			# the map puts aboard the submarines south of Pearl Harbor and sends them in itself (CvUnitAI), as a
@@ -436,12 +403,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			# build 23 (Tigran: Aparri scouted right after the Pearl Harbor raid): Japan sees northern Luzon
 			self.ww2LuzonRecon(True)
 
-			# move the Kido Butai out of harm's way
-			pPlot = CyMap().plot(124, 70) # build 32: one tile closer, for the Val's range 7
-			for i in range(pPlot.getNumUnits()):
-				unit = pPlot.getUnit(0)
-				unit.setXY(88, 73, false, true, true)
-				unit.finishMoves()
+			# the Kido Butai (124,70; build 32: one tile closer, for the Val's range 7) withdraws to 88,73 after its raid on Pearl
+			# Harbor: build 35, done in the DLL in Japan's turn (CvPlayerAI::AI_ww2OpeningStrikes), as the planes fly from there
 
 			# invasion of Guam
 			pPlot = CyMap().plot(71, 55)
@@ -610,14 +573,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.setXY(56, 43, false, true, true) # Ternate
 					unit.finishMoves()
 
-			# sinking of the Prince of Wales and Repulse
-			pPlot = CyMap().plot(34, 43)
-			for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 23: every unit once (the old loop skipped units)
-				if unit.isNone(): continue
-				if unit.getNameKey() == "HMS Prince of Wales":
-					unit.setDamage(100, PlayerTypes.NO_PLAYER)
-				if unit.getNameKey() == "HMS Repulse":
-					unit.setDamage(100, PlayerTypes.NO_PLAYER)
+			# Force Z (HMS Prince of Wales and Repulse in Singapore): build 35, no longer sunk here. Japan's bombers in Indochina
+			# fly Port Airbomb on Singapore in the AI's own turn (DLL, CvPlayerAI::AI_ww2OpeningStrikes)
 
 
 	def onBeginGameTurn(self, argsList):
@@ -3101,7 +3058,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			CvUtil.pyPrint("WW2 opening turn %d: Japanese troops next to Manila, its defenses bombed to 0" % iGameTurn)
 
 	def ww2JapanOpeningDone(self):
-		'Build 19: the opening sinks the USS Arizona at Pearl Harbor (125,63); while she is still there it has not run.'
+		'Build 35: the opening leaves <WW2_OPENING_DONE> in the game script data (the Pearl Harbor raid is no longer scripted, so the USS Arizona may survive it). Older games: until build 34 the opening sank the USS Arizona at Pearl Harbor (125,63), so a game without her has had it.'
+		if gc.getGame().getScriptData().find("<WW2_OPENING_DONE>") != -1:
+			return True
 		pPlot = CyMap().plot(125, 63)
 		for z in range(pPlot.getNumUnits()):
 			if pPlot.getUnit(z).getNameKey() == "USS Arizona":
