@@ -1,0 +1,13 @@
+started 22 142 as Japanese Empire seed 288462604
+save 32 checkpoint
+save 42 checkpoint
+save 52 checkpoint
+save 62 checkpoint
+save 72 checkpoint
+save 82 checkpoint
+save 92 checkpoint
+save 102 checkpoint
+save 112 checkpoint
+save 122 checkpoint
+over 125
+save 125 over

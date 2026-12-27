@@ -1,0 +1,31 @@
+[150867.531] turn 25 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 78,22 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[150882.391] turn 26 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 80,18 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[150896.281] turn 27 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 80,18 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[150927.656] turn 30 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 79,10 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[150947.953] turn 32 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 74,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[150979.266] turn 35 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 66,5 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151079.031] turn 47 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 43,11 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151090.000] turn 48 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 43,13 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151090.500] turn 48 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 8,50 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151101.000] turn 49 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 43,9 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151101.000] turn 49 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 14,59 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[151107.828] turn 49 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 8,50 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[151107.969] turn 49 sweep player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 8,50 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[151392.891] turn 71 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 5,51 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151411.641] turn 72 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 4,53 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151433.844] turn 73 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 2,56 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[151455.547] turn 74 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 2,56 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[151471.000] turn 75 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 2,56 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[151489.688] turn 76 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 1,61 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[152060.859] turn 101 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 34,41 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[152765.625] turn 118 lucky player 1 AMERICA: UNIT_CRUISER_2 "USS Quincy (Cruiser II)" at 34,41 waters player 2 ENGLAND | damage 0 | health 92 of 100 | luck 20| laid by team 0: player 0 JAPAN
+[152765.625] turn 118 leave player 1: 1 ship(s) led by USS Quincy (Cruiser II) at 34,41 sail out of the minefield to 35,42, 0 destroyer(s) sweep
+[152822.578] turn 119 hit player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,9 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[152822.578] turn 119 hit player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,11 waters player 2 ENGLAND | damage 10 | health 80 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[152822.734] turn 119 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,11 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[152869.969] turn 120 hit player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,13 waters player 2 ENGLAND | damage 10 | health 70 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[152870.141] turn 120 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,13 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[152939.766] turn 121 hit player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,9 waters player 2 ENGLAND | damage 10 | health 60 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[152939.922] turn 121 sweep player 2 ENGLAND: UNIT_DESTROYER_2 "16th Destroyer Flotilla (Destroyer II)" at 43,9 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[153000.188] turn 122 hit player 1 AMERICA: UNIT_PENNSYLVANIA "USS New York (Pennsylvania-class Battleship)" at 34,41 waters player 2 ENGLAND | damage 10 | health 63 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[153000.188] turn 122 leave player 1: 1 ship(s) led by USS New York (Pennsylvania-class Battleship) at 34,41 sail out of the minefield to 33,42, 0 destroyer(s) sweep

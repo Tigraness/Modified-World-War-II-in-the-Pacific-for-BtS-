@@ -1,0 +1,361 @@
+[151299.391] turn 65 player 1 crowded: 1 units over capacity, 2 gold | GUADALCANAL 10/9
+[151317.625] turn 66 player 1 crowded: 2 units over capacity, 4 gold | GUADALCANAL 11/9
+[151339.594] turn 67 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 12/9
+[151354.938] turn 68 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 12/9
+[151371.781] turn 69 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[151372.984] turn 69 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 12/9
+[151385.531] turn 70 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[151386.891] turn 70 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 12/9
+[151403.188] turn 71 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did split now 125,63 groupUnits 1 mission -1 (-1,-1) activity 2
+[151404.484] turn 71 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 12/9
+[151427.141] turn 72 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 12/9
+[151446.188] turn 73 player 1 crowded: 5 units over capacity, 10 gold | GUADALCANAL 12/9, PEARL HARBOR 20/18
+[151463.719] turn 74 player 1 crowded: 5 units over capacity, 10 gold | GUADALCANAL 12/9, PEARL HARBOR 20/18
+[151477.500] turn 75 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[151477.766] turn 75 player 1 city PEARL HARBOR units 13 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 13 mission -1 (-1,-1) activity 1
+[151479.875] turn 75 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[151479.969] turn 75 player 1 crowded: 5 units over capacity, 10 gold | KWAJALEIN 10/9, GUADALCANAL 11/9, PEARL HARBOR 20/18
+[151496.781] turn 76 player 1 city PEARL HARBOR units 13 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did split now 125,63 groupUnits 1 mission -1 (-1,-1) activity 2
+[151497.375] turn 76 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 13 mission -1 (-1,-1) activity 1
+[151497.953] turn 76 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[151498.438] turn 76 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[151498.922] turn 76 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[151499.266] turn 76 player 1 crowded: 6 units over capacity, 12 gold | KWAJALEIN 11/9, GUADALCANAL 11/9, PEARL HARBOR 20/18
+[151517.578] turn 77 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151517.844] turn 77 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[151518.422] turn 77 player 1 crowded: 6 units over capacity, 12 gold | KWAJALEIN 12/9, GUADALCANAL 11/10, PEARL HARBOR 20/18
+[151531.672] turn 78 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151532.703] turn 78 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[151532.969] turn 78 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[151533.641] turn 78 player 1 crowded: 6 units over capacity, 12 gold | KWAJALEIN 13/9, GUADALCANAL 11/10, PEARL HARBOR 19/18
+[151549.125] turn 79 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151549.813] turn 79 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[151550.094] turn 79 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[151550.375] turn 79 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[151551.172] turn 79 player 1 crowded: 11 units over capacity, 22 gold | KWAJALEIN 16/9, GUADALCANAL 11/10, PEARL HARBOR 22/19
+[151568.313] turn 80 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151569.297] turn 80 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[151569.578] turn 80 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[151569.859] turn 80 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151570.406] turn 80 player 1 crowded: 11 units over capacity, 22 gold | KWAJALEIN 16/9, GUADALCANAL 11/10, PEARL HARBOR 22/19
+[151582.422] turn 81 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151583.672] turn 81 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151583.969] turn 81 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[151583.969] turn 81 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[151584.266] turn 81 player 1 city PEARL HARBOR units 15 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 15 mission -1 (-1,-1) activity 1
+[151584.547] turn 81 player 1 city PEARL HARBOR units 16 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 16 mission -1 (-1,-1) activity 1
+[151585.031] turn 81 player 1 crowded: 12 units over capacity, 24 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 22/19
+[151599.047] turn 82 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151600.047] turn 82 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151600.047] turn 82 player 1 city PEARL HARBOR units 16 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 16 mission -1 (-1,-1) activity 1
+[151600.531] turn 82 player 1 crowded: 12 units over capacity, 24 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 22/19
+[151613.000] turn 83 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151614.750] turn 83 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[151615.047] turn 83 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[151615.375] turn 83 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151615.375] turn 83 player 1 city PEARL HARBOR units 16 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 16 mission -1 (-1,-1) activity 1
+[151615.453] turn 83 player 1 crowded: 13 units over capacity, 26 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 23/19
+[151629.172] turn 84 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151631.766] turn 84 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[151632.094] turn 84 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[151632.094] turn 84 player 1 city PEARL HARBOR units 16 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 16 mission -1 (-1,-1) activity 1
+[151632.422] turn 84 player 1 city SAN FRANCISCO units 17 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 17 mission -1 (-1,-1) activity 1
+[151632.750] turn 84 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151632.813] turn 84 player 1 crowded: 13 units over capacity, 26 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 23/19
+[151646.625] turn 85 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151646.984] turn 85 player 1 city PEARL HARBOR units 17 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 17 mission -1 (-1,-1) activity 1
+[151647.703] turn 85 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151648.359] turn 85 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151649.688] turn 85 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[151650.016] turn 85 player 1 city SAN FRANCISCO units 20 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 20 mission -1 (-1,-1) activity 1
+[151650.844] turn 85 player 1 crowded: 17 units over capacity, 34 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 27/19
+[151663.609] turn 86 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151675.078] turn 86 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151675.078] turn 86 player 1 city PEARL HARBOR units 17 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 17 mission -1 (-1,-1) activity 1
+[151675.156] turn 86 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151677.328] turn 86 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[151677.688] turn 86 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[151678.750] turn 86 player 1 crowded: 17 units over capacity, 34 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 27/19
+[151690.922] turn 87 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151696.453] turn 87 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151696.453] turn 87 player 1 city PEARL HARBOR units 17 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 17 mission -1 (-1,-1) activity 1
+[151697.547] turn 87 player 1 city PEARL HARBOR units 18 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 18 mission -1 (-1,-1) activity 1
+[151697.891] turn 87 player 1 city PEARL HARBOR units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 19 mission -1 (-1,-1) activity 1
+[151698.250] turn 87 player 1 city PEARL HARBOR units 20 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 20 mission -1 (-1,-1) activity 1
+[151698.609] turn 87 player 1 city PEARL HARBOR units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 21 mission -1 (-1,-1) activity 1
+[151700.000] turn 87 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[151700.359] turn 87 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[151700.688] turn 87 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[151701.484] turn 87 player 1 crowded: 17 units over capacity, 34 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 27/19
+[151703.203] turn 87 player 2 city Imphal units 20 areaAI 2 landWar 1 ready 1 (need 5) target Mandalay dist 6 warPlans 3 | did moved now 24,67 groupUnits 20 mission -1 (-1,-1) activity 0
+[151713.719] turn 88 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151727.109] turn 88 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151727.109] turn 88 player 1 city PEARL HARBOR units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did split now 125,63 groupUnits 1 mission -1 (-1,-1) activity 2
+[151729.141] turn 88 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[151729.500] turn 88 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[151729.859] turn 88 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[151729.859] turn 88 player 1 city PEARL HARBOR units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 19 mission -1 (-1,-1) activity 1
+[151730.438] turn 88 player 1 crowded: 16 units over capacity, 32 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 26/19
+[151755.453] turn 89 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151767.547] turn 89 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151769.578] turn 89 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[151769.953] turn 89 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[151769.953] turn 89 player 1 city PEARL HARBOR units 18 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 18 mission -1 (-1,-1) activity 1
+[151770.766] turn 89 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[151771.047] turn 89 player 1 crowded: 15 units over capacity, 30 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 25/19
+[151783.344] turn 90 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151787.672] turn 90 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151789.953] turn 90 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[151789.953] turn 90 player 1 city PEARL HARBOR units 18 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 18 mission -1 (-1,-1) activity 1
+[151790.641] turn 90 player 1 crowded: 16 units over capacity, 32 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 26/19
+[151801.641] turn 91 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151807.219] turn 91 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151808.078] turn 91 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[151808.469] turn 91 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[151808.859] turn 91 player 1 city SAN FRANCISCO units 20 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 20 mission -1 (-1,-1) activity 1
+[151809.266] turn 91 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[151809.266] turn 91 player 1 city PEARL HARBOR units 18 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 18 mission -1 (-1,-1) activity 1
+[151809.672] turn 91 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[151809.906] turn 91 player 1 crowded: 20 units over capacity, 40 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 30/19
+[151820.734] turn 92 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did rested now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151829.203] turn 92 player 1 city KWAJALEIN units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 12 mission -1 (-1,-1) activity 1
+[151830.906] turn 92 player 1 city SAN FRANCISCO units 20 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 20 mission -1 (-1,-1) activity 1
+[151831.313] turn 92 player 1 city SAN FRANCISCO units 20 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 20 mission -1 (-1,-1) activity 1
+[151831.734] turn 92 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[151831.734] turn 92 player 1 city PEARL HARBOR units 19 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 19 mission -1 (-1,-1) activity 1
+[151832.156] turn 92 player 1 city PEARL HARBOR units 21 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 21 mission -1 (-1,-1) activity 1
+[151832.563] turn 92 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151833.844] turn 92 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[151834.406] turn 92 player 1 crowded: 19 units over capacity, 38 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 30/20
+[151847.656] turn 93 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did rested now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151856.016] turn 93 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151859.594] turn 93 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 21 mission -1 (-1,-1) activity 1
+[151860.016] turn 93 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[151860.453] turn 93 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[151860.859] turn 93 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[151860.859] turn 93 player 1 city PEARL HARBOR units 24 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 24 mission -1 (-1,-1) activity 1
+[151861.281] turn 93 player 1 city OKINAWA units 13 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 55,68 groupUnits 13 mission -1 (-1,-1) activity 1
+[151862.203] turn 93 player 1 crowded: 18 units over capacity, 36 gold | KWAJALEIN 17/9, GUADALCANAL 11/10, PEARL HARBOR 29/20
+[151872.469] turn 94 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did rested now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151881.313] turn 94 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151881.313] turn 94 player 1 city OKINAWA units 13 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 55,68 groupUnits 13 mission -1 (-1,-1) activity 1
+[151882.281] turn 94 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[151882.281] turn 94 player 1 city PEARL HARBOR units 24 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 24 mission -1 (-1,-1) activity 1
+[151882.703] turn 94 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[151883.188] turn 94 player 1 crowded: 17 units over capacity, 34 gold | KWAJALEIN 17/10, GUADALCANAL 11/10, PEARL HARBOR 29/20
+[151900.547] turn 95 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did rested now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151906.641] turn 95 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151906.641] turn 95 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[151908.266] turn 95 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[151908.703] turn 95 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 27 mission -1 (-1,-1) activity 1
+[151908.703] turn 95 player 1 city PEARL HARBOR units 24 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 24 mission -1 (-1,-1) activity 1
+[151909.891] turn 95 player 1 crowded: 17 units over capacity, 34 gold | KWAJALEIN 17/10, GUADALCANAL 11/10, PEARL HARBOR 29/20
+[151923.391] turn 96 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151934.469] turn 96 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151935.953] turn 96 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[151935.953] turn 96 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[151936.484] turn 96 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[151938.406] turn 96 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 24 mission -1 (-1,-1) activity 1
+[151938.859] turn 96 player 1 city SAN FRANCISCO units 25 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 25 mission -1 (-1,-1) activity 1
+[151938.859] turn 96 player 1 city PEARL HARBOR units 24 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 24 mission -1 (-1,-1) activity 1
+[151940.453] turn 96 player 1 crowded: 21 units over capacity, 42 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 32/20
+[151943.703] turn 96 player 2 city Akyab units 12 areaAI 2 landWar 1 ready 1 (need 6) target Mandalay dist 5 warPlans 3 | did moved now 25,60 groupUnits 12 mission -1 (-1,-1) activity 0
+[151956.031] turn 97 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did split now 78,38 groupUnits 1 mission -1 (-1,-1) activity 2
+[151962.609] turn 97 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151962.609] turn 97 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[151964.063] turn 97 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[151965.031] turn 97 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 28 mission -1 (-1,-1) activity 1
+[151965.031] turn 97 player 1 city PEARL HARBOR units 25 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 25 mission -1 (-1,-1) activity 1
+[151966.281] turn 97 player 1 crowded: 24 units over capacity, 48 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 35/20
+[151985.516] turn 98 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[151992.453] turn 98 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[151992.453] turn 98 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[151995.391] turn 98 player 1 city SAN FRANCISCO units 30 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 30 mission -1 (-1,-1) activity 1
+[151996.344] turn 98 player 1 city PEARL HARBOR units 27 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 27 mission -1 (-1,-1) activity 1
+[151997.672] turn 98 player 1 crowded: 25 units over capacity, 50 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 36/20
+[152011.703] turn 99 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did split now 78,38 groupUnits 1 mission -1 (-1,-1) activity 2
+[152013.578] turn 99 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152016.922] turn 99 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152016.922] turn 99 player 1 city SAN FRANCISCO units 29 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 29 mission -1 (-1,-1) activity 1
+[152018.000] turn 99 player 1 city PEARL HARBOR units 29 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 29 mission -1 (-1,-1) activity 1
+[152018.500] turn 99 player 1 city PEARL HARBOR units 30 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 30 mission -1 (-1,-1) activity 1
+[152018.984] turn 99 player 1 city PEARL HARBOR units 31 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 31 mission -1 (-1,-1) activity 1
+[152020.234] turn 99 player 1 crowded: 25 units over capacity, 50 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 36/20
+[152036.703] turn 100 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152045.313] turn 100 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152045.938] turn 100 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 28 mission -1 (-1,-1) activity 1
+[152047.000] turn 100 player 1 city SAN FRANCISCO units 29 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 29 mission -1 (-1,-1) activity 1
+[152047.000] turn 100 player 1 city PEARL HARBOR units 31 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 31 mission -1 (-1,-1) activity 1
+[152047.719] turn 100 player 1 crowded: 26 units over capacity, 52 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 36/20, SAN FRANCISCO 31/30
+[152060.891] turn 101 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152069.188] turn 101 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152070.750] turn 101 player 1 city OKINAWA units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 55,68 groupUnits 13 mission -1 (-1,-1) activity 1
+[152070.766] turn 101 player 1 city SAN FRANCISCO units 28 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152071.344] turn 101 player 1 city SAN FRANCISCO units 27 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152071.922] turn 101 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 26 mission -1 (-1,-1) activity 1
+[152071.922] turn 101 player 1 city PEARL HARBOR units 30 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 30 mission -1 (-1,-1) activity 1
+[152073.422] turn 101 player 1 crowded: 27 units over capacity, 54 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 36/20, SAN FRANCISCO 32/30
+[152090.250] turn 102 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 4 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152096.828] turn 102 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152096.828] turn 102 player 1 city OKINAWA units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 13 mission -1 (-1,-1) activity 1
+[152096.844] turn 102 player 1 city SAN FRANCISCO units 26 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152097.469] turn 102 player 1 city SAN FRANCISCO units 24 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152098.094] turn 102 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[152098.094] turn 102 player 1 city PEARL HARBOR units 30 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 30 mission -1 (-1,-1) activity 1
+[152098.641] turn 102 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[152099.172] turn 102 player 1 crowded: 27 units over capacity, 54 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 38/20
+[152120.516] turn 103 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 4 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152129.484] turn 103 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152130.063] turn 103 player 1 city PEARL HARBOR units 31 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 31 mission -1 (-1,-1) activity 1
+[152130.625] turn 103 player 1 city SAN FRANCISCO units 23 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 23 mission -1 (-1,-1) activity 1
+[152130.625] turn 103 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[152131.500] turn 103 player 1 crowded: 31 units over capacity, 62 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 42/20
+[152152.094] turn 104 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 4 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152156.125] turn 104 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 16/15
+[152159.266] turn 104 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152159.906] turn 104 player 1 city PEARL HARBOR units 31 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 31 mission -1 (-1,-1) activity 1
+[152160.531] turn 104 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[152161.141] turn 104 player 1 city PEARL HARBOR units 32 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 32 mission -1 (-1,-1) activity 1
+[152161.719] turn 104 player 1 city PEARL HARBOR units 33 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 33 mission -1 (-1,-1) activity 1
+[152161.719] turn 104 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 14 mission -1 (-1,-1) activity 1
+[152162.734] turn 104 player 1 crowded: 31 units over capacity, 62 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 42/20
+[152179.688] turn 105 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 4 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152183.453] turn 105 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 16/15
+[152188.125] turn 105 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152188.125] turn 105 player 1 city PEARL HARBOR units 33 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 33 mission -1 (-1,-1) activity 1
+[152189.375] turn 105 player 1 city PEARL HARBOR units 34 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 34 mission -1 (-1,-1) activity 1
+[152189.375] turn 105 player 1 city OKINAWA units 14 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 55,68 groupUnits 1 mission -1 (-1,-1) activity 2
+[152190.688] turn 105 player 1 city SAN FRANCISCO units 22 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 22 mission -1 (-1,-1) activity 1
+[152191.281] turn 105 player 1 city PEARL HARBOR units 35 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 35 mission -1 (-1,-1) activity 1
+[152191.875] turn 105 player 1 city PEARL HARBOR units 36 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 36 mission -1 (-1,-1) activity 1
+[152192.484] turn 105 player 1 city PEARL HARBOR units 37 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 37 mission -1 (-1,-1) activity 1
+[152192.484] turn 105 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152192.625] turn 105 player 1 crowded: 31 units over capacity, 62 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 42/20
+[152207.578] turn 105 player 5 city Vladivostok units 12 areaAI 0 landWar 1 ready 1 (need 4) target Harbin dist 6 warPlans 7 | did stayed now 60,87 groupUnits 12 mission -1 (-1,-1) activity 1
+[152208.219] turn 105 player 5 city Vladivostok units 13 areaAI 0 landWar 1 ready 1 (need 4) target Harbin dist 6 warPlans 7 | did stayed now 60,87 groupUnits 13 mission -1 (-1,-1) activity 1
+[152208.859] turn 105 player 5 city Vladivostok units 14 areaAI 0 landWar 1 ready 1 (need 4) target Harbin dist 6 warPlans 7 | did stayed now 60,87 groupUnits 14 mission -1 (-1,-1) activity 1
+[152209.516] turn 105 player 5 city Vladivostok units 15 areaAI 0 landWar 1 ready 1 (need 4) target Harbin dist 6 warPlans 7 | did stayed now 60,87 groupUnits 15 mission -1 (-1,-1) activity 1
+[152216.688] turn 106 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 4 | did stayed now 78,38 groupUnits 12 mission -1 (-1,-1) activity 1
+[152221.703] turn 106 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 16/15
+[152229.750] turn 106 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152229.750] turn 106 player 1 city PEARL HARBOR units 37 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 37 mission -1 (-1,-1) activity 1
+[152229.750] turn 106 player 1 city SAN FRANCISCO units 21 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152230.500] turn 106 player 1 city SAN FRANCISCO units 20 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 20 mission -1 (-1,-1) activity 1
+[152230.516] turn 106 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152231.297] turn 106 player 1 crowded: 30 units over capacity, 60 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 42/21
+[152247.141] turn 106 player 5 city Vladivostok units 14 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 14 mission -1 (-1,-1) activity 1
+[152247.906] turn 106 player 5 city Vladivostok units 15 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 15 mission -1 (-1,-1) activity 1
+[152256.328] turn 107 player 0 city Rabaul units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 4 | did split now 78,38 groupUnits 1 mission -1 (-1,-1) activity 2
+[152266.438] turn 107 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152266.438] turn 107 player 1 city PEARL HARBOR units 37 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 37 mission -1 (-1,-1) activity 1
+[152267.359] turn 107 player 1 city SAN FRANCISCO units 20 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152268.094] turn 107 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152268.813] turn 107 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 18 mission -1 (-1,-1) activity 1
+[152268.813] turn 107 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152269.594] turn 107 player 1 city SAN FRANCISCO units 19 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 19 mission -1 (-1,-1) activity 1
+[152270.203] turn 107 player 1 crowded: 31 units over capacity, 62 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 43/21
+[152279.781] turn 107 player 5 city Vladivostok units 15 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 15 mission -1 (-1,-1) activity 1
+[152280.578] turn 107 player 5 city Vladivostok units 16 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 16 mission -1 (-1,-1) activity 1
+[152281.984] turn 107 player 5 city Vladivostok units 17 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 17 mission -1 (-1,-1) activity 1
+[152294.438] turn 108 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152294.438] turn 108 player 1 city PEARL HARBOR units 37 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 37 mission -1 (-1,-1) activity 1
+[152294.469] turn 108 player 1 city SAN FRANCISCO units 18 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152295.203] turn 108 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152295.922] turn 108 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[152295.922] turn 108 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152296.891] turn 108 player 1 crowded: 33 units over capacity, 66 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 45/21
+[152307.172] turn 108 player 5 city Vladivostok units 16 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 16 mission -1 (-1,-1) activity 1
+[152307.938] turn 108 player 5 city Vladivostok units 17 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 17 mission -1 (-1,-1) activity 1
+[152309.359] turn 108 player 5 city Vladivostok units 18 areaAI 0 landWar 1 ready 1 (need 4) target PEKING dist 16 warPlans 7 | did stayed now 60,87 groupUnits 18 mission -1 (-1,-1) activity 1
+[152321.875] turn 109 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152321.875] turn 109 player 1 city PEARL HARBOR units 37 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 37 mission -1 (-1,-1) activity 1
+[152324.656] turn 109 player 1 city PEARL HARBOR units 38 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 38 mission -1 (-1,-1) activity 1
+[152325.344] turn 109 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152326.109] turn 109 player 1 crowded: 37 units over capacity, 74 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 49/21
+[152399.078] turn 110 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152399.078] turn 110 player 1 city PEARL HARBOR units 38 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 38 mission -1 (-1,-1) activity 1
+[152400.531] turn 110 player 1 city PEARL HARBOR units 39 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 39 mission -1 (-1,-1) activity 1
+[152401.234] turn 110 player 1 city PEARL HARBOR units 40 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 40 mission -1 (-1,-1) activity 1
+[152402.656] turn 110 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152408.922] turn 110 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 12 mission -1 (-1,-1) activity 1
+[152409.266] turn 110 player 1 crowded: 37 units over capacity, 74 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 49/21
+[152438.422] turn 111 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152439.172] turn 111 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 13 mission -1 (-1,-1) activity 1
+[152439.891] turn 111 player 1 city PEARL HARBOR units 40 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 2 | did split now 125,63 groupUnits 1 mission -1 (-1,-1) activity 2
+[152441.484] turn 111 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[152442.203] turn 111 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 15 mission -1 (-1,-1) activity 1
+[152443.609] turn 111 player 1 city PEARL HARBOR units 40 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 40 mission -1 (-1,-1) activity 1
+[152444.328] turn 111 player 1 city PEARL HARBOR units 41 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 41 mission -1 (-1,-1) activity 1
+[152444.328] turn 111 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152446.578] turn 111 player 1 crowded: 33 units over capacity, 66 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 45/21
+[152478.281] turn 112 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152478.281] turn 112 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152480.734] turn 112 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 16 mission -1 (-1,-1) activity 1
+[152482.281] turn 112 player 1 city PEARL HARBOR units 41 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 41 mission -1 (-1,-1) activity 1
+[152482.281] turn 112 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152482.813] turn 112 player 1 crowded: 33 units over capacity, 66 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 45/21
+[152511.500] turn 113 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[152515.438] turn 113 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152515.500] turn 113 player 1 city SAN FRANCISCO units 16 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152516.391] turn 113 player 1 city SAN FRANCISCO units 15 areaAI 3 landWar 0 ready 1 (need 5) target none dist -1 warPlans 2 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[152517.234] turn 113 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[152518.172] turn 113 player 1 city PEARL HARBOR units 40 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 40 mission -1 (-1,-1) activity 1
+[152518.172] turn 113 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152518.375] turn 113 player 1 crowded: 33 units over capacity, 66 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 45/21
+[152558.563] turn 114 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152565.297] turn 114 player 1 city PEARL HARBOR units 40 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 40 mission -1 (-1,-1) activity 1
+[152565.297] turn 114 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152565.891] turn 114 player 1 crowded: 35 units over capacity, 70 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 47/21
+[152621.063] turn 115 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152621.969] turn 115 player 1 city PEARL HARBOR units 41 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 41 mission -1 (-1,-1) activity 1
+[152622.047] turn 115 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152631.078] turn 115 player 1 crowded: 38 units over capacity, 76 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 50/21
+[152660.938] turn 116 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[152666.047] turn 116 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152666.047] turn 116 player 1 city PEARL HARBOR units 41 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 41 mission -1 (-1,-1) activity 1
+[152667.000] turn 116 player 1 city PEARL HARBOR units 42 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 42 mission -1 (-1,-1) activity 1
+[152667.875] turn 116 player 1 city PEARL HARBOR units 43 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 43 mission -1 (-1,-1) activity 1
+[152669.656] turn 116 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152670.563] turn 116 player 1 crowded: 38 units over capacity, 76 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 50/21
+[152705.094] turn 117 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[152708.188] turn 117 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152708.188] turn 117 player 1 city PEARL HARBOR units 43 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 43 mission -1 (-1,-1) activity 1
+[152713.828] turn 117 player 1 city PEARL HARBOR units 44 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 44 mission -1 (-1,-1) activity 1
+[152714.688] turn 117 player 1 city PEARL HARBOR units 46 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 46 mission -1 (-1,-1) activity 1
+[152715.578] turn 117 player 1 city PEARL HARBOR units 47 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 47 mission -1 (-1,-1) activity 1
+[152717.406] turn 117 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152718.875] turn 117 player 1 crowded: 38 units over capacity, 76 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 50/21
+[152759.250] turn 118 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[152765.859] turn 118 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152765.859] turn 118 player 1 city PEARL HARBOR units 47 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 47 mission -1 (-1,-1) activity 1
+[152767.938] turn 118 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did stayed now 158,80 groupUnits 12 mission -1 (-1,-1) activity 1
+[152767.938] turn 118 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 55,68 groupUnits 12 mission -1 (-1,-1) activity 1
+[152768.344] turn 118 player 1 crowded: 38 units over capacity, 76 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 50/21
+[152809.703] turn 119 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[152813.563] turn 119 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152813.563] turn 119 player 1 city PEARL HARBOR units 47 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 125,63 groupUnits 1 mission -1 (-1,-1) activity 2
+[152816.188] turn 119 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 2 | did moved now 164,74 groupUnits 1 mission -1 (-1,-1) activity 0
+[152818.203] turn 119 player 1 city PEARL HARBOR units 45 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 45 mission -1 (-1,-1) activity 1
+[152818.203] turn 119 player 1 city OKINAWA units 12 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 55,68 groupUnits 1 mission -1 (-1,-1) activity 2
+[152822.156] turn 119 player 1 crowded: 37 units over capacity, 74 gold | KWAJALEIN 18/10, GUADALCANAL 11/10, PEARL HARBOR 49/21
+[152858.813] turn 120 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[152863.641] turn 120 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152866.906] turn 120 player 1 city PEARL HARBOR units 45 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 45 mission -1 (-1,-1) activity 1
+[152869.469] turn 120 player 1 crowded: 40 units over capacity, 80 gold | KWAJALEIN 18/10, GUADALCANAL 13/10, PEARL HARBOR 51/22
+[152921.313] turn 121 player 0 crowded: 2 units over capacity, 4 gold | Rabaul 15/13
+[152925.703] turn 121 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[152929.859] turn 121 player 1 city PEARL HARBOR units 46 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 46 mission -1 (-1,-1) activity 1
+[152939.313] turn 121 player 1 crowded: 45 units over capacity, 90 gold | KWAJALEIN 18/10, GUADALCANAL 14/10, PEARL HARBOR 55/22
+[152985.828] turn 122 player 0 crowded: 2 units over capacity, 4 gold | Rabaul 15/13
+[153000.359] turn 122 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 93,50 groupUnits 13 mission -1 (-1,-1) activity 1
+[153001.484] turn 122 player 1 city PEARL HARBOR units 46 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 46 mission -1 (-1,-1) activity 1
+[153002.547] turn 122 player 1 city PEARL HARBOR units 48 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 48 mission -1 (-1,-1) activity 1
+[153005.844] turn 122 player 1 crowded: 45 units over capacity, 90 gold | KWAJALEIN 18/10, GUADALCANAL 14/10, PEARL HARBOR 55/22
+[153050.188] turn 123 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[153053.297] turn 123 player 1 city KWAJALEIN units 13 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did split now 93,50 groupUnits 1 mission -1 (-1,-1) activity 2
+[153057.906] turn 123 player 1 city PEARL HARBOR units 50 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did rested now 125,63 groupUnits 50 mission -1 (-1,-1) activity 1
+[153061.422] turn 123 player 1 crowded: 43 units over capacity, 86 gold | KWAJALEIN 16/10, GUADALCANAL 14/10, PEARL HARBOR 55/22
+[153108.578] turn 124 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14
+[153113.547] turn 124 player 1 city PEARL HARBOR units 50 areaAI 5 landWar 0 ready 1 (need 8) target none dist -1 warPlans 2 | did stayed now 125,63 groupUnits 50 mission -1 (-1,-1) activity 1
+[153114.969] turn 124 player 1 crowded: 43 units over capacity, 86 gold | KWAJALEIN 16/10, GUADALCANAL 14/10, PEARL HARBOR 55/22
+[153157.094] turn 125 player 0 crowded: 1 units over capacity, 2 gold | Rabaul 15/14

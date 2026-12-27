@@ -1,0 +1,126 @@
+[150805.953] turn 22: player 0 Japan has 9 Fukkaku Garrisons
+[151474.344] turn 75: player 0 Fukkaku 3170690 at (68,67) IWO JIMA: bombardment by player 1 TBD Devastator stopped at the floor: would have taken 12, took 7
+[151474.344] turn 75: player 0 Fukkaku 3178883 at (68,67) IWO JIMA: bombardment by player 1 Bombing Squadron 2 (SBD Dauntless) stopped at the floor: would have taken 14, took 3
+[151492.891] turn 76: player 0 Fukkaku 3178883 at (68,67) IWO JIMA: bombardment by player 1 USS West Virginia (Pennsylvania-class Battleship) stopped at the floor: would have taken 15, took 11
+[151492.891] turn 76: player 0 Fukkaku 3170690 at (68,67) IWO JIMA: bombardment by player 1 USS West Virginia (Pennsylvania-class Battleship) stopped at the floor: would have taken 10, took 1
+[151510.797] turn 77: player 0 Fukkaku 3170690 at (68,67) IWO JIMA: bombardment by player 1 USS West Virginia (Pennsylvania-class Battleship) stopped at the floor: would have taken 10, took 4
+[151510.797] turn 77: player 0 Fukkaku 3178883 at (68,67) IWO JIMA: bombardment by player 1 USS West Virginia (Pennsylvania-class Battleship) stopped at the floor: would have taken 10, took 2
+[151510.797] turn 77: player 0 Fukkaku 3170690 at (68,67) IWO JIMA: killed by player 1, health 0 of 100
+[151510.797] turn 77: player 0 Fukkaku 3170690 at (68,67) IWO JIMA: defends against player 1 8th 'The Eager Eights' Division (U.S. Marine '42) at (69,66): attacker win odds 73.2 pct, health 75 -> 0 of 100, Fukkaku killed
+[151510.797] turn 77: player 0 Fukkaku 3178883 at (68,67) IWO JIMA: defends against player 1 27th Armored 'Empire' Div. (M4 Sherman) at (69,66): attacker win odds 44.1 pct, health 75 -> 3 of 100, attacker killed
+[151510.797] turn 77: player 0 Fukkaku 3178883 at (68,67) IWO JIMA: killed by player 1, health 0 of 100
+[151510.797] turn 77: player 0 Fukkaku 3178883 at (68,67) IWO JIMA: defends against player 1 9th Armored 'Phantom' Div. (M3 Stuart) at (69,66): attacker win odds 100.0 pct, health 3 -> 0 of 100, Fukkaku killed
+[151530.125] turn 78: player 0 Japan has 7 Fukkaku Garrisons
+[151547.188] turn 79: AI Japan adopts Fanaticism (forced, no anarchy) for the Tunnel Complexes
+[151547.188] turn 79: player 0 Fukkaku 3006830 at (66,78) TOKYO: AI Japan: forced to build the Tunnel Complex
+[151547.188] turn 79: player 0 Fukkaku 3006830 at (66,78) TOKYO: builds BUILDING_TUNNEL_COMPLEX and is used up
+[151547.344] turn 79: AI Japan: Hiroshima trains a Fukkaku Garrison to build its Tunnel Complex
+[151547.344] turn 79: AI Japan: Osaka trains a Fukkaku Garrison to build its Tunnel Complex
+[151564.813] turn 80: player 0 Japan has 6 Fukkaku Garrisons
+[151564.984] turn 80: player 0 Fukkaku 9617728 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[151564.984] turn 80: AI Japan: Sendai trains a Fukkaku Garrison to build its Tunnel Complex
+[151565.453] turn 80: player 0 Fukkaku 2171144 at (55,68) OKINAWA: defends against player 1 8th 'The Eager Eights' Division (U.S. Marine '42) at (56,68): attacker win odds 58.7 pct, health 78 -> 21 of 100, attacker killed
+[151565.453] turn 80: player 0 Fukkaku 2179337 at (55,68) OKINAWA: killed by player 1, health 0 of 100
+[151565.453] turn 80: player 0 Fukkaku 2179337 at (55,68) OKINAWA: defends against player 1 M4A3R3 Zippo at (56,68): attacker win odds 75.9 pct, health 77 -> 0 of 100, Fukkaku killed
+[151565.453] turn 80: player 0 Fukkaku 2171144 at (55,68) OKINAWA: killed by player 1, health 0 of 100
+[151565.453] turn 80: player 0 Fukkaku 2171144 at (55,68) OKINAWA: defends against player 1 1st 'The Old Breed' Division (U.S. Marine '42) at (56,68): attacker win odds 100.0 pct, health 21 -> 0 of 100, Fukkaku killed
+[151580.672] turn 81: player 0 Japan has 5 Fukkaku Garrisons
+[151580.828] turn 81: player 0 Fukkaku 9691462 at (59,77) Hiroshima: appears (trained, drafted, upgraded or given)
+[151580.828] turn 81: player 0 Fukkaku 9699355 at (63,76) Osaka: appears (trained, drafted, upgraded or given)
+[151580.844] turn 81: player 0 Fukkaku 9724412 at (68,82) Sendai: appears (trained, drafted, upgraded or given)
+[151598.281] turn 82: player 0 Japan has 8 Fukkaku Garrisons
+[151598.281] turn 82: player 0 Fukkaku 9691462 at (59,77) Hiroshima: AI Japan: forced to build the Tunnel Complex
+[151598.281] turn 82: player 0 Fukkaku 9691462 at (59,77) Hiroshima: builds BUILDING_TUNNEL_COMPLEX and is used up
+[151598.281] turn 82: player 0 Fukkaku 9699355 at (63,76) Osaka: AI Japan: forced to build the Tunnel Complex
+[151598.281] turn 82: player 0 Fukkaku 9699355 at (63,76) Osaka: builds BUILDING_TUNNEL_COMPLEX and is used up
+[151598.281] turn 82: player 0 Fukkaku 9724412 at (68,82) Sendai: AI Japan: forced to build the Tunnel Complex
+[151598.281] turn 82: player 0 Fukkaku 9724412 at (68,82) Sendai: builds BUILDING_TUNNEL_COMPLEX and is used up
+[151610.500] turn 83: player 0 Japan has 5 Fukkaku Garrisons
+[151610.672] turn 83: AI Japan: Sendai trains a Fukkaku Garrison to man its Tunnel Complex
+[151610.672] turn 83: player 0 Fukkaku 9945414 at (68,82) Sendai: appears (trained, drafted, upgraded or given)
+[151627.625] turn 84: player 0 Japan has 6 Fukkaku Garrisons
+[151695.828] turn 87: AI Japan: Hiroshima trains a Fukkaku Garrison to man its Tunnel Complex
+[151695.828] turn 87: AI Japan: Osaka trains a Fukkaku Garrison to man its Tunnel Complex
+[151760.281] turn 89: player 0 Fukkaku 10232305 at (63,76) Osaka: appears (trained, drafted, upgraded or given)
+[151786.641] turn 90: player 0 Japan has 7 Fukkaku Garrisons
+[151786.797] turn 90: player 0 Fukkaku 10346531 at (59,77) Hiroshima: appears (trained, drafted, upgraded or given)
+[151803.719] turn 91: player 0 Japan has 8 Fukkaku Garrisons
+[151803.891] turn 91: player 0 Fukkaku 10535327 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[151826.922] turn 92: player 0 Japan has 9 Fukkaku Garrisons
+[151851.828] turn 93: player 0 Fukkaku 9617728 at (66,78) TOKYO: airlifted to Wuhan (41,72)
+[151877.469] turn 94: player 0 Fukkaku 10912065 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[151904.016] turn 95: player 0 Japan has 10 Fukkaku Garrisons
+[151960.734] turn 97: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 SBD Dauntless stopped at the floor: would have taken 13, took 3
+[151960.734] turn 97: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 SBD Dauntless stopped at the floor: would have taken 13, took 2
+[152015.797] turn 99: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 11, took 7
+[152016.656] turn 99: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 TBD Devastator stopped at the floor: would have taken 11, took 9
+[152041.406] turn 100: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 17, took 4
+[152044.609] turn 100: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 SBD Dauntless stopped at the floor: would have taken 14, took 3
+[152063.625] turn 101: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS New Jersey (Iowa-class Battleship) stopped at the floor: would have taken 21, took 11
+[152063.625] turn 101: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 USS New Jersey (Iowa-class Battleship) stopped at the floor: would have taken 12, took 10
+[152063.625] turn 101: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 5, took 0
+[152063.625] turn 101: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 11, took 0
+[152094.219] turn 102: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 15, took 7
+[152094.219] turn 102: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 11, took 6
+[152123.875] turn 103: player 0 Japan has 9 Fukkaku Garrisons
+[152124.234] turn 103: AI Japan: Osaka trains a Fukkaku Garrison to man its Tunnel Complex
+[152124.500] turn 103: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS Illinois (South Dakota-class Battleship) stopped at the floor: would have taken 11, took 8
+[152127.891] turn 103: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 SBD Dauntless stopped at the floor: would have taken 12, took 11
+[152158.828] turn 104: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 SBD Dauntless stopped at the floor: would have taken 12, took 2
+[152221.625] turn 106: player 0 Japan has 8 Fukkaku Garrisons
+[152260.891] turn 107: player 0 Japan has 7 Fukkaku Garrisons
+[152261.016] turn 107: player 0 Fukkaku 12640712 at (63,76) Osaka: appears (trained, drafted, upgraded or given)
+[152261.016] turn 107: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[152290.016] turn 108: player 0 Japan has 8 Fukkaku Garrisons
+[152391.438] turn 110: player 0 Fukkaku 12861754 at (54,90) Harbin: appears (trained, drafted, upgraded or given)
+[152422.594] turn 110: player 0 Fukkaku 12861754 at (54,90) Harbin: defends against player 5 6th Armored 'Super Sixth' Div. (M3 Stuart) at (55,90): attacker win odds 3.1 pct, health 100 -> 55 of 100, attacker killed
+[152435.125] turn 111: player 0 Japan has 9 Fukkaku Garrisons
+[152435.250] turn 111: player 0 Fukkaku 13025385 at (54,90) Harbin: appears (trained, drafted, upgraded or given)
+[152457.188] turn 111: player 0 Fukkaku 13025385 at (54,90) Harbin: killed by player 5, health 0 of 100
+[152457.188] turn 111: player 0 Fukkaku 13025385 at (54,90) Harbin: defends against player 5 IS-2 at (55,90): attacker win odds 68.1 pct, health 100 -> 0 of 100, Fukkaku killed
+[152457.203] turn 111: player 0 Fukkaku 12861754 at (54,90) Harbin: killed by player 5, health 0 of 100
+[152457.203] turn 111: player 0 Fukkaku 12861754 at (54,90) Harbin: defends against player 5 50. Tamanskaya Strelk. Div. (Soviet Infantry '43) at (55,90): attacker win odds 23.4 pct, health 77 -> 0 of 100, Fukkaku killed
+[152473.813] turn 112: player 0 Japan has 8 Fukkaku Garrisons
+[152473.938] turn 112: player 0 Fukkaku 13246676 at (51,93) Qiqihar: appears (trained, drafted, upgraded or given)
+[152473.938] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: appears (trained, drafted, upgraded or given)
+[152473.953] turn 112: player 0 Fukkaku 13287652 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[152497.703] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: defends against player 5 T-34 at (53,87): attacker win odds 0.0 pct, health 100 -> 100 of 100, attacker killed
+[152497.719] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: defends against player 5 T-34 at (53,87): attacker win odds 0.0 pct, health 100 -> 100 of 100, attacker killed
+[152498.672] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: defends against player 5 Soviet Infantry '45 at (53,87): attacker win odds 25.5 pct, health 100 -> 100 of 100, attacker killed
+[152498.672] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: defends against player 5 Soviet Infantry '45 at (53,87): attacker win odds 25.5 pct, health 100 -> 10 of 100, attacker killed
+[152498.703] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: killed by player 5, health 0 of 100
+[152498.703] turn 112: player 0 Fukkaku 13254970 at (52,88) Hsinking: defends against player 5 Soviet Infantry '45 at (53,87): attacker win odds 100.0 pct, health 10 -> 0 of 100, Fukkaku killed
+[152498.938] turn 112: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 Soviet Infantry '45 at (51,94): attacker win odds 0.0 pct, health 100 -> 100 of 100, attacker killed
+[152498.938] turn 112: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 Soviet Infantry '45 at (51,94): attacker win odds 0.0 pct, health 100 -> 100 of 100, attacker killed
+[152498.938] turn 112: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 Soviet Infantry '45 at (51,94): attacker win odds 0.0 pct, health 100 -> 100 of 100, attacker killed
+[152511.422] turn 113: player 0 Japan has 10 Fukkaku Garrisons
+[152511.516] turn 113: player 0 Fukkaku 13394155 at (51,86) Mukden: appears (trained, drafted, upgraded or given)
+[152535.750] turn 113: player 0 Fukkaku 13394155 at (51,86) Mukden: killed by player 5, health 0 of 100
+[152535.750] turn 113: player 0 Fukkaku 13394155 at (51,86) Mukden: defends against player 5 T-34 at (51,87): attacker win odds 73.1 pct, health 100 -> 0 of 100, Fukkaku killed
+[152538.406] turn 113: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 Soviet Infantry '45 at (51,94): attacker win odds 3.4 pct, health 100 -> 100 of 100, attacker killed
+[152539.234] turn 113: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 102. Strelkovaya Diviziya (Soviet Infantry '43) at (51,94): attacker win odds 1.3 pct, health 100 -> 55 of 100, attacker killed
+[152542.469] turn 113: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 39. Strelkovaya Diviziya (Soviet Infantry '41) at (51,94): attacker win odds 23.8 pct, health 55 -> 55 of 100, attacker killed
+[152542.469] turn 113: player 0 Fukkaku 13246676 at (51,93) Qiqihar: killed by player 5, health 0 of 100
+[152542.469] turn 113: player 0 Fukkaku 13246676 at (51,93) Qiqihar: defends against player 5 54. Strelkovaya Diviziya (Soviet Infantry '43) at (51,94): attacker win odds 42.6 pct, health 55 -> 0 of 100, Fukkaku killed
+[152554.859] turn 114: player 0 Japan has 9 Fukkaku Garrisons
+[152759.188] turn 118: player 0 Japan has 8 Fukkaku Garrisons
+[152809.781] turn 119: AI Japan: Osaka trains a Fukkaku Garrison to man its Tunnel Complex
+[152858.844] turn 120: player 0 Fukkaku 14409779 at (66,78) TOKYO: appears (trained, drafted, upgraded or given)
+[152921.250] turn 121: player 0 Japan has 9 Fukkaku Garrisons
+[152980.156] turn 122: player 0 Fukkaku 14409779 at (66,78) TOKYO: airlifted to Canton (42,66)
+[153050.125] turn 123: player 0 Japan has 7 Fukkaku Garrisons
+[153050.219] turn 123: AI Japan: Hiroshima trains a Fukkaku Garrison to man its Tunnel Complex
+[153050.219] turn 123: AI Japan: TOKYO trains a Fukkaku Garrison to man its Tunnel Complex
+[153061.656] turn 123: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 2 Supermarine Seafire stopped at the floor: would have taken 14, took 10
+[153109.469] turn 124: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 USS California (Pennsylvania-class Battleship) stopped at the floor: would have taken 14, took 10
+[153109.469] turn 124: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS California (Pennsylvania-class Battleship) stopped at the floor: would have taken 10, took 8
+[153109.469] turn 124: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS West Virginia (Pennsylvania-class Battleship) stopped at the floor: would have taken 11, took 0
+[153109.469] turn 124: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 USS West Virginia (Pennsylvania-class Battleship) stopped at the floor: would have taken 10, took 0
+[153109.469] turn 124: player 0 Fukkaku 3326357 at (72,58) SAIPAN: bombardment by player 1 USS Colorado (Pennsylvania-class Battleship) stopped at the floor: would have taken 7, took 0
+[153109.469] turn 124: player 0 Fukkaku 3334550 at (72,58) SAIPAN: bombardment by player 1 USS Colorado (Pennsylvania-class Battleship) stopped at the floor: would have taken 10, took 0
+[153115.219] turn 124: player 0 Fukkaku 3326357 at (72,58) SAIPAN: killed by player 2, health 0 of 100
+[153115.219] turn 124: player 0 Fukkaku 3326357 at (72,58) SAIPAN: defends against player 2 39th Australian Infantry Div. (ANZAC Infantry '42) at (71,57): attacker win odds 53.3 pct, health 75 -> 0 of 100, Fukkaku killed
+[153115.219] turn 124: player 0 Fukkaku 3334550 at (72,58) SAIPAN: defends against player 2 37th Australian Infantry Div. (ANZAC Infantry '42) at (71,57): attacker win odds 53.3 pct, health 75 -> 24 of 100, attacker killed
+[153115.219] turn 124: player 0 Fukkaku 3334550 at (72,58) SAIPAN: killed by player 2, health 0 of 100
+[153115.219] turn 124: player 0 Fukkaku 3334550 at (72,58) SAIPAN: defends against player 2 30th Australian Infantry Div. (ANZAC Infantry '42) at (71,57): attacker win odds 99.9 pct, health 24 -> 0 of 100, Fukkaku killed
+[153157.031] turn 125: player 0 Japan has 5 Fukkaku Garrisons
