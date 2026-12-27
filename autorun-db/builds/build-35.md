@@ -8,4 +8,7 @@ Bugs come first and supersede everything else.
 - None yet. Tigran plays build 35 himself; autoruns only when he asks for one.
 
 ## Changes in build 35
-- None yet. Fixes come in batches from his "Build 35 ideas" Doc.
+Fixes come in batches from his "Build 35 ideas" Doc.
+- Batch 1 (27 Dec): 8fa96aa every human sees the movie of a Japanese win (his T23 save: he was America, accepted
+  America Sues for Peace, got the win text but no movie); 56e8f57 the offer opens "Less than two years after Pearl Harbor"
+  instead of "1943.". DLL b8d00708 (4cd25ab). Untested.
