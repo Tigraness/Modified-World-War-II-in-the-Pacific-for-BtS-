@@ -20373,7 +20373,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>Naval Air Station</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARRIER_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_WW2_NAVAL_AIR_STATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WW2_NAVAL_AIR_STATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
