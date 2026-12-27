@@ -749,6 +749,39 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Units/MacArthur.dds</Button>
 		</BuildingArtInfo>
+		<!-- WWII in the Pacific+ (build 35): Fanatic Regime keeps the Morale Directorate model, with a button of its own -->
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FANATIC_REGIME</Type>
+			<LSystem>LSYSTEM_1x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/MoraleDirectorate/east_admiralty.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/FanaticRegime.dds</Button>
+		</BuildingArtInfo>
+		<!-- WWII in the Pacific+ (build 35): Homeland Mobilization keeps the Training Grounds model, with a button of its own -->
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_HOMELAND_MOBILIZATION</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.84</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Training_Ground/TrainingGround.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/HomelandMobilization.dds</Button>
+		</BuildingArtInfo>
+		<!-- WWII in the Pacific+ (build 35): Martial Law keeps the Training Grounds model, with a button of its own -->
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_MARTIAL_LAW</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.84</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Training_Ground/TrainingGround.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/MartialLaw.dds</Button>
+		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_INTELLIGENCE_AGENCY</Type>
 			<LSystem>LSYSTEM_3x2</LSystem>

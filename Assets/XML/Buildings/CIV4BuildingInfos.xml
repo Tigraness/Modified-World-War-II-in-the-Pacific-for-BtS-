@@ -14392,7 +14392,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FANATIC_REGIME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FANATIC_REGIME_STRATEGY</Strategy>
 			<Advisor>NONE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MORALE_DIRECTORATE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_FANATIC_REGIME</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14553,7 +14553,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_HOMELAND_MOBILIZATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HOMELAND_MOBILIZATION_STRATEGY</Strategy>
 			<Advisor>NONE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRAINING_GROUNDS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_HOMELAND_MOBILIZATION</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14872,7 +14872,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MARTIAL_LAW_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MARTIAL_LAW_STRATEGY</Strategy>
 			<Advisor>NONE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRAINING_GROUNDS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_MARTIAL_LAW</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
