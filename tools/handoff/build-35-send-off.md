@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 dda21fef34afffe0ae03697e97dd4786b4c81245 (cloud, 0 errors, commit 320f59f).
+DLL in the build: sha1 0087196667cbe8118769923a079c4948b0c8a3ae (cloud, 0 errors, commit 47563e9).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -70,6 +70,11 @@ Mines and the Hilfskreuzer (Tigran 27 Dec 16:42Z): layWW2Mines costs WW2_MINE_LA
   summarize_logs.py counts "health lost laying mines". Hilfskreuzer: March gone from its free promotions;
   isWW2HealsAtSea/isWW2ShipBarredFromHealing in healRate, promotion half-heal and the Fortify Until Healed check (the
   landing penalty keeps isWW2ShipAwayFromPort). Raider AI heals at sea when AI_getPlotDanger(range 2) is 0.
+
+Game 1 (27 Dec autorun, build-35 2918310): surrender T125, Kuala Lumpur held all game. Fixes (Tigran 17:33Z):
+  dd041c8 8th Australian Division to Singapore at the start (AI Japan, Python, ww2JapanOpening). e0f673d AI strike plan:
+  CvPlayerAI::AI_ww2StrikePlanTarget / AI_ww2StrikePlanHolds (CvWW2TaskForce.cpp end), CvUnitAI::AI_ww2StrikePlanMove
+  (hook in AI_update before AI_ww2StilwellMove); defines WW2_AI_STRIKE_PLAN_*; Logs/WW2_StrikePlan.log; not saved.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
