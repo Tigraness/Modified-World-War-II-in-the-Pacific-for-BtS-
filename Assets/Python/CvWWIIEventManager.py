@@ -358,6 +358,23 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 35 (Tigran): Japan starts Annoyed with Siam and Vichy France, so the strict master acts from the start
 		WW2Vichy.annoyJapanWithVassals()
 
+		# build 35 (Tigran, 27 Dec 2026: "Give human starting bombers in Indochina surprise also"): a human Japan's Bettys and
+		# Sallys on the Indochina airfields (Saigon, Phnom Penh, 34,50: 3 Bettys, 4 Sallys) start with Surprise, as AI Japan's
+		# get it for the raid on Force Z (CvPlayerAI::AI_ww2OpeningStrikes). Taken away at the start of turn 23 with every other
+		# Japanese unit's (onBeginGameTurn). Units only; nothing on the screen
+		if gc.getPlayer(0).isHuman():
+			iSurprise = gc.getInfoTypeForString("PROMOTION_SURPRISE")
+			lBombers = (gc.getInfoTypeForString("UNIT_BETTY"), gc.getInfoTypeForString("UNIT_SALLY"))
+			iGiven = 0
+			for (iX, iY) in ((36, 53), (33, 53), (34, 50)):
+				pPlot = CyMap().plot(iX, iY)
+				for iUnit in range(pPlot.getNumUnits()):
+					pUnit = pPlot.getUnit(iUnit)
+					if iSurprise >= 0 and pUnit.getOwner() == 0 and pUnit.getUnitType() in lBombers:
+						pUnit.setHasPromotion(iSurprise, True)
+						iGiven += 1
+			CvUtil.pyPrint("WW2: Surprise for %d Japanese bombers in Indochina (human Japan)" % iGiven)
+
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
 			if(gc.getPlayer(iPlayerLoop1).isAlive()):
