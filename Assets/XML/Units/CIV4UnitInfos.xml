@@ -9281,8 +9281,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LVTA1_45</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LVTA1_45</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LVTA1_45_ANZAC</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LVTA1_45_ANZAC</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
