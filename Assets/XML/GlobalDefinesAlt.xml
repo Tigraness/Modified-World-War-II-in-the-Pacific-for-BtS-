@@ -431,6 +431,11 @@
 		<DefineName>WW2_AI_OBJECTIVE_TARGET_PERCENT</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
+	<!-- build 35 (Tigran, 27 Dec 2026: "Find why, add a tier"): the cities on a nation's target list (WW2_AI_<NATION>_TARGET_CITIES, Japan's oil cities) are the second tier: this percent of the victory-city bonus above, half its weight in assault planning, +300 instead of +600 in task force scoring -->
+	<Define>
+		<DefineName>WW2_AI_LISTED_TARGET_PERCENT</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_AI_OBJECTIVE_DEFENDERS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>

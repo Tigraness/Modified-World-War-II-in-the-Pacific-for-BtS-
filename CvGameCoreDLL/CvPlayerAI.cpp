@@ -2878,14 +2878,19 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 	// close to our cities and shrinking to nothing at the far side of the map, so the AI goes for the
 	// reachable ones first. Build 18: Japan's oil cities count as victory cities for Japan.
 	// Build 27: a quest city in its quest window (WW2_AI_QUEST_OBJECTIVES) counts the same.
-	if (pCity->isWW2InvasionObjective(getID()) || pCity->isWW2QuestObjective())
+	// Build 35: the cities on our target list are the second tier, worth WW2_AI_LISTED_TARGET_PERCENT (60) of that bonus.
+	int iWW2Tier = pCity->getWW2TargetTier(getID());
+	if (iWW2Tier > 0 || pCity->isWW2QuestObjective())
 	{
 		static int iObjPercent = -1;
+		static int iListedPercent = -1;
 		if (iObjPercent < 0)
 		{
 			iObjPercent = std::max(0, GC.getDefineINT("WW2_AI_OBJECTIVE_TARGET_PERCENT"));
+			iListedPercent = std::max(0, GC.getDefineINT("WW2_AI_LISTED_TARGET_PERCENT"));
 		}
-		iValue += (iValue * iObjPercent * iCloseness) / 10000;
+		int iPercent = (iWW2Tier == 1 && !pCity->isWW2QuestObjective()) ? (iObjPercent * iListedPercent) / 100 : iObjPercent;
+		iValue += (iValue * iPercent * iCloseness) / 10000;
 	}
 
 	// WWII in the Pacific+ (Tigranes, build 31): the cities Japan must lose before it surrenders are worth

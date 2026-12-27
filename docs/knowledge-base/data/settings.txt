@@ -208,6 +208,9 @@ WW2_MINE_PATH_COST_DESTROYER = 2
 
 # WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities (WW2_GIFT_NEVER_CITIES). The AI values attacking one WW2_AI_OBJECTIVE_TARGET_PERCENT percent more (less the farther away it is), and keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders in its own (half of that in peace time without danger).
 WW2_AI_OBJECTIVE_TARGET_PERCENT = 100
+
+# build 35 (Tigran, 27 Dec 2026: "Find why, add a tier"): the cities on a nation's target list (WW2_AI_<NATION>_TARGET_CITIES, Japan's oil cities) are the second tier: this percent of the victory-city bonus above, half its weight in assault planning, +300 instead of +600 in task force scoring
+WW2_AI_LISTED_TARGET_PERCENT = 60
 WW2_AI_OBJECTIVE_DEFENDERS = 2
 
 # WWII in the Pacific+ (Tigranes, build 27): quest cities. During its quest window (x,y,first turn,last turn; build 30: Midway to turn 40, its new deadline), a quest city is valued as a target like a victory city (WW2_AI_OBJECTIVE_TARGET_PERCENT) and its AI owner keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders. Midway, Guadalcanal, Manila, Myitkyina. AI only.

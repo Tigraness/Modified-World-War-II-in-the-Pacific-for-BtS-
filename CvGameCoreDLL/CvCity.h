@@ -907,6 +907,7 @@ public:
 	bool isWW2SurrenderCity() const; // build 31: Japan does not surrender while it holds this city (WW2_AI_SURRENDER_CITIES)
 	bool isWW2QuestObjective() const; // build 27: a quest city inside its quest window (WW2_AI_QUEST_OBJECTIVES)
 	bool isWW2InvasionObjective(PlayerTypes eAttacker) const; // build 18: a victory city, or one of Japan's oil cities when eAttacker is Japan
+	int getWW2TargetTier(PlayerTypes eAttacker) const; // build 35: 2 a victory city, 1 a city on eAttacker's target list, 0 any other
 	virtual bool AI_isDefended(int iExtra = 0) = 0;
 	virtual bool AI_isAirDefended(int iExtra = 0) = 0;
 	virtual bool AI_isDanger() = 0;

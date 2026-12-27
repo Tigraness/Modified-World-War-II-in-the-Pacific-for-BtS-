@@ -2934,7 +2934,7 @@ bool CvUnitAI::AI_ww2StormMove()
 			{
 				pAdjacent = pCity;
 			}
-			int iValue = iDistance - (pCity->isWW2InvasionObjective(getOwnerINLINE()) ? 3 : 0);
+			int iValue = iDistance - ((pCity->getWW2TargetTier(getOwnerINLINE()) == 2) ? 3 : pCity->getWW2TargetTier(getOwnerINLINE())); // build 35: listed cities second
 			for (int iI = 0; iI < iMaxPick; iI++)
 			{
 				if (iValue < aiPick[iI])
@@ -14212,10 +14212,7 @@ bool CvUnitAI::AI_blockade()
 										if (!pCity->isCapital())
 										{
 											iValue += 2 * std::min(6, pCity->plot()->getNumDefenders(pCity->getOwnerINLINE()));
-											if (pCity->isWW2InvasionObjective(getOwnerINLINE()))
-											{
-												iValue += 4;
-											}
+											iValue += 2 * pCity->getWW2TargetTier(getOwnerINLINE()); // build 35: victory city 4, listed city 2
 										}
 
 										if (canBombard(pLoopPlot))
@@ -14352,7 +14349,7 @@ bool CvUnitAI::AI_breakWW2Blockade(int iMaxPath, int iOddsThreshold)
 				{
 					continue;
 				}
-				int iValue = (iOdds * (pLoopCity->isWW2InvasionObjective(getOwnerINLINE()) ? 3 : 2)) / (iPathTurns + 1);
+				int iValue = (iOdds * (4 + pLoopCity->getWW2TargetTier(getOwnerINLINE()))) / (2 * (iPathTurns + 1)); // build 35: x3 victory city, x2.5 listed, x2 other
 				if (iValue > iBestValue)
 				{
 					iBestValue = iValue;
@@ -24415,7 +24412,7 @@ void CvUnitAI::AI_ww2AssaultCandidates(bool bBarbarian, std::vector<CvPlot*>& ap
 			int iWeight = 1;
 			if (pLoopCity->isWW2InvasionObjective(getOwnerINLINE()))
 			{
-				iWeight = iVictoryWeight;
+				iWeight = (pLoopCity->getWW2TargetTier(getOwnerINLINE()) == 2) ? iVictoryWeight : std::max(1, iVictoryWeight / 2); // build 35: listed cities second
 			}
 			else if (!apObjectives.empty())
 			{

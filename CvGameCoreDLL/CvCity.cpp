@@ -14317,6 +14317,17 @@ bool CvCity::isWW2InvasionObjective(PlayerTypes eAttacker) const
 	return false;
 }
 
+// Build 35 (Tigran, 27 Dec 2026: "Find why, add a tier"): the cities on a nation's target list (WW2_AI_<NATION>_TARGET_CITIES,
+// Japan's oil cities) rank second, below the victory cities and above every other city. O(list length), lists of a few cities.
+int CvCity::getWW2TargetTier(PlayerTypes eAttacker) const
+{
+	if (isWW2Objective())
+	{
+		return 2;
+	}
+	return isWW2InvasionObjective(eAttacker) ? 1 : 0;
+}
+
 bool CvCity::isWW2GiftAllowedTo(PlayerTypes eTo) const
 {
 	static bool bInit = false;
