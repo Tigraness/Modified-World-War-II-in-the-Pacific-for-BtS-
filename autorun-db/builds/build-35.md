@@ -5,7 +5,27 @@ balance and obvious gaffes"). Branch build-35, made from build-34 at 6c46150 (bu
 Bugs come first and supersede everything else.
 
 ## Games
-- None yet. Tigran plays build 35 himself; autoruns only when he asks for one.
+- Game 1, 27 Dec 2026: build-35 at 2918310 (air rule and strict master in, mine cost and Hilfskreuzer repairs not yet),
+  seed 288462604, -NewGame (no -JapanRefuses), set to 120 turns, T22 to T125 in 40 minutes (about 23 s a turn).
+  Logs in raw/build-35-2026-12-27-T125, summary in build-35-games/.
+  - Divine Wind: the Home Islands Reinforcements event (T78) after America took IWO JIMA on T77.
+  - Why it stopped at T125: Japan accepted the surrender on T125, which ends the game (Allied domination victory, Japan 5 :
+    Allies 15). Not a bug: the run had no -JapanRefuses switch.
+  - Stability: 0 Python errors, no crash, no hang. Loop guard 150 no-progress stops, 245 wrong-domain fixes; no endless loop.
+  - Surrender: from T115 only Saipan was missing; it held out until the Commonwealth took it T124 (47 turns after Iwo Jima).
+    Japan kept Batavia, Peking, Nanking, Shanghai and Tokyo.
+  - Malaya: Kuala Lumpur never fell (Malaya second wave landed T22), so the Singapore siege and surrender never started:
+    Singapore CW all game, first time since two build 32 games. Batavia Japan T28 (Java surrender) to the end.
+  - Key cities: Manila Japan T24, US T103 (MacArthur returned). Guadalcanal Japan T23, US T51. Port Moresby, Midway, Lae
+    never taken. Rangoon Japan T24, CW T64. Kwajalein US T65, Iwo Jima US T77, Okinawa US T80. USSR took Manchuria and
+    Korea T112-T122 (PRC handovers Hsinking, Harbin T117, Mukden T119).
+  - Build 35 features: Japan's attitude to Siam and Vichy set to Annoyed at the start (logged); air rule: 40 air-strike kills,
+    all on units under 40% health before the strike; strict master not logged (gifts are not in any log).
+  - Atomic bombs 4 dropped (Osaka, Tokyo, Hiroshima, Sapporo), 1 met by fighters. Fukkaku 17 appeared, held 14 of 25 defenses
+    (attacker odds 41.9%; build 34 game 11.9%), 4 Tunnel Complexes. MacArthur to Tokyo at the surrender.
+  - Mines: Japan laid 18 by ship, 6 hits inflicted, none sunk; Allies laid none (no Aerial Mining by T125).
+  - Stalin: 50 deals, 9 Allied bribes (258 gold), 0 refusals.
+  - Idle stacks: US Pearl Harbor up to 50 units on 49 turns, San Francisco up to 30, Kwajalein 13.
 
 ## Changes in build 35
 Fixes come in batches from his "Build 35 ideas" Doc.

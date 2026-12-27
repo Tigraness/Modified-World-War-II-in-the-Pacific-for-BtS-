@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 26 Dec 2026, after the build 34 game of 26 Dec (the second game with Japan refusing; build 33 had the first).
+Last updated: 27 Dec 2026, after the build 35 game of 27 Dec (a normal game: Japan accepted the surrender on T125).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -17,6 +17,7 @@ Last updated: 26 Dec 2026, after the build 34 game of 26 Dec (the second game wi
 | 32 Myitkyina test (T62 to T114) | 1 | ? | ? | ? | ? | ? | Allies T114 (surrender) |
 | 33  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T25 | 1 of 1, median T24 | 1 of 1 | Allies T190 (conquest) |
 | 34  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 1 of 1, median T24 | 1 of 1 | Allies T163 (conquest) |
+| 35  | 1 | 0 of 1 | 0 of 1 | 1 of 1, median T24 | 1 of 1, median T28 | 1 of 1 | Allies T125 (surrender) |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32) are left out. Three of build 32's 7 games crashed and one was stopped at T99, so only 3 have a winner. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
@@ -26,6 +27,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 32, one game with the switch that makes Japan always refuse: conditions met and refused T120, then the coup, and the Allies won by conquest T187 with all 20 cities. Guadalcanal was the last.
 - Build 32, three more games with that switch (24 and 25 Dec) crashed one turn after the refusal, on T118, T121 and T151. Japan refused on T117, T120 and T150. Build 33 fixes the crash; the fix has not been played.
 - Builds 33 and 34, one game each with the switch that makes Japan refuse: refused T135 and T124, no crash after the refusal (the build 32 crash is fixed), Allied conquest with all 20 cities T190 and T163. In the build 34 game the USSR took the 20th city (Peking) and the win came in that same turn (build 34's mid-turn check). Japan was bankrupt and on strike from the coup to the end in both.
+- Build 35, one normal game (27 Dec): every surrender condition but Saipan was met from T115; Saipan held out until the Commonwealth took it on T124, and Japan accepted on T125, keeping Batavia, Peking, Nanking, Shanghai and Tokyo. Kuala Lumpur never fell, so Singapore never surrendered.
 - **Build 31: all 4 games that were played out ended in a Japanese surrender**, on T125, T140, T144 and T149 (late March 1946 to late March 1947). Tigran's target is about T130, not in every game.
 - The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (the time victory is on, and run 0048 showed that conquest also ends a game), and the surrender event is the only code that ends a game as "domination".
 - Build 30: surrender T210, and one time victory at T216 for the Allies 12 : 8. Build 29 (Dec 18, not in games.csv) ended T216 with Japan ahead 15 : 5, build 24 with the Allies ahead 12 : 8.
