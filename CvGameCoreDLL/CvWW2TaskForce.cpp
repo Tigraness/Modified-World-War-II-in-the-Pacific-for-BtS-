@@ -5807,7 +5807,7 @@ bool CvUnitAI::AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF)
 	if (canMoveInto(pTarget, true))
 	{
 		CvUnit* pDefender = pTarget->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-		if (pDefender != NULL && pDefender->getDamage() < airCombatLimit())
+		if (pDefender != NULL) // build 35: getBestDefender already passes over units this plane cannot hurt (no air combat limit)
 		{
 			getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE());
 			return true;

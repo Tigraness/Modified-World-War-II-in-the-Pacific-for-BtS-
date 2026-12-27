@@ -1032,10 +1032,10 @@ protected:
 bool isWW2FukkakuUnit(UnitTypes eUnit);
 void logWW2Fukkaku(const CvUnit* pUnit, const char* szWhat);	// WW2 build 30: Logs/WW2_Fukkaku.log
 bool isWW2FukkakuAtFloor(const CvUnit* pUnit, const CvUnit* pAttacker = NULL);	// WW2 build 19; build 29: any land unit at the bombardment floor
-bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker);	// WW2 build 29: bombardment by pAttacker may kill it (broken, open to that fire)
+bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker);	// WW2 build 29: bombardment by pAttacker may kill it (build 35: planes at any health where open to planes; ground fire only broken units)
+int getWW2AirStrikeNewDamage(const CvUnit* pVictim, int iDamage, const CvUnit* pAttacker);	// WW2 build 35: damage after an air attack, under airStrike's rules
 // WW2 build 35: CvUnit::getWW2StrikeBlockReasons
-#define WW2_STRIKE_BLOCK_SHIP_LIMIT	1	// a ship at or past the plane's air combat limit
-#define WW2_STRIKE_BLOCK_LAND_LIMIT	2	// troops at or past the plane's air combat limit, not broken in the open
+#define WW2_STRIKE_BLOCK_AIR_FLOOR	2	// build 35: troops down to the 25% health floor against planes (in a Fort or a city with a Bunker)
 #define WW2_STRIKE_BLOCK_FUKKAKU	4	// a Fukkaku position at its floor
 #define WW2_STRIKE_BLOCK_LAND_FLOOR	8	// troops at the bombardment floor, not broken in the open
 #define WW2_STRIKE_BLOCK_CITY_FLOOR	16	// city defenses down to the Fortifications floor

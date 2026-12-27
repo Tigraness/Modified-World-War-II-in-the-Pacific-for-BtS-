@@ -53,9 +53,17 @@ After batch 2 (Tigran's pick "Every 3 turns", 27 Dec 09:41Z):
 
 Hover help (Tigran 27 Dec 10:05Z, screenshot of a P-36 over damaged midget subs): CvUnit::getWW2StrikeBlockReasons +
   CvGameTextMgr::getWW2StrikeBlockHelp, case INTERFACEMODE_AIRSTRIKE / INTERFACEMODE_BOMBARD in the mouse-over help.
-  Open question to Tigran: CvPlot::getBestDefender (stock rule) skips a ship whose damage is at or past the plane's
-  air combat limit (50 for every plane), while airStrike lets a plane with limit >= 50 damage a ship to 100%: a ship
-  below 50% health can't be air struck again by anyone, fighters and bombers alike. Not changed until he decides.
+  The air combat limit part of this help was dropped by the next change.
+
+No air combat limit (Tigran 27 Dec 10:15Z: "any plane now allowed to bombard/strafe any unit to death, ships included,
+  just no one shots for any fighter plane and respect the floor rules in forts cities"): airStrike, Port Airbomb and
+  DCM air active defense damage up to maxHitPoints; isWW2BombardKillable is true for an air attacker wherever the plot is
+  open to planes (not a Fort or acts-as-city improvement, not a city with a Bunker), at any health; ground fire keeps the
+  build 29 rule (broken under 40%). Floors stay: Fukkaku 75% health, troops not open to the fire stop at 25% health.
+  getBestDefender (air) now only skips units at a floor. AI air strike value uses getWW2AirStrikeNewDamage (+50 on a kill);
+  task force strike check no longer looks at the limit; AI_ww2CapitalShipStrike no longer needs the limit. Define
+  WW2_SHIP_SINK_MIN_AIR_LIMIT removed (unused). Hover help: SHIP_LIMIT/LAND_LIMIT gone, new AIR_FLOOR (Fort/Bunker city).
+  Fighters still never roll the one-shot (sea or port).
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,

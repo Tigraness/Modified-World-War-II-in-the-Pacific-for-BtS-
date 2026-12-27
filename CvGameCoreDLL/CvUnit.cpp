@@ -335,6 +335,13 @@ bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker)
 	{
 		return false;
 	}
+	// build 35 (Tigran, 27 Dec 2026: "any plane now allowed to bombard/strafe any unit to death, ships included, just no one
+	// shots for any fighter plane and respect the floor rules in forts cities"): a plane may kill troops that are open to air
+	// fire at any health. Ground fire still kills only broken units
+	if (pAttacker != NULL && pAttacker->getDomainType() == DOMAIN_AIR)
+	{
+		return true;
+	}
 	int iKillHealth = std::max(0, std::min(100, getWW2Define("WW2_BOMBARD_KILL_HEALTH", 25)));
 	return (pVictim->currHitPoints() * 100 < pVictim->maxHitPoints() * iKillHealth);
 }
@@ -375,6 +382,14 @@ static int capWW2BombardDamageImpl(const CvUnit* pVictim, int iNewDamage, const 
 static int capWW2BombardDamage(const CvUnit* pVictim, int iNewDamage, const CvUnit* pAttacker)
 {
 	return capWW2BombardDamageImpl(pVictim, iNewDamage, pAttacker, true);
+}
+
+// build 35: the damage pVictim would have after an air attack by pAttacker that deals iDamage, under the same rules as
+// airStrike (no air combat limit, the floors). For the AI's target values; nothing is logged.
+int getWW2AirStrikeNewDamage(const CvUnit* pVictim, int iDamage, const CvUnit* pAttacker)
+{
+	int iNew = std::max(pVictim->getDamage(), std::min(pVictim->getDamage() + std::max(0, iDamage), pVictim->maxHitPoints()));
+	return capWW2BombardDamageImpl(pVictim, iNew, pAttacker, false);
 }
 
 // WW2 build 29: one line per unit killed by bombardment in WW2_BombardKills.log (call before the damage is set).
@@ -14118,13 +14133,14 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes): One-shot (Gaius called it "Lucky hit")                      */
 /* Replaces DCM 2.6's "critical hit" (Ninja2), whose defines the mod never set.                 */
-/* A plane whose air combat limit is at least WW2_SHIP_SINK_MIN_AIR_LIMIT (50, which covers    */
-/* every bomber and fighter in the mod) can damage a ship all the way to 100%, so ships can be */
-/* sunk, and gets a one-shot roll that sinks the ship outright: WW2_ONE_SHOT_CHANCE (5%), or  */
+/* Build 35: every plane can damage a ship all the way to 100%, so ships can be sunk; planes    */
+/* other than fighters also get a one-shot roll that sinks the ship outright: WW2_ONE_SHOT_CHANCE (5%), or  */
 /* WW2_ONE_SHOT_SURPRISE_CHANCE (10%) if the plane has the Surprise promotion (2011: 10/20%).  */
 /* Same rule as Gaius Octavius's 2011 DLL, except the plane now gets the kill and experience.  */
 /************************************************************************************************/
-	int iAirLimit = airCombatLimit();
+	// build 35 (Tigran): no air combat limit any more: a plane can damage any unit all the way, ships included; the floors
+	// (capWW2BombardDamage: Fukkaku positions, troops in a Fort or a city with a Bunker) still hold
+	int iAirLimit = pDefender->maxHitPoints();
 	bool bLuckyHit = false;
 	bool bMissed = false;
 
@@ -14133,21 +14149,11 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 		iDamage = rollWW2ShipDamage(iDamage, bMissed);
 	}
 
-	if (pDefender->getDomainType() == DOMAIN_SEA && !bMissed && airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
+	// Build 11 (Tigranes): fighters never roll the one-shot.
+	if (pDefender->getDomainType() == DOMAIN_SEA && !bMissed && !isWW2Fighter(this))
 	{
-		iAirLimit = pDefender->maxHitPoints();
-
-		// Build 11 (Tigranes): fighters never roll the one-shot.
-		if (!isWW2Fighter(this))
-		{
-			int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_ONE_SHOT_SURPRISE_CHANCE", 10) : getWW2Define("WW2_ONE_SHOT_CHANCE", 5);
-			bLuckyHit = rollWW2Chance(iLuckyChance, "One-shot");
-		}
-	}
-
-	if (isWW2BombardKillable(pDefender, this))
-	{
-		iAirLimit = pDefender->maxHitPoints();	// WW2 build 29: a broken unit in the open can be finished off
+		int iLuckyChance = hasWW2Surprise(this) ? getWW2Define("WW2_ONE_SHOT_SURPRISE_CHANCE", 10) : getWW2Define("WW2_ONE_SHOT_CHANCE", 5);
+		bLuckyHit = rollWW2Chance(iLuckyChance, "One-shot");
 	}
 	int iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), iAirLimit));
 	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
@@ -15961,16 +15967,12 @@ bool CvUnit::airBomb4(int iX, int iY)
 
 	if (pUnit != NULL)
 	{
-		// Same damage rule as an air strike at sea (Tigranes): normal air strike damage, and a plane whose air
-		// combat limit is at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage the ship all the way to 100%. DCM 2.6
-		// dealt 2 to 4 times the damage but stopped at the plane's limit, so ships in port never fell below 50%.
+		// Same damage rule as an air strike at sea (Tigranes): normal air strike damage, and (build 35) every plane
+		// can damage the ship all the way to 100%. DCM 2.6 dealt 2 to 4 times the damage but stopped at the plane's
+		// limit, so ships in port never fell below 50%.
 		bool bMissed = false;
 		iDamage = rollWW2ShipDamage(airCombatDamage(pUnit), bMissed);
-		int iPortAirLimit = airCombatLimit();
-		if (airCombatLimit() >= getWW2Define("WW2_SHIP_SINK_MIN_AIR_LIMIT", 50))
-		{
-			iPortAirLimit = pUnit->maxHitPoints();
-		}
+		int iPortAirLimit = pUnit->maxHitPoints(); // build 35 (Tigran): any plane can sink a ship in port (no air combat limit)
 		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iPortAirLimit));
 
 		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 20) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 10);
@@ -17166,8 +17168,7 @@ bool CvUnit::isWW2RangedBombardOfUse(const CvPlot* pTargetPlot) const
 // WWII in the Pacific+ (Tigranes, build 35; Tigran, 27 Dec 2026: "Can we show that rule in the lower left box, so people
 // dont think airstrike mission is broken? Same for other cases"): why an air strike (bAir) or a range bombard of pPlot can
 // do nothing, as WW2_STRIKE_BLOCK_* bits, 0 when it can do something or the reason is another (range, sight). It asks the
-// same questions as the strike itself: canAirStrike and CvPlot::getBestDefender (the plane's air combat limit, the kill rule,
-// the Fukkaku and 75% floors) or isWW2RangedBombardOfUse and CvCity::isBombardable, so the text and the rule agree.
+// same questions as the strike itself: canAirStrike and CvPlot::getBestDefender (the kill rule, the Fukkaku and 75% floors) or isWW2RangedBombardOfUse and CvCity::isBombardable, so the text and the rule agree.
 // Cost: one pass over the tile's units, only while the mouse is over a tile in one of these two modes.
 int CvUnit::getWW2StrikeBlockReasons(const CvPlot* pPlot, bool bAir) const
 {
@@ -17206,13 +17207,9 @@ int CvUnit::getWW2StrikeBlockReasons(const CvPlot* pPlot, bool bAir) const
 		{
 			continue;
 		}
-		if (bAir && pLoopUnit->getDamage() >= airCombatLimit() && !isWW2BombardKillable(pLoopUnit, this))
+		if (isWW2FukkakuAtFloor(pLoopUnit, this))
 		{
-			iReasons |= (pLoopUnit->getDomainType() == DOMAIN_SEA) ? WW2_STRIKE_BLOCK_SHIP_LIMIT : WW2_STRIKE_BLOCK_LAND_LIMIT;
-		}
-		else if (isWW2FukkakuAtFloor(pLoopUnit, this))
-		{
-			iReasons |= hasWW2Fukkaku(pLoopUnit) ? WW2_STRIKE_BLOCK_FUKKAKU : WW2_STRIKE_BLOCK_LAND_FLOOR;
+			iReasons |= hasWW2Fukkaku(pLoopUnit) ? WW2_STRIKE_BLOCK_FUKKAKU : (bAir ? WW2_STRIKE_BLOCK_AIR_FLOOR : WW2_STRIKE_BLOCK_LAND_FLOOR);
 		}
 	}
 	return iReasons;
@@ -18006,7 +18003,7 @@ void CvUnit::doActiveDefense()
 					if (pDefender != NULL)
 					{
 						iDamage = airCombatDamage(pDefender);
-						iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), isWW2BombardKillable(pDefender, this) ? pDefender->maxHitPoints() : airCombatLimit()));	// WW2 build 29
+						iUnitDamage = std::max(pDefender->getDamage(), std::min((pDefender->getDamage() + iDamage), pDefender->maxHitPoints()));	// build 35: no air combat limit
 						iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
 						logWW2BombardKill(this, pDefender, iUnitDamage, "active defense");
 						

@@ -13,11 +13,7 @@
 		<DefineName>DCM_RANGE_BOMBARD</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes): One-shot. Planes with an air combat limit of at least WW2_SHIP_SINK_MIN_AIR_LIMIT can damage ships to 100% (sunk). After each air strike on a ship they roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship. -->
-	<Define>
-		<DefineName>WW2_SHIP_SINK_MIN_AIR_LIMIT</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
-	</Define>
+	<!-- WWII in the Pacific+ (Tigranes): One-shot. Every plane can damage ships to 100% (sunk; build 35 dropped the air combat limit). After each air strike on a ship, planes other than fighters roll a one-shot (percent chance) that sinks it outright; Surprise uses the second chance. WW2_SINK_SHIP_XP is the experience a plane gets for sinking a ship. -->
 	<Define>
 		<DefineName>WW2_ONE_SHOT_CHANCE</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>
@@ -303,7 +299,7 @@
 		<DefineName>WW2_FUKKAKU_MIN_HEALTH</DefineName>
 		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 29): bombardment kills only broken units in the open. Air strikes, naval and artillery ranged fire and opportunity fire can kill a land unit only when it is outside a city and a Fort and its health is already below WW2_BOMBARD_KILL_HEALTH (percent). Every other land unit stops at WW2_BOMBARD_MAX_DAMAGE (percent damage). Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH. Ships keep their own rules. Kills are written to WW2_BombardKills.log. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 29): bombardment kills only broken units in the open. Naval and artillery ranged fire and opportunity fire can kill a land unit only when it is open to that fire and its health is already below WW2_BOMBARD_KILL_HEALTH (percent). Build 35: planes can kill a land unit at any health where it is open to planes (not in a Fort or a city with a Bunker). Every other land unit stops at WW2_BOMBARD_MAX_DAMAGE (percent damage). Fukkaku Garrisons keep WW2_FUKKAKU_MIN_HEALTH. Ships keep their own rules. Kills are written to WW2_BombardKills.log. -->
 	<Define>
 		<DefineName>WW2_BOMBARD_KILL_HEALTH</DefineName>
 		<iDefineIntVal>40</iDefineIntVal>

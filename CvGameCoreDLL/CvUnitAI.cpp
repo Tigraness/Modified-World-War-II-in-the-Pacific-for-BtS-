@@ -18849,19 +18849,15 @@ bool CvUnitAI::AI_airStrike()
 
 						iDamage = airCombatDamage(pDefender);
 
-						// WW2 build 29: a broken land unit in the open (under 25% health, not in a city or Fort) can be
-						// killed by an air strike; value the kill like a full hit plus a bonus, so the AI finishes it off.
-						if (isWW2BombardKillable(pDefender, this))
+						// WW2 build 29: value a kill like a full hit plus a bonus, so the AI finishes units off. Build 35: the damage
+						// under airStrike's own rules (no air combat limit, the floors), so a kill counts for ships and troops alike
 						{
-							iValue = std::min(pDefender->getDamage() + iDamage, pDefender->maxHitPoints()) - pDefender->getDamage();
-							if (pDefender->getDamage() + iDamage >= pDefender->maxHitPoints())
+							int iNewDamage = getWW2AirStrikeNewDamage(pDefender, iDamage, this);
+							iValue = std::max(0, iNewDamage - pDefender->getDamage());
+							if (iNewDamage >= pDefender->maxHitPoints())
 							{
 								iValue += 50;
 							}
-						}
-						else
-						{
-							iValue = std::max(0, (std::min((pDefender->getDamage() + iDamage), airCombatLimit()) - pDefender->getDamage()));
 						}
 
 						iValue += ((((iDamage * collateralDamage()) / 100) * std::min((pLoopPlot->getNumVisibleEnemyDefenders(this) - 1), collateralDamageMaxUnits())) / 2);
@@ -22207,7 +22203,7 @@ int CvUnitAI::AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const
 // battleships, and in the 21 Dec 2026 full game that very likely held the surrender up for years. From turn
 // WW2_AI_CAPITAL_STRIKE_TURN, while Japan has more, bombers of its AI enemies go first for a carrier or battleship they can
 // see within their range, in port or at sea, and prefer a damaged one so that it does not get away to repair. Only planes
-// that can sink a ship, and not into a sky where most would be shot down. Same planes, same damage, same odds; only the
+// that can sink a ship (build 35: every plane can), and not into a sky where most would be shot down. Same planes, same damage, same odds; only the
 // choice of target. Cost: a few class counts, then one pass over Japan's units per plane.
 bool CvUnitAI::AI_ww2CapitalShipStrike()
 {
@@ -22216,8 +22212,7 @@ bool CvUnitAI::AI_ww2CapitalShipStrike()
 	{
 		return false;
 	}
-	int iSinkLimit = GC.getDefineINT("WW2_SHIP_SINK_MIN_AIR_LIMIT");
-	if (airRange() <= 0 || airCombatLimit() < ((iSinkLimit > 0) ? iSinkLimit : 50))
+	if (airRange() <= 0)
 	{
 		return false;
 	}

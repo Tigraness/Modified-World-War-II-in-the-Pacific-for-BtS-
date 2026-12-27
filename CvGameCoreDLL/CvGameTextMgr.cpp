@@ -14275,19 +14275,10 @@ void CvGameTextMgr::getWW2StrikeBlockHelp(CvPlot* pPlot, CvWString& strHelp, boo
 	}
 	const int iKillHealth = std::max(0, std::min(100, ww2DefineOr("WW2_BOMBARD_KILL_HEALTH", 25)));
 	strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCKED");
-	if (iReasons & (WW2_STRIKE_BLOCK_SHIP_LIMIT | WW2_STRIKE_BLOCK_LAND_LIMIT))
+	if (iReasons & WW2_STRIKE_BLOCK_AIR_FLOOR)
 	{
-		int iHealth = std::max(0, 100 - pUnit->airCombatLimit());	// units have 100 hit points
-		if (iReasons & WW2_STRIKE_BLOCK_SHIP_LIMIT)
-		{
-			strHelp += NEWLINE;
-			strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_SHIP_LIMIT", pUnit->getNameKey(), iHealth);
-		}
-		if (iReasons & WW2_STRIKE_BLOCK_LAND_LIMIT)
-		{
-			strHelp += NEWLINE;
-			strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_LAND_LIMIT", pUnit->getNameKey(), iHealth, iKillHealth);
-		}
+		strHelp += NEWLINE;
+		strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_AIR_FLOOR", 100 - std::max(0, std::min(100, ww2DefineOr("WW2_BOMBARD_MAX_DAMAGE", 75))));
 	}
 	if (iReasons & WW2_STRIKE_BLOCK_FUKKAKU)
 	{
