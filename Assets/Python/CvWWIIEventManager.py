@@ -302,8 +302,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if bPlay and szFolder != None:
 			# the launcher stops pressing Enter (PLAY NOW!) at this line: the person's turn may come only after the AI turns
 			ww2AutorunWriteStatus(szFolder, "starting %d" % gc.getGame().getGameTurn())
-		if bPlay and iSeat >= 0 and iSeat != gc.getGame().getActivePlayer():
+		# fix (27 Dec 2026, his first try crashed here): only the seat's data moves now; the view moves on the first game
+		# update (self.iWW2SeatPending), once the game screen is up. Japan (0) is PLAY NOW!'s own seat: nothing to move
+		self.iWW2SeatPending = -1
+		if bPlay and iSeat > 0 and iSeat < gc.getMAX_CIV_PLAYERS() and gc.getPlayer(0).isHuman():
 			if gc.getGame().setWW2HumanSeat(iSeat):
+				self.iWW2SeatPending = iSeat
 				CvUtil.pyPrint("WW2: new game, the person plays %s (player %d)" % (gc.getPlayer(iSeat).getCivilizationDescription(0), iSeat))
 			else:
 				CvUtil.pyPrint("WW2: new game, could not move the person's seat to player %d; Japan stays" % iSeat)
@@ -1359,6 +1363,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def onGameUpdate(self, argsList):
 		'Called many times a second while the game runs'
 		self.parent.onGameUpdate(self, argsList)
+
+		# build 35 (Run Autorun.cmd choice 2): the seat moved in onGameStart; now that the game screen is up, the person sees
+		# their own nation (setActivePlayer without the hot-seat hand-over). Once
+		if getattr(self, "iWW2SeatPending", -1) >= 0:
+			iSeat = self.iWW2SeatPending
+			self.iWW2SeatPending = -1
+			gc.getGame().setActivePlayer(iSeat, False)
+			pCapital = gc.getPlayer(iSeat).getCapitalCity()
+			if pCapital is not None and not pCapital.isNone():
+				CyCamera().JustLookAtPlot(pCapital.plot())
+			CvUtil.pyPrint("WW2: new game, the view is now %s's" % gc.getPlayer(iSeat).getCivilizationDescription(0))
 
 		# autorun.txt "load=": this throwaway game only exists to load the save (see WW2_AUTORUN_REQUEST).
 		# Until the save has loaded (onLoadGame), nothing else runs here, so the turns line is kept for it.

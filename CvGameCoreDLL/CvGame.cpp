@@ -4013,13 +4013,29 @@ void CvGame::ww2SaveGame(const CvString& szFile)
 
 // WWII in the Pacific+ (build 35, Tigran: "start a new game with random seed in full screen mod for the player
 // matching that number"): PLAY NOW! always seats Japan, so the mod's Python moves the person's seat at game start
-// (CvWWIIEventManager.onGameStart, autorun.txt "seat=<player>"). The seat's slot, its difficulty and the active
-// player go to eNewHuman; the old seat becomes a computer player with the standard AI difficulty (STANDARD_HANDICAP,
+// (CvWWIIEventManager.onGameStart, autorun.txt "seat=<player>"). The seat's slot, its difficulty and its network id
+// go to eNewHuman; the old seat becomes a computer player with the standard AI difficulty (STANDARD_HANDICAP,
 // Noble, which is also Japan's in the map). Turns are not touched: a nation whose turn is up plays it as the AI, as
 // Ctrl+A autoplay does. Once, at game start; no loop beyond the slot swap.
+// Fix (27 Dec 2026, Tigran's first try: "RuntimeError: unidentifiable C++ exception" in onGameStart): this also called
+// setActivePlayer(eNewHuman, true), the hot-seat hand-over, which asks the game for the new seat's password and sends
+// player options and missed messages through the interface; in onGameStart the game screen is not up yet and the
+// game crashed there. Now only data changes here; Python makes eNewHuman the active player on the first game update
+// with setActivePlayer(eNewHuman, false), which only redraws the map (the network ids are swapped here instead).
 bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
 {
 	PlayerTypes eOld = getActivePlayer();
+	if (eOld == NO_PLAYER || !GET_PLAYER(eOld).isHuman())
+	{
+		eOld = NO_PLAYER;	// the active player may not be set yet at game start: take the person's seat
+		for (int iI = 0; iI < MAX_CIV_PLAYERS && eOld == NO_PLAYER; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isHuman())
+			{
+				eOld = (PlayerTypes)iI;
+			}
+		}
+	}
 	if (eNewHuman < 0 || eNewHuman >= MAX_CIV_PLAYERS || eNewHuman == eOld || eOld == NO_PLAYER)
 	{
 		return false;
@@ -4037,9 +4053,11 @@ bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
 	}
 	kInit.setHandicap(eNewHuman, eHumanHandicap);
 	kInit.setHandicap(eOld, eAIHandicap);
+	int iOldNetID = kInit.getNetID(eOld);
+	kInit.setNetID(eOld, kInit.getNetID(eNewHuman));
+	kInit.setNetID(eNewHuman, iOldNetID);
 	kInit.setSlotStatus(eNewHuman, SS_TAKEN);	// both call CvPlayer::updateHuman
 	kInit.setSlotStatus(eOld, SS_COMPUTER);
-	setActivePlayer(eNewHuman, true);	// as the debug player switch (nextActivePlayer) does: net ids follow the seat
 	return GET_PLAYER(eNewHuman).isHuman() && !GET_PLAYER(eOld).isHuman();
 }
 
