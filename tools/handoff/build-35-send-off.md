@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 6626c775eadd444378d5c268192a09029a59ada3 (cloud, 0 errors, commit c87a91b).
+DLL in the build: sha1 57dfe9f6994a879a3e86b8564cec0e44659b2068 (cloud, 0 errors, commit 25cce5d).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
