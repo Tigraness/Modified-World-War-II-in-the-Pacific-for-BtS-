@@ -716,6 +716,7 @@ public:
 	DllExport const CvWString getName(uint uiForm = 0) const;																// Exposed to Python
 	DllExport const wchar* getNameKey() const;																							// Exposed to Python
 	const CvWString& getNameNoDesc() const;																				// Exposed to Python
+	CvWString getWW2LogName() const;	// build 35: name + " (BB2)" type tag for messages; exposed to Python
 	void setName(const CvWString szNewValue);																			// Exposed to Python
 
 	// Script data needs to be a narrow string for pickling in Python

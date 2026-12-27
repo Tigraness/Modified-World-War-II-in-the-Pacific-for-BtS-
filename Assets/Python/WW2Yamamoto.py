@@ -141,7 +141,7 @@ def killed(pUnit, iKiller):
 		pJapan.changeAnarchyTurns(iAnarchy)
 	if iUnhappy > 0:
 		pJapan.changeExtraHappiness(-iUnhappy)
-	tellAll(localText.getText("TXT_KEY_WW2_YAMAMOTO_DEAD", (pUnit.getNameKey(), iAnarchy, iUnhappy)), "AS2D_DEATH", pUnit.getButton())
+	tellAll(localText.getText("TXT_KEY_WW2_YAMAMOTO_DEAD", (pUnit.getWW2LogName(), iAnarchy, iUnhappy)), "AS2D_DEATH", pUnit.getButton())
 	iTrigger = gc.getInfoTypeForString("EVENTTRIGGER_YAMAMOTO_DEAD")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 		if iTrigger >= 0 and gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).isHuman():

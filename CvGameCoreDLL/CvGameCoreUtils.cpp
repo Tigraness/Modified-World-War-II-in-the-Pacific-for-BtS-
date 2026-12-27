@@ -4189,7 +4189,7 @@ void applyWW2MineStrikes()
 				szDetail.Format("damage 0 | health %d of %d | luck %d%% | laid by %s", pUnit->currHitPoints(), pUnit->maxHitPoints(),
 					iLuck, getWW2MineLogTeam(eLayer).GetCString());
 				logWW2Mines(getWW2MineLogHead("lucky", pUnit, pPlot), szDetail);
-				szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_LUCKY", pUnit->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_LUCKY", pUnit->getWW2LogName().GetCString());
 				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				continue;
 			}
@@ -4211,7 +4211,7 @@ void applyWW2MineStrikes()
 				szDetail.Format("damage 0 | health %d of %d | luck %d%% | laid by %s", pUnit->currHitPoints(), pUnit->maxHitPoints(),
 					iLuck, getWW2MineLogTeam(eLayer).GetCString());
 				logWW2Mines(getWW2MineLogHead("lucky", pUnit, pPlot), szDetail);
-				szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_LUCKY", pUnit->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_LUCKY", pUnit->getWW2LogName().GetCString());
 				gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				continue;
 			}
@@ -4240,20 +4240,20 @@ void applyWW2MineStrikes()
 
 		if (iNewDamage >= pUnit->maxHitPoints())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK", pUnit->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK", pUnit->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 			{
 				if (GET_PLAYER((PlayerTypes)iPlayer).isAlive() && GET_PLAYER((PlayerTypes)iPlayer).getTeam() == eLayer)
 				{
-					szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK_ENEMY", pUnit->getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_SUNK_ENEMY", pUnit->getWW2LogName().GetCString());
 					gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				}
 			}
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_HIT", pUnit->getNameKey(), iNewDamage - pUnit->getDamage());
+			szBuffer = gDLL->getText("TXT_KEY_WW2_MINE_HIT", pUnit->getWW2LogName().GetCString(), iNewDamage - pUnit->getDamage());
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 

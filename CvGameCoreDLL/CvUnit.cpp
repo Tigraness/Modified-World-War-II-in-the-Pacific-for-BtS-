@@ -438,16 +438,16 @@ static void reportWW2RangedKill(CvUnit* pAttacker, CvUnit* pLoopUnit, CvPlot* pP
 		GET_TEAM(pAttacker->getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
 		GET_TEAM(pAttacker->getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 	}
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pAttacker->getNameKey(), pLoopUnit->getNameKey());
+	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pAttacker->getWW2LogName().GetCString(), pLoopUnit->getWW2LogName().GetCString());
 	gDLL->getInterfaceIFace()->addMessage(pAttacker->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			
 	if (pAttacker->getVisualOwner(pLoopUnit->getTeam()) != pAttacker->getOwnerINLINE())
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit->getNameKey(), pAttacker->getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit->getWW2LogName().GetCString(), pAttacker->getWW2LogName().GetCString());
 	}
 	else
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit->getNameKey(), pAttacker->getNameKey(), pAttacker->getVisualCivAdjective(pLoopUnit->getTeam()));
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit->getWW2LogName().GetCString(), pAttacker->getWW2LogName().GetCString(), pAttacker->getVisualCivAdjective(pLoopUnit->getTeam()));
 	}
 	gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	// report event to Python, along with some other key state
@@ -918,18 +918,18 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 			{
 				if (GET_TEAM(getTeam()).isHasMet(GET_PLAYER((PlayerTypes)iI).getTeam()))
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_CREATED_UNIT", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_CREATED_UNIT", GET_PLAYER(getOwnerINLINE()).getNameKey(), getWW2LogName().GetCString());
 					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 				}
 				else
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_UNKNOWN_CREATED_UNIT", getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_UNKNOWN_CREATED_UNIT", getWW2LogName().GetCString());
 					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
 				}
 			}
 		}
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_CREATED_UNIT", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_CREATED_UNIT", GET_PLAYER(getOwnerINLINE()).getNameKey(), getWW2LogName().GetCString());
 		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getOwnerINLINE(), szBuffer, getX_INLINE(), getY_INLINE(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
 	}
 
@@ -1250,7 +1250,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 			{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_GENERAL_KILLED", getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_GENERAL_KILLED", getWW2LogName().GetCString());
 					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
 				}
 			}
@@ -1501,7 +1501,7 @@ void CvUnit::doTurn()
 		{
 			if (getDamage() + iRadiation >= maxHitPoints())
 			{
-				CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_RADIATION_DEATH", getNameKey(), plot()->getPlotCity()->getNameKey());
+				CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_RADIATION_DEATH", getWW2LogName().GetCString(), plot()->getPlotCity()->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 			}
 			changeDamage(iRadiation, NO_PLAYER);
@@ -1815,44 +1815,44 @@ void CvUnit::updateAirCombat(bool bQuick)
 
 		if (isDead())
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pInterceptor->getNameKey(), getNameKey(), getVisualCivAdjective(pInterceptor->getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pInterceptor->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pInterceptor->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getNameKey(), pInterceptor->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getWW2LogName().GetCString(), pInterceptor->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		else if (kAirMission.getDamage(BATTLE_UNIT_ATTACKER) > 0)
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pInterceptor->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pInterceptor->getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pInterceptor->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pInterceptor->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getNameKey(), pInterceptor->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getWW2LogName().GetCString(), pInterceptor->getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 
 		if (pInterceptor->isDead())
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getNameKey(), pInterceptor->getNameKey(), pInterceptor->getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getWW2LogName().GetCString(), pInterceptor->getWW2LogName().GetCString(), pInterceptor->getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pInterceptor->getNameKey(), getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pInterceptor->getWW2LogName().GetCString(), getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		else if (kAirMission.getDamage(BATTLE_UNIT_DEFENDER) > 0)
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getNameKey(), pInterceptor->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pInterceptor->getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getWW2LogName().GetCString(), pInterceptor->getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pInterceptor->getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pInterceptor->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pInterceptor->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
 			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 
 		if (0 == kAirMission.getDamage(BATTLE_UNIT_ATTACKER) + kAirMission.getDamage(BATTLE_UNIT_DEFENDER))
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pInterceptor->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pInterceptor->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getNameKey(), pInterceptor->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getWW2LogName().GetCString(), pInterceptor->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 	}
@@ -2304,9 +2304,9 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// report event to Python, along with some other key state
@@ -2327,15 +2327,15 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (getVisualOwner(pDefender->getTeam()) != getOwnerINLINE())
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getNameKey(), getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString());
 			}
 			else
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
 			}
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
@@ -2387,9 +2387,9 @@ void CvUnit::updateCombat(bool bQuick)
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
@@ -4020,7 +4020,7 @@ void CvUnit::gift(bool bTestTransport)
 
 	GET_PLAYER(pGiftUnit->getOwnerINLINE()).AI_changePeacetimeGrantValue(eOwner, (pGiftUnit->getUnitInfo().getProductionCost() / 5));
 
-	szBuffer = gDLL->getText("TXT_KEY_MISC_GIFTED_UNIT_TO_YOU", GET_PLAYER(eOwner).getNameKey(), pGiftUnit->getNameKey());
+	szBuffer = gDLL->getText("TXT_KEY_MISC_GIFTED_UNIT_TO_YOU", GET_PLAYER(eOwner).getNameKey(), pGiftUnit->getWW2LogName().GetCString());
 	gDLL->getInterfaceIFace()->addMessage(pGiftUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, pGiftUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pGiftUnit->getX_INLINE(), pGiftUnit->getY_INLINE(), true, true);
 
 	// Python Event
@@ -5074,7 +5074,7 @@ bool CvUnit::nuke(int iX, int iY)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).isAlive())
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_NUKE_INTERCEPTED", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey(), GET_TEAM(eBestTeam).getName().GetCString());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_NUKE_INTERCEPTED", GET_PLAYER(getOwnerINLINE()).getNameKey(), getWW2LogName().GetCString(), GET_TEAM(eBestTeam).getName().GetCString());
 				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getOwnerINLINE()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NUKE_INTERCEPTED", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
 		}
@@ -5209,7 +5209,7 @@ bool CvUnit::nuke(int iX, int iY)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_NUKE_LAUNCHED", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_NUKE_LAUNCHED", GET_PLAYER(getOwnerINLINE()).getNameKey(), getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getOwnerINLINE()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NUKE_EXPLODES", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 	}
@@ -5288,13 +5288,13 @@ bool CvUnit::recon(int iX, int iY)
 		CvWString szBuffer;
 		if (currHitPoints() * 100 <= maxHitPoints() * getWW2Define("WW2_RECON_LOST_HEALTH", 34))
 		{
-			szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_LOST", getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_LOST", getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			kill(true);
 			return true;
 		}
 		changeDamage((maxHitPoints() * getWW2Define("WW2_RECON_RISK_DAMAGE_PERCENT", 25)) / 100, NO_PLAYER);
-		szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_HIT", getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_HIT", getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 
@@ -5793,10 +5793,10 @@ bool CvUnit::airBomb(int iX, int iY)
 				// WWII in the Pacific+ (build 13): the bombard defense also protects against planes
 				pCity->changeDefenseModifier(-(airBombCurrRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100);
 				
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getWW2LogName().GetCString());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 				
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getWW2LogName().GetCString(), pCity->getNameKey(), pCity->getDefenseModifier(false));
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
 				// RevolutionDCM end - vanilla airbomb behaviour
 			} 
@@ -5808,7 +5808,7 @@ bool CvUnit::airBomb(int iX, int iY)
 					if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 					{
 						pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 							
 						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP");
@@ -5983,7 +5983,7 @@ bool CvUnit::bombard()
 		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
 		gDLL->getInterfaceIFace()->addMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getWW2LogName().GetCString(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
 
 		if (pPlot->isActiveVisible(false))
@@ -6131,7 +6131,7 @@ bool CvUnit::pillage()
 
 				if (pPlot->isOwned())
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
+					szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getWW2LogName().GetCString(), getVisualCivAdjective(pPlot->getTeam()));
 					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				}
 			}
@@ -6393,7 +6393,7 @@ bool CvUnit::sabotage()
 
 		if (pNearestCity != NULL)
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_SABOTAGED", getNameKey(), pNearestCity->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_SABOTAGED", getWW2LogName().GetCString(), pNearestCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SABOTAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			if (pPlot->isOwned())
@@ -6412,11 +6412,11 @@ bool CvUnit::sabotage()
 	{
 		if (pPlot->isOwned())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
 		}
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
 
 		if (plot()->isActiveVisible(false))
@@ -6582,7 +6582,7 @@ bool CvUnit::destroy()
 
 		finishMoves();
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_DESTROYED_PRODUCTION", getNameKey(), pCity->getProductionNameKey(), pCity->getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_DESTROYED_PRODUCTION", getWW2LogName().GetCString(), pCity->getProductionNameKey(), pCity->getNameKey());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_PRODUCTION_DESTROYED", pCity->getProductionNameKey(), pCity->getNameKey());
@@ -6595,10 +6595,10 @@ bool CvUnit::destroy()
 	}
 	else
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
 
 		if (plot()->isActiveVisible(false))
@@ -6739,7 +6739,7 @@ bool CvUnit::stealPlans()
 
 		finishMoves();
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_STOLE_PLANS", getNameKey(), pCity->getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_STOLE_PLANS", getWW2LogName().GetCString(), pCity->getNameKey());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_STEALPLANS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_PLANS_STOLEN", pCity->getNameKey());
@@ -6752,10 +6752,10 @@ bool CvUnit::stealPlans()
 	}
 	else
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
 
 		if (plot()->isActiveVisible(false))
@@ -6914,7 +6914,7 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_RELIGION_FAILED_TO_SPREAD", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_RELIGION_FAILED_TO_SPREAD", getWW2LogName().GetCString(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 			bSuccess = false;
 		}
@@ -7076,7 +7076,7 @@ bool CvUnit::spreadCorporation(CorporationTypes eCorporation)
 		}
 		else
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_FAILED_TO_SPREAD", getNameKey(), GC.getCorporationInfo(eCorporation).getChar(), pCity->getNameKey());
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_FAILED_TO_SPREAD", getWW2LogName().GetCString(), GC.getCorporationInfo(eCorporation).getChar(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 		}
 	}
@@ -7866,7 +7866,7 @@ bool CvUnit::espionage(EspionageMissionTypes eMission, int iData)
 				{
 					setXY(pCapital->getX_INLINE(), pCapital->getY_INLINE(), false, false, false);
 
-					CvWString szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_SPY_SUCCESS", getNameKey(), pCapital->getNameKey());
+					CvWString szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_SPY_SUCCESS", getWW2LogName().GetCString(), pCapital->getNameKey());
 					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pCapital->getX_INLINE(), pCapital->getY_INLINE(), true, true);
 				}
 			}
@@ -7918,7 +7918,7 @@ bool CvUnit::testSpyIntercepted(PlayerTypes eTargetPlayer, int iModifier)
 		szCityName = pClosestCity->getName();
 	}
 
-	CvWString szBuffer = gDLL->getText(szFormatReveal.GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey(), getNameKey(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
+	CvWString szBuffer = gDLL->getText(szFormatReveal.GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey(), getWW2LogName().GetCString(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 
 	if (GC.getGameINLINE().getSorenRandNum(100, "Spy Reveal identity") < GC.getDefineINT("ESPIONAGE_SPY_REVEAL_IDENTITY_PERCENT"))
@@ -7932,7 +7932,7 @@ bool CvUnit::testSpyIntercepted(PlayerTypes eTargetPlayer, int iModifier)
 	}
 	else
 	{
-		szBuffer = gDLL->getText(szFormatNoReveal.GetCString(), getNameKey(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
+		szBuffer = gDLL->getText(szFormatNoReveal.GetCString(), getWW2LogName().GetCString(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
 		gDLL->getInterfaceIFace()->addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 
@@ -8098,7 +8098,7 @@ bool CvUnit::build(BuildTypes eBuild)
 		else if (bWW2Malaria)
 		{
 			CvWString szWW2Built = (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT) ? GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement()).getDescription() : GC.getRouteInfo((RouteTypes)GC.getBuildInfo(eBuild).getRoute()).getDescription();
-			CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_MALARIA_DEATH", getNameKey(), szWW2Built.GetCString());
+			CvWString szWW2Message = gDLL->getText("TXT_KEY_WW2_MALARIA_DEATH", getWW2LogName().GetCString(), szWW2Built.GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szWW2Message, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 			if (isWW2WorkerUnit(this)) // WW2_Workers.log
 			{
@@ -11119,7 +11119,7 @@ bool CvUnit::doWW2EscapeCapturedCity(CvPlot* pCityPlot)
 			continue;
 		}
 
-		CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_SHIP_ESCAPED_CITY", getNameKey());
+		CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_SHIP_ESCAPED_CITY", getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE());
 
 		joinGroup(NULL);
@@ -12759,10 +12759,10 @@ void CvUnit::collectBlockadeGold()
 							GET_PLAYER(getOwnerINLINE()).changeGold(iGold);
 							GET_PLAYER(pCity->getOwnerINLINE()).changeGold(-iGold);
 
-							CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_TRADE_ROUTE_PLUNDERED", getNameKey(), pCity->getNameKey(), iGold);
+							CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_TRADE_ROUTE_PLUNDERED", getWW2LogName().GetCString(), pCity->getNameKey(), iGold);
 							gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
 
-							szBuffer = gDLL->getText("TXT_KEY_MISC_TRADE_ROUTE_PLUNDER", getNameKey(), pCity->getNameKey(), iGold);
+							szBuffer = gDLL->getText("TXT_KEY_MISC_TRADE_ROUTE_PLUNDER", getWW2LogName().GetCString(), pCity->getNameKey(), iGold);
 							gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 						}
 					}
@@ -13088,6 +13088,93 @@ const wchar* CvUnit::getNameKey() const
 const CvWString& CvUnit::getNameNoDesc() const
 {
 	return m_szName;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// WW2 build 35: unit type tags in messages (Tigran, 27 Dec 2026: PBEM players could not tell which unit a ship or
+// plane name means). getWW2LogName() is the unit's name followed by its short type tag, "HMS Prince of Wales (BB2)".
+// Tags come from the string define WW2_UNIT_LOG_TAGS (GlobalDefinesAlt.xml): "UNITCLASS_X=TAG;UNIT_Y=TAG;...";
+// a UNIT_ entry wins over its class. Read once into a table by unit type; a unit with no tag shows its name alone.
+// Cost: the table is built on the first message of a session (one pass over the define); after that a lookup.
+// getNameKey() is left alone: the task force code and Python compare ship names with it. Nothing is saved.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+static const CvWString& getWW2UnitLogTag(UnitTypes eUnit)
+{
+	static std::vector<CvWString> s_aszTags;
+	static bool bInit = false;
+	static const CvWString s_szNone;
+	if (!bInit)
+	{
+		bInit = true;
+		s_aszTags.resize(GC.getNumUnitInfos());
+		std::vector<bool> abFromUnit(GC.getNumUnitInfos(), false);
+		const char* szList = GC.getDefineSTRING("WW2_UNIT_LOG_TAGS");
+		if (szList != NULL)
+		{
+			std::string sAll(szList);
+			size_t iPos = 0;
+			while (iPos < sAll.size())
+			{
+				size_t iEnd = sAll.find(';', iPos);
+				if (iEnd == std::string::npos)
+				{
+					iEnd = sAll.size();
+				}
+				std::string sEntry = sAll.substr(iPos, iEnd - iPos);
+				iPos = iEnd + 1;
+				size_t iEq = sEntry.find('=');
+				if (iEq == std::string::npos || iEq == 0 || iEq + 1 >= sEntry.size())
+				{
+					continue;
+				}
+				std::string sName = sEntry.substr(0, iEq);
+				CvWString szTag(sEntry.substr(iEq + 1).c_str());
+				if (sName.find("UNITCLASS_") == 0)
+				{
+					int iClass = GC.getInfoTypeForString(sName.c_str());
+					if (iClass < 0)
+					{
+						continue;
+					}
+					for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
+					{
+						if (!abFromUnit[iI] && GC.getUnitInfo((UnitTypes)iI).getUnitClassType() == iClass)
+						{
+							s_aszTags[iI] = szTag;
+						}
+					}
+				}
+				else
+				{
+					int iUnit = GC.getInfoTypeForString(sName.c_str());
+					if (iUnit >= 0 && iUnit < GC.getNumUnitInfos())
+					{
+						s_aszTags[iUnit] = szTag;
+						abFromUnit[iUnit] = true;
+					}
+				}
+			}
+		}
+	}
+	if (eUnit < 0 || eUnit >= (int)s_aszTags.size())
+	{
+		return s_szNone;
+	}
+	return s_aszTags[eUnit];
+}
+
+
+CvWString CvUnit::getWW2LogName() const
+{
+	CvWString szName = m_szName.empty() ? CvWString(m_pUnitInfo->getDescription()) : m_szName;
+	const CvWString& szTag = getWW2UnitLogTag(getUnitType());
+	if (!szTag.empty())
+	{
+		szName += L" (";
+		szName += szTag;
+		szName += L")";
+	}
+	return szName;
 }
 
 
@@ -13945,7 +14032,7 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SUFFER_COL_DMG", iDamageCount);
 		gDLL->getInterfaceIFace()->addMessage(pSkipUnit->getOwnerINLINE(), (pSkipUnit->getDomainType() != DOMAIN_AIR), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pSkipUnit->getX_INLINE(), pSkipUnit->getY_INLINE(), true, true);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_INFLICT_COL_DMG", getNameKey(), iDamageCount);
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_INFLICT_COL_DMG", getWW2LogName().GetCString(), iDamageCount);
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pSkipUnit->getX_INLINE(), pSkipUnit->getY_INLINE());
 	}
 }
@@ -14012,9 +14099,9 @@ void CvUnit::flankingStrikeCombat(const CvPlot* pPlot, int iAttackerStrength, in
 		pUnit->setDamage(iDamage, getOwnerINLINE());
 		if (pUnit->isDead())
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_UNIT_BY_FLANKING", getNameKey(), pUnit->getNameKey(), pUnit->getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_UNIT_BY_FLANKING", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString(), pUnit->getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_UNIT_DIED_BY_FLANKING", pUnit->getNameKey(), getNameKey(), getVisualCivAdjective(pUnit->getTeam()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_UNIT_DIED_BY_FLANKING", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pUnit->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			pUnit->kill(false); 
@@ -14025,12 +14112,12 @@ void CvUnit::flankingStrikeCombat(const CvPlot* pPlot, int iAttackerStrength, in
 
 	if (iNumUnitsHit > 0)
 	{
-		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_UNITS_BY_FLANKING", getNameKey(), iNumUnitsHit);
+		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_UNITS_BY_FLANKING", getWW2LogName().GetCString(), iNumUnitsHit);
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 		if (NULL != pSkipUnit)
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_UNITS_DAMAGED_BY_FLANKING", getNameKey(), iNumUnitsHit);
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_UNITS_DAMAGED_BY_FLANKING", getWW2LogName().GetCString(), iNumUnitsHit);
 			gDLL->getInterfaceIFace()->addMessage(pSkipUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 	}
@@ -14189,18 +14276,18 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 	CvWString szBuffer;
 	if (bSunk)
 	{
-		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_ENEMY" : "TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY", getNameKey(), pDefender->getNameKey());
+		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_ENEMY" : "TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_YOU" : "TXT_KEY_WW2_AIRSTRIKE_SINK_YOU", getNameKey(), pDefender->getNameKey());
+		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_YOU" : "TXT_KEY_WW2_AIRSTRIKE_SINK_YOU", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 	else
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 		gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 
@@ -14328,13 +14415,13 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
 	logWW2BombardKill(this, pDefender, iUnitDamage, "range strike");
 
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 	//red icon over attacking unit
 	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), this->getX_INLINE(), this->getY_INLINE(), true, true);
 	//white icon over defending unit
 	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, 0, L"", "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pDefender->getX_INLINE(), pDefender->getY_INLINE(), true, true);
 
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 	collateralCombat(pPlot, pDefender);
@@ -14836,7 +14923,7 @@ void CvUnit::applyEvent(EventTypes eEvent)
 	if (kEvent.getUnitImmobileTurns() > 0)
 	{
 		changeImmobileTimer(kEvent.getUnitImmobileTurns());
-		CvWString szText = gDLL->getText("TXT_KEY_EVENT_UNIT_IMMOBILE", getNameKey(), kEvent.getUnitImmobileTurns());
+		CvWString szText = gDLL->getText("TXT_KEY_EVENT_UNIT_IMMOBILE", getWW2LogName().GetCString(), kEvent.getUnitImmobileTurns());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szText, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 
@@ -15231,10 +15318,10 @@ bool CvUnit::airBomb1(int iX, int iY)
 		// WWII in the Pacific+ (build 13): the bombard defense also protects against planes
 		pCity->changeDefenseDamage((airBombCurrRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getWW2LogName().GetCString());
 		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
-		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
+		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getWW2LogName().GetCString(), pCity->getNameKey(), pCity->getDefenseModifier(false));
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
 	}
 	else
@@ -15308,19 +15395,19 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 		}
 		else if (bWW2Hit)
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), kImprovement.getTextKeyWide());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getWW2LogName().GetCString(), kImprovement.getTextKeyWide());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			if (pPlot->isOwned())
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kImprovement.getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kImprovement.getTextKeyWide(), getWW2LogName().GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
 				gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
 			pPlot->setImprovementType((ImprovementTypes)(kImprovement.getImprovementPillage()));
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), kImprovement.getTextKeyWide());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getWW2LogName().GetCString(), kImprovement.getTextKeyWide());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		return;
@@ -15340,18 +15427,18 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 	const CvRouteInfo& kRoute = GC.getRouteInfo(pPlot->getRouteType());
 	if (rollWW2Chance(iChance, "Route bombing success chance"))
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), kRoute.getTextKeyWide());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getWW2LogName().GetCString(), kRoute.getTextKeyWide());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		if (pPlot->isOwned())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kRoute.getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", kRoute.getTextKeyWide(), getWW2LogName().GetCString(), getVisualCivAdjective(pPlot->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 		pPlot->setRouteType(NO_ROUTE, true);
 	}
 	else
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), kRoute.getTextKeyWide());
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getWW2LogName().GetCString(), kRoute.getTextKeyWide());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 }
@@ -15376,7 +15463,7 @@ void CvUnit::reportWW2ClaimImprovementBombed(CvPlot* pPlot, int iChance)
 		}
 	}
 
-	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_AIRBOMB_IMP_GONE_YOU", getNameKey(), kImprovement.getTextKeyWide());
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_AIRBOMB_IMP_GONE_YOU", getWW2LogName().GetCString(), kImprovement.getTextKeyWide());
 	if (bFort)
 	{
 		szBuffer += L" ";
@@ -15386,7 +15473,7 @@ void CvUnit::reportWW2ClaimImprovementBombed(CvPlot* pPlot, int iChance)
 
 	if (eVictim != NO_PLAYER && eVictim != getOwnerINLINE())
 	{
-		szBuffer = gDLL->getText("TXT_KEY_WW2_AIRBOMB_IMP_GONE_THEM", kImprovement.getTextKeyWide(), getNameKey(), getVisualCivAdjective(GET_PLAYER(eVictim).getTeam()));
+		szBuffer = gDLL->getText("TXT_KEY_WW2_AIRBOMB_IMP_GONE_THEM", kImprovement.getTextKeyWide(), getWW2LogName().GetCString(), getVisualCivAdjective(GET_PLAYER(eVictim).getTeam()));
 		if (bFort)
 		{
 			szBuffer += L" ";
@@ -15562,10 +15649,10 @@ bool CvUnit::airBomb2(int iX, int iY)
 				if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 				{
 					pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 					
-					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 					gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 				}
 			}
@@ -15779,10 +15866,10 @@ bool CvUnit::airBomb3(int iX, int iY)
 			if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 			{
 				pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			}
 		}
@@ -16006,10 +16093,10 @@ bool CvUnit::airBomb4(int iX, int iY)
 
 		if (iUnitDamage >= pUnit->maxHitPoints())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB4SUCCESS", pUnit->getNameKey(), getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB4SUCCESS", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB4SUCCESS", pUnit->getNameKey(), getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB4SUCCESS", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			logWW2AirRaid(this, pPlot, "port", "", pUnit, iUnitDamage); // build 23
@@ -16018,10 +16105,10 @@ bool CvUnit::airBomb4(int iX, int iY)
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pUnit->getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			logWW2AirRaid(this, pPlot, "port", "", pUnit, iUnitDamage); // build 23
@@ -16045,10 +16132,10 @@ bool CvUnit::airBomb4(int iX, int iY)
 		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 		{
 			pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 	}
@@ -16231,8 +16318,8 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 	}
 
 	// Build 33 (Tigran, 25 Dec 2026: "Your Komet laid 0 of 1 mine; the minefield now holds 0"): the mines were duds, so say so, in yellow
-	CvWString szBuffer = (iArmed > 0) ? gDLL->getText("TXT_KEY_WW2_MINES_LAID", getNameKey(), iArmed, iDropped, iNewCount)
-		: gDLL->getText("TXT_KEY_WW2_MINES_ALL_DUDS", getNameKey(), iDropped, iNewCount);
+	CvWString szBuffer = (iArmed > 0) ? gDLL->getText("TXT_KEY_WW2_MINES_LAID", getWW2LogName().GetCString(), iArmed, iDropped, iNewCount)
+		: gDLL->getText("TXT_KEY_WW2_MINES_ALL_DUDS", getWW2LogName().GetCString(), iDropped, iNewCount);
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString((iArmed > 0) ? "COLOR_GREEN" : "COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 	if (pPlot->isOwned() && pPlot->getTeam() != getTeam() && iNewCount > iOldCount)
 	{
@@ -16329,7 +16416,7 @@ bool CvUnit::sweepWW2Mines()
 		logWW2Mines(getWW2MineLogHead("sweep", this, pPlot), szDetail);
 	}
 
-	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_SWEPT", getNameKey(), iOldCount - iNewCount, iNewCount);
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_SWEPT", getWW2LogName().GetCString(), iOldCount - iNewCount, iNewCount);
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 	finishMoves();
@@ -16535,7 +16622,7 @@ bool CvUnit::encourageWW2Emigration()
 		{
 			szCities.append((iI > 0) ? L", " : L"");
 			szCities.append(pCity->getName());
-			CvWString szLost = gDLL->getText("TXT_KEY_WW2_EMIGRATION_LOST", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), pCity->getNameKey());
+			CvWString szLost = gDLL->getText("TXT_KEY_WW2_EMIGRATION_LOST", getWW2LogName().GetCString(), GC.getReligionInfo(eReligion).getTextKeyWide(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szLost, "AS2D_CITY_REVOLT", MESSAGE_TYPE_INFO, GC.getReligionInfo(eReligion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 		}
 	}
@@ -16543,8 +16630,8 @@ bool CvUnit::encourageWW2Emigration()
 	{
 		return false;
 	}
-	CvWString szBuffer = bRemove ? gDLL->getText("TXT_KEY_WW2_EMIGRATION_REMOVED", getNameKey(), szCities.GetCString())
-		: gDLL->getText("TXT_KEY_WW2_EMIGRATION_DONE", getNameKey(), GC.getReligionInfo(eReligion).getTextKeyWide(), iFound);
+	CvWString szBuffer = bRemove ? gDLL->getText("TXT_KEY_WW2_EMIGRATION_REMOVED", getWW2LogName().GetCString(), szCities.GetCString())
+		: gDLL->getText("TXT_KEY_WW2_EMIGRATION_DONE", getWW2LogName().GetCString(), GC.getReligionInfo(eReligion).getTextKeyWide(), iFound);
 	// build 29 (Tigran: who will Encourage Emigration): one line per use in WW2_Emigration.log
 	{
 		CvWString szWW2Unit = getName();
@@ -16676,10 +16763,10 @@ bool CvUnit::airBomb5(int iX, int iY)
 			{
 				pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
 						
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 						
-				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 				gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 			}
 		}
@@ -16916,27 +17003,27 @@ bool CvUnit::airBomb6(int iX, int iY)
 
 		if (iUnitDamage >= pUnit->maxHitPoints())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB6SUCCESS", getNameKey(), pUnit->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB6SUCCESS", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB6SUCCESS", getNameKey(), pUnit->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB6SUCCESS", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			giveWW2SinkExperience(this, pPlot);
 		}
 		else if (iUnitDamage > pUnit->getDamage())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getNameKey(), getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pUnit->getNameKey(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString(), -(((iUnitDamage - pUnit->getDamage()) * 100) / pUnit->maxHitPoints()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB6FAIL", getNameKey(), pUnit->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB6FAIL", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB6FAIL", getNameKey(), pUnit->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB6FAIL", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 		logWW2AirRaid(this, pPlot, "hangar", "", pUnit, iUnitDamage); // build 23
@@ -16952,10 +17039,10 @@ bool CvUnit::airBomb6(int iX, int iY)
 		if (rollWW2Chance(getWW2PopLossChance(this, pCity), "Airbomb population"))
 		{
 			pCity->changePopulation(-getWW2PopLossAmount(this, pCity));
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getNameKey(), pCity->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_AIRBOMB_POP", getWW2LogName().GetCString(), pCity->getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 	}
@@ -17358,7 +17445,7 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
 			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getWW2LogName().GetCString(), pCity->getNameKey(), pCity->getDefenseModifier(false));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
 		// Dale - Field Bombard: units in the city
 		} 
@@ -17387,10 +17474,10 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 					{
 						int iWW2NewDamage = capWW2BombardDamage(pLoopUnit, pLoopUnit->getDamage() + iUnitDamage, this);	// WW2 build 29: a kill only in a city without Fortifications
 						int iWW2Percent = ((iWW2NewDamage - pLoopUnit->getDamage()) * 100) / std::max(1, pLoopUnit->maxHitPoints());
-						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_CITY_ATTACKED", getNameKey(), pLoopUnit->getNameKey(), -iWW2Percent, pCity->getNameKey());
+						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_CITY_ATTACKED", getWW2LogName().GetCString(), pLoopUnit->getWW2LogName().GetCString(), -iWW2Percent, pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
 						
-						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_CITY_ATTACKED", pLoopUnit->getNameKey(), getNameKey(), -iWW2Percent, pCity->getNameKey());
+						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_CITY_ATTACKED", pLoopUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -iWW2Percent, pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 						
 						if (iWW2NewDamage >= pLoopUnit->maxHitPoints())
@@ -17403,10 +17490,10 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 					} 
 					else
 					{
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_BOMB_CITY_MISSED", getNameKey(), pCity->getNameKey());
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_BOMB_CITY_MISSED", getWW2LogName().GetCString(), pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE());
 						
-						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_BOMB_CITY_MISSED", getNameKey(), pCity->getNameKey());
+						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_BOMB_CITY_MISSED", getWW2LogName().GetCString(), pCity->getNameKey());
 						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 					}
 				}
@@ -17450,10 +17537,10 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 					}
 					else
 					{
-						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_ATTACKED", getNameKey(), pLoopUnit->getNameKey(), -iWW2Percent);
+						szBuffer = gDLL->getText("TXT_KEY_HAS_RANGED_BOMBARD_ATTACKED", getWW2LogName().GetCString(), pLoopUnit->getWW2LogName().GetCString(), -iWW2Percent);
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE());
 					
-						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_ATTACKED", pLoopUnit->getNameKey(), getNameKey(), -iWW2Percent);
+						szBuffer = gDLL->getText("TXT_KEY_HAS_BEEN_RANGED_BOMBARD_ATTACKED", pLoopUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -iWW2Percent);
 						gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 					
 						collateralCombat(pPlot, pLoopUnit);
@@ -17462,10 +17549,10 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 				} 
 				else
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_BOMB_MISSED", getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_BOMB_MISSED", getWW2LogName().GetCString());
 					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE());
 					
-					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_BOMB_MISSED", getNameKey());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_BOMB_MISSED", getWW2LogName().GetCString());
 					gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 				}
 			}
@@ -17478,18 +17565,18 @@ bool CvUnit::bombardRanged(int iX, int iY, bool sAttack)
 				if (ww2HealthScaled(GC.getGameINLINE().getSorenRandNum(bombardRate(), "Bomb - Offense")) >=	// WW2 build 28: health
 						GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Bomb - Defense"))
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getWW2LogName().GetCString(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
 					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 					if (pPlot->isOwned())
 					{
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getWW2LogName().GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
 						gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 					}
 					pPlot->setImprovementType((ImprovementTypes)(GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementPillage()));
 				}
 				else
 				{
-					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
+					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getWW2LogName().GetCString(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
 					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 				}
 			}
@@ -17861,9 +17948,9 @@ void CvUnit::updateStackCombat(bool bQuick)
 				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// report event to Python, along with some other key state
@@ -17884,15 +17971,15 @@ void CvUnit::updateStackCombat(bool bQuick)
 				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (getVisualOwner(pDefender->getTeam()) != getOwnerINLINE())
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getNameKey(), getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString());
 			}
 			else
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
 			}
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			// report event to Python, along with some other key state
@@ -17948,9 +18035,9 @@ void CvUnit::updateStackCombat(bool bQuick)
 		}
 		else
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
@@ -17996,10 +18083,10 @@ void CvUnit::doOpportunityFire()
 						logWW2BombardKill(this, pDefender, capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage, this), "opportunity fire");	// WW2 build 29
 						pDefender->changeDamage(capWW2BombardDamage(pDefender, pDefender->getDamage() + iUnitDamage, this) - pDefender->getDamage(), getOwner());	// WW2: Fukkaku positions, build 29 kill rule
 		
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_OPP_FIRE", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);				
 						
-						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_OPP_FIRE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_OPP_FIRE", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);
 						if (pLoopPlot->isActiveVisible(false))
 						{
@@ -18054,10 +18141,10 @@ void CvUnit::doActiveDefense()
 						iUnitDamage = capWW2BombardDamage(pDefender, iUnitDamage, this);	// WW2: Fukkaku positions, build 29 kill rule
 						logWW2BombardKill(this, pDefender, iUnitDamage, "active defense");
 						
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_ACTIVE_DEFENSE", pDefender->getNameKey(), getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_ACTIVE_DEFENSE", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 						
-						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_ACTIVE_DEFENSE", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
+						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_ACTIVE_DEFENSE", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
 						
 						collateralCombat(pLoopPlot, pDefender);
@@ -18233,42 +18320,42 @@ bool CvUnit::fighterEngage(int iX, int iY)
 		}
 		if (isDead())
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		else if (kAirMission.getDamage(BATTLE_UNIT_ATTACKER) > 0)
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pDefender->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pDefender->getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pDefender->getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getNameKey(), pDefender->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		if (pDefender->isDead())
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getNameKey(), pDefender->getNameKey(), pDefender->getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), pDefender->getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pDefender->getNameKey(), getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		else if (kAirMission.getDamage(BATTLE_UNIT_DEFENDER) > 0)
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getNameKey(), pDefender->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pDefender->getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pDefender->getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pDefender->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		if (0 == kAirMission.getDamage(BATTLE_UNIT_ATTACKER) + kAirMission.getDamage(BATTLE_UNIT_DEFENDER))
 		{
-			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(getTeam()));
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getNameKey(), pDefender->getNameKey());
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 	}
@@ -18555,7 +18642,7 @@ bool CvUnit::ww2CaveFire(int iX, int iY)
 	setMadeAttack(true);
 	finishMoves();
 
-	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_CAVE_FIRE_DONE", getNameKey(), iHit);
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_CAVE_FIRE_DONE", getWW2LogName().GetCString(), iHit);
 	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), iX, iY);
 	if (!apTargets.empty())
 	{

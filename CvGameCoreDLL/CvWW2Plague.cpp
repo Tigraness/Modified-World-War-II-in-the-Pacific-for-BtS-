@@ -360,7 +360,7 @@ static void damageWW2PlagueUnits(CvCity* pCity, CvPlot* pPlot, int iBase, int iD
 			{
 				if (iNewDamage >= iMaxHP)
 				{
-					CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_PLAGUE_UNIT_DIED", pLoopUnit->getNameKey(), pCity->getNameKey());
+					CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_PLAGUE_UNIT_DIED", pLoopUnit->getWW2LogName().GetCString(), pCity->getNameKey());
 					gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PLAGUE", MESSAGE_TYPE_INFO, pLoopUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 					logWW2Plague("unit died of plague near", pCity);
 				}
@@ -599,7 +599,7 @@ void doWW2BioAttackEffect(CvUnit* pPlane, CvCity* pCity)
 		logWW2Plague("PX Sakusen armed by the Yozakura's strike on", pCity);
 		return;
 	}
-	szBuffer = gDLL->getText(bImmune ? "TXT_KEY_WW2_BIO_ATTACK_IMMUNE" : (bOutbreak ? "TXT_KEY_WW2_BIO_ATTACK_OUTBREAK" : "TXT_KEY_WW2_BIO_ATTACK_HIT"), pPlane->getNameKey(), pCity->getNameKey());
+	szBuffer = gDLL->getText(bImmune ? "TXT_KEY_WW2_BIO_ATTACK_IMMUNE" : (bOutbreak ? "TXT_KEY_WW2_BIO_ATTACK_OUTBREAK" : "TXT_KEY_WW2_BIO_ATTACK_HIT"), pPlane->getWW2LogName().GetCString(), pCity->getNameKey());
 	gDLL->getInterfaceIFace()->addMessage(eAttacker, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, bOutbreak ? "AS2D_PLAGUE" : "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getWW2PlagueButton(), (ColorTypes)GC.getInfoTypeForString(bOutbreak ? "COLOR_GREEN" : "COLOR_WHITE"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 	logWW2Plague(bImmune ? "biological attack, target immune, on" : (bOutbreak ? "biological attack started the plague in" : "biological attack, no outbreak, on"), pCity);
 }

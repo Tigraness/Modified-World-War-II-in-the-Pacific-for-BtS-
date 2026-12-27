@@ -372,6 +372,7 @@ public:
 	std::wstring getNameForm(int iForm);
 	std::wstring getNameKey();
 	std::wstring getNameNoDesc();
+	std::wstring getWW2LogName();	// build 35
 	void setName(std::wstring szNewValue);
 	std::string getScriptData() const;
 	void setScriptData(std::string szNewValue);

@@ -1544,6 +1544,12 @@ std::wstring CyUnit::getNameNoDesc()
 	return m_pUnit ? m_pUnit->getNameNoDesc() : L"";
 }
 
+// build 35: name + " (BB2)" type tag (WW2_UNIT_LOG_TAGS), for messages
+std::wstring CyUnit::getWW2LogName()
+{
+	return m_pUnit ? std::wstring(m_pUnit->getWW2LogName().GetCString()) : std::wstring();
+}
+
 void CyUnit::setName(std::wstring szNewValue)
 {
 	if (m_pUnit)
