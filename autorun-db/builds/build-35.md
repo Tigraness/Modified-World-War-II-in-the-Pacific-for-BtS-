@@ -21,3 +21,4 @@ Fixes come in batches from his "Build 35 ideas" Doc.
 - e0f5aba: an Annoyed or Furious AI Japan master gives its vassals no gifts and asks for a resource at most every 3 turns.
   DLL f2885b5e (7f05b20). Untested.
 - New games start Japan Annoyed (-6) with Siam and Vichy France (Python, WW2Vichy.annoyJapanWithVassals).
+- Hover help: why an air strike or range bombard can do nothing on a tile (DLL 6626c775).
