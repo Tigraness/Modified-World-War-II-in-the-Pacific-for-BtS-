@@ -8618,7 +8618,10 @@ void CvGame::showEndGameSequence()
 			}
 
 			// build 34: a win is a win for its whole side. When Japan wins, a human Siam, or Vichy France while it is a vassal, sees
-			// the victory movie too (the vanilla conquest movie, CvVictoryInfo::getMovie). When the American team wins, a human
+			// the victory movie too (the vanilla conquest movie, CvVictoryInfo::getMovie). Build 35 (Tigran, 27 Dec 2026: "Japanese
+			// domination movie never appeared but victory was given"): he played America and accepted America Sues for Peace, and
+			// only the winning side got the movie, so the human who ended the war saw none. Now every human sees the movie of a
+			// Japanese win, America and its allies too. When the American team wins, a human
 			// Nationalist China, Russia, Communist China, or Vichy France once free, sees the Pacific War+ movie too (Tigran,
 			// 26 Dec 2026: "Show it to them too"); these are the sides of the 20-city victory check (Assets/Python/WW2Vichy.py)
 			static int s_iSiam = -2, s_iKMT = -2, s_iUSSR = -2, s_iPRC = -2, s_iVichy = -2;
@@ -8631,7 +8634,7 @@ void CvGame::showEndGameSequence()
 				s_iVichy = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
 			}
 			int iWW2Civ = (int)player.getCivilizationType();
-			bool bWW2JapaneseSide = isWW2JapaneseWinner() && ((s_iSiam >= 0 && iWW2Civ == s_iSiam) || player.isWW2VichyVassal());
+			bool bWW2JapaneseSide = isWW2JapaneseWinner(); // build 35: every human, whichever side (was Siam and a vassal Vichy France)
 			bool bWW2AlliedWin = getWinner() != NO_TEAM && getWinner() == GET_PLAYER((PlayerTypes)1).getTeam();
 			bool bWW2AlliedSide = bWW2AlliedWin && ((s_iKMT >= 0 && iWW2Civ == s_iKMT) || (s_iUSSR >= 0 && iWW2Civ == s_iUSSR)
 				|| (s_iPRC >= 0 && iWW2Civ == s_iPRC) || (s_iVichy >= 0 && iWW2Civ == s_iVichy && !player.isWW2VichyVassal()));
