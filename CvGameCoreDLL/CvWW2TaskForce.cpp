@@ -1774,7 +1774,9 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				bool bFrontCity = false;
 				for (int iCity = 0; iCity < 8 && !bFrontCity; iCity++)
 				{
-					bFrontCity = (ww2FrontPlot(0, iCity) == pCityPlot || ww2FrontPlot(1, iCity) == pCityPlot);
+					// build 34: Rabaul (New Guinea's 5th, WW2_AI_GUINEA_CITY_5) only once it is the target, after New Guinea
+					bFrontCity = (ww2FrontPlot(0, iCity) == pCityPlot
+						|| (ww2FrontPlot(1, iCity) == pCityPlot && (iCity < 4 || kPlayer.AI_ww2FrontTarget(1) == pCityPlot)));
 				}
 				if (bFrontCity)
 				{
@@ -8246,6 +8248,12 @@ int CvPlayerAI::AI_ww2FrontTroops(int iFront, int* piGuns, bool bFeeders) const
 	int iTroops = 0;
 	int iGuns = 0;
 	CvCity* pBase = AI_ww2FrontBase(iFront);
+	if (pBase == NULL && iFront == 1 && AI_ww2FrontTarget(1) != NULL)
+	{
+		// build 34: Rabaul, on an island with no own city, is taken from the sea: its army is the troops around Port
+		// Moresby (or the next own New Guinea city), so the ferry and the airlift stop once enough are there
+		pBase = AI_ww2FerryDestination();
+	}
 	CvCity* pHold = AI_ww2FrontHold(iFront); // only the units in the city that is held count
 	CvCity* pFerry = (bFeeders && iFront == 1) ? AI_ww2FerryPort() : NULL;
 	if (pBase != NULL || pFerry != NULL)
@@ -8850,7 +8858,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		if (iGroup < 4)
 		{
 			// landed from ships, a fort garrison or stragglers: the old rules near the target, else back to the army
-			if (iDistance <= 2 || AI_getUnitAIType() == UNITAI_RESERVE || plotDistance(getX_INLINE(), getY_INLINE(), pBase->getX_INLINE(), pBase->getY_INLINE()) > 8)
+			if (iDistance <= 2 || AI_getUnitAIType() == UNITAI_RESERVE || pBase == NULL || plotDistance(getX_INLINE(), getY_INLINE(), pBase->getX_INLINE(), pBase->getY_INLINE()) > 8)
 			{
 				return false;
 			}
@@ -9013,7 +9021,8 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	}
 	if (!bOwnCity)
 	{
-		if (generatePath(pBase->plot(), 0, true, &iPathTurns))
+		// build 34: pBase is NULL for troops landed next to an island target with no own city there (Rabaul)
+		if (pBase != NULL && generatePath(pBase->plot(), 0, true, &iPathTurns))
 		{
 			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
 			return true;

@@ -518,6 +518,9 @@ WW2_AI_GUINEA_CITY_1 = 74,33
 WW2_AI_GUINEA_CITY_2 = 74,36
 WW2_AI_GUINEA_CITY_3 = 71,38
 WW2_AI_GUINEA_CITY_4 = 67,40
+
+# build 34 (Tigran, 27 Dec 2026: yes to Rabaul once New Guinea is cleared): Rabaul, on New Britain, the next target after the four New Guinea cities. No Commonwealth city stands on its island, so it is taken from the sea: the ferry and the Horn Island airlift feed Port Moresby, and Commonwealth fleets get the front score for it only while it is the target.
+WW2_AI_GUINEA_CITY_5 = 78,38
 WW2_AI_FERRY_FROM = 69,30
 
 # build 34 (Tigran, 27 Dec 2026: "lock them into ferry duty between Australia and New Guinea"): the computer Commonwealth keeps this many Transports (the two that start in Port Moresby; a sunk one is replaced by the free one nearest Port Moresby) on ferry duty. They load troops and guns in its ports on the landmass of WW2_AI_FERRY_FROM within WW2_AI_CW_FERRY_RANGE tiles of Port Moresby and carry them to the New Guinea army, while the campaign there is on and short of troops (or a task force waits for troops in New Guinea). 0 = no ferry.
