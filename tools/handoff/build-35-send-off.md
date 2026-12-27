@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 e603d94221130804fc73af62258f95e3f85e6438 (cloud, 0 errors, commit 8c3977f).
+DLL in the build: sha1 e603d94221130804fc73af62258f95e3f85e6438 (cloud, 0 errors, commit 77e8655).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -17,10 +17,10 @@ Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where
   the Pacific." in place of "1943." (the offer can come any time up to T70).
 
 Batch 2 (Tigran's go, 27 Dec 09:19Z; items from the Pearl Harbor plan task cmsg_01HPj9rH6c5RHrz4wC52Jp3n4xFarBFj3tGkSB9ybiJBLq):
-- b58d5b7 (DLL, bug) AI midgets: ww2MidgetShipValue in CvUnitAI.cpp; a ship with cost <= 0 (every Battleship I class) counts
+- da0522b (DLL, bug) AI midgets: ww2MidgetShipValue in CvUnitAI.cpp; a ship with cost <= 0 (every Battleship I class) counts
   40 x strength, so Pearl Harbor's battleships (2081) beat the cruisers at 126,62 (1001). Both midget target loops use it.
-- 9fba98e Map: Chester, Northampton, Salt Lake City moved 126,62 -> 120,20 (Task Force 8 with Enterprise). Minneapolis stays.
-- 8a248c5 (DLL) getWW2PortTargetWeight: a ship with 0 moves (only UNIT_CARRIER, the Naval Air Station) counts strength
+- 91cbcfa Map: Chester, Northampton, Salt Lake City moved 126,62 -> 120,20 (Task Force 8 with Enterprise). Minneapolis stays.
+- 8c1b7bb (DLL) getWW2PortTargetWeight: a ship with 0 moves (only UNIT_CARRIER, the Naval Air Station) counts strength
   WW2_PORT_TARGET_NAS_STRENGTH (30, GlobalDefinesAlt) = a destroyer's 900. Checked: CvUnit::kill kills every unit aboard
   a ship that dies, in port too, before any delay.
 - How map planes board a station: CvUnit::setXY -> shouldLoadOnMove: an air unit in a friendly city loads onto a ship
@@ -28,13 +28,13 @@ Batch 2 (Tigran's go, 27 Dec 09:19Z; items from the Pearl Harbor plan task cmsg_
   Pearl's tile the 6 land planes (B-17, Patrol Wings 1 and 2, P-40, P-36 15th Pursuit Group, P-36 18th Interceptor Squadron)
   now come first and fill the city; the 6 carrier planes after them board: 232nd and 231st Marine SBDs and the 211th
   Wildcat (Pearl Harbor NAS), then Fighting Squadron 6, Scouting Squadron 6, 221st Marine Fighting Squadron (Barbers Point).
-- c3999fe Map, Pearl Harbor planes: 14th Pursuit Wing and 15th Fighter Group removed; Patrol Wing 4 to Anchorage
+- 5666c7f Map, Pearl Harbor planes: 14th Pursuit Wing and 15th Fighter Group removed; Patrol Wing 4 to Anchorage
   (133,116); 18th Interceptor Squadron from Anchorage. Fighting Squadron 6 WAS aboard Enterprise on the map (the planning
   thread thought not): moved, not copied. VMF-221 moved from San Diego (164,74), not copied (Midway keeps its detachment).
   Enterprise keeps Torpedo 6 and Bombing 6. Pearl: 6 planes in the city (one over its 5 slots, Tigran's OK).
-- e12886b Map: Ivory at 26,65 (jungle, no camp; MAP_REFERENCE lists it under Myitkyina).
-- f217523 Pedia: Tora! Tora! Tora! now says only the Kido Butai's 21 planes (7 Kates, 8 Vals, 6 Zeros) start with Surprise.
-- 9d26b4e (DLL, bug) CvUnit::airMaxCombatStr added getExtraCombatPercent twice: Combat promotions doubled for every plane
+- e40c739 Map: Ivory at 26,65 (jungle, no camp; MAP_REFERENCE lists it under Myitkyina).
+- 6db5654 Pedia: Tora! Tora! Tora! now says only the Kido Butai's 21 planes (7 Kates, 8 Vals, 6 Zeros) start with Surprise.
+- 41285c1 (DLL, bug) CvUnit::airMaxCombatStr added getExtraCombatPercent twice: Combat promotions doubled for every plane
   (strikes, port raids, interceptions). Tigran said fix only if it is not just Surprise: it is general, so fixed.
   NOT changed (Tigran: leave the promotions alone): air strikes also count the attacker's domain and unit-combat modifiers
   on both sides (airMaxCombatStr adds them, the defender's maxCombatStr subtracts them), so Surprise's +100% vs ships works
