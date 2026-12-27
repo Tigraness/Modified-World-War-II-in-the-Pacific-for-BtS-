@@ -18,3 +18,5 @@ Fixes come in batches from his "Build 35 ideas" Doc.
   Pearl Harbor plane swap with carrier planes listed last so 3 board each station; Ivory at 26,65; Tora! Tora! Tora!
   text; 41285c1 Combat promotions counted once in air combat (were doubled for every plane). DLL e603d942 (77e8655).
   Compare with older builds: AI midget targets and Pearl results change from build 35 on. Untested.
+- e0f5aba: an Annoyed or Furious AI Japan master gives its vassals no gifts and asks for a resource at most every 3 turns.
+  DLL f2885b5e (7f05b20). Untested.
