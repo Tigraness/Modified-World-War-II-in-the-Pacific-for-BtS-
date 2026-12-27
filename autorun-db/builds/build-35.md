@@ -46,3 +46,5 @@ Fixes come in batches from his "Build 35 ideas" Doc.
   fighters still never roll the one-shot; Fort and Bunker-city troops stop at 25%, Fukkaku at 75%. DLL 57dfe9f6 (9e875a6). Untested.
 - 5d073c2: every mine-laying mission costs the plane or ship 10% of full health (WW2_MINE_LAY_HEALTH_COST); needs more than that to lay.
 - 49ef41c: Hilfskreuzer loses free March, repairs at sea at stock rates; raider AI heals at sea when no enemy within 2. DLL dda21fef (320f59f). Untested.
+- dd041c8: AI Japan opening moves the 8th Australian Division from Kuala Lumpur to Singapore (game 1: KL held all game).
+- e0f673d: AI strike plan (every AI nation): one target city, bombers bomb defenses then strike, ships range bombard, troops wait up to 2 turns while defenses can be lowered. Logs/WW2_StrikePlan.log. DLL 00871966 (47563e9). Untested.
