@@ -22,4 +22,4 @@ Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where
 2. The new opening line of the offer.
 
 ## Open
-- The offer's text says Yamamoto "ran wild for much longer than" six months; that is not true for an offer before mid-1942.
+- The offer's Yamamoto line ("ran wild for much longer than" six months) stays as it is (Tigran, 27 Dec: "Leave it").
