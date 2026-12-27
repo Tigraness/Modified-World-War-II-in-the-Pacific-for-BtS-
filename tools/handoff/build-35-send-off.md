@@ -96,7 +96,14 @@ Hand-off 27 Dec 19:55Z (thread past ~200K tokens): nothing waits on a decision. 
   with getDefineINT), Surprise 20%, Ulithi landing fix, second target tier. Model: /mnt/project-files/.task-notes/
   cmsg_01HPj9rH6c5RHrz4wC52Jp3nJWvsyDt7g33TX4GeZX9aQS/strike-model.py (add Bunker -50% for ships in Singapore).
 
+Thread "Build 35 patches" (cmsg_01HPj9rH6c5RHrz4wC52Jp3n8W5ogHeAyarzGt9XyoSCWd), 27 Dec 20:10Z:
+- d6cc3be + c529f76 (DLL sha1 4d85a2958c68498637fefa212f28e6389be0faf0): unit type tags in messages, "HMS Prince of Wales (BB2)".
+  CvUnit::getWW2LogName (name + tag), define WW2_UNIT_LOG_TAGS (UNITCLASS_X=TAG;UNIT_Y=TAG), used in every unit message
+  getText in CvUnit, mines, plague, disband; CyUnit.getWW2LogName (Yamamoto message). getNameKey unchanged (name compares).
+  Pedia CONCEPT_WW2_UNIT_TAGS. Untested.
+
 ## Check first in the game
+0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
    accept the offer). An Allied win seen from Japan: the same with the Pacific War+ movie.
 3. New game, Pearl Harbor: 3 planes aboard each station (Pearl Harbor NAS: 232nd, 231st, 211th; NAS Barbers Point:
