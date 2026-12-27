@@ -11848,9 +11848,24 @@ void CvPlayerAI::AI_doDiplo()
 						// other teams, and the US, the Commonwealth and the Dutch share one team. Build 24 moved it to
 						// AI_ww2AlliedSupply (called from AI_doTurnPost).
 
+						// build 35 (Tigran, 27 Dec 2026: an AI Japan master "was too nice to me, giving me gifts instead of demanding the
+						// only copy of my resources"; he picked "Every 3 turns"): the gifts below come first every turn and end the master's
+						// contact with a human vassal for the turn, so the resource request further down almost never came. While the AI
+						// Japan is Annoyed or Furious with a vassal (Siam, Vichy France) it gives that vassal no resource and no tech,
+						// and asks for a resource it lacks at most once every 3 turns (the CONTACT_DEMAND_TRIBUTE timer, which a master's
+						// ordinary tribute demands never use: those need a war it could declare). Cost: one attitude lookup per vassal a turn.
+						static int s_iWW2JapanCiv = -2;
+						if (s_iWW2JapanCiv == -2)
+						{
+							s_iWW2JapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+						}
+						const bool bWW2StrictMaster = (s_iWW2JapanCiv >= 0 && (int)getCivilizationType() == s_iWW2JapanCiv
+							&& GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam() && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam())
+							&& AI_getAttitude((PlayerTypes)iI) <= ATTITUDE_ANNOYED);
+
 						if (canContact((PlayerTypes)iI) && AI_isWillingToTalk((PlayerTypes)iI))
 						{
-							if (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam() || GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()))
+							if (!bWW2StrictMaster && (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam() || GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam())))
 							{
 								// XXX will it cancel this deal if it loses it's first resource???
 
@@ -11908,7 +11923,7 @@ void CvPlayerAI::AI_doDiplo()
 								}
 							}
 
-							if (GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam() && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()))
+							if (!bWW2StrictMaster && GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam() && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()))
 							{
 								iBestValue = 0;
 								eBestGiveTech = NO_TECH;
@@ -11965,7 +11980,7 @@ void CvPlayerAI::AI_doDiplo()
 								FAssertMsg(!(GET_PLAYER((PlayerTypes)iI).isBarbarian()), "(GET_PLAYER((PlayerTypes)iI).isBarbarian()) did not return false as expected");
 								FAssertMsg(iI != getID(), "iI is not expected to be equal with getID()");
 
-								if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()))
+								if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()) && (!bWW2StrictMaster || AI_getContactTimer((PlayerTypes)iI, CONTACT_DEMAND_TRIBUTE) == 0))
 								{
 									iBestValue = 0;
 									eBestGiveBonus = NO_BONUS;
@@ -11991,6 +12006,11 @@ void CvPlayerAI::AI_doDiplo()
 
 										setTradeItem(&item, TRADE_RESOURCES, eBestGiveBonus);
 										theirList.insertAtEnd(item);
+
+										if (bWW2StrictMaster) // build 35: the next request in 3 turns at the earliest
+										{
+											AI_changeContactTimer((PlayerTypes)iI, CONTACT_DEMAND_TRIBUTE, 3);
+										}
 
 										if (GET_PLAYER((PlayerTypes)iI).isHuman())
 										{
