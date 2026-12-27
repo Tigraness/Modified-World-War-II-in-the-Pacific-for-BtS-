@@ -351,9 +351,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Infantry/Infantry.nif</NIF>
+			<NIF>Art/Units/Infantry45/Infantry.nif</NIF>
 			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Infantry/Infantry_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Infantry45/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -375,9 +375,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Infantry/Infantry.nif</NIF>
+			<NIF>Art/Units/Infantry43/Infantry.nif</NIF>
 			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Infantry/Infantry_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Infantry43/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3943,9 +3943,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Generic/asian machinegun/MachineGunner.nif</NIF>
+			<NIF>Art/Units/Generic/asian machinegun44/MachineGunner.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Generic/asian machinegun/MachineGunner.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Generic/asian machinegun44/MachineGunner.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4015,9 +4015,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Britain/MachineGun/BritishLate.nif</NIF>
+			<NIF>Art/Units/Britain/machinegun44/BritishLate.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Britain/MachineGun/BritishLate.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Britain/machinegun44/BritishLate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4231,9 +4231,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Russia/russian machinegun/pulemetchik_red.nif</NIF>
+			<NIF>Art/Units/Russia/russian machinegun44/pulemetchik_red.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Russia/russian machinegun/pulemetchik_red.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Russia/russian machinegun44/pulemetchik_red.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -10116,9 +10116,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Japan/machinegunjapan/MachineGunner.nif</NIF>
+			<NIF>Art/Units/Japan/machinegunjapan44/MachineGunner.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Japan/machinegunjapan/MachineGunner.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Japan/machinegunjapan44/MachineGunner.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
