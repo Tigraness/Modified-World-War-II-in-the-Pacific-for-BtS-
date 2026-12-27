@@ -635,6 +635,14 @@ static void logWW2AirRaid(const CvUnit* pRaider, const CvPlot* pPlot, const char
 static int getWW2PortTargetWeight(const CvUnit* pShip)
 {
 	int iStrength = std::max(1, pShip->baseCombatStr());
+	// build 35 (Tigran, 27 Dec 2026: stations drawn by raids "as often as a destroyer"): a Naval Air Station (a ship with no
+	// moves, strength 16) is a big target on its airfield. It now weighs as a destroyer (WW2_PORT_TARGET_NAS_STRENGTH, 30):
+	// 900 in place of 256 with the default weighting. A full Pearl Harbor strike then sinks a station in about 14% of
+	// games (was 3%); battleships sunk 1.73 -> 1.68 (estimate of the planning thread). Cost: one compare per ship.
+	if (pShip->baseMoves() <= 0)
+	{
+		iStrength = std::max(iStrength, getWW2Define("WW2_PORT_TARGET_NAS_STRENGTH", 30));
+	}
 	switch (getWW2Define("WW2_PORT_TARGET_BY_SIZE", 2))
 	{
 	case 0:

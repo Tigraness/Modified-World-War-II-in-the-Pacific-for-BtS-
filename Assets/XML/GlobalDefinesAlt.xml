@@ -91,6 +91,11 @@
 		<DefineName>WW2_PORT_TARGET_BY_SIZE</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 35, Tigran: stations drawn by raids "as often as a destroyer"): the strength a Naval Air Station counts with when Port Airbomb picks its target (a destroyer is 30; the station's own strength is 16). -->
+	<Define>
+		<DefineName>WW2_PORT_TARGET_NAS_STRENGTH</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that any bombing raid on a city kills 1 population, for every plane except strategic bombers (below). The older per-mission POP_LOSS defines above are no longer read. -->
 	<Define>
 		<DefineName>WW2_TACTICAL_POP_LOSS_CHANCE</DefineName>
