@@ -120,6 +120,30 @@ if all other createria met. COme up with some cheaky text" and "also find a suit
 - Small known limits: if the DLL already scanned for MacArthur this turn, his new unit counts for his bonuses from the next turn;
   his second death shows the message but maybe not the death event's popup (the trigger may count as fired).
 
+## Patch batch of 27 Dec 2026 (Tigran's message 00:54Z, override 00:57Z): what the thread "America Sues for Peace" did and left
+Done and pushed (all untested): aa8319d scoreboard recount (updateScore(True) in ww2CheckConquest and onLoadGame);
+d9a2178 KMT handover after the conqueror's would-be resistance (ww2WouldBeResistanceTurns, shared with the Soviet handover);
+fa043a7 Radar Station at Bora Bora (133,26) (autorun-db map tables not rerun: the radar is not in them; rerun after item 1's map edit);
+dbc3d0a WW2_AI_USA_TARGET_CITIES + Guam 71,55, Leyte 53,53, Hollandia 67,40 (Ulithi 70,49 and Palau/Peleliu 62,50 were already there);
+c62482d Magic sends one spare continental-US Flak to Midway (ww2MagicFlakToMidway in CvRandomEventInterface.PY).
+LEFT FOR THE NEXT THREAD (DLL work, the thread ran out of room):
+1. Port Moresby ferry. His words: "2 transports start in Port Morsbey for Commonwealth and for AI lock them into ferry duty between
+   Australia and New Guinea. If one gets sunk another one joins ferry." Map: 2 Commonwealth UNIT_TRANSPORT in PORT MORESBY (74,33)
+   (then MAP_REFERENCE, kb make_data, autorun-db parsemap + CRLF, copy tables to /mnt/project-files). AI: two ferry slots, a mark in
+   unit script data (e.g. <WW2_FERRY=PM>); each sails loaded from the Australian east-coast port with the most waiting landing troops
+   (Townsville/Brisbane/Horn Island area) to Port Moresby and back; a lost ship's slot is filled by the nearest free Commonwealth
+   transport at its next turn. Build on the beachhead shuttle (WW2_AI_BEACHHEAD_SHIPS) and the AI US hub shuttle code in
+   CvWW2TaskForce.cpp; exclude ferry ships from task forces, strikes and other shuttles. Guard: sail only when loaded or empty-return,
+   at most one path search per ship per turn, wait in port if the other end is enemy-held. Dec 26 game: 51 British units idle on Horn
+   Island for 44 turns; the ferry should take them to the New Guinea front.
+2. Pearl Harbor - Saipan ferry for the AI US once the US holds SAIPAN (72,58): one EXISTING Liberty ship (assign, do not spawn: fewer
+   new experiences), from the hub shuttle pool, same marks and guards. Dec 26 game: up to 42 US units idle in Pearl Harbor for 68 turns.
+3. Divine Wind gives Japan one more draft (his override, "conscription of youth"): Python cannot change iMaxConscript (CyPlayer has only
+   getMaxConscript). Simplest: in CvPlayer::getMaxConscript add +1 when the player's team has TECH_DIVINE_WIND and the player is Japan
+   (cached tech id), so it shows in the civics screen and needs no save change; drafting keeps the normal draft unhappiness. Pedia,
+   feature list, AI uses it through the normal draft code. Build the DLL from the toolchain.
+Rules as before: warn of anything taxing or loop-prone, one fix per commit, push, "Close Civ4 and pull build-34", links in reports.
+
 ## Check first in the game
 0. America Sues for Peace: in Worldbuilder give Japan's side the 17 victory cities other than Sydney, Pearl Harbor and San Francisco before T70 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
 1. A new game loads (new unit types, new DLL). Then the build 33 list in build-33-send-off.md.
