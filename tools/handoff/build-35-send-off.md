@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 5cdae2052c81930c11a2f6aaacd71592c181e99c (cloud, 0 errors, commit 4ae507c).
+DLL in the build: sha1 5e7162dd672f0e159a45da5efaf0083db89e15d6 (cloud, 0 errors, commit 39e2044).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -86,6 +86,10 @@ Play as any nation (Tigran 18:24Z): Run Autorun.cmd choice 2 -> Open-Save.ps1 -N
 
 Force Z at sea (Tigran 19:21Z): map moves Force Z to 35,44, Genzan -> UNIT_KATE; AI raid = Air Strike on the strongest
   fleet tile within 2 of Singapore. Model 39%/6% (one-shot 10% at sea). Offered: WW2_ONE_SHOT_SURPRISE_CHANCE 10->20 = 64%/21%.
+
+Ulithi + tier (Tigran 19:36Z "Find why, add a tier"): AI_ww2TaskForceLand used canMoveInto(target,true) on empty cities
+  (never true) -> plain move now. getWW2TargetTier; WW2_AI_LISTED_TARGET_PERCENT 60. Surprise one-shot 20%, Pedia help added.
+  Also open: America's transport planner left 2 troops + 7 artillery at Guadalcanal for Ulithi T41-T116 with 0 loaded transports.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
