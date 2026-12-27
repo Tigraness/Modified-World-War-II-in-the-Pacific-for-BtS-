@@ -3903,9 +3903,10 @@ bool isWW2KnownMinedAgainst(const CvPlot* pPlot, TeamTypes eTeam)
 // ship group entering a known enemy minefield, for every player's go-to paths, human or AI. It is a cost and never a
 // ban: a path through the minefield is still found when no way around it exists, so no unit can be left without a path
 // or loop over it. The cost is worth a detour of WW2_MINE_PATH_COST_* moves, by the most vulnerable ship in the group:
-// a merchant ship (Work Boat) sinks, so it goes far around; other warships take a 15% hit; a group of destroyers only
-// takes 10% and can sweep. Every mine hit does the same damage whatever the number of mines, so the cost does not grow
-// with the count. Cost: on a tile without a minefield, one domain test and one feature test.
+// a merchant ship (Work Boat) sinks, so it goes far around; a group of destroyers only takes 10% and can sweep.
+// Build 34: other ships take 10% for each mine on the tile, so their cost is WW2_MINE_PATH_COST (4) moves for each mine,
+// at most the merchant ship's (1 mine 4, 3 mines 12, 5 mines 20; was 6 for any count). Cost: on a tile without a
+// minefield, one domain test and one feature test.
 int getWW2MinePathCost(const CvSelectionGroup* pGroup, const CvPlot* pToPlot)
 {
 	if (pGroup == NULL || pGroup->getDomainType() != DOMAIN_SEA || getWW2MineCount(pToPlot) <= 0)
@@ -3924,6 +3925,7 @@ int getWW2MinePathCost(const CvSelectionGroup* pGroup, const CvPlot* pToPlot)
 		iSweeperMoves = std::max(0, getWW2MineDefine("WW2_MINE_PATH_COST_DESTROYER", 2));
 	}
 	int iMoves = 0;
+	int iShipCost = std::min(iMerchantMoves, iShipMoves * getWW2MineCount(pToPlot)); // build 34: per mine
 	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
 	while (pUnitNode != NULL)
 	{
@@ -3938,7 +3940,7 @@ int getWW2MinePathCost(const CvSelectionGroup* pGroup, const CvPlot* pToPlot)
 			iMoves = std::max(iMoves, iMerchantMoves);
 			break;
 		}
-		iMoves = std::max(iMoves, isWW2MineSweeper(pLoopUnit->getUnitType()) ? iSweeperMoves : iShipMoves);
+		iMoves = std::max(iMoves, isWW2MineSweeper(pLoopUnit->getUnitType()) ? iSweeperMoves : iShipCost);
 	}
 	return PATH_MOVEMENT_WEIGHT * GC.getMOVE_DENOMINATOR() * iMoves;
 }

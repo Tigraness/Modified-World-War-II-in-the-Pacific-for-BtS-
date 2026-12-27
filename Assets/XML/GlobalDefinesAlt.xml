@@ -380,9 +380,10 @@
 		<DefineName>WW2_MINE_PATH_COST_MERCHANT</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- build 34: WW2_MINE_PATH_COST is per mine on the tile (damage now grows with the mines), at most WW2_MINE_PATH_COST_MERCHANT; was 6 for any count -->
 	<Define>
 		<DefineName>WW2_MINE_PATH_COST</DefineName>
-		<iDefineIntVal>6</iDefineIntVal>
+		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_MINE_PATH_COST_DESTROYER</DefineName>

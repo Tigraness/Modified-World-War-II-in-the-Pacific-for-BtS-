@@ -181,7 +181,9 @@ WW2_MINE_MERCHANT_LUCK = 20
 
 # build 30: go-to paths of every player go around an enemy minefield they can see, as if it were this many extra moves long: groups with a Merchant Ship, other ships, groups of destroyers only. A cost, never a ban: with no way around, ships still sail through.
 WW2_MINE_PATH_COST_MERCHANT = 20
-WW2_MINE_PATH_COST = 6
+
+# build 34: WW2_MINE_PATH_COST is per mine on the tile (damage now grows with the mines), at most WW2_MINE_PATH_COST_MERCHANT; was 6 for any count
+WW2_MINE_PATH_COST = 4
 WW2_MINE_PATH_COST_DESTROYER = 2
 
 # WWII in the Pacific+ (Tigranes, build 15): the 20 victory cities (WW2_GIFT_NEVER_CITIES). The AI values attacking one WW2_AI_OBJECTIVE_TARGET_PERCENT percent more (less the farther away it is), and keeps WW2_AI_OBJECTIVE_DEFENDERS more defenders in its own (half of that in peace time without danger).
