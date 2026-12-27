@@ -1,0 +1,805 @@
+[178991.813] turn 22 | 42nd Submarine Division (Submarine I) | player 1 America | at 125,63 | lost: sunk by player 0 in port
+[178995.359] turn 22 | Komet (Hilfskreuzer) | player 0 Japan | at 93,43 | new station off Melbourne, tile 74,3 (near Melbourne)
+[178998.891] turn 22 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 59,77 | new station off Foochow, tile 49,69 (near Foochow)
+[178998.922] turn 22 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 59,77 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[178999.203] turn 22 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 125,65 | evades 48 enemy warship(s) that can see it, to 117,73
+[178999.219] turn 22 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 117,73 | new station off SAN FRANCISCO, tile 156,80 (near SAN FRANCISCO)
+[178999.219] turn 22 | 7 Sensuikantai (Submarine I) | player 0 Japan | at 127,63 | evades 48 enemy warship(s) that can see it, to 135,71
+[178999.219] turn 22 | 7 Sensuikantai (Submarine I) | player 0 Japan | at 135,71 | new station off Los Angeles, tile 162,75 (near Los Angeles)
+[178999.219] turn 22 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 127,63 | attacks (odds 81) at 126,62 (near PEARL HARBOR)
+[178999.219] turn 22 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 130,63 | pillaged Whaling Boats of player 1, gold 2
+[178999.438] turn 22 | 1 Sensuikantai (Submarine I) | player 0 Japan | at 125,64 | attacks (odds 74) at 126,62 (near PEARL HARBOR)
+[178999.438] turn 22 | 1 Sensuikantai (Submarine I) | player 0 Japan | at 127,63 | sank USS Minneapolis (Cruiser I) of player 1 at 126,62 (attacking), own health 25 of 100
+[178999.578] turn 22 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 126,61 | evades 46 enemy warship(s) that can see it, to 134,53
+[178999.578] turn 22 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 134,53 | new station off Hilo, tile 131,59 (near Hilo)
+[178999.578] turn 22 | 11 Sensuikantai (Submarine I) | player 0 Japan | at 125,62 | evades 46 enemy warship(s) that can see it, to 125,54
+[178999.578] turn 22 | 11 Sensuikantai (Submarine I) | player 0 Japan | at 125,54 | new station off PEARL HARBOR, tile 126,61 (near PEARL HARBOR)
+[178999.578] turn 22 | 12 Sensuikantai (Submarine I) | player 0 Japan | at 125,61 | evades 46 enemy warship(s) that can see it, to 125,53
+[178999.578] turn 22 | 12 Sensuikantai (Submarine I) | player 0 Japan | at 125,53 | new station off Palmyra, tile 122,46 (near Palmyra)
+[178999.578] turn 22 | 27 Sensuikantai (Submarine I) | player 0 Japan | at 95,60 | new station off Wake, tile 93,63 (near Wake)
+[178999.578] turn 22 | 27 Sensuikantai (Submarine I) | player 0 Japan | at 93,63 | new station off Wake, tile 90,61 (near Wake)
+[178999.578] turn 22 | 27 Sensuikantai (Submarine I) | player 0 Japan | at 90,61 | new station off Wake, tile 90,61 (near Wake)
+[178999.609] turn 22 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 95,60 | new station off SYDNEY, tile 78,7 (near SYDNEY)
+[178999.625] turn 22 | 26 Sensuikantai (Submarine I) | player 0 Japan | at 93,50 | new station off Auckland, tile 97,6 (near Auckland)
+[178999.641] turn 22 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 49,62 | new station off SINGAPORE, tile 36,42 (near SINGAPORE)
+[178999.641] turn 22 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 36,45 | sails to pillage at 35,44 (near SINGAPORE)
+[178999.641] turn 22 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 35,44 | pillages at 35,44 (near SINGAPORE)
+[178999.641] turn 22 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 35,44 | pillaged Fishing Boats of player 2, gold 0
+[178999.641] turn 22 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 35,44 | new station off BATAVIA, tile 36,34 (near BATAVIA)
+[178999.641] turn 22 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 35,46 | new station off Kuala Lumpur, tile 33,43 (near SINGAPORE)
+[178999.656] turn 22 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 33,43 | new station off Kuala Lumpur, tile 29,45 (near Kuala Lumpur)
+[178999.656] turn 22 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 35,46 | new station off Bombay, tile 2,57 (near Bombay)
+[178999.656] turn 22 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 35,46 | new station off RANGOON, tile 25,56 (near RANGOON)
+[178999.672] turn 22 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 35,46 | new station off Balikpapan, tile 46,45 (near Balikpapan)
+[179000.922] turn 22 | 1 Sensuikantai (Submarine I) | player 0 Japan | at 123,60 | lost: sunk by player 1 at sea
+[179001.875] turn 22 | 11 Sensuikantai (Submarine I) | player 0 Japan | at 125,60 | lost: sunk by player 1 at sea
+[179002.609] turn 22 | 2 Sensuikantai (Submarine I) | player 0 Japan | at 125,62 | lost: sunk by player 1 at sea
+[179003.141] turn 22 | 4 Sensuikantai (Submarine I) | player 0 Japan | at 125,62 | lost: sunk by player 1 at sea
+[179005.734] turn 22 | 43rd Submarine Division (Submarine I) | player 1 America | at 122,64 | new station off KWAJALEIN, tile 94,52 (near KWAJALEIN)
+[179005.750] turn 22 | 61st Submarine Division (Submarine I) | player 1 America | at 104,69 | new station off TOKYO, tile 68,77 (near TOKYO)
+[179005.766] turn 22 | 21st Submarine Division (Submarine I) | player 1 America | at 49,55 | attacks (odds 95) at 41,51
+[179005.766] turn 22 | 21st Submarine Division (Submarine I) | player 1 America | at 42,52 | sank Asama Maru (Transport) of player 0 at 41,51 (attacking), own health 54 of 100
+[179005.766] turn 22 | 21st Submarine Division (Submarine I) | player 1 America | at 37,52 | pillaged Fishing Boats of player 9, gold 2
+[179005.766] turn 22 | 22nd Submarine Division (Submarine I) | player 1 America | at 49,55 | attacks (odds 96) at 41,51
+[179005.766] turn 22 | 22nd Submarine Division (Submarine I) | player 1 America | at 42,52 | sank Tatsuta Maru (Transport) of player 0 at 41,51 (attacking), own health 76 of 100
+[179005.922] turn 22 | 201st Submarine Division (Submarine I) | player 1 America | at 49,55 | attacks (odds 98) at 41,51
+[179005.922] turn 22 | 201st Submarine Division (Submarine I) | player 1 America | at 42,52 | sank Transport of player 0 at 41,51 (attacking), own health 100 of 100
+[179005.984] turn 22 | 203rd Submarine Division (Submarine I) | player 1 America | at 49,55 | attacks (odds 99) at 41,51
+[179005.984] turn 22 | 203rd Submarine Division (Submarine I) | player 1 America | at 42,52 | sank Transport of player 0 at 41,51 (attacking), own health 100 of 100
+[179006.125] turn 22 | 62nd Submarine Division (Submarine I) | player 1 America | at 169,60 | new station off Osaka, tile 65,76 (near Osaka)
+[179006.156] turn 22 | 41st Submarine Division (Submarine I) | player 1 America | at 163,73 | new station off SHANGHAI, tile 50,75 (near SHANGHAI)
+[179010.000] turn 22 | NEI Submarine Flotilla (Submarine I) | player 4 Netherlands | at 42,35 | new station off Hainan, tile 37,62 (near Hainan)
+[179010.016] turn 22 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 42,35 | new station off SHANGHAI, tile 51,72 (near SHANGHAI)
+[179010.016] turn 22 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 35,36 | new station off Bangkok, tile 30,54 (near Bangkok)
+[179010.016] turn 22 | 2e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 35,36 | new station off Saigon, tile 36,51 (near Saigon)
+[179010.031] turn 22 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 41,46 | attacks (odds 96) at 39,57 (near Hue)
+[179010.031] turn 22 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 39,56 | sank Transport of player 0 at 39,57 (attacking), own health 74 of 100
+[179011.141] turn 22 | 21st Submarine Division (Submarine I) | player 1 America | at 37,52 | lost: sunk by player 9 at sea
+[179011.172] turn 22 | Pégase (Submarine I) | player 9 Vichy France | at 36,53 | attacks (odds 86) at 38,57 (near Hue)
+[179014.516] turn 23 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 29,45 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 24,48 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 27,51 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 47,46 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 36,34 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 41,48 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 49,69 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 47,64 | status: at sea, health 100 of 100
+[179014.516] turn 23 | Komet (Hilfskreuzer) | player 0 Japan | at 91,27 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 26 Sensuikantai (Submarine I) | player 0 Japan | at 89,36 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 27 Sensuikantai (Submarine I) | player 0 Japan | at 90,61 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 93,46 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 12 Sensuikantai (Submarine I) | player 0 Japan | at 123,47 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 123,73 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 131,59 | status: at sea in foreign waters, health 100 of 100
+[179014.516] turn 23 | 7 Sensuikantai (Submarine I) | player 0 Japan | at 141,71 | status: at sea, health 100 of 100
+[179014.516] turn 23 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 132,60 | status: at sea in foreign waters, health 13 of 100
+[179014.516] turn 23 | count | player 0 Japan | raiders 17 | in port 0 | at sea 17 | carried 0
+[179016.422] turn 23 | 203rd Submarine Division (Submarine I) | player 1 America | at 40,51 | lost: sunk by player 0 at sea
+[179019.063] turn 23 | 7 Sensuikantai (Submarine I) | player 0 Japan | at 141,71 | attacks (odds 99) at 140,68
+[179019.078] turn 23 | 7 Sensuikantai (Submarine I) | player 0 Japan | at 141,69 | sank 4th Service Squadron (Transport) of player 1 at 140,68 (attacking), own health 76 of 100
+[179019.234] turn 23 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 131,59 | sails to pillage at 132,58 (near Hilo)
+[179019.234] turn 23 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 132,58 | pillages at 132,58 (near Hilo)
+[179019.234] turn 23 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 132,58 | pillaged Whaling Boats of player 1, gold 3
+[179019.234] turn 23 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 132,58 | new station off Hilo, tile 129,61 (near Hilo)
+[179019.234] turn 23 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 129,61 | evades 4 enemy warship(s) that can see it, to 129,53
+[179019.344] turn 23 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 118,59 | sails to port to repair, from 118,59 (near Johnston)
+[179019.344] turn 23 | 12 Sensuikantai (Submarine I) | player 0 Japan | at 122,46 | evades 8 enemy warship(s) that can see it, to 114,54 (near Johnston)
+[179019.359] turn 23 | 12 Sensuikantai (Submarine I) | player 0 Japan | at 114,54 | new station off Los Angeles, tile 162,75 (near Los Angeles)
+[179019.359] turn 23 | 27 Sensuikantai (Submarine I) | player 0 Japan | at 90,61 | new station off Wake, tile 92,63 (near Wake)
+[179019.391] turn 23 | 26 Sensuikantai (Submarine I) | player 0 Japan | at 89,36 | attacks (odds 74) at 77,28
+[179019.391] turn 23 | 26 Sensuikantai (Submarine I) | player 0 Japan | at 78,29 | lost: sunk by player 2 at sea
+[179019.484] turn 23 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 36,34 | new station off BATAVIA, tile 37,34 (near BATAVIA)
+[179019.500] turn 23 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 47,46 | attacks (odds 72) at 35,49 (near Saigon)
+[179019.500] turn 23 | NEI Submarine Flotilla (Submarine I) | player 4 Netherlands | at 35,49 | lost: sunk by player 0 at sea
+[179019.500] turn 23 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 36,50 | sank NEI Submarine Flotilla (Submarine I) of player 4 at 35,49 (attacking), own health 100 of 100
+[179019.500] turn 23 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 29,45 | attacks (odds 93) at 35,50 (near Saigon)
+[179019.578] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 25,56 | pillages at 25,56 (near RANGOON)
+[179019.578] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 25,56 | pillaged Fishing Boats of player 2, gold 4
+[179019.578] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 25,56 | sails to pillage at 26,56 (near RANGOON)
+[179019.578] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 26,56 | pillages at 26,56 (near RANGOON)
+[179019.578] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 26,56 | pillaged Fishing Boats of player 2, gold 8
+[179019.578] turn 23 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 26,56 | new station off RANGOON, tile 24,59 (near RANGOON)
+[179019.594] turn 23 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 41,48 | attacks (odds 99) at 35,50 (near Saigon)
+[179019.594] turn 23 | 2e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 35,50 | lost: sunk by player 0 at sea
+[179019.594] turn 23 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 36,50 | sank 2e Onderzeeboot Smaldeel (Submarine I) of player 4 at 35,50 (attacking), own health 100 of 100
+[179026.594] turn 23 | 22nd Submarine Division (Submarine I) | player 1 America | at 46,50 | status: at sea, health 76 of 100
+[179026.594] turn 23 | 201st Submarine Division (Submarine I) | player 1 America | at 48,48 | status: at sea, health 100 of 100
+[179026.594] turn 23 | 202nd Submarine Division (Submarine I) | player 1 America | at 49,55 | status: in port MANILA, health 85 of 100
+[179026.594] turn 23 | 61st Submarine Division (Submarine I) | player 1 America | at 90,55 | status: at sea, health 100 of 100
+[179026.594] turn 23 | 43rd Submarine Division (Submarine I) | player 1 America | at 108,64 | status: at sea, health 100 of 100
+[179026.594] turn 23 | 41st Submarine Division (Submarine I) | player 1 America | at 149,73 | status: at sea, health 100 of 100
+[179026.594] turn 23 | 62nd Submarine Division (Submarine I) | player 1 America | at 155,60 | status: at sea, health 100 of 100
+[179026.594] turn 23 | count | player 1 America | raiders 7 | in port 1 | at sea 6 | carried 0
+[179027.344] turn 23 | 7 Sensuikantai (Submarine I) | player 0 Japan | at 129,63 | lost: sunk by player 1 at sea
+[179027.625] turn 23 | 12 Sensuikantai (Submarine I) | player 0 Japan | at 119,54 | lost: sunk by player 1 at sea
+[179029.031] turn 23 | 27 Sensuikantai (Submarine I) | player 0 Japan | at 92,63 | lost: sunk by player 1 at sea
+[179029.094] turn 23 | 201st Submarine Division (Submarine I) | player 1 America | at 48,48 | new station off Hainan, tile 41,63 (near Hong Kong)
+[179029.109] turn 23 | 22nd Submarine Division (Submarine I) | player 1 America | at 46,50 | attacks (odds 99) at 38,40 (near Pontianak)
+[179029.109] turn 23 | 22nd Submarine Division (Submarine I) | player 1 America | at 37,41 | sank IJN Nachi (Cruiser I) of player 0 at 38,40 (attacking), own health 76 of 100
+[179029.172] turn 23 | 202nd Submarine Division (Submarine I) | player 1 America | at 49,55 | new station off Formosa, tile 48,66 (near Formosa)
+[179033.984] turn 23 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 33,50 | status: at sea in foreign waters, health 100 of 100
+[179033.984] turn 23 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 38,58 | status: at sea in foreign waters, health 74 of 100
+[179033.984] turn 23 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,49 | status: at sea, health 100 of 100
+[179033.984] turn 23 | count | player 4 Netherlands | raiders 3 | in port 0 | at sea 3 | carried 0
+[179034.000] turn 23 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 33,50 | attacks (odds 97) at 32,48 (near Kuala Lumpur)
+[179034.000] turn 23 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 33,49 | sank IJN Isuzu (Cruiser I) of player 0 at 32,48 (attacking), own health 28 of 100
+[179034.016] turn 23 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 38,58 | sails to pillage at 36,59 (near Hue)
+[179034.016] turn 23 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,59 | pillages at 36,59 (near Hue)
+[179034.016] turn 23 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,59 | pillaged Fishing Boats of player 9, gold 6
+[179034.016] turn 23 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,59 | new station off Hainan, tile 40,59 (near Hainan)
+[179034.063] turn 23 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179034.406] turn 23 | Pégase (Submarine I) | player 9 Vichy France | at 35,62 | status: in port Hanoi, health 4 of 100
+[179034.406] turn 23 | count | player 9 Vichy France | raiders 1 | in port 1 | at sea 0 | carried 0
+[179037.875] turn 24 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 35,49 | status: at sea, health 20 of 100
+[179037.875] turn 24 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 10,47 | status: at sea in foreign waters, health 100 of 100
+[179037.875] turn 24 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 24,59 | status: at sea in foreign waters, health 100 of 100
+[179037.875] turn 24 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 35,49 | status: at sea, health 100 of 100
+[179037.875] turn 24 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 37,34 | status: at sea in foreign waters, health 100 of 100
+[179037.875] turn 24 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 41,45 | status: in port Sibu, health 100 of 100
+[179037.875] turn 24 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 49,69 | status: at sea, health 100 of 100
+[179037.875] turn 24 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 36,50 | status: at sea in foreign waters, health 100 of 100
+[179037.875] turn 24 | Komet (Hilfskreuzer) | player 0 Japan | at 80,11 | status: at sea in foreign waters, health 100 of 100
+[179037.875] turn 24 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 93,32 | status: at sea, health 100 of 100
+[179037.875] turn 24 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 137,73 | status: at sea, health 81 of 100
+[179037.875] turn 24 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 129,53 | status: at sea, health 100 of 100
+[179037.875] turn 24 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 118,59 | status: at sea, health 13 of 100
+[179037.875] turn 24 | count | player 0 Japan | raiders 13 | in port 1 | at sea 12 | carried 0
+[179039.922] turn 24 | 4e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 40,59 | lost: sunk by player 0 at sea
+[179041.500] turn 24 | Komet (Hilfskreuzer) | player 0 Japan | at 80,11 | attacks (odds 99) at 71,4 (near Melbourne)
+[179041.516] turn 24 | Komet (Hilfskreuzer) | player 0 Japan | at 72,3 | sank Transport of player 2 at 71,4 (attacking), own health 61 of 100
+[179041.516] turn 24 | Komet (Hilfskreuzer) | player 0 Japan | at 72,3 | pillaged Fishing Boats of player 2, gold 5
+[179041.641] turn 24 | 43rd Submarine Division (Submarine I) | player 1 America | at 94,52 | lost: sunk by player 0 at sea
+[179041.906] turn 24 | 201st Submarine Division (Submarine I) | player 1 America | at 41,62 | lost: sunk by player 0 at sea
+[179043.344] turn 24 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 49,69 | new station off SINGAPORE, tile 34,45 (near SINGAPORE)
+[179043.359] turn 24 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 137,73 | attacks (odds 99) at 134,72
+[179043.359] turn 24 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 135,72 | sank Transport of player 1 at 134,72 (attacking), own health 53 of 100
+[179043.422] turn 24 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 129,53 | attacks (odds 99) at 118,55
+[179043.422] turn 24 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 119,54 | sank USS Lexington (Yorktown-class Carrier) of player 1 at 118,55 (attacking), own health 40 of 100
+[179043.594] turn 24 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 37,34 | new station off BATAVIA, tile 33,34 (near BATAVIA)
+[179043.594] turn 24 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | sails to port to repair, from 31,45 (near Kuala Lumpur)
+[179043.594] turn 24 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 35,49 | new station off Soerabaja, tile 40,37 (near Soerabaja)
+[179043.594] turn 24 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 40,37 | new station off Soerabaja, tile 40,37 (near Soerabaja)
+[179043.609] turn 24 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | sails to pillage at 2,58 (near Bombay)
+[179043.609] turn 24 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,58 | pillages at 2,58 (near Bombay)
+[179043.609] turn 24 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,58 | pillaged Fishing Boats of player 2, gold 5
+[179043.609] turn 24 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 41,45 | new station off MANILA, tile 47,56 (near MANILA)
+[179047.672] turn 24 | 22nd Submarine Division (Submarine I) | player 1 America | at 37,41 | status: at sea, health 76 of 100
+[179047.672] turn 24 | 202nd Submarine Division (Submarine I) | player 1 America | at 48,66 | status: at sea in foreign waters, health 100 of 100
+[179047.672] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 76,69 | status: at sea, health 100 of 100
+[179047.672] turn 24 | 41st Submarine Division (Submarine I) | player 1 America | at 135,73 | status: at sea, health 100 of 100
+[179047.672] turn 24 | 62nd Submarine Division (Submarine I) | player 1 America | at 141,60 | status: at sea, health 100 of 100
+[179047.672] turn 24 | count | player 1 America | raiders 6 | in port 0 | at sea 6 | carried 0
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 68,77 | pillages at 68,77 (near TOKYO)
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 68,77 | pillaged Fishing Boats of player 0, gold 5
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 68,77 | sails to pillage at 67,76 (near TOKYO)
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 67,76 | pillages at 67,76 (near TOKYO)
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 67,76 | pillaged Fishing Boats of player 0, gold 0
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 67,76 | sails to pillage at 66,76 (near TOKYO)
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 66,76 | pillages at 66,76 (near TOKYO)
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 66,76 | pillaged Fishing Boats of player 0, gold 7
+[179056.438] turn 24 | 61st Submarine Division (Submarine I) | player 1 America | at 66,76 | sails to pillage at 65,76 (near Osaka)
+[179056.438] turn 24 | 22nd Submarine Division (Submarine I) | player 1 America | at 37,41 | attacks (odds 68) at 29,47 (near Medan)
+[179056.578] turn 24 | Submarine I | player 1 America | at 163,73 | new station off Seoul, tile 53,78 (near Seoul)
+[179058.438] turn 24 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 28,46 | status: at sea, health 28 of 100
+[179058.438] turn 24 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,63 | status: at sea in foreign waters, health 100 of 100
+[179058.438] turn 24 | count | player 4 Netherlands | raiders 2 | in port 0 | at sea 2 | carried 0
+[179058.453] turn 24 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,63 | sails to pillage at 51,65 (near Formosa)
+[179058.453] turn 24 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 51,65 | evades 14 enemy warship(s) that can see it, to 59,57
+[179058.453] turn 24 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 59,57 | new station off TOKYO, tile 65,80 (near Niigata)
+[179058.453] turn 24 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 34,43 | sails to port to repair, from 34,43 (near SINGAPORE)
+[179058.484] turn 24 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179058.922] turn 24 | Pégase (Submarine I) | player 9 Vichy France | at 35,62 | status: in port Hanoi, health 4 of 100
+[179058.922] turn 24 | count | player 9 Vichy France | raiders 1 | in port 1 | at sea 0 | carried 0
+[179061.422] turn 25 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 20 of 100
+[179061.422] turn 25 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,58 | status: at sea in foreign waters, health 100 of 100
+[179061.422] turn 25 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 24,59 | status: at sea, health 100 of 100
+[179061.422] turn 25 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 40,37 | status: at sea in foreign waters, health 100 of 100
+[179061.422] turn 25 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 33,34 | status: at sea in foreign waters, health 100 of 100
+[179061.422] turn 25 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 47,56 | status: at sea in foreign waters, health 100 of 100
+[179061.422] turn 25 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 39,56 | status: at sea in foreign waters, health 100 of 100
+[179061.422] turn 25 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 29,47 | status: at sea in foreign waters, health 64 of 100
+[179061.422] turn 25 | Komet (Hilfskreuzer) | player 0 Japan | at 72,3 | status: at sea in foreign waters, health 61 of 100
+[179061.422] turn 25 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 80,18 | status: at sea in foreign waters, health 100 of 100
+[179061.422] turn 25 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 123,82 | status: at sea, health 53 of 100
+[179061.422] turn 25 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 120,57 | status: at sea, health 40 of 100
+[179061.422] turn 25 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 104,50 | status: at sea, health 13 of 100
+[179061.422] turn 25 | count | player 0 Japan | raiders 13 | in port 1 | at sea 12 | carried 0
+[179063.719] turn 25 | Komet (Hilfskreuzer) | player 0 Japan | at 72,3 | new station off Melbourne, tile 74,3 (near Melbourne)
+[179064.969] turn 25 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 109,68 | sails to port to repair, from 109,68 (near MIDWAY)
+[179065.000] turn 25 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 106,52 | sails to port to repair, from 106,52
+[179065.000] turn 25 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 78,7 | sails to pillage at 77,7 (near Canberra)
+[179065.000] turn 25 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 77,7 | pillages at 77,7 (near Canberra)
+[179065.000] turn 25 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 77,7 | pillaged Fishing Boats of player 2, gold 6
+[179065.000] turn 25 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 77,7 | new station off SYDNEY, tile 79,10 (near SYDNEY)
+[179065.000] turn 25 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,58 | new station off Bombay, tile 2,57 (near Bombay)
+[179065.016] turn 25 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | new station off Bombay, tile 1,57 (near Bombay)
+[179065.016] turn 25 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 24,59 | new station off Visakhapatnam, tile 13,58 (near Visakhapatnam)
+[179065.016] turn 25 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 13,58 | sails to pillage at 13,59 (near Visakhapatnam)
+[179065.016] turn 25 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 13,59 | pillages at 13,59 (near Visakhapatnam)
+[179065.016] turn 25 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 13,59 | pillaged Fishing Boats of player 2, gold 4
+[179065.016] turn 25 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 13,59 | sails to pillage at 14,59 (near Visakhapatnam)
+[179071.125] turn 25 | 22nd Submarine Division (Submarine I) | player 1 America | at 34,43 | status: in port SINGAPORE, health 13 of 100
+[179071.125] turn 25 | 202nd Submarine Division (Submarine I) | player 1 America | at 48,66 | status: at sea in foreign waters, health 100 of 100
+[179071.125] turn 25 | 61st Submarine Division (Submarine I) | player 1 America | at 65,76 | status: at sea in foreign waters, health 100 of 100
+[179071.125] turn 25 | 41st Submarine Division (Submarine I) | player 1 America | at 121,73 | status: at sea, health 100 of 100
+[179071.125] turn 25 | 62nd Submarine Division (Submarine I) | player 1 America | at 127,61 | status: at sea, health 100 of 100
+[179071.125] turn 25 | count | player 1 America | raiders 6 | in port 1 | at sea 5 | carried 0
+[179072.969] turn 25 | 61st Submarine Division (Submarine I) | player 1 America | at 65,76 | attacks (odds 99) at 56,76 (near Nagasaki)
+[179072.969] turn 25 | 61st Submarine Division (Submarine I) | player 1 America | at 56,75 | sank Transport of player 0 at 56,76 (attacking), own health 100 of 100
+[179073.047] turn 25 | 61st Submarine Division (Submarine I) | player 1 America | at 57,74 | pillaged Fishing Boats of player 0, gold 6
+[179073.141] turn 25 | 202nd Submarine Division (Submarine I) | player 1 America | at 48,66 | attacks (odds 99) at 57,68 (near OKINAWA)
+[179073.141] turn 25 | 202nd Submarine Division (Submarine I) | player 1 America | at 56,67 | sank Transport of player 0 at 57,68 (attacking), own health 48 of 100
+[179073.781] turn 25 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179075.422] turn 25 | Submarine I | player 2 Commonwealth | at 11,47 | new station off Medan, tile 26,44 (near Medan)
+[179077.297] turn 25 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 34,43 | status: in port SINGAPORE, health 28 of 100
+[179077.297] turn 25 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 59,61 | status: at sea, health 100 of 100
+[179077.297] turn 25 | count | player 4 Netherlands | raiders 2 | in port 1 | at sea 1 | carried 0
+[179077.297] turn 25 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 59,61 | attacks (odds 99) at 70,61 (near SAIPAN)
+[179077.297] turn 25 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 69,61 | sank Transport of player 0 at 70,61 (attacking), own health 48 of 100
+[179077.391] turn 25 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179077.859] turn 25 | Pégase (Submarine I) | player 9 Vichy France | at 35,62 | status: in port Hanoi, health 26 of 100
+[179077.859] turn 25 | count | player 9 Vichy France | raiders 1 | in port 1 | at sea 0 | carried 0
+[179078.906] turn 26 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 20 of 100
+[179078.906] turn 26 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 1,57 | status: at sea in foreign waters, health 100 of 100
+[179078.906] turn 26 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 14,59 | status: at sea in foreign waters, health 100 of 100
+[179078.906] turn 26 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 40,37 | status: at sea in foreign waters, health 100 of 100
+[179078.906] turn 26 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 33,34 | status: at sea, health 100 of 100
+[179078.906] turn 26 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 47,56 | status: at sea, health 100 of 100
+[179078.906] turn 26 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 39,55 | status: at sea in foreign waters, health 100 of 100
+[179078.906] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 21,61 | status: at sea in foreign waters, health 64 of 100
+[179078.906] turn 26 | Komet (Hilfskreuzer) | player 0 Japan | at 74,3 | status: at sea in foreign waters, health 61 of 100
+[179078.906] turn 26 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 78,8 | status: at sea in foreign waters, health 78 of 100
+[179078.906] turn 26 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 109,68 | status: at sea, health 53 of 100
+[179078.906] turn 26 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 106,52 | status: at sea, health 40 of 100
+[179078.906] turn 26 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 13 of 100
+[179078.906] turn 26 | count | player 0 Japan | raiders 13 | in port 2 | at sea 11 | carried 0
+[179081.031] turn 26 | Komet (Hilfskreuzer) | player 0 Japan | at 74,3 | attacks (odds 99) at 72,3 (near Melbourne)
+[179081.031] turn 26 | Komet (Hilfskreuzer) | player 0 Japan | at 73,3 | sank Merchant Ship of player 2 at 72,3 (attacking), own health 61 of 100
+[179081.031] turn 26 | Komet (Hilfskreuzer) | player 0 Japan | at 72,3 | pillaged Fishing Boats of player 2, gold 5
+[179081.031] turn 26 | Komet (Hilfskreuzer) | player 0 Japan | at 79,9 | pillaged Fishing Boats of player 2, gold 7
+[179081.422] turn 26 | 61st Submarine Division (Submarine I) | player 1 America | at 57,74 | lost: sunk by player 0 at sea
+[179081.969] turn 26 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 33,34 | new station off Madras, tile 10,57 (near Madras)
+[179081.984] turn 26 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 47,56 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179082.000] turn 26 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 34,45 | evades 2 enemy warship(s) that can see it, to 34,49 (near Phnom-Penh)
+[179082.000] turn 26 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 1,57 | new station off Bombay, tile 2,57 (near Bombay)
+[179082.000] turn 26 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 14,59 | pillages at 14,59 (near Visakhapatnam)
+[179082.000] turn 26 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 14,59 | pillaged Fishing Boats of player 2, gold 5
+[179082.000] turn 26 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 14,59 | new station off SINGAPORE, tile 35,45 (near SINGAPORE)
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 21,61 | sails to pillage at 20,62 (near Akyab)
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 20,62 | pillages at 20,62 (near Akyab)
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 20,62 | pillaged Fishing Boats of player 2, gold 3
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 20,62 | sails to pillage at 19,62 (near CALCUTTA)
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,62 | pillages at 19,62 (near CALCUTTA)
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,62 | pillaged Fishing Boats of player 2, gold 4
+[179082.000] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,62 | sails to pillage at 17,62 (near CALCUTTA)
+[179082.016] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 17,62 | pillages at 17,62 (near CALCUTTA)
+[179082.016] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 17,62 | pillaged Fishing Boats of player 2, gold 6
+[179082.016] turn 26 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 17,62 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179088.922] turn 26 | 22nd Submarine Division (Submarine I) | player 1 America | at 34,43 | status: in port SINGAPORE, health 56 of 100
+[179088.922] turn 26 | 202nd Submarine Division (Submarine I) | player 1 America | at 55,69 | status: at sea in foreign waters, health 48 of 100
+[179088.922] turn 26 | 41st Submarine Division (Submarine I) | player 1 America | at 107,70 | status: in port MIDWAY, health 100 of 100
+[179088.922] turn 26 | 62nd Submarine Division (Submarine I) | player 1 America | at 113,59 | status: at sea, health 100 of 100
+[179088.922] turn 26 | count | player 1 America | raiders 5 | in port 2 | at sea 3 | carried 0
+[179089.703] turn 26 | 33 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | lost: sunk by player 1 at sea
+[179090.172] turn 26 | 202nd Submarine Division (Submarine I) | player 1 America | at 46,55 | sails to port to repair, from 46,55 (near MANILA)
+[179090.313] turn 26 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179091.250] turn 26 | Submarine I | player 2 Commonwealth | at 25,45 | attacks (odds 76) at 34,42 (near SINGAPORE)
+[179092.266] turn 26 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 34,43 | status: in port SINGAPORE, health 28 of 100
+[179092.266] turn 26 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 71,59 | status: at sea in foreign waters, health 48 of 100
+[179092.266] turn 26 | count | player 4 Netherlands | raiders 2 | in port 1 | at sea 1 | carried 0
+[179092.297] turn 26 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 72,45 | sails to port to repair, from 72,45
+[179092.328] turn 26 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179092.625] turn 26 | Pégase (Submarine I) | player 9 Vichy France | at 35,62 | status: in port Hanoi, health 48 of 100
+[179092.625] turn 26 | count | player 9 Vichy France | raiders 1 | in port 1 | at sea 0 | carried 0
+[179093.141] turn 27 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 32 of 100
+[179093.141] turn 27 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179093.141] turn 27 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 27,48 | status: at sea in foreign waters, health 100 of 100
+[179093.141] turn 27 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 40,37 | status: at sea in foreign waters, health 100 of 100
+[179093.141] turn 27 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 19,48 | status: at sea, health 100 of 100
+[179093.141] turn 27 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 34,42 | status: at sea in foreign waters, health 5 of 100
+[179093.141] turn 27 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 34,49 | status: at sea, health 100 of 100
+[179093.141] turn 27 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179093.141] turn 27 | Komet (Hilfskreuzer) | player 0 Japan | at 82,10 | status: at sea, health 61 of 100
+[179093.141] turn 27 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 97,54 | status: at sea, health 53 of 100
+[179093.141] turn 27 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 40 of 100
+[179093.141] turn 27 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 13 of 100
+[179093.141] turn 27 | count | player 0 Japan | raiders 12 | in port 3 | at sea 9 | carried 0
+[179095.938] turn 27 | Komet (Hilfskreuzer) | player 0 Japan | at 82,10 | new station off SYDNEY, tile 79,10 (near SYDNEY)
+[179095.938] turn 27 | Komet (Hilfskreuzer) | player 0 Japan | at 79,10 | new station off SYDNEY, tile 79,10 (near SYDNEY)
+[179096.859] turn 27 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 40,37 | new station off Soerabaja, tile 44,33 (near Waingapoe)
+[179096.859] turn 27 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 34,49 | new station off Trincomalee, tile 9,47 (near Trincomalee)
+[179096.875] turn 27 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | sails to port to repair, from 33,40 (near Palembang)
+[179096.875] turn 27 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | sails to pillage at 10,55 (near Madras)
+[179096.875] turn 27 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,55 | pillages at 10,55 (near Madras)
+[179096.875] turn 27 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,55 | pillaged Fishing Boats of player 2, gold 5
+[179096.875] turn 27 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,55 | new station off Madras, tile 11,53 (near Madras)
+[179100.750] turn 27 | 22nd Submarine Division (Submarine I) | player 1 America | at 34,43 | status: in port SINGAPORE, health 78 of 100
+[179100.750] turn 27 | 202nd Submarine Division (Submarine I) | player 1 America | at 46,55 | status: at sea, health 48 of 100
+[179100.750] turn 27 | 41st Submarine Division (Submarine I) | player 1 America | at 93,62 | status: at sea, health 100 of 100
+[179100.750] turn 27 | 62nd Submarine Division (Submarine I) | player 1 America | at 99,47 | status: at sea, health 100 of 100
+[179100.750] turn 27 | count | player 1 America | raiders 5 | in port 1 | at sea 4 | carried 0
+[179103.469] turn 27 | 22nd Submarine Division (Submarine I) | player 1 America | at 34,43 | attacks (odds 87) at 35,45 (near SINGAPORE)
+[179103.469] turn 27 | 22nd Submarine Division (Submarine I) | player 1 America | at 27,51 | pillaged Fishing Boats of player 8, gold 2
+[179103.875] turn 27 | count | player 2 Commonwealth | raiders 1 | in port 1 | at sea 0 | carried 0
+[179105.219] turn 27 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 34,43 | status: in port SINGAPORE, health 50 of 100
+[179105.219] turn 27 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 72,45 | status: at sea, health 48 of 100
+[179105.219] turn 27 | count | player 4 Netherlands | raiders 2 | in port 1 | at sea 1 | carried 0
+[179105.250] turn 27 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179105.609] turn 27 | Pégase (Submarine I) | player 9 Vichy France | at 35,62 | status: in port Hanoi, health 70 of 100
+[179105.609] turn 27 | count | player 9 Vichy France | raiders 1 | in port 1 | at sea 0 | carried 0
+[179105.625] turn 27 | Pégase (Submarine I) | player 9 Vichy France | at 35,62 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179106.313] turn 28 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 44 of 100
+[179106.313] turn 28 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179106.313] turn 28 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 35,45 | status: at sea, health 20 of 100
+[179106.313] turn 28 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 44,33 | status: at sea in foreign waters, health 100 of 100
+[179106.313] turn 28 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 11,53 | status: at sea in foreign waters, health 100 of 100
+[179106.313] turn 28 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | status: in port Palembang, health 5 of 100
+[179106.313] turn 28 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 27,47 | status: at sea, health 100 of 100
+[179106.313] turn 28 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179106.313] turn 28 | Komet (Hilfskreuzer) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 61 of 100
+[179106.313] turn 28 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 93,50 | status: in port KWAJALEIN, health 53 of 100
+[179106.313] turn 28 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 40 of 100
+[179106.313] turn 28 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 25 of 100
+[179106.313] turn 28 | count | player 0 Japan | raiders 12 | in port 5 | at sea 7 | carried 0
+[179108.313] turn 28 | Komet (Hilfskreuzer) | player 0 Japan | at 79,10 | attacks (odds 98) at 77,6 (near Canberra)
+[179108.313] turn 28 | Komet (Hilfskreuzer) | player 0 Japan | at 78,7 | sank Merchant Ship of player 2 at 77,6 (attacking), own health 52 of 100
+[179109.141] turn 28 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 44,33 | new station off Soerabaja, tile 44,33 (near Waingapoe)
+[179109.141] turn 28 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | new station off Bombay, tile 2,57 (near Bombay)
+[179109.141] turn 28 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179109.141] turn 28 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | sails to port to repair, from 34,43 (near SINGAPORE)
+[179115.453] turn 28 | 22nd Submarine Division (Submarine I) | player 1 America | at 27,51 | status: at sea in foreign waters, health 5 of 100
+[179115.453] turn 28 | 202nd Submarine Division (Submarine I) | player 1 America | at 11,49 | status: in port Trincomalee, health 48 of 100
+[179115.453] turn 28 | 41st Submarine Division (Submarine I) | player 1 America | at 79,65 | status: at sea in foreign waters, health 100 of 100
+[179115.453] turn 28 | 62nd Submarine Division (Submarine I) | player 1 America | at 85,56 | status: at sea, health 100 of 100
+[179115.453] turn 28 | count | player 1 America | raiders 5 | in port 2 | at sea 3 | carried 0
+[179116.344] turn 28 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | sails to port to repair, from 22,53 (near Port Blair)
+[179117.125] turn 28 | count | player 2 Commonwealth | raiders 1 | in port 1 | at sea 0 | carried 0
+[179117.297] turn 28 | 21 Sensuikantai (Submarine I) | player 0 Japan | at 13,47 | lost: sunk by player 2 at sea
+[179119.453] turn 28 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 11,49 | status: in port Trincomalee, health 72 of 100
+[179119.453] turn 28 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 72,45 | status: at sea, health 48 of 100
+[179119.453] turn 28 | count | player 4 Netherlands | raiders 2 | in port 1 | at sea 1 | carried 0
+[179119.469] turn 28 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 74,36 | sails to port to repair, from 74,36 (near Lae)
+[179119.484] turn 28 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179120.109] turn 28 | Pégase (Submarine I) | player 9 Vichy France | at 37,48 | status: at sea, health 92 of 100
+[179120.109] turn 28 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179120.656] turn 29 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 56 of 100
+[179120.656] turn 29 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179120.656] turn 29 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | status: in port SINGAPORE, health 20 of 100
+[179120.656] turn 29 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 44,33 | status: at sea, health 100 of 100
+[179120.656] turn 29 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 11,53 | status: at sea in foreign waters, health 100 of 100
+[179120.656] turn 29 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | status: in port Palembang, health 5 of 100
+[179120.656] turn 29 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179120.656] turn 29 | Komet (Hilfskreuzer) | player 0 Japan | at 77,6 | status: at sea in foreign waters, health 52 of 100
+[179120.656] turn 29 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 93,50 | status: in port KWAJALEIN, health 53 of 100
+[179120.656] turn 29 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 52 of 100
+[179120.656] turn 29 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 37 of 100
+[179120.656] turn 29 | count | player 0 Japan | raiders 11 | in port 6 | at sea 5 | carried 0
+[179121.500] turn 29 | 3e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 74,36 | lost: sunk by player 0 in port
+[179122.172] turn 29 | Komet (Hilfskreuzer) | player 0 Japan | at 78,22 | sails to port to repair, from 78,22 (near Rockhampton)
+[179122.734] turn 29 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 44,33 | new station off Perth, tile 43,12 (near Perth)
+[179126.719] turn 29 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 5 of 100
+[179126.719] turn 29 | 202nd Submarine Division (Submarine I) | player 1 America | at 11,49 | status: in port Trincomalee, health 48 of 100
+[179126.719] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 65,75 | status: at sea in foreign waters, health 100 of 100
+[179126.719] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 71,70 | status: at sea, health 100 of 100
+[179126.719] turn 29 | count | player 1 America | raiders 5 | in port 2 | at sea 3 | carried 0
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 65,76 | pillages at 65,76 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 65,76 | pillaged Fishing Boats of player 0, gold 3
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 65,76 | sails to pillage at 64,75 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 64,75 | pillages at 64,75 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 64,75 | pillaged Fishing Boats of player 0, gold 3
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 64,75 | sails to pillage at 63,75 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 63,75 | pillages at 63,75 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 63,75 | pillaged Fishing Boats of player 0, gold 1
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 63,75 | sails to pillage at 62,74 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 62,74 | pillages at 62,74 (near Osaka)
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 62,74 | pillaged Whaling Boats of player 0, gold 5
+[179127.203] turn 29 | 62nd Submarine Division (Submarine I) | player 1 America | at 62,74 | sails to pillage at 61,75 (near Osaka)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 65,75 | sails to pillage at 66,76 (near TOKYO)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 66,76 | pillages at 66,76 (near TOKYO)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 66,76 | pillaged Fishing Boats of player 0, gold 4
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 66,76 | sails to pillage at 67,76 (near TOKYO)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 67,76 | pillages at 67,76 (near TOKYO)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 67,76 | pillaged Fishing Boats of player 0, gold 1
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 67,76 | sails to pillage at 67,77 (near TOKYO)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 67,77 | pillages at 67,77 (near TOKYO)
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 67,77 | pillaged Fishing Boats of player 0, gold 1
+[179127.203] turn 29 | 41st Submarine Division (Submarine I) | player 1 America | at 67,77 | new station off TOKYO, tile 68,77 (near TOKYO)
+[179127.203] turn 29 | Submarine I | player 1 America | at 93,62 | attacks (odds 99) at 84,71
+[179127.219] turn 29 | Submarine I | player 1 America | at 85,70 | sank IJN Ise (Nagato-class Battleship) of player 0 at 84,71 (attacking), own health 100 of 100
+[179127.594] turn 29 | count | player 2 Commonwealth | raiders 1 | in port 1 | at sea 0 | carried 0
+[179130.219] turn 29 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 11,49 | status: in port Trincomalee, health 72 of 100
+[179130.219] turn 29 | count | player 4 Netherlands | raiders 1 | in port 1 | at sea 0 | carried 0
+[179130.219] turn 29 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 11,49 | new station off Bangkok, tile 30,54 (near Bangkok)
+[179130.250] turn 29 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179130.516] turn 29 | Pégase (Submarine I) | player 9 Vichy France | at 27,50 | status: at sea in foreign waters, health 92 of 100
+[179130.516] turn 29 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179130.906] turn 30 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 68 of 100
+[179130.906] turn 30 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179130.906] turn 30 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | status: in port SINGAPORE, health 20 of 100
+[179130.906] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 41,19 | status: at sea, health 100 of 100
+[179130.906] turn 30 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 11,53 | status: at sea in foreign waters, health 100 of 100
+[179130.906] turn 30 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | status: in port Palembang, health 27 of 100
+[179130.906] turn 30 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179130.906] turn 30 | Komet (Hilfskreuzer) | player 0 Japan | at 78,22 | status: at sea in foreign waters, health 52 of 100
+[179130.906] turn 30 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 93,50 | status: in port KWAJALEIN, health 75 of 100
+[179130.906] turn 30 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 64 of 100
+[179130.906] turn 30 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 49 of 100
+[179130.906] turn 30 | count | player 0 Japan | raiders 11 | in port 6 | at sea 5 | carried 0
+[179131.672] turn 30 | 62nd Submarine Division (Submarine I) | player 1 America | at 61,75 | lost: sunk by player 0 at sea
+[179132.813] turn 30 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 93,50 | new station off SYDNEY, tile 78,7 (near SYDNEY)
+[179132.813] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,12 | sails to pillage at 42,13 (near Geraldton)
+[179132.813] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 42,13 | pillages at 42,13 (near Geraldton)
+[179132.813] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 42,13 | pillaged Fishing Boats of player 2, gold 6
+[179132.828] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 42,13 | sails to pillage at 43,11 (near Perth)
+[179132.828] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,11 | pillages at 43,11 (near Perth)
+[179132.828] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,11 | pillaged Fishing Boats of player 2, gold 3
+[179132.828] turn 30 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,11 | new station off Perth, tile 43,9 (near Perth)
+[179135.625] turn 30 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 5 of 100
+[179135.625] turn 30 | 202nd Submarine Division (Submarine I) | player 1 America | at 11,49 | status: in port Trincomalee, health 70 of 100
+[179135.625] turn 30 | 41st Submarine Division (Submarine I) | player 1 America | at 68,77 | status: at sea in foreign waters, health 100 of 100
+[179135.625] turn 30 | count | player 1 America | raiders 4 | in port 2 | at sea 2 | carried 0
+[179136.453] turn 30 | Submarine I | player 1 America | at 81,68 | new station off Osaka, tile 61,74 (near Osaka)
+[179136.453] turn 30 | 41st Submarine Division (Submarine I) | player 1 America | at 68,77 | new station off TOKYO, tile 65,80 (near Niigata)
+[179136.469] turn 30 | 202nd Submarine Division (Submarine I) | player 1 America | at 11,49 | new station off RANGOON, tile 27,56 (near RANGOON)
+[179136.578] turn 30 | count | player 2 Commonwealth | raiders 1 | in port 1 | at sea 0 | carried 0
+[179138.984] turn 30 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 25,48 | status: at sea, health 94 of 100
+[179138.984] turn 30 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179139.016] turn 30 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179139.281] turn 30 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179139.281] turn 30 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179139.484] turn 31 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | status: in port Kuala Lumpur, health 80 of 100
+[179139.484] turn 31 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179139.484] turn 31 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | status: in port SINGAPORE, health 42 of 100
+[179139.484] turn 31 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179139.484] turn 31 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 11,53 | status: at sea in foreign waters, health 100 of 100
+[179139.484] turn 31 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | status: in port Palembang, health 49 of 100
+[179139.484] turn 31 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179139.484] turn 31 | Komet (Hilfskreuzer) | player 0 Japan | at 78,38 | status: in port Rabaul, health 52 of 100
+[179139.484] turn 31 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 89,36 | status: at sea, health 97 of 100
+[179139.484] turn 31 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 76 of 100
+[179139.484] turn 31 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 61 of 100
+[179139.484] turn 31 | count | player 0 Japan | raiders 11 | in port 6 | at sea 5 | carried 0
+[179140.953] turn 31 | 41st Submarine Division (Submarine I) | player 1 America | at 57,76 | lost: sunk by player 0 at sea
+[179141.172] turn 31 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 11,53 | new station off Visakhapatnam, tile 14,60 (near Visakhapatnam)
+[179141.172] turn 31 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 14,60 | new station off Visakhapatnam, tile 14,60 (near Visakhapatnam)
+[179141.172] turn 31 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 31,45 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179144.781] turn 31 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 17 of 100
+[179144.781] turn 31 | 202nd Submarine Division (Submarine I) | player 1 America | at 25,56 | status: at sea in foreign waters, health 92 of 100
+[179144.781] turn 31 | count | player 1 America | raiders 3 | in port 1 | at sea 2 | carried 0
+[179145.953] turn 31 | Submarine I | player 1 America | at 61,74 | sails to pillage at 60,74 (near Nagasaki)
+[179145.953] turn 31 | Submarine I | player 1 America | at 60,74 | pillages at 60,74 (near Nagasaki)
+[179145.953] turn 31 | Submarine I | player 1 America | at 60,74 | pillaged Fishing Boats of player 0, gold 6
+[179145.969] turn 31 | Submarine I | player 1 America | at 60,74 | sails to pillage at 61,75 (near Osaka)
+[179145.969] turn 31 | Submarine I | player 1 America | at 61,75 | pillages at 61,75 (near Osaka)
+[179145.969] turn 31 | Submarine I | player 1 America | at 61,75 | pillaged Fishing Boats of player 0, gold 1
+[179145.969] turn 31 | Submarine I | player 1 America | at 61,75 | sails to pillage at 62,75 (near Osaka)
+[179145.969] turn 31 | Submarine I | player 1 America | at 62,75 | pillages at 62,75 (near Osaka)
+[179145.969] turn 31 | Submarine I | player 1 America | at 62,75 | pillaged Fishing Boats of player 0, gold 3
+[179145.969] turn 31 | Submarine I | player 1 America | at 62,75 | sails to pillage at 62,76 (near Osaka)
+[179145.969] turn 31 | Submarine I | player 1 America | at 62,76 | pillages at 62,76 (near Osaka)
+[179145.969] turn 31 | Submarine I | player 1 America | at 62,76 | pillaged Fishing Boats of player 0, gold 3
+[179148.359] turn 31 | count | player 2 Commonwealth | raiders 1 | in port 1 | at sea 0 | carried 0
+[179150.766] turn 31 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 33,47 | status: at sea, health 94 of 100
+[179150.766] turn 31 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179150.766] turn 31 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 33,47 | attacks (odds 99) at 33,46 (near Kuala Lumpur)
+[179150.766] turn 31 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 33,47 | sank Merchant Ship of player 9 at 33,46 (attacking), own health 94 of 100
+[179150.766] turn 31 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 40,46 | pillaged Fishing Boats of player 0, gold 5
+[179150.766] turn 31 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 44,49 | pillaged Fishing Boats of player 0, gold 3
+[179150.844] turn 31 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179151.219] turn 31 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179151.219] turn 31 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179151.219] turn 31 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179151.500] turn 32 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 17,47 | status: at sea, health 92 of 100
+[179151.500] turn 32 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179151.500] turn 32 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | status: in port SINGAPORE, health 64 of 100
+[179151.500] turn 32 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179151.500] turn 32 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 14,60 | status: at sea in foreign waters, health 100 of 100
+[179151.500] turn 32 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | status: in port Palembang, health 71 of 100
+[179151.500] turn 32 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179151.500] turn 32 | Komet (Hilfskreuzer) | player 0 Japan | at 78,38 | status: in port Rabaul, health 52 of 100
+[179151.500] turn 32 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 89,22 | status: at sea, health 97 of 100
+[179151.500] turn 32 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 88 of 100
+[179151.500] turn 32 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 73 of 100
+[179151.500] turn 32 | count | player 0 Japan | raiders 11 | in port 5 | at sea 6 | carried 0
+[179152.500] turn 32 | Submarine I | player 1 America | at 62,76 | lost: sunk by player 0 at sea
+[179154.016] turn 32 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | new station off Melbourne, tile 72,3 (near Melbourne)
+[179154.031] turn 32 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | new station off Perth, tile 43,9 (near Perth)
+[179154.031] turn 32 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 33,40 | new station off Madras, tile 10,57 (near Madras)
+[179154.047] turn 32 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 14,60 | new station off Trincomalee, tile 10,47 (near Trincomalee)
+[179154.047] turn 32 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | new station off CALCUTTA, tile 17,61 (near CALCUTTA)
+[179154.047] turn 32 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 17,61 | new station off CALCUTTA, tile 16,61 (near CALCUTTA)
+[179156.484] turn 32 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 29 of 100
+[179156.484] turn 32 | 202nd Submarine Division (Submarine I) | player 1 America | at 27,56 | status: at sea in foreign waters, health 92 of 100
+[179156.484] turn 32 | count | player 1 America | raiders 2 | in port 1 | at sea 1 | carried 0
+[179157.469] turn 32 | count | player 2 Commonwealth | raiders 1 | in port 1 | at sea 0 | carried 0
+[179158.641] turn 32 | Submarine I | player 2 Commonwealth | at 11,49 | new station off Bangkok, tile 30,54 (near Bangkok)
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 44,49 | status: at sea in foreign waters, health 94 of 100
+[179159.250] turn 32 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 44,49 | new station off Saigon, tile 38,52 (near Saigon)
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 38,52 | sails to pillage at 39,54 (near Saigon)
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 39,54 | pillages at 39,54 (near Saigon)
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 39,54 | pillaged Fishing Boats of player 9, gold 4
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 39,54 | new station off Saigon, tile 38,51 (near Saigon)
+[179159.250] turn 32 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 38,51 | sails to pillage at 36,50 (near Saigon)
+[179159.266] turn 32 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179159.609] turn 32 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179159.609] turn 32 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179159.922] turn 33 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179159.922] turn 33 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179159.922] turn 33 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | status: in port SINGAPORE, health 86 of 100
+[179159.922] turn 33 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179159.922] turn 33 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,47 | status: at sea in foreign waters, health 100 of 100
+[179159.922] turn 33 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 21,50 | status: at sea, health 93 of 100
+[179159.922] turn 33 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | status: at sea in foreign waters, health 64 of 100
+[179159.922] turn 33 | Komet (Hilfskreuzer) | player 0 Japan | at 78,38 | status: in port Rabaul, health 64 of 100
+[179159.922] turn 33 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 78,8 | status: at sea in foreign waters, health 86 of 100
+[179159.922] turn 33 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 93,30 | status: at sea in foreign waters, health 100 of 100
+[179159.922] turn 33 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | status: in port Tarawa, health 85 of 100
+[179159.922] turn 33 | count | player 0 Japan | raiders 11 | in port 3 | at sea 8 | carried 0
+[179161.766] turn 33 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 98,44 | new station off Auckland, tile 99,3 (near Auckland)
+[179161.781] turn 33 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 78,7 | new station off SYDNEY, tile 79,8 (near SYDNEY)
+[179161.797] turn 33 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 34,43 | new station off Akyab, tile 20,60 (near Akyab)
+[179163.547] turn 33 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 41 of 100
+[179163.547] turn 33 | 202nd Submarine Division (Submarine I) | player 1 America | at 27,56 | status: at sea in foreign waters, health 92 of 100
+[179163.547] turn 33 | count | player 1 America | raiders 2 | in port 1 | at sea 1 | carried 0
+[179164.984] turn 33 | 202nd Submarine Division (Submarine I) | player 1 America | at 27,56 | attacks (odds 69) at 23,55 (near Port Blair)
+[179165.203] turn 33 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179165.250] turn 33 | 29 Sensuikantai (Submarine I) | player 0 Japan | at 23,55 | lost: sunk by player 2 at sea
+[179166.484] turn 33 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,50 | status: at sea in foreign waters, health 94 of 100
+[179166.484] turn 33 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179166.484] turn 33 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,50 | pillages at 36,50 (near Saigon)
+[179166.484] turn 33 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,50 | pillaged Fishing Boats of player 9, gold 6
+[179166.484] turn 33 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 36,50 | new station off Saigon, tile 37,51 (near Saigon)
+[179166.500] turn 33 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179166.859] turn 33 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179166.859] turn 33 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179166.859] turn 33 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | attacks (odds 99) at 22,56 (near Port Blair)
+[179166.875] turn 33 | Pégase (Submarine I) | player 9 Vichy France | at 23,57 | sank HMS Indomitable (Illustrious-class Carrier) of player 2 at 22,56 (attacking), own health 92 of 100
+[179167.125] turn 34 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179167.125] turn 34 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179167.125] turn 34 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179167.125] turn 34 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,47 | status: at sea in foreign waters, health 100 of 100
+[179167.125] turn 34 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179167.125] turn 34 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | status: at sea in foreign waters, health 64 of 100
+[179167.125] turn 34 | Komet (Hilfskreuzer) | player 0 Japan | at 78,38 | status: in port Rabaul, health 76 of 100
+[179167.125] turn 34 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,8 | status: at sea in foreign waters, health 86 of 100
+[179167.125] turn 34 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 80,16 | status: at sea in foreign waters, health 100 of 100
+[179167.125] turn 34 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 93,30 | status: at sea in foreign waters, health 97 of 100
+[179167.125] turn 34 | count | player 0 Japan | raiders 10 | in port 1 | at sea 9 | carried 0
+[179169.547] turn 34 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,8 | new station off SYDNEY, tile 79,10 (near SYDNEY)
+[179169.547] turn 34 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | new station off SYDNEY, tile 79,10 (near SYDNEY)
+[179169.563] turn 34 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | new station off CALCUTTA, tile 16,61 (near CALCUTTA)
+[179171.875] turn 34 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 53 of 100
+[179171.875] turn 34 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | status: in port Akyab, health 4 of 100
+[179171.875] turn 34 | count | player 1 America | raiders 2 | in port 2 | at sea 0 | carried 0
+[179176.484] turn 34 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179176.641] turn 34 | Submarine I | player 2 Commonwealth | at 30,54 | sails to pillage at 31,53 (near Phnom-Penh)
+[179176.641] turn 34 | Submarine I | player 2 Commonwealth | at 31,53 | pillages at 31,53 (near Phnom-Penh)
+[179176.641] turn 34 | Submarine I | player 2 Commonwealth | at 31,53 | pillaged Fishing Boats of player 8, gold 2
+[179176.656] turn 34 | Submarine I | player 2 Commonwealth | at 31,53 | new station off Bangkok, tile 30,54 (near Bangkok)
+[179177.656] turn 34 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 37,51 | status: at sea in foreign waters, health 94 of 100
+[179177.656] turn 34 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179177.656] turn 34 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 37,51 | attacks (odds 99) at 48,59 (near Aparri)
+[179177.656] turn 34 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 47,58 | sank Merchant Ship of player 0 at 48,59 (attacking), own health 94 of 100
+[179177.672] turn 34 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,61 | pillaged Fishing Boats of player 0, gold 4
+[179177.750] turn 34 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179178.125] turn 34 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179178.125] turn 34 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179178.125] turn 34 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179178.328] turn 35 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179178.328] turn 35 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179178.328] turn 35 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179178.328] turn 35 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,47 | status: at sea in foreign waters, health 100 of 100
+[179178.328] turn 35 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179178.328] turn 35 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | status: at sea in foreign waters, health 64 of 100
+[179178.328] turn 35 | Komet (Hilfskreuzer) | player 0 Japan | at 78,38 | status: in port Rabaul, health 88 of 100
+[179178.328] turn 35 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179178.328] turn 35 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | status: at sea in foreign waters, health 100 of 100
+[179178.328] turn 35 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 96,16 | status: at sea, health 97 of 100
+[179178.328] turn 35 | count | player 0 Japan | raiders 10 | in port 1 | at sea 9 | carried 0
+[179179.984] turn 35 | Komet (Hilfskreuzer) | player 0 Japan | at 78,38 | new station off Lae, tile 72,34 (near PORT MORESBY)
+[179180.016] turn 35 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | sails to pillage at 72,3 (near Melbourne)
+[179180.016] turn 35 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | pillages at 72,3 (near Melbourne)
+[179180.016] turn 35 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | pillaged Fishing Boats of player 2, gold 2
+[179180.016] turn 35 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | new station off Melbourne, tile 74,3 (near Melbourne)
+[179180.016] turn 35 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | new station off Melbourne, tile 74,3 (near Melbourne)
+[179180.031] turn 35 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | new station off Perth, tile 43,9 (near Perth)
+[179180.031] turn 35 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179180.031] turn 35 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 10,47 | new station off Trincomalee, tile 9,50 (near Trincomalee)
+[179183.094] turn 35 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 65 of 100
+[179183.094] turn 35 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | status: in port Akyab, health 4 of 100
+[179183.094] turn 35 | count | player 1 America | raiders 2 | in port 2 | at sea 0 | carried 0
+[179185.688] turn 35 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179186.109] turn 35 | Submarine I | player 2 Commonwealth | at 30,54 | attacks (odds 99) at 32,48 (near Kuala Lumpur)
+[179186.109] turn 35 | Submarine I | player 2 Commonwealth | at 31,49 | sank Merchant Ship of player 8 at 32,48 (attacking), own health 100 of 100
+[179188.000] turn 35 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,61 | status: at sea in foreign waters, health 94 of 100
+[179188.000] turn 35 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179188.000] turn 35 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,61 | pillages at 49,61 (near Aparri)
+[179188.000] turn 35 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,61 | pillaged Fishing Boats of player 0, gold 0
+[179188.000] turn 35 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 49,61 | new station off Formosa, tile 48,64 (near Formosa)
+[179188.031] turn 35 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179188.453] turn 35 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179188.453] turn 35 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179188.781] turn 36 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179188.781] turn 36 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179188.781] turn 36 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179188.781] turn 36 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179188.781] turn 36 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179188.781] turn 36 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | status: at sea in foreign waters, health 64 of 100
+[179188.781] turn 36 | Komet (Hilfskreuzer) | player 0 Japan | at 72,34 | status: at sea in foreign waters, health 100 of 100
+[179188.781] turn 36 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179188.781] turn 36 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | status: at sea in foreign waters, health 100 of 100
+[179188.781] turn 36 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179188.781] turn 36 | count | player 0 Japan | raiders 10 | in port 0 | at sea 10 | carried 0
+[179191.047] turn 36 | Komet (Hilfskreuzer) | player 0 Japan | at 72,34 | laid mines in the waters of player 2: dropped 1 armed 1, tile now 1
+[179191.094] turn 36 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | sails to pillage at 72,3 (near Melbourne)
+[179191.094] turn 36 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | pillages at 72,3 (near Melbourne)
+[179191.094] turn 36 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | pillaged Fishing Boats of player 2, gold 3
+[179191.094] turn 36 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | new station off Melbourne, tile 74,3 (near Melbourne)
+[179191.094] turn 36 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179194.563] turn 36 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 77 of 100
+[179194.563] turn 36 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | status: in port Akyab, health 16 of 100
+[179194.563] turn 36 | count | player 1 America | raiders 2 | in port 2 | at sea 0 | carried 0
+[179199.219] turn 36 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179199.313] turn 36 | Submarine I | player 2 Commonwealth | at 35,41 | new station off Palembang, tile 31,38 (near Palembang)
+[179199.953] turn 36 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 48,64 | status: at sea in foreign waters, health 94 of 100
+[179199.953] turn 36 | count | player 4 Netherlands | raiders 1 | in port 0 | at sea 1 | carried 0
+[179199.953] turn 36 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 48,64 | attacks (odds 99) at 56,76 (near Nagasaki)
+[179199.953] turn 36 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 56,75 | sank Transport of player 0 at 56,76 (attacking), own health 80 of 100
+[179200.016] turn 36 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 57,76 | pillaged Fishing Boats of player 0, gold 6
+[179200.094] turn 36 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179201.219] turn 36 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179201.219] turn 36 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179201.500] turn 37 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179201.500] turn 37 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179201.500] turn 37 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179201.500] turn 37 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179201.500] turn 37 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179201.500] turn 37 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | status: at sea in foreign waters, health 64 of 100
+[179201.500] turn 37 | Komet (Hilfskreuzer) | player 0 Japan | at 72,34 | status: at sea in foreign waters, health 90 of 100
+[179201.500] turn 37 | Thor (Hilfskreuzer) | player 0 Japan | at 0,25 | status: at sea, health 100 of 100
+[179201.500] turn 37 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179201.500] turn 37 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | status: at sea in foreign waters, health 100 of 100
+[179201.500] turn 37 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179201.500] turn 37 | count | player 0 Japan | raiders 11 | in port 0 | at sea 11 | carried 0
+[179201.984] turn 37 | 1e Onderzeeboot Smaldeel (Submarine I) | player 4 Netherlands | at 57,76 | lost: sunk by player 0 at sea
+[179202.875] turn 37 | Thor (Hilfskreuzer) | player 0 Japan | at 0,25 | new station off Akyab, tile 23,60 (near Akyab)
+[179202.875] turn 37 | Komet (Hilfskreuzer) | player 0 Japan | at 72,34 | new station off PORT MORESBY, tile 72,31 (near Horn Island)
+[179202.891] turn 37 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | new station off Perth, tile 43,9 (near Perth)
+[179202.891] turn 37 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179202.891] turn 37 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | new station off Bombay, tile 2,57 (near Bombay)
+[179204.750] turn 37 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | status: in port Port Blair, health 89 of 100
+[179204.750] turn 37 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | status: in port Akyab, health 28 of 100
+[179204.750] turn 37 | count | player 1 America | raiders 2 | in port 2 | at sea 0 | carried 0
+[179205.000] turn 37 | 22nd Submarine Division (Submarine I) | player 1 America | at 22,53 | new station off Bangkok, tile 30,54 (near Bangkok)
+[179206.109] turn 37 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179207.156] turn 37 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179207.453] turn 37 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179207.453] turn 37 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179207.453] turn 37 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | new station off CALCUTTA, tile 17,61 (near CALCUTTA)
+[179207.656] turn 38 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179207.656] turn 38 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179207.656] turn 38 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179207.656] turn 38 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179207.656] turn 38 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179207.656] turn 38 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | status: at sea in foreign waters, health 64 of 100
+[179207.656] turn 38 | Komet (Hilfskreuzer) | player 0 Japan | at 72,31 | status: at sea in foreign waters, health 90 of 100
+[179207.656] turn 38 | Thor (Hilfskreuzer) | player 0 Japan | at 7,41 | status: at sea, health 100 of 100
+[179207.656] turn 38 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179207.656] turn 38 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | status: at sea in foreign waters, health 100 of 100
+[179207.656] turn 38 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179207.656] turn 38 | count | player 0 Japan | raiders 11 | in port 0 | at sea 11 | carried 0
+[179210.203] turn 38 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 74,3 | attacks (odds 99) at 72,3 (near Melbourne)
+[179210.203] turn 38 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 73,3 | sank Merchant Ship of player 2 at 72,3 (attacking), own health 100 of 100
+[179210.422] turn 38 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 16,61 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179210.422] turn 38 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179211.406] turn 38 | 22nd Submarine Division (Submarine I) | player 1 America | at 35,44 | status: at sea in foreign waters, health 100 of 100
+[179211.406] turn 38 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | status: in port Akyab, health 40 of 100
+[179211.406] turn 38 | count | player 1 America | raiders 2 | in port 1 | at sea 1 | carried 0
+[179212.203] turn 38 | 22nd Submarine Division (Submarine I) | player 1 America | at 35,44 | attacks (odds 99) at 32,48 (near Kuala Lumpur)
+[179212.203] turn 38 | 22nd Submarine Division (Submarine I) | player 1 America | at 33,47 | sank Merchant Ship of player 8 at 32,48 (attacking), own health 100 of 100
+[179213.281] turn 38 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179214.375] turn 38 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179214.875] turn 38 | Pégase (Submarine I) | player 9 Vichy France | at 17,61 | status: at sea in foreign waters, health 92 of 100
+[179214.875] turn 38 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179214.875] turn 38 | Pégase (Submarine I) | player 9 Vichy France | at 17,61 | new station off CALCUTTA, tile 19,63 (near CALCUTTA)
+[179215.281] turn 39 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179215.281] turn 39 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179215.281] turn 39 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179215.281] turn 39 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179215.281] turn 39 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179215.281] turn 39 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179215.281] turn 39 | Komet (Hilfskreuzer) | player 0 Japan | at 72,31 | status: at sea in foreign waters, health 90 of 100
+[179215.281] turn 39 | Thor (Hilfskreuzer) | player 0 Japan | at 23,57 | status: at sea, health 100 of 100
+[179215.281] turn 39 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179215.281] turn 39 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 84,4 | status: at sea, health 100 of 100
+[179215.281] turn 39 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179215.281] turn 39 | count | player 0 Japan | raiders 11 | in port 0 | at sea 11 | carried 0
+[179217.313] turn 39 | Thor (Hilfskreuzer) | player 0 Japan | at 23,60 | laid mines in the waters of player 2: dropped 1 armed 1, tile now 1
+[179217.313] turn 39 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 84,4 | attacks (odds 99) at 72,3 (near Melbourne)
+[179217.328] turn 39 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 73,3 | sank Merchant Ship of player 2 at 72,3 (attacking), own health 100 of 100
+[179220.266] turn 39 | 22nd Submarine Division (Submarine I) | player 1 America | at 33,46 | status: at sea in foreign waters, health 100 of 100
+[179220.266] turn 39 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | status: in port Akyab, health 77 of 100
+[179220.266] turn 39 | count | player 1 America | raiders 2 | in port 1 | at sea 1 | carried 0
+[179220.703] turn 39 | 22nd Submarine Division (Submarine I) | player 1 America | at 33,46 | attacks (odds 99) at 39,53 (near Saigon)
+[179220.703] turn 39 | 22nd Submarine Division (Submarine I) | player 1 America | at 38,52 | sank Merchant Ship of player 0 at 39,53 (attacking), own health 100 of 100
+[179220.844] turn 39 | 202nd Submarine Division (Submarine I) | player 1 America | at 22,62 | new station off Hanoi, tile 37,60 (near Hainan)
+[179221.563] turn 39 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179223.172] turn 39 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179223.766] turn 39 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179223.766] turn 39 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179224.172] turn 40 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179224.172] turn 40 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179224.172] turn 40 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179224.172] turn 40 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179224.172] turn 40 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179224.172] turn 40 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179224.172] turn 40 | Komet (Hilfskreuzer) | player 0 Japan | at 72,31 | status: at sea in foreign waters, health 93 of 100
+[179224.172] turn 40 | Thor (Hilfskreuzer) | player 0 Japan | at 23,60 | status: at sea in foreign waters, health 90 of 100
+[179224.172] turn 40 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179224.172] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 70,2 | status: at sea in foreign waters, health 100 of 100
+[179224.172] turn 40 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179224.172] turn 40 | count | player 0 Japan | raiders 11 | in port 0 | at sea 11 | carried 0
+[179225.281] turn 40 | Thor (Hilfskreuzer) | player 0 Japan | at 23,60 | new station off Port Blair, tile 24,53 (near Port Blair)
+[179225.281] turn 40 | Komet (Hilfskreuzer) | player 0 Japan | at 72,31 | new station off Rockhampton, tile 79,20 (near Rockhampton)
+[179225.281] turn 40 | Komet (Hilfskreuzer) | player 0 Japan | at 79,20 | laid mines in the waters of player 2: dropped 1 armed 0, tile now 0
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 70,2 | sails to pillage at 71,1 (near Melbourne)
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 71,1 | pillages at 71,1 (near Melbourne)
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 71,1 | pillaged Whaling Boats of player 2, gold 4
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 71,1 | sails to pillage at 72,3 (near Melbourne)
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | pillages at 72,3 (near Melbourne)
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | pillaged Fishing Boats of player 2, gold 8
+[179225.297] turn 40 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | new station off Melbourne, tile 72,3 (near Melbourne)
+[179225.297] turn 40 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | new station off Bangalore, tile 5,51 (near Bangalore)
+[179229.422] turn 40 | 22nd Submarine Division (Submarine I) | player 1 America | at 43,48 | status: at sea in foreign waters, health 100 of 100
+[179229.422] turn 40 | 202nd Submarine Division (Submarine I) | player 1 America | at 27,48 | status: at sea in foreign waters, health 100 of 100
+[179229.422] turn 40 | count | player 1 America | raiders 2 | in port 0 | at sea 2 | carried 0
+[179231.250] turn 40 | 22nd Submarine Division (Submarine I) | player 1 America | at 43,48 | new station off Kudat, tile 43,47 (near Kudat)
+[179231.250] turn 40 | 22nd Submarine Division (Submarine I) | player 1 America | at 43,47 | new station off Palembang, tile 31,38 (near Palembang)
+[179231.797] turn 40 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179233.063] turn 40 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179233.563] turn 40 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | status: at sea in foreign waters, health 92 of 100
+[179233.563] turn 40 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179233.578] turn 40 | Pégase (Submarine I) | player 9 Vichy France | at 19,63 | attacks (odds 99) at 10,55 (near Madras)
+[179233.578] turn 40 | Pégase (Submarine I) | player 9 Vichy France | at 11,56 | sank Merchant Ship of player 2 at 10,55 (attacking), own health 70 of 100
+[179233.578] turn 40 | Pégase (Submarine I) | player 9 Vichy France | at 10,54 | pillaged Fishing Boats of player 2, gold 3
+[179233.828] turn 41 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | status: at sea in foreign waters, health 92 of 100
+[179233.828] turn 41 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179233.828] turn 41 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179233.828] turn 41 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179233.828] turn 41 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | status: at sea in foreign waters, health 93 of 100
+[179233.828] turn 41 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179233.828] turn 41 | Komet (Hilfskreuzer) | player 0 Japan | at 79,20 | status: at sea in foreign waters, health 86 of 100
+[179233.828] turn 41 | Thor (Hilfskreuzer) | player 0 Japan | at 24,53 | status: at sea in foreign waters, health 90 of 100
+[179233.828] turn 41 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179233.828] turn 41 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | status: at sea in foreign waters, health 100 of 100
+[179233.828] turn 41 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179233.828] turn 41 | count | player 0 Japan | raiders 11 | in port 0 | at sea 11 | carried 0
+[179235.406] turn 41 | Komet (Hilfskreuzer) | player 0 Japan | at 79,20 | laid mines in the waters of player 2: dropped 1 armed 1, tile now 1
+[179235.406] turn 41 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 10,57 | new station off Visakhapatnam, tile 14,58 (near Visakhapatnam)
+[179235.406] turn 41 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 5,51 | new station off Madras, tile 11,55 (near Madras)
+[179238.031] turn 41 | 22nd Submarine Division (Submarine I) | player 1 America | at 34,37 | status: at sea in foreign waters, health 100 of 100
+[179238.031] turn 41 | 202nd Submarine Division (Submarine I) | player 1 America | at 35,49 | status: at sea, health 100 of 100
+[179238.031] turn 41 | count | player 1 America | raiders 2 | in port 0 | at sea 2 | carried 0
+[179238.359] turn 41 | 202nd Submarine Division (Submarine I) | player 1 America | at 37,60 | sails to pillage at 36,62 (near Hanoi)
+[179238.359] turn 41 | 202nd Submarine Division (Submarine I) | player 1 America | at 36,62 | pillages at 36,62 (near Hanoi)
+[179238.359] turn 41 | 202nd Submarine Division (Submarine I) | player 1 America | at 36,62 | pillaged Fishing Boats of player 9, gold 6
+[179239.219] turn 41 | count | player 2 Commonwealth | raiders 1 | in port 0 | at sea 1 | carried 0
+[179239.391] turn 41 | Submarine I | player 2 Commonwealth | at 31,38 | new station off Palembang, tile 33,42 (near SINGAPORE)
+[179239.906] turn 41 | count | player 5 USSR | raiders 8 | in port 8 | at sea 0 | carried 0
+[179240.219] turn 41 | Pégase (Submarine I) | player 9 Vichy France | at 13,53 | status: at sea, health 70 of 100
+[179240.219] turn 41 | count | player 9 Vichy France | raiders 1 | in port 0 | at sea 1 | carried 0
+[179240.219] turn 41 | Pégase (Submarine I) | player 9 Vichy France | at 13,53 | attacks (odds 99) at 10,55 (near Madras)
+[179240.219] turn 41 | Pégase (Submarine I) | player 9 Vichy France | at 11,54 | sank Merchant Ship of player 2 at 10,55 (attacking), own health 48 of 100
+[179240.438] turn 42 | 18 Sensuikantai (Submarine I) | player 0 Japan | at 11,55 | status: at sea in foreign waters, health 92 of 100
+[179240.438] turn 42 | 19 Sensuikantai (Submarine I) | player 0 Japan | at 2,57 | status: at sea in foreign waters, health 100 of 100
+[179240.438] turn 42 | 30 Sensuikantai (Submarine I) | player 0 Japan | at 43,9 | status: at sea in foreign waters, health 100 of 100
+[179240.438] turn 42 | 13 Sensuikantai (Submarine I) | player 0 Japan | at 9,50 | status: at sea in foreign waters, health 100 of 100
+[179240.438] turn 42 | 9 Sensuikantai (Submarine I) | player 0 Japan | at 14,58 | status: at sea in foreign waters, health 93 of 100
+[179240.438] turn 42 | 6 Sensuikantai (Submarine I) | player 0 Japan | at 19,63 | status: at sea in foreign waters, health 64 of 100
+[179240.438] turn 42 | Komet (Hilfskreuzer) | player 0 Japan | at 79,20 | status: at sea in foreign waters, health 76 of 100
+[179240.438] turn 42 | Thor (Hilfskreuzer) | player 0 Japan | at 24,53 | status: at sea in foreign waters, health 90 of 100
+[179240.438] turn 42 | 3 Sensuikantai (Submarine I) | player 0 Japan | at 79,10 | status: at sea in foreign waters, health 86 of 100
+[179240.438] turn 42 | 20 Sensuikantai (Submarine I) | player 0 Japan | at 72,3 | status: at sea in foreign waters, health 100 of 100
+[179240.438] turn 42 | 8 Sensuikantai (Submarine I) | player 0 Japan | at 99,3 | status: at sea in foreign waters, health 97 of 100
+[179240.438] turn 42 | count | player 0 Japan | raiders 11 | in port 0 | at sea 11 | carried 0
