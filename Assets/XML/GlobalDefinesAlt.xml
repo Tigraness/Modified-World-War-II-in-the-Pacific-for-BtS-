@@ -341,6 +341,11 @@
 		<DefineName>WW2_MINE_DUD_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 35): every mine-laying mission, by plane or ship, costs this percent of the unit's full health (supply and wear); a unit needs more health than that to lay mines. An intercepted plane pays in combat instead. -->
+	<Define>
+		<DefineName>WW2_MINE_LAY_HEALTH_COST</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>WW2_MINES_HEAVY_BOMBER</DefineName>
 		<iDefineIntVal>5</iDefineIntVal>

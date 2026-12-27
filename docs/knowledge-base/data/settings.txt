@@ -166,6 +166,9 @@ WW2_RADAR_RANGE = 1
 
 # WWII in the Pacific+ (Tigranes, build 14): Aerial Mining. Dud chance in percent per mine, mines dropped per mission by plane type, and damage (of 100 hit points) to a ship entering or starting its turn in an enemy minefield. Merchant ships sink (build 30: unless lucky, WW2_MINE_MERCHANT_LUCK).
 WW2_MINE_DUD_CHANCE = 20
+
+# WWII in the Pacific+ (Tigranes, build 35): every mine-laying mission, by plane or ship, costs this percent of the unit's full health (supply and wear); a unit needs more health than that to lay mines. An intercepted plane pays in combat instead.
+WW2_MINE_LAY_HEALTH_COST = 10
 WW2_MINES_HEAVY_BOMBER = 5
 WW2_MINES_BOMBER = 3
 WW2_MINES_TORPEDO_BOMBER = 2

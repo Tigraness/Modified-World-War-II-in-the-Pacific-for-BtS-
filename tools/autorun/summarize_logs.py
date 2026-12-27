@@ -37,7 +37,7 @@ RE_FIELD = re.compile(r"([a-z]+) (-?\d+)")
 ECONOMY_STEP = 10           # turns between rows of the economy trend tables
 ECONOMY_TREND = ("0", "1")  # nations that get a trend table: Japan and the United States
 RE_AIRRAID_LOOSE = re.compile(r"turn\s+(\d+)\s+player\s+(\d+)\s+(hangar|port)\s+raid(?:.*?\bon\s+(.+?)\s+\()?(?:.*?:\s+(intercepted|no target|destroyed|sunk|damaged|miss)\b)?", re.I)
-RE_MINE = re.compile(r'turn (\d+) (lay|sweep|hit|lucky) player (\d+) (\S+): (\S+) "(.*?)" at (-?\d+),(-?\d+) waters (.+?) \| (.*)$')  # build 30
+RE_MINE = re.compile(r'turn (\d+) (lay|sweep|hit|lucky|cost) player (\d+) (\S+): (\S+) "(.*?)" at (-?\d+),(-?\d+) waters (.+?) \| (.*)$')  # build 30
 # build 30: "[ts] turn 45 | Komet (Hilfskreuzer) | player 0 Japan | at 12,57 | sank ..." and the per-turn count lines
 RE_RAIDER = re.compile(r"turn (\d+) \| (.*?) \| player (\d+) (.*?) \| at (-?\d+,-?\d+) \| (.*)$")
 RE_RAIDER_COUNT = re.compile(r"turn (\d+) \| count \| player (\d+) .*?\| raiders (\d+) \| in port (\d+) \| at sea (\d+) \| carried (\d+)")
@@ -839,6 +839,9 @@ def main():
                 f = re.search(r"removed (\d+)", rest)
                 s["sweeps"] += 1
                 s["mines swept"] += int(f.group(1)) if f else 0
+            elif act == "cost":   # build 35 (Tigran 27 Dec 2026): each mine-laying mission costs 10% health
+                f = re.search(r"health cost (\d+)", rest)
+                s["health lost laying mines"] += int(f.group(1)) if f else 0
             elif act == "lucky":   # build 30 (Tigran 21 Dec 2026): a Work Boat slipped through unharmed
                 s["lucky passages"] += 1
             elif act == "hit":
@@ -866,7 +869,7 @@ def main():
             w("- %d lines not read." % unread)
         order = ("lay missions by aircraft", "lay missions by ship", "lay intercepted", "mines dropped", "mines armed",
                  "mines added", "sweeps", "mines swept", "hits taken", "damage taken", "ships sunk by mines", "lucky passages",
-                 "hits inflicted", "damage inflicted", "ships sunk with mines", "fleets left a minefield", "destroyers sent to sweep")
+                 "hits inflicted", "damage inflicted", "ships sunk with mines", "health lost laying mines", "fleets left a minefield", "destroyers sent to sweep")
         for p_ in sorted(stat, key=lambda k: int(k) if k.isdigit() else 99):
             s = stat[p_]
             name_ = who(p_) if p_ not in teams else "%s (%s; mines of any of them)" % (p_, ", ".join(who(m) for m in teams[p_]))

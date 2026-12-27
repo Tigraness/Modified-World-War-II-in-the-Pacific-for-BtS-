@@ -16079,8 +16079,23 @@ static TerrainTypes getWW2CoastTerrain()
 	return eCoast;
 }
 
+// Build 35 (Tigran, 27 Dec 2026: "it bothers me that our current mine design allows for unlimited mine laying with no
+// limits or price to pay except Transports ending their turn. Lets automatically reduce health by 10% (which signifies
+// supply among other things) for mine laying planes or vessels across the board"): every mission that lays mines costs
+// the plane or ship WW2_MINE_LAY_HEALTH_COST percent of its full health (10), and a unit needs more health than that to
+// lay, so laying never kills it. An intercepted plane pays in combat instead. O(1).
+int CvUnit::getWW2MineLayHealthCost() const
+{
+	int iPercent = std::max(0, std::min(100, getWW2Define("WW2_MINE_LAY_HEALTH_COST", 10)));
+	return (maxHitPoints() * iPercent) / 100;
+}
+
 bool CvUnit::canWW2LayMines(const CvPlot* pPlot) const
 {
+	if (currHitPoints() <= getWW2MineLayHealthCost())
+	{
+		return false;
+	}
 	if (getDomainType() == DOMAIN_SEA)
 	{
 		// build 30: no tech needed; nothing aboard (a Hilfskreuzer with a civilian cannot lay)
@@ -16206,6 +16221,16 @@ bool CvUnit::layWW2Mines(int iX, int iY)
 				szBuffer = gDLL->getText("TXT_KEY_WW2_MINES_LAID_ENEMY");
 				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
+		}
+	}
+
+	// build 35: the mission's price in supply and wear, 10% of full health, for planes and ships alike
+	{
+		int iCost = getWW2MineLayHealthCost();
+		if (iCost > 0)
+		{
+			changeDamage(std::min(iCost, std::max(0, currHitPoints() - 1)), NO_PLAYER);
+			logWW2Mines(getWW2MineLogHead("cost", this, plot()), CvString::format("health cost %d | health now %d of %d", iCost, currHitPoints(), maxHitPoints()));
 		}
 	}
 
