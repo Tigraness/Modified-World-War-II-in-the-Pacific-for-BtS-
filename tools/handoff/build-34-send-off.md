@@ -144,7 +144,7 @@ What the 26 Dec game says about them (autorun-db build-34): Japan held no New Gu
 Horn Island pile (12 units T120 to 51 T163) came after that, so the Commonwealth ferry would have waited then; it works while
 Japan holds Port Moresby, Lae, Wewak or Hollandia (T22-96 in that game). A Transport carries 1 unit, a Liberty ship 2: the
 Saipan ferry adds 2 units a round trip (the 3 forward shuttles already ran Pearl - Saipan with 2 each), and Saipan itself was
-over its crowd capacity late (15/10 on T163). PENDING (asked Tigran): add Rabaul (78,38, Japanese to the end) as the next
+over its crowd capacity late (15/10 on T163). DONE later (0e59835): Rabaul (78,38, Japanese to the end) is the next
 New Guinea campaign target, so the ferry and the army have somewhere to go after New Guinea is clear.
 Rules as before: warn of anything taxing or loop-prone, one fix per commit, push, "Close Civ4 and pull build-34", links in reports.
 Later on 27 Dec, same thread:
@@ -153,8 +153,10 @@ Later on 27 Dec, same thread:
 - 26b2f98 Forbidden Palace (1) and Imperial Palace (2) give Great Leader points instead of Great Spy points (XML).
 - 76d74e0 Bora Bora radar is on the map from turn 1 (fa043a7); feature line names Operation Bobcat.
 - 26df214 console P.ww2TestCaveFire(x=68, y=67): Tunnel Complex + Fukkaku + US Liberty ship with 2 Marines '45 next to the city.
-- NOT DONE, asked Tigran: "give all 45 marines same withdrawal chance as Zippo". The Zippo has 0% withdrawal, and
-  CvUnit::withdrawalProbability gives 0 to any land unit attacking from a water tile, so it would change nothing as asked.
+- Then his answers ("Yes to Rabaul and make 20% withdrawal chance to Zippos and all 45 marines"):
+  0e59835 Rabaul = WW2_AI_GUINEA_CITY_5 (island, no CW city: base NULL, FrontTroops counts around Port Moresby, TF front score
+  only while it is the target, 2 NULL guards in the campaign move); next commit: 20% withdrawal for Zippo + Marine '45 class,
+  also from ships (isWW2WithdrawsFromShip). DLL sha1 cfa7026a5a9913ef9d00249bafa50310bc6ce15a.
 
 ## Check first in the game
 0. America Sues for Peace: in Worldbuilder give Japan's side the 17 victory cities other than Sydney, Pearl Harbor and San Francisco before T70 and leave America 5 or fewer carriers and battleships, then end turn as America (or P.why()); try both choices (the coup: anarchy, MacArthur in San Francisco, the two hidden buildings).
