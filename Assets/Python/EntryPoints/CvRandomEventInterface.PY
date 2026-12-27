@@ -8744,6 +8744,42 @@ def applyMagic(argsList):
 			unit.setReconPlot(gc.getMap().plot(loopUnit.getX(),loopUnit.getY()))
 		(loopUnit, iter) = gc.getPlayer(0).nextUnit(iter, false)
 
+	# Build 34 (Tigran, 27 Dec 2026: "relocate one extra Flak from mainland usa the moment magic fires to Midway")
+	ww2MagicFlakToMidway(player)
+
+
+def ww2MagicFlakToMidway(player):
+	'''Build 34: when Magic fires, one American Flak from a city on the continental US (San Francisco's landmass) goes to Midway
+	(107,70), if America still holds it. Taken from the city with the most Flak, and only where another Flak stays behind; with no
+	such spare battery nothing moves (logged). In the Dec 26 game Magic fired on T27 and Japan took Midway on T38 with no Flak there.
+	Cost: one pass over America's units, once a game.'''
+	pMidway = gc.getMap().plot(107, 70)
+	if not pMidway.isCity() or pMidway.getPlotCity().getOwner() != player.getID():
+		print("PY:WW2 Magic: Midway is not American, no Flak sent")
+		return
+	iFlak = gc.getInfoTypeForString("UNITCLASS_FLAK")
+	iMainland = gc.getMap().plot(158, 80).getArea()
+	dCities = {} # city plot -> its Flak units
+	(pUnit, iIter) = player.firstUnit(False)
+	while pUnit:
+		pPlot = pUnit.plot()
+		if pUnit.getUnitClassType() == iFlak and pPlot.isCity() and pPlot.getArea() == iMainland and not pUnit.isCargo():
+			dCities.setdefault((pPlot.getX(), pPlot.getY()), []).append(pUnit)
+		(pUnit, iIter) = player.nextUnit(iIter, False)
+	lBest = None
+	for lUnits in dCities.values():
+		if len(lUnits) >= 2 and (lBest is None or len(lUnits) > len(lBest)):
+			lBest = lUnits
+	if lBest is None:
+		print("PY:WW2 Magic: no spare Flak on the continental US (no city with 2 or more), none sent to Midway")
+		return
+	pUnit = lBest[0]
+	szFrom = pUnit.plot().getPlotCity().getName()
+	pUnit.setXY(107, 70, False, True, False)
+	pUnit.finishMoves()
+	CyInterface().addMessage(player.getID(), True, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_MAGIC_FLAK", (szFrom, )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_UNIT_TEXT")), 107, 70, True, True)
+	print("PY:WW2 Magic: a Flak from %s goes to Midway (107,70)" % szFrom)
+
 
 def getHelpMagic1(argsList):
 	iEvent = argsList[0]

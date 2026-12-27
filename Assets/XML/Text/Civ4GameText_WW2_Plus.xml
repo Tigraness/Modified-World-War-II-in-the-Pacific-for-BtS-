@@ -1676,6 +1676,10 @@
 		<English>Reports of his death were greatly exaggerated: General MacArthur walks into %s1 and takes command. He said he would return. He never said from where.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_MAGIC_FLAK</Tag>
+		<English>Magic says Midway is the target: a Flak battery is rushed there from %s1.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CAESAR_REGIME</Tag>
 		<English>Caesar Regime</English>
 	</TEXT>
