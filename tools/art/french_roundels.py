@@ -1,5 +1,6 @@
-"""Gives the Char B1 bis the round French flag of the Panhard 178B, in the very shape it has there, in place of
-the rectangular flag: on both sides of its turret, none on the nose. The ARL 44's flag is painted by arl44.py.
+"""Gives the Char B1 bis the round French flag of the Panhard 178B, exactly as the game shows it there and at the same size
+on the map (panhard_flag_left.png, made by panhard_flag.py), in place of the rectangular flag: on both sides of its turret,
+none on the nose. The ARL 44's flag is added by arl44.py.
 Reads the 1939 mod's 256 x 256 texture and doubles it, so that the small flag stays sharp.
 usage: python tools/art/french_roundels.py "<1939 mod>/Assets/Art/units" """
 import os, sys
@@ -14,21 +15,9 @@ X0, X1, Y0, Y1 = 40, 57, 176, 189              # the old flag with its blurred e
 # Where the flags go: a plate's corners in model units, the same corners in texels, flag centre in texels, radius in model
 # units. The turret plate is the slanted one in front, as on the Panhard; both sides share its texels, mirrored.
 PLATES = [([(-19.5, -34.7, 56.0), (-9.6, -54.4, 56.0), (-6.3, -49.9, 71.2), (-13.2, -33.1, 76.1)],
-           [(180.0, 46.8), (214.4, 46.8), (206.6, 20.2), (177.1, 11.7)], (194.0, 31.5), 6.2)]
-RED, WHITE, BLUE = (188, 35, 33), (232, 226, 214), (32, 60, 135)
-# The Panhard's flag is a round disc, but its white and blue are whole texels of panhard178.dds, which lie askew on the
-# turret. These are those texels, and how the disc's left flag, seen face on, maps to them (radius 4.06 model units).
-TEXELS = ['...ww...',
-          '.wwwwww.',
-          'wwwwwwww',
-          'wwwwwwww',
-          'wwbbbbww',
-          'wwbbbbww',
-          'wwwbbwww',
-          'wwwwwwww',
-          '..wwwww.']
-TX, TY = 192, 108                                       # texture position of the first texel above
-AX, AY, AR = (1.143, -.765, 196.11), (.763, 1.14, 112.78), 4.06
+           [(180.0, 46.8), (214.4, 46.8), (206.6, 20.2), (177.1, 11.7)], (194.0, 31.5), 4.06 * .46 / .480)]              # the Panhard's radius, corrected for the two fScales
+FLAG = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panhard_flag_left.png'))).astype(float)
+EDGE = 1.02                                            # the picture reaches this far, in disc radii
 
 def flag(img, corners, texels, centre, radius):
     "Paints the flag on one plate, upright and round as seen straight on."
@@ -39,16 +28,12 @@ def flag(img, corners, texels, centre, radius):
     M = np.linalg.lstsq(np.c_[T, np.ones(len(T))], np.c_[P @ side, P @ up], rcond=None)[0][:2]   # texels to plate
     n = 8; g = (np.arange(512 * n) + .5) / (2 * n)      # 8 x 8 samples per texel
     dx, dy = g[None, :] - centre[0], g[:, None] - centre[1]
-    right, high = ((dx * M[0, k] + dy * M[1, k]) * AR / radius for k in (0, 1))
-    tx = np.floor(AX[0] * right + AX[1] * high + AX[2] - TX).astype(int)
-    ty = np.floor(AY[0] * right + AY[1] * high + AY[2] - TY).astype(int)
-    disc = np.hypot(right, high) <= AR
-    grid = np.pad(np.array([list(r) for r in TEXELS]), 1, constant_values='.')
-    kind = np.where(disc, grid[(ty + 1).clip(0, 10), (tx + 1).clip(0, 9)], ' ')
-    out = img * (1 - disc.reshape(512, n, 512, n).mean((1, 3)))[..., None]
-    for k, c in (('.', RED), ('w', WHITE), ('b', BLUE)):
-        out += (kind == k).reshape(512, n, 512, n).mean((1, 3))[..., None] * np.array(c)
-    return out
+    right, high = ((dx * M[0, k] + dy * M[1, k]) / radius for k in (0, 1))
+    N = len(FLAG)                                       # this plate is the right one; mirrored, so that the left one reads true
+    x, y = (((v / EDGE + 1) / 2 * N).astype(int).clip(0, N - 1) for v in (-right, -high))
+    a = np.where(np.hypot(right, high) <= 1, FLAG[y, x, 3] / 255, 0)[..., None]
+    mean = lambda v: v.reshape(512, n, 512, n, -1).mean((1, 3))
+    return img * (1 - mean(a)) + mean(FLAG[y, x, :3] * a)
 
 im = Image.open(os.path.join(SRC, 'char_b1', 'charbis.dds')).convert('RGBA'); assert im.size == (256, 256)
 a = np.asarray(im).copy(); src = a.copy()

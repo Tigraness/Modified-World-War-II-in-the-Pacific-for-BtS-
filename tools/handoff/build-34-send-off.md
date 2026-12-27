@@ -78,7 +78,8 @@ Evening patches (Tigran's message of 26 Dec 17:04 UTC):
 - Build 34 patches: French Medium and Heavy Tank (Tigran's override): UNIT_CHAR_B1 (34 str, 1 move) and UNIT_ARL_44 (42, 1 move),
   1939 mod Char B1 bis model for the first, fScale 0.480; our own ARL 44 model for the second (tools/art/arl44.py, 6 mesh pieces), fScale 0.46, the generic Tiger's KFM. It replaced the Char 2C (Tigran, 26 Dec), which was the Char B1 bis model repainted.
   Preview: /mnt/project-files/art/french-heavy-tank/arl44-preview.png. Check in game: art, size, animations.
-  Their rectangular flag is now the Panhard's round one, in its uneven shape, on both turret sides and not on the nose (Tigran, 26 Dec; textures doubled to 512 by tools/art/french_roundels.py).
+  Seen in the game by Tigran on 26 Dec ("things look ok"); then a slit of ground behind the ARL 44's front track was closed and both flags were made exact copies of the Panhard's (not seen in the game yet). A cottage's roof can still poke through a tank's deck, as with any big unit.
+  Their rectangular flag is now the Panhard's round one, on both turret sides and not on the nose (Tigran, 26 Dec; textures doubled to 512 by tools/art/french_roundels.py).
 autorun-db: 000cf21 and 657ca2e (map tables after the Barracks and New Caledonia edits). No build 34 game exists yet.
 
 ## Victory movie (done: build-34 d0a56fb, .bik made with /Bink1Old; not yet seen in the game)

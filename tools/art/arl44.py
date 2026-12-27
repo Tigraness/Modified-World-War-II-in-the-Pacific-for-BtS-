@@ -14,9 +14,9 @@ import ddswrite
 NIF, OUT = sys.argv[1:3]
 SIZE, SCALE, BACK = 512, 27.0, 9.0                       # texture size; metres to game units; hull moved back, turret over its bone
 MAXV = 2400                                              # most vertices in one mesh piece (see split_panhard.py)
-MATS = ['paint', 'track', 'dark', 'steel', 'glass', 'louvre', 'rubber']
+MATS = ['paint', 'track', 'dark', 'steel', 'glass', 'louvre', 'rubber', 'flag']
 PAINT = {'paint': (84, 90, 54), 'track': (86, 66, 52), 'dark': (24, 24, 20), 'steel': (62, 62, 54), 'glass': (196, 196, 180),
-         'louvre': (42, 45, 32), 'rubber': (46, 45, 42)}
+         'louvre': (42, 45, 32), 'rubber': (46, 45, 42), 'flag': (176, 34, 34)}
 HULL, TURRET, GUN = 0, 1, 2
 
 # ---- modelling, in metres: x to the tank's left, front at -y, ground at z = 0 ----
@@ -83,7 +83,7 @@ for k in range(LINKS):                                   # one link: plate with 
     for x, q in ((IN, .75), (IN + .07, 1), (OUTX - .07, 1), (OUTX, .75)):
         R.append([(x, *(m + d * u * (q if v > 0 else 1) + o * v * (q if v > 0 else 1))) for u, v in prof])
     loft(R, mat='track', kind='link')
-slab([(-3.10, 1.62), (-3.14, 1.25), (-1.75, .12), (2.35, .12), (3.05, .55), (3.1, 1.2), (2.6, 1.66), (.8, 1.86), (-2.8, 1.88)], 1.12, 1.24, mat='dark', kind='side')   # hull wall behind the wheels
+slab([tuple(q) for q in P], 1.12, 1.24, mat='dark', kind='side')                                            # hull wall behind the wheels, right up to the track
 skirt = [(-2.98, 1.74), (-3.00, 1.10), (-1.25, .30), (2.20, .30), (2.08, 1.60), (1.35, 1.72), (-.6, 1.80)]
 loft([[(x, y, z) for y, z in skirt] for x in (1.14, 1.66)] + [[(1.70, y + .03 * np.sign(-.4 - y), z + .03 * np.sign(1. - z)) for y, z in skirt]], kind='side')
 for c, r in (((-2.86, 1.44), .43), ((2.86, .98), .55)):  # idler and sprocket: rim, dish, hub
@@ -114,6 +114,16 @@ for s in (1, -1):
 bar((-.72, 2.06, 2.56), (.72, 2.06, 2.56), .03, mat='steel', bone=TURRET); box((0, 1.93, 2.56), (.70, .10, .28), bone=TURRET)
 bar((-.72, 1.45, 2.80), (-.72, 1.45, 3.75), .022, mat='dark', bone=TURRET)                                 # aerial
 
+# the Panhard's round flag, as a thin plate of its own on each side, the same size on the map as there
+FLAGR = 4.06 / SCALE; corner = [np.array(q) for q in (mid[2], mid[3], roof[2])]
+fn = np.cross(corner[1] - corner[0], corner[2] - corner[0]); fn /= np.linalg.norm(fn); fn *= np.sign(fn[0])
+fup = np.array([0, 0, 1.]) - fn * fn[2]; fup /= np.linalg.norm(fup)
+FLAGC = corner[0] + fn * .02 + np.array([0, .30, 0]) + fup * .185
+for s in (1, -1):
+    m, (nn, uu) = np.array([s, 1, 1]), (fn * (s, 1, 1), fup * (s, 1, 1)); ri = np.cross(uu, nn)
+    ring = [ri * np.cos(a) * FLAGR + uu * np.sin(a) * FLAGR for a in np.arange(20) * np.pi / 10]
+    loft([[FLAGC * m - nn * .04 + q for q in ring], [FLAGC * m + q for q in ring]], caps=(False, True), mat='flag', bone=TURRET, kind='flag')
+
 # gun: boxy mantlet, long barrel with its collar, two-chamber muzzle brake
 def sq(y, w, z0, z1, c): return [(x, y, z) for x, z in ((-w + c, z0), (w - c, z0), (w, z0 + c), (w, z1 - c), (w - c, z1), (-w + c, z1), (-w, z1 - c), (-w, z0 + c))]
 loft([sq(-1.20, .52, 2.18, 2.78, .10), sq(-1.55, .52, 2.18, 2.78, .10), sq(-1.72, .40, 2.27, 2.68, .11)], bone=GUN)
@@ -121,7 +131,7 @@ Z = 2.47; tube(1, [((0, y, Z), r) for y, r in ((-1.66, .25), (-1.80, .235), (-1.
 for y in (-6.40, -6.62, -6.84): tube(1, [((0, y + .05, Z), .15), ((0, y - .05, Z), .15)], 10, bone=GUN)
 tube(1, [((0, -6.34, Z), .085), ((0, -6.86, Z), .085)], 6, mat='dark', bone=GUN)
 for z in (-.12, .12): box((0, -6.62, Z + z), (.10, .5, .045), bone=GUN)
-tube(1, [((0, -6.885, Z), .15), ((0, -6.90, Z), .13), ((0, -6.89, Z), .08), ((0, -6.80, Z), .07)], 10, mat='dark', bone=GUN)
+tube(1, [((0, -6.88, Z), .10), ((0, -6.90, Z), .095)], 10, mat='dark', bone=GUN)
 
 # ---- normals: smooth within 40 degrees, hard beyond ----
 def shade(v, t):
@@ -156,7 +166,9 @@ off = np.cumsum([0] + [len(p[0]) for p in prot])
 Va = np.vstack([p[0] for p in prot]); Na = np.vstack([p[1] for p in prot]); Ta = np.vstack([p[2] + o for p, o in zip(prot, off)])
 Ma = np.concatenate([np.full(len(p[2]), p[3]) for p in prot]); Pa = np.concatenate([np.full(len(p[2]), i) for i, p in enumerate(prot)])
 
-atl = xatlas.Atlas(); atl.add_mesh(Va.astype(np.float32), Ta.astype(np.uint32), Na.astype(np.float32))
+Vx = Va.copy(); fl = np.isin(np.searchsorted(off, np.arange(len(Va)), 'right') - 1, [i for i, p in enumerate(prot) if p[3] == MATS.index('flag')])
+Vx[fl] *= 3.                                             # the flags get three times the texels
+atl = xatlas.Atlas(); atl.add_mesh(Vx.astype(np.float32), Ta.astype(np.uint32), Na.astype(np.float32))
 po = xatlas.PackOptions(); po.resolution = SIZE; po.padding = 2; po.create_image = False
 atl.generate(pack_options=po); vm, T2, UV = atl[0]; T2 = T2.astype(int)
 print('atlas', atl.width, atl.height, 'charts', atl.chart_count, 'pages', atl.atlas_count, 'use', round(atl.utilization, 2)); assert atl.atlas_count == 1
@@ -176,7 +188,7 @@ o0, F0 = frame(v0)
 for i, v, kind, t in inst:
     vs = np.flatnonzero(vpart == i); re = -np.ones(len(vm), int); re[vs] = np.arange(len(vs)); T = re[T2[tpart == i]]; V, NO = SV[vs], SN[vs]
     if kind == 'link': o, F = frame(v); V, NO = (V - o0) @ F0.T @ F + o, NO @ F0.T @ F
-    for fl in ((False,) if kind == 'one' else (False, True)): emit(V, NO, UV[vs], T, prot[i][4], prot[i][3], fl)
+    for fl in ((False, True) if kind in ('side', 'link') else (False,)): emit(V, NO, UV[vs], T, prot[i][4], prot[i][3], fl)
 FV, FN, FU, FT, FB, FM = np.vstack(FV), np.vstack(FN), np.vstack(FU), np.vstack(FT), np.concatenate(FB), np.concatenate(FM)
 print(len(FV), 'vertices', len(FT), 'triangles', FV.min(0).round(1), FV.max(0).round(1))
 
@@ -243,18 +255,13 @@ out = np.sign((place(v0)[2] - place(v0)[1]) @ F0[2]) * o1[:, 2]; k = np.clip((ou
 shadow[trk] = (.45 + .75 * k)[trk]
 c *= shadow[:, None]
 
-# the Panhard's round flag, in its uneven shape, on both turret sides (texels and mapping from french_roundels.py)
-TEXELS = ['...ww...', '.wwwwww.', 'wwwwwwww', 'wwwwwwww', 'wwbbbbww', 'wwbbbbww', 'wwwbbwww', 'wwwwwwww', '..wwwww.']
-AX, AY, AR = (1.143, -.765, 4.11), (.763, 1.14, 4.78), 4.06
-COL = {'.': (188, 35, 33), 'w': (232, 226, 214), 'b': (32, 60, 135)}
-grid = np.pad(np.array([list(q) for q in TEXELS]), 1, constant_values='.')
-FC, FR = np.array([0, -.36 * SCALE + BACK, 2.49 * SCALE]), 5.4                                 # centre and radius in game units
-turret = np.isin(prt[on], [i for i, p in enumerate(prot) if p[4] == TURRET]) & main & (np.abs(X) > .78) & (np.abs(Pn[:, 0]) > .7)
-right, high = -(Pp[:, 1] - FC[1]) * AR / FR, (Pp[:, 2] - FC[2]) * AR / FR; disc = turret & (np.hypot(right, high) <= AR)
-tx = np.floor(AX[0] * right + AX[1] * high + AX[2]).astype(int); ty = np.floor(AY[0] * right + AY[1] * high + AY[2]).astype(int)
-sym = grid[(ty + 1).clip(0, 10), (tx + 1).clip(0, 9)]
-for q, v in COL.items(): c[disc & (sym == q)] = np.array(v) * .95
-print('flag texels', disc.sum())
+# the flags: the Panhard's, as the game shows it (panhard_flag.py)
+for s in (1, -1):
+    pic = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panhard_flag_%s.png' % ('left' if s > 0 else 'right')))).astype(float)
+    nn, uu = fn * (s, 1, 1), fup * (s, 1, 1); q = (Pp - place(FLAGC * (s, 1, 1))) / SCALE / FLAGR
+    here = (Pm == MATS.index('flag')) & (Pp[:, 0] * s > 0); g = np.stack([q @ np.cross(uu, nn), -(q @ uu)], 1)[here]
+    g /= np.maximum(np.linalg.norm(g, axis=1) / .97, 1)[:, None]                               # the rim takes the colour just inside it
+    ix = ((g / 1.02 + 1) / 2 * len(pic)).astype(int); c[here] = pic[ix[:, 1], ix[:, 0], :3]; print('flag texels', here.sum())
 
 img = np.zeros((SIZE, SIZE, 3)); img[on] = c; have = on.copy()
 for _ in range(6):                                                                             # bleed past the seams
