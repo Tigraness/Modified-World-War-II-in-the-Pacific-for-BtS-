@@ -91,6 +91,11 @@ Ulithi + tier (Tigran 19:36Z "Find why, add a tier"): AI_ww2TaskForceLand used c
   (never true) -> plain move now. getWW2TargetTier; WW2_AI_LISTED_TARGET_PERCENT 60. Surprise one-shot 20%, Pedia help added.
   Also open: America's transport planner left 2 troops + 7 artillery at Guadalcanal for Ulithi T41-T116 with 0 loaded transports.
 
+Hand-off 27 Dec 19:55Z (thread past ~200K tokens): nothing waits on a decision. Waiting on Tigran to pull and test:
+  opening raids (Force Z at sea 35,44, Genzan Kate), choice-2 play-as-any-nation (crash fixed: STANDARD_HANDICAP read
+  with getDefineINT), Surprise 20%, Ulithi landing fix, second target tier. Model: /mnt/project-files/.task-notes/
+  cmsg_01HPj9rH6c5RHrz4wC52Jp3nJWvsyDt7g33TX4GeZX9aQS/strike-model.py (add Bunker -50% for ships in Singapore).
+
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
    accept the offer). An Allied win seen from Japan: the same with the Pacific War+ movie.
