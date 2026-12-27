@@ -15274,8 +15274,18 @@ int CvUnit::getWW2DefenseRaidCut(const CvPlot* pTargetPlot) const
 		return 0;
 	}
 	int iCut = (airBombCurrRate() * std::max(0, 100 - pCity->getBuildingBombardDefense())) / 100; // as in airBomb1
-	iCut = std::min(iCut, GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage());
-	if (iCut <= 0 || iCut * pCity->getTotalDefense(false) < GC.getMAX_CITY_DEFENSE_DAMAGE())
+	int iMax = GC.getMAX_CITY_DEFENSE_DAMAGE();
+	iCut = std::min(iCut, iMax - pCity->getDefenseDamage());
+	if (iCut <= 0)
+	{
+		return 0;
+	}
+	// the city's defense after the raid, as CvCity::getDefenseModifier counts it: the Fortifications part never falls below
+	// its floor (WW2_BUILDING_DEFENSE_FLOOR_PERCENT), so at the floor a raid takes nothing off and the planes do other work
+	int iLeft = std::max(0, iMax - (pCity->getDefenseDamage() + iCut));
+	int iBuilding = std::max(pCity->getBuildingDefenseFloor(), (pCity->getBuildingDefense() * iLeft) / iMax);
+	int iAfter = std::max(iBuilding, (pCity->getNaturalDefense() * iLeft) / iMax) + (GET_PLAYER(pCity->getOwnerINLINE()).getCityDefenseModifier() * iLeft) / iMax;
+	if (iAfter >= pCity->getDefenseModifier(false))
 	{
 		return 0;
 	}
