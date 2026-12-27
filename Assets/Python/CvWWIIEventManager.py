@@ -487,6 +487,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					unit.finishMoves()
 			gc.getMap().plot(31, 45).getPlotCity().changeDefenseDamage(100) # Kuala Lumpur
 			gc.getMap().plot(34, 43).getPlotCity().changeDefenseDamage(100) # Singapore's defenses outflanked by land
+			# build 35 (Tigran, 27 Dec 2026, AI Japan only): the 8th Australian Division starts the war in Singapore, where it was
+			# in 1941-42 (it fought in Johor and went into captivity at Singapore). It held Kuala Lumpur on a hill in the 27 Dec
+			# game, so Kuala Lumpur never fell and the Singapore siege never started. Once per game, one tile.
+			pKL = gc.getMap().plot(31, 45)
+			for unit in [pKL.getUnit(j) for j in range(pKL.getNumUnits())]:
+				if unit.isNone(): continue
+				if unit.getOwner() == 2 and unit.getNameKey() == "8th Australian Division" and gc.getMap().plot(34, 43).isCity() and gc.getMap().plot(34, 43).getOwner() == 2:
+					unit.setXY(34, 43, false, true, true)
+					CvUtil.pyPrint("WW2 turn 22: the 8th Australian Division moves from Kuala Lumpur to Singapore")
 
 			# invasion of Hong Kong
 			pPlot = CyMap().plot(43, 64)
