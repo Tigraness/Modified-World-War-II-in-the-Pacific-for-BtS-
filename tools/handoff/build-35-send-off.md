@@ -130,6 +130,10 @@ when he asks, together with the bombing fix):
   x,y". WW2_Doolittle.log must exist. MIDWAY's odds: Japan took it in 4 of 5 games before; if it now falls too
   rarely, first set WW2_AI_US_GUARD_TRANSPORTS to 1 or raise WW2_AI_US_GUARD_SAIL_TURN.
 
+Cloud DLL build 27 Dec 21:25Z (thread "Build 35 patches"): 53770b4, sha1 edc3efab700af59b9f048cd8fb9a3c87b71a6757, 0 errors,
+  0 warnings. Holds the Airbomb Defenses, Midway guard and Doolittle changes above (they are no longer source only), plus
+  9638289: getWW2DefenseRaidCut now counts the Fortifications floor, so raids stop once they would take nothing off. Untested.
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
