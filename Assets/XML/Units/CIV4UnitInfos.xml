@@ -20527,7 +20527,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_RUSSIAN_WW2_CARRIER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_NAVAL_AIR_STATION</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
