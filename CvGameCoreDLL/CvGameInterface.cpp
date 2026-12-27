@@ -1081,6 +1081,22 @@ void CvGame::selectedCitiesGameNetMessage(int eMessage, int iData2, int iData3, 
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 34): does any unit of the selection have a range bombard that could do something?
+static bool ww2SelectionHasRangedBombardTarget(CvSelectionGroup* pGroup)
+{
+	CLLNode<IDInfo>* pNode = (pGroup != NULL) ? pGroup->headUnitNode() : NULL;
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->hasWW2RangedBombardTarget())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible, bool bUseCache) const
 {
 	PROFILE_FUNC();
@@ -1181,7 +1197,13 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible, bool
 
 				if (gDLL->getInterfaceIFace()->canDoInterfaceMode(((InterfaceModeTypes)GC.getActionInfo(iAction).getInterfaceModeType()), pSelectedInterfaceList))
 				{
-					return true;
+					// WWII in the Pacific+ (Tigranes, build 34): the range bombard button shows, grayed out, while no selected
+					// unit has a tile in range where its bombard could do anything (CvUnit::hasWW2RangedBombardTarget)
+					if (bTestVisible || GC.getActionInfo(iAction).getInterfaceModeType() != INTERFACEMODE_BOMBARD
+						|| !isOption(GAMEOPTION_DCM_RANGE_BOMBARD) || ww2SelectionHasRangedBombardTarget(pSelectedInterfaceList))
+					{
+						return true;
+					}
 				}
 			}
 		}

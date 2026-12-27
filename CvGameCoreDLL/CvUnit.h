@@ -846,6 +846,8 @@ public:
 	bool canRBombard(const CvPlot* pPlot) const;
 	bool canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const;
 	CvPlot* getSingleRangedBombardTarget() const; // WWII in the Pacific+: smart bombard button
+	bool isWW2RangedBombardOfUse(const CvPlot* pTargetPlot) const;	// WW2 build 34: could this bombard do anything at all?
+	bool hasWW2RangedBombardTarget() const;	// WW2 build 34: a target in range where it could (the button is grayed out without one)
 	bool bombardRanged(int iX, int iY, bool sAttack = false);
 	// RevolutionDCM - ranged bombard
 	bool isRbombardable(int iMinStack);

@@ -17084,7 +17084,100 @@ bool CvUnit::canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const
 			}
 		}
 	}
-	return true;
+	// WWII in the Pacific+ (Tigranes, build 34): no bombard that cannot do anything, even with every roll in its favour
+	return isWW2RangedBombardOfUse(pTargetPlot);
+}
+
+// WWII in the Pacific+ (Tigranes, build 34; Tigran, 27 Dec 2026: "range bombard button must get grayed out and inactive if
+// bombardement cannot possibly achieve anything even with 100% luck, meaning no further damage is possible in given
+// situation"). True if a range bombard of this tile (bombardRanged) could change anything with every roll at its best:
+// - a city whose defense can still be lowered (CvCity::isBombardable: above its Fortifications floor);
+// - the defender it would hit (the same getBestDefender call) can take more damage: the best damage roll,
+//   bombardRate - 1 scaled by the firing unit's health, under the same caps (capWW2BombardDamage: the 75% floor, the
+//   Fukkaku floor, kills only when open to fire; ships have no floor);
+// - its collateral damage could still hurt another unit there, under the same limits as collateralCombat;
+// - with no defenders on a tile without a city: the improvement (canBombardAtRanged already checked that one stands).
+// The AI uses canBombardAtRanged too, so it skips these bombards the same way. Cost: one getBestDefender and one pass
+// over the tile's units, only for a tile that passed the checks above.
+bool CvUnit::isWW2RangedBombardOfUse(const CvPlot* pTargetPlot) const
+{
+	CvCity* pCity = pTargetPlot->getPlotCity();
+	if (pCity != NULL && pCity->isBombardable(this))
+	{
+		return true;
+	}
+	if (pTargetPlot->getNumVisibleEnemyDefenders(this) <= GC.getDefineINT("RB_MIN_DEFENDERS"))
+	{
+		return (pCity == NULL); // an improvement, which bombardRanged may destroy
+	}
+	CvUnit* pDefender = pTargetPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+	if (pDefender == NULL)
+	{
+		return false;
+	}
+	int iBestRoll = ww2HealthScaled(std::max(0, bombardRate() - 1));
+	if (iBestRoll > 0 && capWW2BombardDamageImpl(pDefender, pDefender->getDamage() + iBestRoll, this, false) > pDefender->getDamage())
+	{
+		return true;
+	}
+	// collateral damage, as in collateralCombat (with the bombardment's health scaling)
+	int iCollateralStrength = ww2HealthScaled(baseCombatStr() * collateralDamage() / 100);
+	if (iCollateralStrength <= 0 || collateralDamageMaxUnits() <= 0 || pTargetPlot->getNumVisibleEnemyDefenders(this) < 2)
+	{
+		return false;
+	}
+	CLLNode<IDInfo>* pNode = pTargetPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pTargetPlot->nextUnitNode(pNode);
+		if (pLoopUnit == NULL || pLoopUnit == pDefender || (pLoopUnit->isWW2CounterBattery() && isWW2FieldArtillery())
+			|| !isEnemy(pLoopUnit->getTeam(), pTargetPlot) || pLoopUnit->isInvisible(getTeam(), false) || !pLoopUnit->canDefend())
+		{
+			continue;
+		}
+		if (NO_UNITCOMBAT != getUnitCombatType() && pLoopUnit->getUnitInfo().getUnitCombatCollateralImmune(getUnitCombatType()))
+		{
+			continue;
+		}
+		if (pLoopUnit->getCollateralDamageProtection() >= 100)
+		{
+			continue;
+		}
+		int iTheirStrength = pLoopUnit->baseCombatStr();
+		int iStrengthFactor = ((iCollateralStrength + iTheirStrength + 1) / 2);
+		int iMaxDamage = std::min(collateralDamageLimit(), (collateralDamageLimit() * (iCollateralStrength + iStrengthFactor)) / std::max(1, iTheirStrength + iStrengthFactor));
+		if (capWW2BombardDamageImpl(pLoopUnit, std::max(pLoopUnit->getDamage(), iMaxDamage), this, false) > pLoopUnit->getDamage())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 34): is there a tile in range that a range bombard could do something to? The
+// bombard button is grayed out without one (CvGame::canHandleAction). Stops at the first such tile; at most 24 tiles
+// (range 2), each with the cheap checks of canBombardAtRanged first.
+bool CvUnit::hasWW2RangedBombardTarget() const
+{
+	if (!canRBombard(plot()))
+	{
+		return false;
+	}
+	int iRange = getDCMBombRange();
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && pLoopPlot != plot() && pLoopPlot->isVisible(getTeam(), false)
+				&& canBombardAtRanged(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // RevolutionDCM - significant changes to this function
