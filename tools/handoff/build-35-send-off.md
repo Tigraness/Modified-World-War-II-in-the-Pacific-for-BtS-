@@ -47,7 +47,9 @@ After batch 2 (Tigran's pick "Every 3 turns", 27 Dec 09:41Z):
 - CvPlayerAI::AI_doDiplo, bWW2StrictMaster: AI Japan Annoyed or worse with a vassal skips the surplus-resource and tech
   gifts to it; the vassal resource request (BUTTONPOPUP_VASSAL_GRANT_TRIBUTE for a human, a direct deal for an AI) then
   sets CONTACT_DEMAND_TRIBUTE to 3 and waits for it to reach 0. Whether Japan starts Annoyed with Siam or Vichy France
-  was not checked: the change only acts once it is.
+  was not checked: the change only acts once it is. Then (his yes, 09:54Z): WW2Vichy.annoyJapanWithVassals, called from
+  onGameStart, sets Japan's attitude toward 8 and 9 to -6 through AI_changeAttitudeExtra (bounded steps). PythonDbg.log line
+  "Japan's attitude toward player N set at the start". Peace and shared-war bonuses may lift her to Cautious later.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
