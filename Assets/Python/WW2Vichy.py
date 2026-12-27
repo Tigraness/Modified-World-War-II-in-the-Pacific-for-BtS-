@@ -117,6 +117,34 @@ def onUnitBuilt(pUnit):
 	if pUnit.getUnitClassType() == gc.getInfoTypeForString("UNITCLASS_FLAK"):
 		pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
 
+def annoyJapanWithVassals():
+	'''build 35 (Tigran, 27 Dec 2026: "yes start her annoyed with both"): at the start of a new game Japan's attitude toward
+	Siam and toward Vichy France is set to the middle of Annoyed (value -6: Annoyed runs from -3 to -9, Furious from -10),
+	through the scenario's extra attitude, so the strict master of build 35 (CvPlayerAI::AI_doDiplo: no gifts, a resource
+	request at most every 3 turns) acts from the first turn. Only the start is set: the usual reasons can move her later.
+	Cost: at most about 50 attitude reads per vassal, once a game; every loop has a fixed limit.'''
+	pJapan = gc.getPlayer(JAPAN)
+	if not pJapan.isAlive():
+		return
+	iAnnoyed = int(AttitudeTypes.ATTITUDE_ANNOYED)
+	iCautious = int(AttitudeTypes.ATTITUDE_CAUTIOUS)
+	for iVassal in (SIAM, VICHY):
+		pVassal = gc.getPlayer(iVassal)
+		if not pVassal.isAlive() or not gc.getTeam(pVassal.getTeam()).isVassal(pJapan.getTeam()):
+			continue
+		iBefore = int(pJapan.AI_getAttitude(iVassal))
+		iSteps = 0
+		# up to the top of Cautious (value -2), then down to the top of Annoyed (-3), then 3 more down (-6)
+		while int(pJapan.AI_getAttitude(iVassal)) < iCautious and iSteps < 25:
+			pJapan.AI_changeAttitudeExtra(iVassal, 1)
+			iSteps += 1
+		while int(pJapan.AI_getAttitude(iVassal)) > iAnnoyed and iSteps < 50:
+			pJapan.AI_changeAttitudeExtra(iVassal, -1)
+			iSteps += 1
+		if int(pJapan.AI_getAttitude(iVassal)) == iAnnoyed:
+			pJapan.AI_changeAttitudeExtra(iVassal, -3)
+		CvUtil.pyPrint("WW2: Japan's attitude toward player %d set at the start: %d -> %d (extra attitude %d)" % (iVassal, iBefore, int(pJapan.AI_getAttitude(iVassal)), pJapan.AI_getAttitudeExtra(iVassal)))
+
 def nameSubmarine():
 	'At the start of the game: the map file has only plain letters, so the submarine Pegase in Saigon gets its accent here.'
 	if not isHere():

@@ -316,6 +316,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# build 32: the accent in the name of the French submarine in Saigon
 		WW2Vichy.nameSubmarine()
+		# build 35 (Tigran): Japan starts Annoyed with Siam and Vichy France, so the strict master acts from the start
+		WW2Vichy.annoyJapanWithVassals()
 
 		# set nations to permanent peace or war
 		for iPlayerLoop1 in range(gc.getMAX_PLAYERS()):
