@@ -227,10 +227,6 @@
 					<UnitClassType>UNITCLASS_HEAVY_BOMBER</UnitClassType>
 					<UnitType>UNIT_B29</UnitType>
 				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_CARRIER</UnitClassType>
-					<UnitType>UNIT_CARRIER</UnitType>
-				</Unit>
 			<Unit>
 					<UnitClassType>UNITCLASS_GROUND_ATTACK</UnitClassType>
 					<UnitType>NONE</UnitType>
