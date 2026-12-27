@@ -22,3 +22,5 @@ Fixes come in batches from his "Build 35 ideas" Doc.
   DLL f2885b5e (7f05b20). Untested.
 - New games start Japan Annoyed (-6) with Siam and Vichy France (Python, WW2Vichy.annoyJapanWithVassals).
 - Hover help: why an air strike or range bombard can do nothing on a tile (DLL 6626c775).
+- 0328d69: no air combat limit. Any plane can strike any unit to death, ships included, where it is open to planes;
+  fighters still never roll the one-shot; Fort and Bunker-city troops stop at 25%, Fukkaku at 75%. DLL 57dfe9f6 (9e875a6). Untested.
