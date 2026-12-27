@@ -25333,6 +25333,21 @@ static void ww2MidgetLog(const char* szWhat, const CvUnit* pUnit, const CvPlot* 
 	gDLL->logMsg("WW2_Midget.log", szLine);
 }
 
+// build 35 (bug): a ship's worth to a midget. It was 1 + the production cost, but ships nobody can build (every
+// Battleship I class: the US battleships at Pearl Harbor, Queen Elizabeth, Kongo) cost -1 and so were worth 0, below any
+// cruiser: in every logged autorun of builds 30-34 both AI midgets struck the heavy cruisers at 126,62 on turn 22 and
+// never Pearl Harbor itself. Such a ship now counts as 40 per point of strength (a Battleship I, 50: 2000, between a
+// Cruiser II, 1200, and a Battleship II, 2200). Cost: one lookup per ship looked at.
+static int ww2MidgetShipValue(const CvUnit* pShip)
+{
+	int iCost = pShip->getUnitInfo().getProductionCost();
+	if (iCost <= 0)
+	{
+		iCost = 40 * pShip->getUnitInfo().getCombat();
+	}
+	return 1 + std::max(0, iCost);
+}
+
 // the best ship a midget at pCenter could strike on a tile next to it (a battleship or carrier first: production cost)
 static CvPlot* ww2MidgetTarget(const CvUnit* pMidget, const CvPlot* pCenter, int* piValue)
 {
@@ -25350,7 +25365,7 @@ static CvPlot* ww2MidgetTarget(const CvUnit* pMidget, const CvPlot* pCenter, int
 		{
 			continue;
 		}
-		int iValue = 1 + pDefender->getUnitInfo().getProductionCost();
+		int iValue = ww2MidgetShipValue(pDefender); // build 35: unbuildable battleships count too
 		if (iValue > iBest)
 		{
 			iBest = iValue;
@@ -25485,7 +25500,7 @@ bool CvUnitAI::AI_ww2MidgetCarrierRaid()
 				continue;
 			}
 			int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
-			int iValue = (1 + pDefender->getUnitInfo().getProductionCost()) * 10 / (1 + iDist);
+			int iValue = ww2MidgetShipValue(pDefender) * 10 / (1 + iDist); // build 35: unbuildable battleships count too
 			if (iValue > iBestValue)
 			{
 				iBestValue = iValue;
