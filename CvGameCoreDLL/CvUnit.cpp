@@ -4456,6 +4456,27 @@ bool CvUnit::isWW2ShipAwayFromPort(const CvPlot* pPlot) const
 	return (pCity == NULL || isEnemy(pCity->getTeam(), pPlot));
 }
 
+// Build 35 (Tigran, 27 Dec 2026: "remove free march promotion from German transports but instead make them exeption from
+// healing in port only rule we have for the rest of the ships. they can heal according to vanila game rules anywhere with
+// different rate (Nazis had supply ships not represented in game)"): the Hilfskreuzer (UNIT_GERMAN_TRANSPORT) heals at sea
+// at the stock rates (neutral or enemy waters). O(1): one cached type lookup.
+bool CvUnit::isWW2HealsAtSea() const
+{
+	static UnitTypes eHilfskreuzer = NO_UNIT;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eHilfskreuzer = (UnitTypes)GC.getInfoTypeForString("UNIT_GERMAN_TRANSPORT", true);
+		bLookedUp = true;
+	}
+	return (eHilfskreuzer != NO_UNIT && getUnitType() == eHilfskreuzer);
+}
+
+bool CvUnit::isWW2ShipBarredFromHealing(const CvPlot* pPlot) const
+{
+	return (isWW2ShipAwayFromPort(pPlot) && !isWW2HealsAtSea());
+}
+
 // Build 33 (Tigran, 24 Dec 2026: "That 43rd group was parked on jungle fort for many turns now but health doesn't decay
 // much"): true for a plane on a tile with malaria (jungle) and no city. The Fort's 12% healing hid the 10% it loses a turn.
 bool CvUnit::isWW2PlaneInSickBase(const CvPlot* pPlot) const
@@ -4521,7 +4542,8 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 
 	// WW2 build 30 (Tigran, 20 Dec: "ships are not supposed to heal anywhere except friendly port"): a ship heals
 	// nothing at sea, friendly waters included; a Medic aboard another ship (Shinano) adds only in port too.
-	if (isWW2ShipAwayFromPort(pPlot))
+	// Build 35: not the Hilfskreuzer, which heals at sea at the stock rates.
+	if (isWW2ShipBarredFromHealing(pPlot))
 	{
 		return 0;
 	}
@@ -8174,8 +8196,8 @@ void CvUnit::promote(PromotionTypes ePromotion, int iLeaderUnitId)
 	if (!GC.getPromotionInfo(ePromotion).isLeader())
 	{
 		changeLevel(1);
-		// WW2 build 30: a promotion heals half the damage, but not a ship away from port
-		if (!isWW2ShipAwayFromPort(plot()))
+		// WW2 build 30: a promotion heals half the damage, but not a ship away from port (build 35: the Hilfskreuzer may)
+		if (!isWW2ShipBarredFromHealing(plot()))
 		{
 			changeDamage(-(getDamage() / 2));
 		}

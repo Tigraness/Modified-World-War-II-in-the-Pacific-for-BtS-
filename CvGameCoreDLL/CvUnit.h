@@ -478,6 +478,8 @@ public:
 	bool isWW2KoHyoteki() const;
 	bool isWW2CargoShip() const;	// WW2 build 29: Transport, Liberty Ship or Merchant Ship
 	bool isWW2ShipAwayFromPort(const CvPlot* pPlot) const;	// WW2 build 30: ships heal only in port
+	bool isWW2HealsAtSea() const;	// WW2 build 35: the Hilfskreuzer is exempt from the port-only healing rule
+	bool isWW2ShipBarredFromHealing(const CvPlot* pPlot) const;	// WW2 build 35: away from port and not exempt
 	int getWW2MineLayHealthCost() const;	// WW2 build 35: hit points a mine-laying mission costs (10% of full health)
 	bool isWW2PlaneInSickBase(const CvPlot* pPlot) const;	// WW2 build 33: planes do not heal in a jungle Fort
 	void applyWW2LandingPenalty(const CvPlot* pLandingPlot);	// WW2 build 30: Gaius's landing rule

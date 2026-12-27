@@ -169,7 +169,7 @@ void CvSelectionGroup::doTurn()
 			if (pLoopUnit->isHurt())
 			{
 				bHurt = true;
-				if (pLoopUnit->isWW2ShipAwayFromPort(pLoopUnit->plot()) || pLoopUnit->isWW2PlaneInSickBase(pLoopUnit->plot()))
+				if (pLoopUnit->isWW2ShipBarredFromHealing(pLoopUnit->plot()) || pLoopUnit->isWW2PlaneInSickBase(pLoopUnit->plot()))
 				{
 					bWW2CannotHeal = true;
 				}

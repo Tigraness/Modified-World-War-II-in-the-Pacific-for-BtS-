@@ -22829,7 +22829,16 @@ void CvUnitAI::AI_ww2RaiderMove()
 	CvPlot* pHere = plot();
 	bool bInPort = (pHere->isCity() && pHere->getTeam() == getTeam());
 
-	// 1. repairs: in port until nearly whole (more than 10% damage), at sea once badly hurt
+	// 1. repairs: in port until nearly whole (more than 10% damage), at sea once badly hurt.
+	// Build 35: a Hilfskreuzer heals at sea (isWW2HealsAtSea), so a badly hurt one stops and heals where it is when no
+	// enemy can reach it within 2 tiles, and sails to port only when one can. Cost: one danger count of 25 tiles.
+	if (!bInPort && isWW2HealsAtSea() && getDamage() * 100 > maxHitPoints() * iRepairPercent && canHeal(pHere)
+		&& GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pHere, 2, false) == 0)
+	{
+		AI_ww2RaiderLog("heals at sea, at", pHere);
+		getGroup()->pushMission(MISSION_HEAL);
+		return;
+	}
 	if (AI_ww2ShipToPort(bInPort ? 10 : iRepairPercent, 12))
 	{
 		if (!bInPort) // repairing in port shows in the start-of-turn status lines
