@@ -3,7 +3,7 @@ bottom half = small patches for walls, tanks, trees and piers."""
 import os as _os
 REPO = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..'))
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageDraw
 import nas_geo as G
 
 def raster(P, shape):
@@ -33,7 +33,7 @@ PAL = dict(
     sand=hexc(205, 190, 152), wet=hexc(150, 140, 112), concrete=hexc(196, 191, 176), runway=hexc(168, 163, 150),
     road=hexc(176, 170, 155), canopy=hexc(46, 82, 44), canopy2=hexc(70, 108, 52),
     roof_white=hexc(214, 210, 196), roof_grey=hexc(150, 148, 140), roof_red=hexc(146, 82, 62), roof_dark=hexc(92, 88, 80),
-    shallow=hexc(94, 152, 160), ocean=hexc(47, 88, 116), fleck=hexc(90, 130, 158), tank=hexc(210, 210, 204), plane=hexc(96, 102, 110))
+    shallow=hexc(94, 152, 160), ocean=hexc(47, 88, 116), fleck=hexc(112, 150, 182), fleck_white=hexc(192, 212, 230), tank=hexc(210, 210, 204), plane=hexc(96, 102, 110))
 
 def paint(variant='A', S=2):
     V, T, K, UV = G.build()
@@ -172,8 +172,18 @@ def paint(variant='A', S=2):
     # the map's sea, sampled from Tigran's screenshot off Yokosuka (27 Dec 2026): median (47, 88, 116), light flecks
     # about (90, 130, 158); in his next screenshot the flat part of the rim drew as (28, 73, 108) beside sea of 22-47, 60-84, 101-121
     ocean = PAL['ocean'] * (1 + .06 * n(3, 20)[..., None])
-    fleck = np.clip((n(.9, 21) + .6 * n(.45, 22) - .16) * 5, 0, 1) * np.clip(n(6, 23) + .75, 0, 1)
-    ocean = ocean * (1 - fleck[..., None]) + PAL['fleck'] * fleck[..., None]
+    # the sea's light flecks (Tigran, 27 Dec 2026: "sprinkle that across the rim"): short dashes lying along the island,
+    # as on the map's water in his screenshots: 3 to 7 tiles-units long, 1 to 2 deep, light blue to near white,
+    # covering about a quarter of the rim
+    fl = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(fl); fr = np.random.RandomState(1945)
+    k = ppu / .64                                                     # texture pixels per world unit (art scale 0.64)
+    for _ in range(int(W * H / (k * k * 28))):
+        cx, cy = fr.uniform(0, W), fr.uniform(0, H); L = fr.uniform(3, 7) * k; h = fr.uniform(.9, 2.0) * k * .82
+        dr.ellipse([cx - L / 2, cy - h / 2, cx + L / 2, cy + h / 2], fill=int(fr.uniform(130, 255)))
+    fleck = np.asarray(fl.filter(ImageFilter.GaussianBlur(.5 * S)), float) / 255
+    tint = np.clip(.5 + 1.5 * n(2, 24), 0, 1)[..., None]               # some flecks nearly white, some pale blue
+    fc = PAL['fleck'] * (1 - tint) + PAL['fleck_white'] * tint
+    ocean = ocean * (1 - fleck[..., None]) + fc * fleck[..., None]
     # no lighter shallow band any more: in the game it showed as a pale ring round the island (Tigran, 27 Dec 2026)
     wc = ocean
     img[sea] = wc[sea] * light[sea][:, None]
