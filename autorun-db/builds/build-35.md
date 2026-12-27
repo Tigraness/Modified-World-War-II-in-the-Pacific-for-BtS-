@@ -52,3 +52,4 @@ Fixes come in batches from his "Build 35 ideas" Doc.
 - 6ca64ef: Run Autorun.cmd choice 2 starts a new game for Tigran to play as a nation he picks (0-8, not India), full screen, random seed; DLL setWW2HumanSeat (9eb4830). New Game icon now gets a random seed too. Untested.
 - dd7084d: human Japan Indochina Bettys/Sallys start with Surprise. Correction: AI Force Z raid uses 3 Bettys + 4 Sallys; model 62% at least one sunk, 21% both. 401e731/f6bb0dc: choice 2 crash fixed (STANDARD_HANDICAP read as text); ba1ad63 launcher no longer minimizes game.
 - 60c7179: Force Z starts at sea at 35,44; Genzan Naval Air Group is a Kate; AI opening raid = Air Strike on Force Z tile. Model 39% at least one sunk, 6% both (one-shot 10% at sea). DLL 4ae507c. Map data regenerated.
+- Surprise one-shot at sea 10->20% (his pick): Force Z model 64% at least one sunk, 21% both.
