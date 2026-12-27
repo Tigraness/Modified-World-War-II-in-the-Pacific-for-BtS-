@@ -32,7 +32,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late February 1942 (turn 27)
 - **USA: Magic: JN-25 is broken**: From this turn there is a 20 percent chance each turn that U.S. codebreakers crack the Japanese naval code; it is certain by Late May 1942 at the latest. The Great Spy Joseph Rochefort appears at Pearl Harbor (or San Francisco if Pearl Harbor is lost), every American carrier plane aboard a ship gains Surprise, and Rochefort spots the Japanese fleet carriers.
-- **Japan or USA: Quest: Midway**: The race for Midway begins. It is decided in Early September 1942, and only if there was a fight.
+- **Japan or USA: Quest: Midway**: The race for Midway begins. It is decided in Early September 1942, and only if there was a fight. A computer America sends its first task force from PEARL HARBOR to protect MIDWAY: the transports land troops there while the carriers and warships attack the Japanese fleet.
 - **USA and Britain: Internment**: Executive Order 9066. San Francisco and Sacramento (USA) and Vancouver and Adelaide (Britain), if still Allied, each get a POW Barracks for the camps at Tanforan, Walerga, Hastings Park and Loveday: 1 unhappy and 2 unhealthy faces, +1 hammers on worked forest and jungle.
 
 ### Early March 1942 (turn 28)

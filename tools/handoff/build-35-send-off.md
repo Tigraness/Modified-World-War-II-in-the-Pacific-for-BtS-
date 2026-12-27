@@ -113,6 +113,23 @@ when he asks):
 - After the DLL build, check WW2_StrikePlan.log: the "(NN% before)" figure must fall from raid to raid, then "flies an air
   strike" lines. WW2_JapanOpening.log T22: "Force Z strike: N Port Airbomb raids on 34,43".
 
+First US task force protects MIDWAY (Tigran 27 Dec 21:05Z; source only, DLL NOT rebuilt, NOT compiled: build it on his PC
+when he asks, together with the bombing fix):
+- WW2TF_FLAG_GUARD (128, saved) in CvWW2TaskForce.cpp: AI_ww2AddMidwayGuard, ww2DoMidwayGuard (state, once a turn),
+  ww2GuardShipMove (orders at sea), ww2GuardStrike (planes), ww2GuardKeeps (troops and fighters stay on Midway). Its target
+  is America's own city, its state at sea is "sailing", iBombardPlot is the tile where it waits. Once a game: met-strength
+  key -101 holds the turn it sailed. A save where America already has a task force does not get one.
+- Defines WW2_AI_US_GUARD_*: sail turn 31 (0 = off), until 40, 2 transports, range 10, 4 attacks a turn, odds 45.
+- Causes found in the five 27 Dec games: the first force formed at Wake for KWAJALEIN in games 1-4 and lost both transports
+  by turn 24; in game 5 it lay full in PEARL HARBOR (3 troops)
+  because a surrender city (GUADALCANAL since build 34) needs WW2_AI_TF_SURRENDER_TROOPS (6), more than its 2 transports carry,
+  until 20 turns have passed. OPEN: the normal GUADALCANAL force after MIDWAY can still wait like that.
+- Also fixed: a task force took the Doolittle carrier (ww2IsDoolittleShip), so the raid never flew in games 1-4.
+- After the DLL build, check WW2_TaskForce.log, America TF1: "new task force to protect MIDWAY" (T22-23), "SAILS to protect
+  MIDWAY" (T31 at the latest), "transports leave the fleet", "reached MIDWAY: N troops ashore", "at the enemy fleet at
+  x,y". WW2_Doolittle.log must exist. MIDWAY's odds: Japan took it in 4 of 5 games before; if it now falls too
+  rarely, first set WW2_AI_US_GUARD_TRANSPORTS to 1 or raise WW2_AI_US_GUARD_SAIL_TURN.
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,

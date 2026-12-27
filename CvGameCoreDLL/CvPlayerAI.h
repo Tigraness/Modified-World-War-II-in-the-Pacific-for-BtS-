@@ -29,6 +29,7 @@ enum WW2TaskForceStates
 #define WW2TF_FLAG_COLLECTING	16	// build 26: the Kido Butai sails from port to port to collect its fast transports (build 27: no longer set)
 #define WW2TF_FLAG_CRUISERS		32	// build 27: the Kido Butai has taken its cruisers at the rally
 #define WW2TF_FLAG_MIDWAY_OUT	64	// build 27: the Kido Butai has sailed for Midway (back in port means Midway is over)
+#define WW2TF_FLAG_GUARD		128	// build 35: the AI US's first task force, protects Midway (its target is its own city)
 
 struct CvWW2TaskForce
 {
@@ -251,6 +252,7 @@ public:
 	void AI_ww2OpeningStrikes();	// build 35: the raids and the Kido Butai's withdrawal, once
 	int AI_ww2KnownStrength(const CvPlot* pPlot) const;	// build 31: the defenders seen in a city now, else when last met; 0 unknown
 	void AI_ww2SetMetStrength(int iPlot, int iStrength);
+	void AI_ww2AddMidwayGuard(int iMidwayPlot, int iHubPlot);	// build 35: the AI US's first task force
 	int AI_ww2MetStrength(int iPlot) const;	// build 31: the stored number, 0 if none
 	void AI_ww2NotePortShips();	// build 31: remembers Japan's carriers and battleships seen in port
 	int AI_ww2KnownPortShips(const CvPlot* pPlot) const;	// build 31: how many are seen in that port now, else when last seen a few turns ago
