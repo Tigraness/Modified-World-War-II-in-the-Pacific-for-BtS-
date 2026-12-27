@@ -3113,6 +3113,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it
+		# build 34 fix: a save made before the fix can carry a stale victory-city count on the scoreboard; recount it on load
+		gc.getGame().updateScore(True)
 
 		# build 32 (23 Dec 2026, Tigran: "I am unable to move a single unit" in an autorun's last save): that save
 		# is made the moment the game is won, before the game asks "one more turn?". A won game takes no
@@ -3189,6 +3191,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			# Allies: America, Britain, Nationalist China, Netherlands, Russia, Communist China
 			if gc.getMap().plot(x[0],x[1]).getPlotCity().getOwner() in tAlliedSide:
 				iAlliedScore += 1
+
+		# Build 34 fix (Tigran's "Send fix 1", Dec 26 fanatics game): the scoreboard's victory-city count is the game's cached
+		# score, recomputed only when the game marks scores dirty. After the USSR took PEKING (the 20th city) mid-turn, the
+		# final save, made in this very step, still showed Japan 1. Recompute it now, before any win or save. Cost: 20 plot
+		# reads for each of the 10 nations (CvGameUtils.calculateScore), only when a victory city changes hands and once a turn
+		gc.getGame().updateScore(True)
 
 		# Build 32 (Tigran, 23 Dec 2026: "game can continue even after victory"): the first victory is the only one.
 		# CvGame::setWinner takes a second, different one, which would end a game that goes on after "one more turn"
