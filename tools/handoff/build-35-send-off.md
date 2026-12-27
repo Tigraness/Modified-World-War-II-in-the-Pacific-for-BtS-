@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 e603d94221130804fc73af62258f95e3f85e6438 (cloud, 0 errors, commit 77e8655).
+DLL in the build: sha1 f2885b5e523bc415b300f05672e4267b647a1862 (cloud, 0 errors, commit 7f05b20).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -42,6 +42,12 @@ Batch 2 (Tigran's go, 27 Dec 09:19Z; items from the Pearl Harbor plan task cmsg_
   carriers too); ask Tigran before touching it, it moves every air strike number.
 - The Pearl Harbor estimates of the planning task (1.73 battleships sunk) were made with Combat counted twice: real results
   will be a little lower for promoted planes.
+
+After batch 2 (Tigran's pick "Every 3 turns", 27 Dec 09:41Z):
+- CvPlayerAI::AI_doDiplo, bWW2StrictMaster: AI Japan Annoyed or worse with a vassal skips the surplus-resource and tech
+  gifts to it; the vassal resource request (BUTTONPOPUP_VASSAL_GRANT_TRIBUTE for a human, a direct deal for an AI) then
+  sets CONTACT_DEMAND_TRIBUTE to 3 and waits for it to reach 0. Whether Japan starts Annoyed with Siam or Vichy France
+  was not checked: the change only acts once it is.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
