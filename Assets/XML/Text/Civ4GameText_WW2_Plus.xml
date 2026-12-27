@@ -2810,4 +2810,52 @@
 		<Italian>The AAC.1 Toucan was the German Junkers Ju 52/3m built in France after the war, at first in the factory of the Ateliers Aeronautiques de Colombes. Slow, rugged and three-engined, it was the workhorse of the French Air Force in Indochina from 1945: it carried troops, supplies and paratroopers, and with bombs hung under it served as an improvised bomber. In the game it is France's Bomber II, a little stronger and with a longer reach.</Italian>
 		<Spanish>The AAC.1 Toucan was the German Junkers Ju 52/3m built in France after the war, at first in the factory of the Ateliers Aeronautiques de Colombes. Slow, rugged and three-engined, it was the workhorse of the French Air Force in Indochina from 1945: it carried troops, supplies and paratroopers, and with bombs hung under it served as an improvised bomber. In the game it is France's Bomber II, a little stronger and with a longer reach.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_STRIKE_BLOCKED</Tag>
+		<English>[COLOR_WARNING_TEXT]Nothing here can take more damage from this unit:[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Nothing here can take more damage from this unit:[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Nothing here can take more damage from this unit:[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Nothing here can take more damage from this unit:[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Nothing here can take more damage from this unit:[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_STRIKE_BLOCK_SHIP_LIMIT</Tag>
+		<English>[ICON_BULLET]%s1 cannot air strike a ship that is already below %d2%% health (its air combat limit).</English>
+		<French>[ICON_BULLET]%s1 cannot air strike a ship that is already below %d2%% health (its air combat limit).</French>
+		<German>[ICON_BULLET]%s1 cannot air strike a ship that is already below %d2%% health (its air combat limit).</German>
+		<Italian>[ICON_BULLET]%s1 cannot air strike a ship that is already below %d2%% health (its air combat limit).</Italian>
+		<Spanish>[ICON_BULLET]%s1 cannot air strike a ship that is already below %d2%% health (its air combat limit).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_STRIKE_BLOCK_LAND_LIMIT</Tag>
+		<English>[ICON_BULLET]%s1 cannot bring troops below %d2%% health (its air combat limit). Only broken units, under %d3%% health and outside cities and Forts, can be finished off.</English>
+		<French>[ICON_BULLET]%s1 cannot bring troops below %d2%% health (its air combat limit). Only broken units, under %d3%% health and outside cities and Forts, can be finished off.</French>
+		<German>[ICON_BULLET]%s1 cannot bring troops below %d2%% health (its air combat limit). Only broken units, under %d3%% health and outside cities and Forts, can be finished off.</German>
+		<Italian>[ICON_BULLET]%s1 cannot bring troops below %d2%% health (its air combat limit). Only broken units, under %d3%% health and outside cities and Forts, can be finished off.</Italian>
+		<Spanish>[ICON_BULLET]%s1 cannot bring troops below %d2%% health (its air combat limit). Only broken units, under %d3%% health and outside cities and Forts, can be finished off.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_STRIKE_BLOCK_FUKKAKU</Tag>
+		<English>[ICON_BULLET]Fukkaku positions keep %d1%% health against bombs and shells.</English>
+		<French>[ICON_BULLET]Fukkaku positions keep %d1%% health against bombs and shells.</French>
+		<German>[ICON_BULLET]Fukkaku positions keep %d1%% health against bombs and shells.</German>
+		<Italian>[ICON_BULLET]Fukkaku positions keep %d1%% health against bombs and shells.</Italian>
+		<Spanish>[ICON_BULLET]Fukkaku positions keep %d1%% health against bombs and shells.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_STRIKE_BLOCK_LAND_FLOOR</Tag>
+		<English>[ICON_BULLET]Bombs and shells cannot bring troops below %d1%% health. Only broken units, under %d2%% health and outside cities and Forts, can be killed.</English>
+		<French>[ICON_BULLET]Bombs and shells cannot bring troops below %d1%% health. Only broken units, under %d2%% health and outside cities and Forts, can be killed.</French>
+		<German>[ICON_BULLET]Bombs and shells cannot bring troops below %d1%% health. Only broken units, under %d2%% health and outside cities and Forts, can be killed.</German>
+		<Italian>[ICON_BULLET]Bombs and shells cannot bring troops below %d1%% health. Only broken units, under %d2%% health and outside cities and Forts, can be killed.</Italian>
+		<Spanish>[ICON_BULLET]Bombs and shells cannot bring troops below %d1%% health. Only broken units, under %d2%% health and outside cities and Forts, can be killed.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_STRIKE_BLOCK_CITY_FLOOR</Tag>
+		<English>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</English>
+		<French>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</French>
+		<German>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</German>
+		<Italian>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</Italian>
+		<Spanish>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</Spanish>
+	</TEXT>
 </Civ4GameText>

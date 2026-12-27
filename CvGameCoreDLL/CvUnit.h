@@ -848,6 +848,7 @@ public:
 	CvPlot* getSingleRangedBombardTarget() const; // WWII in the Pacific+: smart bombard button
 	bool isWW2RangedBombardOfUse(const CvPlot* pTargetPlot) const;	// WW2 build 34: could this bombard do anything at all?
 	bool hasWW2RangedBombardTarget() const;	// WW2 build 34: a target in range where it could (the button is grayed out without one)
+	int getWW2StrikeBlockReasons(const CvPlot* pPlot, bool bAir) const;	// WW2 build 35: why an air strike or range bombard of pPlot can do nothing (WW2_STRIKE_BLOCK_* bits, for the hover help)
 	bool bombardRanged(int iX, int iY, bool sAttack = false);
 	// RevolutionDCM - ranged bombard
 	bool isRbombardable(int iMinStack);
@@ -1032,5 +1033,11 @@ bool isWW2FukkakuUnit(UnitTypes eUnit);
 void logWW2Fukkaku(const CvUnit* pUnit, const char* szWhat);	// WW2 build 30: Logs/WW2_Fukkaku.log
 bool isWW2FukkakuAtFloor(const CvUnit* pUnit, const CvUnit* pAttacker = NULL);	// WW2 build 19; build 29: any land unit at the bombardment floor
 bool isWW2BombardKillable(const CvUnit* pVictim, const CvUnit* pAttacker);	// WW2 build 29: bombardment by pAttacker may kill it (broken, open to that fire)
+// WW2 build 35: CvUnit::getWW2StrikeBlockReasons
+#define WW2_STRIKE_BLOCK_SHIP_LIMIT	1	// a ship at or past the plane's air combat limit
+#define WW2_STRIKE_BLOCK_LAND_LIMIT	2	// troops at or past the plane's air combat limit, not broken in the open
+#define WW2_STRIKE_BLOCK_FUKKAKU	4	// a Fukkaku position at its floor
+#define WW2_STRIKE_BLOCK_LAND_FLOOR	8	// troops at the bombardment floor, not broken in the open
+#define WW2_STRIKE_BLOCK_CITY_FLOOR	16	// city defenses down to the Fortifications floor
 
 #endif

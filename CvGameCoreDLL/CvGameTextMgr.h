@@ -184,6 +184,7 @@ public:
 	DllExport void getPlotHelp(CvPlot* pMouseOverPlot, CvCity* pCity, CvPlot* pFlagPlot, bool bAlt, CvWStringBuffer& strHelp);
 	void getRebasePlotHelp(CvPlot* pPlot, CvWString& strHelp);
 	void getNukePlotHelp(CvPlot* pPlot, CvWString& strHelp);
+	void getWW2StrikeBlockHelp(CvPlot* pPlot, CvWString& strHelp, bool bAir);	// WW2 build 35
 	DllExport void getInterfaceCenterText(CvWString& strText);
 	DllExport void getTurnTimerText(CvWString& strText);
 	DllExport void getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols, std::vector<int>& aiMaxNumRows);

@@ -14232,6 +14232,17 @@ void CvGameTextMgr::getPlotHelp(CvPlot* pMouseOverPlot, CvCity* pCity, CvPlot* p
 				getNukePlotHelp(pMouseOverPlot, szTempBuffer);
 				break;
 
+			case INTERFACEMODE_AIRSTRIKE: // WW2 build 35: say why the strike cannot hit anything here
+				getWW2StrikeBlockHelp(pMouseOverPlot, szTempBuffer, true);
+				break;
+
+			case INTERFACEMODE_BOMBARD: // WW2 build 35: the same for a range bombard
+				if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_RANGE_BOMBARD))
+				{
+					getWW2StrikeBlockHelp(pMouseOverPlot, szTempBuffer, false);
+				}
+				break;
+
 			default:
 				break;
 			}
@@ -14240,6 +14251,60 @@ void CvGameTextMgr::getPlotHelp(CvPlot* pMouseOverPlot, CvCity* pCity, CvPlot* p
 			strHelp.assign(szTempBuffer);
 		}
 	}
+}
+
+// WW2 build 35: one line for each reason (CvUnit::getWW2StrikeBlockReasons) why the selected unit's air strike (bAir) or
+// range bombard can do nothing on pPlot. Shown under the mode's name in the lower left box; nothing when it can strike.
+static int ww2DefineOr(const char* szName, int iDefault)
+{
+	int iValue = GC.getDefineINT(szName);
+	return (iValue != 0) ? iValue : iDefault;
+}
+
+void CvGameTextMgr::getWW2StrikeBlockHelp(CvPlot* pPlot, CvWString& strHelp, bool bAir)
+{
+	CvUnit* pUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+	if (pPlot == NULL || pUnit == NULL)
+	{
+		return;
+	}
+	int iReasons = pUnit->getWW2StrikeBlockReasons(pPlot, bAir);
+	if (iReasons == 0)
+	{
+		return;
+	}
+	const int iKillHealth = std::max(0, std::min(100, ww2DefineOr("WW2_BOMBARD_KILL_HEALTH", 25)));
+	strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCKED");
+	if (iReasons & (WW2_STRIKE_BLOCK_SHIP_LIMIT | WW2_STRIKE_BLOCK_LAND_LIMIT))
+	{
+		int iHealth = std::max(0, 100 - pUnit->airCombatLimit());	// units have 100 hit points
+		if (iReasons & WW2_STRIKE_BLOCK_SHIP_LIMIT)
+		{
+			strHelp += NEWLINE;
+			strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_SHIP_LIMIT", pUnit->getNameKey(), iHealth);
+		}
+		if (iReasons & WW2_STRIKE_BLOCK_LAND_LIMIT)
+		{
+			strHelp += NEWLINE;
+			strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_LAND_LIMIT", pUnit->getNameKey(), iHealth, iKillHealth);
+		}
+	}
+	if (iReasons & WW2_STRIKE_BLOCK_FUKKAKU)
+	{
+		strHelp += NEWLINE;
+		strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_FUKKAKU", std::max(0, std::min(100, ww2DefineOr("WW2_FUKKAKU_MIN_HEALTH", 75))));
+	}
+	if (iReasons & WW2_STRIKE_BLOCK_LAND_FLOOR)
+	{
+		strHelp += NEWLINE;
+		strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_LAND_FLOOR", 100 - std::max(0, std::min(100, ww2DefineOr("WW2_BOMBARD_MAX_DAMAGE", 75))), iKillHealth);
+	}
+	if ((iReasons & WW2_STRIKE_BLOCK_CITY_FLOOR) && pPlot->getPlotCity() != NULL)
+	{
+		strHelp += NEWLINE;
+		strHelp += gDLL->getText("TXT_KEY_WW2_STRIKE_BLOCK_CITY_FLOOR", pPlot->getPlotCity()->getDefenseModifier(false));
+	}
+	strHelp += NEWLINE;
 }
 
 void CvGameTextMgr::getRebasePlotHelp(CvPlot* pPlot, CvWString& strHelp)

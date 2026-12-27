@@ -17163,6 +17163,61 @@ bool CvUnit::isWW2RangedBombardOfUse(const CvPlot* pTargetPlot) const
 	return false;
 }
 
+// WWII in the Pacific+ (Tigranes, build 35; Tigran, 27 Dec 2026: "Can we show that rule in the lower left box, so people
+// dont think airstrike mission is broken? Same for other cases"): why an air strike (bAir) or a range bombard of pPlot can
+// do nothing, as WW2_STRIKE_BLOCK_* bits, 0 when it can do something or the reason is another (range, sight). It asks the
+// same questions as the strike itself: canAirStrike and CvPlot::getBestDefender (the plane's air combat limit, the kill rule,
+// the Fukkaku and 75% floors) or isWW2RangedBombardOfUse and CvCity::isBombardable, so the text and the rule agree.
+// Cost: one pass over the tile's units, only while the mouse is over a tile in one of these two modes.
+int CvUnit::getWW2StrikeBlockReasons(const CvPlot* pPlot, bool bAir) const
+{
+	if (pPlot == NULL || pPlot == plot() || !pPlot->isVisible(getTeam(), false))
+	{
+		return 0;
+	}
+	int iReasons = 0;
+	if (bAir)
+	{
+		if (getDomainType() != DOMAIN_AIR || !canAirAttack() || plotDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) > airRange()
+			|| canAirStrike(pPlot))
+		{
+			return 0;
+		}
+	}
+	else
+	{
+		if (plotDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) > getDCMBombRange() || isWW2RangedBombardOfUse(pPlot))
+		{
+			return 0;
+		}
+		CvCity* pCity = pPlot->getPlotCity();
+		if (pCity != NULL && isEnemy(pCity->getTeam()) && !pCity->isBombardable(this) && pCity->getDefenseModifier(false) > 0)
+		{
+			iReasons |= WW2_STRIKE_BLOCK_CITY_FLOOR;
+		}
+	}
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit == NULL || pLoopUnit->isDead() || pLoopUnit->isCargo() || !isEnemy(pLoopUnit->getTeam(), pPlot)
+			|| pLoopUnit->isInvisible(getTeam(), false) || !pLoopUnit->canDefend())
+		{
+			continue;
+		}
+		if (bAir && pLoopUnit->getDamage() >= airCombatLimit() && !isWW2BombardKillable(pLoopUnit, this))
+		{
+			iReasons |= (pLoopUnit->getDomainType() == DOMAIN_SEA) ? WW2_STRIKE_BLOCK_SHIP_LIMIT : WW2_STRIKE_BLOCK_LAND_LIMIT;
+		}
+		else if (isWW2FukkakuAtFloor(pLoopUnit, this))
+		{
+			iReasons |= hasWW2Fukkaku(pLoopUnit) ? WW2_STRIKE_BLOCK_FUKKAKU : WW2_STRIKE_BLOCK_LAND_FLOOR;
+		}
+	}
+	return iReasons;
+}
+
 // WWII in the Pacific+ (Tigranes, build 34): is there a tile in range that a range bombard could do something to? The
 // bombard button is grayed out without one (CvGame::canHandleAction). Stops at the first such tile; at most 24 tiles
 // (range 2), each with the cheap checks of canBombardAtRanged first.
