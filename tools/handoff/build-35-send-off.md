@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 e26532716f5c496f6e5db501d9078728944ff2e5 (cloud, 0 errors, commit f6bb0dc).
+DLL in the build: sha1 5cdae2052c81930c11a2f6aaacd71592c181e99c (cloud, 0 errors, commit 4ae507c).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -83,6 +83,9 @@ Opening raids (Tigran 17:50Z; Force Z pick 18:12Z "1, Bettys and Sallys"): d7e01
 
 Play as any nation (Tigran 18:24Z): Run Autorun.cmd choice 2 -> Open-Save.ps1 -NewGame -Player N (seat=, seed=);
   onGameStart calls CyGame.setWW2HumanSeat (CvGame.cpp, before ww2BeginDiplomacy). India refused in the menu. Crashed twice in onGameStart: real cause getDefineSTRING("STANDARD_HANDICAP") = NULL (it is an INT define) -> getInfoTypeForString(NULL); fixed with getDefineINT. Seat data only at start, setActivePlayer(seat, False) on first onGameUpdate. Launcher console hidden + minimized game restored. Untested.
+
+Force Z at sea (Tigran 19:21Z): map moves Force Z to 35,44, Genzan -> UNIT_KATE; AI raid = Air Strike on the strongest
+  fleet tile within 2 of Singapore. Model 39%/6% (one-shot 10% at sea). Offered: WW2_ONE_SHOT_SURPRISE_CHANCE 10->20 = 64%/21%.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
