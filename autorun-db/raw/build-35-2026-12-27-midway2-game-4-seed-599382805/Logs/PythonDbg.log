@@ -1,0 +1,2090 @@
+Initializing Python
+1. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\email
+2. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\encodings
+3. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx
+4. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\build
+5. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib
+6. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale
+7. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\py
+8. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\tools
+9. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\colourchooser
+10. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\editor
+11. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\floatcanvas
+12. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\masked
+13. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\mixins
+14. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\lib\ogl
+15. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\af
+16. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ca
+17. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\cs
+18. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\da
+19. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\de
+20. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\el
+21. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\es
+22. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\eu
+23. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fi
+24. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fr
+25. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hi
+26. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hu
+27. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\id
+28. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\it
+29. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ja
+30. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\lv
+31. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nb
+32. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nl
+33. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pl
+34. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pt_BR
+35. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ru
+36. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sl
+37. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sv
+38. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\tr
+39. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\uk
+40. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_CN
+41. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_TW
+42. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\af\LC_MESSAGES
+43. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ca\LC_MESSAGES
+44. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\cs\LC_MESSAGES
+45. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\da\LC_MESSAGES
+46. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\de\LC_MESSAGES
+47. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\el\LC_MESSAGES
+48. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\es\LC_MESSAGES
+49. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\eu\LC_MESSAGES
+50. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fi\LC_MESSAGES
+51. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\fr\LC_MESSAGES
+52. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hi\LC_MESSAGES
+53. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\hu\LC_MESSAGES
+54. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\id\LC_MESSAGES
+55. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\it\LC_MESSAGES
+56. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ja\LC_MESSAGES
+57. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\lv\LC_MESSAGES
+58. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nb\LC_MESSAGES
+59. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\nl\LC_MESSAGES
+60. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pl\LC_MESSAGES
+61. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\pt_BR\LC_MESSAGES
+62. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\ru\LC_MESSAGES
+63. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sl\LC_MESSAGES
+64. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\sv\LC_MESSAGES
+65. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\tr\LC_MESSAGES
+66. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\uk\LC_MESSAGES
+67. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_CN\LC_MESSAGES
+68. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\locale\zh_TW\LC_MESSAGES
+69. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\py\tests
+70. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\tools\XRCed
+71. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM\wx\tools\XRCed\src-images
+72. Using Python sys path: ..\WARLORDS\ASSETS\PYTHON\SYSTEM
+sys.path =
+ 
+['..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\email', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\encodings', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\build', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\py', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\tools', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\colourchooser', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\editor', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\floatcanvas', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\masked', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\mixins', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\lib\\ogl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\af', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ca', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\cs', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\da', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\de', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\el', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\es', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\eu', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fi', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fr', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hi', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hu', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\id', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\it', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ja', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\lv', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nb', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pt_BR', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ru', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sl', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sv', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\tr', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\uk', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_CN', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_TW', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\af\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ca\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\cs\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\da\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\de\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\el\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\es\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\eu\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fi\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\fr\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hi\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\hu\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\id\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\it\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ja\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\lv\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nb\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\nl\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pl\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\pt_BR\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\ru\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sl\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\sv\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\tr\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\uk\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_CN\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\locale\\zh_TW\\LC_MESSAGES', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\py\\tests', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\tools\\XRCed', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM\\wx\\tools\\XRCed\\src-images', '..\\WARLORDS\\ASSETS\\PYTHON\\SYSTEM']
+
+
+sys.modules =
+ 
+{'zipimport': <module 'zipimport' (built-in)>, 'signal': <module 'signal' (built-in)>, '__builtin__': <module '__builtin__' (built-in)>, 'sys': <module 'sys' (built-in)>, '__main__': <module '__main__' (built-in)>, 'exceptions': <module 'exceptions' (built-in)>, 'CvPythonExtensions': <module 'CvPythonExtensions' (built-in)>}
+
+
+sys.builtin_module_names =
+ 
+('CvPythonExtensions', '__builtin__', '__main__', '_bisect', '_codecs', '_codecs_cn', '_codecs_hk', '_codecs_iso2022', '_codecs_jp', '_codecs_kr', '_codecs_tw', '_csv', '_heapq', '_hotshot', '_locale', '_multibytecodec', '_random', '_sre', '_subprocess', '_symtable', '_weakref', '_winreg', 'array', 'audioop', 'binascii', 'cPickle', 'cStringIO', 'cmath', 'collections', 'datetime', 'errno', 'exceptions', 'gc', 'imageop', 'imp', 'itertools', 'marshal', 'math', 'md5', 'mmap', 'msvcrt', 'nt', 'operator', 'parser', 'regex', 'rgbimg', 'sha', 'signal', 'strop', 'struct', 'sys', 'thread', 'time', 'xxsubtype', 'zipimport')
+
+1. Using moduleSearchDirs: python\entrypoints\
+2. Using moduleSearchDirs: python\screens\
+3. Using moduleSearchDirs: python\
+4. Using moduleSearchDirs: python\pywb\
+5. Using moduleSearchDirs: python\pitboss\
+6. Using moduleSearchDirs: python\pyhelper\
+7. Using moduleSearchDirs: python\pyunit\
+8. Using moduleSearchDirs: python\_debugtools\
+9. Using moduleSearchDirs: 
+EntryPoint module:cvrandomeventinterface
+EntryPoint module:cveventinterface
+EntryPoint module:cvtranslator
+EntryPoint module:cvgameinterface
+EntryPoint module:cvoptionsscreencallbackinterface
+EntryPoint module:cvscreensinterface
+EntryPoint module:cvwbinterface
+EntryPoint module:pbmain
+EntryPoint module:cvappinterface
+EntryPoint module:hemispheres
+EntryPoint module:arboria
+EntryPoint module:highlands
+EntryPoint module:rainforest
+EntryPoint module:terra
+EntryPoint module:donut
+EntryPoint module:tectonics
+EntryPoint module:randomscriptmap
+EntryPoint module:big_and_small
+EntryPoint module:boreal
+EntryPoint module:earth2
+EntryPoint module:medium_and_small
+EntryPoint module:team_battleground
+EntryPoint module:global_highlands
+EntryPoint module:cvgameinterfacefile
+EntryPoint module:cvmapscriptinterface
+EntryPoint module:islands
+EntryPoint module:great_plains
+EntryPoint module:continents
+EntryPoint module:fantasy_realm
+EntryPoint module:archipelago
+EntryPoint module:wheel
+EntryPoint module:lakes
+EntryPoint module:tilted_axis
+EntryPoint module:inland_sea
+EntryPoint module:mirror
+EntryPoint module:fractal
+EntryPoint module:oasis
+EntryPoint module:pangaea
+EntryPoint module:hub
+EntryPoint module:balanced
+EntryPoint module:maze
+EntryPoint module:custom_continents
+EntryPoint module:shuffle
+EntryPoint module:ring
+EntryPoint module:cvunitcontrolinterface
+EntryPoint module:cvdiplomacyinterface
+EntryPoint module:cvdebuginterface
+EntryPoint module:cvpopupinterface
+EntryPoint module:cvscreenutilsinterface
+EntryPoint module:adebugmap
+EntryPoint module:ice_age
+load_module CvEventInterface
+
+load_module CvUtil
+
+load_module traceback
+
+load_module CvWWIIEventManager
+
+load_module CvScreensInterface
+
+load_module CvMainInterface
+
+load_module ScreenInput
+
+load_module CvScreenEnums
+
+load_module time
+
+load_module CvDomesticAdvisor
+
+load_module CvTechChooser
+
+load_module CvForeignAdvisor
+
+load_module math
+
+load_module CvExoticForeignAdvisor
+
+load_module IconGrid
+
+load_module DomPyHelpers
+
+load_module PyHelpers
+
+load_module TechTree
+
+load_module re
+
+load_module CvMilitaryAdvisor
+
+load_module CvFinanceAdvisor
+
+load_module CvReligionScreen
+
+load_module CvCorporationScreen
+
+load_module CvCivicsScreen
+
+load_module string
+
+load_module CvVictoryScreen
+
+load_module CvEspionageAdvisor
+
+load_module CvOptionsScreen
+
+load_module CvReplayScreen
+
+load_module CvHallOfFameScreen
+
+load_module CvDanQuayle
+
+load_module CvGameUtils
+
+load_module WW2Vichy
+
+load_module WW2CityClaims
+
+load_module WW2TechIcons
+
+load_module WW2Surrender
+
+load_module WW2Unrest
+
+load_module CvUnVictoryScreen
+
+load_module CvDawnOfMan
+
+load_module CvTechSplashScreen
+
+load_module CvTopCivs
+
+load_module random
+
+load_module CvInfoScreen
+
+load_module CvIntroMovieScreen
+
+load_module CvVictoryMovieScreen
+
+load_module CvWonderMovieScreen
+
+load_module CvEraMovieScreen
+
+load_module CvSpaceShipScreen
+
+load_module CvPediaMain
+
+load_module CvPediaScreen
+
+load_module CvScreen
+
+load_module CvPediaTech
+
+load_module CvPediaUnit
+
+load_module CvPediaBuilding
+
+load_module CvPediaPromotion
+
+load_module CvPediaUnitChart
+
+load_module CvPediaBonus
+
+load_module CvPediaTerrain
+
+load_module CvPediaFeature
+
+load_module CvPediaImprovement
+
+load_module CvPediaCivic
+
+load_module CvPediaCivilization
+
+load_module CvPediaLeader
+
+load_module CvPediaSpecialist
+
+load_module CvPediaHistory
+
+load_module CvPediaProject
+
+load_module CvPediaReligion
+
+load_module CvPediaCorporation
+
+load_module CvWorldBuilderScreen
+
+load_module Popup
+
+load_module CvWorldBuilderDiplomacyScreen
+
+load_module CvDebugTools
+
+load_module CvDebugInfoScreen
+
+load_module CvMapGeneratorUtil
+
+load_module CvGFCScreen
+
+load_module CvPopupInterface
+
+load_module CvScreenUtilsInterface
+
+load_module CvScreenUtils
+
+init-ing world builder screen
+
+load_module CvWBPopups
+
+load_module CvCameraControls
+
+load_module CvEventManager
+
+load_module CvAdvisorUtils
+
+load_module CivSpecificNameUtils
+
+load_module pickle
+
+load_module UnitNames
+
+load_module encodings
+
+load_module encodings.cp1252
+
+load_module WW2MidgetTest
+
+load_module WW2Peace
+
+load_module WW2Yamamoto
+
+load_module WW2Console
+
+PY:OnInit
+load_module CvAppInterface
+
+load_module aDebugMap
+
+load_module Archipelago
+
+load_module Balanced
+
+load_module Continents
+
+load_module Custom_Continents
+
+load_module Fantasy_Realm
+
+load_module Fractal
+
+load_module Great_Plains
+
+load_module Highlands
+
+load_module Hub
+
+load_module Ice_Age
+
+load_module Inland_Sea
+
+load_module Islands
+
+load_module Lakes
+
+load_module Maze
+
+load_module Mirror
+
+load_module Oasis
+
+load_module Pangaea
+
+load_module Ring
+
+load_module Shuffle
+
+load_module Team_Battleground
+
+load_module Terra
+
+load_module Tilted_Axis
+
+load_module Wheel
+
+load_module Arboria
+
+load_module Big_and_Small
+
+load_module Boreal
+
+load_module Donut
+
+load_module Earth2
+
+load_module Global_Highlands
+
+load_module Hemispheres
+
+load_module Medium_and_Small
+
+load_module Rainforest
+
+load_module RandomScriptMap
+
+load_module Tectonics
+
+load_module CvWBInterface
+
+load_module CvWBDesc
+
+load_module array
+
+PY:loadDesc:mods\wwii in the pacific+\privatemaps\pacific war+, curDir:C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword
+Reading game desc
+
+Reading teams desc
+
+reading team 0
+
+reading team 1
+
+reading team 2
+
+reading team 3
+
+reading team 4
+
+reading team 5
+
+reading team 6
+
+reading team 7
+
+reading team 8
+
+reading team 9
+
+reading team 10
+
+reading team 11
+
+reading team 12
+
+reading team 13
+
+reading team 14
+
+reading team 15
+
+reading team 16
+
+reading team 17
+
+Reading players desc
+
+load_module encodings.latin_1
+
+Reading map desc
+
+Reading/creating 19890 plot descs
+
+Reading/creating 0 sign descs
+
+WB read done
+
+PY:Player 0's alive status set to: 1
+PY:Player 1's alive status set to: 1
+PY:Player 2's alive status set to: 1
+PY:Player 3's alive status set to: 1
+PY:Player 4's alive status set to: 1
+PY:Player 5's alive status set to: 1
+PY:Player 6's alive status set to: 1
+PY:Player 7's alive status set to: 1
+PY:Player 8's alive status set to: 1
+PY:Player 9's alive status set to: 1
+PY:Player 18's alive status set to: 1
+map rebuild. gridw=170, gridh=117
+
+preapply plots
+
+map apply - recalc areas/regions
+
+apply plots
+
+apply signs
+
+Randomize Resources
+
+WB apply done
+
+load_module CvGameInterface
+
+load_module CvGameInterfaceFile
+
+8500 - gold
+
+8501 - research
+
+8502 - culture
+
+8503 - espionage
+
+8483 - food
+
+8484 - production
+
+8485 - commerce
+
+8550 - japanese manpower
+
+8551 - japanese manpower
+
+8552 - american manpower
+
+8553 - american manpower
+
+8554 - british manpower
+
+8555 - british manpower
+
+8556 - chinese manpower
+
+8557 - chinese manpower
+
+8558 - soviet manpower
+
+8559 - soviet manpower
+
+8560 - anzac manpower
+
+8561 - anzac manpower
+
+8562 - indian manpower
+
+8563 - indian manpower
+
+3 SCREEN TURNED ON
+
+99 SCREEN TURNED ON
+
+PY:WW2: 52 starting Forts and Radar Stations kept from AI builds
+PY:WW2: 6 Kido Butai fleet carriers noted for the Midway quest
+PY:WW2: Japan's attitude toward player 8 set at the start: 3 -> 1 (extra attitude -13)
+PY:WW2: Japan's attitude toward player 9 set at the start: 2 -> 1 (extra attitude -8)
+PY:WW2: Surprise for 7 Japanese bombers in Indochina (human Japan)
+PY:WW2: TOKYO takes the Fish at 65,80 from Niigata
+PY:WW2: TOKYO takes the Fish at 65,76 from Osaka
+PY:WW2: Ruijin starts with KMT culture 50 percent, CPP 50 percent
+PY:WW2 Yamamoto: aboard IJN Nagato at 59,77, unit id 2441513
+PY:WW2 MacArthur: placed in Manila (49,55), unit id 1474739
+PY:saveDesc:C:\Users\tigra\OneDrive\Documents\My Games\beyond the sword\Saves\WorldBuilder\WBQuickSave, curDir:C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword
+WBSave done
+
+PY:City Acquired Event: Guam
+PY:City Acquired and Kept Event: Guam
+PY:WW2 turn 22: the 8th Australian Division moves from Kuala Lumpur to Singapore
+PY:Player 2 Civilization British Commonwealth Unit Destroyer I was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Laborer was killed by Player 0
+PY:City Acquired Event: Hong Kong
+PY:City Acquired and Kept Event: Hong Kong
+PY:City Acquired Event: Aparri
+PY:City Acquired and Kept Event: Aparri
+PY:City Acquired Event: Davao
+PY:City Acquired and Kept Event: Davao
+PY:City Acquired Event: Kudat
+PY:City Acquired and Kept Event: Kudat
+PY:City Acquired Event: Tarawa
+PY:City Acquired and Kept Event: Tarawa
+PY:WW2 opening: Wake Invasion Force, 7 ships off Wake (93,60), 1 Wildcats in Wake damaged
+PY:City Acquired Event: Amboina
+PY:City Acquired and Kept Event: Amboina
+PY:City Acquired Event: Sansapor
+PY:City Acquired and Kept Event: Sansapor
+PY:City Acquired Event: Sibu
+PY:City Acquired and Kept Event: Sibu
+PY:City Acquired Event: Ternate
+PY:City Acquired and Kept Event: Ternate
+PY:OnPreSave
+PY:Player 0 Civilization Japanese Empire Unit Ko-hyoteki was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Ko-hyoteki was killed by Player 1
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit King George V-class Battleship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Queen Elizabeth-class Battleship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit PBY Catalina was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 2
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:WW2 great person turn 22 player 0 Japan | UNIT_GREAT_GENERAL | TOKYO (66,78)
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Kongo-class Battleship was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+load_module CvRandomEventInterface
+
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit E13A1 Jake was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Light Carrier was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Marine '40 was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Marine '40 was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Marine '40 was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit M3 Stuart was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Bristol Blenheim was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Artillery was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:WW2 turn 22: desert attrition: 2 units of player 3 lose 5 percent health
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 4
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 4
+PY:Player 4 Civilization Dutch East Indies Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit B5N2 Kate was killed by Player 4
+PY:Player 0 Civilization Japanese Empire Unit Light Carrier was killed by Player 4
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 4
+PY:City Kengtung's culture has expanded
+PY:City Acquired Event: Kengtung
+PY:City Acquired and Kept Event: Kengtung
+PY:City Chiang Mai's culture has expanded
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 9
+PY:Player 4 Civilization Dutch East Indies Unit Cruiser I was killed by Player 9
+PY:City Lhasa's culture has expanded
+PY:WW2 opening turn 22: Aparri owner 0, Manila owner 1, Lingayen follow-up runs now
+PY:City Acquired Event: Palembang
+PY:City Acquired and Kept Event: Palembang
+PY:City Rabaul's culture has expanded
+PY:City Acquired Event: Rabaul
+PY:WW2 turn 22: Rabaul, Army choice: 2 Garrisons and 2 UNIT_NIPPONESE at Rabaul for player 0
+PY:WW2 turn 22: 4th South Seas Garrison Unit moves from Hiroshima to the Bougainville fort (81,38)
+PY:WW2: Munda Garrison (Garrison '41) gets Medic I in the jungle Fort at (83,35)
+PY:WW2 turn 22: Munda Garrison goes to New Georgia (83,35) from (78,49)
+PY:City Acquired and Kept Event: Rabaul
+PY:City Acquired Event: Hollandia
+PY:City Acquired and Kept Event: Hollandia
+PY:City Acquired Event: Waingapoe
+PY:City Acquired and Kept Event: Waingapoe
+PY:City Acquired Event: Balikpapan
+PY:City Acquired and Kept Event: Balikpapan
+PY:WW2 turn 22: Malaya second wave, 2 detachments land at (32,46)
+PY:WW2 turn 22: a Garrison from Phnom-Penh flies to Sibu (41,45)
+PY:WW2 turn 22: a Garrison from Phnom-Penh flies to Kudat (45,48)
+PY:WW2 economy turn 22 player 0 Japan | gold 1567 net 167 | income 1397 costs 1230 unitcost 691 citycost 216 | tax 70 science 30 beakers 958 | commerce 1157 production 562 | cities 54 pop 348 units 472 | strike 0 | techs 5 future 0 | weariness 111
+PY:WW2 economy turn 22 player 1 America | gold 2093 net -162 | income 87 costs 249 unitcost 80 citycost 111 | tax 0 science 100 beakers 1873 | commerce 849 production 243 | cities 29 pop 117 units 172 | strike 0 | techs 6 future 0 | weariness 36
+PY:WW2 economy turn 22 player 2 Commonwealth | gold 33 net 11 | income 422 costs 411 unitcost 10 citycost 168 | tax 10 science 90 beakers 2277 | commerce 1283 production 428 | cities 48 pop 265 units 130 | strike 0 | techs 6 future 0 | weariness 39
+PY:WW2 economy turn 22 player 3 Nationalist China | gold 332 net 22 | income 203 costs 181 unitcost 47 citycost 45 | tax 20 science 80 beakers 551 | commerce 442 production 119 | cities 19 pop 131 units 148 | strike 0 | techs 3 future 0 | weariness 2
+PY:WW2 economy turn 22 player 4 Netherlands | gold 183 net -25 | income 0 costs 25 unitcost 0 citycost 10 | tax 0 science 100 beakers 572 | commerce 350 production 73 | cities 9 pop 54 units 35 | strike 0 | techs 6 future 0 | weariness 50
+PY:WW2 economy turn 22 player 5 USSR | gold 1164 net -113 | income 15 costs 128 unitcost 2 citycost 0 | tax 0 science 100 beakers 994 | commerce 350 production 289 | cities 26 pop 139 units 74 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 22 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 22 player 7 Communist China | gold 112 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 75 | commerce 40 production 6 | cities 1 pop 12 units 25 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 22 player 8 Thailand | gold 526 net -10 | income 6 costs 16 unitcost 11 citycost 2 | tax 0 science 100 beakers 119 | commerce 46 production 35 | cities 4 pop 28 units 15 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 economy turn 22 player 9 Vichy France | gold 549 net 9 | income 12 costs 3 unitcost 0 citycost 2 | tax 0 science 80 beakers 108 | commerce 71 production 34 | cities 5 pop 28 units 8 | strike 0 | techs 4 future 0 | weariness 2
+PY:WW2 atomic turn 22 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 22 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 22 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 22 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 22 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 22 player 0 Japan | EVENT_RABAUL_ARMY | trigger EVENTTRIGGER_RABAUL | quest 0 | fired turn 22
+PY:WW2 event turn 22 player 1 America | EVENT_USA_PEARL_HARBOR_AFTERMATH | trigger EVENTTRIGGER_USA_PEARL_HARBOR_AFTERMATH | quest 0 | fired turn 22
+PY:WW2 event turn 22 player 1 America | EVENT_MIDGET_PEARL_1 | trigger EVENTTRIGGER_MIDGET_PEARL | quest 0 | fired turn 22
+PY:Player 2 Civilization British Commonwealth Unit F2A Buffalo was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Bristol Blenheim was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:WW2 great person turn 23 player 0 Japan | UNIT_GREAT_GENERAL | TOKYO (66,78)
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Artillery was killed by Player 0
+PY:Player 1 Civilization United States Unit Transport was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Cavalry was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Transport was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 1 Civilization United States Unit Transport was killed by Player 0
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 4
+PY:Player 4 Civilization Dutch East Indies Unit Submarine I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 4
+PY:Player 3 Civilization Republic of China Unit Light Tank was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Garrison '41 was killed by Player 0
+PY:City Acquired Event: Makassar
+PY:City Acquired and Kept Event: Makassar
+PY:Player 2 Civilization British Commonwealth Unit Garrison '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 4
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 2
+PY:Player 2 Civilization British Commonwealth Unit Indian Infantry '41 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Flak was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Artillery was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Indian Infantry '41 was killed by Player 0
+PY:WW2 great person turn 23 player 0 Japan | UNIT_GREAT_GENERAL | TOKYO (66,78)
+PY:Player 2 Civilization British Commonwealth Unit Bristol Blenheim was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit F2A Buffalo was killed by Player 0
+PY:City Acquired Event: Kuala Lumpur
+PY:City Acquired and Kept Event: Kuala Lumpur
+PY:City Acquired Event: Foochow
+PY:City Acquired and Kept Event: Foochow
+PY:Taiyuan has grown
+PY:Kaifeng has grown
+PY:City Paramushiro's culture has expanded
+PY:City Rabaul's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:WW2 great person turn 23 player 1 America | UNIT_GREAT_GENERAL | San Diego (164,74)
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 2
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Visakhapatnam has grown
+PY:Player 0 Civilization Japanese Empire Unit Artillery was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:WW2 turn 23: desert attrition: 1 units of player 3 lose 5 percent health
+PY:Player 0 Civilization Japanese Empire Unit Artillery was killed by Player 4
+PY:Player 2 Civilization British Commonwealth Unit Cruiser I was killed by Player 9
+PY:WW2 opening turn 23: Japanese troops next to Manila, its defenses bombed to 0
+PY:WW2 turn 23: Manila open city: 8 Philippine divisions withdraw to Bataan (48,56)
+PY:WW2 turn 23: Singapore push: 5 Japanese units cross from Kuala Lumpur to (33,44)
+PY:WW2 turn 23: Singapore's water supply cut (Japan holds Kuala Lumpur)
+PY:WW2 turn 23: 2 Garrisons in Hanoi for Borneo; owners: Balikpapan 0, Banjarmasin 4, Pontianak 4
+PY:City Acquired Event: Banjarmasin
+PY:City Acquired and Kept Event: Banjarmasin
+PY:WW2 turn 23: a Garrison from Hanoi moves to (43,39) on Borneo
+PY:City Acquired Event: Pontianak
+PY:City Acquired and Kept Event: Pontianak
+PY:WW2 turn 23: a Garrison from Hanoi moves to (39,42) on Borneo
+PY:Player 4 Civilization Dutch East Indies Unit P-36 Hawk was killed by Player 0
+PY:City Acquired Event: Medan
+PY:City Acquired and Kept Event: Medan
+PY:City Acquired Event: Koepang
+PY:City Acquired and Kept Event: Koepang
+PY:WW2 turn 23: New 22nd Division joins China's Burma army at (34,67)
+PY:WW2 turn 23: New 30th Division joins China's Burma army at (34,67)
+PY:WW2 turn 23: 14th Division joins China's Burma army at (34,67)
+PY:WW2 turn 23: 50th Division joins China's Burma army at (34,67)
+PY:WW2 turn 23: 5th Artillery Regiment joins China's Burma army at (34,67)
+PY:WW2 turn 23: 4th Artillery Regiment joins China's Burma army at (34,67)
+PY:City Acquired Event: Padang
+PY:City Acquired and Kept Event: Padang
+PY:City Acquired Event: GUADALCANAL
+PY:City Acquired and Kept Event: GUADALCANAL
+PY:WW2 economy turn 23 player 0 Japan | gold 1286 net -320 | income 944 costs 1264 unitcost 665 citycost 253 | tax 50 science 50 beakers 1096 | commerce 1095 production 901 | cities 63 pop 375 units 456 | strike 0 | techs 5 future 0 | weariness 281
+PY:WW2 economy turn 23 player 1 America | gold 109 net -201 | income 58 costs 259 unitcost 90 citycost 112 | tax 0 science 100 beakers 1526 | commerce 743 production 521 | cities 29 pop 116 units 176 | strike 0 | techs 6 future 0 | weariness 117
+PY:WW2 economy turn 23 player 2 Commonwealth | gold 49 net 101 | income 485 costs 384 unitcost 6 citycost 152 | tax 20 science 80 beakers 1724 | commerce 1118 production 713 | cities 46 pop 259 units 120 | strike 0 | techs 6 future 0 | weariness 120
+PY:WW2 economy turn 23 player 3 Nationalist China | gold 281 net -50 | income 121 costs 171 unitcost 51 citycost 40 | tax 20 science 80 beakers 374 | commerce 313 production 235 | cities 18 pop 118 units 152 | strike 0 | techs 3 future 0 | weariness 7
+PY:WW2 economy turn 23 player 4 Netherlands | gold 164 net -3 | income 0 costs 3 unitcost 0 citycost 2 | tax 0 science 100 beakers 294 | commerce 141 production 43 | cities 3 pop 23 units 29 | strike 0 | techs 6 future 0 | weariness 122
+PY:WW2 economy turn 23 player 5 USSR | gold 1039 net -125 | income 3 costs 128 unitcost 2 citycost 0 | tax 0 science 100 beakers 873 | commerce 302 production 433 | cities 26 pop 139 units 74 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 23 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 23 player 7 Communist China | gold 118 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 48 | commerce 29 production 27 | cities 1 pop 12 units 25 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 23 player 8 Thailand | gold 510 net -15 | income 0 costs 15 unitcost 12 citycost 1 | tax 0 science 100 beakers 97 | commerce 49 production 87 | cities 4 pop 25 units 16 | strike 0 | techs 4 future 0 | weariness 3
+PY:WW2 economy turn 23 player 9 Vichy France | gold 550 net 1 | income 4 costs 3 unitcost 0 citycost 2 | tax 0 science 80 beakers 94 | commerce 64 production 44 | cities 5 pop 28 units 8 | strike 0 | techs 4 future 0 | weariness 3
+PY:WW2 atomic turn 23 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 23 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 23 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 23 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 23 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 23 player 1 America | EVENT_USA_BB_1 | trigger EVENTTRIGGER_USA_BB_1 | quest 0 | fired turn 23
+PY:WW2 event turn 23 player 2 Commonwealth | EVENT_UK_LAND_1 | trigger EVENTTRIGGER_UK_LAND_1 | quest 0 | fired turn 23
+PY:Player 3 Civilization Republic of China Unit P-40 Warhawk was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit D3A Val was killed by Player 1
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit TBD Devastator was killed by Player 0
+PY:Player 1 Civilization United States Unit SBD Dauntless was killed by Player 0
+PY:Player 1 Civilization United States Unit Yorktown-class Carrier was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Artillery was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Artillery was killed by Player 0
+PY:Player 1 Civilization United States Unit U.S. Marine '40 was killed by Player 0
+PY:Player 1 Civilization United States Unit Transport was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Submarine I was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Infantry '41 was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 1
+PY:Player 1 Civilization United States Unit Garrison '41 was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Artillery was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit B-25 Mitchell was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit B-25 Mitchell was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit F2A Buffalo was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit F2A Buffalo was killed by Player 0
+PY:City Acquired Event: BATAVIA
+PY:City Acquired and Kept Event: BATAVIA
+PY:Player 0 Civilization Japanese Empire Unit Anti-Tank was killed by Player 2
+PY:Canton has grown
+PY:Kaifeng has grown
+PY:NANKING has grown
+PY:Rehe has grown
+PY:Hiroshima has grown
+PY:Kushiro has grown
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:WW2 turn 24: Lend-Lease: player 1 refused player 3
+PY:SAN FRANCISCO has grown
+PY:Player 0 Civilization Japanese Empire Unit Marine '40 was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 2
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Delhi has grown
+PY:Visakhapatnam has grown
+PY:WW2 turn 24: desert attrition: 2 units of player 3 lose 5 percent health
+PY:WW2 turn 24: player 3 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:WW2 turn 24: player 4 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:Barnaul has grown
+PY:WW2 turn 24: player 7 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:WW2 turn 24: player 8 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:Player 1 Civilization United States Unit Merchant Ship was killed by Player 9
+PY:Vientiane has grown
+PY:WW2 turn 24: player 18 (AI) changed civics with 1 turn of anarchy; made 2 (minimum)
+PY:WW2 opening turn 24: Japanese troops next to Manila, its defenses bombed to 0
+PY:WW2 turn 24: Singapore push: 2 Japanese units cross from Kuala Lumpur to (33,44)
+PY:City Acquired Event: RANGOON
+PY:City Acquired and Kept Event: RANGOON
+PY:City Acquired Event: Akyab
+PY:City Acquired and Kept Event: Akyab
+PY:Player 1 Civilization United States Unit B-25 Mitchell was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Bristol Blenheim was killed by Player 0
+PY:City Acquired Event: Mandalay
+PY:City Acquired and Kept Event: Mandalay
+PY:Player 1 Civilization United States Unit P-40 Warhawk was killed by Player 0
+PY:Player 1 Civilization United States Unit P-36 Hawk was killed by Player 0
+PY:City Acquired Event: Leyte
+PY:City Acquired and Kept Event: Leyte
+PY:City Acquired Event: Myitkyina
+PY:WW2 turn 24: Myitkyina surrenders with Mandalay: 5 Allied land units lost, 1 Japanese units march in (from Akyab)
+PY:WW2 turn 24: 12th Artillery Regiment joins China's Burma army at (34,67)
+PY:WW2 economy turn 24 player 0 Japan | gold 1318 net -6 | income 1292 costs 1298 unitcost 658 citycost 264 | tax 70 science 30 beakers 764 | commerce 1177 production 930 | cities 69 pop 408 units 454 | strike 0 | techs 5 future 0 | weariness 439
+PY:WW2 economy turn 24 player 1 America | gold 165 net 63 | income 302 costs 239 unitcost 76 citycost 109 | tax 20 science 80 beakers 1236 | commerce 727 production 524 | cities 28 pop 115 units 154 | strike 0 | techs 6 future 0 | weariness 172
+PY:WW2 economy turn 24 player 2 Commonwealth | gold 36 net 94 | income 466 costs 372 unitcost 16 citycost 148 | tax 20 science 80 beakers 1638 | commerce 1039 production 668 | cities 42 pop 238 units 128 | strike 0 | techs 6 future 0 | weariness 173
+PY:WW2 economy turn 24 player 3 Nationalist China | gold 240 net -41 | income 0 costs 41 unitcost 0 citycost 41 | tax 30 science 70 beakers 1 | commerce 179 production 94 | cities 18 pop 118 units 145 | strike 0 | techs 3 future 0 | weariness 12
+PY:WW2 economy turn 24 player 4 Netherlands | gold 163 net -1 | income 0 costs 1 unitcost 0 citycost 1 | tax 0 science 100 beakers 1 | commerce 31 production 12 | cities 2 pop 12 units 21 | strike 0 | techs 6 future 0 | weariness 173
+PY:WW2 economy turn 24 player 5 USSR | gold 914 net -126 | income 3 costs 129 unitcost 3 citycost 0 | tax 0 science 100 beakers 861 | commerce 297 production 415 | cities 26 pop 140 units 75 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 24 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 24 player 7 Communist China | gold 118 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 1 | commerce 33 production 6 | cities 1 pop 12 units 25 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 24 player 8 Thailand | gold 509 net -1 | income 0 costs 1 unitcost 0 citycost 1 | tax 0 science 100 beakers 1 | commerce 38 production 47 | cities 4 pop 25 units 16 | strike 0 | techs 4 future 0 | weariness 3
+PY:WW2 economy turn 24 player 9 Vichy France | gold 551 net 1 | income 4 costs 3 unitcost 0 citycost 2 | tax 0 science 80 beakers 94 | commerce 64 production 44 | cities 5 pop 29 units 8 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 atomic turn 24 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 24 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 24 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 24 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 24 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 24 player 1 America | EVENT_LEND_LEASE_CHINA_2 | trigger EVENTTRIGGER_LEND_LEASE_CHINA | quest 0 | fired turn 24
+PY:WW2 event turn 24 player 2 Commonwealth | EVENT_UK_SHIPS_1 | trigger EVENTTRIGGER_UK_SHIPS_1 | quest 0 | fired turn 24
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit ANZAC Infantry '40 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Transport was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Cruiser I was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:WW2 great person turn 25 player 0 Japan | UNIT_GREAT_GENERAL | SHANGHAI (49,73)
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 2
+PY:Player 1 Civilization United States Unit Flak was killed by Player 0
+PY:Player 1 Civilization United States Unit Flak was killed by Player 0
+PY:Player 1 Civilization United States Unit F4F Wildcat was killed by Player 0
+PY:Player 1 Civilization United States Unit P-36 Hawk was killed by Player 0
+PY:Player 1 Civilization United States Unit Laborer was killed by Player 0
+PY:City Acquired Event: MANILA
+PY:City Acquired and Kept Event: MANILA
+PY:Taiyuan has grown
+PY:Kalgan has grown
+PY:Kaifeng has grown
+PY:PEKING has grown
+PY:NANKING has grown
+PY:Rehe has grown
+PY:Qiqihar has grown
+PY:Hsinking has grown
+PY:Pyongyang has grown
+PY:City Davao's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 8 Civilization Kingdom of Thailand Unit Merchant Ship was killed by Player 1
+PY:SAN FRANCISCO has grown
+PY:San Diego has grown
+PY:Player 0 Civilization Japanese Empire Unit Ki-27 Nate was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 2
+PY:Player 8 Civilization Kingdom of Thailand Unit Artillery was killed by Player 2
+PY:Indore has grown
+PY:Delhi has grown
+PY:Kanpur has grown
+PY:Visakhapatnam has grown
+PY:Player 0 Civilization Japanese Empire Unit Artillery was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:WW2 turn 25: desert attrition: 1 units of player 3 lose 5 percent health
+PY:Biger has grown
+PY:Irkutsk has grown
+PY:Ulan Bator has grown
+PY:Ulan Ude has grown
+PY:Blagoveshchensk has grown
+PY:Player 2 Civilization British Commonwealth Unit Cruiser I was killed by Player 9
+PY:Saigon has grown
+PY:WW2 turn 25: Singapore push: 4 Japanese units cross from Kuala Lumpur to (33,44)
+PY:WW2 turn 25: New 38th Division joins China's Burma army at (29,71)
+PY:WW2 economy turn 25 player 0 Japan | gold 1316 net 125 | income 1435 costs 1310 unitcost 656 citycost 264 | tax 70 science 30 beakers 847 | commerce 1298 production 976 | cities 70 pop 416 units 454 | strike 0 | techs 5 future 0 | weariness 524
+PY:WW2 economy turn 25 player 1 America | gold 82 net 62 | income 298 costs 236 unitcost 75 citycost 107 | tax 20 science 80 beakers 1231 | commerce 709 production 513 | cities 27 pop 112 units 150 | strike 0 | techs 6 future 0 | weariness 197
+PY:WW2 economy turn 25 player 2 Commonwealth | gold 25 net 105 | income 484 costs 379 unitcost 17 citycost 150 | tax 20 science 80 beakers 1663 | commerce 1053 production 658 | cities 42 pop 242 units 132 | strike 0 | techs 6 future 0 | weariness 202
+PY:WW2 economy turn 25 player 3 Nationalist China | gold 199 net 500 | income 668 costs 168 unitcost 45 citycost 41 | tax 100 science 0 beakers 9 | commerce 368 production 101 | cities 18 pop 118 units 140 | strike 0 | techs 3 future 0 | weariness 20
+PY:WW2 economy turn 25 player 4 Netherlands | gold 162 net 10 | income 12 costs 2 unitcost 0 citycost 1 | tax 0 science 100 beakers 142 | commerce 77 production 12 | cities 2 pop 12 units 21 | strike 0 | techs 6 future 0 | weariness 202
+PY:WW2 economy turn 25 player 5 USSR | gold 836 net -79 | income 52 costs 131 unitcost 2 citycost 0 | tax 10 science 90 beakers 801 | commerce 298 production 421 | cities 26 pop 145 units 75 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 25 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 25 player 7 Communist China | gold 118 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 95 | commerce 55 production 6 | cities 1 pop 12 units 25 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 25 player 8 Thailand | gold 508 net -3 | income 10 costs 13 unitcost 10 citycost 1 | tax 0 science 100 beakers 108 | commerce 49 production 40 | cities 4 pop 25 units 14 | strike 0 | techs 4 future 0 | weariness 7
+PY:WW2 economy turn 25 player 9 Vichy France | gold 552 net 0 | income 4 costs 4 unitcost 0 citycost 3 | tax 0 science 80 beakers 94 | commerce 65 production 50 | cities 5 pop 30 units 9 | strike 0 | techs 4 future 0 | weariness 5
+PY:WW2 atomic turn 25 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 25 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 25 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 25 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 25 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 25 player 1 America | EVENT_CONVOY_SUNK_1 | trigger EVENTTRIGGER_CONVOY_SUNK | quest 0 | fired turn 25
+PY:WW2 event turn 25 player 2 Commonwealth | EVENT_UK_SHIPS_2 | trigger EVENTTRIGGER_UK_SHIPS_2 | quest 0 | fired turn 25
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Artillery was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit G4M Betty was killed by Player 2
+PY:WW2 great person turn 26 player 2 Commonwealth | UNIT_GREAT_GENERAL | Delhi (6,70)
+PY:Player 2 Civilization British Commonwealth Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 2
+PY:Player 2 Civilization British Commonwealth Unit Queen Elizabeth-class Battleship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit ANZAC Infantry '40 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Transport was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit ANZAC Infantry '40 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit British Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 2
+PY:Taiyuan has grown
+PY:Canton has grown
+PY:PEKING has grown
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Kushiro has grown
+PY:City Palembang's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Merchant Ship was killed by Player 1
+PY:WW2 turn 26: Lend-Lease: player 1 helped player 5
+PY:WW2 turn 26: Lend-Lease: UNIT_B25 from 158,80 sent to player 5 at Vladivostok
+PY:SAN FRANCISCO has grown
+PY:WW2 Doolittle raid: the Hornet group appears at 107,70 on turn 26
+PY:WW2 Doolittle raid: Tokyo and Osaka revealed for America
+PY:Player 0 Civilization Japanese Empire Unit Nagato-class Battleship was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit Garrison '41 was killed by Player 2
+PY:City Akyab's culture has expanded
+PY:City Acquired Event: Akyab
+PY:City Acquired and Kept Event: Akyab
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Delhi has grown
+PY:Kanpur has grown
+PY:Visakhapatnam has grown
+PY:Player 0 Civilization Japanese Empire Unit Artillery was killed by Player 3
+PY:WW2 great person turn 26 player 3 Nationalist China | UNIT_GREAT_GENERAL | CHUNGKING (34,72)
+PY:WW2 turn 26: desert attrition: 1 units of player 3 lose 5 percent health
+PY:Kangting has grown
+PY:Chengdu has grown
+PY:Kunming has grown
+PY:Kweilin has grown
+PY:Changde has grown
+PY:Omsk has grown
+PY:Barnaul has grown
+PY:Krasnoyarsk has grown
+PY:Darvi has grown
+PY:Chita has grown
+PY:Khabarovsk has grown
+PY:Petropavlovsk has grown
+PY:Vientiane has grown
+PY:WW2 turn 26: Yamamoto moves his flag from IJN Nagato to IJN Yamato at 59,77 (health 100 of 100)
+PY:WW2 turn 26: Singapore push: 1 Japanese units cross from Kuala Lumpur to (33,44)
+PY:WW2 economy turn 26 player 0 Japan | gold 336 net 71 | income 1368 costs 1297 unitcost 650 citycost 261 | tax 60 science 40 beakers 1119 | commerce 1431 production 1036 | cities 69 pop 406 units 451 | strike 0 | techs 5 future 0 | weariness 566
+PY:WW2 economy turn 26 player 1 America | gold 124 net 71 | income 317 costs 246 unitcost 81 citycost 112 | tax 20 science 80 beakers 1263 | commerce 724 production 523 | cities 27 pop 113 units 158 | strike 0 | techs 6 future 0 | weariness 219
+PY:WW2 economy turn 26 player 2 Commonwealth | gold 84 net 106 | income 491 costs 385 unitcost 12 citycost 153 | tax 20 science 80 beakers 1710 | commerce 1099 production 686 | cities 43 pop 250 units 126 | strike 0 | techs 6 future 0 | weariness 223
+PY:WW2 economy turn 26 player 3 Nationalist China | gold 148 net -56 | income 115 costs 171 unitcost 45 citycost 41 | tax 20 science 70 beakers 312 | commerce 302 production 245 | cities 18 pop 120 units 140 | strike 0 | techs 3 future 0 | weariness 21
+PY:WW2 economy turn 26 player 4 Netherlands | gold 160 net -2 | income 0 costs 2 unitcost 0 citycost 1 | tax 0 science 100 beakers 128 | commerce 82 production 19 | cities 2 pop 11 units 22 | strike 0 | techs 6 future 0 | weariness 223
+PY:WW2 economy turn 26 player 5 USSR | gold 760 net -78 | income 56 costs 134 unitcost 1 citycost 0 | tax 10 science 90 beakers 805 | commerce 298 production 443 | cities 26 pop 152 units 76 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 26 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 26 player 7 Communist China | gold 134 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 76 | commerce 46 production 21 | cities 1 pop 11 units 28 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 economy turn 26 player 8 Thailand | gold 495 net -13 | income 0 costs 13 unitcost 10 citycost 1 | tax 0 science 100 beakers 109 | commerce 54 production 80 | cities 4 pop 25 units 14 | strike 0 | techs 4 future 0 | weariness 5
+PY:WW2 economy turn 26 player 9 Vichy France | gold 552 net -1 | income 3 costs 4 unitcost 0 citycost 3 | tax 0 science 80 beakers 95 | commerce 62 production 56 | cities 5 pop 31 units 9 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 atomic turn 26 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 26 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 26 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 26 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 26 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 26 player 0 Japan | EVENT_CHINESE_PARTISANS_1 | trigger EVENTTRIGGER_CHINESE_PARTISANS | quest 0 | fired turn 26
+PY:WW2 event turn 26 player 1 America | EVENT_USA_CV_1 | trigger EVENTTRIGGER_USA_CV_1 | quest 0 | fired turn 26
+PY:WW2 event turn 26 player 1 America | EVENT_LEND_LEASE_USSR_1 | trigger EVENTTRIGGER_LEND_LEASE_USSR | quest 0 | fired turn 26
+PY:Player 3 Civilization Republic of China Unit Artillery was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit ANZAC Infantry '40 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Transport was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:City Acquired Event: Wewak
+PY:City Acquired and Kept Event: Wewak
+PY:Taiyuan has grown
+PY:Wuhan has grown
+PY:Kalgan has grown
+PY:Canton has grown
+PY:Kaifeng has grown
+PY:NANKING has grown
+PY:Sendai has grown
+PY:City Hong Kong's culture has expanded
+PY:City Kudat's culture has expanded
+PY:City Balikpapan's culture has expanded
+PY:Player 1 Civilization United States Unit Modified B-25 Mitchell was killed by Player 0
+PY:Player 1 Civilization United States Unit Modified B-25 Mitchell was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 9 Civilization French Indochina Unit Merchant Ship was killed by Player 1
+PY:Los Angeles has grown
+PY:San Diego has grown
+PY:Boise has grown
+PY:Phoenix has grown
+PY:WW2 Magic: a Flak from San Diego goes to Midway (107,70)
+
+PY:WW2 turn 27: Internment: player 1 gets a POW Barracks in SAN FRANCISCO, Sacramento
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 2
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Visakhapatnam has grown
+PY:WW2 turn 27: Internment: player 2 gets a POW Barracks in Vancouver, Adelaide
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Urumtsi has grown
+PY:Sining has grown
+PY:Changde has grown
+PY:Player 9 Civilization French Indochina Unit Cruiser I was killed by Player 4
+PY:Alma Ata has grown
+PY:Karaganda has grown
+PY:Novosibirsk has grown
+PY:Biger has grown
+PY:Irkutsk has grown
+PY:Blagoveshchensk has grown
+PY:Vladivostok has grown
+PY:Player 7 Civilization Communist China Unit Chinese Infantry '41 was killed by Player 0
+PY:Hanoi has grown
+PY:Hue has grown
+PY:WW2 Doolittle raid: Tokyo and Osaka hidden again for America
+PY:WW2 turn 27: Singapore push: 2 Japanese units cross from Kuala Lumpur to (33,44)
+PY:City Acquired Event: SINGAPORE
+PY:WW2 turn 27: Singapore surrenders: 5 Allied land units surrender, city to Japan, 2 Japanese units march in, 8 POWs for Japan in SINGAPORE
+PY:WW2 Chindits: they form at (11,67), unit id 1409092
+PY:WW2 economy turn 27 player 0 Japan | gold 441 net 141 | income 1460 costs 1319 unitcost 654 citycost 274 | tax 60 science 40 beakers 1196 | commerce 1562 production 1054 | cities 71 pop 417 units 460 | strike 0 | techs 5 future 0 | weariness 591
+PY:WW2 economy turn 27 player 1 America | gold 118 net 101 | income 323 costs 222 unitcost 82 citycost 87 | tax 20 science 80 beakers 1293 | commerce 743 production 531 | cities 27 pop 117 units 162 | strike 0 | techs 6 future 0 | weariness 228
+PY:WW2 economy turn 27 player 2 Commonwealth | gold 15 net 130 | income 496 costs 366 unitcost 14 citycost 143 | tax 20 science 80 beakers 1723 | commerce 1097 production 673 | cities 41 pop 239 units 127 | strike 0 | techs 6 future 0 | weariness 230
+PY:WW2 economy turn 27 player 3 Nationalist China | gold 106 net 6 | income 181 costs 175 unitcost 42 citycost 44 | tax 30 science 70 beakers 321 | commerce 305 production 273 | cities 18 pop 121 units 136 | strike 0 | techs 3 future 0 | weariness 26
+PY:WW2 economy turn 27 player 4 Netherlands | gold 158 net -2 | income 0 costs 2 unitcost 0 citycost 1 | tax 0 science 100 beakers 122 | commerce 78 production 18 | cities 2 pop 11 units 22 | strike 0 | techs 6 future 0 | weariness 231
+PY:WW2 economy turn 27 player 5 USSR | gold 683 net -81 | income 57 costs 138 unitcost 0 citycost 0 | tax 10 science 90 beakers 836 | commerce 306 production 467 | cities 26 pop 159 units 77 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 27 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 27 player 7 Communist China | gold 140 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 67 | commerce 41 production 21 | cities 1 pop 11 units 28 | strike 0 | techs 4 future 0 | weariness 9
+PY:WW2 economy turn 27 player 8 Thailand | gold 482 net -13 | income 0 costs 13 unitcost 10 citycost 1 | tax 0 science 90 beakers 95 | commerce 53 production 72 | cities 4 pop 25 units 14 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 economy turn 27 player 9 Vichy France | gold 551 net -1 | income 3 costs 4 unitcost 0 citycost 3 | tax 0 science 80 beakers 96 | commerce 63 production 61 | cities 5 pop 33 units 7 | strike 0 | techs 4 future 0 | weariness 8
+PY:WW2 atomic turn 27 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 27 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 27 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 27 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (0/600)
+PY:WW2 atomic turn 27 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 27 player 0 Japan | EVENT_MIDWAY_1 | trigger EVENTTRIGGER_MIDWAY | quest 1 | fired turn 27
+PY:WW2 event turn 27 player 0 Japan | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 1 America | EVENT_MIDWAY_1 | trigger EVENTTRIGGER_MIDWAY | quest 1 | fired turn 27
+PY:WW2 event turn 27 player 1 America | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27
+PY:WW2 event turn 27 player 1 America | EVENT_INTERNMENT_1 | trigger EVENTTRIGGER_INTERNMENT | quest 0 | fired turn 27
+PY:WW2 event turn 27 player 2 Commonwealth | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 2 Commonwealth | EVENT_INTERNMENT_1 | trigger EVENTTRIGGER_INTERNMENT | quest 0 | fired turn 27
+PY:WW2 event turn 27 player 3 Nationalist China | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 4 Netherlands | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 5 USSR | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 6 India | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 7 Communist China | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 8 Thailand | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 event turn 27 player 9 Vichy France | EVENT_MAGIC_1 | trigger EVENTTRIGGER_MAGIC | quest 0 | fired turn 27 | shared from player 1
+PY:WW2 quest turn 27 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 1 Civilization United States Unit Yorktown-class Carrier was killed by Player 0
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:City Acquired Event: Ruijin
+PY:City Acquired and Kept Event: Ruijin
+PY:Taiyuan has grown
+PY:Kaifeng has grown
+PY:PEKING has grown
+PY:NANKING has grown
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Dairen has grown
+PY:Qiqihar has grown
+PY:Hsinking has grown
+PY:Pyongyang has grown
+PY:Hakodate has grown
+PY:Sapporo has grown
+PY:Kushiro has grown
+PY:City Sibu's culture has expanded
+PY:Rabaul has grown
+PY:City Hollandia's culture has expanded
+PY:City Makassar's culture has expanded
+PY:City Banjarmasin's culture has expanded
+PY:City BATAVIA's culture has expanded
+PY:City MANILA's culture has expanded
+PY:City SINGAPORE's culture has expanded
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:SAN FRANCISCO has grown
+PY:Sacramento has grown
+PY:Player 2 Civilization British Commonwealth Unit PBY Catalina was killed by Player 0
+PY:Bangalore has grown
+PY:Delhi has grown
+PY:Visakhapatnam has grown
+PY:Geraldton has grown
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:WW2 turn 28: desert attrition: 1 units of player 3 lose 5 percent health
+PY:Urumtsi has grown
+PY:Kunming has grown
+PY:Changde has grown
+PY:Changsha has grown
+PY:Omsk has grown
+PY:Barnaul has grown
+PY:Krasnoyarsk has grown
+PY:Darvi has grown
+PY:Ulan Bator has grown
+PY:Ulan Ude has grown
+PY:Okhotsk has grown
+PY:Vientiane has grown
+PY:Saigon has grown
+PY:City Lhasa's culture has expanded
+PY:City Acquired Event: Soerabaja
+PY:WW2 turn 28: Java surrenders: 4 Allied land units surrender, 2 Dutch units withdraw into the jungle at (38,35), Soerabaja to Japan, 5 POWs for Japan in BATAVIA
+PY:WW2 economy turn 28 player 0 Japan | gold 610 net 267 | income 1615 costs 1348 unitcost 649 citycost 299 | tax 60 science 40 beakers 1276 | commerce 1710 production 1098 | cities 73 pop 436 units 460 | strike 0 | techs 5 future 0 | weariness 638
+PY:WW2 economy turn 28 player 1 America | gold 194 net 100 | income 344 costs 244 unitcost 74 citycost 118 | tax 20 science 80 beakers 1340 | commerce 768 production 536 | cities 27 pop 119 units 153 | strike 0 | techs 6 future 0 | weariness 247
+PY:WW2 economy turn 28 player 2 Commonwealth | gold 32 net 131 | income 501 costs 370 unitcost 16 citycost 143 | tax 20 science 80 beakers 1772 | commerce 1140 production 663 | cities 41 pop 243 units 132 | strike 0 | techs 6 future 0 | weariness 247
+PY:WW2 economy turn 28 player 3 Nationalist China | gold 123 net 14 | income 185 costs 171 unitcost 44 citycost 43 | tax 30 science 70 beakers 317 | commerce 305 production 280 | cities 17 pop 121 units 139 | strike 0 | techs 3 future 0 | weariness 33
+PY:WW2 economy turn 28 player 4 Netherlands | gold 156 net -2 | income 0 costs 2 unitcost 0 citycost 0 | tax 0 science 100 beakers 58 | commerce 36 production 6 | cities 1 pop 4 units 18 | strike 0 | techs 6 future 0 | weariness 247
+PY:WW2 economy turn 28 player 5 USSR | gold 653 net -84 | income 58 costs 142 unitcost 0 citycost 0 | tax 10 science 90 beakers 860 | commerce 312 production 480 | cities 26 pop 166 units 78 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 28 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 28 player 7 Communist China | gold 159 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 70 | commerce 42 production 21 | cities 1 pop 11 units 28 | strike 0 | techs 4 future 0 | weariness 10
+PY:WW2 economy turn 28 player 8 Thailand | gold 469 net -13 | income 0 costs 13 unitcost 10 citycost 1 | tax 0 science 100 beakers 232 | commerce 117 production 78 | cities 4 pop 25 units 14 | strike 0 | techs 4 future 0 | weariness 5
+PY:WW2 economy turn 28 player 9 Vichy France | gold 550 net 0 | income 4 costs 4 unitcost 0 citycost 3 | tax 0 science 80 beakers 106 | commerce 67 production 66 | cities 5 pop 35 units 8 | strike 0 | techs 4 future 0 | weariness 7
+PY:WW2 atomic turn 28 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 28 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 28 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 28 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (50/600)
+PY:WW2 atomic turn 28 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 28 player 0 Japan | EVENT_MONSOON_1 | trigger EVENTTRIGGER_MONSOON | quest 0 | fired turn 28
+PY:WW2 event turn 28 player 0 Japan | EVENT_CHINESE_PARTISANS_1 | trigger EVENTTRIGGER_CHINESE_PARTISANS | quest 0 | fired turn 28
+PY:WW2 event turn 28 player 2 Commonwealth | EVENT_UK_SHIPS_3 | trigger EVENTTRIGGER_UK_SHIPS_3 | quest 0 | fired turn 28
+PY:WW2 event turn 28 player 2 Commonwealth | EVENT_UK_LAND_1B | trigger EVENTTRIGGER_UK_LAND_1B | quest 0 | fired turn 28
+PY:WW2 event turn 28 player 3 Nationalist China | EVENT_MONSOON_1 | trigger EVENTTRIGGER_MONSOON | quest 0 | fired turn 28
+PY:WW2 quest turn 28 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 3 Civilization Republic of China Unit Bomber I was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 7 Civilization Communist China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Canton has grown
+PY:Kaifeng has grown
+PY:NANKING has grown
+PY:Rehe has grown
+PY:Hiroshima has grown
+PY:City Sansapor's culture has expanded
+PY:City Kuala Lumpur's culture has expanded
+PY:Foochow has grown
+PY:City Pontianak's culture has expanded
+PY:City Myitkyina's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Kongo-class Battleship was killed by Player 1
+PY:WW2 great person turn 29 player 1 America | UNIT_GREAT_GENERAL | Los Angeles (162,77)
+PY:SAN FRANCISCO has grown
+PY:San Diego has grown
+PY:Player 0 Civilization Japanese Empire Unit A6M2 Zero was killed by Player 2
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Kanpur has grown
+PY:Visakhapatnam has grown
+PY:Rockhampton has grown
+PY:Edmonton has grown
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:WW2 great person turn 29 player 0 Japan | UNIT_GREAT_GENERAL | TOKYO (66,78)
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Turfan has grown
+PY:CHUNGKING has grown
+PY:Sian has grown
+PY:Kweilin has grown
+PY:Changde has grown
+PY:Biger has grown
+PY:Kirensk has grown
+PY:Irkutsk has grown
+PY:Chita has grown
+PY:Khabarovsk has grown
+PY:Komsomolsk-on-Amur has grown
+PY:Nikolayevsk has grown
+PY:Player 7 Civilization Communist China Unit Chinese Infantry '41 was killed by Player 0
+PY:Vientiane has grown
+PY:WW2 economy turn 29 player 0 Japan | gold 376 net 39 | income 1408 costs 1369 unitcost 655 citycost 298 | tax 50 science 50 beakers 1591 | commerce 1768 production 1140 | cities 73 pop 435 units 466 | strike 0 | techs 5 future 0 | weariness 655
+PY:WW2 economy turn 29 player 1 America | gold 236 net 98 | income 351 costs 253 unitcost 73 citycost 119 | tax 20 science 80 beakers 1372 | commerce 787 production 548 | cities 27 pop 121 units 153 | strike 0 | techs 6 future 0 | weariness 252
+PY:WW2 economy turn 29 player 2 Commonwealth | gold 38 net 125 | income 510 costs 385 unitcost 24 citycost 143 | tax 20 science 80 beakers 1795 | commerce 1143 production 676 | cities 41 pop 249 units 139 | strike 0 | techs 6 future 0 | weariness 252
+PY:WW2 economy turn 29 player 3 Nationalist China | gold 143 net 19 | income 190 costs 171 unitcost 42 citycost 44 | tax 30 science 70 beakers 326 | commerce 312 production 288 | cities 17 pop 125 units 137 | strike 0 | techs 3 future 0 | weariness 38
+PY:WW2 economy turn 29 player 4 Netherlands | gold 154 net -2 | income 0 costs 2 unitcost 0 citycost 0 | tax 0 science 100 beakers 61 | commerce 37 production 6 | cities 1 pop 4 units 18 | strike 0 | techs 6 future 0 | weariness 252
+PY:WW2 economy turn 29 player 5 USSR | gold 622 net -84 | income 63 costs 147 unitcost 0 citycost 0 | tax 10 science 90 beakers 895 | commerce 333 production 529 | cities 26 pop 173 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 29 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 29 player 7 Communist China | gold 165 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 61 | commerce 37 production 24 | cities 1 pop 11 units 26 | strike 0 | techs 4 future 0 | weariness 14
+PY:WW2 economy turn 29 player 8 Thailand | gold 456 net -14 | income 0 costs 14 unitcost 11 citycost 1 | tax 0 science 100 beakers 230 | commerce 116 production 78 | cities 4 pop 25 units 15 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 economy turn 29 player 9 Vichy France | gold 550 net -1 | income 4 costs 5 unitcost 0 citycost 3 | tax 0 science 80 beakers 113 | commerce 69 production 69 | cities 5 pop 36 units 8 | strike 0 | techs 4 future 0 | weariness 5
+PY:WW2 atomic turn 29 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 29 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 29 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 29 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (100/600)
+PY:WW2 atomic turn 29 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 29 player 2 Commonwealth | EVENT_UK_SHIPS_4 | trigger EVENTTRIGGER_UK_SHIPS_4 | quest 0 | fired turn 29
+PY:WW2 quest turn 29 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 2 Civilization British Commonwealth Unit Hawker Hurricane was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit A5M Claude was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Taiyuan has grown
+PY:Wuhan has grown
+PY:Kalgan has grown
+PY:Kaifeng has grown
+PY:PEKING has grown
+PY:Qiqihar has grown
+PY:Hiroshima has grown
+PY:Niigata has grown
+PY:Kushiro has grown
+PY:Davao has grown
+PY:Palembang has grown
+PY:Rabaul has grown
+PY:City Foochow's culture has expanded
+PY:City Soerabaja's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Merchant Ship was killed by Player 1
+PY:Sacramento has grown
+PY:Los Angeles has grown
+PY:Las Vegas has grown
+PY:Boise has grown
+PY:Indore has grown
+PY:Delhi has grown
+PY:Visakhapatnam has grown
+PY:Perth has grown
+PY:Brisbane has grown
+PY:Player 0 Civilization Japanese Empire Unit Garrison '41 was killed by Player 3
+PY:City Dinjan's culture has expanded
+PY:Ningsia has grown
+PY:Kunming has grown
+PY:Changsha has grown
+PY:Karaganda has grown
+PY:Omsk has grown
+PY:Barnaul has grown
+PY:Krasnoyarsk has grown
+PY:Ulan Bator has grown
+PY:Blagoveshchensk has grown
+PY:Vladivostok has grown
+PY:Petropavlovsk has grown
+PY:Phuket has grown
+PY:Hanoi has grown
+PY:WW2 turn 30: Bataan surrenders: 8 Philippine divisions surrender at (48,56), 8 POWs for Japan in MANILA
+PY:WW2 economy turn 30 player 0 Japan | gold 418 net 40 | income 1413 costs 1373 unitcost 660 citycost 298 | tax 50 science 50 beakers 1603 | commerce 1789 production 1179 | cities 73 pop 437 units 476 | strike 0 | techs 5 future 0 | weariness 668
+PY:WW2 economy turn 30 player 1 America | gold 42 net 99 | income 347 costs 248 unitcost 69 citycost 120 | tax 20 science 80 beakers 1350 | commerce 783 production 562 | cities 27 pop 125 units 145 | strike 0 | techs 6 future 0 | weariness 255
+PY:WW2 economy turn 30 player 2 Commonwealth | gold 0 net 133 | income 518 costs 385 unitcost 25 citycost 139 | tax 20 science 80 beakers 1825 | commerce 1162 production 684 | cities 41 pop 254 units 144 | strike 0 | techs 6 future 0 | weariness 255
+PY:WW2 economy turn 30 player 3 Nationalist China | gold 165 net 20 | income 193 costs 173 unitcost 42 citycost 44 | tax 30 science 70 beakers 332 | commerce 318 production 290 | cities 17 pop 128 units 137 | strike 0 | techs 3 future 0 | weariness 43
+PY:WW2 economy turn 30 player 4 Netherlands | gold 152 net -2 | income 0 costs 2 unitcost 0 citycost 0 | tax 0 science 100 beakers 61 | commerce 37 production 6 | cities 1 pop 4 units 18 | strike 0 | techs 6 future 0 | weariness 255
+PY:WW2 economy turn 30 player 5 USSR | gold 596 net -29 | income 122 costs 151 unitcost 0 citycost 0 | tax 20 science 80 beakers 841 | commerce 341 production 551 | cities 26 pop 181 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 30 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 30 player 7 Communist China | gold 171 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 62 | commerce 38 production 24 | cities 1 pop 11 units 27 | strike 0 | techs 4 future 0 | weariness 12
+PY:WW2 economy turn 30 player 8 Thailand | gold 442 net -16 | income 0 costs 16 unitcost 12 citycost 2 | tax 0 science 100 beakers 228 | commerce 115 production 78 | cities 4 pop 26 units 16 | strike 0 | techs 4 future 0 | weariness 3
+PY:WW2 economy turn 30 player 9 Vichy France | gold 549 net -2 | income 4 costs 6 unitcost 0 citycost 3 | tax 0 science 80 beakers 114 | commerce 70 production 72 | cities 5 pop 37 units 8 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 atomic turn 30 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 30 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 30 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 30 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (150/600)
+PY:WW2 atomic turn 30 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 quest turn 30 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 1 Civilization United States Unit P-40 Warhawk was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:WW2 great person turn 31 player 3 Nationalist China | UNIT_GREAT_GENERAL | Changde (39,71)
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Infantry '41 was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Artillery was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Garrison '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Wuhan has grown
+PY:Canton has grown
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Hsinking has grown
+PY:Hiroshima has grown
+PY:City Palau's culture has expanded
+PY:Hakodate has grown
+PY:Sendai has grown
+PY:Sapporo has grown
+PY:City Marcus's culture has expanded
+PY:City Aparri's culture has expanded
+PY:Palembang has grown
+PY:Pontianak has grown
+PY:City Medan's culture has expanded
+PY:City GUADALCANAL's culture has expanded
+PY:City RANGOON's culture has expanded
+PY:Leyte has grown
+PY:WW2 turn 31: Junyo, Army choice: 2 Type 95 Ha-Go at PEKING (44,83) for player 0
+PY:Player 0 Civilization Japanese Empire Unit A5M Claude was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:City Wake's culture has expanded
+PY:City Attu's culture has expanded
+PY:City Kiska's culture has expanded
+PY:City Dutch Harbor's culture has expanded
+PY:City Johnston's culture has expanded
+PY:City Palmyra's culture has expanded
+PY:City Bora Bora's culture has expanded
+PY:San Diego has grown
+PY:Phoenix has grown
+PY:City Addu's culture has expanded
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Kanpur has grown
+PY:Visakhapatnam has grown
+PY:Akyab has grown
+PY:City Espiritu Santo's culture has expanded
+PY:City Canton Island's culture has expanded
+PY:Prince Rupert has grown
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Kangting has grown
+PY:Lanchow has grown
+PY:Sian has grown
+PY:Kweilin has grown
+PY:Changde has grown
+PY:Novosibirsk has grown
+PY:Darvi has grown
+PY:Biger has grown
+PY:Irkutsk has grown
+PY:Ulan Ude has grown
+PY:Choibalsan has grown
+PY:Player 3 Civilization Republic of China Unit Cavalry was killed by Player 7
+PY:Bangkok has grown
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 9
+PY:Vientiane has grown
+PY:Hue has grown
+PY:WW2 economy turn 31 player 0 Japan | gold 114 net 68 | income 1428 costs 1360 unitcost 646 citycost 297 | tax 50 science 50 beakers 1618 | commerce 1802 production 1218 | cities 73 pop 440 units 467 | strike 0 | techs 5 future 0 | weariness 725
+PY:WW2 economy turn 31 player 1 America | gold 146 net 103 | income 352 costs 249 unitcost 64 citycost 119 | tax 20 science 80 beakers 1365 | commerce 801 production 588 | cities 27 pop 127 units 141 | strike 0 | techs 6 future 0 | weariness 267
+PY:WW2 economy turn 31 player 2 Commonwealth | gold 15 net 140 | income 535 costs 395 unitcost 29 citycost 141 | tax 20 science 80 beakers 1864 | commerce 1186 production 686 | cities 41 pop 260 units 148 | strike 0 | techs 6 future 0 | weariness 267
+PY:WW2 economy turn 31 player 3 Nationalist China | gold 184 net 17 | income 189 costs 172 unitcost 42 citycost 44 | tax 30 science 60 beakers 288 | commerce 321 production 273 | cities 17 pop 132 units 137 | strike 0 | techs 3 future 0 | weariness 52
+PY:WW2 economy turn 31 player 4 Netherlands | gold 151 net -1 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 61 | commerce 37 production 6 | cities 1 pop 4 units 15 | strike 0 | techs 6 future 0 | weariness 267
+PY:WW2 economy turn 31 player 5 USSR | gold 573 net -28 | income 129 costs 157 unitcost 0 citycost 0 | tax 20 science 80 beakers 838 | commerce 350 production 540 | cities 26 pop 187 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 31 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 31 player 7 Communist China | gold 177 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 62 | commerce 38 production 24 | cities 1 pop 11 units 27 | strike 0 | techs 4 future 0 | weariness 12
+PY:WW2 economy turn 31 player 8 Thailand | gold 426 net -16 | income 0 costs 16 unitcost 12 citycost 2 | tax 0 science 100 beakers 235 | commerce 119 production 94 | cities 4 pop 27 units 16 | strike 0 | techs 4 future 0 | weariness 2
+PY:WW2 economy turn 31 player 9 Vichy France | gold 549 net 0 | income 6 costs 6 unitcost 0 citycost 3 | tax 0 science 80 beakers 120 | commerce 71 production 74 | cities 5 pop 39 units 9 | strike 0 | techs 4 future 0 | weariness 4
+PY:WW2 atomic turn 31 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 31 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 31 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 31 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (200/600)
+PY:WW2 atomic turn 31 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 31 player 0 Japan | EVENT_JUNYO_ARMY | trigger EVENTTRIGGER_JUNYO | quest 0 | fired turn 31
+PY:WW2 event turn 31 player 2 Commonwealth | EVENT_UK_SHIPS_5 | trigger EVENTTRIGGER_UK_SHIPS_5 | quest 0 | fired turn 31
+PY:WW2 quest turn 31 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 7 Civilization Communist China Unit Chinese Infantry '41 was killed by Player 0
+PY:OnPreSave
+PY:WW2 autorun: saved turn 32 (checkpoint)
+PY:Player 2 Civilization British Commonwealth Unit British Infantry '41 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Transport was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Submarine I was killed by Player 0
+PY:Player 1 Civilization United States Unit Submarine I was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Kaifeng has grown
+PY:NANKING has grown
+PY:Dairen has grown
+PY:Mukden has grown
+PY:City Ulithi's culture has expanded
+PY:Kushiro has grown
+PY:Rabaul has grown
+PY:Balikpapan has grown
+PY:Foochow has grown
+PY:City Wewak's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit A5M Claude was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:WW2 turn 32: Lend-Lease: player 1 refused player 5
+PY:Portland has grown
+PY:SAN FRANCISCO has grown
+PY:Bombay has grown
+PY:Bangalore has grown
+PY:Visakhapatnam has grown
+PY:Rockhampton has grown
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Turfan has grown
+PY:Sining has grown
+PY:Chengdu has grown
+PY:Kunming has grown
+PY:CHUNGKING has grown
+PY:Changde has grown
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 4
+PY:Alma Ata has grown
+PY:Barnaul has grown
+PY:Chita has grown
+PY:Blagoveshchensk has grown
+PY:Khabarovsk has grown
+PY:Petropavlovsk has grown
+PY:WW2 economy turn 32 player 0 Japan | gold 194 net 13 | income 1402 costs 1389 unitcost 651 citycost 300 | tax 50 science 50 beakers 1891 | commerce 1788 production 1272 | cities 73 pop 442 units 471 | strike 0 | techs 6 future 0 | weariness 742
+PY:WW2 economy turn 32 player 1 America | gold 29 net 111 | income 367 costs 256 unitcost 63 citycost 125 | tax 20 science 80 beakers 1381 | commerce 806 production 594 | cities 27 pop 129 units 139 | strike 0 | techs 6 future 0 | weariness 276
+PY:WW2 economy turn 32 player 2 Commonwealth | gold 19 net 152 | income 555 costs 403 unitcost 29 citycost 143 | tax 20 science 80 beakers 1882 | commerce 1205 production 704 | cities 41 pop 264 units 149 | strike 0 | techs 6 future 0 | weariness 276
+PY:WW2 economy turn 32 player 3 Nationalist China | gold 157 net 21 | income 205 costs 184 unitcost 43 citycost 48 | tax 30 science 70 beakers 336 | commerce 322 production 285 | cities 17 pop 134 units 140 | strike 0 | techs 3 future 0 | weariness 53
+PY:WW2 economy turn 32 player 4 Netherlands | gold 154 net -1 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 62 | commerce 38 production 6 | cities 1 pop 4 units 15 | strike 0 | techs 6 future 0 | weariness 278
+PY:WW2 economy turn 32 player 5 USSR | gold 543 net -28 | income 130 costs 158 unitcost 0 citycost 0 | tax 20 science 80 beakers 843 | commerce 354 production 547 | cities 26 pop 190 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 32 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 32 player 7 Communist China | gold 183 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 66 | commerce 40 production 24 | cities 1 pop 11 units 26 | strike 0 | techs 4 future 0 | weariness 10
+PY:WW2 economy turn 32 player 8 Thailand | gold 410 net -16 | income 0 costs 16 unitcost 12 citycost 2 | tax 0 science 100 beakers 227 | commerce 115 production 96 | cities 4 pop 27 units 17 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 32 player 9 Vichy France | gold 554 net 5 | income 11 costs 6 unitcost 0 citycost 3 | tax 0 science 80 beakers 134 | commerce 65 production 66 | cities 5 pop 39 units 10 | strike 0 | techs 4 future 0 | weariness 3
+PY:WW2 atomic turn 32 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 32 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 32 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 32 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (252/600)
+PY:WW2 atomic turn 32 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 32 player 1 America | EVENT_LEND_LEASE_USSR_2 | trigger EVENTTRIGGER_LEND_LEASE_USSR | quest 0 | fired turn 32
+PY:WW2 quest turn 32 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 7 Civilization Communist China Unit Flak was killed by Player 0
+PY:Player 7 Civilization Communist China Unit Flak was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Taiyuan has grown
+PY:Kalgan has grown
+PY:Canton has grown
+PY:Kaifeng has grown
+PY:PEKING has grown
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Qiqihar has grown
+PY:Pyongyang has grown
+PY:Hiroshima has grown
+PY:Osaka has grown
+PY:Toyohara has grown
+PY:Davao has grown
+PY:City Amboina's culture has expanded
+PY:Palembang has grown
+PY:City Padang's culture has expanded
+PY:Mandalay has grown
+PY:MANILA has grown
+PY:Player 1 Civilization United States Unit PBY Catalina was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Sacramento has grown
+PY:Seattle has grown
+PY:San Diego has grown
+PY:Boise has grown
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 2
+PY:Player 0 Civilization Japanese Empire Unit A5M Claude was killed by Player 2
+PY:Player 2 Civilization British Commonwealth Unit Queen Elizabeth-class Battleship was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 2
+PY:Indore has grown
+PY:Madras has grown
+PY:Kanpur has grown
+PY:Lae has grown
+PY:Edmonton has grown
+PY:Sining has grown
+PY:Kangting has grown
+PY:Chengdu has grown
+PY:Lanchow has grown
+PY:Ningsia has grown
+PY:Sian has grown
+PY:Kweilin has grown
+PY:Changsha has grown
+PY:Omsk has grown
+PY:Krasnoyarsk has grown
+PY:Vladivostok has grown
+PY:Komsomolsk-on-Amur has grown
+PY:Okhotsk has grown
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 7
+PY:Player 7 Civilization Communist China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 7
+PY:Chiang Mai has grown
+PY:WW2 economy turn 33 player 0 Japan | gold 257 net 35 | income 1433 costs 1398 unitcost 648 citycost 305 | tax 50 science 50 beakers 1932 | commerce 1833 production 1306 | cities 73 pop 452 units 469 | strike 0 | techs 6 future 0 | weariness 765
+PY:WW2 economy turn 33 player 1 America | gold 51 net 115 | income 375 costs 260 unitcost 72 citycost 127 | tax 20 science 80 beakers 1417 | commerce 822 production 598 | cities 27 pop 133 units 146 | strike 0 | techs 6 future 0 | weariness 280
+PY:WW2 economy turn 33 player 2 Commonwealth | gold 21 net 148 | income 553 costs 405 unitcost 27 citycost 144 | tax 20 science 80 beakers 1917 | commerce 1237 production 732 | cities 41 pop 269 units 150 | strike 0 | techs 6 future 0 | weariness 286
+PY:WW2 economy turn 33 player 3 Nationalist China | gold 180 net 16 | income 203 costs 187 unitcost 44 citycost 48 | tax 30 science 60 beakers 286 | commerce 324 production 286 | cities 17 pop 138 units 143 | strike 0 | techs 3 future 0 | weariness 56
+PY:WW2 economy turn 33 player 4 Netherlands | gold 153 net -1 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 63 | commerce 39 production 6 | cities 1 pop 4 units 15 | strike 0 | techs 6 future 0 | weariness 286
+PY:WW2 economy turn 33 player 5 USSR | gold 518 net -29 | income 133 costs 162 unitcost 0 citycost 0 | tax 20 science 80 beakers 855 | commerce 357 production 562 | cities 26 pop 195 units 81 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 33 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 33 player 7 Communist China | gold 189 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 66 | commerce 40 production 24 | cities 1 pop 11 units 24 | strike 0 | techs 4 future 0 | weariness 15
+PY:WW2 economy turn 33 player 8 Thailand | gold 418 net -18 | income 0 costs 18 unitcost 13 citycost 2 | tax 0 science 100 beakers 230 | commerce 117 production 94 | cities 4 pop 28 units 18 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 33 player 9 Vichy France | gold 559 net 5 | income 11 costs 6 unitcost 0 citycost 3 | tax 0 science 80 beakers 134 | commerce 65 production 66 | cities 5 pop 39 units 11 | strike 0 | techs 4 future 0 | weariness 2
+PY:WW2 atomic turn 33 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 33 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 33 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 33 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (304/600)
+PY:WW2 atomic turn 33 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 33 player 1 America | EVENT_USA_BB_2 | trigger EVENTTRIGGER_USA_BB_2 | quest 0 | fired turn 33
+PY:WW2 event turn 33 player 2 Commonwealth | EVENT_MIDGET_SYDNEY_1 | trigger EVENTTRIGGER_MIDGET_SYDNEY | quest 0 | fired turn 33
+PY:WW2 quest turn 33 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Hawker Hurricane was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Queen Elizabeth-class Battleship was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 2
+PY:Player 3 Civilization Republic of China Unit Garrison '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 0
+PY:Player 4 Civilization Dutch East Indies Unit Artillery was killed by Player 0
+PY:Hainan has grown
+PY:Wuhan has grown
+PY:Kaifeng has grown
+PY:NANKING has grown
+PY:Mukden has grown
+PY:TOKYO has grown
+PY:Kushiro has grown
+PY:Matsuwa has grown
+PY:City Guam's culture has expanded
+PY:Aparri has grown
+PY:City Tarawa's culture has expanded
+PY:Pontianak has grown
+PY:RANGOON has grown
+PY:City Leyte's culture has expanded
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Merchant Ship was killed by Player 1
+PY:Samoa has grown
+PY:Bora Bora has grown
+PY:Player 0 Civilization Japanese Empire Unit Submarine I was killed by Player 2
+PY:Bangalore has grown
+PY:Delhi has grown
+PY:Visakhapatnam has grown
+PY:Port Blair has grown
+PY:Akyab has grown
+PY:Townsville has grown
+PY:Rockhampton has grown
+PY:Player 3 Civilization Republic of China Unit Bomber I was killed by Player 0
+PY:Turfan has grown
+PY:Urumtsi has grown
+PY:Kunming has grown
+PY:CHUNGKING has grown
+PY:Changde has grown
+PY:Karaganda has grown
+PY:Barnaul has grown
+PY:Novosibirsk has grown
+PY:Stalinsk has grown
+PY:Biger has grown
+PY:Irkutsk has grown
+PY:Nikolayevsk has grown
+PY:Petropavlovsk has grown
+PY:Vientiane has grown
+PY:Hanoi has grown
+PY:WW2 economy turn 34 player 0 Japan | gold 30 net 17 | income 1421 costs 1404 unitcost 652 citycost 305 | tax 50 science 50 beakers 1943 | commerce 1848 production 1323 | cities 73 pop 452 units 472 | strike 0 | techs 6 future 0 | weariness 800
+PY:WW2 economy turn 34 player 1 America | gold 68 net 111 | income 374 costs 263 unitcost 72 citycost 129 | tax 20 science 80 beakers 1393 | commerce 817 production 615 | cities 27 pop 135 units 150 | strike 0 | techs 6 future 0 | weariness 292
+PY:WW2 economy turn 34 player 2 Commonwealth | gold 2 net 164 | income 572 costs 408 unitcost 27 citycost 144 | tax 20 science 80 beakers 1959 | commerce 1266 production 742 | cities 41 pop 276 units 153 | strike 0 | techs 6 future 0 | weariness 293
+PY:WW2 economy turn 34 player 3 Nationalist China | gold 210 net 30 | income 211 costs 181 unitcost 40 citycost 49 | tax 30 science 60 beakers 296 | commerce 333 production 302 | cities 17 pop 143 units 136 | strike 0 | techs 3 future 0 | weariness 63
+PY:WW2 economy turn 34 player 4 Netherlands | gold 153 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 63 | commerce 39 production 6 | cities 1 pop 4 units 14 | strike 0 | techs 6 future 0 | weariness 293
+PY:WW2 economy turn 34 player 5 USSR | gold 490 net -32 | income 135 costs 167 unitcost 0 citycost 0 | tax 20 science 80 beakers 823 | commerce 358 production 583 | cities 26 pop 203 units 81 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 34 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 34 player 7 Communist China | gold 195 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 67 | commerce 41 production 24 | cities 1 pop 11 units 24 | strike 0 | techs 4 future 0 | weariness 14
+PY:WW2 economy turn 34 player 8 Thailand | gold 437 net -19 | income 0 costs 19 unitcost 14 citycost 2 | tax 0 science 100 beakers 237 | commerce 121 production 96 | cities 4 pop 28 units 19 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 34 player 9 Vichy France | gold 569 net 9 | income 16 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 142 | commerce 61 production 75 | cities 5 pop 41 units 11 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 34 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 34 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 34 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 34 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (356/600)
+PY:WW2 atomic turn 34 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 34 player 2 Commonwealth | EVENT_CONVOY_SUNK_1 | trigger EVENTTRIGGER_CONVOY_SUNK | quest 0 | fired turn 34
+PY:WW2 quest turn 34 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit G4M Betty was killed by Player 2
+PY:Player 4 Civilization Dutch East Indies Unit Garrison '41 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:WW2 great person turn 35 player 0 Japan | UNIT_GREAT_GENERAL | PEKING (44,83)
+PY:City Acquired Event: Sian
+PY:City Acquired and Kept Event: Sian
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Fairey Fulmar was killed by Player 0
+PY:Canton has grown
+PY:PEKING has grown
+PY:Rehe has grown
+PY:Hsinking has grown
+PY:Harbin has grown
+PY:Nagasaki has grown
+PY:Hiroshima has grown
+PY:Hakodate has grown
+PY:Sapporo has grown
+PY:Paramushiro has grown
+PY:Amboina has grown
+PY:City Ternate's culture has expanded
+PY:Rabaul has grown
+PY:Balikpapan has grown
+PY:Makassar has grown
+PY:Foochow has grown
+PY:City Koepang's culture has expanded
+PY:RANGOON has grown
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:WW2 turn 35: desert attrition: 1 units of player 1 lose 5 percent health
+PY:Juneau has grown
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 2
+PY:Indore has grown
+PY:Trincomalee has grown
+PY:Geraldton has grown
+PY:Darwin has grown
+PY:Broken Hill has grown
+PY:Sining has grown
+PY:Krasnoyarsk has grown
+PY:Darvi has grown
+PY:Kirensk has grown
+PY:Ulan Ude has grown
+PY:Blagoveshchensk has grown
+PY:Khabarovsk has grown
+PY:WW2 economy turn 35 player 0 Japan | gold 98 net 13 | income 1438 costs 1425 unitcost 656 citycost 312 | tax 50 science 50 beakers 1961 | commerce 1864 production 1328 | cities 74 pop 468 units 477 | strike 0 | techs 6 future 0 | weariness 818
+PY:WW2 economy turn 35 player 1 America | gold 2 net 123 | income 386 costs 263 unitcost 70 citycost 130 | tax 20 science 80 beakers 1232 | commerce 857 production 623 | cities 27 pop 136 units 147 | strike 0 | techs 7 future 0 | weariness 300
+PY:WW2 economy turn 35 player 2 Commonwealth | gold 53 net 174 | income 583 costs 409 unitcost 25 citycost 145 | tax 20 science 80 beakers 1999 | commerce 1295 production 766 | cities 41 pop 281 units 152 | strike 0 | techs 7 future 0 | weariness 300
+PY:WW2 economy turn 35 player 3 Nationalist China | gold 162 net 2 | income 175 costs 173 unitcost 38 citycost 48 | tax 20 science 70 beakers 362 | commerce 329 production 297 | cities 16 pop 136 units 131 | strike 0 | techs 3 future 0 | weariness 63
+PY:WW2 economy turn 35 player 4 Netherlands | gold 153 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 63 | commerce 39 production 6 | cities 1 pop 4 units 13 | strike 0 | techs 7 future 0 | weariness 300
+PY:WW2 economy turn 35 player 5 USSR | gold 460 net -34 | income 134 costs 168 unitcost 0 citycost 0 | tax 20 science 80 beakers 878 | commerce 364 production 626 | cities 26 pop 206 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 35 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 35 player 7 Communist China | gold 203 net 8 | income 8 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 70 | commerce 42 production 21 | cities 1 pop 11 units 24 | strike 0 | techs 4 future 0 | weariness 12
+PY:WW2 economy turn 35 player 8 Thailand | gold 463 net -19 | income 0 costs 19 unitcost 14 citycost 2 | tax 0 science 100 beakers 236 | commerce 120 production 101 | cities 4 pop 28 units 19 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 35 player 9 Vichy France | gold 582 net 13 | income 20 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 157 | commerce 60 production 79 | cities 5 pop 41 units 11 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 35 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 35 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 35 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 35 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (416/600)
+PY:WW2 atomic turn 35 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 quest turn 35 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 1 Civilization United States Unit U.S. Marine '40 was killed by Player 0
+PY:Player 1 Civilization United States Unit Flak was killed by Player 0
+PY:Player 1 Civilization United States Unit Garrison '41 was killed by Player 0
+PY:City Hainan's culture has expanded
+PY:Taiyuan has grown
+PY:Kalgan has grown
+PY:Kaifeng has grown
+PY:City PEKING's culture has expanded
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Dairen has grown
+PY:Qiqihar has grown
+PY:Pyongyang has grown
+PY:Davao has grown
+PY:Sibu has grown
+PY:Palembang has grown
+PY:City Waingapoe's culture has expanded
+PY:Koepang has grown
+PY:Padang has grown
+PY:RANGOON has grown
+PY:Leyte has grown
+PY:City SINGAPORE's culture has expanded
+PY:Soerabaja has grown
+PY:WW2 raider Thor arrives at 0,25
+
+PY:WW2 turn 36: desert attrition: 1 units of player 1 lose 5 percent health
+PY:WW2 turn 36: Lend-Lease: player 1 refused player 3
+PY:SAN FRANCISCO has grown
+PY:Sacramento has grown
+PY:Seattle has grown
+PY:Phoenix has grown
+PY:Kanpur has grown
+PY:Visakhapatnam has grown
+PY:Auckland has grown
+PY:Prince Rupert has grown
+PY:Vancouver has grown
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Flak was killed by Player 9
+PY:Kunming has grown
+PY:Kweilin has grown
+PY:Changde has grown
+PY:Changsha has grown
+PY:Player 9 Civilization French Indochina Unit Merchant Ship was killed by Player 4
+PY:Karaganda has grown
+PY:Omsk has grown
+PY:City Vladivostok's culture has expanded
+PY:Phuket has grown
+PY:Bangkok has grown
+PY:WW2 economy turn 36 player 0 Japan | gold 148 net 35 | income 1487 costs 1452 unitcost 663 citycost 312 | tax 50 science 50 beakers 2035 | commerce 1901 production 1362 | cities 74 pop 477 units 482 | strike 0 | techs 6 future 0 | weariness 818
+PY:WW2 economy turn 36 player 1 America | gold 30 net 135 | income 403 costs 268 unitcost 69 citycost 132 | tax 20 science 80 beakers 1509 | commerce 873 production 623 | cities 27 pop 140 units 145 | strike 0 | techs 7 future 0 | weariness 300
+PY:WW2 economy turn 36 player 2 Commonwealth | gold 81 net 175 | income 596 costs 421 unitcost 26 citycost 147 | tax 20 science 80 beakers 1998 | commerce 1296 production 834 | cities 41 pop 286 units 155 | strike 0 | techs 7 future 0 | weariness 300
+PY:WW2 economy turn 36 player 3 Nationalist China | gold 166 net 2 | income 178 costs 176 unitcost 39 citycost 48 | tax 20 science 60 beakers 302 | commerce 322 production 295 | cities 16 pop 138 units 133 | strike 0 | techs 3 future 0 | weariness 68
+PY:WW2 economy turn 36 player 4 Netherlands | gold 159 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 61 | commerce 40 production 3 | cities 1 pop 4 units 13 | strike 0 | techs 7 future 0 | weariness 300
+PY:WW2 economy turn 36 player 5 USSR | gold 422 net -38 | income 133 costs 171 unitcost 0 citycost 0 | tax 20 science 80 beakers 875 | commerce 362 production 649 | cities 26 pop 208 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 36 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 36 player 7 Communist China | gold 211 net 8 | income 8 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 66 | commerce 40 production 28 | cities 1 pop 10 units 25 | strike 0 | techs 4 future 0 | weariness 12
+PY:WW2 economy turn 36 player 8 Thailand | gold 444 net -21 | income 0 costs 21 unitcost 15 citycost 2 | tax 0 science 100 beakers 244 | commerce 123 production 95 | cities 4 pop 30 units 20 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 36 player 9 Vichy France | gold 595 net 13 | income 20 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 157 | commerce 60 production 79 | cities 5 pop 41 units 10 | strike 0 | techs 4 future 0 | weariness 2
+PY:WW2 atomic turn 36 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 36 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 36 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 36 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (476/600)
+PY:WW2 atomic turn 36 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 36 player 0 Japan | EVENT_THOR_1 | trigger EVENTTRIGGER_THOR | quest 0 | fired turn 36
+PY:WW2 event turn 36 player 1 America | EVENT_LEND_LEASE_CHINA_2 | trigger EVENTTRIGGER_LEND_LEASE_CHINA | quest 0 | fired turn 36
+PY:WW2 quest turn 36 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 nobody; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 1 Civilization United States Unit U.S. Marine '40 was killed by Player 0
+PY:Player 1 Civilization United States Unit U.S. Marine '40 was killed by Player 0
+PY:Player 1 Civilization United States Unit Artillery was killed by Player 0
+PY:Player 1 Civilization United States Unit Flak was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit British Infantry '41 was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Transport was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Wuhan has grown
+PY:Canton has grown
+PY:Kaifeng has grown
+PY:Mukden has grown
+PY:Qiqihar has grown
+PY:Harbin has grown
+PY:OKINAWA has grown
+PY:Hiroshima has grown
+PY:Niigata has grown
+PY:Sendai has grown
+PY:Kushiro has grown
+PY:Guam has grown
+PY:Aparri has grown
+PY:Palembang has grown
+PY:Foochow has grown
+PY:Pontianak has grown
+PY:City Mandalay's culture has expanded
+PY:MANILA has grown
+PY:WW2 turn 37: Musashi, Army choice: 2 Type 3 Chi-Nu at Kaifeng (42,77) for player 0
+PY:Player 0 Civilization Japanese Empire Unit Marine '42 was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Light Carrier was killed by Player 1
+PY:WW2 turn 37: desert attrition: 1 units of player 1 lose 5 percent health
+PY:Las Vegas has grown
+PY:Boise has grown
+PY:Player 0 Civilization Japanese Empire Unit Hilfskreuzer was killed by Player 2
+PY:WW2 Hilfskreuzer Thor returns at 0,0
+
+PY:Bangalore has grown
+PY:Indore has grown
+PY:Brisbane has grown
+PY:Turfan has grown
+PY:Chengdu has grown
+PY:Alma Ata has grown
+PY:Barnaul has grown
+PY:Novosibirsk has grown
+PY:Biger has grown
+PY:Komsomolsk-on-Amur has grown
+PY:Aleksandrovsk has grown
+PY:Magadan has grown
+PY:WW2 great person turn 37 player 9 Vichy France | UNIT_PROPHET | Phnom-Penh (33,53)
+PY:WW2 economy turn 37 player 0 Japan | gold 123 net 44 | income 1504 costs 1460 unitcost 669 citycost 310 | tax 50 science 50 beakers 1756 | commerce 1924 production 1373 | cities 74 pop 485 units 485 | strike 0 | techs 7 future 0 | weariness 825
+PY:WW2 economy turn 37 player 1 America | gold 33 net 153 | income 420 costs 267 unitcost 66 citycost 133 | tax 20 science 80 beakers 1586 | commerce 917 production 631 | cities 27 pop 142 units 140 | strike 0 | techs 7 future 0 | weariness 314
+PY:WW2 economy turn 37 player 2 Commonwealth | gold 20 net 179 | income 600 costs 421 unitcost 25 citycost 147 | tax 20 science 80 beakers 2002 | commerce 1320 production 838 | cities 41 pop 289 units 155 | strike 0 | techs 7 future 0 | weariness 315
+PY:WW2 economy turn 37 player 3 Nationalist China | gold 169 net -1 | income 176 costs 177 unitcost 39 citycost 49 | tax 20 science 60 beakers 294 | commerce 320 production 301 | cities 16 pop 140 units 133 | strike 0 | techs 3 future 0 | weariness 67
+PY:WW2 economy turn 37 player 4 Netherlands | gold 159 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 61 | commerce 40 production 3 | cities 1 pop 4 units 12 | strike 0 | techs 7 future 0 | weariness 315
+PY:WW2 economy turn 37 player 5 USSR | gold 381 net -40 | income 134 costs 174 unitcost 0 citycost 0 | tax 20 science 80 beakers 881 | commerce 361 production 656 | cities 26 pop 215 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 37 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 37 player 7 Communist China | gold 217 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 73 | commerce 44 production 20 | cities 1 pop 10 units 26 | strike 0 | techs 4 future 0 | weariness 10
+PY:WW2 economy turn 37 player 8 Thailand | gold 423 net -21 | income 0 costs 21 unitcost 15 citycost 2 | tax 0 science 90 beakers 233 | commerce 131 production 92 | cities 4 pop 30 units 21 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 37 player 9 Vichy France | gold 608 net 13 | income 20 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 157 | commerce 60 production 79 | cities 5 pop 41 units 11 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 37 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 37 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 37 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 37 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (536/600)
+PY:WW2 atomic turn 37 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 37 player 0 Japan | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 0 Japan | EVENT_HIYO_1 | trigger EVENTTRIGGER_HIYO | quest 0 | fired turn 37
+PY:WW2 event turn 37 player 0 Japan | EVENT_MUSASHI_ARMY | trigger EVENTTRIGGER_MUSASHI_FLAGSHIP | quest 0 | fired turn 37
+PY:WW2 event turn 37 player 1 America | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 2 Commonwealth | EVENT_MONSOON_1 | trigger EVENTTRIGGER_MONSOON | quest 0 | fired turn 37
+PY:WW2 event turn 37 player 2 Commonwealth | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37
+PY:WW2 event turn 37 player 2 Commonwealth | EVENT_QUIT_INDIA_1 | trigger EVENTTRIGGER_QUIT_INDIA | quest 0 | fired turn 37
+PY:WW2 event turn 37 player 3 Nationalist China | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 4 Netherlands | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 5 USSR | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 6 India | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 7 Communist China | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 8 Thailand | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 event turn 37 player 9 Vichy France | EVENT_GUADALCANAL_1 | trigger EVENTTRIGGER_GUADALCANAL | quest 1 | fired turn 37 | shared from player 2
+PY:WW2 quest turn 37 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 1 America, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 0,1,2,3; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:City Acquired Event: MIDWAY
+PY:City Acquired and Kept Event: MIDWAY
+PY:Player 3 Civilization Republic of China Unit P-40 Warhawk was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit P-40 Warhawk was killed by Player 0
+PY:Player 1 Civilization United States Unit Destroyer I was killed by Player 0
+PY:Player 1 Civilization United States Unit Pennsylvania-class Battleship was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Hainan has grown
+PY:Taiyuan has grown
+PY:Kalgan has grown
+PY:Kaifeng has grown
+PY:PEKING has grown
+PY:NANKING has grown
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Rabaul has grown
+PY:Waingapoe has grown
+PY:Balikpapan has grown
+PY:RANGOON has grown
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:WW2 turn 38: desert attrition: 1 units of player 1 lose 5 percent health
+PY:Portland has grown
+PY:Akyab has grown
+PY:Perth has grown
+PY:Adelaide has grown
+PY:Melbourne has grown
+PY:Player 0 Civilization Japanese Empire Unit Ki-21 Sally was killed by Player 3
+PY:Urumtsi has grown
+PY:Ningsia has grown
+PY:Kunming has grown
+PY:Changde has grown
+PY:Ulan Ude has grown
+PY:Choibalsan has grown
+PY:Vladivostok has grown
+PY:Petropavlovsk has grown
+PY:Bangkok has grown
+PY:WW2 economy turn 38 player 0 Japan | gold 209 net 45 | income 1519 costs 1474 unitcost 668 citycost 317 | tax 50 science 50 beakers 1790 | commerce 1956 production 1380 | cities 75 pop 495 units 485 | strike 0 | techs 7 future 0 | weariness 848
+PY:WW2 economy turn 38 player 1 America | gold 39 net 0 | income 258 costs 258 unitcost 64 citycost 129 | tax 10 science 90 beakers 1762 | commerce 895 production 640 | cities 26 pop 142 units 139 | strike 0 | techs 7 future 0 | weariness 321
+PY:WW2 economy turn 38 player 2 Commonwealth | gold 2 net 150 | income 576 costs 426 unitcost 27 citycost 147 | tax 20 science 80 beakers 1936 | commerce 1282 production 820 | cities 41 pop 293 units 160 | strike 0 | techs 7 future 0 | weariness 321
+PY:WW2 economy turn 38 player 3 Nationalist China | gold 174 net 10 | income 186 costs 176 unitcost 37 citycost 49 | tax 20 science 60 beakers 299 | commerce 318 production 296 | cities 16 pop 143 units 130 | strike 0 | techs 3 future 0 | weariness 67
+PY:WW2 economy turn 38 player 4 Netherlands | gold 159 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 62 | commerce 41 production 3 | cities 1 pop 4 units 7 | strike 0 | techs 7 future 0 | weariness 321
+PY:WW2 economy turn 38 player 5 USSR | gold 341 net -44 | income 134 costs 178 unitcost 0 citycost 0 | tax 20 science 80 beakers 894 | commerce 368 production 678 | cities 26 pop 219 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 38 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 38 player 7 Communist China | gold 223 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 73 | commerce 44 production 20 | cities 1 pop 10 units 26 | strike 0 | techs 4 future 0 | weariness 9
+PY:WW2 economy turn 38 player 8 Thailand | gold 403 net -21 | income 0 costs 21 unitcost 15 citycost 2 | tax 0 science 90 beakers 242 | commerce 136 production 91 | cities 4 pop 30 units 22 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 38 player 9 Vichy France | gold 621 net 11 | income 18 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 157 | commerce 60 production 79 | cities 5 pop 41 units 11 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 38 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 38 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 38 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 38 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building Atomic Research in Novosibirsk (598/600)
+PY:WW2 atomic turn 38 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 38 player 9 Vichy France | EVENT_MONSOON_1 | trigger EVENTTRIGGER_MONSOON | quest 0 | fired turn 38
+PY:WW2 quest turn 38 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 0 Japan, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 0,1,2,3; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Qiqihar has grown
+PY:Hakodate has grown
+PY:Sapporo has grown
+PY:Toyohara has grown
+PY:Kushiro has grown
+PY:Davao has grown
+PY:Palembang has grown
+PY:Pontianak has grown
+PY:Koepang has grown
+PY:MANILA has grown
+PY:SINGAPORE has grown
+PY:Player 0 Civilization Japanese Empire Unit Destroyer I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Marine '42 was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 0 Civilization Japanese Empire Unit Transport was killed by Player 1
+PY:SAN FRANCISCO has grown
+PY:Sacramento has grown
+PY:Seattle has grown
+PY:Spokane has grown
+PY:Salt Lake City has grown
+PY:WW2 turn 39: desert attrition: 1 units of player 2 lose 5 percent health
+PY:Rockhampton has grown
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:CHUNGKING has grown
+PY:Kweilin has grown
+PY:Player 8 Civilization Kingdom of Thailand Unit Merchant Ship was killed by Player 4
+PY:Karaganda has grown
+PY:Krasnoyarsk has grown
+PY:Darvi has grown
+PY:Ulan Bator has grown
+PY:Blagoveshchensk has grown
+PY:WW2 economy turn 39 player 0 Japan | gold 235 net 69 | income 1562 costs 1493 unitcost 662 citycost 323 | tax 50 science 50 beakers 1830 | commerce 1989 production 1448 | cities 75 pop 502 units 482 | strike 0 | techs 7 future 0 | weariness 872
+PY:WW2 economy turn 39 player 1 America | gold 0 net -18 | income 259 costs 277 unitcost 76 citycost 131 | tax 10 science 90 beakers 1779 | commerce 901 production 640 | cities 26 pop 147 units 144 | strike 0 | techs 7 future 0 | weariness 336
+PY:WW2 economy turn 39 player 2 Commonwealth | gold 25 net 155 | income 586 costs 431 unitcost 27 citycost 147 | tax 20 science 80 beakers 1944 | commerce 1289 production 809 | cities 41 pop 294 units 160 | strike 0 | techs 7 future 0 | weariness 336
+PY:WW2 economy turn 39 player 3 Nationalist China | gold 153 net 31 | income 218 costs 187 unitcost 37 citycost 52 | tax 20 science 60 beakers 312 | commerce 330 production 300 | cities 16 pop 144 units 131 | strike 0 | techs 3 future 0 | weariness 70
+PY:WW2 economy turn 39 player 4 Netherlands | gold 170 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 62 | commerce 41 production 3 | cities 1 pop 4 units 7 | strike 0 | techs 7 future 0 | weariness 336
+PY:WW2 economy turn 39 player 5 USSR | gold 333 net -48 | income 135 costs 183 unitcost 0 citycost 0 | tax 20 science 80 beakers 952 | commerce 372 production 668 | cities 26 pop 224 units 80 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 39 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 39 player 7 Communist China | gold 229 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 66 | commerce 40 production 22 | cities 1 pop 10 units 27 | strike 0 | techs 4 future 0 | weariness 8
+PY:WW2 economy turn 39 player 8 Thailand | gold 382 net -23 | income 0 costs 23 unitcost 16 citycost 2 | tax 0 science 90 beakers 248 | commerce 136 production 98 | cities 4 pop 30 units 22 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 39 player 9 Vichy France | gold 626 net 5 | income 12 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 153 | commerce 61 production 81 | cities 5 pop 41 units 11 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 39 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 39 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 39 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 39 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 1 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 39 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 39 player 0 Japan | EVENT_INA1 | trigger EVENTTRIGGER_INA1 | quest 0 | fired turn 39
+PY:WW2 event turn 39 player 1 America | EVENT_USA_BB_3 | trigger EVENTTRIGGER_USA_BB_3 | quest 0 | fired turn 39
+PY:WW2 quest turn 39 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 0 Japan, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 0,1; midway_done_1 nobody; guadalcanal_1 0,1,2,3; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 2 Civilization British Commonwealth Unit Bristol Blenheim was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cruiser I was killed by Player 1
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 1 Civilization United States Unit Cruiser I was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 2 Civilization British Commonwealth Unit Merchant Ship was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Cavalry was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Type 95 Ha-Go was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Marine '40 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Taiyuan has grown
+PY:Wuhan has grown
+PY:Canton has grown
+PY:Kaifeng has grown
+PY:Dairen has grown
+PY:Mukden has grown
+PY:Pyongyang has grown
+PY:Harbin has grown
+PY:Osaka has grown
+PY:Sibu has grown
+PY:Makassar has grown
+PY:Medan has grown
+PY:Padang has grown
+PY:RANGOON has grown
+PY:City Ruijin's culture has expanded
+PY:Soerabaja has grown
+PY:City Sian's culture has expanded
+PY:City Acquired Event: Attu
+PY:City Acquired Event: Kiska
+PY:WW2 turn 40: Midway quest: tile 100,100 (Fort or Radar Station) goes from player 1 to player 0 with the city at 101,100
+PY:WW2 turn 40: Midway quest: Japan holds Midway; Aleutians Attu, Kiska; Jakes get radar
+PY:WW2 US peace turn 40: still missing: Port Moresby (74,33) held by Japan's side [PORT MORESBY held by Commonwealth]; Chungking (34,72) held by Japan's side [CHUNGKING held by Nationalist China]; Calcutta (17,63) held by Japan's side [CALCUTTA held by Commonwealth]; America has 5 or fewer carriers and battleships [12]
+PY:City Kanpur's culture has expanded
+PY:Canberra has grown
+PY:Player 3 Civilization Republic of China Unit Anti-Tank was killed by Player 0
+PY:Kunming has grown
+PY:Barnaul has grown
+PY:Biger has grown
+PY:Irkutsk has grown
+PY:Phuket has grown
+PY:WW2 economy turn 40 player 0 Japan | gold 325 net 70 | income 1575 costs 1505 unitcost 670 citycost 334 | tax 50 science 50 beakers 1867 | commerce 2011 production 1464 | cities 77 pop 501 units 479 | strike 0 | techs 7 future 0 | weariness 907
+PY:WW2 economy turn 40 player 1 America | gold 83 net 303 | income 572 costs 269 unitcost 82 citycost 121 | tax 30 science 70 beakers 1370 | commerce 859 production 678 | cities 24 pop 145 units 146 | strike 0 | techs 7 future 0 | weariness 341
+PY:WW2 economy turn 40 player 2 Commonwealth | gold 36 net 176 | income 607 costs 431 unitcost 27 citycost 147 | tax 20 science 80 beakers 2011 | commerce 1317 production 820 | cities 41 pop 295 units 161 | strike 0 | techs 7 future 0 | weariness 343
+PY:WW2 economy turn 40 player 3 Nationalist China | gold 137 net -18 | income 165 costs 183 unitcost 38 citycost 52 | tax 10 science 70 beakers 382 | commerce 344 production 331 | cities 16 pop 145 units 132 | strike 0 | techs 3 future 0 | weariness 75
+PY:WW2 economy turn 40 player 4 Netherlands | gold 197 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 63 | commerce 42 production 3 | cities 1 pop 4 units 7 | strike 0 | techs 7 future 0 | weariness 343
+PY:WW2 economy turn 40 player 5 USSR | gold 348 net 14 | income 197 costs 183 unitcost 0 citycost 0 | tax 30 science 70 beakers 849 | commerce 376 production 676 | cities 26 pop 224 units 81 | strike 0 | techs 8 future 0 | weariness 0
+PY:WW2 economy turn 40 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 40 player 7 Communist China | gold 235 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 84 | commerce 47 production 26 | cities 1 pop 10 units 27 | strike 0 | techs 4 future 0 | weariness 7
+PY:WW2 economy turn 40 player 8 Thailand | gold 383 net -24 | income 0 costs 24 unitcost 16 citycost 2 | tax 0 science 90 beakers 238 | commerce 131 production 102 | cities 4 pop 31 units 23 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 40 player 9 Vichy France | gold 631 net 5 | income 12 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 153 | commerce 61 production 81 | cities 5 pop 41 units 11 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 40 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 40 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 40 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 40 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 1 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 40 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 40 player 0 Japan | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40
+PY:WW2 event turn 40 player 1 America | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 2 Commonwealth | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 3 Nationalist China | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 4 Netherlands | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 5 USSR | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 6 India | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 7 Communist China | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 8 Thailand | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 event turn 40 player 9 Vichy France | EVENT_MIDWAY_DONE_1 | trigger EVENTTRIGGER_MIDWAY_DONE | quest 0 | fired turn 40 | shared from player 0
+PY:WW2 quest turn 40 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 0 Japan, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 nobody; midway_done_1 0,1,2,3; guadalcanal_1 0,1,2,3; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:Player 0 Civilization Japanese Empire Unit Ki-21 Sally was killed by Player 2
+PY:OnPreSave
+PY:WW2 autorun: saved turn 41 (checkpoint)
+PY:Player 1 Civilization United States Unit South Dakota-class Battleship was killed by Player 0
+PY:Player 3 Civilization Republic of China Unit Chinese Infantry '41 was killed by Player 0
+PY:Player 0 Civilization Japanese Empire Unit Flak was killed by Player 3
+PY:Player 0 Civilization Japanese Empire Unit Japanese Infantry '41 was killed by Player 3
+PY:Kalgan has grown
+PY:NANKING has grown
+PY:Rehe has grown
+PY:Tsingtao has grown
+PY:Hiroshima has grown
+PY:Osaka has grown
+PY:Davao has grown
+PY:Palembang has grown
+PY:Rabaul has grown
+PY:Foochow has grown
+PY:BATAVIA has grown
+PY:Mandalay has grown
+PY:Leyte has grown
+PY:Myitkyina has grown
+PY:Urumtsi has grown
+PY:Omsk has grown
+PY:Novosibirsk has grown
+PY:Ulan Ude has grown
+PY:Blagoveshchensk has grown
+PY:Komsomolsk-on-Amur has grown
+PY:Nikolayevsk has grown
+PY:Petropavlovsk has grown
+PY:Yenan has grown
+PY:Bangkok has grown
+PY:Chiang Mai has grown
+PY:WW2 economy turn 41 player 0 Japan | gold 530 net 109 | income 1617 costs 1508 unitcost 667 citycost 335 | tax 50 science 50 beakers 1882 | commerce 2035 production 1481 | cities 77 pop 510 units 478 | strike 0 | techs 7 future 0 | weariness 917
+PY:WW2 economy turn 41 player 1 America | gold 35 net -5 | income 273 costs 278 unitcost 82 citycost 128 | tax 10 science 90 beakers 1809 | commerce 878 production 681 | cities 24 pop 145 units 146 | strike 0 | techs 7 future 0 | weariness 346
+PY:WW2 economy turn 41 player 2 Commonwealth | gold 8 net 179 | income 613 costs 434 unitcost 29 citycost 148 | tax 20 science 80 beakers 2013 | commerce 1317 production 845 | cities 41 pop 295 units 165 | strike 0 | techs 7 future 0 | weariness 346
+PY:WW2 economy turn 41 player 3 Nationalist China | gold 180 net 43 | income 225 costs 182 unitcost 37 citycost 52 | tax 20 science 60 beakers 339 | commerce 353 production 343 | cities 16 pop 146 units 132 | strike 0 | techs 3 future 0 | weariness 76
+PY:WW2 economy turn 41 player 4 Netherlands | gold 208 net 0 | income 0 costs 0 unitcost 0 citycost 0 | tax 0 science 100 beakers 63 | commerce 42 production 3 | cities 1 pop 4 units 7 | strike 0 | techs 7 future 0 | weariness 346
+PY:WW2 economy turn 41 player 5 USSR | gold 367 net 19 | income 203 costs 184 unitcost 0 citycost 0 | tax 30 science 70 beakers 848 | commerce 385 production 700 | cities 26 pop 225 units 81 | strike 0 | techs 8 future 0 | weariness 0
+PY:WW2 economy turn 41 player 6 India | gold 350 net 0 | income 0 costs 1 unitcost 0 citycost 0 | tax 0 science 100 beakers 1 | commerce 0 production 0 | cities 0 pop 0 units 11 | strike 0 | techs 7 future 0 | weariness 0
+PY:WW2 economy turn 41 player 7 Communist China | gold 241 net 6 | income 6 costs 0 unitcost 0 citycost 0 | tax 0 science 80 beakers 85 | commerce 48 production 26 | cities 1 pop 11 units 27 | strike 0 | techs 4 future 0 | weariness 5
+PY:WW2 economy turn 41 player 8 Thailand | gold 414 net -26 | income 0 costs 26 unitcost 17 citycost 2 | tax 0 science 90 beakers 250 | commerce 138 production 99 | cities 4 pop 33 units 24 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 economy turn 41 player 9 Vichy France | gold 636 net 5 | income 12 costs 7 unitcost 0 citycost 3 | tax 0 science 80 beakers 153 | commerce 61 production 85 | cities 5 pop 41 units 12 | strike 0 | techs 4 future 0 | weariness 0
+PY:WW2 atomic turn 41 player 1 America | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 41 player 2 Commonwealth | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 41 player 4 Netherlands | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 41 player 5 USSR | researching - | has atomic_research_initiative | atomic research buildings 1 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 atomic turn 41 player 6 India | researching - | has atomic_research_initiative | atomic research buildings 0 | Manhattan Project 0 | atomic bombs 0 | building nothing
+PY:WW2 event turn 41 player 1 America | EVENT_USA_BB_4 | trigger EVENTTRIGGER_USA_BB_4 | quest 0 | fired turn 41
+PY:WW2 event turn 41 player 8 Thailand | EVENT_MONSOON_1 | trigger EVENTTRIGGER_MONSOON | quest 0 | fired turn 41
+PY:WW2 quest turn 41 | Manila 0 Japan, Singapore 0 Japan, Tokyo 0 Japan, Pearl Harbor 1 America, Hilo 1 America, Midway 0 Japan, Guadalcanal 0 Japan, Kwajalein 0 Japan, Saipan 0 Japan, Rangoon 0 Japan, Myitkyina 0 Japan | taken: midway_1 nobody; midway_done_1 0,1,2,3; guadalcanal_1 0,1,2,3; guadalcanal_done_1 nobody; return_to_philippines_1 nobody; return_to_philippines_done_1 nobody; return_to_philippines_done_2 nobody; myitkyina_1 nobody; myitkyina_done_allies_1 nobody; myitkyina_done_japan_1 nobody; myitkyina_done_china_1 nobody; myitkyina_done_china_2 nobody
+PY:OnPreSave
+2 SCREEN TURNED ON
+
+PY:OnPreSave
+PY:WW2 autorun: saved turn 42 (end)
+PY:OnUnInit
+UnInit Python
