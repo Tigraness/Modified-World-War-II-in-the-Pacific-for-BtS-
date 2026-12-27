@@ -11,4 +11,5 @@ Bugs come first and supersede everything else.
 Fixes come in batches from his "Build 35 ideas" Doc.
 - Batch 1 (27 Dec): 8fa96aa every human sees the movie of a Japanese win (his T23 save: he was America, accepted
   America Sues for Peace, got the win text but no movie); 56e8f57 the offer opens "Less than two years after Pearl Harbor"
-  instead of "1943.". DLL b8d00708 (4cd25ab). Untested.
+  instead of "1943.". Then every human sees the winner's movie (a losing Japan too) and the losing side gets
+  "You have been defeated!" after the win text. DLL a01d1a66 (461635f). Untested.
