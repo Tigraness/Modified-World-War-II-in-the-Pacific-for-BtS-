@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 9e2a074d95ae95501953e0a5252230979fb33c06 (cloud, 0 errors, commit 6d012e3).
+DLL in the build: sha1 e26532716f5c496f6e5db501d9078728944ff2e5 (cloud, 0 errors, commit f6bb0dc).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -82,7 +82,7 @@ Opening raids (Tigran 17:50Z; Force Z pick 18:12Z "1, Bettys and Sallys"): d7e01
   (strike-model.py): Pearl 1.5 BB sunk, Force Z 56% at least one. Check WW2_JapanOpening.log and WW2_AirRaids.log T22.
 
 Play as any nation (Tigran 18:24Z): Run Autorun.cmd choice 2 -> Open-Save.ps1 -NewGame -Player N (seat=, seed=);
-  onGameStart calls CyGame.setWW2HumanSeat (CvGame.cpp, before ww2BeginDiplomacy). India refused in the menu. First try crashed in onGameStart (hot-seat setActivePlayer before the screen is up); fixed: data only at start, setActivePlayer(seat, False) on first onGameUpdate. Untested.
+  onGameStart calls CyGame.setWW2HumanSeat (CvGame.cpp, before ww2BeginDiplomacy). India refused in the menu. Crashed twice in onGameStart: real cause getDefineSTRING("STANDARD_HANDICAP") = NULL (it is an INT define) -> getInfoTypeForString(NULL); fixed with getDefineINT. Seat data only at start, setActivePlayer(seat, False) on first onGameUpdate. Launcher console hidden + minimized game restored. Untested.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
