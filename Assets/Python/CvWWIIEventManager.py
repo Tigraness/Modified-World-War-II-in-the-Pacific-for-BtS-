@@ -62,9 +62,9 @@ tKwajalein = (93, 50)
 tMidway = (107, 70)
 # build 30: the Kido Butai's six fleet carriers (Midway quest)
 # build 34: Allies that give conquered cities with Chinese Manpower back to Nationalist China (not the USSR, which gives
-# them to the PRC, nor the two Chinas), and after how many turns
+# them to the PRC, nor the two Chinas). The handover waits as long as resistance would last (Tigran, 27 Dec 2026: "Replace
+# 10 turn wait rules for cities liberation to KMT with as long as resistance lasts rule"), as the Soviet handover does
 WW2_KMT_GIVERS = (1, 2, 4, 6, 9)
-WW2_KMT_HANDOVER_TURNS = 10
 WW2_KB_CARRIER_NAMES = ("IJN Akagi", "IJN Kaga", "IJN Soryu", "IJN Hiryu", "IJN Shokaku", "IJN Zuikaku")
 tPearlHarbor = (125, 63)
 tSanFrancisco = (158, 80)
@@ -3149,7 +3149,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 30: a Chinese city the Soviets conquer goes to the PRC once the resistance it would have had is over
 		if iNewOwner == 5 and bConquest:
 			self.ww2NoteSovietHandoverTurn(pCity)
-		# Build 34: a Chinese city another Ally conquers goes back to Nationalist China 10 turns later
+		# Build 34: a Chinese city another Ally conquers goes back to Nationalist China once its would-be resistance is over
 		if iNewOwner in WW2_KMT_GIVERS and bConquest:
 			self.ww2NoteKMTHandoverTurn(pCity)
 		# Build 31 (Tigran, 22 Dec 2026): no drafting of Japanese infantry by the USSR or either China
@@ -3398,12 +3398,17 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			import traceback
 			traceback.print_exc()
 
-	def ww2NoteSovietHandoverTurn(self, pCity):
-		'Build 30 (Tigran, 20 Dec: "Let\'s delay city transfer to PRC by would be resistance turn count"). Stalin\'s Paranoid trait means no resistance, so at the Soviet conquest this works out the turns resistance would have lasted under the stock rule (CvPlayer::acquireCity: when the Soviet culture share in the city is under OCCUPATION_CULTURE_PERCENT_THRESHOLD, (BASE_OCCUPATION_TURNS + size x OCCUPATION_TURNS_POPULATION_PERCENT / 100) x (100 - share) / 100) and keeps the turn the handover is due in the city\'s script data ("WW2HandoverTurn=N"), which is saved with the game. Cost: a few numbers, once per Soviet conquest.'
-		iShare = pCity.calculateTeamCulturePercent(gc.getPlayer(5).getTeam())
+	def ww2WouldBeResistanceTurns(self, pCity, iConqueror):
+		'Build 34: the turns resistance lasts (or would last, for a Paranoid conqueror) in a city just conquered, by the stock rule of CvPlayer::acquireCity: when the conqueror\'s team culture share is under OCCUPATION_CULTURE_PERCENT_THRESHOLD, (BASE_OCCUPATION_TURNS + size x OCCUPATION_TURNS_POPULATION_PERCENT / 100) x (100 - share) / 100, else 0. Returns (turns, share).'
+		iShare = pCity.calculateTeamCulturePercent(gc.getPlayer(iConqueror).getTeam())
 		iTurns = 0
 		if iShare < gc.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD"):
 			iTurns = ((gc.getDefineINT("BASE_OCCUPATION_TURNS") + (pCity.getPopulation() * gc.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100) * (100 - iShare)) / 100
+		return (iTurns, iShare)
+
+	def ww2NoteSovietHandoverTurn(self, pCity):
+		'Build 30 (Tigran, 20 Dec: "Let\'s delay city transfer to PRC by would be resistance turn count"). Stalin\'s Paranoid trait means no resistance, so at the Soviet conquest this works out the turns resistance would have lasted under the stock rule (CvPlayer::acquireCity: when the Soviet culture share in the city is under OCCUPATION_CULTURE_PERCENT_THRESHOLD, (BASE_OCCUPATION_TURNS + size x OCCUPATION_TURNS_POPULATION_PERCENT / 100) x (100 - share) / 100) and keeps the turn the handover is due in the city\'s script data ("WW2HandoverTurn=N"), which is saved with the game. Cost: a few numbers, once per Soviet conquest.'
+		(iTurns, iShare) = self.ww2WouldBeResistanceTurns(pCity, 5)
 		iDue = gc.getGame().getGameTurn() + iTurns
 		pCity.setScriptData("WW2HandoverTurn=%d" % iDue)
 		CvUtil.pyPrint("WW2 turn %d: the Soviets take %s (%d,%d): Soviet culture %d percent, would-be resistance %d turns, PRC handover due turn %d if it qualifies" % (gc.getGame().getGameTurn(), pCity.getName(), pCity.getX(), pCity.getY(), iShare, iTurns, iDue))
@@ -3421,17 +3426,20 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	def ww2NoteKMTHandoverTurn(self, pCity):
 		'''Build 34 (Tigran, 26 Dec 2026: "similar to Soviet handover of cities with Chinese manpower to CPP, any other civ capturing
 		a city with Chinese manpower(religion) will hand it back to KMT, with any Japanese manpower removed (after 10 turns, just like
-		Soviets are doing now). Completely replace the existing Japanese culture with KMT."). Notes the turn the handover is due.'''
+		Soviets are doing now). Completely replace the existing Japanese culture with KMT."). Notes the turn the handover is due.
+		27 Dec 2026 (Tigran: "as long as resistance lasts"): no longer 10 turns, but the conqueror's resistance turns, worked out at the
+		capture by the same rule as the Soviet handover (0 turns, so the next end of turn, where the conqueror has the culture).'''
 		iChinese = gc.getInfoTypeForString("RELIGION_HINDUISM")
 		if iChinese < 0 or not pCity.isHasReligion(iChinese):
 			return
-		iDue = gc.getGame().getGameTurn() + WW2_KMT_HANDOVER_TURNS
+		(iTurns, iShare) = self.ww2WouldBeResistanceTurns(pCity, pCity.getOwner())
+		iDue = gc.getGame().getGameTurn() + iTurns
 		pCity.setScriptData("WW2KMTHandoverTurn=%d" % iDue)
-		CvUtil.pyPrint("WW2 turn %d: player %d takes %s (%d,%d), a city with Chinese Manpower: handover to Nationalist China due turn %d" % (gc.getGame().getGameTurn(), pCity.getOwner(), pCity.getName(), pCity.getX(), pCity.getY(), iDue))
+		CvUtil.pyPrint("WW2 turn %d: player %d takes %s (%d,%d), a city with Chinese Manpower: culture %d percent, resistance %d turns, handover to Nationalist China due turn %d" % (gc.getGame().getGameTurn(), pCity.getOwner(), pCity.getName(), pCity.getX(), pCity.getY(), iShare, iTurns, iDue))
 
 	def ww2KMTHandover(self, iPlayer, iGameTurn):
 		'''Build 34: at the end of the turn of an Ally other than the USSR and the two Chinas, each city it conquered with Chinese
-		Manpower (noted in ww2NoteKMTHandoverTurn) goes to Nationalist China once 10 turns have passed, while the two are at peace.
+		Manpower (noted in ww2NoteKMTHandoverTurn) goes to Nationalist China once its resistance turns have passed, while the two are at peace.
 		The city loses its Japanese Manpower, all Japanese culture there and on its tiles becomes Nationalist culture, the giver's
 		units step out, and a Nationalist infantry unit with City Garrison II holds it. Cost: one pass over this player's cities.'''
 		pGiver = gc.getPlayer(iPlayer)
