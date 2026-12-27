@@ -10229,3 +10229,63 @@ def ww2TestRivalryPopup(szName):
 	WW2_RIVALRY_TEST = (szName, gc.getGame().getGameTurn())
 	gc.getPlayer(0).trigger(iTrigger)
 	return "Rivalry popup test: %s fired for Japan (an AI Japan has already picked; see PythonDbg.log)" % szName
+
+def ww2TestCaveFire(iX=68, iY=67):
+	"""Console test: import CvRandomEventInterface as P; P.ww2TestCaveFire()
+	Cave fire in one call (Tigran, 27 Dec 2026: he never managed to test it on Marines still aboard a transport).
+	In the Japanese city at iX,iY (Iwo Jima, 68,67, unless given): adds a Tunnel Complex if missing and a Fukkaku
+	Garrison if there is none, with its moves, then puts an American Liberty ship with two full-health U.S. Marines '45
+	aboard on a free sea tile next to the city. The rule needs no earlier attack: a Fukkaku in a Tunnel Complex city
+	fires (Bombard button) at up to 3 enemy land units on an adjacent tile, aboard ships included, above half health.
+	Select the Fukkaku, press Bombard and click the ship's tile; WW2_Fukkaku.log gets the line. Does nothing unless
+	typed by hand."""
+	pCity = gc.getMap().plot(iX, iY).getPlotCity()
+	if pCity.isNone():
+		return "Cave fire test: no city at %d,%d" % (iX, iY)
+	iJapan = pCity.getOwner()
+	pJapan = gc.getPlayer(iJapan)
+	if pJapan.getCivilizationType() != gc.getInfoTypeForString("CIVILIZATION_JAPAN"):
+		return "Cave fire test: %s is not Japanese" % pCity.getName()
+	pUS = None
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_AMERICA"):
+			pUS = gc.getPlayer(iPlayer)
+			break
+	if pUS is None or not gc.getTeam(pJapan.getTeam()).isAtWar(pUS.getTeam()):
+		return "Cave fire test: America is not at war with Japan"
+	lDone = []
+	iTunnel = gc.getInfoTypeForString("BUILDING_TUNNEL_COMPLEX")
+	if pCity.getNumRealBuilding(iTunnel) == 0:
+		pCity.setNumRealBuilding(iTunnel, 1)
+		lDone.append("Tunnel Complex")
+	iFukkaku = gc.getInfoTypeForString("UNIT_MACHINE_GUN_2")
+	pPlot = pCity.plot()
+	pGarrison = None
+	for i in range(pPlot.getNumUnits()):
+		pUnit = pPlot.getUnit(i)
+		if pUnit.getOwner() == iJapan and pUnit.getUnitType() == iFukkaku:
+			pGarrison = pUnit
+			break
+	if pGarrison is None:
+		pGarrison = pJapan.initUnit(iFukkaku, iX, iY, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+		lDone.append("Fukkaku Garrison")
+	pSea = None
+	for iDX in (-1, 0, 1):
+		for iDY in (-1, 0, 1):
+			pLoop = gc.getMap().plot(iX + iDX, iY + iDY)
+			if pSea is None and not pLoop.isNone() and pLoop.isWater() and not pLoop.isImpassable():
+				bFree = True
+				for i in range(pLoop.getNumUnits()):
+					if pLoop.getUnit(i).getOwner() != pUS.getID():
+						bFree = False
+				if bFree:
+					pSea = pLoop
+	if pSea is None:
+		return "Cave fire test: no free sea tile next to %s. Added: %s" % (pCity.getName(), ", ".join(lDone) or "nothing")
+	pShip = pUS.initUnit(gc.getInfoTypeForString("UNIT_LIBERTY_SHIP"), pSea.getX(), pSea.getY(), UnitAITypes.UNITAI_ASSAULT_SEA, DirectionTypes.DIRECTION_SOUTH)
+	iMarine = gc.getInfoTypeForString("UNIT_AMERICAN_NAVY_SEAL_3")
+	for i in range(2):
+		pMarine = pUS.initUnit(iMarine, pSea.getX(), pSea.getY(), UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
+		pMarine.setTransportUnit(pShip)
+	szMoves = (pGarrison.canMove() and not pGarrison.isMadeAttack()) and "can fire now" or "has used its turn: fire next turn"
+	return "Cave fire test: %s at %d,%d with 2 U.S. Marines '45 aboard, next to %s. Added: %s. The Fukkaku %s (Bombard button, click the ship)." % (pShip.getName(), pSea.getX(), pSea.getY(), pCity.getName(), ", ".join(lDone) or "nothing", szMoves)
