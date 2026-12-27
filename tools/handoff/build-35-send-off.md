@@ -3,7 +3,7 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 1f827066b5572ddb4ab60614291e84675d8f577c (cloud, 0 errors, commit 7f7310f).
+DLL in the build: sha1 5a5589d92400284bee1c12ffbedb17d728ac802c (cloud, 0 errors, commit 9eb4830).
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -80,6 +80,9 @@ Opening raids (Tigran 17:50Z; Force Z pick 18:12Z "1, Bettys and Sallys"): d7e01
   damages Pearl/Force Z or moves the Kido Butai; tags <WW2_OPENING_DONE>. DLL CvPlayerAI::AI_ww2OpeningStrikes (end of
   CvWW2TaskForce.cpp), hook CvUnitAI::AI_ww2OpeningStrikeMove after AI_ww2SovietSleep. Model: tools in task notes
   (strike-model.py): Pearl 1.5 BB sunk, Force Z 56% at least one. Check WW2_JapanOpening.log and WW2_AirRaids.log T22.
+
+Play as any nation (Tigran 18:24Z): Run Autorun.cmd choice 2 -> Open-Save.ps1 -NewGame -Player N (seat=, seed=);
+  onGameStart calls CyGame.setWW2HumanSeat (CvGame.cpp, before ww2BeginDiplomacy). India refused in the menu. Untested.
 
 ## Check first in the game
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
