@@ -101,6 +101,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2BeachheadWait = -1;
 	m_iWW2NoTargetTurn = -1; // build 27d, not saved
 	m_iWW2UpdateTurn = -1;
+	m_iWW2PlanActTurn = -1; // build 35, not saved
 	m_iWW2UpdateCount = 0;
 	m_iWW2SameCount = 0; // build 29b, not saved
 	m_iWW2RaidTurn = -1; // build 29, not saved
@@ -594,6 +595,13 @@ bool CvUnitAI::AI_update()
 	{
 		// WWII in the Pacific+ (build 30): the carrier with the Doolittle B-25s sails to the launch point east of Honshu and waits there
 		if (AI_ww2DoolittleCarrierMove())
+		{
+			return false;
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 35): the strike plan. Bombers and ships in range soften the one target city,
+		// troops next to it wait while its defenses can still be brought down (AI_ww2StrikePlanMove).
+		if (AI_ww2StrikePlanMove())
 		{
 			return false;
 		}
@@ -22197,6 +22205,102 @@ int CvUnitAI::AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const
 	}
 	int iIntercept = (pInterceptor->currInterceptionProbability() * (100 - evasionProbability())) / 100;
 	return range(100 - iIntercept, 0, 100);
+}
+
+// build 35: the strike plan flies only into skies where at least this percent of raids get through (WW2_AI_STRIKE_PLAN_SURVIVAL)
+static int ww2PlanSurvival()
+{
+	int iValue = GC.getDefineINT("WW2_AI_STRIKE_PLAN_SURVIVAL");
+	return (iValue > 0) ? iValue : 60;
+}
+
+// WWII in the Pacific+ (Tigranes, build 35): this unit's part in its owner's strike plan (see CvPlayerAI::
+// AI_ww2StrikePlanTarget in CvWW2TaskForce.cpp). A bomber in range bombs the target city's defenses while any are left,
+// then flies an air strike on its defenders; a warship in range (not in a task force, not a raider) fires range
+// bombardment; a land attacker next to the city waits while the plan says so. Once a turn per unit, so it cannot loop.
+// Cost: one cached plan lookup and a distance test; the mission checks only for a unit in range.
+bool CvUnitAI::AI_ww2StrikePlanMove()
+{
+	if (isCargo() || isHuman())
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2PlanActTurn == iTurn)
+	{
+		return false;
+	}
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	CvPlot* pTarget = kPlayer.AI_ww2StrikePlanTarget();
+	if (pTarget == NULL)
+	{
+		return false;
+	}
+	CvCity* pCity = pTarget->getPlotCity();
+	if (pCity == NULL)
+	{
+		return false;
+	}
+	int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	CvString szLine;
+
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		if (AI_getUnitAIType() != UNITAI_ATTACK_AIR || isSuicide() || iDist > airRange() || isMadeAttack() || !canMove())
+		{
+			return false;
+		}
+		if (getDamage() * 2 > maxHitPoints() || AI_ww2RaidSurvivalPercent(pTarget) < ww2PlanSurvival())
+		{
+			return false;
+		}
+		int iDefense = pCity->getDefenseModifier(false);
+		if (iDefense > 0 && canAirBombAt(plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+		{
+			m_iWW2PlanActTurn = iTurn;
+			szLine.Format("%S from (%d,%d) bombs the defenses of %S (%d%% before)", getName().GetCString(), getX_INLINE(), getY_INLINE(),
+				pCity->getName().GetCString(), iDefense);
+			kPlayer.AI_ww2StrikePlanLog(szLine.GetCString());
+			getGroup()->pushMission(MISSION_AIRBOMB, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			return true;
+		}
+		if (canMoveInto(pTarget, true))
+		{
+			m_iWW2PlanActTurn = iTurn;
+			szLine.Format("%S from (%d,%d) flies an air strike on %S (defenses %d%%)", getName().GetCString(), getX_INLINE(), getY_INLINE(),
+				pCity->getName().GetCString(), iDefense);
+			kPlayer.AI_ww2StrikePlanLog(szLine.GetCString());
+			getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			return true;
+		}
+		return false;
+	}
+
+	if (getDomainType() == DOMAIN_SEA)
+	{
+		if (bombardRate() <= 0 || iDist > getDCMBombRange() || hasCargo() || isWW2Raider(this) || kPlayer.AI_ww2TaskForceIndex(this) >= 0)
+		{
+			return false;
+		}
+		if (canBombardAtRanged(plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+		{
+			m_iWW2PlanActTurn = iTurn;
+			szLine.Format("%S from (%d,%d) fires on %S (defenses %d%%)", getName().GetCString(), getX_INLINE(), getY_INLINE(),
+				pCity->getName().GetCString(), pCity->getDefenseModifier(false));
+			kPlayer.AI_ww2StrikePlanLog(szLine.GetCString());
+			getGroup()->pushMission(MISSION_RBOMBARD, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+			return true;
+		}
+		return false;
+	}
+
+	if (iDist == 1 && kPlayer.AI_ww2StrikePlanHolds(this))
+	{
+		m_iWW2PlanActTurn = iTurn;
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	return false;
 }
 
 // WWII in the Pacific+ (Tigranes, build 31): Japan surrenders only with WW2_AI_SURRENDER_MAX_SHIPS (5) or fewer carriers and

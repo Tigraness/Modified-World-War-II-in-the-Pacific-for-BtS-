@@ -220,6 +220,13 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_aiWW2FirstLiberty.clear(); // build 32
 	m_iWW2BeachheadTurn = -1; // build 30
 	m_iWW2FerryTurn = -1; // build 34
+	m_iWW2PlanTurn = -1; // build 35, strike plan, not saved
+	m_iWW2PlanPlot = -1;
+	m_iWW2PlanStart = -1;
+	m_iWW2PlanHolds = 0;
+	m_iWW2PlanHoldTurn = -1;
+	m_iWW2PlanAssets = 0;
+	m_iWW2PlanNoTroops = 0;
 	m_aiWW2BeachheadShips.clear();
 	m_aWW2InvasionTargets.clear();
 	m_aWW2InvasionStaging.clear();

@@ -883,6 +883,41 @@ def main():
             w("- ... %d more ships sunk by mines" % (len(sunk_list) - 20))
     w("")
 
+    # build 35: the AI strike plan (Tigran 27 Dec 2026: defenses first, then air strikes, ships, then troops)
+    plan = read_lines(folder, "WW2_StrikePlan.log")
+    w("## Strike plans (WW2_StrikePlan.log, build 35)")
+    if plan is None:
+        w("WW2_StrikePlan.log not found (a build before 35, or no AI nation had troops next to an enemy city).")
+    else:
+        pst = collections.defaultdict(collections.Counter)
+        ends = []
+        for line in plan:
+            m = re.search(r"turn (\d+) player (\d+) (.*?): (.*)$", line)
+            if not m:
+                continue
+            p_, text = m.group(2), m.group(4)
+            if text.startswith("new plan on"):
+                pst[p_]["plans"] += 1
+            elif " bombs the defenses of " in text:
+                pst[p_]["defense bombings"] += 1
+            elif " flies an air strike on " in text:
+                pst[p_]["air strikes"] += 1
+            elif " fires on " in text:
+                pst[p_]["ship bombardments"] += 1
+            elif text.startswith("troops wait at"):
+                pst[p_]["turns troops waited"] += 1
+            elif " ends: the city is now held by player " in text:
+                pst[p_]["targets that changed hands"] += 1
+                ends.append("turn %s: %s" % (m.group(1), text))
+            elif " ends: " in text:
+                pst[p_]["plans dropped"] += 1
+        order = ("plans", "defense bombings", "air strikes", "ship bombardments", "turns troops waited", "targets that changed hands", "plans dropped")
+        for p_ in sorted(pst, key=int):
+            w("- %s: %s." % (who(p_), ", ".join("%s %d" % (k, pst[p_][k]) for k in order if pst[p_][k])))
+        for e in ends[:15]:
+            w("  - " + e)
+    w("")
+
     # build 30: raiders (Tigran 21 Dec 2026: "Anything sunk, pillaged? Do they even understand what is their purpose?")
     raiders = read_lines(folder, "WW2_Raiders.log")
     w("## Raiders (WW2_Raiders.log, build 30)")

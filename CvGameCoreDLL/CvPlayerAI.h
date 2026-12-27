@@ -243,6 +243,9 @@ public:
 	void AI_ww2LogRaiders(); // build 30: one status line per raider per turn (in port or at sea)
 	void AI_ww2LogManila();	// build 26: AI Japan's strength next to Manila against its defenders, turns 22-40
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
+	CvPlot* AI_ww2StrikePlanTarget();	// build 35: the one enemy city this AI softens before its troops attack, NULL none
+	bool AI_ww2StrikePlanHolds(const CvUnit* pUnit);	// build 35: this land attacker waits next to the target this turn
+	void AI_ww2StrikePlanLog(const char* szText) const;	// build 35: Logs/WW2_StrikePlan.log
 	int AI_ww2KnownStrength(const CvPlot* pPlot) const;	// build 31: the defenders seen in a city now, else when last met; 0 unknown
 	void AI_ww2SetMetStrength(int iPlot, int iStrength);
 	int AI_ww2MetStrength(int iPlot) const;	// build 31: the stored number, 0 if none
@@ -535,6 +538,14 @@ protected:
 	mutable std::vector<int> m_aiWW2ShuttleLiberty;
 	mutable std::vector<int> m_aiWW2ForwardLiberty;
 	mutable std::vector<int> m_aiWW2FirstLiberty;	// build 32: kept free for the first task force target; not saved
+	// build 35: the strike plan (not saved; picked again after a load)
+	int m_iWW2PlanTurn;		// turn the plan was last checked
+	int m_iWW2PlanPlot;		// plot index of the target city, -1 none
+	int m_iWW2PlanStart;	// turn the plan began
+	int m_iWW2PlanHolds;	// turns the troops have waited at this target
+	int m_iWW2PlanHoldTurn;	// last turn they waited
+	int m_iWW2PlanAssets;	// planes and ships that can bring the city's defenses down, counted this turn
+	int m_iWW2PlanNoTroops;	// turns in a row with too few troops next to the target
 	mutable int m_iWW2FerryTurn;	// build 34: the turn the ferries were last counted; not saved (the mark is the ship's script data)
 	mutable int m_iWW2BeachheadTurn;	// build 30: the transports on beachhead duty, recounted once a turn; not saved
 	mutable std::vector<int> m_aiWW2BeachheadShips;	// build 28: the Liberty ships on the forward shuttle; not saved

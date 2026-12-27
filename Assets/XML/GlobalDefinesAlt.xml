@@ -341,6 +341,23 @@
 		<DefineName>WW2_MINE_DUD_CHANCE</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 35): the AI strike plan. Each AI nation picks one enemy city with at least WW2_AI_STRIKE_PLAN_TROOPS of its land attackers next to it; its bombers in range bomb the city's defenses, then fly air strikes, its warships in range fire range bombardment, and only then do the troops attack. The troops wait while defenses are left and bombers or ships can bring them down, at most WW2_AI_STRIKE_PLAN_WAIT turns per target. Bombers go only where at least WW2_AI_STRIKE_PLAN_SURVIVAL percent of raids get through. WW2_AI_STRIKE_PLAN_OFF 1 switches the plan off. Logs/WW2_StrikePlan.log. -->
+	<Define>
+		<DefineName>WW2_AI_STRIKE_PLAN_TROOPS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_STRIKE_PLAN_WAIT</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_STRIKE_PLAN_SURVIVAL</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_STRIKE_PLAN_OFF</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 35): every mine-laying mission, by plane or ship, costs this percent of the unit's full health (supply and wear); a unit needs more health than that to lay mines. An intercepted plane pays in combat instead. -->
 	<Define>
 		<DefineName>WW2_MINE_LAY_HEALTH_COST</DefineName>

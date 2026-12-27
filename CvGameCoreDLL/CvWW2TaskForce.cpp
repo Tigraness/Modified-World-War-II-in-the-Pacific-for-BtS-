@@ -9586,3 +9586,203 @@ bool CvUnitAI::AI_ww2HuntBigShips()
 	}
 	return false;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 35; Tigran, 27 Dec 2026: "teach AI to airbomb one target in methodical way, like
+// smart AI combined arms plan similar to task force logic. once target is picked AI must first remove defensive bonus by
+// one mission and then go to air strike mission and possibly ships range bombard before moving any troops"): the strike
+// plan. Each AI nation keeps one target: the enemy city with the most of its land attackers next to it (at least
+// WW2_AI_STRIKE_PLAN_TROOPS, 2; a victory city counts extra). Every turn of the plan its bombers in range first bomb the
+// city's defenses while any are left, then fly air strikes on the defenders; its warships in range (not in a task force,
+// not raiders) fire range bombardment; and only then do its troops next to the city attack. The bombers and ships move
+// before the troops in every AI turn (stock movement order: planes, then units with a bombard rate, then the rest), so
+// within a turn the order is always defenses, strikes, ships, troops. While the city still has defenses and there are
+// bombers or ships that can bring them down, the troops wait, for at most WW2_AI_STRIKE_PLAN_WAIT turns (2) per target, so
+// a plan can never hold an army for long. The plan ends when the city changes hands, peace is made, or there have been too
+// few troops next to it for 2 turns. Logs/WW2_StrikePlan.log. Not saved: after a load the plan is picked again.
+// Cost, once per AI nation per turn: the 8 tiles around each enemy city (a few hundred cities at most) and one pass over
+// its own units to count the bombers and ships in range. Per unit: a distance test and, for a plane or ship in range, the
+// mission's own checks. No loops: a unit acts for the plan once a turn (CvUnitAI::m_iWW2PlanActTurn), every action uses
+// up its attack or its turn, and the waiting troops end their turn.
+// ---------------------------------------------------------------------------------------------------------------
+void CvPlayerAI::AI_ww2StrikePlanLog(const char* szText) const
+{
+	CvString szLine;
+	szLine.Format("turn %d player %d %S: %s\n", GC.getGameINLINE().getGameTurn(), (int)getID(), getName(), szText);
+	gDLL->logMsg("WW2_StrikePlan.log", szLine);
+}
+
+static bool ww2PlanCityValid(const CvPlayerAI& kPlayer, const CvPlot* pPlot)
+{
+	if (pPlot == NULL || !pPlot->isCity())
+	{
+		return false;
+	}
+	return atWar(pPlot->getTeam(), kPlayer.getTeam());
+}
+
+CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
+{
+	if (isHuman() || isBarbarian() || GC.getDefineINT("WW2_AI_STRIKE_PLAN_OFF") > 0)
+	{
+		return NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2PlanTurn == iTurn)
+	{
+		return (m_iWW2PlanPlot >= 0) ? ww2Plot(m_iWW2PlanPlot) : NULL;
+	}
+	m_iWW2PlanTurn = iTurn;
+	int iMinTroops = ww2Define("WW2_AI_STRIKE_PLAN_TROOPS", 2);
+
+	// 1. the plan we have: does it still stand?
+	if (m_iWW2PlanPlot >= 0)
+	{
+		CvPlot* pOld = ww2Plot(m_iWW2PlanPlot);
+		CvString szEnd;
+		if (!ww2PlanCityValid(*this, pOld))
+		{
+			if (pOld != NULL && pOld->isCity())
+			{
+				szEnd.Format("plan on %s ends: the city is now held by player %d (%d turns, troops waited %d)", ww2CityText(pOld).GetCString(),
+					(int)pOld->getOwnerINLINE(), iTurn - m_iWW2PlanStart, m_iWW2PlanHolds);
+			}
+			else
+			{
+				szEnd.Format("plan on %s ends: no enemy city there any more", ww2CityText(pOld).GetCString());
+			}
+		}
+		else if (AI_adjacentPotentialAttackers(pOld, false) < iMinTroops)
+		{
+			m_iWW2PlanNoTroops++;
+			if (m_iWW2PlanNoTroops >= 2)
+			{
+				szEnd.Format("plan on %s ends: too few troops next to it for 2 turns (%d turns, troops waited %d)", ww2CityText(pOld).GetCString(),
+					iTurn - m_iWW2PlanStart, m_iWW2PlanHolds);
+			}
+		}
+		else
+		{
+			m_iWW2PlanNoTroops = 0;
+		}
+		if (!szEnd.empty())
+		{
+			AI_ww2StrikePlanLog(szEnd.GetCString());
+			m_iWW2PlanPlot = -1;
+		}
+	}
+
+	// 2. no plan: the enemy city with the most of our attackers next to it
+	if (m_iWW2PlanPlot < 0)
+	{
+		CvPlot* pBest = NULL;
+		int iBestValue = 0;
+		int iBestTroops = 0;
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+			if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pLoopCity = kEnemy.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kEnemy.nextCity(&iLoop))
+			{
+				int iTroops = AI_adjacentPotentialAttackers(pLoopCity->plot(), false);
+				if (iTroops < iMinTroops)
+				{
+					continue;
+				}
+				int iValue = iTroops * 100 + (pLoopCity->isWW2Objective() ? 300 : 0) + pLoopCity->getDefenseModifier(false);
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBest = pLoopCity->plot();
+					iBestTroops = iTroops;
+				}
+			}
+		}
+		if (pBest == NULL)
+		{
+			return NULL;
+		}
+		m_iWW2PlanPlot = ww2PlotIndex(pBest);
+		m_iWW2PlanStart = iTurn;
+		m_iWW2PlanHolds = 0;
+		m_iWW2PlanHoldTurn = -1;
+		m_iWW2PlanNoTroops = 0;
+		CvString szNew;
+		szNew.Format("new plan on %s, owner player %d: %d troops next to it, defenses %d%%", ww2CityText(pBest).GetCString(),
+			(int)pBest->getOwnerINLINE(), iBestTroops, pBest->getPlotCity()->getDefenseModifier(false));
+		AI_ww2StrikePlanLog(szNew.GetCString());
+	}
+
+	// 3. this turn's bombers and ships that can bring the defenses down
+	CvPlot* pTarget = ww2Plot(m_iWW2PlanPlot);
+	int iPlanes = 0;
+	int iShips = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->isCargo() || pLoopUnit->isDelayedDeath())
+		{
+			continue;
+		}
+		int iDist = plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+		if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+		{
+			// only bombers that can bomb this city's defenses from where they are (not a city it cannot bomb, as with a Bunker)
+			if (pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_AIR && !pLoopUnit->isSuicide() && pLoopUnit->airBombBaseRate() > 0 && iDist <= pLoopUnit->airRange()
+				&& pLoopUnit->canAirBombAt(pLoopUnit->plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+			{
+				iPlanes++;
+			}
+		}
+		else if (pLoopUnit->getDomainType() == DOMAIN_SEA)
+		{
+			if (pLoopUnit->bombardRate() > 0 && iDist <= pLoopUnit->getDCMBombRange() && !isWW2Raider(pLoopUnit) && AI_ww2TaskForceIndex(pLoopUnit) < 0
+				&& pLoopUnit->canBombardAtRanged(pLoopUnit->plot(), pTarget->getX_INLINE(), pTarget->getY_INLINE()))
+			{
+				iShips++;
+			}
+		}
+	}
+	m_iWW2PlanAssets = iPlanes + iShips;
+	CvString szTurn;
+	szTurn.Format("plan on %s, turn %d of it: defenses %d%%, %d troops next to it, %d bombers and %d ships in range", ww2CityText(pTarget).GetCString(),
+		iTurn - m_iWW2PlanStart + 1, pTarget->getPlotCity()->getDefenseModifier(false), AI_adjacentPotentialAttackers(pTarget, false), iPlanes, iShips);
+	AI_ww2StrikePlanLog(szTurn.GetCString());
+	return pTarget;
+}
+
+bool CvPlayerAI::AI_ww2StrikePlanHolds(const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->getDomainType() != DOMAIN_LAND || pUnit->isCargo() || !pUnit->canAttack() || pUnit->AI_isCityAIType())
+	{
+		return false;
+	}
+	CvPlot* pTarget = AI_ww2StrikePlanTarget();
+	if (pTarget == NULL || plotDistance(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) != 1)
+	{
+		return false;
+	}
+	if (m_iWW2PlanAssets <= 0 || pTarget->getPlotCity() == NULL || pTarget->getPlotCity()->getDefenseModifier(false) <= 0)
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2PlanHoldTurn != iTurn)
+	{
+		if (m_iWW2PlanHolds >= ww2Define("WW2_AI_STRIKE_PLAN_WAIT", 2))
+		{
+			return false;
+		}
+		m_iWW2PlanHolds++;
+		m_iWW2PlanHoldTurn = iTurn;
+		CvString szWait;
+		szWait.Format("troops wait at %s: defenses still %d%% (wait %d of %d)", ww2CityText(pTarget).GetCString(),
+			pTarget->getPlotCity()->getDefenseModifier(false), m_iWW2PlanHolds, ww2Define("WW2_AI_STRIKE_PLAN_WAIT", 2));
+		AI_ww2StrikePlanLog(szWait.GetCString());
+	}
+	return true;
+}

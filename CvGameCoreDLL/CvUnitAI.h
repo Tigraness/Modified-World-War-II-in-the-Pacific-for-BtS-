@@ -74,6 +74,7 @@ protected:
 	// turn and count of this unit's AI updates as group head (hard guard against endless AI loops)
 	int m_iWW2NoTargetTurn;
 	int m_iWW2UpdateTurn;
+	int m_iWW2PlanActTurn; // build 35: turn this unit last acted for the strike plan (not saved)
 	int m_iWW2UpdateCount;
 	int m_iWW2SameCount; // build 29b: no-progress stop
 	int m_iWW2RaidTurn; // build 29: turn this submarine last looked for a midget raid target (not saved)
@@ -226,6 +227,7 @@ protected:
 	bool AI_productionAirbomb();
 	bool AI_portAirbomb(int iRange);
 	bool AI_ww2CapitalShipStrike();	// WWII in the Pacific+ (build 31)
+	bool AI_ww2StrikePlanMove();	// WWII in the Pacific+ (build 35): its part in the owner's strike plan
 	bool AI_ww2ScoutPorts();	// WWII in the Pacific+ (build 31)
 	bool AI_hangarAirbomb(int iRange, int iMinPlanes = 0);
 	int AI_ww2RaidSurvivalPercent(const CvPlot* pPlot) const;	// WWII in the Pacific+
