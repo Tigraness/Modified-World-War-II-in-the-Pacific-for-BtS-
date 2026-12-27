@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 09eebe4 (2026-12-27).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 8c3977f (2026-12-27).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (541)
+## Resources (542)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -568,9 +568,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (4,57) Bombay [mine]; (5,54) Bangalore [mine]; (8,102) Omsk [mine]; (10,62) Visakhapatnam [mine]; (13,66) Kanpur [mine]; (27,103) Krasnoyarsk; (32,45) Kuala Lumpur [mine]; (33,60) Vientiane [mine]; (35,86) Ningsia [mine]; (38,60) Hainan [mine]; (40,96) Choibalsan; (41,73) Wuhan [mine]; (42,84) Kalgan [mine]; (43,101) Chita [mine]; (46,15) Geraldton [mine]; (46,21) Onslow [mine]; (46,74) NANKING [mine]; (52,85) Mukden [mine]; (55,86) Hsinking; (61,18) Alice Springs; (61,89) Vladivostok [mine]; (63,28) Darwin; (64,11) Adelaide; (74,7) Canberra [mine]; (91,22) Noumea [mine]; (157,86) Sacramento [mine]; (157,97) Vancouver [mine]; (162,89) Spokane [mine]; (167,89) Boise [mine]; (167,98) Calgary [mine]; (169,96) Calgary [mine]
 
-### Ivory (4)
+### Ivory (5)
 
-(20,67) Imphal [camp]; (22,64) Akyab [camp]; (29,64) Kengtung [camp]; (31,58) Bangkok [camp]
+(20,67) Imphal [camp]; (22,64) Akyab [camp]; (26,65) Myitkyina; (29,64) Kengtung [camp]; (31,58) Bangkok [camp]
 
 ### Marble (14)
 

@@ -31,6 +31,9 @@ WW2_SHIP_DAMAGE_MAX_PERCENT = 150
 # WWII in the Pacific+ (Tigranes): Port Airbomb target. 0 = every ship has the same chance; 1 = chance proportional to strength; 2 = proportional to strength squared (battleships drawn well ahead of cruisers).
 WW2_PORT_TARGET_BY_SIZE = 2
 
+# WWII in the Pacific+ (build 35, Tigran: stations drawn by raids "as often as a destroyer"): the strength a Naval Air Station counts with when Port Airbomb picks its target (a destroyer is 30; the station's own strength is 16).
+WW2_PORT_TARGET_NAS_STRENGTH = 30
+
 # WWII in the Pacific+ (Tigranes): civilian losses. Percent chance that any bombing raid on a city kills 1 population, for every plane except strategic bombers (below). The older per-mission POP_LOSS defines above are no longer read.
 WW2_TACTICAL_POP_LOSS_CHANCE = 2
 
