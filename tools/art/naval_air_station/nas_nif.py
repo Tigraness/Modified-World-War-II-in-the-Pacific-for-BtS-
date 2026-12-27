@@ -1,5 +1,10 @@
 """Writes the island into copies of p71.nif / p71_fx.nif: same node tree (so Carrier.kfm and the effect nodes keep
-working), the carrier mesh replaced by an unskinned island mesh that does not rock with the hull bone."""
+working), the carrier mesh replaced by the island mesh, skinned to the hull bone exactly as the carrier was.
+
+Build 35 fix (Tigran's screenshot, 27 Dec 2026): the first version was an unskinned mesh under the Carrier_Model node and
+the game drew nothing but the carrier's shadow. A skinned mesh ignores its own node, so the animation file can move
+or hide that node freely; an unskinned mesh hanging there goes wherever the animation puts the node. The island is now
+skinned to DUMMY_Carrier_Hull with the carrier's own skin data, so it sits where the carrier sat."""
 import os as _os
 REPO = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..'))
 import io, os, sys, time, shutil
@@ -8,6 +13,7 @@ import numpy as np
 from pyffi.formats.nif import NifFormat as N
 sys.path.insert(0, REPO + '/tools/art')
 import ddswrite
+import nif as nif_mod
 import nas_geo as G, nas_paint as P, nas_render as R
 
 SRC = REPO + '/Assets/Art/Units/Russia/WW2CV'
@@ -25,19 +31,27 @@ def write(out, variant):
         root = data.roots[0]
         shape = [b for b in root.tree() if isinstance(b, N.NiTriShape)]; assert len(shape) == 1; shape = shape[0]
         model = [b for b in root.tree() if isinstance(b, N.NiNode) and b.name == b'Carrier_Model'][0]
-        shape.skin_instance = None                                     # static: parented to Carrier_Model, no hull rocking
-        shape.translation.x, shape.translation.y, shape.translation.z = -model.translation.x, -model.translation.y, -model.translation.z
-        shape.rotation.set_identity(); shape.scale = 1.0
+        nf = nif_mod.parse(os.path.join(SRC, 'p71.nif')); ref = nif_mod.shapes(nf[0])[0]['w']   # the carrier as drawn
+        raw = np.array([[v.x, v.y, v.z] for v in shape.data.vertices])
+        A, *_ = np.linalg.lstsq(np.c_[raw, np.ones(len(raw))], ref, rcond=None)   # mesh space -> drawn space (exact affine)
+        assert np.abs(np.c_[raw, np.ones(len(raw))] @ A - ref).max() < 1e-4
+        Lin, off = A[:3].T, A[3]; Inv = np.linalg.inv(Lin)
+        Vm = (V - off) @ Inv.T                                            # island in the carrier's mesh space
+        Nm = NO @ Lin; Nm /= np.linalg.norm(Nm, axis=1, keepdims=True)    # normals: inverse transpose
         shape.name = b'NavalAirStation'
         d = shape.data
-        d.num_vertices = len(V); d.vertices.update_size(); d.has_normals = True; d.normals.update_size()
-        d.has_uv = True; d.num_uv_sets = 1; d.uv_sets.update_size(); d.uv_sets[0].update_size() if hasattr(d.uv_sets[0], 'update_size') else None
-        for i in range(len(V)):
-            d.vertices[i].x, d.vertices[i].y, d.vertices[i].z = map(float, V[i])
-            d.normals[i].x, d.normals[i].y, d.normals[i].z = map(float, NO[i])
+        d.num_vertices = len(Vm); d.vertices.update_size(); d.has_normals = True; d.normals.update_size()
+        d.uv_sets.update_size()
+        for i in range(len(Vm)):
+            d.vertices[i].x, d.vertices[i].y, d.vertices[i].z = map(float, Vm[i])
+            d.normals[i].x, d.normals[i].y, d.normals[i].z = map(float, Nm[i])
             d.uv_sets[0][i].u, d.uv_sets[0][i].v = map(float, UV[i])
         d.num_match_groups = 0; d.match_groups.update_size()
         d.set_triangles([tuple(map(int, t)) for t in T]); d.update_center_radius()
+        si = shape.skin_instance; assert si.num_bones == 1 and si.bones[0].name == b'DUMMY_Carrier_Hull'
+        sk = si.data.bone_list[0]; sk.num_vertices = len(Vm); sk.vertex_weights.update_size()
+        for i, w in enumerate(sk.vertex_weights): w.index = i; w.weight = 1.0
+        shape.update_skin_center_radius(); shape.update_skin_partition(maxbonesperpartition=4, maxbonespervertex=4, stripify=False)
         for p in shape.properties:
             if isinstance(p, N.NiTexturingProperty):
                 p.detail_texture.source.file_name = TEX; p.gloss_texture.source.file_name = GLOSS

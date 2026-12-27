@@ -5,8 +5,8 @@ import numpy as np
 from scipy.spatial import Delaunay
 
 rng = np.random.RandomState(1941)
-PLATEAU = 2.4                                # land height
-COAST_Z = 0.55                               # height of the shore line
+PLATEAU = 3.4                                # land height
+COAST_Z = 1.2                                # height of the shore line
 FRINGE = 9.0                                 # width of the shallow-water skirt outside the shore
 X0, X1, Y0, Y1 = -50.0, 50.0, -98.0, 98.0    # area of the top-down texture (top half of the image)
 
@@ -93,7 +93,7 @@ def terrain_z(pts):
     rel = np.where(on_rw | on_ap, PLATEAU, rel)
     s = np.clip(-d / 4.5, 0, 1); s = s * s * (3 - 2 * s)
     land = COAST_Z + (rel - COAST_Z) * s
-    sea = COAST_Z - (COAST_Z - .18) * np.clip(d / 2.0, 0, 1)          # skirt slopes to just above the water
+    sea = COAST_Z - (COAST_Z - .3) * np.clip(d / 2.0, 0, 1)          # skirt slopes to just above the water
     return np.where(d <= 0, land, sea)
 
 # ---- mesh builder ----
@@ -159,7 +159,7 @@ def build():
     for b in BARRACKS: box(*b, 1.7 + rng.rand() * .5, wall='wall' if rng.rand() < .6 else 'wall2')
     for b in HOUSES: box(*b, 1.5, wall='wall2', roof='gable', ridge=.9)
     for x0, x1, y0, y1 in PIERS:                                      # piers stand in the water at deck height 1.0
-        b, t = -.6, 1.0; c = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        b, t = -.6, 1.6; c = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
         for i in range(4):
             (ax, ay), (bx, by) = c[i], c[(i + 1) % 4]
             M.add([(ax, ay, b), (bx, by, b), (bx, by, t), (ax, ay, t)], [(0, 1, 2), (0, 2, 3)], 'pier', patch_uv('pier', [0, 1, 1, 0], [0, 0, 1, 1]))
