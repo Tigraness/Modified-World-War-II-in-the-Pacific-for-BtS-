@@ -9796,8 +9796,8 @@ bool CvPlayerAI::AI_ww2StrikePlanHolds(const CvUnit* pUnit)
 // planes in the stock AI order, and the midget AI already strikes a ship next to it), then every Kido Butai plane at
 // 124,70 flies Port Airbomb on Pearl Harbor (125,63), Kates, then Vals, then Zeros, then the whole Kido Butai withdraws
 // to 88,73 (the scripted withdrawal, now after the raid). The Kido Butai's ships wait at 124,70 until the planes have
-// flown (CvUnitAI::AI_ww2OpeningStrikeMove). Force Z: Japan's Bettys (and Sallys, WW2_AI_FORCE_Z_PLANES 2) in range of
-// Singapore (34,43) fly Port Airbomb on it, with Singapore seen for the raid only (reconnaissance) and, with
+// flown (CvUnitAI::AI_ww2OpeningStrikeMove). Force Z, at sea next to Singapore (35,44): Japan's Bettys, Kates and (WW2_AI_FORCE_Z_PLANES 2)
+// Sallys in range fly Air Strike on it (Port Airbomb if it is in Singapore), with its tile seen for the raid only and, with
 // WW2_AI_FORCE_Z_SURPRISE 1, the Surprise promotion (Python takes it away again at the start of turn 23).
 // Cost: once a game, one plot and one pass over Japan's units. No loops: done once (m_iWW2OpeningTurn), and every raid
 // is one direct call that uses up the plane's attack.
@@ -9917,44 +9917,97 @@ void CvPlayerAI::AI_ww2OpeningStrikes()
 		ww2OpeningLog(szLine.GetCString());
 	}
 
-	// 3. Force Z in Singapore: the Bettys (and Sallys) in range fly Port Airbomb
-	CvPlot* pSingapore = GC.getMapINLINE().plotINLINE(34, 43);
-	if (pSingapore != NULL && pSingapore->isCity() && atWar(pSingapore->getTeam(), getTeam()))
+	// 3. Force Z: build 35 (Tigran, 27 Dec 2026: "place z force right outside singapore, they sailed without air cover on dec 8.
+	// rework target location in our scripted air attack scripts"): the map starts Force Z at sea next to Singapore (35,44).
+	// Its tile is the one within 2 of Singapore (34,43) with the strongest enemy fleet; at sea the bombers fly Air Strike, in
+	// port (if it is ever back there) Port Airbomb. The bombers are Japan's Bettys, Kates (Genzan's torpedo bombers) and,
+	// with WW2_AI_FORCE_Z_PLANES 2, Sallys in range of that tile, torpedo bombers first; the tile is seen for the raid only.
+	CvPlot* pForceZ = NULL;
+	int iBestFleet = 0;
+	for (int iDX = -2; iDX <= 2; iDX++)
 	{
+		for (int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(34, 43, iDX, iDY);
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+			int iFleet = 0;
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && atWar(pLoopUnit->getTeam(), getTeam()))
+				{
+					iFleet += pLoopUnit->baseCombatStr();
+				}
+			}
+			if (iFleet > iBestFleet)
+			{
+				iBestFleet = iFleet;
+				pForceZ = pLoopPlot;
+			}
+		}
+	}
+	if (pForceZ != NULL)
+	{
+		int iTX = pForceZ->getX_INLINE();
+		int iTY = pForceZ->getY_INLINE();
+		bool bPort = pForceZ->isCity();
 		UnitTypes eBetty = (UnitTypes)GC.getInfoTypeForString("UNIT_BETTY", true);
+		UnitTypes eKate = (UnitTypes)GC.getInfoTypeForString("UNIT_KATE", true);
 		UnitTypes eSally = (UnitTypes)GC.getInfoTypeForString("UNIT_SALLY", true);
 		bool bSallys = (GC.getDefineINT("WW2_AI_FORCE_Z_PLANES") >= 2);
 		bool bSurprise = (GC.getDefineINT("WW2_AI_FORCE_Z_SURPRISE") > 0);
 		PromotionTypes eSurprise = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SURPRISE", true);
-		pSingapore->changeVisibilityCount(getTeam(), 1, NO_INVISIBLE, false); // reconnaissance over Singapore, for the raid only
-		std::vector<CvUnit*> aBombers;
+		pForceZ->changeVisibilityCount(getTeam(), 1, NO_INVISIBLE, false); // reconnaissance over Force Z, for the raid only
+		std::vector<CvUnit*> aBombers[2];	// torpedo bombers (+100% or more against ships) first, then the others
 		int iLoop;
 		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 		{
-			if (pLoopUnit->getDomainType() != DOMAIN_AIR || (pLoopUnit->getUnitType() != eBetty && (!bSallys || pLoopUnit->getUnitType() != eSally)))
+			if (pLoopUnit->getDomainType() != DOMAIN_AIR)
 			{
 				continue;
 			}
-			if (plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), 34, 43) <= pLoopUnit->airRange())
+			UnitTypes eType = pLoopUnit->getUnitType();
+			if (eType != eBetty && eType != eKate && (!bSallys || eType != eSally))
 			{
-				aBombers.push_back(pLoopUnit);
+				continue;
+			}
+			if (plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), iTX, iTY) <= pLoopUnit->airRange())
+			{
+				aBombers[(pLoopUnit->getUnitInfo().getDomainModifier(DOMAIN_SEA) >= 100) ? 0 : 1].push_back(pLoopUnit);
 			}
 		}
 		int iRaids = 0;
-		for (size_t i = 0; i < aBombers.size(); i++)
+		int iBombers = 0;
+		for (int iGroup = 0; iGroup < 2; iGroup++)
 		{
-			CvUnit* pBomber = aBombers[i];
-			if (bSurprise && eSurprise != NO_PROMOTION)
+			for (size_t i = 0; i < aBombers[iGroup].size(); i++)
 			{
-				pBomber->setHasPromotion(eSurprise, true);
-			}
-			if (pBomber->canAirBomb4At(pBomber->plot(), 34, 43) && pBomber->airBomb4(34, 43))
-			{
-				iRaids++;
+				CvUnit* pBomber = aBombers[iGroup][i];
+				iBombers++;
+				if (bSurprise && eSurprise != NO_PROMOTION)
+				{
+					pBomber->setHasPromotion(eSurprise, true);
+				}
+				if (bPort)
+				{
+					if (pBomber->canAirBomb4At(pBomber->plot(), iTX, iTY) && pBomber->airBomb4(iTX, iTY))
+					{
+						iRaids++;
+					}
+				}
+				else if (pBomber->canAirStrike(pForceZ) && pBomber->airStrike(pForceZ))
+				{
+					iRaids++;
+				}
 			}
 		}
-		pSingapore->changeVisibilityCount(getTeam(), -1, NO_INVISIBLE, false);
-		szLine.Format("Force Z strike: %d Port Airbomb raids on Singapore (34,43) by %d bombers in range", iRaids, (int)aBombers.size());
+		pForceZ->changeVisibilityCount(getTeam(), -1, NO_INVISIBLE, false);
+		szLine.Format("Force Z strike: %d %s raids on %d,%d by %d bombers in range", iRaids, bPort ? "Port Airbomb" : "Air Strike", iTX, iTY, iBombers);
 		ww2OpeningLog(szLine.GetCString());
 	}
 }

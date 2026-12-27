@@ -30303,36 +30303,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_KING_GEORGE_V, UnitOwner=2
-		UnitName=HMS Prince of Wales
-		Damage=0
-		Level=3, Experience=4
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_RADAR
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_QUEEN_ELIZABETH, UnitOwner=2
-		UnitName=HMS Repulse
-		Damage=0
-		Level=3, Experience=4
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_SEA
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_DESTROYER, UnitOwner=2
-		UnitName=Force Z Destroyer Flotilla
-		Damage=0
-		Level=2, Experience=2
-		PromotionType=PROMOTION_COMBAT1
-		FacingDirection=4
-		UnitAIType=UNITAI_RESERVE_SEA
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_BLENHEIM, UnitOwner=2
 		UnitName=Tengah Station
 		Damage=0
@@ -31925,6 +31895,36 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
+	BeginUnit
+		UnitType=UNIT_KING_GEORGE_V, UnitOwner=2
+		UnitName=HMS Prince of Wales
+		Damage=0
+		Level=3, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_RADAR
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_QUEEN_ELIZABETH, UnitOwner=2
+		UnitName=HMS Repulse
+		Damage=0
+		Level=3, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DESTROYER, UnitOwner=2
+		UnitName=Force Z Destroyer Flotilla
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
 EndPlot
 BeginPlot
 	x=35,y=45
@@ -32944,7 +32944,7 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_BETTY, UnitOwner=0
+		UnitType=UNIT_KATE, UnitOwner=0
 		UnitName=Genzan Naval Air Group
 		Damage=0
 		Level=5, Experience=18

@@ -358,13 +358,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 35 (Tigran): Japan starts Annoyed with Siam and Vichy France, so the strict master acts from the start
 		WW2Vichy.annoyJapanWithVassals()
 
-		# build 35 (Tigran, 27 Dec 2026: "Give human starting bombers in Indochina surprise also"): a human Japan's Bettys and
-		# Sallys on the Indochina airfields (Saigon, Phnom Penh, 34,50: 3 Bettys, 4 Sallys) start with Surprise, as AI Japan's
+		# build 35 (Tigran, 27 Dec 2026: "Give human starting bombers in Indochina surprise also"): a human Japan's bombers on the
+		# Indochina airfields (Saigon, Phnom Penh, 34,50: 2 Bettys, Genzan's Kates, 4 Sallys) start with Surprise, as AI Japan's
 		# get it for the raid on Force Z (CvPlayerAI::AI_ww2OpeningStrikes). Taken away at the start of turn 23 with every other
 		# Japanese unit's (onBeginGameTurn). Units only; nothing on the screen
 		if gc.getPlayer(0).isHuman():
 			iSurprise = gc.getInfoTypeForString("PROMOTION_SURPRISE")
-			lBombers = (gc.getInfoTypeForString("UNIT_BETTY"), gc.getInfoTypeForString("UNIT_SALLY"))
+			lBombers = (gc.getInfoTypeForString("UNIT_BETTY"), gc.getInfoTypeForString("UNIT_SALLY"), gc.getInfoTypeForString("UNIT_KATE"))
 			iGiven = 0
 			for (iX, iY) in ((36, 53), (33, 53), (34, 50)):
 				pPlot = CyMap().plot(iX, iY)
