@@ -1,7 +1,7 @@
 # Scenario map summary
 
 Grid 170 x 117. Start turn 22, max turns 194, start year 1941.
-Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on build-34 2914ee5. Manpower = renamed religions.
+Source: PrivateMaps/Pacific War+.CivBeyondSwordWBSave on build-34 b0fa7ac. Manpower = renamed religions.
 Options: NO_CITY_RAZING NO_CITY_FLIPPING NO_BARBARIANS AGGRESSIVE_AI NO_VASSAL_STATES NO_GOODY_HUTS DCM_AIRBOMBING DCM_RANGE_BOMBARD NO_TECH_BROKERING COMPLETE_KILLS
 
 ## Cities and starting units per nation
@@ -10,7 +10,7 @@ Options: NO_CITY_RAZING NO_CITY_FLIPPING NO_BARBARIANS AGGRESSIVE_AI NO_VASSAL_S
 |---|---|---|
 | Japan | 39 | 492 |
 | America | 32 | 181 |
-| Commonwealth | 54 | 137 |
+| Commonwealth | 54 | 139 |
 | Nationalist China | 19 | 144 |
 | Netherlands | 16 | 37 |
 | USSR | 26 | 74 |
