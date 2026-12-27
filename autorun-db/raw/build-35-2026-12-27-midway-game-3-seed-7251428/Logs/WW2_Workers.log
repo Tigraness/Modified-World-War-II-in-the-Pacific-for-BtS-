@@ -1,0 +1,16 @@
+[167469.234] turn 22 | captured | player 2 ENGLAND | UNIT_WORKER "22 Fortress Coy RE (Laborer)" at 43,64 | by player 0 JAPAN, now UNIT_POW
+[167492.266] turn 22 | lost | player 0 JAPAN | UNIT_WORKER "23 Engineer Regiment (Laborer)" at 38,64 | no killer (disbanded, or its nation gone)
+[167494.250] turn 22 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 1
+[167494.250] turn 22 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 0 | took 0
+[167501.156] turn 23 | lost | player 4 NETHERLANDS | UNIT_WORKER "KNIL Genie (Laborer)" at 36,35 | no killer (disbanded, or its nation gone)
+[167517.188] turn 23 | lost | player 0 JAPAN | UNIT_WORKER "15 Engineer Regiment (Laborer)" at 39,64 | no killer (disbanded, or its nation gone)
+[167518.469] turn 23 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 2 | took 1
+[167518.469] turn 23 | totals | player 4 NETHERLANDS | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[167587.922] turn 27 | lost | player 2 ENGLAND | UNIT_WORKER "Singapore Fortress RE (Laborer)" at 34,43 | no killer (disbanded, or its nation gone)
+[167589.641] turn 28 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 31,45 | used up: builds BUILDING_JAIL
+[167600.203] turn 28 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 3 | took 1
+[167600.203] turn 28 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[167603.703] turn 29 | captured and disbanded | player 1 AMERICA | UNIT_WORKER "809th Engineer Co (Aviation) (Laborer)" at 51,55 | by player 0 JAPAN
+[167609.406] turn 29 | totals | player 1 AMERICA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[167694.172] turn 38 | captured and disbanded | player 18 BARBARIAN | UNIT_WORKER "Laborer" at 16,74 | by player 3 CHINA
+[167695.141] turn 38 | totals | player 18 BARBARIAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
