@@ -170,12 +170,12 @@ def paint(variant='A', S=2):
     sea = ~land
     t = np.clip(D / G.FRINGE, 0, 1)
     # the map's sea, sampled from Tigran's screenshot off Yokosuka (27 Dec 2026): median (47, 88, 116), light flecks
-    # about (90, 130, 158); only a narrow shallow band at the shore stays lighter, so the outer edge disappears in the sea
+    # about (90, 130, 158); in his next screenshot the flat part of the rim drew as (28, 73, 108) beside sea of 22-47, 60-84, 101-121
     ocean = PAL['ocean'] * (1 + .06 * n(3, 20)[..., None])
     fleck = np.clip((n(.9, 21) + .6 * n(.45, 22) - .16) * 5, 0, 1) * np.clip(n(6, 23) + .75, 0, 1)
     ocean = ocean * (1 - fleck[..., None]) + PAL['fleck'] * fleck[..., None]
-    band = np.clip(1 - D / 1.6, 0, 1) ** 1.5                           # shallow water right at the shore
-    wc = ocean * (1 - band[..., None]) + PAL['shallow'] * band[..., None]
+    # no lighter shallow band any more: in the game it showed as a pale ring round the island (Tigran, 27 Dec 2026)
+    wc = ocean
     img[sea] = wc[sea] * light[sea][:, None]
     for kind in ('pier', 'pier_top'):
         s2 = (Km == kind) & sea; img[s2] = PAL['concrete'] * .85

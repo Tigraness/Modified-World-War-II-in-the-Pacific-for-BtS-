@@ -26,6 +26,10 @@ def write(out, variant):
     ddswrite.save(gloss.convert('RGBA'), os.path.join(out, GLOSS.decode()), 'DXT1')
     shutil.copy(os.path.join(SRC, 'carrier_damaged_all.dds'), os.path.join(out, DAMAGE.decode()))
     V, T = G.orient(V, T); NO = R.vnormals(V, T)
+    # the rim's sloping part faced the sun and drew brighter than the sea: give every rim vertex a straight-up normal,
+    # so the whole rim is lit like the flat sea beside it
+    rim = np.zeros(len(V), bool); rim[T[K == 'terrain'].ravel()] = True; rim &= V[:, 2] <= G.COAST_Z + 1e-3
+    NO[rim] = (0, 0, 1)
     for name, fx in (('naval_air_station.nif', False), ('naval_air_station_fx.nif', True)):
         data = N.Data(); data.read(io.BytesIO(open(os.path.join(SRC, 'p71_fx.nif' if fx else 'p71.nif'), 'rb').read()))
         root = data.roots[0]
