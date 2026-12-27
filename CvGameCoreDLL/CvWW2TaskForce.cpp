@@ -5706,9 +5706,14 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 		{
 			int iOdds = pTroop->AI_attackOdds(pTarget, true);
 			int iNeeded = (iDefenders <= 1) ? 25 : 50;
-			if (iOdds >= iNeeded && pTroop->canMoveInto(pTarget, true))
+			// build 35 fix (Tigran: Ulithi never taken, even empty): the game counts a move into a tile with no enemy unit as a
+			// plain move, never an attack (canMoveInto with bAttack needs a visible enemy unit there), so an empty city with no
+			// land next to it (an atoll like Ulithi) was never entered from the ships: 3 task forces in 2 games waited out
+			// their landing next to an empty Ulithi. An empty city is now simply walked into, which takes it.
+			bool bEmpty = !pTarget->isVisibleEnemyUnit(pTroop);
+			if (iOdds >= iNeeded && pTroop->canMoveInto(pTarget, !bEmpty))
 			{
-				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
+				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), bEmpty ? 0 : MOVE_DIRECT_ATTACK);
 				iAttacked++;
 				if (bWW2Leap)
 				{
