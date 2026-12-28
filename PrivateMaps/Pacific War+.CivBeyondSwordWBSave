@@ -73643,6 +73643,27 @@ BeginPlot
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
 	BeginUnit
+		UnitType=UNIT_A5M, UnitOwner=0
+		UnitName=Chitose Air Group
+		Damage=0
+		Level=3, Experience=8
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KATE, UnitOwner=0
+		UnitName=4th Air Group
+		Damage=0
+		Level=3, Experience=8
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginUnit
 		UnitType=UNIT_WORKER, UnitOwner=0
 		UnitName=4 Fleet Construction Dept
 		Damage=0

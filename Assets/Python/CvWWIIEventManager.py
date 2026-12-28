@@ -397,6 +397,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.ww2TokyoFish()
 		self.ww2RuijinStart()
 		self.ww2KengtungStart()
+		if gc.getGame().getGameTurn() < 23:
+			self.ww2TrukAirStation()
 
 
                 # opening moves, Japan is AI (historical Dec. 1941 movements)
@@ -423,6 +425,25 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			self.doAIWarPlans(i)
 
 
+
+	def ww2TrukAirStation(self):
+		'Build 35 (Tigran, 28 Dec 2026: "place 1 claude on intercept and one kate loaded into truk NAS"): the map puts an A5M Claude (Chitose Air Group, on intercept) and a B5N Kate (4th Air Group) in TRUK (78,49). A map cannot place a plane aboard a ship: a plane in a city boards the Naval Air Station only when the city\'s air space is full. So at game start the Kate is put aboard Truk Lagoon, the station on the same tile. Once, new games only; the save keeps it.'
+		pPlot = CyMap().plot(78, 49)
+		pNAS = None
+		pKate = None
+		for i in range(pPlot.getNumUnits()):
+			pUnit = pPlot.getUnit(i)
+			if pUnit.getOwner() != 0:
+				continue
+			if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_CARRIER"):
+				pNAS = pUnit
+			elif pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_KATE") and pUnit.getNameNoDesc() == "4th Air Group":
+				pKate = pUnit
+		if pNAS is None or pKate is None or pKate.isCargo():
+			return
+		if pNAS.cargoSpaceAvailable(pKate.getSpecialUnitType(), pKate.getDomainType()) > 0:
+			pKate.setTransportUnit(pNAS)
+			CvUtil.pyPrint("WW2: 4th Air Group (Kate) goes aboard Truk Lagoon at TRUK")
 
 	def ww2TokyoFish(self):
 		'Build 33 (Tigran: "teach Tokyo to work West coast Fish used by Niigata"; "Make Tokyo work that Osaka fish from the start"): the Fish at 65,80 touches Niigata and the Fish at 65,76 touches Osaka, so the game gave them to those cities. TOKYO claims both once, at game start, as a click on the tile in its city screen does. Same for a human and the AI; the save keeps it.'
