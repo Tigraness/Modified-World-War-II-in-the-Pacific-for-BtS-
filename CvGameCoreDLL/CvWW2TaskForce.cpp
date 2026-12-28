@@ -5139,10 +5139,13 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				// build 31: in the 22 Dec 2026 games US task forces with 8 to 11 warships and every transport loaded sat in
 				// port until turn WW2_AI_TF_FORM_TURNS (10), only because they had no destroyer or fewer transports than
 				// wanted. One like that now sails after WW2_AI_TF_LOADED_TURNS turns. The checks below still apply.
+				// build 35: against a US first target (Guadalcanal, one or two defenders) 3 troops are enough, as in builds 32 and 33.
+				// Since build 34 it is a surrender city too, and full forces of 2 transports (3 or 4 troops) waited 20 turns for 6.
+				bool bFirstTarget = (ww2USFirstTarget(*this, kTF.iTargetPlot) >= 0);
 				bool bLoaded = iWaited >= ww2Define("WW2_AI_TF_LOADED_TURNS", 5)
 					&& kHere.warships() >= ww2Define("WW2_AI_TF_LOADED_WARSHIPS", 8)
 					&& kHere.aiClass[WW2SHIP_CARRIER] >= 1
-					&& kHere.iTroops >= ww2Define("WW2_AI_TF_SURRENDER_TROOPS", 6) && kHere.iTroops >= kHere.iCapacity;
+					&& kHere.iTroops >= (bFirstTarget ? 3 : ww2Define("WW2_AI_TF_SURRENDER_TROOPS", 6)) && kHere.iTroops >= kHere.iCapacity;
 				bool bMinimum = (iWaited >= iFormTurns || bLoaded)
 					&& kHere.warships() >= ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4)
 					&& (kHere.aiClass[WW2SHIP_BATTLESHIP] + kHere.aiClass[WW2SHIP_CRUISER]) >= 1
@@ -5183,7 +5186,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 				// build 31: the first US landing on Saipan (21 Dec 2026 game) sailed with 4 troops and failed. For a city Japan
 				// must lose before it surrenders, a small force waits a few turns more (to turn WW2_AI_TF_SURRENDER_WAIT)
 				// for WW2_AI_TF_SURRENDER_TROOPS troops, then goes with what it has.
-				if ((bMinimum || bWaitLimit) && !bIdeal && pTarget != NULL && pTarget->getPlotCity() != NULL
+				if ((bMinimum || bWaitLimit) && !bIdeal && !bFirstTarget && pTarget != NULL && pTarget->getPlotCity() != NULL
 					&& ww2IsSurrenderTarget(*this, pTarget->getPlotCity())
 					&& kHere.iTroops < std::min(ww2Define("WW2_AI_TF_SURRENDER_TROOPS", 6), ww2TokyoTroops(*this, kHere)) && iWaited < ww2Define("WW2_AI_TF_SURRENDER_WAIT", 20))
 				{
