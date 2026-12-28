@@ -49588,7 +49588,6 @@ BeginPlot
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
-		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_HINDUISM
 		Player0Culture=1000
 		Player3Culture=100
@@ -52643,7 +52642,6 @@ BeginPlot
 		BuildingType=BUILDING_BANK
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
-		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_HINDUISM
 		Player0Culture=100
 	EndCity
