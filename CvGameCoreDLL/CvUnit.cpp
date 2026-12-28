@@ -4727,15 +4727,6 @@ bool CvUnit::canAirlift(const CvPlot* pPlot) const
 		return false;
 	}
 
-	// WWII in the Pacific+ (Tigranes, build 35): the Commonwealth unit that Magic brings to Midway (107,70; Python,
-	// ww2MagicCommonwealthToMidway) stays through the quest's deadline. Midway has an Airport, so AI Britain could fly it
-	// straight out again. Only an AI unit in a teammate's Midway; a human may move it. Cost: a few compares per airlift test.
-	if (pPlot->getX_INLINE() == 107 && pPlot->getY_INLINE() == 70 && !isHuman() && pCity->getOwnerINLINE() != getOwnerINLINE()
-		&& GC.getGameINLINE().getGameTurn() <= getWW2Define("WW2_AI_MIDWAY_MAGIC_UNTIL", 40))
-	{
-		return false;
-	}
-
 	return true;
 }
 

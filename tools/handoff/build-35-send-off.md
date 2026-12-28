@@ -4,7 +4,7 @@ Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is com
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
 DLL in the build: sha1 514ca535e6efe722c32adb9deacbed3231da12b5 (cloud, 28 Dec, 0 errors, commit c1152eb). Notes below that say "source only" or
-  "NOT compiled" for the bombing, the Midway fleet, the Commonwealth unit and the Buffalos are out of date: all are in it. Not played.
+  "NOT compiled" for the bombing, the Midway fleet and the Buffalos are out of date: all are in it. Not played.
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
@@ -149,11 +149,9 @@ Cloud DLL build 27 Dec 21:25Z (thread "Build 35 patches"): 53770b4, sha1 edc3efa
   0 warnings. Holds the Airbomb Defenses, Midway guard and Doolittle changes above (they are no longer source only), plus
   9638289: getWW2DefenseRaidCut now counts the Fortifications floor, so raids stop once they would take nothing off. Untested.
 
-Commonwealth unit to MIDWAY (Tigran 28 Dec 00:19Z): Python ww2MagicCommonwealthToMidway, called from applyMagic after the Flak:
-  one random land combat unit of player 2 from a city that keeps another one. Works with the DLL in the build. Source only,
-  NOT compiled: CvUnit::canAirlift keeps an AI unit in a teammate's MIDWAY through WW2_AI_MIDWAY_MAGIC_UNTIL (40). Until that DLL
-  build, computer Britain may fly the unit out when Magic comes on turns 31-33 or America is human (otherwise AI_ww2Airlift
-  already leaves MIDWAY's airlift to America). Check PythonDbg.log: "WW2 Magic: Commonwealth unit".
+Commonwealth airlift to MIDWAY: added 28 Dec, REMOVED the same day (Tigran 03:49Z, "I would rather avoid it if they are not
+  really changing things"): in 15 games Japan never landed at MIDWAY during the quest. Don't add it again. Its rule in
+  CvUnit::canAirlift is gone from the source but still in the compiled DLL (harmless: no unit is sent); the next DLL drops it.
 Buffalos to MIDWAY (Tigran 28 Dec 00:24Z, "Yes both"): Python ww2MagicBuffaloToMidway moves VMF-221 (found by its name) from
   PEARL HARBOR to MIDWAY, on intercept. DLL CvUnitAI::AI_ww2MidwayBuffalos: AI America's Buffalos on MIDWAY patrol through turn 40.
   Check PythonDbg.log: "221st Marine Fighting Squadron goes from".
