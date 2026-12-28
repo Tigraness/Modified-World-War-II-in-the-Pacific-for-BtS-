@@ -1712,6 +1712,10 @@
 		<English>Magic says Midway is the target: a Flak battery is rushed there from %s1.</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_MAGIC_COMMONWEALTH</Tag>
+		<English>Australian codebreakers helped to read the signals, and the Commonwealth sends more than its regards: %s1 is flown from %s2 to MIDWAY.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CAESAR_REGIME</Tag>
 		<English>Caesar Regime</English>
 	</TEXT>

@@ -8746,6 +8746,8 @@ def applyMagic(argsList):
 
 	# Build 34 (Tigran, 27 Dec 2026: "relocate one extra Flak from mainland usa the moment magic fires to Midway")
 	ww2MagicFlakToMidway(player)
+	# Build 35 (Tigran, 28 Dec 2026): thanks to the Australian codebreakers, one Commonwealth unit is flown there too
+	ww2MagicCommonwealthToMidway(player)
 
 
 def ww2MagicFlakToMidway(player):
@@ -8779,6 +8781,45 @@ def ww2MagicFlakToMidway(player):
 	pUnit.finishMoves()
 	CyInterface().addMessage(player.getID(), True, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_MAGIC_FLAK", (szFrom, )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_UNIT_TEXT")), 107, 70, True, True)
 	print("PY:WW2 Magic: a Flak from %s goes to Midway (107,70)" % szFrom)
+
+
+def ww2MagicCommonwealthToMidway(player):
+	'''Build 35 (Tigran, 28 Dec 2026: "Australian signals intelligence played an indirect supporting role. To honor this i am
+	authorizing one airlift of any random Commonwealth unit to Midway the moment magic fires"): one land combat unit of Britain
+	(player 2, the Commonwealth), picked at random, goes to Midway (107,70), if America still holds it. Only units that stand
+	in a city, can move and leave another land combat unit of Britain behind; Garrisons that cannot move, workers and troops aboard
+	ships stay. No airport is needed and no city's airlift is used up. Cost: one pass over Britain's units, once a game.'''
+	pMidway = gc.getMap().plot(107, 70)
+	if not pMidway.isCity() or pMidway.getPlotCity().getOwner() != player.getID():
+		print("PY:WW2 Magic: Midway is not American, no Commonwealth unit sent")
+		return
+	pBritain = gc.getPlayer(2)
+	if not pBritain.isAlive() or pBritain.getTeam() != player.getTeam():
+		print("PY:WW2 Magic: Britain is gone or not America's ally, no Commonwealth unit sent")
+		return
+	lTroops = []
+	dCount = {} # city plot -> Britain's land combat units there
+	(pUnit, iIter) = pBritain.firstUnit(False)
+	while pUnit:
+		pPlot = pUnit.plot()
+		if pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and pUnit.baseCombatStr() > 0 and pPlot.isCity() and not pUnit.isCargo():
+			tPlot = (pPlot.getX(), pPlot.getY())
+			dCount[tPlot] = dCount.get(tPlot, 0) + 1
+			if pUnit.baseMoves() > 0 and tPlot != (107, 70):
+				lTroops.append((pUnit, tPlot))
+		(pUnit, iIter) = pBritain.nextUnit(iIter, False)
+	lTroops = [pTroop for (pTroop, tPlot) in lTroops if dCount[tPlot] >= 2]
+	if not lTroops:
+		print("PY:WW2 Magic: no Commonwealth unit to spare, none sent to Midway")
+		return
+	pUnit = lTroops[gc.getGame().getSorenRandNum(len(lTroops), "Magic Commonwealth unit to Midway")]
+	szFrom = pUnit.plot().getPlotCity().getName()
+	pUnit.setXY(107, 70, False, True, False)
+	pUnit.finishMoves()
+	szText = localText.getText("TXT_KEY_WW2_MAGIC_COMMONWEALTH", (pUnit.getName(), szFrom))
+	for iPlayer in (player.getID(), 2):
+		CyInterface().addMessage(iPlayer, True, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_UNIT_TEXT")), 107, 70, True, True)
+	print("PY:WW2 Magic: Commonwealth unit %d (type %d) goes to Midway (107,70), 1 of %d that could go" % (pUnit.getID(), pUnit.getUnitType(), len(lTroops)))
 
 
 def getHelpMagic1(argsList):

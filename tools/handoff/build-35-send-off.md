@@ -148,6 +148,12 @@ Cloud DLL build 27 Dec 21:25Z (thread "Build 35 patches"): 53770b4, sha1 edc3efa
   0 warnings. Holds the Airbomb Defenses, Midway guard and Doolittle changes above (they are no longer source only), plus
   9638289: getWW2DefenseRaidCut now counts the Fortifications floor, so raids stop once they would take nothing off. Untested.
 
+Commonwealth unit to MIDWAY (Tigran 28 Dec 00:19Z): Python ww2MagicCommonwealthToMidway, called from applyMagic after the Flak:
+  one random land combat unit of player 2 from a city that keeps another one. Works with the DLL in the build. Source only,
+  NOT compiled: CvUnit::canAirlift keeps an AI unit in a teammate's MIDWAY through WW2_AI_MIDWAY_MAGIC_UNTIL (40). Until that DLL
+  build, computer Britain may fly the unit out when Magic comes on turns 31-33 or America is human (otherwise AI_ww2Airlift
+  already leaves MIDWAY's airlift to America). Check PythonDbg.log: "WW2 Magic: Commonwealth unit".
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
