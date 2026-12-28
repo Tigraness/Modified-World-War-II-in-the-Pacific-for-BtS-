@@ -1,0 +1,20 @@
+[191561.125] turn 23 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[191561.125] turn 23 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[191585.719] turn 24 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191585.719] turn 24 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[191747.750] turn 38 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 74,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191747.750] turn 38 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 74,3 waters player 2 ENGLAND | health cost 10 | health now 58 of 100
+[191769.234] turn 41 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 9,48 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191769.234] turn 41 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 9,48 waters player 2 ENGLAND | health cost 10 | health now 79 of 100
+[191777.750] turn 42 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 14,60 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191777.750] turn 42 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 14,60 waters player 2 ENGLAND | health cost 10 | health now 69 of 100
+[191796.094] turn 44 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 79,10 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191796.094] turn 44 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 79,10 waters player 2 ENGLAND | health cost 10 | health now 82 of 100
+[191821.953] turn 47 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 4,52 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191821.953] turn 47 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Michel (Hilfskreuzer)" at 4,52 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[191834.188] turn 48 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 10,47 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[191834.188] turn 48 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 10,47 waters player 2 ENGLAND | health cost 10 | health now 63 of 100
+[191849.188] turn 49 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 9,48 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[191849.328] turn 49 sweep player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 9,48 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[191858.922] turn 50 hit player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 10,47 waters player 2 ENGLAND | damage 10 | health 67 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[191859.063] turn 50 sweep player 2 ENGLAND: UNIT_DESTROYER "Destroyer I" at 10,47 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
