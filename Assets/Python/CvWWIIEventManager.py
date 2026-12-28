@@ -1106,7 +1106,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 	# WWII in the Pacific+ (Tigranes, build 16): the Black Cats. On turn 49, when the Guadalcanal quest
 	# ends, every PBY Catalina on the map gets the Radar promotion (+1 sight, also on its missions), and so
 	# does every Catalina built later (onUnitBuilt), unless the quest was fought and Japan or Siam holds
-	# Guadalcanal (87,34). If the quest never started, the Catalinas get it anyway. Jakes never do. The
+	# Guadalcanal (87,34). If the quest never started, the Catalinas get it anyway. Build 35: if Japan holds
+	# it, every Jake gets radar instead (ww2GiveJakeRadar in CvRandomEventInterface). The
 	# result is kept in the game's script data, so it survives save and load. Looks at every unit once,
 	# on that one turn only; nothing runs on other turns.
 	def ww2NoteKidoButaiCarriers(self):
@@ -1144,6 +1145,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		bJapanHolds = pPlot.isCity() and pPlot.getPlotCity().getOwner() in WW2Vichy.japaneseSide()
 		if bQuest and bJapanHolds:
 			gc.getGame().setScriptData(szData + "<WW2_NO_BLACK_CATS>")
+			import CvRandomEventInterface
+			CvRandomEventInterface.ww2GiveJakeRadar()
+			szText = localText.getText("TXT_KEY_WW2_JAKE_RADAR", ())
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				if gc.getPlayer(iPlayer).isAlive():
+					CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), 87, 34, True, True)
 			return
 		gc.getGame().setScriptData(szData + "<WW2_BLACK_CATS>")
 		iCatalina = gc.getInfoTypeForString("UNIT_RECON_PLANE")
@@ -3182,6 +3189,14 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				eTrigger = gc.getInfoTypeForString(szTrigger)
 				if eTrigger >= 0:
 					gc.getPlayer(iNewOwner).trigger(eTrigger)
+		# Build 35 (Tigran, 28 Dec 2026): Guadalcanal retaken after its quest: the convoy odds swap, everyone is told
+		if tPlot == (87, 34):
+			try:
+				import CvRandomEventInterface
+				CvRandomEventInterface.ww2ConvoyIslandTaken(iPreviousOwner, iNewOwner)
+			except:
+				import traceback
+				traceback.print_exc()
 		# Build 32 (Tigran, 22 Dec 2026): the 4th South Seas Garrison Unit goes from Hiroshima to Bougainville the turn Rabaul falls
 		if tPlot == (78, 38) and iNewOwner == 0:
 			self.ww2SouthSeasGarrison()
@@ -3424,6 +3439,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		try:
 			import CvRandomEventInterface
 			CvRandomEventInterface.ww2LendLeaseSchedule(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
+		# Build 35 (Tigran, 28 Dec 2026): after the Guadalcanal quest, the side without the island rolls twice for a sunk convoy
+		try:
+			import CvRandomEventInterface
+			CvRandomEventInterface.ww2ConvoyExtraRoll(iPlayer)
 		except:
 			import traceback
 			traceback.print_exc()
@@ -3762,7 +3784,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Black Cats (build 16): new Catalinas get radar once the Allies have won at Guadalcanal
 		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_RECON_PLANE") and gc.getGame().getScriptData().find("<WW2_BLACK_CATS>") != -1:
 			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
-		# build 30: new Jakes get radar once Japan has taken Midway (Midway quest)
+		# build 30: new Jakes get radar once Japan has won the Midway quest, or the Guadalcanal quest (build 35)
 		if unit.getUnitType() == gc.getInfoTypeForString("UNIT_JAKE") and gc.getGame().getScriptData().find("<WW2_JAKE_RADAR>") != -1:
 			unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
 

@@ -78,7 +78,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late January 1943 (turn 49)
 - **USA: USS Massachusetts**: The South Dakota-class battleship USS Massachusetts and five cruisers: USS Wichita, Cleveland, Montpelier, Denver and Santa Fe.
-- **Japan or the Allies: Guadalcanal decided**: If Japan holds Guadalcanal, the sea lanes to Australia are cut: Adelaide, Burketown, Townsville, Rockhampton and Brisbane lose 1 hammer and Melbourne and Sydney 2, for the rest of the war. If the Allies hold it, Nagasaki, Hiroshima and Osaka lose 1 hammer and Tokyo and Sendai 2.
+- **Japan or the Allies: Guadalcanal decided**: If Japan holds GUADALCANAL, it gets an Airbase, an A6M2 Zero and a Betty there, and every Jake gets radar (+1 sight). If America or Britain holds it, the holder gets an Airbase, a Wildcat and a Dauntless there, and every Catalina gets radar (+1 sight). From the next turn the side that holds the island (Japan, or the USA, Britain and the Netherlands) loses convoys half as often as usual and the other side twice as often, for the rest of the game. If the island is retaken, the odds swap at once.
 
 ### Early February 1943 (turn 50)
 - **Japan: Yamamoto moves to Musashi**: On 11 February 1943 Admiral Yamamoto moves his flag to IJN Musashi, by the same rules as a year before. If he is dead nothing happens; if there is no Musashi (sunk, or the Army took the steel) he stays where he is. This is the last move: he is not killed in April 1943 as in history.
@@ -228,11 +228,11 @@ These events have no fixed date. They fire the moment their condition is met, on
 
 ### Quests
 - **Japan or USA: Midway (Late February to Late June 1942)**: Hold Midway in Late June 1942: a Light Carrier and a fighter.
-- **Japan, USA or Britain: Guadalcanal (Late July 1942 to Late January 1943)**: Hold Guadalcanal in Late January 1943: the enemy's cities lose hammers for the rest of the war.
+- **Japan, USA or Britain: Guadalcanal (Late July 1942 to Late January 1943)**: Hold GUADALCANAL in Late January 1943: an Airbase and two planes there, radar for every Catalina (Allies) or Jake (Japan), and safer convoys than the enemy's for as long as you keep the island.
 - **Japan or USA: Return to the Philippines (offered Late December 1943 to Early July 1944)**: Offered while Japan still holds Manila and Tokyo but does not hold at least one of Kwajalein, Saipan, Midway and Guadalcanal. Whoever holds Manila in Late December 1944 chooses 4 infantry divisions or 3 Submarine IIs (at Tokyo or San Francisco).
 
 ### Random events
 - **USA: Lend-Lease to China and the Soviet Union (from 1942, while a trade route exists; 3 requests a year each)**: The Soviet Union and China each ask once in every 4 months, on a random turn. If there is no trade route or no unit to send, the request comes as soon as there is, until the end of the year. The USA gives one of its own units, moved to the receiver's capital: China asks for an artillery unit or a fighter, the Soviet Union for a bomber (B-25 or Liberator class) or a land unit with 2 moves. The unit is taken from the continental USA first, else from anywhere. The USA may refuse; the receiver remembers the help or the refusal. An AI USA answers at random.
-- **Any: Convoy Sunk (from Late January 1942)**: Enemy submarines sink a convoy: a coastal city with 50 to 500 hammers stored loses half of them.
+- **Any: Convoy Sunk (from Late January 1942)**: Enemy submarines sink a convoy: a coastal city with 50 to 500 hammers stored loses half of them. After the GUADALCANAL quest the side that holds the island is hit half as often, the other side twice as often; China's odds do not change.
 - **China: Chinese Partisans (every turn while Japan holds a Chinese city of size 3 or more)**: Each turn there is a 7 percent chance (11 percent from January 1944) that guerrillas rise: 1 or 2 Chinese infantry with Guerrilla III, Commando and Combat I appear on an empty tile within 2 tiles of the city. They fight for Communist China or Nationalist China depending on the region: 3 in 4 are Communist in North China (Peking, Taiyuan, Tsingtao, Kaifeng), about half in Central China (Nanking, Shanghai, Wuhan) and 1 in 4 around Canton, with the Communist share 10 points higher from 1944. If one Chinese faction is gone, the other rises.
 - **Any: Monsoon**: The one vanilla random event still in the game.

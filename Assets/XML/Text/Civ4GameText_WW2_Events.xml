@@ -294,11 +294,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_GUADALCANAL_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</English>
-		<French>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</French>
-		<German>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</German>
-		<Italian>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</Italian>
-		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943. If you succeed, your opponent will experience production shortfalls from the resulting raids on his supply convoys. If you fail, your team will receive a similar penalty.</Spanish>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943 (turn 49).[NEWLINE]The Allies win: an Airbase, a Wildcat and a Dauntless at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]Japan wins: an Airbase, a Zero and a Betty at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]From then on the side that holds GUADALCANAL has half the usual chance of losing a convoy, and the other side twice the usual chance, for the rest of the game. If the island changes hands, so do the odds.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943 (turn 49).[NEWLINE]The Allies win: an Airbase, a Wildcat and a Dauntless at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]Japan wins: an Airbase, a Zero and a Betty at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]From then on the side that holds GUADALCANAL has half the usual chance of losing a convoy, and the other side twice the usual chance, for the rest of the game. If the island changes hands, so do the odds.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943 (turn 49).[NEWLINE]The Allies win: an Airbase, a Wildcat and a Dauntless at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]Japan wins: an Airbase, a Zero and a Betty at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]From then on the side that holds GUADALCANAL has half the usual chance of losing a convoy, and the other side twice the usual chance, for the rest of the game. If the island changes hands, so do the odds.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943 (turn 49).[NEWLINE]The Allies win: an Airbase, a Wildcat and a Dauntless at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]Japan wins: an Airbase, a Zero and a Betty at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]From then on the side that holds GUADALCANAL has half the usual chance of losing a convoy, and the other side twice the usual chance, for the rest of the game. If the island changes hands, so do the odds.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture and hold the island until February 1, 1943 (turn 49).[NEWLINE]The Allies win: an Airbase, a Wildcat and a Dauntless at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]Japan wins: an Airbase, a Zero and a Betty at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]From then on the side that holds GUADALCANAL has half the usual chance of losing a convoy, and the other side twice the usual chance, for the rest of the game. If the island changes hands, so do the odds.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_GUADALCANAL_DONE_1</Tag>
@@ -318,19 +318,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_GUADALCANAL_DONE_HELP_1</Tag>
-		<English>Cities in east Australia lose production from sunk convoys.</English>
-		<French>Cities in east Australia lose production from sunk convoys.</French>
-		<German>Cities in east Australia lose production from sunk convoys.</German>
-		<Italian>Cities in east Australia lose production from sunk convoys.</Italian>
-		<Spanish>Cities in east Australia lose production from sunk convoys.</Spanish>
+		<English>Receive an Airbase, a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Betty[COLOR_REVERT] at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]While Japan holds the island, its convoys are sunk half as often, and those of America, the Commonwealth and the Netherlands twice as often.</English>
+		<French>Receive an Airbase, a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Betty[COLOR_REVERT] at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]While Japan holds the island, its convoys are sunk half as often, and those of America, the Commonwealth and the Netherlands twice as often.</French>
+		<German>Receive an Airbase, a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Betty[COLOR_REVERT] at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]While Japan holds the island, its convoys are sunk half as often, and those of America, the Commonwealth and the Netherlands twice as often.</German>
+		<Italian>Receive an Airbase, a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Betty[COLOR_REVERT] at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]While Japan holds the island, its convoys are sunk half as often, and those of America, the Commonwealth and the Netherlands twice as often.</Italian>
+		<Spanish>Receive an Airbase, a [COLOR_UNIT_TEXT]Zero[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Betty[COLOR_REVERT] at GUADALCANAL, and every Jake gets radar (+1 sight).[NEWLINE]While Japan holds the island, its convoys are sunk half as often, and those of America, the Commonwealth and the Netherlands twice as often.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_GUADALCANAL_DONE_HELP_2</Tag>
-		<English>Major Japanese cities lose production from sunk convoys.</English>
-		<French>Major Japanese cities lose production from sunk convoys.</French>
-		<German>Major Japanese cities lose production from sunk convoys.</German>
-		<Italian>Major Japanese cities lose production from sunk convoys.</Italian>
-		<Spanish>Major Japanese cities lose production from sunk convoys.</Spanish>
+		<English>Receive an Airbase, a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Dauntless[COLOR_REVERT] at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]While the Allies hold the island, the convoys of America, the Commonwealth and the Netherlands are sunk half as often, and Japan's twice as often.</English>
+		<French>Receive an Airbase, a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Dauntless[COLOR_REVERT] at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]While the Allies hold the island, the convoys of America, the Commonwealth and the Netherlands are sunk half as often, and Japan's twice as often.</French>
+		<German>Receive an Airbase, a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Dauntless[COLOR_REVERT] at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]While the Allies hold the island, the convoys of America, the Commonwealth and the Netherlands are sunk half as often, and Japan's twice as often.</German>
+		<Italian>Receive an Airbase, a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Dauntless[COLOR_REVERT] at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]While the Allies hold the island, the convoys of America, the Commonwealth and the Netherlands are sunk half as often, and Japan's twice as often.</Italian>
+		<Spanish>Receive an Airbase, a [COLOR_UNIT_TEXT]Wildcat[COLOR_REVERT] and a [COLOR_UNIT_TEXT]Dauntless[COLOR_REVERT] at GUADALCANAL, and every Catalina gets radar (+1 sight).[NEWLINE]While the Allies hold the island, the convoys of America, the Commonwealth and the Netherlands are sunk half as often, and Japan's twice as often.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_GUADALCANAL_DONE</Tag>

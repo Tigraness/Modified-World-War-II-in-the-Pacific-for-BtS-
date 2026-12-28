@@ -211,3 +211,12 @@ San Francisco"; in the cloud DLL of that day, compiled, NOT played):
   GUADALCANAL" (was turn 42 to 47, hoped for about 37 to 42), "walk into" or "TAKEN by America"; SAN FRANCISCO never without a defender.
 - Aim: America wins the GUADALCANAL quest in about 60% of games (was 2 of 5). Too often: raise WW2_AI_US_FIRST_TROOPS_TURN
   (23) or lower WW2_AI_US_FIRST_TROOPS (4). MIDWAY's balance was left as it is.
+
+Holding GUADALCANAL (Tigran 28 Dec 13:57Z: "it bothers me that if Guadalcanal gets recaptured after the quest nothing is
+reversed"; Python and XML only, no DLL change, NOT played):
+- The permanent Courthouse hammer loss is gone (a save already past turn 49 keeps it). The turn 49 winner gets an Airbase and two
+  planes there (Wildcat + Dauntless, or Zero + Betty); ww2BlackCats gives radar to every Catalina, or to every Jake if Japan holds it.
+- From turn 50 Convoy Sunk is 50% for the holder's team and 200% for the other (Japan against 1, 2, 4; China 100%), read from the
+  city's owner, so a recapture swaps it. ww2ConvoyPercent / ww2ConvoyExtraRoll in CvRandomEventInterface.PY.
+- Simulated outside the game: at an era chance of 6% a turn the odds come out as 3%, 6% and 12%.
+- Check in PythonDbg.log: "Guadalcanal quest won by player", "convoy sunk, player N ... (odds 50%/200%)", "convoy odds swap".

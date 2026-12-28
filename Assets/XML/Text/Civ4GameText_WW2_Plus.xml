@@ -1242,6 +1242,30 @@
 		<Spanish>Black Cats: the Allies held GUADALCANAL, and every PBY Catalina now carries radar (+1 sight).</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_JAKE_RADAR</Tag>
+		<English>Japan held GUADALCANAL, and every Jake now carries radar (+1 sight).</English>
+		<French>Japan held GUADALCANAL, and every Jake now carries radar (+1 sight).</French>
+		<German>Japan held GUADALCANAL, and every Jake now carries radar (+1 sight).</German>
+		<Italian>Japan held GUADALCANAL, and every Jake now carries radar (+1 sight).</Italian>
+		<Spanish>Japan held GUADALCANAL, and every Jake now carries radar (+1 sight).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CONVOY_ODDS_JAPAN</Tag>
+		<English>GUADALCANAL is in Japanese hands: Japan now loses convoys half as often as usual, America, the Commonwealth and the Netherlands twice as often.</English>
+		<French>GUADALCANAL is in Japanese hands: Japan now loses convoys half as often as usual, America, the Commonwealth and the Netherlands twice as often.</French>
+		<German>GUADALCANAL is in Japanese hands: Japan now loses convoys half as often as usual, America, the Commonwealth and the Netherlands twice as often.</German>
+		<Italian>GUADALCANAL is in Japanese hands: Japan now loses convoys half as often as usual, America, the Commonwealth and the Netherlands twice as often.</Italian>
+		<Spanish>GUADALCANAL is in Japanese hands: Japan now loses convoys half as often as usual, America, the Commonwealth and the Netherlands twice as often.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CONVOY_ODDS_ALLIES</Tag>
+		<English>GUADALCANAL is in Allied hands: America, the Commonwealth and the Netherlands now lose convoys half as often as usual, Japan twice as often.</English>
+		<French>GUADALCANAL is in Allied hands: America, the Commonwealth and the Netherlands now lose convoys half as often as usual, Japan twice as often.</French>
+		<German>GUADALCANAL is in Allied hands: America, the Commonwealth and the Netherlands now lose convoys half as often as usual, Japan twice as often.</German>
+		<Italian>GUADALCANAL is in Allied hands: America, the Commonwealth and the Netherlands now lose convoys half as often as usual, Japan twice as often.</Italian>
+		<Spanish>GUADALCANAL is in Allied hands: America, the Commonwealth and the Netherlands now lose convoys half as often as usual, Japan twice as often.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_BLACK_CATS_NO_QUEST</Tag>
 		<English>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</English>
 		<French>Black Cats: the matte-black night patrol squadrons are flying, and every PBY Catalina now carries radar (+1 sight).</French>

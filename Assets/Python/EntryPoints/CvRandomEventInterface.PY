@@ -6944,6 +6944,9 @@ def getHelpAugustStorm(argsList):
 
 ######## Quest - Guadalcanal ###########
 
+WW2_GUADALCANAL = (87, 34)
+WW2_GUADALCANAL_LAST_TURN = 49 # the quest is decided on this turn
+
 def canTriggerGuadalcanal(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
@@ -6993,58 +6996,49 @@ def canTriggerGuadalcanalDone(argsList):
 	return true
 
 
-# WWII in the Pacific+ (Tigranes, build 27): the Guadalcanal penalty hits a city only while the losing side
-# still owns it (it also hit cities the winner had captured)
-def ww2GuadalcanalPenalty(iX, iY, iCourthouse, iChange, bJapanLost):
-	pPlot = gc.getMap().plot(iX, iY)
-	if not pPlot.isCity():
-		return
-	if (pPlot.getOwner() == 0) == bJapanLost:
-		pPlot.getPlotCity().setBuildingYieldChange(iCourthouse, YieldTypes.YIELD_PRODUCTION, iChange)
-
-
+# WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "it bothers me that if Guadalcanal gets recaptured
+# after the quest nothing is reversed"): the permanent hammer loss is gone. The winner gets an Airbase and two planes
+# at Guadalcanal at once and radar for its patrol planes (Japan: every Jake; the Allies: every Catalina; both in
+# CvWWIIEventManager.ww2BlackCats), and from the next turn the Convoy Sunk odds follow whoever holds the island
+# (ww2ConvoyPercent below).
 def applyGuadalcanalDone(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	team = gc.getTeam(player.getTeam())
-	iCourthouse = gc.getInfoTypeForString("BUILDINGCLASS_COURTHOUSE")
-
-	bJapanLost = (kTriggeredData.ePlayer != 0)
-
 	if kTriggeredData.ePlayer == 0:
+		lPlanes = (('UNIT_A6M2_ZERO', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_BETTY', UnitAITypes.UNITAI_ATTACK_AIR))
+	else:
+		lPlanes = (('UNIT_WILDCAT', UnitAITypes.UNITAI_DEFENSE_AIR), ('UNIT_DAUNTLESS', UnitAITypes.UNITAI_ATTACK_AIR))
 
-		ww2GuadalcanalPenalty(66, 7, iCourthouse, -1, bJapanLost) # Adelaide
-		ww2GuadalcanalPenalty(66, 24, iCourthouse, -1, bJapanLost) # Burketown
-		ww2GuadalcanalPenalty(72, 5, iCourthouse, -2, bJapanLost) # Melbourne
-		ww2GuadalcanalPenalty(73, 24, iCourthouse, -1, bJapanLost) # Townsville
-		ww2GuadalcanalPenalty(77, 9, iCourthouse, -2, bJapanLost) # Sydney
-		ww2GuadalcanalPenalty(77, 20, iCourthouse, -1, bJapanLost) # Rockhampton
-		ww2GuadalcanalPenalty(79, 16, iCourthouse, -1, bJapanLost) # Brisbane
+	# a human answers the popup a little later: no Airbase and planes if the city has fallen in between
+	if ww2OwnsCity(kTriggeredData.ePlayer, WW2_GUADALCANAL):
+		plot = gc.getMap().plot(WW2_GUADALCANAL[0], WW2_GUADALCANAL[1])
+		plot.getPlotCity().setNumRealBuilding(gc.getInfoTypeForString("BUILDING_AIRPORT"), 1)
+		for szUnit, eUnitAI in lPlanes:
+			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), szUnit)
+			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), eUnitAI, DirectionTypes.DIRECTION_SOUTH)
+			unit.finishMoves()
+	CvUtil.pyPrint("WW2 turn %d: Guadalcanal quest won by player %d" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer))
 
-##		the old penalties have been disabled for now due to an exploit
-##		gc.getMap().plot(66, 7).getPlotCity().changeProduction(-gc.getMap().plot(66, 7).getPlotCity().getProduction() * 2 / 3) # Adelaide
-##		gc.getMap().plot(66, 24).getPlotCity().changeProduction(-gc.getMap().plot(66, 24).getPlotCity().getProduction() * 2 / 3) # Burketown
-##		gc.getMap().plot(72, 5).getPlotCity().changeProduction(-gc.getMap().plot(72, 5).getPlotCity().getProduction() * 2 / 3) # Melbourne
-##		gc.getMap().plot(73, 24).getPlotCity().changeProduction(-gc.getMap().plot(73, 24).getPlotCity().getProduction() * 2 / 3) # Townsville
-##		gc.getMap().plot(77, 9).getPlotCity().changeProduction(-gc.getMap().plot(77, 9).getPlotCity().getProduction() * 1 / 2) # Sydney
-##		gc.getMap().plot(77, 20).getPlotCity().changeProduction(-gc.getMap().plot(77, 20).getPlotCity().getProduction() * 2 / 3) # Rockhampton
-##		gc.getMap().plot(79, 16).getPlotCity().changeProduction(-gc.getMap().plot(79, 16).getPlotCity().getProduction() * 2 / 3) # Brisbane
 
-	elif kTriggeredData.ePlayer == 1 or kTriggeredData.ePlayer == 2:
-		
-		ww2GuadalcanalPenalty(66, 78, iCourthouse, -2, bJapanLost) # Tokyo
-		ww2GuadalcanalPenalty(57, 75, iCourthouse, -1, bJapanLost) # Nagasaki
-		ww2GuadalcanalPenalty(59, 77, iCourthouse, -1, bJapanLost) # Hiroshima
-		ww2GuadalcanalPenalty(63, 76, iCourthouse, -1, bJapanLost) # Osaka
-		ww2GuadalcanalPenalty(68, 82, iCourthouse, -2, bJapanLost) # Sendai
-
-##		gc.getMap().plot(66, 78).getPlotCity().changeProduction(-gc.getMap().plot(66, 78).getPlotCity().getProduction() * 1 / 3) # Tokyo
-##		gc.getMap().plot(57, 75).getPlotCity().changeProduction(-gc.getMap().plot(57, 75).getPlotCity().getProduction() * 1 / 3) # Nagasaki
-##		gc.getMap().plot(59, 77).getPlotCity().changeProduction(-gc.getMap().plot(59, 77).getPlotCity().getProduction() * 1 / 2) # Hiroshima
-##		gc.getMap().plot(63, 76).getPlotCity().changeProduction(-gc.getMap().plot(63, 76).getPlotCity().getProduction() * 2 / 3) # Osaka
-##		gc.getMap().plot(68, 82).getPlotCity().changeProduction(-gc.getMap().plot(68, 82).getPlotCity().getProduction() * 1 / 2) # Sendai
+# every Jake gets radar (+1 sight), now and when built (CvWWIIEventManager.onUnitBuilt): Japan holds Midway on
+# turn 40, or Guadalcanal at the end of its quest (build 35)
+def ww2GiveJakeRadar():
+	if ww2EventDone("WW2_JAKE_RADAR"):
+		return
+	ww2SetEventDone("WW2_JAKE_RADAR")
+	iJake = gc.getInfoTypeForString("UNIT_JAKE")
+	iRadar = gc.getInfoTypeForString("PROMOTION_RADAR")
+	for iPlayer in range(gc.getMAX_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive():
+			continue
+		(loopUnit, iter) = pPlayer.firstUnit(False)
+		while (loopUnit):
+			if loopUnit.getUnitType() == iJake:
+				loopUnit.setHasPromotion(iRadar, True)
+			(loopUnit, iter) = pPlayer.nextUnit(iter, False)
 
 
 def getHelpGuadalcanalDone(argsList):
@@ -7210,19 +7204,7 @@ def applyMidwayDone(argsList):
 				lGot.append(szName)
 			if pPlot.isCity() and pPlot.getPlotCity().getOwner() == 0:
 				unit = player.initUnit(iGarrison, iX, iY, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
-		# every Jake gets radar, now and when built (onUnitBuilt)
-		gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_JAKE_RADAR>")
-		iJake = gc.getInfoTypeForString("UNIT_JAKE")
-		iRadar = gc.getInfoTypeForString("PROMOTION_RADAR")
-		for iPlayer in range(gc.getMAX_PLAYERS()):
-			pPlayer = gc.getPlayer(iPlayer)
-			if not pPlayer.isAlive():
-				continue
-			(loopUnit, iter) = pPlayer.firstUnit(False)
-			while (loopUnit):
-				if loopUnit.getUnitType() == iJake:
-					loopUnit.setHasPromotion(iRadar, True)
-				(loopUnit, iter) = pPlayer.nextUnit(iter, False)
+		ww2GiveJakeRadar() # now and when built (onUnitBuilt)
 		CvUtil.pyPrint("WW2 turn %d: Midway quest: Japan holds Midway; Aleutians %s; Jakes get radar" % (gc.getGame().getGameTurn(), ", ".join(lGot)))
 
 	elif kTriggeredData.ePlayer == 0 and iOutcome == 2 and plot is not None:
@@ -8339,6 +8321,75 @@ def applyFallHawaii(argsList):
 
 ###### Convoy Sunk ######
 
+# WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026): after the Guadalcanal quest, the team that holds the
+# island has WW2_CONVOY_HOLDER_PERCENT (50) of the normal chance of a Convoy Sunk event, the other team
+# WW2_CONVOY_OTHER_PERCENT (200), for the rest of the game. Nothing is stored: the owner of the city is read each time,
+# so a recapture swaps the odds at once. The teams are Japan and USA/Commonwealth/Netherlands; China keeps the normal odds.
+def ww2ConvoySide(iOwner):
+	'0 = the Japanese side, 1 = the Allied side, -1 = nobody (barbarians)'
+	if iOwner in WW2Vichy.japaneseSide():
+		return 0
+	if iOwner in WW2Vichy.alliedSide():
+		return 1
+	return -1
+
+def ww2ConvoyOddsActive():
+	return gc.getGame().getGameTurn() > WW2_GUADALCANAL_LAST_TURN and ww2EventDone("WW2_GUADALCANAL_QUEST")
+
+def ww2ConvoyPercent(iPlayer):
+	if iPlayer not in (0, 1, 2, 4) or not ww2ConvoyOddsActive():
+		return 100
+	pPlot = gc.getMap().plot(WW2_GUADALCANAL[0], WW2_GUADALCANAL[1])
+	if not pPlot.isCity():
+		return 100
+	iHolder = ww2ConvoySide(pPlot.getPlotCity().getOwner())
+	if iHolder == -1:
+		return 100
+	if iHolder == ww2ConvoySide(iPlayer):
+		return gc.getDefineINT("WW2_CONVOY_HOLDER_PERCENT")
+	return gc.getDefineINT("WW2_CONVOY_OTHER_PERCENT")
+
+# The DLL rolls for a random event once per nation and turn (CvPlayer::doEvents). Odds above 100% get a second roll of
+# the same kind here, at the start of the nation's turn: the era's event chance, then the convoy's share against the
+# Monsoon, the only other random event with a weight. Odds under 100% turn down part of the DLL's convoys, in
+# canTriggerConvoySunk. One city lookup per nation and turn.
+def ww2ConvoyExtraRoll(iPlayer):
+	iPercent = ww2ConvoyPercent(iPlayer)
+	if iPercent <= 100 or gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS):
+		return
+	player = gc.getPlayer(iPlayer)
+	iChance = gc.getEraInfo(player.getCurrentEra()).getEventChancePerTurn()
+	if gc.getGame().getSorenRandNum(10000, "WW2 convoy extra roll") >= iChance * (iPercent - 100):
+		return
+	iConvoy = gc.getInfoTypeForString("EVENTTRIGGER_CONVOY_SUNK")
+	iWeight = player.getEventTriggerWeight(iConvoy)
+	if iWeight <= 0:
+		return
+	iMonsoon = gc.getInfoTypeForString("EVENTTRIGGER_MONSOON")
+	iMonsoonWeight = player.getEventTriggerWeight(iMonsoon)
+	if iMonsoonWeight > 0:
+		(city, iter) = player.firstCity(False)
+		while (city):
+			if canTriggerMonsoonCity((iMonsoon, iPlayer, city.getID())):
+				if gc.getGame().getSorenRandNum(iWeight + iMonsoonWeight, "WW2 convoy or monsoon") >= iWeight:
+					return
+				break
+			(city, iter) = player.nextCity(iter, False)
+	player.trigger(iConvoy) # picks the city by the event's own rules; nothing happens if no city fits
+
+# Called when Guadalcanal changes hands after the quest: everyone is told that the odds have swapped
+def ww2ConvoyIslandTaken(iOldOwner, iNewOwner):
+	if not ww2ConvoyOddsActive():
+		return
+	iSide = ww2ConvoySide(iNewOwner)
+	if iSide == -1 or iSide == ww2ConvoySide(iOldOwner):
+		return
+	szText = localText.getText(("TXT_KEY_WW2_CONVOY_ODDS_JAPAN", "TXT_KEY_WW2_CONVOY_ODDS_ALLIES")[iSide], ())
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive():
+			CyInterface().addMessage(iPlayer, True, 20, szText, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), WW2_GUADALCANAL[0], WW2_GUADALCANAL[1], True, True)
+	CvUtil.pyPrint("WW2 turn %d: Guadalcanal taken by player %d: convoy odds swap" % (gc.getGame().getGameTurn(), iNewOwner))
+
 def canTriggerConvoySunk(argsList):
 	kTriggeredData = argsList[0]
 
@@ -8346,6 +8397,11 @@ def canTriggerConvoySunk(argsList):
 		return false
 
 	if gc.getGame().getGameTurn() < 25:
+		return false
+
+	# build 35: the holder of Guadalcanal escapes part of the attacks
+	iPercent = ww2ConvoyPercent(kTriggeredData.ePlayer)
+	if iPercent < 100 and gc.getGame().getSorenRandNum(100, "WW2 convoy escapes") >= iPercent:
 		return false
 
 	return true
@@ -8378,6 +8434,7 @@ def applyConvoySunk(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	city = player.getCity(kTriggeredData.iCityId)
 
+	CvUtil.pyPrint("WW2 turn %d: convoy sunk, player %d, city at (%d,%d) with %d hammers stored loses half (odds %d%%)" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer, city.getX(), city.getY(), city.getProduction(), ww2ConvoyPercent(kTriggeredData.ePlayer)))
 	city.changeProduction(-city.getProduction() * 1 / 2)
 
 
