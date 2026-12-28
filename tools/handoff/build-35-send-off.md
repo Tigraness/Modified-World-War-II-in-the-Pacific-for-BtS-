@@ -3,7 +3,8 @@
 Branch `build-35`, made in the cloud from `build-34` at 6c46150 (build 34 is complete and frozen). Tigran pulls with TortoiseGit and plays.
 Build 35 is the playtesting build: balance and obvious gaffes (Tigran, 27 Dec 2026). Bugs first. New features need his "override".
 How the build is made, the rules and the "Check first in the game" list: tools/handoff/build-34-send-off.md, then CLAUDE.md.
-DLL in the build: sha1 5e7162dd672f0e159a45da5efaf0083db89e15d6 (cloud, 0 errors, commit 39e2044).
+DLL in the build: sha1 514ca535e6efe722c32adb9deacbed3231da12b5 (cloud, 28 Dec, 0 errors, commit c1152eb). Notes below that say "source only" or
+  "NOT compiled" for the bombing, the Midway fleet, the Commonwealth unit and the Buffalos are out of date: all are in it. Not played.
 
 ## Done in build 35 (one commit each, all pushed; all untested)
 Batch 1 (Tigran's message 27 Dec 03:56Z, with his T23 autosave from a game where he played America):
