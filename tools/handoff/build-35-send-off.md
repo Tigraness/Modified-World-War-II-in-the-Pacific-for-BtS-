@@ -239,6 +239,9 @@ Pearls and Harvest Boats (Tigran 28 Dec 14:23Z; XML, art and map, no DLL change,
 - Adding a resource and an improvement changes their numbers: saves from before this commit do not load. Start a new game.
 - The AI needs no new code: AI_improveBonus and countUnimprovedBonuses go through every resource and build.
 - Harvest Boats have their own look since the same day: Art/Structures/Improvements/PearlLugger, made by tools/art/pearl_lugger.py on
-  the boat bone of Leoreth's Marine Reserve model (stock Fishing Boats without the boat). All eight grounds start improved. Not seen in game.
+  the boat bone of Leoreth's Marine Reserve model (stock Fishing Boats without the boat). All eight grounds start improved. Seen in game.
+- Sizes swapped after Tigran saw it ("whaling must look larger"): lugger SCALE 3.6 to 2.6; the stock industrial whaling ship x1.38 by
+  tools/art/whaling_ship_size.py, in Art/Structures/Improvements/Whalingboat_Modern, the same path as the stock files, so it replaces
+  them without XML. Art only, saves still load. Not seen in game.
 - Check: the eight shells show on the map with the pearl icon in the tile help, a Merchant Ship gets the button there and nowhere
   else, happiness rises, both Civilopedia pages open.

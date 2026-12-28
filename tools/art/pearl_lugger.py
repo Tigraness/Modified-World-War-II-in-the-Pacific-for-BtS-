@@ -13,8 +13,8 @@ from pyffi.formats.nif import NifFormat as N
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ddswrite
 NIF, OUT, FRAME = sys.argv[1:4]
-SCALE, SIZE = 3.6, 256                                   # metres to game units; texture size
-TURN, SHIFT = -30., (-10., 22.)                           # broadside to the camera, and clear of the shells in the middle of the tile
+SCALE, SIZE = 2.6, 256                                   # metres to game units; texture size
+TURN, SHIFT = -30., (0., 20.)                           # broadside to the camera, and clear of the shells in the middle of the tile
 WATER = 4.65                                             # the boat bone lies this far under the water
 
 # ---- texture: rectangles (x0, y0, x1, y1) in pixels ----
