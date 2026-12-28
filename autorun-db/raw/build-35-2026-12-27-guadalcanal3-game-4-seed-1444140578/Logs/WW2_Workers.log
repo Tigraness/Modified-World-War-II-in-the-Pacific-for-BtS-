@@ -1,0 +1,20 @@
+[192327.375] turn 22 | captured | player 2 ENGLAND | UNIT_WORKER "22 Fortress Coy RE (Laborer)" at 43,64 | by player 0 JAPAN, now UNIT_POW
+[192349.516] turn 22 | lost | player 0 JAPAN | UNIT_WORKER "23 Engineer Regiment (Laborer)" at 38,64 | no killer (disbanded, or its nation gone)
+[192351.594] turn 22 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 1
+[192351.594] turn 22 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 0 | took 0
+[192359.063] turn 23 | lost | player 4 NETHERLANDS | UNIT_WORKER "KNIL Genie (Laborer)" at 36,35 | no killer (disbanded, or its nation gone)
+[192374.563] turn 23 | lost | player 0 JAPAN | UNIT_WORKER "15 Engineer Regiment (Laborer)" at 39,64 | no killer (disbanded, or its nation gone)
+[192376.047] turn 23 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 2 | took 1
+[192376.047] turn 23 | totals | player 4 NETHERLANDS | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[192445.266] turn 27 | lost | player 2 ENGLAND | UNIT_WORKER "Singapore Fortress RE (Laborer)" at 34,43 | no killer (disbanded, or its nation gone)
+[192446.422] turn 28 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 31,45 | used up: builds BUILDING_JAIL
+[192457.672] turn 28 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 3 | took 1
+[192457.672] turn 28 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[192505.781] turn 33 | killed | player 1 AMERICA | UNIT_WORKER "809th Engineer Co (Aviation) (Laborer)" at 48,56 | by player 0 JAPAN
+[192512.281] turn 33 | totals | player 1 AMERICA | malaria 0 | captured 0 | captured and disbanded 0 | killed 1 | lost 0 | took 0
+[192554.438] turn 38 | captured and disbanded | player 18 BARBARIAN | UNIT_WORKER "Laborer" at 16,74 | by player 3 CHINA
+[192555.406] turn 38 | totals | player 18 BARBARIAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[192556.766] turn 39 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 27,66 | used up: builds BUILDING_JAIL
+[192561.438] turn 39 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 4 | took 1
+[192617.047] turn 46 | malaria | player 0 JAPAN | UNIT_POW "Allied POWs" at 24,57 | after BUILD_FORT
+[192623.391] turn 46 | totals | player 0 JAPAN | malaria 1 | captured 0 | captured and disbanded 0 | killed 0 | lost 4 | took 1
