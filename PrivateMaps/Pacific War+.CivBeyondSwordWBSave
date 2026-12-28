@@ -50710,6 +50710,7 @@ BeginPlot
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -55086,6 +55087,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT1
 		PromotionType=PROMOTION_COMBAT2
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -57030,6 +57032,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
@@ -57040,6 +57043,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -57050,6 +57054,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -57060,6 +57065,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
@@ -57070,6 +57076,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_CARRIER_AIR
 	EndUnit
 	BeginUnit
@@ -58087,6 +58094,7 @@ BeginPlot
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -58094,6 +58102,7 @@ BeginPlot
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -59875,6 +59884,7 @@ BeginPlot
 		Damage=0
 		Level=1, Experience=0
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -60618,6 +60628,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -63228,6 +63239,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -63239,6 +63251,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT2
 		PromotionType=PROMOTION_COMBAT3
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
@@ -64382,6 +64395,7 @@ BeginPlot
 		PromotionType=PROMOTION_COMBAT1
 		PromotionType=PROMOTION_COMBAT2
 		FacingDirection=4
+		Intercept
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
