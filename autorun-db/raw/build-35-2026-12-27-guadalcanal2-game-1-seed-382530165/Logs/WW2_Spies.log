@@ -1,0 +1,31 @@
+[187895.938] turn 22 | player 0 | Canton trains a spy
+[187909.891] turn 23 | player 0 Japan | spy 3989990 | at 125,63 PEARL HARBOR | caught
+[187958.234] turn 25 | player 0 Japan | count: 1 spies, 0 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[187981.844] turn 26 | player 0 Japan | spy 4153348 | at 35,73  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[187982.313] turn 26 | player 0 | Canton trains a spy
+[188008.703] turn 28 | player 0 | TOKYO trains a spy
+[188029.219] turn 30 | player 0 Japan | count: 3 spies, 1 on guard, 1 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[188032.266] turn 30 | player 0 Japan | spy 4817032 | at 66,78 TOKYO | goes to guard Osaka
+[188032.375] turn 30 | player 0 | Canton trains a spy
+[188073.875] turn 34 | player 0 Japan | spy 4997605 | at 32,71  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT
+[188082.047] turn 35 | player 0 Japan | count: 4 spies, 2 on guard, 1 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[188087.281] turn 35 | player 0 Japan | spy 4997605 | at 66,78 TOKYO | flies to Yenan (37,81) of player 7
+[188122.094] turn 38 | player 1 | Sacramento trains a spy
+[188132.703] turn 40 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188139.375] turn 40 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188142.750] turn 40 | player 1 America | spy 2138173 | at 159,84 Sacramento | goes to guard SAN FRANCISCO
+[188145.219] turn 40 | player 8 | Bangkok trains a spy
+[188149.156] turn 41 | player 0 Japan | spy 4997605 | at 37,81 Yenan | mission done: ESPIONAGEMISSION_CITY_POISON_WATER
+[188159.250] turn 42 | player 0 Japan | spy 4997605 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[188180.375] turn 45 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188183.109] turn 45 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188185.766] turn 45 | player 8 Thailand | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188198.625] turn 46 | player 8 | Chiang Mai trains a spy
+[188211.000] turn 48 | player 0 Japan | spy 4997605 | at 158,80 SAN FRANCISCO | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[188216.813] turn 48 | player 8 Thailand | spy 303127 | at 30,61 Chiang Mai | goes to guard Phuket
+[188219.734] turn 49 | player 0 Japan | spy 4997605 | at 66,78 TOKYO | flies to SAN FRANCISCO (158,80) of player 1
+[188227.516] turn 49 | player 8 | Bangkok trains a spy
+[188228.125] turn 50 | player 0 Japan | count: 4 spies, 2 on guard, 2 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188230.984] turn 50 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188233.859] turn 50 | player 1 | Phoenix trains a spy
+[188238.813] turn 50 | player 8 Thailand | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines

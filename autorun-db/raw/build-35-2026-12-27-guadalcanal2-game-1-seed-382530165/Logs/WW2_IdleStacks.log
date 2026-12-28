@@ -1,0 +1,15 @@
+[188167.797] turn 43 player 0 city TOKYO units 12 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 12 mission -1 (-1,-1) activity 1
+[188168.328] turn 43 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[188175.594] turn 44 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
+[188175.875] turn 44 player 0 city TOKYO units 15 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 15 mission -1 (-1,-1) activity 1
+[188181.516] turn 45 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
+[188187.531] turn 46 player 0 city TOKYO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did moved now 67,81 groupUnits 1 mission 2 (0,6193656) activity 6
+[188188.109] turn 46 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[188201.391] turn 47 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
+[188201.891] turn 47 player 0 city TOKYO units 15 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 15 mission -1 (-1,-1) activity 1
+[188210.031] turn 48 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
+[188218.547] turn 49 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did moved now 59,77 groupUnits 1 mission -1 (-1,-1) activity 0
+[188218.906] turn 49 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[188229.531] turn 50 player 0 city TOKYO units 12 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 12 mission -1 (-1,-1) activity 1
+[188229.984] turn 50 player 0 city TOKYO units 13 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 13 mission -1 (-1,-1) activity 1
+[188230.281] turn 50 player 0 city TOKYO units 14 areaAI 3 landWar 0 ready 1 (need 8) target none dist -1 warPlans 3 | did stayed now 66,78 groupUnits 14 mission -1 (-1,-1) activity 1
