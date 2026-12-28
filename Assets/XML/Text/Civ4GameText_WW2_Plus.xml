@@ -1306,6 +1306,46 @@
 		<Spanish>Autoplay stops at the end of this turn.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_CIV_SWITCH_TITLE</Tag>
+		<English>Take over another nation</English>
+		<French>Take over another nation</French>
+		<German>Take over another nation</German>
+		<Italian>Take over another nation</Italian>
+		<Spanish>Take over another nation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIV_SWITCH_BODY</Tag>
+		<English>Your nation goes to the AI, which plays every turn until the nation you pick is to move. Its difficulty becomes yours.</English>
+		<French>Your nation goes to the AI, which plays every turn until the nation you pick is to move. Its difficulty becomes yours.</French>
+		<German>Your nation goes to the AI, which plays every turn until the nation you pick is to move. Its difficulty becomes yours.</German>
+		<Italian>Your nation goes to the AI, which plays every turn until the nation you pick is to move. Its difficulty becomes yours.</Italian>
+		<Spanish>Your nation goes to the AI, which plays every turn until the nation you pick is to move. Its difficulty becomes yours.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIV_SWITCH_DONE</Tag>
+		<English>You now play %s1. The AI plays the other nations until it is your turn.</English>
+		<French>You now play %s1. The AI plays the other nations until it is your turn.</French>
+		<German>You now play %s1. The AI plays the other nations until it is your turn.</German>
+		<Italian>You now play %s1. The AI plays the other nations until it is your turn.</Italian>
+		<Spanish>You now play %s1. The AI plays the other nations until it is your turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIV_SWITCH_FAILED</Tag>
+		<English>That nation cannot be taken over now.</English>
+		<French>That nation cannot be taken over now.</French>
+		<German>That nation cannot be taken over now.</German>
+		<Italian>That nation cannot be taken over now.</Italian>
+		<Spanish>That nation cannot be taken over now.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIV_SWITCH_NOT_HERE</Tag>
+		<English>Ctrl+C (take over another nation) works only in a single player game with cheat mode on, and not during autoplay.</English>
+		<French>Ctrl+C (take over another nation) works only in a single player game with cheat mode on, and not during autoplay.</French>
+		<German>Ctrl+C (take over another nation) works only in a single player game with cheat mode on, and not during autoplay.</German>
+		<Italian>Ctrl+C (take over another nation) works only in a single player game with cheat mode on, and not during autoplay.</Italian>
+		<Spanish>Ctrl+C (take over another nation) works only in a single player game with cheat mode on, and not during autoplay.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_AUTOPLAY_NEEDS_CHEATS</Tag>
 		<English>Autoplay works only with cheat mode on.</English>
 		<French>Autoplay works only with cheat mode on.</French>

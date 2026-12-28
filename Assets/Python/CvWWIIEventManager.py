@@ -133,6 +133,7 @@ def restoreRadarSigns():
 
 # WWII in the Pacific+ (Tigranes, build 16): the popup event of the Ctrl+A autoplay tool
 WW2_AUTOPLAY_EVENT = 7616
+WW2_CIV_SWITCH_EVENT = 7617 # build 35: Ctrl+C, take over another nation (after Leoreth's Dawn of Civilization)
 
 # WWII in the Pacific+: unattended autorun for testing (tools/autorun/Start-Autorun.ps1).
 # If autorun.txt sits in the mod folder when a game starts or loads, the Ctrl+A autoplay starts by
@@ -273,6 +274,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.ww2AutorunSaveReset() # autorun final save (see WW2_AUTORUN_SAVE_ASK)
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
+		self.Events[WW2_CIV_SWITCH_EVENT] = ('WW2CivSwitch', self.ww2CivSwitchApply, self.ww2CivSwitchBegin)
 		
 		
 
@@ -1555,11 +1557,45 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				if getattr(self, "bAllowCheats", True):
 					self.beginEvent(WW2_AUTOPLAY_EVENT)
 					return 1
+			# build 35 (Tigran, 28 Dec 2026: "Leoreth has Ctrl C debug tool that allows one to take control of any civ from drop down menu"):
+			# Ctrl+C, cheat mode, single player, not during the Ctrl+A autoplay
+			if theKey == int(InputTypes.KB_C) and self.bCtrl and not self.bAlt and not self.bShift:
+				if getattr(self, "bAllowCheats", False) and not gc.getGame().isGameMultiPlayer() and not bRunning:
+					self.beginEvent(WW2_CIV_SWITCH_EVENT)
+				else:
+					CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_CIV_SWITCH_NOT_HERE", ()), "")
+				return 1
 			iPause = getattr(InputTypes, "KB_PAUSE", None)
 			if bRunning and iPause != None and theKey == int(iPause):
 				self.ww2StopAutoPlay()
 				return 1
 		return self.parent.onKbdEvent(self, argsList)
+
+	def ww2CivSwitchBegin(self, argsList):
+		'Build 35, Ctrl+C (after Leoreth\'s civ switch in Dawn of Civilization, Shortcuts.py): a list of the living nations; the one picked becomes the person\'s.'
+		popup = PyPopup.PyPopup(WW2_CIV_SWITCH_EVENT, EventContextTypes.EVENTCONTEXT_SELF)
+		popup.setHeaderString(localText.getText("TXT_KEY_WW2_CIV_SWITCH_TITLE", ()))
+		popup.setBodyString(localText.getText("TXT_KEY_WW2_CIV_SWITCH_BODY", ()))
+		popup.createPullDown(0)
+		iActive = gc.getGame().getActivePlayer()
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if iPlayer != iActive and pPlayer.isAlive() and not pPlayer.isBarbarian() and pPlayer.getNumCities() > 0:
+				popup.addPullDownString(pPlayer.getCivilizationShortDescription(0), iPlayer, 0)
+		popup.launch()
+
+	def ww2CivSwitchApply(self, playerID, userData, popupReturn):
+		'The person\'s nation goes to the AI and the picked one becomes theirs (CvGame::setWW2HumanSeat swaps the seat, difficulty and net id). Turns are played in order, so the AI finishes the old nation\'s turn and plays every nation between, and the game stops at the new nation\'s turn: this turn if it comes later in the order, else the next one. Nothing loops: no autoplay counter is used, the game simply waits at the first turn of a human nation.'
+		iNew = popupReturn.getSelectedPullDownValue(0)
+		iOld = gc.getGame().getActivePlayer()
+		if iNew < 0 or iNew == iOld or gc.getGame().isGameMultiPlayer():
+			return
+		if not gc.getGame().setWW2HumanSeat(iNew):
+			CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_CIV_SWITCH_FAILED", ()), "")
+			return
+		gc.getGame().setActivePlayer(iNew, False)
+		CvUtil.pyPrint("WW2: Ctrl+C, the person now plays %s (player %d) instead of player %d" % (gc.getPlayer(iNew).getCivilizationDescription(0), iNew, iOld))
+		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_CIV_SWITCH_DONE", (gc.getPlayer(iNew).getCivilizationShortDescription(0), )), "")
 
 	def ww2StopAutoPlay(self):
 		iNext = gc.getGame().getGameTurn() + 1
