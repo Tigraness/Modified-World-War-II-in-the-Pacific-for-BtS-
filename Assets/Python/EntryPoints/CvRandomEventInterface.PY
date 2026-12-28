@@ -7358,6 +7358,7 @@ def ww2LeyteForce(pLeyte):
 			dDefenders[iKey] = iDefenders
 		(pLoopCity, iter) = pUS.nextCity(iter, False)
 
+	lNoPlanes = [gc.getInfoTypeForString(sz) for sz in ("UNIT_RECON_PLANE", "UNIT_AIRSHIP", "UNIT_B25_SPECIAL")]
 	def ww2Kind(unit):
 		info = gc.getUnitInfo(unit.getUnitType())
 		iAI = unit.getUnitAIType()
@@ -7368,7 +7369,9 @@ def ww2LeyteForce(pLeyte):
 				return "defender"
 			if info.getInterceptionProbability() < 10 and iAI in (UnitAITypes.UNITAI_ATTACK, UnitAITypes.UNITAI_ATTACK_CITY, UnitAITypes.UNITAI_COUNTER):
 				return "troop"
-		elif unit.getDomainType() == DomainTypes.DOMAIN_AIR and unit.canFight():
+		# planes have no ground strength, so canFight() is always false for them (the Leyte gift of 28 Dec 2026 moved no
+		# planes for that reason): their strength is airBaseCombatStr. No scouts, airships or the Doolittle B-25.
+		elif unit.getDomainType() == DomainTypes.DOMAIN_AIR and unit.airBaseCombatStr() > 0 and unit.getUnitType() not in lNoPlanes:
 			if iAI == UnitAITypes.UNITAI_DEFENSE_AIR and info.getInterceptionProbability() > 0:
 				return "fighter"
 			if iAI == UnitAITypes.UNITAI_ATTACK_AIR:
