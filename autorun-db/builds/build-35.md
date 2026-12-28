@@ -151,3 +151,21 @@ Tested: 7c8713e (US mainland trains up to 4 troops for GUADALCANAL from T23 and 
 - Units lost on average: Japan 254, US 104, China 90, CW 79, Dutch 21 (before 231, 104, 87, 66, 21).
 - Mines: 4, 8, 9, 7, 7 missions by Japan. Allies laid none.
 - If America wins too often: raise WW2_AI_US_FIRST_TROOPS_TURN (23) or lower WW2_AI_US_FIRST_TROOPS (4).
+
+## Philippines test, 28 Dec 2026: 1 game, random seed 751362058, T22 to T94, code 00d2c2f
+Logs and saves in raw/build-35-2026-12-28-philippines-game-1-seed-751362058. One game only: it shows that things work, not how often.
+- Divine Wind: not triggered, no line in any log. No Japanese home city was captured.
+- Stability: 0 Python errors, no crash, no hang. About 15 s a turn; 22 to 35 s from T85 (slowest T88, 35 s).
+- Return to the Philippines: started T71 for Japan and America. Japan handed Leyte over the same turn (1 unit withdrew, 0 lost). 6 units moved in: 95th, 83rd, 92nd and 24th Divisions from PEARL HARBOR, an M4A3R3 Zippo and an Artillery from GUADALCANAL. No planes moved in (up to 4 are allowed).
+- MANILA: US force TF2 chose it T76 with Leyte as staging port, sailed T80 (13 warships, 4 transports, 8 of 8 troops, 13 planes), bombarded 3 turns (defense 65 to 0), landed T83, lost 4 ships by T84, took the city T85, 10 turns before the deadline. Still American at the end. The done event fired T85; free technology Mechanical Bombsights.
+- GUADALCANAL: quest T37, America took it T44 and won T49. The reward step for the winner ran T49 without an error while America held the city; no log line names the Airbase or the two planes. Convoy odds from T50: Japan 200%, America and the Commonwealth 50%. Convoys sunk up to T49: Japan 1, America 1, CW 1; from T50: Japan 7, America 1, CW 1. The island did not change hands after T49, so the swap and its message are untested.
+- MIDWAY: American all game; T40 reward America (1 Kido Butai carrier lost).
+- Myitkyina: quest T50, won by Japan T86 (2 units at Mandalay). Merrill's Marauders (at 23,68) had odds of 2 in 1000 against it and did not attack (T84, T85).
+- Myitkyina army of China: 21 of 30 units could march T85, strength 55250 against 53002, but it still gathered.
+- China collapsed: Changsha T76, Kweilin T87, CHUNGKING, Kunming and Chengdu T88, Sining T90.
+- PORT MORESBY Japan T59. SYDNEY Japan T66, CW T77. CALCUTTA Japan T51, CW T60. RANGOON Japan T24, CW T68. Espiritu Santo Japan T91.
+- MacArthur: killed at MANILA T24, moved to Brisbane, ashore on GUADALCANAL T44, back in MANILA T85, aboard for PORT MORESBY T92. Leaps 0, lost at sea 0.
+- Idle stacks: Leyte T79 to T87 (up to 14 units), PEARL HARBOR T84 to T93 (up to 15).
+- Doolittle raid T27: all 4 B-25s intercepted at TOKYO. Fukkaku: Japan 9, appeared 0. Atomic bombs 0.
+- Units lost: Japan 511, China 301, CW 202, US 185, Dutch 26.
+- Mines: Japan laid 16 by ship (12 armed), aircraft 0, 1 swept, 3 hits, 30 damage, 0 ships sunk.

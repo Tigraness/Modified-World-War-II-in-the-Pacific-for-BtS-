@@ -25,6 +25,7 @@ def owner_at(h, turn):
 def group(r):
     run = r["run"]
     if "Midway test" in run: return "Midway tests (to T42)"
+    if "Philippines test" in run: return "Philippines test (to T94)"
     if "Guadalcanal test batch 3" in run: return "Guadalcanal tests, airlifted troops (to T51)"
     if "Guadalcanal test batch 2" in run: return "Guadalcanal tests, second US force (to T51)"
     if "Guadalcanal test" in run: return "Guadalcanal tests (to T51)"
@@ -54,7 +55,7 @@ def main():
             hs, ts = took(n); cells.append("%d of %d%s" % (len(ts), len(hs), ", median T%d" % statistics.median(ts) if ts else "") if hs else "?")
         gu = col("guadalcanal")
         n = sum(any(o == "A" and any(t2 <= t and o2 == "J" for t2, o2 in h) for t, o in h) or (bool(h) and all(o == "A" for _, o in h)) for h in gu)
-        s_gu = "%d of %d" % (n, len(gu)) if gu and (g == "games" or g.startswith("Guadalcanal")) else "?" if not gu else "too short"
+        s_gu = "%d of %d" % (n, len(gu)) if gu and (g == "games" or g.startswith(("Guadalcanal", "Philippines"))) else "?" if not gu else "too short"
         wins = []
         for r in rows:
             k = re.search(r"(Allies|Allied|Japan|Axis) (DOMINATION|time|conquest)( victory| T\d+)", r["result"], re.I)  # "Allied conquest T190" too (builds 33-34)

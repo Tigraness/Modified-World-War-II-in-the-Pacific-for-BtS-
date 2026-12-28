@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 27 Dec 2026, after fifteen build 35 games to T51 (the newest five on 928fa11).
+Last updated: 28 Dec 2026, after one build 35 game to T94 (00d2c2f).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -22,6 +22,7 @@ Last updated: 27 Dec 2026, after fifteen build 35 games to T51 (the newest five 
 | 35 Guadalcanal tests, airlifted troops (to T51) | 5 | 0 of 5 | 5 of 5 (T26, T27, T27, T27, T27) | 5 of 5, median T25 | 5 of 5, median T24 | 5 of 5 | none |
 | 35 Guadalcanal tests, second US force (to T51) | 5 | 0 of 5 | 5 of 5 (T27, T27, T27, T27, T27) | 4 of 5, median T25 | 5 of 5, median T24 | 4 of 5 | none |
 | 35 Midway tests (to T42) | 10 | 8 of 10 | 10 of 10 (T27, T27, T27, T27, T27, T27, T27, T27, T27, T27) | 9 of 10, median T25 | 10 of 10, median T24 | too short | none |
+| 35 Philippines test (to T94) | 1 | 0 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 1 of 1, median T24 | 1 of 1 | none |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32) are left out. Three of build 32's 7 games crashed and one was stopped at T99, so only 3 have a winner. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
@@ -55,6 +56,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 
 ## Other regular patterns
 - Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T71 and T146.
+- Return to the Philippines quest (build 35, one game, 28 Dec): it started T71, Leyte went to America that turn, and America took Manila on T85 and won it.
 - Batavia: Java surrenders on T28 in most build 30 and 31 games. In the 4 newest build 32 games (24 and 25 Dec) Japan conquered it on T24.
 - Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games up to 23 Dec, T58 to T187. In the 4 newest build 32 games America retook it on T41 every time. In five build 35 games to T51 (27 Dec) Japan kept it and won the quest every time: the first US task force guards Midway, and since build 34 a landing there waits for 6 troops up to 20 turns. With a second US force only for Guadalcanal (85dce2d, five games) America won the quest in 2 of 5 (T47, T48) and took the city one turn late (T50) in 2 more. With early mainland troops and airlifts to Pearl Harbor (928fa11, five games) America won the quest in 4 of 5 (T41, T44, T44, T44) and took the city T49, just after the reward, in the fifth.
 - First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31, T91, T93 and T97 in the build 32 games.
