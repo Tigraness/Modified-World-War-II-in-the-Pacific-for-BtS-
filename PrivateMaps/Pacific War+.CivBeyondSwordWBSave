@@ -51522,6 +51522,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=53,y=86
+	BonusType=BONUS_ALUMINUM
 	ImprovementType=IMPROVEMENT_MINE
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS

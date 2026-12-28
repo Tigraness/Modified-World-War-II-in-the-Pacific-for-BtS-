@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit ea124cd (2026-12-28).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit bfdb2ab (2026-12-28).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,13 +496,13 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (551)
+## Resources (552)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
-### Aluminum (8)
+### Aluminum (9)
 
-(11,65) Kanpur [mine]; (12,68) Kanpur [mine]; (31,110) Kirensk [mine]; (34,62) Hanoi [mine]; (45,12) Perth [mine]; (69,29) Horn Island [mine]; (164,88) Boise; (169,86) Salt Lake City [mine]
+(11,65) Kanpur [mine]; (12,68) Kanpur [mine]; (31,110) Kirensk [mine]; (34,62) Hanoi [mine]; (45,12) Perth [mine]; (53,86) Mukden [mine]; (69,29) Horn Island [mine]; (164,88) Boise; (169,86) Salt Lake City [mine]
 
 ### Banana (5)
 
