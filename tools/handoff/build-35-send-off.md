@@ -184,3 +184,10 @@ GUADALCANAL force (Tigran 28 Dec 02:10Z: "ok i think this is reasonable change l
 
 ## Open
 - The offer's Yamamoto line ("ran wild for much longer than" six months) stays as it is (Tigran, 27 Dec: "Leave it").
+
+Guadalcanal empty-city landing (Tigran 28 Dec 02:45Z, autorun guadalcanal2 game 4 T50 screenshot): AI_ww2TaskForceLand sent
+  every non-Amphibious troop to the landing tile whenever one existed, even with 0 defenders left (games 2 and 4 of the
+  second Guadalcanal batch: 3 tank units ashore at 88,34 on T49, city taken T50, one turn after the quest deadline).
+  Fix: ww2EnterOpenCity (CvWW2TaskForce.cpp): with ww2SeenDefenders 0 a troop walks in from the ships (plain move, or
+  groupMove(bCombat) when only ships/workers sit in port, as CvUnit::updateCombat does); AI_ww2TaskForceTroopMove does the
+  same for troops already ashore beside the city. Log line now adds "N walk in from the ships (no defender left)".

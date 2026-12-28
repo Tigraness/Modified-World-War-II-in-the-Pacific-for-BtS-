@@ -449,6 +449,43 @@ static int ww2SeenDefenders(const CvPlot* pPlot, TeamTypes eTeam)
 	return iCount;
 }
 
+// build 35 (Tigran, Guadalcanal: "they killed defender from naval bombardement but landed next to city, not inside"): a
+// task force's target with no land unit left that could defend it (ww2SeenDefenders 0) is open, and a troop takes it at
+// once instead of going ashore beside it. With nothing enemy there, a plain move takes it. With only ships in port (or
+// workers), the plain move is refused (the game still sees enemy units there) and an attack order finds no defender to
+// fight, so the troop moves in the way the game moves an attacker into a tile whose last defender just died
+// (CvUnit::updateCombat): the city is taken and the ships in port are lost. Returns true only once the troop is in the
+// city. Cost: one or two canMoveInto checks; no path search when it fails, and nothing is retried, so no loop.
+static bool ww2EnterOpenCity(CvUnit* pTroop, CvPlot* pTarget)
+{
+	if (pTroop == NULL || pTarget == NULL || !pTroop->canMove() || pTroop->isNoCapture() || pTroop->getDomainType() != DOMAIN_LAND)
+	{
+		return false;
+	}
+	if (pTroop->getGroup()->getNumUnits() > 1)
+	{
+		pTroop->joinGroup(NULL);
+	}
+	if (pTroop->canMoveInto(pTarget, false))
+	{
+		pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	}
+	else if (pTroop->canMoveInto(pTarget, true))
+	{
+		pTroop->getGroup()->groupMove(pTarget, true, NULL);
+	}
+	else
+	{
+		return false;
+	}
+	if (!pTroop->atPlot(pTarget))
+	{
+		pTroop->getGroup()->clearMissionQueue(); // it did not get in: the caller lands it or holds it as before
+		return false;
+	}
+	return true;
+}
+
 // build 26: the strength of the troops aboard the task force's transports, and of the defenders the team sees in
 // the target (with the city's and the tile's defense bonuses, so the bombardment counts); -1 when not seen
 static int ww2TroopStrength(const CvPlayerAI& kPlayer, const CvWW2TaskForce& kTF)
@@ -6345,6 +6382,7 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 	}
 	int iAttacked = 0;
 	int iLanded = 0;
+	int iEntered = 0; // build 35: troops that walked into the emptied city from the ships
 	int iAboard = (int)apCargo.size();
 	// build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): with him
 	// aboard this stack, as many non-Amphibious troops as he has moves left attack straight from the ships too (his leap:
@@ -6375,6 +6413,14 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 		{
 			pTroop->joinGroup(NULL);
 		}
+		// build 35 (Guadalcanal): the bombardment left no defender in the city, so the troops walk in from the ships and
+		// do not use the landing tile beside it (before, all of them went ashore there and took the city a turn later,
+		// in 2 of 5 autorun games, a turn in which a player can put a new defender in)
+		if (ww2SeenDefenders(pTarget, getTeam()) == 0 && ww2EnterOpenCity(pTroop, pTarget))
+		{
+			iEntered++;
+			continue;
+		}
 		bool bFromShip = pTroop->isAmphib() || pLanding == NULL;
 		bool bWW2Leap = false;
 		if (!bFromShip && iWW2MacMoves > 0)
@@ -6386,14 +6432,10 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 		{
 			int iOdds = pTroop->AI_attackOdds(pTarget, true);
 			int iNeeded = (iDefenders <= 1) ? 25 : 50;
-			// build 35 fix (Tigran: Ulithi never taken, even empty): the game counts a move into a tile with no enemy unit as a
-			// plain move, never an attack (canMoveInto with bAttack needs a visible enemy unit there), so an empty city with no
-			// land next to it (an atoll like Ulithi) was never entered from the ships: 3 task forces in 2 games waited out
-			// their landing next to an empty Ulithi. An empty city is now simply walked into, which takes it.
-			bool bEmpty = !pTarget->isVisibleEnemyUnit(pTroop);
-			if (iOdds >= iNeeded && pTroop->canMoveInto(pTarget, !bEmpty))
+			// build 35 (Ulithi, then Guadalcanal): an empty city is entered above (ww2EnterOpenCity), here only a defended one is attacked
+			if (iOdds >= iNeeded && pTroop->canMoveInto(pTarget, true))
 			{
-				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), bEmpty ? 0 : MOVE_DIRECT_ATTACK);
+				pTroop->getGroup()->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE(), MOVE_DIRECT_ATTACK);
 				iAttacked++;
 				if (bWW2Leap)
 				{
@@ -6412,15 +6454,15 @@ bool CvUnitAI::AI_ww2TaskForceLand(CvWW2TaskForce& kTF)
 			iLanded++;
 		}
 	}
-	if (iAttacked + iLanded > 0)
+	if (iAttacked + iLanded + iEntered > 0)
 	{
 		CvString szText;
-		szText.Format("%d of %d troops land at %s, %d attack %s from the ships (defenders seen before: %d, defense %d)",
+		szText.Format("%d of %d troops land at %s, %d attack %s from the ships, %d walk in from the ships (no defender left) (defenders seen before: %d, defense %d)",
 			iLanded, iAboard, (pLanding != NULL) ? ww2CityText(pLanding).GetCString() : "-", iAttacked, ww2CityText(pTarget).GetCString(),
-			iDefenders, (pTarget->getPlotCity() != NULL) ? pTarget->getPlotCity()->getDefenseModifier(false) : 0);
+			iEntered, iDefenders, (pTarget->getPlotCity() != NULL) ? pTarget->getPlotCity()->getDefenseModifier(false) : 0);
 		kOwner.AI_ww2TaskForceLog(kTF, szText);
 	}
-	return iAttacked + iLanded > 0;
+	return iAttacked + iLanded + iEntered > 0;
 }
 
 // carrier planes of a task force: 1-2 fighters patrol over the stack, the rest strike the target
@@ -6599,6 +6641,12 @@ bool CvUnitAI::AI_ww2TaskForceTroopMove()
 		if (stepDistance(getX_INLINE(), getY_INLINE(), pTarget->getX_INLINE(), pTarget->getY_INLINE()) != 1)
 		{
 			continue;
+		}
+		// build 35 (Guadalcanal): ashore next to a city with no defender left, walk in (an attack order needs a defender,
+		// so before, troops beside an emptied city held the beach)
+		if (ww2SeenDefenders(pTarget, getTeam()) == 0 && ww2EnterOpenCity(this, pTarget))
+		{
+			return true;
 		}
 		// ashore next to the target: attack with fair odds, or with lower odds when the landed troops outnumber
 		// the defenders two to one; else hold the beach
