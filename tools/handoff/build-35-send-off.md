@@ -176,6 +176,17 @@ Thread "Build 35 patches", 28 Dec ~05:30Z: DLL d2890fc sha1 ddf57acb8b6cd559cb1e
   last 3 A6M2 Zeros at Pearl fly Hangar Airbomb (WW2_AI_PEARL_HANGAR_ZEROS). Map: USS Ward at 126,62; Houston and Boise in
   BALIKPAPAN. Untested.
 
+Synthetic oil stays on its landmass (Tigran 28 Dec 14:23Z: "limit synthetic plant national wonder oil access only to the landmass
+its built on"; C++ source, NOT compiled, NOT played):
+- The plant's Oil no longer enters the trade network's pool (CvPlotGroup::m_paiNumBonuses), so no city overseas and no deal gets
+  it. CvPlot::updatePlotGroupBonus gives it to the owner's linked cities on the same area (CvPlotGroup::changeWW2LandmassBonuses);
+  a city that joins or leaves a network counts it with getWW2LandmassBonuses. CvCity saves m_iWW2LandmassFreeBonus (uiFlag 3).
+- Old saves load; a standing plant changes over at the end of its owner's next turn (CvCity::doWW2LandmassBonusUpgrade).
+- AI: CvPlayerAI::AI_ww2SyntheticFuel picks the landmass by industry, then the city; CvCityAI values the plant for that landmass only.
+- Japanese Shale Plant unchanged: it gives power, never Oil.
+- Check: Japan, no wells, plant in Osaka: Oil in the resource list of TOKYO, Hakodate, Nagasaki; none in Formosa, Seoul, Mukden; no
+  Oil on the trade table. Take the plant's city or cut its roads: the Oil goes. Then load a save and see that the Oil is the same.
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,

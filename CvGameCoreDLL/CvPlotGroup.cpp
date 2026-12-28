@@ -5,6 +5,7 @@
 #include "CvPlot.h"
 #include "CvGlobals.h"
 #include "CvPlayerAI.h"
+#include "CvTeamAI.h"
 #include "CvMap.h"
 #include "CvCity.h"
 #include "CvDLLFAStarIFaceBase.h"
@@ -240,6 +241,65 @@ void CvPlotGroup::changeNumBonuses(BonusTypes eBonus, int iChange)
 			pPlotNode = nextPlotsNode(pPlotNode);
 		}
 	}
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 35): a Synthetic Oil Plant's Oil goes to the owner's cities of this network that stand
+// on landmass iArea, and not into m_paiNumBonuses, which every city of the network and every trade deal uses.
+void CvPlotGroup::changeWW2LandmassBonuses(BonusTypes eBonus, int iArea, int iChange)
+{
+	if (iChange == 0)
+	{
+		return;
+	}
+
+	CLLNode<XYCoords>* pPlotNode = headPlotsNode();
+
+	while (pPlotNode != NULL)
+	{
+		CvPlot* pPlot = GC.getMapINLINE().plotSorenINLINE(pPlotNode->m_data.iX, pPlotNode->m_data.iY);
+		CvCity* pCity = pPlot->getPlotCity();
+
+		if (pCity != NULL && pCity->getOwnerINLINE() == getOwnerINLINE() && pPlot->getArea() == iArea)
+		{
+			pCity->changeNumBonuses(eBonus, iChange);
+		}
+
+		pPlotNode = nextPlotsNode(pPlotNode);
+	}
+}
+
+
+// How much of that Oil a city on landmass iArea has in this network. pExcept: a city that is joining or leaving, whose own
+// plant CvPlot::updatePlotGroupBonus counts separately.
+int CvPlotGroup::getWW2LandmassBonuses(BonusTypes eBonus, int iArea, const CvCity* pExcept) const
+{
+	if (eBonus == NO_BONUS || eBonus != CvCity::getWW2LandmassBonusType())
+	{
+		return 0;
+	}
+
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (GET_TEAM(kOwner.getTeam()).isBonusObsolete(eBonus))
+	{
+		return 0;
+	}
+
+	int iCount = 0;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity != pExcept && pLoopCity->getWW2LandmassFreeBonus(eBonus) > 0)
+		{
+			CvPlot* pPlot = pLoopCity->plot();
+			if (pPlot != NULL && pPlot->getArea() == iArea && pPlot->getPlotCity() == pLoopCity && pPlot->getPlotGroup(getOwnerINLINE()) == this)
+			{
+				iCount += pLoopCity->getWW2LandmassFreeBonus(eBonus);
+			}
+		}
+	}
+
+	return iCount;
 }
 
 

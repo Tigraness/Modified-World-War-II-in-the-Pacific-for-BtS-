@@ -9,6 +9,7 @@
 #include "LinkedList.h"
 
 class CvPlot;
+class CvCity;
 class CvPlotGroup
 {
 
@@ -38,6 +39,9 @@ public:
 	int getNumBonuses(BonusTypes eBonus) const;
 	bool hasBonus(BonusTypes eBonus);										
 	void changeNumBonuses(BonusTypes eBonus, int iChange);
+	// WWII in the Pacific+ (Tigranes, build 35): Oil from a Synthetic Oil Plant, kept on its own landmass
+	void changeWW2LandmassBonuses(BonusTypes eBonus, int iArea, int iChange);
+	int getWW2LandmassBonuses(BonusTypes eBonus, int iArea, const CvCity* pExcept) const;
 
 	void insertAtEndPlots(XYCoords xy);			
 	CLLNode<XYCoords>* deletePlotsNode(CLLNode<XYCoords>* pNode);

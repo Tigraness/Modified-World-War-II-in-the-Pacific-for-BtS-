@@ -3756,7 +3756,16 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					iValue++;
 				}
 
-				if (kBuilding.getFreeBonus() != NO_BONUS)
+				// WWII in the Pacific+ (Tigranes, build 35): the Synthetic Oil Plant's Oil reaches only this landmass and cannot
+				// be traded, so it is worth nothing where this city already has Oil, and counts only the cities here
+				if (kBuilding.getFreeBonus() != NO_BONUS && isWW2LandmassBonusBuilding(eBuilding))
+				{
+					if (!hasBonus((BonusTypes)(kBuilding.getFreeBonus())))
+					{
+						iValue += (kOwner.AI_bonusVal((BonusTypes)(kBuilding.getFreeBonus()), 1) * 2 * (iNumCitiesInArea + kBuilding.getNumFreeBonuses()));
+					}
+				}
+				else if (kBuilding.getFreeBonus() != NO_BONUS)
 				{
 					iValue += (kOwner.AI_bonusVal((BonusTypes)(kBuilding.getFreeBonus()), 1) *
 						         ((kOwner.getNumTradeableBonuses((BonusTypes)(kBuilding.getFreeBonus())) == 0) ? 2 : 1) *
