@@ -10789,19 +10789,46 @@ void CvPlayerAI::AI_ww2OpeningStrikes()
 				aPlanes[ww2OpeningPlaneOrder(pLoopUnit)].push_back(pLoopUnit);
 			}
 		}
+		// build 35 (Tigran, 28 Dec 2026: "Script the last 3 Zeros to perform Hangar Bombing, I want to see some plane loss,
+		// it was not all about ships on Dec 7"): the last WW2_AI_PEARL_HANGAR_ZEROS (3) A6M2 Zeros of the list bomb the planes
+		// parked at Pearl Harbor (Hangar Airbomb) instead of the ships; with no plane to hit they fly Port Airbomb as before.
+		static int s_iZero = -2;
+		if (s_iZero == -2)
+		{
+			s_iZero = GC.getInfoTypeForString("UNIT_A6M2_ZERO", true);
+		}
+		int iHangarZeros = std::max(0, ww2Define("WW2_AI_PEARL_HANGAR_ZEROS", 3));
+		int iZerosLeft = 0;
+		for (size_t i = 0; i < aPlanes[2].size(); i++)
+		{
+			if (aPlanes[2][i]->getUnitType() == s_iZero)
+			{
+				iZerosLeft++;
+			}
+		}
 		int iRaids = 0;
+		int iHangarRaids = 0;
 		for (int iOrder = 0; iOrder < 3; iOrder++)
 		{
 			for (size_t i = 0; i < aPlanes[iOrder].size(); i++)
 			{
 				CvUnit* pPlane = aPlanes[iOrder][i];
+				if (iOrder == 2 && pPlane->getUnitType() == s_iZero)
+				{
+					iZerosLeft--; // Zeros still to come after this one
+					if (iZerosLeft < iHangarZeros && pPlane->canAirBomb6At(pKB, 125, 63) && pPlane->airBomb6(125, 63))
+					{
+						iHangarRaids++;
+						continue;
+					}
+				}
 				if (pPlane->canAirBomb4At(pKB, 125, 63) && pPlane->airBomb4(125, 63))
 				{
 					iRaids++;
 				}
 			}
 		}
-		szLine.Format("Pearl Harbor strike: %d Port Airbomb raids from the Kido Butai at (124,70)", iRaids);
+		szLine.Format("Pearl Harbor strike: %d Port Airbomb and %d Hangar Airbomb raids from the Kido Butai at (124,70)", iRaids, iHangarRaids);
 		ww2OpeningLog(szLine.GetCString());
 
 		// 2. the Kido Butai withdraws (the old scripted move, now after the raid): every ship at 124,70, with its planes aboard
