@@ -329,7 +329,7 @@
 		</BonusArtInfo>
 		<BonusArtInfo>
 			<Type>ART_DEF_BONUS_MUSIC</Type>
-			<fScale>1.5</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/HitMonuments/hit_singles.nif</NIF>
 			<KFM/>
