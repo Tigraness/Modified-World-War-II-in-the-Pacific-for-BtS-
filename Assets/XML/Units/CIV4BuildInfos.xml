@@ -114,7 +114,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFishingBoats.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,7</Button>
+			<Button>Art/Interface/Buttons/WW2/HarvestBoats.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_WHALING_BOATS</Type>

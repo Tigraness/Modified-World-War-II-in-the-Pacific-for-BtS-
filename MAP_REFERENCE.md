@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 3b7b87a (2026-12-28).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit cd2b7cf4 (2026-12-28).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -586,7 +586,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Pearl (8)
 
-(9,50) Trincomalee [sea]; (38,62) Hainan [sea]; (50,26) Broome [sea]; (51,48) Davao [sea]; (61,50) Palau [sea]; (65,34) Merauke [sea]; (65,75) Osaka [sea]; (68,30) Horn Island [sea]
+(9,50) Trincomalee [sea] [harvest_boats]; (38,62) Hainan [sea] [harvest_boats]; (50,26) Broome [sea] [harvest_boats]; (51,48) Davao [sea] [harvest_boats]; (61,50) Palau [sea] [harvest_boats]; (65,34) Merauke [sea] [harvest_boats]; (65,75) Osaka [sea] [harvest_boats]; (68,30) Horn Island [sea] [harvest_boats]
 
 ### Pig (10)
 
