@@ -100,3 +100,20 @@ Seeds 118885602, 846125815, 1734372165, 599382805, 503019662. Logs in raw/build-
 - Mines: 4, 5, 4, 5, 6 missions by Japan, 10 health each. Allies none.
 - Ulithi: chosen once, as a stepping stone (game 3, T39), not attacked. Second-tier targets still untested.
 - Log format bug remains: "(58before)" has lost its percent sign.
+
+## Guadalcanal test, 27 Dec 2026: 5 games, random seeds, T22 to T51, DLL c1152eb
+Seeds 2032026143, 1823403623, 1453619782, 1533977917, 929816802. Logs in raw/build-35-2026-12-27-guadalcanal-game-N-seed-S.
+Question (Tigran): does the stronger MIDWAY hurt the GUADALCANAL quest?
+- Stability: 5 of 5 finished, 0 Python errors, no crash, no hang. Divine Wind: no line in any log. Game 4: the loop guard cut one A5M short (T38, 4 AI updates), cheap and known since build 30.
+- GUADALCANAL quest: Japan won it on T49 in 5 of 5 and held the city from T23 to the end. No US force sailed for it by T50. The 4 newest build 32 games: America T41 in 4 of 4.
+- Cause 1, the MIDWAY guard. The first US task force now forms T23 for MIDWAY instead of GUADALCANAL. It is damaged there and gets GUADALCANAL as target only on T40, T46, T39 (games 2 to 4), never in game 1; sunk T34 in game 5.
+- Cause 2, older and not from the MIDWAY work: commit 11834c2 (26 Dec, build 34) put GUADALCANAL on WW2_AI_SURRENDER_CITIES. A landing at a city on that list waits for WW2_AI_TF_SURRENDER_TROOPS (6)
+  troops until turn WW2_AI_TF_SURRENDER_WAIT (20) of forming (CvWW2TaskForce.cpp). The US forces had 2 transports with 3 or 4 troops, full, and lay in PEARL HARBOR. Game 5 shows it alone is enough to lose the quest: target T34, 15 turns in port, T49.
+  It fits the older long games: build 33 sailed T36 and took it T41; build 34 sailed T42, took it T47; build 35 at 2918310 sailed T46, took it T51, after the deadline. Read from code and logs, not yet tested with a change.
+- MIDWAY: US all game in 5 of 5 (before: Japan 4 of 5 in both batches). Target is 40-60% Japanese, so it has gone from too weak to too strong. T40 reward: America in 3 (5, 2, 3 Kido Butai carriers lost), Japan in 2 (none lost).
+- FIXED, US fleet sails as one stack: 15 of 15, 16 of 16, 15 of 15, 15 of 15, 16 of 16 (T27 to T31), stays by MIDWAY and fights the Kido Butai T33-T37. It did not go out again after returning to port by T50.
+- Magic (T27 to T30): the Commonwealth unit went to MIDWAY in 5 of 5. The 221st Marine Fighting Squadron went in 3 of 5 (games 2, 3, 5); in 1 and 4 it was already gone. Whether they stay there until T40 is not visible in the logs.
+- Average victory cities Japan 12.8 (before 13.8 at T42), US 3, CW 3.2, China 1.
+- MANILA, BATAVIA, RANGOON Japan T24, SINGAPORE surrender T27, Akyab back to the Commonwealth T27-T32: 5 of 5. RANGOON retaken T25 in game 1.
+- Units lost on average to T51: Japan 238, US 104, China 87, CW 76, Dutch 23 (longer games, not comparable with the T42 batches).
+- Mines: 11, 9, 7, 8, 8 missions by Japan. Allies none. Second-tier US targets still untested.
