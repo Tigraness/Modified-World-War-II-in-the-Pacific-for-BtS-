@@ -1,0 +1,23 @@
+[188367.891] turn 25 | player 0 Japan | count: 1 spies, 0 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188403.891] turn 27 | player 0 Japan | spy 3989990 | at 125,63 PEARL HARBOR | mission done: ESPIONAGEMISSION_DESTROY_BUILDING
+[188436.453] turn 30 | player 0 Japan | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188482.656] turn 34 | player 0 | Canton trains a spy
+[188488.953] turn 35 | player 0 Japan | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188497.578] turn 35 | player 1 | Spokane trains a spy
+[188505.891] turn 36 | player 0 Japan | spy 5390792 | at 42,66 Canton | goes to guard PEKING
+[188521.828] turn 37 | player 1 America | spy 2130092 | at 162,91 Spokane | goes to guard SAN FRANCISCO
+[188542.484] turn 40 | player 0 Japan | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188549.484] turn 40 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188566.578] turn 41 | player 8 | Chiang Mai trains a spy
+[188584.906] turn 43 | player 8 | Bangkok trains a spy
+[188584.906] turn 43 | player 8 | Chiang Mai trains a spy
+[188594.750] turn 44 | player 8 Thailand | spy 303128 | at 30,61 Chiang Mai | goes to guard Bangkok
+[188595.063] turn 45 | player 0 Japan | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188597.375] turn 45 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188600.938] turn 45 | player 8 Thailand | count: 2 spies, 1 on guard, 0 abroad, 0 aboard, 1 other at home, 0 ferry submarines
+[188600.969] turn 45 | player 8 Thailand | spy 311319 | at 30,56 Bangkok | goes to guard Phuket
+[188638.484] turn 50 | player 0 Japan | count: 2 spies, 2 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188644.781] turn 50 | player 0 | Canton trains a spy
+[188645.063] turn 50 | player 1 America | count: 1 spies, 1 on guard, 0 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188652.125] turn 50 | player 8 Thailand | count: 3 spies, 2 on guard, 1 abroad, 0 aboard, 0 other at home, 0 ferry submarines
+[188652.672] turn 50 | player 8 Thailand | spy 335899 | at 32,71  | mission done: ESPIONAGEMISSION_DESTROY_IMPROVEMENT

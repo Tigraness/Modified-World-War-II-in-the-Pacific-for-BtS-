@@ -1,0 +1,14 @@
+[188324.219] turn 23 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[188324.219] turn 23 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 91,27 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[188370.141] turn 25 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 80,18 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[188370.141] turn 25 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 80,18 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[188427.109] turn 29 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 72,3 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[188427.109] turn 29 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 72,3 waters player 2 ENGLAND | health cost 10 | health now 70 of 100
+[188438.578] turn 30 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 72,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[188438.578] turn 30 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 72,3 waters player 2 ENGLAND | health cost 10 | health now 60 of 100
+[188517.172] turn 37 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 73,26 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[188517.172] turn 37 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Komet (Hilfskreuzer)" at 73,26 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[188557.938] turn 41 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 5,51 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[188557.938] turn 41 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "Thor (Hilfskreuzer)" at 5,51 waters player 2 ENGLAND | health cost 10 | health now 79 of 100
+[188624.219] turn 48 hit player 2 ENGLAND: UNIT_DESTROYER "Force Z Destroyer Flotilla (Destroyer I)" at 5,51 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[188624.359] turn 48 sweep player 2 ENGLAND: UNIT_DESTROYER "Force Z Destroyer Flotilla (Destroyer I)" at 5,51 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
