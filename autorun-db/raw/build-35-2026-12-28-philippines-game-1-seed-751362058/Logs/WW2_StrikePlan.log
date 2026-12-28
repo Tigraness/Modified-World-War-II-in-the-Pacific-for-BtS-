@@ -1,0 +1,425 @@
+[243487.453] turn 22 player 0 Hirohito: new plan on Kuala Lumpur (31,45), owner player 2: 8 troops next to it, defenses 0
+[243487.453] turn 22 player 0 Hirohito: plan on Kuala Lumpur (31,45), turn 1 of it: defenses 0, 8 troops next to it, 0 bombers and 0 ships in range
+[243510.797] turn 22 player 8 Luang Phibunsongkhram: new plan on Kengtung (30,64), owner player 2: 2 troops next to it, defenses 20
+[243510.797] turn 22 player 8 Luang Phibunsongkhram: plan on Kengtung (30,64), turn 1 of it: defenses 20, 2 troops next to it, 0 bombers and 0 ships in range
+[243514.813] turn 23 player 0 Hirohito: plan on Kuala Lumpur (31,45), turn 2 of it: defenses 0, 9 troops next to it, 0 bombers and 0 ships in range
+[243535.797] turn 23 player 8 Luang Phibunsongkhram: plan on Kengtung (30,64) ends: the city is now held by player 8 (1 turns, troops waited 0)
+[243539.766] turn 24 player 0 Hirohito: plan on Kuala Lumpur (31,45) ends: the city is now held by player 0 (2 turns, troops waited 0)
+[243539.766] turn 24 player 0 Hirohito: new plan on SINGAPORE (34,43), owner player 2: 6 troops next to it, defenses 25
+[243539.766] turn 24 player 0 Hirohito: plan on SINGAPORE (34,43), turn 1 of it: defenses 25, 6 troops next to it, 0 bombers and 0 ships in range
+[243561.719] turn 25 player 0 Hirohito: plan on SINGAPORE (34,43), turn 2 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[243578.641] turn 25 player 4 Wilhelmina: new plan on Pontianak (39,42), owner player 0: 2 troops next to it, defenses 25
+[243578.641] turn 25 player 4 Wilhelmina: plan on Pontianak (39,42), turn 1 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[243580.297] turn 26 player 0 Hirohito: plan on SINGAPORE (34,43), turn 3 of it: defenses 25, 3 troops next to it, 0 bombers and 0 ships in range
+[243592.109] turn 26 player 4 Wilhelmina: plan on Pontianak (39,42), turn 2 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[243593.281] turn 27 player 0 Hirohito: plan on SINGAPORE (34,43), turn 4 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[243604.375] turn 27 player 3 Chiang Kai-shek: new plan on Wuhan (41,72), owner player 0: 2 troops next to it, defenses 65
+[243604.375] turn 27 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 1 of it: defenses 65, 2 troops next to it, 1 bombers and 0 ships in range
+[243604.531] turn 27 player 3 Chiang Kai-shek: troops wait at Wuhan (41,72): defenses still 65(wait 1 of 2)
+[243604.625] turn 27 player 4 Wilhelmina: plan on Pontianak (39,42), turn 3 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[243605.938] turn 28 player 0 Hirohito: plan on SINGAPORE (34,43) ends: the city is now held by player 0 (4 turns, troops waited 0)
+[243605.938] turn 28 player 0 Hirohito: new plan on Changsha (42,70), owner player 3: 2 troops next to it, defenses 60
+[243605.938] turn 28 player 0 Hirohito: plan on Changsha (42,70), turn 1 of it: defenses 60, 2 troops next to it, 10 bombers and 0 ships in range
+[243606.656] turn 28 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Changsha (58before)
+[243606.656] turn 28 player 0 Hirohito: 60th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Changsha (56before)
+[243606.656] turn 28 player 0 Hirohito: 58th Heavy Bombardment Regiment (Ki-21 Sally) from (47,69) bombs the defenses of Changsha (54before)
+[243606.656] turn 28 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (52before)
+[243606.656] turn 28 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (50before)
+[243606.656] turn 28 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (48before)
+[243606.656] turn 28 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changsha (45before)
+[243606.656] turn 28 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (43before)
+[243606.656] turn 28 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) bombs the defenses of Changsha (41before)
+[243606.672] turn 28 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of Changsha (39before)
+[243608.781] turn 28 player 0 Hirohito: troops wait at Changsha (42,70): defenses still 37(wait 1 of 2)
+[243614.266] turn 28 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 2 of it: defenses 65, 0 troops next to it, 0 bombers and 0 ships in range
+[243614.766] turn 28 player 4 Wilhelmina: plan on Pontianak (39,42), turn 4 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[243616.359] turn 29 player 0 Hirohito: plan on Changsha (42,70), turn 2 of it: defenses 37, 2 troops next to it, 12 bombers and 0 ships in range
+[243616.906] turn 29 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Changsha (36before)
+[243616.906] turn 29 player 0 Hirohito: 60th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Changsha (33before)
+[243616.906] turn 29 player 0 Hirohito: 58th Heavy Bombardment Regiment (Ki-21 Sally) from (47,69) bombs the defenses of Changsha (31before)
+[243616.906] turn 29 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (29before)
+[243616.906] turn 29 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (27before)
+[243616.906] turn 29 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[243616.906] turn 29 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[243616.906] turn 29 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[243616.922] turn 29 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changsha (defenses 25)
+[243616.984] turn 29 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (42,66) flies an air strike on Changsha (defenses 25)
+[243616.984] turn 29 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[243623.641] turn 29 player 3 Chiang Kai-shek: plan on Wuhan (41,72) ends: too few troops next to it for 2 turns (2 turns, troops waited 1)
+[243623.641] turn 29 player 3 Chiang Kai-shek: new plan on Myitkyina (27,66), owner player 0: 5 troops next to it, defenses 45
+[243623.641] turn 29 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 1 of it: defenses 45, 5 troops next to it, 1 bombers and 0 ships in range
+[243623.641] turn 29 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (45before)
+[243624.016] turn 29 player 3 Chiang Kai-shek: troops wait at Myitkyina (27,66): defenses still 41(wait 1 of 2)
+[243624.125] turn 29 player 4 Wilhelmina: plan on Pontianak (39,42), turn 5 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243625.156] turn 30 player 0 Hirohito: plan on Changsha (42,70), turn 3 of it: defenses 25, 0 troops next to it, 0 bombers and 0 ships in range
+[243625.703] turn 30 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: 60th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: 58th Heavy Bombardment Regiment (Ki-21 Sally) from (47,69) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[243625.703] turn 30 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changsha (defenses 25)
+[243625.719] turn 30 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (42,66) flies an air strike on Changsha (defenses 25)
+[243625.719] turn 30 player 0 Hirohito: Ruot NAB (G4M Betty) from (42,66) flies an air strike on Changsha (defenses 25)
+[243625.719] turn 30 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[243634.781] turn 30 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 2 of it: defenses 41, 5 troops next to it, 1 bombers and 0 ships in range
+[243634.781] turn 30 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (41before)
+[243634.922] turn 30 player 3 Chiang Kai-shek: troops wait at Myitkyina (27,66): defenses still 37(wait 2 of 2)
+[243635.313] turn 30 player 4 Wilhelmina: plan on Pontianak (39,42), turn 6 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243636.203] turn 31 player 0 Hirohito: plan on Changsha (42,70) ends: too few troops next to it for 2 turns (3 turns, troops waited 1)
+[243636.203] turn 31 player 0 Hirohito: new plan on Sian (37,77), owner player 3: 2 troops next to it, defenses 60
+[243636.203] turn 31 player 0 Hirohito: plan on Sian (37,77), turn 1 of it: defenses 60, 2 troops next to it, 11 bombers and 0 ships in range
+[243636.672] turn 31 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Sian (60before)
+[243636.672] turn 31 player 0 Hirohito: 60th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Sian (55before)
+[243636.672] turn 31 player 0 Hirohito: 58th Heavy Bombardment Regiment (Ki-21 Sally) from (47,69) bombs the defenses of Sian (50before)
+[243636.688] turn 31 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Sian (46before)
+[243636.688] turn 31 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Sian (41before)
+[243636.688] turn 31 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Sian (36before)
+[243636.688] turn 31 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Sian (31before)
+[243636.703] turn 31 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Sian (27before)
+[243636.703] turn 31 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (42,66) bombs the defenses of Sian (22before)
+[243636.703] turn 31 player 0 Hirohito: Ruot NAB (G4M Betty) from (42,66) bombs the defenses of Sian (18before)
+[243636.703] turn 31 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of Sian (15before)
+[243638.000] turn 31 player 0 Hirohito: troops wait at Sian (37,77): defenses still 10(wait 1 of 2)
+[243647.781] turn 31 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 3 of it: defenses 37, 5 troops next to it, 2 bombers and 0 ships in range
+[243647.781] turn 31 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (37before)
+[243647.781] turn 31 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (34before)
+[243648.156] turn 31 player 4 Wilhelmina: plan on Pontianak (39,42), turn 7 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243649.828] turn 32 player 0 Hirohito: plan on Sian (37,77), turn 2 of it: defenses 10, 2 troops next to it, 11 bombers and 0 ships in range
+[243650.297] turn 32 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Sian (10before)
+[243650.297] turn 32 player 0 Hirohito: 60th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) bombs the defenses of Sian (6before)
+[243650.297] turn 32 player 0 Hirohito: 58th Heavy Bombardment Regiment (Ki-21 Sally) from (47,69) bombs the defenses of Sian (1before)
+[243650.297] turn 32 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Sian (defenses 0)
+[243650.297] turn 32 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Sian (defenses 0)
+[243650.297] turn 32 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Sian (defenses 0)
+[243650.297] turn 32 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Sian (defenses 0)
+[243650.297] turn 32 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Sian (defenses 0)
+[243650.297] turn 32 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (42,66) flies an air strike on Sian (defenses 0)
+[243650.297] turn 32 player 0 Hirohito: Ruot NAB (G4M Betty) from (42,66) flies an air strike on Sian (defenses 0)
+[243650.313] turn 32 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Sian (defenses 0)
+[243658.734] turn 32 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 4 of it: defenses 30, 0 troops next to it, 2 bombers and 0 ships in range
+[243658.734] turn 32 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (30before)
+[243658.734] turn 32 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (27before)
+[243658.969] turn 32 player 4 Wilhelmina: plan on Pontianak (39,42), turn 8 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243659.891] turn 33 player 0 Hirohito: plan on Sian (37,77), turn 3 of it: defenses 0, 1 troops next to it, 0 bombers and 0 ships in range
+[243660.359] turn 33 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) flies an air strike on Sian (defenses 0)
+[243660.359] turn 33 player 0 Hirohito: 60th Heavy Bombardment Regiment (Ki-21 Sally) from (42,77) flies an air strike on Sian (defenses 0)
+[243660.375] turn 33 player 0 Hirohito: 58th Heavy Bombardment Regiment (Ki-21 Sally) from (47,69) flies an air strike on Sian (defenses 0)
+[243660.391] turn 33 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Sian (defenses 0)
+[243665.469] turn 33 player 3 Chiang Kai-shek: plan on Myitkyina (27,66) ends: too few troops next to it for 2 turns (4 turns, troops waited 2)
+[243665.781] turn 33 player 4 Wilhelmina: plan on Pontianak (39,42), turn 9 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243666.078] turn 33 player 7 Mao Tse-tung: new plan on Sian (37,77), owner player 0: 2 troops next to it, defenses 0
+[243666.078] turn 33 player 7 Mao Tse-tung: plan on Sian (37,77), turn 1 of it: defenses 0, 2 troops next to it, 0 bombers and 0 ships in range
+[243667.156] turn 34 player 0 Hirohito: plan on Sian (37,77) ends: the city is now held by player 0 (3 turns, troops waited 1)
+[243676.219] turn 34 player 4 Wilhelmina: plan on Pontianak (39,42), turn 10 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243676.594] turn 34 player 7 Mao Tse-tung: plan on Sian (37,77), turn 2 of it: defenses 0, 0 troops next to it, 0 bombers and 0 ships in range
+[243683.281] turn 35 player 4 Wilhelmina: plan on Pontianak (39,42), turn 11 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243683.547] turn 35 player 7 Mao Tse-tung: plan on Sian (37,77) ends: too few troops next to it for 2 turns (2 turns, troops waited 0)
+[243692.938] turn 36 player 4 Wilhelmina: plan on Pontianak (39,42), turn 12 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[243699.109] turn 37 player 4 Wilhelmina: plan on Pontianak (39,42), turn 13 of it: defenses 45, 1 troops next to it, 0 bombers and 0 ships in range
+[243709.609] turn 38 player 4 Wilhelmina: plan on Pontianak (39,42) ends: too few troops next to it for 2 turns (13 turns, troops waited 0)
+[243721.000] turn 40 player 0 Hirohito: new plan on Changde (39,71), owner player 3: 2 troops next to it, defenses 60
+[243721.000] turn 40 player 0 Hirohito: plan on Changde (39,71), turn 1 of it: defenses 60, 2 troops next to it, 10 bombers and 0 ships in range
+[243721.016] turn 40 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) bombs the defenses of Changde (50before)
+[243721.016] turn 40 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (42,66) bombs the defenses of Changde (45before)
+[243721.016] turn 40 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) bombs the defenses of Changde (36before)
+[243721.016] turn 40 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) bombs the defenses of Changde (31before)
+[243721.031] turn 40 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of Changde (27before)
+[243723.313] turn 40 player 0 Hirohito: troops wait at Changde (39,71): defenses still 19(wait 1 of 2)
+[243729.875] turn 41 player 0 Hirohito: plan on Changde (39,71), turn 2 of it: defenses 19, 2 troops next to it, 10 bombers and 0 ships in range
+[243730.250] turn 41 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changde (16before)
+[243730.250] turn 41 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changde (12before)
+[243730.250] turn 41 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changde (9before)
+[243730.250] turn 41 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changde (4before)
+[243730.250] turn 41 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243730.250] turn 41 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changde (defenses 0)
+[243730.250] turn 41 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (42,66) flies an air strike on Changde (defenses 0)
+[243730.266] turn 41 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changde (defenses 0)
+[243730.266] turn 41 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changde (defenses 0)
+[243730.266] turn 41 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changde (defenses 0)
+[243737.531] turn 42 player 0 Hirohito: plan on Changde (39,71), turn 3 of it: defenses 0, 3 troops next to it, 0 bombers and 0 ships in range
+[243737.656] turn 42 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (42,66) flies an air strike on Changde (defenses 0)
+[243737.656] turn 42 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changde (defenses 0)
+[243737.672] turn 42 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changde (defenses 0)
+[243737.672] turn 42 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changde (defenses 0)
+[243745.125] turn 43 player 0 Hirohito: plan on Changde (39,71), turn 4 of it: defenses 6, 8 troops next to it, 10 bombers and 0 ships in range
+[243745.313] turn 43 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changde (2before)
+[243745.313] turn 43 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (42,66) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changde (defenses 0)
+[243745.313] turn 43 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changde (defenses 0)
+[243756.688] turn 44 player 0 Hirohito: plan on Changde (39,71) ends: the city is now held by player 0 (4 turns, troops waited 1)
+[243817.594] turn 50 player 0 Hirohito: new plan on CHUNGKING (34,72), owner player 3: 10 troops next to it, defenses 80
+[243817.594] turn 50 player 0 Hirohito: plan on CHUNGKING (34,72), turn 1 of it: defenses 80, 10 troops next to it, 8 bombers and 0 ships in range
+[243817.609] turn 50 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (80before)
+[243817.609] turn 50 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (76before)
+[243817.609] turn 50 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of CHUNGKING (73before)
+[243817.609] turn 50 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of CHUNGKING (70before)
+[243817.609] turn 50 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of CHUNGKING (67before)
+[243817.609] turn 50 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) bombs the defenses of CHUNGKING (64before)
+[243817.609] turn 50 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) bombs the defenses of CHUNGKING (60before)
+[243817.609] turn 50 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of CHUNGKING (57before)
+[243818.266] turn 50 player 0 Hirohito: troops wait at CHUNGKING (34,72): defenses still 54(wait 1 of 2)
+[243828.156] turn 51 player 0 Hirohito: plan on CHUNGKING (34,72), turn 2 of it: defenses 54, 16 troops next to it, 9 bombers and 0 ships in range
+[243828.828] turn 51 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (54before)
+[243828.828] turn 51 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (51before)
+[243828.828] turn 51 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of CHUNGKING (48before)
+[243828.844] turn 51 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of CHUNGKING (44before)
+[243828.844] turn 51 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of CHUNGKING (41before)
+[243828.844] turn 51 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) bombs the defenses of CHUNGKING (38before)
+[243828.844] turn 51 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) bombs the defenses of CHUNGKING (35before)
+[243828.844] turn 51 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of CHUNGKING (32before)
+[243828.844] turn 51 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) bombs the defenses of CHUNGKING (28before)
+[243829.859] turn 51 player 0 Hirohito: troops wait at CHUNGKING (34,72): defenses still 27(wait 2 of 2)
+[243837.375] turn 52 player 0 Hirohito: plan on CHUNGKING (34,72), turn 3 of it: defenses 27, 16 troops next to it, 9 bombers and 0 ships in range
+[243837.391] turn 52 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (27before)
+[243837.391] turn 52 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on CHUNGKING (defenses 25)
+[243837.391] turn 52 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243837.391] turn 52 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243837.391] turn 52 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243837.391] turn 52 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243837.391] turn 52 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243837.906] turn 52 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on CHUNGKING (defenses 25)
+[243837.906] turn 52 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) flies an air strike on CHUNGKING (defenses 25)
+[243847.078] turn 53 player 0 Hirohito: plan on CHUNGKING (34,72), turn 4 of it: defenses 25, 4 troops next to it, 0 bombers and 0 ships in range
+[243847.313] turn 53 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243847.313] turn 53 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on CHUNGKING (defenses 25)
+[243847.328] turn 53 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) flies an air strike on CHUNGKING (defenses 25)
+[243856.094] turn 54 player 0 Hirohito: plan on CHUNGKING (34,72), turn 5 of it: defenses 32, 3 troops next to it, 9 bombers and 0 ships in range
+[243856.109] turn 54 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (32before)
+[243856.109] turn 54 player 0 Hirohito: 6th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of CHUNGKING (28before)
+[243856.109] turn 54 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243856.109] turn 54 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243856.109] turn 54 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243856.109] turn 54 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243856.109] turn 54 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243856.109] turn 54 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on CHUNGKING (defenses 25)
+[243856.109] turn 54 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) flies an air strike on CHUNGKING (defenses 25)
+[243867.500] turn 55 player 0 Hirohito: plan on CHUNGKING (34,72), turn 6 of it: defenses 25, 0 troops next to it, 0 bombers and 0 ships in range
+[243867.516] turn 55 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on CHUNGKING (defenses 25)
+[243867.531] turn 55 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243867.531] turn 55 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on CHUNGKING (defenses 25)
+[243867.531] turn 55 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on CHUNGKING (defenses 25)
+[243867.531] turn 55 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) flies an air strike on CHUNGKING (defenses 25)
+[243879.063] turn 56 player 0 Hirohito: plan on CHUNGKING (34,72) ends: too few troops next to it for 2 turns (6 turns, troops waited 2)
+[243885.641] turn 56 player 2 Winston Churchill: new plan on Wewak (71,38), owner player 0: 6 troops next to it, defenses 41
+[243885.641] turn 56 player 2 Winston Churchill: plan on Wewak (71,38), turn 1 of it: defenses 41, 6 troops next to it, 1 bombers and 0 ships in range
+[243885.641] turn 56 player 2 Winston Churchill: B-25 Mitchell from (74,36) bombs the defenses of Wewak (41before)
+[243887.313] turn 56 player 2 Winston Churchill: troops wait at Wewak (71,38): defenses still 37(wait 1 of 2)
+[243897.406] turn 57 player 2 Winston Churchill: plan on Wewak (71,38), turn 2 of it: defenses 37, 6 troops next to it, 1 bombers and 0 ships in range
+[243897.406] turn 57 player 2 Winston Churchill: B-25 Mitchell from (74,36) bombs the defenses of Wewak (37before)
+[243899.141] turn 57 player 2 Winston Churchill: troops wait at Wewak (71,38): defenses still 34(wait 2 of 2)
+[243906.953] turn 58 player 2 Winston Churchill: plan on Wewak (71,38), turn 3 of it: defenses 34, 6 troops next to it, 1 bombers and 0 ships in range
+[243906.953] turn 58 player 2 Winston Churchill: B-25 Mitchell from (74,36) bombs the defenses of Wewak (34before)
+[243916.813] turn 59 player 2 Winston Churchill: plan on Wewak (71,38), turn 4 of it: defenses 0, 5 troops next to it, 0 bombers and 0 ships in range
+[243916.813] turn 59 player 2 Winston Churchill: B-25 Mitchell from (74,36) flies an air strike on Wewak (defenses 0)
+[243928.313] turn 60 player 2 Winston Churchill: plan on Wewak (71,38), turn 5 of it: defenses 5, 0 troops next to it, 1 bombers and 0 ships in range
+[243928.313] turn 60 player 2 Winston Churchill: B-25 Mitchell from (74,36) bombs the defenses of Wewak (5before)
+[243944.172] turn 61 player 2 Winston Churchill: plan on Wewak (71,38) ends: too few troops next to it for 2 turns (5 turns, troops waited 2)
+[243947.797] turn 62 player 0 Hirohito: new plan on Changsha (42,70), owner player 3: 3 troops next to it, defenses 60
+[243947.797] turn 62 player 0 Hirohito: plan on Changsha (42,70), turn 1 of it: defenses 60, 3 troops next to it, 9 bombers and 0 ships in range
+[243947.797] turn 62 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) bombs the defenses of Changsha (60before)
+[243947.813] turn 62 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (58before)
+[243947.813] turn 62 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changsha (58before)
+[243947.813] turn 62 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (56before)
+[243947.813] turn 62 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) bombs the defenses of Changsha (54before)
+[243947.813] turn 62 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) bombs the defenses of Changsha (51before)
+[243947.813] turn 62 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) bombs the defenses of Changsha (49before)
+[243947.813] turn 62 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of Changsha (46before)
+[243947.813] turn 62 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) bombs the defenses of Changsha (45before)
+[243950.000] turn 62 player 0 Hirohito: troops wait at Changsha (42,70): defenses still 42(wait 1 of 2)
+[243964.453] turn 63 player 0 Hirohito: plan on Changsha (42,70), turn 2 of it: defenses 42, 1 troops next to it, 9 bombers and 0 ships in range
+[243964.453] turn 63 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) bombs the defenses of Changsha (42before)
+[243964.469] turn 63 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (41before)
+[243964.469] turn 63 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changsha (39before)
+[243964.469] turn 63 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (37before)
+[243964.469] turn 63 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) bombs the defenses of Changsha (34before)
+[243964.469] turn 63 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) bombs the defenses of Changsha (32before)
+[243964.469] turn 63 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) bombs the defenses of Changsha (32before)
+[243964.469] turn 63 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of Changsha (30before)
+[243964.469] turn 63 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (39,71) bombs the defenses of Changsha (28before)
+[243975.313] turn 63 player 2 Winston Churchill: new plan on PORT MORESBY (74,33), owner player 0: 5 troops next to it, defenses 5
+[243975.313] turn 63 player 2 Winston Churchill: plan on PORT MORESBY (74,33), turn 1 of it: defenses 5, 5 troops next to it, 3 bombers and 0 ships in range
+[243977.109] turn 63 player 2 Winston Churchill: troops wait at PORT MORESBY (74,33): defenses still 5(wait 1 of 2)
+[243980.719] turn 64 player 0 Hirohito: plan on Changsha (42,70) ends: too few troops next to it for 2 turns (2 turns, troops waited 1)
+[243992.844] turn 64 player 2 Winston Churchill: plan on PORT MORESBY (74,33), turn 2 of it: defenses 8, 4 troops next to it, 4 bombers and 0 ships in range
+[243994.250] turn 64 player 2 Winston Churchill: troops wait at PORT MORESBY (74,33): defenses still 8(wait 2 of 2)
+[244004.328] turn 65 player 2 Winston Churchill: plan on PORT MORESBY (74,33), turn 3 of it: defenses 10, 3 troops next to it, 4 bombers and 0 ships in range
+[244009.078] turn 66 player 0 Hirohito: new plan on SYDNEY (77,9), owner player 2: 2 troops next to it, defenses 8
+[244009.078] turn 66 player 0 Hirohito: plan on SYDNEY (77,9), turn 1 of it: defenses 8, 2 troops next to it, 0 bombers and 0 ships in range
+[244015.094] turn 66 player 2 Winston Churchill: plan on PORT MORESBY (74,33), turn 4 of it: defenses 13, 2 troops next to it, 4 bombers and 0 ships in range
+[244020.797] turn 67 player 0 Hirohito: plan on SYDNEY (77,9) ends: the city is now held by player 0 (1 turns, troops waited 0)
+[244032.250] turn 67 player 2 Winston Churchill: plan on PORT MORESBY (74,33), turn 5 of it: defenses 15, 0 troops next to it, 2 bombers and 0 ships in range
+[244044.547] turn 68 player 2 Winston Churchill: plan on PORT MORESBY (74,33) ends: too few troops next to it for 2 turns (5 turns, troops waited 2)
+[244044.547] turn 68 player 2 Winston Churchill: new plan on RANGOON (26,58), owner player 0: 11 troops next to it, defenses 0
+[244044.547] turn 68 player 2 Winston Churchill: plan on RANGOON (26,58), turn 1 of it: defenses 0, 11 troops next to it, 0 bombers and 0 ships in range
+[244058.719] turn 69 player 2 Winston Churchill: plan on RANGOON (26,58) ends: the city is now held by player 2 (1 turns, troops waited 0)
+[244072.031] turn 70 player 3 Chiang Kai-shek: new plan on Wuhan (41,72), owner player 0: 2 troops next to it, defenses 75
+[244072.031] turn 70 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 1 of it: defenses 75, 2 troops next to it, 3 bombers and 0 ships in range
+[244072.891] turn 70 player 3 Chiang Kai-shek: troops wait at Wuhan (41,72): defenses still 75(wait 1 of 2)
+[244074.781] turn 71 player 0 Hirohito: new plan on Changsha (42,70), owner player 3: 2 troops next to it, defenses 60
+[244074.781] turn 71 player 0 Hirohito: plan on Changsha (42,70), turn 1 of it: defenses 60, 2 troops next to it, 9 bombers and 0 ships in range
+[244074.781] turn 71 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) bombs the defenses of Changsha (60before)
+[244074.781] turn 71 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (57before)
+[244074.797] turn 71 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (55before)
+[244074.797] turn 71 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changsha (52before)
+[244074.797] turn 71 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (50before)
+[244074.797] turn 71 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) bombs the defenses of Changsha (48before)
+[244075.047] turn 71 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) bombs the defenses of Changsha (45before)
+[244075.047] turn 71 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) bombs the defenses of Changsha (43before)
+[244075.047] turn 71 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) bombs the defenses of Changsha (42before)
+[244077.406] turn 71 player 0 Hirohito: troops wait at Changsha (42,70): defenses still 40(wait 1 of 2)
+[244093.656] turn 71 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 2 of it: defenses 75, 0 troops next to it, 2 bombers and 0 ships in range
+[244094.234] turn 71 player 3 Chiang Kai-shek: troops wait at Wuhan (41,72): defenses still 75(wait 2 of 2)
+[244095.766] turn 72 player 0 Hirohito: plan on Changsha (42,70), turn 2 of it: defenses 40, 2 troops next to it, 9 bombers and 0 ships in range
+[244095.766] turn 72 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) bombs the defenses of Changsha (40before)
+[244095.766] turn 72 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (37before)
+[244095.781] turn 72 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (35before)
+[244095.781] turn 72 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changsha (33before)
+[244095.781] turn 72 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (30before)
+[244095.781] turn 72 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) bombs the defenses of Changsha (28before)
+[244095.781] turn 72 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244095.781] turn 72 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244095.781] turn 72 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[244107.578] turn 72 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 3 of it: defenses 75, 3 troops next to it, 2 bombers and 0 ships in range
+[244109.313] turn 73 player 0 Hirohito: plan on Changsha (42,70), turn 3 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[244109.313] turn 73 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) flies an air strike on Changsha (defenses 25)
+[244109.313] turn 73 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244109.328] turn 73 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[244127.797] turn 73 player 3 Chiang Kai-shek: plan on Wuhan (41,72), turn 4 of it: defenses 75, 0 troops next to it, 3 bombers and 0 ships in range
+[244130.609] turn 74 player 0 Hirohito: plan on Changsha (42,70), turn 4 of it: defenses 31, 5 troops next to it, 9 bombers and 0 ships in range
+[244130.609] turn 74 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) bombs the defenses of Changsha (31before)
+[244130.625] turn 74 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (30before)
+[244130.641] turn 74 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (27before)
+[244130.641] turn 74 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244130.641] turn 74 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244130.641] turn 74 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changsha (defenses 25)
+[244130.641] turn 74 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244130.641] turn 74 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244130.641] turn 74 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[244139.875] turn 74 player 3 Chiang Kai-shek: plan on Wuhan (41,72) ends: too few troops next to it for 2 turns (4 turns, troops waited 2)
+[244141.141] turn 74 player 7 Mao Tse-tung: new plan on Taiyuan (40,82), owner player 0: 4 troops next to it, defenses 85
+[244141.141] turn 74 player 7 Mao Tse-tung: plan on Taiyuan (40,82), turn 1 of it: defenses 85, 4 troops next to it, 0 bombers and 0 ships in range
+[244142.703] turn 75 player 0 Hirohito: plan on Changsha (42,70), turn 5 of it: defenses 25, 5 troops next to it, 0 bombers and 0 ships in range
+[244142.703] turn 75 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) flies an air strike on Changsha (defenses 25)
+[244142.703] turn 75 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) flies an air strike on Changsha (defenses 25)
+[244142.703] turn 75 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244142.703] turn 75 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244142.703] turn 75 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) flies an air strike on Changsha (defenses 25)
+[244142.703] turn 75 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changsha (defenses 25)
+[244142.719] turn 75 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244142.719] turn 75 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244142.719] turn 75 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[244159.719] turn 75 player 7 Mao Tse-tung: plan on Taiyuan (40,82), turn 2 of it: defenses 85, 4 troops next to it, 0 bombers and 0 ships in range
+[244160.922] turn 76 player 0 Hirohito: plan on Changsha (42,70), turn 6 of it: defenses 31, 9 troops next to it, 9 bombers and 0 ships in range
+[244160.922] turn 76 player 0 Hirohito: 12th Heavy Bombardment Regiment (Ki-21 Sally) from (45,69) bombs the defenses of Changsha (31before)
+[244160.938] turn 76 player 0 Hirohito: 7th Heavy Bombardment Regiment (Ki-21 Sally) from (40,82) bombs the defenses of Changsha (29before)
+[244160.938] turn 76 player 0 Hirohito: 1st Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (27before)
+[244160.938] turn 76 player 0 Hirohito: Kanoya Naval Air Group (Det) (G4M Betty) from (50,66) bombs the defenses of Changsha (27before)
+[244160.938] turn 76 player 0 Hirohito: Takao Naval Air Group (G4M Betty) from (50,66) bombs the defenses of Changsha (27before)
+[244160.938] turn 76 player 0 Hirohito: 14th Heavy Bombardment Regiment (Ki-21 Sally) from (50,66) flies an air strike on Changsha (defenses 25)
+[244160.938] turn 76 player 0 Hirohito: Kisarazu Naval Air Group (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244160.938] turn 76 player 0 Hirohito: Ruot NAB (G4M Betty) from (39,61) flies an air strike on Changsha (defenses 25)
+[244160.938] turn 76 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (35,62) flies an air strike on Changsha (defenses 25)
+[244175.828] turn 76 player 3 Chiang Kai-shek: new plan on Myitkyina (27,66), owner player 0: 2 troops next to it, defenses 75
+[244175.828] turn 76 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 1 of it: defenses 75, 2 troops next to it, 2 bombers and 0 ships in range
+[244175.828] turn 76 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (75before)
+[244175.828] turn 76 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (73before)
+[244176.969] turn 76 player 3 Chiang Kai-shek: troops wait at Myitkyina (27,66): defenses still 72(wait 1 of 2)
+[244177.422] turn 76 player 7 Mao Tse-tung: plan on Taiyuan (40,82), turn 3 of it: defenses 85, 4 troops next to it, 0 bombers and 0 ships in range
+[244178.563] turn 77 player 0 Hirohito: plan on Changsha (42,70) ends: the city is now held by player 0 (6 turns, troops waited 1)
+[244193.797] turn 77 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 2 of it: defenses 72, 0 troops next to it, 3 bombers and 0 ships in range
+[244193.797] turn 77 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (72before)
+[244193.797] turn 77 player 3 Chiang Kai-shek: Bomber I from (34,72) bombs the defenses of Myitkyina (70before)
+[244195.609] turn 77 player 7 Mao Tse-tung: plan on Taiyuan (40,82), turn 4 of it: defenses 85, 0 troops next to it, 0 bombers and 0 ships in range
+[244210.594] turn 78 player 3 Chiang Kai-shek: plan on Myitkyina (27,66) ends: too few troops next to it for 2 turns (2 turns, troops waited 1)
+[244211.938] turn 78 player 7 Mao Tse-tung: plan on Taiyuan (40,82), turn 5 of it: defenses 85, 2 troops next to it, 0 bombers and 0 ships in range
+[244226.359] turn 79 player 7 Mao Tse-tung: plan on Taiyuan (40,82), turn 6 of it: defenses 85, 0 troops next to it, 0 bombers and 0 ships in range
+[244227.797] turn 80 player 0 Hirohito: new plan on CHUNGKING (34,72), owner player 3: 9 troops next to it, defenses 80
+[244227.797] turn 80 player 0 Hirohito: plan on CHUNGKING (34,72), turn 1 of it: defenses 80, 9 troops next to it, 4 bombers and 0 ships in range
+[244230.078] turn 80 player 0 Hirohito: troops wait at CHUNGKING (34,72): defenses still 80(wait 1 of 2)
+[244243.922] turn 80 player 7 Mao Tse-tung: plan on Taiyuan (40,82) ends: too few troops next to it for 2 turns (6 turns, troops waited 0)
+[244244.984] turn 81 player 0 Hirohito: plan on CHUNGKING (34,72), turn 2 of it: defenses 80, 30 troops next to it, 5 bombers and 0 ships in range
+[244248.422] turn 81 player 0 Hirohito: troops wait at CHUNGKING (34,72): defenses still 80(wait 2 of 2)
+[244259.594] turn 82 player 0 Hirohito: plan on CHUNGKING (34,72), turn 3 of it: defenses 80, 31 troops next to it, 5 bombers and 0 ships in range
+[244277.063] turn 83 player 0 Hirohito: plan on CHUNGKING (34,72), turn 4 of it: defenses 80, 0 troops next to it, 5 bombers and 0 ships in range
+[244283.953] turn 83 player 1 Franklin Roosevelt: new plan on MANILA (49,55), owner player 0: 8 troops next to it, defenses 0
+[244283.953] turn 83 player 1 Franklin Roosevelt: plan on MANILA (49,55), turn 1 of it: defenses 0, 8 troops next to it, 0 bombers and 0 ships in range
+[244294.719] turn 84 player 0 Hirohito: plan on CHUNGKING (34,72), turn 5 of it: defenses 80, 11 troops next to it, 5 bombers and 0 ships in range
+[244300.859] turn 84 player 1 Franklin Roosevelt: plan on MANILA (49,55), turn 2 of it: defenses 6, 8 troops next to it, 0 bombers and 1 ships in range
+[244301.953] turn 84 player 1 Franklin Roosevelt: USS Arizona (Pennsylvania-class Battleship) from (50,55) fires on MANILA (defenses 3)
+[244312.750] turn 85 player 0 Hirohito: plan on CHUNGKING (34,72), turn 6 of it: defenses 73, 17 troops next to it, 5 bombers and 0 ships in range
+[244317.516] turn 85 player 1 Franklin Roosevelt: plan on MANILA (49,55), turn 3 of it: defenses 0, 8 troops next to it, 0 bombers and 0 ships in range
+[244334.250] turn 86 player 0 Hirohito: plan on CHUNGKING (34,72), turn 7 of it: defenses 70, 2 troops next to it, 4 bombers and 0 ships in range
+[244344.969] turn 86 player 1 Franklin Roosevelt: plan on MANILA (49,55) ends: the city is now held by player 1 (3 turns, troops waited 0)
+[244359.313] turn 87 player 0 Hirohito: plan on CHUNGKING (34,72), turn 8 of it: defenses 0, 11 troops next to it, 0 bombers and 0 ships in range
+[244389.266] turn 88 player 0 Hirohito: plan on CHUNGKING (34,72), turn 9 of it: defenses 0, 17 troops next to it, 0 bombers and 0 ships in range
+[244412.297] turn 88 player 3 Chiang Kai-shek: new plan on Myitkyina (27,66), owner player 0: 2 troops next to it, defenses 75
+[244412.297] turn 88 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 1 of it: defenses 75, 2 troops next to it, 0 bombers and 0 ships in range
+[244423.813] turn 89 player 0 Hirohito: plan on CHUNGKING (34,72) ends: the city is now held by player 0 (9 turns, troops waited 2)
+[244423.813] turn 89 player 0 Hirohito: new plan on Lanchow (32,80), owner player 3: 2 troops next to it, defenses 25
+[244423.813] turn 89 player 0 Hirohito: plan on Lanchow (32,80), turn 1 of it: defenses 25, 2 troops next to it, 0 bombers and 0 ships in range
+[244423.828] turn 89 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (37,77) flies an air strike on Lanchow (defenses 25)
+[244446.156] turn 89 player 3 Chiang Kai-shek: plan on Myitkyina (27,66), turn 2 of it: defenses 75, 0 troops next to it, 0 bombers and 0 ships in range
+[244447.625] turn 89 player 7 Mao Tse-tung: new plan on Kalgan (41,86), owner player 0: 2 troops next to it, defenses 85
+[244447.625] turn 89 player 7 Mao Tse-tung: plan on Kalgan (41,86), turn 1 of it: defenses 85, 2 troops next to it, 0 bombers and 0 ships in range
+[244449.422] turn 90 player 0 Hirohito: plan on Lanchow (32,80), turn 2 of it: defenses 25, 1 troops next to it, 0 bombers and 0 ships in range
+[244450.063] turn 90 player 0 Hirohito: 98th Heavy Bombardment Regiment (Ki-21 Sally) from (37,77) flies an air strike on Lanchow (defenses 25)
+[244457.547] turn 90 player 1 Franklin Roosevelt: new plan on Aparri (49,60), owner player 0: 7 troops next to it, defenses 45
+[244457.547] turn 90 player 1 Franklin Roosevelt: plan on Aparri (49,60), turn 1 of it: defenses 45, 7 troops next to it, 0 bombers and 0 ships in range
+[244466.375] turn 90 player 2 Winston Churchill: new plan on Myitkyina (27,66), owner player 0: 12 troops next to it, defenses 75
+[244466.375] turn 90 player 2 Winston Churchill: plan on Myitkyina (27,66), turn 1 of it: defenses 75, 12 troops next to it, 2 bombers and 0 ships in range
+[244466.391] turn 90 player 2 Winston Churchill: B-25 Mitchell from (22,62) bombs the defenses of Myitkyina (75before)
+[244466.391] turn 90 player 2 Winston Churchill: Vickers Wellington from (17,63) bombs the defenses of Myitkyina (73before)
+[244467.813] turn 90 player 2 Winston Churchill: troops wait at Myitkyina (27,66): defenses still 73(wait 1 of 2)
+[244469.000] turn 90 player 3 Chiang Kai-shek: plan on Myitkyina (27,66) ends: too few troops next to it for 2 turns (2 turns, troops waited 0)
+[244469.516] turn 90 player 7 Mao Tse-tung: plan on Kalgan (41,86), turn 2 of it: defenses 85, 0 troops next to it, 0 bombers and 0 ships in range
+[244471.984] turn 91 player 0 Hirohito: plan on Lanchow (32,80) ends: too few troops next to it for 2 turns (2 turns, troops waited 0)
+[244471.984] turn 91 player 0 Hirohito: new plan on RANGOON (26,58), owner player 2: 8 troops next to it, defenses 60
+[244471.984] turn 91 player 0 Hirohito: plan on RANGOON (26,58), turn 1 of it: defenses 60, 8 troops next to it, 1 bombers and 0 ships in range
+[244475.563] turn 91 player 0 Hirohito: troops wait at RANGOON (26,58): defenses still 60(wait 1 of 2)
+[244478.813] turn 91 player 1 Franklin Roosevelt: plan on Aparri (49,60), turn 2 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[244487.563] turn 91 player 2 Winston Churchill: plan on Myitkyina (27,66), turn 2 of it: defenses 73, 13 troops next to it, 3 bombers and 0 ships in range
+[244487.578] turn 91 player 2 Winston Churchill: B-25 Mitchell from (22,62) bombs the defenses of Myitkyina (73before)
+[244487.578] turn 91 player 2 Winston Churchill: Vickers Wellington from (17,63) bombs the defenses of Myitkyina (73before)
+[244487.578] turn 91 player 2 Winston Churchill: No. 13 RCAF Squadron (Bristol Blenheim) from (26,58) bombs the defenses of Myitkyina (70before)
+[244488.859] turn 91 player 2 Winston Churchill: troops wait at Myitkyina (27,66): defenses still 69(wait 2 of 2)
+[244492.266] turn 91 player 7 Mao Tse-tung: plan on Kalgan (41,86) ends: too few troops next to it for 2 turns (2 turns, troops waited 0)
+[244493.906] turn 92 player 0 Hirohito: plan on RANGOON (26,58), turn 2 of it: defenses 60, 12 troops next to it, 1 bombers and 0 ships in range
+[244497.578] turn 92 player 0 Hirohito: troops wait at RANGOON (26,58): defenses still 60(wait 2 of 2)
+[244501.172] turn 92 player 1 Franklin Roosevelt: plan on Aparri (49,60), turn 3 of it: defenses 45, 2 troops next to it, 0 bombers and 0 ships in range
+[244507.844] turn 92 player 2 Winston Churchill: plan on Myitkyina (27,66), turn 3 of it: defenses 69, 13 troops next to it, 3 bombers and 0 ships in range
+[244507.859] turn 92 player 2 Winston Churchill: B-25 Mitchell from (22,62) bombs the defenses of Myitkyina (69before)
+[244507.859] turn 92 player 2 Winston Churchill: Vickers Wellington from (17,63) bombs the defenses of Myitkyina (67before)
+[244507.859] turn 92 player 2 Winston Churchill: No. 13 RCAF Squadron (Bristol Blenheim) from (26,58) bombs the defenses of Myitkyina (67before)
+[244517.391] turn 93 player 0 Hirohito: plan on RANGOON (26,58), turn 3 of it: defenses 60, 12 troops next to it, 1 bombers and 0 ships in range
+[244526.969] turn 93 player 1 Franklin Roosevelt: plan on Aparri (49,60), turn 4 of it: defenses 45, 1 troops next to it, 0 bombers and 0 ships in range
+[244531.953] turn 93 player 2 Winston Churchill: plan on Myitkyina (27,66), turn 4 of it: defenses 66, 0 troops next to it, 4 bombers and 0 ships in range
+[244531.969] turn 93 player 2 Winston Churchill: B-25 Mitchell from (22,62) bombs the defenses of Myitkyina (66before)
+[244531.969] turn 93 player 2 Winston Churchill: Vickers Wellington from (17,63) bombs the defenses of Myitkyina (64before)
+[244531.969] turn 93 player 2 Winston Churchill: Vickers Wellington from (17,63) bombs the defenses of Myitkyina (63before)
+[244531.969] turn 93 player 2 Winston Churchill: No. 13 RCAF Squadron (Bristol Blenheim) from (26,58) bombs the defenses of Myitkyina (58before)

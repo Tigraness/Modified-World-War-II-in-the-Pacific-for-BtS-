@@ -1,0 +1,58 @@
+[243999.344] turn 65 player 0 city Changde units 12 areaAI 0 landWar 1 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 39,71 groupUnits 12 mission -1 (-1,-1) activity 1
+[243999.656] turn 65 player 0 city Changde units 14 areaAI 0 landWar 1 ready 1 (need 7) target none dist -1 warPlans 3 | did rested now 39,71 groupUnits 14 mission -1 (-1,-1) activity 1
+[244010.750] turn 66 player 0 city Changde units 14 areaAI 0 landWar 1 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 38,72 groupUnits 14 mission -1 (-1,-1) activity 0
+[244014.813] turn 66 player 1 crowded: 1 units over capacity, 2 gold | GUADALCANAL 10/9
+[244032.016] turn 67 player 1 crowded: 1 units over capacity, 2 gold | GUADALCANAL 10/9
+[244038.375] turn 68 player 0 city Changde units 14 areaAI 0 landWar 1 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 40,70 groupUnits 14 mission -1 (-1,-1) activity 0
+[244044.313] turn 68 player 1 crowded: 2 units over capacity, 4 gold | GUADALCANAL 11/9
+[244058.469] turn 69 player 1 crowded: 2 units over capacity, 4 gold | GUADALCANAL 11/9
+[244065.688] turn 70 player 0 city Changde units 12 areaAI 0 landWar 1 ready 1 (need 7) target none dist -1 warPlans 3 | did moved now 40,70 groupUnits 12 mission -1 (-1,-1) activity 0
+[244070.078] turn 70 player 1 crowded: 2 units over capacity, 4 gold | GUADALCANAL 12/10
+[244090.578] turn 71 player 1 crowded: 1 units over capacity, 2 gold | GUADALCANAL 11/10
+[244103.969] turn 72 player 1 crowded: 1 units over capacity, 2 gold | GUADALCANAL 11/10
+[244122.391] turn 73 player 1 crowded: 2 units over capacity, 4 gold | GUADALCANAL 12/10
+[244136.203] turn 74 player 1 crowded: 2 units over capacity, 4 gold | GUADALCANAL 12/10
+[244153.656] turn 75 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244173.797] turn 76 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244191.281] turn 77 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244206.422] turn 78 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244220.469] turn 79 player 1 city Leyte units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 53,53 groupUnits 12 mission -1 (-1,-1) activity 1
+[244221.328] turn 79 player 1 city SAN FRANCISCO units 12 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 12 mission -1 (-1,-1) activity 1
+[244222.031] turn 79 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244237.922] turn 80 player 1 city Leyte units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 53,53 groupUnits 12 mission -1 (-1,-1) activity 1
+[244238.531] turn 80 player 1 city SAN FRANCISCO units 14 areaAI 3 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did stayed now 158,80 groupUnits 14 mission -1 (-1,-1) activity 1
+[244239.125] turn 80 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244251.313] turn 81 player 1 city Leyte units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did split now 53,53 groupUnits 1 mission -1 (-1,-1) activity 2
+[244252.516] turn 81 player 1 city SAN FRANCISCO units 13 areaAI 3 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did split now 158,80 groupUnits 1 mission -1 (-1,-1) activity 2
+[244253.344] turn 81 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244271.547] turn 82 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244287.094] turn 83 player 1 city Leyte units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 53,53 groupUnits 12 mission -1 (-1,-1) activity 1
+[244288.703] turn 83 player 1 crowded: 3 units over capacity, 6 gold | GUADALCANAL 13/10
+[244302.813] turn 84 player 1 city Leyte units 12 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 53,53 groupUnits 12 mission -1 (-1,-1) activity 1
+[244303.188] turn 84 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[244303.531] turn 84 player 1 city Leyte units 13 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 53,53 groupUnits 13 mission -1 (-1,-1) activity 1
+[244319.672] turn 85 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[244319.672] turn 85 player 1 city Leyte units 13 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 53,53 groupUnits 13 mission -1 (-1,-1) activity 1
+[244320.484] turn 85 player 1 city PEARL HARBOR units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 13 mission -1 (-1,-1) activity 1
+[244320.844] turn 85 player 1 city Leyte units 14 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did rested now 53,53 groupUnits 14 mission -1 (-1,-1) activity 1
+[244346.625] turn 86 player 1 city PEARL HARBOR units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did rested now 125,63 groupUnits 13 mission -1 (-1,-1) activity 1
+[244347.516] turn 86 player 1 city Leyte units 14 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did stayed now 53,53 groupUnits 14 mission -1 (-1,-1) activity 1
+[244349.078] turn 86 player 1 crowded: 1 units over capacity, 2 gold | Leyte 14/13
+[244374.453] turn 87 player 1 city PEARL HARBOR units 13 areaAI 5 landWar 0 ready 1 (need 6) target none dist -1 warPlans 3 | did split now 125,63 groupUnits 1 mission -1 (-1,-1) activity 2
+[244376.172] turn 87 player 1 city Leyte units 14 areaAI 5 landWar 0 ready 1 (need 4) target none dist -1 warPlans 3 | did split now 53,53 groupUnits 1 mission -1 (-1,-1) activity 2
+[244376.547] turn 87 player 1 city Leyte units 12 areaAI 5 landWar 0 ready 1 (need 7) target none dist -1 warPlans 3 | did split now 53,53 groupUnits 1 mission -1 (-1,-1) activity 2
+[244383.469] turn 87 player 2 city Imphal units 12 areaAI 2 landWar 1 ready 1 (need 8) target Myitkyina dist 6 warPlans 3 | did moved now 24,67 groupUnits 12 mission -1 (-1,-1) activity 0
+[244406.438] turn 88 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[244437.984] turn 89 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[244441.031] turn 89 player 1 crowded: 4 units over capacity, 8 gold | GUADALCANAL 13/10, PEARL HARBOR 20/19
+[244461.656] turn 90 player 1 city PEARL HARBOR units 12 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 12 mission -1 (-1,-1) activity 1
+[244462.094] turn 90 player 1 city PEARL HARBOR units 13 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 13 mission -1 (-1,-1) activity 1
+[244462.922] turn 90 player 1 city PEARL HARBOR units 14 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 14 mission -1 (-1,-1) activity 1
+[244466.266] turn 90 player 1 crowded: 4 units over capacity, 8 gold | GUADALCANAL 13/10, PEARL HARBOR 20/19
+[244483.969] turn 91 player 1 city PEARL HARBOR units 14 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 14 mission -1 (-1,-1) activity 1
+[244484.828] turn 91 player 1 city PEARL HARBOR units 15 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 15 mission -1 (-1,-1) activity 1
+[244487.453] turn 91 player 1 crowded: 4 units over capacity, 8 gold | GUADALCANAL 13/10, PEARL HARBOR 20/19
+[244504.859] turn 92 player 1 city PEARL HARBOR units 15 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 15 mission -1 (-1,-1) activity 1
+[244507.672] turn 92 player 1 crowded: 1 units over capacity, 2 gold | PEARL HARBOR 21/20
+[244530.094] turn 93 player 1 city PEARL HARBOR units 15 areaAI 5 landWar 0 ready 1 (need 5) target none dist -1 warPlans 3 | did stayed now 125,63 groupUnits 15 mission -1 (-1,-1) activity 1
+[244531.844] turn 93 player 1 crowded: 1 units over capacity, 2 gold | PEARL HARBOR 21/20
