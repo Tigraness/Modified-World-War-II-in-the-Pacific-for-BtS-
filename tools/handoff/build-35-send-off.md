@@ -277,3 +277,27 @@ OPEN for the next thread (Tigran 28 Dec 19:48Z): "compare all building art and n
 and ww2 relevant, like replace observatory with school and university requre it, all other effects stay same". Not started. Find the
 1939 mod, post a short list of proposed renames and art swaps for his yes BEFORE changing anything; buttons must match the action;
 warn about heavy art. Observatory -> School with University requiring it is his own example.
+
+Thread "Make buildings look 1940s, like the 1939 mod" (cmsg_01HPj9rH6c5RHrz4wC52Jp3n2TK9efuuEDkpMDkfhFSwkk), 28 Dec, all pushed, NOT played:
+- 57a6ee3 Observatory -> School (1939 mod city hall model, own button tools/art/school/school_button.py), University needs School;
+  Stadium, Harbor (modern), Market -> Department Store: 1939 mod models/buttons. c278d0c School has no Scientist slot (Salon keeps its).
+- 178c4f3 Truk: A5M "Chitose Air Group" on intercept + Kate "4th Air Group", put aboard Truk Lagoon by CvWWIIEventManager.ww2TrukAirStation.
+- 3acccdf Intercept on 14 fighters (USSR 4, Japan home islands 10). 317f740 Hit Singles fScale 1.5 -> 0.6.
+- fe19876 Ctrl+C take over another nation (after Leoreth's DoC Shortcuts.py): popup 7617, setWW2HumanSeat + setActivePlayer;
+  cheat mode, single player, not during Ctrl+A. Python only.
+- 1939 mod source: Tigran's plain project "Pacific War Mod" library (chan_014EjJqxjvNZ3wSqQbVY8uk5), path
+  "World War II - 1939 Mod/World War II - 1939 Mod/Assets/Art/structures/buildings/..." (read_original_project_file by path; the zip is too big).
+- Pushing from a cloud thread needs mcp__claude-code-remote__add_repo (owner Tigraness, push) first.
+
+OPEN for the next thread (Tigran 28 Dec 20:56Z, "(override)"): "create me a cute flying pig unit with ww2 helmet, with 3D art, same as
+helicopter but no transport slot inside, and hide it from Pedia. every game must have an easter egg, and i want to grant it to anyone who
+will stumble upon it by walking on some unremarkable tile, like Nauru". Not started. Found so far:
+- Nauru is on the map at 92,42: one plains tile, BONUS_MARBLE, IMPROVEMENT_CITY_RUINS, no city, no units.
+- Base unit: UNIT_EARLY_HELICOPTER (CIV4UnitInfos.xml ~line 14866). The pig: same stats, iCargo 0 / no SpecialCargo, unbuildable
+  (iCost -1, own UNITCLASS), hidden from the Pedia (bGraphicalOnly 1 hides it; check WorldBuilder still shows it and initUnit works).
+  Place it right after the helicopters, before UNIT_MACARTHUR (stays last); unit numbers shift, old saves stop loading: say so.
+- Art: Ka-1 precedent tools/art/ka1.py / heli_art.py build a model on the 1939 mod H-5 skeleton with pyffi (pip install pyffi, not in
+  the container). Pig: pink body, snout, ears, little wings (rotor bone could flap them), WW2 helmet; keep it light (few hundred tris).
+  Button rendered from the model. Post a preview (model + button) to Tigran BEFORE pushing (coordinator's brief asks it).
+- Grant: once per game (script data flag), to the first unit of any player whose land unit ends a move on 92,42 (onUnitMove), popup or
+  message. AI: no code points it at Nauru, so it only stumbles on it (check no AI value for the tile); say how the AI grant behaves.
