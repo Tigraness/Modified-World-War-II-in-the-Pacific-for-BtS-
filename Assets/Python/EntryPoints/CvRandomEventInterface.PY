@@ -7311,95 +7311,100 @@ def canTriggerReturnToManilaDone(argsList):
 	return true
 
 
-def applyReturnToManilaDone(argsList):
+# WWII in the Pacific+ (Tigranes, build 35): the reward units of the quest, by tech, and where they arrive. Returns
+# (unit type, x, y), or None when the winner no longer holds Tokyo (Japan) or San Francisco (America).
+def ww2ManilaRewardUnits(iPlayer, bSubmarines):
+	player = gc.getPlayer(iPlayer)
+	team = gc.getTeam(player.getTeam())
+	if iPlayer == 0:
+		(iX, iY) = (66, 78) # Tokyo
+		lTypes = ["UNIT_NIPPONESE", "UNIT_NIPPONESE_2", "UNIT_NIPPONESE_3"]
+	elif iPlayer == 1:
+		(iX, iY) = (158, 80) # San Francisco
+		lTypes = ["UNIT_GI", "UNIT_GI_2", "UNIT_GI_3"]
+	else:
+		return None
+	pPlot = gc.getMap().plot(iX, iY)
+	if not pPlot.isCity() or pPlot.getPlotCity().getOwner() != iPlayer:
+		return None
+	if bSubmarines:
+		szType = "UNIT_SUBMARINE"
+		if team.isHasTech(gc.getInfoTypeForString("TECH_RAIDER_PATROL")):
+			szType = "UNIT_SUBMARINE_2"
+	else:
+		szType = lTypes[0]
+		if team.isHasTech(gc.getInfoTypeForString("TECH_ASSAULT_RIFLES")):
+			szType = lTypes[1]
+		if team.isHasTech(gc.getInfoTypeForString("TECH_MECHANIZED_WAVE")):
+			szType = lTypes[2]
+	return (gc.getInfoTypeForString(szType), iX, iY)
+
+# build 35 (Tigran, 28 Dec 2026: "I want winner to get one free tech"): with either reward choice, also after
+# MacArthur's early return. A human gets the tech chooser (the one a free tech from a Great Person uses); the
+# computer, which never sees that screen, gets the tech it is researching, else the cheapest one it can research.
+def ww2ManilaRewardTech(iPlayer):
+	player = gc.getPlayer(iPlayer)
+	if not player.isAlive():
+		return
+	if player.isHuman():
+		player.chooseTech(1, localText.getText("TXT_KEY_WW2_MANILA_FREE_TECH", ()), False)
+		CvUtil.pyPrint("WW2: Return to the Philippines won by player %d: free technology to choose" % iPlayer)
+		return
+	team = gc.getTeam(player.getTeam())
+	iTech = player.getCurrentResearch()
+	if iTech < 0 or team.isHasTech(iTech) or not player.canResearch(iTech, False):
+		iTech = -1
+		iBestCost = -1
+		for i in range(gc.getNumTechInfos()):
+			if not team.isHasTech(i) and player.canResearch(i, False):
+				iCost = team.getResearchCost(i)
+				if iTech < 0 or iCost < iBestCost:
+					iTech = i
+					iBestCost = iCost
+	if iTech >= 0:
+		team.setHasTech(iTech, True, iPlayer, False, True)
+		CvUtil.pyPrint("WW2: Return to the Philippines won by player %d: free technology %s" % (iPlayer, gc.getTechInfo(iTech).getType()))
+
+def ww2ManilaReward(argsList, bSubmarines):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
-	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iPlayer = kTriggeredData.ePlayer
+	player = gc.getPlayer(iPlayer)
+	ww2ManilaRewardTech(iPlayer)
+	tUnits = ww2ManilaRewardUnits(iPlayer, bSubmarines)
+	if tUnits is None:
+		return
+	(iUnitType, iX, iY) = tUnits
+	iCount = 4
+	if bSubmarines:
+		iCount = 3
+	for i in range(iCount):
+		unit = player.initUnit(iUnitType, iX, iY, UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setExperience(4,4)
 
-	team = gc.getTeam(player.getTeam())
-
-
-	if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66, 78).getPlotCity().getOwner() == 0:
-		
-		plot = gc.getMap().plot(66, 78) # Tokyo
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE')
-
-		if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
-			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE_2')
-
-		if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
-			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_NIPPONESE_3')
-
-		for i in range(4):
-			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-			unit.setExperience(4,4)
-
-
-	elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158, 80).getPlotCity().getOwner() == 1:
-		
-		plot = gc.getMap().plot(158, 80)
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_GI')
-
-		if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
-			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_GI_2')
-
-		if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
-			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_GI_3')
-
-		for i in range(4):
-			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-			unit.setExperience(4,4)
-
+def applyReturnToManilaDone(argsList):
+	ww2ManilaReward(argsList, False)
 
 def applyReturnToManilaDone2(argsList):
+	ww2ManilaReward(argsList, True)
+
+def ww2ManilaRewardHelp(argsList, bSubmarines):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
-	player = gc.getPlayer(kTriggeredData.ePlayer)
-
-	team = gc.getTeam(player.getTeam())
-
-
-	if kTriggeredData.ePlayer == 0 and gc.getMap().plot(66, 78).getPlotCity().getOwner() == 0:
-		
-		plot = gc.getMap().plot(66, 78) # Tokyo
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
-
-		if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_RAIDER_PATROL')):
-			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE_2')
-
-		for i in range(3):
-			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-			unit.setExperience(4,4)
-
-
-	elif kTriggeredData.ePlayer == 1 and gc.getMap().plot(158, 80).getPlotCity().getOwner() == 1:
-		
-		plot = gc.getMap().plot(158, 80)
-		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
-
-		if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_RAIDER_PATROL')):
-			iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE_2')
-
-		for i in range(3):
-			unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
-			unit.setExperience(4,4)
-
+	tUnits = ww2ManilaRewardUnits(kTriggeredData.ePlayer, bSubmarines)
+	if tUnits is None:
+		return localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_NONE", ())
+	(iUnitType, iX, iY) = tUnits
+	szKey = "TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_1"
+	if bSubmarines:
+		szKey = "TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2"
+	return localText.getText(szKey, (gc.getUnitInfo(iUnitType).getTextKey(), gc.getMap().plot(iX, iY).getPlotCity().getNameKey()))
 
 def getHelpReturnToManilaDone1(argsList):
-	iEvent = argsList[0]
-	kTriggeredData = argsList[1]
-	
-	szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_1", ())
-
-	return szHelp
+	return ww2ManilaRewardHelp(argsList, False)
 
 def getHelpReturnToManilaDone2(argsList):
-	iEvent = argsList[0]
-	kTriggeredData = argsList[1]
-	
-	szHelp = localText.getText("TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2", ())
-
-	return szHelp
+	return ww2ManilaRewardHelp(argsList, True)
 
 
 

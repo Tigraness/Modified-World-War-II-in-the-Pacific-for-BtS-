@@ -454,11 +454,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_RETURN_TO_PHILIPPINES_HELP_1</Tag>
-		<English>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will be rewarded with reinforcements.</English>
-		<French>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will be rewarded with reinforcements.</French>
-		<German>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will be rewarded with reinforcements.</German>
-		<Italian>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will be rewarded with reinforcements.</Italian>
-		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will be rewarded with reinforcements.</Spanish>
+		<English>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will get one free technology and your pick of 4 infantry divisions or 3 submarines.</English>
+		<French>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will get one free technology and your pick of 4 infantry divisions or 3 submarines.</French>
+		<German>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will get one free technology and your pick of 4 infantry divisions or 3 submarines.</German>
+		<Italian>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will get one free technology and your pick of 4 infantry divisions or 3 submarines.</Italian>
+		<Spanish>[PARAGRAPH:1]To complete this quest, you must capture and/or defend MANILA until January 1, 1945. If you succeed you will get one free technology and your pick of 4 infantry divisions or 3 submarines.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_RETURN_TO_PHILIPPINES_DONE_1</Tag>
@@ -502,19 +502,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_1</Tag>
-		<English>Receive 4 infantry units.</English>
-		<French>Receive 4 infantry units.</French>
-		<German>Receive 4 infantry units.</German>
-		<Italian>Receive 4 infantry units.</Italian>
-		<Spanish>Receive 4 infantry units.</Spanish>
+		<English>Receive one free technology and 4 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</English>
+		<French>Receive one free technology and 4 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</French>
+		<German>Receive one free technology and 4 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</German>
+		<Italian>Receive one free technology and 4 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</Italian>
+		<Spanish>Receive one free technology and 4 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_2</Tag>
-		<English>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</English>
-		<French>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</French>
-		<German>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</German>
-		<Italian>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</Italian>
-		<Spanish>Receive 3 [COLOR_UNIT_TEXT]Submarines[COLOR_REVERT].</Spanish>
+		<English>Receive one free technology and 3 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</English>
+		<French>Receive one free technology and 3 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</French>
+		<German>Receive one free technology and 3 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</German>
+		<Italian>Receive one free technology and 3 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</Italian>
+		<Spanish>Receive one free technology and 3 [COLOR_UNIT_TEXT]%s1_Unit[COLOR_REVERT] with 4 experience at %s2_City.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_RETURN_TO_MANILA_DONE_HELP_NONE</Tag>
+		<English>Receive one free technology. No units: the city where they would arrive (TOKYO or SAN FRANCISCO) is no longer yours.</English>
+		<French>Receive one free technology. No units: the city where they would arrive (TOKYO or SAN FRANCISCO) is no longer yours.</French>
+		<German>Receive one free technology. No units: the city where they would arrive (TOKYO or SAN FRANCISCO) is no longer yours.</German>
+		<Italian>Receive one free technology. No units: the city where they would arrive (TOKYO or SAN FRANCISCO) is no longer yours.</Italian>
+		<Spanish>Receive one free technology. No units: the city where they would arrive (TOKYO or SAN FRANCISCO) is no longer yours.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MANILA_FREE_TECH</Tag>
+		<English>The Philippines are won: choose a free technology.</English>
+		<French>The Philippines are won: choose a free technology.</French>
+		<German>The Philippines are won: choose a free technology.</German>
+		<Italian>The Philippines are won: choose a free technology.</Italian>
+		<Spanish>The Philippines are won: choose a free technology.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_CONUS</Tag>

@@ -171,7 +171,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late December 1944 (turn 95)
 - **USA: USS Randolph and Bennington**: Two Essex-class carriers: Randolph with a Hellcat, Bennington with a Corsair, each with an Avenger and 2 Helldivers.
-- **Japan or USA: Return to the Philippines decided**: See "Turning Point Events". The holder of Manila chooses 4 infantry divisions or 3 submarines.
+- **Japan or USA: Return to the Philippines decided**: See "Turning Point Events". The holder of Manila gets one free technology and chooses 4 infantry divisions or 3 submarines.
 
 ## Events 1945: Ketsu-Go and August Storm
 
@@ -229,7 +229,7 @@ These events have no fixed date. They fire the moment their condition is met, on
 ### Quests
 - **Japan or USA: Midway (Late February to Late June 1942)**: Hold Midway in Late June 1942: a Light Carrier and a fighter.
 - **Japan, USA or Britain: Guadalcanal (Late July 1942 to Late January 1943)**: Hold GUADALCANAL in Late January 1943: an Airbase and two planes there, radar for every Catalina (Allies) or Jake (Japan), and safer convoys than the enemy's for as long as you keep the island.
-- **Japan or USA: Return to the Philippines (offered Late December 1943 to Early July 1944)**: Offered while Japan still holds Manila and Tokyo but does not hold at least one of Kwajalein, Saipan, Midway and Guadalcanal. Whoever holds Manila in Late December 1944 chooses 4 infantry divisions or 3 Submarine IIs (at Tokyo or San Francisco).
+- **Japan or USA: Return to the Philippines (offered Late December 1943 to Early July 1944)**: Offered while Japan still holds Manila and Tokyo but does not hold at least one of Kwajalein, Saipan, Midway and Guadalcanal. Whoever holds Manila in Late December 1944 gets one free technology and chooses 4 infantry divisions or 3 submarines, with 4 experience, at Tokyo or San Francisco: Japanese Infantry or American G.I. '41 ('43 with Assault Rifles, '45 with Mechanized Wave), Submarine I (Submarine II with Commerce Raiding). If the Allies retake Manila before or after that date, America gets the same choice once.
 
 ### Random events
 - **USA: Lend-Lease to China and the Soviet Union (from 1942, while a trade route exists; 3 requests a year each)**: The Soviet Union and China each ask once in every 4 months, on a random turn. If there is no trade route or no unit to send, the request comes as soon as there is, until the end of the year. The USA gives one of its own units, moved to the receiver's capital: China asks for an artillery unit or a fighter, the Soviet Union for a bomber (B-25 or Liberator class) or a land unit with 2 moves. The unit is taken from the continental USA first, else from anywhere. The USA may refuse; the receiver remembers the help or the refusal. An AI USA answers at random.
