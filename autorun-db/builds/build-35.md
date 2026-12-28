@@ -133,3 +133,21 @@ Tested: b4f878c (a US force for GUADALCANAL sails after 5 turns when loaded, els
 - BATAVIA and RANGOON T24 or T25, SINGAPORE surrender T27, Akyab back T26 or T27: 5 of 5.
 - Units lost on average: Japan 231, US 104, China 87, CW 66, Dutch 21 (before 238, 104, 87, 76, 23).
 - Mines: 8, 6, 7, 13, 7 missions by Japan. Allies laid none.
+
+## Guadalcanal test, batch 3, 27 Dec 2026: 5 games, random seeds, T22 to T51, DLL 928fa11
+Seeds 73558649, 789994481, 1692512765, 1444140578, 470461628. Logs in raw/build-35-2026-12-27-guadalcanal3-game-N-seed-S.
+Tested: 7c8713e (US mainland trains up to 4 troops for GUADALCANAL from T23 and flies them SAN FRANCISCO to PEARL HARBOR), 6c1d55f (guns aboard do not count as troops), 084723f and cd42940 (troops walk from the ships into an emptied city). Aim: about 60% for America.
+- Stability: 5 of 5 finished, 0 Python errors, no crash, no hang. Divine Wind: no line in any log.
+- GUADALCANAL quest: America won 4 of 5 (city taken T41, T44, T44, T44), before 2 of 5. In game 5 America took the city on T49, but Japan had already got the reward that turn. America held the city at the end in 5 of 5 (before 4 of 5).
+- The second US force formed T28, T34, T34, T34, T34 and sailed T36, T39, T39, T39, T43 (before T47, T44, T42, T44, T43) with 4, 4, 3, 3, 4 troops (MacArthur also in games 3 and 4) and 12, 12, 12, 9, 15 warships. All 5 sailed because they were fully loaded; before, all 5 sailed on the longest-wait rule.
+- Airlifts SAN FRANCISCO to PEARL HARBOR: 3, 5, 4, 4, 3, total 19, first on T27 or T28 in games 1 to 4 and T32 in game 5. Batch before: total 4, first on T38.
+- Troops "for GUADALCANAL" were ordered T24 to T26 in every game: 3, 3, 4, 4, 4.
+- Game 5 was late because its first Marine was flown to MIDWAY (T28) instead of PEARL HARBOR. The force had 3 of 4 troops on T39 and the fourth came by air on T42.
+- After the capture guns and tanks fly SAN FRANCISCO to GUADALCANAL: 8, 6, 6, 4, 1. The force goes on to KWAJALEIN (games 1, 3, 4) or SAIPAN (game 2).
+- MIDWAY: American all game in 5 of 5. T40 reward: America 4 (5, 4, 5, 3 Kido Butai carriers lost), Japan 1 (game 3, none lost). Before 3 to 2. Five games are too few to call this a change.
+- First US MIDWAY fleet sailed T25, T31, T31, T31, T28. In game 1 it sailed without carriers and had no ships left by T38.
+- Average victory cities Japan 12.2 (same), US 4 (3.8), CW 2.8 (3), China 1. PORT MORESBY fell T47 in game 5.
+- SINGAPORE surrendered T27 in 4 of 5 and was conquered T26 in game 1. BATAVIA T24, in game 3 by surrender T28. MANILA T24 to T28. RANGOON T24.
+- Units lost on average: Japan 254, US 104, China 90, CW 79, Dutch 21 (before 231, 104, 87, 66, 21).
+- Mines: 4, 8, 9, 7, 7 missions by Japan. Allies laid none.
+- If America wins too often: raise WW2_AI_US_FIRST_TROOPS_TURN (23) or lower WW2_AI_US_FIRST_TROOPS (4).
