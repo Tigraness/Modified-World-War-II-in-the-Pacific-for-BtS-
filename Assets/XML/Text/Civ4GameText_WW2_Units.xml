@@ -510,7 +510,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KO_HYOTEKI_STRATEGY</Tag>
-		<English>Japan only, at most 5; a Submarine carries one in place of a Spy. It attacks once, from that submarine or a city, and is always lost, striking a ship on an adjacent coast tile or enemy port, a battleship first. A warship keeps at least 25% health, but a lone transport or Merchant Ship can be sunk.</English>
+		<English>Japan only, at most 5; a Submarine carries one in place of a Spy. It attacks once, from that submarine or a city, and is always lost, striking a ship on an adjacent coast tile or enemy port, a battleship first. Its torpedoes do 40 to 75 damage: a warship keeps at least 25% health, but a lone transport or Merchant Ship can be sunk. A Destroyer sinks it 99 times in 100, unharmed.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREAN_LABORERS_PEDIA</Tag>

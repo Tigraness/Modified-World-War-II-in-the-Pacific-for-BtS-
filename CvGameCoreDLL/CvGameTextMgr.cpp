@@ -1792,7 +1792,17 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 				iWithdrawal += std::min(100, pAttacker->withdrawalProbability()) * (1000 - iCombatOdds);
 
-				if (iWithdrawal > 0 || pAttacker->ww2CombatLimitVs(pDefender) < GC.getMAX_HIT_POINTS())
+				// WW2 build 36: a midget never withdraws (it is always lost), so its odds are shown as the chance of a hit
+				if (pAttacker->isWW2KoHyoteki())
+				{
+					if (pAttacker->ww2CombatLimitVs(pDefender) < GC.getMAX_HIT_POINTS())
+					{
+						szTempBuffer.Format(L"%.1f", ((float)iCombatOdds) / 10.0f);
+						szString.append(NEWLINE);
+						szString.append(gDLL->getText("TXT_KEY_WW2_MIDGET_HIT_ODDS", szTempBuffer.GetCString(), GC.getDefineINT("WW2_MIDGET_HIT_DAMAGE_MIN"), GC.getDefineINT("WW2_MIDGET_HIT_DAMAGE_MAX")));
+					}
+				}
+				else if (iWithdrawal > 0 || pAttacker->ww2CombatLimitVs(pDefender) < GC.getMAX_HIT_POINTS())
 				{
 					if (iWithdrawal > 99900)
 					{
@@ -1812,7 +1822,13 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 
 				// WW2 build 29: the midget's last torpedo hit (CvUnit::resolveCombat)
-				if (pAttacker->isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA)
+				if (pAttacker->getWW2MidgetWinPercentVs(pDefender) >= 0)
+				{
+					// WW2 build 36: a destroyer sinks it before it can fire
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText("TXT_KEY_WW2_MIDGET_DESTROYER"));
+				}
+				else if (pAttacker->isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA)
 				{
 					int iWW2Torpedo = GC.getDefineINT("WW2_MIDGET_TORPEDO_DAMAGE");	// 0 when the define is missing
 					szString.append(NEWLINE);

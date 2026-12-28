@@ -858,6 +858,13 @@ WW2_JAPAN_PALEMBANG_DEFENDERS = 3
 # WWII in the Pacific+ (build 29): when a Ko-hyoteki midget submarine is sunk attacking a ship, its torpedoes still hit: the ship takes this much more damage, never past the midget's combat limit against it (75 for a warship).
 WW2_MIDGET_TORPEDO_DAMAGE = 25
 
+# WWII in the Pacific+ (build 36): when a Ko-hyoteki midget submarine gets through, its torpedoes do this much damage, rolled for each attack between MIN and MAX and added to what the ship already had, never past the combat limit (75 for a warship). It was always exactly 75.
+WW2_MIDGET_HIT_DAMAGE_MIN = 40
+WW2_MIDGET_HIT_DAMAGE_MAX = 75
+
+# WWII in the Pacific+ (build 36): the chance, in percent, that a Ko-hyoteki hits a destroyer. Otherwise the destroyer sinks it before it can fire and takes no damage.
+WW2_MIDGET_VS_DESTROYER_WIN_PERCENT = 1
+
 # WWII in the Pacific+ (build 29): war weariness. Stock Civ IV counts a battle on a nation's own land as nothing for that nation's weariness (it is scaled by the enemy's share of the tile's culture), so China fighting at home for years, or Japan defending its islands, felt no war at all (Tigran, Rehe in 1946: "savage casualties must have make people very war heavy"). A battle now counts at least this percent wherever it is fought. 0 = stock.
 WW2_WAR_WEARINESS_MIN_PERCENT = 50
 

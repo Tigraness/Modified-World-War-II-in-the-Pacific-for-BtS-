@@ -1265,6 +1265,13 @@ int CvUnitAI::AI_attackOdds(const CvPlot* pPlot, bool bPotentialEnemy) const
 		return 100;
 	}
 
+	// WW2 build 36: a midget against a destroyer has a fixed chance (CvUnit::resolveCombat)
+	const int iWW2MidgetWinPercent = getWW2MidgetWinPercentVs(pDefender);
+	if (iWW2MidgetWinPercent >= 0)
+	{
+		return std::max(1, std::min(iWW2MidgetWinPercent, 99));
+	}
+
 	iOurStrength = ((getDomainType() == DOMAIN_AIR) ? airCurrCombatStr(NULL) : currCombatStr(NULL, NULL));
 	iOurFirepower = ((getDomainType() == DOMAIN_AIR) ? iOurStrength : currFirepower(NULL, NULL));
 
@@ -25523,8 +25530,13 @@ static void ww2MidgetLog(const char* szWhat, const CvUnit* pUnit, const CvPlot* 
 // cruiser: in every logged autorun of builds 30-34 both AI midgets struck the heavy cruisers at 126,62 on turn 22 and
 // never Pearl Harbor itself. Such a ship now counts as 40 per point of strength (a Battleship I, 50: 2000, between a
 // Cruiser II, 1200, and a Battleship II, 2200). Cost: one lookup per ship looked at.
+// build 36: a destroyer is worth 0 (no target): it sinks the midget 99 times in 100.
 static int ww2MidgetShipValue(const CvUnit* pShip)
 {
+	if (pShip->isWW2Destroyer())
+	{
+		return 0;
+	}
 	int iCost = pShip->getUnitInfo().getProductionCost();
 	if (iCost <= 0)
 	{

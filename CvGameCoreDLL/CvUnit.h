@@ -484,6 +484,9 @@ public:
 	bool isWW2PlaneInSickBase(const CvPlot* pPlot) const;	// WW2 build 33: planes do not heal in a jungle Fort
 	void applyWW2LandingPenalty(const CvPlot* pLandingPlot);	// WW2 build 30: Gaius's landing rule
 	bool isWW2Battleship() const;	// WW2 build 29: any battleship class
+	bool isWW2Destroyer() const;	// WW2 build 36: any destroyer class
+	int getWW2MidgetWinPercentVs(const CvUnit* pDefender) const;	// WW2 build 36: fixed win chance of a midget against a destroyer, -1 = normal combat
+	void loseWW2MidgetAfterHit(CvUnit* pDefender, const CvPlot* pPlot);	// WW2 build 36: a midget is lost after its torpedoes hit
 	bool isWW2EscortedCargoShip() const;	// WW2 build 29: a cargo ship with a warship of its owner on its tile
 	int ww2CombatLimitVs(const CvUnit* pDefender) const;	// WW2 build 29: combat limit against this defender	// WW2 build 26: Ko-hyoteki midget submarine
 	bool isWW2FieldArtillery() const;	// WW2 build 28: land unit with range bombard (Artillery, Mobile Artillery)

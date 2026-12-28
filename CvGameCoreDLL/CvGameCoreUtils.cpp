@@ -1832,6 +1832,13 @@ int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender)
 	int iI4;
 	int iOdds = 0;
 
+	// WW2 build 36: a midget against a destroyer has a fixed chance (CvUnit::resolveCombat)
+	const int iWW2MidgetWinPercent = pAttacker->getWW2MidgetWinPercentVs(pDefender);
+	if (iWW2MidgetWinPercent >= 0)
+	{
+		return 10 * iWW2MidgetWinPercent;
+	}
+
 	// setup battle, calculate strengths and odds
 	//////
 

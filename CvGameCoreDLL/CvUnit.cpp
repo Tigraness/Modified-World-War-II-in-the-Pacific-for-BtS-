@@ -1942,6 +1942,14 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	const int iWW2HealthBefore = pDefender->currHitPoints();
 
 	getDefenderCombatValues(*pDefender, pPlot, iAttackerStrength, iAttackerFirepower, iDefenderOdds, iDefenderStrength, iAttackerDamage, iDefenderDamage, &cdDefenderDetails);
+	// WWII in the Pacific+ (Tigranes, build 36): a midget against a destroyer is settled by one roll, whatever the
+	// health of either: the destroyer wins every round, or (1 time in 100) the midget does.
+	const int iWW2MidgetWinPercent = getWW2MidgetWinPercentVs(pDefender);
+	if (iWW2MidgetWinPercent >= 0)
+	{
+		const bool bWW2MidgetWins = (GC.getGameINLINE().getSorenRandNum(100, "WW2 midget against destroyer") < iWW2MidgetWinPercent);
+		iDefenderOdds = bWW2MidgetWins ? 0 : GC.getDefineINT("COMBAT_DIE_SIDES");
+	}
 	int iAttackerKillOdds = iDefenderOdds * (100 - withdrawalProbability()) / 100;
 
 	if (isHuman() || pDefender->isHuman())
@@ -1967,7 +1975,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 		{
 			if (getCombatFirstStrikes() == 0)
 			{
-				if (getDamage() + iAttackerDamage >= maxHitPoints() && GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < withdrawalProbability())
+				// build 36: a midget never withdraws
+				if (!isWW2KoHyoteki() && getDamage() + iAttackerDamage >= maxHitPoints() && GC.getGameINLINE().getSorenRandNum(100, "Withdrawal") < withdrawalProbability())
 				{
 					flankingStrikeCombat(pPlot, iAttackerStrength, iAttackerFirepower, iAttackerKillOdds, iDefenderDamage, pDefender);
 
@@ -2003,7 +2012,18 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				if (std::min(GC.getMAX_HIT_POINTS(), pDefender->getDamage() + iDefenderDamage) > ww2CombatLimitVs(pDefender))
 				{
 					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
-					pDefender->setDamage(ww2CombatLimitVs(pDefender), getOwnerINLINE());
+					int iWW2FinalDamage = ww2CombatLimitVs(pDefender);
+					if (isWW2KoHyoteki())
+					{
+						// WWII in the Pacific+ (Tigranes, build 36): every midget that got through left its target at exactly
+						// the combat limit (25% health). Its torpedoes now do WW2_MIDGET_HIT_DAMAGE_MIN to _MAX damage, rolled
+						// for each attack and added to what the ship had before the fight, never past the limit.
+						const int iWW2Min = std::max(0, getWW2Define("WW2_MIDGET_HIT_DAMAGE_MIN", 40));
+						const int iWW2Max = std::max(iWW2Min, getWW2Define("WW2_MIDGET_HIT_DAMAGE_MAX", 75));
+						const int iWW2DamageBefore = pDefender->maxHitPoints() - iWW2HealthBefore;
+						iWW2FinalDamage = std::min(iWW2FinalDamage, iWW2DamageBefore + iWW2Min + GC.getGameINLINE().getSorenRandNum(iWW2Max - iWW2Min + 1, "WW2 midget torpedo hit"));
+					}
+					pDefender->setDamage(iWW2FinalDamage, getOwnerINLINE());
 					break;
 				}
 
@@ -2046,7 +2066,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				// WWII in the Pacific+ (Tigranes, build 29): a Ko-hyoteki that is sunk has already fired its torpedoes:
 				// the ship takes WW2_MIDGET_TORPEDO_DAMAGE more, never past the midget's combat limit against it (75
 				// for a warship) and never sinking it here. The rounds of the fight, and so the odds, are unchanged.
-				if (isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA)
+				// Build 36: a destroyer sinks it before it can fire, so it takes nothing.
+				if (isWW2KoHyoteki() && pDefender->getDomainType() == DOMAIN_SEA && iWW2MidgetWinPercent < 0)
 				{
 					int iWW2Cap = std::min(ww2CombatLimitVs(pDefender), GC.getMAX_HIT_POINTS() - 1);
 					if (pDefender->getDamage() < iWW2Cap)
@@ -2072,6 +2093,15 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 
 			break;
 		}
+	}
+	// build 36: WW2_Midget.log, how every midget attack ended
+	if (isWW2KoHyoteki())
+	{
+		CvString szWW2Midget;
+		szWW2Midget.Format("turn %d midget result: %S against %S of %S at %d,%d: ship health %d -> %d, %s\n", GC.getGameINLINE().getGameTurn(),
+			getName().GetCString(), pDefender->getName().GetCString(), GET_PLAYER(pDefender->getOwnerINLINE()).getName(), pPlot->getX_INLINE(), pPlot->getY_INLINE(),
+			iWW2HealthBefore, pDefender->currHitPoints(), isDead() ? "midget sunk in the attack" : (pDefender->isDead() ? "ship sunk" : "torpedoes hit"));
+		gDLL->logMsg("WW2_Midget.log", szWW2Midget);
 	}
 	// build 30: WW2_Fukkaku.log, a Fukkaku Garrison defending (attacker, its win odds, result, health before and after)
 	if (bWW2FukkakuDefends)
@@ -2434,6 +2464,12 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// This is is put before the plot advancement, the unit will always try to walk back
 			// to the square that they came from, before advancing.
+			getGroup()->clearMissionQueue();
+		}
+		else if (isWW2KoHyoteki())
+		{
+			// build 36: its torpedoes hit and the ship still floats; the midget is lost all the same
+			loseWW2MidgetAfterHit(pDefender, pPlot);
 			getGroup()->clearMissionQueue();
 		}
 		else
@@ -9948,6 +9984,37 @@ bool CvUnit::isWW2Battleship() const
 {
 	const int iClass = getUnitClassType();
 	return (getDomainType() == DOMAIN_SEA && iClass >= 0 && strncmp(GC.getUnitClassInfo((UnitClassTypes)iClass).getType(), "UNITCLASS_BATTLESHIP", 20) == 0);
+}
+
+bool CvUnit::isWW2Destroyer() const
+{
+	const int iClass = getUnitClassType();
+	return (getDomainType() == DOMAIN_SEA && iClass >= 0 && strncmp(GC.getUnitClassInfo((UnitClassTypes)iClass).getType(), "UNITCLASS_DESTROYER", 19) == 0);
+}
+
+// WWII in the Pacific+ (Tigranes, build 36): "they also should loose against destroyers like 99 times out of 100".
+// Strength cannot give that at every health (a half-dead destroyer needs two hits), so the chance is fixed:
+// WW2_MIDGET_VS_DESTROYER_WIN_PERCENT. Used by resolveCombat, getCombatOdds and AI_attackOdds, so the odds shown are
+// the odds played. -1: not a midget against a destroyer, normal combat.
+int CvUnit::getWW2MidgetWinPercentVs(const CvUnit* pDefender) const
+{
+	if (pDefender == NULL || !isWW2KoHyoteki() || !pDefender->isWW2Destroyer())
+	{
+		return -1;
+	}
+	return std::max(0, std::min(100, getWW2Define("WW2_MIDGET_VS_DESTROYER_WIN_PERCENT", 1)));
+}
+
+// WWII in the Pacific+ (Tigranes, build 36): a midget that got through used to end in the "withdrew" branch of
+// updateCombat, which never looked at bSuicide, so it lived to attack again. It is now lost there too.
+void CvUnit::loseWW2MidgetAfterHit(CvUnit* pDefender, const CvPlot* pPlot)
+{
+	const int iHealth = (100 * pDefender->currHitPoints()) / std::max(1, pDefender->maxHitPoints());
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_MIDGET_HIT_YOU", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), iHealth);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	szBuffer = gDLL->getText("TXT_KEY_WW2_MIDGET_HIT_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), iHealth);
+	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	kill(true);
 }
 
 // true when a warship (a ship that can fight and is not a cargo ship) of the same owner shares the tile
@@ -18150,6 +18217,12 @@ void CvUnit::updateStackCombat(bool bQuick)
 
 			// This is is put before the plot advancement, the unit will always try to walk back
 			// to the square that they came from, before advancing.
+			getGroup()->clearMissionQueue();
+		}
+		else if (isWW2KoHyoteki())
+		{
+			// build 36: its torpedoes hit and the ship still floats; the midget is lost all the same
+			loseWW2MidgetAfterHit(pDefender, pPlot);
 			getGroup()->clearMissionQueue();
 		}
 		else

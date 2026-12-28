@@ -1537,6 +1537,39 @@
 		<Italian>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan and Dutch, British, Australian and American troops go into captivity, while a few KNIL bands withdraw into the jungle of central Java to fight on.</Italian>
 		<Spanish>The Netherlands East Indies army surrenders at Kalijati. Java falls to Japan and Dutch, British, Australian and American troops go into captivity, while a few KNIL bands withdraw into the jungle of central Java to fight on.</Spanish>
 	</TEXT>
+	<!-- WWII in the Pacific+ (build 36): midget submarines are always lost, roll their damage and fail against destroyers -->
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_HIT_ODDS</Tag>
+		<English>Torpedo Hit Odds: %s1%% (%d2 to %d3 damage). The midget is lost either way.</English>
+		<French>Torpedo Hit Odds: %s1%% (%d2 to %d3 damage). The midget is lost either way.</French>
+		<German>Torpedo Hit Odds: %s1%% (%d2 to %d3 damage). The midget is lost either way.</German>
+		<Italian>Torpedo Hit Odds: %s1%% (%d2 to %d3 damage). The midget is lost either way.</Italian>
+		<Spanish>Torpedo Hit Odds: %s1%% (%d2 to %d3 damage). The midget is lost either way.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_DESTROYER</Tag>
+		<English>A destroyer sinks the midget before it can fire</English>
+		<French>A destroyer sinks the midget before it can fire</French>
+		<German>A destroyer sinks the midget before it can fire</German>
+		<Italian>A destroyer sinks the midget before it can fire</Italian>
+		<Spanish>A destroyer sinks the midget before it can fire</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_HIT_YOU</Tag>
+		<English>The torpedoes of your %s1_UnitName hit a %s2_EnUName, now at %d3%% health! The midget and its crew are lost.</English>
+		<French>The torpedoes of your %s1_UnitName hit a %s2_EnUName, now at %d3%% health! The midget and its crew are lost.</French>
+		<German>The torpedoes of your %s1_UnitName hit a %s2_EnUName, now at %d3%% health! The midget and its crew are lost.</German>
+		<Italian>The torpedoes of your %s1_UnitName hit a %s2_EnUName, now at %d3%% health! The midget and its crew are lost.</Italian>
+		<Spanish>The torpedoes of your %s1_UnitName hit a %s2_EnUName, now at %d3%% health! The midget and its crew are lost.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_HIT_ENEMY</Tag>
+		<English>The torpedoes of a %s1_EnUName hit your %s2_UnitName, now at %d3%% health! The midget and its crew are lost.</English>
+		<French>The torpedoes of a %s1_EnUName hit your %s2_UnitName, now at %d3%% health! The midget and its crew are lost.</French>
+		<German>The torpedoes of a %s1_EnUName hit your %s2_UnitName, now at %d3%% health! The midget and its crew are lost.</German>
+		<Italian>The torpedoes of a %s1_EnUName hit your %s2_UnitName, now at %d3%% health! The midget and its crew are lost.</Italian>
+		<Spanish>The torpedoes of a %s1_EnUName hit your %s2_UnitName, now at %d3%% health! The midget and its crew are lost.</Spanish>
+	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MIDGET_TORPEDO_ODDS</Tag>
 		<English>If the midget is sunk, its torpedoes still do %d1 more damage (never past %d2%%)</English>
