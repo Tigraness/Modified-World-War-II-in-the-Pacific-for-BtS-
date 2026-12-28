@@ -1218,6 +1218,30 @@ void doWW2MacArthurManila(CvCity* pCity, PlayerTypes eOldOwner)
 		ww2MacArthurTellAll(gDLL->getText("TXT_KEY_WW2_MANILA_LIBERATED"), "AS2D_POSITIVE_DINK", iX, iY, false);
 	}
 	EventTriggerTypes eDone = (EventTriggerTypes)GC.getInfoTypeForString("EVENTTRIGGER_RETURN_TO_PHILIPPINES_DONE", true);
+	// build 35: the reward choice is a global event, so when Japan won it on turn 95 every player was marked as having had it
+	// (CvPlayer::setTriggerFired and setEventOccured copy a global one to all), and a later retake gave America nothing
+	// (autoruns of 25 to 27 Dec 2026: Manila retaken on turns 98 to 110, no reward). If the choice that was made belongs
+	// to someone else, America's copy is cleared first. <WW2_MAC_RETURNED> above keeps this to one reward for America.
+	if (eDone != NO_EVENTTRIGGER && GET_PLAYER(eUS).isTriggerFired(eDone))
+	{
+		bool bOthers = false;
+		const char* aszDone[2] = { "EVENT_RETURN_TO_PHILIPPINES_DONE_1", "EVENT_RETURN_TO_PHILIPPINES_DONE_2" };
+		for (int i = 0; i < 2; i++)
+		{
+			EventTypes eEvent = (EventTypes)GC.getInfoTypeForString(aszDone[i], true);
+			const EventTriggeredData* pData = (eEvent != NO_EVENT) ? GET_PLAYER(eUS).getEventOccured(eEvent) : NULL;
+			if (pData != NULL && pData->m_ePlayer != eUS)
+			{
+				GET_PLAYER(eUS).resetEventOccured(eEvent, false);
+				bOthers = true;
+			}
+		}
+		if (bOthers)
+		{
+			GET_PLAYER(eUS).resetTriggerFired(eDone);
+			logWW2MacArthur(CvString::format("Philippines reward was won by another player before; America's copy cleared for its own choice"));
+		}
+	}
 	if (eDone != NO_EVENTTRIGGER && !GET_PLAYER(eUS).isTriggerFired(eDone))
 	{
 		GET_PLAYER(eUS).trigger(eDone);
