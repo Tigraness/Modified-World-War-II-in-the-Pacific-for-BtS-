@@ -1,0 +1,68 @@
+[183086.609] turn 23 wrong-domain AI fixed: 11th Fighter Squadron (P-36 Hawk) (attack -> defense air, id 1531906) of Franklin Roosevelt at 133,116, group of 1
+[183086.828] turn 23 wrong-domain AI fixed: 30th Bombardment Group (B-25 Mitchell) (attack -> attack air, id 1490978) of Franklin Roosevelt at 125,63, group of 1
+[183108.500] turn 24 wrong-domain AI fixed: USS Yorktown (Yorktown-class Carrier) (attack -> carrier sea, id 1613837) of Franklin Roosevelt at 163,73, group of 1
+[183109.281] turn 24 wrong-domain AI fixed: TBD Devastator (attack -> carrier air, id 1630209) of Franklin Roosevelt at 139,73, group of 1
+[183109.531] turn 24 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 1638431) of Franklin Roosevelt at 139,73, group of 1
+[183109.797] turn 24 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 1646622) of Franklin Roosevelt at 139,73, group of 1
+[183110.047] turn 24 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 1622025) of Franklin Roosevelt at 139,73, group of 1
+[183110.297] turn 24 wrong-domain AI fixed: 3rd Light Bombardment Group (B-25 Mitchell) (attack -> attack air, id 1695927) of Franklin Roosevelt at 158,80, group of 1
+[183110.547] turn 24 wrong-domain AI fixed: 49th Fighter Group (P-40 Warhawk) (attack -> defense air, id 1687734) of Franklin Roosevelt at 158,80, group of 1
+[183111.250] turn 24 wrong-domain AI fixed: USS New Mexico (Pennsylvania-class Battleship) (attack -> attack sea, id 1589336) of Franklin Roosevelt at 163,73, group of 1
+[183111.406] turn 24 wrong-domain AI fixed: USS Mississippi (Pennsylvania-class Battleship) (attack -> attack sea, id 1597527) of Franklin Roosevelt at 163,73, group of 1
+[183111.594] turn 24 wrong-domain AI fixed: USS Idaho (Pennsylvania-class Battleship) (attack -> attack sea, id 1605681) of Franklin Roosevelt at 163,73, group of 1
+[183111.844] turn 24 wrong-domain AI fixed: USS Atlanta (Cruiser I) (attack -> attack sea, id 1654813) of Franklin Roosevelt at 163,73, group of 1
+[183112.344] turn 24 wrong-domain AI fixed: 3rd Destroyer Division (Destroyer I) (attack -> reserve sea, id 1663009) of Franklin Roosevelt at 163,73, group of 1
+[183116.234] turn 24 wrong-domain AI fixed: Submarine I (attack -> reserve sea, id 1679541) of Franklin Roosevelt at 163,73, group of 1
+[183116.344] turn 24 wrong-domain AI fixed: Transport (attack -> assault sea, id 1671348) of Franklin Roosevelt at 163,73, group of 1
+[183136.844] turn 25 wrong-domain AI fixed: HMS Indomitable (Illustrious-class Carrier) (attack -> carrier sea, id 1204279) of Winston Churchill at 11,47, group of 1
+[183137.156] turn 25 wrong-domain AI fixed: Fairey Swordfish (attack -> carrier air, id 1220705) of Winston Churchill at 2,42, group of 1
+[183137.422] turn 25 wrong-domain AI fixed: Fairey Fulmar (attack -> defense air, id 1212470) of Winston Churchill at 2,42, group of 1
+[183138.219] turn 25 wrong-domain AI fixed: Submarine I (attack -> reserve sea, id 1245282) of Winston Churchill at 11,47, group of 1
+[183138.500] turn 25 wrong-domain AI fixed: HMS Hermes (Light Carrier) (attack -> carrier sea, id 1228911) of Winston Churchill at 11,47, group of 1
+[183153.313] turn 26 wrong-domain AI fixed: HMS Newcastle (Cruiser I) (attack -> attack sea, id 1294455) of Winston Churchill at 11,47, group of 1
+[183153.500] turn 26 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 1310813) of Winston Churchill at 11,47, group of 1
+[183163.094] turn 27 wrong-domain AI fixed: 43rd Bombardment Group (B-17 Flying Fortress) (attack -> attack air, id 1826905) of Franklin Roosevelt at 158,80, group of 1
+[183164.313] turn 27 wrong-domain AI fixed: 8th Fighter Group (P-40 Warhawk) (attack -> defense air, id 1818625) of Franklin Roosevelt at 158,80, group of 1
+[183187.984] turn 29 wrong-domain AI fixed: HMS Caradoc (Cruiser I) (attack -> attack sea, id 1417328) of Winston Churchill at 11,47, group of 1
+[183188.063] turn 29 wrong-domain AI fixed: HMS Gambia (Cruiser I) (attack -> attack sea, id 1425498) of Winston Churchill at 11,47, group of 1
+[183188.328] turn 29 wrong-domain AI fixed: HMS Dorsetshire (Cruiser I) (attack -> attack sea, id 1433667) of Winston Churchill at 11,47, group of 1
+[183188.594] turn 29 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 1441858) of Winston Churchill at 11,47, group of 1
+[183198.375] turn 30 wrong-domain AI fixed: HMS Resolution (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1491026) of Winston Churchill at 11,47, group of 1
+[183198.453] turn 30 wrong-domain AI fixed: HMS Ramilles (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1499152) of Winston Churchill at 11,47, group of 1
+[183198.703] turn 30 wrong-domain AI fixed: HMS Royal Sovereign (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1507416) of Winston Churchill at 11,47, group of 1
+[183198.953] turn 30 wrong-domain AI fixed: HMS Valiant (Queen Elizabeth-class Battleship) (attack -> attack sea, id 1515569) of Winston Churchill at 11,47, group of 1
+[183199.219] turn 30 wrong-domain AI fixed: HMS Devonshire (Cruiser I) (attack -> attack sea, id 1474621) of Winston Churchill at 11,47, group of 1
+[183217.500] turn 32 wrong-domain AI fixed: HMS Illustrious (Illustrious-class Carrier) (attack -> carrier sea, id 1572921) of Winston Churchill at 11,47, group of 1
+[183217.641] turn 32 wrong-domain AI fixed: HMS Hermione (Cruiser I) (attack -> attack sea, id 1564761) of Winston Churchill at 11,47, group of 1
+[183217.875] turn 32 wrong-domain AI fixed: Fairey Swordfish (attack -> carrier air, id 1589318) of Winston Churchill at 2,42, group of 1
+[183218.141] turn 32 wrong-domain AI fixed: Fairey Fulmar (attack -> defense air, id 1581127) of Winston Churchill at 2,42, group of 1
+[183232.234] turn 34 wrong-domain AI fixed: USS Wasp (Yorktown-class Carrier) (attack -> carrier sea, id 1949859) of Franklin Roosevelt at 163,73, group of 1
+[183232.641] turn 34 wrong-domain AI fixed: USS North Carolina (South Dakota-class Battleship) (attack -> attack sea, id 1941660) of Franklin Roosevelt at 163,73, group of 1
+[183232.703] turn 34 wrong-domain AI fixed: TBF Avenger (attack -> carrier air, id 1966109) of Franklin Roosevelt at 139,73, group of 1
+[183232.984] turn 34 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 1974445) of Franklin Roosevelt at 139,73, group of 1
+[183233.234] turn 34 wrong-domain AI fixed: SBD Dauntless (attack -> carrier air, id 1982610) of Franklin Roosevelt at 139,73, group of 1
+[183233.500] turn 34 wrong-domain AI fixed: F4F Wildcat (attack -> defense air, id 1958035) of Franklin Roosevelt at 139,73, group of 1
+[183233.828] turn 34 wrong-domain AI fixed: USS San Diego (Cruiser I) (attack -> attack sea, id 1990744) of Franklin Roosevelt at 163,73, group of 1
+[183234.109] turn 34 wrong-domain AI fixed: USS San Juan (Cruiser I) (attack -> attack sea, id 1998935) of Franklin Roosevelt at 163,73, group of 1
+[183234.359] turn 34 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 2007046) of Franklin Roosevelt at 163,73, group of 1
+[183234.844] turn 34 wrong-domain AI fixed: Transport (attack -> assault sea, id 2015237) of Franklin Roosevelt at 163,73, group of 1
+[183267.938] turn 38 wrong-domain AI fixed: IJN Hiyo (Light Carrier) (attack -> carrier sea, id 5611840) of Hirohito at 56,76, group of 1
+[183289.188] turn 40 wrong-domain AI fixed: USS Washington (South Dakota-class Battleship) (attack -> attack sea, id 2154587) of Franklin Roosevelt at 163,73, group of 1
+[183289.500] turn 40 wrong-domain AI fixed: USS South Dakota (South Dakota-class Battleship) (attack -> attack sea, id 2162720) of Franklin Roosevelt at 163,73, group of 1
+[183289.750] turn 40 wrong-domain AI fixed: USS Juneau (Cruiser I) (attack -> attack sea, id 2170949) of Franklin Roosevelt at 163,73, group of 1
+[183293.188] turn 41 wrong-domain AI fixed: Light Carrier (attack -> carrier sea, id 5906857) of Hirohito at 66,78, group of 1
+[183293.438] turn 41 wrong-domain AI fixed: A6M2 Zero (attack -> defense air, id 5914843) of Hirohito at 66,78, group of 1
+[183305.703] turn 42 wrong-domain AI fixed: USS Indiana (South Dakota-class Battleship) (attack -> attack sea, id 2195508) of Franklin Roosevelt at 163,73, group of 1
+[183305.984] turn 42 wrong-domain AI fixed: USS Columbia (Cruiser I) (attack -> attack sea, id 2203699) of Franklin Roosevelt at 163,73, group of 1
+[183306.469] turn 42 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 2212000) of Franklin Roosevelt at 163,73, group of 1
+[183360.438] turn 49 wrong-domain AI fixed: HMS Victorious (Illustrious-class Carrier) (attack -> carrier sea, id 2302012) of Winston Churchill at 11,47, group of 1
+[183360.625] turn 49 wrong-domain AI fixed: HMS Renown (Queen Elizabeth-class Battleship) (attack -> attack sea, id 2293766) of Winston Churchill at 11,47, group of 1
+[183360.859] turn 49 wrong-domain AI fixed: Fairey Swordfish (attack -> carrier air, id 2318465) of Winston Churchill at 2,42, group of 1
+[183361.156] turn 49 wrong-domain AI fixed: Supermarine Seafire (attack -> defense air, id 2310210) of Winston Churchill at 2,42, group of 1
+[183361.891] turn 49 wrong-domain AI fixed: Destroyer I (attack -> reserve sea, id 2326701) of Winston Churchill at 11,47, group of 1
+[183371.844] turn 50 wrong-domain AI fixed: USS Massachusetts (South Dakota-class Battleship) (attack -> attack sea, id 2441236) of Franklin Roosevelt at 163,73, group of 1
+[183372.125] turn 50 wrong-domain AI fixed: USS Wichita (Cruiser I) (attack -> attack sea, id 2449427) of Franklin Roosevelt at 163,73, group of 1
+[183372.641] turn 50 wrong-domain AI fixed: USS Cleveland (Cruiser I) (attack -> attack sea, id 2457618) of Franklin Roosevelt at 163,73, group of 1
+[183372.984] turn 50 wrong-domain AI fixed: USS Montpelier (Cruiser I) (attack -> attack sea, id 2465809) of Franklin Roosevelt at 163,73, group of 1
+[183373.250] turn 50 wrong-domain AI fixed: USS Denver (Cruiser I) (attack -> attack sea, id 2473999) of Franklin Roosevelt at 163,73, group of 1
+[183373.516] turn 50 wrong-domain AI fixed: USS Santa Fe (Cruiser I) (attack -> attack sea, id 2482279) of Franklin Roosevelt at 163,73, group of 1
