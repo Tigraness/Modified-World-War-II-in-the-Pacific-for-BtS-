@@ -2484,6 +2484,49 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "Our laboratories buildings are military objects and
+	// need to grant suitable planes free firebomb and biohazard when tech becomes available"): a plane made in a city with
+	// a Laboratory gets each red promotion it could ever take, for free and without Combat II: Biohazard for Japanese
+	// level bombers, Firebombing for the American B-29, each only once its own tech (TechPrereq) is known. Cost: two
+	// checks per new plane.
+	if (pUnit->getDomainType() == DOMAIN_AIR)
+	{
+		static int iWW2Lab = -2;
+		static int aiWW2LabPromotions[2] = { -2, -2 };
+		if (iWW2Lab == -2)
+		{
+			iWW2Lab = GC.getInfoTypeForString("BUILDING_LABORATORY", true);
+			aiWW2LabPromotions[0] = GC.getInfoTypeForString("PROMOTION_BIOHAZARD", true);
+			aiWW2LabPromotions[1] = GC.getInfoTypeForString("PROMOTION_FIREBOMBING", true);
+		}
+		static const char* aszWW2LabCivs[2] = { "CIVILIZATION_JAPAN", "CIVILIZATION_AMERICA" };
+		if (iWW2Lab >= 0 && getNumBuilding((BuildingTypes)iWW2Lab) > 0)
+		{
+			for (int iP = 0; iP < 2; iP++)
+			{
+				const PromotionTypes eLabPromotion = (PromotionTypes)aiWW2LabPromotions[iP];
+				if (eLabPromotion < 0 || pUnit->isHasPromotion(eLabPromotion))
+				{
+					continue;
+				}
+				if (GET_PLAYER(getOwnerINLINE()).getCivilizationType() != (CivilizationTypes)GC.getInfoTypeForString(aszWW2LabCivs[iP]))
+				{
+					continue;
+				}
+				if (!isWW2NationalPromotionValid(eLabPromotion, pUnit->getUnitType()))
+				{
+					continue;
+				}
+				const TechTypes eLabTech = (TechTypes)GC.getPromotionInfo(eLabPromotion).getTechPrereq();
+				if (eLabTech != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eLabTech))
+				{
+					continue;
+				}
+				pUnit->setHasPromotion(eLabPromotion, true);
+			}
+		}
+	}
+
 	pUnit->testPromotionReady();
 }
 
