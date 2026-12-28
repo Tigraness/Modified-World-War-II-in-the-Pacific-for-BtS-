@@ -708,6 +708,11 @@ public:
 
 	int getFreeBonus(BonusTypes eIndex) const;																		// Exposed to Python
 	void changeFreeBonus(BonusTypes eIndex, int iChange);																		// Exposed to Python
+	// WWII in the Pacific+ (Tigranes, build 35): the Synthetic Oil Plant's Oil reaches only its own landmass
+	static bool isWW2LandmassBonusBuilding(BuildingTypes eBuilding);
+	static BonusTypes getWW2LandmassBonusType();	// the bonus that building gives (Oil)
+	int getWW2LandmassFreeBonus(BonusTypes eIndex) const;	// the part of getFreeBonus that stays on this landmass
+	void changeWW2LandmassFreeBonus(BonusTypes eIndex, int iChange);
 
 	int getNumBonuses(BonusTypes eIndex) const;																		// Exposed to Python
 	bool hasBonus(BonusTypes eIndex) const;															// Exposed to Python
@@ -993,6 +998,7 @@ protected:
 	int m_iHurryAngerTimer;
 	int m_iWW2TurnsCutOff;
 	int m_iWW2PowRushTurn;
+	int m_iWW2LandmassFreeBonus;	// build 35: Oil from a Synthetic Oil Plant here, for this landmass only
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;
 	int m_iHappinessTimer;
@@ -1150,6 +1156,7 @@ protected:
 	void doGreatPeople();
 	void doMeltdown();
 	void doWW2Supply();
+	void doWW2LandmassBonusUpgrade();	// build 35: turns the plant of an older save into the landmass kind
 	bool doCheckProduction();
 
 	int getExtraProductionDifference(int iExtra, UnitTypes eUnit) const;

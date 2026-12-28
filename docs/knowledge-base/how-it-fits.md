@@ -21,7 +21,7 @@ Short on purpose. Numbers are in `data/`, full rules in "Complete List of New Fe
 - Since build 30 planes upgrade along their lines, each nation into its own next model.
 
 ## Oil, Uranium and the bomb
-Synthetic Oil Plant (Commerce Raiding, 4 Factories) gives 1 Oil. Uranium does nothing alone: the Nuclear Reactor
+Synthetic Oil Plant (Commerce Raiding, 4 Factories) gives 1 Oil, only to cities on its own landmass (build 35). Uranium does nothing alone: the Nuclear Reactor
 (Experimental Nuclear Reactor, 4 Laboratories) turns it into Nuclear Fuel. The Atomic Bomb Test (Nuclear Bomb Design)
 gives the team The Atomic Bomb tech. Bombs are built only in the city with the Atomic Research Complex.
 

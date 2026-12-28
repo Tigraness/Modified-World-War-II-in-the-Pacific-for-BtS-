@@ -3261,13 +3261,15 @@ bool CvPlayerAI::AI_isFinancialTrouble() const
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 18): Synthetic Oil Plant first                         */
 /* An AI whose capital has no Oil puts the Synthetic Oil Plant (a national wonder that gives    */
-/* one Oil) at the front of one city's queue on the first turn it can be built. The city is     */
-/* the one with the most hammers that has no enemy nearby, doubled if it shares the capital's   */
-/* trade network (that is where the Oil is needed). The city's current build stays in the      */
-/* queue behind it and keeps its hammers.                                                       */
-/* Cost: a few checks per AI per turn; the one pass over the cities runs only on turns when     */
-/* the AI has no Oil, has none started and can build the plant somewhere. No loops that can    */
-/* run long.                                                                                    */
+/* one Oil) at the front of one city's queue on the first turn it can be built. The city's     */
+/* current build stays in the queue behind it and keeps its hammers.                            */
+/* Build 35: the Oil reaches only the plant's landmass, so the landmass is chosen first: the    */
+/* one where the cities without Oil, linked to the plant's city, make the most hammers. A city  */
+/* counts twice with an Aircraft Plant and once more with a Drydock or Shipyard: planes and     */
+/* ships are what needs the Oil. On that landmass the city with the most hammers and no enemy   */
+/* nearby builds it.                                                                            */
+/* Cost: a few checks per AI per turn; the passes over the cities run only on turns when the    */
+/* AI has no Oil, has none started and can build the plant somewhere (cities x cities, tiny).   */
 /************************************************************************************************/
 void CvPlayerAI::AI_ww2SyntheticFuel()
 {
@@ -3310,7 +3312,16 @@ void CvPlayerAI::AI_ww2SyntheticFuel()
 		return;
 	}
 
-	CvPlotGroup* pCapitalGroup = pCapital->plot()->getOwnerPlotGroup();
+	static BuildingClassTypes aeUsers[3] = {NO_BUILDINGCLASS, NO_BUILDINGCLASS, NO_BUILDINGCLASS};
+	static bool bUsersLookedUp = false;
+	if (!bUsersLookedUp)
+	{
+		aeUsers[0] = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_INDUSTRIAL_PARK", true);	// Aircraft Plant
+		aeUsers[1] = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_DRYDOCK", true);
+		aeUsers[2] = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_DOCKYARD", true);	// Shipyard
+		bUsersLookedUp = true;
+	}
+
 	CvCity* pBestCity = NULL;
 	int iBestValue = 0;
 	int iLoop;
@@ -3326,11 +3337,37 @@ void CvPlayerAI::AI_ww2SyntheticFuel()
 			continue;
 		}
 
-		int iValue = 1 + pLoopCity->getYieldRate(YIELD_PRODUCTION);
-		if (pCapitalGroup != NULL && pLoopCity->plot()->getOwnerPlotGroup() == pCapitalGroup)
+		// what the Oil would feed: this landmass's cities on the same trade network that have none
+		CvPlotGroup* pGroup = pLoopCity->plot()->getOwnerPlotGroup();
+		int iLandmass = 0;
+		int iLoop2;
+		for (CvCity* pUser = firstCity(&iLoop2); pUser != NULL; pUser = nextCity(&iLoop2))
 		{
-			iValue *= 2;
+			if (pUser->getArea() != pLoopCity->getArea() || pUser->hasBonus(eOil))
+			{
+				continue;
+			}
+			if (pUser != pLoopCity && (pGroup == NULL || pUser->plot()->getOwnerPlotGroup() != pGroup))
+			{
+				continue;
+			}
+
+			int aiHas[3];
+			for (int iI = 0; iI < 3; iI++)
+			{
+				BuildingTypes eUser = (aeUsers[iI] == NO_BUILDINGCLASS) ? NO_BUILDING : (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(aeUsers[iI]);
+				aiHas[iI] = (eUser != NO_BUILDING && pUser->getNumBuilding(eUser) > 0) ? 1 : 0;
+			}
+			iLandmass += pUser->getYieldRate(YIELD_PRODUCTION) * (1 + aiHas[0] + std::max(aiHas[1], aiHas[2]));
 		}
+
+		if (iLandmass <= 0)
+		{
+			continue;
+		}
+
+		// the landmass decides; the city's own hammers only choose among the cities on it
+		int iValue = iLandmass * 1000 + std::min(999, pLoopCity->getYieldRate(YIELD_PRODUCTION));
 
 		if (iValue > iBestValue)
 		{

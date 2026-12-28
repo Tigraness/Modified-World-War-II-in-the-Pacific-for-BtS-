@@ -2950,4 +2950,12 @@
 		<Italian>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</Italian>
 		<Spanish>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BUILDING_LANDMASS_BONUS</Tag>
+		<English>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</English>
+		<French>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</French>
+		<German>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</German>
+		<Italian>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</Italian>
+		<Spanish>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</Spanish>
+	</TEXT>
 </Civ4GameText>

@@ -1056,7 +1056,8 @@ int CvPlot::getPlotGroupConnectedBonus(PlayerTypes ePlayer, BonusTypes eBonus) c
 
 	if (pPlotGroup != NULL)
 	{
-		return pPlotGroup->getNumBonuses(eBonus);
+		// build 35: plus a Synthetic Oil Plant's Oil on this landmass (railroads need Coal or Oil)
+		return pPlotGroup->getNumBonuses(eBonus) + pPlotGroup->getWW2LandmassBonuses(eBonus, getArea(), NULL);
 	}
 	else
 	{
@@ -1119,7 +1120,10 @@ void CvPlot::updatePlotGroupBonus(bool bAdd)
 			{
 				if (!GET_TEAM(getTeam()).isBonusObsolete((BonusTypes)iI))
 				{
-					pPlotGroup->changeNumBonuses(((BonusTypes)iI), (pPlotCity->getFreeBonus((BonusTypes)iI) * ((bAdd) ? 1 : -1)));
+					// WWII in the Pacific+ (Tigranes, build 35): the Synthetic Oil Plant's Oil goes to its own landmass, not to the pool
+					int iWW2Landmass = pPlotCity->getWW2LandmassFreeBonus((BonusTypes)iI);
+					pPlotGroup->changeNumBonuses(((BonusTypes)iI), ((pPlotCity->getFreeBonus((BonusTypes)iI) - iWW2Landmass) * ((bAdd) ? 1 : -1)));
+					pPlotGroup->changeWW2LandmassBonuses(((BonusTypes)iI), getArea(), (iWW2Landmass * ((bAdd) ? 1 : -1)));
 				}
 			}
 
@@ -5941,7 +5945,7 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 				FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotCity");
 				for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 				{
-					getPlotCity()->changeNumBonuses(((BonusTypes)iI), -(pPlotGroup->getNumBonuses((BonusTypes)iI)));
+					getPlotCity()->changeNumBonuses(((BonusTypes)iI), -(pPlotGroup->getNumBonuses((BonusTypes)iI) + pPlotGroup->getWW2LandmassBonuses((BonusTypes)iI, getArea(), getPlotCity())));
 				}
 			}
 		}
@@ -5962,7 +5966,7 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 				FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotCity");
 				for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 				{
-					getPlotCity()->changeNumBonuses(((BonusTypes)iI), pPlotGroup->getNumBonuses((BonusTypes)iI));
+					getPlotCity()->changeNumBonuses(((BonusTypes)iI), pPlotGroup->getNumBonuses((BonusTypes)iI) + pPlotGroup->getWW2LandmassBonuses((BonusTypes)iI, getArea(), getPlotCity()));
 				}
 			}
 		}
@@ -6906,7 +6910,7 @@ void CvPlot::setPlotGroup(PlayerTypes ePlayer, CvPlotGroup* pNewValue)
 					FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotGroup");
 					for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 					{
-						pCity->changeNumBonuses(((BonusTypes)iI), -(pOldPlotGroup->getNumBonuses((BonusTypes)iI)));
+						pCity->changeNumBonuses(((BonusTypes)iI), -(pOldPlotGroup->getNumBonuses((BonusTypes)iI) + pOldPlotGroup->getWW2LandmassBonuses((BonusTypes)iI, getArea(), pCity)));
 					}
 				}
 			}
@@ -6930,7 +6934,7 @@ void CvPlot::setPlotGroup(PlayerTypes ePlayer, CvPlotGroup* pNewValue)
 					FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotGroup");
 					for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
 					{
-						pCity->changeNumBonuses(((BonusTypes)iI), getPlotGroup(ePlayer)->getNumBonuses((BonusTypes)iI));
+						pCity->changeNumBonuses(((BonusTypes)iI), getPlotGroup(ePlayer)->getNumBonuses((BonusTypes)iI) + getPlotGroup(ePlayer)->getWW2LandmassBonuses((BonusTypes)iI, getArea(), pCity));
 					}
 				}
 			}

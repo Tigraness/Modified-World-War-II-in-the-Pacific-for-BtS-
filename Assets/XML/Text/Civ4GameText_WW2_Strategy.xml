@@ -427,11 +427,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_SYNTHETIC_OIL_PLANT_STRATEGY</Tag>
-		<English>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</English>
-		<French>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</French>
-		<German>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</German>
-		<Italian>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</Italian>
-		<Spanish>Gives its owner one Oil, which tanks, motorised units, planes and destroyers need: the answer for a nation cut off from its oil fields. A target for Strategic Airbomb.</Spanish>
+		<English>Gives one Oil, which tanks, motorised units, planes and destroyers need, to your cities on the landmass where it stands: the answer for a nation cut off from its oil fields. The cities must be linked to the plant's city. Cities overseas get nothing, and the Oil cannot be traded, so build it where your Aircraft Plants and Drydocks are. A target for Strategic Airbomb.</English>
+		<French>Gives one Oil, which tanks, motorised units, planes and destroyers need, to your cities on the landmass where it stands: the answer for a nation cut off from its oil fields. The cities must be linked to the plant's city. Cities overseas get nothing, and the Oil cannot be traded, so build it where your Aircraft Plants and Drydocks are. A target for Strategic Airbomb.</French>
+		<German>Gives one Oil, which tanks, motorised units, planes and destroyers need, to your cities on the landmass where it stands: the answer for a nation cut off from its oil fields. The cities must be linked to the plant's city. Cities overseas get nothing, and the Oil cannot be traded, so build it where your Aircraft Plants and Drydocks are. A target for Strategic Airbomb.</German>
+		<Italian>Gives one Oil, which tanks, motorised units, planes and destroyers need, to your cities on the landmass where it stands: the answer for a nation cut off from its oil fields. The cities must be linked to the plant's city. Cities overseas get nothing, and the Oil cannot be traded, so build it where your Aircraft Plants and Drydocks are. A target for Strategic Airbomb.</Italian>
+		<Spanish>Gives one Oil, which tanks, motorised units, planes and destroyers need, to your cities on the landmass where it stands: the answer for a nation cut off from its oil fields. The cities must be linked to the plant's city. Cities overseas get nothing, and the Oil cannot be traded, so build it where your Aircraft Plants and Drydocks are. A target for Strategic Airbomb.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_BARBARISM_STRATEGY</Tag>
@@ -755,11 +755,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RAIDER_PATROL_STRATEGY</Tag>
-		<English>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</English>
-		<French>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</French>
-		<German>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</German>
-		<Italian>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</Italian>
-		<Spanish>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives your nation Oil.</Spanish>
+		<English>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives Oil to your cities on its landmass.</English>
+		<French>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives Oil to your cities on its landmass.</French>
+		<German>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives Oil to your cities on its landmass.</German>
+		<Italian>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives Oil to your cities on its landmass.</Italian>
+		<Spanish>Submarine II for every nation, to hunt merchant shipping and warships, and the Synthetic Oil Plant, a national wonder that gives Oil to your cities on its landmass.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_REINFORCED_CARRIER_DECKS_STRATEGY</Tag>
