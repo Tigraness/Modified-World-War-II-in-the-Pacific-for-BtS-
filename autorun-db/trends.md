@@ -40,3 +40,5 @@ Build 35 Midway batch (27 Dec 2026, 5 games, T22-T42): Japan 13.6 : Allies 6.4 o
 Build 35 Midway batch 2 (27 Dec 2026, 53f7f4d, 5 games, T22-T42): Japan 13.8 : Allies 6.2 on average; Midway Japan 4 of 5, Manila 5 of 5, Singapore 5 of 5 (T27), Batavia 5 of 5 (T24-T25); bombing now lowers city defenses, Doolittle flew in 5 of 5, US landed troops on Midway in 5 of 5 but its fleet does not stay; about 15 s a turn.
 
 Build 35 Guadalcanal test (27 Dec 2026, c1152eb, 5 games, T22-T51): Japan 12.8 : Allies 7.2 on average; Midway American 5 of 5 (Japan had 8 of 10 before), Guadalcanal quest won by Japan 5 of 5, no US landing: the first task force now guards Midway, and since build 34 a landing at Guadalcanal waits for 6 troops up to 20 turns.
+
+Build 35 Guadalcanal test, batch 2 (27 Dec 2026, 85dce2d, 5 games, T22-T51): Japan 12.2 : Allies 7.8 on average; Midway American on T40 in 5 of 5; Guadalcanal quest won by America 2 of 5 (0 of 5 before the second US force), and twice more the city fell on T50, one turn late. The force waits in Pearl Harbor for troops and sails T42 to T47.

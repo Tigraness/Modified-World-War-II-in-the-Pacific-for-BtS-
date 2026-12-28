@@ -25,6 +25,7 @@ def owner_at(h, turn):
 def group(r):
     run = r["run"]
     if "Midway test" in run: return "Midway tests (to T42)"
+    if "Guadalcanal test batch 2" in run: return "Guadalcanal tests, second US force (to T51)"
     if "Guadalcanal test" in run: return "Guadalcanal tests (to T51)"
     if "Truk rally" in run: return "Truk rally tests (to T42)"
     if "Myitkyina test" in run: return "Myitkyina test (T62 to T114)"

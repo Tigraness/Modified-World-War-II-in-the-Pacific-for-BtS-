@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 27 Dec 2026, after five build 35 games to T51 (c1152eb).
+Last updated: 27 Dec 2026, after ten build 35 games to T51 (the newest five on 85dce2d).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -19,6 +19,7 @@ Last updated: 27 Dec 2026, after five build 35 games to T51 (c1152eb).
 | 34  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 1 of 1, median T24 | 1 of 1 | Allies T163 (conquest) |
 | 35  | 1 | 0 of 1 | 0 of 1 | 1 of 1, median T24 | 1 of 1, median T28 | 1 of 1 | Allies T125 (surrender) |
 | 35 Guadalcanal tests (to T51) | 5 | 0 of 5 | 5 of 5 (T27, T27, T27, T27, T27) | 5 of 5, median T24 | 5 of 5, median T24 | 0 of 5 | none |
+| 35 Guadalcanal tests, second US force (to T51) | 5 | 0 of 5 | 5 of 5 (T27, T27, T27, T27, T27) | 4 of 5, median T25 | 5 of 5, median T24 | 4 of 5 | none |
 | 35 Midway tests (to T42) | 10 | 8 of 10 | 10 of 10 (T27, T27, T27, T27, T27, T27, T27, T27, T27, T27) | 9 of 10, median T25 | 10 of 10, median T24 | too short | none |
 <!-- TABLE END -->
 
@@ -35,13 +36,14 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 30: surrender T210, and one time victory at T216 for the Allies 12 : 8. Build 29 (Dec 18, not in games.csv) ended T216 with Japan ahead 15 : 5, build 24 with the Allies ahead 12 : 8.
 - Surrender needs T110 or later, Japan without Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, at most 5 carriers and battleships, and 2 atomic bombs built. In the T149 game the last city, Rangoon, fell on T148.
 
-## Midway (target 50-50, 40-60 is fine)
+## Midway (target since 27 Dec: about 60% for America, the historical side)
 - Builds 27 to 29: America always kept it. Since the Kido Butai sails there (late build 30), Japan took it by T42 in 4 of 4 build 30 games and 11 of 13 long build 31 games.
 - 27 short tests while tuning: America 21, Japan 6. Settings changed between them. The last 8 on two fixed DLLs (4 before and 4 after the Truk rally): Japan 6, America 2. The newest 4 (22 Dec, f48bff1): Japan 3, America 1.
 - Build 32, 7 games: Japan took it early in 2 (T37 and T39) and America held it all game in 4. The first three games: Japan took it early in one (T37, retaken T59). In another America held it all game (Magic came T33, too late, but Japan sailed with 1 troop). In the third Japan took it only T112 and lost it T119. Its changes: Japan sails with at most 2 troops, the Magic airlift counts to turn 30, and Midway starts with one more Garrison.
 - Build 35, five short games (27 Dec): Japan took it in 4 (T36 to T39), America held it in 1. That is above the target.
 - Build 35, second batch (27 Dec, US fleet now guards it): Japan again took it in 4 of 5 (T37 to T39). The fleet leaves when the Kido Butai comes.
-- Build 35, Guadalcanal test (27 Dec, US fleet in one stack, Magic reinforcements): America held it in 5 of 5. Target is 40 to 60% Japanese.
+- Build 35, Guadalcanal test (27 Dec, US fleet in one stack, Magic reinforcements): America held it in 5 of 5.
+- Build 35, Guadalcanal test batch 2 (27 Dec, second US force): America held it on T40 in 5 of 5; Japan took it T48 in one. The T40 reward went to America in 3 of 5 in both batches.
 - America usually takes it back between T59 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
 
 ## Singapore
@@ -52,7 +54,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 ## Other regular patterns
 - Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T71 and T146.
 - Batavia: Java surrenders on T28 in most build 30 and 31 games. In the 4 newest build 32 games (24 and 25 Dec) Japan conquered it on T24.
-- Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games up to 23 Dec, T58 to T187. In the 4 newest build 32 games America retook it on T41 every time. In five build 35 games to T51 (27 Dec) Japan kept it and won the quest every time: the first US task force guards Midway, and since build 34 a landing there waits for 6 troops up to 20 turns.
+- Guadalcanal goes to Japan on T23 and returns to the Allies in about 2 of 3 long games up to 23 Dec, T58 to T187. In the 4 newest build 32 games America retook it on T41 every time. In five build 35 games to T51 (27 Dec) Japan kept it and won the quest every time: the first US task force guards Midway, and since build 34 a landing there waits for 6 troops up to 20 turns. With a second US force only for Guadalcanal (85dce2d, five games) America won the quest in 2 of 5 (T47, T48) and took the city one turn late (T50) in 2 more.
 - First atomic bomb dropped: T88 at the earliest, usually T115 to T129 in build 31, T91, T93 and T97 in the build 32 games.
 - Myitkyina surrenders to Japan on T24 in the first three build 32 games. In one it stayed Japanese; in the others the Commonwealth retook it T32 and T76, without China or the Marauders. In a test that gave the town back to Japan on T69 with 12 units, China attacked alone and failed, and the Commonwealth took it T79 (`builds/build-32.md`).
 - Doolittle raid: succeeded in 8 of 8 short games of build 31, before the B-25s lost Surprise, and in 3 of 4 after (in the fourth Japan killed the B-25s before they flew).

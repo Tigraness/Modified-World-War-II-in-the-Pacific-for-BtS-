@@ -117,3 +117,19 @@ Question (Tigran): does the stronger MIDWAY hurt the GUADALCANAL quest?
 - MANILA, BATAVIA, RANGOON Japan T24, SINGAPORE surrender T27, Akyab back to the Commonwealth T27-T32: 5 of 5. RANGOON retaken T25 in game 1.
 - Units lost on average to T51: Japan 238, US 104, China 87, CW 76, Dutch 23 (longer games, not comparable with the T42 batches).
 - Mines: 11, 9, 7, 8, 8 missions by Japan. Allies none. Second-tier US targets still untested.
+
+## Guadalcanal test, batch 2, 27 Dec 2026: 5 games, random seeds, T22 to T51, DLL 85dce2d (code 54c3849)
+Seeds 382530165, 1825654863, 1737348781, 1058092493, 942622510. Logs in raw/build-35-2026-12-27-guadalcanal2-game-N-seed-S.
+Tested: b4f878c (a US force for GUADALCANAL sails after 5 turns when loaded, else after 10 turns with 3 troops) and 54c3849 (a second US force only for GUADALCANAL). Tigran's aim is now about 60% for the historical side (America).
+- Stability: 5 of 5 finished, 0 Python errors, no crash, no hang. Divine Wind: no line in any log.
+- GUADALCANAL quest: America won 2 of 5 (games 3 and 5, city taken T47 and T48). Before the fix 0 of 5. In games 2 and 4 America took the city on T50, one turn after the deadline. In game 1 the fleet was off the city on T50.
+- The second US force formed T34, T34, T32, T34, T31 and sailed T47, T44, T42, T44, T43 with 4, 3, 3, 3, 4 troops and 13, 16, 10, 15, 13 warships. It was never held for lack of a fighter.
+- What makes it late: troops. After 5 turns in PEARL HARBOR it had 0 or 1 troop aboard in 5 of 5, so the fast 5-turn departure never happened. Games 1 and 5 moved to MIDWAY and loaded 3 Marines there.
+- From sailing to arrival 3 turns, then 2 turns of bombardment. Games 2 and 4 landed 3 tank units beside the city on T49 with 0 defenders seen and none attacked that turn. In game 5 a unit attacked from the ships in the same turn, also with 0 defenders seen. The logs do not say why they differ.
+- MIDWAY: American on T40 in 5 of 5, as in the batch before. Japan took it on T48 in game 2. T40 reward: America 3 (2, 5, 2 Kido Butai carriers lost), Japan 2 (none lost), the same as before.
+- US MIDWAY fleet sailed as one stack T31, T31, T29, T31, T28 (15, 17, 15, 15, 17 ships).
+- Magic (T28 to T33): the Commonwealth unit went to MIDWAY in 5 of 5, the 221st Marine Fighting Squadron in 2 of 5 (games 3 and 4), already gone in the others.
+- Average victory cities Japan 12.2 (before 12.8), US 3.8, CW 3, China 1. America kept MANILA in game 4.
+- BATAVIA and RANGOON T24 or T25, SINGAPORE surrender T27, Akyab back T26 or T27: 5 of 5.
+- Units lost on average: Japan 231, US 104, China 87, CW 66, Dutch 21 (before 238, 104, 87, 76, 23).
+- Mines: 8, 6, 7, 13, 7 missions by Japan. Allies laid none.
