@@ -3326,6 +3326,21 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 		break;
 
 	case DOMAIN_LAND:
+		// WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "midgets cannot leave cities and travel on land"):
+		// a Ko-hyoteki never steps onto open land, and never walks from one city to the next. It may enter its own (or a
+		// friend's) port from the water, jump to a far friendly city when it is bumped, and get back into a city if an old
+		// save left it on land. Its attacks on ships in ports, from a submarine, are not moves and are not affected.
+		if (!bAttack && !pPlot->isWater() && isWW2KoHyoteki())
+		{
+			if (!pPlot->isFriendlyCity(*this, true))
+			{
+				return false;
+			}
+			if (!plot()->isWater() && plot()->isCity() && plotDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) <= 1)
+			{
+				return false;
+			}
+		}
 		// WWII in the Pacific+ (Tigranes, build 26 patch): a Ko-hyoteki may attack the ships on a water tile next
 		// to it (only an attack; what it may attack is checked below). It never moves onto water.
 		if (pPlot->isWater() && !canMoveAllTerrain() && !(bAttack && isWW2KoHyoteki()))
