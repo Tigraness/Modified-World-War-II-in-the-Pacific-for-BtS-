@@ -1,0 +1,484 @@
+[181848.781] turn 22 shuttle 467000 (Transport) at 113,40 heads for PEARL HARBOR, troops aboard 1
+[181853.703] turn 22 shuttle 1368230 (Transport) at 164,74 sails to PEARL HARBOR, troops aboard 1
+[181853.844] turn 22 shuttle 294947 (Transport) at 92,32 heads for SAN FRANCISCO, troops aboard 0
+[181854.172] turn 22 shuttles: 2 of 2 Liberty ships kept free for the first task force target
+[181855.438] turn 22 shuttle 770141 (Transport) at 74,33 joins ferry duty, base PORT MORESBY, troops aboard 0
+[181855.438] turn 22 shuttle 778334 (Transport) at 74,33 joins ferry duty, base PORT MORESBY, troops aboard 0
+[181856.453] turn 22 shuttle 770141 (Transport) at 74,33 ferry back to Townsville, troops aboard 0
+[181856.453] turn 22 shuttle 778334 (Transport) at 74,33 ferry back to Townsville, troops aboard 0
+[181857.844] turn 22 shuttle 172052 (Transport) beachhead: Soerabaja to Banjarmasin, 1 troop (front: Kudat, Sibu)
+[181857.844] turn 22 shuttle 172052 (Transport) at 43,39 beachhead unloaded in Banjarmasin, troops aboard 1
+[181862.234] turn 23 player 0 fleet: troop ships 9 (seats 9, aboard 3) settler ships 0
+[181874.750] turn 23 shuttles: 2 of 2 Liberty ships kept free for the first task force target
+[181874.766] turn 23 player 1 fleet: troop ships 4 (seats 6, aboard 3) settler ships 0
+[181874.766] turn 23 plan 0 target Palau at 62,50 owner 0 stepping stone | staging Leyte at 53,53 dist 9 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181874.766] turn 23 plan 1 target Tarawa at 98,44 owner 0 stepping stone | staging Samoa at 112,30 dist 14 | defenders seen 1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181874.766] turn 23 plan 2 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[181874.766] turn 23 transport 794720 4th Service Squadron (Transport) at 125,63 (PEARL HARBOR) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181874.766] turn 23 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181874.766] turn 23 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181874.766] turn 23 transport 1368230 Transport at 149,73 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181876.984] turn 23 shuttle 794720 (4th Service Squadron (Transport)) at 125,63 back to SAN FRANCISCO, troops aboard 0
+[181878.359] turn 23 player 2 fleet: troop ships 7 (seats 7, aboard 0) settler ships 0
+[181879.797] turn 23 shuttle 770141 (Transport) at 73,24 ferry waits, unloaded in Townsville, troops aboard 1
+[181882.156] turn 23 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181882.250] turn 23 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181886.109] turn 24 player 0 fleet: troop ships 9 (seats 9, aboard 4) settler ships 0
+[181896.047] turn 24 player 1 fleet: troop ships 5 (seats 8, aboard 4) settler ships 0
+[181896.047] turn 24 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181896.047] turn 24 plan 1 target MANILA at 49,55 owner 0 victory | staging Leyte at 53,53 dist 4 | defenders seen 2 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181896.047] turn 24 plan 2 target Palau at 62,50 owner 0 stepping stone | staging Leyte at 53,53 dist 9 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181896.047] turn 24 transport 794720 4th Service Squadron (Transport) at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[181896.047] turn 24 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181896.047] turn 24 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181896.047] turn 24 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181896.047] turn 24 transport 1368230 Transport at 134,72 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181904.359] turn 24 shuttle 1662984 (Transport) at 163,73 heads for SAN FRANCISCO, troops aboard 0
+[181904.625] turn 24 shuttle 1662984 (Transport) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[181905.000] turn 24 player 2 fleet: troop ships 7 (seats 7, aboard 1) settler ships 0
+[181905.969] turn 24 shuttle 770141 (Transport) at 73,24 ferry sails to Wewak, troops aboard 1
+[181907.031] turn 24 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181907.078] turn 24 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181910.141] turn 25 player 0 fleet: troop ships 8 (seats 8, aboard 4) settler ships 0
+[181921.125] turn 25 player 1 fleet: troop ships 6 (seats 9, aboard 5) settler ships 0
+[181921.125] turn 25 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181921.125] turn 25 plan 1 target Tarawa at 98,44 owner 0 stepping stone | staging Samoa at 112,30 dist 14 | defenders seen 1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181921.125] turn 25 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[181921.125] turn 25 transport 1662984 Transport at 150,80 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181921.125] turn 25 transport 794720 4th Service Squadron (Transport) at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[181921.125] turn 25 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 14 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181921.125] turn 25 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 14 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181921.125] turn 25 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181921.125] turn 25 transport 1368230 Transport at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181921.156] turn 25 shuttle 1368230 (Transport) at 125,63 unloaded, back to Los Angeles, troops aboard 1
+[181923.891] turn 25 player 2 fleet: troop ships 6 (seats 6, aboard 1) settler ships 0
+[181926.281] turn 25 shuttle 32771 (Transport) at 3,59 joins ferry duty, base PORT MORESBY, troops aboard 0
+[181928.063] turn 25 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181928.094] turn 25 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181929.594] turn 26 player 0 fleet: troop ships 6 (seats 6, aboard 4) settler ships 0
+[181939.078] turn 26 player 1 fleet: troop ships 6 (seats 9, aboard 5) settler ships 0
+[181939.078] turn 26 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181939.078] turn 26 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181939.078] turn 26 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181939.078] turn 26 transport 1662984 Transport at 135,73 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181939.078] turn 26 transport 794720 4th Service Squadron (Transport) at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181939.078] turn 26 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181939.078] turn 26 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181939.078] turn 26 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181939.078] turn 26 transport 1368230 Transport at 140,64 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (162,77) missionAI -1 target -1,-1 | areaAI 6
+[181940.766] turn 26 shuttle 794720 (4th Service Squadron (Transport)) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[181941.391] turn 26 player 2 fleet: troop ships 6 (seats 6, aboard 1) settler ships 0
+[181941.594] turn 26 shuttle 778334 (Transport) at 73,24 ferry sails to Wewak, troops aboard 1
+[181942.094] turn 26 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181942.188] turn 26 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181943.094] turn 27 player 0 fleet: troop ships 5 (seats 5, aboard 3) settler ships 0
+[181949.500] turn 27 player 1 fleet: troop ships 6 (seats 9, aboard 6) settler ships 0
+[181949.500] turn 27 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181949.500] turn 27 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181949.500] turn 27 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181949.500] turn 27 transport 1662984 Transport at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181949.500] turn 27 transport 794720 4th Service Squadron (Transport) at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181949.500] turn 27 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181949.500] turn 27 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181949.500] turn 27 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181949.500] turn 27 transport 1368230 Transport at 155,70 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (162,77) missionAI -1 target -1,-1 | areaAI 6
+[181949.531] turn 27 shuttle 1662984 (Transport) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[181952.281] turn 27 player 2 fleet: troop ships 4 (seats 4, aboard 0) settler ships 0
+[181953.125] turn 27 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181953.156] turn 27 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181954.078] turn 28 player 0 fleet: troop ships 5 (seats 5, aboard 3) settler ships 0
+[181962.406] turn 28 player 1 fleet: troop ships 6 (seats 9, aboard 5) settler ships 0
+[181962.406] turn 28 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181962.406] turn 28 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181962.406] turn 28 plan 2 target Tarawa at 98,44 owner 0 stepping stone | staging Samoa at 112,30 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181962.406] turn 28 transport 1662984 Transport at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[181962.406] turn 28 transport 794720 4th Service Squadron (Transport) at 128,63 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181962.406] turn 28 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181962.406] turn 28 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181962.406] turn 28 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181962.406] turn 28 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181963.719] turn 28 player 2 fleet: troop ships 4 (seats 4, aboard 0) settler ships 0
+[181964.688] turn 28 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181964.828] turn 28 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181965.906] turn 29 player 0 fleet: troop ships 4 (seats 4, aboard 2) settler ships 0
+[181971.469] turn 29 player 1 fleet: troop ships 6 (seats 9, aboard 5) settler ships 0
+[181971.469] turn 29 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181971.469] turn 29 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181971.469] turn 29 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181971.469] turn 29 transport 1662984 Transport at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[181971.469] turn 29 transport 794720 4th Service Squadron (Transport) at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181971.469] turn 29 transport 802913 Liberty Ship at 110,67 (sea) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 6
+[181971.469] turn 29 transport 811106 Liberty Ship at 110,67 (sea) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 6
+[181971.469] turn 29 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181971.469] turn 29 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181971.516] turn 29 shuttle 794720 (4th Service Squadron (Transport)) at 125,63 unloaded, back to Los Angeles, troops aboard 1
+[181975.109] turn 29 shuttle 1368230 (Transport) at 162,77 sails to PEARL HARBOR, troops aboard 1
+[181975.172] turn 29 shuttles: 2 of 3 Liberty ships kept free for the first task force target
+[181975.297] turn 29 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[181976.734] turn 29 shuttle 40964 (Transport) at 3,59 joins ferry duty, base PORT MORESBY, troops aboard 0
+[181977.984] turn 29 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181978.016] turn 29 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181978.656] turn 30 player 0 fleet: troop ships 4 (seats 4, aboard 2) settler ships 0
+[181982.906] turn 30 player 1 fleet: troop ships 6 (seats 9, aboard 1) settler ships 0
+[181982.906] turn 30 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181982.906] turn 30 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181982.906] turn 30 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181982.906] turn 30 transport 1662984 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181982.906] turn 30 transport 794720 4th Service Squadron (Transport) at 140,64 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (162,77) missionAI -1 target -1,-1 | areaAI 6
+[181982.906] turn 30 transport 802913 Liberty Ship at 107,70 (MIDWAY) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181982.906] turn 30 transport 811106 Liberty Ship at 107,70 (MIDWAY) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[181982.906] turn 30 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181982.906] turn 30 transport 1368230 Transport at 147,76 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181983.625] turn 30 shuttles: 2 of 3 Liberty ships kept free for the first task force target
+[181983.625] turn 30 shuttle 802913 (Liberty Ship) at 107,70 kept for the first target, heads for PEARL HARBOR, troops aboard 0
+[181983.641] turn 30 shuttle 811106 (Liberty Ship) at 107,70 kept for the first target, heads for PEARL HARBOR, troops aboard 0
+[181984.359] turn 30 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[181986.516] turn 30 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[181986.547] turn 30 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[181987.047] turn 31 player 0 fleet: troop ships 4 (seats 4, aboard 2) settler ships 0
+[181995.547] turn 31 player 1 fleet: troop ships 6 (seats 9, aboard 1) settler ships 0
+[181995.547] turn 31 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[181995.547] turn 31 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181995.547] turn 31 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[181995.547] turn 31 transport 1662984 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181995.547] turn 31 transport 794720 4th Service Squadron (Transport) at 155,70 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (162,77) missionAI -1 target -1,-1 | areaAI 6
+[181995.547] turn 31 transport 802913 Liberty Ship at 122,65 (sea) cargo 0 of 2 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181995.547] turn 31 transport 811106 Liberty Ship at 122,65 (sea) cargo 0 of 2 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181995.547] turn 31 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[181995.547] turn 31 transport 1368230 Transport at 132,62 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[181996.516] turn 31 shuttles: 2 of 3 Liberty ships kept free for the first task force target
+[181996.563] turn 31 shuttle 1662984 (Transport) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[181999.000] turn 31 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[182001.500] turn 31 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182001.547] turn 31 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182002.297] turn 32 player 0 fleet: troop ships 5 (seats 5, aboard 2) settler ships 0
+[182006.813] turn 32 player 1 fleet: troop ships 6 (seats 9, aboard 2) settler ships 0
+[182006.813] turn 32 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182006.813] turn 32 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[182006.813] turn 32 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[182006.813] turn 32 transport 1662984 Transport at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182006.813] turn 32 transport 794720 4th Service Squadron (Transport) at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182006.813] turn 32 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182006.813] turn 32 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182006.813] turn 32 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182006.813] turn 32 transport 1368230 Transport at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182006.844] turn 32 shuttle 1368230 (Transport) at 125,63 unloaded, back to Los Angeles, troops aboard 1
+[182008.047] turn 32 shuttle 794720 (4th Service Squadron (Transport)) at 162,77 sails to PEARL HARBOR, troops aboard 1
+[182008.313] turn 32 shuttles: 2 of 3 Liberty ships kept free for the first task force target
+[182008.734] turn 32 player 2 fleet: troop ships 5 (seats 5, aboard 1) settler ships 0
+[182011.125] turn 32 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182011.141] turn 32 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182011.641] turn 33 player 0 fleet: troop ships 4 (seats 4, aboard 2) settler ships 0
+[182014.984] turn 33 player 1 fleet: troop ships 6 (seats 9, aboard 5) settler ships 0
+[182014.984] turn 33 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182014.984] turn 33 plan 1 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182014.984] turn 33 plan 2 target Tarawa at 98,44 owner 0 stepping stone | staging Samoa at 112,30 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182014.984] turn 33 transport 1662984 Transport at 128,63 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182014.984] turn 33 transport 794720 4th Service Squadron (Transport) at 147,76 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182014.984] turn 33 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182014.984] turn 33 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182014.984] turn 33 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182014.984] turn 33 transport 1368230 Transport at 140,64 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (162,77) missionAI -1 target -1,-1 | areaAI 6
+[182015.016] turn 33 shuttles: 2 of 3 Liberty ships kept free for the first task force target
+[182016.250] turn 33 player 2 fleet: troop ships 5 (seats 5, aboard 1) settler ships 0
+[182017.906] turn 33 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182017.938] turn 33 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182018.750] turn 34 player 0 fleet: troop ships 4 (seats 4, aboard 2) settler ships 0
+[182023.875] turn 34 player 1 fleet: troop ships 6 (seats 9, aboard 5) settler ships 0
+[182023.875] turn 34 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182023.875] turn 34 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182023.875] turn 34 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182023.875] turn 34 transport 1662984 Transport at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182023.875] turn 34 transport 794720 4th Service Squadron (Transport) at 132,62 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182023.875] turn 34 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182023.875] turn 34 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182023.875] turn 34 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182023.875] turn 34 transport 1368230 Transport at 155,70 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (162,77) missionAI -1 target -1,-1 | areaAI 6
+[182023.922] turn 34 shuttle 1662984 (Transport) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182024.000] turn 34 shuttles: 2 of 3 Liberty ships kept free for the first task force target
+[182027.453] turn 34 shuttle 2048018 (Transport) at 163,73 heads for SAN FRANCISCO, troops aboard 0
+[182027.875] turn 34 player 2 fleet: troop ships 5 (seats 5, aboard 1) settler ships 0
+[182029.516] turn 34 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182029.547] turn 34 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182030.125] turn 35 player 0 fleet: troop ships 2 (seats 2, aboard 1) settler ships 0
+[182036.266] turn 35 player 1 fleet: troop ships 8 (seats 12, aboard 5) settler ships 0
+[182036.266] turn 35 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182036.266] turn 35 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[182036.266] turn 35 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[182036.266] turn 35 transport 1662984 Transport at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182036.266] turn 35 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182036.266] turn 35 transport 2056281 Liberty Ship at 125,63 (PEARL HARBOR) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182036.266] turn 35 transport 794720 4th Service Squadron (Transport) at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182036.266] turn 35 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182036.266] turn 35 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182036.266] turn 35 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182036.266] turn 35 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182036.297] turn 35 shuttle 794720 (4th Service Squadron (Transport)) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182036.375] turn 35 shuttles: 2 of 4 Liberty ships kept free for the first task force target
+[182037.828] turn 35 shuttle 2056281 (Liberty Ship) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182038.219] turn 35 player 2 fleet: troop ships 4 (seats 4, aboard 0) settler ships 0
+[182039.641] turn 35 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182039.672] turn 35 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182040.219] turn 36 player 0 fleet: troop ships 2 (seats 2, aboard 2) settler ships 0
+[182043.672] turn 36 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182043.672] turn 36 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182043.672] turn 36 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 3
+[182043.672] turn 36 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 3
+[182043.672] turn 36 transport 1662984 Transport at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182043.672] turn 36 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182043.672] turn 36 transport 2056281 Liberty Ship at 140,68 (sea) cargo 0 of 2 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182043.672] turn 36 transport 794720 4th Service Squadron (Transport) at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182043.672] turn 36 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182043.672] turn 36 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182043.672] turn 36 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182043.672] turn 36 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182043.703] turn 36 shuttles: 2 of 4 Liberty ships kept free for the first task force target
+[182045.141] turn 36 player 2 fleet: troop ships 4 (seats 4, aboard 0) settler ships 0
+[182046.234] turn 36 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182046.250] turn 36 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182047.703] turn 37 player 0 fleet: troop ships 3 (seats 3, aboard 2) settler ships 0
+[182051.219] turn 37 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182051.219] turn 37 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182051.219] turn 37 plan 1 target Tarawa at 98,44 owner 0 stepping stone | staging Samoa at 112,30 dist 14 | defenders seen 1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182051.219] turn 37 plan 2 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 3
+[182051.219] turn 37 transport 1662984 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182051.219] turn 37 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182051.219] turn 37 transport 2056281 Liberty Ship at 155,83 (sea) cargo 0 of 2 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182051.219] turn 37 transport 794720 4th Service Squadron (Transport) at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182051.219] turn 37 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182051.219] turn 37 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182051.219] turn 37 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182051.219] turn 37 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182051.250] turn 37 shuttles: 2 of 4 Liberty ships kept free for the first task force target
+[182052.516] turn 37 shuttle 1662984 (Transport) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[182052.859] turn 37 player 2 fleet: troop ships 4 (seats 4, aboard 0) settler ships 0
+[182053.719] turn 37 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182053.734] turn 37 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182054.406] turn 38 player 0 fleet: troop ships 5 (seats 5, aboard 2) settler ships 0
+[182057.891] turn 38 player 1 fleet: troop ships 8 (seats 12, aboard 5) settler ships 0
+[182057.891] turn 38 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182057.891] turn 38 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182057.891] turn 38 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182057.891] turn 38 transport 1662984 Transport at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182057.891] turn 38 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182057.891] turn 38 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182057.891] turn 38 transport 794720 4th Service Squadron (Transport) at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182057.891] turn 38 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182057.891] turn 38 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182057.891] turn 38 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182057.891] turn 38 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182057.922] turn 38 shuttles: 2 of 4 Liberty ships kept free for the first task force target
+[182059.797] turn 38 shuttle 794720 (4th Service Squadron (Transport)) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[182059.953] turn 38 player 2 fleet: troop ships 4 (seats 4, aboard 0) settler ships 0
+[182060.891] turn 38 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182060.906] turn 38 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182061.625] turn 39 player 0 fleet: troop ships 7 (seats 7, aboard 2) settler ships 0
+[182064.938] turn 39 player 1 fleet: troop ships 8 (seats 12, aboard 6) settler ships 0
+[182064.938] turn 39 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182064.938] turn 39 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182064.938] turn 39 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 2
+[182064.938] turn 39 transport 1662984 Transport at 128,63 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182064.938] turn 39 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182064.938] turn 39 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182064.938] turn 39 transport 794720 4th Service Squadron (Transport) at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182064.938] turn 39 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182064.938] turn 39 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182064.938] turn 39 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182064.938] turn 39 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182064.969] turn 39 shuttles: 2 of 4 Liberty ships kept free for the first task force target
+[182066.109] turn 39 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[182067.500] turn 39 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182067.516] turn 39 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182068.500] turn 40 player 0 fleet: troop ships 10 (seats 10, aboard 2) settler ships 0
+[182074.875] turn 40 shuttles: 2 of 4 Liberty ships kept free for the first task force target
+[182074.891] turn 40 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182074.891] turn 40 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182074.891] turn 40 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[182074.891] turn 40 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 1
+[182074.891] turn 40 transport 1662984 Transport at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182074.891] turn 40 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182074.891] turn 40 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182074.891] turn 40 transport 794720 4th Service Squadron (Transport) at 128,63 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182074.891] turn 40 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182074.891] turn 40 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182074.891] turn 40 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182074.891] turn 40 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182074.922] turn 40 shuttle 1662984 (Transport) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182080.328] turn 40 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[182081.406] turn 40 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182081.469] turn 40 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182082.531] turn 41 player 0 fleet: troop ships 10 (seats 10, aboard 3) settler ships 0
+[182086.266] turn 41 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182086.266] turn 41 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182086.266] turn 41 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182086.266] turn 41 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182086.266] turn 41 transport 1662984 Transport at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182086.266] turn 41 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182086.266] turn 41 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182086.266] turn 41 transport 794720 4th Service Squadron (Transport) at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182086.266] turn 41 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 14 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182086.266] turn 41 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 14 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182086.266] turn 41 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182086.266] turn 41 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182086.297] turn 41 shuttle 794720 (4th Service Squadron (Transport)) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182088.469] turn 41 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[182089.219] turn 41 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182089.281] turn 41 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182090.031] turn 42 player 0 fleet: troop ships 10 (seats 10, aboard 3) settler ships 0
+[182095.078] turn 42 player 1 fleet: troop ships 8 (seats 12, aboard 3) settler ships 0
+[182095.078] turn 42 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182095.078] turn 42 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182095.078] turn 42 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182095.078] turn 42 transport 1662984 Transport at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182095.078] turn 42 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182095.078] turn 42 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182095.078] turn 42 transport 794720 4th Service Squadron (Transport) at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182095.078] turn 42 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182095.078] turn 42 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182095.078] turn 42 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182095.078] turn 42 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182096.609] turn 42 player 2 fleet: troop ships 5 (seats 5, aboard 0) settler ships 0
+[182098.078] turn 42 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182098.172] turn 42 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182098.750] turn 43 player 0 fleet: troop ships 11 (seats 11, aboard 4) settler ships 0
+[182104.813] turn 43 player 1 fleet: troop ships 8 (seats 12, aboard 3) settler ships 0
+[182104.813] turn 43 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182104.813] turn 43 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182104.813] turn 43 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182104.813] turn 43 transport 1662984 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182104.813] turn 43 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182104.813] turn 43 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182104.813] turn 43 transport 794720 4th Service Squadron (Transport) at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182104.813] turn 43 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182104.813] turn 43 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182104.813] turn 43 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182104.813] turn 43 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182105.297] turn 43 shuttle 1662984 (Transport) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[182105.688] turn 43 player 2 fleet: troop ships 5 (seats 5, aboard 1) settler ships 0
+[182107.156] turn 43 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182107.188] turn 43 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182108.500] turn 44 player 0 fleet: troop ships 12 (seats 12, aboard 2) settler ships 0
+[182112.906] turn 44 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182112.906] turn 44 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182112.906] turn 44 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182112.906] turn 44 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182112.906] turn 44 transport 1662984 Transport at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182112.906] turn 44 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182112.906] turn 44 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182112.906] turn 44 transport 794720 4th Service Squadron (Transport) at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182112.906] turn 44 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182112.906] turn 44 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 15 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182112.906] turn 44 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182112.906] turn 44 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182114.391] turn 44 shuttle 794720 (4th Service Squadron (Transport)) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[182115.016] turn 44 player 2 fleet: troop ships 6 (seats 6, aboard 1) settler ships 0
+[182117.156] turn 44 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182117.188] turn 44 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182118.078] turn 45 player 0 fleet: troop ships 11 (seats 11, aboard 1) settler ships 0
+[182125.344] turn 45 player 1 fleet: troop ships 8 (seats 12, aboard 5) settler ships 0
+[182125.344] turn 45 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182125.344] turn 45 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182125.344] turn 45 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182125.344] turn 45 transport 1662984 Transport at 128,63 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182125.344] turn 45 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182125.344] turn 45 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182125.344] turn 45 transport 794720 4th Service Squadron (Transport) at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182125.344] turn 45 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182125.344] turn 45 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182125.344] turn 45 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182125.344] turn 45 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182125.781] turn 45 airlift 12th Armored 'Hellcat' Div. (M3 Stuart) unitAI 8 from SAN FRANCISCO (158,80) to Hilo (131,61)
+[182126.719] turn 45 player 2 fleet: troop ships 6 (seats 6, aboard 1) settler ships 0
+[182128.547] turn 45 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182128.625] turn 45 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182130.000] turn 46 player 0 fleet: troop ships 9 (seats 9, aboard 1) settler ships 0
+[182134.641] turn 46 player 1 fleet: troop ships 8 (seats 12, aboard 5) settler ships 0
+[182134.641] turn 46 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182134.641] turn 46 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182134.641] turn 46 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182134.641] turn 46 transport 1662984 Transport at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182134.641] turn 46 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182134.641] turn 46 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182134.641] turn 46 transport 794720 4th Service Squadron (Transport) at 128,63 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182134.641] turn 46 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182134.641] turn 46 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 1 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182134.641] turn 46 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182134.641] turn 46 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182134.672] turn 46 shuttle 1662984 (Transport) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182135.438] turn 46 airlift 13th Armored 'Blackcat' Div. (M3 Stuart) unitAI 8 from SAN FRANCISCO (158,80) to Juneau (146,111)
+[182136.531] turn 46 player 2 fleet: troop ships 6 (seats 6, aboard 1) settler ships 0
+[182139.266] turn 46 shuttle 32771 (Transport) at 3,59 ferry heads for Horn Island, troops aboard 0
+[182139.391] turn 46 shuttle 40964 (Transport) at 3,59 ferry heads for Horn Island, troops aboard 0
+[182139.500] turn 46 shuttle 49157 (Transport) at 3,59 beachhead to pick up in Trincomalee, troops aboard 0
+[182139.500] turn 46 shuttle 57350 (Transport) at 3,59 beachhead to pick up in Trincomalee, troops aboard 0
+[182140.656] turn 46 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182140.672] turn 46 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182141.438] turn 47 player 0 fleet: troop ships 8 (seats 8, aboard 2) settler ships 0
+[182150.172] turn 47 player 1 fleet: troop ships 8 (seats 12, aboard 5) settler ships 0
+[182150.172] turn 47 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182150.172] turn 47 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182150.172] turn 47 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182150.172] turn 47 transport 1662984 Transport at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182150.172] turn 47 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182150.172] turn 47 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182150.172] turn 47 transport 794720 4th Service Squadron (Transport) at 125,63 (PEARL HARBOR) cargo 1 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182150.172] turn 47 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182150.172] turn 47 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182150.172] turn 47 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182150.172] turn 47 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182150.203] turn 47 shuttle 794720 (4th Service Squadron (Transport)) at 125,63 unloaded, back to SAN FRANCISCO, troops aboard 1
+[182150.828] turn 47 player 2 fleet: troop ships 2 (seats 2, aboard 1) settler ships 0
+[182151.766] turn 47 shuttle 2048164 (Transport) at 158,96 joins ferry duty, base PORT MORESBY, troops aboard 0
+[182151.781] turn 47 shuttle 2048164 (Transport) at 158,96 ferry heads for Horn Island, troops aboard 0
+[182153.656] turn 47 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182153.672] turn 47 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182154.594] turn 48 player 0 fleet: troop ships 8 (seats 8, aboard 1) settler ships 0
+[182159.469] turn 48 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182159.469] turn 48 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182159.469] turn 48 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182159.469] turn 48 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182159.469] turn 48 transport 1662984 Transport at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182159.469] turn 48 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182159.469] turn 48 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182159.469] turn 48 transport 794720 4th Service Squadron (Transport) at 140,68 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182159.469] turn 48 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182159.469] turn 48 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182159.469] turn 48 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182159.469] turn 48 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182159.766] turn 48 player 2 fleet: troop ships 2 (seats 2, aboard 1) settler ships 0
+[182162.328] turn 48 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182162.359] turn 48 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182163.063] turn 49 player 0 fleet: troop ships 8 (seats 8, aboard 2) settler ships 0
+[182168.078] turn 49 player 1 fleet: troop ships 8 (seats 12, aboard 4) settler ships 0
+[182168.078] turn 49 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182168.078] turn 49 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182168.078] turn 49 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182168.078] turn 49 transport 1662984 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182168.078] turn 49 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182168.078] turn 49 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182168.078] turn 49 transport 794720 4th Service Squadron (Transport) at 155,83 (sea) cargo 0 of 1 | groupUnits 1 mission 0 (158,80) missionAI -1 target -1,-1 | areaAI 6
+[182168.078] turn 49 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182168.078] turn 49 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182168.078] turn 49 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182168.078] turn 49 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182169.344] turn 49 shuttle 1662984 (Transport) at 158,80 sails to PEARL HARBOR, troops aboard 1
+[182169.391] turn 49 airlift 14th Armored 'Liberator' Div. (M3 Stuart) unitAI 8 from SAN FRANCISCO (158,80) to Wake (92,61)
+[182169.969] turn 49 player 2 fleet: troop ships 2 (seats 2, aboard 1) settler ships 0
+[182175.766] turn 49 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182175.797] turn 49 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
+[182176.859] turn 50 player 0 fleet: troop ships 7 (seats 7, aboard 1) settler ships 0
+[182181.984] turn 50 player 1 fleet: troop ships 8 (seats 12, aboard 5) settler ships 0
+[182181.984] turn 50 plan 0 target GUADALCANAL at 87,34 owner 0 victory | staging Samoa at 112,30 dist 25 | defenders seen -1 | in staging: loaded transports 0 assault troops 0 artillery 0 warships 0
+[182181.984] turn 50 plan 1 target KWAJALEIN at 93,50 owner 0 victory | staging Wake at 92,61 dist 11 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182181.984] turn 50 plan 2 target Truk at 78,49 owner 0 stepping stone | staging Wake at 92,61 dist 14 | defenders seen -1 | in staging: loaded transports 0 assault troops 2 artillery 0 warships 0
+[182181.984] turn 50 transport 1662984 Transport at 143,78 (sea) cargo 1 of 1 | groupUnits 1 mission 0 (125,63) missionAI -1 target -1,-1 | areaAI 6
+[182181.984] turn 50 transport 2048018 Transport at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182181.984] turn 50 transport 2056281 Liberty Ship at 158,80 (SAN FRANCISCO) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182181.984] turn 50 transport 794720 4th Service Squadron (Transport) at 158,80 (SAN FRANCISCO) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182181.984] turn 50 transport 802913 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182181.984] turn 50 transport 811106 Liberty Ship at 125,63 (PEARL HARBOR) cargo 2 of 2 | groupUnits 16 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 5
+[182181.984] turn 50 transport 1556639 Liberty Ship at 119,115 (Bethel) cargo 0 of 2 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182181.984] turn 50 transport 1368230 Transport at 162,77 (Los Angeles) cargo 0 of 1 | groupUnits 1 mission -1 (-1,-1) missionAI -1 target -1,-1 | areaAI 3
+[182185.313] turn 50 player 2 fleet: troop ships 2 (seats 2, aboard 1) settler ships 0
+[182187.438] turn 50 player 4 fleet: troop ships 1 (seats 1, aboard 0) settler ships 0
+[182187.469] turn 50 player 5 fleet: troop ships 2 (seats 2, aboard 0) settler ships 0
