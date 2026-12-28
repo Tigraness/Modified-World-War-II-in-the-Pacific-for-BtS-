@@ -13,7 +13,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_WHEAT</BonusType>
@@ -44,7 +44,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_IRON</BonusType>
@@ -78,7 +78,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_COAL</BonusType>
@@ -110,7 +110,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_IRON</BonusType>
@@ -146,7 +146,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_OIL</BonusType>
@@ -181,7 +181,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_COPPER</BonusType>
@@ -214,7 +214,7 @@
 			<TechPrereq>NONE</TechPrereq>
 			<FreeUnitClass>NONE</FreeUnitClass>
 			<iSpreadFactor>200</iSpreadFactor>
-			<iSpreadCost>50</iSpreadCost>
+			<iSpreadCost>100</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_COPPER</BonusType>
