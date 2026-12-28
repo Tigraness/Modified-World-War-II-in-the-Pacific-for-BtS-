@@ -1853,8 +1853,13 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Build 35 easter egg (Tigran, 28 Dec 2026, "every game must have an easter egg"): the first unit to set foot on Nauru finds the Flying Pig, once a game.'
 		self.parent.onUnitMove(self, argsList)
 		pPlot = argsList[0]
+		if argsList[1].getUnitType() == self.ww2PigType():
+			try:
+				self.ww2PigFoodAt(argsList[1]) # build 35: the Pigs tile's +1 food comes and goes with the pig
+			except:
+				print "PY:WW2 Flying Pig food failed"
 		if pPlot.getX() != tNauru[0] or pPlot.getY() != tNauru[1]:
-			return # every move of every unit comes here: two compares and out
+			return # every move of every unit comes here: three compares and out
 		try:
 			self.ww2FlyingPig(pPlot, argsList[1])
 		except:
@@ -1883,7 +1888,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Build 35: the Flying Pig is the only unit of its type; its owner and id are kept in the game script data (it changes hands by capture, which makes a new unit).'
 		self.parent.onUnitCreated(self, argsList)
 		pUnit = argsList[0]
-		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_FLYING_PIG"):
+		if pUnit.getUnitType() == self.ww2PigType():
 			self.ww2SetTag("<WW2_PIG=", "%d,%d" % (pUnit.getOwner(), pUnit.getID()))
 
 	def ww2SetTag(self, szStart, szValue):
@@ -1913,14 +1918,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return (None, -1)
 		return (pPig, tPig[0])
 
-	def ww2PigFood(self, iPlayer):
-		'Build 35 (Tigran, 28 Dec 2026: "adds 1 food when ends it turn on the tile with Pigs resource"): where the Flying Pig ends its owner\'s turn on a land tile with Pigs, that tile gives 1 more food (CyGame.setPlotExtraYield adds); it is taken off again when the pig leaves, is captured or dies. Only the pig\'s owner\'s turn end looks, and the tile is kept in <WW2_PIG_FOOD=x,y>.'
+	def ww2PigType(self):
+		'UNIT_FLYING_PIG, looked up once.'
+		if getattr(self, "iWW2PigType", None) is None:
+			self.iWW2PigType = gc.getInfoTypeForString("UNIT_FLYING_PIG")
+		return self.iWW2PigType
+
+	def ww2PigFoodAt(self, pPig):
+		'Build 35 (Tigran, 28 Dec 2026: "the moment flying pig joins Pig resource the tile should grant one extra 1 food, with or without pasture, flat"): a land tile with Pigs under the Flying Pig gives 1 more food (CyGame.setPlotExtraYield adds), from the moment it arrives (onUnitMove) until it leaves. The tile is kept in <WW2_PIG_FOOD=x,y>. pPig None: the pig is gone, the food too.'
 		tFood = self.ww2GetTag("<WW2_PIG_FOOD=")
-		(pPig, iOwner) = self.ww2PigUnit()
-		if iOwner != iPlayer and tFood is None:
-			return # nothing to do on another nation's turn
-		if pPig is not None and iOwner != iPlayer:
-			return # the pig's owner decides at the end of its own turn
 		tNew = None
 		if pPig is not None and not pPig.isCargo():
 			pPlot = pPig.plot()
@@ -1934,9 +1940,16 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if tNew is not None:
 			gc.getGame().setPlotExtraYield(tNew[0], tNew[1], YieldTypes.YIELD_FOOD, 1)
 			self.ww2SetTag("<WW2_PIG_FOOD=", "%d,%d" % tNew)
-			print "PY:WW2 Flying Pig food: +1 on %d,%d for player %d" % (tNew[0], tNew[1], iPlayer)
+			print "PY:WW2 Flying Pig food: +1 on %d,%d for player %d" % (tNew[0], tNew[1], pPig.getOwner())
 		else:
 			self.ww2SetTag("<WW2_PIG_FOOD=", "")
+
+	def ww2PigFood(self, iPlayer):
+		'Build 35: a check at each turn end, for a pig that boarded a ship, was disbanded or died: the food follows the pig as it is now.'
+		(pPig, iOwner) = self.ww2PigUnit()
+		if pPig is None and self.ww2GetTag("<WW2_PIG_FOOD=") is None:
+			return
+		self.ww2PigFoodAt(pPig)
 
 	def ww2PigAI(self, iPlayer):
 		'Build 35: a computer nation sends the Flying Pig to the nearest Pigs tile of its own on the same landmass (a worked one first) and keeps it there; with none it leaves the pig to the normal AI. One look over its cities\' tiles a turn, for one unit in the whole game.'
@@ -3852,7 +3865,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onEndPlayerTurn(self, argsList)
 		iGameTurn, iPlayer = argsList
 		try:
-			self.ww2PigFood(iPlayer) # build 35: +1 food on the Pigs tile where the Flying Pig ends its owner's turn
+			self.ww2PigFood(iPlayer) # build 35: the Flying Pig's +1 food on a Pigs tile, checked again (it is given as the pig moves)
 		except:
 			print "PY:WW2 Flying Pig food failed"
 		# Build 29: the AI changes civics inside its turn processing, before anarchy is counted down, so a
