@@ -4418,7 +4418,7 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	{
 		if (pMidway == NULL || pStaging == NULL || iTurn > iUntil)
 		{
-			kTF.iFlags &= ~WW2TF_FLAG_GUARD;
+			kTF.iFlags &= ~(WW2TF_FLAG_GUARD | WW2TF_FLAG_GUARD_OUT);
 			kPlayer.AI_ww2SetMetStrength(WW2_GUARD_TURN_KEY, iTurn);
 			ww2SetState(kPlayer, kTF, WW2TF_FORMING, (pMidway == NULL) ? "MIDWAY fell before it sailed: a normal task force now" : "never ready to protect MIDWAY: a normal task force now");
 			return false;
@@ -4533,7 +4533,7 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		if (kStack.iTroops >= 2 && kAll.warships() * 2 >= kTF.iLaunchWarships && pTarget != NULL && pTarget->getPlotCity() != NULL
 			&& atWar(pTarget->getTeam(), kPlayer.getTeam()) && ww2PickApproach(kPlayer, pTarget, ww2SeaArea(pFlag->plot()), pFlag->plot(), iBombard, iLanding))
 		{
-			kTF.iFlags &= ~WW2TF_FLAG_GUARD;
+			kTF.iFlags &= ~(WW2TF_FLAG_GUARD | WW2TF_FLAG_GUARD_OUT);
 			kTF.iBombardPlot = iBombard;
 			kTF.iLandingPlot = iLanding;
 			kTF.iSoftenTurns = 0;
@@ -4552,7 +4552,11 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	{
 		szOver = "the battle for MIDWAY is over, back to port";
 	}
-	else if (pStaging != NULL && pFlag->atPlot(pStaging) && iTurn - kTF.iStateTurn >= 2)
+	else if (pStaging == NULL || !pFlag->atPlot(pStaging))
+	{
+		kTF.iFlags |= WW2TF_FLAG_GUARD_OUT; // it did leave port: a later stop there is no reason to end the guard, it sails again
+	}
+	else if (!(kTF.iFlags & WW2TF_FLAG_GUARD_OUT) && iTurn - kTF.iStateTurn >= 2)
 	{
 		szText.Format("still in port %d turns after sailing: %s", iTurn - kTF.iStateTurn, ww2WhyInPort(kPlayer, kTF, pFlag).GetCString());
 		kPlayer.AI_ww2TaskForceLog(kTF, szText);
@@ -4563,7 +4567,7 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	}
 	if (szOver != NULL)
 	{
-		kTF.iFlags &= ~WW2TF_FLAG_GUARD;
+		kTF.iFlags &= ~(WW2TF_FLAG_GUARD | WW2TF_FLAG_GUARD_OUT);
 		ww2SetState(kPlayer, kTF, WW2TF_RETURNING, szOver);
 		return false;
 	}
