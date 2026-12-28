@@ -10,36 +10,92 @@
 		<Spanish>%d1_Units units crowded in cities and Forts: %d2_Gold gold (a Fort holds %d3_Base units free, a city that many plus its size; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_VERB_SUNK</Tag>
+		<English>SUNK</English>
+		<French>SUNK</French>
+		<German>SUNK</German>
+		<Italian>SUNK</Italian>
+		<Spanish>SUNK</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_VERB_DESTROYED</Tag>
+		<English>DESTROYED</English>
+		<French>DESTROYED</French>
+		<German>DESTROYED</German>
+		<Italian>DESTROYED</Italian>
+		<Spanish>DESTROYED</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SHIP_YOU_SANK</Tag>
+		<English>Your %s1_UnitName has %s3_Sunk the %s2_UnitName!</English>
+		<French>Your %s1_UnitName has %s3_Sunk the %s2_UnitName!</French>
+		<German>Your %s1_UnitName has %s3_Sunk the %s2_UnitName!</German>
+		<Italian>Your %s1_UnitName has %s3_Sunk the %s2_UnitName!</Italian>
+		<Spanish>Your %s1_UnitName has %s3_Sunk the %s2_UnitName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SHIP_SUNK_UNKNOWN</Tag>
+		<English>An unknown %s2_EnUName has %s3_Sunk your %s1_UnitName!</English>
+		<French>An unknown %s2_EnUName has %s3_Sunk your %s1_UnitName!</French>
+		<German>An unknown %s2_EnUName has %s3_Sunk your %s1_UnitName!</German>
+		<Italian>An unknown %s2_EnUName has %s3_Sunk your %s1_UnitName!</Italian>
+		<Spanish>An unknown %s2_EnUName has %s3_Sunk your %s1_UnitName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SHIP_SUNK_BY</Tag>
+		<English>The enemy %s2_EnUName has %s4_Sunk your %s1_UnitName!</English>
+		<French>The enemy %s2_EnUName has %s4_Sunk your %s1_UnitName!</French>
+		<German>The enemy %s2_EnUName has %s4_Sunk your %s1_UnitName!</German>
+		<Italian>The enemy %s2_EnUName has %s4_Sunk your %s1_UnitName!</Italian>
+		<Spanish>The enemy %s2_EnUName has %s4_Sunk your %s1_UnitName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SHIP_SUNK_ATTACKING</Tag>
+		<English>Your %s1_UnitName was %s3_Sunk attacking the %s2_UnitName!</English>
+		<French>Your %s1_UnitName was %s3_Sunk attacking the %s2_UnitName!</French>
+		<German>Your %s1_UnitName was %s3_Sunk attacking the %s2_UnitName!</German>
+		<Italian>Your %s1_UnitName was %s3_Sunk attacking the %s2_UnitName!</Italian>
+		<Spanish>Your %s1_UnitName was %s3_Sunk attacking the %s2_UnitName!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SHIP_YOU_SANK_DEFENDING</Tag>
+		<English>While defending, your %s1_UnitName has %s4_Sunk the enemy %s2_EnUName!</English>
+		<French>While defending, your %s1_UnitName has %s4_Sunk the enemy %s2_EnUName!</French>
+		<German>While defending, your %s1_UnitName has %s4_Sunk the enemy %s2_EnUName!</German>
+		<Italian>While defending, your %s1_UnitName has %s4_Sunk the enemy %s2_EnUName!</Italian>
+		<Spanish>While defending, your %s1_UnitName has %s4_Sunk the enemy %s2_EnUName!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_LUCKY_HIT_YOU</Tag>
-		<English>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</English>
-		<French>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</French>
-		<German>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</German>
-		<Italian>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Italian>
-		<Spanish>One-shot! Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+		<English>Critical hit! Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</English>
+		<French>Critical hit! Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</French>
+		<German>Critical hit! Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</German>
+		<Italian>Critical hit! Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</Italian>
+		<Spanish>Critical hit! Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LUCKY_HIT_ENEMY</Tag>
-		<English>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</English>
-		<French>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</French>
-		<German>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</German>
-		<Italian>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
-		<Spanish>One-shot! An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+		<English>Critical hit! The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</English>
+		<French>Critical hit! The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</French>
+		<German>Critical hit! The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</German>
+		<Italian>Critical hit! The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</Italian>
+		<Spanish>Critical hit! The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_YOU</Tag>
-		<English>Your %s1_PlaneName sank the %s2_ShipName!</English>
-		<French>Your %s1_PlaneName sank the %s2_ShipName!</French>
-		<German>Your %s1_PlaneName sank the %s2_ShipName!</German>
-		<Italian>Your %s1_PlaneName sank the %s2_ShipName!</Italian>
-		<Spanish>Your %s1_PlaneName sank the %s2_ShipName!</Spanish>
+		<English>Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</English>
+		<French>Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</French>
+		<German>Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</German>
+		<Italian>Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</Italian>
+		<Spanish>Your %s1_PlaneName has %s3_Sunk the %s2_ShipName!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY</Tag>
-		<English>An enemy %s1_PlaneName sank your %s2_ShipName!</English>
-		<French>An enemy %s1_PlaneName sank your %s2_ShipName!</French>
-		<German>An enemy %s1_PlaneName sank your %s2_ShipName!</German>
-		<Italian>An enemy %s1_PlaneName sank your %s2_ShipName!</Italian>
-		<Spanish>An enemy %s1_PlaneName sank your %s2_ShipName!</Spanish>
+		<English>The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</English>
+		<French>The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</French>
+		<German>The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</German>
+		<Italian>The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</Italian>
+		<Spanish>The enemy %s1_PlaneName has %s3_Sunk your %s2_ShipName!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_YOU_CITYBOMB_MISS</Tag>
@@ -923,19 +979,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINE_SUNK</Tag>
-		<English>Your %s1_UnitName struck a mine and sank!</English>
-		<French>Your %s1_UnitName struck a mine and sank!</French>
-		<German>Your %s1_UnitName struck a mine and sank!</German>
-		<Italian>Your %s1_UnitName struck a mine and sank!</Italian>
-		<Spanish>Your %s1_UnitName struck a mine and sank!</Spanish>
+		<English>Your %s1_UnitName struck a mine and was SUNK!</English>
+		<French>Your %s1_UnitName struck a mine and was SUNK!</French>
+		<German>Your %s1_UnitName struck a mine and was SUNK!</German>
+		<Italian>Your %s1_UnitName struck a mine and was SUNK!</Italian>
+		<Spanish>Your %s1_UnitName struck a mine and was SUNK!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINE_SUNK_ENEMY</Tag>
-		<English>An enemy %s1_UnitName struck one of your mines and sank!</English>
-		<French>An enemy %s1_UnitName struck one of your mines and sank!</French>
-		<German>An enemy %s1_UnitName struck one of your mines and sank!</German>
-		<Italian>An enemy %s1_UnitName struck one of your mines and sank!</Italian>
-		<Spanish>An enemy %s1_UnitName struck one of your mines and sank!</Spanish>
+		<English>An enemy %s1_UnitName struck one of your mines and was SUNK!</English>
+		<French>An enemy %s1_UnitName struck one of your mines and was SUNK!</French>
+		<German>An enemy %s1_UnitName struck one of your mines and was SUNK!</German>
+		<Italian>An enemy %s1_UnitName struck one of your mines and was SUNK!</Italian>
+		<Spanish>An enemy %s1_UnitName struck one of your mines and was SUNK!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MINE_LUCKY</Tag>

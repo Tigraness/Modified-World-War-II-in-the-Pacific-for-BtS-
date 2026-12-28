@@ -423,6 +423,49 @@ static void logWW2RaiderWin(const CvUnit* pWinner, const CvUnit* pLoser, bool bA
 	logWW2Raider(pWinner, szWhat.GetCString());
 }
 
+// WW2 build 35 (Tigran, 28 Dec 2026: "the word SUNK must be all caps for easy spotting in logs ... use destroyed not sunk
+// for NAS"): a ship (or a Ko-hyoteki midget submarine) that dies is SUNK in messages, a Naval Air Station is DESTROYED.
+// The verb is an extra text argument; the stock texts for land and air units simply do not use it.
+static bool isWW2SinkingUnit(const CvUnit* pUnit)
+{
+	static int s_iKoHyoteki = -2;
+	if (s_iKoHyoteki == -2)
+	{
+		s_iKoHyoteki = GC.getInfoTypeForString("UNIT_KO_HYOTEKI", true);
+	}
+	return pUnit != NULL && (pUnit->getDomainType() == DOMAIN_SEA || pUnit->getUnitType() == s_iKoHyoteki);
+}
+
+static CvWString getWW2SinkVerb(const CvUnit* pUnit)
+{
+	static int s_iNAS = -2;
+	if (s_iNAS == -2)
+	{
+		s_iNAS = GC.getInfoTypeForString("UNIT_CARRIER", true); // the Naval Air Station
+	}
+	if (!isWW2SinkingUnit(pUnit))
+	{
+		return CvWString();
+	}
+	return gDLL->getText((pUnit->getUnitType() == s_iNAS) ? "TXT_KEY_WW2_VERB_DESTROYED" : "TXT_KEY_WW2_VERB_SUNK");
+}
+
+// the stock combat texts, or their ship versions ("Your X has SUNK the Y!") when the unit that died is a ship
+static const char* getWW2LossKey(const char* szKey, const CvUnit* pLoser)
+{
+	if (!isWW2SinkingUnit(pLoser))
+	{
+		return szKey;
+	}
+	std::string sKey(szKey);
+	if (sKey == "TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY") return "TXT_KEY_WW2_SHIP_YOU_SANK";
+	if (sKey == "TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN") return "TXT_KEY_WW2_SHIP_SUNK_UNKNOWN";
+	if (sKey == "TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED") return "TXT_KEY_WW2_SHIP_SUNK_BY";
+	if (sKey == "TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING") return "TXT_KEY_WW2_SHIP_SUNK_ATTACKING";
+	if (sKey == "TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT") return "TXT_KEY_WW2_SHIP_YOU_SANK_DEFENDING";
+	return szKey;
+}
+
 // WW2 build 29: a unit killed by range bombard (in the open or in an open city): wins, war weariness, war success,
 // messages and the combatResult event, as DCM's RevolutionDCM bombard fix meant to do. Call before the damage is set.
 static void reportWW2RangedKill(CvUnit* pAttacker, CvUnit* pLoopUnit, CvPlot* pPlot)
@@ -438,16 +481,16 @@ static void reportWW2RangedKill(CvUnit* pAttacker, CvUnit* pLoopUnit, CvPlot* pP
 		GET_TEAM(pAttacker->getTeam()).changeWarWeariness(pLoopUnit->getTeam(), *pPlot, GC.getDefineINT("WW_KILLED_UNIT_ATTACKING"));
 		GET_TEAM(pAttacker->getTeam()).AI_changeWarSuccess(pLoopUnit->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 	}
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pAttacker->getWW2LogName().GetCString(), pLoopUnit->getWW2LogName().GetCString());
+	szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pLoopUnit), pAttacker->getWW2LogName().GetCString(), pLoopUnit->getWW2LogName().GetCString(), getWW2SinkVerb(pLoopUnit).GetCString());
 	gDLL->getInterfaceIFace()->addMessage(pAttacker->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			
 	if (pAttacker->getVisualOwner(pLoopUnit->getTeam()) != pAttacker->getOwnerINLINE())
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit->getWW2LogName().GetCString(), pAttacker->getWW2LogName().GetCString());
+		szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pLoopUnit), pLoopUnit->getWW2LogName().GetCString(), pAttacker->getWW2LogName().GetCString(), getWW2SinkVerb(pLoopUnit).GetCString());
 	}
 	else
 	{
-		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit->getWW2LogName().GetCString(), pAttacker->getWW2LogName().GetCString(), pAttacker->getVisualCivAdjective(pLoopUnit->getTeam()));
+		szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pLoopUnit), pLoopUnit->getWW2LogName().GetCString(), pAttacker->getWW2LogName().GetCString(), pAttacker->getVisualCivAdjective(pLoopUnit->getTeam()), getWW2SinkVerb(pLoopUnit).GetCString());
 	}
 	gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	// report event to Python, along with some other key state
@@ -2304,9 +2347,9 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
+			szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", this), getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), getWW2SinkVerb(this).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
+			szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", this), pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()), getWW2SinkVerb(this).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// report event to Python, along with some other key state
@@ -2327,15 +2370,15 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
+			szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pDefender), getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), getWW2SinkVerb(pDefender).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (getVisualOwner(pDefender->getTeam()) != getOwnerINLINE())
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString());
+				szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender), pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getWW2SinkVerb(pDefender).GetCString());
 			}
 			else
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
+				szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender), pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()), getWW2SinkVerb(pDefender).GetCString());
 			}
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
@@ -14276,10 +14319,10 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 	CvWString szBuffer;
 	if (bSunk)
 	{
-		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_ENEMY" : "TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
+		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_ENEMY" : "TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), getWW2SinkVerb(pDefender).GetCString());
 		gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_YOU" : "TXT_KEY_WW2_AIRSTRIKE_SINK_YOU", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
+		szBuffer = gDLL->getText(bLuckyHit ? "TXT_KEY_WW2_LUCKY_HIT_YOU" : "TXT_KEY_WW2_AIRSTRIKE_SINK_YOU", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), getWW2SinkVerb(pDefender).GetCString());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 	else
@@ -16114,18 +16157,21 @@ bool CvUnit::airBomb4(int iX, int iY)
 		iUnitDamage = std::max(pUnit->getDamage(), std::min((pUnit->getDamage() + iDamage), iPortAirLimit));
 
 		int iSinkChance = hasWW2Surprise(this) ? getWW2Define("WW2_PORT_ONE_SHOT_SURPRISE_CHANCE", 20) : getWW2Define("WW2_PORT_ONE_SHOT_CHANCE", 10);
+		bool bPortCritical = false; // build 35: the message says "Critical hit!"
 		// Build 11 (Tigranes): fighters strafe ships in port but never sink one with a lucky hit.
 		if (!bMissed && !isWW2Fighter(this) && rollWW2Chance(iSinkChance, "Port airbomb sink"))
 		{
 			iUnitDamage = pUnit->maxHitPoints();
+			bPortCritical = true;
 		}
 
 		if (iUnitDamage >= pUnit->maxHitPoints())
 		{
-			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMYSINK_AIRBOMB4SUCCESS", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString());
+			// build 35: who sank it, and "Critical hit!" for the one-shot, as for an air strike at sea
+			szBuffer = gDLL->getText(bPortCritical ? "TXT_KEY_WW2_LUCKY_HIT_ENEMY" : "TXT_KEY_WW2_AIRSTRIKE_SINK_ENEMY", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString(), getWW2SinkVerb(pUnit).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUSINK_AIRBOMB4SUCCESS", pUnit->getWW2LogName().GetCString(), getWW2LogName().GetCString());
+			szBuffer = gDLL->getText(bPortCritical ? "TXT_KEY_WW2_LUCKY_HIT_YOU" : "TXT_KEY_WW2_AIRSTRIKE_SINK_YOU", getWW2LogName().GetCString(), pUnit->getWW2LogName().GetCString(), getWW2SinkVerb(pUnit).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			logWW2AirRaid(this, pPlot, "port", "", pUnit, iUnitDamage); // build 23
@@ -17977,9 +18023,9 @@ void CvUnit::updateStackCombat(bool bQuick)
 				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
+			szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", this), getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), getWW2SinkVerb(this).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
+			szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", this), pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()), getWW2SinkVerb(this).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// report event to Python, along with some other key state
@@ -18000,15 +18046,15 @@ void CvUnit::updateStackCombat(bool bQuick)
 				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString());
+			szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", pDefender), getWW2LogName().GetCString(), pDefender->getWW2LogName().GetCString(), getWW2SinkVerb(pDefender).GetCString());
 			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			if (getVisualOwner(pDefender->getTeam()) != getOwnerINLINE())
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString());
+				szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN", pDefender), pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getWW2SinkVerb(pDefender).GetCString());
 			}
 			else
 			{
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()));
+				szBuffer = gDLL->getText(getWW2LossKey("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender), pDefender->getWW2LogName().GetCString(), getWW2LogName().GetCString(), getVisualCivAdjective(pDefender->getTeam()), getWW2SinkVerb(pDefender).GetCString());
 			}
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			// report event to Python, along with some other key state
