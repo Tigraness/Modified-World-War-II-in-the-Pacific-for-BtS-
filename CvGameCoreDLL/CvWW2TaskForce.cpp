@@ -312,12 +312,13 @@ struct WW2TaskForceCount
 {
 	int aiClass[NUM_WW2SHIP_CLASSES];
 	int iTroops;		// land units aboard its transports
+	int iGuns;			// build 35: of iTroops, those that do not land (artillery, garrison) and go ashore again (ww2LoadTroops)
 	int iCapacity;		// land cargo room of its transports
 	int iFighters;		// interceptors aboard its carriers
 	int iPlanes;		// all planes aboard its carriers
 	int iMacArthur;		// build 32: 1 with MacArthur aboard (his place is not in iCapacity)
 	std::vector<std::pair<int, int> > aiPlaneTypes; // build 26: (unit type, number) of the planes aboard, for the log
-	WW2TaskForceCount() : iTroops(0), iCapacity(0), iFighters(0), iPlanes(0), iMacArthur(0)
+	WW2TaskForceCount() : iTroops(0), iGuns(0), iCapacity(0), iFighters(0), iPlanes(0), iMacArthur(0)
 
 	{
 		for (int i = 0; i < NUM_WW2SHIP_CLASSES; i++)
@@ -350,6 +351,18 @@ static void ww2CountTaskForce(const CvPlayerAI& kPlayer, const CvWW2TaskForce& k
 		{
 			kCount.iCapacity += pUnit->cargoSpace();
 			kCount.iTroops += pUnit->getCargo();
+			if (pUnit->hasCargo())
+			{
+				std::vector<CvUnit*> aAboard;
+				pUnit->getCargoUnits(aAboard);
+				for (size_t j = 0; j < aAboard.size(); j++)
+				{
+					if (!ww2IsLandingTroop(aAboard[j]) && aAboard[j]->getUnitType() != getWW2MacArthurType())
+					{
+						kCount.iGuns++;
+					}
+				}
+			}
 			// build 30: MacArthur aboard is no troop and his place is no room for one
 			CvUnit* pWW2Mac = (pUnit->hasCargo()) ? getWW2MacArthur() : NULL;
 			if (pWW2Mac != NULL && pWW2Mac->getTransportUnit() == pUnit)
@@ -891,6 +904,9 @@ void CvPlayerAI::AI_ww2TaskForceLog(const CvWW2TaskForce& kTF, const char* szTex
 }
 
 // a forming task force short of troops: its staging port (in this sea, if given)
+// Build 35: guns aboard no longer fill the seats. The old AI orders put the port's artillery aboard every turn and
+// ww2LoadTroops puts it ashore at the start of the next one. In between, the force for Guadalcanal showed "4 of 4 troops"
+// with no landing troop aboard (27 Dec 2026, all five games). While that is so, nothing is flown or shipped to it.
 CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
 {
 	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
@@ -924,7 +940,7 @@ CvCity* CvPlayerAI::AI_ww2TaskForceTroopPort(const CvArea* pWaterArea) const
 			}
 		}
 		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * AI_ww2TaskForceTransports();
-		if (kCount.iTroops + iWaiting < iWanted)
+		if (kCount.iTroops - kCount.iGuns + iWaiting < iWanted)
 		{
 			return pPort;
 		}
@@ -963,7 +979,7 @@ bool CvPlayerAI::AI_ww2PortKeepsTroops(const CvPlot* pPlot) const
 			}
 		}
 		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * AI_ww2TaskForceTransports();
-		return kCount.iTroops + iWaiting <= iWanted;
+		return kCount.iTroops - kCount.iGuns + iWaiting <= iWanted;
 	}
 	return false;
 }
@@ -2228,6 +2244,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		return;
 	}
 	std::vector<CvUnit*> apTransports;
+	int iGunsAshore = 0;
 	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
 	{
 		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
@@ -2243,6 +2260,7 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 					if (!ww2IsLandingTroop(aCargo[j]) && aCargo[j]->getUnitType() != getWW2MacArthurType()) // build 30: MacArthur stays aboard
 					{
 						aCargo[j]->setTransportUnit(NULL);
+						iGunsAshore++;
 					}
 				}
 			}
@@ -2251,6 +2269,12 @@ static void ww2LoadTroops(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 				apTransports.push_back(pUnit);
 			}
 		}
+	}
+	if (iGunsAshore > 0 && ww2USFirstTarget(kPlayer, kTF.iTargetPlot) >= 0)
+	{
+		CvString szText;
+		szText.Format("%d guns or garrison units go ashore in %s to make room for landing troops", iGunsAshore, ww2CityText(pStaging).GetCString());
+		kPlayer.AI_ww2TaskForceLog(kTF, szText);
 	}
 	// build 32: transports that arrive with troops of their own may bring more than the limit for Midway: the weakest go
 	// ashore, Marines stay aboard longest
