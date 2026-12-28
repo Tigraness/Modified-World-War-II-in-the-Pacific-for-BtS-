@@ -60,6 +60,7 @@ tPortMoresby = (74, 33)
 tSydney = (77, 9)
 tGuadalcanal = (87, 34)
 tKwajalein = (93, 50)
+tNauru = (92, 42) # build 35: the Flying Pig easter egg (onUnitMove); an empty hill with city ruins, no city
 tMidway = (107, 70)
 # build 30: the Kido Butai's six fleet carriers (Midway quest)
 # build 34: Allies that give conquered cities with Chinese Manpower back to Nationalist China (not the USSR, which gives
@@ -1847,6 +1848,36 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			print "PY:WW2 Hilfskreuzer return failed"
 		WW2Yamamoto.killed(argsList[0], argsList[1]) # build 32: Yamamoto's flagship sunk
+
+	def onUnitMove(self, argsList):
+		'Build 35 easter egg (Tigran, 28 Dec 2026, "every game must have an easter egg"): the first unit to set foot on Nauru finds the Flying Pig, once a game.'
+		self.parent.onUnitMove(self, argsList)
+		pPlot = argsList[0]
+		if pPlot.getX() != tNauru[0] or pPlot.getY() != tNauru[1]:
+			return # every move of every unit comes here: two compares and out
+		try:
+			self.ww2FlyingPig(pPlot, argsList[1])
+		except:
+			print "PY:WW2 Flying Pig failed"
+
+	def ww2FlyingPig(self, pPlot, pUnit):
+		'The Flying Pig (UNIT_FLYING_PIG: hidden from the Civilopedia, never built) joins the finder on Nauru. The game script data mark makes it once a game. No AI code points at Nauru, so the AI only finds it by chance.'
+		if pUnit.isNone() or pUnit.getDomainType() != DomainTypes.DOMAIN_LAND:
+			return
+		iOwner = pUnit.getOwner()
+		if iOwner < 0 or gc.getPlayer(iOwner).isBarbarian():
+			return
+		szData = gc.getGame().getScriptData()
+		if szData.find("<WW2_FLYING_PIG>") != -1:
+			return
+		iPig = gc.getInfoTypeForString("UNIT_FLYING_PIG")
+		if iPig < 0:
+			return
+		gc.getGame().setScriptData(szData + "<WW2_FLYING_PIG>") # first, so the pig's own arrival here does not count
+		pPig = gc.getPlayer(iOwner).initUnit(iPig, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		szText = localText.getText("TXT_KEY_WW2_FLYING_PIG_FOUND", (pUnit.getName(),))
+		CyInterface().addMessage(iOwner, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, gc.getUnitInfo(iPig).getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), pPlot.getX(), pPlot.getY(), True, True)
+		print "PY:WW2 Flying Pig found on Nauru by player %d (unit type %d) on turn %d" % (iOwner, pUnit.getUnitType(), gc.getGame().getGameTurn())
 
 	def ww2HilfskreuzerReturn(self, pUnit):
 		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'

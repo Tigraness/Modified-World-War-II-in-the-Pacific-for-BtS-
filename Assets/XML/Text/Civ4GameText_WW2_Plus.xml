@@ -2397,6 +2397,39 @@
 		<Italian>[TAB]The Ka-1 was an autogiro: a propeller in the nose pulled it forward, and the air turned the free rotor above it. In 1939 the Japanese Army bought an American Kellett KD-1A, which was soon wrecked in a crash. The Kayaba company rebuilt it, developed its own version and flew it on 26 May 1941.[PARAGRAPH:1]It needed only some 30 meters to take off and could hang almost motionless into the wind, which made it an ideal eye for the artillery. The Army also sent Ka-1s on patrol against submarines with small depth charges, and from August 1944 a unit flew them from the landing ship Akitsu Maru until she was sunk that November. How many were built is disputed; only about 30 reached the front. In this mod the Ka-1 stands for what Japan could have made of the idea had the war gone on, so it comes with the Early Helicopters technology and not in 1941.</Italian>
 		<Spanish>[TAB]The Ka-1 was an autogiro: a propeller in the nose pulled it forward, and the air turned the free rotor above it. In 1939 the Japanese Army bought an American Kellett KD-1A, which was soon wrecked in a crash. The Kayaba company rebuilt it, developed its own version and flew it on 26 May 1941.[PARAGRAPH:1]It needed only some 30 meters to take off and could hang almost motionless into the wind, which made it an ideal eye for the artillery. The Army also sent Ka-1s on patrol against submarines with small depth charges, and from August 1944 a unit flew them from the landing ship Akitsu Maru until she was sunk that November. How many were built is disputed; only about 30 reached the front. In this mod the Ka-1 stands for what Japan could have made of the idea had the war gone on, so it comes with the Early Helicopters technology and not in 1941.</Spanish>
 	</TEXT>
+	<!-- Build 35 easter egg (Tigranes; Tigran, 28 Dec 2026): the Flying Pig, found on Nauru, never built, hidden from the Civilopedia. -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FLYING_PIG</Tag>
+		<English>Flying Pig</English>
+		<French>Flying Pig</French>
+		<German>Flying Pig</German>
+		<Italian>Flying Pig</Italian>
+		<Spanish>Flying Pig</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FLYING_PIG_STRATEGY</Tag>
+		<English>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</English>
+		<French>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</French>
+		<German>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</German>
+		<Italian>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</Italian>
+		<Spanish>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW2_FLYING_PIG_PEDIA</Tag>
+		<English>[TAB]They said the war would be over when pigs fly. Nobody told this one, so it put on a helmet and joined up.</English>
+		<French>[TAB]They said the war would be over when pigs fly. Nobody told this one, so it put on a helmet and joined up.</French>
+		<German>[TAB]They said the war would be over when pigs fly. Nobody told this one, so it put on a helmet and joined up.</German>
+		<Italian>[TAB]They said the war would be over when pigs fly. Nobody told this one, so it put on a helmet and joined up.</Italian>
+		<Spanish>[TAB]They said the war would be over when pigs fly. Nobody told this one, so it put on a helmet and joined up.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FLYING_PIG_FOUND</Tag>
+		<English>Your %s1_UnitName has found a Flying Pig on Nauru. It joins your forces!</English>
+		<French>Your %s1_UnitName has found a Flying Pig on Nauru. It joins your forces!</French>
+		<German>Your %s1_UnitName has found a Flying Pig on Nauru. It joins your forces!</German>
+		<Italian>Your %s1_UnitName has found a Flying Pig on Nauru. It joins your forces!</Italian>
+		<Spanish>Your %s1_UnitName has found a Flying Pig on Nauru. It joins your forces!</Spanish>
+	</TEXT>
 	<!-- Build 32 (Tigranes): Russia is the USSR everywhere a player sees it. These replace base game texts; the CIVILIZATION_RUSSIA tags stay. -->
 	<TEXT>
 		<Tag>TXT_KEY_CIV_RUSSIA_SHORT_DESC</Tag>
