@@ -2712,11 +2712,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_FRENCH_SALON_STRATEGY</Tag>
-		<English>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</English>
-		<French>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</French>
-		<German>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</German>
-		<Italian>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</Italian>
-		<Spanish>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</Spanish>
+		<English>French Indochina only, in place of the School: the same research, plus a Scientist slot and a free Artist.</English>
+		<French>French Indochina only, in place of the School: the same research, plus a Scientist slot and a free Artist.</French>
+		<German>French Indochina only, in place of the School: the same research, plus a Scientist slot and a free Artist.</German>
+		<Italian>French Indochina only, in place of the School: the same research, plus a Scientist slot and a free Artist.</Italian>
+		<Spanish>French Indochina only, in place of the School: the same research, plus a Scientist slot and a free Artist.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_FRENCH_SALON_PEDIA</Tag>

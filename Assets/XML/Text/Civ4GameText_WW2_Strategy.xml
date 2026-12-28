@@ -283,11 +283,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OBSERVATORY_STRATEGY</Tag>
-		<English>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</English>
-		<French>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</French>
-		<German>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</German>
-		<Italian>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</Italian>
-		<Spanish>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</Spanish>
+		<English>More research; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</English>
+		<French>More research; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</French>
+		<German>More research; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</German>
+		<Italian>More research; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</Italian>
+		<Spanish>More research; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY</Tag>
