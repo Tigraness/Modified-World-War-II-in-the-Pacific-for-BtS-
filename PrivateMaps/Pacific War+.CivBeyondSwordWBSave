@@ -31160,6 +31160,14 @@ BeginPlot
 		FacingDirection=5
 		UnitAIType=UNITAI_WORKER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_7, UnitOwner=3
+		UnitName=Lu Zuofu
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
 	BeginCity
 		CityOwner=3
 		CityName=CHUNGKING
@@ -55226,7 +55234,6 @@ BeginPlot
 		ReligionType=RELIGION_JUDAISM
 		CorporationType=CORPORATION_3
 		CorporationType=CORPORATION_5
-		HeadquarterCorporationType=CORPORATION_5
 		Player0Culture=1000
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -63357,6 +63364,22 @@ BeginPlot
 		FacingDirection=5
 		UnitAIType=UNITAI_WORKER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_3, UnitOwner=0
+		UnitName=Shozo Kawasaki
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_5, UnitOwner=0
+		UnitName=Yataro Iwasaki
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=TOKYO
@@ -63409,6 +63432,7 @@ BeginPlot
 		CorporationType=CORPORATION_3
 		HeadquarterCorporationType=CORPORATION_3
 		CorporationType=CORPORATION_5
+		HeadquarterCorporationType=CORPORATION_5
 		Player0Culture=5000
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -72458,6 +72482,22 @@ BeginPlot
 		Level=1, Experience=0
 		FacingDirection=5
 		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_2, UnitOwner=2
+		UnitName=Edward Vickers
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_6, UnitOwner=2
+		UnitName=Geoffrey de Havilland
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
 	EndUnit
 	BeginCity
 		CityOwner=2
@@ -132921,6 +132961,22 @@ BeginPlot
 		Level=1, Experience=0
 		FacingDirection=5
 		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_1, UnitOwner=1
+		UnitName=Cadwallader C. Washburn
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_4, UnitOwner=1
+		UnitName=Henry Ford
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
 	EndUnit
 	BeginCity
 		CityOwner=1
