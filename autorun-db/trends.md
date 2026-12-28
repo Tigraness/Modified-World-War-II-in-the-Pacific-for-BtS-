@@ -36,3 +36,5 @@ Later full-game winners: build 30 (Dec 21) Allies 14 : 6 by domination at T210. 
 Build 35 (27 Dec 2026, normal game, T22-T125): Japanese surrender accepted T125 (Japan 5 : Allies 15); Guadalcanal US T51, Manila Japan T24 (US T103), Port Moresby and Lae never taken, Batavia Japan T28 (trade), Singapore CW all game (Kuala Lumpur held), Midway US all game; about 23 s a turn.
 
 Build 35 Midway batch (27 Dec 2026, 5 games, T22-T42): Japan 13.6 : Allies 6.4 on average; Midway Japan 4 of 5, Manila 4 of 5, Singapore 5 of 5 (T27), Batavia 5 of 5 (T24), Guadalcanal Japan T23 in all, 0 US landings; about 15 s a turn.
+
+Build 35 Midway batch 2 (27 Dec 2026, 53f7f4d, 5 games, T22-T42): Japan 13.8 : Allies 6.2 on average; Midway Japan 4 of 5, Manila 5 of 5, Singapore 5 of 5 (T27), Batavia 5 of 5 (T24-T25); bombing now lowers city defenses, Doolittle flew in 5 of 5, US landed troops on Midway in 5 of 5 but its fleet does not stay; about 15 s a turn.

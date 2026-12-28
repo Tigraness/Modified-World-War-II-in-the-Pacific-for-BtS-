@@ -71,6 +71,32 @@ Seeds 837939425, 1816643878, 7251428, 403211756, 1290119274. Normal speed, new g
 - Pearl raid: 21 port raids T22 in every game. US battleships lost on T22: 1, 0, 2, 0, 2 (average 1.0, model 1.5; not split by weapon).
 - Force Z: a King George V-class and a Queen Elizabeth-class battleship lost on T22 in 5 of 5 (model 64%; not split by weapon).
 - Works: Malaya 8th Australian move, mine cost (exactly 10 health, 23 missions), Hilfskreuzer healing at sea.
-- Unexplained: Thor logged "lost: sunk by player 2" T37 in 4 of 5 games, then alive T38 at (0,0) with 50 health.
+- Not a bug: Thor logged sunk on T37 and back on T38. Tigran's rule: Thor returns after being sunk.
 - Untested: Ulithi and second-tier targets (no US landing), atomic bombs, Fukkaku in combat, air rule not checked in this batch.
 - Log format bug: "45before" and "45(wait": the percent sign is lost.
+
+## Midway batch 2, 27 Dec 2026: 5 games, random seeds, T22 to T42, build-35 at 53f7f4d
+Seeds 118885602, 846125815, 1734372165, 599382805, 503019662. Logs in raw/build-35-2026-12-27-midway2-game-N-seed-S. "Before" is the batch above (dbf93f5).
+- Stability: 5 of 5 finished, 0 Python errors, no crash, no hang. Divine Wind: no line in any log.
+- Average victory cities Japan 13.8 (before 13.6), US 2.2 (2.4), CW 3, China 1, Dutch 0.
+- FIXED, city defenses: raids now lower them (Changsha 58 to 25, its floor; Sian 60 to 0) in 1 to 2 turns, then the planes strike the troops.
+  Defense raids 30, 24, 28, 37, 44 (before 72, 8, 80, 42, 73, no effect); air strikes 49, 68, 48, 66, 30 (before 0).
+  Result: Sian fell in games 4 and 5 (T35, T33), Changsha T33, Changde T37 and Kweilin T41 in game 1. Before: none of them in 5 games.
+- FIXED, Doolittle raid: flew T27 in 5 of 5, over TOKYO in 4, intercepted in game 3. Before: did not fly in games 1-4.
+- BETTER, US force for MIDWAY: formed T23, sailed T26-T28, landed 2 to 3 troops on MIDWAY T27-T29 in 5 of 5 (before 0 landings).
+- NOT FIXED, MIDWAY: Japan in 4 of 5 (T39, T38, T38, T37; US held game 2), as before. Target 40-60%.
+- BUG, the guard fleet does not stay:
+  Games 1, 3, 4: at MIDWAY T29-T33. T33: 17 Japanese warships next to it, odds 22-24% (45 needed), no ship attack. Next turn its flagship is sunk
+  and the whole fleet is in or near PEARL HARBOR, about 20 tiles away. Game 2: the same after its flagship was sunk T28-T29, fleet 36 tiles south. What moves it is not known.
+  Then ww2DoMidwayGuard (CvWW2TaskForce.cpp) ends the guard: "still in port N turns after sailing" counts from the sailing turn, not from the return, so a fleet
+  that comes back to port 4 or more turns after sailing is released at once ("never left port") although it did sail. Seen in games 1-4 (T33-T35).
+  Game 5: sailed T26 for one damaged ship, lost or lost touch with half its warships by T28, released. Not there when the Kido Butai arrived T34.
+- The log line "0 planes fly" does not prove the planes stayed aboard: planes take their own turn first (AI_ww2TaskForceAirMove), and an air attack at 107,69 is logged T33 in games 1, 3, 4.
+- NOT FIXED, US offensive: after the guard the target is GUADALCANAL in 5 of 5, but the force still waits in PEARL HARBOR at T38-T40 with 0 to 3 of 3 to 4 troops aboard. No sailing, no landing.
+- MANILA Japan 5 of 5 (T24-T25; before 4). SINGAPORE surrender T27, Kuala Lumpur and GUADALCANAL T23, RANGOON T24, BATAVIA T24-T25, Soerabaja T28: 5 of 5.
+- Pearl raid: US battleships lost T22: 1, 4, 0, 1, 4 (average 2.0, before 1.0, model 1.5).
+- Force Z back in SINGAPORE port: 7 raids T22 in 5 of 5; at least one battleship lost in 4 of 5, both in 2 of 5 (before both in 5 of 5; model 64% and 21%).
+- Units lost on average: Japan 171, US 98, China 62, CW 54, Dutch 21 (before 163, 99, 57, 46, 21).
+- Mines: 4, 5, 4, 5, 6 missions by Japan, 10 health each. Allies none.
+- Ulithi: chosen once, as a stepping stone (game 3, T39), not attacked. Second-tier targets still untested.
+- Log format bug remains: "(58before)" has lost its percent sign.

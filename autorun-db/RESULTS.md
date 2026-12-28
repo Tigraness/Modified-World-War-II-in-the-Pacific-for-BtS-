@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 27 Dec 2026, after the five build 35 games to T42 of 27 Dec.
+Last updated: 27 Dec 2026, after the second batch of five build 35 games to T42 (53f7f4d).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -18,7 +18,7 @@ Last updated: 27 Dec 2026, after the five build 35 games to T42 of 27 Dec.
 | 33  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T25 | 1 of 1, median T24 | 1 of 1 | Allies T190 (conquest) |
 | 34  | 1 | 1 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 1 of 1, median T24 | 1 of 1 | Allies T163 (conquest) |
 | 35  | 1 | 0 of 1 | 0 of 1 | 1 of 1, median T24 | 1 of 1, median T28 | 1 of 1 | Allies T125 (surrender) |
-| 35 Midway tests (to T42) | 5 | 4 of 5 | 5 of 5 (T27, T27, T27, T27, T27) | 4 of 5, median T24 | 5 of 5, median T24 | too short | none |
+| 35 Midway tests (to T42) | 10 | 8 of 10 | 10 of 10 (T27, T27, T27, T27, T27, T27, T27, T27, T27, T27) | 9 of 10, median T25 | 10 of 10, median T24 | too short | none |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32) are left out. Three of build 32's 7 games crashed and one was stopped at T99, so only 3 have a winner. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
@@ -39,10 +39,11 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - 27 short tests while tuning: America 21, Japan 6. Settings changed between them. The last 8 on two fixed DLLs (4 before and 4 after the Truk rally): Japan 6, America 2. The newest 4 (22 Dec, f48bff1): Japan 3, America 1.
 - Build 32, 7 games: Japan took it early in 2 (T37 and T39) and America held it all game in 4. The first three games: Japan took it early in one (T37, retaken T59). In another America held it all game (Magic came T33, too late, but Japan sailed with 1 troop). In the third Japan took it only T112 and lost it T119. Its changes: Japan sails with at most 2 troops, the Magic airlift counts to turn 30, and Midway starts with one more Garrison.
 - Build 35, five short games (27 Dec): Japan took it in 4 (T36 to T39), America held it in 1. That is above the target.
+- Build 35, second batch (27 Dec, US fleet now guards it): Japan again took it in 4 of 5 (T37 to T39). The fleet leaves when the Kido Butai comes.
 - America usually takes it back between T59 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
 
 ## Singapore
-- Build 35, five short games: Kuala Lumpur fell T23 and Singapore surrendered T27 in all 5 (the long build 35 game before the Malaya fix: neither).
+- Build 35, five short games: Kuala Lumpur fell T23 and Singapore surrendered T27 in all 5 (the long build 35 game before the Malaya fix: neither). Second batch: the same in all 5.
 - It surrendered on T33 to T35 in every build 29 game and in the build 30 games up to d818275 (20 Dec). After e677088 (the build 30 change that sent the Kido Butai to Midway) it did not surrender early in any long game: the few captures there are conquests, T50 at the earliest.
 - That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that; it surrendered T27 in 5 of 7 games. In the other two Kuala Lumpur never fell and the Commonwealth kept Singapore all game.
 
