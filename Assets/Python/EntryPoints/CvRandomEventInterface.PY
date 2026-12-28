@@ -8748,6 +8748,8 @@ def applyMagic(argsList):
 	ww2MagicFlakToMidway(player)
 	# Build 35 (Tigran, 28 Dec 2026): thanks to the Australian codebreakers, one Commonwealth unit is flown there too
 	ww2MagicCommonwealthToMidway(player)
+	# Build 35 (Tigran, 28 Dec 2026: "Yes both"): the main Buffalo squadron joins its detachment on Midway
+	ww2MagicBuffaloToMidway(player)
 
 
 def ww2MagicFlakToMidway(player):
@@ -8820,6 +8822,33 @@ def ww2MagicCommonwealthToMidway(player):
 	for iPlayer in (player.getID(), 2):
 		CyInterface().addMessage(iPlayer, True, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_UNIT_TEXT")), 107, 70, True, True)
 	print("PY:WW2 Magic: Commonwealth unit %d (type %d) goes to Midway (107,70), 1 of %d that could go" % (pUnit.getID(), pUnit.getUnitType(), len(lTroops)))
+
+
+def ww2MagicBuffaloToMidway(player):
+	'''Build 35 (Tigran, 28 Dec 2026, on the Buffalos: "Do we have a script to relocate ill fated fighters there?"): the 221st Marine
+	Fighting Squadron (it starts in Pearl Harbor, aboard the Naval Air Station) goes to Midway (107,70) and on intercept, if it is
+	alive and America still holds the island. setXY takes it off its ship. Its moves are not used up, because a plane that has
+	moved does not intercept. A computer America keeps it there on patrol through turn 40 (DLL, CvUnitAI::AI_ww2MidwayBuffalos).
+	Cost: one pass over America's units, once a game.'''
+	pMidway = gc.getMap().plot(107, 70)
+	if not pMidway.isCity() or pMidway.getPlotCity().getOwner() != player.getID():
+		print("PY:WW2 Magic: Midway is not American, no Buffalos sent")
+		return
+	iBuffalo = gc.getInfoTypeForString("UNIT_F2A")
+	(pUnit, iIter) = player.firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitType() == iBuffalo and pUnit.getNameNoDesc() == "221st Marine Fighting Squadron" and not pUnit.isDead():
+			break
+		(pUnit, iIter) = player.nextUnit(iIter, False)
+	if not pUnit:
+		print("PY:WW2 Magic: the 221st Marine Fighting Squadron is gone, no Buffalos sent to Midway")
+		return
+	(iFromX, iFromY) = (pUnit.getX(), pUnit.getY())
+	if (iFromX, iFromY) != (107, 70):
+		pUnit.setXY(107, 70, False, True, False)
+		CyInterface().addMessage(player.getID(), True, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_MAGIC_BUFFALO", (pUnit.getName(), )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_UNIT_TEXT")), 107, 70, True, True)
+	pUnit.getGroup().setActivityType(ActivityTypes.ACTIVITY_INTERCEPT)
+	print("PY:WW2 Magic: the 221st Marine Fighting Squadron goes from (%d,%d) to Midway (107,70), on intercept" % (iFromX, iFromY))
 
 
 def getHelpMagic1(argsList):

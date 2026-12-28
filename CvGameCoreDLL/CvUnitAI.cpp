@@ -363,6 +363,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// build 35: AI America's Buffalos on Midway stay there on air patrol until the battle is over
+	if (AI_ww2MidwayBuffalos())
+	{
+		return false;
+	}
+
 	// allow python to handle it (build 31: not a ship of a task force; the script would pull it out of a port near Addu)
 	if (getDomainType() != DOMAIN_SEA || GET_PLAYER(getOwnerINLINE()).AI_ww2TaskForceIndex(this) < 0)
 	{
@@ -16554,6 +16560,27 @@ bool CvUnitAI::AI_ww2FortFighters()
 		}
 	}
 	if (!bHeld)
+	{
+		return false;
+	}
+	getGroup()->pushMission((getDamage() * 100 >= maxHitPoints() * 40 || !canAirPatrol(plot())) ? MISSION_SKIP : MISSION_AIRPATROL);
+	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 35): the Magic event brings the 221st Marine Fighting Squadron to its detachment on
+// Midway (107,70; Python, ww2MagicBuffaloToMidway). The computer's fighter code sends fighters on to other cities, so the
+// computer America's Buffalos based on Midway stay there through turn WW2_AI_MIDWAY_MAGIC_UNTIL (the quest's deadline): on
+// air patrol, or resting while they have lost 40% or more. Other fighters there keep their own orders. Cost: integer checks.
+bool CvUnitAI::AI_ww2MidwayBuffalos()
+{
+	if (getDomainType() != DOMAIN_AIR || getX_INLINE() != 107 || getY_INLINE() != 70 || isHuman() || isCargo())
+	{
+		return false;
+	}
+	static const int iBuffalo = GC.getInfoTypeForString("UNIT_F2A");
+	CvCity* pCity = plot()->getPlotCity();
+	if (getUnitType() != iBuffalo || pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE() || !GET_PLAYER(getOwnerINLINE()).AI_isWW2America()
+		|| GC.getGameINLINE().getGameTurn() > GC.getDefineINT("WW2_AI_MIDWAY_MAGIC_UNTIL"))
 	{
 		return false;
 	}

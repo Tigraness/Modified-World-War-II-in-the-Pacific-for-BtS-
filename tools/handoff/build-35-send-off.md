@@ -153,6 +153,9 @@ Commonwealth unit to MIDWAY (Tigran 28 Dec 00:19Z): Python ww2MagicCommonwealthT
   NOT compiled: CvUnit::canAirlift keeps an AI unit in a teammate's MIDWAY through WW2_AI_MIDWAY_MAGIC_UNTIL (40). Until that DLL
   build, computer Britain may fly the unit out when Magic comes on turns 31-33 or America is human (otherwise AI_ww2Airlift
   already leaves MIDWAY's airlift to America). Check PythonDbg.log: "WW2 Magic: Commonwealth unit".
+Buffalos to MIDWAY (Tigran 28 Dec 00:24Z, "Yes both"): Python ww2MagicBuffaloToMidway moves VMF-221 (found by its name) from
+  PEARL HARBOR to MIDWAY, on intercept. DLL CvUnitAI::AI_ww2MidwayBuffalos: AI America's Buffalos on MIDWAY patrol through turn 40.
+  Check PythonDbg.log: "221st Marine Fighting Squadron goes from".
 
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
