@@ -298,6 +298,12 @@ def applyRefusal(iPlayer):
 	pPlayer = gc.getPlayer(iPlayer)
 	iTurn = gc.getGame().getGameTurn()
 	szMac = macArthurToCapital()
+	# build 35 (Tigran, 28 Dec 2026: "When AI USA gets MacArthur as leader make same switch as French Petain to De Gaulle"):
+	# America's leader becomes MacArthur (picture from his unit button, George Washington's personality from Leoreth's
+	# Dawn of Civilization, FDR's traits). Japan's fanatic regime keeps Hirohito. A human keeps a name they typed.
+	iMacLeader = gc.getInfoTypeForString("LEADER_MACARTHUR")
+	if iMacLeader >= 0 and pPlayer.getLeaderType() != iMacLeader:
+		pPlayer.ww2ChangeLeader(iMacLeader, u"")
 	WW2Surrender.setTag(TAG_COUP_LEFT, COUP_ANARCHY_TURNS)
 	if not isCaesar():
 		gc.getGame().setScriptData(gc.getGame().getScriptData() + TAG_CAESAR)

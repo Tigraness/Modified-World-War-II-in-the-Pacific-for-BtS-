@@ -327,6 +327,14 @@
 			<BackgroundKFM>art/LeaderHeads/de_gaulle.dds</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_MACARTHUR</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/macarthur.dds</Button>
+			<NIF>art/LeaderHeads/macarthur.dds</NIF>
+			<KFM>art/LeaderHeads/macarthur.dds</KFM>
+			<NoShaderNIF>art/LeaderHeads/macarthur.dds</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/macarthur.dds</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_DARIUS</Type>
 			<Button>,Art/interface/LeaderHeads/Btn_LH_Persia_Cyrus.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,1</Button>
 			<NIF>art/LeaderHeads/Darius/Darius.nif</NIF>
