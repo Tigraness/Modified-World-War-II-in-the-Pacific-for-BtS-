@@ -1310,11 +1310,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MIDGET_SYDNEY_1</Tag>
-		<English>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</English>
-		<French>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</French>
-		<German>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</German>
-		<Italian>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</Italian>
-		<Spanish>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</Spanish>
+		<English>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left in the water next to the city.)</English>
+		<French>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left in the water next to the city.)</French>
+		<German>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left in the water next to the city.)</German>
+		<Italian>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left in the water next to the city.)</Italian>
+		<Spanish>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left in the water next to the city.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MIDGET_SYDNEY_SHIP</Tag>
@@ -1334,11 +1334,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_MIDGET_SYDNEY_WRECK</Tag>
-		<English>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</English>
-		<French>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</French>
-		<German>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</German>
-		<Italian>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</Italian>
-		<Spanish>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</Spanish>
+		<English>A Japanese midget submarine, %s1, lies stranded in the water off SYDNEY, badly damaged. It can neither move nor attack; destroyers can find and sink it.</English>
+		<French>A Japanese midget submarine, %s1, lies stranded in the water off SYDNEY, badly damaged. It can neither move nor attack; destroyers can find and sink it.</French>
+		<German>A Japanese midget submarine, %s1, lies stranded in the water off SYDNEY, badly damaged. It can neither move nor attack; destroyers can find and sink it.</German>
+		<Italian>A Japanese midget submarine, %s1, lies stranded in the water off SYDNEY, badly damaged. It can neither move nor attack; destroyers can find and sink it.</Italian>
+		<Spanish>A Japanese midget submarine, %s1, lies stranded in the water off SYDNEY, badly damaged. It can neither move nor attack; destroyers can find and sink it.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDGET_TOKYO</Tag>

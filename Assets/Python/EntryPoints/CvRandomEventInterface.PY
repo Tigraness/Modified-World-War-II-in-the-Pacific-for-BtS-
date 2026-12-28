@@ -9266,8 +9266,9 @@ def applyMidgetSydney(argsList):
 	damaged (left at 30% health or worse). Build 35 (Tigran, 28 Dec 2026: "have one fishing boat destroyed in city radius if harbor
 	was empty. If there are no improvements nothing happens. And one midget must be placed in coastal tile as if stranded"): with no
 	such ship in port, one Fishing Boats of the Commonwealth in SYDNEY's 21 tiles, picked at random, is destroyed instead. Either way a
-	Japanese Ko-hyoteki lies stranded on a free coastal land tile next to SYDNEY: immobile for the rest of the war, and beached on open
-	land it cannot attack, defends at 10% and is in plain sight (DLL), so it only waits to be killed. Cost: a few tiles, once a game.'''
+	Japanese Ko-hyoteki lies stranded on a free water tile next to SYDNEY (Tigran: "Placing on land looks awkward"), badly damaged and
+	immobile for the rest of the war, so it never attacks; it may stay and defend on the water (DLL, CvPlot::isValidDomainForAction),
+	hidden like a submarine, so destroyers, submarines and torpedo bombers can find and sink it. Cost: a few tiles, once a game.'''
 	kTriggeredData = argsList[1]
 	iPlayer = kTriggeredData.ePlayer
 	iTeam = gc.getPlayer(iPlayer).getTeam()
@@ -9302,23 +9303,24 @@ def applyMidgetSydney(argsList):
 	if szText:
 		CyInterface().addMessage(iPlayer, True, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_BOMBARDED", InterfaceMessageTypes.MESSAGE_TYPE_INFO, "", gc.getInfoTypeForString("COLOR_RED"), 77, 9, True, True)
 
-	# the stranded midget: a free coastal land tile next to SYDNEY, picked at random
+	# the stranded midget: a free water tile next to SYDNEY, picked at random
 	iKo = gc.getInfoTypeForString("UNIT_KO_HYOTEKI")
 	pJapan = gc.getPlayer(0)
 	lShore = []
 	for dx in (-1, 0, 1):
 		for dy in (-1, 0, 1):
 			pLoopPlot = gc.getMap().plot(77 + dx, 9 + dy)
-			if pLoopPlot.isNone() or pLoopPlot.isWater() or pLoopPlot.isCity() or pLoopPlot.isPeak() or pLoopPlot.getNumUnits() > 0 or not pLoopPlot.isCoastalLand():
+			if pLoopPlot.isNone() or not pLoopPlot.isWater() or pLoopPlot.isImpassable() or pLoopPlot.getNumUnits() > 0:
 				continue
 			lShore.append(pLoopPlot)
 	if iKo < 0 or not pJapan.isAlive() or not lShore:
-		CvUtil.pyPrint("WW2 Sydney midgets: no free shore tile next to SYDNEY, no stranded midget")
+		CvUtil.pyPrint("WW2 Sydney midgets: no free water tile next to SYDNEY, no stranded midget")
 		return
 	pShore = lShore[gc.getGame().getSorenRandNum(len(lShore), "Sydney midgets: stranded midget")]
 	pMidget = pJapan.initUnit(iKo, pShore.getX(), pShore.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	pMidget.setName("Chuman (I-27)") # M-14, caught in the harbour net on 31 May 1942
-	pMidget.setImmobileTimer(999)
+	pMidget.setImmobileTimer(999) # first: only an immobile midget may stand on water (DLL)
+	pMidget.setDamage(75, 0) # its crew spent: an easy kill
 	pMidget.finishMoves()
 	CyInterface().addMessage(iPlayer, True, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_MIDGET_SYDNEY_WRECK", (pMidget.getWW2LogName(), )), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pMidget.getButton(), gc.getInfoTypeForString("COLOR_YELLOW"), pShore.getX(), pShore.getY(), True, True)
 	CvUtil.pyPrint("WW2 Sydney midgets: a stranded midget at (%d,%d)" % (pShore.getX(), pShore.getY()))
