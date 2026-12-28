@@ -4648,19 +4648,39 @@ static int ww2GuardShipMove(CvUnit* pUnit, CvWW2TaskForce& kTF)
 		return 1;
 	}
 
-	// a warship cut off from the stack: it rejoins in the same tile, else it leaves the task force
+	// a ship cut off from the stack: it rejoins in the same tile, else it sails after the flagship. With no way there it leaves
+	// the task force, and always alone: a transport that was let go here while it led a stack took all the warships with it.
 	CvUnit* pFlag = (kTF.iFlagID >= 0) ? kOwner.getUnit(kTF.iFlagID) : NULL;
 	if (pFlag != NULL && pFlag->getGroup() != pUnit->getGroup())
 	{
 		if (pFlag->atPlot(pUnit->plot()))
 		{
+			CvSelectionGroup* pOldGroup = pUnit->getGroup();
 			pUnit->joinGroup(pFlag->getGroup());
-			return 2;
+			if (pUnit->getGroup() != pOldGroup)
+			{
+				return 2;
+			}
+			pUnit->getGroup()->pushMission(MISSION_SKIP); // refused: it stays beside the flagship and tries again next turn
+			return 1;
+		}
+		if (pUnit->generatePath(pFlag->plot(), 0, true))
+		{
+			pUnit->getGroup()->pushMission(MISSION_MOVE_TO, pFlag->getX_INLINE(), pFlag->getY_INLINE());
+			return 1;
 		}
 		std::vector<int>::iterator it = std::find(kTF.aiMembers.begin(), kTF.aiMembers.end(), pUnit->getID());
 		if (it != kTF.aiMembers.end())
 		{
 			kTF.aiMembers.erase(it);
+		}
+		CvString szText;
+		szText.Format("%S is cut off at %d,%d and leaves", pUnit->getName().GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE());
+		kOwner.AI_ww2TaskForceLog(kTF, szText);
+		if (pUnit->getGroup()->getNumUnits() > 1)
+		{
+			pUnit->joinGroup(NULL);
+			return 2;
 		}
 		return 0;
 	}
