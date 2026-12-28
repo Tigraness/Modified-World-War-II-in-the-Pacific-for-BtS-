@@ -130,6 +130,20 @@ when he asks, together with the bombing fix):
   x,y". WW2_Doolittle.log must exist. MIDWAY's odds: Japan took it in 4 of 5 games before; if it now falls too
   rarely, first set WW2_AI_US_GUARD_TRANSPORTS to 1 or raise WW2_AI_US_GUARD_SAIL_TURN.
 
+Midway fleet, round 2 (Tigran 28 Dec 00:12Z: "Yes, the Midway fleet"; source only, three commits, NOT compiled, NOT played,
+newer than the DLL below):
+- The "jump" of 20 to 36 tiles in games 1-4 of batch 2 was no jump. ww2DoMidwayGuard emptied the list of ships before the
+  ships joined the flagship, and CvUnit::canJoinGroup refuses ships of another (or no) task force. One battleship sailed to
+  MIDWAY alone and was sunk there; the other warships followed a transport to Samoa and back (WW2_Transports.log: transport
+  811106, "groupUnits 13", 122,48 - 115,33 - 112,30 - 123,45 - 123,60 - PEARL HARBOR). When the lone flagship was lost, the
+  log switched to that stack. So the 22-24% odds in those games were one battleship's, and the "13 warships" were not there.
+- Game 5's early give-up is the same bug: no ship was sunk, the ships left behind were dropped as cut off. A cut-off ship
+  now sails after the flagship. Its early sailing (T26, for one damaged enemy ship) was left as it is.
+- The guard no longer ends as "never left port" when the fleet comes back to port (WW2TF_FLAG_GUARD_OUT, 256, saved).
+- After the next DLL build, check WW2_TaskForce.log, America TF1: "SAILS ... N of N ships in one stack" (both numbers equal),
+  "with a stack of N" at MIDWAY about the same N less the transports, no "never left port", few or no "is cut off".
+  MIDWAY may now fall less often, as the whole fleet is there for the first time: check the 40-60% target before tuning odds.
+
 Cloud DLL build 27 Dec 21:25Z (thread "Build 35 patches"): 53770b4, sha1 edc3efab700af59b9f048cd8fb9a3c87b71a6757, 0 errors,
   0 warnings. Holds the Airbomb Defenses, Midway guard and Doolittle changes above (they are no longer source only), plus
   9638289: getWW2DefenseRaidCut now counts the Fortifications floor, so raids stop once they would take nothing off. Untested.
