@@ -10660,6 +10660,21 @@ void CvPlayer::ww2ChangeLeader(LeaderHeadTypes eLeader, CvWString szCivShortDesc
 }
 // WWII Pacific+ (Tigranes, build 33) END
 
+// WWII Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "replace Vichy flag with normal french flag in game once Bright moon
+// fires"): a new flag decal for this nation in mid-game. The decal is kept in the init core, so it is saved with the game.
+// Flag_DIRTY_BIT asks the game to redraw the flags, as a new era does. Once per game; no cost per turn.
+void CvPlayer::ww2SetFlagDecal(CvWString szFlagDecal)
+{
+	if (szFlagDecal.empty() || GC.getInitCore().getFlagDecal(getID()) == szFlagDecal)
+	{
+		return;
+	}
+	GC.getInitCore().setFlagDecal(getID(), szFlagDecal);
+	GC.getInitCore().setWhiteFlag(getID(), false);
+	gDLL->getInterfaceIFace()->setDirty(Flag_DIRTY_BIT, true);
+	gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
+}
+
 
 EraTypes CvPlayer::getCurrentEra() const
 {

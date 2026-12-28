@@ -339,6 +339,7 @@ public:
 	int /*LeaderHeadTypes*/ getPersonalityType();
 	void setPersonalityType(int /*LeaderHeadTypes*/ eNewValue);
 	void ww2ChangeLeader(int /*LeaderHeadTypes*/ eLeader, std::wstring szCivShortDesc); // WWII Pacific+ (Tigranes, build 33)
+	void ww2SetFlagDecal(std::wstring szFlagDecal); // WWII Pacific+ (Tigranes, build 35)
 	int /*ErasTypes*/ getCurrentEra();
 	void setCurrentEra(int /*EraTypes*/ iNewValue);
 

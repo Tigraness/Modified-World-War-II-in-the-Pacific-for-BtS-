@@ -1444,6 +1444,13 @@ void CyPlayer::ww2ChangeLeader(int /*LeaderHeadTypes*/ eLeader, std::wstring szC
 		m_pPlayer->ww2ChangeLeader((LeaderHeadTypes) eLeader, CvWString(szCivShortDesc));
 }
 
+// WWII Pacific+ (Tigranes, build 35)
+void CyPlayer::ww2SetFlagDecal(std::wstring szFlagDecal)
+{
+	if (m_pPlayer)
+		m_pPlayer->ww2SetFlagDecal(CvWString(szFlagDecal));
+}
+
 int /*ErasTypes*/ CyPlayer::getCurrentEra()
 {
 	return m_pPlayer ? (int) m_pPlayer->getCurrentEra() : NO_ERA;

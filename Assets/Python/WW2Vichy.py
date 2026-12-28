@@ -481,6 +481,9 @@ def changeLeader():
 	'''De Gaulle takes over from Petain, and Vichy France becomes Free France (CvPlayer::ww2ChangeLeader in the DLL).'''
 	pVichy = gc.getPlayer(VICHY)
 	pVichy.ww2ChangeLeader(gc.getInfoTypeForString("LEADER_DE_GAULLE"), u"Free France")
+	# Build 35 (Tigran, 28 Dec 2026: "replace Vichy flag with normal french flag in game once Bright moon fires"): the plain
+	# tricolour on cities, units and the map. Saved with the game; the Pedia and diplomacy icon stay the nation's own.
+	pVichy.ww2SetFlagDecal(u"Art/Interface/TeamColor/FlagDECAL_FreeFrance.dds")
 	for iPlayer in DE_GAULLE_ATTITUDES.keys():
 		(iHis, iTheirs) = DE_GAULLE_ATTITUDES[iPlayer]
 		pVichy.AI_setAttitudeExtra(iPlayer, iHis)
