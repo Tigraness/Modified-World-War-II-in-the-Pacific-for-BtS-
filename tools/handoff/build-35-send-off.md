@@ -171,6 +171,11 @@ GUADALCANAL force (Tigran 28 Dec 02:10Z: "ok i think this is reasonable change l
 - Aim is about 60% for America, not 100%. If it wins every time, make it later or weaker after these games. MIDWAY: 5 of 5
   American before this change; left alone this round.
 
+Thread "Build 35 patches", 28 Dec ~05:30Z: DLL d2890fc sha1 ddf57acb8b6cd559cb1e88120df6db079c0a6d7f (0 errors). Sinking lines name the
+  attacker and say SUNK (NAS: DESTROYED), one-shots "Critical hit!" (CvUnit getWW2LossKey/getWW2SinkVerb, texts in WW2_Plus);
+  last 3 A6M2 Zeros at Pearl fly Hangar Airbomb (WW2_AI_PEARL_HANGAR_ZEROS). Map: USS Ward at 126,62; Houston and Boise in
+  BALIKPAPAN. Untested.
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
