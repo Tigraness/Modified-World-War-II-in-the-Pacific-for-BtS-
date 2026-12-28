@@ -9262,16 +9262,66 @@ def canTriggerMidgetSydney(argsList):
 	return gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(kTriggeredData.ePlayer).getTeam())
 
 def applyMidgetSydney(argsList):
+	'''Sydney Harbour, 31 May 1942 (turn 33, Japan AI). The weakest ship of the Commonwealth or an ally in SYDNEY (77,9) is badly
+	damaged (left at 30% health or worse). Build 35 (Tigran, 28 Dec 2026: "have one fishing boat destroyed in city radius if harbor
+	was empty. If there are no improvements nothing happens. And one midget must be placed in coastal tile as if stranded"): with no
+	such ship in port, one Fishing Boats of the Commonwealth in SYDNEY's 21 tiles, picked at random, is destroyed instead. Either way a
+	Japanese Ko-hyoteki lies stranded on a free coastal land tile next to SYDNEY: immobile for the rest of the war, and beached on open
+	land it cannot attack, defends at 10% and is in plain sight (DLL), so it only waits to be killed. Cost: a few tiles, once a game.'''
 	kTriggeredData = argsList[1]
+	iPlayer = kTriggeredData.ePlayer
+	iTeam = gc.getPlayer(iPlayer).getTeam()
 	plot = gc.getMap().plot(77, 9)
 	pTarget = None
 	for i in range(plot.getNumUnits()):
 		unit = plot.getUnit(i)
-		if unit.getOwner() == kTriggeredData.ePlayer and unit.getDomainType() == DomainTypes.DOMAIN_SEA:
+		if unit.getTeam() == iTeam and unit.getDomainType() == DomainTypes.DOMAIN_SEA:
 			if pTarget == None or unit.baseCombatStr() < pTarget.baseCombatStr():
 				pTarget = unit
 	if pTarget != None:
 		pTarget.setDamage(max(pTarget.getDamage(), 70), 0)
+		szText = localText.getText("TXT_KEY_WW2_MIDGET_SYDNEY_SHIP", (pTarget.getWW2LogName(), ))
+		CvUtil.pyPrint("WW2 Sydney midgets: %s damaged to 30%% health or less" % pTarget.getName())
+	else:
+		# the harbour was empty: one Fishing Boats near SYDNEY, if there is one
+		iBoats = gc.getInfoTypeForString("IMPROVEMENT_FISHING_BOATS")
+		lBoats = []
+		pCity = plot.getPlotCity()
+		for i in range(gc.getNUM_CITY_PLOTS()):
+			pLoopPlot = pCity.getCityIndexPlot(i)
+			if pLoopPlot != None and not pLoopPlot.isNone() and pLoopPlot.getOwner() == iPlayer and pLoopPlot.getImprovementType() == iBoats:
+				lBoats.append(pLoopPlot)
+		szText = ""
+		if lBoats:
+			pBoats = lBoats[gc.getGame().getSorenRandNum(len(lBoats), "Sydney midgets: fishing boats")]
+			pBoats.setImprovementType(-1)
+			szText = localText.getText("TXT_KEY_WW2_MIDGET_SYDNEY_BOATS", ())
+			CvUtil.pyPrint("WW2 Sydney midgets: empty harbour, Fishing Boats at (%d,%d) destroyed" % (pBoats.getX(), pBoats.getY()))
+		else:
+			CvUtil.pyPrint("WW2 Sydney midgets: empty harbour and no Fishing Boats, nothing hit")
+	if szText:
+		CyInterface().addMessage(iPlayer, True, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_BOMBARDED", InterfaceMessageTypes.MESSAGE_TYPE_INFO, "", gc.getInfoTypeForString("COLOR_RED"), 77, 9, True, True)
+
+	# the stranded midget: a free coastal land tile next to SYDNEY, picked at random
+	iKo = gc.getInfoTypeForString("UNIT_KO_HYOTEKI")
+	pJapan = gc.getPlayer(0)
+	lShore = []
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			pLoopPlot = gc.getMap().plot(77 + dx, 9 + dy)
+			if pLoopPlot.isNone() or pLoopPlot.isWater() or pLoopPlot.isCity() or pLoopPlot.isPeak() or pLoopPlot.getNumUnits() > 0 or not pLoopPlot.isCoastalLand():
+				continue
+			lShore.append(pLoopPlot)
+	if iKo < 0 or not pJapan.isAlive() or not lShore:
+		CvUtil.pyPrint("WW2 Sydney midgets: no free shore tile next to SYDNEY, no stranded midget")
+		return
+	pShore = lShore[gc.getGame().getSorenRandNum(len(lShore), "Sydney midgets: stranded midget")]
+	pMidget = pJapan.initUnit(iKo, pShore.getX(), pShore.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	pMidget.setName("Chuman (I-27)") # M-14, caught in the harbour net on 31 May 1942
+	pMidget.setImmobileTimer(999)
+	pMidget.finishMoves()
+	CyInterface().addMessage(iPlayer, True, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_MIDGET_SYDNEY_WRECK", (pMidget.getWW2LogName(), )), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pMidget.getButton(), gc.getInfoTypeForString("COLOR_YELLOW"), pShore.getX(), pShore.getY(), True, True)
+	CvUtil.pyPrint("WW2 Sydney midgets: a stranded midget at (%d,%d)" % (pShore.getX(), pShore.getY()))
 
 
 ###### Midgets defend Tokyo (build 26 patch) ######

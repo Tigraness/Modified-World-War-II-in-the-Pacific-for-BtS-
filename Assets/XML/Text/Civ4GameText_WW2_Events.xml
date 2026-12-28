@@ -1310,11 +1310,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MIDGET_SYDNEY_1</Tag>
-		<English>Hunt the raiders. (The weakest ship in SYDNEY is badly damaged.)</English>
-		<French>Hunt the raiders. (The weakest ship in SYDNEY is badly damaged.)</French>
-		<German>Hunt the raiders. (The weakest ship in SYDNEY is badly damaged.)</German>
-		<Italian>Hunt the raiders. (The weakest ship in SYDNEY is badly damaged.)</Italian>
-		<Spanish>Hunt the raiders. (The weakest ship in SYDNEY is badly damaged.)</Spanish>
+		<English>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</English>
+		<French>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</French>
+		<German>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</German>
+		<Italian>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</Italian>
+		<Spanish>Hunt the raiders. (The weakest Allied ship in SYDNEY is badly damaged; if no ship is in port, one Fishing Boats near SYDNEY is destroyed instead. A stranded Japanese midget submarine is left on the shore next to the city.)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_SYDNEY_SHIP</Tag>
+		<English>Japanese midget submarines in SYDNEY Harbour: your %s1 is badly damaged!</English>
+		<French>Japanese midget submarines in SYDNEY Harbour: your %s1 is badly damaged!</French>
+		<German>Japanese midget submarines in SYDNEY Harbour: your %s1 is badly damaged!</German>
+		<Italian>Japanese midget submarines in SYDNEY Harbour: your %s1 is badly damaged!</Italian>
+		<Spanish>Japanese midget submarines in SYDNEY Harbour: your %s1 is badly damaged!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_SYDNEY_BOATS</Tag>
+		<English>Japanese midget submarines found SYDNEY Harbour empty and torpedoed the Fishing Boats instead!</English>
+		<French>Japanese midget submarines found SYDNEY Harbour empty and torpedoed the Fishing Boats instead!</French>
+		<German>Japanese midget submarines found SYDNEY Harbour empty and torpedoed the Fishing Boats instead!</German>
+		<Italian>Japanese midget submarines found SYDNEY Harbour empty and torpedoed the Fishing Boats instead!</Italian>
+		<Spanish>Japanese midget submarines found SYDNEY Harbour empty and torpedoed the Fishing Boats instead!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MIDGET_SYDNEY_WRECK</Tag>
+		<English>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</English>
+		<French>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</French>
+		<German>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</German>
+		<Italian>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</Italian>
+		<Spanish>A Japanese midget submarine, %s1, lies stranded on the shore near SYDNEY. It can neither move nor attack.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDGET_TOKYO</Tag>

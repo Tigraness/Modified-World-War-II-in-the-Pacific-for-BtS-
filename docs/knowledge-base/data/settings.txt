@@ -172,6 +172,9 @@ WW2_RADAR_RANGE = 1
 WW2_MINE_DUD_CHANCE = 20
 
 # WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on the first turn, in place of the scripted sinkings. The Kido Butai's planes fly Port Airbomb on Pearl Harbor after the midgets; Japan's bombers in range fly Port Airbomb on Force Z in Singapore: WW2_AI_FORCE_Z_PLANES 1 = Bettys and Kates, 2 = Sallys too; WW2_AI_FORCE_Z_SURPRISE 1 gives them Surprise for that raid. WW2_AI_OPENING_STRIKES_OFF 1 switches the raids off (nothing is then scripted at all). Logs/WW2_JapanOpening.log and WW2_AirRaids.log.
+
+# build 35 (Tigran, 28 Dec 2026): the last N A6M2 Zeros of the Pearl Harbor raid fly Hangar Airbomb on the planes parked there instead of Port Airbomb (0 = none).
+WW2_AI_PEARL_HANGAR_ZEROS = 3
 WW2_AI_FORCE_Z_PLANES = 2
 WW2_AI_FORCE_Z_SURPRISE = 1
 WW2_AI_OPENING_STRIKES_OFF = 0
