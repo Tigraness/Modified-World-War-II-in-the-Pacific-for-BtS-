@@ -2991,4 +2991,12 @@
 		<Italian>Create [LINK=IMPROVEMENT_HARVEST_BOATS]Harvest Boats[\LINK]</Italian>
 		<Spanish>Create [LINK=IMPROVEMENT_HARVEST_BOATS]Harvest Boats[\LINK]</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BUILDING_LANDMASS_BONUS</Tag>
+		<English>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</English>
+		<French>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</French>
+		<German>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</German>
+		<Italian>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</Italian>
+		<Spanish>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</Spanish>
+	</TEXT>
 </Civ4GameText>

@@ -405,6 +405,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iHurryAngerTimer = 0;
 	m_iWW2TurnsCutOff = 0;
 	m_iWW2PowRushTurn = -1;
+	m_iWW2LandmassFreeBonus = 0;
 	m_iConscriptAngerTimer = 0;
 	m_iDefyResolutionAngerTimer = 0;
 	m_iHappinessTimer = 0;
@@ -871,6 +872,8 @@ void CvCity::doTurn()
 	setDrafted(false);
 	setAirliftTargeted(false);
 	setCurrAirlift(0);
+
+	doWW2LandmassBonusUpgrade();
 
 	AI_doTurn();
 
@@ -3797,7 +3800,15 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 
 		if (GC.getBuildingInfo(eBuilding).getFreeBonus() != NO_BONUS)
 		{
-			changeFreeBonus(((BonusTypes)(GC.getBuildingInfo(eBuilding).getFreeBonus())), (GC.getGameINLINE().getNumFreeBonuses(eBuilding) * iChange));
+			// WWII in the Pacific+ (Tigranes, build 35): the Synthetic Oil Plant's Oil stays on its own landmass
+			if (isWW2LandmassBonusBuilding(eBuilding))
+			{
+				changeWW2LandmassFreeBonus(((BonusTypes)(GC.getBuildingInfo(eBuilding).getFreeBonus())), (GC.getGameINLINE().getNumFreeBonuses(eBuilding) * iChange));
+			}
+			else
+			{
+				changeFreeBonus(((BonusTypes)(GC.getBuildingInfo(eBuilding).getFreeBonus())), (GC.getGameINLINE().getNumFreeBonuses(eBuilding) * iChange));
+			}
 		}
 
 		if (GC.getBuildingInfo(eBuilding).getFreePromotion() != NO_PROMOTION)
@@ -9286,6 +9297,91 @@ void CvCity::changeFreeBonus(BonusTypes eIndex, int iChange)
 	}
 }
 
+/************************************************************************************************/
+/* WWII in the Pacific+ (Tigranes, build 35): synthetic oil stays on its landmass               */
+/* The Oil of a Synthetic Oil Plant does not enter the trade network's pool (CvPlotGroup), which */
+/* is what every connected city overseas and every trade deal draws on. It goes straight to the  */
+/* owner's cities on the plant's own landmass (same area) that are linked to it by the network.  */
+/* m_paiFreeBonus still counts it, m_iWW2LandmassFreeBonus says how much of it is the local kind.*/
+/* CvPlot::updatePlotGroupBonus hands it out and takes it back.                                  */
+/************************************************************************************************/
+bool CvCity::isWW2LandmassBonusBuilding(BuildingTypes eBuilding)
+{
+	static BuildingTypes eSynth = NO_BUILDING;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		eSynth = (BuildingTypes)GC.getInfoTypeForString("BUILDING_SYNTHETIC_OIL_PLANT", true);
+		bLookedUp = true;
+	}
+	return (eBuilding != NO_BUILDING && eBuilding == eSynth);
+}
+
+
+BonusTypes CvCity::getWW2LandmassBonusType()
+{
+	static BonusTypes eBonus = NO_BONUS;
+	static bool bLookedUp = false;
+	if (!bLookedUp)
+	{
+		BuildingTypes eSynth = (BuildingTypes)GC.getInfoTypeForString("BUILDING_SYNTHETIC_OIL_PLANT", true);
+		if (eSynth != NO_BUILDING)
+		{
+			eBonus = (BonusTypes)GC.getBuildingInfo(eSynth).getFreeBonus();
+		}
+		bLookedUp = true;
+	}
+	return eBonus;
+}
+
+
+int CvCity::getWW2LandmassFreeBonus(BonusTypes eIndex) const
+{
+	return ((eIndex != NO_BONUS && eIndex == getWW2LandmassBonusType()) ? m_iWW2LandmassFreeBonus : 0);
+}
+
+
+void CvCity::changeWW2LandmassFreeBonus(BonusTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex == getWW2LandmassBonusType(), "only the Synthetic Oil Plant's bonus is kept on its landmass");
+
+	if (iChange != 0)
+	{
+		plot()->updatePlotGroupBonus(false);
+		m_paiFreeBonus[eIndex] += iChange;
+		// never below 0: the plant of an older save that is lost before doWW2LandmassBonusUpgrade was still in the pool
+		m_iWW2LandmassFreeBonus = std::max(0, m_iWW2LandmassFreeBonus + iChange);
+		FAssert(getFreeBonus(eIndex) >= getWW2LandmassFreeBonus(eIndex));
+		plot()->updatePlotGroupBonus(true);
+	}
+}
+
+
+// A plant built in a save from before this rule put its Oil in the pool. Its city moves it over at the end of its first turn.
+void CvCity::doWW2LandmassBonusUpgrade()
+{
+	BonusTypes eBonus = getWW2LandmassBonusType();
+	if (eBonus == NO_BONUS || getFreeBonus(eBonus) <= m_iWW2LandmassFreeBonus)
+	{
+		return;
+	}
+
+	BuildingTypes eSynth = (BuildingTypes)GC.getInfoTypeForString("BUILDING_SYNTHETIC_OIL_PLANT", true);
+	if (eSynth == NO_BUILDING || getNumActiveBuilding(eSynth) <= 0)
+	{
+		return;
+	}
+
+	int iLocal = std::min(getFreeBonus(eBonus), getNumActiveBuilding(eSynth) * GC.getGameINLINE().getNumFreeBonuses(eSynth));
+	if (iLocal > m_iWW2LandmassFreeBonus)
+	{
+		plot()->updatePlotGroupBonus(false);
+		m_iWW2LandmassFreeBonus = iLocal;
+		plot()->updatePlotGroupBonus(true);
+	}
+}
+
+
 int CvCity::getNumBonuses(BonusTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
@@ -12393,13 +12489,17 @@ void CvCity::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2PowRushTurn);
 	}
+	if (uiFlag >= 3)
+	{
+		pStream->Read(&m_iWW2LandmassFreeBonus);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=2;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30)
+	uint uiFlag=3;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12617,6 +12717,7 @@ void CvCity::write(FDataStreamBase* pStream)
 
 	pStream->Write(m_iWW2TurnsCutOff);
 	pStream->Write(m_iWW2PowRushTurn);
+	pStream->Write(m_iWW2LandmassFreeBonus);
 }
 
 

@@ -6844,6 +6844,13 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 			szTempBuffer.Format(L", +%d%c", abs(GC.getBonusInfo((BonusTypes) kBuilding.getFreeBonus()).getHappiness()), ((GC.getBonusInfo((BonusTypes)(kBuilding.getFreeBonus())).getHappiness() > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)));
 			szBuffer.append(szTempBuffer);
 		}
+
+		// WWII in the Pacific+ (Tigranes, build 35)
+		if (CvCity::isWW2LandmassBonusBuilding(eBuilding))
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_BUILDING_LANDMASS_BONUS"));
+		}
 	}
 
 	if (kBuilding.getFreeBuildingClass() != NO_BUILDINGCLASS)
