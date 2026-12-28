@@ -985,7 +985,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CV_FIGHTER_3</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_HELLCAT</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_NAVAL_BOMBER</UnitClassType>
