@@ -158,6 +158,21 @@ Buffalos to MIDWAY (Tigran 28 Dec 00:24Z, "Yes both"): Python ww2MagicBuffaloToM
   PEARL HARBOR to MIDWAY, on intercept. DLL CvUnitAI::AI_ww2MidwayBuffalos: AI America's Buffalos on MIDWAY patrol through turn 40.
   Check PythonDbg.log: "221st Marine Fighting Squadron goes from".
 
+GUADALCANAL force (Tigran 28 Dec 02:10Z: "ok i think this is reasonable change lets do it"; two source commits, top 54c38499):
+- In the five games to T51 (DLL c1152eb) no US force sailed for GUADALCANAL by T50 and Japan won the quest 5 of 5. The logs
+  confirm both causes: the only US force before 1943 was at MIDWAY (home T38-T45, or T41 and still out, or sunk T34), and a full
+  force of 3 or 4 troops then waited for 6 (surrender city since build 34). GUADALCANAL had 0 to 1 defenders in the older games.
+- Fix 1: against a WW2_AI_US_FIRST_TARGETS city 3 troops are enough (sails after 5 turns when loaded with 8 warships and a
+  carrier, else after 10). SAIPAN, KWAJALEIN and the other surrender cities still wait for 6.
+- Fix 2: WW2_AI_US_SECOND_FORCE (1, 0 = off): once the MIDWAY fleet has sailed, a second force may form, only for
+  GUADALCANAL. MIDWAY's rules are unchanged; its fleet disbands when home if the second force exists (WW2TF_FLAG_GUARD_HOME, 512).
+- Cloud DLL: sha1 e58bf2945230a5ee84a58241a57783697a71894e, 0 errors, 0 warnings, holds everything above. NOT PLAYED.
+- Check WW2_TaskForce.log, America: "new task force, the second one beside the MIDWAY fleet" (about T28-T34), "SAILS for
+  GUADALCANAL" (about T34-T44), "LANDING", "GUADALCANAL (87,34) TAKEN by America" before T49, "back from MIDWAY, disbanded".
+  If it does not sail: "waiting N turns", "ready but no air cover" (no fighter aboard; not changed) or "no new task force" says why.
+- Aim is about 60% for America, not 100%. If it wins every time, make it later or weaker after these games. MIDWAY: 5 of 5
+  American before this change; left alone this round.
+
 ## Check first in the game
 0. Event log: a ship or plane attack reads "Your HMS Prince of Wales (BB2) was attacked by an enemy ... (B1)!"; Pedia page "Unit Tags in the Event Log".
 1. A Japanese win seen from America: win text, "You have been defeated!", then the vanilla conquest movie (his T23 save,
