@@ -847,7 +847,7 @@
 		<DefineName>WW2_AI_TF_IDEAL_WARSHIPS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
-	<!-- build 31: the cities Japan must lose before it can surrender (x,y; the same list as SURRENDER_CITIES in WW2Surrender.py: Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor; build 34 adds Chungking, Port Moresby, Sydney, Guadalcanal, San Francisco, so every victory city but the six Japan held in August 1945). While Japan holds one, it is worth WW2_AI_TF_SURRENDER_SCORE more as a target for the task forces of Japan's enemies. A landing there waits for WW2_AI_TF_SURRENDER_TROOPS troops (or a full load, if less) until turn WW2_AI_TF_SURRENDER_WAIT of forming, then goes with what it has. -->
+	<!-- build 31: the cities Japan must lose before it can surrender (x,y; the same list as SURRENDER_CITIES in WW2Surrender.py: Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway, Pearl Harbor; build 34 adds Chungking, Port Moresby, Sydney, Guadalcanal, San Francisco, so every victory city but the six Japan held in August 1945). While Japan holds one, it is worth WW2_AI_TF_SURRENDER_SCORE more as a target for the task forces of Japan's enemies. A landing there waits for WW2_AI_TF_SURRENDER_TROOPS troops (or a full load, if less) until turn WW2_AI_TF_SURRENDER_WAIT of forming, then goes with what it has. Build 35: not a US force for a WW2_AI_US_FIRST_TARGETS city (Guadalcanal), 3 troops are enough there. -->
 	<Define>
 		<DefineName>WW2_AI_SURRENDER_CITIES</DefineName>
 		<DefineTextVal>55,68;68,67;72,58;93,50;49,55;26,58;17,63;107,70;125,63;34,72;74,33;77,9;87,34;158,80</DefineTextVal>
@@ -1636,6 +1636,11 @@
 	<Define>
 		<DefineName>WW2_AI_US_GUARD_ODDS</DefineName>
 		<iDefineIntVal>45</iDefineIntVal>
+	</Define>
+	<!-- build 35: 1 = once the Midway fleet above has sailed, the AI US forms a second task force, only for a WW2_AI_US_FIRST_TARGETS city (Guadalcanal), from the ships left. 0 = Guadalcanal waits until the Midway fleet is back. -->
+	<Define>
+		<DefineName>WW2_AI_US_SECOND_FORCE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- build 27b: AI Japan's Yamato (the one ship of this name, not every Yamato-class battleship) keeps WW2_AI_YAMATO_ESCORTS escorts in her stack and leaves port only with all of them. Escorts come from free Japanese ships within WW2_AI_YAMATO_ESCORT_RANGE tiles of her port: a destroyer, a cruiser and a light carrier first (the ships named in WW2_AI_YAMATO_ESCORT_SHIPS before others), else any destroyer, cruiser or light carrier, else an older battleship. Fleet carriers and Kido Butai ships are never taken. She sails to the Kido Butai's rally (Saigon) and joins it there for Midway. -->
 	<Define>

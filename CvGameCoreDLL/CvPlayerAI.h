@@ -31,6 +31,7 @@ enum WW2TaskForceStates
 #define WW2TF_FLAG_MIDWAY_OUT	64	// build 27: the Kido Butai has sailed for Midway (back in port means Midway is over)
 #define WW2TF_FLAG_GUARD		128	// build 35: the AI US's first task force, protects Midway (its target is its own city)
 #define WW2TF_FLAG_GUARD_OUT	256	// build 35: the Midway force has left port (saved), a later stop there does not end its guard
+#define WW2TF_FLAG_GUARD_HOME	512	// build 35: the Midway force after its guard, until it is back in port
 
 struct CvWW2TaskForce
 {

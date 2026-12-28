@@ -1419,6 +1419,32 @@ static int ww2USFirstTarget(const CvPlayerAI& kPlayer, int iPlot)
 	return -1;
 }
 
+// true while an enemy holds a US first target that America has seen
+static bool ww2EnemyHoldsUSFirstTarget(const CvPlayerAI& kPlayer)
+{
+	if (!kPlayer.AI_isWW2America() || kPlayer.isHuman())
+	{
+		return false;
+	}
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
+		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), kPlayer.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
+		{
+			if (pCity->plot()->isRevealed(kPlayer.getTeam(), false) && ww2USFirstTarget(kPlayer, ww2PlotIndex(pCity->plot())) >= 0)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 // build 32: how far from the staging port ships are called to a task force. Twice as far for a US first target: in the
 // 22 Dec game the first US one went to Midway because too few ships lay within 40 tiles of Samoa.
 static int ww2RecruitRange(const CvPlayerAI& kPlayer, int iTargetPlot)
@@ -4534,6 +4560,7 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 			&& atWar(pTarget->getTeam(), kPlayer.getTeam()) && ww2PickApproach(kPlayer, pTarget, ww2SeaArea(pFlag->plot()), pFlag->plot(), iBombard, iLanding))
 		{
 			kTF.iFlags &= ~(WW2TF_FLAG_GUARD | WW2TF_FLAG_GUARD_OUT);
+			kTF.iFlags |= WW2TF_FLAG_GUARD_HOME;
 			kTF.iBombardPlot = iBombard;
 			kTF.iLandingPlot = iLanding;
 			kTF.iSoftenTurns = 0;
@@ -4568,6 +4595,7 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	if (szOver != NULL)
 	{
 		kTF.iFlags &= ~(WW2TF_FLAG_GUARD | WW2TF_FLAG_GUARD_OUT);
+		kTF.iFlags |= WW2TF_FLAG_GUARD_HOME;
 		ww2SetState(kPlayer, kTF, WW2TF_RETURNING, szOver);
 		return false;
 	}
@@ -5647,6 +5675,24 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			}
 			if (pFlag == NULL || pFlag->plot() == pStaging)
 			{
+				if (kTF.iFlags & WW2TF_FLAG_GUARD_HOME)
+				{
+					// build 35: back from Midway with the Guadalcanal force already formed: before 1943 the US has one landing force,
+					// so this one ends and its ships are free (the other one takes them while it still forms)
+					kTF.iFlags &= ~WW2TF_FLAG_GUARD_HOME;
+					bool bOther = false;
+					for (int i = 0; i < (int)m_aWW2TaskForces.size(); i++)
+					{
+						bOther = bOther || i != iIndex;
+					}
+					if (bOther && iTurn < ww2Define("WW2_AI_TF_SECOND_TURN", 48))
+					{
+						AI_ww2TaskForceLog(kTF, "back from MIDWAY, disbanded: its ships are free for the other task force");
+						m_aWW2TaskForces.erase(m_aWW2TaskForces.begin() + iIndex);
+						iIndex--;
+						continue;
+					}
+				}
 				ww2SetState(*this, kTF, WW2TF_FORMING, "in port, forming again");
 				kTF.iIdleTurns = 0;
 				kTF.iFlags &= ~WW2TF_FLAG_RETARGETED;
@@ -5676,6 +5722,25 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			iNormal++;
 		}
 	}
+	// build 35 (Tigran, 28 Dec 2026: "ok i think this is reasonable change lets do it"): while the first US task force is out at
+	// Midway or on its way home, a second one may form, for a first target (Guadalcanal) only. In five games of 27 Dec the
+	// quest was lost because Guadalcanal had to wait for the Midway fleet, which came home on turns 38 to 45, or not at all.
+	bool bSecondForce = false;
+	if (bUses && iNormal == iMax && iTurn < ww2Define("WW2_AI_TF_SECOND_TURN", 48) && GC.getDefineINT("WW2_AI_US_SECOND_FORCE") > 0 && ww2EnemyHoldsUSFirstTarget(*this))
+	{
+		for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+		{
+			if ((m_aWW2TaskForces[i].iFlags & (WW2TF_FLAG_GUARD | WW2TF_FLAG_GUARD_HOME)) && m_aWW2TaskForces[i].iState != WW2TF_FORMING)
+			{
+				bSecondForce = true;
+			}
+			else if (ww2USFirstTarget(*this, m_aWW2TaskForces[i].iTargetPlot) >= 0)
+			{
+				bSecondForce = false; // one is after it already
+				break;
+			}
+		}
+	}
 	if (bUses && AI_isWW2America())
 	{
 		// build 26 (Tigran: the first US task force came on turn 80, 110 or never): every turn one line on why
@@ -5703,7 +5768,7 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 		s_iEnglandTF = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
 	}
 	bool bWithdrawn = (s_iEnglandTF >= 0 && getCivilizationType() == (CivilizationTypes)s_iEnglandTF && iTurn < ww2Define("WW2_AI_UK_WITHDRAW_UNTIL", 46));
-	if (bUses && !bWithdrawn && iNormal < iMax && iTurn - m_iWW2TaskForceTryTurn >= 3)
+	if (bUses && !bWithdrawn && (iNormal < iMax || bSecondForce) && iTurn - m_iWW2TaskForceTryTurn >= 3)
 	{
 
 		m_iWW2TaskForceTryTurn = iTurn;
@@ -5713,9 +5778,15 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 		kNew.iStateTurn = iTurn;
 		m_aWW2TaskForces.push_back(kNew);
 		int iNew = (int)m_aWW2TaskForces.size() - 1;
-		if (ww2ChooseTarget(*this, iNew, NULL, true))
+		bool bFormed = ww2ChooseTarget(*this, iNew, NULL, true);
+		if (bFormed && bSecondForce && ww2USFirstTarget(*this, m_aWW2TaskForces[iNew].iTargetPlot) < 0)
 		{
-			AI_ww2TaskForceLog(m_aWW2TaskForces[iNew], "new task force");
+			AI_ww2TaskForceLog(m_aWW2TaskForces[iNew], "not formed: a second task force is only for GUADALCANAL, which is out of reach now");
+			bFormed = false;
+		}
+		if (bFormed)
+		{
+			AI_ww2TaskForceLog(m_aWW2TaskForces[iNew], bSecondForce ? "new task force, the second one beside the MIDWAY fleet" : "new task force");
 			ww2Recruit(*this, m_aWW2TaskForces[iNew]);
 			ww2LoadTroops(*this, m_aWW2TaskForces[iNew]);
 		}
@@ -6808,20 +6879,7 @@ static int ww2USFirstTargetShips(const CvPlayerAI& kPlayer)
 	{
 		return 0;
 	}
-	bool bEnemyHolds = false;
-	for (int iP = 0; iP < MAX_CIV_PLAYERS && !bEnemyHolds; iP++)
-	{
-		CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iP);
-		if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), kPlayer.getTeam()))
-		{
-			continue;
-		}
-		int iLoop;
-		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL && !bEnemyHolds; pCity = kEnemy.nextCity(&iLoop))
-		{
-			bEnemyHolds = (pCity->plot()->isRevealed(kPlayer.getTeam(), false) && ww2USFirstTarget(kPlayer, ww2PlotIndex(pCity->plot())) >= 0);
-		}
-	}
+	bool bEnemyHolds = ww2EnemyHoldsUSFirstTarget(kPlayer);
 	bool bNotYetTaken = false;
 	if (!bEnemyHolds && GC.getGameINLINE().getGameTurn() < GC.getDefineINT("WW2_AI_US_FIRST_LIBERTY_BEFORE"))
 	{
