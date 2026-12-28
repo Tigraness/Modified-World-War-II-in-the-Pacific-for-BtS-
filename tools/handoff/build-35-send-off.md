@@ -220,3 +220,12 @@ reversed"; Python and XML only, no DLL change, NOT played):
   city's owner, so a recapture swaps it. ww2ConvoyPercent / ww2ConvoyExtraRoll in CvRandomEventInterface.PY.
 - Simulated outside the game: at an era chance of 6% a turn the odds come out as 3%, 6% and 12%.
 - Check in PythonDbg.log: "Guadalcanal quest won by player", "convoy sunk, player N ... (odds 50%/200%)", "convoy odds swap".
+
+Pearls and Harvest Boats (Tigran 28 Dec 14:23Z; XML, art and map, no DLL change, NOT loaded in the game):
+- BONUS_PEARL (after Whale), IMPROVEMENT_HARVEST_BOATS and BUILD_HARVEST_BOATS (after the Fishing Boats ones), built by the Merchant
+  Ship. Numbers, model and button from dguenms/Dawn-of-Civilization (Dec 2026); details in the feature list under RESOURCES.
+- The small text icon replaces the unused Drama mask (FontButtonIndex 32) in both GameFont files.
+- Adding a resource and an improvement changes their numbers: saves from before this commit do not load. Start a new game.
+- The AI needs no new code: AI_improveBonus and countUnimprovedBonuses go through every resource and build.
+- Check: the eight shells show on the map with the pearl icon in the tile help, a Merchant Ship gets the button there and nowhere
+  else, happiness rises, both Civilopedia pages open.

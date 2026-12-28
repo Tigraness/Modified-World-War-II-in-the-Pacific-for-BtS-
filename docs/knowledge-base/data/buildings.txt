@@ -35,7 +35,7 @@ BUILDING_RUSSIAN_RESEARCH_INSTITUTE "~BUILDING_RUSSIAN_RESEARCH_INSTITUTE" [LABO
 BUILDING_THEATRE "Cinema" [THEATRE]  iCost=50 iCitySizePrereq=4 iDCMAirbombMission=2 bNeverCapture=1 BonusHappinessChanges=[BONUS_MOVIES 1] SpecialistCounts=[SPECIALIST_ARTIST 2]
 BUILDING_COLOSSEUM "~Stadium" [COLOSSEUM]  iCost=80 iCitySizePrereq=4 iDCMAirbombMission=2 iHappiness=2 iConquestProb=70
 BUILDING_BROADCAST_TOWER "~Radio Tower" [BROADCAST_TOWER]  iCost=175 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[50] BonusHappinessChanges=[BONUS_MUSIC 1] SpecialistCounts=[SPECIALIST_ARTIST 2]
-BUILDING_MARKET "~BUILDING_MARKET" [MARKET]  iCost=150 iCitySizePrereq=3 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[25] BonusHappinessChanges=[BONUS_FUR 1; BONUS_IVORY 1; BONUS_SILK 1; BONUS_WHALE 1; BONUS_DYE 1] SpecialistCounts=[SPECIALIST_MERCHANT 2]
+BUILDING_MARKET "~BUILDING_MARKET" [MARKET]  iCost=150 iCitySizePrereq=3 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[25] BonusHappinessChanges=[BONUS_FUR 1; BONUS_IVORY 1; BONUS_SILK 1; BONUS_WHALE 1; BONUS_PEARL 1; BONUS_DYE 1] SpecialistCounts=[SPECIALIST_MERCHANT 2]
 BUILDING_GROCER "~BUILDING_GROCER" [GROCER]  iCost=150 iCitySizePrereq=4 iDCMAirbombMission=2 iConquestProb=70 CommerceModifiers=[25] BonusHealthChanges=[BONUS_SPICES 1; BONUS_WINE 1; BONUS_BANANA 1] TechTypes=[NONE; NONE; NONE] SpecialistCounts=[SPECIALIST_MERCHANT 2]
 BUILDING_BANK "~BUILDING_BANK" [BANK]  iCost=200 iCitySizePrereq=5 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[50]
 BUILDING_ENGLISH_STOCK_EXCHANGE "~BUILDING_ENGLISH_STOCK_EXCHANGE" [BANK]  iCost=200 iCitySizePrereq=5 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[65]

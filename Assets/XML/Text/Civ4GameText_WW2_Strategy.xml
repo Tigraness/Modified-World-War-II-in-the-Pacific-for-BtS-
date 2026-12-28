@@ -995,11 +995,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORK_BOAT_STRATEGY</Tag>
-		<English>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</English>
-		<French>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</French>
-		<German>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</German>
-		<Italian>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</Italian>
-		<Spanish>Builds Fishing and Whaling Boats on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</Spanish>
+		<English>Builds Fishing, Whaling and Harvest Boats (for Pearls) on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</English>
+		<French>Builds Fishing, Whaling and Harvest Boats (for Pearls) on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</French>
+		<German>Builds Fishing, Whaling and Harvest Boats (for Pearls) on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</German>
+		<Italian>Builds Fishing, Whaling and Harvest Boats (for Pearls) on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</Italian>
+		<Spanish>Builds Fishing, Whaling and Harvest Boats (for Pearls) on sea resources and is used up; Offshore Platforms need Future Tech. It cannot enter Ocean tiles, and an enemy minefield usually sinks it. Enemy submarines and raiders hunt Merchant Ships first.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_CARRIER_FIGHTER_STRATEGY</Tag>

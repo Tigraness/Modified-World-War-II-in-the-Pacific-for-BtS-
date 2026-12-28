@@ -15642,6 +15642,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_HARVEST_BOATS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_WHALING_BOATS</BuildType>
 					<bBuild>1</bBuild>
 				</Build>

@@ -203,6 +203,16 @@
 			<Button>,Art/Interface/Buttons/WorldBuilder/Whale.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,16</Button>
 			<FontButtonIndex>31</FontButtonIndex>
 		</BonusArtInfo>
+		<!-- WWII in the Pacific+ (build 35, Tigranes): pearl model, button and font icon by Leoreth (Dawn of Civilization). FontButtonIndex 32 was the stock Drama icon, which this mod does not use -->
+		<BonusArtInfo>
+			<Type>ART_DEF_BONUS_PEARL</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Pearl/clam.nif</NIF>
+			<KFM>Art/Terrain/Resources/Pearl/clam.kfm</KFM>
+			<Button>Art/Interface/Buttons/Resources/Pearl.dds</Button>
+			<FontButtonIndex>32</FontButtonIndex>
+		</BonusArtInfo>
 		<BonusArtInfo>
 			<Type>ART_DEF_BONUS_BANANA</Type>
 			<fScale>1.0</fScale>

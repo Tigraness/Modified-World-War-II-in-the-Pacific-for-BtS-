@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit e71e988 (2026-12-28).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 3b7b87a (2026-12-28).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (543)
+## Resources (551)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -583,6 +583,10 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 ### Oil (22)
 
 (1,71) Delhi [fort]; (8,104) Omsk [well]; (16,106) Tomsk [well]; (25,47) Medan; (25,62) Mandalay [well]; (27,81) Sining [well]; (32,42) Palembang [well]; (33,39) Palembang [well]; (34,40) Palembang [well]; (39,44) Pontianak [well]; (41,36) Soerabaja [well]; (43,46) Sibu [well]; (45,42) Balikpapan [well]; (60,41) Sansapor; (162,79) Los Angeles [well]; (163,76) Los Angeles [well]; (163,77) Los Angeles [well]; (167,95) Calgary [well]; (168,103) Edmonton; (169,77) Phoenix [fort]; (169,78) Las Vegas [fort]; (169,99) Edmonton [well]
+
+### Pearl (8)
+
+(9,50) Trincomalee [sea]; (38,62) Hainan [sea]; (50,26) Broome [sea]; (51,48) Davao [sea]; (61,50) Palau [sea]; (65,34) Merauke [sea]; (65,75) Osaka [sea]; (68,30) Horn Island [sea]
 
 ### Pig (10)
 

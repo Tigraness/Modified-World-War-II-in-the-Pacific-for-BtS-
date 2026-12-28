@@ -166,6 +166,7 @@ BONUS_SPICES "~BONUS_SPICES" BonusClassType=BONUSCLASS_GENERAL TechCityTrade=TEC
 BONUS_RUBBER "~Rubber" BonusClassType=BONUSCLASS_RUSH TechCityTrade=TECH_CONSTRUCTION_ENGINEERING iPlacementOrder=5 iConstAppearance=50 YieldChanges=[1]
 BONUS_WINE "~BONUS_WINE" BonusClassType=BONUSCLASS_GENERAL TechCityTrade=TECH_CONSTRUCTION_ENGINEERING iHappiness=1 iPlacementOrder=5 iConstAppearance=50 YieldChanges=[1]
 BONUS_WHALE "~BONUS_WHALE" BonusClassType=BONUSCLASS_GENERAL TechCityTrade=TECH_CONSTRUCTION_ENGINEERING iHappiness=1 iPlacementOrder=6 iConstAppearance=50 YieldChanges=[1]
+BONUS_PEARL "Pearls" BonusClassType=BONUSCLASS_GENERAL TechCityTrade=TECH_CONSTRUCTION_ENGINEERING iHappiness=1 iPlacementOrder=6 iConstAppearance=50 YieldChanges=[1]
 BONUS_NUCLEAR_FUEL "~Nuclear Fuel" BonusClassType=BONUSCLASS_MODERN
 BONUS_MUSIC "~BONUS_MUSIC" BonusClassType=BONUSCLASS_GENERAL iHappiness=1
 BONUS_MOVIES "~BONUS_MOVIES" BonusClassType=BONUSCLASS_GENERAL iHappiness=1

@@ -6688,6 +6688,10 @@
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
 				<BonusHappinessChange>
+					<BonusType>BONUS_PEARL</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
+				<BonusHappinessChange>
 					<BonusType>BONUS_DYE</BonusType>
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
