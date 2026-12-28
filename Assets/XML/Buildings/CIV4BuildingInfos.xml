@@ -5261,6 +5261,10 @@
 					<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
 				</BuildingClassNeeded>
+				<BuildingClassNeeded>
+					<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
+					<bNeededInCity>1</bNeededInCity>
+				</BuildingClassNeeded>
 			</BuildingClassNeededs>
 			<SpecialistYieldChanges/>
 			<BonusYieldModifiers/>
@@ -5282,8 +5286,8 @@
 			<BuildingClass>BUILDINGCLASS_OBSERVATORY</BuildingClass>
 			<Type>BUILDING_OBSERVATORY</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_OBSERVATORY</Description>
-			<Civilopedia>TXT_KEY_BUILDING_OBSERVATORY_PEDIA</Civilopedia>
+			<Description>TXT_KEY_BUILDING_WW2_SCHOOL</Description>
+			<Civilopedia>TXT_KEY_BUILDING_WW2_SCHOOL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_OBSERVATORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_OBSERVATORY</ArtDefineTag>
@@ -6177,7 +6181,7 @@
 			<Type>BUILDING_COLOSSEUM</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>Stadium</Description>
-			<Civilopedia>TXT_KEY_BUILDING_COLOSSEUM_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_BUILDING_WW2_STADIUM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_COLOSSEUM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM</ArtDefineTag>
@@ -6527,8 +6531,8 @@
 			<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
 			<Type>BUILDING_MARKET</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_MARKET</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MARKET_PEDIA</Civilopedia>
+			<Description>TXT_KEY_BUILDING_WW2_DEPARTMENT_STORE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_WW2_DEPARTMENT_STORE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MARKET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>

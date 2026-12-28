@@ -283,11 +283,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OBSERVATORY_STRATEGY</Tag>
-		<English>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</English>
-		<French>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</French>
-		<German>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</German>
-		<Italian>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</Italian>
-		<Spanish>More research and a Scientist slot; a Laboratory needs one in the city. French Indochina builds the French Salon instead.</Spanish>
+		<English>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</English>
+		<French>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</French>
+		<German>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</German>
+		<Italian>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</Italian>
+		<Spanish>More research and a Scientist slot; a University and a Laboratory need one in the city. French Indochina builds the French Salon instead.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY</Tag>
@@ -347,11 +347,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_UNIVERSITY_STRATEGY</Tag>
-		<English>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</English>
-		<French>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</French>
-		<German>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</German>
-		<Italian>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</Italian>
-		<Spanish>More research; it needs a Library, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</Spanish>
+		<English>More research; it needs a Library and a School, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</English>
+		<French>More research; it needs a Library and a School, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</French>
+		<German>More research; it needs a Library and a School, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</German>
+		<Italian>More research; it needs a Library and a School, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</Italian>
+		<Spanish>More research; it needs a Library and a School, and enough Universities open Oxford University and the Atomic Research Complex. Lost when the city is captured.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WALL_STREET_STRATEGY</Tag>

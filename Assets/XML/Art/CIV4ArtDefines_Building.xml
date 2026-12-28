@@ -253,10 +253,10 @@
 			<LSystem>LSYSTEM_HARBOR</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Harbor/Harbor.nif</NIF>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HarborModern/harbormodern.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Harbor.dds,Art/Interface/Buttons/Buildings_Atlas.dds,3,11</Button>
+			<Button>Art/Interface/Buttons/Buildings/HarborModern.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CARTHAGE_COTHON</Type>
@@ -470,13 +470,13 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_OBSERVATORY</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
+			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.33</fScale>
-			<fInterfaceScale>0.83</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Observatory/Observatory.nif</NIF>
+			<fScale>0.95</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/School/school.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Observatory.dds,Art/Interface/Buttons/Buildings_Atlas.dds,2,5</Button>
+			<Button>Art/Interface/Buttons/Buildings/School.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FRENCH_SALON</Type>
@@ -542,11 +542,11 @@
 			<Type>ART_DEF_BUILDING_COLOSSEUM</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>2.63</fScale>
-			<fInterfaceScale>0.52</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Colosseum/Colosseum.nif</NIF>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stadium/colosseum.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Colosseum.dds,Art/Interface/Buttons/Buildings_Atlas.dds,2,2</Button>
+			<Button>Art/Interface/Buttons/Buildings/Stadium.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_GREEK_ODEON</Type>
@@ -602,11 +602,11 @@
 			<Type>ART_DEF_BUILDING_MARKET</Type>
 			<LSystem>LSYSTEM_3x2</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.05</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<fScale>1.09</fScale>
+			<fInterfaceScale>0.63</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/DepartmentStore/department_store.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Market.dds,Art/Interface/Buttons/Buildings_Atlas.dds,3,3</Button>
+			<Button>Art/Interface/Buttons/Buildings/DepartmentStore.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ROMAN_FORUM</Type>

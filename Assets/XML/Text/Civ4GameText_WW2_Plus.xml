@@ -2671,12 +2671,52 @@
 		<Spanish>French Salon</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_SCHOOL</Tag>
+		<English>School</English>
+		<French>School</French>
+		<German>School</German>
+		<Italian>School</Italian>
+		<Spanish>School</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_SCHOOL_PEDIA</Tag>
+		<English>By the 1940s every nation in the war had made schooling a duty of the state. Japan had near universal primary education since the Meiji era and used its schools to train loyal subjects; American high schools fed the colleges and the officer schools; colonial schools in Manila, Hanoi, Batavia and Rangoon trained the clerks, teachers and nurses the colonies ran on. In the war schools were turned to it as well: pupils collected scrap, practiced air raid drills and, in Japan, were sent to work in the factories. A city needs a School before it can found a University.</English>
+		<French>By the 1940s every nation in the war had made schooling a duty of the state. Japan had near universal primary education since the Meiji era and used its schools to train loyal subjects; American high schools fed the colleges and the officer schools; colonial schools in Manila, Hanoi, Batavia and Rangoon trained the clerks, teachers and nurses the colonies ran on. In the war schools were turned to it as well: pupils collected scrap, practiced air raid drills and, in Japan, were sent to work in the factories. A city needs a School before it can found a University.</French>
+		<German>By the 1940s every nation in the war had made schooling a duty of the state. Japan had near universal primary education since the Meiji era and used its schools to train loyal subjects; American high schools fed the colleges and the officer schools; colonial schools in Manila, Hanoi, Batavia and Rangoon trained the clerks, teachers and nurses the colonies ran on. In the war schools were turned to it as well: pupils collected scrap, practiced air raid drills and, in Japan, were sent to work in the factories. A city needs a School before it can found a University.</German>
+		<Italian>By the 1940s every nation in the war had made schooling a duty of the state. Japan had near universal primary education since the Meiji era and used its schools to train loyal subjects; American high schools fed the colleges and the officer schools; colonial schools in Manila, Hanoi, Batavia and Rangoon trained the clerks, teachers and nurses the colonies ran on. In the war schools were turned to it as well: pupils collected scrap, practiced air raid drills and, in Japan, were sent to work in the factories. A city needs a School before it can found a University.</Italian>
+		<Spanish>By the 1940s every nation in the war had made schooling a duty of the state. Japan had near universal primary education since the Meiji era and used its schools to train loyal subjects; American high schools fed the colleges and the officer schools; colonial schools in Manila, Hanoi, Batavia and Rangoon trained the clerks, teachers and nurses the colonies ran on. In the war schools were turned to it as well: pupils collected scrap, practiced air raid drills and, in Japan, were sent to work in the factories. A city needs a School before it can found a University.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_DEPARTMENT_STORE</Tag>
+		<English>Department Store</English>
+		<French>Department Store</French>
+		<German>Department Store</German>
+		<Italian>Department Store</Italian>
+		<Spanish>Department Store</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_DEPARTMENT_STORE_PEDIA</Tag>
+		<English>The department store, with many shops under one roof, fixed prices and goods from all over the world, was the face of modern city trade in the 1930s. Mitsukoshi and Takashimaya in Tokyo, Wing On and Sincere on Nanking Road in Shanghai, Robinsons in Singapore and Macy's in New York were landmarks of their cities. In the war their shelves emptied under rationing.</English>
+		<French>The department store, with many shops under one roof, fixed prices and goods from all over the world, was the face of modern city trade in the 1930s. Mitsukoshi and Takashimaya in Tokyo, Wing On and Sincere on Nanking Road in Shanghai, Robinsons in Singapore and Macy's in New York were landmarks of their cities. In the war their shelves emptied under rationing.</French>
+		<German>The department store, with many shops under one roof, fixed prices and goods from all over the world, was the face of modern city trade in the 1930s. Mitsukoshi and Takashimaya in Tokyo, Wing On and Sincere on Nanking Road in Shanghai, Robinsons in Singapore and Macy's in New York were landmarks of their cities. In the war their shelves emptied under rationing.</German>
+		<Italian>The department store, with many shops under one roof, fixed prices and goods from all over the world, was the face of modern city trade in the 1930s. Mitsukoshi and Takashimaya in Tokyo, Wing On and Sincere on Nanking Road in Shanghai, Robinsons in Singapore and Macy's in New York were landmarks of their cities. In the war their shelves emptied under rationing.</Italian>
+		<Spanish>The department store, with many shops under one roof, fixed prices and goods from all over the world, was the face of modern city trade in the 1930s. Mitsukoshi and Takashimaya in Tokyo, Wing On and Sincere on Nanking Road in Shanghai, Robinsons in Singapore and Macy's in New York were landmarks of their cities. In the war their shelves emptied under rationing.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_STADIUM_PEDIA</Tag>
+		<English>Concrete stadiums for football, baseball and athletics rose in the big cities between the wars: Meiji Jingu Stadium in Tokyo, the Rizal Memorial in Manila, the Melbourne Cricket Ground and the Rose Bowl. They held the crowds of national sport and the rallies of the state. In the war many were used as camps, depots and parade grounds; the Japanese army used the Rizal Memorial as a depot, and the Americans fought for it in the Battle of Manila in 1945.</English>
+		<French>Concrete stadiums for football, baseball and athletics rose in the big cities between the wars: Meiji Jingu Stadium in Tokyo, the Rizal Memorial in Manila, the Melbourne Cricket Ground and the Rose Bowl. They held the crowds of national sport and the rallies of the state. In the war many were used as camps, depots and parade grounds; the Japanese army used the Rizal Memorial as a depot, and the Americans fought for it in the Battle of Manila in 1945.</French>
+		<German>Concrete stadiums for football, baseball and athletics rose in the big cities between the wars: Meiji Jingu Stadium in Tokyo, the Rizal Memorial in Manila, the Melbourne Cricket Ground and the Rose Bowl. They held the crowds of national sport and the rallies of the state. In the war many were used as camps, depots and parade grounds; the Japanese army used the Rizal Memorial as a depot, and the Americans fought for it in the Battle of Manila in 1945.</German>
+		<Italian>Concrete stadiums for football, baseball and athletics rose in the big cities between the wars: Meiji Jingu Stadium in Tokyo, the Rizal Memorial in Manila, the Melbourne Cricket Ground and the Rose Bowl. They held the crowds of national sport and the rallies of the state. In the war many were used as camps, depots and parade grounds; the Japanese army used the Rizal Memorial as a depot, and the Americans fought for it in the Battle of Manila in 1945.</Italian>
+		<Spanish>Concrete stadiums for football, baseball and athletics rose in the big cities between the wars: Meiji Jingu Stadium in Tokyo, the Rizal Memorial in Manila, the Melbourne Cricket Ground and the Rose Bowl. They held the crowds of national sport and the rallies of the state. In the war many were used as camps, depots and parade grounds; the Japanese army used the Rizal Memorial as a depot, and the Americans fought for it in the Battle of Manila in 1945.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_FRENCH_SALON_STRATEGY</Tag>
-		<English>French Indochina only, in place of the Observatory: the same research and Scientist slot, plus a free Artist.</English>
-		<French>French Indochina only, in place of the Observatory: the same research and Scientist slot, plus a free Artist.</French>
-		<German>French Indochina only, in place of the Observatory: the same research and Scientist slot, plus a free Artist.</German>
-		<Italian>French Indochina only, in place of the Observatory: the same research and Scientist slot, plus a free Artist.</Italian>
-		<Spanish>French Indochina only, in place of the Observatory: the same research and Scientist slot, plus a free Artist.</Spanish>
+		<English>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</English>
+		<French>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</French>
+		<German>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</German>
+		<Italian>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</Italian>
+		<Spanish>French Indochina only, in place of the School: the same research and Scientist slot, plus a free Artist.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_FRENCH_SALON_PEDIA</Tag>
