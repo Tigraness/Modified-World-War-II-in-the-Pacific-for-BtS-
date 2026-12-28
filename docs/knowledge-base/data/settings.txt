@@ -527,6 +527,10 @@ WW2_AI_US_FIRST_LIBERTY_BEFORE = 28
 # build 32: an AI US task force against a WW2_AI_US_FIRST_TARGETS city within this many tiles of Pearl Harbor (WW2_AI_US_HUB) gathers there and sails as one fleet (Guadalcanal is 52 tiles away). 0 = it gathers in the US port nearest to the target.
 WW2_AI_US_FIRST_HUB_RANGE = 60
 
+# build 35 (Tigran, 28 Dec 2026: "help AI America by giving them Leyte for free when quest fires, making it staging ground for Manila task force"): when Return to the Philippines begins, a computer America gets Leyte and a force from its other cities (applyReturnToManila, Python). From then until Manila is retaken Leyte is a staging port even with enemies near, Manila (WW2_MACARTHUR_MANILA) is the target an AI US task force picking in port takes first (unless too strong for a full task force, as for WW2_AI_US_FIRST_TARGETS), ships come to it from twice WW2_AI_TF_RECRUIT_RANGE, and it scores WW2_AI_TF_MANILA_SCORE more.
+WW2_AI_US_LEYTE = 53,53
+WW2_AI_TF_MANILA_SCORE = 1000
+
 # build 31: while Japan holds a surrender city that no US task force is after, this many Liberty ships of the AI US stay free of shuttle runs for a task force. 0 = off.
 WW2_AI_US_ASSAULT_LIBERTY = 3
 

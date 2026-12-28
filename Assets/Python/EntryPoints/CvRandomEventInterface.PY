@@ -7290,6 +7290,155 @@ def getHelpReturnToManila1(argsList):
 	return szHelp
 
 
+# WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "help AI America by giving them Leyte for free when
+# quest fires, making it staging ground for Manila task force. Relocate some suitable land and air units from anywhere
+# on the map"). When the quest begins, for Japan or for America, a computer America gets LEYTE (53,53) and a force from
+# its other cities: 4 landing troops, 1 artillery, 1 city defender, and planes (fighters and bombers in turn) up to
+# Leyte's air capacity, 4 at most. A unit is taken only from an American city that keeps 2 other land defenders, never
+# an Immobile Garrison, MacArthur, one aboard a ship or one more than half damaged; the biggest garrisons give first.
+# The units of other nations in Leyte go to their own nearest city (not Manila), ships to a coastal one; with none
+# they are lost. The DLL then makes Manila the first target of America's task forces, with Leyte as their port
+# (<WW2_LEYTE_STAGING> in the game script data; CvWW2TaskForce). Once per game. Cost: one pass over America's units,
+# once.
+WW2_LEYTE = (53, 53)
+WW2_MANILA = (49, 55)
+
+def ww2LeyteMoveOut(pPlot):
+	'Units of other nations than America on Leyte go to their own nearest city. Returns how many moved and how many were lost.'
+	lUnits = [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]
+	iMoved = 0
+	iLost = 0
+	for unit in lUnits:
+		if unit.isNone() or unit.getOwner() == 1 or unit.isCargo():
+			continue
+		pOwner = gc.getPlayer(unit.getOwner())
+		pBest = None
+		iBest = -1
+		(pLoopCity, iter) = pOwner.firstCity(False)
+		while pLoopCity:
+			tXY = (pLoopCity.getX(), pLoopCity.getY())
+			if tXY != WW2_LEYTE and tXY != WW2_MANILA and (unit.getDomainType() != DomainTypes.DOMAIN_SEA or pLoopCity.isCoastal(20)):
+				iDistance = plotDistance(tXY[0], tXY[1], pPlot.getX(), pPlot.getY())
+				if iBest < 0 or iDistance < iBest:
+					iBest = iDistance
+					pBest = pLoopCity
+			(pLoopCity, iter) = pOwner.nextCity(iter, False)
+		if pBest is None:
+			unit.kill(False, PlayerTypes.NO_PLAYER)
+			iLost += 1
+		else:
+			unit.setXY(pBest.getX(), pBest.getY(), False, True, True)
+			iMoved += 1
+	return (iMoved, iLost)
+
+def ww2LeyteForce(pLeyte):
+	'Moves a force from the other American cities to Leyte. Returns a list of the unit names, for the log.'
+	pUS = gc.getPlayer(1)
+	iGarrison = gc.getInfoTypeForString("PROMOTION_GARRISON")
+	iMacArthur = gc.getInfoTypeForString("UNIT_MACARTHUR")
+	dDefenders = {}
+	lCandidates = []
+	(pLoopCity, iter) = pUS.firstCity(False)
+	while pLoopCity:
+		pPlot = pLoopCity.plot()
+		if (pLoopCity.getX(), pLoopCity.getY()) != WW2_LEYTE:
+			iKey = pPlot.getX() * 1000 + pPlot.getY()
+			iDefenders = 0
+			for j in range(pPlot.getNumUnits()):
+				unit = pPlot.getUnit(j)
+				if unit.isNone() or unit.getOwner() != 1 or unit.isCargo():
+					continue
+				if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canDefend(pPlot):
+					iDefenders += 1
+				if unit.getUnitType() == iMacArthur or unit.getDamage() > 50 or unit.getImmobileTimer() > 0:
+					continue
+				if iGarrison >= 0 and unit.isHasPromotion(iGarrison):
+					continue
+				lCandidates.append((iKey, unit))
+			dDefenders[iKey] = iDefenders
+		(pLoopCity, iter) = pUS.nextCity(iter, False)
+
+	def ww2Kind(unit):
+		info = gc.getUnitInfo(unit.getUnitType())
+		iAI = unit.getUnitAIType()
+		if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight():
+			if info.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_SIEGE"):
+				return "artillery"
+			if iAI == UnitAITypes.UNITAI_CITY_DEFENSE:
+				return "defender"
+			if info.getInterceptionProbability() < 10 and iAI in (UnitAITypes.UNITAI_ATTACK, UnitAITypes.UNITAI_ATTACK_CITY, UnitAITypes.UNITAI_COUNTER):
+				return "troop"
+		elif unit.getDomainType() == DomainTypes.DOMAIN_AIR and unit.canFight():
+			if iAI == UnitAITypes.UNITAI_DEFENSE_AIR and info.getInterceptionProbability() > 0:
+				return "fighter"
+			if iAI == UnitAITypes.UNITAI_ATTACK_AIR:
+				return "bomber"
+		return None
+
+	iAir = min(4, max(0, pLeyte.getAirUnitCapacity(pUS.getTeam()) - pLeyte.plot().countNumAirUnits(pUS.getTeam())))
+	lWant = ["troop", "troop", "troop", "troop", "artillery", "defender"]
+	for i in range(iAir):
+		lWant.append(("fighter", "bomber")[i % 2])
+	lMoved = []
+	for szKind in lWant:
+		# the unit of this kind from the city with the most land defenders left; land units only where 2 more stay
+		pBest = None
+		iBestKey = -1
+		for (iKey, unit) in lCandidates:
+			if unit.isNone() or unit.getOwner() != 1 or (unit.getX(), unit.getY()) == WW2_LEYTE or ww2Kind(unit) != szKind:
+				continue
+			bLand = (unit.getDomainType() == DomainTypes.DOMAIN_LAND)
+			if bLand and dDefenders[iKey] <= 2:
+				continue
+			if pBest is None or dDefenders[iKey] > dDefenders[iBestKey]:
+				pBest = unit
+				iBestKey = iKey
+		if pBest is None:
+			continue
+		if pBest.getDomainType() == DomainTypes.DOMAIN_LAND and pBest.canDefend(pBest.plot()):
+			dDefenders[iBestKey] -= 1
+		szFrom = gc.getMap().plot(pBest.getX(), pBest.getY()).getPlotCity().getName()
+		pBest.setXY(WW2_LEYTE[0], WW2_LEYTE[1], False, True, True)
+		lMoved.append("%s %s from %s" % (szKind, pBest.getName(), szFrom))
+	return lMoved
+
+def applyReturnToManila(argsList):
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+	szData = gc.getGame().getScriptData()
+	if szData.find("<WW2_LEYTE_DONE>") != -1:
+		return
+	gc.getGame().setScriptData(szData + "<WW2_LEYTE_DONE>")
+	iTurn = gc.getGame().getGameTurn()
+	pUS = gc.getPlayer(1)
+	if not pUS.isAlive() or pUS.isHuman():
+		CvUtil.pyPrint("WW2 turn %d: Return to the Philippines begins; no Leyte gift (America is human or gone)" % iTurn)
+		return
+	pPlot = gc.getMap().plot(WW2_LEYTE[0], WW2_LEYTE[1])
+	if not pPlot.isCity():
+		CvUtil.pyPrint("WW2 turn %d: Return to the Philippines begins; no city on Leyte, no gift" % iTurn)
+		return
+	iOwner = pPlot.getPlotCity().getOwner()
+	szOut = ""
+	if iOwner != 1:
+		if not gc.getTeam(pUS.getTeam()).isAtWar(gc.getPlayer(iOwner).getTeam()):
+			CvUtil.pyPrint("WW2 turn %d: Return to the Philippines begins; Leyte is held by friendly player %d, no gift" % (iTurn, iOwner))
+			return
+		(iMoved, iLost) = ww2LeyteMoveOut(pPlot)
+		pUS.acquireCity(pPlot.getPlotCity(), False, True)
+		WW2CityClaims.ww2CityClaims(pPlot, 1, "Leyte staging ground")
+		szOut = "; Leyte handed over by player %d, %d of its units withdrew, %d lost" % (iOwner, iMoved, iLost)
+	if not pPlot.isCity() or pPlot.getPlotCity().getOwner() != 1:
+		CvUtil.pyPrint("WW2 turn %d: Return to the Philippines begins; Leyte hand-over failed" % iTurn)
+		return
+	lMoved = ww2LeyteForce(pPlot.getPlotCity())
+	gc.getGame().setScriptData(gc.getGame().getScriptData() + "<WW2_LEYTE_STAGING>")
+	CvUtil.pyPrint("WW2 turn %d: Return to the Philippines begins: Leyte is America's staging ground for Manila%s; %d units moved in: %s" % (iTurn, szOut, len(lMoved), ", ".join(lMoved)))
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).isHuman():
+			CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_LEYTE_STAGING", ()), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), WW2_LEYTE[0], WW2_LEYTE[1], True, True)
+
+
 def canTriggerReturnToManilaDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)

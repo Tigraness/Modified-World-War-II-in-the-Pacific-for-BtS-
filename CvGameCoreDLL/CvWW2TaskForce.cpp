@@ -1496,6 +1496,31 @@ static int ww2USFirstTarget(const CvPlayerAI& kPlayer, int iPlot)
 	return -1;
 }
 
+// build 35 (Tigran, 28 Dec 2026: "help AI America by giving them Leyte for free when quest fires, making it staging ground for
+// Manila task force"): once Python has handed Leyte to a computer America (<WW2_LEYTE_STAGING>, applyReturnToManila), and
+// until MacArthur's return (<WW2_MAC_RETURNED>), Leyte (WW2_AI_US_LEYTE) is a staging port even with enemies near, Manila
+// (WW2_MACARTHUR_MANILA) is the target a US task force takes first when it picks in port, and ships are called to it from
+// twice as far, as for a first target. Cost: two looks into the game script data per target pick.
+static bool ww2LeyteStagingOn(const CvPlayerAI& kPlayer)
+{
+	if (!kPlayer.AI_isWW2America() || kPlayer.isHuman())
+	{
+		return false;
+	}
+	const std::string& szData = GC.getGameINLINE().getScriptData();
+	return szData.find("<WW2_LEYTE_STAGING>") != std::string::npos && szData.find("<WW2_MAC_RETURNED>") == std::string::npos;
+}
+
+static bool ww2IsLeyteManila(const CvPlayerAI& kPlayer, int iPlot)
+{
+	return iPlot >= 0 && iPlot == ww2DefinePlot("WW2_MACARTHUR_MANILA") && ww2LeyteStagingOn(kPlayer);
+}
+
+static bool ww2IsLeytePort(const CvPlayerAI& kPlayer, const CvCity* pCity)
+{
+	return pCity != NULL && ww2PlotIndex(pCity->plot()) == ww2DefinePlot("WW2_AI_US_LEYTE") && ww2LeyteStagingOn(kPlayer);
+}
+
 // true while an enemy holds a US first target that America has seen
 static bool ww2EnemyHoldsUSFirstTarget(const CvPlayerAI& kPlayer)
 {
@@ -1636,7 +1661,7 @@ bool CvPlayerAI::AI_ww2FliesToFirstTarget(const CvUnit* pUnit) const
 static int ww2RecruitRange(const CvPlayerAI& kPlayer, int iTargetPlot)
 {
 	int iRange = ww2Define("WW2_AI_TF_RECRUIT_RANGE", 40);
-	return (ww2USFirstTarget(kPlayer, iTargetPlot) >= 0) ? 2 * iRange : iRange;
+	return (ww2USFirstTarget(kPlayer, iTargetPlot) >= 0 || ww2IsLeyteManila(kPlayer, iTargetPlot)) ? 2 * iRange : iRange; // build 35: Manila from Leyte
 }
 
 // build 32: the hub (Pearl Harbor), when a task force against this US first target gathers there and not in the port nearest
@@ -1695,7 +1720,8 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 	for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
 		CvArea* pWater = pLoopCity->waterArea();
-		if (pWater != NULL && pWater->getNumTiles() >= 40 && kPlayer.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0
+		if (pWater != NULL && pWater->getNumTiles() >= 40
+			&& (kPlayer.AI_getPlotDanger(pLoopCity->plot(), 2, false) == 0 || ww2IsLeytePort(kPlayer, pLoopCity)) // build 35: Leyte, enemies near or not
 			&& !kPlayer.AI_ww2IsUSMainland(pLoopCity) // build 27d: AI US task forces form at the hub or further west
 			&& !kPlayer.AI_ww2NoStagingPort(pLoopCity)) // build 31: Commonwealth ones never in Singapore
 		{
@@ -1966,6 +1992,10 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				continue;
 			}
 			int iScore = 1000;
+			if (ww2IsLeyteManila(kPlayer, iTargetIndex))
+			{
+				iScore += ww2Define("WW2_AI_TF_MANILA_SCORE", 1000); // build 35: when it is too strong for the first-target rule
+			}
 			if (pCity->isWW2Objective())
 			{
 				iScore += 600;
@@ -2122,7 +2152,11 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 		for (int i = 0; i < (int)aChoices.size(); i++)
 		{
 			int iPlace = ww2USFirstTarget(kPlayer, aChoices[i].iTarget);
-			if (iPlace >= 0 && iPlace < iBestPlace
+			if (ww2IsLeyteManila(kPlayer, aChoices[i].iTarget))
+			{
+				iPlace = -2; // build 35: Manila from Leyte before any other
+			}
+			if (iPlace != -1 && iPlace < iBestPlace
 				&& kPlayer.AI_ww2KnownStrength(ww2Plot(aChoices[i].iTarget)) * 100 <= iFull * 80
 				&& ww2PickApproach(kPlayer, ww2Plot(aChoices[i].iTarget), aChoices[i].iWaterArea, ww2Plot(aChoices[i].iStaging), iBombard, iLanding))
 			{
