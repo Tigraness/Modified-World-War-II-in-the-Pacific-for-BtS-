@@ -4485,13 +4485,19 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		{
 			pFlag->joinGroup(NULL); // a clean stack: nobody unfit or empty comes along
 		}
-		kTF.aiMembers.swap(aiSubs);
+		// First the stack, then the new list of members. The list used to be emptied first: a task force ship may only join
+		// ships of the same task force (CvUnit::canJoinGroup), so after the first one all others were refused. In the five games of
+		// 27 Dec (evening) one battleship sailed to Midway alone, and a released transport led the rest to Samoa and back.
 		for (size_t i = 0; i < apSail.size(); i++)
 		{
 			if (apSail[i] != pFlag)
 			{
 				apSail[i]->joinGroup(pFlag->getGroup());
 			}
+		}
+		kTF.aiMembers.swap(aiSubs);
+		for (size_t i = 0; i < apSail.size(); i++)
+		{
 			kTF.aiMembers.push_back(apSail[i]->getID());
 		}
 		kTF.iFlagID = pFlag->getID();
@@ -4501,8 +4507,9 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		kPlayer.AI_ww2SetMetStrength(WW2_GUARD_TURN_KEY, iTurn);
 		WW2TaskForceCount kSail;
 		ww2CountTaskForce(kPlayer, kTF, NULL, kSail);
-		szText.Format("SAILS to protect MIDWAY after %d turns (%s): %s", iTurn - kTF.iFormTurn,
-			(pEnemy != NULL) ? "enemy fleet seen there" : (bMagic ? "Magic" : "its turn has come"), ww2CountText(kSail).GetCString());
+		szText.Format("SAILS to protect MIDWAY after %d turns (%s), %d of %d ships in one stack: %s", iTurn - kTF.iFormTurn,
+			(pEnemy != NULL) ? "enemy fleet seen there" : (bMagic ? "Magic" : "its turn has come"), pFlag->getGroup()->getNumUnits(),
+			(int)apSail.size(), ww2CountText(kSail).GetCString());
 		ww2SetState(kPlayer, kTF, WW2TF_SAILING, szText);
 		return true;
 	}
@@ -4604,7 +4611,8 @@ static bool ww2DoMidwayGuard(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		szEnemy.Format("%d enemy warships (health %d) at %d,%d, %d tiles away", iTheirs, iHealth, pEnemy->getX_INLINE(), pEnemy->getY_INLINE(),
 			plotDistance(pFlag->getX_INLINE(), pFlag->getY_INLINE(), pEnemy->getX_INLINE(), pEnemy->getY_INLINE()));
 	}
-	szText.Format("protects MIDWAY, at %d,%d: %s; %s", pFlag->getX_INLINE(), pFlag->getY_INLINE(), szEnemy.GetCString(), ww2CountText(kAll).GetCString());
+	szText.Format("protects MIDWAY, at %d,%d with a stack of %d: %s; in all %s", pFlag->getX_INLINE(), pFlag->getY_INLINE(),
+		pFlag->getGroup()->getNumUnits(), szEnemy.GetCString(), ww2CountText(kAll).GetCString());
 	kPlayer.AI_ww2TaskForceLog(kTF, szText);
 	return true;
 }
