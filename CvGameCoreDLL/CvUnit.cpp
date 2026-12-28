@@ -1534,6 +1534,14 @@ void CvUnit::doTurn()
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 35): cargo damage leak for planes (see isWW2LeakCargo). A plane aboard a carrier that
+	// is healthier than the carrier, for example one healed in port before she sailed, drops to her level at the turn's start
+	// once she is at sea. Cost: two compares for a unit that is not a plane on a ship.
+	if (getDomainType() == DOMAIN_AIR && getTransportUnit() != NULL && getTransportUnit()->getDamage() > 0)
+	{
+		setDamage(getDamage(), NO_PLAYER);
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 32): radiation. Every unit with strength in a city with fallout, planes and
 	// ships in port included and of any nation, loses WW2_RADIATION_DAMAGE percent of full health each turn and can die
 	// of it. It does not heal there (healRate). Unarmed workers have no health to lose and can clear the fallout.
@@ -11786,6 +11794,20 @@ int CvUnit::getDamage() const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "damage leaking rule of transports must be adopted by
+// Carriers also: any damaged Carrier makes it planes more ineffective by the same flat % and planes never heal past that %
+// unless all get back in port"): the cargo damage leak (setDamage) holds for a land unit aboard any transport, and for a
+// plane aboard a ship (carrier, Naval Air Station) that is not in a city. In port the planes are free of it.
+static bool isWW2LeakCargo(const CvUnit* pCargo, const CvUnit* pTransport)
+{
+	if (pCargo->getDomainType() == DOMAIN_LAND)
+	{
+		return true;
+	}
+	return (pCargo->getDomainType() == DOMAIN_AIR && pTransport->getDomainType() == DOMAIN_SEA && pTransport->plot() != NULL
+		&& !pTransport->plot()->isCity());
+}
+
 void CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, bool bNotifyEntity)
 {
 	int iOldValue;
@@ -11807,7 +11829,7 @@ void CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, bool bNotifyEntity)
 	if (iWW2Leak > 0 && plot() != NULL)
 	{
 		CvUnit* pWW2Transport = getTransportUnit();
-		if (pWW2Transport != NULL && getDomainType() == DOMAIN_LAND && pWW2Transport->maxHitPoints() > 0)
+		if (pWW2Transport != NULL && isWW2LeakCargo(this, pWW2Transport) && pWW2Transport->maxHitPoints() > 0)
 		{
 			int iFloor = (pWW2Transport->getDamage() * maxHitPoints()) / pWW2Transport->maxHitPoints();
 			iFloor = std::min(iFloor, maxHitPoints() - 1);
@@ -11821,7 +11843,7 @@ void CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, bool bNotifyEntity)
 			{
 				CvUnit* pWW2Cargo = ::getUnit(pWW2Node->m_data);
 				pWW2Node = plot()->nextUnitNode(pWW2Node);
-				if (pWW2Cargo != NULL && pWW2Cargo->getTransportUnit() == this && pWW2Cargo->getDomainType() == DOMAIN_LAND)
+				if (pWW2Cargo != NULL && pWW2Cargo->getTransportUnit() == this && isWW2LeakCargo(pWW2Cargo, this))
 				{
 					int iCargoFloor = std::min((iFloorCargo * pWW2Cargo->maxHitPoints()) / maxHitPoints(), pWW2Cargo->maxHitPoints() - 1);
 					if (pWW2Cargo->getDamage() < iCargoFloor)
@@ -13078,7 +13100,7 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 			pTransportUnit->getGroup()->setActivityType(ACTIVITY_AWAKE);
 
 			// build 30: cargo damage leak (see setDamage): boarding a damaged transport brings this unit down to its level
-			if (getDomainType() == DOMAIN_LAND && pTransportUnit->getDamage() > 0)
+			if (isWW2LeakCargo(this, pTransportUnit) && pTransportUnit->getDamage() > 0) // build 35: planes on a carrier at sea too
 			{
 				setDamage(getDamage(), NO_PLAYER);
 			}
