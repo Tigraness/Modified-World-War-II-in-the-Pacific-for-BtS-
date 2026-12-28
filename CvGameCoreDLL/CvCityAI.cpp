@@ -1312,6 +1312,12 @@ void CvCityAI::AI_chooseProduction()
 			return;
 		}
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 35): the US trains the troops for Guadalcanal early
+	if (!bDanger && AI_ww2FirstTargetBuild())
+	{
+		return;
+	}
 	
 	if (!bPrimaryArea)
 	{
@@ -10313,6 +10319,47 @@ bool CvCityAI::AI_ww2ForwardPortTroops()
 		gDLL->logMsg("WW2_Production.log", szLine);
 	}
 	return bChosen;
+}
+
+// WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026, on troops reaching Pearl Harbor sooner: "Yes do it"): in
+// the last five games of 27 Dec the AI US had its first new landing troop on turns 29 to 37 and the fleet for Guadalcanal waited
+// for troops until turn 42 or later. A mainland city that picks a new build now trains one, while the US has fewer than
+// WW2_AI_US_FIRST_TROOPS on hand or in training (CvPlayerAI::AI_ww2FirstTargetHub says when), if it takes this city at most
+// WW2_AI_US_FIRST_TROOPS_BUILD turns: Marines first, then what the AI attacks cities with, then infantry. Normal price.
+// Cost: one pass over the US units, only when such a city picks a build.
+bool CvCityAI::AI_ww2FirstTargetBuild()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (isHuman() || !kPlayer.AI_isWW2America() || !kPlayer.AI_ww2IsUSMainland(this) || kPlayer.AI_ww2FirstTargetHub() == NULL)
+	{
+		return false;
+	}
+	int iHave = kPlayer.AI_ww2FirstTargetTroops(true);
+	if (iHave >= GC.getDefineINT("WW2_AI_US_FIRST_TROOPS"))
+	{
+		return false;
+	}
+	UnitTypes aeUnits[3];
+	aeUnits[0] = ww2BestAmphibUnit(this);
+	aeUnits[1] = AI_bestUnitAI(UNITAI_ATTACK_CITY);
+	aeUnits[2] = AI_bestUnitAI(UNITAI_ATTACK);
+	for (int iI = 0; iI < 3; iI++)
+	{
+		UnitTypes eUnit = aeUnits[iI];
+		if (eUnit == NO_UNIT || GC.getUnitInfo(eUnit).getDomainType() != DOMAIN_LAND || GC.getUnitInfo(eUnit).getInterceptionProbability() >= 10
+			|| GC.getUnitInfo(eUnit).getDefaultUnitAIType() == UNITAI_COLLATERAL || getProductionTurnsLeft(eUnit, 0) > GC.getDefineINT("WW2_AI_US_FIRST_TROOPS_BUILD") || AI_ww2LandUnitBraked(eUnit))
+		{
+			continue;
+		}
+		pushOrder(ORDER_TRAIN, eUnit, UNITAI_ATTACK_CITY, false, false, false);
+		CvString szLine;
+		szLine.Format("turn %d player %d city %S trains %S for GUADALCANAL, %d turns; %d landing troops on hand or in training before\n",
+			GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), CvWString(getName()).GetCString(), GC.getUnitInfo(eUnit).getDescription(),
+			getProductionTurnsLeft(), iHave);
+		gDLL->logMsg("WW2_Production.log", szLine);
+		return true;
+	}
+	return false;
 }
 
 // The computer Commonwealth's choices for its land campaigns and for Canada; true when something was put in production.

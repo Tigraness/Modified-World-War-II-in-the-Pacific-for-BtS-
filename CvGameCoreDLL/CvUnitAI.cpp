@@ -24255,6 +24255,11 @@ bool CvUnitAI::AI_ww2Airlift()
 		if (bUSLander)
 		{
 			pFront = kOwner.AI_ww2TroopFront();
+			// build 35: the troops for Guadalcanal fly to Pearl Harbor only while San Francisco keeps a defender besides its artillery
+			if (pFront != NULL && kOwner.AI_ww2FirstTargetHub() == pFront && kOwner.AI_ww2InfantryLeft(this) <= 0)
+			{
+				return false;
+			}
 			if (pFront != NULL)
 			{
 				int iAssault, iCollateral;
@@ -25130,6 +25135,10 @@ bool CvUnitAI::AI_ww2BoardWaitingTransport()
 	if (GET_PLAYER(getOwnerINLINE()).AI_ww2WantedAtMidway(this))
 	{
 		return false; // build 31: it is flown to Midway
+	}
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2FliesToFirstTarget(this))
+	{
+		return false; // build 35: it is flown to Pearl Harbor
 	}
 	CvPlot* pPlot = plot();
 	if (!pPlot->isCity() || pPlot->getOwnerINLINE() != getOwnerINLINE() || !pPlot->isCoastalLand())

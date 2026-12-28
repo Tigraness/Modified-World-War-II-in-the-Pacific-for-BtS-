@@ -178,6 +178,11 @@ public:
 	int AI_ww2NumTaskForces() const;
 	bool AI_ww2PortKeepsTroops(const CvPlot* pPlot) const;	// build 31: a task force forms here and has room for the troops here
 	CvCity* AI_ww2TaskForceTroopPort(const CvArea* pWaterArea = NULL) const;	// staging port of a forming task force short of troops
+	CvCity* AI_ww2FirstTargetHub() const;	// build 35: Pearl Harbor, while the AI US gathers troops there for Guadalcanal (NULL: no)
+	CvCity* AI_ww2FirstTargetPort() const;	// build 35: the same, while it still lacks troops
+	int AI_ww2FirstTargetTroops(bool bTraining) const;	// build 35: the landing troops for it that the US has
+	int AI_ww2InfantryLeft(const CvUnit* pUnit) const;	// build 35: own defenders on its tile without it, artillery not counted
+	bool AI_ww2FliesToFirstTarget(const CvUnit* pUnit) const;	// build 35: this one is flown there, no ship takes it
 	CvCity* AI_ww2HoldCity(const CvUnit* pFlyer = NULL) const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
 	CvCity* AI_ww2MagicMidway() const;	// build 31: Midway, while the AI US reinforces it after an early Magic event (NULL: no)
 	bool AI_ww2MidwayTroopsFull(const CvUnit* pTransport) const;	// build 32: this transport's Midway force has all the troops it may take

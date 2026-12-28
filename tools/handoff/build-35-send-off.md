@@ -191,3 +191,20 @@ Guadalcanal empty-city landing (Tigran 28 Dec 02:45Z, autorun guadalcanal2 game 
   Fix: ww2EnterOpenCity (CvWW2TaskForce.cpp): with ww2SeenDefenders 0 a troop walks in from the ships (plain move, or
   groupMove(bCombat) when only ships/workers sit in port, as CvUnit::updateCombat does); AI_ww2TaskForceTroopMove does the
   same for troops already ashore beside the city. Log line now adds "N walk in from the ships (no defender left)".
+
+GUADALCANAL force, round 4 (Tigran 28 Dec 02:57Z: "Yes do it, and teach AI to take advantage of airlifts to Pearl Harbor from
+San Francisco"; in the cloud DLL of that day, compiled, NOT played):
+- Why troops were late in the five games on 85dce2de: (1) the US had no new landing troop before turns 29 to 37; (2) SAN
+  FRANCISCO flew none to PEARL HARBOR before turn 38: ships took the few troops there first, 3 turns at sea; the port's artillery on
+  the transports also made the force look full for part of each turn; (3) troops did not walk to SAN FRANCISCO before turn 34. (The log said "4 of 4 troops" when ships joined and
+  "0 of 4" in the same turn; that these were the guns is read from the code, no log names them. The new log line below will show it.)
+- SAN FRANCISCO has the Air Transport it needs to send (1 a turn); a city needs nothing to receive. No map change.
+- Changes: CvPlayerAI::AI_ww2FirstTargetHub / Port / Troops, CvCityAI::AI_ww2FirstTargetBuild, rally from turn 23, no ship takes
+  the troop that can fly, one infantry or tank stays in SAN FRANCISCO, guns are not counted as troops (all nations).
+- The one-turn wait of tanks beside the open city was fixed before this, in 084723fe (ww2EnterOpenCity), also not played yet.
+- After five games check: WW2_Production.log "for GUADALCANAL" (US cities, turns 23 to 40); WW2_Rally.log "player 1" before turn 34;
+  WW2_Airlifts.log "player 1 airlift ... from SAN FRANCISCO (158,80) to PEARL HARBOR (125,63)" from about turn 30, none to Samoa while
+  the force waits (those of turns 42 to 44 flew once it had sailed); WW2_TaskForce.log America TF2 "guns or garrison units go ashore", "troops board in PEARL HARBOR", "SAILS for
+  GUADALCANAL" (was turn 42 to 47, hoped for about 37 to 42), "walk into" or "TAKEN by America"; SAN FRANCISCO never without a defender.
+- Aim: America wins the GUADALCANAL quest in about 60% of games (was 2 of 5). Too often: raise WW2_AI_US_FIRST_TROOPS_TURN
+  (23) or lower WW2_AI_US_FIRST_TROOPS (4). MIDWAY's balance was left as it is.

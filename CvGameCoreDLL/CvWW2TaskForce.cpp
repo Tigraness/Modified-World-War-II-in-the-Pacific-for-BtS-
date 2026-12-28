@@ -981,7 +981,9 @@ bool CvPlayerAI::AI_ww2PortKeepsTroops(const CvPlot* pPlot) const
 		int iWanted = (kCount.iCapacity > 0) ? kCount.iCapacity : 2 * AI_ww2TaskForceTransports();
 		return kCount.iTroops - kCount.iGuns + iWaiting <= iWanted;
 	}
-	return false;
+	// build 35: the troops for Guadalcanal wait in Pearl Harbor for a task force that is still to form
+	CvCity* pHub = AI_ww2FirstTargetHub();
+	return pHub != NULL && pHub->plot() == pPlot;
 }
 
 // WWII in the Pacific+ (Tigranes, build 31): the land defenders a captured city keeps when ships load troops there. In
@@ -1354,6 +1356,10 @@ CvCity* CvPlayerAI::AI_ww2TroopFront() const
 		}
 	}
 	CvCity* pPort = AI_ww2TaskForceTroopPort();
+	if (pPort == NULL)
+	{
+		pPort = AI_ww2FirstTargetPort(); // build 35: the US, before its force for Guadalcanal forms
+	}
 	if (pPort != NULL)
 	{
 		return pPort;
@@ -1410,6 +1416,24 @@ namespace
 }
 
 static int ww2IdleLandingTroops(const CvPlot* pPlot, PlayerTypes ePlayer); // below
+
+// build 35: the units of its nation that can defend its tile once this one has left, artillery not counted
+int CvPlayerAI::AI_ww2InfantryLeft(const CvUnit* pUnit) const
+{
+	int iLeft = 0;
+	CLLNode<IDInfo>* pNode = pUnit->plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pUnit->plot()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit != pUnit && pLoopUnit->getOwnerINLINE() == pUnit->getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_LAND
+			&& pLoopUnit->canDefend() && !pLoopUnit->isCargo() && pLoopUnit->AI_getUnitAIType() != UNITAI_COLLATERAL)
+		{
+			iLeft++;
+		}
+	}
+	return iLeft;
+}
 
 // WWII in the Pacific+ (Tigranes, build 31): bigger landings at Tokyo. In the 21 Dec long game the US went there with 8,
 // 5 and 2 troops against 5 to 9 defenders: beaten off, taken and lost again, beaten off. Tokyo's plot index, for
@@ -1496,6 +1520,115 @@ static bool ww2EnemyHoldsUSFirstTarget(const CvPlayerAI& kPlayer)
 		}
 	}
 	return false;
+}
+
+// WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026: "teach AI to take advantage of airlifts to Pearl Harbor
+// from San Francisco"): the hub (Pearl Harbor) from WW2_AI_US_FIRST_TROOPS_TURN on, while an enemy holds a US first target
+// (Guadalcanal) and no task force has sailed for it yet; else NULL. In the last five games of 27 Dec the US had almost no
+// landing troop on the mainland before turn 36, San Francisco flew none to Pearl Harbor before turn 38, and the force waited 10 turns.
+// While this holds, its mainland cities train WW2_AI_US_FIRST_TROOPS landing troops (CvCityAI), those walk to San Francisco
+// and are flown to the hub, and the hub keeps them for the ships. Ordinary units and airlifts, nothing is given.
+// Cost: AI US only, for some 20 turns; one pass over the enemy cities, stopped at the first hit.
+CvCity* CvPlayerAI::AI_ww2FirstTargetHub() const
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (GC.getDefineINT("WW2_AI_US_FIRST_TROOPS") <= 0 || iTurn < ww2Define("WW2_AI_US_FIRST_TROOPS_TURN", 23)
+		|| iTurn >= ww2Define("WW2_AI_TF_SECOND_TURN", 48))
+	{
+		return NULL;
+	}
+	CvCity* pHub = AI_ww2USHub(); // NULL for a human and for other nations
+	if (pHub == NULL)
+	{
+		return NULL;
+	}
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		const CvWW2TaskForce& kTF = m_aWW2TaskForces[i];
+		if (ww2USFirstTarget(*this, kTF.iTargetPlot) >= 0 && (kTF.iState != WW2TF_FORMING || ww2Plot(kTF.iStagingPlot) != pHub->plot()))
+		{
+			return NULL; // on its way, or it loads in another port
+		}
+	}
+	return ww2EnemyHoldsUSFirstTarget(*this) ? pHub : NULL;
+}
+
+// build 35: the landing troops for that target: on the mainland, in the hub or on ships that are not in another task
+// force. bTraining: with those in training.
+int CvPlayerAI::AI_ww2FirstTargetTroops(bool bTraining) const
+{
+	CvCity* pHub = AI_ww2USHub();
+	CvCity* pCapital = getCapitalCity();
+	if (pHub == NULL || pCapital == NULL)
+	{
+		return 0;
+	}
+	int iTroops = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() != DOMAIN_LAND || !ww2IsLandingTroop(pLoopUnit))
+		{
+			continue;
+		}
+		if (pLoopUnit->isCargo())
+		{
+			int iTF = AI_ww2TaskForceIndex(pLoopUnit->getTransportUnit());
+			if (iTF < 0 || ww2USFirstTarget(*this, m_aWW2TaskForces[iTF].iTargetPlot) >= 0)
+			{
+				iTroops++;
+			}
+		}
+		else if (pLoopUnit->atPlot(pHub->plot()) || pLoopUnit->area() == pCapital->area())
+		{
+			iTroops++;
+		}
+	}
+	if (bTraining)
+	{
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			if (pLoopCity->getProductionUnit() != NO_UNIT && GC.getUnitInfo(pLoopCity->getProductionUnit()).getInterceptionProbability() < 10)
+			{
+				UnitAITypes eAI = pLoopCity->getProductionUnitAI();
+				if (eAI == UNITAI_ATTACK || eAI == UNITAI_ATTACK_CITY || eAI == UNITAI_COUNTER)
+				{
+					iTroops++;
+				}
+			}
+		}
+	}
+	return iTroops;
+}
+
+// build 35: the hub while it still lacks landing troops for that target (waiting there or aboard its task force)
+CvCity* CvPlayerAI::AI_ww2FirstTargetPort() const
+{
+	CvCity* pHub = AI_ww2FirstTargetHub();
+	if (pHub == NULL)
+	{
+		return NULL;
+	}
+	int iTroops = ww2IdleLandingTroops(pHub->plot(), getID());
+	for (size_t i = 0; i < m_aWW2TaskForces.size(); i++)
+	{
+		if (ww2USFirstTarget(*this, m_aWW2TaskForces[i].iTargetPlot) >= 0)
+		{
+			WW2TaskForceCount kCount;
+			ww2CountTaskForce(*this, m_aWW2TaskForces[i], NULL, kCount);
+			iTroops += kCount.iTroops - kCount.iGuns;
+		}
+	}
+	return (iTroops < GC.getDefineINT("WW2_AI_US_FIRST_TROOPS")) ? pHub : NULL;
+}
+
+// build 35: is this landing troop to be flown to the hub, from a city whose airlift is still free this turn? Then no ship
+// takes it: a flight is there at once, the shuttle needs three turns.
+bool CvPlayerAI::AI_ww2FliesToFirstTarget(const CvUnit* pUnit) const
+{
+	CvCity* pCity = (pUnit != NULL) ? pUnit->plot()->getPlotCity() : NULL;
+	return pCity != NULL && pCity->getOwnerINLINE() == getID() && pCity->getMaxAirlift() > pCity->getCurrAirlift()
+		&& ww2IsLandingTroop(pUnit) && AI_ww2IsUSMainland(pCity) && AI_ww2InfantryLeft(pUnit) > 0 && AI_ww2FirstTargetPort() != NULL;
 }
 
 // build 32: how far from the staging port ships are called to a task force. Twice as far for a US first target: in the
@@ -6759,7 +6892,8 @@ static bool ww2IsRallyTroop(const CvUnit* pUnit)
 bool CvUnitAI::AI_ww2RallyToAirlift()
 {
 	if (isHuman() || isBarbarian() || isCargo() || !ww2IsRallyTroop(this)
-		|| (GC.getGameINLINE().getGameTurn() < ww2Define("WW2_AI_RALLY_FIRST_TURN", 34) && !GET_PLAYER(getOwnerINLINE()).AI_ww2WantedAtMidway(this)))
+		|| (GC.getGameINLINE().getGameTurn() < ww2Define("WW2_AI_RALLY_FIRST_TURN", 34) && !GET_PLAYER(getOwnerINLINE()).AI_ww2WantedAtMidway(this)
+			&& (!ww2IsLandingTroop(this) || GET_PLAYER(getOwnerINLINE()).AI_ww2FirstTargetHub() == NULL)))
 	{
 		return false;
 	}
@@ -6805,7 +6939,10 @@ bool CvUnitAI::AI_ww2RallyToAirlift()
 		}
 	}
 	int iRoom = ww2Define("WW2_AI_RALLY_CAP", 16) - iThere;
-	int iSpare = plot()->getNumDefenders(getOwnerINLINE()) - 2;
+	// build 35: a quiet US mainland city keeps 1 while troops are wanted for Guadalcanal; with 2 a new tank beside the city's
+	// one infantry unit never left
+	bool bFirstTarget = (ww2IsLandingTroop(this) && kOwner.AI_ww2IsUSMainland(pHere) && kOwner.AI_ww2FirstTargetHub() != NULL);
+	int iSpare = plot()->getNumDefenders(getOwnerINLINE()) - (bFirstTarget ? 1 : 2);
 	if (iRoom <= 0 || iSpare <= 0)
 	{
 		return false;
@@ -7298,6 +7435,11 @@ bool CvUnitAI::AI_ww2USShuttleMove()
 			{
 				apTroops.push_back(pLoopUnit);
 			}
+		}
+		// build 35: one of them flies to the hub this turn
+		if (!apTroops.empty() && kPlayer.AI_ww2FliesToFirstTarget(apTroops.back()))
+		{
+			apTroops.pop_back();
 		}
 		for (size_t i = 0; i < apTroops.size() && iDefenders > ww2PortGarrison(plot()->getPlotCity(), 1); i++)
 		{
