@@ -1,0 +1,32 @@
+[192722.844] turn 22 | captured | player 2 ENGLAND | UNIT_WORKER "22 Fortress Coy RE (Laborer)" at 43,64 | by player 0 JAPAN, now UNIT_POW
+[192746.484] turn 22 | lost | player 0 JAPAN | UNIT_WORKER "23 Engineer Regiment (Laborer)" at 38,64 | no killer (disbanded, or its nation gone)
+[192748.625] turn 22 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 1
+[192748.625] turn 22 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 0 | took 0
+[192756.422] turn 23 | lost | player 4 NETHERLANDS | UNIT_WORKER "KNIL Genie (Laborer)" at 36,35 | no killer (disbanded, or its nation gone)
+[192770.969] turn 23 | lost | player 0 JAPAN | UNIT_WORKER "15 Engineer Regiment (Laborer)" at 39,64 | no killer (disbanded, or its nation gone)
+[192773.094] turn 23 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 2 | took 1
+[192773.094] turn 23 | totals | player 4 NETHERLANDS | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[192806.172] turn 25 | captured and disbanded | player 1 AMERICA | UNIT_WORKER "809th Engineer Co (Aviation) (Laborer)" at 49,55 | by player 0 JAPAN
+[192816.844] turn 25 | totals | player 1 AMERICA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[192841.734] turn 27 | lost | player 2 ENGLAND | UNIT_WORKER "Singapore Fortress RE (Laborer)" at 34,43 | no killer (disbanded, or its nation gone)
+[192843.641] turn 28 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 31,45 | used up: builds BUILDING_JAIL
+[192855.234] turn 28 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 0 | killed 0 | lost 3 | took 1
+[192855.234] turn 28 | totals | player 2 ENGLAND | malaria 0 | captured 1 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[192920.766] turn 34 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "Laborer" at 48,72 | by player 7 COMMUNIST_CHINA
+[192921.250] turn 34 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 3 | took 1
+[192942.656] turn 36 | captured and disbanded | player 18 BARBARIAN | UNIT_WORKER "Laborer" at 18,74 | by player 3 CHINA
+[192944.156] turn 36 | totals | player 18 BARBARIAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[192987.203] turn 42 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 27,66 | used up: builds BUILDING_JAIL
+[192993.594] turn 42 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 25,60 | no killer (disbanded, or its nation gone)
+[192993.594] turn 42 | killed | player 0 JAPAN | UNIT_POW "Allied POWs" at 25,60 | by player 2 ENGLAND
+[192996.047] turn 42 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 1 | lost 5 | took 1
+[193021.422] turn 45 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 25,60 | no killer (disbanded, or its nation gone)
+[193023.469] turn 45 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 1 | killed 1 | lost 6 | took 1
+[193031.891] turn 46 | captured and disbanded | player 0 JAPAN | UNIT_WORKER "38 Engineer Regiment (Laborer)" at 43,72 | by player 7 COMMUNIST_CHINA
+[193032.438] turn 46 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 2 | killed 1 | lost 6 | took 1
+[193038.344] turn 47 | malaria | player 2 ENGLAND | UNIT_WORKER "Laborer" at 15,68 | after BUILD_FORT
+[193038.734] turn 47 | captured and disbanded | player 7 COMMUNIST_CHINA | UNIT_WORKER "359 Brigade (Laborer)" at 36,81 | by player 3 CHINA
+[193040.281] turn 47 | totals | player 2 ENGLAND | malaria 1 | captured 1 | captured and disbanded 0 | killed 0 | lost 1 | took 0
+[193040.281] turn 47 | totals | player 7 COMMUNIST_CHINA | malaria 0 | captured 0 | captured and disbanded 1 | killed 0 | lost 0 | took 0
+[193048.922] turn 49 | lost | player 0 JAPAN | UNIT_POW "Allied POWs" at 45,69 | used up: builds BUILDING_JAIL
+[193060.344] turn 49 | totals | player 0 JAPAN | malaria 0 | captured 0 | captured and disbanded 2 | killed 1 | lost 7 | took 1
