@@ -3568,6 +3568,13 @@ void CvUnit::applyWW2LandingPenalty(const CvPlot* pLandingPlot)
 	{
 		return;
 	}
+	// build 35 (Tigran, 28 Dec 2026: "Do we have a rule that releasing midget ends the turn for mother submarine? If so change it"):
+	// a Ko-hyoteki that strikes ships in an enemy port from its submarine is no landing; the submarine keeps its moves.
+	// No loop: the midget attacks once and is always lost, and a submarine carries only one.
+	if (isWW2KoHyoteki())
+	{
+		return;
+	}
 	if (!pTransport->isWW2ShipAwayFromPort(pTransport->plot()))
 	{
 		return;
