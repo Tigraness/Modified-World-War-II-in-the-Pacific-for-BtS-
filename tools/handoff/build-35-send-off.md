@@ -245,3 +245,15 @@ Pearls and Harvest Boats (Tigran 28 Dec 14:23Z; XML, art and map, no DLL change,
   them without XML. Art only, saves still load. Not seen in game.
 - Check: the eight shells show on the map with the pearl icon in the tile help, a Merchant Ship gets the button there and nowhere
   else, happiness rises, both Civilopedia pages open.
+
+Return to the Philippines and Leyte (thread "Build 35 patches", Tigran 28 Dec 16:09Z; DLL 7ceb043, sha1
+d86cd19d2e4a97b0c5f54115b32a37fd5433fae6, 0 errors, 0 warnings; NOT played):
+- 99fceb0: doWW2MacArthurManila clears America's copy of the global reward event when another player made the choice, then
+  offers it (late retakes after Japan's T95 win gave nothing). Check WW2_MacArthur.log: "America's copy cleared" then
+  "Philippines reward choice offered ... (fired)".
+- 7b25fb3: one free tech with either reward (human: tech chooser; AI: current research, else cheapest); help names the unit.
+- 70d2215: applyReturnToManila (EVENT_RETURN_TO_PHILIPPINES_1 callback): computer America gets Leyte 53,53 and up to 10 units;
+  PythonDbg line "Return to the Philippines begins: Leyte is America's staging ground". DLL: <WW2_LEYTE_STAGING> makes Leyte a
+  port despite danger, Manila first target in port, recruit range doubled, +WW2_AI_TF_MANILA_SCORE. Check WW2_TaskForce.log
+  for a US force "(first US target) MANILA" staged at Leyte after the quest starts (T71-84).
+- 3a94ac4: Korean river cut to 2 tiles (south edges of 53,82 and 54,82; 55,82 removed). Pyongyang has the Hydro Plant.
