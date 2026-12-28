@@ -8979,19 +8979,7 @@ DomainTypes CvUnit::getDrawDomainType() const
 
 InvisibleTypes CvUnit::getInvisibleType() const
 {
-	InvisibleTypes eInvisible = (InvisibleTypes)(m_pUnitInfo->getInvisibleType());
-	// WWII in the Pacific+ (Tigranes, build 35): a Ko-hyoteki beached on open land (not aboard, not in a city) is a wreck in
-	// plain sight, so land units can find and finish it (the Sydney event leaves one stranded on the shore). Cost: checked only
-	// for units that are hidden at all (submarines and midgets), a few compares.
-	if (eInvisible != NO_INVISIBLE && isWW2KoHyoteki() && !isCargo())
-	{
-		CvPlot* pPlot = plot();
-		if (pPlot != NULL && !pPlot->isWater() && !pPlot->isCity(true))
-		{
-			return NO_INVISIBLE;
-		}
-	}
-	return eInvisible;
+	return ((InvisibleTypes)(m_pUnitInfo->getInvisibleType()));
 }
 
 int CvUnit::getNumSeeInvisibleTypes() const

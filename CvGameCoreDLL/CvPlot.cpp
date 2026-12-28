@@ -4122,7 +4122,10 @@ bool CvPlot::isValidDomainForAction(const CvUnit& unit) const
 
 	case DOMAIN_LAND:
 	case DOMAIN_IMMOBILE:
-		return (!isWater() || unit.canMoveAllTerrain());
+		// WWII in the Pacific+ (Tigranes, build 35): the Ko-hyoteki that the Sydney event leaves stranded in the water (it
+		// can never move again) may stay there and defends there, so a destroyer that spots it can sink it. Midgets that
+		// can move still never stand on water. Checked only for a land unit on water.
+		return (!isWater() || unit.canMoveAllTerrain() || (unit.getImmobileTimer() > 0 && unit.isWW2KoHyoteki() && !unit.isCargo()));
 		break;
 
 	default:
