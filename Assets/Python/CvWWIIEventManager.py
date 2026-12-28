@@ -1879,6 +1879,93 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CyInterface().addMessage(iOwner, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, gc.getUnitInfo(iPig).getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), pPlot.getX(), pPlot.getY(), True, True)
 		print "PY:WW2 Flying Pig found on Nauru by player %d (unit type %d) on turn %d" % (iOwner, pUnit.getUnitType(), gc.getGame().getGameTurn())
 
+	def onUnitCreated(self, argsList):
+		'Build 35: the Flying Pig is the only unit of its type; its owner and id are kept in the game script data (it changes hands by capture, which makes a new unit).'
+		self.parent.onUnitCreated(self, argsList)
+		pUnit = argsList[0]
+		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_FLYING_PIG"):
+			self.ww2SetTag("<WW2_PIG=", "%d,%d" % (pUnit.getOwner(), pUnit.getID()))
+
+	def ww2SetTag(self, szStart, szValue):
+		'Replaces <...=value> (or adds it) in the game script data; an empty value removes it.'
+		szData = gc.getGame().getScriptData(); i = szData.find(szStart)
+		if i != -1:
+			szData = szData[:i] + szData[szData.find(">", i) + 1:]
+		if szValue:
+			szData = szData + szStart + szValue + ">"
+		gc.getGame().setScriptData(szData)
+
+	def ww2GetTag(self, szStart):
+		'The (int, int) of <...=a,b> in the game script data, or None.'
+		szData = gc.getGame().getScriptData(); i = szData.find(szStart)
+		if i == -1:
+			return None
+		l = szData[i + len(szStart):szData.find(">", i)].split(",")
+		return (int(l[0]), int(l[1]))
+
+	def ww2PigUnit(self):
+		'The Flying Pig (a CyUnit) and its owner, or (None, -1) when nobody has it.'
+		tPig = self.ww2GetTag("<WW2_PIG=")
+		if tPig is None:
+			return (None, -1)
+		pPig = gc.getPlayer(tPig[0]).getUnit(tPig[1])
+		if pPig is None or pPig.isNone() or pPig.isDead() or pPig.getUnitType() != gc.getInfoTypeForString("UNIT_FLYING_PIG"):
+			return (None, -1)
+		return (pPig, tPig[0])
+
+	def ww2PigFood(self, iPlayer):
+		'Build 35 (Tigran, 28 Dec 2026: "adds 1 food when ends it turn on the tile with Pigs resource"): where the Flying Pig ends its owner\'s turn on a land tile with Pigs, that tile gives 1 more food (CyGame.setPlotExtraYield adds); it is taken off again when the pig leaves, is captured or dies. Only the pig\'s owner\'s turn end looks, and the tile is kept in <WW2_PIG_FOOD=x,y>.'
+		tFood = self.ww2GetTag("<WW2_PIG_FOOD=")
+		(pPig, iOwner) = self.ww2PigUnit()
+		if iOwner != iPlayer and tFood is None:
+			return # nothing to do on another nation's turn
+		if pPig is not None and iOwner != iPlayer:
+			return # the pig's owner decides at the end of its own turn
+		tNew = None
+		if pPig is not None and not pPig.isCargo():
+			pPlot = pPig.plot()
+			if not pPlot.isWater() and pPlot.getBonusType(-1) == gc.getInfoTypeForString("BONUS_PIG"):
+				tNew = (pPlot.getX(), pPlot.getY())
+		if tNew == tFood:
+			return
+		if tFood is not None:
+			gc.getGame().setPlotExtraYield(tFood[0], tFood[1], YieldTypes.YIELD_FOOD, -1)
+			print "PY:WW2 Flying Pig food taken off %d,%d" % tFood
+		if tNew is not None:
+			gc.getGame().setPlotExtraYield(tNew[0], tNew[1], YieldTypes.YIELD_FOOD, 1)
+			self.ww2SetTag("<WW2_PIG_FOOD=", "%d,%d" % tNew)
+			print "PY:WW2 Flying Pig food: +1 on %d,%d for player %d" % (tNew[0], tNew[1], iPlayer)
+		else:
+			self.ww2SetTag("<WW2_PIG_FOOD=", "")
+
+	def ww2PigAI(self, iPlayer):
+		'Build 35: a computer nation sends the Flying Pig to the nearest Pigs tile of its own on the same landmass (a worked one first) and keeps it there; with none it leaves the pig to the normal AI. One look over its cities\' tiles a turn, for one unit in the whole game.'
+		(pPig, iOwner) = self.ww2PigUnit()
+		if pPig is None or iOwner != iPlayer or gc.getPlayer(iPlayer).isHuman() or pPig.isCargo():
+			return
+		pPlayer = gc.getPlayer(iPlayer); pHere = pPig.plot(); iPigBonus = gc.getInfoTypeForString("BONUS_PIG")
+		pBest = None; iBest = 999999
+		(pCity, iter) = pPlayer.firstCity(False)
+		while pCity:
+			for i in range(21):
+				pPlot = pCity.getCityIndexPlot(i)
+				if pPlot is None or pPlot.isNone() or pPlot.getBonusType(-1) != iPigBonus or pPlot.isWater():
+					continue
+				if pPlot.getOwner() != iPlayer or pPlot.getArea() != pHere.getArea():
+					continue
+				iValue = plotDistance(pHere.getX(), pHere.getY(), pPlot.getX(), pPlot.getY())
+				if not pPlot.isBeingWorked():
+					iValue += 100
+				if iValue < iBest:
+					pBest = pPlot; iBest = iValue
+			(pCity, iter) = pPlayer.nextCity(iter, False)
+		if pBest is None:
+			return
+		if pBest.getX() == pHere.getX() and pBest.getY() == pHere.getY():
+			pPig.getGroup().pushMission(MissionTypes.MISSION_SKIP, -1, -1, 0, False, False, MissionAITypes.NO_MISSIONAI, pHere, pPig)
+		else:
+			pPig.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pBest.getX(), pBest.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pBest, pPig)
+
 	def ww2HilfskreuzerReturn(self, pUnit):
 		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'
 		iType = gc.getInfoTypeForString("UNIT_GERMAN_TRANSPORT")
@@ -3513,6 +3600,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called at the beginning of a players turn'
 		self.parent.onBeginPlayerTurn(self, argsList)
 		iGameTurn, iPlayer = argsList
+		try:
+			self.ww2PigAI(iPlayer) # build 35: a computer nation takes the Flying Pig to a Pigs tile
+		except:
+			print "PY:WW2 Flying Pig AI failed"
 		# Build 29 (Tigran, 17 Dec 2026: "minimum anarchy to change civic 2 turns"). The game gives 1 turn for most
 		# changes on this map (normal speed 50%, industrial era 34%). A human changes civics during the turn, so the
 		# fresh 1-turn anarchy is seen here, before the turn's processing counts it down: the revolution timer was 0
@@ -3760,6 +3851,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called at the end of a players turn'
 		self.parent.onEndPlayerTurn(self, argsList)
 		iGameTurn, iPlayer = argsList
+		try:
+			self.ww2PigFood(iPlayer) # build 35: +1 food on the Pigs tile where the Flying Pig ends its owner's turn
+		except:
+			print "PY:WW2 Flying Pig food failed"
 		# Build 29: the AI changes civics inside its turn processing, before anarchy is counted down, so a
 		# 1-turn change has already used its turn here. The timer was 0 at the start and is now set: the
 		# anarchy length was timer + 1 - base; if that was 1, one more anarchy turn makes 2.

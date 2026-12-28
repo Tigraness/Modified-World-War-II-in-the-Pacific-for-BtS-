@@ -2408,11 +2408,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_FLYING_PIG_STRATEGY</Tag>
-		<English>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</English>
-		<French>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</French>
-		<German>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</German>
-		<Italian>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</Italian>
-		<Spanish>Never built: the first unit to set foot on Nauru finds it, once a game. It fights like an Early Helicopter (it only defends, ignores terrain and gets the Medic promotion), but carries nothing, needs no Oil and, unlike a helicopter, may ride a ship.</Spanish>
+		<English>Never built: the first unit to set foot on Nauru finds it, once a game. It cannot fight, so any enemy unit that walks onto it captures it, as a Laborer. It builds nothing and carries nothing, but it flies over any terrain at 4 moves and may ride a ship. A Pigs tile where it ends its owner's turn gives 1 more food until it leaves.</English>
+		<French>Never built: the first unit to set foot on Nauru finds it, once a game. It cannot fight, so any enemy unit that walks onto it captures it, as a Laborer. It builds nothing and carries nothing, but it flies over any terrain at 4 moves and may ride a ship. A Pigs tile where it ends its owner's turn gives 1 more food until it leaves.</French>
+		<German>Never built: the first unit to set foot on Nauru finds it, once a game. It cannot fight, so any enemy unit that walks onto it captures it, as a Laborer. It builds nothing and carries nothing, but it flies over any terrain at 4 moves and may ride a ship. A Pigs tile where it ends its owner's turn gives 1 more food until it leaves.</German>
+		<Italian>Never built: the first unit to set foot on Nauru finds it, once a game. It cannot fight, so any enemy unit that walks onto it captures it, as a Laborer. It builds nothing and carries nothing, but it flies over any terrain at 4 moves and may ride a ship. A Pigs tile where it ends its owner's turn gives 1 more food until it leaves.</Italian>
+		<Spanish>Never built: the first unit to set foot on Nauru finds it, once a game. It cannot fight, so any enemy unit that walks onto it captures it, as a Laborer. It builds nothing and carries nothing, but it flies over any terrain at 4 moves and may ride a ship. A Pigs tile where it ends its owner's turn gives 1 more food until it leaves.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_FLYING_PIG_PEDIA</Tag>
