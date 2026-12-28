@@ -257,3 +257,23 @@ d86cd19d2e4a97b0c5f54115b32a37fd5433fae6, 0 errors, 0 warnings; NOT played):
   port despite danger, Manila first target in port, recruit range doubled, +WW2_AI_TF_MANILA_SCORE. Check WW2_TaskForce.log
   for a US force "(first US target) MANILA" staged at Leyte after the quest starts (T71-84).
 - 3a94ac4: Korean river cut to 2 tiles (south edges of 53,82 and 54,82; 55,82 removed). Pyongyang has the Hydro Plant.
+
+Later on 28 Dec (thread "Build 35 patches", all pushed, NOT played; last DLL e963589):
+- 8210004: MacArthur diplomacy picture from the full-size Soldier Field photo, mirrored, microphones kept.
+- f2b1359/00d2c2f: French tricolour at Bright Moon. CyPlayer.ww2SetFlagDecal sets the init-core flag decal (saved with the game),
+  called in WW2Vichy.changeLeader. Art FlagDECAL_FreeFrance.dds. Pedia/diplomacy icon stays Vichy. Check: do flags on screen change at
+  once or only after a reload?
+- 1a5a014 (DLL ea124cd): Ko-hyoteki canMoveInto: no move onto open land, no walk city to adjacent city; friendly port from water,
+  far jump and back-into-city from land still allowed. Attacks unchanged.
+- ed29834: Leyte gift moves planes (ww2Kind used canFight(), which is ground strength, 0 for every plane; now airBaseCombatStr).
+- b8467e0: the 9 starting Fukkaku left the map; WW2Fukkaku.py places named copies at Japan's turn start once its team has Divine Wind
+  and Self-Propelled Artillery (AI all 9, human only 109 Shidan on Iwo Jima). Check PythonDbg "stronghold Fukkaku placed".
+- 8084eaa Saipan Japanese manpower; bfdb2ab/e243dac Qiqihar lost Japanese manpower, Harbin kept it plus Player5Culture=30;
+  0fc5b8a Aluminum at 53,86 (Fushun); ea68fe1 Laboratories in Harbin (Unit 731) and Hsinking (Unit 100).
+- b2dc913 (DLL e963589): CvCity::addProductionExperience gives a plane built in a Laboratory city Biohazard (Japanese level bombers)
+  or Firebombing (American B-29, after Strategic Bombing), free, using isWW2NationalPromotionValid and the promotion's TechPrereq.
+
+OPEN for the next thread (Tigran 28 Dec 19:48Z): "compare all building art and names with 1939 mod to make them look and more 1940
+and ww2 relevant, like replace observatory with school and university requre it, all other effects stay same". Not started. Find the
+1939 mod, post a short list of proposed renames and art swaps for his yes BEFORE changing anything; buttons must match the action;
+warn about heavy art. Observatory -> School with University requiring it is his own example.
