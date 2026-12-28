@@ -30,6 +30,7 @@ import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musash
 import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until early 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
+import WW2Fukkaku # build 35: the stronghold Fukkaku Garrisons come back when Japan can train them
 	
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -3452,6 +3453,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 30: the coup anarchy after Japan refuses to surrender runs its full length
 		try:
 			WW2Surrender.onBeginPlayerTurn(iGameTurn, iPlayer)
+		except:
+			import traceback
+			traceback.print_exc()
+		# Build 35: the stronghold Fukkaku Garrisons, once Japan can train them
+		try:
+			WW2Fukkaku.onBeginPlayerTurn(iGameTurn, iPlayer)
 		except:
 			import traceback
 			traceback.print_exc()

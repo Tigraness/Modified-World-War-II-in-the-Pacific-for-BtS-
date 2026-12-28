@@ -53249,28 +53249,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
 		Level=3, Experience=5
@@ -59530,28 +59508,6 @@ BeginPlot
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_NIPPONESE, UnitOwner=0
 		UnitName=56 Infantry Brigade
 		Damage=0
@@ -63283,17 +63239,6 @@ BeginPlot
 		UnitAIType=UNITAI_DEFENSE_AIR
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_ARTILLERY, UnitOwner=0
 		Damage=0
 		Level=2, Experience=2
@@ -65194,28 +65139,6 @@ BeginPlot
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
 		Damage=0
@@ -68731,28 +68654,6 @@ BeginPlot
 		PromotionType=PROMOTION_AMPHIBIOUS
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_2, UnitOwner=0
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_GARRISON
-		PromotionType=PROMOTION_GUERILLA1
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_MACHINE_GUN, UnitOwner=0
