@@ -531,15 +531,23 @@ def sovietGift():
 def sovietOil():
 	'''Tigran (29 Dec 2026): "Just place one Oil inside Soviet borderd PRC city indicating support". An Oil on the city's own tile
 	needs no well and no trade route. Not on the map before the victory, or Japan would have it. Once, with its own tag, so that a
-	game that already had the gift of arms gets it too.'''
+	game that already had the gift of arms gets it too.
+	Later the same day: "For AI only. Human player has to strike a deal with big brother." So nothing for a person who plays
+	Communist China, also one who picked it in the victory window.'''
 	import WW2Surrender
 	if WW2Surrender.getTag(TAG_OIL) >= 0:
 		return
+	pGame = gc.getGame()
+	if pGame.getGameState() == int(GameStateTypes.GAMESTATE_OVER) and not pGame.isGameMultiPlayer():
+		return # the victory window is not answered yet, so who plays Communist China is still open; asked again next turn
 	iTurn = gc.getGame().getGameTurn()
 	WW2Surrender.setTag(TAG_OIL, iTurn)
 	pMao = gc.getPlayer(PRC)
 	pSoviet = gc.getPlayer(USSR)
 	if not pMao.isAlive() or not pSoviet.isAlive() or gc.getTeam(pMao.getTeam()).isAtWar(pSoviet.getTeam()):
+		return
+	if pMao.isHuman():
+		CvUtil.pyPrint("WW2 turn %d: no Soviet oil: a person plays Communist China and has to trade for it" % iTurn)
 		return
 	lCities = [t for t in OIL_CITIES if plotOf(t).isCity() and plotOf(t).getOwner() == PRC]
 	if len(lCities) == 0:
