@@ -187,6 +187,14 @@ def ww2AutorunFinalLine(szText):
 			return szLine[6:].strip()
 	return ""
 
+def ww2AutorunVJLine(szText):
+	'Build 36 (-PastVictory): the save file of a "vjsave=" line in autorun.txt, as written, or "".'
+	for szLine in szText.splitlines():
+		szLine = szLine.strip()
+		if szLine.lower().startswith("vjsave="):
+			return szLine[7:].strip()
+	return ""
+
 def ww2AutorunLoadLine(szText):
 	'The save path of a "load=" line in autorun.txt, as written (case and spaces kept), or "".'
 	for szLine in szText.splitlines():
@@ -274,6 +282,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.ww2Test = None # build 26 patch: a test from autorun.txt "test=", run before the autoplay starts
 		self.tWW2AutorunAfterTest = None # (folder, turn, target, seed text): the autoplay to start after it
 		self.ww2AutorunSaveReset() # autorun final save (see WW2_AUTORUN_SAVE_ASK)
+		self.bAutorunPastVictory = False # build 36 (-PastVictory): play on after an Allied win (Chinese civil war)
+		self.szAutorunVJFile = "" # and the one "VJ" save, made when the map of 1946 is drawn
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		self.Events[WW2_CIV_SWITCH_EVENT] = ('WW2CivSwitch', self.ww2CivSwitchApply, self.ww2CivSwitchBegin)
@@ -287,6 +297,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.bAutorunChecked = False
 		WW2Surrender.bAIMustRefuse = False # build 32: set again by ww2CheckAutorun for an autorun with -JapanRefuses
 		WW2Peace.bAIMustRefuse = False # build 34: the same for -AmericaRefuses
+		self.ww2AutorunSetPastVictory(False)
 
 		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
 		# exists to load that save, likely not on the Pacific map, so none of the scenario start-up runs
@@ -681,6 +692,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# build 32: peace in a game that Japan surrendered in before the peace terms existed
 		WW2Surrender.repairOldGame()
+		self.ww2AutorunVJ() # build 36: the "VJ" save of the Chinese civil war autorun
 
 		# check for the Conquest victory (all 20 victory cities). Build 34 (Tigran, 26 Dec 2026: "make conquest possible anytime"):
 		# also checked the moment a victory city changes hands (onCityAcquired), WorldBuilder included
@@ -1758,6 +1770,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		szTest = ""
 		self.bWW2AutorunLight = False # build 29: light=1 (-Light): a light autorun, speed-ups allowed (Soviet sleep)
 		self.bAutorunStopFuture = False # build 30: stop=futuretech (-StopAtFutureTech): end on the first Future Tech
+		self.bAutorunPastVictory = False # build 36: pastvictory=1 (-PastVictory): play on after an Allied win
+		self.szAutorunVJFile = ww2AutorunVJLine(szText)
 		for szLine in szText.splitlines():
 			szLine = szLine.strip().lower().replace(" ", "")
 			if szLine == "light=1":
@@ -1770,6 +1784,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if szLine == "americarefuses=1": # build 34 (-AmericaRefuses): the AI America never sues for peace
 				WW2Peace.bAIMustRefuse = True
 				CvUtil.pyPrint("WW2 autorun: America will refuse to sue for peace (-AmericaRefuses)")
+				continue
+			if szLine == "pastvictory=1":
+				self.bAutorunPastVictory = True
 				continue
 			if szLine == "stop=futuretech":
 				self.bAutorunStopFuture = True
@@ -1832,6 +1849,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if getattr(self, "bWW2AutorunLight", False):
 			gc.setDefineINT("WW2_AUTORUN_ACTIVE", 1)
 			CvUtil.pyPrint("WW2 autorun: light autorun, speed-ups on (Soviet sleep)")
+		self.ww2AutorunSetPastVictory(self.bAutorunPastVictory)
 		# autorun final save: from now on the run is saved however it ends
 		if self.szAutorunSaveNext:
 			self.szAutorunSaveFile = self.szAutorunSaveNext
@@ -2079,6 +2097,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iPlayTurn = gc.getGame().getWW2AutoPlayTurn()
 			if iPlayTurn <= iGameTurn + 1:
 				ww2AutorunWriteStatus(self.szAutorunFolder, "done %d" % (iGameTurn + 1))
+				if self.bAutorunPastVictory:
+					self.ww2LogChina("end")
+				self.ww2AutorunSetPastVictory(False)
 				self.iAutorunTarget = 0
 				self.szAutorunFolder = None
 				# autorun final save: made on the next update, once the turn is over and the nations are back
@@ -2199,12 +2220,97 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		szFolder = self.szAutorunSaveFolder or self.szAutorunFolder
 		if szFolder:
 			ww2AutorunWriteStatus(szFolder, "over %d" % iTurn)
+		if self.bAutorunPastVictory:
+			self.ww2LogChina("end") # Japan won, or nobody did before the time limit
+		self.ww2AutorunSetPastVictory(False)
 		self.iAutorunTarget = 0
 		self.szAutorunFolder = None
 		if self.szAutorunSaveFile:
 			self.szAutorunSaveDue = ""
 			self.ww2AutorunSaveNow("over")
 			self.szAutorunSaveFile = "" # the run is over: no checkpoint or "asked" save after this one
+
+	def onVictory(self, argsList):
+		'''Build 36 (Run Autorun.cmd choice 5): a victory that does not end the game (an autorun that plays on) never
+		calls onGameEnd, so the winner and the F9 Demographics are logged here. Once per game: there is one victory.'''
+		self.parent.onVictory(self, argsList)
+		if self.bAutorunPastVictory and gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_EXTENDED):
+			iTurn = gc.getGame().getGameTurn()
+			self.ww2LogGameOver()
+			self.ww2LogDemographics(iTurn, "end")
+			CvUtil.pyPrint("WW2 autorun: victory on turn %d, the game plays on" % iTurn)
+			if self.szAutorunFolder:
+				ww2AutorunWriteStatus(self.szAutorunFolder, "victory %d" % iTurn)
+
+	def ww2AutorunSetPastVictory(self, bOn):
+		'Build 36 (-PastVictory): tells the DLL (CvGame::setWinner) whether an Allied win ends the game. Off again after the run.'
+		iOn = 0
+		if bOn:
+			iOn = 1
+		self.bAutorunPastVictory = (iOn == 1)
+		gc.setDefineINT("WW2_AUTORUN_PAST_VICTORY", iOn)
+		if not bOn:
+			self.szAutorunVJFile = ""
+
+	def ww2AutorunVJ(self):
+		'''Build 36 (Tigran, 29 Dec 2026: "One additional auto save must be labeled VJ auto save, so that I can compare
+		starting "1946" situation"). Called at the start of a turn's end, right after the map of 1946 is drawn with its
+		handovers, the Soviet gift and the Oil. Nothing else of the turn has run and no nation has moved, so this is
+		the only moment that shows the two Chinas as they start. Its own file, written once.'''
+		if not self.bAutorunPastVictory or self.iAutorunTarget <= 0:
+			return
+		iTurn = gc.getGame().getGameTurn()
+		iMap = WW2Surrender.getTag(WW2Map1946.TAG_MAP1946)
+		if iMap < 0:
+			return
+		if iMap != iTurn:
+			if (iTurn - iMap) % 10 == 0:
+				self.ww2LogChina("later")
+			return
+		self.ww2LogChina("VJ")
+		szFile = self.szAutorunVJFile
+		self.szAutorunVJFile = ""
+		if not szFile:
+			return
+		szSeen = "vjsave %d" % iTurn
+		try:
+			gc.getGame().ww2SaveGame(szFile)
+		except:
+			import traceback
+			traceback.print_exc()
+			szSeen = "novjsave %d Python error (see PythonErr.log)" % iTurn
+		ww2AutorunWriteStatus(self.szAutorunFolder, szSeen)
+		CvUtil.pyPrint("WW2 autorun: %s" % szSeen)
+
+	def ww2LogChina(self, szWhen):
+		'Build 36: one "WW2 china" line for Nationalist China (3) and one for Communist China (7), read by summarize_logs.py. At VJ, every 10 turns after it and at the end of the run, so its cost does not matter.'
+		try:
+			for iPlayer in (3, 7):
+				pPlayer = gc.getPlayer(iPlayer)
+				iLand = 0
+				iAir = 0
+				iSea = 0
+				(pUnit, iter) = pPlayer.firstUnit(False)
+				while pUnit:
+					if pUnit.baseCombatStr() > 0 or pUnit.airBaseCombatStr() > 0:
+						if pUnit.getDomainType() == DomainTypes.DOMAIN_AIR:
+							iAir += 1
+						elif pUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+							iSea += 1
+						else:
+							iLand += 1
+					(pUnit, iter) = pPlayer.nextUnit(iter, False)
+				lCities = []
+				(pCity, iter) = pPlayer.firstCity(False)
+				while pCity:
+					lCities.append(pCity.getName().encode("ascii", "replace"))
+					(pCity, iter) = pPlayer.nextCity(iter, False)
+				CvUtil.pyPrint("WW2 china turn %d %s player %d | cities %d pop %d land %d air %d sea %d power %d production %d gold %d | %s" % (
+					gc.getGame().getGameTurn(), szWhen, iPlayer, pPlayer.getNumCities(), pPlayer.getTotalPopulation(), iLand, iAir, iSea,
+					pPlayer.getPower(), pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION), pPlayer.getGold(), ", ".join(lCities)))
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def ww2LogGameOver(self):
 		'Dec 2026 (Tigran: the run summary should start with who won and how): one "WW2 game over" line in PythonDbg.log when the game ends, with the winner, the kind of victory (VICTORY_CONQUEST is the mod\'s 20-victory-city win, set in onBeginGameTurn; VICTORY_TIME the time limit, decided by CvGameUtils.calculateScore) and the victory cities each side holds, counted as those two count them. Read by tools/autorun/summarize_logs.py. Runs once per game; an error never stops the game.'
@@ -3479,6 +3585,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.bAutorunChecked = False
 		WW2Surrender.bAIMustRefuse = False # build 32: as in onGameStart
 		WW2Peace.bAIMustRefuse = False # build 34: as in onGameStart
+		self.ww2AutorunSetPastVictory(False)
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it

@@ -39,6 +39,12 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
 - `-AmericaRefuses` (build 34): writes `americarefuses=1`; the mirror for America: the AI America always refuses the
   America Sues for Peace event (otherwise about 1 time in 20), so MacArthur's coup follows and Japan cannot win by
   Domination. Not kept in saves. PythonDbg.log says so at the start ("WW2 autorun: America will refuse").
+- `-PastVictory` (build 36, choice 5 of Run Autorun.cmd): writes `pastvictory=1` and `vjsave=<file>`. An Allied win does
+  not end the run: the status file says "victory <turn>", the map of 1946 is drawn at the end of that turn, the mod saves the game
+  right then (status "vjsave <turn>", kept as "Claude VJ turn <turn> <time>" in the run folder) and the AI plays on to the target
+  turn. A Japanese win ends the run. With no winner before January 1950 there is no civil war. The mod sets
+  WW2_AUTORUN_PAST_VICTORY for the DLL and puts it back to 0. The summary gets a "Chinese civil war" section from the
+  "WW2 china" lines of PythonDbg.log.
 - `Save Double-Click.cmd` (mod root, build 29): the user runs it once (1 on, 2 off); it points HKCU\Software\Classes\CivBeyondSwordSave_auto_file\shell\open\command at
   `tools/autorun/Open-Save.ps1`, which loads a save of this mod (header names Mods\<folder>\) the hands-free way with
   `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.
@@ -49,7 +55,7 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
   (0 Japan ... 8 Siam; India is not offered: no cities until independence, which only comes to a computer India) and
   starts a new game for the user to play, full screen, random seed, no autoplay (Open-Save.ps1 -NewGame -Player N;
   autorun.txt `play=1`, `seed=`, `seat=`; the mod moves the seat from Japan in onGameStart with CyGame.setWW2HumanSeat and
-  writes "starting <turn>", then "playing <turn> as <nation>"; the window closes at "playing"), 3 plays a full new game to T216 with -JapanRefuses; runs Start-Autorun.ps1.
+  writes "starting <turn>", then "playing <turn> as <nation>"; the window closes at "playing"), 3 plays a full new game to T216 with -JapanRefuses, 5 plays the Chinese civil war (-TargetTurn 216 -NewGame -PastVictory); runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
 - Economy data (build 23): ww2LogEconomy in CvWWIIEventManager.py prints a "PY:WW2 economy turn ..." line per

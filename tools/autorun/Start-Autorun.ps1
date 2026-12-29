@@ -28,6 +28,7 @@ Runs an autoplay of WWII in the Pacific+ and keeps the logs and the final save.
    and moves the final save to Saves\single\Claude\Autoruns as "Claude Autorun T<from>-T<to> <time>".
    The run folder also gets a save every 40 turns, "Claude turn <turn> <time>" (-KeepEvery). While the
    run goes on they are in "<time> in progress" next to it.
+   With -PastVictory there is one more: "Claude VJ turn <turn> <time>", the moment the map of 1946 is drawn.
 
 Why the detour (tried 12 Dec 2026): the game ignores a save path given when it starts, with or
 without the mod loaded; /fxsload= failed even on the scenario map; QuickStart = 1 in CivilizationIV.ini
@@ -73,6 +74,10 @@ A full game to January 1950: when the surrender conditions are met, Japan always
 .EXAMPLE
 .\Start-Autorun.ps1 -TargetTurn 216 -NewGame -JapanRefuses -AmericaRefuses
 The same, and when the America Sues for Peace conditions are met, America always refuses too.
+
+.EXAMPLE
+.\Start-Autorun.ps1 -TargetTurn 216 -NewGame -PastVictory
+The Chinese civil war: after an Allied win the map of 1946 is drawn and the game plays on to January 1950.
 
 .EXAMPLE
 .\Start-Autorun.ps1 -StartSave
@@ -134,6 +139,10 @@ param(
     # Build 30 (20 Dec 2026, Tigran: "autorun the game until anyone discovers Future tech for the first time"):
     # the run also ends on the turn the first nation learns Future Tech; give a -TargetTurn (216 = game end) too
     [switch]$StopAtFutureTech,
+    # Build 36 (29 Dec 2026, Tigran: "I need one more autorun option to test Chinese civil war ... run the game until
+    # 1950"): an Allied victory does not end the run. The map of 1946 is drawn, one save with VJ in its name is made
+    # right then, and the game plays on to the target turn (give -TargetTurn 216). A Japanese victory still ends it
+    [switch]$PastVictory,
     # Build 32 (23 Dec 2026, Tigran: "I need to ensure Japan will reject the surrender"): the AI Japan always
     # refuses the Japanese Surrender event, so the coup follows and the game can run to January 1950. It is not
     # kept in the saves: give it again when a run goes on from one
@@ -196,6 +205,7 @@ $StatusFiles = @((Join-Path $ModDir 'autorun_status.txt'), (Join-Path $VirtualMo
 $AskFiles = @((Join-Path $ModDir 'autorun_save.txt'), (Join-Path $VirtualModDir 'autorun_save.txt'))
 $WorkDir = Join-Path $SingleDir 'autorun-work'
 $ModSave = $null
+$VJSave = $null
 
 # --- how far -----------------------------------------------------------------------------------
 if ($StartSave) {
@@ -282,6 +292,11 @@ if (-not $StartSave) {
     if (-not (Test-Path -LiteralPath $WorkDir)) { New-Item -ItemType Directory -Path $WorkDir | Out-Null }
     $ModSave = Join-Path $WorkDir ('Autorun {0:yyyy-MM-dd HHmmss}.CivBeyondSwordSave' -f (Get-Date))
     $Request = @($Request) + "final=$ModSave"
+    if ($PastVictory) {
+        # a name of its own: Find-ModSave takes any file whose name starts as $ModSave's does
+        $VJSave = Join-Path $WorkDir ('VJ {0:yyyy-MM-dd HHmmss}.CivBeyondSwordSave' -f (Get-Date))
+        $Request = @($Request) + 'pastvictory=1' + "vjsave=$VJSave"
+    }
 }
 if ($Test) { $Request = @($Request) + "test=$Test" }
 if ($Light) { $Request = @($Request) + 'light=1' }
@@ -436,6 +451,27 @@ function Save-Progress($Status) {
     } catch { Write-Warning "The save of turn $turn could not be kept yet: $_" }   # tried again in 5 seconds
 }
 
+# build 36 (-PastVictory): the one save of the map of 1946, moved out of the work folder once the game has written it
+$script:vjKept = $false; $script:vjSize = -1
+function Save-VJ($Status) {
+    if (-not $VJSave -or $script:vjKept) { return }
+    if (-not (@($Status) -match '^vjsave \d+' | Select-Object -Last 1)) { return }
+    $turn = [int](((@($Status) -match '^vjsave \d+' | Select-Object -Last 1) -split ' ')[1])
+    $file = @($VJSave, ($VJSave + '.CivBeyondSwordSave')) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        ForEach-Object { Get-Item -LiteralPath $_ } | Select-Object -First 1
+    if (-not $file -or $file.Length -eq 0 -or $file.Length -ne $script:vjSize) {
+        $script:vjSize = if ($file) { $file.Length } else { -1 }
+        return
+    }
+    try {
+        New-Item -ItemType Directory -Path $ProgressDir -Force -ErrorAction Stop | Out-Null
+        $to = Join-Path $ProgressDir ('Claude VJ turn {0} {1:yyyy-MM-dd HHmm}.CivBeyondSwordSave' -f $turn, $t0)
+        Move-Item -LiteralPath $file.FullName -Destination $to -Force -ErrorAction Stop
+        $script:vjKept = $true
+        Write-Step "Kept the VJ save of turn $turn"
+    } catch { Write-Warning "The VJ save could not be kept yet: $_" }   # tried again in 5 seconds
+}
+
 $result = $null; $fromTurn = 0; $doneTurn = 0; $endSeen = Get-Date
 $seenGame = $false; $goneSince = $null
 $lastStatus = ''; $lastAuto = ''; $lastRestore = Get-Date
@@ -489,6 +525,7 @@ while ($true) {
     # the first line may be "loading <save>" (-Save), so look for the started line
     foreach ($line in $status) { if ($line -match '^started (\d+) (\d+)') { $fromTurn = [int]$Matches[1] } }
     Save-Progress $status
+    Save-VJ $status
     if ($last -like 'failed*') { $result = 'failed'; break }
     # any line, not only the last: the mod's "save <turn> end" can follow "done" within a frame
     $endLine = @($status -match '^(done|over) \d+') | Select-Object -Last 1
@@ -663,6 +700,8 @@ if ($finalSave) {
     Move-Item -LiteralPath $finalSave.FullName -Destination $named
     Write-Step "Final save: $named"
 }
+# a VJ save made in the run's last seconds: two looks, since it is only taken once its size stood still
+if ($VJSave -and -not $script:vjKept) { $st = @(Get-Status); Save-VJ $st; Start-Sleep -Seconds 2; Save-VJ $st }
 # the saves kept every $KeepEvery turns go into the run folder with the rest
 if (Test-Path -LiteralPath $ProgressDir) {
     foreach ($f in @(Get-ChildItem -LiteralPath $ProgressDir -File)) {

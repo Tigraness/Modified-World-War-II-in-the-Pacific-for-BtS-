@@ -16,12 +16,17 @@ rem India cannot be picked: it has no cities until independence in 1947, which o
 rem (The first-turn save as Japan that an older menu made: Start-Autorun.ps1 -StartSave.)
 rem Choice 3 plays a full new game to January 1950 (about 4 hours, random seed); Japan always refuses to
 rem surrender (-JapanRefuses), so the war does not end early.
+rem Choice 5 (build 36, Tigran: "one more autorun option to test Chinese civil war with autosaves every 40 turns"): as
+rem choice 2, but an Allied win does not end the run (-PastVictory). The map of 1946 is drawn, a save with VJ in its name is
+rem made at that moment, and the two Chinas fight on to January 1950. If Japan wins, the run ends there.
 title WWII in the Pacific+ autorun
 echo 1 = let the AI play a save for some turns
 echo 2 = let the AI play a new game with a random seed until someone wins
 echo 3 = play a full new game to January 1950, about 4 hours; Japan always refuses to surrender
 echo 4 = start a new game for you to play (you pick the nation)
-choice /c 1234 /n /m "Press 1, 2, 3 or 4: "
+echo 5 = Chinese civil war: a new game that plays on after an Allied win to January 1950
+choice /c 12345 /n /m "Press 1, 2, 3, 4 or 5: "
+if errorlevel 5 goto civilwar
 if errorlevel 4 goto startsave
 if errorlevel 3 goto fullgame
 if errorlevel 2 goto untilvictory
@@ -53,6 +58,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0to
 exit
 :fullgame
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame -JapanRefuses
+:civilwar
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame -PastVictory
+goto end
 :end
 echo.
 rem Tigran, 26 Dec 2026: closes by itself after 5 minutes, so the PC can go to sleep (a key closes it sooner)

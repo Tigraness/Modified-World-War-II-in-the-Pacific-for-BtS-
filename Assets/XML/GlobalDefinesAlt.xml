@@ -1899,6 +1899,12 @@
 		<DefineName>WW2_AUTORUN_ACTIVE</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 36, Tigran: "one more autorun option to test Chinese civil war"): 1 = an autorun plays on
+	     after an Allied victory. Leave it 0: the mod sets it by itself for Run Autorun.cmd choice 5 and back to 0 after it. -->
+	<Define>
+		<DefineName>WW2_AUTORUN_PAST_VICTORY</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced
 	     into Logs/WW2_Loops.log (unit state, each mission given and its result). -->
 	<Define>

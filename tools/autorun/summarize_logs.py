@@ -53,6 +53,7 @@ RE_ATTITUDE = re.compile(r"ATTITUDE (.+?) toward (.+?): (\S+) ([+-]\d+) \((first
 # game ends (CvWWIIEventManager.ww2LogGameOver); without it, the victory cities of the last logged turn are counted.
 RE_VICTORY = re.compile(r"Victory!\s+Team (\d+) achieves an? (.+?) [Vv]ictory")  # the game's own line (CvEventManager.onVictory)
 RE_GAMEOVER = re.compile(r"WW2 game over turn (\d+) \| winner (-?\d+) (.*?) \| victory (\S+) \| victory cities Japan side (\d+) Allied side (\d+) India (\d+) of (\d+)")
+RE_CHINA = re.compile(r"WW2 china turn (\d+) (\S+) player (\d+) \| (.*?) \|(.*)$")  # build 36: ww2LogChina
 JAPANESE_SIDE = ("0", "8")                      # Japan and Siam, as the mod's victory checks count them
 ALLIED_SIDE = ("1", "2", "3", "4", "5", "7")    # America, Commonwealth, Nationalist China, Netherlands, Russia, Communist China
 INDIA = "6"
@@ -148,6 +149,63 @@ def victory_report(dbg, owners):
         lines.append("")
         src = "at the end of the game" if over else "at the last logged turn, %d (%s)" % (tally[0], turn_date(tally[0]))
         lines.append("Victory cities %s: Japan side %d, Allied side %d, India %d, others %d (of %d)." % ((src,) + tally[1:]))
+    return lines
+
+
+def china_report(dbg, cap):
+    """Build 36: the Chinese civil war of a run that played on after an Allied win (Start-Autorun.ps1 -PastVictory).
+
+    From the mod's "WW2 china" lines: both Chinas when the map of 1946 is drawn (VJ), every 10 turns after it and at
+    the end. No lines at all: the run was not of that kind, so there is no section.
+    """
+    rows = []
+    for line in dbg:
+        m = RE_CHINA.search(line)
+        if m:
+            rows.append((int(m.group(1)), m.group(2), m.group(3),
+                         dict((k, int(v)) for k, v in RE_FIELD.findall(m.group(4))),
+                         [c.strip() for c in m.group(5).split(",") if c.strip()]))
+    if not rows:
+        return []
+    lines = ["## Chinese civil war", ""]
+    vj = [r for r in rows if r[1] == "VJ"]
+    if not vj:
+        lines += ["No civil war stage: the map of 1946 was never drawn in this run, because Japan won or nobody did before the end.", ""]
+        return lines
+    start = vj[0][0]
+    last = max(r[0] for r in rows)
+    ended = any(r[1] == "end" for r in rows)
+    first = dict((r[2], r) for r in vj)
+    final = dict((r[2], r) for r in rows if r[0] == last)
+    names = {"3": "Nationalist China", "7": "Communist China"}
+    lines.append("The map of 1946 was drawn on turn %d (%s). Last count: turn %d (%s)%s." % (
+        start, turn_date(start), last, turn_date(last), "" if ended else "; the run did not reach its end"))
+    lines.append("")
+    lines.append("| | Turn | Cities | Population | Land units | Planes | Ships | Power | Production |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for r in rows:
+        f = r[3]
+        lines.append("| %s | %d | %s |" % (names[r[2]], r[0], " | ".join(
+            str(f.get(k, 0)) for k in ("cities", "pop", "land", "air", "sea", "power", "production"))))
+    lines.append("")
+    for p in ("3", "7"):
+        if p not in first or p not in final:
+            continue
+        had, has = first[p][4], final[p][4]
+        if not has:
+            lines.append("- **%s was wiped out: no cities left.**" % names[p])
+            continue
+        lines.append("- %s: gained %s; lost %s." % (names[p], ", ".join(c for c in has if c not in had) or "nothing",
+                                                    ", ".join(c for c in had if c not in has) or "nothing"))
+    taken = [m for m in (RE_CAPTURE.search(l) for l in cap or []) if m and int(m.group(1)) > start and
+             (m.group(6) in names or m.group(8) in names)]
+    lines.append("")
+    if taken:
+        lines.append("Cities of the two Chinas that changed hands after that: " + "; ".join(
+            "T%s %s, %s to %s" % (m.group(1), m.group(3), m.group(7).strip(), m.group(9).strip()) for m in taken) + ".")
+    else:
+        lines.append("No city of the two Chinas changed hands after that.")
+    lines.append("")
     return lines
 
 
@@ -297,6 +355,7 @@ def main():
 
     # build 21: every city that changed hands (WW2_Captures.log)
     cap = read_lines(folder, "WW2_Captures.log")
+    out.extend(china_report(dbg, cap))
     if cap is not None:
         w("## Cities that changed hands (WW2_Captures.log)")
         rows = [RE_CAPTURE.search(l) for l in cap]

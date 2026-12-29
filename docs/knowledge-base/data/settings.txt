@@ -853,6 +853,9 @@ WW2_USSR_BUILD_UP_TURN = 96
 # Set to 1 by the autorun Python when a light autorun's autoplay starts. Leave it at 0 here.
 WW2_AUTORUN_ACTIVE = 0
 
+# WWII in the Pacific+ (build 36, Tigran: "one more autorun option to test Chinese civil war"): 1 = an autorun plays on after an Allied victory. Leave it 0: the mod sets it by itself for Run Autorun.cmd choice 5 and back to 0 after it.
+WW2_AUTORUN_PAST_VICTORY = 0
+
 # WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced into Logs/WW2_Loops.log (unit state, each mission given and its result).
 WW2_AI_LOOP_TRACE = 5
 

@@ -4989,7 +4989,12 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 				addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, GET_TEAM(getWinner()).getLeaderID(), szBuffer, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 			}
 
-			if ((getAIAutoPlay() > 0) || gDLL->GetAutorun())
+			// WW2 (Tigran, 29 Dec 2026: "one more autorun option to test Chinese civil war"): an autorun that asks for it
+			// (-PastVictory, which sets WW2_AUTORUN_PAST_VICTORY) plays on after an Allied win, as "one more turn" does for a
+			// person. A Japanese win still ends the run: the map of 1946 is only drawn once Japan has lost.
+			bool bWW2PlayOn = ((getWW2AutoPlayTurn() > 0) && (GC.getDefineINT("WW2_AUTORUN_PAST_VICTORY") > 0) && (getWinner() != GET_PLAYER((PlayerTypes)0).getTeam()));
+
+			if ((getAIAutoPlay() > 0) || gDLL->GetAutorun() || bWW2PlayOn)
 			{
 				setGameState(GAMESTATE_EXTENDED);
 			}
