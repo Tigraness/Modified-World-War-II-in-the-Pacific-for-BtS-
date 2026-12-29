@@ -6,6 +6,7 @@
 ## goes to the nation that held it in 1946: the table below, else the nation that started the scenario with it. Units step out of a
 ## city before it changes hands and go to the nearest city their nation keeps, so nobody is lost. Japan's troops and planes go home.
 ## Thailand's cities and CALCUTTA have their own rules (WW2Surrender).
+## The date does not matter: "Remember to apply 1946 map even in 1945 or after 1946, with India being the only difference".
 
 from CvPythonExtensions import *
 import CvUtil
@@ -25,6 +26,7 @@ INDIA = 6
 PRC = 7
 THAILAND = 8
 FRANCE = 9
+INDEPENDENCE_TURN = 159 # late August 1947, ww2IndianIndependence
 SEOUL = (55, 80)
 TOKYO = (66, 78)
 OSAKA = (63, 76)
@@ -85,6 +87,14 @@ def owner1946(x, y, iHolder, iOriginal, bIndiaFree):
 	if iOriginal >= JAPAN and iOriginal <= FRANCE:
 		return iOriginal
 	return iHolder
+
+def isIndiaFree(iTurn, bHuman, bHoldsAny):
+	'''Has India had her independence? By the date, not by what she holds: Japan may have taken all ten cities since, and they are
+	India's all the same, not Britain's. On turn 159 itself the independence comes right after this map. A person who plays India
+	gets no independence, so there it counts what India holds.'''
+	if bHuman:
+		return bHoldsAny
+	return iTurn > INDEPENDENCE_TURN
 
 def listCities():
 	'(x, y) of every city on the map'
@@ -336,10 +346,11 @@ def run():
 def redraw(iTurn):
 	import WW2Surrender
 	lCities = listCities()
-	bIndiaFree = False
+	bHoldsAny = False
 	for t in INDIA_CITIES:
 		if plotOf(t).isCity() and plotOf(t).getOwner() == INDIA:
-			bIndiaFree = True
+			bHoldsAny = True
+	bIndiaFree = isIndiaFree(iTurn, gc.getPlayer(INDIA).isHuman(), bHoldsAny)
 	lKept = []
 	lSwap = []
 	for t in lCities:
