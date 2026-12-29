@@ -1764,7 +1764,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		UnitTypes eLaborer = (UnitTypes)GC.getInfoTypeForString("UNIT_WORKER", true);
 		if (ePowBarracks != NO_BUILDING && eLaborer != NO_UNIT && paiNumRealBuilding[ePowBarracks] > 0)
 		{
-			initUnit(eLaborer, pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), UNITAI_WORKER);
+			CvUnit* pRepats = initUnit(eLaborer, pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), UNITAI_WORKER);
+			if (pRepats != NULL) // build 36 (Tigran, 29 Dec 2026): Laborers recovered from captivity are called Repats
+			{
+				pRepats->setName(gDLL->getText("TXT_KEY_WW2_REPATS"));
+			}
 		}
 
 		// Build 33 (Tigran, 25 Dec 2026: "For AI Japan only: if they capture a city with a Barrack in it they turn it into

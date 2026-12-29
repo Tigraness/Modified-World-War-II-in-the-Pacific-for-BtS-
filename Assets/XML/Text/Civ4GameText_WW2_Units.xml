@@ -530,7 +530,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_STRATEGY</Tag>
-		<English>Cannot be trained: Japan gets them from the Bataan, Singapore and Java surrenders and by capturing Allied Laborers or Seabees. Works like a Laborer, and can be used up to rush a building in its city (once per city per turn) or to build a Detention Barracks. Whoever captures or frees one gets a Laborer.</English>
+		<English>Cannot be trained: Japan gets them from the Bataan, Singapore and Java surrenders and by capturing Allied Laborers or Seabees. Works like a Laborer, and can be used up to rush a building in its city (once per city per turn) or to build a Detention Barracks. Whoever captures or frees one gets a Laborer called Repats.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POW_PEDIA</Tag>
@@ -558,7 +558,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_STRATEGY</Tag>
-		<English>The basic worker: builds roads, railroads, Forts, Radar Stations and improvements, and can be used up to build an Airbase, Fortifications, Bunker or Harbor in a city at once. Until Future Tech, the worker that finishes a road or improvement in jungle dies of malaria. Japan turns a captured Allied Laborer into an Allied POW.</English>
+		<English>The basic worker: builds roads, railroads, Forts, Radar Stations and improvements, and can be used up to build an Airbase, Fortifications, Bunker or Harbor in a city at once. Until Future Tech, the worker that finishes a road or improvement in jungle dies of malaria. Japan turns a captured Allied Laborer into an Allied POW. A Laborer called Repats came back from captivity.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INDIAN_FAST_WORKER_STRATEGY</Tag>

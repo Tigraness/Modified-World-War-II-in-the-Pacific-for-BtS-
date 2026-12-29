@@ -1391,6 +1391,9 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	eCapturingPlayer = getCapturingPlayer();
 	eCaptureUnitType = ((eCapturingPlayer != NO_PLAYER) ? getCaptureUnitType(GET_PLAYER(eCapturingPlayer).getCivilizationType()) : NO_UNIT);
 
+	// build 36 (Tigran, 29 Dec 2026): prisoners freed in the field become a Laborer called Repats; known before the unit is gone
+	bool bWW2Repats = (eCaptureUnitType != NO_UNIT && getUnitType() == (UnitTypes)GC.getInfoTypeForString("UNIT_POW", true) && eCaptureUnitType != getUnitType());
+
 	// build 32: WW2_Workers.log; what is needed is kept here, because the unit is gone when the line is written
 	bool bWW2Worker = isWW2WorkerUnit(this);
 	bool bWW2Taken = false;
@@ -1436,6 +1439,11 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 
 			if (pkCapturedUnit != NULL)
 			{
+				if (bWW2Repats)
+				{
+					pkCapturedUnit->setName(gDLL->getText("TXT_KEY_WW2_REPATS"));
+				}
+
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_CAPTURED_UNIT", GC.getUnitInfo(eCaptureUnitType).getTextKeyWide());
 				gDLL->getInterfaceIFace()->addMessage(eCapturingPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, pkCapturedUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 

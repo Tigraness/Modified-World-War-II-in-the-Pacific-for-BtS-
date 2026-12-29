@@ -242,5 +242,10 @@
 			<Description>TXT_KEY_CONCEPT_WW2_NEUTRALS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_NEUTRALS_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_REPATS</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_REPATS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_REPATS_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>

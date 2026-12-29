@@ -10,7 +10,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_STRATEGY</Tag>
-		<English>Only an Allied POW can build it (the POW is used up), even in a city in resistance: more production from worked forest and jungle and half the resistance time, at a cost in health and happiness. Destroyed when the city changes hands; a captor who takes it in battle gets a free Laborer.</English>
+		<English>Only an Allied POW can build it (the POW is used up), even in a city in resistance: more production from worked forest and jungle and half the resistance time, at a cost in health and happiness. Destroyed when the city changes hands; a captor who takes it in battle gets a free Laborer called Repats.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_PEDIA</Tag>
