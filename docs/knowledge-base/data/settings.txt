@@ -614,6 +614,11 @@ WW2_AI_KIDO_BUTAI_MAX_WAIT = 12
 # build 26: a fast transport of the Kido Butai more than this many tiles from its port waits in the nearest safe own port, and the Kido Butai sails there to collect it.
 WW2_AI_KIDO_BUTAI_ESCORT_RANGE = 4
 
+# build 36: AI Japan keeps landing at MANILA until it falls, up to WW2_AI_MANILA_LAST_TURN. Troops go in together, at least WW2_AI_MANILA_LANDING_UNITS of them. From WW2_AI_MANILA_REINFORCE_TURN, every 3rd turn, garrisons with more than 4 land units send what is missing (Python ww2ManilaLandings).
+WW2_AI_MANILA_LAST_TURN = 60
+WW2_AI_MANILA_LANDING_UNITS = 3
+WW2_AI_MANILA_REINFORCE_TURN = 28
+
 # build 25: AI Japan's land units next to Manila (turns 22-40) or Batavia attack when their strength is at least this percent of the defenders' (100 while the Kido Butai lands at Batavia).
 WW2_AI_JAPAN_ASSAULT_RATIO = 150
 
@@ -857,6 +862,9 @@ WW2_AI_BEACHHEAD_SHIPS = 3
 # build 30: extra mainland shuttles. While more than 16 landing troops wait in US mainland ports, one more Liberty ship (the ids after the forward shuttles) shuttles to the hub for every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP of them beyond 16, up to WW2_AI_US_SHUTTLE_LIBERTY_MAX shuttles in all; 2 front ships always stay. WW2_AI_US_SHUTTLE_LIBERTY_MAX equal to WW2_AI_US_SHUTTLE_LIBERTY switches it off.
 WW2_AI_US_SHUTTLE_LIBERTY_MAX = 6
 WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP = 8
+
+# build 36: from this many landing troops waiting at the hub (Pearl Harbor), the AI US Liberty shuttles stop bringing more from the mainland and all carry troops from the hub to the front, plus one more free Liberty ship per WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP troops beyond it. 0 switches it off.
+WW2_AI_US_HUB_TROOPS = 24
 
 # WWII in the Pacific+ (build 28): an AI transport that stays loaded on the same sea tile this many turns sails to its nearest own port on that sea and unloads there (3 US Liberty ships sat off Kwajalein for 33 turns in build 27d). 0 switches it off.
 WW2_AI_STUCK_TRANSPORT_TURNS = 5

@@ -7839,13 +7839,38 @@ int CvPlayerAI::AI_ww2USTransportRole(const CvUnit* pUnit) const
 				gDLL->logMsg("WW2_Transports.log", szLine);
 			}
 		}
+		// build 36: the hub is the bottleneck, not the mainland. In the game of 28 Dec 2026 28 to 46 US units sat in PEARL
+		// HARBOR from T102 on: the mainland shuttles kept filling it while nine forward trips in 56 turns took two units each.
+		// From WW2_AI_US_HUB_TROOPS (24) landing troops waiting at the hub, the Liberty ships stop bringing more (the old
+		// Transports still do), the regular mainland shuttles run forward too, and so does one more free Liberty ship for
+		// every WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP (8) troops beyond that. The assault reserve is never touched.
+		int iHubLimit = GC.getDefineINT("WW2_AI_US_HUB_TROOPS");
+		int iHubTroops = (pHubCity != NULL && iHubLimit > 0 && iForward > 0) ? ww2IdleLandingTroops(pHubCity->plot(), getID()) : 0;
+		bool bHubCrowded = (iHubLimit > 0 && iHubTroops >= iHubLimit);
+		int iMoreForward = 0;
+		if (bHubCrowded)
+		{
+			iExtra = 0;
+			iMoreForward = 1 + (iHubTroops - iHubLimit) / std::max(1, GC.getDefineINT("WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP"));
+			iMoreForward = std::min(iMoreForward, std::max(0, (int)aiLiberty.size() - iShuttles - iForward - iReserve));
+			CvString szLine;
+			szLine.Format("turn %d shuttles: %d landing troops wait at the hub, so all %d shuttle Liberty ships carry them to the front\n", iTurn, iHubTroops, std::min((int)aiLiberty.size(), iShuttles + iForward + iMoreForward));
+			gDLL->logMsg("WW2_Transports.log", szLine);
+		}
 		// the extra shuttles are the ids after the forward shuttles, so the regular and the forward shuttles keep their
 		// jobs when the number changes (no ship switches between the two shuttle runs with troops aboard)
 		m_aiWW2ShuttleLiberty.clear();
 		m_aiWW2ForwardLiberty.clear();
 		for (size_t i = 0; i < aiLiberty.size(); i++)
 		{
-			if ((int)i < iShuttles)
+			if (bHubCrowded)
+			{
+				if ((int)i < iShuttles + iForward + iMoreForward)
+				{
+					m_aiWW2ForwardLiberty.push_back(aiLiberty[i]);
+				}
+			}
+			else if ((int)i < iShuttles)
 			{
 				m_aiWW2ShuttleLiberty.push_back(aiLiberty[i]);
 			}

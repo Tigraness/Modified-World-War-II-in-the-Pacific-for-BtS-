@@ -1942,6 +1942,13 @@
 		<DefineName>WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP</DefineName>
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
+	<!-- build 36: from this many landing troops waiting at the hub (Pearl Harbor), the AI US Liberty shuttles stop bringing more from the
+	     mainland and all carry troops from the hub to the front, plus one more free Liberty ship per WW2_AI_US_SHUTTLE_TROOPS_PER_SHIP
+	     troops beyond it. 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_US_HUB_TROOPS</DefineName>
+		<iDefineIntVal>24</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (build 28): an AI transport that stays loaded on the same sea tile this many turns sails to its nearest own
 	     port on that sea and unloads there (3 US Liberty ships sat off Kwajalein for 33 turns in build 27d). 0 switches it off. -->
 	<Define>
