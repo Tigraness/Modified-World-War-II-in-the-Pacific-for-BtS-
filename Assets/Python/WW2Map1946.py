@@ -17,6 +17,7 @@ localText = CyTranslator()
 
 TAG_MAP1946 = "<WW2_MAP_1946=" # the turn it was done
 TAG_CAMPS = "<WW2_CAMPS_1946=" # the turn the Detention Camps closed
+TAG_FORTS = "<WW2_FORTS_1946=" # the turn the Forts and Radar Stations were settled
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -54,6 +55,8 @@ CHINA_FROM_JAPAN = {
 # Tigran (29 Dec 2026): "Kalgan and Tayuan go to CPP unless KMT holds them when game ends in victory". So Communist China gets these
 # two from every other holder, the Western Allies too.
 PRC_UNLESS_KMT = ((41, 86), (40, 82)) # Kalgan, Taiyuan
+# Forts and Radar Stations on islands of a nation whose nearest city is somebody else's: the Kurils, Sakhalin, Wallis
+FORTS_1946 = {(73, 89): USSR, (69, 95): USSR, (108, 30): FRANCE}
 # the cities India gets with her independence (ww2IndianIndependence)
 INDIA_CITIES = ((6, 70), (3, 59), (6, 53), (6, 64), (9, 55), (11, 67), (12, 60), (21, 67), (22, 53), (23, 68))
 
@@ -363,6 +366,64 @@ def closeCamps():
 		pUnit.kill(False, -1)
 	CvUtil.pyPrint("WW2 turn %d: map of 1946: %d Detention Camps closed, %d Repats, %d Allied POWs of Japan went home" % (iTurn, iClosed, iRepats, len(lPow)))
 
+def fortOwner(x, y, iHolder, lOwners):
+	'''Who should hold the Fort or Radar Station at (x,y): the holder of the nearest city in lOwners [(x, y, owner)]. If cities of
+	several nations are equally near, the present holder if it is one of them. What one China holds next to a city of the other is
+	left alone, they are still at war.'''
+	if (x, y) in FORTS_1946 and gc.getPlayer(FORTS_1946[(x, y)]).isAlive():
+		return FORTS_1946[(x, y)]
+	iBest = 9999
+	lNearest = []
+	for (iCX, iCY, iOwner) in lOwners:
+		iDist = distance(x, y, (iCX, iCY))
+		if iDist < iBest:
+			iBest = iDist
+			lNearest = []
+		if iDist == iBest:
+			lNearest.append(iOwner)
+	if len(lNearest) == 0 or iHolder in lNearest:
+		return iHolder
+	if iHolder in (KMT, PRC) and lNearest[0] in (KMT, PRC):
+		return iHolder
+	return lNearest[0]
+
+def settleForts():
+	'''Tigran (29 Dec 2026): "check for any wrongly owned forts and radar stations (such as Munda) and give it back according with 1946
+	map". They keep their tile whatever the culture around it, so the cities' new borders didn't move those farther than two tiles
+	from a city. Once, also in a game where the map of 1946 was drawn before this rule. Troops of a nation that may not stay go home.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_FORTS) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_FORTS, iTurn)
+	lOwners = [(t[0], t[1], plotOf(t).getOwner()) for t in listCities()]
+	lTypes = (gc.getInfoTypeForString("IMPROVEMENT_FORT"), gc.getInfoTypeForString("IMPROVEMENT_RADAR_STATION"))
+	pMap = gc.getMap()
+	iAll = 0
+	iLeft = 0
+	lDone = []
+	for i in range(pMap.numPlots()):
+		pPlot = pMap.plotByIndex(i)
+		if pPlot.getImprovementType() not in lTypes or pPlot.isCity():
+			continue
+		iAll += 1
+		t = (pPlot.getX(), pPlot.getY())
+		iHolder = pPlot.getOwner()
+		iNew = fortOwner(t[0], t[1], iHolder, lOwners)
+		if iNew == iHolder or iNew < 0:
+			continue
+		iTeam = gc.getPlayer(iNew).getTeam()
+		for pUnit in unitsAt(t):
+			if pUnit.isNone() or pUnit.isDead() or pUnit.isCargo() or pUnit.getTeam() == iTeam or pUnit.canEnterArea(iTeam, pPlot.area(), False):
+				continue
+			tHome = nearestHome(pUnit, lOwners)
+			if tHome is not None:
+				moveTo(pUnit, tHome)
+				iLeft += 1
+		pPlot.setOwnerNoUnitCheck(iNew)
+		lDone.append("%d,%d %d>%d" % (t[0], t[1], iHolder, iNew))
+	CvUtil.pyPrint("WW2 turn %d: map of 1946: %d of %d Forts and Radar Stations change hands (%s), %d units went home" % (iTurn, len(lDone), iAll, "; ".join(lDone), iLeft))
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
@@ -371,6 +432,7 @@ def run():
 	if WW2Surrender.getTag(TAG_MAP1946) < 0:
 		drawMap()
 	closeCamps()
+	settleForts()
 
 def drawMap():
 	global bSwapping
