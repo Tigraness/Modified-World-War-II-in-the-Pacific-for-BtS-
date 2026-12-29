@@ -1147,27 +1147,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_WW2_ENCOURAGE_EMIGRATION_HELP</Tag>
-		<English>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities of nations they are at war with, anywhere in the world: only the city owner's own manpower. The button is grayed out while no city qualifies. Uses up the Great Leader.</English>
-		<French>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities of nations they are at war with, anywhere in the world: only the city owner's own manpower. The button is grayed out while no city qualifies. Uses up the Great Leader.</French>
-		<German>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities of nations they are at war with, anywhere in the world: only the city owner's own manpower. The button is grayed out while no city qualifies. Uses up the Great Leader.</German>
-		<Italian>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities of nations they are at war with, anywhere in the world: only the city owner's own manpower. The button is grayed out while no city qualifies. Uses up the Great Leader.</Italian>
-		<Spanish>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities of nations they are at war with, anywhere in the world: only the city owner's own manpower. The button is grayed out while no city qualifies. Uses up the Great Leader.</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_WW2_EMIGRATION_LOST</Tag>
-		<English>An enemy %s1_UnitName stirred up unrest: %s3_CityName lost its %s2.</English>
-		<French>An enemy %s1_UnitName stirred up unrest: %s3_CityName lost its %s2.</French>
-		<German>An enemy %s1_UnitName stirred up unrest: %s3_CityName lost its %s2.</German>
-		<Italian>An enemy %s1_UnitName stirred up unrest: %s3_CityName lost its %s2.</Italian>
-		<Spanish>An enemy %s1_UnitName stirred up unrest: %s3_CityName lost its %s2.</Spanish>
+		<English>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities that they own themselves and that have any. The button is grayed out while no city qualifies. Uses up the Great Leader.</English>
+		<French>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities that they own themselves and that have any. The button is grayed out while no city qualifies. Uses up the Great Leader.</French>
+		<German>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities that they own themselves and that have any. The button is grayed out while no city qualifies. Uses up the Great Leader.</German>
+		<Italian>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities that they own themselves and that have any. The button is grayed out while no city qualifies. Uses up the Great Leader.</Italian>
+		<Spanish>Spread your manpower to the nearest 4 cities of your team that lack it. France and Thailand instead take away 1 manpower from each of the 4 nearest cities that they own themselves and that have any. The button is grayed out while no city qualifies. Uses up the Great Leader.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_EMIGRATION_REMOVED</Tag>
-		<English>Your %s1_UnitName took 1 manpower away from each of these enemy cities: %s2.</English>
-		<French>Your %s1_UnitName took 1 manpower away from each of these enemy cities: %s2.</French>
-		<German>Your %s1_UnitName took 1 manpower away from each of these enemy cities: %s2.</German>
-		<Italian>Your %s1_UnitName took 1 manpower away from each of these enemy cities: %s2.</Italian>
-		<Spanish>Your %s1_UnitName took 1 manpower away from each of these enemy cities: %s2.</Spanish>
+		<English>Your %s1_UnitName took 1 manpower away from each of these cities of yours: %s2.</English>
+		<French>Your %s1_UnitName took 1 manpower away from each of these cities of yours: %s2.</French>
+		<German>Your %s1_UnitName took 1 manpower away from each of these cities of yours: %s2.</German>
+		<Italian>Your %s1_UnitName took 1 manpower away from each of these cities of yours: %s2.</Italian>
+		<Spanish>Your %s1_UnitName took 1 manpower away from each of these cities of yours: %s2.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_EMIGRATION_DONE</Tag>
@@ -2304,11 +2296,11 @@
 	<!-- Great Leader pedia (build 30, Tigran): it kept the stock Great Prophet texts -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GREAT_PROPHET_STRATEGY</Tag>
-		<English>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take the owner's own manpower from the 4 nearest enemy cities.</English>
-		<French>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take the owner's own manpower from the 4 nearest enemy cities.</French>
-		<German>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take the owner's own manpower from the 4 nearest enemy cities.</German>
-		<Italian>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take the owner's own manpower from the 4 nearest enemy cities.</Italian>
-		<Spanish>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take the owner's own manpower from the 4 nearest enemy cities.</Spanish>
+		<English>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take 1 manpower away from each of the 4 nearest cities their nation owns.</English>
+		<French>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take 1 manpower away from each of the 4 nearest cities their nation owns.</French>
+		<German>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take 1 manpower away from each of the 4 nearest cities their nation owns.</German>
+		<Italian>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take 1 manpower away from each of the 4 nearest cities their nation owns.</Italian>
+		<Spanish>Great Leader points come mainly from Morale Officers. Use it to start a Golden Age, discover a technology, join a city for +2 [ICON_PRODUCTION] and +5 [ICON_GOLD], or Encourage Emigration: spread your manpower to the 4 nearest cities of your side that lack it. French and Thai Great Leaders instead take 1 manpower away from each of the 4 nearest cities their nation owns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_GREAT_LEADER_PEDIA</Tag>

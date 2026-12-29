@@ -16621,7 +16621,7 @@ bool CvUnit::sweepWW2Mines()
 /* selected or the AI moves one.                                                                       */
 /* Build 33 (Tigran, 25 Dec 2026: "Rather than add manpower, Great Leaders of France, Thailand, Tibet remove 1   */
 /* manpower from 4 nearby cities"): France and Thailand take one manpower away from each of the 4 nearest     */
-/* cities of nations they are at war with. Tibet is barbarian in this mod, so it has no Great Leaders.        */
+/* cities they own (build 36; before, cities of their enemies). Tibet is barbarian in this mod, so it has none. */
 static ReligionTypes ww2CivManpower(int eCiv)
 {
 	// civilization -> manpower; looked up once (XML types never change during a session)
@@ -16634,7 +16634,7 @@ static ReligionTypes ww2CivManpower(int eCiv)
 		{"CIVILIZATION_RUSSIA", "RELIGION_BUDDHISM"},			// Soviet Manpower
 		{"CIVILIZATION_INDIA", "RELIGION_TAOISM"},				// Indian Manpower
 		{"CIVILIZATION_NETHERLANDS", "RELIGION_TAOISM"}			// Indonesia: Indian influence
-		// not France (Tigran, 24 Dec 2026) nor Thailand (25 Dec 2026): they take the enemy's away instead
+		// not France (Tigran, 24 Dec 2026) nor Thailand (25 Dec 2026): they take manpower away from their own cities instead
 	};
 	static const int iNumMap = (int)(sizeof(aszMap) / sizeof(aszMap[0]));
 	static int aiCiv[iNumMap];
@@ -16686,9 +16686,9 @@ bool CvUnit::isWW2EmigrationRemover() const
 }
 
 // The manpower this Great Leader would add to (or, for France and Thailand, take from) the city; NO_RELIGION if none.
-// Taken away: only the manpower of the city owner's own nation (build 34; Tigran, 26 Dec 2026: "religions (manpower) can be
-// only removed from their civ cities anywhere in the world"), so Japanese manpower from a Japanese city, never the Chinese
-// manpower of a Japanese-held Chinese city; never in its founding (holy) city.
+// Taken away: only from a city this player owns itself (build 36; Tigran, 28 Dec 2026: "they can only remove religions from
+// the cities they own"), never an enemy's, an ally's or a vassal's. France and Thailand have no manpower of their own, so any
+// manpower there is foreign: the first one found goes, one per city and use; never in its founding (holy) city.
 ReligionTypes CvUnit::getWW2EmigrationTarget(const CvCity* pCity) const
 {
 	if (!isWW2EmigrationRemover())
@@ -16696,10 +16696,16 @@ ReligionTypes CvUnit::getWW2EmigrationTarget(const CvCity* pCity) const
 		ReligionTypes eReligion = getWW2EmigrationReligion();
 		return ((eReligion != NO_RELIGION && !pCity->isHasReligion(eReligion)) ? eReligion : NO_RELIGION);
 	}
-	ReligionTypes eOwn = ww2CivManpower(GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType());
-	if (eOwn != NO_RELIGION && pCity->isHasReligion(eOwn) && !pCity->isHolyCity(eOwn))
+	if (pCity->getOwnerINLINE() != getOwnerINLINE())
 	{
-		return eOwn;
+		return NO_RELIGION;
+	}
+	for (int iR = 0; iR < GC.getNumReligionInfos(); iR++)
+	{
+		if (pCity->isHasReligion((ReligionTypes)iR) && !pCity->isHolyCity((ReligionTypes)iR))
+		{
+			return (ReligionTypes)iR;
+		}
 	}
 	return NO_RELIGION;
 }
@@ -16717,7 +16723,7 @@ int CvUnit::findWW2EmigrationCities(const CvPlot* pPlot, CvCity** apCities) cons
 	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
 	{
 		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iP);
-		if (!kPlayer.isAlive() || (bRemove ? !atWar(kPlayer.getTeam(), getTeam()) : (kPlayer.getTeam() != getTeam())))
+		if (!kPlayer.isAlive() || (bRemove ? (iP != getOwnerINLINE()) : (kPlayer.getTeam() != getTeam())))
 		{
 			continue;
 		}
@@ -16814,8 +16820,6 @@ bool CvUnit::encourageWW2Emigration()
 		{
 			szCities.append((iI > 0) ? L", " : L"");
 			szCities.append(pCity->getName());
-			CvWString szLost = gDLL->getText("TXT_KEY_WW2_EMIGRATION_LOST", getWW2LogName().GetCString(), GC.getReligionInfo(eReligion).getTextKeyWide(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szLost, "AS2D_CITY_REVOLT", MESSAGE_TYPE_INFO, GC.getReligionInfo(eReligion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 		}
 	}
 	if (eReligion == NO_RELIGION)

@@ -4577,8 +4577,9 @@ void CvUnitAI::AI_prophetMove()
 	PROFILE_FUNC();
 
 	// WWII in the Pacific+ (build 15): spread our manpower when it reaches at least 2 cities
-	// (build 33: France and Thailand use the same rule to take manpower away from at least 2 enemy cities)
-	if (findWW2EmigrationCities(plot(), NULL) >= 2 && canWW2EncourageEmigration(plot(), false))
+	// (build 36: not France or Thailand. They can only take manpower away from their own cities, which would only cost them
+	// the infantry they could train there, so their Great Leaders go on to a building, a technology, a Golden Age or a city)
+	if (!isWW2EmigrationRemover() && findWW2EmigrationCities(plot(), NULL) >= 2 && canWW2EncourageEmigration(plot(), false))
 	{
 		getGroup()->pushMission(MISSION_WW2_ENCOURAGE_EMIGRATION);
 		return;
