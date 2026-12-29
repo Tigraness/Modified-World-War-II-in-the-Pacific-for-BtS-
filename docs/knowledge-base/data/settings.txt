@@ -763,6 +763,13 @@ WW2_AI_YAMATO_ESCORTS = 3
 WW2_AI_YAMATO_ESCORT_RANGE = 6
 WW2_AI_YAMATO_ESCORT_SHIPS = IJN Hosho;IJN Oi
 
+# build 36: a computer player's battleships and carriers (light carriers too) outside a task force need WW2_AI_CAPITAL_ESCORTS destroyers or cruisers with them (0 = rule off). One or two of them without any wait in a protected port, attack from it only at WW2_AI_CAPITAL_SORTIE_ODDS percent odds or better when they can be back the same turn, and make for the nearest protected port when caught at sea. Free destroyers and cruisers within WW2_AI_CAPITAL_ESCORT_RANGE tiles sail to them. For WW2_AI_LONE_CAPITAL_TURNS turns at a time, each ship has a WW2_AI_LONE_CAPITAL_CHANCE percent chance to take the risk and sail alone.
+WW2_AI_CAPITAL_ESCORTS = 1
+WW2_AI_CAPITAL_ESCORT_RANGE = 25
+WW2_AI_LONE_CAPITAL_CHANCE = 20
+WW2_AI_LONE_CAPITAL_TURNS = 8
+WW2_AI_CAPITAL_SORTIE_ODDS = 60
+
 # build 27c (Tigran: Tokyo rendezvous): Yamato and these Home Waters ships join the Kido Butai in Tokyo as members when it forms (if within WW2_AI_KIDO_BUTAI_HOME_RANGE tiles of Tokyo). It leaves Tokyo for Saigon once they are there, or WW2_AI_KIDO_BUTAI_HOME_WAIT turns after WW2_AI_KIDO_BUTAI_RALLY_TURN; one not there by then stays home. Build 32: Yamato is repairing until WW2_AI_YAMATO_READY_TURN and joins in Truk instead. Japan's older battleships (Nagato, Mutsu, Ise, Hyuga, Fuso, Yamashiro), Kinu, Shoho, Zuiho, Taiyo and the other destroyers stay home.
 WW2_AI_KIDO_BUTAI_HOME_SHIPS = IJN Yamato;IJN Hosho;IJN Kitakami;IJN Oi;13 Kuchikukantai;27 Kuchikukantai
 WW2_AI_KIDO_BUTAI_HOME_RANGE = 12

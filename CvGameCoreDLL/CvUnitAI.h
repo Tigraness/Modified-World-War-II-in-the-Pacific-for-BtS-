@@ -319,6 +319,8 @@ protected:
 	bool AI_ww2EscortToStaging();	// WW2 build 21
 	int AI_ww2TaskForceUpdate();	// WW2 build 24: 0 not handled, 1 handled (go on), 2 handled (stop this group's loop)
 	int AI_ww2YamatoHold();			// WW2 build 27b: AI Japan's Yamato sails only with her escorts, to the Saigon rally (same return values)
+	int AI_ww2CapitalEscort(bool bAfterAttack);	// WW2 build 36: AI battleships and carriers seldom end a turn alone at sea (same return values)
+	bool AI_ww2CapitalAttack(int iMaxSteps, int iMinOdds, bool bMustReturn);	// WW2 build 36
 	int AI_ww2TaskForceShipMove(CvWW2TaskForce& kTF);	// WW2 build 24
 	bool AI_ww2TaskForceLand(CvWW2TaskForce& kTF);	// WW2 build 24
 	bool AI_ww2TaskForceAirMove(CvWW2TaskForce& kTF);	// WW2 build 24

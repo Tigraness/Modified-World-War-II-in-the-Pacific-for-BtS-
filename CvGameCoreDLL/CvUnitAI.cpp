@@ -505,6 +505,16 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): a lone battleship or carrier that has just attacked goes back to port
+	if (isMadeAttack())
+	{
+		int iEscort = AI_ww2CapitalEscort(true);
+		if (iEscort != 0)
+		{
+			return (iEscort == 2);
+		}
+	}
+
 	if (AI_afterAttack())
 	{
 		return false;
@@ -668,6 +678,16 @@ bool CvUnitAI::AI_update()
 			}
 			AI_ww2RaiderMove();
 			return false;
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 36): battleships and carriers outside a task force wait in port for an
+		// escort, make short sorties, and seldom end a turn alone at sea; free destroyers and cruisers go to them.
+		{
+			int iEscort = AI_ww2CapitalEscort(false);
+			if (iEscort != 0)
+			{
+				return (iEscort == 2);
+			}
 		}
 
 		switch (AI_getUnitAIType())

@@ -34,6 +34,7 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "FProfiler.h"
 #include "FVariableSystem.h"
+#include "FAStarNode.h"
 
 enum WW2ShipClass
 {
@@ -4230,6 +4231,382 @@ int CvUnitAI::AI_ww2YamatoHold()
 	}
 	getGroup()->pushMission(MISSION_SKIP);
 	return 1;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 36 (Tigran: the AI "is often sailing BBs and CVs solo, and they become easy prey"; "sometimes it is historical to
+// take risks, just reduce these cases"; "its ok to leave the port solo attack and go back to protected port. staying alone
+// in open sea is bad most of the time"). The normal sea orders never asked whether a battleship or carrier had a destroyer
+// or cruiser with it, and counted a battleship as a carrier's escort. Now one or two of them without an escort, in no task
+// force, wait in a protected port, sortie only when they can be back the same turn, and make for port when caught at sea.
+// WW2_AI_LONE_CAPITAL_CHANCE percent of the time a ship takes its usual orders all the same.
+// Cost: a few integer checks per ship; at most 3 paths for a lone ship at sea and 1 for a free destroyer or cruiser.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// one or two battleships or carriers short of escorts, with no transports, and no other rule in charge of them?
+static bool ww2CapitalsAlone(const CvPlayerAI& kPlayer, const CvSelectionGroup* pGroup)
+{
+	int iCapitals = 0;
+	int iEscorts = 0;
+	bool bGathering = (kPlayer.AI_ww2KidoButaiState() == 0); // the Kido Butai's ships go home to Tokyo to form it
+	CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pLoop == NULL || pLoop->getDomainType() != DOMAIN_SEA)
+		{
+			continue;
+		}
+		int iClass = ww2ShipClass(pLoop);
+		if (iClass == WW2SHIP_TRANSPORT || pLoop->isCargo() || kPlayer.AI_ww2TaskForceIndex(pLoop) >= 0 || ww2IsYamato(pLoop))
+		{
+			return false;
+		}
+		if (iClass == WW2SHIP_CARRIER || iClass == WW2SHIP_BATTLESHIP)
+		{
+			if ((bGathering && ww2IsKidoButaiShip(pLoop)) || ww2IsDoolittleShip(pLoop))
+			{
+				return false;
+			}
+			iCapitals++;
+		}
+		else if (iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_DESTROYER)
+		{
+			iEscorts++;
+		}
+	}
+	return iCapitals > 0 && iCapitals < 3 && iEscorts < GC.getDefineINT("WW2_AI_CAPITAL_ESCORTS"); // three together are a fleet
+}
+
+// a destroyer or cruiser with no other duty, fit to escort
+static bool ww2IsFreeEscort(const CvPlayerAI& kPlayer, const CvUnit* pUnit)
+{
+	int iClass = ww2ShipClass(pUnit);
+	if ((iClass != WW2SHIP_DESTROYER && iClass != WW2SHIP_CRUISER) || pUnit->getOwnerINLINE() != kPlayer.getID() || pUnit->isCargo()
+		|| pUnit->hasCargo() || pUnit->getGroup()->getNumUnits() > 1 || pUnit->getDamage() * 2 > pUnit->maxHitPoints())
+	{
+		return false;
+	}
+	UnitAITypes eAI = pUnit->AI_getUnitAIType();
+	return (eAI == UNITAI_ATTACK_SEA || eAI == UNITAI_RESERVE_SEA || eAI == UNITAI_ESCORT_SEA)
+		&& kPlayer.AI_ww2TaskForceIndex(pUnit) < 0 && !ww2IsYamatoEscort(kPlayer, pUnit)
+		&& !(kPlayer.AI_ww2KidoButaiState() == 0 && ww2IsKidoButaiShip(pUnit));
+}
+
+static int ww2LandDefenders(const CvPlot* pPlot)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoop != NULL && pLoop->getDomainType() == DOMAIN_LAND && pLoop->canDefend())
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// our ships on this tile make it a fleet: a destroyer or cruiser, or three battleships or carriers
+static bool ww2IsFleetTile(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	int iCapitals = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoop == NULL || pLoop->getOwnerINLINE() != ePlayer)
+		{
+			continue;
+		}
+		int iClass = ww2ShipClass(pLoop);
+		if (iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_DESTROYER)
+		{
+			return true;
+		}
+		if (iClass == WW2SHIP_CARRIER || iClass == WW2SHIP_BATTLESHIP)
+		{
+			iCapitals++;
+		}
+	}
+	return iCapitals >= 3;
+}
+
+static void ww2CapitalLog(const CvUnit* pUnit, const char* szText, const CvPlot* pTo)
+{
+	CvString szLine;
+	szLine.Format("Turn %d: %S's %S at (%d,%d) %s (%d,%d)\n", GC.getGameINLINE().getGameTurn(),
+		GET_PLAYER(pUnit->getOwnerINLINE()).getCivilizationShortDescription(), pUnit->getName().GetCString(),
+		pUnit->getX_INLINE(), pUnit->getY_INLINE(), szText, pTo->getX_INLINE(), pTo->getY_INLINE());
+	gDLL->logMsg("WW2_CapitalShips.log", szLine);
+}
+
+// attacks the enemy ships at sea with the best odds, at most iMaxSteps tiles away and this turn; bMustReturn: only if
+// the moves left after it are enough for the way back
+bool CvUnitAI::AI_ww2CapitalAttack(int iMaxSteps, int iMinOdds, bool bMustReturn)
+{
+	if (isMadeAttack() || !canAttack())
+	{
+		return false;
+	}
+	int iMoves = MAX_INT;
+	CLLNode<IDInfo>* pNode = getGroup()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoop = ::getUnit(pNode->m_data);
+		pNode = getGroup()->nextUnitNode(pNode);
+		iMoves = std::min(iMoves, pLoop->movesLeft());
+	}
+	int iRange = std::min(iMaxSteps, iMoves / (GC.getMOVE_DENOMINATOR() * (bMustReturn ? 2 : 1)));
+	CvPlot* pBest = NULL;
+	int iBestOdds = iMinOdds - 1;
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isWater() || atPlot(pLoopPlot) || !AI_plotValid(pLoopPlot) || !pLoopPlot->isVisibleEnemyUnit(this))
+			{
+				continue;
+			}
+			int iOdds = getGroup()->AI_attackOdds(pLoopPlot, true);
+			int iPathTurns;
+			if (iOdds <= iBestOdds || !generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > 1)
+			{
+				continue;
+			}
+			int iLeft = getPathLastNode()->m_iData1;
+			if (bMustReturn && iLeft < iMoves - iLeft)
+			{
+				continue;
+			}
+			iBestOdds = iOdds;
+			pBest = pLoopPlot;
+		}
+	}
+	if (pBest == NULL)
+	{
+		return false;
+	}
+	ww2CapitalLog(this, bMustReturn ? "sorties from port against" : "attacks next to it", pBest);
+	getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE());
+	return true;
+}
+
+// 0 not concerned (usual orders), 1 done, 2 group changed
+int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
+{
+	int iWanted = GC.getDefineINT("WW2_AI_CAPITAL_ESCORTS"); // 0 = off
+	if (iWanted <= 0 || isHuman() || isBarbarian() || getDomainType() != DOMAIN_SEA || isCargo())
+	{
+		return 0;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iLoop;
+
+	if (!ww2CapitalsAlone(kOwner, getGroup()))
+	{
+		// a free destroyer or cruiser: is a battleship or carrier waiting in port for one?
+		if (bAfterAttack || !ww2IsFreeEscort(kOwner, this) || kOwner.AI_getPlotDanger(plot(), 1, false) > 0)
+		{
+			return 0;
+		}
+		int iSea = ww2SeaArea(plot());
+		int iBest = ww2Define("WW2_AI_CAPITAL_ESCORT_RANGE", 25) + 1;
+		CvUnit* pBest = NULL;
+		for (CvUnit* pLoop = kOwner.firstUnit(&iLoop); pLoop != NULL; pLoop = kOwner.nextUnit(&iLoop))
+		{
+			if (pLoop->getDomainType() != DOMAIN_SEA || pLoop->getGroup()->getHeadUnit() != pLoop)
+			{
+				continue;
+			}
+			int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pLoop->getX_INLINE(), pLoop->getY_INLINE());
+			if (iDistance >= iBest || pLoop->getDamage() * 100 > pLoop->maxHitPoints() * 30 || !pLoop->plot()->isCity()
+				|| ww2SeaArea(pLoop->plot()) != iSea || !ww2CapitalsAlone(kOwner, pLoop->getGroup())
+				|| kOwner.AI_unitTargetMissionAIs(pLoop, MISSIONAI_GROUP, getGroup()) >= iWanted)
+			{
+				continue;
+			}
+			iBest = iDistance;
+			pBest = pLoop;
+		}
+		if (pBest == NULL)
+		{
+			return 0;
+		}
+		if (atPlot(pBest->plot()))
+		{
+			ww2CapitalLog(this, "joins as escort the ship at", pBest->plot());
+			joinGroup(pBest->getGroup());
+			return 2;
+		}
+		if (!generatePath(pBest->plot(), 0, true))
+		{
+			return 0;
+		}
+		ww2CapitalLog(this, "sails to escort the ship at", pBest->plot());
+		getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBest->getOwnerINLINE(), pBest->getID(), 0, false, false, MISSIONAI_GROUP, NULL, pBest);
+		return 1;
+	}
+
+	// the last act: only Japan's big ships still keep it from surrendering, so America's free ships hunt them as before
+	if (ww2OnlyShipsLeft(kOwner))
+	{
+		return 0;
+	}
+
+	bool bInPort = plot()->isCity() && plot()->isFriendlyCity(*this, false);
+	bool bBattleship = (ww2ShipClass(this) == WW2SHIP_BATTLESHIP);
+	bool bHit = getDamage() * 100 > maxHitPoints() * 30;
+
+	// next to the enemy with our fleet on this tile: the ships of one stack attack one after another
+	if (!bAfterAttack && ww2IsFleetTile(plot(), getOwnerINLINE()))
+	{
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pAdjacent = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+			if (pAdjacent != NULL && pAdjacent->isWater() && pAdjacent->isVisibleEnemyUnit(this))
+			{
+				return 0;
+			}
+		}
+	}
+
+	// a free destroyer or cruiser on this tile comes along (a damaged ship in port repairs first)
+	if (!bInPort || !bHit)
+	{
+		CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+		while (pNode != NULL)
+		{
+			CvUnit* pLoop = ::getUnit(pNode->m_data);
+			pNode = plot()->nextUnitNode(pNode);
+			if (pLoop != NULL && pLoop->getGroup() != getGroup() && ww2IsFreeEscort(kOwner, pLoop))
+			{
+				ww2CapitalLog(pLoop, "joins as escort the ship at", plot());
+				pLoop->joinGroup(getGroup());
+				return 2;
+			}
+		}
+	}
+
+	// now and then it takes the risk and gets its usual orders. No dice here: the answer must stay the same for some turns,
+	// or a ship that sailed would be called home the next turn. It comes from the ship's saved birthmark and the date.
+	if (!bAfterAttack && !bHit)
+	{
+		int iPeriod = ww2Define("WW2_AI_LONE_CAPITAL_TURNS", 8);
+		unsigned int uiRoll = (unsigned int)AI_getBirthmark() * 7919u + (unsigned int)getID() * 104729u
+			+ (unsigned int)((GC.getGameINLINE().getGameTurn() + getID() % iPeriod) / iPeriod) * 1299709u;
+		uiRoll ^= uiRoll >> 15;
+		uiRoll *= 2246822519u;
+		uiRoll ^= uiRoll >> 13;
+		if ((int)(uiRoll % 100) < GC.getDefineINT("WW2_AI_LONE_CAPITAL_CHANCE"))
+		{
+			return 0;
+		}
+	}
+
+	if (bInPort)
+	{
+		if (bBattleship && !isMadeAttack() && AI_RbombardNaval())
+		{
+			return 1;
+		}
+		if (!bHit && AI_ww2CapitalAttack(MAX_INT, ww2Define("WW2_AI_CAPITAL_SORTIE_ODDS", 60), true))
+		{
+			return 1;
+		}
+		if (ww2LandDefenders(plot()) < 2 && kOwner.AI_getPlotDanger(plot(), 2, false) > 0)
+		{
+			return 0; // the port may fall: the usual orders take it out
+		}
+		getGroup()->pushMission((bHit && getGroup()->canStartMission(MISSION_HEAL, -1, -1)) ? MISSION_HEAL : MISSION_SKIP);
+		return 1;
+	}
+
+	// at sea
+	if (bBattleship && !bHit && AI_ww2CapitalAttack(1, 70, false))
+	{
+		return 1;
+	}
+	int iSea = ww2SeaArea(plot());
+	std::vector<std::pair<int, int> > aPorts; // distance, map index
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iP);
+		if (!kLoop.isAlive() || atWar(kLoop.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		for (CvCity* pCity = kLoop.firstCity(&iLoop); pCity != NULL; pCity = kLoop.nextCity(&iLoop))
+		{
+			if (pCity->plot()->isFriendlyCity(*this, false) && ww2CityOnWater(pCity, iSea))
+			{
+				aPorts.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()),
+					GC.getMapINLINE().plotNumINLINE(pCity->getX_INLINE(), pCity->getY_INLINE())));
+			}
+		}
+	}
+	std::sort(aPorts.begin(), aPorts.end());
+	CvPlot* pHome = NULL;
+	int iHomeTurns = MAX_INT;
+	int iPaths = 0;
+	for (size_t k = 0; k < aPorts.size() && iPaths < 3 && iHomeTurns > 1; k++)
+	{
+		CvPlot* pPort = GC.getMapINLINE().plotByIndexINLINE(aPorts[k].second);
+		int iDefenders = ww2LandDefenders(pPort);
+		if (iDefenders <= 0 || (iDefenders < 2 && kOwner.AI_getPlotDanger(pPort, 2, false) > 0))
+		{
+			continue;
+		}
+		iPaths++;
+		int iPathTurns;
+		if (generatePath(pPort, 0, true, &iPathTurns) && iPathTurns < iHomeTurns)
+		{
+			iHomeTurns = iPathTurns;
+			pHome = pPort;
+		}
+	}
+	if (iHomeTurns > 1)
+	{
+		// no port this turn: spend the night with a fleet of ours, if one is near enough
+		if (ww2IsFleetTile(plot(), getOwnerINLINE()))
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return 1;
+		}
+		int iRange = movesLeft() / GC.getMOVE_DENOMINATOR();
+		int iTries = 0;
+		for (int iDX = -iRange; iDX <= iRange && iTries < 2; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange && iTries < 2; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				int iPathTurns;
+				if (pLoopPlot == NULL || !pLoopPlot->isWater() || atPlot(pLoopPlot) || !ww2IsFleetTile(pLoopPlot, getOwnerINLINE()))
+				{
+					continue;
+				}
+				iTries++;
+				if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns <= 1)
+				{
+					ww2CapitalLog(this, "alone at sea, to our fleet at", pLoopPlot);
+					getGroup()->pushMission(MISSION_MOVE_TO, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+					return 1;
+				}
+			}
+		}
+	}
+	if (pHome != NULL)
+	{
+		ww2CapitalLog(this, "alone at sea, to port at", pHome);
+		getGroup()->pushMission(MISSION_MOVE_TO, pHome->getX_INLINE(), pHome->getY_INLINE());
+		return 1;
+	}
+	return 0; // no port it can reach: the usual orders
 }
 
 static void ww2KidoButaiStart(CvPlayerAI& kPlayer)
