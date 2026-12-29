@@ -56,7 +56,8 @@ static int ww2Define(const char* szName, int iDefault)
 	return (iValue > 0) ? iValue : iDefault;
 }
 
-// build 31: a listed Japanese city, seen by an enemy of Japan, while Japan owns too many victory cities to surrender (build 36)
+// build 31: a listed city of Japan or a vassal, seen by an enemy of Japan, while they own too many victory cities for a
+// surrender (build 36)
 static bool ww2IsSurrenderTarget(const CvPlayer& kPlayer, const CvCity* pCity)
 {
 	static int iJapanCiv = -2;
@@ -64,20 +65,20 @@ static bool ww2IsSurrenderTarget(const CvPlayer& kPlayer, const CvCity* pCity)
 	{
 		iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
 	}
-	return iJapanCiv >= 0 && kPlayer.getCivilizationType() != iJapanCiv
-		&& GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() == iJapanCiv && pCity->isWW2SurrenderTarget();
+	return iJapanCiv >= 0 && kPlayer.getCivilizationType() != iJapanCiv && pCity->isWW2SurrenderTarget();
 }
 
 static bool ww2IsBigShip(const CvUnit* pUnit);
 
-// build 31: true for AI America from turn WW2_AI_CAPITAL_STRIKE_TURN when Japan owns few enough victory cities to surrender and only its
+// build 31: true for AI America from turn WW2_AI_CAPITAL_STRIKE_TURN when Japan and its vassals own few enough victory cities and only its
 // carriers and battleships still keep it from surrendering. In game 13 that was so on turn 120: 16 of them were afloat, 7 US
 // warships hunted ("too weak"), and about 29 sailed with two task forces against cities the surrender does not need.
 static bool ww2OnlyShipsLeft(const CvPlayerAI& kPlayer)
 {
 	int iFirstTurn = GC.getDefineINT("WW2_AI_CAPITAL_STRIKE_TURN");
 	if (!kPlayer.AI_isWW2America() || kPlayer.isHuman() || iFirstTurn <= 0 || GC.getDefineINT("WW2_AI_HUNT_TURNS") <= 0
-		|| GC.getGameINLINE().getGameTurn() < iFirstTurn)
+		|| GC.getGameINLINE().getGameTurn() < iFirstTurn
+		|| CvCity::getWW2JapanVictoryCities() > GC.getDefineINT("WW2_AI_SURRENDER_MAX_CITIES"))
 	{
 		return false;
 	}
@@ -91,13 +92,6 @@ static bool ww2OnlyShipsLeft(const CvPlayerAI& kPlayer)
 			continue;
 		}
 		int iLoop;
-		for (CvCity* pCity = kEnemy.firstCity(&iLoop); pCity != NULL; pCity = kEnemy.nextCity(&iLoop))
-		{
-			if (ww2IsSurrenderTarget(kPlayer, pCity))
-			{
-				return false;
-			}
-		}
 		for (CvUnit* pUnit = kEnemy.firstUnit(&iLoop); pUnit != NULL; pUnit = kEnemy.nextUnit(&iLoop))
 		{
 			if (!pUnit->isDead() && ww2IsBigShip(pUnit))
@@ -2005,7 +1999,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			{
 				iScore += 300;
 			}
-			// build 31: Japan does not surrender while it owns too many victory cities, so the Allies go there before Shanghai,
+			// build 31: Japan does not surrender while it and its vassals own too many victory cities, so the Allies go there before Shanghai,
 			// Formosa or Tokyo (21 Dec 2026 full game: Saipan was left alone from turn 77 to 139)
 			if (ww2IsSurrenderTarget(kPlayer, pCity))
 			{

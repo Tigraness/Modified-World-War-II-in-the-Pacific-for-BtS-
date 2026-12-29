@@ -9,10 +9,10 @@
 ## China out, break Britain in Asia, beat the US fleet, then make the war too costly for Washington before American
 ## shipyards bury Japan. EVENTTRIGGER_AMERICA_SUES_FOR_PEACE is offered to America (player 1), once a game, at its turn,
 ## while every line of peaceChecks passes:
-##   turn 70 (Early December 1943, two years of war) or earlier; nobody has won; America has not refused before; the Allies hold 3 or
-##   fewer of the 20 victory cities, whichever they are (build 36; Tigran, 28 Dec 2026: "3 or less by Allies (any civ except Japan
-##   and vassals)"): every nation counts but Japan, Siam and Vichy France while it is Japan's vassal. Builds 34 and 35 asked for
-##   17 named cities, so America fought on without San Francisco, Sydney and Pearl Harbor if two others held; America has 5 or
+##   turn 70 (Early December 1943, two years of war) or earlier; nobody has won; America has not refused before; Japan and its
+##   vassals own 17 or more of the 20 victory cities, whichever they are (build 36; Tigran, 28 Dec 2026: "Japan and vassals own
+##   17 or more"). Builds 34 and 35 asked for 17 named cities, so America fought on without San Francisco, Sydney and Pearl
+##   Harbor if two others held; America has 5 or
 ##   fewer carriers and battleships (the surrender's own fleet check, same classes and limit; light carriers and Naval Air
 ##   Stations do not count); America cannot build the bomb yet (Tigran, 26 Dec 2026: "no American nukes (project is not
 ##   yet available to build). She would not surrender with them"): its team has neither Atomic Bomb Design nor the
@@ -38,7 +38,6 @@
 from CvPythonExtensions import *
 import CvUtil
 import WW2Surrender # getTag, setTag, makePeaceAll, tellAll, COUP_ANARCHY_TURNS: the same rules as Japan's
-import WW2Vichy # Japan's side
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -55,7 +54,7 @@ TAG_PEACE = "<WW2_US_SUED_FOR_PEACE=" # the turn America accepted
 TAG_MAC_LOST = "<WW2_MAC_LOST=" # the DLL's mark that MacArthur is dead (CvGameCoreUtils ww2MacArthurLost)
 
 PEACE_TURN = 70 # Early December 1943, two years after Pearl Harbor (T22); Tigran chose it on 26 Dec 2026 ("Turn 70"; was 60)
-PEACE_MAX_CITIES = 3 # victory cities (WW2Surrender.VICTORY_CITIES) all nations outside Japan's side may still hold together
+PEACE_MIN_CITIES = 17 # victory cities Japan and its vassals must own together (WW2Surrender.japanVictoryCities)
 # Tigran, 26 Dec 2026: "Make mirror condition about American BB and fleet CV count": the surrender's own classes and limit
 PEACE_SHIP_CLASSES = WW2Surrender.SURRENDER_SHIP_CLASSES # fleet carriers and battleships
 PEACE_NOT_SHIPS = WW2Surrender.SURRENDER_NOT_SHIPS # Naval Air Stations
@@ -134,12 +133,8 @@ def peaceChecks(bStopAtFail):
 	lChecks.append(("America is alive", bUS, str(bUS)))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
-	tJapaneseSide = WW2Vichy.japaneseSide()
-	lHeld = []
-	for (szCity, iOwner) in WW2Surrender.victoryCityOwners():
-		if iOwner >= 0 and not iOwner in tJapaneseSide and not gc.getPlayer(iOwner).isBarbarian():
-			lHeld.append(szCity)
-	lChecks.append(("The Allies hold %d or fewer victory cities" % PEACE_MAX_CITIES, len(lHeld) <= PEACE_MAX_CITIES, "%d: %s" % (len(lHeld), ", ".join(lHeld))))
+	lHeld = WW2Surrender.japanVictoryCities()
+	lChecks.append(("Japan and its vassals own %d or more victory cities" % PEACE_MIN_CITIES, len(lHeld) >= PEACE_MIN_CITIES, "%d: %s" % (len(lHeld), ", ".join(lHeld))))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
 	(bBomb, szBomb) = bombBlocked()

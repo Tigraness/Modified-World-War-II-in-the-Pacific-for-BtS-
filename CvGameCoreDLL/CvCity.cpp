@@ -14344,26 +14344,41 @@ bool CvCity::isWW2SurrenderCity() const
 	return isWW2CityInList(this, aiCities);
 }
 
-// Build 36 (Tigran, 28 Dec 2026: "ANY 6 or less VCs owned by Japan"): a listed city Japan (player 0) holds while it still
-// owns too many victory cities to surrender. The list leaves out only 6 of the 20, so while Japan owns more than 6 there is
-// always a listed one to take; at 6 or fewer none is needed any more. 20 plot lookups, only for a listed Japanese city.
-bool CvCity::isWW2SurrenderTarget() const
+// Build 36 (Tigran, 28 Dec 2026: "Japan with vassals owns 6 or less"): the player is Japan (player 0) or its vassal now.
+static bool ww2IsJapanOrVassal(PlayerTypes ePlayer)
 {
-	if (getOwnerINLINE() != (PlayerTypes)0 || !isWW2SurrenderCity())
+	if (ePlayer == NO_PLAYER)
 	{
 		return false;
 	}
+	TeamTypes eJapan = GET_PLAYER((PlayerTypes)0).getTeam();
+	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+	return (eTeam == eJapan || GET_TEAM(eTeam).isVassal(eJapan));
+}
+
+// Build 36: how many of the 20 victory cities Japan and its vassals own (japanVictoryCities in WW2Surrender.py). 20 plot lookups.
+int CvCity::getWW2JapanVictoryCities()
+{
 	const std::vector<int>& aiObjectives = ww2ObjectiveList();
 	int iHeld = 0;
 	for (uint i = 0; i < aiObjectives.size(); ++i)
 	{
 		CvPlot* pPlot = GC.getMapINLINE().plotINLINE(aiObjectives[i] / 1000, aiObjectives[i] % 1000);
-		if (pPlot != NULL && pPlot->isCity() && pPlot->getOwnerINLINE() == (PlayerTypes)0)
+		if (pPlot != NULL && pPlot->isCity() && ww2IsJapanOrVassal(pPlot->getOwnerINLINE()))
 		{
 			iHeld++;
 		}
 	}
-	return iHeld > GC.getDefineINT("WW2_AI_SURRENDER_MAX_CITIES");
+	return iHeld;
+}
+
+// Build 36: a listed city of Japan or a vassal while together they still own too many victory cities for Japan to surrender.
+// The list leaves out only 6 of the 20, so while they own more than 6 there is always a listed one to take; at 6 or fewer
+// none is needed any more.
+bool CvCity::isWW2SurrenderTarget() const
+{
+	return isWW2SurrenderCity() && ww2IsJapanOrVassal(getOwnerINLINE())
+		&& getWW2JapanVictoryCities() > GC.getDefineINT("WW2_AI_SURRENDER_MAX_CITIES");
 }
 
 // Build 27: a quest city inside its quest window. WW2_AI_QUEST_OBJECTIVES is "x,y,first turn,last turn;..."

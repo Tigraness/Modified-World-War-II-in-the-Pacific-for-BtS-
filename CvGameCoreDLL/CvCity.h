@@ -910,7 +910,8 @@ public:
 	bool hasWW2PowBarracks() const;
 	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
 	bool isWW2SurrenderCity() const; // build 31: a city the AI Allies take first to make Japan surrender (WW2_AI_SURRENDER_CITIES)
-	bool isWW2SurrenderTarget() const; // build 36: the same, held by Japan while it owns too many victory cities to surrender
+	bool isWW2SurrenderTarget() const; // build 36: the same, held by Japan or a vassal while they own too many victory cities for a surrender
+	static int getWW2JapanVictoryCities(); // build 36: victory cities of Japan and its vassals
 	bool isWW2QuestObjective() const; // build 27: a quest city inside its quest window (WW2_AI_QUEST_OBJECTIVES)
 	bool isWW2InvasionObjective(PlayerTypes eAttacker) const; // build 18: a victory city, or one of Japan's oil cities when eAttacker is Japan
 	int getWW2TargetTier(PlayerTypes eAttacker) const; // build 35: 2 a victory city, 1 a city on eAttacker's target list, 0 any other

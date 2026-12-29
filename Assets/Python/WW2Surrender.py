@@ -114,9 +114,10 @@ def countAtomicBombs():
 ##     import WW2Surrender as S; S.why()
 
 SURRENDER_TURN = 110
-# Build 36 (Tigran, 28 Dec 2026: "ANY 6 or less VCs owned by Japan or 3 or less by Allies (any civ except Japan and vassals)"):
-# it no longer matters which victory cities. Only cities Japan itself owns count here, not those of Siam or Vichy France. Builds
-# 34 and 35 asked for 14 named cities, so one Japanese outpost could keep a beaten Japan in the war.
+# Build 36 (Tigran, 28 Dec 2026: "Japan with vassals owns 6 or less, Japan and vassals own 17 or more"): it no longer matters
+# which victory cities. Those of Japan and of its vassals of the moment count together ("their are doing the bidding of their
+# Master"), one number for this surrender (6 or fewer) and for America's peace (17 or more, WW2Peace.py). Builds 34 and 35
+# asked for 14 named cities, so one Japanese outpost could keep a beaten Japan in the war.
 # SURRENDER_MAX_CITIES has a copy for the AI in GlobalDefinesAlt.xml, WW2_AI_SURRENDER_MAX_CITIES: keep the two the same
 SURRENDER_MAX_CITIES = 6
 # the 20 victory cities, the same as tObjectivesList in CvWWIIEventManager.py; WW2Peace counts them too
@@ -165,16 +166,17 @@ def sovietBlow():
 				(pCity, iIter) = gc.getPlayer(iPlayer).nextCity(iIter, False)
 	return (False, "none yet")
 
-def victoryCityOwners():
-	'[(name, owner)] of the 20 victory cities; the owner is -1 if there is no city'
-	lOwners = []
+def japanVictoryCities():
+	'The names of the victory cities that Japan and its vassals own now'
+	iJapanTeam = gc.getPlayer(JAPAN).getTeam()
+	lHeld = []
 	for (iX, iY, szCity) in VICTORY_CITIES:
 		pPlot = gc.getMap().plot(iX, iY)
-		iOwner = -1
 		if pPlot.isCity():
-			iOwner = pPlot.getPlotCity().getOwner()
-		lOwners.append((szCity, iOwner))
-	return lOwners
+			iTeam = gc.getPlayer(pPlot.getPlotCity().getOwner()).getTeam()
+			if iTeam == iJapanTeam or gc.getTeam(iTeam).isVassal(iJapanTeam):
+				lHeld.append(szCity)
+	return lHeld
 
 def surrenderChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for the Japanese Surrender event; with bStopAtFail it stops at the first
@@ -202,11 +204,8 @@ def surrenderChecks(bStopAtFail):
 	lChecks.append(("No earlier refusal", not bRegime, szRegime))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
-	lHeld = []
-	for (szCity, iOwner) in victoryCityOwners():
-		if iOwner == JAPAN:
-			lHeld.append(szCity)
-	lChecks.append(("Japan owns %d or fewer victory cities" % SURRENDER_MAX_CITIES, len(lHeld) <= SURRENDER_MAX_CITIES, "%d: %s" % (len(lHeld), ", ".join(lHeld))))
+	lHeld = japanVictoryCities()
+	lChecks.append(("Japan and its vassals own %d or fewer victory cities" % SURRENDER_MAX_CITIES, len(lHeld) <= SURRENDER_MAX_CITIES, "%d: %s" % (len(lHeld), ", ".join(lHeld))))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
 	iShips = len(bigShips())
