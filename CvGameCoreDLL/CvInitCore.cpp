@@ -1946,6 +1946,14 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 	pStream->Read(MAX_PLAYERS, m_abWhiteFlag);
 	pStream->ReadString(MAX_PLAYERS, m_aszFlagDecal);
+	// WWII Pacific+ (Tigranes, build 36): build 35 saved Free France's tricolour with the wrong flag mode, which draws it black
+	for (int iFlag = 0; iFlag < MAX_PLAYERS; iFlag++)
+	{
+		if (m_aszFlagDecal[iFlag] == CvWString(L"Art/Interface/TeamColor/FlagDECAL_FreeFrance.dds"))
+		{
+			m_abWhiteFlag[iFlag] = true;
+		}
+	}
 
 	pStream->Read(MAX_PLAYERS, (int*)m_aeCiv);
 	pStream->Read(MAX_PLAYERS, (int*)m_aeLeader);

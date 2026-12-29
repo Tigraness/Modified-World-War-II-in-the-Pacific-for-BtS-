@@ -10670,7 +10670,9 @@ void CvPlayer::ww2SetFlagDecal(CvWString szFlagDecal)
 		return;
 	}
 	GC.getInitCore().setFlagDecal(getID(), szFlagDecal);
-	GC.getInitCore().setWhiteFlag(getID(), false);
+	// Build 36: true, as every nation has in the scenario file: "white flag" means the picture is shown as it is. With false the
+	// game blends the picture over the nation's colour by its transparency, and our flag pictures have none: the flag was black.
+	GC.getInitCore().setWhiteFlag(getID(), true);
 	gDLL->getInterfaceIFace()->setDirty(Flag_DIRTY_BIT, true);
 	gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
 }
