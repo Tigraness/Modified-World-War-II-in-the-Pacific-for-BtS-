@@ -382,6 +382,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): a plane scouts Myitkyina for the joint attack
+	if (AI_ww2ScoutBurmaTown())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 36): Allied fighters fly to Nationalist China's capital and guard it
 	if (AI_ww2KMTCapitalFighters())
 	{

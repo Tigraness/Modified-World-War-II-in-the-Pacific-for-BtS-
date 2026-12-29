@@ -10522,16 +10522,91 @@ static int ww2JointPartner(PlayerTypes ePartner, const CvPlot* pTarget, int& iSt
 	return WW2PARTNER_READY;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): the garrison of Myitkyina as the two armies of the joint attack know it. Each
+// used to go by its own knowledge: on turn 73 of a build 36 game China and the Commonwealth both set out against a guess of
+// 12000 and met 35153. Now what one of them sees or remembers, the other knows too. bSeen false: nobody has seen it, and
+// the guess counts double, because Tokyo keeps up to 12 units there.
+static int ww2JointKnownStrength(const CvPlot* pTarget, bool& bSeen)
+{
+	int iKnown = 0;
+	int iMet = 0;
+	for (int iI = 2; iI <= 3; iI++)
+	{
+		const CvPlayerAI& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (kLoop.isAlive())
+		{
+			iKnown = std::max(iKnown, ww2DefenderStrength(pTarget, kLoop.getTeam()));
+			iMet = std::max(iMet, kLoop.AI_ww2MetStrength(ww2PlotIndex(pTarget)));
+		}
+	}
+	if (iKnown <= 0)
+	{
+		iKnown = iMet;
+	}
+	bSeen = (iKnown > 0);
+	return bSeen ? iKnown : 2 * ww2Define("WW2_AI_LAND_UNSEEN_STRENGTH", 12000);
+}
+
+// neither army sets out against a garrison nobody has seen, until WW2_AI_CHINA_BURMA_WAIT_UNTIL: then the guess has to do
+static bool ww2JointMayMarch(bool bSeen)
+{
+	return bSeen || GC.getGameINLINE().getGameTurn() > ww2FrontDefine(3, "WAIT_UNTIL", 80);
+}
+
 // build 32: are both armies together strong enough? By the Commonwealth's own bar and what it knows of the garrison, for
 // both nations, so that one never sets out on a sum the other does not accept.
 static bool ww2JointStrongEnough(int iBothStrength, const CvPlot* pTarget)
 {
-	int iKnown = GET_PLAYER((PlayerTypes)2).AI_ww2KnownStrength(pTarget);
-	if (iKnown <= 0)
+	bool bSeen = false;
+	int iKnown = ww2JointKnownStrength(pTarget, bSeen);
+	return ww2JointMayMarch(bSeen) && iBothStrength * 100 >= iKnown * ww2FrontDefine(0, "RATIO", 130);
+}
+
+// WWII in the Pacific+ (Tigranes, build 36): one plane a turn scouts Myitkyina for the joint attack, from the turns before the
+// march until the quest ends, as long as neither army sees the town. What it sees is noted for both. The first plane of
+// computer America, the Commonwealth or China in range that is healthy and can still move flies. Cost: integer checks.
+bool CvUnitAI::AI_ww2ScoutBurmaTown()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iPlayer = getOwnerINLINE();
+	if (getDomainType() != DOMAIN_AIR || iPlayer < 1 || iPlayer > 3 || isHuman() || isCargo() || hasMoved() || !canMove() || getDamage() >= 40
+		|| iTurn < ww2FrontDefine(0, "NORTH_FIRST", 70) - 5 || iTurn > ww2FrontDefine(3, "LAST_TURN", 86)
+		|| ww2Define("WW2_AI_BURMA_SCOUT", 1) <= 0)
 	{
-		iKnown = ww2Define("WW2_AI_LAND_UNSEEN_STRENGTH", 12000);
+		return false;
 	}
-	return iBothStrength * 100 >= iKnown * ww2FrontDefine(0, "RATIO", 130);
+	CvPlot* pTown = ww2FrontPlot(3, 0);
+	if (pTown == NULL || pTown->getPlotCity() == NULL || !atWar(getTeam(), pTown->getTeam()) || !canReconAt(plot(), pTown->getX_INLINE(), pTown->getY_INLINE()))
+	{
+		return false;
+	}
+	for (int iI = 1; iI <= 3; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && pTown->isVisible(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
+		{
+			return false;
+		}
+	}
+	TeamTypes eTeam = getTeam();
+	CvWString szName = getName();
+	int iX = getX_INLINE();
+	int iY = getY_INLINE();
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	getGroup()->pushMission(MISSION_RECON, pTown->getX_INLINE(), pTown->getY_INLINE());
+	// the plane may be lost on the way: only local values from here on
+	int iSeen = ww2DefenderStrength(pTown, eTeam);
+	if (iSeen > 0)
+	{
+		GET_PLAYER((PlayerTypes)2).AI_ww2SetMetStrength(ww2PlotIndex(pTown), iSeen);
+		GET_PLAYER((PlayerTypes)3).AI_ww2SetMetStrength(ww2PlotIndex(pTown), iSeen);
+	}
+	CvString szLine;
+	szLine.Format("turn %d: %S from (%d,%d) scouts %s: garrison strength %d\n", iTurn, szName.GetCString(), iX, iY, ww2CityText(pTown).GetCString(), iSeen);
+	gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	return true;
 }
 
 bool CvUnitAI::AI_ww2LandCampaignMove()
@@ -10883,6 +10958,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	}
 	if (bJoint)
 	{
+		iKnown = ww2JointKnownStrength(pTarget, bSeen);
 		iPartner = ww2JointPartner(bChina ? (PlayerTypes)2 : (PlayerTypes)3, pTarget, iPartnerStrength, iPartnerTurns);
 	}
 	bool bWait = false; // for the other army
@@ -10892,7 +10968,9 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 		int iGunsNeeded = bChina ? ww2FrontDefine(iFront, "GUNS", 2) : ww2Define("WW2_AI_LAND_GUNS", 3);
 		bool bReady = iTurn >= ww2FrontDefine(iFront, "MARCH_TURN", 0) && getDamage() < 40 && iMarch >= 2 && (iGuns >= iGunsNeeded || iStrength >= iKnown * 3);
 		bool bEnough = (iAll >= ww2FrontDefine(iFront, "TROOPS", 8));
-		bGo = bReady && (iAll >= ww2FrontDefine(iFront, "ALWAYS", 16) || (bEnough && iStrength * 100 >= iKnown * iRatio));
+		// build 36: no "always" for the joint attack. 16 units went against twice their strength and died there
+		bGo = bReady && ((!bJoint && iAll >= ww2FrontDefine(iFront, "ALWAYS", 16)) || (bEnough && iStrength * 100 >= iKnown * iRatio))
+			&& (!bJoint || ww2JointMayMarch(bSeen));
 		if (bJoint)
 		{
 			// build 32: in the second build 32 game China stood before Myitkyina alone from turn 72 and was destroyed; the
@@ -10903,9 +10981,8 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			if (bChina)
 			{
 				// Alone (a human Commonwealth, or one that cannot come) it goes only when it, with whoever is there already,
-				// can win. A garrison nobody has seen counts double: Tokyo keeps up to 12 units there.
-				int iTown = std::max(iKnown * (bSeen ? 1 : 2), GET_PLAYER((PlayerTypes)2).AI_ww2KnownStrength(pTarget));
-				bGo = (bReady && bEnough && (iStrength + ww2OtherSiegeStrength(pTarget, getOwnerINLINE())) * 100 >= iTown * iRatio);
+				// can win
+				bGo = (bReady && bEnough && ww2JointMayMarch(bSeen) && (iStrength + ww2OtherSiegeStrength(pTarget, getOwnerINLINE())) * 100 >= iKnown * iRatio);
 				if (!bGo && bTogether)
 				{
 					bGo = (iMyTurns > iPartnerTurns);

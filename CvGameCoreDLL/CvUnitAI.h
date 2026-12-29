@@ -341,6 +341,7 @@ protected:
 	bool AI_ww2KMTCapitalDefense();	// WW2 build 36: Nationalist China's troops hold and fill her capital
 	bool AI_ww2FortressStay();	// WW2 build 36: SYDNEY's garrison stays
 	bool AI_ww2LandCampaignMove();	// WW2 build 31: the Commonwealth's land armies in Burma and New Guinea, and the Weipa ferry
+	bool AI_ww2ScoutBurmaTown();	// WW2 build 36: a plane looks at Myitkyina before the armies march
 	bool AI_ww2BurmaRosterStay();	// WW2 build 31: Nationalist China's named Burma divisions keep together
 	bool AI_ww2StilwellMove();	// WW2 build 31: General Stilwell stays with them
 	bool AI_ww2IsStilwell() const;

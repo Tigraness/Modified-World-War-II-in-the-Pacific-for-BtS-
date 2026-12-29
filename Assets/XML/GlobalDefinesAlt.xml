@@ -812,6 +812,11 @@
 		<DefineName>WW2_AI_CUT_BOMBERS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- build 36: 1: one computer Allied plane a turn scouts Myitkyina from 5 turns before the march (WW2_AI_BURMA_NORTH_FIRST) until the quest ends, for both armies of the joint attack. 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_BURMA_SCOUT</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units. -->
 	<Define>
 		<DefineName>WW2_AI_VC_THREAT_RANGE</DefineName>
