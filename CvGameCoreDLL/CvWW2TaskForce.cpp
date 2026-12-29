@@ -1770,6 +1770,69 @@ CvCity* CvPlayerAI::AI_ww2FirstTargetHub() const
 	return ww2EnemyHoldsUSFirstTarget(*this) ? pHub : NULL;
 }
 
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "The key is to push for this last quest ... and perhaps
+// directing MacArthur's Task Force to Philippines even before quest fires"): from WW2_AI_PHILIPPINES_TURN on, while an
+// enemy holds Manila and MacArthur has not returned, one task force of a computer America is meant for the Philippines.
+// Not before Guadalcanal (the US first targets) is out of enemy hands, and never the force that protects Midway.
+// ------------------------------------------------------------------------------------------------------------------
+static bool ww2PhilippinesPush(const CvPlayerAI& kPlayer)
+{
+	int iFirstTurn = GC.getDefineINT("WW2_AI_PHILIPPINES_TURN");
+	if (iFirstTurn <= 0 || GC.getGameINLINE().getGameTurn() < iFirstTurn || !kPlayer.AI_isWW2America() || kPlayer.isHuman())
+	{
+		return false;
+	}
+	CvPlot* pManila = ww2Plot(ww2DefinePlot("WW2_MACARTHUR_MANILA"));
+	if (pManila == NULL || !pManila->isCity() || !atWar(pManila->getTeam(), kPlayer.getTeam()))
+	{
+		return false;
+	}
+	return GC.getGameINLINE().getScriptData().find("<WW2_MAC_RETURNED>") == std::string::npos && !ww2EnemyHoldsUSFirstTarget(kPlayer);
+}
+
+// an enemy city from which Manila is in a task force's reach (Saipan, Guam, Truk, Hollandia ...)
+static bool ww2IsPhilippinesStep(const CvPlot* pPlot)
+{
+	CvPlot* pManila = ww2Plot(ww2DefinePlot("WW2_MACARTHUR_MANILA"));
+	return pPlot != NULL && pManila != NULL && plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pManila->getX_INLINE(), pManila->getY_INLINE())
+		<= ww2Define("WW2_AI_TF_MAX_RANGE", 40);
+}
+
+// is this the force for the Philippines? The one with MacArthur aboard; with him ashore, any force while no other is bound for
+// Manila (or, with bStep, for a city on the way there)
+static bool ww2IsPhilippinesForce(CvPlayerAI& kPlayer, int iIndex, bool bStep)
+{
+	CvWW2TaskForce* pTF = kPlayer.AI_ww2TaskForceAt(iIndex);
+	if (pTF == NULL || (pTF->iFlags & WW2TF_FLAG_GUARD))
+	{
+		return false;
+	}
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac != NULL && pMac->getOwnerINLINE() == kPlayer.getID() && pMac->isCargo())
+	{
+		int iHis = kPlayer.AI_ww2TaskForceIndex(pMac->getTransportUnit());
+		if (iHis >= 0)
+		{
+			return iHis == iIndex;
+		}
+	}
+	int iManila = ww2DefinePlot("WW2_MACARTHUR_MANILA");
+	for (int i = 0; i < kPlayer.AI_ww2NumTaskForces(); i++)
+	{
+		CvWW2TaskForce* pOther = kPlayer.AI_ww2TaskForceAt(i);
+		if (i == iIndex || pOther->iTargetPlot < 0 || pOther->iState == WW2TF_RETURNING || (pOther->iFlags & WW2TF_FLAG_GUARD))
+		{
+			continue;
+		}
+		if (pOther->iTargetPlot == iManila || (bStep && ww2IsPhilippinesStep(ww2Plot(pOther->iTargetPlot))))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
 // build 35: the landing troops for that target: on the mainland, in the hub or on ships that are not in another task
 // force. bTraining: with those in training.
 int CvPlayerAI::AI_ww2FirstTargetTroops(bool bTraining) const
@@ -2028,6 +2091,30 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 		}
 	}
 
+	// build 36: the force meant for the Philippines: Manila scores more, and while Manila is out of reach of every port (or of
+	// the stack at sea), the cities on the way there do. A score, no order: strong defenders still count against them.
+	int iManilaBonus = 0;
+	int iStepBonus = 0;
+	if (!bLogOnly && ww2PhilippinesPush(kPlayer))
+	{
+		CvPlot* pManila = ww2Plot(ww2DefinePlot("WW2_MACARTHUR_MANILA"));
+		bool bReach = false;
+		if (pFrom != NULL)
+		{
+			bReach = (plotDistance(pFrom->getX_INLINE(), pFrom->getY_INLINE(), pManila->getX_INLINE(), pManila->getY_INLINE()) <= iMaxRange);
+		}
+		for (size_t k = 0; k < apPorts.size() && pFrom == NULL && !bReach; k++)
+		{
+			bReach = (ww2CityOnWater(pManila->getPlotCity(), apPorts[k]->waterArea()->getID())
+				&& plotDistance(apPorts[k]->getX_INLINE(), apPorts[k]->getY_INLINE(), pManila->getX_INLINE(), pManila->getY_INLINE()) <= iMaxRange);
+		}
+		if (ww2IsPhilippinesForce(kPlayer, iIndex, !bReach))
+		{
+			iManilaBonus = std::max(0, GC.getDefineINT("WW2_AI_TF_PHILIPPINES_SCORE"));
+			iStepBonus = bReach ? 0 : std::max(0, GC.getDefineINT("WW2_AI_TF_PHILIPPINES_STEP_SCORE"));
+		}
+	}
+
 	int iMinWarships = ww2Define("WW2_AI_TF_MIN_WARSHIPS", 4);
 	std::vector<WW2TargetChoice> aChoices;
 	int iEnemyCities = 0, iNoPort = 0, iTooFar = 0, iNoPool = 0, iNoCover = 0; // build 25: why no new task force
@@ -2187,6 +2274,14 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			if (ww2IsLeyteManila(kPlayer, iTargetIndex))
 			{
 				iScore += ww2Define("WW2_AI_TF_MANILA_SCORE", 1000); // build 35: when it is too strong for the first-target rule
+			}
+			else if (iManilaBonus > 0 && iTargetIndex == ww2DefinePlot("WW2_MACARTHUR_MANILA"))
+			{
+				iScore += iManilaBonus; // build 36
+			}
+			else if (iStepBonus > 0 && ww2IsPhilippinesStep(pCityPlot))
+			{
+				iScore += iStepBonus; // build 36
 			}
 			if (pCity->isWW2Objective())
 			{
@@ -9722,7 +9817,13 @@ static void ww2MacArthurJoins(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	{
 		return;
 	}
-	if (GC.getGameINLINE().getSorenRandNum(100, "WW2 MacArthur joins a task force") >= ww2Define("WW2_AI_MACARTHUR_TF_CHANCE", 10))
+	// build 36: more likely to a force bound for Manila, or for a city within a task force's reach of it
+	int iChance = ww2Define("WW2_AI_MACARTHUR_TF_CHANCE", 10);
+	if (ww2PhilippinesPush(kPlayer) && ww2IsPhilippinesStep(ww2Plot(kTF.iTargetPlot)))
+	{
+		iChance = std::max(iChance, GC.getDefineINT("WW2_AI_MACARTHUR_PHILIPPINES_CHANCE"));
+	}
+	if (GC.getGameINLINE().getSorenRandNum(100, "WW2 MacArthur joins a task force") >= iChance)
 	{
 		return;
 	}

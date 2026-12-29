@@ -823,6 +823,12 @@ WW2_MACARTHUR_TRAINING = 25
 # build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): the AI's MacArthur boards a transport of an AI US task force forming in port with a target and at least this many warships, a carrier among them; he walks to such a staging port within WW2_AI_MACARTHUR_TF_RANGE tiles on his own land.
 WW2_AI_MACARTHUR_TF_WARSHIPS = 6
 
+# build 36 (Tigran, 29 Dec 2026: "push for this last quest ... directing MacArthur's Task Force to Philippines even before quest fires"): from turn WW2_AI_PHILIPPINES_TURN (60 = Early Jul 1943, 0 = off), while an enemy holds MANILA, MacArthur has not returned and GUADALCANAL is not in enemy hands, one task force of a computer America (the one with MacArthur aboard, else the next to choose; never the MIDWAY force) scores MANILA this much higher; while no port has MANILA in range, enemy cities within WW2_AI_TF_MAX_RANGE tiles of it get the step score. MacArthur joins a force bound there with this percent chance each turn it forms.
+WW2_AI_PHILIPPINES_TURN = 60
+WW2_AI_TF_PHILIPPINES_SCORE = 900
+WW2_AI_TF_PHILIPPINES_STEP_SCORE = 500
+WW2_AI_MACARTHUR_PHILIPPINES_CHANCE = 50
+
 # build 36 (Tigran, 29 Dec 2026: "He can be in sea but only with Task Force with Liberty Ships and GIs. Never alone."): the AI's MacArthur boards only when this many landing troops are aboard that task force's transports in port. At sea his stack needs WW2_AI_MACARTHUR_ESCORTS warships and, until it lands or turns home, these troops; without them it sails to the nearest port of his team and he goes ashore.
 WW2_AI_MACARTHUR_TF_TROOPS = 2
 WW2_AI_MACARTHUR_ESCORTS = 2
