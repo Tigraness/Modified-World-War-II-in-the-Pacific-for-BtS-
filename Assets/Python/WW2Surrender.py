@@ -483,6 +483,7 @@ def endWar(szHow):
 		pJapanTeam.setHasTech(gc.getInfoTypeForString("TECH_ALLIED"), True, JAPAN, False, False)
 		tellAll(localText.getText("TXT_KEY_WW2_JAPAN_PEACE", ()), "AS2D_WELOVEKING")
 		postwarJapan()
+		macArthurJapan()
 	shareChinaTechs()
 	szShip = sendShip()
 
@@ -510,6 +511,18 @@ def postwarJapan():
 			lDone.append(szCivic)
 	tellAll(localText.getText("TXT_KEY_WW2_JAPAN_POSTWAR", ()), "AS2D_POSITIVE_DINK")
 	CvUtil.pyPrint("WW2 turn %d: postwar Japan: Neutral Tech and civics %s" % (gc.getGame().getGameTurn(), lDone))
+
+def macArthurJapan():
+	'''Build 36 (Tigran, 29 Dec 2026: "Make Civ Leader MaCArthur Japan's new leader upon surrender with Japan's red color
+	background rather than blue"). Only Hirohito is replaced, so it happens once. A person who plays
+	Japan keeps a name typed by hand (CvPlayer::ww2ChangeLeader).'''
+	pJapan = gc.getPlayer(JAPAN)
+	iNew = gc.getInfoTypeForString("LEADER_MACARTHUR_JAPAN")
+	if iNew < 0 or not pJapan.isAlive() or pJapan.getLeaderType() != gc.getInfoTypeForString("LEADER_HIROHITO"):
+		return
+	pJapan.ww2ChangeLeader(iNew, u"")
+	tellAll(localText.getText("TXT_KEY_WW2_MACARTHUR_LEADS_JAPAN", ()), "AS2D_POSITIVE_DINK")
+	CvUtil.pyPrint("WW2 turn %d: MacArthur is the leader of Japan" % gc.getGame().getGameTurn())
 
 def shareChinaTechs():
 	'''Build 36 (Tigran, 29 Dec 2026: "Make Soviets and America share all non nuclear techs they have discovered with respective
@@ -589,6 +602,7 @@ def repairOldGame():
 		return
 	# build 36: also for a game that was won before these rules existed; each runs once
 	postwarJapan()
+	macArthurJapan()
 	shareChinaTechs()
 	returnCalcutta()
 	returnThailand()

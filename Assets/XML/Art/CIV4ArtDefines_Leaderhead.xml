@@ -335,6 +335,14 @@
 			<BackgroundKFM>art/LeaderHeads/macarthur.dds</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
+			<Type>ART_DEF_LEADER_MACARTHUR_JAPAN</Type>
+			<Button>Art/Interface/Buttons/LeaderHeads/macarthur_japan.dds</Button>
+			<NIF>art/LeaderHeads/macarthur_japan.dds</NIF>
+			<KFM>art/LeaderHeads/macarthur_japan.dds</KFM>
+			<NoShaderNIF>art/LeaderHeads/macarthur_japan.dds</NoShaderNIF>
+			<BackgroundKFM>art/LeaderHeads/macarthur_japan.dds</BackgroundKFM>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_DARIUS</Type>
 			<Button>,Art/interface/LeaderHeads/Btn_LH_Persia_Cyrus.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,1</Button>
 			<NIF>art/LeaderHeads/Darius/Darius.nif</NIF>
