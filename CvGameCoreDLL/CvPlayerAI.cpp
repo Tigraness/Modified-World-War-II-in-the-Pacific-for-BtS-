@@ -9572,6 +9572,20 @@ int CvPlayerAI::AI_corporationValue(CorporationTypes eCorporation, CvCity* pCity
 			}
 		}
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): a Detention Camp in the city counts as one more consumed resource
+	int iCamp = pCity->getWW2CampCorporationBonus();
+	if (iCamp > 0)
+	{
+		iBonusValue += (100 * kCorp.getYieldProduced(YIELD_FOOD) * iCamp);
+		iBonusValue += (100 * kCorp.getYieldProduced(YIELD_PRODUCTION) * iCamp);
+		iBonusValue += (60 * kCorp.getYieldProduced(YIELD_COMMERCE) * iCamp);
+		iBonusValue += (60 * kCorp.getCommerceProduced(COMMERCE_GOLD) * iCamp);
+		iBonusValue += (60 * kCorp.getCommerceProduced(COMMERCE_RESEARCH) * iCamp);
+		iBonusValue += (25 * kCorp.getCommerceProduced(COMMERCE_CULTURE) * iCamp);
+		iBonusValue += (40 * kCorp.getCommerceProduced(COMMERCE_ESPIONAGE) * iCamp);
+	}
+
 	iBonusValue *= 3;
 	
 	return iBonusValue;

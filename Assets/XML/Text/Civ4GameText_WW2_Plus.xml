@@ -3329,4 +3329,12 @@
 		<Italian>Soviet engineers strike Oil in %s1: Communist China has its own supply.</Italian>
 		<Spanish>Soviet engineers strike Oil in %s1: Communist China has its own supply.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CORPORATION_CAMP</Tag>
+		<English>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</English>
+		<French>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</French>
+		<German>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</German>
+		<Italian>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</Italian>
+		<Spanish>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</Spanish>
+	</TEXT>
 </Civ4GameText>

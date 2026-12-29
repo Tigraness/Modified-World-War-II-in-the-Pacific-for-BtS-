@@ -9701,7 +9701,7 @@ void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer, Corporatio
 		}
 	}
 
-	int iNumResources = 0;
+	int iNumResources = pCity->getWW2CampCorporationBonus(); // build 36: a Detention Camp counts as one more
 	for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++i)
 	{
 		BonusTypes eBonus = (BonusTypes)kCorporation.getPrereqBonus(i);
@@ -9803,6 +9803,13 @@ void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer, Corporatio
 
 				szBuffer.append(CvWString::format(L"%c", GC.getBonusInfo((BonusTypes)kCorporation.getPrereqBonus(i)).getChar()));
 			}
+		}
+
+		// WWII in the Pacific+ (Tigranes, build 36): the guard tower (the cell after POWER_CHAR) and what the camp adds
+		if (pCity->getWW2CampCorporationBonus() > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_CORPORATION_CAMP", CvWString::format(L"%c", gDLL->getSymbolID(POWER_CHAR) + 1).c_str(), pCity->getWW2CampCorporationBonus()));
 		}
 
 		if (bActive)

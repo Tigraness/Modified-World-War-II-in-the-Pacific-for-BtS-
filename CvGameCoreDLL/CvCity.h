@@ -910,6 +910,7 @@ public:
 	bool isWW2GiftAllowedTo(PlayerTypes eTo) const; // WWII in the Pacific+ (Tigranes, build 12): house rule #4
 	static BuildingTypes getWW2PowBarracksType(); // WWII in the Pacific+ (Tigranes, build 29): the Detention Camp (BUILDING_JAIL)
 	bool hasWW2PowBarracks() const;
+	int getWW2CampCorporationBonus() const; // WWII in the Pacific+ (Tigranes, build 36): resources a Detention Camp counts as for each corporation here
 	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
 	bool isWW2SurrenderCity() const; // build 31: a city the AI Allies take first to make Japan surrender (WW2_AI_SURRENDER_CITIES)
 	bool isWW2SurrenderTarget() const; // build 36: the same, held by Japan or a vassal while they own too many victory cities for a surrender

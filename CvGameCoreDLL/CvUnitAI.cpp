@@ -12457,6 +12457,14 @@ bool CvUnitAI::AI_ww2PowBarracks()
 					iWoods++;
 				}
 			}
+			// build 36: each corporation working here gains one more resource from the camp, worth about one such tile
+			for (int iCorp = 0; iCorp < GC.getNumCorporationInfos(); iCorp++)
+			{
+				if (pLoopCity->isHasCorporation((CorporationTypes)iCorp) && GET_PLAYER(getOwnerINLINE()).isActiveCorporation((CorporationTypes)iCorp))
+				{
+					iWoods++;
+				}
+			}
 			if (iWoods < 4)
 			{
 				continue;

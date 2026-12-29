@@ -4047,6 +4047,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 	// health changes above only do that for the active player's own cities, and rivals see the guard tower icon too.
 	if (eBuilding == getWW2PowBarracksType())
 	{
+		updateCorporation(); // build 36: the camp counts as a resource for the corporations here
 		setInfoDirty(true);
 	}
 
@@ -5777,7 +5778,7 @@ int CvCity::calculateCorporationMaintenanceTimes100(CorporationTypes eCorporatio
 		iMaintenance += 100 * GC.getCorporationInfo(eCorporation).getHeadquarterCommerce(iCommerce);
 	}
 
-	int iNumBonuses = 0;
+	int iNumBonuses = getWW2CampCorporationBonus(); // build 36: the Detention Camp has its upkeep too
 	for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++i)
 	{
 		BonusTypes eBonus = (BonusTypes)GC.getCorporationInfo(eCorporation).getPrereqBonus(i);
@@ -8631,6 +8632,7 @@ int CvCity::getCorporationYieldByCorporation(YieldTypes eIndex, CorporationTypes
 				iYield += (GC.getCorporationInfo(eCorporation).getYieldProduced(eIndex) * getNumBonuses(eBonus) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getCorporationMaintenancePercent()) / 100;
 			}
 		}
+		iYield += (GC.getCorporationInfo(eCorporation).getYieldProduced(eIndex) * getWW2CampCorporationBonus() * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getCorporationMaintenancePercent()) / 100;
 	}
 
 	return (iYield + 99) / 100;
@@ -8655,6 +8657,7 @@ int CvCity::getCorporationCommerceByCorporation(CommerceTypes eIndex, Corporatio
 				iCommerce += (GC.getCorporationInfo(eCorporation).getCommerceProduced(eIndex) * getNumBonuses(eBonus) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getCorporationMaintenancePercent()) / 100;
 			}
 		}
+		iCommerce += (GC.getCorporationInfo(eCorporation).getCommerceProduced(eIndex) * getWW2CampCorporationBonus() * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getCorporationMaintenancePercent()) / 100;
 	}
 
 	return (iCommerce + 99) / 100;
@@ -8746,6 +8749,10 @@ void CvCity::updateCorporationBonus()
 					{
 						if (isHasCorporation((CorporationTypes)iCorp) && GET_PLAYER(getOwnerINLINE()).isActiveCorporation((CorporationTypes)iCorp))
 						{
+							if (iIter == 0) // the later rounds only pass on what other corporations made
+							{
+								aiExtraCorpProducedBonuses[iBonusProduced] += getWW2CampCorporationBonus();
+							}
 							for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++i)
 							{
 								int iBonusConsumed = GC.getCorporationInfo((CorporationTypes)iCorp).getPrereqBonus(i);
@@ -9529,6 +9536,11 @@ bool CvCity::isActiveCorporation(CorporationTypes eCorporation) const
 	if (!GET_PLAYER(getOwnerINLINE()).isActiveCorporation(eCorporation))
 	{
 		return false;
+	}
+
+	if (getWW2CampCorporationBonus() > 0)
+	{
+		return true;
 	}
 
 	for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++i)
@@ -14334,6 +14346,14 @@ bool CvCity::hasWW2PowBarracks() const
 {
 	BuildingTypes eBarracks = getWW2PowBarracksType();
 	return (eBarracks != NO_BUILDING && getNumBuilding(eBarracks) > 0);
+}
+
+// WWII in the Pacific+ (Tigranes, build 36): "make detention camp to count as a grim "resource" for each corporation present
+// in the city with camp". One more of whatever the corporation consumes: output, upkeep, Ford's Rubber, the hover text and the
+// AI all read it from here. Spreading or founding a corporation still needs a real resource.
+int CvCity::getWW2CampCorporationBonus() const
+{
+	return (hasWW2PowBarracks() ? 1 : 0);
 }
 
 static const std::vector<int>& ww2ObjectiveList()
