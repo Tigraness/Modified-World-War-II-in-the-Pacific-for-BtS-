@@ -21,7 +21,6 @@
 from CvPythonExtensions import *
 import CvUtil
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
-import WW2Vichy # build 34: Japan's side (Japan, Siam, Vichy France while it is Japan's vassal)
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -115,13 +114,16 @@ def countAtomicBombs():
 ##     import WW2Surrender as S; S.why()
 
 SURRENDER_TURN = 110
-# Build 34 (Tigran, 26 Dec 2026: "Japan must only hold no victory cities except, possibly, ...", the list taken from history):
-# every victory city except the six Japan still held at the real surrender in August 1945 (Tokyo, Peking, Nanking, Shanghai,
-# Singapore, Batavia). A city held by Siam, or by Vichy France while it is Japan's vassal, counts as Japanese, as in the
-# 20-city victory check. WW2_AI_SURRENDER_CITIES in GlobalDefinesAlt.xml is the AI's copy of this list: keep the two the same
-SURRENDER_CITIES = ((55, 68, "Okinawa"), (68, 67, "Iwo Jima"), (72, 58, "Saipan"), (93, 50, "Kwajalein"), (49, 55, "Manila"),
-	(26, 58, "Rangoon"), (17, 63, "Calcutta"), (107, 70, "Midway"), (125, 63, "Pearl Harbor"), (34, 72, "Chungking"),
-	(74, 33, "Port Moresby"), (77, 9, "Sydney"), (87, 34, "Guadalcanal"), (158, 80, "San Francisco"))
+# Build 36 (Tigran, 28 Dec 2026: "ANY 6 or less VCs owned by Japan or 3 or less by Allies (any civ except Japan and vassals)"):
+# it no longer matters which victory cities. Only cities Japan itself owns count here, not those of Siam or Vichy France. Builds
+# 34 and 35 asked for 14 named cities, so one Japanese outpost could keep a beaten Japan in the war.
+# SURRENDER_MAX_CITIES has a copy for the AI in GlobalDefinesAlt.xml, WW2_AI_SURRENDER_MAX_CITIES: keep the two the same
+SURRENDER_MAX_CITIES = 6
+# the 20 victory cities, the same as tObjectivesList in CvWWIIEventManager.py; WW2Peace counts them too
+VICTORY_CITIES = ((17, 63, "Calcutta"), (26, 58, "Rangoon"), (34, 43, "Singapore"), (34, 72, "Chungking"), (35, 36, "Batavia"),
+	(44, 83, "Peking"), (46, 73, "Nanking"), (49, 55, "Manila"), (49, 73, "Shanghai"), (55, 68, "Okinawa"), (66, 78, "Tokyo"),
+	(68, 67, "Iwo Jima"), (72, 58, "Saipan"), (74, 33, "Port Moresby"), (77, 9, "Sydney"), (87, 34, "Guadalcanal"),
+	(93, 50, "Kwajalein"), (107, 70, "Midway"), (125, 63, "Pearl Harbor"), (158, 80, "San Francisco"))
 SURRENDER_SHIP_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS_MODERN_CARRIER",
 	"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
 SURRENDER_NOT_SHIPS = ("UNIT_CARRIER",) # Naval Air Stations share UNITCLASS_CARRIER but are bases (Tigran, 22 Dec 2026)
@@ -163,10 +165,21 @@ def sovietBlow():
 				(pCity, iIter) = gc.getPlayer(iPlayer).nextCity(iIter, False)
 	return (False, "none yet")
 
+def victoryCityOwners():
+	'[(name, owner)] of the 20 victory cities; the owner is -1 if there is no city'
+	lOwners = []
+	for (iX, iY, szCity) in VICTORY_CITIES:
+		pPlot = gc.getMap().plot(iX, iY)
+		iOwner = -1
+		if pPlot.isCity():
+			iOwner = pPlot.getPlotCity().getOwner()
+		lOwners.append((szCity, iOwner))
+	return lOwners
+
 def surrenderChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for the Japanese Surrender event; with bStopAtFail it stops at the first
-	failed condition (the trigger's own use, every Japanese turn). A few lookups and 14 plots; Japan's units
-	are looped over only once the turn and the 14 cities have passed.'''
+	failed condition (the trigger's own use, every Japanese turn). A few lookups and 20 plots; Japan's units
+	are looped over only once the turn and the city count have passed.'''
 	lChecks = []
 	iTurn = gc.getGame().getGameTurn()
 	lChecks.append(("Turn %d or later" % SURRENDER_TURN, iTurn >= SURRENDER_TURN, "turn %d" % iTurn))
@@ -189,18 +202,13 @@ def surrenderChecks(bStopAtFail):
 	lChecks.append(("No earlier refusal", not bRegime, szRegime))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
-	tJapaneseSide = WW2Vichy.japaneseSide()
-	for (iX, iY, szName) in SURRENDER_CITIES:
-		pPlot = gc.getMap().plot(iX, iY)
-		if pPlot.isCity():
-			iOwner = pPlot.getPlotCity().getOwner()
-			szDetail = "%s held by %s" % (pPlot.getPlotCity().getName(), gc.getPlayer(iOwner).getCivilizationShortDescription(0))
-		else:
-			iOwner = -1
-			szDetail = "no city there"
-		lChecks.append(("%s (%d,%d) not held by Japan's side" % (szName, iX, iY), not iOwner in tJapaneseSide, szDetail))
-		if bStopAtFail and not lChecks[-1][1]:
-			return lChecks
+	lHeld = []
+	for (szCity, iOwner) in victoryCityOwners():
+		if iOwner == JAPAN:
+			lHeld.append(szCity)
+	lChecks.append(("Japan owns %d or fewer victory cities" % SURRENDER_MAX_CITIES, len(lHeld) <= SURRENDER_MAX_CITIES, "%d: %s" % (len(lHeld), ", ".join(lHeld))))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
 	iShips = len(bigShips())
 	lChecks.append(("Japan has %d or fewer carriers and battleships" % SURRENDER_MAX_SHIPS, iShips <= SURRENDER_MAX_SHIPS, "%d (classes %s)" % (iShips, ", ".join(SURRENDER_SHIP_CLASSES))))
 	if bStopAtFail and not lChecks[-1][1]:

@@ -14314,7 +14314,7 @@ bool CvCity::hasWW2PowBarracks() const
 	return (eBarracks != NO_BUILDING && getNumBuilding(eBarracks) > 0);
 }
 
-bool CvCity::isWW2Objective() const
+static const std::vector<int>& ww2ObjectiveList()
 {
 	static bool bInit = false;
 	static std::vector<int> aiObjectives;
@@ -14323,11 +14323,15 @@ bool CvCity::isWW2Objective() const
 		parseWW2CityList("WW2_GIFT_NEVER_CITIES", aiObjectives);
 		bInit = true;
 	}
-	return isWW2CityInList(this, aiObjectives);
+	return aiObjectives;
 }
 
-// Build 31: a city Japan may not hold when it surrenders. WW2_AI_SURRENDER_CITIES is the AI's copy of SURRENDER_CITIES
-// in WW2Surrender.py: keep the two the same.
+bool CvCity::isWW2Objective() const
+{
+	return isWW2CityInList(this, ww2ObjectiveList());
+}
+
+// Build 31: one of the cities the AI Allies take first to make Japan surrender (WW2_AI_SURRENDER_CITIES).
 bool CvCity::isWW2SurrenderCity() const
 {
 	static bool bInit = false;
@@ -14338,6 +14342,28 @@ bool CvCity::isWW2SurrenderCity() const
 		bInit = true;
 	}
 	return isWW2CityInList(this, aiCities);
+}
+
+// Build 36 (Tigran, 28 Dec 2026: "ANY 6 or less VCs owned by Japan"): a listed city Japan (player 0) holds while it still
+// owns too many victory cities to surrender. The list leaves out only 6 of the 20, so while Japan owns more than 6 there is
+// always a listed one to take; at 6 or fewer none is needed any more. 20 plot lookups, only for a listed Japanese city.
+bool CvCity::isWW2SurrenderTarget() const
+{
+	if (getOwnerINLINE() != (PlayerTypes)0 || !isWW2SurrenderCity())
+	{
+		return false;
+	}
+	const std::vector<int>& aiObjectives = ww2ObjectiveList();
+	int iHeld = 0;
+	for (uint i = 0; i < aiObjectives.size(); ++i)
+	{
+		CvPlot* pPlot = GC.getMapINLINE().plotINLINE(aiObjectives[i] / 1000, aiObjectives[i] % 1000);
+		if (pPlot != NULL && pPlot->isCity() && pPlot->getOwnerINLINE() == (PlayerTypes)0)
+		{
+			iHeld++;
+		}
+	}
+	return iHeld > GC.getDefineINT("WW2_AI_SURRENDER_MAX_CITIES");
 }
 
 // Build 27: a quest city inside its quest window. WW2_AI_QUEST_OBJECTIVES is "x,y,first turn,last turn;..."

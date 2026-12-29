@@ -9,10 +9,10 @@
 ## China out, break Britain in Asia, beat the US fleet, then make the war too costly for Washington before American
 ## shipyards bury Japan. EVENTTRIGGER_AMERICA_SUES_FOR_PEACE is offered to America (player 1), once a game, at its turn,
 ## while every line of peaceChecks passes:
-##   turn 70 (Early December 1943, two years of war) or earlier; nobody has won; America has not refused before; Japan's side (Japan, Siam,
-##   Vichy France while it is Japan's vassal) holds every victory city but Sydney, Pearl Harbor and San Francisco (Tigran,
-##   26 Dec 2026: "mirror 6 allowed cities condition with only 3 allowed: Sydney, Pearl Harbor and San Francisco. ( It's
-##   twice harder for Japan)": the surrender lets Japan keep 6 of the 20, this lets the Allies keep 3); America has 5 or
+##   turn 70 (Early December 1943, two years of war) or earlier; nobody has won; America has not refused before; the Allies hold 3 or
+##   fewer of the 20 victory cities, whichever they are (build 36; Tigran, 28 Dec 2026: "3 or less by Allies (any civ except Japan
+##   and vassals)"): every nation counts but Japan, Siam and Vichy France while it is Japan's vassal. Builds 34 and 35 asked for
+##   17 named cities, so America fought on without San Francisco, Sydney and Pearl Harbor if two others held; America has 5 or
 ##   fewer carriers and battleships (the surrender's own fleet check, same classes and limit; light carriers and Naval Air
 ##   Stations do not count); America cannot build the bomb yet (Tigran, 26 Dec 2026: "no American nukes (project is not
 ##   yet available to build). She would not surrender with them"): its team has neither Atomic Bomb Design nor the
@@ -31,7 +31,7 @@
 ## AI odds as for Japan: the AI picks by a dice roll, 0-999 for peace against 0-99 for the coup (about 1 in 20 refuses).
 ## An autorun with -AmericaRefuses (americarefuses=1) closes the peace to the AI America.
 ##
-## Cost: until turn 70, at the start of America's turn, a script-data lookup, then the turn, up to 17 plots and the bomb lookups;
+## Cost: until turn 70, at the start of America's turn, a script-data lookup, then the turn, 20 plots and the bomb lookups;
 ## America's units are looped over only once everything else has passed. After turn 70 one integer compare. The city loop runs once, on
 ## refusal. No loop can run on: every loop is over a fixed list of cities or units.
 
@@ -55,12 +55,7 @@ TAG_PEACE = "<WW2_US_SUED_FOR_PEACE=" # the turn America accepted
 TAG_MAC_LOST = "<WW2_MAC_LOST=" # the DLL's mark that MacArthur is dead (CvGameCoreUtils ww2MacArthurLost)
 
 PEACE_TURN = 70 # Early December 1943, two years after Pearl Harbor (T22); Tigran chose it on 26 Dec 2026 ("Turn 70"; was 60)
-# every victory city but the three the Allies may keep (Sydney, Pearl Harbor, San Francisco); the 20 are tObjectivesList in
-# CvWWIIEventManager.py. Ordered roughly by how late Japan tends to take them, so the trigger's check stops early
-PEACE_CITIES = ((107, 70, "Midway"), (74, 33, "Port Moresby"), (34, 72, "Chungking"), (17, 63, "Calcutta"), (87, 34, "Guadalcanal"),
-	(26, 58, "Rangoon"), (49, 55, "Manila"), (34, 43, "Singapore"), (35, 36, "Batavia"), (93, 50, "Kwajalein"), (72, 58, "Saipan"),
-	(68, 67, "Iwo Jima"), (55, 68, "Okinawa"), (66, 78, "Tokyo"), (44, 83, "Peking"), (46, 73, "Nanking"), (49, 73, "Shanghai"))
-PEACE_ALLIED_CITIES = ("Sydney", "Pearl Harbor", "San Francisco") # for the texts only
+PEACE_MAX_CITIES = 3 # victory cities (WW2Surrender.VICTORY_CITIES) all nations outside Japan's side may still hold together
 # Tigran, 26 Dec 2026: "Make mirror condition about American BB and fleet CV count": the surrender's own classes and limit
 PEACE_SHIP_CLASSES = WW2Surrender.SURRENDER_SHIP_CLASSES # fleet carriers and battleships
 PEACE_NOT_SHIPS = WW2Surrender.SURRENDER_NOT_SHIPS # Naval Air Stations
@@ -140,17 +135,13 @@ def peaceChecks(bStopAtFail):
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
 	tJapaneseSide = WW2Vichy.japaneseSide()
-	for (iX, iY, szName) in PEACE_CITIES:
-		pPlot = gc.getMap().plot(iX, iY)
-		if pPlot.isCity():
-			iOwner = pPlot.getPlotCity().getOwner()
-			szDetail = "%s held by %s" % (pPlot.getPlotCity().getName(), gc.getPlayer(iOwner).getCivilizationShortDescription(0))
-		else:
-			iOwner = -1
-			szDetail = "no city there"
-		lChecks.append(("%s (%d,%d) held by Japan's side" % (szName, iX, iY), iOwner in tJapaneseSide, szDetail))
-		if bStopAtFail and not lChecks[-1][1]:
-			return lChecks
+	lHeld = []
+	for (szCity, iOwner) in WW2Surrender.victoryCityOwners():
+		if iOwner >= 0 and not iOwner in tJapaneseSide and not gc.getPlayer(iOwner).isBarbarian():
+			lHeld.append(szCity)
+	lChecks.append(("The Allies hold %d or fewer victory cities" % PEACE_MAX_CITIES, len(lHeld) <= PEACE_MAX_CITIES, "%d: %s" % (len(lHeld), ", ".join(lHeld))))
+	if bStopAtFail and not lChecks[-1][1]:
+		return lChecks
 	(bBomb, szBomb) = bombBlocked()
 	lChecks.append(("America cannot build the bomb yet", bBomb, szBomb))
 	if bStopAtFail and not lChecks[-1][1]:

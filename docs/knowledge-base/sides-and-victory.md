@@ -42,13 +42,13 @@ For the time victory it is called from `CvGameUtils.isVictoryTest`. The two Chin
 An autorun stops at the first victory: it writes "over", saves, and hands the nations back.
 
 **Surrender conditions** (`WW2Surrender.py`; `import WW2Surrender as S; S.why()` in the console prints pass or fail):
-T110 or later; Japan's side (Japan, Siam, vassal Vichy France) holds no victory city except Tokyo, Peking, Nanking, Shanghai, Singapore, Batavia (build 34);
+T110 or later; Japan itself owns 6 or fewer of the 20 victory cities, whichever they are (build 36; Siam's and Vichy's do not count);
 at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 2 atomic bombs built by the USA and Britain;
 Japan has lost a city to the USSR (build 32: any city, once is enough, even if it changes hands again);
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
 
 **America Sues for Peace conditions** (build 34, `WW2Peace.py`; `import WW2Peace as P; P.why()` in the console):
-T70 (Early December 1943) or earlier; Japan's side holds every victory city except Sydney, Pearl Harbor and San Francisco; America has at most 5
+T70 (Early December 1943) or earlier; all nations outside Japan's side (Japan, Siam, vassal Vichy France) together hold 3 or fewer of the 20 victory cities, whichever they are (build 36); America has at most 5
 carriers and battleships (the surrender's own classes and limit; light carriers and Naval Air Stations don't count);
 America's team has no TECH_ATOMIC_BOMB_DESIGN and no Manhattan Project, and the USA and Britain built no atomic bomb; nobody has won;
 America has not refused before. Refusing: MacArthur to the US capital (brought back if dead; the DLL's `<WW2_MAC_LOST=>` tag

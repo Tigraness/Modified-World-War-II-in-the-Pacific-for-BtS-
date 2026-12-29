@@ -56,7 +56,7 @@ static int ww2Define(const char* szName, int iDefault)
 	return (iValue > 0) ? iValue : iDefault;
 }
 
-// build 31: a Japanese city that Japan must lose before it can surrender, seen by an enemy of Japan
+// build 31: a listed Japanese city, seen by an enemy of Japan, while Japan owns too many victory cities to surrender (build 36)
 static bool ww2IsSurrenderTarget(const CvPlayer& kPlayer, const CvCity* pCity)
 {
 	static int iJapanCiv = -2;
@@ -65,12 +65,12 @@ static bool ww2IsSurrenderTarget(const CvPlayer& kPlayer, const CvCity* pCity)
 		iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
 	}
 	return iJapanCiv >= 0 && kPlayer.getCivilizationType() != iJapanCiv
-		&& GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() == iJapanCiv && pCity->isWW2SurrenderCity();
+		&& GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() == iJapanCiv && pCity->isWW2SurrenderTarget();
 }
 
 static bool ww2IsBigShip(const CvUnit* pUnit);
 
-// build 31: true for AI America from turn WW2_AI_CAPITAL_STRIKE_TURN when Japan holds no surrender city any more and only its
+// build 31: true for AI America from turn WW2_AI_CAPITAL_STRIKE_TURN when Japan owns few enough victory cities to surrender and only its
 // carriers and battleships still keep it from surrendering. In game 13 that was so on turn 120: 16 of them were afloat, 7 US
 // warships hunted ("too weak"), and about 29 sailed with two task forces against cities the surrender does not need.
 static bool ww2OnlyShipsLeft(const CvPlayerAI& kPlayer)
@@ -2005,7 +2005,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			{
 				iScore += 300;
 			}
-			// build 31: Japan never surrenders while it holds one of these, so the Allies go there before Shanghai,
+			// build 31: Japan does not surrender while it owns too many victory cities, so the Allies go there before Shanghai,
 			// Formosa or Tokyo (21 Dec 2026 full game: Saipan was left alone from turn 77 to 139)
 			if (ww2IsSurrenderTarget(kPlayer, pCity))
 			{
