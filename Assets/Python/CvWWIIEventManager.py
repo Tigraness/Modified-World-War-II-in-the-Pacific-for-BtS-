@@ -1198,7 +1198,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			return
 		lCities = [(6,70), (3,59), (6,53), (6,64), (9,55), (11,67), (12,60), (21,67), (22,53), (23,68)] # Delhi first
 		lIndianInfantry = []
-		for szType in ("UNIT_COLONIAL_INFANTRY", "UNIT_COLONIAL_INFANTRY_2", "UNIT_COLONIAL_INFANTRY_3"):
+		for szType in ("UNIT_COLONIAL_INFANTRY", "UNIT_COLONIAL_INFANTRY_2", "UNIT_COLONIAL_INFANTRY_3", "UNIT_INDIAN_FAST_WORKER"): # Fast Workers: build 36
 			iType = gc.getInfoTypeForString(szType)
 			if iType >= 0:
 				lIndianInfantry.append(iType)
