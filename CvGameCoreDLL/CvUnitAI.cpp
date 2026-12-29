@@ -702,6 +702,12 @@ bool CvUnitAI::AI_update()
 			}
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 36): a Great Spy waits for another Great Person, for a Golden Age
+		if (AI_ww2GreatSpyGoldenAge())
+		{
+			return false;
+		}
+
 		switch (AI_getUnitAIType())
 		{
 		case UNITAI_UNKNOWN:
@@ -11335,6 +11341,55 @@ bool CvUnitAI::AI_afterAttack()
 	}
 
 	return false;
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 36): "USA never knows what to do with their free Great Spy, encourage him to join
+// another Great Person to start early golden age". America's free Great Spy (the MAGIC event) had the AI of an attacking
+// soldier and stood on Oahu's Radar Station from turn 29 to the end; and a new Great Leader spent himself on Encourage
+// Emigration before he looked at a Golden Age. Now a computer nation that owns a Great Spy starts its Golden Age as soon
+// as it has the second Great Person, and the spy waits in a city until then (CvPlayer::isWW2GreatSpyWaiting; its best city
+// works for that second one, CvCityAI::AI_specialistValue). After the first Golden Age, which needs only 2 of them, a
+// Great Spy does what he did in the original game. Returns true if a mission was pushed.
+bool CvUnitAI::AI_ww2GreatSpyGoldenAge()
+{
+	if (!isGoldenAge() || isHuman() || isBarbarian())
+	{
+		return false;
+	}
+
+	static UnitClassTypes eGreatSpy = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GREAT_SPY");
+	const bool bSpy = (getUnitClassType() == eGreatSpy);
+
+	if (bSpy && AI_getUnitAIType() != getUnitInfo().getDefaultUnitAIType())
+	{
+		AI_setUnitAIType((UnitAITypes)getUnitInfo().getDefaultUnitAIType());
+	}
+
+	if (!GET_PLAYER(getOwnerINLINE()).isWW2GreatSpyWaiting())
+	{
+		return false;
+	}
+
+	if (AI_goldenAge())
+	{
+		CvWString szName = getName();
+		gDLL->logMsg("WW2_GreatPeople.log", CvString::format("turn %d player %d: %S starts a Golden Age together with the Great Spy", GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), szName.GetCString()).c_str());
+		return true;
+	}
+
+	if (!bSpy)
+	{
+		return false;
+	}
+
+	if (AI_retreatToCity())
+	{
+		return true;
+	}
+
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
 }
 
 

@@ -8946,7 +8946,7 @@ def applyMagic(argsList):
 		plot = gc.getMap().plot(125, 63)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_GREAT_SPY')
-	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH) # build 36: not the AI of an attacking soldier
 	unit.setName("Joseph Rochefort")
 
 

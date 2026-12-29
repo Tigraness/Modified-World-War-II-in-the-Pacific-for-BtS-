@@ -7762,6 +7762,14 @@ int CvPlayer::unitsRequiredForGoldenAge() const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36): a computer nation keeps its Great Spy for its first Golden Age of Great People
+bool CvPlayer::isWW2GreatSpyWaiting() const
+{
+	static UnitClassTypes eGreatSpy = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GREAT_SPY");
+	return (!isHuman() && !isBarbarian() && eGreatSpy != NO_UNITCLASS && getUnitClassCount(eGreatSpy) > 0 && !isGoldenAge() && getNumUnitGoldenAges() == 0);
+}
+
+
 int CvPlayer::unitsGoldenAgeCapable() const
 {
 	CvUnit* pLoopUnit;

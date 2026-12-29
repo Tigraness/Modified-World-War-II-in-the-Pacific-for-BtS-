@@ -472,6 +472,22 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 			}
 		}
 		
+		// WWII in the Pacific+ (Tigranes, build 36): while a Great Spy waits for a second Great Person, the city that is
+		// nearest to one works for it as if told to Emphasize Great People
+		if (iGPPValue < 20 && GET_PLAYER(getOwnerINLINE()).isWW2GreatSpyWaiting())
+		{
+			bool bBest = true;
+			int iCityLoop;
+			for (CvCity* pCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iCityLoop); bBest && pCity != NULL; pCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iCityLoop))
+			{
+				bBest = (pCity->getGreatPeopleProgress() < getGreatPeopleProgress() || (pCity->getGreatPeopleProgress() == getGreatPeopleProgress() && pCity->getID() >= getID()));
+			}
+			if (bBest)
+			{
+				iGPPValue = 20;
+			}
+		}
+
 		//iGreatPeopleRate = ((iGreatPeopleRate * getTotalGreatPeopleRateModifier()) / 100);
 		// UnitTypes iGreatPeopleType = (UnitTypes)GC.getSpecialistInfo(eSpecialist).getGreatPeopleUnitClass();
 		

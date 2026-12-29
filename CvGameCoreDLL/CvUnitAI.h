@@ -342,6 +342,7 @@ protected:
 	bool AI_airRetreatFromCityDanger();
 	bool AI_airAttackDamagedSkip();
 	bool AI_ww2LeaveSickBase(); // build 32
+	bool AI_ww2GreatSpyGoldenAge(); // build 36: a Great Spy and another Great Person start a Golden Age
 
 	bool AI_followBombard();
 

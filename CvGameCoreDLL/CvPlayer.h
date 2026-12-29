@@ -269,6 +269,7 @@ public:
 	DllExport int getReligionAnarchyLength() const;																												// Exposed to Python
 
 	DllExport int unitsRequiredForGoldenAge() const;																											// Exposed to Python
+	bool isWW2GreatSpyWaiting() const; // build 36
 	int unitsGoldenAgeCapable() const;																																		// Exposed to Python
 	DllExport int unitsGoldenAgeReady() const;																														// Exposed to Python
 	void killGoldenAgeUnits(CvUnit* pUnitAlive);
