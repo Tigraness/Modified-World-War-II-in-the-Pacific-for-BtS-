@@ -3168,6 +3168,46 @@ BuildingTypes CvCityAI::AI_bestBuilding(int iFocusFlags, int iMaxTurns, bool bAs
 	return AI_bestBuildingThreshold(iFocusFlags, iMaxTurns, /*iMinThreshold*/ 0, bAsync, eIgnoreAdvisor);
 }
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "I often see AI at war building civilian buildings, this should be
+// discouraged but not completely banned"). While a computer nation is at war, each of its cities passes over a civilian
+// building (WW2_AI_CIVILIAN_BUILDINGS) WW2_AI_WAR_CIVILIAN_SKIP_PERCENT times out of 100. The roll comes from the city, the
+// building and the turn, changes every 5 turns and uses no game random number. One already begun is finished, and a nation
+// that builds the bomb keeps its schools, which the Atomic Research Complex needs. Cost: integer checks per building.
+bool CvCityAI::AI_ww2CivilianInWar(BuildingTypes eBuilding) const
+{
+	int iPercent = GC.getDefineINT("WW2_AI_WAR_CIVILIAN_SKIP_PERCENT");
+	if (iPercent <= 0 || isHuman() || isBarbarian())
+	{
+		return false;
+	}
+	static std::vector<int> aiCivilian; // by building class: 0 no, 1 yes, 2 a school
+	if (aiCivilian.empty())
+	{
+		aiCivilian.resize(GC.getNumBuildingClassInfos() + 1, 0);
+		CvString szList = CvString(",") + GC.getDefineSTRING("WW2_AI_CIVILIAN_BUILDINGS") + ",";
+		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+		{
+			CvString szType = GC.getBuildingClassInfo((BuildingClassTypes)iI).getType();
+			if (szList.find(CvString(",") + szType + ",") != CvString::npos)
+			{
+				BuildingTypes eDefault = (BuildingTypes)GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex();
+				bool bSchool = (eDefault != NO_BUILDING && GC.getBuildingInfo(eDefault).getAdvisorType() == GC.getInfoTypeForString("ADVISOR_SCIENCE", true));
+				aiCivilian[iI] = bSchool ? 2 : 1;
+			}
+		}
+	}
+	int iKind = aiCivilian[GC.getBuildingInfo(eBuilding).getBuildingClassType()];
+	if (iKind == 0 || getBuildingProduction(eBuilding) > 0 || GET_TEAM(getTeam()).getAtWarCount(true) <= 0
+		|| (iKind == 2 && GET_PLAYER(getOwnerINLINE()).AI_isWW2BombBuilder()))
+	{
+		return false;
+	}
+	unsigned int uiRoll = (unsigned int)eBuilding * 7919u + (unsigned int)(getX_INLINE() * 131 + getY_INLINE()) * 104729u
+		+ (unsigned int)((GC.getGameINLINE().getGameTurn() + getX_INLINE()) / 5) * 15485863u;
+	uiRoll = (uiRoll ^ (uiRoll >> 13)) * 1274126177u;
+	return (int)(((uiRoll ^ (uiRoll >> 16)) & 0x7fffffff) % 100) < iPercent;
+}
+
 BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns, int iMinThreshold, bool bAsync, AdvisorTypes eIgnoreAdvisor)
 {
 	BuildingTypes eLoopBuilding;
@@ -3236,7 +3276,7 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 				{
 					if ((eIgnoreAdvisor == NO_ADVISOR) || (GC.getBuildingInfo(eLoopBuilding).getAdvisorType() != eIgnoreAdvisor))
 					{
-						if (canConstruct(eLoopBuilding))
+						if (canConstruct(eLoopBuilding) && !AI_ww2CivilianInWar(eLoopBuilding))
 						{
 							iValue = AI_buildingValueThreshold(eLoopBuilding, iFocusFlags, iMinThreshold);
 

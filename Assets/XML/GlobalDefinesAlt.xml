@@ -790,6 +790,15 @@
 		<DefineName>WW2_AI_KMT_CAPITAL_FIGHTERS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 36: a computer nation at war passes over these civilian building classes this many times out of 100 (0 = off). -->
+	<Define>
+		<DefineName>WW2_AI_WAR_CIVILIAN_SKIP_PERCENT</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_CIVILIAN_BUILDINGS</DefineName>
+		<DefineTextVal>BUILDINGCLASS_MARKET,BUILDINGCLASS_BANK,BUILDINGCLASS_GROCER,BUILDINGCLASS_SUPERMARKET,BUILDINGCLASS_CUSTOM_HOUSE,BUILDINGCLASS_COURTHOUSE,BUILDINGCLASS_COLOSSEUM,BUILDINGCLASS_PUBLIC_TRANSPORTATION,BUILDINGCLASS_OBELISK,BUILDINGCLASS_THEATRE,BUILDINGCLASS_BROADCAST_TOWER,BUILDINGCLASS_LIBRARY,BUILDINGCLASS_UNIVERSITY,BUILDINGCLASS_OBSERVATORY,BUILDINGCLASS_OXFORD_UNIVERSITY,BUILDINGCLASS_WALL_STREET,BUILDINGCLASS_HOLLYWOOD,BUILDINGCLASS_ANGKOR_WAT,BUILDINGCLASS_SHWEDAGON_PAYA</DefineTextVal>
+	</Define>
 	<!-- build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units. -->
 	<Define>
 		<DefineName>WW2_AI_VC_THREAT_RANGE</DefineName>

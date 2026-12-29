@@ -174,6 +174,7 @@ protected:
 	bool AI_chooseLeastRepresentedUnit(UnitTypeWeightArray &allowedTypes);
 	bool AI_chooseBuilding(int iFocusFlags = 0, int iMaxTurns = MAX_INT, int iMinThreshold = 0);
 	bool AI_chooseProject();
+	bool AI_ww2CivilianInWar(BuildingTypes eBuilding) const; // build 36: at war the AI passes over this civilian building for now
 	bool AI_ww2ChooseNuclear(); // WW2 build 27: the US nuclear project
 	bool AI_ww2ChoosePlague(); // WW2 build 30: the Plague project (CvWW2Plague.cpp)
 	bool AI_ww2ChooseFukkaku();	// build 30: a Fukkaku Garrison for a Tunnel Complex (AI Japan)
