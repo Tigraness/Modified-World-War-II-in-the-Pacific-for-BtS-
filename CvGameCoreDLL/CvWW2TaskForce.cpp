@@ -4746,7 +4746,10 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 		return 0;
 	}
 
-	bool bInPort = plot()->isCity() && plot()->isFriendlyCity(*this, false);
+	// a neutral port is no refuge: the ship would be interned at the end of the turn (29 Dec 2026: this rule had sent the New
+	// Jersey into a Soviet port on turn 95, 14 turns before the USSR joined the war)
+	bool bNeutral = plot()->isWW2NeutralFor(getTeam());
+	bool bInPort = !bNeutral && plot()->isCity() && plot()->isFriendlyCity(*this, false);
 	bool bBattleship = (ww2ShipClass(this) == WW2SHIP_BATTLESHIP);
 	bool bHit = getDamage() * 100 > maxHitPoints() * 30;
 
@@ -4840,7 +4843,7 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 		}
 		for (CvCity* pCity = kLoop.firstCity(&iLoop); pCity != NULL; pCity = kLoop.nextCity(&iLoop))
 		{
-			if (pCity->plot()->isFriendlyCity(*this, false) && ww2CityOnWater(pCity, iSea))
+			if (pCity->plot()->isFriendlyCity(*this, false) && !pCity->plot()->isWW2NeutralFor(getTeam()) && ww2CityOnWater(pCity, iSea))
 			{
 				aPorts.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()),
 					GC.getMapINLINE().plotNumINLINE(pCity->getX_INLINE(), pCity->getY_INLINE())));
@@ -4870,7 +4873,7 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 	if (iHomeTurns > 1)
 	{
 		// no port this turn: spend the night with a fleet of ours, if one is near enough
-		if (ww2IsFleetTile(plot(), getOwnerINLINE()))
+		if (!bNeutral && ww2IsFleetTile(plot(), getOwnerINLINE()))
 		{
 			getGroup()->pushMission(MISSION_SKIP);
 			return 1;
@@ -4883,7 +4886,8 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 			{
 				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
 				int iPathTurns;
-				if (pLoopPlot == NULL || !pLoopPlot->isWater() || atPlot(pLoopPlot) || !ww2IsFleetTile(pLoopPlot, getOwnerINLINE()))
+				if (pLoopPlot == NULL || !pLoopPlot->isWater() || atPlot(pLoopPlot) || pLoopPlot->isWW2NeutralFor(getTeam())
+					|| !ww2IsFleetTile(pLoopPlot, getOwnerINLINE()))
 				{
 					continue;
 				}
