@@ -252,7 +252,6 @@ bool isWW2ParanoidPlayer(PlayerTypes ePlayer);	// build 30
 bool isWW2InterventionCivic(CivicTypes eCivic);	// build 36
 bool isWW2InterventionistPlayer(PlayerTypes ePlayer);	// build 36
 int getWW2InterventionLoot(PlayerTypes ePlayer, int iGold);	// build 36
-int getWW2InterventionResistance(PlayerTypes ePlayer, int iTurns);	// build 36
 bool isWW2ParanoidTeam(TeamTypes eTeam);	// build 30
 int getWW2ParanoidYieldModifier(PlayerTypes ePlayer, YieldTypes eYield);	// build 30
 TeamTypes getWW2LifelongEnemy(TeamTypes eTeam);	// build 30

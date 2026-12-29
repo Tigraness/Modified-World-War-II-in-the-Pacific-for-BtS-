@@ -1021,6 +1021,5 @@ WW2_CONVOY_OTHER_PERCENT = 200
 WW2_TAJ_MAHAL_INFLATION_PERCENT = 50
 WW2_TAJ_MAHAL_WHOLE_TEAM = 1
 
-# Build 36 (Tigran, 29 Dec 2026: "Make it 50% more loot instead and something else"): Interventionism. Percent more gold from pillaging and captured cities, and percent fewer turns of resistance in the cities it conquers
+# Build 36 (Tigran, 29 Dec 2026: "Make it 50% more loot instead and something else"): Interventionism. Percent more gold from pillaging and captured cities
 WW2_INTERVENTION_LOOT_PERCENT = 50
-WW2_INTERVENTION_RESISTANCE_CUT = 50

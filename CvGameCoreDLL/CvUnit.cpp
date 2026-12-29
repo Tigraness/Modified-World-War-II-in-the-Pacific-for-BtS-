@@ -7848,6 +7848,7 @@ bool CvUnit::greatWork()
 	{
 		pCity->setCultureUpdateTimer(0);
 		pCity->setOccupationTimer(0);
+		pCity->doWW2ResistanceOver();	// build 36
 
 		int iCultureToAdd = 100 * getGreatWorkCulture(plot());
 		int iNumTurnsApplied = (GC.getDefineINT("GREAT_WORKS_CULTURE_TURNS") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitGreatWorkPercent()) / 100;

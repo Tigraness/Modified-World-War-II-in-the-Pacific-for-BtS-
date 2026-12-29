@@ -510,8 +510,8 @@ bool isWW2ParanoidPlayer(PlayerTypes ePlayer)
 
 // WWII in the Pacific+ (build 36; Tigran, 29 Dec 2026: "rework interventionalist civic ... Make it 50% more loot instead and
 // something else"): a player running Interventionism (CIVIC_ORGANIZED_RELIGION) takes more gold from pillaging and captured
-// cities, and the cities it conquers resist for fewer turns. The percents are settings in GlobalDefinesAlt.xml. The current
-// civic is read when it happens, so this works in old saves too. Cost: only when a tile is pillaged or a city falls.
+// cities, and gets one free building when a city it conquered stops resisting (CvCity::doWW2ResistanceOver). The percent is a
+// setting in GlobalDefinesAlt.xml. The current civic is read when it happens, so this works in old saves too. Cost: only when a tile is pillaged or a city falls.
 bool isWW2InterventionCivic(CivicTypes eCivic)
 {
 	static int iCivic = -2;
@@ -545,16 +545,6 @@ int getWW2InterventionLoot(PlayerTypes ePlayer, int iGold)
 		return iGold;
 	}
 	return iGold + (iGold * GC.getDefineINT("WW2_INTERVENTION_LOOT_PERCENT")) / 100;
-}
-
-// the cut is rounded down, so a city that resists at all still resists at least one turn
-int getWW2InterventionResistance(PlayerTypes ePlayer, int iTurns)
-{
-	if (iTurns <= 0 || !isWW2InterventionistPlayer(ePlayer))
-	{
-		return iTurns;
-	}
-	return iTurns - (iTurns * GC.getDefineINT("WW2_INTERVENTION_RESISTANCE_CUT")) / 100;
 }
 
 // WWII in the Pacific+ (build 30; Tigran, 21 Dec: "change -25% of each yield to -25% commerce. BTS defines commerce with

@@ -4667,13 +4667,13 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		}
 	}
 
-	// WWII in the Pacific+ (build 36): Interventionism's loot and shorter resistance
+	// WWII in the Pacific+ (build 36): Interventionism's loot and free building
 	if (isWW2InterventionCivic(eCivic))
 	{
 		szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_INTERVENTION_LOOT", GC.getDefineINT("WW2_INTERVENTION_LOOT_PERCENT")));
 		szHelpText.append(NEWLINE);
-		szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_INTERVENTION_RESISTANCE", GC.getDefineINT("WW2_INTERVENTION_RESISTANCE_CUT")));
+		szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_INTERVENTION_BUILDING"));
 	}
 
 	//	Population Unhealthiness

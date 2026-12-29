@@ -406,6 +406,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iWW2TurnsCutOff = 0;
 	m_iWW2PowRushTurn = -1;
 	m_iWW2LandmassFreeBonus = 0;
+	m_bWW2ConquestResistance = false;
 	m_iConscriptAngerTimer = 0;
 	m_iDefyResolutionAngerTimer = 0;
 	m_iHappinessTimer = 0;
@@ -927,6 +928,7 @@ void CvCity::doTurn()
 	{
 		// WWII in the Pacific+ (Tigranes, build 29): a Detention Camp halves the resistance (occupation) time
 		changeOccupationTimer(-std::min(getOccupationTimer(), (hasWW2PowBarracks() ? 2 : 1)));
+		doWW2ResistanceOver();	// build 36
 	}
 
 	if (getHurryAngerTimer() > 0)
@@ -7355,6 +7357,62 @@ int CvCity::getDefenseModifier(bool bIgnoreBuilding) const
 }
 
 
+// WWII in the Pacific+ (build 36; Tigran, 29 Dec 2026: "Remove 10 free units and instead give one elible building for free
+// upom the end of resistance. No wonders"): when a conquered city stops resisting and its owner runs Interventionism, it gets
+// the building the computer rates best there, out of those the city could build itself. No wonders of any kind (world, team,
+// national; the Palace counts as national). Once per conquest: a later revolt gives nothing. Nothing random, so multiplayer
+// stays in step. Cost: one look through the buildings, once per conquered city.
+void CvCity::setWW2ConquestResistance(bool bNewValue)
+{
+	m_bWW2ConquestResistance = bNewValue;
+}
+
+void CvCity::doWW2ResistanceOver()
+{
+	if (!m_bWW2ConquestResistance || isOccupation())
+	{
+		return;
+	}
+	m_bWW2ConquestResistance = false;
+	if (!isWW2InterventionistPlayer(getOwnerINLINE()))
+	{
+		return;
+	}
+
+	BuildingTypes eBest = NO_BUILDING;
+	int iBestValue = -1;
+	int iBestCost = -1;
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eLoop = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI);
+		if (eLoop == NO_BUILDING || isLimitedWonderClass((BuildingClassTypes)iI) || getNumBuilding(eLoop) > 0)
+		{
+			continue;
+		}
+		int iCost = GC.getBuildingInfo(eLoop).getProductionCost();
+		if (iCost <= 0 || !canConstruct(eLoop))
+		{
+			continue;
+		}
+		int iValue = std::max(0, AI_buildingValue(eLoop));
+		if (iValue > iBestValue || (iValue == iBestValue && iCost > iBestCost))
+		{
+			eBest = eLoop;
+			iBestValue = iValue;
+			iBestCost = iCost;
+		}
+	}
+	if (eBest == NO_BUILDING)
+	{
+		return;
+	}
+
+	setNumRealBuilding(eBest, getNumRealBuilding(eBest) + 1);
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_INTERVENTION_BUILDING_MSG", getNameKey(), GC.getBuildingInfo(eBest).getTextKeyWide());
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, GC.getBuildingInfo(eBest).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+}
+
+
 int CvCity::getOccupationTimer() const
 {
 	return m_iOccupationTimer;
@@ -12570,13 +12628,17 @@ void CvCity::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2LandmassFreeBonus);
 	}
+	if (uiFlag >= 4)
+	{
+		pStream->Read(&m_bWW2ConquestResistance);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=3;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35)
+	uint uiFlag=4;	// 1: WW2 supply rule (build 13); 2: POW rush turn (build 30); 3: Oil kept on this landmass (build 35); 4: resisting since conquest (build 36)
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12795,6 +12857,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWW2TurnsCutOff);
 	pStream->Write(m_iWW2PowRushTurn);
 	pStream->Write(m_iWW2LandmassFreeBonus);
+	pStream->Write(m_bWW2ConquestResistance);
 }
 
 

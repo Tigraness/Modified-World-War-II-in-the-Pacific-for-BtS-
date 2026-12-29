@@ -1738,8 +1738,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		if (iTeamCulturePercent < GC.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD") && !isWW2ParanoidPlayer(getID()))
 		{
 			int iWW2Resistance = (((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100)) * (100 - iTeamCulturePercent)) / 100);
-			// build 36: half as long under Interventionism
-			pNewCity->changeOccupationTimer(getWW2InterventionResistance(getID(), iWW2Resistance));
+			pNewCity->changeOccupationTimer(iWW2Resistance);
+			// build 36: Interventionism gives a free building when this resistance ends (CvCity::doWW2ResistanceOver)
+			pNewCity->setWW2ConquestResistance(iWW2Resistance > 0);
 		}
 
 		GC.getMapINLINE().verifyUnitValidPlot();

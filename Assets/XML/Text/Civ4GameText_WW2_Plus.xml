@@ -3386,11 +3386,19 @@
 		<Spanish>[ICON_BULLET]+%d1%% [ICON_GOLD] from pillaging and from captured cities</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_WW2_CIVIC_INTERVENTION_RESISTANCE</Tag>
-		<English>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</English>
-		<French>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</French>
-		<German>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</German>
-		<Italian>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</Italian>
-		<Spanish>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</Spanish>
+		<Tag>TXT_KEY_WW2_CIVIC_INTERVENTION_BUILDING</Tag>
+		<English>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</English>
+		<French>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</French>
+		<German>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</German>
+		<Italian>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</Italian>
+		<Spanish>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_INTERVENTION_BUILDING_MSG</Tag>
+		<English>Resistance in %s1 is over. Interventionism gives the city a free %s2.</English>
+		<French>Resistance in %s1 is over. Interventionism gives the city a free %s2.</French>
+		<German>Resistance in %s1 is over. Interventionism gives the city a free %s2.</German>
+		<Italian>Resistance in %s1 is over. Interventionism gives the city a free %s2.</Italian>
+		<Spanish>Resistance in %s1 is over. Interventionism gives the city a free %s2.</Spanish>
 	</TEXT>
 </Civ4GameText>

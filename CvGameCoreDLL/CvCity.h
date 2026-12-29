@@ -521,6 +521,8 @@ public:
 	bool isWW2CrowdExempt() const;	// a land front (an enemy city on this landmass) or enemy units within WW2_CROWD_DANGER_RANGE (2) tiles
 	int getDefenseModifier(bool bIgnoreBuilding) const;										// Exposed to Python
 
+	void setWW2ConquestResistance(bool bNewValue);	// build 36
+	void doWW2ResistanceOver();	// build 36: Interventionism's free building
 	int getOccupationTimer() const;															// Exposed to Python
 	bool isOccupation() const;																	// Exposed to Python 
 	void setOccupationTimer(int iNewValue);													// Exposed to Python
@@ -1003,6 +1005,7 @@ protected:
 	int m_iHurryAngerTimer;
 	int m_iWW2TurnsCutOff;
 	int m_iWW2PowRushTurn;
+	bool m_bWW2ConquestResistance;	// build 36: resisting since it was conquered (not a revolt)
 	int m_iWW2LandmassFreeBonus;	// build 35: Oil from a Synthetic Oil Plant here, for this landmass only
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;

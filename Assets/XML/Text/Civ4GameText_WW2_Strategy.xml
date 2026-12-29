@@ -491,11 +491,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ORGANIZED_RELIGION_STRATEGY</Tag>
-		<English>War pays for itself: more units supported free, more gold from pillaging and captured cities, and conquered cities stop resisting sooner, at high upkeep.</English>
-		<French>War pays for itself: more units supported free, more gold from pillaging and captured cities, and conquered cities stop resisting sooner, at high upkeep.</French>
-		<German>War pays for itself: more units supported free, more gold from pillaging and captured cities, and conquered cities stop resisting sooner, at high upkeep.</German>
-		<Italian>War pays for itself: more units supported free, more gold from pillaging and captured cities, and conquered cities stop resisting sooner, at high upkeep.</Italian>
-		<Spanish>War pays for itself: more units supported free, more gold from pillaging and captured cities, and conquered cities stop resisting sooner, at high upkeep.</Spanish>
+		<English>War pays for itself: more gold from pillaging and captured cities, and a free building in every conquered city once its resistance ends, at high upkeep.</English>
+		<French>War pays for itself: more gold from pillaging and captured cities, and a free building in every conquered city once its resistance ends, at high upkeep.</French>
+		<German>War pays for itself: more gold from pillaging and captured cities, and a free building in every conquered city once its resistance ends, at high upkeep.</German>
+		<Italian>War pays for itself: more gold from pillaging and captured cities, and a free building in every conquered city once its resistance ends, at high upkeep.</Italian>
+		<Spanish>War pays for itself: more gold from pillaging and captured cities, and a free building in every conquered city once its resistance ends, at high upkeep.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PAGANISM_STRATEGY</Tag>

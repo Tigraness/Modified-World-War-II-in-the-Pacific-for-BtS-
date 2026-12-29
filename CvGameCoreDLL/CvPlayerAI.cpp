@@ -9983,11 +9983,11 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	iValue += -((kCivic.getWarWearinessModifier() * getNumCities()) / ((bWarPlan) ? 10 : 50));
 	iValue += (kCivic.getFreeSpecialist() * getNumCities() * 12);
 	iValue += ((kCivic.getTradeRoutes() * std::max(0, iConnectedForeignCities - getNumCities() * 3) * 6) + (getNumCities() * 2)); 
-	// WWII in the Pacific+ (build 36): Interventionism pays in war, through loot and conquered cities that settle down sooner. At
-	// war it is worth at least what its old trade route was worth to the computer, so no nation at war drops it over this change
+	// WWII in the Pacific+ (build 36): Interventionism pays in war, through loot and a free building in conquered cities. At
+	// war it is worth at least what its old trade route and 10 free units (5) were worth to the computer, so no nation at war drops it over this change
 	if (bWarPlan && isWW2InterventionCivic(eCivic))
 	{
-		iValue += std::max(getNumCities() * 4, (iConnectedForeignCities - getNumCities() * 3) * 6);
+		iValue += 5 + std::max(getNumCities() * 4, (iConnectedForeignCities - getNumCities() * 3) * 6);
 	}
 	iValue += -((kCivic.isNoForeignTrade()) ? (iConnectedForeignCities * 3) : 0);
 	if (kCivic.isNoCorporations())
