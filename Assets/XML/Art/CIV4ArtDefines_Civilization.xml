@@ -21,7 +21,7 @@
 		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_COMMUNIST_CHINA</Type>
 			<Button>,Art/Interface/Buttons/Civilizations/ChiFlag.dds</Button>
-			<Path>Art/Interface/TeamColor/FlagDECAL_Dragon.dds</Path>
+			<Path>Art/Interface/TeamColor/FlagDECAL_PRC.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
