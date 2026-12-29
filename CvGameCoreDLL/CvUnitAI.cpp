@@ -5911,9 +5911,19 @@ void CvUnitAI::AI_ww2MacArthurMove()
 		int iStay = kOwner.AI_ww2MacArthurAboard(this, pAshore);
 		if (pAshore != NULL && canMove() && canMoveInto(pAshore))
 		{
+			bool bPath = generatePath(pAshore, 0, false);
+			getGroup()->pushMission(MISSION_MOVE_TO, pAshore->getX_INLINE(), pAshore->getY_INLINE());
+			// build 36: on turn 69 of the 28 Dec 2026 game the move to Saipan was refused and he was asked again 100 times,
+			// until the stuck-unit guard stopped him. A refused move now means that he waits aboard this turn; the log says why.
+			if (plot() != pAshore && getGroup()->readyToMove())
+			{
+				logWW2MacArthur(CvString::format("AI: MacArthur cannot go ashore into %S (%d,%d) yet and waits aboard (path %s, enemies in reach of it %d)",
+					pAshore->getPlotCity()->getName().GetCString(), pAshore->getX_INLINE(), pAshore->getY_INLINE(), bPath ? "found" : "refused", kOwner.AI_getPlotDanger(pAshore)));
+				getGroup()->pushMission(MISSION_SKIP);
+				return;
+			}
 			logWW2MacArthur(CvString::format("AI: MacArthur goes ashore from his task force into %S (%d,%d)", pAshore->getPlotCity()->getName().GetCString(),
 				pAshore->getX_INLINE(), pAshore->getY_INLINE()));
-			getGroup()->pushMission(MISSION_MOVE_TO, pAshore->getX_INLINE(), pAshore->getY_INLINE());
 			return;
 		}
 		if (iStay == 1)
