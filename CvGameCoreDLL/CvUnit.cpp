@@ -11772,6 +11772,20 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	FAssert(pOldPlot != pNewPlot);
 	GET_PLAYER(getOwnerINLINE()).updateGroupCycle(this);
 
+	// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "pilots must get sick too"): a plane that lands in a
+	// city with fallout takes the turn's radiation at once. Until now only planes already there when their owner's turn
+	// began were hurt, and planes change bases so often that nearly all of them escaped it. Landing alone never kills.
+	if (pOldPlot != NULL && pNewPlot != NULL && getDomainType() == DOMAIN_AIR && !isDelayedDeath() && airBaseCombatStr() > 0
+		&& GC.getGameINLINE().isFinalInitialized() && pNewPlot->getWW2Radiation() > 0)
+	{
+		int iRadiation = (maxHitPoints() * std::max(0, getWW2Define("WW2_RADIATION_DAMAGE", 10))) / 100;
+		iRadiation = std::min(iRadiation, maxHitPoints() - 1 - getDamage());
+		if (iRadiation > 0)
+		{
+			changeDamage(iRadiation, NO_PLAYER);
+		}
+	}
+
 	setInfoBarDirty(true);
 
 	if (IsSelected())

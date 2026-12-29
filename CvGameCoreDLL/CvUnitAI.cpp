@@ -18704,6 +18704,11 @@ bool CvUnitAI::AI_airOffensiveCity()
 					
 						iValue *= 1000;
 
+						if (pLoopPlot->getWW2Radiation() > 0) // build 36: planes sicken here and never heal
+						{
+							iValue /= 4;
+						}
+
 						pNearestEnemyCity = GC.getMapINLINE().findCity(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), NO_PLAYER, NO_TEAM, false, false, getTeam());
 
 						if (pNearestEnemyCity != NULL)
@@ -18806,6 +18811,10 @@ bool CvUnitAI::AI_airDefensiveCity()
 				if (!atPlot(pLoopCity->plot()) && canMoveInto(pLoopCity->plot()))
 				{
 					iValue = pLoopCity->getPopulation() + pLoopCity->AI_cityThreat();
+					if (pLoopCity->plot()->getWW2Radiation() > 0) // build 36: pilots get sick there
+					{
+						iValue = (iValue + 3) / 4;
+					}
 
 					if (iValue > iBestValue)
 					{
