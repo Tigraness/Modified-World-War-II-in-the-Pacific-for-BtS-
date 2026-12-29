@@ -5,22 +5,30 @@ rem question for a new game, type a save's name to load it, or SELF to load one 
 rem Load Game). From then on the AI plays by itself, and the script
 rem (tools\autorun\Start-Autorun.ps1) closes the game at the end and keeps the logs, the final
 rem save and a summary in Saves\single\Claude\Autoruns. Close the game before starting this.
-rem Choice 2 (build 35, Tigran: "ask to select 0 to 8 and start a new game with random seed in full screen mod for
+rem Choice 2 (build 36, Tigran: "start a game and random seed and end it when victory registered. no assumptions about
+rem fanatics"): the AI plays a new game with a random seed until either side wins, then the game closes. Japan may
+rem surrender or fight on, by the normal rules. January 1950 (turn 216) always brings a winner.
+rem Choice 4 (choice 2 in build 35, Tigran: "ask to select 0 to 8 and start a new game with random seed in full screen mod for
 rem the player matching that number and stay open, with terminal closing itself once game is up and running"):
 rem pick a nation, and a new game starts for you to play it, full screen, with a new random seed and no autoplay
 rem (tools\autorun\Open-Save.ps1 -NewGame -Player). This window closes by itself once your first turn is up.
 rem India cannot be picked: it has no cities until independence in 1947, which only comes to a computer India.
-rem (The first-turn save as Japan that choice 2 used to make: Start-Autorun.ps1 -StartSave.)
+rem (The first-turn save as Japan that an older menu made: Start-Autorun.ps1 -StartSave.)
 rem Choice 3 plays a full new game to January 1950 (about 4 hours, random seed); Japan always refuses to
 rem surrender (-JapanRefuses), so the war does not end early.
 title WWII in the Pacific+ autorun
 echo 1 = let the AI play a save for some turns
-echo 2 = start a new game for you to play (you pick the nation)
+echo 2 = let the AI play a new game with a random seed until someone wins
 echo 3 = play a full new game to January 1950, about 4 hours; Japan always refuses to surrender
-choice /c 123 /n /m "Press 1, 2 or 3: "
+echo 4 = start a new game for you to play (you pick the nation)
+choice /c 1234 /n /m "Press 1, 2, 3 or 4: "
+if errorlevel 4 goto startsave
 if errorlevel 3 goto fullgame
-if errorlevel 2 goto startsave
+if errorlevel 2 goto untilvictory
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1"
+goto end
+:untilvictory
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\autorun\Start-Autorun.ps1" -TargetTurn 216 -NewGame
 goto end
 :startsave
 echo.

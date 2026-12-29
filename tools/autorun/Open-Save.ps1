@@ -10,7 +10,7 @@ and the PublicMaps copy are put back as soon as the mod answers. CivilizationIV.
 Any other save is opened as before: Civ4BeyondSword.exe "<save>".
 -NewGame (desktop icon "WWII in the Pacific+ New Game", 19 Dec 2026): no save, the same way into a new
 game of the scenario as Japan (PLAY NOW! always seats Japan), turn 22.
--Player (build 35, Run Autorun.cmd choice 2, 27 Dec 2026, Tigran: "start a new game with random seed in full screen
+-Player (build 35, Run Autorun.cmd choice 4, choice 2 in build 35, 27 Dec 2026, Tigran: "start a new game with random seed in full screen
 mod for the player matching that number and stay open, with terminal closing itself once game is up and running"):
 with -NewGame, the person plays that nation (players.csv: 0 Japan ... 8 Siam). The mod moves the seat from Japan at
 game start (autorun.txt "seat=", CvGame::setWW2HumanSeat). A new game always gets a new random seed ("seed=").

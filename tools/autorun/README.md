@@ -44,7 +44,8 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
   `load=` + `play=1` (no autoplay; status "playing <turn>") and opens other saves with Civ4BeyondSword.exe as before.
   HKCU changes made from Claude's own shell are virtualized, so the user has to run it.
 - `Mod At Start.cmd` (mod root, build 29): 1 sets `Mod = Mods\WWII in the Pacific+\` in My Games\Beyond the Sword\CivilizationIV.ini so the game starts straight into the mod; 2 sets `Mod = 0`. Same trick as We The People (Colonization).
-- `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 (build 35) asks which nation
+- `Run Autorun.cmd` (mod root): double-click; 1 asks for a number of turns and a save, 2 (build 36)
+  plays a new game with a random seed until a victory by the normal rules (-TargetTurn 216 -NewGame), 4 (choice 2 in build 35) asks which nation
   (0 Japan ... 8 Siam; India is not offered: no cities until independence, which only comes to a computer India) and
   starts a new game for the user to play, full screen, random seed, no autoplay (Open-Save.ps1 -NewGame -Player N;
   autorun.txt `play=1`, `seed=`, `seat=`; the mod moves the seat from Japan in onGameStart with CyGame.setWW2HumanSeat and
