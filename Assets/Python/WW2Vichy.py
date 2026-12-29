@@ -68,7 +68,7 @@ REINFORCEMENTS = (
 	(124, "TXT_KEY_WW2_FR_REINF_3E_DIC", "PORT", (("UNIT_INFANTRY_3", None, 2),)),
 )
 RICHELIEU_TURN = 114 # the French ships, with Britain since turn 78 (applyUKships8a), join France with the CEFEO
-FRENCH_SHIPS = ("Richelieu", "Le Terrible", "Le Fantasque") # by the names applyUKships8a gives them
+FRENCH_SHIPS = ("Richelieu", "Le Fantasque") # by the names applyUKships8a gives them
 
 # The 38th Army on the night of the coup: city, unit names. Artillery has no name.
 # At Hanoi it appears next to the city, in the other four inside it (Tigran, 24 Dec 2026: "both for AI and humans only Hanoi gets
@@ -275,8 +275,8 @@ def reinforce(iTurn):
 		joinFrenchShips()
 
 def joinFrenchShips():
-	'''Richelieu and, since build 36 (Tigran, 28 Dec 2026: "Earmark all 3 french ships for eventual hand over of surviving ones"),
-	Le Terrible and Le Fantasque: each one that Britain still has passes to France where she is, with her damage, experience and
+	'''Richelieu and, since build 36 (Tigran, 28 Dec 2026: "hand over of surviving ones"),
+	her escort Le Fantasque: each one that Britain still has passes to France where she is, with her damage, experience and
 	promotions. Each passes on its own, so a lost ship does not hold back the others. One message names those that changed flag.'''
 	pBritain = gc.getPlayer(2)
 	lShips = [] # first the list, then the handover: units are added and removed below

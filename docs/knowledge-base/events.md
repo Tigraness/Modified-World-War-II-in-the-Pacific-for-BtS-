@@ -140,7 +140,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: Taiho, new flagship of the First Mobile Fleet**: Off Nagasaki the armored carrier IJN Taiho (Shokaku-class, Radar) is commissioned with a B6N Jill, a D4Y Judy and 2 A6M5 Zeros. A German Submarine II "U-boat Force" also reaches Medan (else Singapore, else Tokyo). Or the Army takes the planes: 2 Ki-84 Franks, even without the tech, in Japan's most populous city with Chinese Manpower on the mainland (else its capital), and no Taiho or U-boat. Army-Navy rivalry: the computer picks either choice at random.
 
 ### Early April 1944 (turn 78)
-- **Britain: Richelieu**: The Free French battleship Richelieu (as a King George V-class battleship), the French destroyers Le Terrible and Le Fantasque (Destroyer II) and the cruiser HMS Phoebe. If France has joined the Allies, the French ships still afloat pass to France in October 1945 (turn 114). China receives an Artillery at Dinjan.
+- **Britain: Richelieu**: The Free French battleship Richelieu (as a King George V-class battleship), the French destroyer Le Fantasque (Destroyer II), her escort, and the cruiser HMS Phoebe. If France has joined the Allies, the French ships still afloat pass to France in October 1945 (turn 114). China receives an Artillery at Dinjan.
 
 ### Late April 1944 (turn 79)
 - **USA: USS Franklin**: The Essex-class USS Franklin with a Hellcat, an Avenger and 2 Helldivers, and the cruiser USS Miami.

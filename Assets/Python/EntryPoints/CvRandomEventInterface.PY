@@ -6196,13 +6196,14 @@ def applyUKships8a(argsList):
 	unit.setName("Richelieu")
 	unit.setExperience(4,4)
 
-	# build 36 (Tigran, 28 Dec 2026): the destroyer leaders Le Terrible and Le Fantasque sail with her. Destroyer II, like their
-	# sister Le Triomphant (WW2Vichy.REINFORCEMENTS). All three pass to France on turn 114 by these names (WW2Vichy.joinFrenchShips).
+	# build 36 (Tigran, 28 Dec 2026: "Make it two ships only but make sure BB doesn't sail alone"): the destroyer leader Le Fantasque
+	# sails with her, a Destroyer II like her sister Le Triomphant (WW2Vichy.REINFORCEMENTS). No unit AI is given, so she gets her own,
+	# UNITAI_RESERVE_SEA: a free escort by the DLL's rule (ww2IsFreeEscort), who joins Richelieu's group on the first move. Both pass
+	# to France on turn 114 by these names (WW2Vichy.joinFrenchShips).
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_DESTROYER_2')
-	for szName in ("Le Terrible", "Le Fantasque"):
-		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-		unit.setName(szName)
-		unit.setExperience(4,4)
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName("Le Fantasque")
+	unit.setExperience(4,4)
 
 	# arrived May 1944
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')
