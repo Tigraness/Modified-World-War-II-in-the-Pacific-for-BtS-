@@ -975,3 +975,6 @@ WW2_UNIT_LOG_TAGS = UNITCLASS_WORKBOAT=MS;UNITCLASS_TRANSPORT=AP;UNIT_GERMAN_TRA
 # WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026): after the Guadalcanal quest (turn 49), the chance of a Convoy Sunk event in percent of the normal one: for the team that holds Guadalcanal, and for the other team (Japan against USA, Commonwealth and Netherlands; China stays at 100). It follows the island when it changes hands. 100 and 100 = no effect.
 WW2_CONVOY_HOLDER_PERCENT = 50
 WW2_CONVOY_OTHER_PERCENT = 200
+
+# WWII in the Pacific+ (Tigranes, build 36): America's inflation, percent of the normal rate. 100 = as everybody
+WW2_AMERICA_INFLATION_PERCENT = 50

@@ -6718,6 +6718,14 @@ int CvPlayer::calculateInflationRate() const
 
 	FAssert(iRatePercent >= 0);
 
+	// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "halve the rate of American inflation"): America's
+	// war economy was financed at home, so her inflation is WW2_AMERICA_INFLATION_PERCENT of the normal rate.
+	static int s_iWW2America = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+	if (getCivilizationType() == s_iWW2America)
+	{
+		iRatePercent = (iRatePercent * std::max(0, GC.getDefineINT("WW2_AMERICA_INFLATION_PERCENT"))) / 100;
+	}
+
 	return iRatePercent;
 }
 

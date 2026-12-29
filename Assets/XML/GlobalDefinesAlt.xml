@@ -2210,4 +2210,9 @@
 		<DefineName>WW2_CONVOY_OTHER_PERCENT</DefineName>
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 36): America's inflation, percent of the normal rate. 100 = as everybody -->
+	<Define>
+		<DefineName>WW2_AMERICA_INFLATION_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 </Civ4Defines>
