@@ -12175,6 +12175,19 @@ bool CvCity::isWW2GoldRushCutOff(HurryTypes eHurry) const
 	return (iWW2RushNeedsSupply > 0 && GC.getHurryInfo(eHurry).getGoldPerProduction() > 0 && !isWW2Supplied());
 }
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "Let's make a general rule forbidding airlifts to cut off cities"):
+// no nation, human or AI, flies units into a city that is cut off from its capital (the supply rule's own meaning, so a
+// city with Air Transport is always open). Flying units out stays allowed. WW2_AIRLIFT_NEEDS_SUPPLY 0 = off.
+bool CvCity::isWW2AirliftOpen() const
+{
+	static int iWW2AirliftNeedsSupply = -1;
+	if (iWW2AirliftNeedsSupply < 0)
+	{
+		iWW2AirliftNeedsSupply = std::max(0, getWW2CityDefine("WW2_AIRLIFT_NEEDS_SUPPLY", 1));
+	}
+	return (iWW2AirliftNeedsSupply == 0 || isWW2Supplied());
+}
+
 void CvCity::doWW2Supply()
 {
 	if (isWW2Supplied())

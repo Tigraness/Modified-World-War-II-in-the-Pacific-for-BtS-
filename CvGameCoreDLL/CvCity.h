@@ -400,6 +400,7 @@ public:
 	// WW2 supply rule (Tigranes): turns this city has been cut off from its capital
 	int getWW2TurnsCutOff() const;
 	bool isWW2Starving() const;
+	bool isWW2AirliftOpen() const;	// build 36: may units be flown in? Not into a city cut off from its capital
 	bool isWW2Supplied() const;	// build 32: connected to the capital right now (Exposed to Python)
 	bool isWW2HalfResearch() const;	// build 34: the Fanatic Regime halves this city's research
 	bool isWW2GoldRushCutOff(HurryTypes eHurry) const;	// build 32: no gold rush in a city that is cut off

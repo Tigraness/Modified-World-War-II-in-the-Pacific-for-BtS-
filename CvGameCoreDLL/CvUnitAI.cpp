@@ -24430,7 +24430,8 @@ bool CvUnitAI::AI_ww2Airlift()
 	if (pSource->getOwnerINLINE() != getOwnerINLINE() && !GET_PLAYER(pSource->getOwnerINLINE()).isHuman())
 	{
 		const CvPlayerAI& kCityOwner = GET_PLAYER(pSource->getOwnerINLINE());
-		if (kCityOwner.AI_ww2HoldCity() != NULL)
+		CvCity* pOwnerHold = kCityOwner.AI_ww2HoldCity();
+		if (pOwnerHold != NULL && pOwnerHold->isWW2AirliftOpen())
 		{
 			return false;
 		}
@@ -24448,10 +24449,15 @@ bool CvUnitAI::AI_ww2Airlift()
 
 	// build 31: a victory city just captured gets every airlift; units already in it stay (see AI_ww2HoldCity)
 	// Before that, AI Japan's Midway force gets its landing troops (AI_ww2MidwayTroopPort).
+	// build 36: a city that is cut off takes no airlift, so it doesn't hold up the flights to the other cities
 	CvCity* pHoldCity = kOwner.AI_ww2MidwayTroopPort();
-	if (pHoldCity == NULL)
+	if (pHoldCity == NULL || !pHoldCity->isWW2AirliftOpen())
 	{
 		pHoldCity = kOwner.AI_ww2HoldCity(this);
+		if (pHoldCity != NULL && !pHoldCity->isWW2AirliftOpen())
+		{
+			pHoldCity = NULL;
+		}
 	}
 	if (pHoldCity != NULL)
 	{

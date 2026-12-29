@@ -4906,6 +4906,12 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
+	// build 36: no airlift into a city that is cut off from its capital, for anyone
+	if (!pTargetCity->isWW2AirliftOpen())
+	{
+		return false;
+	}
+
 	// WWII Pacific+ build 29 (Tigran: "Yes block until recapture. We need our quests."): while AI Japan
 	// (player 0) has never held Manila (49,55), nobody flies units into it, human or AI. Build 25 blocked only
 	// the AI US through turn 40; the build 29b games then flew 22 and 3 units in from turn 43 on, and Manila
@@ -4930,12 +4936,12 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		bool bDraftee = (getID() == kOwner.AI_ww2DraftFlyer() && GC.getGameINLINE().getGameTurn() <= 38 && kOwner.AI_ww2IsJapanAI());
 		// build 31: AI Japan's Midway force needs troops: Tokyo's airlift is theirs, before any captured city
 		CvCity* pMidwayPort = bDraftee ? NULL : kOwner.AI_ww2MidwayTroopPort();
-		if (pMidwayPort != NULL)
+		if (pMidwayPort != NULL && pMidwayPort->isWW2AirliftOpen()) // build 36: a cut-off city must not hold up the others
 		{
 			return (pMidwayPort == pTargetCity && kOwner.AI_ww2IsMidwayAttacker(this));
 		}
 		CvCity* pHoldCity = bDraftee ? NULL : kOwner.AI_ww2HoldCity(this);
-		if (pHoldCity != NULL && (pHoldCity != pTargetCity || !canFight()
+		if (pHoldCity != NULL && pHoldCity->isWW2AirliftOpen() && (pHoldCity != pTargetCity || !canFight()
 			|| (pHoldCity == kOwner.AI_ww2MagicMidway() && !kOwner.AI_ww2IsMidwayDefender(this))))
 		{
 			return false;
