@@ -16336,10 +16336,6 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 
 void CvPlayer::showMissedMessages()
 {
-	// build 36: while the computer plays a person's nation (autoplay, autorun, a seat taken over late) its important messages
-	// wait here unshown, all game long; the first turn a person played then opened with Yamamoto's order of December 1941 in
-	// November 1946. Only messages of this turn and the last one still pop up; the older ones stay in the turn log (Ctrl+Tab)
-	const int iOldest = GC.getGameINLINE().getGameTurn() - 1;
 	CvMessageQueue::iterator it = m_listGameMessages.begin();
 	while (it != m_listGameMessages.end())
 	{
@@ -16347,10 +16343,7 @@ void CvPlayer::showMissedMessages()
 		if (!msg.getShown())
 		{
 			msg.setShown(true);
-			if (msg.getTurn() >= iOldest)
-			{
-				gDLL->getInterfaceIFace()->showMessage(msg);
-			}
+			gDLL->getInterfaceIFace()->showMessage(msg);
 		}
 		++it;
 	}
