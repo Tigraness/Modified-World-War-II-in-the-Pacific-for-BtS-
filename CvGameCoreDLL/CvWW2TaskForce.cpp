@@ -1222,6 +1222,18 @@ CvCity* CvPlayerAI::AI_ww2HomeFortress() const
 	return (pCity != NULL && pCity->getOwnerINLINE() == getID()) ? pCity : NULL;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "Teach KMT AI to fight better ... Focus on holding capital on all costs").
+// Nationalist China's capital (CHUNGKING, or the city that took over from it) while she is at war; NULL for other nations.
+CvCity* CvPlayerAI::AI_ww2KMTCapital() const
+{
+	static const int iChina = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+	if (iChina < 0 || getCivilizationType() != (CivilizationTypes)iChina || GET_TEAM(getTeam()).getAtWarCount(true) <= 0)
+	{
+		return NULL;
+	}
+	return getCapitalCity();
+}
+
 // build 36: the units that must stay in SYDNEY: the first WW2_AI_HOME_FORTRESS_UNITS there, Garrisons and other city
 // defenders before attack troops. A unit that must stay leaves its group, may strike an enemy next to the city and ends its
 // turn, so no other rule can send it away; the rest of the group is free. True: this unit's turn is over.

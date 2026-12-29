@@ -6038,7 +6038,15 @@ void CvCityAI::AI_doDraft(bool bForce)
             {
                 bool bWait = false;
 
-                if (!bDanger)
+				// WWII in the Pacific+ (Tigranes, build 36; Tigran: "Teach KMT AI to ... draft from far away cities"): a city
+				// away from the front waited until the anger of the last draft was gone and two thirds of its best population
+				// was left. At war Nationalist China drafts in any city where nobody gets angry, while this share is left.
+				int iKMTKeep = GC.getDefineINT("WW2_KMT_DRAFT_KEEP_POP_PERCENT");
+				if (!bDanger && iKMTKeep > 0 && GET_PLAYER(getOwnerINLINE()).AI_ww2KMTCapital() != NULL)
+				{
+					bWait = ((getPopulation() - iConscriptPop) * 100 < getHighestPopulation() * iKMTKeep);
+				}
+				else if (!bDanger)
                 {
                     if (!bWait)
                     {
