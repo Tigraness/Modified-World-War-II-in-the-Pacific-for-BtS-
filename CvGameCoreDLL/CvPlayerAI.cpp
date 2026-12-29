@@ -220,6 +220,8 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_aiWW2FirstLiberty.clear(); // build 32
 	m_iWW2BeachheadTurn = -1; // build 30
 	m_iWW2FerryTurn = -1; // build 34
+	m_iWW2ThreatTurn = -1; // build 36
+	m_aiWW2ThreatCities.clear();
 	m_iWW2PlanTurn = -1; // build 35, strike plan, not saved
 	m_iWW2PlanPlot = -1;
 	m_iWW2PlanStart = -1;

@@ -984,8 +984,13 @@ bool CvPlayerAI::AI_ww2PortKeepsTroops(const CvPlot* pPlot) const
 // WWII in the Pacific+ (Tigranes, build 31): the land defenders a captured city keeps when ships load troops there. In
 // the 22 Dec 2026 game the US took Saipan, Kwajalein and Iwo Jima, sailed on with all but 1 to 3 units and lost all three
 // again. A victory or surrender city taken by an enemy of Japan now keeps WW2_AI_VC_GARRISON; any other iDefault.
+// Build 36: SYDNEY keeps WW2_AI_HOME_FORTRESS_UNITS, captured or not.
 static int ww2PortGarrison(const CvCity* pCity, int iDefault)
 {
+	if (pCity != NULL && GET_PLAYER(pCity->getOwnerINLINE()).AI_ww2HomeFortress() == pCity)
+	{
+		iDefault = std::max(iDefault, GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS"));
+	}
 	if (pCity == NULL || pCity->getOwnerINLINE() == (PlayerTypes)0 || pCity->getPreviousOwner() == NO_PLAYER
 		|| pCity->getGameTurnAcquired() <= GC.getGameINLINE().getStartTurn() || !(pCity->isWW2Objective() || pCity->isWW2SurrenderCity()))
 	{
@@ -1184,6 +1189,186 @@ bool CvPlayerAI::AI_ww2WantedAtMidway(const CvUnit* pUnit) const
 		&& AI_ww2HoldCity(pUnit) == pMidway && AI_ww2AirliftCityFor(pUnit) != NULL;
 }
 
+// the nation's land combat units on a plot, not those aboard ships
+static int ww2LandUnits(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pNode = pPlot->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = pPlot->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == ePlayer && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight() && !pLoopUnit->isCargo())
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, on a game where Japan took SYDNEY in August 1945: "look into British AI
+// to see why they leave financial "capital" unprotected"). SYDNEY (WW2_AI_HOME_FORTRESS), when it belongs to this computer
+// nation and the nation fights Japan; else NULL. It had 4 defenders: divisions flown there walked off to Horn Island's
+// airlift, and nothing told the AI that the city matters more than another. It now keeps WW2_AI_HOME_FORTRESS_UNITS.
+CvCity* CvPlayerAI::AI_ww2HomeFortress() const
+{
+	if (isHuman() || isBarbarian() || getID() == (PlayerTypes)0 || GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS") <= 0
+		|| !atWar(getTeam(), GET_PLAYER((PlayerTypes)0).getTeam()))
+	{
+		return NULL;
+	}
+	CvPlot* pPlot = ww2Plot(ww2DefinePlot("WW2_AI_HOME_FORTRESS"));
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	return (pCity != NULL && pCity->getOwnerINLINE() == getID()) ? pCity : NULL;
+}
+
+// build 36: the units that must stay in SYDNEY: the first WW2_AI_HOME_FORTRESS_UNITS there, Garrisons and other city
+// defenders before attack troops. A unit that must stay leaves its group, may strike an enemy next to the city and ends its
+// turn, so no other rule can send it away; the rest of the group is free. True: this unit's turn is over.
+bool CvUnitAI::AI_ww2FortressStay()
+{
+	if (getDomainType() != DOMAIN_LAND || !canFight() || isCargo() || !plot()->isCity())
+	{
+		return false;
+	}
+	CvCity* pCity = plot()->getPlotCity();
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2HomeFortress() != pCity)
+	{
+		return false;
+	}
+	std::vector<CvUnit*> apFirst;
+	std::vector<CvUnit*> apOthers;
+	CLLNode<IDInfo>* pNode = plot()->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		pNode = plot()->nextUnitNode(pNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canFight() && !pLoopUnit->isCargo())
+		{
+			UnitAITypes eAI = pLoopUnit->AI_getUnitAIType();
+			bool bCity = (eAI == UNITAI_CITY_DEFENSE || eAI == UNITAI_CITY_COUNTER || eAI == UNITAI_CITY_SPECIAL || eAI == UNITAI_RESERVE);
+			(bCity ? apFirst : apOthers).push_back(pLoopUnit);
+		}
+	}
+	apFirst.insert(apFirst.end(), apOthers.begin(), apOthers.end());
+	size_t iKeep = std::min(apFirst.size(), (size_t)std::max(0, GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS")));
+	bool bStay = false;
+	for (size_t i = 0; i < iKeep; i++)
+	{
+		if (apFirst[i] == this)
+		{
+			bStay = true;
+		}
+		else if (apFirst[i]->getGroup() == getGroup())
+		{
+			apFirst[i]->joinGroup(NULL);
+		}
+	}
+	if (!bStay)
+	{
+		return false;
+	}
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	if (AI_leaveAttack(1, 70, 175))
+	{
+		return true;
+	}
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 36). In that game the Japanese fleet lay off SYDNEY for two turns before it landed,
+// but the AI sees danger only on the city's own land, and every airlift went to cities captured earlier. Now, for computer
+// enemies of Japan: a victory city of this nation is threatened while at least 2 enemy land units it can see are aboard
+// ships within WW2_AI_VC_THREAT_RANGE tiles, or have landed within 2 tiles on land where the enemy has no city. The one with
+// the fewest land units, below WW2_AI_VC_THREAT_UNITS, gets the next airlift; one that got its airlift this turn is passed
+// over. Cost: once a turn, the tiles around its victory cities.
+CvCity* CvPlayerAI::AI_ww2ThreatenedCity() const
+{
+	int iRange = GC.getDefineINT("WW2_AI_VC_THREAT_RANGE");
+	if (isHuman() || isBarbarian() || getID() == (PlayerTypes)0 || iRange <= 0 || !atWar(getTeam(), GET_PLAYER((PlayerTypes)0).getTeam()))
+	{
+		return NULL;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2ThreatTurn != iTurn)
+	{
+		m_iWW2ThreatTurn = iTurn;
+		m_aiWW2ThreatCities.clear();
+		int iLoop;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			if (!pLoopCity->isWW2Objective())
+			{
+				continue;
+			}
+			int iTroops = 0;
+			for (int iDX = -iRange; iDX <= iRange; iDX++)
+			{
+				for (int iDY = -iRange; iDY <= iRange; iDY++)
+				{
+					CvPlot* pLoopPlot = plotXY(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iDX, iDY);
+					if (pLoopPlot == NULL || pLoopPlot->getNumUnits() == 0 || !pLoopPlot->isVisible(getTeam(), false))
+					{
+						continue;
+					}
+					bool bClose = (std::max(abs(iDX), abs(iDY)) <= 2 && !pLoopPlot->isWater() && !pLoopPlot->isCity());
+					CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+					while (pNode != NULL)
+					{
+						CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+						pNode = pLoopPlot->nextUnitNode(pNode);
+						if (pLoopUnit == NULL || pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->canFight() || !atWar(getTeam(), pLoopUnit->getTeam()))
+						{
+							continue;
+						}
+						const CvUnit* pShip = pLoopUnit->getTransportUnit();
+						if (pShip != NULL)
+						{
+							if (pShip->getDomainType() == DOMAIN_SEA && !pShip->isInvisible(getTeam(), false))
+							{
+								iTroops++;
+							}
+						}
+						else if (bClose && pLoopPlot->area()->getCitiesPerPlayer(pLoopUnit->getOwnerINLINE()) == 0)
+						{
+							iTroops++;
+						}
+					}
+				}
+			}
+			if (iTroops >= 2)
+			{
+				m_aiWW2ThreatCities.push_back(pLoopCity->getID());
+				CvString szLine;
+				szLine.Format("turn %d: %S: %d enemy troops at sea or landed near %S, %d land units there\n", iTurn, getCivilizationShortDescription(),
+					iTroops, pLoopCity->getName().GetCString(), ww2LandUnits(pLoopCity->plot(), getID()));
+				gDLL->logMsg("WW2_Threats.log", szLine);
+			}
+		}
+	}
+	CvCity* pBest = NULL;
+	int iBest = ww2Define("WW2_AI_VC_THREAT_UNITS", 10);
+	for (size_t i = 0; i < m_aiWW2ThreatCities.size(); i++)
+	{
+		CvCity* pLoopCity = getCity(m_aiWW2ThreatCities[i]);
+		if (pLoopCity == NULL || pLoopCity->isAirliftTargeted())
+		{
+			continue;
+		}
+		int iHere = ww2LandUnits(pLoopCity->plot(), getID());
+		if (iHere < iBest)
+		{
+			iBest = iHere;
+			pBest = pLoopCity;
+		}
+	}
+	return pBest;
+}
+
 // WWII in the Pacific+ (Tigranes, build 31; Tigran: "capturing VC should redirect airlifts there exclusively"). In the
 // 21 Dec long game the US took Tokyo with 5 troops left, flew nothing in and lost it again. The victory city this AI
 // nation captured last, while that was at most WW2_AI_VC_HOLD_TURNS turns ago and it holds fewer than
@@ -1192,6 +1377,8 @@ bool CvPlayerAI::AI_ww2WantedAtMidway(const CvUnit* pUnit) const
 // (Japan's enemies only), newest first; a city that got its airlift this turn is passed over for the next one.
 // The AI US holds Midway the same way after an early Magic event (AI_ww2MagicMidway). pFlyer: a unit that may be flown
 // out; for it Midway no longer counts once enough defenders are there, so that the airlifts go back to normal.
+// Build 36: before the captured cities come a victory city with an enemy landing fleet nearby (AI_ww2ThreatenedCity) and
+// SYDNEY while it is short of its garrison (AI_ww2HomeFortress).
 CvCity* CvPlayerAI::AI_ww2HoldCity(const CvUnit* pFlyer) const
 {
 	if (isHuman() || isBarbarian())
@@ -1216,6 +1403,16 @@ CvCity* CvPlayerAI::AI_ww2HoldCity(const CvUnit* pFlyer) const
 		{
 			return pMidway;
 		}
+	}
+	CvCity* pThreatened = AI_ww2ThreatenedCity();
+	if (pThreatened != NULL)
+	{
+		return pThreatened;
+	}
+	CvCity* pFortress = AI_ww2HomeFortress();
+	if (pFortress != NULL && !pFortress->isAirliftTargeted() && ww2LandUnits(pFortress->plot(), getID()) < GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS"))
+	{
+		return pFortress;
 	}
 	int iTurn = GC.getGameINLINE().getGameTurn();
 	int iTurns = ww2Define("WW2_AI_VC_HOLD_TURNS", 10);

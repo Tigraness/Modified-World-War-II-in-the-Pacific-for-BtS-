@@ -5030,6 +5030,11 @@ int CvCityAI::AI_neededDefenders()
 		{
 			iDefenders += std::max(1, iObjDefenders / 2);
 		}
+		// build 36: SYDNEY, the Commonwealth's financial capital, wants at least WW2_AI_HOME_FORTRESS_UNITS
+		if (GET_PLAYER(getOwnerINLINE()).AI_ww2HomeFortress() == this)
+		{
+			iDefenders = std::max(iDefenders, GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS"));
+		}
 	}
 	
 	iDefenders = std::max(iDefenders, AI_minDefenders());

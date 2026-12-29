@@ -183,6 +183,8 @@ public:
 	int AI_ww2FirstTargetTroops(bool bTraining) const;	// build 35: the landing troops for it that the US has
 	int AI_ww2InfantryLeft(const CvUnit* pUnit) const;	// build 35: own defenders on its tile without it, artillery not counted
 	bool AI_ww2FliesToFirstTarget(const CvUnit* pUnit) const;	// build 35: this one is flown there, no ship takes it
+	CvCity* AI_ww2HomeFortress() const;	// build 36: SYDNEY, while an AI enemy of Japan holds it (NULL: not this nation)
+	CvCity* AI_ww2ThreatenedCity() const;	// build 36: its victory city with an enemy landing fleet nearby that gets the next airlift
 	CvCity* AI_ww2HoldCity(const CvUnit* pFlyer = NULL) const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
 	CvCity* AI_ww2MagicMidway() const;	// build 31: Midway, while the AI US reinforces it after an early Magic event (NULL: no)
 	bool AI_ww2MidwayTroopsFull(const CvUnit* pTransport) const;	// build 32: this transport's Midway force has all the troops it may take
@@ -560,6 +562,8 @@ protected:
 	int m_iWW2PlanNoTroops;	// turns in a row with too few troops next to the target
 	int m_iWW2OpeningTurn;	// build 35: turn AI Japan's opening raids were flown, -1 none (not saved; the planes' used attacks stop a repeat)
 	mutable int m_iWW2FerryTurn;	// build 34: the turn the ferries were last counted; not saved (the mark is the ship's script data)
+	mutable int m_iWW2ThreatTurn;	// build 36: the turn the threatened victory cities were last looked for; not saved
+	mutable std::vector<int> m_aiWW2ThreatCities;
 	mutable int m_iWW2BeachheadTurn;	// build 30: the transports on beachhead duty, recounted once a turn; not saved
 	mutable std::vector<int> m_aiWW2BeachheadShips;	// build 28: the Liberty ships on the forward shuttle; not saved
 	mutable int m_iStrategyHashCacheTurn;

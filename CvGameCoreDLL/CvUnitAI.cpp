@@ -321,6 +321,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): SYDNEY's garrison does not leave
+	if (AI_ww2FortressStay())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on Pearl Harbor and Force Z, first turn only
 	if (AI_ww2OpeningStrikeMove())
 	{
@@ -24144,7 +24150,8 @@ bool CvUnitAI::AI_ww2Airlift()
 	}
 	// WWII in the Pacific+ (Tigranes, build 31): Weipa's troops are for New Guinea. In the 22 Dec 2026 game every unit there
 	// was flown to Rangoon once that city was taken, while Port Moresby waited for troops and Townsville fell.
-	if (GET_PLAYER(getOwnerINLINE()).AI_ww2FerryPort() == pSource && GET_PLAYER(getOwnerINLINE()).AI_ww2FrontTarget(1) != NULL
+	// Build 36: a victory city with an enemy landing fleet nearby comes before New Guinea.
+	if (GET_PLAYER(getOwnerINLINE()).AI_ww2ThreatenedCity() == NULL && GET_PLAYER(getOwnerINLINE()).AI_ww2FerryPort() == pSource && GET_PLAYER(getOwnerINLINE()).AI_ww2FrontTarget(1) != NULL
 		&& GET_PLAYER(getOwnerINLINE()).AI_ww2FrontTroops(1, NULL, false) < GC.getDefineINT("WW2_AI_GUINEA_ARMY"))
 	{
 		return false;
