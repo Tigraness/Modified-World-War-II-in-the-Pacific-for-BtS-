@@ -5671,6 +5671,20 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 	}
 	if (pBestPlot == NULL && bHomeOnly && pNearestPlot != NULL)
 	{
+		// build 36: it waits where it is, safe at home, and flies out once a base reaches the home islands. Before, it hopped
+		// to the closest base first (Attu in the game of 28 Dec 2026) and lost about three turns there and back. Only a bomb
+		// in a city with fewer than two defenders or with enemies next to it still moves to the closest base.
+		CvCity* pWaitCity = plot()->getPlotCity();
+		if (pWaitCity != NULL && pWaitCity->getTeam() == getTeam() && !atPlot(pNearestPlot)
+			&& plot()->plotCount(PUF_canDefend, -1, -1, NO_PLAYER, getTeam()) >= 2
+			&& GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2, false) == 0)
+		{
+			CvString szWhy;
+			szWhy.Format("waits here, no base reaches the home islands yet (closest %S, %d tiles, range %d)", pNearestPlot->getPlotCity()->getName().GetCString(), iNearest, iRange);
+			ww2LogNukeSkip(this, szWhy);
+			getGroup()->pushMission(MISSION_SKIP);
+			return true;
+		}
 		// build 30: no base reaches the home islands yet; the bomb waits at the one closest to them
 		if (atPlot(pNearestPlot))
 		{
