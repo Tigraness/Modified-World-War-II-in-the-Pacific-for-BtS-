@@ -3403,10 +3403,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_INTERVENTION_BUILDING_CHOOSE</Tag>
-		<English>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</English>
-		<French>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</French>
-		<German>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</German>
-		<Italian>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</Italian>
-		<Spanish>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</Spanish>
+		<English>Resistance in %s1 is over. What building should we requisition for the war effort?</English>
+		<French>Resistance in %s1 is over. What building should we requisition for the war effort?</French>
+		<German>Resistance in %s1 is over. What building should we requisition for the war effort?</German>
+		<Italian>Resistance in %s1 is over. What building should we requisition for the war effort?</Italian>
+		<Spanish>Resistance in %s1 is over. What building should we requisition for the war effort?</Spanish>
 	</TEXT>
 </Civ4GameText>
