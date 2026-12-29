@@ -785,6 +785,11 @@
 		<DefineName>WW2_KMT_OTHER_CITY_UNITS</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<!-- build 36: 1: fighters of computer America and her team, and China's own, fly to Nationalist China's capital while it has air room and stay there on Intercept. 0: off. -->
+	<Define>
+		<DefineName>WW2_AI_KMT_CAPITAL_FIGHTERS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units. -->
 	<Define>
 		<DefineName>WW2_AI_VC_THREAT_RANGE</DefineName>

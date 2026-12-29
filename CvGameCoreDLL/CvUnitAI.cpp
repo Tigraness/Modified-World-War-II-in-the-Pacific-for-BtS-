@@ -106,6 +106,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2SameCount = 0; // build 29b, not saved
 	m_iWW2RaidTurn = -1; // build 29, not saved
 	m_iWW2CarrierTryTurn = -1; // build 30, not saved
+	m_iWW2KMTFlightTurn = -1;
 	m_iWW2CarrierTries = 0;
 	for (int iI = 0; iI < 6; iI++)
 	{
@@ -377,6 +378,12 @@ bool CvUnitAI::AI_update()
 
 	// build 35: AI America's Buffalos on Midway stay there on air patrol until the battle is over
 	if (AI_ww2MidwayBuffalos())
+	{
+		return false;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): Allied fighters fly to Nationalist China's capital and guard it
+	if (AI_ww2KMTCapitalFighters())
 	{
 		return false;
 	}
@@ -16773,6 +16780,65 @@ bool CvUnitAI::AI_ww2MidwayBuffalos()
 		return false;
 	}
 	getGroup()->pushMission((getDamage() * 100 >= maxHitPoints() * 40 || !canAirPatrol(plot())) ? MISSION_SKIP : MISSION_AIRPATROL);
+	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "Teach Allies to send fighters to KMT capital until there is no room and
+// keep them on intercept"). While Nationalist China and this nation both fight Japan, land-based fighters of computer America
+// and her team, and China's own, fly to her capital as long as it has air room for their team, and stay there on Intercept,
+// or rest while they have lost 40% or more. One order a turn, so a refused flight is not repeated. Cost: integer checks.
+bool CvUnitAI::AI_ww2KMTCapitalFighters()
+{
+	if (getDomainType() != DOMAIN_AIR || isHuman() || isBarbarian() || isCargo() || !canAirDefend() || getUnitInfo().isSuicide()
+		|| AI_getUnitAIType() == UNITAI_CARRIER_AIR || GC.getDefineINT("WW2_AI_KMT_CAPITAL_FIGHTERS") <= 0
+		|| !atWar(getTeam(), GET_PLAYER((PlayerTypes)0).getTeam()))
+	{
+		return false;
+	}
+	CvCity* pCapital = NULL;
+	bool bAlly = false;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoop.isAlive())
+		{
+			continue;
+		}
+		if (kLoop.getTeam() == getTeam() && kLoop.AI_isWW2America())
+		{
+			bAlly = true;
+		}
+		if (pCapital == NULL && atWar(kLoop.getTeam(), GET_PLAYER((PlayerTypes)0).getTeam()))
+		{
+			pCapital = kLoop.AI_ww2KMTCapital();
+		}
+	}
+	if (pCapital == NULL || (!bAlly && pCapital->getTeam() != getTeam()))
+	{
+		return false;
+	}
+	bool bHurt = (getDamage() * 100 >= maxHitPoints() * 40);
+	if (atPlot(pCapital->plot()))
+	{
+		getGroup()->pushMission((bHurt || !canAirPatrol(plot())) ? MISSION_SKIP : MISSION_AIRPATROL);
+		return true;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (bHurt || hasMoved() || !canMove() || m_iWW2KMTFlightTurn == iTurn || pCapital->plot()->airUnitSpaceAvailable(getTeam()) <= 0
+		|| !canMoveInto(pCapital->plot()))
+	{
+		return false;
+	}
+	m_iWW2KMTFlightTurn = iTurn;
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	CvString szLine;
+	szLine.Format("turn %d: %S: %S flies from (%d,%d) to guard %S\n", iTurn, GET_PLAYER(getOwnerINLINE()).getCivilizationShortDescription(),
+		getName().GetCString(), getX_INLINE(), getY_INLINE(), pCapital->getName().GetCString());
+	gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	getGroup()->pushMission(MISSION_MOVE_TO, pCapital->getX_INLINE(), pCapital->getY_INLINE());
 	return true;
 }
 
