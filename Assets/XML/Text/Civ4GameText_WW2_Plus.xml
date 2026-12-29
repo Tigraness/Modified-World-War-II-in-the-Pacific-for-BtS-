@@ -3353,4 +3353,12 @@
 		<Italian>%s1: you run %s3, so I ask %d2 percent of my price</Italian>
 		<Spanish>%s1: you run %s3, so I ask %d2 percent of my price</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_ESPIONAGE_RESET</Tag>
+		<English>Reset Weights</English>
+		<French>Reset Weights</French>
+		<German>Reset Weights</German>
+		<Italian>Reset Weights</Italian>
+		<Spanish>Reset Weights</Spanish>
+	</TEXT>
 </Civ4GameText>
