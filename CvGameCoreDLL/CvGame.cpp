@@ -8384,63 +8384,77 @@ bool CvGame::isWW2FortStarving(const CvPlot* pPlot) const
 // giver keeps one Oil for itself, so nothing is given while China is cut off. If the giver later cancels the
 // deal (the ordinary AI rules), the gift is made again on a later turn if China still has none.
 // Cost: a few checks for 3 players once a turn; at most one deal a turn. No loops beyond the 9 players.
-//
-// Build 36 (Tigran, 29 Dec 2026, "Yes" to Soviet oil for Mao): once the game has been won and is played on, the AI
-// Soviet Union gives Communist China 1 Oil in the same way, so that the Aircraft Plant the Soviets left it is of use.
-static PlayerTypes findWW2OilPlayer(const char* szCiv)
+void CvGame::doWW2ChinaOil()
 {
-	int iCiv = GC.getInfoTypeForString(szCiv, true);
-	for (int iI = 0; iCiv >= 0 && iI < MAX_CIV_PLAYERS; iI++)
+	static int iChinaCiv = -2;
+	static int iAmericaCiv = -2;
+	static int iEnglandCiv = -2;
+	static BonusTypes eOil = NO_BONUS;
+	if (iChinaCiv == -2)
 	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getCivilizationType() == iCiv)
+		iChinaCiv = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+		iAmericaCiv = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
+		iEnglandCiv = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
+		eOil = (BonusTypes)GC.getInfoTypeForString("BONUS_OIL", true);
+	}
+	if (iChinaCiv < 0 || eOil == NO_BONUS)
+	{
+		return;
+	}
+	PlayerTypes eChina = NO_PLAYER;
+	PlayerTypes aeGiver[2] = {NO_PLAYER, NO_PLAYER};
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoop.isAlive())
 		{
-			return (PlayerTypes)iI;
+			continue;
+		}
+		if (kLoop.getCivilizationType() == iChinaCiv)
+		{
+			eChina = (PlayerTypes)iI;
+		}
+		else if (kLoop.getCivilizationType() == iAmericaCiv && aeGiver[0] == NO_PLAYER)
+		{
+			aeGiver[0] = (PlayerTypes)iI;
+		}
+		else if (kLoop.getCivilizationType() == iEnglandCiv && aeGiver[1] == NO_PLAYER)
+		{
+			aeGiver[1] = (PlayerTypes)iI;
 		}
 	}
-	return NO_PLAYER;
-}
-
-// true when eGiver gave eReceiver 1 Oil
-static bool giveWW2Oil(PlayerTypes eGiver, PlayerTypes eReceiver, const char* szReceiver)
-{
-	BonusTypes eOil = (BonusTypes)GC.getInfoTypeForString("BONUS_OIL", true);
-	if (eOil == NO_BONUS || eGiver == NO_PLAYER || eReceiver == NO_PLAYER || GET_PLAYER(eGiver).isHuman())
+	if (eChina == NO_PLAYER || GET_PLAYER(eChina).getNumAvailableBonuses(eOil) > 0)
 	{
-		return false;
-	}
-	if (GET_PLAYER(eReceiver).getNumAvailableBonuses(eOil) > 0 || atWar(GET_PLAYER(eGiver).getTeam(), GET_PLAYER(eReceiver).getTeam()))
-	{
-		return false;
+		return;
 	}
 	TradeData item;
 	item.m_eItemType = TRADE_RESOURCES;
 	item.m_iData = eOil;
 	item.m_bOffering = false;
 	item.m_bHidden = false;
-	if (!GET_PLAYER(eGiver).canTradeItem(eReceiver, item, false))
+	for (int iG = 0; iG < 2; iG++)
 	{
-		return false;
-	}
-	CLinkList<TradeData> ourList;
-	CLinkList<TradeData> theirList;
-	ourList.insertAtEnd(item);
-	GC.getGameINLINE().implementDeal(eGiver, eReceiver, &ourList, &theirList);
-	CvString szLine;
-	szLine.Format("turn %d: player %d gives %s (player %d) 1 Oil, China had none\n", GC.getGameINLINE().getGameTurn(), (int)eGiver, szReceiver, (int)eReceiver);
-	gDLL->logMsg("WW2_Diplomacy.log", szLine);
-	return true;
-}
-
-void CvGame::doWW2ChinaOil()
-{
-	PlayerTypes eChina = findWW2OilPlayer("CIVILIZATION_CHINA");
-	if (!giveWW2Oil(findWW2OilPlayer("CIVILIZATION_AMERICA"), eChina, "Nationalist China"))
-	{
-		giveWW2Oil(findWW2OilPlayer("CIVILIZATION_ENGLAND"), eChina, "Nationalist China");
-	}
-	if (getGameState() != GAMESTATE_ON) // won and played on
-	{
-		giveWW2Oil(findWW2OilPlayer("CIVILIZATION_RUSSIA"), findWW2OilPlayer("CIVILIZATION_COMMUNIST_CHINA"), "Communist China");
+		PlayerTypes eGiver = aeGiver[iG];
+		if (eGiver == NO_PLAYER || GET_PLAYER(eGiver).isHuman())
+		{
+			continue;
+		}
+		if (atWar(GET_PLAYER(eGiver).getTeam(), GET_PLAYER(eChina).getTeam()))
+		{
+			continue;
+		}
+		if (!GET_PLAYER(eGiver).canTradeItem(eChina, item, false))
+		{
+			continue;
+		}
+		CLinkList<TradeData> ourList;
+		CLinkList<TradeData> theirList;
+		ourList.insertAtEnd(item);
+		implementDeal(eGiver, eChina, &ourList, &theirList);
+		CvString szLine;
+		szLine.Format("turn %d: player %d gives Nationalist China (player %d) 1 Oil, China had none\n", getGameTurn(), (int)eGiver, (int)eChina);
+		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+		return;
 	}
 }
 
