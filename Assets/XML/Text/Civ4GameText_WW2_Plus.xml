@@ -1378,6 +1378,14 @@
 		<Spanish>[NEWLINE]  [ICON_BULLET]-25% [ICON_COMMERCE] in all cities[NEWLINE]  [ICON_BULLET]No resistance in captured cities[NEWLINE]  [ICON_BULLET]Techs from other civilizations cost 50% less to trade for or steal[NEWLINE]  [ICON_BULLET]When led by the computer: spies on every nation, allies included, and asks human players twice the price in trades</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_HELP_PROD_MACARTHUR</Tag>
+		<English>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for military units from American Caesar</English>
+		<French>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for military units from American Caesar</French>
+		<German>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for military units from American Caesar</German>
+		<Italian>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for military units from American Caesar</Italian>
+		<Spanish>[ICON_BULLET]%D1%%[ICON_PRODUCTION] for military units from American Caesar</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_HELP_YIELD_PARANOID</Tag>
 		<English>[ICON_BULLET]%D1%%%F2 for Paranoid</English>
 		<French>[ICON_BULLET]%D1%%%F2 for Paranoid</French>

@@ -11478,6 +11478,15 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 			}
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 36): American Caesar in the city, as CvCity::getProductionModifier adds it
+		int iMacArthurMod = getWW2MacArthurTrainingBonus(&city, eUnit);
+		if (0 != iMacArthurMod)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_PROD_MACARTHUR", iMacArthurMod));
+			szBuffer.append(NEWLINE);
+			iBaseModifier += iMacArthurMod;
+		}
+
 		// Bonus
 		for (int i = 0; i < GC.getNumBonusInfos(); i++)
 		{
