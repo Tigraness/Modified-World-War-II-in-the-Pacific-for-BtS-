@@ -57,7 +57,7 @@ TECH_WW2_AERIAL_MINING "Aerial Mining" Era=ERA_INDUSTRIAL iCost=1400 iGridX=6 iG
 TECH_WW2_TOTAL_MOBILIZATION "Total Mobilization" Era=ERA_INDUSTRIAL iCost=1500 iGridX=2 iGridY=8 iAsset=40 iPower=8 bTrade=1 OrPreReqs=[TECH_BASIC_COMPUTERS] Flavors=[FLAVOR_MILITARY 1; FLAVOR_PRODUCTION 8; FLAVOR_SCIENCE 8]
 TECH_WW2_EARLY_HELICOPTERS "Early Helicopters" Era=ERA_INDUSTRIAL iCost=2000 iGridX=7 iGridY=3 iAsset=40 iPower=8 bTrade=1 OrPreReqs=[TECH_JET_ENGINES] AndPreReqs=[TECH_MECHANIZED_WAVE] Flavors=[FLAVOR_MILITARY 1; FLAVOR_PRODUCTION 3; FLAVOR_SCIENCE 8]
 === civic
-CIVIC_HEREDITARY_RULE "~Personality Cult" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDistanceMaintenanceModifier=-10 iHappyPerMilitaryUnit=1 BuildingHappinessChanges=[BUILDINGCLASS_OBELISK 1]
+CIVIC_HEREDITARY_RULE "~Personality Cult" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDistanceMaintenanceModifier=-25 iHappyPerMilitaryUnit=1 BuildingHappinessChanges=[BUILDINGCLASS_OBELISK 1]
 CIVIC_POLICE_STATE "~Militarism" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_AXIS iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeMilitaryUnitsPopulationPercent=20 iWarWearinessModifier=-25 bNoForeignCorporations=1 CommerceModifiers=[-25; 25] Hurrys=[HURRY_POPULATION 1] BuildingHappinessChanges=[BUILDINGCLASS_BARRACKS 1]
 CIVIC_UNIVERSAL_SUFFRAGE "~Democracy" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_ALLIED iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iLargestCityHappiness=3 iWarWearinessModifier=25 Hurrys=[HURRY_GOLD 1]
 CIVIC_BARBARISM "~Drafted Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iMaxConscript=4
