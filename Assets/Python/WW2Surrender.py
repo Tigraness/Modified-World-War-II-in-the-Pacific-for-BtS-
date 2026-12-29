@@ -21,6 +21,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import WW2CityClaims
+import WW2Map1946 # build 36: every city goes to its owner of 1946 after an Allied victory
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 
 gc = CyGlobalContext()
@@ -606,6 +607,7 @@ def repairOldGame():
 	shareChinaTechs()
 	returnCalcutta()
 	returnThailand()
+	WW2Map1946.run()
 	if not gc.getPlayer(JAPAN).isAlive():
 		return
 	if gc.getTeam(gc.getPlayer(JAPAN).getTeam()).isAtWar(gc.getPlayer(AMERICA).getTeam()):

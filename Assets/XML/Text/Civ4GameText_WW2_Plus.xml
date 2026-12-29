@@ -2141,6 +2141,14 @@
 		<Spanish>%s1_City is returned to Thailand.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_MAP_1946</Tag>
+		<English>The peace settlement: %d1 cities changed hands and the borders of 1946 are drawn. Troops left behind went home.</English>
+		<French>The peace settlement: %d1 cities changed hands and the borders of 1946 are drawn. Troops left behind went home.</French>
+		<German>The peace settlement: %d1 cities changed hands and the borders of 1946 are drawn. Troops left behind went home.</German>
+		<Italian>The peace settlement: %d1 cities changed hands and the borders of 1946 are drawn. Troops left behind went home.</Italian>
+		<Spanish>The peace settlement: %d1 cities changed hands and the borders of 1946 are drawn. Troops left behind went home.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_FRENCH_CITY_RETURNED</Tag>
 		<English>The Allies return %s1_City to Free France.</English>
 		<French>The Allies return %s1_City to Free France.</French>

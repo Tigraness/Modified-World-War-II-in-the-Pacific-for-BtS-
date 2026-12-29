@@ -54,15 +54,17 @@ def ww2BestInfantry(iPlayer):
 			return iUnit
 	return -1
 
-def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay):
+def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 	'''Build 36: the city on pPlot goes back to iNew in peace. The old holder's culture there and on its tiles becomes the new
 	owner's, Forts and Radar Stations follow, and one infantry unit with City Garrison I and II holds it. Units of other nations
-	step out, or stay as guests when bGuestsStay and they may be in that nation's land. Returns True if it worked.'''
+	step out, or stay as guests when bGuestsStay and they may be in that nation's land. lGuards: other unit types to hold it with
+	(the map of 1946). Returns True if it worked.'''
 	iOld = pPlot.getOwner()
 	szName = pPlot.getPlotCity().getName()
 	iTurn = gc.getGame().getGameTurn()
 	pNew = gc.getPlayer(iNew)
-	iUnit = ww2BestInfantry(iNew)
+	if lGuards is None:
+		lGuards = [ww2BestInfantry(iNew)]
 	pNew.acquireCity(pPlot.getPlotCity(), False, True)
 	if not pPlot.isCity() or pPlot.getOwner() != iNew:
 		CvUtil.pyPrint("WW2 turn %d: %s: %s (%d,%d) could not go to player %d" % (iTurn, szWhy, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew))
@@ -78,7 +80,9 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay):
 			continue
 		pUnit.jumpToNearestValidPlot()
 		iMoved += 1
-	if iUnit >= 0:
+	for iUnit in lGuards:
+		if iUnit < 0:
+			continue
 		pGuard = pNew.initUnit(iUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
 		for szPromo in ("PROMOTION_CITY_GARRISON1", "PROMOTION_CITY_GARRISON2"):
 			if gc.getInfoTypeForString(szPromo) >= 0:

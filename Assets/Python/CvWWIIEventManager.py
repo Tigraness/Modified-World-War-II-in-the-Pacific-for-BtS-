@@ -29,6 +29,7 @@ import WW2Peace # build 34: America Sues for Peace, the Japanese Domination vict
 import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musashi, and his death
 import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until early 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
+import WW2Map1946 # build 36: the map of 1946 after an Allied victory
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 import WW2Fukkaku # build 35: the stronghold Fukkaku Garrisons come back when Japan can train them
 	
@@ -3450,6 +3451,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'City Acquired: Ulithi and Rabaul events fire at the moment of capture'
 		self.parent.onCityAcquired(self, argsList)
 		iPreviousOwner, iNewOwner, pCity, bConquest, bTrade = argsList
+		if WW2Map1946.bSwapping: # build 36: the peace settlement is no capture, so no capture events
+			return
 		tPlot = (pCity.getX(), pCity.getY())
 		lTriggers = []
 		if tPlot == (70, 49):
