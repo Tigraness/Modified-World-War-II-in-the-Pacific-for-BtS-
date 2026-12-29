@@ -1776,9 +1776,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 		// Build 33 (Tigran, 25 Dec 2026: "For AI Japan only: if they capture a city with a Barrack in it they turn it into
 		// POW Barracks"). Any building of the Barracks class counts, so China's Training Grounds too.
-		// Build 36 (Tigran, 29 Dec 2026, playing Japan himself: "no camp materialized upon capture"): a human Japan too, with a
-		// line that tells the player what happened.
-		if (ePowBarracks != NO_BUILDING && getCivilizationType() == (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_JAPAN", true))
+		// Build 36 (Tigran, 29 Dec 2026: "it was AI only (as it should ...) but add global message"): every player reads it.
+		if (ePowBarracks != NO_BUILDING && !isHuman() && getCivilizationType() == (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_JAPAN", true))
 		{
 			BuildingClassTypes eBarracksClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_BARRACKS", true);
 			bool bHadBarracks = false;
@@ -1798,10 +1797,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 					pNewCity->setNumRealBuilding(eOwnBarracks, 0);
 				}
 				pNewCity->setNumRealBuilding(ePowBarracks, 1);
-				if (isHuman())
+				CvWString szCamp = gDLL->getText("TXT_KEY_WW2_BARRACKS_TO_CAMP", pNewCity->getNameKey());
+				for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
 				{
-					CvWString szCamp = gDLL->getText("TXT_KEY_WW2_BARRACKS_TO_CAMP", pNewCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szCamp, NULL, MESSAGE_TYPE_MAJOR_EVENT, GC.getBuildingInfo(ePowBarracks).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
+					if (GET_PLAYER((PlayerTypes)iPlayer).isAlive())
+					{
+						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szCamp, NULL, MESSAGE_TYPE_MAJOR_EVENT, GC.getBuildingInfo(ePowBarracks).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
+					}
 				}
 			}
 		}

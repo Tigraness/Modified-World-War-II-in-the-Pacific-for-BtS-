@@ -3411,10 +3411,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_BARRACKS_TO_CAMP</Tag>
-		<English>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</English>
-		<French>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</French>
-		<German>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</German>
-		<Italian>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</Italian>
-		<Spanish>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</Spanish>
+		<English>IJA captured enemy soldiers in their Barracks in %s1 and turned those into a Detention Camp!</English>
+		<French>IJA captured enemy soldiers in their Barracks in %s1 and turned those into a Detention Camp!</French>
+		<German>IJA captured enemy soldiers in their Barracks in %s1 and turned those into a Detention Camp!</German>
+		<Italian>IJA captured enemy soldiers in their Barracks in %s1 and turned those into a Detention Camp!</Italian>
+		<Spanish>IJA captured enemy soldiers in their Barracks in %s1 and turned those into a Detention Camp!</Spanish>
 	</TEXT>
 </Civ4GameText>
