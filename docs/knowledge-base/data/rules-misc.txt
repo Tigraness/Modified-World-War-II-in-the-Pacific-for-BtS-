@@ -63,7 +63,7 @@ CIVIC_UNIVERSAL_SUFFRAGE "~Democracy" CivicOptionType=CIVICOPTION_GOVERNMENT Tec
 CIVIC_BARBARISM "~Drafted Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iMaxConscript=4
 CIVIC_VASSALAGE "~Guerrilla War" CivicOptionType=CIVICOPTION_LEGAL TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDomesticGreatGeneralRateModifier=25 iBaseFreeUnits=25 iFreeUnitsPopulationPercent=20 bMilitaryFoodProduction=1 iExpInBorderModifier=100 Hurrys=[HURRY_POPULATION 1]
 CIVIC_BUREAUCRACY "~Standing Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeExperience=2 iFreeUnitsPopulationPercent=10
-CIVIC_TRIBALISM "~Communism" CivicOptionType=CIVICOPTION_LABOR TechPrereq=TECH_COMINTERN iAnarchyLength=1 Upkeep=UPKEEP_HIGH iDistanceMaintenanceModifier=-100 iNumCitiesMaintenanceModifier=-100 bNoCorporations=1 Hurrys=[HURRY_POPULATION 1]
+CIVIC_TRIBALISM "~Communism" CivicOptionType=CIVICOPTION_LABOR TechPrereq=TECH_COMINTERN iAnarchyLength=1 Upkeep=UPKEEP_HIGH iGreatPeopleRateModifier=-50 bNoCorporations=1 YieldModifiers=[10] Hurrys=[HURRY_POPULATION 1]
 CIVIC_SLAVERY "~Welfare State" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_HIGH iGreatPeopleRateModifier=50 iCorporationMaintenanceModifier=25 BuildingHealthChanges=[BUILDINGCLASS_HOSPITAL 2]
 CIVIC_SERFDOM "~Free Market" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=-50 iTradeRoutes=1
 CIVIC_DECENTRALIZATION "~Consumer Goods" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=-10 iLargestCityHappiness=3 SpecialistExtraCommerces=[3]

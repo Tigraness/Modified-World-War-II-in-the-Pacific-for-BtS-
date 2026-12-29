@@ -11844,6 +11844,18 @@ void CvPlayerAI::AI_doCivics()
 		}
 	}
 
+	// build 36 (Tigran, 29 Dec 2026): Communism no longer removes city maintenance, and that was most of its AI_civicValue.
+	// Computer Stalin still keeps it (in every logged game he never left it)
+	static int s_iWW2USSRCiv = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
+	if (s_iWW2USSRCiv >= 0 && getCivilizationType() == s_iWW2USSRCiv)
+	{
+		static int s_iWW2SovietCommunism = GC.getInfoTypeForString("CIVIC_TRIBALISM", true);
+		if (s_iWW2SovietCommunism >= 0 && canDoCivics((CivicTypes)s_iWW2SovietCommunism))
+		{
+			paeBestCivic[GC.getCivicInfo((CivicTypes)s_iWW2SovietCommunism).getCivicOptionType()] = (CivicTypes)s_iWW2SovietCommunism;
+		}
+	}
+
 	// XXX AI skips revolution???
 	if (canRevolution(paeBestCivic))
 	{
