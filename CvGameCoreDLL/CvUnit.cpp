@@ -6227,6 +6227,22 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36): one line in WW2_Routes.log for every road or railroad a bomb hits or misses and
+// every one pillaged, so a finished game can tell how often it happens. Logging only. Call before the route changes.
+static void ww2LogRouteHit(const CvUnit* pUnit, const CvPlot* pPlot, bool bBomb, bool bDestroyed)
+{
+	CvWString szUnit = pUnit->getName();
+	CvWString szNation = GET_PLAYER(pUnit->getOwnerINLINE()).getCivilizationShortDescription();
+	CvWString szRoute = GC.getRouteInfo(pPlot->getRouteType()).getDescription();
+	CvString szLine;
+	szLine.Format("turn %d | %s | %s | %S at (%d,%d), tile of player %d | by player %d %S%s, %S from (%d,%d)",
+		GC.getGameINLINE().getGameTurn(), bBomb ? "bomb" : "pillage", bDestroyed ? "DESTROYED" : "missed",
+		szRoute.GetCString(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), (int)pPlot->getOwnerINLINE(),
+		(int)pUnit->getOwnerINLINE(), szNation.GetCString(), pUnit->isHuman() ? " (human)" : "",
+		szUnit.GetCString(), pUnit->getX_INLINE(), pUnit->getY_INLINE());
+	gDLL->logMsg("WW2_Routes.log", szLine);
+}
+
 bool CvUnit::pillage()
 {
 	CvWString szBuffer;
@@ -6320,6 +6336,7 @@ bool CvUnit::pillage()
 	else if (pPlot->isRoute())
 	{
 		eTempRoute = pPlot->getRouteType();
+		ww2LogRouteHit(this, pPlot, false, true);
 		pPlot->setRouteType(NO_ROUTE, true); // XXX downgrade rail???
 	}
 
@@ -15686,7 +15703,9 @@ void CvUnit::airBombWW2Tile(CvPlot* pPlot)
 	}
 	int iChance = (pPlot->getRouteType() == iRailroad) ? getWW2Define("WW2_ROUTE_BOMB_RAILROAD_PERCENT", 81) : getWW2Define("WW2_ROUTE_BOMB_ROAD_PERCENT", 41);
 	const CvRouteInfo& kRoute = GC.getRouteInfo(pPlot->getRouteType());
-	if (rollWW2Chance(iChance, "Route bombing success chance"))
+	bool bWW2RouteHit = rollWW2Chance(iChance, "Route bombing success chance");
+	ww2LogRouteHit(this, pPlot, true, bWW2RouteHit);
+	if (bWW2RouteHit)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getWW2LogName().GetCString(), kRoute.getTextKeyWide());
 		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
