@@ -11826,6 +11826,22 @@ void CvPlayerAI::AI_doCivics()
 		{
 			paeBestCivic[GC.getCivicInfo((CivicTypes)s_iWW2Guerrilla).getCivicOptionType()] = (CivicTypes)s_iWW2Guerrilla;
 		}
+		// build 36 (Tigran, 29 Dec 2026: "Why Isolationism with extra war weariness if he is in constant war since forever?"): at war
+		// it also keeps Mobilization and Interventionism, which it starts with. AI_civicValue counts the happy faces of Isolationism
+		// in full and its war weariness hardly at all, and does not know that the Chinese war goes on after Japan's defeat
+		if (GET_TEAM(getTeam()).getAtWarCount(true) > 0)
+		{
+			static int s_iWW2Mobilization = GC.getInfoTypeForString("CIVIC_FREE_MARKET", true);
+			static int s_iWW2Intervention = GC.getInfoTypeForString("CIVIC_ORGANIZED_RELIGION", true);
+			if (s_iWW2Mobilization >= 0 && canDoCivics((CivicTypes)s_iWW2Mobilization))
+			{
+				paeBestCivic[GC.getCivicInfo((CivicTypes)s_iWW2Mobilization).getCivicOptionType()] = (CivicTypes)s_iWW2Mobilization;
+			}
+			if (s_iWW2Intervention >= 0 && canDoCivics((CivicTypes)s_iWW2Intervention))
+			{
+				paeBestCivic[GC.getCivicInfo((CivicTypes)s_iWW2Intervention).getCivicOptionType()] = (CivicTypes)s_iWW2Intervention;
+			}
+		}
 	}
 
 	// XXX AI skips revolution???
