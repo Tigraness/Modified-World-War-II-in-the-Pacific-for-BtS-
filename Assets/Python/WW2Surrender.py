@@ -550,10 +550,22 @@ def shareChinaTechs():
 
 def returnCalcutta():
 	'''Build 36 (Tigran, 29 Dec 2026: "finally return CALCUTTA to India"): once, when Japan is defeated and the game already has
-	its winner, so that the city can no longer count for or against a victory. From whoever holds it.'''
-	if getTag(TAG_CALCUTTA) >= 0 or gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
+	its winner, so that the city can no longer count for or against a victory. From whoever holds it.
+	Then: "Culcatta became Indian too early (remember India follows separate map rule)". Until independence it is Britain's, like
+	her other Indian cities. On turn 159 this runs right before ww2IndianIndependence, which then clears its land of foreign units.'''
+	if gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
 		return
 	pPlot = gc.getMap().plot(CALCUTTA[0], CALCUTTA[1])
+	pIndia = gc.getPlayer(INDIA)
+	if not WW2Map1946.isIndiaFree(gc.getGame().getGameTurn() + 1, pIndia.isHuman(), pIndia.getNumCities() > 0):
+		# also a game in which India got the city too early: Britain has it back until independence
+		if pPlot.isCity() and pPlot.getOwner() in (INDIA, JAPAN) and gc.getPlayer(WW2Map1946.BRITAIN).isAlive():
+			if not gc.getTeam(pPlot.getTeam()).isAtWar(gc.getPlayer(WW2Map1946.BRITAIN).getTeam()) and pPlot.getPlotCity().getOccupationTimer() <= 0:
+				if WW2CityClaims.ww2ReturnCity(pPlot, WW2Map1946.BRITAIN, "British until independence", True):
+					setTag(TAG_CALCUTTA, -1)
+		return
+	if getTag(TAG_CALCUTTA) >= 0:
+		return
 	if not pPlot.isCity() or not gc.getPlayer(INDIA).isAlive() or gc.getTeam(gc.getPlayer(INDIA).getTeam()).isAtWar(pPlot.getTeam()):
 		return
 	if pPlot.getOwner() != INDIA:
