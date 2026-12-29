@@ -41,6 +41,9 @@ TAG_POSTWAR = "<WW2_JAPAN_POSTWAR=" # build 36: the turn the defeated Japan got 
 TAG_CHINA_TECHS = "<WW2_CHINA_TECHS=" # build 36: the turn the two Chinas got their allies' techs
 TAG_CALCUTTA = "<WW2_CALCUTTA_INDIA=" # build 36: the turn CALCUTTA went to India
 CALCUTTA = (17, 63)
+TAG_THAI = "<WW2_THAI_CITIES=" # build 36: which of Thailand's cities are settled (1 BANGKOK, 2 Phuket, 4 Chiang Mai, 8 open borders)
+THAI_CITIES = ((30, 56), (28, 50), (30, 61)) # Bangkok first
+THAILAND = 8
 KMT = 3
 INDIA = 6
 PRC = 7
@@ -546,6 +549,39 @@ def returnCalcutta():
 			tellAll(localText.getText("TXT_KEY_WW2_CALCUTTA_INDIA", ()), "AS2D_POSITIVE_DINK")
 	setTag(TAG_CALCUTTA, gc.getGame().getGameTurn())
 
+def returnThailand():
+	'''Build 36 (Tigran, 29 Dec 2026: "Treat Thailand nicely after war, American team to open borders and return 3 starting
+	cities , Bangkok first"; then: "from whomever holds them, not just American team"). Like CALCUTTA: once the game has its winner.
+	Each city is settled once, so one that Thailand loses later stays lost.'''
+	iDone = max(0, getTag(TAG_THAI))
+	if iDone == 15 or gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
+		return
+	pThai = gc.getPlayer(THAILAND)
+	if not pThai.isAlive():
+		return
+	iOld = iDone
+	pThaiTeam = gc.getTeam(pThai.getTeam())
+	iUSTeam = gc.getPlayer(AMERICA).getTeam()
+	# the borders first, so that American, British and Dutch troops can stay in the cities as guests
+	if not (iDone & 8) and not pThaiTeam.isAtWar(iUSTeam):
+		if gc.getPlayer(AMERICA).isAlive() and not pThaiTeam.isOpenBorders(iUSTeam):
+			pThaiTeam.signOpenBorders(iUSTeam)
+		iDone |= 8
+		CvUtil.pyPrint("WW2 turn %d: Thailand after the war: open borders with America's team %d" % (gc.getGame().getGameTurn(), pThaiTeam.isOpenBorders(iUSTeam)))
+	for i in range(len(THAI_CITIES)):
+		pPlot = gc.getMap().plot(THAI_CITIES[i][0], THAI_CITIES[i][1])
+		if (iDone & (1 << i)) or not pPlot.isCity():
+			continue
+		if pPlot.getOwner() != THAILAND:
+			if pThaiTeam.isAtWar(pPlot.getTeam()) or pPlot.getPlotCity().getOccupationTimer() > 0:
+				continue # tried again next turn
+			if not WW2CityClaims.ww2ReturnCity(pPlot, THAILAND, "return to Thailand", True):
+				continue
+			tellAll(localText.getText("TXT_KEY_WW2_THAI_CITY", (pPlot.getPlotCity().getNameKey(), )), "AS2D_POSITIVE_DINK")
+		iDone |= (1 << i)
+	if iDone != iOld:
+		setTag(TAG_THAI, iDone)
+
 def repairOldGame():
 	'''A game that Japan surrendered in before endWar existed has the tag but still the war: it gets its peace at the end of
 	the turn (from onBeginGameTurn). One script data lookup a turn; the rest runs only after a surrender.'''
@@ -555,6 +591,7 @@ def repairOldGame():
 	postwarJapan()
 	shareChinaTechs()
 	returnCalcutta()
+	returnThailand()
 	if not gc.getPlayer(JAPAN).isAlive():
 		return
 	if gc.getTeam(gc.getPlayer(JAPAN).getTeam()).isAtWar(gc.getPlayer(AMERICA).getTeam()):

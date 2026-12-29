@@ -2133,6 +2133,14 @@
 		<Spanish>CALCUTTA is returned to India.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_THAI_CITY</Tag>
+		<English>%s1_City is returned to Thailand.</English>
+		<French>%s1_City is returned to Thailand.</French>
+		<German>%s1_City is returned to Thailand.</German>
+		<Italian>%s1_City is returned to Thailand.</Italian>
+		<Spanish>%s1_City is returned to Thailand.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_FRENCH_CITY_RETURNED</Tag>
 		<English>The Allies return %s1_City to Free France.</English>
 		<French>The Allies return %s1_City to Free France.</French>
