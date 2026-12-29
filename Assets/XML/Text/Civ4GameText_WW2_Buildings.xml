@@ -10,7 +10,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_STRATEGY</Tag>
-		<English>Only an Allied POW can build it (the POW is used up), even in a city in resistance: more production from worked forest and jungle and half the resistance time, at a cost in health and happiness. Every corporation in the city counts the camp as one more resource, with the usual upkeep. Destroyed when the city changes hands; a captor who takes it in battle gets a free Laborer called Repats.</English>
+		<English>Only an Allied POW can build it (the POW is used up), even in a city in resistance. When Japan takes a city with Barracks in battle, the Barracks become a Detention Camp at once. Effects: more production from worked forest and jungle and half the resistance time, at a cost in health and happiness. Every corporation in the city counts the camp as one more resource, with the usual upkeep. Destroyed when the city changes hands; a captor who takes it in battle gets a free Laborer called Repats.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JAIL_PEDIA</Tag>

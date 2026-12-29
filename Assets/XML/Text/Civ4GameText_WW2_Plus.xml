@@ -3409,4 +3409,12 @@
 		<Italian>Resistance in %s1 is over. What building should we requisition for the war effort?</Italian>
 		<Spanish>Resistance in %s1 is over. What building should we requisition for the war effort?</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BARRACKS_TO_CAMP</Tag>
+		<English>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</English>
+		<French>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</French>
+		<German>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</German>
+		<Italian>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</Italian>
+		<Spanish>You captured enemy soldiers in their barracks in %s1 and turned those barracks into a Detention Camp. This is what happened at Changi in SINGAPORE.</Spanish>
+	</TEXT>
 </Civ4GameText>
