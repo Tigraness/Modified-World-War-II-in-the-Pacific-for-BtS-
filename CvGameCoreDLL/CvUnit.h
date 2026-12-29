@@ -124,8 +124,7 @@ public:
 	void move(CvPlot* pPlot, bool bShow);
 	bool jumpToNearestValidPlot();																																// Exposed to Python
 	// WWII in the Pacific+ (Tigranes, build 12): house rules
-	bool isWW2Internable() const;
-	void ww2Intern(PlayerTypes eTo);
+	bool isWW2NeutralBorderClosed(TeamTypes eTeam) const; // build 36
 	bool ww2AirSpaceFor(const CvPlot* pPlot, PlayerTypes ePlayer) const;
 
 	bool canAutomate(AutomateTypes eAutomate) const;																							// Exposed to Python

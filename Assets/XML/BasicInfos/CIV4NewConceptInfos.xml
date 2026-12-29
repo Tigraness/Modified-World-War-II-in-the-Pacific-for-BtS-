@@ -236,5 +236,11 @@
 			<Description>TXT_KEY_CONCEPT_WW2_UNIT_TAGS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_UNIT_TAGS_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<!-- WWII in the Pacific+ (Tigranes, build 36) -->
+		<NewConceptInfo>
+			<Type>CONCEPT_WW2_NEUTRALS</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_NEUTRALS</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_NEUTRALS_PEDIA</Civilopedia>
+		</NewConceptInfo>
 	</NewConceptInfos>
 </Civ4NewConceptInfos>

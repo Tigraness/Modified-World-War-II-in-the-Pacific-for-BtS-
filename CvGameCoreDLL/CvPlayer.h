@@ -92,7 +92,7 @@ public:
 	DllExport const TCHAR* getUnitButton(UnitTypes eUnit) const;																														// Exposed to Python
 
 	void doTurn();
-	void doWW2Internment(); // WWII in the Pacific+ (Tigranes, build 12): PBEM house rule #2
+	void doWW2NeutralBorders(); // WWII in the Pacific+ (Tigranes, build 36)
 	int getWW2PlagueTurns() const { return m_iWW2PlagueTurns; }	// WW2 build 30: plague countdown (CvWW2Plague.cpp)
 	void setWW2PlagueTurns(int iNewValue) { m_iWW2PlagueTurns = iNewValue; }
 	int getWW2PxState() const { return m_iWW2PxState; }	// WW2 build 30: PX Sakusen (CvWW2Plague.cpp)

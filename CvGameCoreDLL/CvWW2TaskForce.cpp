@@ -4746,8 +4746,8 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 		return 0;
 	}
 
-	// a neutral port is no refuge: the ship would be interned at the end of the turn (29 Dec 2026: this rule had sent the New
-	// Jersey into a Soviet port on turn 95, 14 turns before the USSR joined the war)
+	// a neutral port is no refuge: its borders are closed to a nation at war (29 Dec 2026: this rule had sent the New Jersey
+	// into a Soviet port on turn 95, 14 turns before the USSR joined the war)
 	bool bNeutral = plot()->isWW2NeutralFor(getTeam());
 	bool bInPort = !bNeutral && plot()->isCity() && plot()->isFriendlyCity(*this, false);
 	bool bBattleship = (ww2ShipClass(this) == WW2SHIP_BATTLESHIP);

@@ -2547,8 +2547,8 @@ void CvPlayer::doTurn()
 
 	CvEventReporter::getInstance().beginPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
 
-	// WWII in the Pacific+ (Tigranes, build 12): units left in neutral territory at the end of the turn are interned
-	doWW2Internment();
+	// WWII in the Pacific+ (Tigranes, build 12): (build 36) units of a nation at war still inside a neutral's borders are moved out
+	doWW2NeutralBorders();
 
 	// WWII in the Pacific+ (Tigranes, build 30): a running plague outbreak (CvWW2Plague.cpp); nothing to do otherwise
 	doWW2PlagueTurn(getID());
@@ -22288,64 +22288,51 @@ bool CvPlayer::hasSpaceshipArrived() const
 	return false;
 }
 
-// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #2): internment. Runs at the end of this player's
-// turn (start of CvPlayer::doTurn). Every military unit of a nation at war that ends its turn on land or sea
-// owned by a neutral nation (at war with nobody) is interned: destroyed with its cargo (build 36; before, a computer
-// neutral was given it). All players read one line per neutral in the event log. One pass over the units.
-void CvPlayer::doWW2Internment()
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "cancel disband rule"): nobody is interned any more. Units of
+// a nation at war cannot enter a neutral's borders (CvUnit::isWW2NeutralBorderClosed), and the game itself moves units out when
+// a war, a peace or a city changes who is neutral. This is the safety net for what an event or an old save left inside, where
+// it could not even sail out through two tiles of neutral water: at the end of this player's turn it goes, with its cargo, to
+// the nearest tile it may stand on (a plane to the nearest friendly city). One pass over the units.
+void CvPlayer::doWW2NeutralBorders()
 {
 	if (!isAlive() || isBarbarian() || GET_TEAM(getTeam()).getAtWarCount(true) == 0)
 	{
 		return;
 	}
 
-	std::vector<CvUnit*> aUnits;
+	std::vector<IDInfo> aUnits;
 	int iLoop;
 	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 	{
-		if (pLoopUnit->isCargo() || pLoopUnit->isDelayedDeath())
+		if (!pLoopUnit->isCargo() && !pLoopUnit->isDelayedDeath() && pLoopUnit->plot()->isWW2NeutralFor(getTeam())
+			&& pLoopUnit->isWW2NeutralBorderClosed(pLoopUnit->plot()->getTeam()) && !pLoopUnit->canEnterTerritory(pLoopUnit->plot()->getTeam()))
 		{
-			continue;
+			aUnits.push_back(pLoopUnit->getIDInfo());
 		}
-		if (!pLoopUnit->plot()->isWW2NeutralFor(getTeam()) || !pLoopUnit->isWW2Internable())
-		{
-			continue;
-		}
-		aUnits.push_back(pLoopUnit);
-	}
-	if (aUnits.empty())
-	{
-		return;
 	}
 
-	int aiCount[MAX_PLAYERS];
-	int iI;
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		aiCount[iI] = 0;
-	}
 	for (uint i = 0; i < aUnits.size(); ++i)
 	{
-		PlayerTypes eNeutral = aUnits[i]->plot()->getOwnerINLINE();
-		aiCount[eNeutral] += 1 + aUnits[i]->getCargo();
-		aUnits[i]->ww2Intern(eNeutral);
-	}
-
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		if (aiCount[iI] == 0)
+		CvUnit* pUnit = ::getUnit(aUnits[i]);
+		if (pUnit == NULL)
 		{
 			continue;
 		}
-		PlayerTypes eNeutral = (PlayerTypes)iI;
-		CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_UNITS_INTERNED",
-			getCivilizationShortDescriptionKey(), GET_PLAYER(eNeutral).getCivilizationShortDescriptionKey(), aiCount[iI]);
-		for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+		// each name into its own string: getCivilizationShortDescription returns one shared buffer
+		CvWString szOwner = getCivilizationShortDescription();
+		CvWString szNeutral = GET_PLAYER(pUnit->plot()->getOwnerINLINE()).getCivilizationShortDescription();
+		CvWString szUnit = pUnit->getName();
+		const int iX = pUnit->getX_INLINE();
+		const int iY = pUnit->getY_INLINE();
+		if (!pUnit->jumpToNearestValidPlot())
 		{
-			if (GET_PLAYER((PlayerTypes)iJ).isAlive())
-			{
-				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iJ, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
-			}
+			continue;
 		}
+		const bool bMoved = (pUnit->getX_INLINE() != iX || pUnit->getY_INLINE() != iY);
+		CvString szLine;
+		szLine.Format("Turn %d: %S's %S at (%d,%d) in neutral %S's borders: %s (%d,%d)\n", GC.getGameINLINE().getGameTurn(), szOwner.GetCString(),
+			szUnit.GetCString(), iX, iY, szNeutral.GetCString(), bMoved ? "moved out to" : "nowhere to go, still at", pUnit->getX_INLINE(),
+			pUnit->getY_INLINE());
+		gDLL->logMsg("WW2_NeutralBorders.log", szLine);
 	}
 }

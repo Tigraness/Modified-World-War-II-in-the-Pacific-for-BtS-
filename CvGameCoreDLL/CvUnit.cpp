@@ -3139,6 +3139,14 @@ bool CvUnit::canEnterTerritory(TeamTypes eTeam, bool bIgnoreRightOfPassage) cons
 		return true;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): a neutral's borders are closed to the forces of a nation at war, open borders
+	// or not, submarines and merchant ships too. Without open borders the other units are stopped below anyway, so the wars
+	// are counted only for the few units that could pass.
+	if ((isRivalTerritory() || m_pUnitInfo->isHiddenNationality() || GET_TEAM(getTeam()).isOpenBorders(eTeam)) && isWW2NeutralBorderClosed(eTeam))
+	{
+		return false;
+	}
+
 	if (isRivalTerritory())
 	{
 		return true;
@@ -3917,6 +3925,12 @@ bool CvUnit::jumpToNearestValidPlot()
 	if (pBestPlot != NULL)
 	{
 		setXY(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+	}
+	// WWII in the Pacific+ (Tigranes, build 36): pushed out of a neutral's borders (Tigran, 29 Dec 2026: "just pushed out") but
+	// nowhere to go, a plane with no friendly city left, say: it stays and tries again every turn, it is not destroyed
+	else if (isWW2NeutralBorderClosed(plot()->getTeam()))
+	{
+		bValid = true;
 	}
 	else
 	{
@@ -18582,52 +18596,40 @@ bool CvUnit::fighterEngage(int iX, int iY)
 /* DCM                                     END                                                  */
 /************************************************************************************************/
 
-// WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #2): military units get interned in neutral territory.
-// Civilians are exempt: workers (Seabees, Korean Laborers), spies, Great People, executives, and merchant ships
-// (the Liberty Ship) unless they carry troops.
-bool CvUnit::isWW2Internable() const
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "cancel disband rule, simply do not allow non-people
+// beigerent units to cross border with neutral nation even with open border agreement"). True when eTeam's borders are closed
+// to this unit: its own team is at war with somebody, eTeam is at war with nobody, and the unit is not one of the People
+// (SPECIALUNIT_PEOPLE in the XML: spies, Great People, executives, American Caesar; what a submarine carries).
+static bool isWW2TeamAtWar(TeamTypes eTeam) // same answer as getAtWarCount(true) > 0, but stops at the first war (path finding asks)
 {
-	if (getDomainType() != DOMAIN_AIR && !canFight())
+	CvTeam& kTeam = GET_TEAM(eTeam);
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
 	{
-		return false;
-	}
-	// Build 18: Seabees can now defend (strength 8) but stay civilians here, like every land worker.
-	if (getDomainType() == DOMAIN_LAND && m_pUnitInfo->getWorkRate() > 0)
-	{
-		return false;
-	}
-	static int iLibertyShip = -2;
-	if (iLibertyShip == -2)
-	{
-		iLibertyShip = GC.getInfoTypeForString("UNIT_LIBERTY_SHIP", true);
-	}
-	if (getUnitType() == iLibertyShip)
-	{
-		std::vector<CvUnit*> aCargoUnits;
-		getCargoUnits(aCargoUnits);
-		for (uint i = 0; i < aCargoUnits.size(); ++i)
+		if (kTeam.isAtWar((TeamTypes)iI) && GET_TEAM((TeamTypes)iI).isAlive() && !GET_TEAM((TeamTypes)iI).isMinorCiv())
 		{
-			if (aCargoUnits[i]->isWW2Internable())
-			{
-				return true;
-			}
+			return true;
 		}
-		return false;
 	}
-	return true;
+	return false;
 }
 
-// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "simply disband interned units, dont let them join neutral
-// power's military"): an interned unit is destroyed with its cargo, whoever plays the neutral. Before, a computer neutral got
-// it: in the game of 28 Dec 2026 Stalin was given America's Iowa-class battleship New Jersey on turn 95.
-void CvUnit::ww2Intern(PlayerTypes eTo)
+bool CvUnit::isWW2NeutralBorderClosed(TeamTypes eTeam) const
 {
-	CvString szLine;
-	szLine.Format("Turn %d: %S's %S at (%d,%d) interned by neutral %S and disbanded, with %d aboard\n", GC.getGameINLINE().getGameTurn(),
-		GET_PLAYER(getOwnerINLINE()).getCivilizationShortDescription(), getName().GetCString(), getX_INLINE(), getY_INLINE(),
-		GET_PLAYER(eTo).getCivilizationShortDescription(), getCargo());
-	gDLL->logMsg("WW2_Interned.log", szLine);
-	kill(true);
+	static int s_iPeople = -2;
+	if (s_iPeople == -2)
+	{
+		s_iPeople = GC.getInfoTypeForString("SPECIALUNIT_PEOPLE", true);
+	}
+	if (eTeam == NO_TEAM || eTeam == getTeam() || isBarbarian() || (s_iPeople >= 0 && getSpecialUnitType() == s_iPeople))
+	{
+		return false;
+	}
+	CvTeam& kNeutral = GET_TEAM(eTeam);
+	if (!kNeutral.isAlive() || kNeutral.isBarbarian() || kNeutral.isMinorCiv() || isWW2TeamAtWar(eTeam))
+	{
+		return false;
+	}
+	return isWW2TeamAtWar(getTeam());
 }
 
 // true when ePlayer's team has room for this plane in the city on pPlot (the mod's airfield limit: 2 planes in a
