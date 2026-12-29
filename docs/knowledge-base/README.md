@@ -30,7 +30,7 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 | CIVILIZATION_ENGLAND, CIVILIZATION_KHMER, CIVILIZATION_FRANCE_VICHY | Britain (Commonwealth), Thailand, Vichy France (Indochina) |
 | CIVILIZATION_CHINA, CIVILIZATION_COMMUNIST_CHINA | Nationalist China (KMT), Communist China (PRC, Yenan) |
 | TRAIT_CREATIVE | Paranoid (Stalin) |
-| CIVIC_HEREDITARY_RULE / POLICE_STATE / UNIVERSAL_SUFFRAGE | Paternal Autocrat / Militarism / Democracy |
+| CIVIC_HEREDITARY_RULE / POLICE_STATE / UNIVERSAL_SUFFRAGE | Personality Cult / Militarism / Democracy |
 | CIVIC_BARBARISM / VASSALAGE / BUREAUCRACY | Drafted Army / Guerrilla War / Standing Army |
 | CIVIC_TRIBALISM / SLAVERY / SERFDOM | Communism / Welfare State / Free Market |
 | CIVIC_DECENTRALIZATION / MERCANTILISM / FREE_MARKET | Consumer Goods / Modernization / Mobilization |

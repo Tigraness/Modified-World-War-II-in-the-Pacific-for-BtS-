@@ -467,19 +467,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_HEREDITARY_RULE_STRATEGY</Tag>
-		<English>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</English>
-		<French>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</French>
-		<German>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</German>
-		<Italian>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</Italian>
-		<Spanish>Neutral nations' cheap government: every military unit in a city keeps one citizen content.</Spanish>
+		<English>Neutral nations' cheap government: every military unit in a city keeps one citizen content, and so does every Monument.</English>
+		<French>Neutral nations' cheap government: every military unit in a city keeps one citizen content, and so does every Monument.</French>
+		<German>Neutral nations' cheap government: every military unit in a city keeps one citizen content, and so does every Monument.</German>
+		<Italian>Neutral nations' cheap government: every military unit in a city keeps one citizen content, and so does every Monument.</Italian>
+		<Spanish>Neutral nations' cheap government: every military unit in a city keeps one citizen content, and so does every Monument.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MERCANTILISM_STRATEGY</Tag>
-		<English>Neutral nations only: Cottages and Hamlets give +1 production.</English>
-		<French>Neutral nations only: Cottages and Hamlets give +1 production.</French>
-		<German>Neutral nations only: Cottages and Hamlets give +1 production.</German>
-		<Italian>Neutral nations only: Cottages and Hamlets give +1 production.</Italian>
-		<Spanish>Neutral nations only: Cottages and Hamlets give +1 production.</Spanish>
+		<English>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</English>
+		<French>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</French>
+		<German>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</German>
+		<Italian>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</Italian>
+		<Spanish>Neutral nations only: workers build 50% faster, and Cottages and Hamlets give +1 production.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MOBILIZATION_STRATEGY</Tag>
@@ -523,19 +523,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_UNIVERSAL_SUFFRAGE_STRATEGY</Tag>
-		<English>Allied government: buy production with gold, and Towns give +1 production.</English>
-		<French>Allied government: buy production with gold, and Towns give +1 production.</French>
-		<German>Allied government: buy production with gold, and Towns give +1 production.</German>
-		<Italian>Allied government: buy production with gold, and Towns give +1 production.</Italian>
-		<Spanish>Allied government: buy production with gold, and Towns give +1 production.</Spanish>
+		<English>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</English>
+		<French>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</French>
+		<German>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</German>
+		<Italian>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</Italian>
+		<Spanish>Allied government: buy production with gold, and Towns give +1 production, but war weariness is 25% higher. Mobilization cancels that.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_VASSALAGE_STRATEGY</Tag>
-		<English>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</English>
-		<French>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</French>
-		<German>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</German>
-		<Italian>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</Italian>
-		<Spanish>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition and faster Great Generals at home.</Spanish>
+		<English>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition, and double experience and faster Great Generals from fights inside your own borders.</English>
+		<French>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition, and double experience and faster Great Generals from fights inside your own borders.</French>
+		<German>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition, and double experience and faster Great Generals from fights inside your own borders.</German>
+		<Italian>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition, and double experience and faster Great Generals from fights inside your own borders.</Italian>
+		<Spanish>Neutral nations' answer to the draft: many units supported free, military units built with food as well as production, War Requisition, and double experience and faster Great Generals from fights inside your own borders.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROCESS_CULTURE_STRATEGY</Tag>
@@ -739,11 +739,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MONARCHY_STRATEGY</Tag>
-		<English>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</English>
-		<French>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</French>
-		<German>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</German>
-		<Italian>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</Italian>
-		<Spanish>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Paternal Autocrat, Guerrilla War, Modernization and Isolationism.</Spanish>
+		<English>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Personality Cult, Guerrilla War, Modernization and Isolationism.</English>
+		<French>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Personality Cult, Guerrilla War, Modernization and Isolationism.</French>
+		<German>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Personality Cult, Guerrilla War, Modernization and Isolationism.</German>
+		<Italian>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Personality Cult, Guerrilla War, Modernization and Isolationism.</Italian>
+		<Spanish>Cannot be researched or traded: Nationalist and Communist China, the USSR, India, Thailand and Vichy France start with it. It opens Personality Cult, Guerrilla War, Modernization and Isolationism.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_NAVAL_ARTILLERY_RADAR_STRATEGY</Tag>

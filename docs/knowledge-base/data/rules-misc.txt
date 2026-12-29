@@ -57,17 +57,17 @@ TECH_WW2_AERIAL_MINING "Aerial Mining" Era=ERA_INDUSTRIAL iCost=1400 iGridX=6 iG
 TECH_WW2_TOTAL_MOBILIZATION "Total Mobilization" Era=ERA_INDUSTRIAL iCost=1500 iGridX=2 iGridY=8 iAsset=40 iPower=8 bTrade=1 OrPreReqs=[TECH_BASIC_COMPUTERS] Flavors=[FLAVOR_MILITARY 1; FLAVOR_PRODUCTION 8; FLAVOR_SCIENCE 8]
 TECH_WW2_EARLY_HELICOPTERS "Early Helicopters" Era=ERA_INDUSTRIAL iCost=2000 iGridX=7 iGridY=3 iAsset=40 iPower=8 bTrade=1 OrPreReqs=[TECH_JET_ENGINES] AndPreReqs=[TECH_MECHANIZED_WAVE] Flavors=[FLAVOR_MILITARY 1; FLAVOR_PRODUCTION 3; FLAVOR_SCIENCE 8]
 === civic
-CIVIC_HEREDITARY_RULE "~Paternal Autocrat" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDistanceMaintenanceModifier=-10 iHappyPerMilitaryUnit=1
-CIVIC_POLICE_STATE "~Militarism" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_AXIS iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeMilitaryUnitsPopulationPercent=20 iWarWearinessModifier=-25 bNoForeignCorporations=1 CommerceModifiers=[-25; 25] Hurrys=[HURRY_POPULATION 1]
-CIVIC_UNIVERSAL_SUFFRAGE "~Democracy" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_ALLIED iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iLargestCityHappiness=3 Hurrys=[HURRY_GOLD 1]
+CIVIC_HEREDITARY_RULE "~Personality Cult" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDistanceMaintenanceModifier=-10 iHappyPerMilitaryUnit=1 BuildingHappinessChanges=[BUILDINGCLASS_OBELISK 1]
+CIVIC_POLICE_STATE "~Militarism" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_AXIS iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeMilitaryUnitsPopulationPercent=20 iWarWearinessModifier=-25 bNoForeignCorporations=1 CommerceModifiers=[-25; 25] Hurrys=[HURRY_POPULATION 1] BuildingHappinessChanges=[BUILDINGCLASS_BARRACKS 1]
+CIVIC_UNIVERSAL_SUFFRAGE "~Democracy" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_ALLIED iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iLargestCityHappiness=3 iWarWearinessModifier=25 Hurrys=[HURRY_GOLD 1]
 CIVIC_BARBARISM "~Drafted Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iMaxConscript=4
-CIVIC_VASSALAGE "~Guerrilla War" CivicOptionType=CIVICOPTION_LEGAL TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDomesticGreatGeneralRateModifier=25 iBaseFreeUnits=25 iFreeUnitsPopulationPercent=20 bMilitaryFoodProduction=1 Hurrys=[HURRY_POPULATION 1]
+CIVIC_VASSALAGE "~Guerrilla War" CivicOptionType=CIVICOPTION_LEGAL TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDomesticGreatGeneralRateModifier=25 iBaseFreeUnits=25 iFreeUnitsPopulationPercent=20 bMilitaryFoodProduction=1 iExpInBorderModifier=100 Hurrys=[HURRY_POPULATION 1]
 CIVIC_BUREAUCRACY "~Standing Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeExperience=2 iFreeUnitsPopulationPercent=10
 CIVIC_TRIBALISM "~Communism" CivicOptionType=CIVICOPTION_LABOR TechPrereq=TECH_COMINTERN iAnarchyLength=1 Upkeep=UPKEEP_HIGH iDistanceMaintenanceModifier=-100 iNumCitiesMaintenanceModifier=-100 bNoCorporations=1 Hurrys=[HURRY_POPULATION 1]
-CIVIC_SLAVERY "~Welfare State" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_HIGH iGreatPeopleRateModifier=50 iCorporationMaintenanceModifier=25
+CIVIC_SLAVERY "~Welfare State" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_HIGH iGreatPeopleRateModifier=50 iCorporationMaintenanceModifier=25 BuildingHealthChanges=[BUILDINGCLASS_HOSPITAL 2]
 CIVIC_SERFDOM "~Free Market" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=-50 iTradeRoutes=1
 CIVIC_DECENTRALIZATION "~Consumer Goods" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=-10 iLargestCityHappiness=3 SpecialistExtraCommerces=[3]
-CIVIC_MERCANTILISM "~Modernization" CivicOptionType=CIVICOPTION_ECONOMY TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM
+CIVIC_MERCANTILISM "~Modernization" CivicOptionType=CIVICOPTION_ECONOMY TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iWorkerSpeedModifier=50
 CIVIC_FREE_MARKET "~Mobilization" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_HIGH iMilitaryProductionModifier=25 iWarWearinessModifier=-25
 CIVIC_PAGANISM "~Isolationism" CivicOptionType=CIVICOPTION_RELIGION TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iLargestCityHappiness=4 iWarWearinessModifier=100
 CIVIC_ORGANIZED_RELIGION "~Interventionism" CivicOptionType=CIVICOPTION_RELIGION iAnarchyLength=1 Upkeep=UPKEEP_HIGH iBaseFreeUnits=10 iTradeRoutes=1
