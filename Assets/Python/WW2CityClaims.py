@@ -54,6 +54,29 @@ def ww2BestInfantry(iPlayer):
 			return iUnit
 	return -1
 
+NO_REPATS = (0, 1, 2, 4) # Japan and the American team: their camps close with no Laborer
+
+def ww2HasCamp(pCity):
+	'Is there a Detention Camp in the city'
+	iCamp = gc.getInfoTypeForString("BUILDING_JAIL")
+	return iCamp >= 0 and pCity.getNumRealBuilding(iCamp) > 0
+
+def ww2CloseCamp(pPlot):
+	'''Build 36 (Tigran, 29 Dec 2026): the Detention Camp of a city that was handed over in peace closes, and the new owner gets one
+	Laborer called Repats, as after a capture (CvPlayer::acquireCity). Not Japan or the American team. India turns the camp into
+	her own building of the same class, so every building of the class goes. Returns True if a Laborer came.'''
+	pCity = pPlot.getPlotCity()
+	iOwner = pCity.getOwner()
+	iClass = gc.getInfoTypeForString("BUILDINGCLASS_JAIL")
+	for iBuilding in range(gc.getNumBuildingInfos()):
+		if gc.getBuildingInfo(iBuilding).getBuildingClassType() == iClass and pCity.getNumRealBuilding(iBuilding) > 0:
+			pCity.setNumRealBuilding(iBuilding, 0)
+	if iOwner in NO_REPATS:
+		return False
+	pUnit = gc.getPlayer(iOwner).initUnit(gc.getInfoTypeForString("UNIT_WORKER"), pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_WORKER, DirectionTypes.DIRECTION_SOUTH)
+	pUnit.setName(CyTranslator().getText("TXT_KEY_WW2_REPATS", ()))
+	return True
+
 def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 	'''Build 36: the city on pPlot goes back to iNew in peace. The old holder's culture there and on its tiles becomes the new
 	owner's, Forts and Radar Stations follow, and one infantry unit with City Garrison I and II holds it. Units of other nations
@@ -65,6 +88,7 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 	pNew = gc.getPlayer(iNew)
 	if lGuards is None:
 		lGuards = [ww2BestInfantry(iNew)]
+	bCamp = ww2HasCamp(pPlot.getPlotCity())
 	pNew.acquireCity(pPlot.getPlotCity(), False, True)
 	if not pPlot.isCity() or pPlot.getOwner() != iNew:
 		CvUtil.pyPrint("WW2 turn %d: %s: %s (%d,%d) could not go to player %d" % (iTurn, szWhy, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew))
@@ -80,6 +104,8 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 			continue
 		pUnit.jumpToNearestValidPlot()
 		iMoved += 1
+	if bCamp:
+		ww2CloseCamp(pPlot)
 	for iUnit in lGuards:
 		if iUnit < 0:
 			continue

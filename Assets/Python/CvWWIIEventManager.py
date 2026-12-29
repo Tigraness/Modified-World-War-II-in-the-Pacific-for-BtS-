@@ -1213,8 +1213,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			iOld = pCity.getOwner()
 			if iOld == iIndia:
 				continue
+			bCamp = WW2CityClaims.ww2HasCamp(pCity)
 			pIndia.acquireCity(pCity, False, True)
 			bAny = True
+			if bCamp and pPlot.isCity() and pPlot.getOwner() == iIndia: # build 36: its prisoners become Repats
+				WW2CityClaims.ww2CloseCamp(pPlot)
 			# build 36: the DLL hands over the old holder's culture and land with the city (CvPlayer::ww2InheritCulture)
 		if not bAny:
 			return

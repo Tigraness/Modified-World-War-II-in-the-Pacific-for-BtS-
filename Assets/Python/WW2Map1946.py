@@ -16,6 +16,7 @@ gc = CyGlobalContext()
 localText = CyTranslator()
 
 TAG_MAP1946 = "<WW2_MAP_1946=" # the turn it was done
+TAG_CAMPS = "<WW2_CAMPS_1946=" # the turn the Detention Camps closed
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -332,12 +333,48 @@ def movePalace(iPlayer):
 	pSeat.setNumRealBuilding(iPalace, 1)
 	return "player %d: %s" % (iPlayer, pSeat.getName().encode("ascii", "replace"))
 
+def closeCamps():
+	'''Tigran (29 Dec 2026): "All Japanese held POWs and Detention Barracks for USA team and Japan disappear with no workers for post
+	1946 Japanese and American team." Once, right after the map of 1946, also in a game where that map was drawn before this rule: a
+	city that came from Japan with its camp still gives its new owner the Repats.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_CAMPS) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_CAMPS, iTurn)
+	iClosed = 0
+	iRepats = 0
+	for t in listCities():
+		pCity = plotOf(t).getPlotCity()
+		if not WW2CityClaims.ww2HasCamp(pCity):
+			continue
+		if pCity.getOwner() in WW2CityClaims.NO_REPATS or pCity.getPreviousOwner() == JAPAN:
+			iClosed += 1
+			if WW2CityClaims.ww2CloseCamp(plotOf(t)):
+				iRepats += 1
+	iPow = gc.getInfoTypeForString("UNIT_POW")
+	lPow = []
+	(pUnit, iIter) = gc.getPlayer(JAPAN).firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitType() == iPow and not pUnit.isDead():
+			lPow.append(pUnit)
+		(pUnit, iIter) = gc.getPlayer(JAPAN).nextUnit(iIter, False)
+	for pUnit in lPow:
+		pUnit.kill(False, -1)
+	CvUtil.pyPrint("WW2 turn %d: map of 1946: %d Detention Camps closed, %d Repats, %d Allied POWs of Japan went home" % (iTurn, iClosed, iRepats, len(lPow)))
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
+	import WW2Surrender
+	if gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
+		return
+	if WW2Surrender.getTag(TAG_MAP1946) < 0:
+		drawMap()
+	closeCamps()
+
+def drawMap():
 	global bSwapping
 	import WW2Surrender
-	if WW2Surrender.getTag(TAG_MAP1946) >= 0 or gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
-		return
 	iTurn = gc.getGame().getGameTurn()
 	WW2Surrender.setTag(TAG_MAP1946, iTurn) # first, so that a mistake below cannot repeat every turn
 	bSwapping = True
