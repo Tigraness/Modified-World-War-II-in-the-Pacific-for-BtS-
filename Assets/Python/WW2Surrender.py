@@ -20,6 +20,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import WW2CityClaims
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
 
 gc = CyGlobalContext()
@@ -35,6 +36,17 @@ TAG_REGIME = "<WW2_FANATIC_REGIME>"
 TAG_COUP_LEFT = "<WW2_COUP_LEFT=" # turn processings still to run in coup anarchy
 TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain
 TAG_SOVIETS = "<WW2_SOVIETS_TOOK_CITY=" # the turn the USSR first conquered a city from Japan
+
+TAG_POSTWAR = "<WW2_JAPAN_POSTWAR=" # build 36: the turn the defeated Japan got Neutral Tech and its postwar civics
+TAG_CHINA_TECHS = "<WW2_CHINA_TECHS=" # build 36: the turn the two Chinas got their allies' techs
+TAG_CALCUTTA = "<WW2_CALCUTTA_INDIA=" # build 36: the turn CALCUTTA went to India
+CALCUTTA = (17, 63)
+KMT = 3
+INDIA = 6
+PRC = 7
+# Japan after 1945: the 1947 constitution (Democracy; Article 25, public welfare; Article 9, no war), an ordinary army instead of
+# the drafted one, and the rebuilding of its industry
+POSTWAR_CIVICS = ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BUREAUCRACY", "CIVIC_SLAVERY", "CIVIC_MERCANTILISM", "CIVIC_PAGANISM")
 
 lBombUnits = None # unit types of UNITCLASS_ATOMIC, filled once
 
@@ -466,11 +478,9 @@ def endWar(szHow):
 		makePeaceAll(iJapanTeam, -1) # nothing is left to end, unless America is gone
 		endRegime()
 		pJapanTeam.setHasTech(gc.getInfoTypeForString("TECH_ALLIED"), True, JAPAN, False, False)
-		# a person chooses the new civics; the computer adopts Democracy at once
-		iDemocracy = gc.getInfoTypeForString("CIVIC_UNIVERSAL_SUFFRAGE")
-		if not gc.getPlayer(JAPAN).isHuman() and gc.getPlayer(JAPAN).canDoCivics(iDemocracy):
-			gc.getPlayer(JAPAN).setCivics(gc.getCivicInfo(iDemocracy).getCivicOptionType(), iDemocracy)
 		tellAll(localText.getText("TXT_KEY_WW2_JAPAN_PEACE", ()), "AS2D_WELOVEKING")
+		postwarJapan()
+	shareChinaTechs()
 	szShip = sendShip()
 
 	lWars = []
@@ -479,10 +489,73 @@ def endWar(szHow):
 			lWars.append(iPlayer)
 	CvUtil.pyPrint("WW2 turn %d: the war with Japan ends (%s): Japan alive %d, vassal of America %d, still at war with players %s; %s" % (iTurn, szHow, bJapan, pJapanTeam.isVassal(iUSTeam), lWars, szShip))
 
+def postwarJapan():
+	'''Build 36 (Tigran, 29 Dec 2026: "give defeated Japan Neutral tech so they can be set on Isolationism. apply real life
+	civics if player continues"): once, Neutral Tech and the civics Japan really had after the war, at once and without anarchy.
+	A person can change them later; a computer Japan keeps them (CvPlayerAI::AI_doCivics).'''
+	pJapan = gc.getPlayer(JAPAN)
+	if getTag(TAG_POSTWAR) >= 0 or not pJapan.isAlive():
+		return
+	setTag(TAG_POSTWAR, gc.getGame().getGameTurn())
+	for szTech in ("TECH_ALLIED", "TECH_NEUTRAL"):
+		gc.getTeam(pJapan.getTeam()).setHasTech(gc.getInfoTypeForString(szTech), True, JAPAN, False, False)
+	lDone = []
+	for szCivic in POSTWAR_CIVICS:
+		iCivic = gc.getInfoTypeForString(szCivic)
+		if iCivic >= 0 and pJapan.canDoCivics(iCivic):
+			pJapan.setCivics(gc.getCivicInfo(iCivic).getCivicOptionType(), iCivic)
+			lDone.append(szCivic)
+	tellAll(localText.getText("TXT_KEY_WW2_JAPAN_POSTWAR", ()), "AS2D_POSITIVE_DINK")
+	CvUtil.pyPrint("WW2 turn %d: postwar Japan: Neutral Tech and civics %s" % (gc.getGame().getGameTurn(), lDone))
+
+def shareChinaTechs():
+	'''Build 36 (Tigran, 29 Dec 2026: "Make Soviets and America share all non nuclear techs they have discovered with respective
+	Chinas after Japanese surrender/defeat"): once. Techs that can never be traded (the atomic ones, and the side techs such as
+	Comintern and Allied) and nuclear fission stay home.'''
+	if getTag(TAG_CHINA_TECHS) >= 0:
+		return
+	setTag(TAG_CHINA_TECHS, gc.getGame().getGameTurn())
+	iFission = gc.getInfoTypeForString("TECH_FISSION")
+	lCounts = []
+	for (iGiver, iChina) in ((AMERICA, KMT), (USSR, PRC)):
+		iNew = 0
+		if gc.getPlayer(iGiver).isAlive() and gc.getPlayer(iChina).isAlive():
+			pGiverTeam = gc.getTeam(gc.getPlayer(iGiver).getTeam())
+			pChinaTeam = gc.getTeam(gc.getPlayer(iChina).getTeam())
+			for iTech in range(gc.getNumTechInfos()):
+				if iTech != iFission and gc.getTechInfo(iTech).isTrade() and pGiverTeam.isHasTech(iTech) and not pChinaTeam.isHasTech(iTech):
+					pChinaTeam.setHasTech(iTech, True, iChina, False, False)
+					iNew += 1
+		lCounts.append(iNew)
+	if lCounts[0] + lCounts[1] > 0:
+		tellAll(localText.getText("TXT_KEY_WW2_CHINA_TECHS", (lCounts[0], lCounts[1])), "AS2D_POSITIVE_DINK")
+	CvUtil.pyPrint("WW2 turn %d: techs after the war: America gives Nationalist China %d, the Soviets give Communist China %d" % (gc.getGame().getGameTurn(), lCounts[0], lCounts[1]))
+
+def returnCalcutta():
+	'''Build 36 (Tigran, 29 Dec 2026: "finally return CALCUTTA to India"): once, when Japan is defeated and the game already has
+	its winner, so that the city can no longer count for or against a victory. From whoever holds it.'''
+	if getTag(TAG_CALCUTTA) >= 0 or gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
+		return
+	pPlot = gc.getMap().plot(CALCUTTA[0], CALCUTTA[1])
+	if not pPlot.isCity() or not gc.getPlayer(INDIA).isAlive() or gc.getTeam(gc.getPlayer(INDIA).getTeam()).isAtWar(pPlot.getTeam()):
+		return
+	if pPlot.getOwner() != INDIA:
+		if pPlot.getPlotCity().getOccupationTimer() > 0:
+			return
+		if WW2CityClaims.ww2ReturnCity(pPlot, INDIA, "return to India", False):
+			tellAll(localText.getText("TXT_KEY_WW2_CALCUTTA_INDIA", ()), "AS2D_POSITIVE_DINK")
+	setTag(TAG_CALCUTTA, gc.getGame().getGameTurn())
+
 def repairOldGame():
 	'''A game that Japan surrendered in before endWar existed has the tag but still the war: it gets its peace at the end of
 	the turn (from onBeginGameTurn). One script data lookup a turn; the rest runs only after a surrender.'''
-	if not hasSurrendered() or not gc.getPlayer(JAPAN).isAlive():
+	if not hasSurrendered():
+		return
+	# build 36: also for a game that was won before these rules existed; each runs once
+	postwarJapan()
+	shareChinaTechs()
+	returnCalcutta()
+	if not gc.getPlayer(JAPAN).isAlive():
 		return
 	if gc.getTeam(gc.getPlayer(JAPAN).getTeam()).isAtWar(gc.getPlayer(AMERICA).getTeam()):
 		setTag(TAG_SURRENDERED, -1)

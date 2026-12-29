@@ -2094,11 +2094,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_JAPAN_PEACE</Tag>
-		<English>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America. With Allied Tech, Japan can now adopt Democracy.</English>
-		<French>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America. With Allied Tech, Japan can now adopt Democracy.</French>
-		<German>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America. With Allied Tech, Japan can now adopt Democracy.</German>
-		<Italian>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America. With Allied Tech, Japan can now adopt Democracy.</Italian>
-		<Spanish>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America. With Allied Tech, Japan can now adopt Democracy.</Spanish>
+		<English>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America.</English>
+		<French>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America.</French>
+		<German>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America.</German>
+		<Italian>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America.</Italian>
+		<Spanish>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_JAPAN_POSTWAR</Tag>
+		<English>Postwar Japan renounces war: it adopts Democracy, Standing Army, Welfare State, Modernization and Isolationism.</English>
+		<French>Postwar Japan renounces war: it adopts Democracy, Standing Army, Welfare State, Modernization and Isolationism.</French>
+		<German>Postwar Japan renounces war: it adopts Democracy, Standing Army, Welfare State, Modernization and Isolationism.</German>
+		<Italian>Postwar Japan renounces war: it adopts Democracy, Standing Army, Welfare State, Modernization and Isolationism.</Italian>
+		<Spanish>Postwar Japan renounces war: it adopts Democracy, Standing Army, Welfare State, Modernization and Isolationism.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CHINA_TECHS</Tag>
+		<English>After the war America shares %d1 technologies with Nationalist China, and the Soviet Union %d2 with Communist China.</English>
+		<French>After the war America shares %d1 technologies with Nationalist China, and the Soviet Union %d2 with Communist China.</French>
+		<German>After the war America shares %d1 technologies with Nationalist China, and the Soviet Union %d2 with Communist China.</German>
+		<Italian>After the war America shares %d1 technologies with Nationalist China, and the Soviet Union %d2 with Communist China.</Italian>
+		<Spanish>After the war America shares %d1 technologies with Nationalist China, and the Soviet Union %d2 with Communist China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CALCUTTA_INDIA</Tag>
+		<English>CALCUTTA is returned to India.</English>
+		<French>CALCUTTA is returned to India.</French>
+		<German>CALCUTTA is returned to India.</German>
+		<Italian>CALCUTTA is returned to India.</Italian>
+		<Spanish>CALCUTTA is returned to India.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_FRENCH_CITY_RETURNED</Tag>
