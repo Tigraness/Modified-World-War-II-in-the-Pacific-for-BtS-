@@ -1516,7 +1516,7 @@ bool CyUnit::isCargo()
 void CyUnit::setTransportUnit(CyUnit* pTransportUnit)
 {
 	if (m_pUnit)
-		m_pUnit->setTransportUnit(pTransportUnit->getUnit());
+		m_pUnit->setTransportUnit((pTransportUnit != NULL) ? pTransportUnit->getUnit() : NULL); // build 36: None unloads the unit
 }
 
 int CyUnit::getExtraDomainModifier(int /*DomainTypes*/ eIndex)

@@ -562,7 +562,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INDIAN_FAST_WORKER_STRATEGY</Tag>
-		<English>A Laborer with 3 moves instead of 2: same jobs and instant buildings. Any nation can train it in a city with Indian Manpower, with no cap; India trains no Laborers. Captured, it stays a Fast Worker.</English>
+		<English>A Laborer with 3 moves instead of 2: same jobs and instant buildings. Any nation can train it in a city with Indian Manpower, with no cap; India trains no Laborers. Captured, it stays a Fast Worker. When India becomes independent in late August 1947, every Fast Worker on the map joins her, whoever has it.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_PEDIA</Tag>

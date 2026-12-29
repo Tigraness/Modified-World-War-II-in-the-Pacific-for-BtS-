@@ -1204,7 +1204,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				lIndianInfantry.append(iType)
 
 		# 1. The cities and their land
-		bAny = False
 		for (iX, iY) in lCities:
 			pPlot = gc.getMap().plot(iX, iY)
 			if not pPlot.isCity():
@@ -1215,11 +1214,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				continue
 			bCamp = WW2CityClaims.ww2HasCamp(pCity)
 			pIndia.acquireCity(pCity, False, True)
-			bAny = True
 			if bCamp and pPlot.isCity() and pPlot.getOwner() == iIndia: # build 36: its prisoners become Repats
 				WW2CityClaims.ww2CloseCamp(pPlot)
 			# build 36: the DLL hands over the old holder's culture and land with the city (CvPlayer::ww2InheritCulture)
-		if not bAny:
+		if pIndia.getNumCities() == 0:
 			return
 
 		# 1b. Forts and Radar Stations (build 18). They keep their tile whatever the culture, so the land
@@ -1288,7 +1286,6 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# 2. Foreign units on Indian land
 		lMove = []
-		lJoin = []
 		for iPlot in range(pMap.numPlots()):
 			pPlot = pMap.plotByIndex(iPlot)
 			if pPlot.getOwner() != iIndia:
@@ -1297,10 +1294,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				pUnit = pPlot.getUnit(i)
 				if pUnit.getOwner() == iIndia or pUnit.isCargo():
 					continue
-				if pUnit.getUnitType() in lIndianInfantry:
-					lJoin.append(pUnit)
-				else:
+				if pUnit.getUnitType() not in lIndianInfantry:
 					lMove.append(pUnit)
+		iJoined = self.ww2IndianUnitsJoin(iIndia, lIndianInfantry)
 		for pUnit in lMove:
 			if pUnit.isNone() or pUnit.isDead():
 				continue
@@ -1309,18 +1305,68 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				pUnit.kill(False, -1)
 			else:
 				pUnit.setXY(pTarget.getX(), pTarget.getY(), False, True, False)
-		iJoined = 0
-		for pUnit in lJoin:
-			if pUnit.isNone() or pUnit.isDead():
-				continue
-			pNewUnit = pIndia.initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes(pUnit.getUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
-			pNewUnit.convert(pUnit)
-			iJoined += 1
-
 		szText = localText.getText("TXT_KEY_WW2_INDIA_INDEPENDENCE", (iJoined, ))
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 			if gc.getPlayer(iPlayer).isAlive():
 				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WARNING_TEXT")), 6, 70, True, True)
+
+	def ww2IndianUnitsJoin(self, iIndia, lTypes):
+		'''Build 36 (Tigran, 29 Dec 2026): "make ANY Indian infantry units or fast worker unitchanging flag on Indian independence".
+		Every one of them on the map joins India, whoever has it, aboard ships too. On India's land it stays where it is, from anywhere
+		else it comes home to the nearest Indian city. A city that loses its last defender this way gets one infantry unit of its
+		own nation, or a war that is still going on would find it empty. Returns how many joined.'''
+		pIndia = gc.getPlayer(iIndia)
+		lHome = []
+		(pCity, iter) = pIndia.firstCity(False)
+		while pCity:
+			lHome.append((pCity.getX(), pCity.getY()))
+			(pCity, iter) = pIndia.nextCity(iter, False)
+		if len(lHome) == 0:
+			return 0
+		lJoin = []
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			if iPlayer == iIndia or not gc.getPlayer(iPlayer).isAlive():
+				continue
+			(pUnit, iter) = gc.getPlayer(iPlayer).firstUnit(False)
+			while pUnit:
+				if pUnit.getUnitType() in lTypes and not pUnit.isDead():
+					lJoin.append(pUnit)
+				(pUnit, iter) = gc.getPlayer(iPlayer).nextUnit(iter, False)
+		lLeft = []
+		iAbroad = 0
+		for pUnit in lJoin:
+			iX = pUnit.getX()
+			iY = pUnit.getY()
+			pPlot = pUnit.plot()
+			if pUnit.isCargo():
+				pUnit.setTransportUnit(None) # or convert would put India's unit aboard the foreign ship
+			if pPlot.getOwner() != iIndia or pPlot.isWater():
+				if pPlot.isCity() and (iX, iY) not in lLeft:
+					lLeft.append((iX, iY))
+				iBest = 9999
+				for (iCX, iCY) in lHome:
+					iDist = plotDistance(pUnit.getX(), pUnit.getY(), iCX, iCY)
+					if iDist < iBest:
+						iBest = iDist
+						(iX, iY) = (iCX, iCY)
+				iAbroad += 1
+			pNewUnit = pIndia.initUnit(pUnit.getUnitType(), iX, iY, UnitAITypes(pUnit.getUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
+			pNewUnit.convert(pUnit)
+		iRelief = 0
+		for (iX, iY) in lLeft:
+			pPlot = gc.getMap().plot(iX, iY)
+			iOwner = pPlot.getOwner()
+			bHeld = False
+			for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getUnitType() not in lTypes and not pUnit.isDead() and not pUnit.isCargo() and pUnit.getTeam() == pPlot.getTeam() and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and pUnit.canFight() and pUnit.canDefend(pPlot):
+					bHeld = True
+			iGuard = WW2CityClaims.ww2BestInfantry(iOwner)
+			if not bHeld and iGuard >= 0:
+				gc.getPlayer(iOwner).initUnit(iGuard, iX, iY, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+				iRelief += 1
+		CvUtil.pyPrint("WW2 turn %d: Indian independence: %d Indian Infantry and Fast Workers join India, %d of them from abroad; %d emptied cities got a new garrison" % (gc.getGame().getGameTurn(), len(lJoin), iAbroad, iRelief))
+		return len(lJoin)
 
 	def ww2FindTileOutsideIndia(self, pUnit, iIndia):
 		iOwner = pUnit.getOwner()

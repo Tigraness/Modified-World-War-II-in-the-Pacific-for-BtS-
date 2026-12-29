@@ -1171,11 +1171,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_INDIA_INDEPENDENCE</Tag>
-		<English>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</English>
-		<French>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</French>
-		<German>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</German>
-		<Italian>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</Italian>
-		<Spanish>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry units join India's army.</Spanish>
+		<English>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry and Fast Worker units from all over the world join India.</English>
+		<French>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry and Fast Worker units from all over the world join India.</French>
+		<German>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry and Fast Worker units from all over the world join India.</German>
+		<Italian>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry and Fast Worker units from all over the world join India.</Italian>
+		<Spanish>India is independent! Its cities pass to the Republic of India and foreign troops leave Indian soil; %d1 Indian Infantry and Fast Worker units from all over the world join India.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_PEDIA</Tag>
