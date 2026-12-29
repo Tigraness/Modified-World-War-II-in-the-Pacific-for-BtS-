@@ -381,6 +381,8 @@ def fortOwner(x, y, iHolder, lOwners):
 			lNearest = []
 		if iDist == iBest:
 			lNearest.append(iOwner)
+	if len(lNearest) > 1 and JAPAN in lNearest: # south Korea, as near to Nagasaki as to Seoul: Japan keeps nothing abroad
+		lNearest = [i for i in lNearest if i != JAPAN] or [JAPAN]
 	if len(lNearest) == 0 or iHolder in lNearest:
 		return iHolder
 	if iHolder in (KMT, PRC) and lNearest[0] in (KMT, PRC):
