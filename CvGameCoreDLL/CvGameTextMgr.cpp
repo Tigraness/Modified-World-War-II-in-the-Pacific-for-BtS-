@@ -635,7 +635,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 
 			if (pUnit->specialCargo() != NO_SPECIALUNIT)
 			{
-				szString.append(gDLL->getText("TXT_KEY_UNIT_CARRIES", GC.getSpecialUnitInfo(pUnit->specialCargo()).getTextKeyWide()));
+				szString.append(gDLL->getText("TXT_KEY_UNIT_CARRIES", isWW2Helicopter(pUnit->getUnitType()) ? L"TXT_KEY_WW2_HELICOPTER_CARGO" : GC.getSpecialUnitInfo(pUnit->specialCargo()).getTextKeyWide()));
 			}
 		}
 
@@ -5599,7 +5599,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 
 		if (GC.getUnitInfo(eUnit).getSpecialCargo() != NO_SPECIALUNIT)
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARRIES", GC.getSpecialUnitInfo((SpecialUnitTypes) GC.getUnitInfo(eUnit).getSpecialCargo()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARRIES", isWW2Helicopter(eUnit) ? L"TXT_KEY_WW2_HELICOPTER_CARGO" : GC.getSpecialUnitInfo((SpecialUnitTypes) GC.getUnitInfo(eUnit).getSpecialCargo()).getTextKeyWide()));
 		}
 	}
 

@@ -5739,6 +5739,7 @@ void CvUnitAI::AI_ww2HelicopterMove()
 			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 			pUnitNode = plot()->nextUnitNode(pUnitNode);
 			if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && !pLoopUnit->isCargo()
+				&& pLoopUnit->getSpecialUnitType() == specialCargo() // build 36: a Garrison, not a Spy or a general
 				&& !pLoopUnit->isHurt() && pLoopUnit->maxMoves() > 0 && !pLoopUnit->hasMoved() && pLoopUnit->canLoadUnit(this, plot()))
 			{
 				pGarrison = pLoopUnit;

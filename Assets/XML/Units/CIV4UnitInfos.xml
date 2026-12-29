@@ -37602,7 +37602,7 @@
 			<Type>UNIT_MACARTHUR</Type>
 			<UniqueNames>
 			</UniqueNames>
-			<Special>NONE</Special>
+			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
 			<Combat>NONE</Combat>
 			<Domain>DOMAIN_LAND</Domain>

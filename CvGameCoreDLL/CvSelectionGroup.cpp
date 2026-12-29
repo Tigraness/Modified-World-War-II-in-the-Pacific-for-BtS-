@@ -4167,7 +4167,9 @@ void CvSelectionGroup::setTransportUnit(CvUnit* pTransportUnit)
 					if (bSpaceAvailable)
 					{
 						pLoopUnit->setTransportUnit(pTransportUnit);
-						bLoadedOne = true;
+						// build 36: setTransportUnit may refuse (the AI's MacArthur on a submarine); counting a refusal as
+						// loaded would repeat this loop for ever
+						bLoadedOne = (pLoopUnit->getTransportUnit() == pTransportUnit);
 
 					}
 				}

@@ -4155,6 +4155,12 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
+	// build 36: a midget submarine counts as a civilian for the submarine that carries it, but no helicopter lifts it
+	if (isWW2KoHyoteki() && isWW2Helicopter(pUnit->getUnitType()))
+	{
+		return false;
+	}
+
 	// build 30: the AI puts MacArthur on a ship only of a strong task force forming in port (a sinking would kill him and
 	// throw America into anarchy; CvPlayerAI::AI_ww2MacArthurMayBoard)
 	if (!isHuman() && getUnitType() == getWW2MacArthurType() && !GET_PLAYER(getOwnerINLINE()).AI_ww2MacArthurMayBoard(pUnit))
@@ -8720,12 +8726,9 @@ CvCity* CvUnit::getUpgradeCity(UnitTypes eUnit, bool bSearch, int* iSearchValue)
 
 		if (pLoopUnit->getTransportUnit() == this)
 		{
-			if (kUnitInfo.getSpecialCargo() != NO_SPECIALUNIT)
+			if (!isWW2SpecialCargoAllowed(eUnit, pLoopUnit->getSpecialUnitType()))
 			{
-				if (kUnitInfo.getSpecialCargo() != pLoopUnit->getSpecialUnitType())
-				{
-					return false;
-				}
+				return false;
 			}
 
 			if (kUnitInfo.getDomainCargo() != NO_DOMAIN)
@@ -10857,12 +10860,9 @@ bool CvUnit::isFull() const
 
 int CvUnit::cargoSpaceAvailable(SpecialUnitTypes eSpecialCargo, DomainTypes eDomainCargo) const
 {
-	if (specialCargo() != NO_SPECIALUNIT)
+	if (!isWW2SpecialCargoAllowed(getUnitType(), eSpecialCargo)) // build 36: helicopters take civilians too
 	{
-		if (specialCargo() != eSpecialCargo)
-		{
-			return 0;
-		}
+		return 0;
 	}
 
 	if (domainCargo() != NO_DOMAIN)
@@ -13122,6 +13122,12 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 
 	// build 32: an early helicopter is never cargo, not even through a group load that skips canLoadUnit
 	if (pTransportUnit != NULL && isWW2Helicopter(getUnitType()))
+	{
+		return;
+	}
+
+	// build 36: nor does a helicopter lift a midget submarine
+	if (pTransportUnit != NULL && isWW2KoHyoteki() && isWW2Helicopter(pTransportUnit->getUnitType()))
 	{
 		return;
 	}

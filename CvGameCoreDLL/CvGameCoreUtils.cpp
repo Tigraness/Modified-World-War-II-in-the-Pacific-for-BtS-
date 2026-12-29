@@ -826,6 +826,25 @@ bool isWW2Helicopter(UnitTypes eUnit)
 	return (s_iClass >= 0 && GC.getUnitInfo(eUnit).getUnitClassType() == s_iClass);
 }
 
+/* WWII in the Pacific+ (Tigranes, build 36; Tigran, 28 Dec 2026: "American Caesar unit must be like any civilian such  */
+/* as spy or great general to load into submarine as well as transport and helicopter"): the XML gives a carrier one    */
+/* kind of cargo only. An early helicopter's is Garrisons; it takes the civilians that submarines take (Spy, Great      */
+/* General, American Caesar) as well. The Ko-hyoteki is of that kind too; canLoadUnit keeps it out of helicopters.      */
+bool isWW2SpecialCargoAllowed(UnitTypes eCarrier, SpecialUnitTypes eCargo)
+{
+	static int s_iPeople = -2;
+	int iCarries = GC.getUnitInfo(eCarrier).getSpecialCargo();
+	if (iCarries == NO_SPECIALUNIT || iCarries == (int)eCargo)
+	{
+		return true;
+	}
+	if (s_iPeople == -2)
+	{
+		s_iPeople = GC.getInfoTypeForString("SPECIALUNIT_PEOPLE", true);
+	}
+	return (s_iPeople >= 0 && (int)eCargo == s_iPeople && isWW2Helicopter(eCarrier));
+}
+
 /* WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026): Admiral Yamamoto is the Great General aboard one     */
 /* Japanese battleship: IJN Nagato, IJN Yamato from turn 26, IJN Musashi from turn 50. Python (WW2Yamamoto.py) puts him */
 /* aboard, moves him and brings the penalty when she is sunk; the ship carries a leader unit type and the mark below in */

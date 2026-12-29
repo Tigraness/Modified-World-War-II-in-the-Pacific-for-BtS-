@@ -274,6 +274,7 @@ private:
 UnitTypes getWW2MacArthurType();
 bool isWW2YamamotoShip(const CvUnit* pUnit); // build 32: Admiral Yamamoto's flagship, see CvGameCoreUtils.cpp
 bool isWW2Helicopter(UnitTypes eUnit);	// WW2 build 32
+bool isWW2SpecialCargoAllowed(UnitTypes eCarrier, SpecialUnitTypes eCargo);	// WW2 build 36: may this carrier take this kind of unit
 CvUnit* getWW2MacArthur();
 void setWW2MacArthurSeen(const CvUnit* pUnit);
 PlayerTypes getWW2AmericaPlayer();
