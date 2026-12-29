@@ -1536,7 +1536,7 @@ bool CvPlot::isRiverSide() const
 }
 
 
-// WWII in the Pacific+ (Tigranes, build 29): forest or jungle, for the Detention Barracks
+// WWII in the Pacific+ (Tigranes, build 29): forest or jungle, for the Detention Camp
 bool CvPlot::isWW2ForestOrJungle() const
 {
 	static int iWW2Forest = -2;
@@ -6444,7 +6444,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 			}
 		}
 
-		// WWII in the Pacific+ (Tigranes, build 29): +1 hammer on forest and jungle worked by a city with a Detention Barracks
+		// WWII in the Pacific+ (Tigranes, build 29): +1 hammer on forest and jungle worked by a city with a Detention Camp
 		if (eYield == YIELD_PRODUCTION && isWW2ForestOrJungle())
 		{
 			pWorkingCity = getWorkingCity();

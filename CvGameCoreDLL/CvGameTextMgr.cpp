@@ -12456,7 +12456,7 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 {
 	szBuffer.clear();
 
-	// WWII in the Pacific+ (build 32, Tigranes): a city with a Detention Barracks carries a red-framed guard tower, first in the row
+	// WWII in the Pacific+ (build 32, Tigranes): a city with a Detention Camp carries a red-framed guard tower, first in the row
 	// above the city bar, for every player who can see the city (like the manpower flags). The picture is the cell right
 	// after POWER_CHAR in GameFont.tga and GameFont_75.tga. It is reached as POWER_CHAR + 1 instead of a new FontSymbols
 	// entry, because the exe's own symbol table is only known to have room for the original ones.
@@ -14539,7 +14539,7 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 	{
 		aacSymbols[aacSymbols.size() - 1].push_back((wchar) gDLL->getSymbolID(iI));
 	}
-	// WWII in the Pacific+ (build 32, Tigranes): the Detention Barracks guard tower, the cell after POWER_CHAR. The exe only loads the
+	// WWII in the Pacific+ (build 32, Tigranes): the Detention Camp guard tower, the cell after POWER_CHAR. The exe only loads the
 	// font pictures listed here, in cell order; one that is missing from the list is drawn as a question mark.
 	aacSymbols[aacSymbols.size() - 1].push_back((wchar) (gDLL->getSymbolID(POWER_CHAR) + 1));
 	// The radiation sign, the cell after the guard tower

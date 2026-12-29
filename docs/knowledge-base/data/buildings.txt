@@ -41,7 +41,7 @@ BUILDING_BANK "~BUILDING_BANK" [BANK]  iCost=200 iCitySizePrereq=5 iDCMAirbombMi
 BUILDING_ENGLISH_STOCK_EXCHANGE "~BUILDING_ENGLISH_STOCK_EXCHANGE" [BANK]  iCost=200 iCitySizePrereq=5 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[65]
 BUILDING_SUPERMARKET "~BUILDING_SUPERMARKET" [SUPERMARKET]  iCost=150 iCitySizePrereq=6 iDCMAirbombMission=2 iConquestProb=80 BuildingClassNeededs=[BUILDINGCLASS_GROCER 1] YieldChanges=[1] BonusHealthChanges=[BONUS_COW 1; BONUS_DEER 1; BONUS_PIG 1; BONUS_SHEEP 1]
 BUILDING_COURTHOUSE "~BUILDING_COURTHOUSE" [COURTHOUSE]  iCost=120 iCitySizePrereq=1 iMaintenanceModifier=-50 iConquestProb=100 ProductionTraits=[TRAIT_ORGANIZED 100]
-BUILDING_JAIL "Detention Barracks" [JAIL]  iDCMAirbombMission=2 iHealth=-2 bNeverCapture=1
+BUILDING_JAIL "Detention Camp" [JAIL]  iDCMAirbombMission=2 iHealth=-2 bNeverCapture=1
 BUILDING_MORALE_DIRECTORATE "Morale Directorate" [MORALE_DIRECTORATE]  iCost=120 iDCMAirbombMission=2 iEspionageDefense=25 iWarWearinessModifier=-25 iConquestProb=66 CommerceModifiers=[50] CommerceChanges=[4] SpecialistCounts=[SPECIALIST_PRIEST 1]
 BUILDING_INDIAN_MAUSOLEUM "~BUILDING_INDIAN_MAUSOLEUM" [JAIL]  iCost=120 iDCMAirbombMission=2 iHappiness=2 iWarWearinessModifier=-25 iConquestProb=66 CommerceModifiers=[50] CommerceChanges=[4] SpecialistCounts=[SPECIALIST_SPY 2]
 BUILDING_LEVEE "~BUILDING_LEVEE" [LEVEE]  iCost=180 iCitySizePrereq=3 iDCMAirbombMission=3 bRiver=1 iConquestProb=75

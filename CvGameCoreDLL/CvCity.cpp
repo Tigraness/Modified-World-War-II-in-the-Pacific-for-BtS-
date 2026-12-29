@@ -925,7 +925,7 @@ void CvCity::doTurn()
 
 	if (getOccupationTimer() > 0)
 	{
-		// WWII in the Pacific+ (Tigranes, build 29): a Detention Barracks halves the resistance (occupation) time
+		// WWII in the Pacific+ (Tigranes, build 29): a Detention Camp halves the resistance (occupation) time
 		changeOccupationTimer(-std::min(getOccupationTimer(), (hasWW2PowBarracks() ? 2 : 1)));
 	}
 
@@ -3921,7 +3921,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 			changePowerYieldRateModifier(((YieldTypes)iI), (GC.getBuildingInfo(eBuilding).getPowerYieldModifier(iI) * iChange));
 		}
 
-		// WWII in the Pacific+ (Tigranes, build 29): the Detention Barracks adds 1 hammer to the city's forest and jungle tiles
+		// WWII in the Pacific+ (Tigranes, build 29): the Detention Camp adds 1 hammer to the city's forest and jungle tiles
 		if (eBuilding == getWW2PowBarracksType())
 		{
 			updateYield();
@@ -4043,7 +4043,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 
 	updateBuildingCommerce();
 
-	// WWII in the Pacific+ (build 32): redraw the city bar at once when a Detention Barracks comes or goes. The happiness and
+	// WWII in the Pacific+ (build 32): redraw the city bar at once when a Detention Camp comes or goes. The happiness and
 	// health changes above only do that for the active player's own cities, and rivals see the guard tower icon too.
 	if (eBuilding == getWW2PowBarracksType())
 	{
@@ -14318,7 +14318,7 @@ static bool isWW2CityInList(const CvCity* pCity, const std::vector<int>& aiPlots
 }
 
 // The 20 objective cities are the WW2_GIFT_NEVER_CITIES list (used by the AI for the supply rule).
-// WWII in the Pacific+ (Tigranes, build 29): the Detention Barracks (the former Jail, BUILDING_JAIL). Only a POW can build it
+// WWII in the Pacific+ (Tigranes, build 29): the Detention Camp (the former Jail, BUILDING_JAIL). Only a POW can build it
 // (iCost -1); it gives the city's forest and jungle tiles +1 hammer and halves resistance time.
 BuildingTypes CvCity::getWW2PowBarracksType()
 {

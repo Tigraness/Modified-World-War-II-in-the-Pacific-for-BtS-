@@ -1302,11 +1302,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERNMENT_1</Tag>
-		<English>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Barracks, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</English>
-		<French>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Barracks, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</French>
-		<German>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Barracks, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</German>
-		<Italian>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Barracks, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</Italian>
-		<Spanish>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Barracks, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</Spanish>
+		<English>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Camp, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</English>
+		<French>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Camp, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</French>
+		<German>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Camp, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</German>
+		<Italian>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Camp, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</Italian>
+		<Spanish>Enforce the order. (Each of SAN FRANCISCO, Sacramento, Vancouver and Adelaide that you hold gets a Detention Camp, standing in for an internment camp: 1 unhappy and 2 unhealthy faces.)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MIDGET_PEARL</Tag>

@@ -1756,7 +1756,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	doWW2PlagueCityAcquired(pNewCity);
 	doWW2MacArthurManila(pNewCity, eOldOwner); // build 30: Manila retaken, MacArthur returns
 
-	// WWII in the Pacific+ (Tigranes, build 32): the Detention Barracks never survives a capture (bNeverCapture), so the freed
+	// WWII in the Pacific+ (Tigranes, build 32): the Detention Camp never survives a capture (bNeverCapture), so the freed
 	// prisoners join whoever takes the city as one Laborer. Conquest only, not trades, gifts or scripted handovers.
 	if (bConquest)
 	{
