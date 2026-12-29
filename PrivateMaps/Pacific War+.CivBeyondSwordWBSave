@@ -530,7 +530,7 @@ BeginPlayer
 	FlagDecal=Art/Interface/TeamColor/FlagDECAL_BR_V_USSR.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_RUSSIA
-	Color=PLAYERCOLOR_LIGHT_ORANGE
+	Color=PLAYERCOLOR_DARK_PINK
 	ArtStyle=ARTSTYLE_EUROPEAN
 	PlayableCiv=1
 	MinorNationStatus=0
@@ -594,7 +594,7 @@ BeginPlayer
 	FlagDecal=Art/Interface/TeamColor/FlagDECAL_PRC.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_COMMUNIST_CHINA
-	Color=PLAYERCOLOR_DARK_PINK
+	Color=PLAYERCOLOR_LIGHT_ORANGE
 	ArtStyle=ARTSTYLE_ASIAN
 	PlayableCiv=1
 	MinorNationStatus=0
