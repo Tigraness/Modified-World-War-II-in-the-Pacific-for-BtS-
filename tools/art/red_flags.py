@@ -30,7 +30,7 @@ def soviet():
     return im
 
 def prc():
-    im = Image.new('RGB', (W, H), (222, 41, 16)); d = ImageDraw.Draw(im)
+    im = Image.new('RGB', (W, H), (228, 57, 15)); d = ImageDraw.Draw(im)
     u = W * .80 / 11; ox, oy = W * .09 - 2 * u, H * .10 - u      # the flag's own grid: 30 x 20 units
     d.polygon(star(ox + 5 * u, oy + 5 * u, 3 * u), fill=YELLOW)
     for x, y in ((10, 2), (12, 4), (12, 7), (10, 9)):
