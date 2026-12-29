@@ -22637,8 +22637,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=26,y=65
-	RiverNSDirection=2
-	isWOfRiver
 	BonusType=BONUS_IVORY
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
@@ -22647,8 +22645,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=26,y=66
-	RiverNSDirection=2
-	isWOfRiver
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
