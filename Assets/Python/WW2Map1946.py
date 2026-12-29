@@ -45,11 +45,14 @@ OWNER_1946 = {
 # the Chinese cities Japan starts with: this counts only while Japan, Thailand or nobody holds them. The Chinas are still at war
 # with each other, so what either of them holds is left alone.
 CHINA_FROM_JAPAN = {
-	(42, 66): KMT, (50, 66): KMT, (39, 61): KMT, (42, 77): KMT, (41, 86): KMT, # Canton, Formosa, Hainan, Kaifeng, Kalgan
-	(46, 73): KMT, (44, 83): KMT, (49, 73): KMT, (40, 82): KMT, (48, 78): KMT, (41, 72): KMT, # NANKING, PEKING, SHANGHAI, Taiyuan, Tsingtao, Wuhan
+	(42, 66): KMT, (50, 66): KMT, (39, 61): KMT, (42, 77): KMT, (41, 86): PRC, # Canton, Formosa, Hainan, Kaifeng, Kalgan
+	(46, 73): KMT, (44, 83): KMT, (49, 73): KMT, (40, 82): PRC, (48, 78): KMT, (41, 72): KMT, # NANKING, PEKING, SHANGHAI, Taiyuan, Tsingtao, Wuhan
 	(51, 86): PRC, (52, 88): PRC, (54, 90): PRC, (51, 93): PRC, (47, 86): PRC, # Mukden, Hsinking, Harbin, Qiqihar, Rehe
 	(50, 82): USSR, # Dairen, a Soviet base until 1955
 }
+# Tigran (29 Dec 2026): "Kalgan and Tayuan go to CPP unless KMT holds them when game ends in victory". So Communist China gets these
+# two from every other holder, the Western Allies too.
+PRC_UNLESS_KMT = ((41, 86), (40, 82)) # Kalgan, Taiyuan
 # the cities India gets with her independence (ww2IndianIndependence)
 INDIA_CITIES = ((6, 70), (3, 59), (6, 53), (6, 64), (9, 55), (11, 67), (12, 60), (21, 67), (22, 53), (23, 68))
 
@@ -73,6 +76,8 @@ def owner1946(x, y, iHolder, iOriginal, bIndiaFree):
 	if tCity in CHINA_FROM_JAPAN or (iOriginal in (KMT, PRC) and tCity not in OWNER_1946):
 		if iHolder in (KMT, PRC):
 			return iHolder
+		if tCity in PRC_UNLESS_KMT:
+			return PRC
 		if iHolder == USSR:
 			if CHINA_FROM_JAPAN.get(tCity, -1) == USSR:
 				return USSR
@@ -357,6 +362,8 @@ def redraw(iTurn):
 		pCity = plotOf(t).getPlotCity()
 		iHolder = pCity.getOwner()
 		iNew = owner1946(t[0], t[1], iHolder, pCity.getOriginalOwner(), bIndiaFree)
+		if iNew == PRC and t in PRC_UNLESS_KMT and not gc.getPlayer(PRC).isAlive():
+			iNew = KMT # no Communist China left to take it
 		if iNew == iHolder or not gc.getPlayer(iNew).isAlive():
 			lKept.append((t[0], t[1], iHolder))
 		else:
