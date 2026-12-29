@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 28 Dec 2026, after one build 35 game to T94 (00d2c2f).
+Last updated: 29 Dec 2026, after two build 36 fanatics games (741a037 and d78bafd).
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -23,6 +23,7 @@ Last updated: 28 Dec 2026, after one build 35 game to T94 (00d2c2f).
 | 35 Guadalcanal tests, second US force (to T51) | 5 | 0 of 5 | 5 of 5 (T27, T27, T27, T27, T27) | 4 of 5, median T25 | 5 of 5, median T24 | 4 of 5 | none |
 | 35 Midway tests (to T42) | 10 | 8 of 10 | 10 of 10 (T27, T27, T27, T27, T27, T27, T27, T27, T27, T27) | 9 of 10, median T25 | 10 of 10, median T24 | too short | none |
 | 35 Philippines test (to T94) | 1 | 0 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 1 of 1, median T24 | 1 of 1 | none |
+| 36  | 2 | 0 of 2 | 2 of 2 (T27, T27) | 1 of 2, median T24 | 2 of 2, median T24 | 2 of 2 | Allies T176 (conquest), Allies T183 (conquest) |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32) are left out. Three of build 32's 7 games crashed and one was stopped at T99, so only 3 have a winner. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
@@ -33,10 +34,11 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 32, three more games with that switch (24 and 25 Dec) crashed one turn after the refusal, on T118, T121 and T151. Japan refused on T117, T120 and T150. Build 33 fixes the crash; the fix has not been played.
 - Builds 33 and 34, one game each with the switch that makes Japan refuse: refused T135 and T124, no crash after the refusal (the build 32 crash is fixed), Allied conquest with all 20 cities T190 and T163. In the build 34 game the USSR took the 20th city (Peking) and the win came in that same turn (build 34's mid-turn check). Japan was bankrupt and on strike from the coup to the end in both.
 - Build 35, one normal game (27 Dec): every surrender condition but Saipan was met from T115; Saipan held out until the Commonwealth took it on T124, and Japan accepted on T125, keeping Batavia, Peking, Nanking, Shanghai and Tokyo. Kuala Lumpur never fell, so Singapore never surrendered.
+- Build 36, two games with the switch that makes Japan refuse (28 and 29 Dec): refused T160 (old surrender rule) and T132 (new rule: asked once Japan and its vassals hold 6 or fewer victory cities), no crash, Allied conquest with all 20 cities T176 and T183.
 - **Build 31: all 4 games that were played out ended in a Japanese surrender**, on T125, T140, T144 and T149 (late March 1946 to late March 1947). Tigran's target is about T130, not in every game.
 - The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (the time victory is on, and run 0048 showed that conquest also ends a game), and the surrender event is the only code that ends a game as "domination".
 - Build 30: surrender T210, and one time victory at T216 for the Allies 12 : 8. Build 29 (Dec 18, not in games.csv) ended T216 with Japan ahead 15 : 5, build 24 with the Allies ahead 12 : 8.
-- Surrender needs T110 or later, Japan without Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, at most 5 carriers and battleships, and 2 atomic bombs built. In the T149 game the last city, Rangoon, fell on T148.
+- From build 36 (5b96d94) surrender only counts victory cities: Japan with its vassals at 6 or fewer, or 17 or more for America to sue, on any turn. Up to build 35 surrender needed T110 or later, Japan without Okinawa, Iwo Jima, Saipan, Kwajalein, Manila, Rangoon, Calcutta, Midway and Pearl Harbor, at most 5 carriers and battleships, and 2 atomic bombs built. In the T149 game the last city, Rangoon, fell on T148.
 
 ## Midway (target since 27 Dec: about 60% for America, the historical side)
 - Builds 27 to 29: America always kept it. Since the Kido Butai sails there (late build 30), Japan took it by T42 in 4 of 4 build 30 games and 11 of 13 long build 31 games.
@@ -47,6 +49,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 35, Guadalcanal test (27 Dec, US fleet in one stack, Magic reinforcements): America held it in 5 of 5.
 - Build 35, Guadalcanal test batch 2 (27 Dec, second US force): America held it on T40 in 5 of 5; Japan took it T48 in one. The T40 reward went to America in 3 of 5 in both batches.
 - Build 35, Guadalcanal test batch 3 (27 Dec, airlifted troops): America held it all game in 5 of 5. The T40 reward went to America in 4 of 5.
+- Build 36, two games: America held it all game in both. The T40 reward went once to America and once to Japan (none of its six fleet carriers lost).
 - America usually takes it back between T59 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
 
 ## Singapore
@@ -55,6 +58,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that; it surrendered T27 in 5 of 7 games. In the other two Kuala Lumpur never fell and the Commonwealth kept Singapore all game.
 
 ## Other regular patterns
+- Build 36, two games: MANILA never fell in the first and fell T24 in the second (America back T87, quest won). SYDNEY fell T110 in the first and held in the second, which had the SYDNEY defence fix.
 - Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T71 and T146.
 - Return to the Philippines quest (build 35, one game, 28 Dec): it started T71, Leyte went to America that turn, and America took Manila on T85 and won it.
 - Batavia: Java surrenders on T28 in most build 30 and 31 games. In the 4 newest build 32 games (24 and 25 Dec) Japan conquered it on T24.
