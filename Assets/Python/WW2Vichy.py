@@ -67,7 +67,8 @@ REINFORCEMENTS = (
 	(122, "TXT_KEY_WW2_FR_REINF_ALESSANDRI", "OVERLAND", (("UNIT_FOREIGN_LEGION", None, 2),)),
 	(124, "TXT_KEY_WW2_FR_REINF_3E_DIC", "PORT", (("UNIT_INFANTRY_3", None, 2),)),
 )
-RICHELIEU_TURN = 114 # Richelieu, with Britain since turn 78 (applyUKships8a), joins France with the CEFEO
+RICHELIEU_TURN = 114 # the French ships, with Britain since turn 78 (applyUKships8a), join France with the CEFEO
+FRENCH_SHIPS = ("Richelieu", "Le Terrible", "Le Fantasque") # by the names applyUKships8a gives them
 
 # The 38th Army on the night of the coup: city, unit names. Artillery has no name.
 # At Hanoi it appears next to the city, in the other four inside it (Tigran, 24 Dec 2026: "both for AI and humans only Hanoi gets
@@ -271,18 +272,30 @@ def reinforce(iTurn):
 				CyInterface().addMessage(iPlayer, True, 20, szText, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), pPlot.getX(), pPlot.getY(), True, True)
 		CvUtil.pyPrint("WW2 turn %d: French reinforcements %s at (%d,%d): %s" % (iTurn, szKey, pPlot.getX(), pPlot.getY(), ", ".join(lNames)))
 	if iTurn == RICHELIEU_TURN:
-		joinRichelieu()
+		joinFrenchShips()
 
-def joinRichelieu():
-	'Richelieu, if Britain still has her, passes to France where she is, with her damage, experience and promotions.'
+def joinFrenchShips():
+	'''Richelieu and, since build 36 (Tigran, 28 Dec 2026: "Earmark all 3 french ships for eventual hand over of surviving ones"),
+	Le Terrible and Le Fantasque: each one that Britain still has passes to France where she is, with her damage, experience and
+	promotions. Each passes on its own, so a lost ship does not hold back the others. One message names those that changed flag.'''
 	pBritain = gc.getPlayer(2)
+	lShips = [] # first the list, then the handover: units are added and removed below
 	(pUnit, iter) = pBritain.firstUnit(False)
 	while pUnit:
-		if pUnit.getNameNoDesc() == "Richelieu":
+		if pUnit.getNameNoDesc() in FRENCH_SHIPS and not pUnit.isDead():
+			lShips.append(pUnit)
+		(pUnit, iter) = pBritain.nextUnit(iter, False)
+	lNames = []
+	pNew = None
+	for szName in FRENCH_SHIPS:
+		for pUnit in lShips:
+			if pUnit.getNameNoDesc() != szName:
+				continue
 			if pUnit.isCargo() or pUnit.plot().isCity() and pUnit.plot().getOwner() not in alliedSide():
-				break
+				CvUtil.pyPrint("WW2 turn %d: %s stays with Britain, no place for a French ship at (%d,%d)" % (gc.getGame().getGameTurn(), szName, pUnit.getX(), pUnit.getY()))
+				continue
 			pNew = gc.getPlayer(VICHY).initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-			pNew.setName("Richelieu")
+			pNew.setName(szName)
 			pNew.setDamage(pUnit.getDamage(), -1)
 			pNew.setExperience(pUnit.getExperience(), -1)
 			pNew.setLevel(pUnit.getLevel())
@@ -290,12 +303,13 @@ def joinRichelieu():
 				if pUnit.isHasPromotion(iPromotion):
 					pNew.setHasPromotion(iPromotion, True)
 			pUnit.kill(False, -1)
-			CvUtil.pyPrint("WW2 turn %d: Richelieu passes from Britain to France at (%d,%d)" % (gc.getGame().getGameTurn(), pNew.getX(), pNew.getY()))
-			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
-				if gc.getPlayer(iPlayer).isAlive():
-					CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_FR_RICHELIEU", ()), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), pNew.getX(), pNew.getY(), True, True)
-			return
-		(pUnit, iter) = pBritain.nextUnit(iter, False)
+			lNames.append(szName)
+			CvUtil.pyPrint("WW2 turn %d: %s passes from Britain to France at (%d,%d)" % (gc.getGame().getGameTurn(), szName, pNew.getX(), pNew.getY()))
+	if len(lNames) == 0:
+		return
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		if gc.getPlayer(iPlayer).isAlive():
+			CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_FR_RICHELIEU", (", ".join(lNames), )), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), pNew.getX(), pNew.getY(), True, True)
 
 def placeWallis():
 	'''Build 34 (Tigran, 26 Dec 2026): a French Fort on Wallis (108,30), held by a Garrison '41 with Garrison II and Medic I.

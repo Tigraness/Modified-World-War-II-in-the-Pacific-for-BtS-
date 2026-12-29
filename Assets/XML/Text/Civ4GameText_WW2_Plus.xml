@@ -2658,11 +2658,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_FR_RICHELIEU</Tag>
-		<English>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</English>
-		<French>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</French>
-		<German>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</German>
-		<Italian>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</Italian>
-		<Spanish>The battleship Richelieu leaves the Royal Navy and sails under the French flag again.</Spanish>
+		<English>Free French ships leave the Royal Navy and sail under the French flag again: %s1.</English>
+		<French>Free French ships leave the Royal Navy and sail under the French flag again: %s1.</French>
+		<German>Free French ships leave the Royal Navy and sail under the French flag again: %s1.</German>
+		<Italian>Free French ships leave the Royal Navy and sail under the French flag again: %s1.</Italian>
+		<Spanish>Free French ships leave the Royal Navy and sail under the French flag again: %s1.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_KMT_HANDOVER</Tag>
