@@ -40,3 +40,57 @@ def ww2CityClaims(pCityPlot, iNewOwner, szWhy):
 			iCount += 1
 			CvUtil.pyPrint("WW2 turn %d: %s: tile %d,%d (Fort or Radar Station) goes from player %d to player %d with the city at %d,%d" % (gc.getGame().getGameTurn(), szWhy, pPlot.getX(), pPlot.getY(), iHolder, iNewOwner, pCityPlot.getX(), pCityPlot.getY()))
 	return iCount
+
+def ww2BestInfantry(iPlayer):
+	'The best infantry (1945, else 1943, else 1941) that iPlayer can train, as its own national unit; -1 if there is none.'
+	pPlayer = gc.getPlayer(iPlayer)
+	pCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType())
+	for szClass in ("UNITCLASS_INFANTRY_3", "UNITCLASS_INFANTRY_2", "UNITCLASS_INFANTRY"):
+		iClass = gc.getInfoTypeForString(szClass)
+		if iClass < 0:
+			continue
+		iUnit = pCiv.getCivilizationUnits(iClass)
+		if iUnit >= 0 and (pPlayer.canTrain(iUnit, False, False) or szClass == "UNITCLASS_INFANTRY"):
+			return iUnit
+	return -1
+
+def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay):
+	'''Build 36: the city on pPlot goes back to iNew in peace. The old holder's culture there and on its tiles becomes the new
+	owner's, Forts and Radar Stations follow, and one infantry unit with City Garrison I and II holds it. Units of other nations
+	step out, or stay as guests when bGuestsStay and they may be in that nation's land. Returns True if it worked.'''
+	iOld = pPlot.getOwner()
+	szName = pPlot.getPlotCity().getName()
+	iTurn = gc.getGame().getGameTurn()
+	pNew = gc.getPlayer(iNew)
+	iUnit = ww2BestInfantry(iNew)
+	pNew.acquireCity(pPlot.getPlotCity(), False, True)
+	if not pPlot.isCity() or pPlot.getOwner() != iNew:
+		CvUtil.pyPrint("WW2 turn %d: %s: %s (%d,%d) could not go to player %d" % (iTurn, szWhy, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew))
+		return False
+	pCity = pPlot.getPlotCity()
+	pCity.setCulture(iNew, pCity.getCulture(iNew) + pCity.getCulture(iOld) + 1, False)
+	pCity.setCulture(iOld, 0, False)
+	for i in range(21):
+		pLand = pCity.getCityIndexPlot(i)
+		if pLand is None or pLand.isNone() or pLand.getOwner() not in (iOld, iNew):
+			continue
+		if pLand.isCity() and (pLand.getX() != pPlot.getX() or pLand.getY() != pPlot.getY()):
+			continue
+		pLand.setCulture(iNew, pLand.getCulture(iNew) + pLand.getCulture(iOld) + 1, False)
+		pLand.setCulture(iOld, 0, True)
+	ww2CityClaims(pPlot, iNew, szWhy)
+	iMoved = 0
+	for pUnit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+		if pUnit.isNone() or pUnit.isDead() or pUnit.isCargo() or pUnit.getTeam() == pNew.getTeam():
+			continue
+		if bGuestsStay and pUnit.canEnterArea(pNew.getTeam(), pPlot.area(), False):
+			continue
+		pUnit.jumpToNearestValidPlot()
+		iMoved += 1
+	if iUnit >= 0:
+		pGuard = pNew.initUnit(iUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+		for szPromo in ("PROMOTION_CITY_GARRISON1", "PROMOTION_CITY_GARRISON2"):
+			if gc.getInfoTypeForString(szPromo) >= 0:
+				pGuard.setHasPromotion(gc.getInfoTypeForString(szPromo), True)
+	CvUtil.pyPrint("WW2 turn %d: %s: player %d gives %s (%d,%d) to player %d; %d units moved out" % (iTurn, szWhy, iOld, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew, iMoved))
+	return True

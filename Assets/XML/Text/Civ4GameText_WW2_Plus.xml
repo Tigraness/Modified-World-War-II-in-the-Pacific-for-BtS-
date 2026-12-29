@@ -2101,6 +2101,14 @@
 		<Spanish>The war with Japan is over. Every nation is at peace with Japan, which becomes a vassal of America. With Allied Tech, Japan can now adopt Democracy.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_FRENCH_CITY_RETURNED</Tag>
+		<English>The Allies return %s1_City to Free France.</English>
+		<French>The Allies return %s1_City to Free France.</French>
+		<German>The Allies return %s1_City to Free France.</German>
+		<Italian>The Allies return %s1_City to Free France.</Italian>
+		<Spanish>The Allies return %s1_City to Free France.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_SURRENDER_SHIP</Tag>
 		<English>%s1 drops anchor in TOKYO Bay to receive the surrender of Japan.</English>
 		<French>%s1 drops anchor in TOKYO Bay to receive the surrender of Japan.</French>

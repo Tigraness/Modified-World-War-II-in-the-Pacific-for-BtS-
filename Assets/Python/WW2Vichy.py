@@ -43,6 +43,7 @@ SAIGON = (36, 53)
 PHNOM_PENH = (33, 53)
 VIENTIANE = (33, 59)
 # The French islands of the Pacific, in Allied hands until the coup (returnIslands)
+INDOCHINA_GIVERS = (1, 2, 3, 4, 6) # build 36: America, Britain, Nationalist China, Netherlands, India
 NOUMEA = (92, 21)
 BORA_BORA = (134, 26)
 ESPIRITU_SANTO = (92, 28) # build 34: British at the start, French after the break
@@ -182,6 +183,7 @@ def beginTurn(iGameTurn):
 		reinforce(iNext)
 		if isHere() and not isVassal():
 			alliedTechs()
+			returnIndochina()
 
 def alliedTechs():
 	'''Build 34 (Tigran, 26 Dec 2026: "After Bright Moon French Indochina civ counts allied in every meaningful way and gets all
@@ -557,6 +559,24 @@ def returnIslands():
 		WW2CityClaims.ww2CityClaims(pCityPlot, VICHY, "French islands returned")
 		lNames.append(pCity.getName())
 	return lNames
+
+def returnIndochina():
+	'''Build 36 (Tigran, 29 Dec 2026: "why Brits didn't return those cities to France"): nothing ever gave them back. A city of
+	French Indochina that America, Britain, Nationalist China, the Netherlands or India frees goes to Free France once its resistance
+	is over, also from a person, and also after the war. What Japan, Thailand, the Soviets or Communist China hold stays with them.
+	Called every turn after the break. Cost: five tiles.'''
+	iVichyTeam = gc.getPlayer(VICHY).getTeam()
+	for tCity in (HANOI, HUE, SAIGON, PHNOM_PENH, VIENTIANE):
+		pPlot = gc.getMap().plot(tCity[0], tCity[1])
+		if not pPlot.isCity() or pPlot.getOwner() not in INDOCHINA_GIVERS or gc.getTeam(iVichyTeam).isAtWar(pPlot.getTeam()):
+			continue
+		if pPlot.getPlotCity().getOccupationTimer() > 0:
+			continue
+		if WW2CityClaims.ww2ReturnCity(pPlot, VICHY, "return to Free France", True):
+			szText = localText.getText("TXT_KEY_WW2_FRENCH_CITY_RETURNED", (pPlot.getPlotCity().getNameKey(), ))
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				if gc.getPlayer(iPlayer).isAlive():
+					CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), tCity[0], tCity[1], True, True)
 
 def breakFree(iGameTurn):
 	'''The Japanese coup of 9 March 1945, in this order: the Japanese garrisons step out of the French cities; Vichy France
