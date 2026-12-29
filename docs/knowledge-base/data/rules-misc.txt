@@ -70,7 +70,7 @@ CIVIC_DECENTRALIZATION "~Consumer Goods" CivicOptionType=CIVICOPTION_ECONOMY iAn
 CIVIC_MERCANTILISM "~Modernization" CivicOptionType=CIVICOPTION_ECONOMY TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iWorkerSpeedModifier=50
 CIVIC_FREE_MARKET "~Mobilization" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_HIGH iMilitaryProductionModifier=25 iWarWearinessModifier=-25
 CIVIC_PAGANISM "~Isolationism" CivicOptionType=CIVICOPTION_RELIGION TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iLargestCityHappiness=4 iWarWearinessModifier=100
-CIVIC_ORGANIZED_RELIGION "~Interventionism" CivicOptionType=CIVICOPTION_RELIGION iAnarchyLength=1 Upkeep=UPKEEP_HIGH iBaseFreeUnits=10 iTradeRoutes=1
+CIVIC_ORGANIZED_RELIGION "~Interventionism" CivicOptionType=CIVICOPTION_RELIGION iAnarchyLength=1 Upkeep=UPKEEP_HIGH iBaseFreeUnits=10
 CIVIC_THEOCRACY "~Fanaticism" CivicOptionType=CIVICOPTION_RELIGION TechPrereq=TECH_DIVINE_WIND iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iGreatGeneralRateModifier=25 iFreeMilitaryUnitsPopulationPercent=10 iWarWearinessModifier=-10
 === promo
 PROMOTION_COMBAT1 "~PROMOTION_COMBAT1" iCombatPercent=10 UnitCombats=[UNITCOMBAT_RECON 1; UNITCOMBAT_MOUNTED 1; UNITCOMBAT_GUN 1; UNITCOMBAT_ARMOR 1; UNITCOMBAT_NAVAL 1; UNITCOMBAT_AIR 1; UNITCOMBAT_HELICOPTER 1]

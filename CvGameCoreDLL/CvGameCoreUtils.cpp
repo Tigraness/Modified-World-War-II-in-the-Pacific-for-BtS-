@@ -508,6 +508,55 @@ bool isWW2ParanoidPlayer(PlayerTypes ePlayer)
 	return GET_PLAYER(ePlayer).hasTrait((TraitTypes)iTrait);
 }
 
+// WWII in the Pacific+ (build 36; Tigran, 29 Dec 2026: "rework interventionalist civic ... Make it 50% more loot instead and
+// something else"): a player running Interventionism (CIVIC_ORGANIZED_RELIGION) takes more gold from pillaging and captured
+// cities, and the cities it conquers resist for fewer turns. The percents are settings in GlobalDefinesAlt.xml. The current
+// civic is read when it happens, so this works in old saves too. Cost: only when a tile is pillaged or a city falls.
+bool isWW2InterventionCivic(CivicTypes eCivic)
+{
+	static int iCivic = -2;
+	if (iCivic == -2)
+	{
+		iCivic = GC.getInfoTypeForString("CIVIC_ORGANIZED_RELIGION", true);
+	}
+	return (iCivic >= 0 && eCivic == (CivicTypes)iCivic);
+}
+
+bool isWW2InterventionistPlayer(PlayerTypes ePlayer)
+{
+	if (ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		if (isWW2InterventionCivic(GET_PLAYER(ePlayer).getCivics((CivicOptionTypes)iI)))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+int getWW2InterventionLoot(PlayerTypes ePlayer, int iGold)
+{
+	if (iGold <= 0 || !isWW2InterventionistPlayer(ePlayer))
+	{
+		return iGold;
+	}
+	return iGold + (iGold * GC.getDefineINT("WW2_INTERVENTION_LOOT_PERCENT")) / 100;
+}
+
+// the cut is rounded down, so a city that resists at all still resists at least one turn
+int getWW2InterventionResistance(PlayerTypes ePlayer, int iTurns)
+{
+	if (iTurns <= 0 || !isWW2InterventionistPlayer(ePlayer))
+	{
+		return iTurns;
+	}
+	return iTurns - (iTurns * GC.getDefineINT("WW2_INTERVENTION_RESISTANCE_CUT")) / 100;
+}
+
 // WWII in the Pacific+ (build 30; Tigran, 21 Dec: "change -25% of each yield to -25% commerce. BTS defines commerce with
 // coin symbol and sliders direct those to actual gold beakers, espionage etc"): the Paranoid player's cities get
 // WW2_PARANOID_COMMERCE_YIELD_PERCENT on their commerce yield, before the sliders. Used by CvCity::getBaseYieldRateModifier

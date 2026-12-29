@@ -6316,7 +6316,7 @@ bool CvUnit::pillage()
 			delete pyPlot;	// python fxn must not hold on to this pointer 
 			delete pyUnit;	// python fxn must not hold on to this pointer 
 
-			iPillageGold = (int)lPillageGold;
+			iPillageGold = getWW2InterventionLoot(getOwnerINLINE(), (int)lPillageGold); // build 36: +50% under Interventionism
 			iWW2RaiderGold = iPillageGold; // build 30: WW2_Raiders.log
 
 			if (iPillageGold > 0)

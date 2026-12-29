@@ -3377,4 +3377,20 @@
 		<Italian>[ICON_BULLET]+%d1%% Experience from Fights inside Own Borders</Italian>
 		<Spanish>[ICON_BULLET]+%d1%% Experience from Fights inside Own Borders</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIC_INTERVENTION_LOOT</Tag>
+		<English>[ICON_BULLET]+%d1%% [ICON_GOLD] from pillaging and from captured cities</English>
+		<French>[ICON_BULLET]+%d1%% [ICON_GOLD] from pillaging and from captured cities</French>
+		<German>[ICON_BULLET]+%d1%% [ICON_GOLD] from pillaging and from captured cities</German>
+		<Italian>[ICON_BULLET]+%d1%% [ICON_GOLD] from pillaging and from captured cities</Italian>
+		<Spanish>[ICON_BULLET]+%d1%% [ICON_GOLD] from pillaging and from captured cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIC_INTERVENTION_RESISTANCE</Tag>
+		<English>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</English>
+		<French>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</French>
+		<German>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</German>
+		<Italian>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</Italian>
+		<Spanish>[ICON_BULLET]-%d1%% turns of resistance in conquered cities</Spanish>
+	</TEXT>
 </Civ4GameText>

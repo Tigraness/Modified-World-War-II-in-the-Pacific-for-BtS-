@@ -1488,7 +1488,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 		delete pyOldCity;	// python fxn must not hold on to this pointer 
 
-		iCaptureGold = (int)lCaptureGold;
+		iCaptureGold = getWW2InterventionLoot(getID(), (int)lCaptureGold); // build 36: +50% under Interventionism
 	}
 
 	changeGold(iCaptureGold);
@@ -1737,7 +1737,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		// (CvWWIIEventManager.ww2SovietHandover) still waits the turns resistance would have lasted
 		if (iTeamCulturePercent < GC.getDefineINT("OCCUPATION_CULTURE_PERCENT_THRESHOLD") && !isWW2ParanoidPlayer(getID()))
 		{
-			pNewCity->changeOccupationTimer(((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100)) * (100 - iTeamCulturePercent)) / 100);
+			int iWW2Resistance = (((GC.getDefineINT("BASE_OCCUPATION_TURNS") + ((pNewCity->getPopulation() * GC.getDefineINT("OCCUPATION_TURNS_POPULATION_PERCENT")) / 100)) * (100 - iTeamCulturePercent)) / 100);
+			// build 36: half as long under Interventionism
+			pNewCity->changeOccupationTimer(getWW2InterventionResistance(getID(), iWW2Resistance));
 		}
 
 		GC.getMapINLINE().verifyUnitValidPlot();
