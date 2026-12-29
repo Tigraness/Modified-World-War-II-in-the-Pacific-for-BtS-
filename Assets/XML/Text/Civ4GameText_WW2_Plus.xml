@@ -3297,4 +3297,20 @@
 		<Italian>The nations of the Pacific demobilize and adopt peacetime civics. Only the two Chinas stay on a war footing.</Italian>
 		<Spanish>The nations of the Pacific demobilize and adopt peacetime civics. Only the two Chinas stay on a war footing.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EXTENDED_GAME_PRC</Tag>
+		<English>Switch to PRC (play on as Mao)</English>
+		<French>Switch to PRC (play on as Mao)</French>
+		<German>Switch to PRC (play on as Mao)</German>
+		<Italian>Switch to PRC (play on as Mao)</Italian>
+		<Spanish>Switch to PRC (play on as Mao)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_EXTENDED_GAME_KMT</Tag>
+		<English>Switch to KMT (play on as Chiang Kai-shek)</English>
+		<French>Switch to KMT (play on as Chiang Kai-shek)</French>
+		<German>Switch to KMT (play on as Chiang Kai-shek)</German>
+		<Italian>Switch to KMT (play on as Chiang Kai-shek)</Italian>
+		<Spanish>Switch to KMT (play on as Chiang Kai-shek)</Spanish>
+	</TEXT>
 </Civ4GameText>

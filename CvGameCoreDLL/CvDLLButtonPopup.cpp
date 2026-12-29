@@ -23,6 +23,41 @@
 #include "CvEventReporter.h"
 #include "CvMessageControl.h"
 
+// WW2 build 36 (Tigran, 29 Dec 2026: "edit end of victory pop up to add 2 more options Switch to PRC Switch to KMT"):
+// after the victory the person can play on as one of the two Chinas, whose civil war is still open. The same seat swap
+// as the Ctrl+C tool (CvGame::setWW2HumanSeat): the old nation goes to the AI, and the game waits at China's turn.
+static const PlayerTypes WW2_PLAYER_KMT = (PlayerTypes)3;
+static const PlayerTypes WW2_PLAYER_PRC = (PlayerTypes)7;
+
+// single player only, a nation that still has a city, and not the one the person plays already
+static bool ww2CanPlayOnAs(PlayerTypes ePlayer)
+{
+	CvGame& kGame = GC.getGameINLINE();
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	return !kGame.isGameMultiPlayer() && kGame.getActivePlayer() != ePlayer && kPlayer.isAlive() && !kPlayer.isHuman() && kPlayer.getNumCities() > 0;
+}
+
+static void ww2PlayOnAsChina(PlayerTypes ePlayer)
+{
+	CvGame& kGame = GC.getGameINLINE();
+	PlayerTypes eOld = kGame.getActivePlayer();
+	kGame.setGameState(GAMESTATE_EXTENDED);	// as "one more turn" does
+	bool bDone = ww2CanPlayOnAs(ePlayer) && kGame.setWW2HumanSeat(ePlayer);
+	if (bDone)
+	{
+		kGame.setActivePlayer(ePlayer, false);
+		doWW2RadarSigns(GET_PLAYER(ePlayer));
+	}
+	CvWString szBuffer = bDone ? gDLL->getText("TXT_KEY_WW2_CIV_SWITCH_DONE", GET_PLAYER(ePlayer).getCivilizationShortDescriptionKey()) : gDLL->getText("TXT_KEY_WW2_CIV_SWITCH_FAILED");
+	gDLL->getInterfaceIFace()->addMessage(kGame.getActivePlayer(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer);
+	if (GC.getLogging())
+	{
+		TCHAR szLine[256];
+		sprintf(szLine, "Turn %d: victory popup, the person plays on as player %d instead of player %d: %s", kGame.getGameTurn(), ePlayer, eOld, bDone ? "done" : "refused");
+		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+	}
+}
+
 // Public Functions...
 
 #define PASSWORD_DEFAULT (L"*****")
@@ -591,6 +626,11 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			{
 				gDLL->SetDone(true);
 			}
+		}
+		else if (pPopupReturn->getButtonClicked() == 2 || pPopupReturn->getButtonClicked() == 3)
+		{
+			// WW2 build 36: play on as Communist (2) or Nationalist (3) China
+			ww2PlayOnAsChina(pPopupReturn->getButtonClicked() == 2 ? WW2_PLAYER_PRC : WW2_PLAYER_KMT);
 		}
 		break;
 
@@ -2235,6 +2275,15 @@ bool CvDLLButtonPopup::launchExtendedGamePopup(CvPopup* pPopup, CvPopupInfo &inf
 	if (GC.getGameINLINE().countHumanPlayersAlive() > 0)
 	{
 		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_EXTENDED_GAME_YES"), NULL, 0, WIDGET_GENERAL);
+		// WW2 build 36 (Tigran, 29 Dec 2026: "add 2 more options Switch to PRC Switch to KMT")
+		if (ww2CanPlayOnAs(WW2_PLAYER_PRC))
+		{
+			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_WW2_EXTENDED_GAME_PRC"), NULL, 2, WIDGET_GENERAL);
+		}
+		if (ww2CanPlayOnAs(WW2_PLAYER_KMT))
+		{
+			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_WW2_EXTENDED_GAME_KMT"), NULL, 3, WIDGET_GENERAL);
+		}
 	}
 	if (!gDLL->getInterfaceIFace()->isDebugMenuCreated())
 	{
