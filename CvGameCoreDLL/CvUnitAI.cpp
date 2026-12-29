@@ -106,6 +106,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iWW2SameCount = 0; // build 29b, not saved
 	m_iWW2RaidTurn = -1; // build 29, not saved
 	m_iWW2CarrierTryTurn = -1; // build 30, not saved
+	m_iWW2BurmaFlightTurn = -1;
 	m_iWW2KMTFlightTurn = -1;
 	m_iWW2CarrierTries = 0;
 	for (int iI = 0; iI < 6; iI++)
@@ -384,6 +385,12 @@ bool CvUnitAI::AI_update()
 
 	// WWII in the Pacific+ (Tigranes, build 36): a plane scouts Myitkyina for the joint attack
 	if (AI_ww2ScoutBurmaTown())
+	{
+		return false;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): Allied bombers and fighters go to bases near Myitkyina while the quest runs
+	if (AI_ww2BurmaAirMove())
 	{
 		return false;
 	}

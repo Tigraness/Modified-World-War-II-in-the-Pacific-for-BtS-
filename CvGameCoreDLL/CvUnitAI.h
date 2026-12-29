@@ -80,6 +80,7 @@ protected:
 	int m_iWW2RaidTurn; // build 29: turn this submarine last looked for a midget raid target (not saved)
 	int m_iWW2CarrierTryTurn; // build 30: turn and count of this carrier plane's tries to reach a carrier (not saved)
 	int m_iWW2CarrierTries;
+	int m_iWW2BurmaFlightTurn;	// build 36: last turn it was ordered to a base near Myitkyina (not saved)
 	int m_iWW2KMTFlightTurn;	// build 36: last turn it was ordered to Nationalist China's capital (not saved)
 	int m_aiWW2LastState[6];
 
@@ -266,6 +267,7 @@ protected:
 	bool AI_ww2LeaveFallout(); // build 32
 	bool AI_ww2FortFighters(); // build 33
 	bool AI_ww2MidwayBuffalos(); // build 35
+	bool AI_ww2BurmaAirMove(); // build 36: Allied bombers and fighters for Myitkyina
 	bool AI_ww2KMTCapitalFighters(); // build 36: Allied fighters guard Nationalist China's capital
 	bool AI_ww2HoldIndochina(); // build 32: AI Japan's garrisons stay in Vichy France's cities
 	bool AI_improveCity(CvCity* pCity);

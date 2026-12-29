@@ -401,6 +401,11 @@ WW2_AI_BURMA_SCOUT = 1
 WW2_AI_BURMA_GUNS = 6
 WW2_AI_BURMA_GUN_STOCK = 8
 
+# build 36: from this turn (0 = off) until the Myitkyina quest ends, computer America, the Commonwealth and China raid Myitkyina from the air, and each bases up to this many bombers and fighters within range of it (America half as many).
+WW2_AI_BURMA_AIR_FIRST = 68
+WW2_AI_BURMA_BOMBERS = 4
+WW2_AI_BURMA_FIGHTERS = 4
+
 # build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units.
 WW2_AI_VC_THREAT_RANGE = 8
 WW2_AI_VC_THREAT_UNITS = 10

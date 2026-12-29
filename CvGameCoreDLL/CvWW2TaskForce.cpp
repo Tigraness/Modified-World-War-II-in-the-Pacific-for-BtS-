@@ -11929,6 +11929,121 @@ static bool ww2PlanCityValid(const CvPlayerAI& kPlayer, const CvPlot* pPlot)
 	return atWar(pPlot->getTeam(), kPlayer.getTeam());
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): Myitkyina, while Japan's side holds it and the air campaign for it is on, from
+// WW2_AI_BURMA_AIR_FIRST until the quest ends; NULL otherwise, and for nations other than America, the Commonwealth and
+// Nationalist China
+static CvPlot* ww2BurmaAirTarget(const CvPlayerAI& kPlayer)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iFirst = ww2Define("WW2_AI_BURMA_AIR_FIRST", 68);
+	if (kPlayer.getID() < 1 || kPlayer.getID() > 3 || iFirst <= 0 || iTurn < iFirst || iTurn > ww2FrontDefine(3, "LAST_TURN", 86))
+	{
+		return NULL;
+	}
+	CvPlot* pTown = ww2FrontPlot(3, 0);
+	return ww2PlanCityValid(kPlayer, pTown) ? pTown : NULL;
+}
+
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "apply the rest"): in four build 36 games the first Allied raid on
+// Myitkyina came after the quest was lost. While ww2BurmaAirTarget is on, up to WW2_AI_BURMA_BOMBERS bombers and
+// WW2_AI_BURMA_FIGHTERS fighters of each of the three nations (America half as many: the Philippines need hers) fly to the
+// friendly base nearest to the town within their range. The bombers follow the strike plan, the fighters patrol. A plane
+// that came for this stays until the end; fighters in China's capital are not taken. One flight order a plane and turn.
+// Cost: integer checks; a pass over the nation's planes and the friendly cities per plane, on these turns only.
+bool CvUnitAI::AI_ww2BurmaAirMove()
+{
+	if (getDomainType() != DOMAIN_AIR || isHuman() || isBarbarian() || isCargo() || getUnitInfo().isSuicide())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvPlot* pTown = ww2BurmaAirTarget(kOwner);
+	if (pTown == NULL)
+	{
+		return false;
+	}
+	bool bBomber = (AI_getUnitAIType() == UNITAI_ATTACK_AIR);
+	if (!bBomber && (!canAirDefend() || AI_getUnitAIType() == UNITAI_CARRIER_AIR))
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	bool bHurt = (getDamage() * 100 >= maxHitPoints() * 40);
+	if (plotDistance(getX_INLINE(), getY_INLINE(), pTown->getX_INLINE(), pTown->getY_INLINE()) <= airRange())
+	{
+		if (m_iWW2BurmaFlightTurn < 0 || !plot()->isCity())
+		{
+			return false; // it did not come for this: its usual orders, the strike plan among them
+		}
+		if (bBomber && !bHurt && AI_ww2StrikePlanMove())
+		{
+			return true;
+		}
+		getGroup()->pushMission((bBomber || bHurt || !canAirPatrol(plot())) ? MISSION_SKIP : MISSION_AIRPATROL);
+		return true;
+	}
+	CvCity* pHere = plot()->getPlotCity();
+	if (bHurt || hasMoved() || !canMove() || m_iWW2BurmaFlightTurn == iTurn || (pHere != NULL && pHere == GET_PLAYER((PlayerTypes)3).AI_ww2KMTCapital()))
+	{
+		return false;
+	}
+	int iMax = bBomber ? ww2Define("WW2_AI_BURMA_BOMBERS", 4) : ww2Define("WW2_AI_BURMA_FIGHTERS", 4);
+	if (getOwnerINLINE() == (PlayerTypes)1)
+	{
+		iMax /= 2;
+	}
+	int iThere = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL && iThere < iMax; pLoopUnit = kOwner.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() == DOMAIN_AIR && !pLoopUnit->isCargo() && !pLoopUnit->getUnitInfo().isSuicide()
+			&& (bBomber ? (pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_AIR)
+				: (pLoopUnit->AI_getUnitAIType() != UNITAI_ATTACK_AIR && pLoopUnit->AI_getUnitAIType() != UNITAI_CARRIER_AIR && pLoopUnit->canAirDefend()))
+			&& plotDistance(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), pTown->getX_INLINE(), pTown->getY_INLINE()) <= pLoopUnit->airRange())
+		{
+			iThere++;
+		}
+	}
+	if (iThere >= iMax)
+	{
+		return false;
+	}
+	CvPlot* pBase = NULL;
+	int iBest = MAX_INT;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kLoop = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoop.isAlive() || atWar(kLoop.getTeam(), getTeam()))
+		{
+			continue;
+		}
+		for (CvCity* pLoopCity = kLoop.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoop.nextCity(&iLoop))
+		{
+			int iDistance = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pTown->getX_INLINE(), pTown->getY_INLINE());
+			if (iDistance < iBest && iDistance <= airRange() && pLoopCity->plot()->airUnitSpaceAvailable(getTeam()) > 0 && canMoveInto(pLoopCity->plot()))
+			{
+				iBest = iDistance;
+				pBase = pLoopCity->plot();
+			}
+		}
+	}
+	if (pBase == NULL)
+	{
+		return false;
+	}
+	m_iWW2BurmaFlightTurn = iTurn;
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	CvString szLine;
+	szLine.Format("turn %d: %S: %S flies from (%d,%d) to %s for the %s over %s\n", iTurn, kOwner.getCivilizationShortDescription(), getName().GetCString(),
+		getX_INLINE(), getY_INLINE(), ww2CityText(pBase).GetCString(), bBomber ? "raids" : "patrols", ww2CityText(pTown).GetCString());
+	gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE());
+	return true;
+}
+
 CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
 {
 	if (isHuman() || isBarbarian() || GC.getDefineINT("WW2_AI_STRIKE_PLAN_OFF") > 0)
@@ -11942,6 +12057,12 @@ CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
 	}
 	m_iWW2PlanTurn = iTurn;
 	int iMinTroops = ww2Define("WW2_AI_STRIKE_PLAN_TROOPS", 2);
+	// build 36: Myitkyina needs no troops next to it to be a plan
+	CvPlot* pBurma = ww2BurmaAirTarget(*this);
+	if (pBurma != NULL && getID() == 1 && m_iWW2PlanPlot == ww2PlotIndex(pBurma) && AI_adjacentPotentialAttackers(pBurma, false) < iMinTroops)
+	{
+		m_iWW2PlanPlot = -1; // America looks every turn for a city her own troops stand before
+	}
 
 	// 1. the plan we have: does it still stand?
 	if (m_iWW2PlanPlot >= 0)
@@ -11960,7 +12081,7 @@ CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
 				szEnd.Format("plan on %s ends: no enemy city there any more", ww2CityText(pOld).GetCString());
 			}
 		}
-		else if (AI_adjacentPotentialAttackers(pOld, false) < iMinTroops)
+		else if (pOld != pBurma && AI_adjacentPotentialAttackers(pOld, false) < iMinTroops)
 		{
 			m_iWW2PlanNoTroops++;
 			if (m_iWW2PlanNoTroops >= 2)
@@ -11986,7 +12107,8 @@ CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
 		CvPlot* pBest = NULL;
 		int iBestValue = 0;
 		int iBestTroops = 0;
-		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		bool bBurmaFirst = (pBurma != NULL && getID() != 1);
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS && !bBurmaFirst; iPlayer++)
 		{
 			CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
 			if (!kEnemy.isAlive() || !atWar(kEnemy.getTeam(), getTeam()))
@@ -12009,6 +12131,11 @@ CvPlot* CvPlayerAI::AI_ww2StrikePlanTarget()
 					iBestTroops = iTroops;
 				}
 			}
+		}
+		if (pBest == NULL && pBurma != NULL)
+		{
+			pBest = pBurma;
+			iBestTroops = AI_adjacentPotentialAttackers(pBurma, false);
 		}
 		if (pBest == NULL)
 		{
