@@ -5323,7 +5323,8 @@ void CvUnitAI::AI_ICBMMove()
 
 	// WWII in the Pacific+ (build 29): AI America's atomic bomb with nothing to hit picks a forward base. Build 36: so does
 	// AI Japan's, also after she has lost her uranium (AI_ww2JapanUranium is 0 only when the rule does not apply).
-	if (airRange() > 0 && (GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram() || GET_PLAYER(getOwnerINLINE()).AI_ww2JapanUranium() != 0))
+	// Any nation's bomb that is held for the home islands (build 36) looks for a base that reaches them.
+	if (airRange() > 0 && (iWW2Home == 2 || GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram() || GET_PLAYER(getOwnerINLINE()).AI_ww2JapanUranium() != 0))
 	{
 		if (AI_ww2NukeForwardBase(iWW2Home == 2))
 		{
@@ -5389,7 +5390,7 @@ static void ww2LogNukeSkip(const CvUnit* pUnit, const char* szWhy)
 }
 
 // build 30: the home islands are the land area of WW2_AI_NUKE_HOME (Tokyo, 66,78): Kyushu, Honshu and Hokkaido
-static CvArea* ww2NukeHomeArea()
+CvArea* ww2NukeHomeArea() // build 36: CvUnit::nuke uses it too
 {
 	const char* szPlot = NULL;
 	int iX = -1, iY = -1;
@@ -5421,6 +5422,56 @@ static bool ww2NukeCityTooSmall(const CvCity* pCity, TeamTypes eTeam)
 	return (pCity->area() != ww2NukeHomeArea() || ww2NukeShipValue(pCity->plot(), eTeam) <= 0);
 }
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "ensure first few bombs targeting home islands only, in
+// normal games Japan must surrender sooner, in fanatics game everything is a fair game"). True while computer nations may
+// drop atomic bombs only on Japan's home islands: fewer than WW2_AI_NUKE_HOME_FIRST (3) bombs have fallen there (counted in
+// CvUnit::nuke, whoever dropped them), Japan has not refused to surrender (the tag of WW2Surrender.py), and eTeam is at war
+// with a Japan that still has a home-island city worth a bomb. Before, three things broke this: the strike on a stack of 25
+// units came first, a bomb was held for 15 turns only, and only America's bombs were held.
+static bool ww2NukeHomeFirst(TeamTypes eTeam)
+{
+	static int s_iFirst = -1;
+	static int s_iJapan = -1;
+	if (s_iFirst < 0)
+	{
+		s_iFirst = std::max(0, GC.getDefineINT("WW2_AI_NUKE_HOME_FIRST"));
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	CvArea* pHome = ww2NukeHomeArea();
+	if (s_iFirst == 0 || s_iJapan < 0 || pHome == NULL)
+	{
+		return false;
+	}
+	const std::string szData = GC.getGameINLINE().getScriptData();
+	if (szData.find("<WW2_FANATIC_REGIME>") != std::string::npos)
+	{
+		return false;
+	}
+	const std::string szTag = "<WW2_HOME_BOMBS=";
+	const std::string::size_type iPos = szData.find(szTag);
+	if (iPos != std::string::npos && atoi(szData.c_str() + iPos + szTag.size()) >= s_iFirst)
+	{
+		return false;
+	}
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kJapan = GET_PLAYER((PlayerTypes)iP);
+		if (!kJapan.isAlive() || kJapan.getCivilizationType() != s_iJapan || !GET_TEAM(eTeam).isAtWar(kJapan.getTeam()))
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kJapan.firstCity(&iLoop); pCity != NULL; pCity = kJapan.nextCity(&iLoop))
+		{
+			if (pCity->area() == pHome && !ww2NukeCityTooSmall(pCity, eTeam))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 // WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026: "authorize strikes against stacks 25+ wherever they are,
 // as tactical nuke strike"). Any AI atomic bomb drops on the biggest enemy stack in range with WW2_AI_NUKE_STACK_UNITS (25)
 // or more units: in a city of any size, in the open or at sea (so a fleet that big is a target too, the one exception to
@@ -5440,6 +5491,7 @@ bool CvUnitAI::AI_ww2NukeBigStack()
 	{
 		return false;
 	}
+	CvArea* pOnlyArea = ww2NukeHomeFirst(getTeam()) ? ww2NukeHomeArea() : NULL; // build 36: the first bombs, home islands only
 	CvPlot* pBestPlot = NULL;
 	int iBestCount = s_iMinUnits - 1;
 	const int iRange = airRange();
@@ -5448,7 +5500,8 @@ bool CvUnitAI::AI_ww2NukeBigStack()
 		for (int iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot == NULL || pLoopPlot->getNumUnits() <= iBestCount || !pLoopPlot->isVisible(getTeam(), false))
+			if (pLoopPlot == NULL || pLoopPlot->getNumUnits() <= iBestCount || !pLoopPlot->isVisible(getTeam(), false)
+				|| (pOnlyArea != NULL && pLoopPlot->area() != pOnlyArea))
 			{
 				continue;
 			}
@@ -5497,7 +5550,8 @@ bool CvUnitAI::AI_ww2NukeBigStack()
 // Cost: one pass over the enemy cities for one bomb a turn; no path search. Ends in one mission, no loop.
 int CvUnitAI::AI_ww2NukeHomeIslands()
 {
-	if (!GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram() || isCargo())
+	const bool bHomeFirst = ww2NukeHomeFirst(getTeam()); // build 36: every computer nation, also from a ship, no time limit
+	if (!bHomeFirst && (!GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram() || isCargo()))
 	{
 		return 0;
 	}
@@ -5551,10 +5605,17 @@ int CvUnitAI::AI_ww2NukeHomeIslands()
 		s_iHold = std::max(0, GC.getDefineINT("WW2_AI_NUKE_HOLD_TURNS"));
 	}
 	int iAge = GC.getGameINLINE().getGameTurn() - getGameTurnCreated();
-	if (iAge < s_iHold)
+	if (iAge < s_iHold || bHomeFirst)
 	{
 		CvString szWhy;
-		szWhy.Format("held for the home islands (turn %d of %d): no home-island city in range here", iAge + 1, s_iHold);
+		if (bHomeFirst)
+		{
+			szWhy.Format("held for the home islands (turn %d, one of the first bombs, no time limit): no home-island city in range here", iAge + 1);
+		}
+		else
+		{
+			szWhy.Format("held for the home islands (turn %d of %d): no home-island city in range here", iAge + 1, s_iHold);
+		}
 		ww2LogNukeSkip(this, szWhy);
 		return 2;
 	}

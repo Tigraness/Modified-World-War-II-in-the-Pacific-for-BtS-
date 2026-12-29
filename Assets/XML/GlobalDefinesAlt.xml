@@ -491,6 +491,11 @@
 		<DefineName>WW2_AI_NUKE_HOME_WEIGHT</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "ensure first few bombs targeting home islands only, in normal games Japan must surrender sooner, in fanatics game everything is a fair game"): until this many atomic bombs have fallen on the home islands, computer nations at war with Japan drop theirs nowhere else, not even on a stack of WW2_AI_NUKE_STACK_UNITS, and hold a bomb without a time limit. Ends at once when Japan refuses to surrender, or when no Japanese home-island city is worth a bomb. People choose their targets freely. 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_NUKE_HOME_FIRST</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 	<!-- build 31: each Japanese carrier or battleship the US sees in a home-island port adds this much to the city's size when AI America picks where to drop a bomb, twice as much with half its health or less. 0 = only the city's size counts. -->
 	<Define>
 		<DefineName>WW2_AI_NUKE_SHIP_SIZE</DefineName>

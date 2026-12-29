@@ -5118,6 +5118,31 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 // detonations (Palembang 33,40; Rangoon 26,58; Phuket 28,50) and one bomb shot down, but WW2_Nuclear.log never
 // had a line for a drop, so the summary could not see them. Now every atomic attack writes one line: the target,
 // and whether it was shot down by fighters, stopped by nuclear interception or hit. One line per bomb.
+extern CvArea* ww2NukeHomeArea(); // CvUnitAI.cpp
+
+// WWII in the Pacific+ (Tigranes, build 36): counts the atomic bombs that fell on Japan's home islands, for
+// WW2_AI_NUKE_HOME_FIRST (CvUnitAI.cpp, ww2NukeHomeFirst). Kept in the game's script data, so saves keep their format.
+static void ww2CountHomeBomb(const CvPlot* pTarget)
+{
+	CvArea* pHome = ww2NukeHomeArea();
+	if (pHome == NULL || pTarget->area() != pHome)
+	{
+		return;
+	}
+	std::string szData = GC.getGameINLINE().getScriptData();
+	const std::string szTag = "<WW2_HOME_BOMBS=";
+	int iCount = 0;
+	const std::string::size_type iPos = szData.find(szTag);
+	if (iPos != std::string::npos)
+	{
+		iCount = atoi(szData.c_str() + iPos + szTag.size());
+		const std::string::size_type iEnd = szData.find(">", iPos);
+		szData.erase(iPos, (iEnd == std::string::npos) ? std::string::npos : iEnd - iPos + 1);
+	}
+	szData += CvString::format("<WW2_HOME_BOMBS=%d>", iCount + 1).GetCString();
+	GC.getGameINLINE().setScriptData(szData);
+}
+
 static void logWW2NukeEvent(const CvUnit* pBomb, const CvPlot* pTarget, const char* szResult)
 {
 	CvWString szCity = (pTarget->getPlotCity() != NULL) ? CvWString(pTarget->getPlotCity()->getName()) : CvWString(L"open ground");
@@ -5281,6 +5306,7 @@ bool CvUnit::nuke(int iX, int iY)
 	setMadeAttack(true);
 	setAttackPlot(pPlot, false);
 	logWW2NukeEvent(this, pPlot, "dropped"); // build 30
+	ww2CountHomeBomb(pPlot); // build 36
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
 	{
