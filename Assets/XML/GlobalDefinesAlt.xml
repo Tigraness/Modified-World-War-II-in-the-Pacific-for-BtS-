@@ -817,6 +817,15 @@
 		<DefineName>WW2_AI_BURMA_SCOUT</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 36: guns the computer Commonwealth takes to Myitkyina (with two other units for each) through WW2_AI_CHINA_BURMA_WAIT_UNTIL, later WW2_AI_LAND_GUNS will do; and how many its cities train for the Burma army, one to two other units. -->
+	<Define>
+		<DefineName>WW2_AI_BURMA_GUNS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_BURMA_GUN_STOCK</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
 	<!-- build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units. -->
 	<Define>
 		<DefineName>WW2_AI_VC_THREAT_RANGE</DefineName>
@@ -1022,7 +1031,7 @@
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_BURMA_ARMY</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>24</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_BURMA_RATIO</DefineName>

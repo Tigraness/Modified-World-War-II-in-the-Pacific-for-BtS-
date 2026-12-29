@@ -10494,7 +10494,9 @@ bool CvCityAI::AI_ww2CampaignBuild(CvArea* pWaterArea)
 		int iTroops = kPlayer.AI_ww2FrontTroops(iWW2Front, &iGuns, true);
 		if (iTroops < GC.getDefineINT((iWW2Front == 0) ? "WW2_AI_BURMA_ARMY" : "WW2_AI_GUINEA_ARMY"))
 		{
-			if ((iGuns * 4 < iTroops && AI_chooseUnit(UNITAI_COLLATERAL)) || AI_chooseUnit(UNITAI_ATTACK_CITY) || AI_chooseUnit(UNITAI_ATTACK))
+			// build 36: the joint attack on Myitkyina needs 6 guns, so in Burma every third unit is a gun until 8 are there
+			bool bGun = (iGuns * 4 < iTroops) || (iWW2Front == 0 && iGuns < GC.getDefineINT("WW2_AI_BURMA_GUN_STOCK") && iGuns * 2 < iTroops);
+			if ((bGun && AI_chooseUnit(UNITAI_COLLATERAL)) || AI_chooseUnit(UNITAI_ATTACK_CITY) || AI_chooseUnit(UNITAI_ATTACK))
 			{
 				CvString szLine;
 				szLine.Format("turn %d %s: city %S trains %S; army %d (%d guns)\n", GC.getGameINLINE().getGameTurn(), (iWW2Front == 0) ? "Burma" : "New Guinea", getName().GetCString(),

@@ -10432,6 +10432,24 @@ enum WW2PartnerState
 	WW2PARTNER_COMING		// on the road, or next to the target
 };
 
+// WWII in the Pacific+ (Tigranes, build 36): has an army of the joint attack the guns it needs, and the infantry to guard them
+// on the road? On turn 73 of a build 36 game the Commonwealth left with 4 guns; one reached Myitkyina, and the walls stayed
+// up. Now it takes WW2_AI_BURMA_GUNS, with two other units for each, and only after WW2_AI_CHINA_BURMA_WAIT_UNTIL does the
+// old number (WW2_AI_LAND_GUNS) do. China needs WW2_AI_CHINA_BURMA_GUNS as before.
+static bool ww2JointGunsReady(int iFront, int iGuns, int iUnits)
+{
+	if (iFront == 3)
+	{
+		return iGuns >= ww2FrontDefine(3, "GUNS", 2);
+	}
+	int iNeeded = ww2Define("WW2_AI_LAND_GUNS", 3);
+	if (GC.getGameINLINE().getGameTurn() <= ww2FrontDefine(3, "WAIT_UNTIL", 80))
+	{
+		iNeeded = std::max(iNeeded, ww2FrontDefine(0, "GUNS", 6));
+	}
+	return iGuns >= iNeeded && iUnits - iGuns >= 2 * iNeeded;
+}
+
 // build 32: what the other army of the joint attack on Myitkyina does: the computer Commonwealth's (front 0) for China, and
 // China's (front 3) for the Commonwealth. Everything is read from the map, so nothing has to be saved. Cost: one pass over
 // that nation's units and up to 8 short paths, only while both nations want the same town (turns 70 to 86).
@@ -10508,7 +10526,7 @@ static int ww2JointPartner(PlayerTypes ePartner, const CvPlot* pTarget, int& iSt
 		iStrength += apHome[i]->currCombatStr(NULL, NULL);
 	}
 	if (pSlowest == NULL || (int)apHome.size() < ww2FrontDefine(iFront, "TROOPS", 6) || GC.getGameINLINE().getGameTurn() < ww2FrontDefine(iFront, "MARCH_TURN", 0)
-		|| iGuns < ((iFront == 3) ? ww2FrontDefine(iFront, "GUNS", 2) : ww2Define("WW2_AI_LAND_GUNS", 3)))
+		|| !ww2JointGunsReady(iFront, iGuns, (int)apHome.size()))
 	{
 		iStrength = 0;
 		return WW2PARTNER_GATHERS;
@@ -10966,7 +10984,8 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 	if (bOwnCity)
 	{
 		int iGunsNeeded = bChina ? ww2FrontDefine(iFront, "GUNS", 2) : ww2Define("WW2_AI_LAND_GUNS", 3);
-		bool bReady = iTurn >= ww2FrontDefine(iFront, "MARCH_TURN", 0) && getDamage() < 40 && iMarch >= 2 && (iGuns >= iGunsNeeded || iStrength >= iKnown * 3);
+		bool bReady = iTurn >= ww2FrontDefine(iFront, "MARCH_TURN", 0) && getDamage() < 40 && iMarch >= 2
+			&& ((bJoint ? ww2JointGunsReady(iFront, iGuns, iAll) : (iGuns >= iGunsNeeded)) || iStrength >= iKnown * 3);
 		bool bEnough = (iAll >= ww2FrontDefine(iFront, "TROOPS", 8));
 		// build 36: no "always" for the joint attack. 16 units went against twice their strength and died there
 		bGo = bReady && ((!bJoint && iAll >= ww2FrontDefine(iFront, "ALWAYS", 16)) || (bEnough && iStrength * 100 >= iKnown * iRatio))
