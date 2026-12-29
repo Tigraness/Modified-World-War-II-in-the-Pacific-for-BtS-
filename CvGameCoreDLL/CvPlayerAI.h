@@ -262,6 +262,8 @@ public:
 	void AI_ww2AddTaskForce(const CvWW2TaskForce& kTF) { m_aWW2TaskForces.push_back(kTF); }
 	CvPlot* AI_ww2StrikePlanTarget();	// build 35: the one enemy city this AI softens before its troops attack, NULL none
 	bool AI_ww2StrikePlanHolds(const CvUnit* pUnit);	// build 35: this land attacker waits next to the target this turn
+	void AI_ww2SupplyCutPlots(const CvCity* pCity, std::vector<int>& aiPlots);	// build 36: road tiles whose loss cuts this enemy city off from its capital
+	bool AI_ww2TakeCutBomber();	// build 36: one of this turn's few bombers sent against a road
 	void AI_ww2StrikePlanLog(const char* szText) const;	// build 35: Logs/WW2_StrikePlan.log
 	bool AI_ww2OpeningStrikesPending() const;	// build 35: AI Japan's Pearl Harbor and Force Z raids are still to fly this turn
 	bool AI_ww2OpeningPlanesReady() const;	// build 35: a Kido Butai plane at 124,70 can still raid Pearl Harbor
@@ -567,6 +569,9 @@ protected:
 	int m_iWW2PlanHoldTurn;	// last turn they waited
 	int m_iWW2PlanAssets;	// planes and ships that can bring the city's defenses down, counted this turn
 	int m_iWW2PlanNoTroops;	// turns in a row with too few troops next to the target
+	std::map<int, std::pair<int, std::vector<int> > > m_mapWW2CutPlots;	// build 36: city plot -> (turn worked out, road tiles); not saved
+	int m_iWW2CutBomberTurn;	// build 36: not saved
+	int m_iWW2CutBombers;
 	int m_iWW2OpeningTurn;	// build 35: turn AI Japan's opening raids were flown, -1 none (not saved; the planes' used attacks stop a repeat)
 	mutable int m_iWW2FerryTurn;	// build 34: the turn the ferries were last counted; not saved (the mark is the ship's script data)
 	mutable int m_iWW2ThreatTurn;	// build 36: the turn the threatened victory cities were last looked for; not saved

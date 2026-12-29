@@ -229,6 +229,7 @@ protected:
 	bool AI_portAirbomb(int iRange);
 	bool AI_ww2CapitalShipStrike();	// WWII in the Pacific+ (build 31)
 	bool AI_ww2StrikePlanMove();
+	bool AI_ww2PillageSupplyRoad(CvCity* pTarget);	// build 36
 	bool AI_ww2OpeningStrikeMove();	// WWII in the Pacific+ (build 35): AI Japan's Pearl Harbor and Force Z raids on the first turn	// WWII in the Pacific+ (build 35): its part in the owner's strike plan
 	bool AI_ww2ScoutPorts();	// WWII in the Pacific+ (build 31)
 	bool AI_hangarAirbomb(int iRange, int iMinPlanes = 0);

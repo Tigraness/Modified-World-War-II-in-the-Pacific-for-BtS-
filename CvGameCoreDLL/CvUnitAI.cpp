@@ -22551,6 +22551,48 @@ bool CvUnitAI::AI_ww2OpeningStrikeMove()
 	return false;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): troops that wait beside an enemy city pillage the road they stand on when that
+// helps to cut the city off (CvPlayerAI::AI_ww2SupplyCutPlots): then nothing can be airlifted in, and it starves. The
+// improvement goes first, then the road, so at most two units give a move each; never a gun, the most damaged first.
+// They keep their group. No loop: called just before the group skips its turn.
+bool CvUnitAI::AI_ww2PillageSupplyRoad(CvCity* pTarget)
+{
+	if (isHuman() || pTarget == NULL || !plot()->isRoute() || getGroup()->getNumUnits() < 3)
+	{
+		return false;
+	}
+	std::vector<int> aiCut;
+	GET_PLAYER(getOwnerINLINE()).AI_ww2SupplyCutPlots(pTarget, aiCut);
+	if (std::find(aiCut.begin(), aiCut.end(), GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE())) == aiCut.end())
+	{
+		return false;
+	}
+	bool bAny = false;
+	for (int iTry = 0; iTry < 2 && plot()->isRoute(); iTry++)
+	{
+		CvUnit* pBest = NULL;
+		for (CLLNode<IDInfo>* pNode = getGroup()->headUnitNode(); pNode != NULL; pNode = getGroup()->nextUnitNode(pNode))
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			if (pLoopUnit != NULL && pLoopUnit->canMove() && pLoopUnit->bombardRate() <= 0 && pLoopUnit->canPillage(plot())
+				&& (pBest == NULL || pLoopUnit->getDamage() > pBest->getDamage()))
+			{
+				pBest = pLoopUnit;
+			}
+		}
+		if (pBest == NULL || !pBest->pillage())
+		{
+			break;
+		}
+		bAny = true;
+		CvString szLine;
+		szLine.Format("%S pillages (%d,%d) to cut off %S: %s", pBest->getName().GetCString(), getX_INLINE(), getY_INLINE(), pTarget->getName().GetCString(),
+			plot()->isRoute() ? "the road is still there" : (pTarget->isWW2Supplied() ? "the road is gone, still supplied" : "CUT OFF"));
+		GET_PLAYER(getOwnerINLINE()).AI_ww2StrikePlanLog(szLine.GetCString());
+	}
+	return bAny;
+}
+
 // WWII in the Pacific+ (Tigranes, build 35): this unit's part in its owner's strike plan (see CvPlayerAI::
 // AI_ww2StrikePlanTarget in CvWW2TaskForce.cpp). A bomber in range bombs the target city's defenses while any are left,
 // then flies an air strike on its defenders; a warship in range (not in a task force, not a raider) fires range
@@ -22590,6 +22632,22 @@ bool CvUnitAI::AI_ww2StrikePlanMove()
 		if (getDamage() * 2 > maxHitPoints() || AI_ww2RaidSurvivalPercent(pTarget) < ww2PlanSurvival())
 		{
 			return false;
+		}
+		// build 36: WW2_AI_CUT_BOMBERS bombers a turn go for a road whose loss cuts the city off
+		std::vector<int> aiCut;
+		kPlayer.AI_ww2SupplyCutPlots(pCity, aiCut);
+		for (size_t iCut = 0; iCut < aiCut.size(); iCut++)
+		{
+			CvPlot* pRoad = GC.getMapINLINE().plotByIndexINLINE(aiCut[iCut]);
+			if (canAirBombAt(plot(), pRoad->getX_INLINE(), pRoad->getY_INLINE()) && kPlayer.AI_ww2TakeCutBomber())
+			{
+				m_iWW2PlanActTurn = iTurn;
+				szLine.Format("%S from (%d,%d) bombs the road at (%d,%d) to cut off %S", getName().GetCString(), getX_INLINE(), getY_INLINE(),
+					pRoad->getX_INLINE(), pRoad->getY_INLINE(), pCity->getName().GetCString());
+				kPlayer.AI_ww2StrikePlanLog(szLine.GetCString());
+				getGroup()->pushMission(MISSION_AIRBOMB, pRoad->getX_INLINE(), pRoad->getY_INLINE());
+				return true;
+			}
 		}
 		int iDefense = pCity->getDefenseModifier(false);
 		// Airbomb Defenses (MISSION_AIRBOMB1): the general airbomb used at first only rolls for population, so 251 raids in
@@ -22636,6 +22694,7 @@ bool CvUnitAI::AI_ww2StrikePlanMove()
 	if (iDist == 1 && kPlayer.AI_ww2StrikePlanHolds(this))
 	{
 		m_iWW2PlanActTurn = iTurn;
+		AI_ww2PillageSupplyRoad(pCity); // build 36
 		getGroup()->pushMission(MISSION_SKIP);
 		return true;
 	}

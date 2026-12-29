@@ -10789,6 +10789,7 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			getGroup()->pushMission(MISSION_MOVE_TO, pBase->getX_INLINE(), pBase->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pBase->plot());
 			return true;
 		}
+		AI_ww2PillageSupplyRoad(pTarget->getPlotCity()); // build 36
 		getGroup()->pushMission(MISSION_SKIP);
 		return true;
 	}
@@ -10963,6 +10964,8 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 				}
 			}
 		}
+		std::vector<int> aiCut; // build 36: from this road tile the army also cuts the city off
+		kOwner.AI_ww2SupplyCutPlots(pTarget->getPlotCity(), aiCut);
 		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 		{
 			CvPlot* pLoopPlot = plotDirection(pTarget->getX_INLINE(), pTarget->getY_INLINE(), (DirectionTypes)iI);
@@ -10975,6 +10978,10 @@ bool CvUnitAI::AI_ww2LandCampaignMove()
 			if (pLoopPlot->isRiverCrossing(directionXY(pLoopPlot, pTarget)))
 			{
 				iScore += 40;
+			}
+			if (std::find(aiCut.begin(), aiCut.end(), ww2PlotIndex(pLoopPlot)) != aiCut.end())
+			{
+				iScore -= 60;
 			}
 			if (iScore < iBestScore)
 			{
@@ -11593,6 +11600,228 @@ void CvPlayerAI::AI_ww2StrikePlanLog(const char* szText) const
 	CvString szLine;
 	szLine.Format("turn %d player %d %S: %s\n", GC.getGameINLINE().getGameTurn(), (int)getID(), getName(), szText);
 	gDLL->logMsg("WW2_StrikePlan.log", szLine);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "make a general rule forbidding airlifts to cut off cities and teach AI
+// to pillage or bombs to target"): which road tiles, once bare, cut an enemy city off from its capital. A city can also be
+// supplied by river or along the coast, which nobody can pillage: then no tile is returned and the AI leaves the roads alone.
+// Only the 48 tiles within 3 of the city are looked at. Cost, once per AI nation, target city and turn: one flood over the
+// owner's network outside that box, then at most 50 floods inside it (49 tiles each). Cached in the player, not saved.
+// ---------------------------------------------------------------------------------------------------------------
+static bool ww2CutInNetwork(const CvPlot* pPlot, TeamTypes eTeam, bool bBare)
+{
+	return bBare ? (pPlot->isTradeNetwork(eTeam) && (pPlot->isRiverNetwork(eTeam) || pPlot->isNetworkTerrain(eTeam))) : pPlot->isTradeNetwork(eTeam);
+}
+
+// CvPlot::isTradeNetworkConnected, with the road of bare tiles gone
+static bool ww2CutLinked(const CvPlot* pA, bool bBareA, const CvPlot* pB, bool bBareB, TeamTypes eTeam)
+{
+	if ((!bBareA && !bBareB) || !pA->isRoute() || !pB->isRoute())
+	{
+		return pA->isTradeNetworkConnected(pB, eTeam);
+	}
+	if (atWar(eTeam, pA->getTeam()) || atWar(eTeam, pB->getTeam()))
+	{
+		return false;
+	}
+	bool bSeaA = pA->isNetworkTerrain(eTeam);
+	bool bSeaB = pB->isNetworkTerrain(eTeam);
+	if ((bSeaA && (bSeaB || pB->isCity(true, eTeam))) || (bSeaB && pA->isCity(true, eTeam)))
+	{
+		return true;
+	}
+	bool bRiverA = pA->isRiverNetwork(eTeam);
+	bool bRiverB = pB->isRiverNetwork(eTeam);
+	bool bAB = pA->isRiverConnection(directionXY(pA, pB));
+	bool bBA = pB->isRiverConnection(directionXY(pB, pA));
+	return (bSeaA && bRiverB && bBA) || (bRiverA && bSeaB && bAB) || (bRiverA && bRiverB && (bAB || bBA));
+}
+
+#define WW2_CUT_RADIUS 3
+#define WW2_CUT_SIDE (2 * WW2_CUT_RADIUS + 1)
+
+static int ww2CutBoxIndex(const CvPlot* pCenter, const CvPlot* pPlot)
+{
+	if (plotDistance(pCenter->getX_INLINE(), pCenter->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) > WW2_CUT_RADIUS)
+	{
+		// plotDistance is not a square: corners of the box count as outside, which the flood below treats the same way
+		return -1;
+	}
+	int iDX = dxWrap(pPlot->getX_INLINE() - pCenter->getX_INLINE());
+	int iDY = dyWrap(pPlot->getY_INLINE() - pCenter->getY_INLINE());
+	return (iDY + WW2_CUT_RADIUS) * WW2_CUT_SIDE + iDX + WW2_CUT_RADIUS;
+}
+
+// is the city still linked to the capital with these box tiles bare?
+static bool ww2CutStillLinked(const CvPlot* pCenter, const CvPlot* pCapital, TeamTypes eTeam, const std::vector<char>& abOutside, const std::vector<char>& abBare)
+{
+	std::vector<char> abSeen(WW2_CUT_SIDE * WW2_CUT_SIDE, 0);
+	std::vector<const CvPlot*> apOpen;
+	apOpen.push_back(pCenter);
+	abSeen[ww2CutBoxIndex(pCenter, pCenter)] = 1;
+	while (!apOpen.empty())
+	{
+		const CvPlot* pPlot = apOpen.back();
+		apOpen.pop_back();
+		if (pPlot == pCapital)
+		{
+			return true;
+		}
+		bool bBare = (abBare[ww2CutBoxIndex(pCenter, pPlot)] != 0);
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			const CvPlot* pNext = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+			if (pNext == NULL)
+			{
+				continue;
+			}
+			int iNext = ww2CutBoxIndex(pCenter, pNext);
+			if (iNext < 0)
+			{
+				if (abOutside[ww2PlotIndex(pNext)] != 0 && ww2CutLinked(pPlot, bBare, pNext, false, eTeam))
+				{
+					return true;
+				}
+				continue;
+			}
+			if (abSeen[iNext] == 0 && ww2CutInNetwork(pNext, eTeam, abBare[iNext] != 0) && ww2CutLinked(pPlot, bBare, pNext, abBare[iNext] != 0, eTeam))
+			{
+				abSeen[iNext] = 1;
+				apOpen.push_back(pNext);
+			}
+		}
+	}
+	return false;
+}
+
+void CvPlayerAI::AI_ww2SupplyCutPlots(const CvCity* pCity, std::vector<int>& aiPlots)
+{
+	aiPlots.clear();
+	if (pCity == NULL || isHuman() || ww2Define("WW2_AI_CUT_ROADS", 1) <= 0 || !atWar(pCity->getTeam(), getTeam()) || !pCity->isWW2Supplied())
+	{
+		return;
+	}
+	CvCity* pCapitalCity = GET_PLAYER(pCity->getOwnerINLINE()).getCapitalCity();
+	if (pCapitalCity == NULL || pCapitalCity == pCity || !pCity->isConnectedToCapital())
+	{
+		return; // its capital, or supplied by its Air Transport
+	}
+	const CvPlot* pCenter = pCity->plot();
+	const CvPlot* pCapital = pCapitalCity->plot();
+	TeamTypes eTeam = pCity->getTeam();
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	std::pair<int, std::vector<int> >& kCache = m_mapWW2CutPlots[ww2PlotIndex(pCenter)];
+	if (kCache.first != iTurn + 1) // a new entry holds 0
+	{
+		kCache.first = iTurn + 1;
+		kCache.second.clear();
+
+		// 1. everything linked to the capital outside the box around the city
+		std::vector<char> abOutside(GC.getMapINLINE().numPlotsINLINE(), 0);
+		std::vector<const CvPlot*> apOpen;
+		if (ww2CutBoxIndex(pCenter, pCapital) < 0)
+		{
+			abOutside[ww2PlotIndex(pCapital)] = 1;
+			apOpen.push_back(pCapital);
+		}
+		while (!apOpen.empty())
+		{
+			const CvPlot* pPlot = apOpen.back();
+			apOpen.pop_back();
+			for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+			{
+				const CvPlot* pNext = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iI);
+				if (pNext != NULL && abOutside[ww2PlotIndex(pNext)] == 0 && ww2CutBoxIndex(pCenter, pNext) < 0
+					&& pNext->isTradeNetwork(eTeam) && pPlot->isTradeNetworkConnected(pNext, eTeam))
+				{
+					abOutside[ww2PlotIndex(pNext)] = 1;
+					apOpen.push_back(pNext);
+				}
+			}
+		}
+
+		// 2. the road tiles we may pillage or bomb
+		std::vector<char> abNone(WW2_CUT_SIDE * WW2_CUT_SIDE, 0);
+		std::vector<char> abAll(abNone);
+		std::vector<char> abNear(abNone);
+		std::vector<int> aiRoads;
+		std::vector<int> aiNear;
+		int iWell = GC.getInfoTypeForString("IMPROVEMENT_WELL", true);
+		for (int iDX = -WW2_CUT_RADIUS; iDX <= WW2_CUT_RADIUS; iDX++)
+		{
+			for (int iDY = -WW2_CUT_RADIUS; iDY <= WW2_CUT_RADIUS; iDY++)
+			{
+				const CvPlot* pPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+				int iBox = (pPlot != NULL) ? ww2CutBoxIndex(pCenter, pPlot) : -1;
+				if (iBox < 0 || pPlot->isCity() || !pPlot->isRoute() || !pPlot->isRevealed(getTeam(), false)
+					|| (pPlot->isOwned() && !atWar(pPlot->getTeam(), getTeam())))
+				{
+					continue;
+				}
+				ImprovementTypes eImprovement = pPlot->getImprovementType();
+				if (eImprovement != NO_IMPROVEMENT && ((int)eImprovement == iWell || GC.getImprovementInfo(eImprovement).isPermanent()))
+				{
+					continue; // the AI never touches an Oil Well
+				}
+				abAll[iBox] = 1;
+				aiRoads.push_back(ww2PlotIndex(pPlot));
+				if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pCenter->getX_INLINE(), pCenter->getY_INLINE()) == 1)
+				{
+					abNear[iBox] = 1;
+					aiNear.push_back(ww2PlotIndex(pPlot));
+				}
+			}
+		}
+
+		// 3. a river or the sea supplies it whatever happens to the roads; else each road that is enough alone; else, with
+		// 3 or fewer roads into the city, those
+		bool bLinked = ww2CutStillLinked(pCenter, pCapital, eTeam, abOutside, abNone);
+		bool bRoadsMatter = bLinked && !aiRoads.empty() && !ww2CutStillLinked(pCenter, pCapital, eTeam, abOutside, abAll);
+		if (bRoadsMatter)
+		{
+			for (size_t i = 0; i < aiRoads.size(); i++)
+			{
+				std::vector<char> abOne(abNone);
+				abOne[ww2CutBoxIndex(pCenter, ww2Plot(aiRoads[i]))] = 1;
+				if (!ww2CutStillLinked(pCenter, pCapital, eTeam, abOutside, abOne))
+				{
+					kCache.second.push_back(aiRoads[i]);
+				}
+			}
+			if (kCache.second.empty() && aiNear.size() <= 3 && !ww2CutStillLinked(pCenter, pCapital, eTeam, abOutside, abNear))
+			{
+				kCache.second = aiNear;
+			}
+		}
+		CvString szLine;
+		szLine.Format("supply of %s: %s (%d roads within %d tiles, %d worth cutting)", ww2CityText(pCenter).GetCString(),
+			!bLinked ? "no way found" : (bRoadsMatter ? "by road" : "by river or sea, roads do not matter"), (int)aiRoads.size(), WW2_CUT_RADIUS, (int)kCache.second.size());
+		AI_ww2StrikePlanLog(szLine.GetCString());
+	}
+	for (size_t i = 0; i < kCache.second.size(); i++)
+	{
+		if (ww2Plot(kCache.second[i])->isRoute())
+		{
+			aiPlots.push_back(kCache.second[i]);
+		}
+	}
+}
+
+bool CvPlayerAI::AI_ww2TakeCutBomber()
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (m_iWW2CutBomberTurn != iTurn)
+	{
+		m_iWW2CutBomberTurn = iTurn;
+		m_iWW2CutBombers = 0;
+	}
+	if (m_iWW2CutBombers >= ww2Define("WW2_AI_CUT_BOMBERS", 2))
+	{
+		return false;
+	}
+	m_iWW2CutBombers++;
+	return true;
 }
 
 static bool ww2PlanCityValid(const CvPlayerAI& kPlayer, const CvPlot* pPlot)
