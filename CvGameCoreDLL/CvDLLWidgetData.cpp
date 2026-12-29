@@ -3590,6 +3590,12 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_CORPORATE_PRICE", GET_PLAYER(eWhoFrom).getNameKey(), GC.getDefineINT("WW2_CORP_RESOURCE_PRICE_PERCENT")));
 			}
+			if (GET_PLAYER(eWhoFrom).AI_ww2IsFavoriteCivicPrice(eWhoTo))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_FAVORITE_CIVIC_PRICE", GET_PLAYER(eWhoFrom).getNameKey(), GC.getDefineINT("WW2_FAVORITE_CIVIC_PRICE_PERCENT"),
+					GC.getCivicInfo((CivicTypes)GC.getLeaderHeadInfo(GET_PLAYER(eWhoFrom).getPersonalityType()).getFavoriteCivic()).getTextKeyWide()));
+			}
 		}
 	}
 }

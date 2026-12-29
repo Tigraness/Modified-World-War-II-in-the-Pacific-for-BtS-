@@ -7505,6 +7505,19 @@ bool CvPlayerAI::AI_ww2IsCorporatePrice(BonusTypes eBonus, PlayerTypes eBuyer) c
 }
 
 
+// build 36 (Tigran, 29 Dec 2026: "Stalin must give 50% discount to anyone who is running his favorite civic Communism"): true
+// if this is a computer nation with the Paranoid trait (Stalin) and eBuyer runs its leader's favorite civic
+bool CvPlayerAI::AI_ww2IsFavoriteCivicPrice(PlayerTypes eBuyer) const
+{
+	if (isHuman() || eBuyer == NO_PLAYER || eBuyer == getID() || !isWW2ParanoidPlayer(getID()))
+	{
+		return false;
+	}
+	const CivicTypes eFavorite = (CivicTypes)GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic();
+	return (eFavorite != NO_CIVIC && GET_PLAYER(eBuyer).isCivic(eFavorite));
+}
+
+
 // build 36: the price of a resource for this nation, when ePlayer sells it. Gifts are judged by AI_ww2BonusBaseTradeVal
 int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const
 {
@@ -7513,6 +7526,11 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 	if (GET_PLAYER(ePlayer).AI_ww2IsCorporatePrice(eBonus, getID()))
 	{
 		iValue *= std::max(100, GC.getDefineINT("WW2_CORP_RESOURCE_PRICE_PERCENT"));
+		iValue /= 100;
+	}
+	if (GET_PLAYER(ePlayer).AI_ww2IsFavoriteCivicPrice(getID()))
+	{
+		iValue *= range(GC.getDefineINT("WW2_FAVORITE_CIVIC_PRICE_PERCENT"), 1, 100);
 		iValue /= 100;
 	}
 

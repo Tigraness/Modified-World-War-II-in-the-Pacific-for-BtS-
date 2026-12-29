@@ -112,6 +112,9 @@ WW2_DRAFT_DIVINE_WIND_BONUS = 1
 # Build 36: a computer nation sells a resource that its own corporations use at this percent of the normal price (300 = triple); before, it always refused
 WW2_CORP_RESOURCE_PRICE_PERCENT = 300
 
+# Build 36: a computer Stalin (Paranoid trait) sells resources at this percent of his price to any nation that runs his favorite civic, Communism (50 = half)
+WW2_FAVORITE_CIVIC_PRICE_PERCENT = 50
+
 # Build 30, Paranoid trait (Stalin): an AI with it values what it gives a human in a trade at this percent (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged
 WW2_PARANOID_HUMAN_TRADE_PERCENT = 200
 
