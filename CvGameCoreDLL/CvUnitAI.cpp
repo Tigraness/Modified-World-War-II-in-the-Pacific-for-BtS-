@@ -5314,8 +5314,9 @@ void CvUnitAI::AI_ICBMMove()
 		return;
 	}
 
-	// WWII in the Pacific+ (build 29): AI America's atomic bomb with nothing to hit picks a forward base.
-	if (airRange() > 0 && GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram())
+	// WWII in the Pacific+ (build 29): AI America's atomic bomb with nothing to hit picks a forward base. Build 36: so does
+	// AI Japan's, also after she has lost her uranium (AI_ww2JapanUranium is 0 only when the rule does not apply).
+	if (airRange() > 0 && (GET_PLAYER(getOwnerINLINE()).AI_isWW2NuclearProgram() || GET_PLAYER(getOwnerINLINE()).AI_ww2JapanUranium() != 0))
 	{
 		if (AI_ww2NukeForwardBase(iWW2Home == 2))
 		{
@@ -17634,6 +17635,14 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 								}
 
 								iValue += std::max(0, 100 * GC.getBonusInfo(eNonObsoleteBonus).getAIObjective());
+
+								// WWII in the Pacific+ (Tigranes, build 36): uranium gives nothing before the reactor stands, so
+								// the stock value is low and the mine would wait. Computer Japan mines and connects it first.
+								static int iWW2Uranium = GC.getInfoTypeForString("BONUS_URANIUM", true);
+								if (eNonObsoleteBonus == iWW2Uranium && GET_PLAYER(getOwnerINLINE()).AI_ww2JapanUranium() > 0)
+								{
+									iValue += 1000;
+								}
 
 								if (GET_PLAYER(getOwnerINLINE()).getNumTradeableBonuses(eNonObsoleteBonus) == 0)
 								{

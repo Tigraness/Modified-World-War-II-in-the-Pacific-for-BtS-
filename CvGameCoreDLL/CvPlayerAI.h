@@ -170,6 +170,7 @@ public:
 	void AI_ww2NuclearTechs(std::vector<bool>& abNeeded) const;
 	void AI_ww2NeededTechs(const char* szGoal1, const char* szGoal2, std::vector<bool>& abNeeded) const; // build 30
 	int AI_ww2JapanUranium() const; // build 36: AI Japan: 1 has uranium, -1 has none, 0 the rule does not apply
+	bool AI_isWW2BombBuilder() const; // build 36: the US nuclear program, or AI Japan with uranium: builds the bomb
 	TechTypes AI_ww2NuclearGoal() const; // build 36: the next of Fission, Atomic Bomb Design, Strategic Bombing it lacks
 	void AI_ww2JapanNuclearResearch(); // build 36: AI Japan's research follows its uranium
 	bool AI_isWW2CatapultProgram() const; // build 30: AI Japan goes for Steam Catapults (the I-400's tech)

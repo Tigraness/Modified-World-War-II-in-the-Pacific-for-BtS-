@@ -19709,6 +19709,15 @@ int CvPlayerAI::AI_ww2JapanUranium() const
 	return (bFallout && AI_ww2MissingFalloutTech() != NO_TECH) ? 0 : -1;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 28 Dec 2026, on Japan having no plan for the bomb: "yes thats very good
+// caveat"). Computer Japan with uranium builds the bomb the way AI America does (CvCityAI::AI_ww2ChooseNuclear): complex,
+// reactor, Manhattan Project, then up to two nuclear bombers at a time, every one paid for. Costs one pass over the map for
+// Japan only, when one of her cities picks its next item.
+bool CvPlayerAI::AI_isWW2BombBuilder() const
+{
+	return AI_isWW2NuclearProgram() || AI_ww2JapanUranium() > 0;
+}
+
 TechTypes CvPlayerAI::AI_ww2NuclearGoal() const
 {
 	const char* aszGoals[3] = { "TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_STRATEGIC_BOMBING" };

@@ -10556,7 +10556,7 @@ bool CvCityAI::AI_ww2ChoosePlague()
 bool CvCityAI::AI_ww2ChooseNuclear()
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
-	if (!kPlayer.AI_isWW2NuclearProgram())
+	if (!kPlayer.AI_isWW2BombBuilder()) // build 36: Japan too, once she has uranium
 	{
 		return false;
 	}
@@ -10652,7 +10652,7 @@ bool CvCityAI::AI_ww2ChooseNuclear()
 		case 3: pushOrder(ORDER_TRAIN, eBomber, UNITAI_ICBM, false, false, false); break;
 		}
 		CvString szLine;
-		szLine.Format("turn %d: %S starts %s\n", GC.getGameINLINE().getGameTurn(), getName().GetCString(),
+		szLine.Format("turn %d: %S (%S) starts %s\n", GC.getGameINLINE().getGameTurn(), getName().GetCString(), kPlayer.getCivilizationShortDescription(),
 			(iStep == 0) ? "the Atomic Research Complex" : (iStep == 1) ? "the Nuclear Reactor" : (iStep == 2) ? "the Manhattan Project" : "a nuclear bomber");
 		gDLL->logMsg("WW2_Nuclear.log", szLine);
 		return true;
