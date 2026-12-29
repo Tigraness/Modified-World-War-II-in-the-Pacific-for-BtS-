@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 28236e3 (2026-12-28).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit f4e656a (2026-12-29).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (552)
+## Resources (553)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -508,9 +508,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (29,44) Padang [plantation]; (60,39) Sansapor; (65,37) Merauke [plantation]; (68,39) Hollandia [plantation]; (72,37) Wewak [plantation]
 
-### Clam (14)
+### Clam (15)
 
-(3,54) Bangalore [sea] [fishing_boats]; (13,59) Visakhapatnam [sea] [fishing_boats]; (17,62) CALCUTTA [sea] [fishing_boats]; (26,56) RANGOON [sea] [fishing_boats]; (30,54) Bangkok [sea] [fishing_boats]; (42,34) Soerabaja [sea] [fishing_boats]; (53,35) Koepang [sea] [fishing_boats]; (57,76) Nagasaki [sea] [fishing_boats]; (61,75) Osaka [sea] [fishing_boats]; (63,75) Osaka [sea] [fishing_boats]; (69,81) Sendai [sea] [fishing_boats]; (71,89) Kushiro [sea] [fishing_boats]; (128,63) PEARL HARBOR [sea] [fishing_boats]; (162,75) Los Angeles [sea] [fishing_boats]
+(3,54) Bangalore [sea] [fishing_boats]; (13,59) Visakhapatnam [sea] [fishing_boats]; (17,62) CALCUTTA [sea] [fishing_boats]; (26,56) RANGOON [sea] [fishing_boats]; (30,54) Bangkok [sea] [fishing_boats]; (42,34) Soerabaja [sea] [fishing_boats]; (53,35) Koepang [sea] [fishing_boats]; (57,76) Nagasaki [sea] [fishing_boats]; (61,75) Osaka [sea] [fishing_boats]; (63,75) Osaka [sea] [fishing_boats]; (69,81) Sendai [sea] [fishing_boats]; (71,89) Kushiro [sea] [fishing_boats]; (91,21) Noumea [sea] [fishing_boats]; (128,63) PEARL HARBOR [sea] [fishing_boats]; (162,75) Los Angeles [sea] [fishing_boats]
 
 ### Coal (30)
 
