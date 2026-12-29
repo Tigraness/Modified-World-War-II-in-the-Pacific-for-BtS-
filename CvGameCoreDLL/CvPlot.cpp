@@ -1551,7 +1551,7 @@ bool CvPlot::isWW2ForestOrJungle() const
 }
 
 // WWII in the Pacific+ (Tigranes, build 32): work in jungle, desert and tundra. Tigran, 23 Dec 2026: "improvements must
-// cost triple on jungles and deserts, double for tundra", "ban railroads on jungle until future tech", and on malaria:
+// cost triple on jungles and deserts, double for tundra", "ban railroads on jungle until future tech" (dropped again in build 36), and on malaria:
 // "make it simple. last guy dies for any improvement".
 bool CvPlot::isWW2Jungle() const
 {
@@ -1663,7 +1663,7 @@ int CvPlot::getWW2BuildTimePercent(BuildTypes eBuild) const
 }
 
 // Future Tech repeats, so the game only counts it and never marks it known: isHasTechForFeatureBuild looks at the count.
-static bool isWW2JungleTamed(TeamTypes eTeam)
+bool isWW2JungleTamed(TeamTypes eTeam)
 {
 	static int iFutureTech = -2;
 	if (iFutureTech == -2)
@@ -1703,20 +1703,6 @@ bool CvPlot::isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const
 	}
 	BonusTypes eBonus = getNonObsoleteBonusType(eTeam);
 	return (eImprovement != NO_IMPROVEMENT && eBonus != NO_BONUS && GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus));
-}
-
-bool CvPlot::isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const
-{
-	static int iRailroad = -2;
-	if (iRailroad == -2)
-	{
-		iRailroad = GC.getInfoTypeForString("ROUTE_RAILROAD", true);
-	}
-	if (eBuild == NO_BUILD || iRailroad < 0 || GC.getBuildInfo(eBuild).getRoute() != iRailroad || !isWW2Jungle())
-	{
-		return false;
-	}
-	return !isWW2JungleTamed(eTeam);
 }
 
 bool CvPlot::isRiver() const

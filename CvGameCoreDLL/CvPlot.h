@@ -103,7 +103,6 @@ public:
 	int getWW2FortTimeExtra(BuildTypes eBuild) const;	// build 33: percent more time for a Fort on defensive ground, 0 for other jobs
 	bool isWW2MalariaBuild(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isWW2AIJungleBuild(BuildTypes eBuild, TeamTypes eTeam) const;
-	bool isWW2JungleRailroadBanned(BuildTypes eBuild, TeamTypes eTeam) const;
 	bool isWW2Fallout() const; // build 32: radiation in nuked cities
 	int getWW2Radiation() const; // Exposed to Python
 	int getWW2NukeStrikes() const; // build 34: atomic bombs that ever hit the city here, fallout or not

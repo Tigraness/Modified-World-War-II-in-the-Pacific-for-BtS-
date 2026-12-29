@@ -2679,12 +2679,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 				}
 
 				// WWII in the Pacific+ (Tigranes, build 32): work in jungle, desert and tundra, shown before the order is given
-				if (pMissionPlot->isWW2JungleRailroadBanned(eBuild, pHeadSelectedUnit->getTeam()))
-				{
-					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_WW2_JUNGLE_NO_RAILROAD"));
-				}
-				else if (pMissionPlot->isWW2MalariaBuild(eBuild, pHeadSelectedUnit->getTeam()))
+				if (pMissionPlot->isWW2MalariaBuild(eBuild, pHeadSelectedUnit->getTeam()))
 				{
 					szBuffer.append(NEWLINE);
 					szBuffer.append(gDLL->getText("TXT_KEY_WW2_MALARIA_WARNING"));

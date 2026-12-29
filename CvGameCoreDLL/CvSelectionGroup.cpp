@@ -3604,12 +3604,13 @@ DomainTypes CvSelectionGroup::getDomainType() const
 RouteTypes CvSelectionGroup::getBestBuildRoute(CvPlot* pPlot, BuildTypes* peBestBuild, bool bWW2JungleRoad) const
 {
 	// WW2 build 32: who may build a road that kills the worker (jungle before Future Tech)? A worker under a human's own
-	// orders always; an automated one never; a computer nation's only on a road order marked for it (MOVE_WW2_JUNGLE_ROAD)
+	// orders always; an automated one never; a computer nation's only on a road order marked for it (MOVE_WW2_JUNGLE_ROAD;
+	// build 36: MOVE_WW2_JUNGLE_RAIL where a road already lies)
 	bool bWW2Deadly = (getAutomateType() == NO_AUTOMATE);
 	if (bWW2Deadly && getOwnerINLINE() != NO_PLAYER && !GET_PLAYER(getOwnerINLINE()).isHuman())
 	{
 		CLLNode<MissionData>* pWW2Mission = headMissionQueueNode();
-		bWW2Deadly = (bWW2JungleRoad || (pWW2Mission != NULL && pWW2Mission->m_data.eMissionType == MISSION_ROUTE_TO && (pWW2Mission->m_data.iFlags & MOVE_WW2_JUNGLE_ROAD) != 0));
+		bWW2Deadly = (bWW2JungleRoad || (pWW2Mission != NULL && pWW2Mission->m_data.eMissionType == MISSION_ROUTE_TO && (pWW2Mission->m_data.iFlags & (pPlot->getRouteType() == NO_ROUTE ? MOVE_WW2_JUNGLE_ROAD : MOVE_WW2_JUNGLE_RAIL)) != 0));
 	}
 
 	PROFILE_FUNC();

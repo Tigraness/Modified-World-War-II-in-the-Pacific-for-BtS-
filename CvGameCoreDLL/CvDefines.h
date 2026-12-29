@@ -15,6 +15,7 @@
 #define MOVE_THROUGH_ENEMY										(0x00000020)
 #define MOVE_MAX_MOVES											(0x00000040)
 #define MOVE_WW2_JUNGLE_ROAD									(0x00010000)	// build 32: MISSION_ROUTE_TO of a computer worker that may give its life for a jungle road
+#define MOVE_WW2_JUNGLE_RAIL									(0x00020000)	// build 36: the same, to turn an existing jungle road into a railroad
 
 #define RANDPLOT_LAND													(0x00000001)
 #define RANDPLOT_UNOWNED											(0x00000002)

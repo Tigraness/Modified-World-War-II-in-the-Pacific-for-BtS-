@@ -16501,7 +16501,7 @@ bool CvUnitAI::AI_canWW2SpendLife() const
 		CvPlot* pJobPlot = pLoopGroup->AI_getMissionAIPlot();
 		for (CLLNode<MissionData>* pNode = pLoopGroup->headMissionQueueNode(); pNode != NULL; pNode = pLoopGroup->nextMissionQueueNode(pNode))
 		{
-			if ((pNode->m_data.eMissionType == MISSION_ROUTE_TO && (pNode->m_data.iFlags & MOVE_WW2_JUNGLE_ROAD) != 0)
+			if ((pNode->m_data.eMissionType == MISSION_ROUTE_TO && (pNode->m_data.iFlags & (MOVE_WW2_JUNGLE_ROAD | MOVE_WW2_JUNGLE_RAIL)) != 0)
 				|| (pNode->m_data.eMissionType == MISSION_BUILD && pJobPlot != NULL && pJobPlot->isWW2MalariaBuild((BuildTypes)pNode->m_data.iData1, getTeam())))
 			{
 				iFree--;
@@ -16984,16 +16984,19 @@ bool CvUnitAI::AI_ww2LeaveFallout()
 // WWII in the Pacific+ (Tigranes, build 32): is there any tile on the way where this group can still build a route? Since
 // jungle tiles are skipped before Future Tech, a city behind jungle never gets connected, and without this check a
 // worker would walk to it and back for the rest of the game.
-// With pbJungleRoad, a computer nation may also close the jungle gap on the way, one worker per tile, if the gap is no
-// longer than WW2_AI_JUNGLE_MAX_GAP tiles; *pbJungleRoad then says to mark the order with MOVE_WW2_JUNGLE_ROAD.
-bool CvUnitAI::AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags, bool* pbJungleRoad) const
+// With piJungleFlags, a computer nation may also close the jungle gap on the way, one worker per tile, if the gap is no
+// longer than WW2_AI_JUNGLE_MAX_GAP tiles; *piJungleFlags then holds MOVE_WW2_JUNGLE_ROAD, to be added to the order.
+// Build 36, with bUpgrade (between two cities): it may also turn jungle roads into railroads, if the tiles without a road
+// and the ones with a road together are no more than that; MOVE_WW2_JUNGLE_RAIL is added then.
+bool CvUnitAI::AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags, int* piJungleFlags, bool bUpgrade) const
 {
 	int iJungleGap = 0;
+	int iJungleRoads = 0;
 	bool bFromHere = (pFromPlot == plot());
 	bool bFound = false;
 	if (getGroup()->generatePath(pFromPlot, pToPlot, iFlags, bFromHere))
 	{
-		for (FAStarNode* pNode = getGroup()->getPathLastNode(); pNode != NULL && (!bFound || pbJungleRoad != NULL); pNode = pNode->m_pParent)
+		for (FAStarNode* pNode = getGroup()->getPathLastNode(); pNode != NULL && (!bFound || piJungleFlags != NULL); pNode = pNode->m_pParent)
 		{
 			CvPlot* pLoopPlot = GC.getMapINLINE().plotSorenINLINE(pNode->m_iX, pNode->m_iY);
 			if (pLoopPlot == NULL)
@@ -17004,9 +17007,16 @@ bool CvUnitAI::AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot
 			{
 				bFound = true;
 			}
-			else if (pbJungleRoad != NULL && pLoopPlot->isWW2Jungle() && getGroup()->getBestBuildRoute(pLoopPlot, NULL, true) != NO_ROUTE)
+			else if (piJungleFlags != NULL && pLoopPlot->isWW2Jungle() && getGroup()->getBestBuildRoute(pLoopPlot, NULL, true) != NO_ROUTE)
 			{
-				iJungleGap++;
+				if (pLoopPlot->getRouteType() == NO_ROUTE)
+				{
+					iJungleGap++;
+				}
+				else
+				{
+					iJungleRoads++;
+				}
 			}
 		}
 	}
@@ -17014,10 +17024,17 @@ bool CvUnitAI::AI_hasWW2RouteWork(const CvPlot* pFromPlot, const CvPlot* pToPlot
 	{
 		getGroup()->resetPath(); // the next search starts from this worker again and must not reuse this one
 	}
-	if (pbJungleRoad != NULL)
+	if (piJungleFlags != NULL)
 	{
-		*pbJungleRoad = (iJungleGap > 0 && iJungleGap <= getWW2JungleDefine("WW2_AI_JUNGLE_MAX_GAP", 3) && AI_canWW2SpendLife());
-		bFound = (bFound || *pbJungleRoad);
+		*piJungleFlags = 0;
+		int iMaxGap = getWW2JungleDefine("WW2_AI_JUNGLE_MAX_GAP", 3);
+		bool bGap = (iJungleGap > 0 && iJungleGap <= iMaxGap);
+		bool bRail = (bUpgrade && iJungleRoads > 0 && iJungleGap + iJungleRoads <= iMaxGap);
+		if ((bGap || bRail) && AI_canWW2SpendLife())
+		{
+			*piJungleFlags = ((bGap ? MOVE_WW2_JUNGLE_ROAD : 0) | (bRail ? MOVE_WW2_JUNGLE_RAIL : 0));
+			bFound = true;
+		}
 	}
 	return bFound;
 }
@@ -17048,8 +17065,8 @@ bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange, bool bWW2TestOnly)
 						if (plot()->getPlotGroup(getOwnerINLINE()) == pLoopCity->plot()->getPlotGroup(getOwnerINLINE()))
 						{
 							// WW2 build 32: the way is the same whichever city it is, so look at it once
-							bool bWW2Jungle = false;
-							if (!AI_hasWW2RouteWork(plot(), pPlot, MOVE_SAFE_TERRITORY, &bWW2Jungle))
+							int iWW2Jungle = 0;
+							if (!AI_hasWW2RouteWork(plot(), pPlot, MOVE_SAFE_TERRITORY, &iWW2Jungle))
 							{
 								break;
 							}
@@ -17057,7 +17074,7 @@ bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange, bool bWW2TestOnly)
 							{
 								return true;
 							}
-							getGroup()->pushMission(MISSION_ROUTE_TO, pPlot->getX_INLINE(), pPlot->getY_INLINE(), MOVE_SAFE_TERRITORY | (bWW2Jungle ? MOVE_WW2_JUNGLE_ROAD : 0), false, false, MISSIONAI_BUILD, pPlot);
+							getGroup()->pushMission(MISSION_ROUTE_TO, pPlot->getX_INLINE(), pPlot->getY_INLINE(), MOVE_SAFE_TERRITORY | iWW2Jungle, false, false, MISSIONAI_BUILD, pPlot);
 							return true;
 						}
 					}
@@ -17076,13 +17093,13 @@ bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange, bool bWW2TestOnly)
 							{
 								// WW2 build 32: both legs of the walk, here to the city and the city to the plot. Jungle roads
 								// only on the leg that joins the two, not on the walk to its start
-								bool bWW2Jungle = false;
-								bool bWW2Work = AI_hasWW2RouteWork(plot(), pLoopCity->plot(), MOVE_SAFE_TERRITORY, (atPlot(pPlot) ? &bWW2Jungle : NULL));
-								if (!atPlot(pPlot) && AI_hasWW2RouteWork(pLoopCity->plot(), pPlot, MOVE_SAFE_TERRITORY, &bWW2Jungle))
+								int iWW2Jungle = 0;
+								bool bWW2Work = AI_hasWW2RouteWork(plot(), pLoopCity->plot(), MOVE_SAFE_TERRITORY, (atPlot(pPlot) ? &iWW2Jungle : NULL));
+								if (!atPlot(pPlot) && AI_hasWW2RouteWork(pLoopCity->plot(), pPlot, MOVE_SAFE_TERRITORY, &iWW2Jungle))
 								{
 									bWW2Work = true;
 								}
-								int iWW2Flags = MOVE_SAFE_TERRITORY | (bWW2Jungle ? MOVE_WW2_JUNGLE_ROAD : 0);
+								int iWW2Flags = MOVE_SAFE_TERRITORY | iWW2Jungle;
 								if (!bWW2Work)
 								{
 									iWW2Tried++;
@@ -18284,8 +18301,8 @@ bool CvUnitAI::AI_routeCity()
 			if (pRouteToCity != NULL)
 			{
 				// WW2 build 32: look first whether there is a road to build between the two cities, a short jungle gap included
-				bool bWW2Jungle = false;
-				if (!(pLoopCity->plot()->isVisibleEnemyUnit(this)) && pLoopCity->area() == area() && AI_hasWW2RouteWork(pLoopCity->plot(), pRouteToCity->plot(), MOVE_SAFE_TERRITORY, &bWW2Jungle))
+				int iWW2Jungle = 0;
+				if (!(pLoopCity->plot()->isVisibleEnemyUnit(this)) && pLoopCity->area() == area() && AI_hasWW2RouteWork(pLoopCity->plot(), pRouteToCity->plot(), MOVE_SAFE_TERRITORY, &iWW2Jungle, true))
 				{
 					if (generatePath(pLoopCity->plot(), MOVE_SAFE_TERRITORY, true))
 					{
@@ -18296,7 +18313,7 @@ bool CvUnitAI::AI_routeCity()
 								if (generatePath(pRouteToCity->plot(), MOVE_SAFE_TERRITORY, true))
 								{
 									getGroup()->pushMission(MISSION_ROUTE_TO, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pRouteToCity->plot());
-									getGroup()->pushMission(MISSION_ROUTE_TO, pRouteToCity->getX_INLINE(), pRouteToCity->getY_INLINE(), MOVE_SAFE_TERRITORY | (bWW2Jungle ? MOVE_WW2_JUNGLE_ROAD : 0), (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pRouteToCity->plot());
+									getGroup()->pushMission(MISSION_ROUTE_TO, pRouteToCity->getX_INLINE(), pRouteToCity->getY_INLINE(), MOVE_SAFE_TERRITORY | iWW2Jungle, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pRouteToCity->plot());
 
 									return true;
 								}

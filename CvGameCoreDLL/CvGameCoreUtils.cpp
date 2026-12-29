@@ -2985,6 +2985,11 @@ int stepAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36): railroads may be built on jungle again, but at a worker's life for each tile
+// before Future Tech. While this is true, a jungle tile with a road counts as finished for the route finder, so a city whose
+// line crosses jungle still goes on to link its other neighbours (CvCityAI::AI_updateRouteToCity).
+bool g_bWW2JungleRoadCounts = true;
+
 int routeValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder)
 {
 	CvPlot* pNewPlot;
@@ -3001,6 +3006,11 @@ int routeValid(FAStarNode* parent, FAStarNode* node, int data, const void* point
 
 	if (!(pNewPlot->isOwned()) || (pNewPlot->getTeam() == GET_PLAYER(ePlayer).getTeam()))
 	{
+		if (g_bWW2JungleRoadCounts && pNewPlot->getRouteType() != NO_ROUTE && pNewPlot->isWW2Jungle() && !isWW2JungleTamed(GET_PLAYER(ePlayer).getTeam()))
+		{
+			return TRUE;
+		}
+
 		if (pNewPlot->getRouteType() == GET_PLAYER(ePlayer).getBestRoute(pNewPlot))
 		{
 			return TRUE;

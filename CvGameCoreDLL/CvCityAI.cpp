@@ -5295,24 +5295,36 @@ void CvCityAI::AI_updateRouteToCity()
 	iBestValue = MAX_INT;
 	pBestCity = NULL;
 
-	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	// WW2 build 36: first every link as it was, a road being enough on jungle; only when nothing is missing, a computer nation
+	// looks for a jungle road to turn into a railroad
+	int iPasses = (GET_PLAYER(getOwnerINLINE()).isHuman() ? 1 : 2);
+	for (int iPass = 0; iPass < iPasses && pBestCity == NULL; iPass++)
 	{
-		if (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam())
+		if (iPass == 1)
 		{
-			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
-			{
-				if (pLoopCity != this)
-				{
-					if (pLoopCity->area() == area())
-					{
-						if (!(gDLL->getFAStarIFace()->GeneratePath(&GC.getRouteFinder(), getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), false, getOwnerINLINE(), true)))
-						{
-							iValue = plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+			g_bWW2JungleRoadCounts = false;
+			gDLL->getFAStarIFace()->ForceReset(&GC.getRouteFinder());
+		}
 
-							if (iValue < iBestValue)
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam())
+			{
+				for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+				{
+					if (pLoopCity != this)
+					{
+						if (pLoopCity->area() == area())
+						{
+							if (!(gDLL->getFAStarIFace()->GeneratePath(&GC.getRouteFinder(), getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), false, getOwnerINLINE(), true)))
 							{
-								iBestValue = iValue;
-								pBestCity = pLoopCity;
+								iValue = plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
+
+								if (iValue < iBestValue)
+								{
+									iBestValue = iValue;
+									pBestCity = pLoopCity;
+								}
 							}
 						}
 					}
@@ -5320,6 +5332,7 @@ void CvCityAI::AI_updateRouteToCity()
 			}
 		}
 	}
+	g_bWW2JungleRoadCounts = true;
 
 	if (pBestCity != NULL)
 	{
