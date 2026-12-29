@@ -11856,6 +11856,23 @@ void CvPlayerAI::AI_doCivics()
 		}
 	}
 
+	// build 36 (Tigran, 29 Dec 2026: "prevent AI Chiang from going Isolationist"): AI_civicValue counts the happy faces of
+	// Isolationism in full and its +100% war weariness hardly at all, so computer Nationalist China took it in many games
+	static int s_iWW2KMTCiv = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+	if (s_iWW2KMTCiv >= 0 && getCivilizationType() == s_iWW2KMTCiv)
+	{
+		static int s_iWW2Isolationism = GC.getInfoTypeForString("CIVIC_PAGANISM", true);
+		static int s_iWW2KMTIntervention = GC.getInfoTypeForString("CIVIC_ORGANIZED_RELIGION", true);
+		if (s_iWW2Isolationism >= 0 && s_iWW2KMTIntervention >= 0 && canDoCivics((CivicTypes)s_iWW2KMTIntervention))
+		{
+			int iWW2Option = GC.getCivicInfo((CivicTypes)s_iWW2Isolationism).getCivicOptionType();
+			if (paeBestCivic[iWW2Option] == (CivicTypes)s_iWW2Isolationism)
+			{
+				paeBestCivic[iWW2Option] = (CivicTypes)s_iWW2KMTIntervention;
+			}
+		}
+	}
+
 	// XXX AI skips revolution???
 	if (canRevolution(paeBestCivic))
 	{
