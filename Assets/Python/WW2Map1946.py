@@ -51,6 +51,14 @@ CHINA_FROM_JAPAN = {
 # the cities India gets with her independence (ww2IndianIndependence)
 INDIA_CITIES = ((6, 70), (3, 59), (6, 53), (6, 64), (9, 55), (11, 67), (12, 60), (21, 67), (22, 53), (23, 68))
 
+# the seats of government in 1946, best first; a nation that holds none of its own keeps the Palace where the game put it.
+# Chiang returned from CHUNGKING to NANKING in May 1946. India rules from CALCUTTA only until she gets Delhi.
+CAPITALS_1946 = {
+	JAPAN: ((66, 78), ), AMERICA: ((158, 80), ), BRITAIN: ((75, 7), ), # TOKYO, SAN FRANCISCO, Canberra
+	KMT: ((46, 73), (34, 72)), DUTCH: ((35, 36), ), USSR: ((60, 87), ), # NANKING or CHUNGKING, BATAVIA, Vladivostok
+	INDIA: ((6, 70), (17, 63)), PRC: ((37, 81), ), THAILAND: ((30, 56), ), FRANCE: ((35, 62), ), # Delhi or CALCUTTA, Yenan, Bangkok, Hanoi
+}
+
 bSwapping = False # True while the cities change hands: no capture events (CvWWIIEventManager.onCityAcquired)
 
 def owner1946(x, y, iHolder, iOriginal, bIndiaFree):
@@ -277,6 +285,38 @@ def occupyJapan():
 			lNews.append("%s to %d,%d" % (pBest.getName().encode("ascii", "replace"), tCity[0], tCity[1]))
 	return ", ".join(lNews)
 
+def movePalace(iPlayer):
+	'''The nation's Palace goes to its seat of government of 1946 if it holds it. Without this the game puts the Palace of a nation
+	that lost its capital in its biggest city, and leaves it there when the capital comes back. Returns the move for the log, or "".'''
+	pPlayer = gc.getPlayer(iPlayer)
+	iPalace = gc.getInfoTypeForString("BUILDING_PALACE")
+	if iPalace < 0 or not pPlayer.isAlive() or pPlayer.getNumCities() == 0:
+		return ""
+	pSeat = None
+	for t in CAPITALS_1946.get(iPlayer, ()):
+		if pSeat is None and plotOf(t).isCity() and plotOf(t).getOwner() == iPlayer:
+			pSeat = plotOf(t).getPlotCity()
+	lOld = []
+	(pCity, iIter) = pPlayer.firstCity(False)
+	while pCity:
+		if pCity.getNumRealBuilding(iPalace) > 0:
+			lOld.append(pCity)
+		(pCity, iIter) = pPlayer.nextCity(iIter, False)
+	if pSeat is None:
+		if len(lOld) > 0:
+			return ""
+		pPlayer.findNewCapital()
+		return "player %d: biggest city" % iPlayer
+	if len(lOld) == 1 and lOld[0].getID() == pSeat.getID():
+		return ""
+	for pCity in lOld:
+		if pCity.getID() != pSeat.getID():
+			pCity.setNumRealBuilding(iPalace, 0)
+	# taken out and put back if it is there already, because the game notes the capital when the Palace arrives
+	pSeat.setNumRealBuilding(iPalace, 0)
+	pSeat.setNumRealBuilding(iPalace, 1)
+	return "player %d: %s" % (iPlayer, pSeat.getName().encode("ascii", "replace"))
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	global bSwapping
@@ -332,6 +372,8 @@ def redraw(iTurn):
 		pPlot = plotOf(t)
 		if pPlot.isCity() and pPlot.getOwner() != JAPAN and (t in lSwapped or pPlot.getOwner() not in (KMT, PRC)):
 			moveCulture(t, JAPAN, pPlot.getOwner(), lCities)
+	lPalaces = [movePalace(iPlayer) for iPlayer in range(JAPAN, FRANCE + 1)]
+	CvUtil.pyPrint("WW2 turn %d: map of 1946: Palaces moved: %s" % (iTurn, ", ".join([sz for sz in lPalaces if sz])))
 	szArmy = occupyJapan()
 	szShip = "the battleship was not needed"
 	if bTokyo:

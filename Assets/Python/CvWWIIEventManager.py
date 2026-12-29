@@ -1280,10 +1280,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pIndia.setCivics(iGovOption, iDemocracy)
 
 		# Delhi is the capital
-		pDelhi = gc.getMap().plot(6,70)
-		iPalace = gc.getInfoTypeForString("BUILDING_PALACE")
-		if pDelhi.isCity() and pDelhi.getOwner() == iIndia and iPalace >= 0 and pDelhi.getPlotCity().getNumRealBuilding(iPalace) == 0:
-			pDelhi.getPlotCity().setNumRealBuilding(iPalace, 1)
+		# build 36: and the only one, since India may already rule from CALCUTTA
+		WW2Map1946.movePalace(iIndia)
 
 		# 2. Foreign units on Indian land
 		lMove = []

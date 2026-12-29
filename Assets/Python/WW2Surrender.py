@@ -592,6 +592,7 @@ def returnThailand():
 			if not WW2CityClaims.ww2ReturnCity(pPlot, THAILAND, "return to Thailand", True):
 				continue
 			tellAll(localText.getText("TXT_KEY_WW2_THAI_CITY", (pPlot.getPlotCity().getNameKey(), )), "AS2D_POSITIVE_DINK")
+			WW2Map1946.movePalace(THAILAND) # to Bangkok, also when it comes back later than the others
 		iDone |= (1 << i)
 	if iDone != iOld:
 		setTag(TAG_THAI, iDone)
