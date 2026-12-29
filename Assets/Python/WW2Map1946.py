@@ -18,6 +18,7 @@ localText = CyTranslator()
 TAG_MAP1946 = "<WW2_MAP_1946=" # the turn it was done
 TAG_CAMPS = "<WW2_CAMPS_1946=" # the turn the Detention Camps closed
 TAG_FORTS = "<WW2_FORTS_1946=" # the turn the Forts and Radar Stations were settled
+TAG_GIFT = "<WW2_SOVIET_GIFT=" # the turn the Soviets armed Communist China
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -67,6 +68,12 @@ CAPITALS_1946 = {
 	KMT: ((46, 73), (34, 72)), DUTCH: ((35, 36), ), USSR: ((60, 87), ), # NANKING or CHUNGKING, BATAVIA, Vladivostok
 	INDIA: ((6, 70), (17, 63)), PRC: ((37, 81), ), THAILAND: ((30, 56), ), FRANCE: ((35, 62), ), # Delhi or CALCUTTA, Yenan, Bangkok, Hanoi
 }
+
+# the Soviet parting gift to Communist China: her cities that get it, best first, what they get, how far from Mukden the Soviet units may stand
+MANCHURIA = ((51, 86), (54, 90), (52, 88), (51, 93), (47, 86)) # Mukden, Harbin, Hsinking, Qiqihar, Rehe
+PLANT_CITIES = MANCHURIA[:2]
+SOVIET_GIFT = (("UNIT_ARTILLERY", 6), ("UNIT_YAK9", 2), ("UNIT_PE2", 2))
+GIFT_REACH = 16
 
 bSwapping = False # True while the cities change hands: no capture events (CvWWIIEventManager.onCityAcquired)
 
@@ -426,6 +433,98 @@ def settleForts():
 		lDone.append("%d,%d %d>%d" % (t[0], t[1], iHolder, iNew))
 	CvUtil.pyPrint("WW2 turn %d: map of 1946: %d of %d Forts and Radar Stations change hands (%s), %d units went home" % (iTurn, len(lDone), iAll, "; ".join(lDone), iLeft))
 
+def giftCities():
+	"Communist China's cities for the Soviet gift, best first: those in Manchuria and Rehe, else the capital, else any city"
+	lCities = [t for t in MANCHURIA if plotOf(t).isCity() and plotOf(t).getOwner() == PRC]
+	if len(lCities) > 0:
+		return lCities
+	pCapital = gc.getPlayer(PRC).getCapitalCity()
+	if pCapital is not None and not pCapital.isNone():
+		return [(pCapital.getX(), pCapital.getY())]
+	return [t for t in listCities() if plotOf(t).getOwner() == PRC][:1]
+
+def airRoom(tCity):
+	pPlot = plotOf(tCity)
+	iTeam = gc.getPlayer(PRC).getTeam()
+	return pPlot.getPlotCity().getAirUnitCapacity(iTeam) - pPlot.countNumAirUnits(iTeam)
+
+def sovietUnits(iUnit, iMax):
+	'''Up to iMax Soviet units of this type in or near Manchuria, the nearest first. None from a person who plays the Soviet Union,
+	none at sea, and never the last land unit of its tile.'''
+	if gc.getPlayer(USSR).isHuman():
+		return []
+	lNear = []
+	(pUnit, iIter) = gc.getPlayer(USSR).firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitType() == iUnit and not pUnit.isDead() and not pUnit.isCargo():
+			iDist = distance(pUnit.getX(), pUnit.getY(), MANCHURIA[0])
+			if iDist <= GIFT_REACH:
+				lNear.append((iDist, pUnit.getID(), pUnit))
+		(pUnit, iIter) = gc.getPlayer(USSR).nextUnit(iIter, False)
+	lNear.sort()
+	lTaken = []
+	lTiles = []
+	for (iDist, iID, pUnit) in lNear:
+		t = (pUnit.getX(), pUnit.getY())
+		if pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+			if ownLandUnits(pUnit) - lTiles.count(t) < 2:
+				continue
+			lTiles.append(t)
+		lTaken.append(pUnit)
+		if len(lTaken) >= iMax:
+			break
+	return lTaken
+
+def sovietGift():
+	'''Tigran (29 Dec 2026): "suggest the ways to help PRC in planes or artillery. Maybe Soviets can gift some things before they get
+	expelled?", and "Yes" to 6 Artillery, 2 Yak-9 and 2 Pe-2 from the Soviet army in Manchuria, topped up with new ones, and an Aircraft
+	Plant in Mukden or Harbin. Once, right after the map of 1946, also in a game where that map was drawn before this rule.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_GIFT) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_GIFT, iTurn)
+	pMao = gc.getPlayer(PRC)
+	pSoviet = gc.getPlayer(USSR)
+	if not pMao.isAlive() or not pSoviet.isAlive() or gc.getTeam(pMao.getTeam()).isAtWar(pSoviet.getTeam()):
+		return
+	lCities = giftCities()
+	if len(lCities) == 0:
+		return
+	lNews = []
+	iNext = 0
+	for (szUnit, iCount) in SOVIET_GIFT:
+		iUnit = gc.getInfoTypeForString(szUnit)
+		if iUnit < 0:
+			continue
+		lOld = sovietUnits(iUnit, iCount)
+		bAir = (gc.getUnitInfo(iUnit).getDomainType() == DomainTypes.DOMAIN_AIR)
+		for i in range(iCount):
+			tTo = lCities[iNext % len(lCities)]
+			if bAir: # the city with the most free places for planes, the first of them if equal
+				tTo = lCities[0]
+				for t in lCities[1:]:
+					if airRoom(t) > airRoom(tTo):
+						tTo = t
+			else:
+				iNext += 1
+			pNew = pMao.initUnit(iUnit, tTo[0], tTo[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			if i < len(lOld):
+				pNew.convert(lOld[i]) # keeps its experience and name; the Soviet unit is gone
+				pNew.setDamage(0, -1)
+		lNews.append("%d %s (%d from the Soviet army)" % (iCount, szUnit, len(lOld)))
+	iPlant = gc.getInfoTypeForString("BUILDING_INDUSTRIAL_PARK")
+	szPlant = "no Aircraft Plant, neither Mukden nor Harbin is Mao's"
+	for t in PLANT_CITIES:
+		if plotOf(t).isCity() and plotOf(t).getOwner() == PRC:
+			pCity = plotOf(t).getPlotCity()
+			if pCity.getNumRealBuilding(iPlant) <= 0:
+				pCity.setNumRealBuilding(iPlant, 1)
+			szPlant = "Aircraft Plant in %s" % pCity.getName().encode("ascii", "replace")
+			break
+	CvUtil.pyPrint("WW2 turn %d: Soviet gift to Communist China: %s; %s; cities %s" % (iTurn, ", ".join(lNews), szPlant, lCities))
+	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_SOVIET_GIFT", ()), "AS2D_POSITIVE_DINK")
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
@@ -435,6 +534,7 @@ def run():
 		drawMap()
 	closeCamps()
 	settleForts()
+	sovietGift()
 
 def drawMap():
 	global bSwapping
