@@ -3321,4 +3321,12 @@
 		<Italian>The Soviet Union hands its guns and planes in Manchuria to Communist China: 6 Artillery, 2 Yak-9 fighters and 2 Pe-2 bombers.</Italian>
 		<Spanish>The Soviet Union hands its guns and planes in Manchuria to Communist China: 6 Artillery, 2 Yak-9 fighters and 2 Pe-2 bombers.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_SOVIET_OIL</Tag>
+		<English>Soviet engineers strike Oil in %s1: Communist China has its own supply.</English>
+		<French>Soviet engineers strike Oil in %s1: Communist China has its own supply.</French>
+		<German>Soviet engineers strike Oil in %s1: Communist China has its own supply.</German>
+		<Italian>Soviet engineers strike Oil in %s1: Communist China has its own supply.</Italian>
+		<Spanish>Soviet engineers strike Oil in %s1: Communist China has its own supply.</Spanish>
+	</TEXT>
 </Civ4GameText>

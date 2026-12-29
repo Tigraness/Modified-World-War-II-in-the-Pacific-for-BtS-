@@ -19,6 +19,7 @@ TAG_MAP1946 = "<WW2_MAP_1946=" # the turn it was done
 TAG_CAMPS = "<WW2_CAMPS_1946=" # the turn the Detention Camps closed
 TAG_FORTS = "<WW2_FORTS_1946=" # the turn the Forts and Radar Stations were settled
 TAG_GIFT = "<WW2_SOVIET_GIFT=" # the turn the Soviets armed Communist China
+TAG_OIL = "<WW2_SOVIET_OIL=" # the turn the Oil appeared in a border city of Communist China
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -72,6 +73,8 @@ CAPITALS_1946 = {
 # the Soviet parting gift to Communist China: her cities that get it, best first, what they get, how far from Mukden the Soviet units may stand
 MANCHURIA = ((51, 86), (54, 90), (52, 88), (51, 93), (47, 86)) # Mukden, Harbin, Hsinking, Qiqihar, Rehe
 PLANT_CITIES = MANCHURIA[:2]
+# where the Oil appears, the city nearest to Soviet land first: Qiqihar and Harbin (6 tiles), Rehe (7), Hsinking (8), Mukden (9)
+OIL_CITIES = ((51, 93), (54, 90), (47, 86), (52, 88), (51, 86))
 SOVIET_GIFT = (("UNIT_ARTILLERY", 6), ("UNIT_YAK9", 2), ("UNIT_PE2", 2))
 GIFT_REACH = 16
 
@@ -525,6 +528,30 @@ def sovietGift():
 	CvUtil.pyPrint("WW2 turn %d: Soviet gift to Communist China: %s; %s; cities %s" % (iTurn, ", ".join(lNews), szPlant, lCities))
 	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_SOVIET_GIFT", ()), "AS2D_POSITIVE_DINK")
 
+def sovietOil():
+	'''Tigran (29 Dec 2026): "Just place one Oil inside Soviet borderd PRC city indicating support". An Oil on the city's own tile
+	needs no well and no trade route. Not on the map before the victory, or Japan would have it. Once, with its own tag, so that a
+	game that already had the gift of arms gets it too.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_OIL) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_OIL, iTurn)
+	pMao = gc.getPlayer(PRC)
+	pSoviet = gc.getPlayer(USSR)
+	if not pMao.isAlive() or not pSoviet.isAlive() or gc.getTeam(pMao.getTeam()).isAtWar(pSoviet.getTeam()):
+		return
+	lCities = [t for t in OIL_CITIES if plotOf(t).isCity() and plotOf(t).getOwner() == PRC]
+	if len(lCities) == 0:
+		lCities = giftCities()
+	for t in lCities:
+		if plotOf(t).getBonusType(-1) < 0: # never over another resource
+			plotOf(t).setBonusType(gc.getInfoTypeForString("BONUS_OIL"))
+			pCity = plotOf(t).getPlotCity()
+			CvUtil.pyPrint("WW2 turn %d: Soviet oil for Communist China: 1 Oil in %s" % (iTurn, pCity.getName().encode("ascii", "replace")))
+			WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_SOVIET_OIL", (pCity.getName(), )), "AS2D_POSITIVE_DINK")
+			return
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
@@ -535,6 +562,7 @@ def run():
 	closeCamps()
 	settleForts()
 	sovietGift()
+	sovietOil()
 
 def drawMap():
 	global bSwapping
