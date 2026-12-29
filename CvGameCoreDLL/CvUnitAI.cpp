@@ -327,6 +327,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): Nationalist China's troops hold her capital and march to it while it is short
+	if (AI_ww2KMTCapitalDefense())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 35): AI Japan's opening raids on Pearl Harbor and Force Z, first turn only
 	if (AI_ww2OpeningStrikeMove())
 	{

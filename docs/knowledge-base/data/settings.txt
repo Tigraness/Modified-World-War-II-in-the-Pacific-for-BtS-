@@ -377,6 +377,11 @@ WW2_AI_HOME_FORTRESS_UNITS = 5
 # build 36: computer Nationalist China at war drafts in any city where nobody gets angry while this percent of the city's highest population is left after the draft. 0: the normal draft rules.
 WW2_KMT_DRAFT_KEEP_POP_PERCENT = 50
 
+# build 36: computer Nationalist China at war: this many land combat units never leave her capital, and while it has fewer her other troops march there (0 = off), each at most this many turns away, a city always keeping this many.
+WW2_KMT_CAPITAL_UNITS = 15
+WW2_KMT_CAPITAL_MARCH_TURNS = 20
+WW2_KMT_OTHER_CITY_UNITS = 3
+
 # build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units.
 WW2_AI_VC_THREAT_RANGE = 8
 WW2_AI_VC_THREAT_UNITS = 10

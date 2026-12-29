@@ -1234,6 +1234,14 @@ CvCity* CvPlayerAI::AI_ww2KMTCapital() const
 	return getCapitalCity();
 }
 
+// build 36: how many land combat units her capital still needs for WW2_KMT_CAPITAL_UNITS; 0 for other nations
+int CvPlayerAI::AI_ww2KMTCapitalShort() const
+{
+	int iUnits = GC.getDefineINT("WW2_KMT_CAPITAL_UNITS");
+	CvCity* pCapital = (iUnits > 0) ? AI_ww2KMTCapital() : NULL;
+	return (pCapital != NULL) ? std::max(0, iUnits - ww2LandUnits(pCapital->plot(), getID())) : 0;
+}
+
 // build 36: the units that must stay in SYDNEY: the first WW2_AI_HOME_FORTRESS_UNITS there, Garrisons and other city
 // defenders before attack troops. A unit that must stay leaves its group, may strike an enemy next to the city and ends its
 // turn, so no other rule can send it away; the rest of the group is free. True: this unit's turn is over.
@@ -1248,6 +1256,11 @@ bool CvUnitAI::AI_ww2FortressStay()
 	{
 		return false;
 	}
+	return AI_ww2StayInGarrison(GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS"));
+}
+
+bool CvUnitAI::AI_ww2StayInGarrison(int iUnits)
+{
 	std::vector<CvUnit*> apFirst;
 	std::vector<CvUnit*> apOthers;
 	CLLNode<IDInfo>* pNode = plot()->headUnitNode();
@@ -1263,7 +1276,7 @@ bool CvUnitAI::AI_ww2FortressStay()
 		}
 	}
 	apFirst.insert(apFirst.end(), apOthers.begin(), apOthers.end());
-	size_t iKeep = std::min(apFirst.size(), (size_t)std::max(0, GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS")));
+	size_t iKeep = std::min(apFirst.size(), (size_t)std::max(0, iUnits));
 	bool bStay = false;
 	for (size_t i = 0; i < iKeep; i++)
 	{
@@ -1289,6 +1302,80 @@ bool CvUnitAI::AI_ww2FortressStay()
 		return true;
 	}
 	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 36; Tigran: "Focus on holding capital on all costs"). On turn 62 of the 29 Dec 2026
+// game Nationalist China had 103 units and only 8 in CHUNGKING, which fell on turn 88. Now the first WW2_KMT_CAPITAL_UNITS
+// land units in her capital never leave it (they still strike an enemy next to it at good odds), and while it has fewer the
+// others march there, the Burma army too. A city keeps WW2_KMT_OTHER_CITY_UNITS; guns and badly hurt units stay where they
+// are. At most twice the missing number is on the road, and none leaves once the missing number is within 8 tiles.
+// Cost: only while the capital is short, one pass over the nation's groups and one path per unit that marches.
+bool CvUnitAI::AI_ww2KMTCapitalDefense()
+{
+	int iUnits = GC.getDefineINT("WW2_KMT_CAPITAL_UNITS");
+	if (iUnits <= 0 || isHuman() || getDomainType() != DOMAIN_LAND || !canFight() || isCargo())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pCapital = kOwner.AI_ww2KMTCapital();
+	if (pCapital == NULL)
+	{
+		return false;
+	}
+	if (atPlot(pCapital->plot()))
+	{
+		return AI_ww2StayInGarrison(iUnits);
+	}
+	int iShort = kOwner.AI_ww2KMTCapitalShort();
+	if (iShort <= 0 || !canMove() || bombardRate() > 0 || getDamage() * 100 >= maxHitPoints() * 40)
+	{
+		return false;
+	}
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() == getOwnerINLINE()
+		&& ww2LandUnits(plot(), getOwnerINLINE()) <= GC.getDefineINT("WW2_KMT_OTHER_CITY_UNITS"))
+	{
+		return false;
+	}
+	bool bUnderWay = (getGroup()->AI_getMissionAIType() == MISSIONAI_GROUP && getGroup()->AI_getMissionAIPlot() == pCapital->plot());
+	int iComing = 0;
+	int iNear = 0;
+	int iLoop;
+	for (CvSelectionGroup* pLoopGroup = kOwner.firstSelectionGroup(&iLoop); pLoopGroup != NULL; pLoopGroup = kOwner.nextSelectionGroup(&iLoop))
+	{
+		if (pLoopGroup != getGroup() && pLoopGroup->getNumUnits() > 0 && pLoopGroup->AI_getMissionAIType() == MISSIONAI_GROUP
+			&& pLoopGroup->AI_getMissionAIPlot() == pCapital->plot() && pLoopGroup->plot() != pCapital->plot())
+		{
+			iComing += pLoopGroup->getNumUnits();
+			if (stepDistance(pLoopGroup->getX(), pLoopGroup->getY(), pCapital->getX_INLINE(), pCapital->getY_INLINE()) <= 8)
+			{
+				iNear += pLoopGroup->getNumUnits();
+			}
+		}
+	}
+	if (iNear >= iShort || (!bUnderWay && iComing >= iShort * 2))
+	{
+		return false;
+	}
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	int iPathTurns = 0;
+	if (!generatePath(pCapital->plot(), 0, true, &iPathTurns) || iPathTurns > GC.getDefineINT("WW2_KMT_CAPITAL_MARCH_TURNS"))
+	{
+		return false;
+	}
+	if (!bUnderWay)
+	{
+		CvString szLine;
+		szLine.Format("turn %d: %S: %S (%d,%d) marches to the capital %S, %d turns, %d units missing there\n", GC.getGameINLINE().getGameTurn(),
+			kOwner.getCivilizationShortDescription(), getName().GetCString(), getX_INLINE(), getY_INLINE(), pCapital->getName().GetCString(), iPathTurns, iShort);
+		gDLL->logMsg("WW2_LandCampaign.log", szLine);
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pCapital->getX_INLINE(), pCapital->getY_INLINE(), 0, false, false, MISSIONAI_GROUP, pCapital->plot());
 	return true;
 }
 
@@ -1420,6 +1507,10 @@ CvCity* CvPlayerAI::AI_ww2HoldCity(const CvUnit* pFlyer) const
 	if (pThreatened != NULL)
 	{
 		return pThreatened;
+	}
+	if (AI_ww2KMTCapitalShort() > 0 && !AI_ww2KMTCapital()->isAirliftTargeted()) // build 36
+	{
+		return AI_ww2KMTCapital();
 	}
 	CvCity* pFortress = AI_ww2HomeFortress();
 	if (pFortress != NULL && !pFortress->isAirliftTargeted() && ww2LandUnits(pFortress->plot(), getID()) < GC.getDefineINT("WW2_AI_HOME_FORTRESS_UNITS"))

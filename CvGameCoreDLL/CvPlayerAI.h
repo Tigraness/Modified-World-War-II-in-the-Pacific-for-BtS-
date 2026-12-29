@@ -190,6 +190,7 @@ public:
 	bool AI_ww2FliesToFirstTarget(const CvUnit* pUnit) const;	// build 35: this one is flown there, no ship takes it
 	CvCity* AI_ww2HomeFortress() const;	// build 36: SYDNEY, while an AI enemy of Japan holds it (NULL: not this nation)
 	CvCity* AI_ww2KMTCapital() const;	// build 36: Nationalist China's capital while she is at war (NULL: not this nation)
+	int AI_ww2KMTCapitalShort() const;	// build 36: land units still missing from its garrison
 	CvCity* AI_ww2ThreatenedCity() const;	// build 36: its victory city with an enemy landing fleet nearby that gets the next airlift
 	CvCity* AI_ww2HoldCity(const CvUnit* pFlyer = NULL) const;	// build 31: the victory city it just captured, which gets all its airlifts (NULL: none)
 	CvCity* AI_ww2MagicMidway() const;	// build 31: Midway, while the AI US reinforces it after an early Magic event (NULL: no)

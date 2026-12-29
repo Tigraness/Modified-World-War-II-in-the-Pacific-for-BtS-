@@ -895,6 +895,13 @@ void CvCityAI::AI_chooseProduction()
 	{
 		return;
 	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): Nationalist China's capital trains its own defenders while it is short of them
+	if (!isHuman() && kPlayer.AI_ww2KMTCapitalShort() > 0 && kPlayer.AI_ww2KMTCapital() == this
+		&& (AI_chooseUnit(UNITAI_CITY_DEFENSE) || AI_chooseUnit(UNITAI_COUNTER) || AI_chooseUnit(UNITAI_ATTACK)))
+	{
+		return;
+	}
 	
 	CvArea* pArea = area();
 	pWaterArea = waterArea();
