@@ -1102,19 +1102,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_LEND_LEASE_USSR_1</Tag>
-		<English>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</English>
-		<French>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</French>
-		<German>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</German>
-		<Italian>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</Italian>
-		<Spanish>[TAB]The Soviet Union asks for more Lend-Lease. Bombers can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</Spanish>
+		<English>[TAB]The Soviet Union asks for more Lend-Lease. Planes can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</English>
+		<French>[TAB]The Soviet Union asks for more Lend-Lease. Planes can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</French>
+		<German>[TAB]The Soviet Union asks for more Lend-Lease. Planes can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</German>
+		<Italian>[TAB]The Soviet Union asks for more Lend-Lease. Planes can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</Italian>
+		<Spanish>[TAB]The Soviet Union asks for more Lend-Lease. Planes can be flown in over Alaska and Siberia; tanks and trucks can sail to Vladivostok under the Soviet flag. Whatever we send comes out of our own forces and is handed over in the Soviet capital. Moscow will remember the answer.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_1</Tag>
-		<English>Send one of our bombers.</English>
-		<French>Send one of our bombers.</French>
-		<German>Send one of our bombers.</German>
-		<Italian>Send one of our bombers.</Italian>
-		<Spanish>Send one of our bombers.</Spanish>
+		<English>Send one of our land-based planes.</English>
+		<French>Send one of our land-based planes.</French>
+		<German>Send one of our land-based planes.</German>
+		<Italian>Send one of our land-based planes.</Italian>
+		<Spanish>Send one of our land-based planes.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LEND_LEASE_USSR_3</Tag>

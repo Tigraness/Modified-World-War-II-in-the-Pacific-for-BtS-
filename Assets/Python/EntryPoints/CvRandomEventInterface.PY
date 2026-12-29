@@ -8618,7 +8618,7 @@ def getHelpConvoySunk(argsList):
 # Lend-Lease costs America a real unit, not gold. When China (player 3) or the USSR (player 5) asks, America's
 # player has three answers:
 #   China: send an artillery unit, send a fighter, or refuse.
-#   USSR:  send a bomber (B-25 or Liberator class), send a land unit with 2 moves (tanks, motorized infantry,
+#   USSR:  send a land-based plane (any fighter or bomber but the B-29), send a land unit with 2 moves (tanks, motorized infantry,
 #          mobile artillery, cavalry), or refuse.
 # The unit sent is one of America's own: first one standing on the North American landmass (continental USA,
 # with Alaska) on an American plot, else one anywhere on the map. The least experienced one goes. It is moved
@@ -8635,6 +8635,9 @@ def getHelpConvoySunk(argsList):
 # during wartime!" memory (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at
 # WW2_LEND_LEASE_MEMORY_MAX. When it comes: ww2LendLeaseSchedule (iWeight of both triggers in
 # CIV4EventTriggerInfos.xml is 0, so the random draw never picks them).
+# Build 36 (Tigran, 29 Dec 2026: "All lend lease requests after the Japanese defeat must be refused by AI (but keep them coming,
+# this will worsen relations)"): once Japan is defeated a computer America always refuses, it is asked even when it has nothing to
+# send or no trade connection, and refusals count up to WW2_LEND_LEASE_REFUSED_MAX_POSTWAR. A human America still chooses.
 
 WW2_LEND_LEASE_MEMORY_MAX = 3
 WW2_LEND_LEASE_PER_YEAR = 3	# spread evenly: one in every 4 months (must divide 24)
@@ -8645,7 +8648,7 @@ WW2_LEND_LEASE_USA_PLOT = (158, 80)	# San Francisco: its landmass is continental
 WW2_LEND_LEASE_TAG = "<WW2_LL "
 WW2_LEND_LEASE_CHINA_ARTILLERY = ("UNITCLASS_ARTILLERY", "UNITCLASS_MOBILE_ARTILLERY")
 WW2_LEND_LEASE_CHINA_FIGHTERS = ("UNITCLASS_EARLY_FIGHTER", "UNITCLASS_FIGHTER", "UNITCLASS_FIGHTER_2", "UNITCLASS_FIGHTER_3")
-WW2_LEND_LEASE_USSR_BOMBERS = ("UNITCLASS_LIGHT_BOMBER", "UNITCLASS_BOMBER")	# never the B-29 (atomic) or the Doolittle B-25
+WW2_LEND_LEASE_REFUSED_MAX_POSTWAR = 10	# build 36: refusals after Japan's defeat go on hurting relations past the 3
 
 # The AI's random answer, rolled when the trigger is set up: {receiver: (triggered data id, answer)}.
 # Answers: 0 = refuse, 1 = first give option, 2 = second give option.
@@ -8659,7 +8662,10 @@ def ww2LendLeaseMemory(iReceiver, iGiver, bHelped):
 		eMemory = MemoryTypes.MEMORY_GIVE_HELP
 	else:
 		eMemory = MemoryTypes.MEMORY_REFUSED_HELP
-	if pReceiver.AI_getMemoryCount(iGiver, eMemory) < WW2_LEND_LEASE_MEMORY_MAX:
+	iMax = WW2_LEND_LEASE_MEMORY_MAX
+	if not bHelped and WW2Surrender.hasSurrendered():
+		iMax = WW2_LEND_LEASE_REFUSED_MAX_POSTWAR
+	if pReceiver.AI_getMemoryCount(iGiver, eMemory) < iMax:
 		pReceiver.AI_changeMemoryCount(iGiver, eMemory, 1)
 	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: player %d %s player %d" % (gc.getGame().getGameTurn(), iGiver, ("helped", "refused")[not bHelped], iReceiver))
 
@@ -8696,7 +8702,10 @@ def ww2LendLeaseIsKind(pUnit, iReceiver, iOption):
 			return szClass in WW2_LEND_LEASE_CHINA_ARTILLERY
 		return szClass in WW2_LEND_LEASE_CHINA_FIGHTERS
 	if iOption == 1:
-		return szClass in WW2_LEND_LEASE_USSR_BOMBERS
+		# build 36 (Tigran: "change Bombers to any land based plane in regular game, except for B-29s. Fighters too"): until then only
+		# the B-25 and Liberator classes, so an America that had built none found the option greyed out
+		return (kInfo.getDomainType() == DomainTypes.DOMAIN_AIR and kInfo.getUnitCombatType() != -1 and kInfo.getNukeRange() < 0
+			and kInfo.getSpecialUnitType() != gc.getInfoTypeForString("SPECIALUNIT_CV_FIGHTER") and szClass != "UNITCLASS_HEAVY_BOMBER")
 	return kInfo.getDomainType() == DomainTypes.DOMAIN_LAND and kInfo.getMoves() == 2 and kInfo.getCombat() > 0 and kInfo.getUnitCombatType() != -1
 
 def ww2LendLeaseFindUnit(iReceiver, iOption):
@@ -8725,9 +8734,12 @@ def ww2LendLeaseCanTrigger(kTriggeredData, iReceiver):
 	pReceiver = gc.getPlayer(iReceiver)
 	if not pReceiver.isAlive() or pReceiver.getCapitalCity().isNone():
 		return False
-	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).canTradeNetworkWith(iReceiver):
-		return False
 	if ww2LendLeaseRequestsThisYear(iReceiver) >= WW2_LEND_LEASE_PER_YEAR:
+		return False
+	if WW2Surrender.hasSurrendered() and not gc.getPlayer(WW2_LEND_LEASE_GIVER).isHuman():
+		g_dWW2LendLeaseChoice[iReceiver] = (kTriggeredData.iId, 0)	# build 36: always asked, always refused
+		return True
+	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).canTradeNetworkWith(iReceiver):
 		return False
 	lOptions = [0]
 	for iOption in (1, 2):
@@ -8794,7 +8806,7 @@ def applyLendLeaseChinaFighter(argsList):
 def applyLendLeaseChinaRefused(argsList):
 	ww2LendLeaseRefuse(argsList[1], 3)
 
-# Soviet Union (player 5): EVENT_LEND_LEASE_USSR_1 bomber, _3 land unit with 2 moves, _2 refuse
+# Soviet Union (player 5): EVENT_LEND_LEASE_USSR_1 land-based plane, _3 land unit with 2 moves, _2 refuse
 def canTriggerLendLeaseUSSR(argsList):
 	return ww2LendLeaseCanTrigger(argsList[0], 5)
 
