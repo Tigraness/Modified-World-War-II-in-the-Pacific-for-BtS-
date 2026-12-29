@@ -1230,6 +1230,83 @@ CvCity* CvPlayer::initCity(int iX, int iY, bool bBumpUnits, bool bUpdatePlotGrou
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "whenever peaceful handover of city happens anytime during the
+// game -- giftor's culture becomes giftee's culture"). Called for every city given in peace: trades, gifts, liberations and the
+// scripted handovers, never for a conquest. The giver's culture in the city and on its land (the city radius, or as far as its
+// borders reached if that is wider) is added to the receiver's and becomes 0. A tile that lies nearer to another city the giver
+// keeps stays the giver's, so that city doesn't lose its own land. Other nations' culture is not touched.
+void CvPlayer::ww2InheritCulture(CvCity* pCity, PlayerTypes eGiver, int iOldRange)
+{
+	if (pCity == NULL || eGiver == NO_PLAYER || eGiver == getID())
+	{
+		return;
+	}
+	int iX = pCity->getX_INLINE();
+	int iY = pCity->getY_INLINE();
+	int iRange = std::max(iOldRange, (int)CITY_PLOTS_RADIUS);
+	int iTiles = 0;
+	int iKept = 0;
+	std::vector<CvPlot*> apChanged;
+
+	int iCityCulture = pCity->getCultureTimes100(eGiver);
+	pCity->setCultureTimes100(getID(), pCity->getCultureTimes100(getID()) + iCityCulture, false, false);
+	pCity->setCultureTimes100(eGiver, 0, false, false);
+
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			int iDistance = pCity->cultureDistance(iDX, iDY);
+			if (iDistance > iRange)
+			{
+				continue;
+			}
+			CvPlot* pPlot = plotXY(iX, iY, iDX, iDY);
+			if (pPlot == NULL)
+			{
+				continue;
+			}
+			bool bCenter = (iDX == 0 && iDY == 0);
+			int iCulture = pPlot->getCulture(eGiver);
+			if (!bCenter)
+			{
+				if (pPlot->isCity() || (iCulture <= 0 && pPlot->getOwnerINLINE() != eGiver))
+				{
+					continue;
+				}
+				bool bKeep = false;
+				int iLoop;
+				for (CvCity* pOther = GET_PLAYER(eGiver).firstCity(&iLoop); pOther != NULL && !bKeep; pOther = GET_PLAYER(eGiver).nextCity(&iLoop))
+				{
+					int iOther = plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pOther->getX_INLINE(), pOther->getY_INLINE());
+					bKeep = (iOther < iDistance && iOther <= std::max((int)pOther->getCultureLevel(), (int)CITY_PLOTS_RADIUS));
+				}
+				if (bKeep)
+				{
+					iKept++;
+					continue;
+				}
+			}
+			pPlot->setCulture(getID(), pPlot->getCulture(getID()) + iCulture + 1, false, false);
+			pPlot->setCulture(eGiver, 0, false, false);
+			apChanged.push_back(pPlot);
+			iTiles++;
+		}
+	}
+
+	pCity->updateCultureLevel(false);
+	for (std::vector<CvPlot*>::iterator it = apChanged.begin(); it != apChanged.end(); ++it)
+	{
+		(*it)->updateCulture(true, false);
+	}
+
+	CvString szLine;
+	szLine.Format("turn %d culture of %S: %d from player %d to player %d, %d tiles, %d tiles stay with a nearer city of the giver\n",
+		GC.getGameINLINE().getGameTurn(), CvWString(pCity->getName()).GetCString(), iCityCulture / 100, (int)eGiver, (int)getID(), iTiles, iKept);
+	gDLL->logMsg("WW2_Captures.log", szLine);
+}
+
+
 void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool bUpdatePlotGroups)
 {
 	CLLNode<IDInfo>* pUnitNode;
@@ -1442,6 +1519,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	szName = pOldCity->getNameKey();
 	iDamage = pOldCity->getDefenseDamage();
 	int iOldCityId = pOldCity->getID();
+	int iWW2OldRange = (int)pOldCity->getCultureLevel(); // build 36, for ww2InheritCulture
 
 	for (iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
 	{
@@ -1522,21 +1600,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	pOldCity->kill(false);
 
-	if (bTrade)
-	{
-		for (iDX = -1; iDX <= 1; iDX++)
-		{
-			for (iDY = -1; iDY <= 1; iDY++)
-			{
-				pLoopPlot	= plotXY(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);
-
-				if (pLoopPlot != NULL)
-				{
-					pLoopPlot->setCulture(eOldOwner, 0, false, false);
-				}
-			}
-		}
-	}
+	// build 36: the original game wiped the giver's culture on the nine nearest tiles here; now the receiver inherits it (ww2InheritCulture)
 
 	pNewCity = initCity(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), !bConquest, false);
 
@@ -1555,6 +1619,11 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	{
 		pNewCity->setEverOwned(((PlayerTypes)iI), abEverOwned[iI]);
 		pNewCity->setCultureTimes100(((PlayerTypes)iI), aiCulture[iI], false, false);
+	}
+
+	if (!bConquest)
+	{
+		ww2InheritCulture(pNewCity, eOldOwner, iWW2OldRange);
 	}
 
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)

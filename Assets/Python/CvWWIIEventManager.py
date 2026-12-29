@@ -1214,16 +1214,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				continue
 			pIndia.acquireCity(pCity, False, True)
 			bAny = True
-			pNew = pPlot.getPlotCity()
-			if pNew.isNone():
-				continue
-			for i in range(21):
-				pLand = pNew.getCityIndexPlot(i)
-				if pLand is None or pLand.isNone() or pLand.isCity() or pLand.getOwner() != iOld:
-					continue
-				iCulture = pLand.getCulture(iOld)
-				pLand.setCulture(iIndia, pLand.getCulture(iIndia) + iCulture + 1, False)
-				pLand.setCulture(iOld, 0, True)
+			# build 36: the DLL hands over the old holder's culture and land with the city (CvPlayer::ww2InheritCulture)
 		if not bAny:
 			return
 

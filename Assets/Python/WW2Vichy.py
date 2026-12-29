@@ -576,17 +576,7 @@ def returnIslands():
 		if not pCityPlot.isCity() or pCityPlot.getOwner() != VICHY:
 			continue
 		pCity = pCityPlot.getPlotCity()
-		# the old holder's culture becomes French, in the city and on its land: no revolts, and the land follows the city
-		pCity.setCulture(VICHY, pCity.getCulture(VICHY) + pCity.getCulture(iOld), False)
-		pCity.setCulture(iOld, 0, False)
-		for i in range(21):
-			pLand = pCity.getCityIndexPlot(i)
-			if pLand is None or pLand.isNone() or pLand.getOwner() not in (iOld, VICHY):
-				continue
-			if pLand.isCity() and (pLand.getX(), pLand.getY()) != tCity:
-				continue
-			pLand.setCulture(VICHY, pLand.getCulture(VICHY) + pLand.getCulture(iOld) + 1, False)
-			pLand.setCulture(iOld, 0, True)
+		# the old holder's culture becomes French with the city (CvPlayer::ww2InheritCulture): no revolts, and the land follows the city
 		WW2CityClaims.ww2CityClaims(pCityPlot, VICHY, "French islands returned")
 		lNames.append(pCity.getName())
 	return lNames

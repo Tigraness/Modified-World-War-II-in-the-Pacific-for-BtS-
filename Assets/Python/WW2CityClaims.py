@@ -68,16 +68,7 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay):
 		CvUtil.pyPrint("WW2 turn %d: %s: %s (%d,%d) could not go to player %d" % (iTurn, szWhy, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew))
 		return False
 	pCity = pPlot.getPlotCity()
-	pCity.setCulture(iNew, pCity.getCulture(iNew) + pCity.getCulture(iOld) + 1, False)
-	pCity.setCulture(iOld, 0, False)
-	for i in range(21):
-		pLand = pCity.getCityIndexPlot(i)
-		if pLand is None or pLand.isNone() or pLand.getOwner() not in (iOld, iNew):
-			continue
-		if pLand.isCity() and (pLand.getX() != pPlot.getX() or pLand.getY() != pPlot.getY()):
-			continue
-		pLand.setCulture(iNew, pLand.getCulture(iNew) + pLand.getCulture(iOld) + 1, False)
-		pLand.setCulture(iOld, 0, True)
+	# the DLL hands over the old holder's culture and land with the city (CvPlayer::ww2InheritCulture)
 	ww2CityClaims(pPlot, iNew, szWhy)
 	iMoved = 0
 	for pUnit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
