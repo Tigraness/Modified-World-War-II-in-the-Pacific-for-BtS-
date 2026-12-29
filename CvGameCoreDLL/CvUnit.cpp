@@ -1542,6 +1542,18 @@ void CvUnit::doTurn()
 		setDamage(getDamage(), NO_PLAYER);
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "why not a single American plane has free firebombing?"): an
+	// American B-29 that starts its turn in a city of its own team with a Laboratory gets Firebombing, wherever it was made or
+	// upgraded. Cost: one compare for a unit that is not a plane, a city and a building lookup for a plane.
+	if (getDomainType() == DOMAIN_AIR)
+	{
+		const CvCity* pWW2LabCity = plot()->getPlotCity();
+		if (pWW2LabCity != NULL && pWW2LabCity->getTeam() == getTeam())
+		{
+			pWW2LabCity->grantWW2LaboratoryPromotions(this, false);
+		}
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 32): radiation. Every unit with strength in a city with fallout, planes and
 	// ships in port included and of any nation, loses WW2_RADIATION_DAMAGE percent of full health each turn and can die
 	// of it. It does not heal there (healRate). Unarmed workers have no health to lose and can clear the fallout.

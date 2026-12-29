@@ -11651,6 +11651,12 @@ void CvPlayerAI::AI_doCivics()
 		return;
 	}
 
+	// build 36 (Tigran, 29 Dec 2026: "apply real life civics"): a computer Japan keeps its postwar civics after its defeat
+	if (AI_ww2IsJapanAI() && isWW2JapanDefeated())
+	{
+		return;
+	}
+
 	if (AI_getCivicTimer() > 0)
 	{
 		AI_changeCivicTimer(-1);

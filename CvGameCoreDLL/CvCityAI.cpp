@@ -2067,6 +2067,30 @@ void CvCityAI::AI_chooseProduction()
 					bHeavyTrain ? 1 : 0, iUnitCostPercentage, iInvasionUnitCostPercentage, iMaxUnitSpending, bFinancialTrouble ? 1 : 0);
 				gDLL->logMsg("WW2_Production.log", szHeavy);
 			}
+			// build 36 (Tigran, 29 Dec 2026: "why not a single American plane has free firebombing?"): the B-29s were made in MANILA,
+			// which has no Laboratory. Before a city trains a bomber that can take Firebombing it builds its Laboratory, if it can
+			// and that takes no more than WW2_AI_US_LAB_TURNS turns. Once per city: with the building there the test is false.
+			if (bHeavyTrain)
+			{
+				static int s_iLab = -2;
+				static int s_iFirebombing = -2;
+				if (s_iLab == -2)
+				{
+					s_iLab = GC.getInfoTypeForString("BUILDING_LABORATORY", true);
+					s_iFirebombing = GC.getInfoTypeForString("PROMOTION_FIREBOMBING", true);
+				}
+				if (s_iLab >= 0 && s_iFirebombing >= 0 && getNumBuilding((BuildingTypes)s_iLab) == 0
+					&& isWW2NationalPromotionValid((PromotionTypes)s_iFirebombing, eHeavyBest)
+					&& canConstruct((BuildingTypes)s_iLab)
+					&& getProductionTurnsLeft((BuildingTypes)s_iLab, 0) <= GC.getDefineINT("WW2_AI_US_LAB_TURNS"))
+				{
+					CvString szLab;
+					szLab.Format("turn %d player %d city %S builds a Laboratory before its B-29s\n", GC.getGameINLINE().getGameTurn(), getOwnerINLINE(), getName().GetCString());
+					gDLL->logMsg("WW2_Production.log", szLab);
+					pushOrder(ORDER_CONSTRUCT, s_iLab, -1, false, false, false);
+					return;
+				}
+			}
 			if (bHeavyTrain && AI_chooseUnit(eHeavyBest, UNITAI_ATTACK_AIR))
 			{
 				return;

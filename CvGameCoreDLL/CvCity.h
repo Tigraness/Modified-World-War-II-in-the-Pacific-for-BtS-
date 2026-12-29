@@ -83,6 +83,7 @@ public:
 
 	bool canContinueProduction(OrderData order);														// Exposed to Python
 	int getProductionExperience(UnitTypes eUnit = NO_UNIT);									// Exposed to Python
+	void grantWW2LaboratoryPromotions(CvUnit* pUnit, bool bMadeHere) const;	// WWII in the Pacific+ (build 36)
 	void addProductionExperience(CvUnit* pUnit, bool bConscript = false);		// Exposed to Python
 
 	UnitTypes getProductionUnit() const;																// Exposed to Python

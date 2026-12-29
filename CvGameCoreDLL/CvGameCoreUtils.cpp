@@ -1301,6 +1301,11 @@ bool isWW2MacArthurTokyoHolder(const CvCity* pTokyo)
 	return ((int)GET_PLAYER(pTokyo->getOwnerINLINE()).getCivilizationType() != s_iSoviets && !atWar(pTokyo->getTeam(), GET_PLAYER(eUS).getTeam()));
 }
 
+bool isWW2JapanDefeated()
+{
+	return (getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") >= 0);
+}
+
 // after the surrender Tokyo is still a Japanese city and, for a player who goes on with "one more turn", the nations are
 // still at war. He lives there among the Japanese units, like a spy does: neither side pushes the other out of the city.
 bool isWW2MacArthurOccupier(const CvUnit* pUnit)

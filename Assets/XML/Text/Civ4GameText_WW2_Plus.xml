@@ -139,11 +139,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WW2_FIREBOMBING_HELP</Tag>
-		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</English>
-		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</French>
-		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</German>
-		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Italian>
-		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1</Spanish>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1[NEWLINE][ICON_BULLET]Free for a B-29 made in, or starting its turn in, a city of its team with a Laboratory</English>
+		<French>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1[NEWLINE][ICON_BULLET]Free for a B-29 made in, or starting its turn in, a city of its team with a Laboratory</French>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1[NEWLINE][ICON_BULLET]Free for a B-29 made in, or starting its turn in, a city of its team with a Laboratory</German>
+		<Italian>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1[NEWLINE][ICON_BULLET]Free for a B-29 made in, or starting its turn in, a city of its team with a Laboratory</Italian>
+		<Spanish>[ICON_BULLET][COLOR_NEGATIVE_TEXT]America only, B-29 Superfortress.[COLOR_REVERT][NEWLINE][ICON_BULLET]+20% chance of civilian losses when bombing cities[NEWLINE][ICON_BULLET]Civilian losses cost 2 population instead of 1[NEWLINE][ICON_BULLET]Free for a B-29 made in, or starting its turn in, a city of its team with a Laboratory</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_TARPON_PEDIA</Tag>

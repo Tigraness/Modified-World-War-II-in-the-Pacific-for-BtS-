@@ -937,6 +937,10 @@
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<Define>
+		<DefineName>WW2_AI_US_LAB_TURNS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
 		<DefineName>WW2_AI_US_HEAVY_BOMBERS</DefineName>
 		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
