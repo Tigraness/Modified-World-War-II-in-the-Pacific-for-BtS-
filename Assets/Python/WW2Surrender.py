@@ -40,6 +40,7 @@ TAG_SOVIETS = "<WW2_SOVIETS_TOOK_CITY=" # the turn the USSR first conquered a ci
 
 TAG_POSTWAR = "<WW2_JAPAN_POSTWAR=" # build 36: the turn the defeated Japan got Neutral Tech and its postwar civics
 TAG_RELATIONS = "<WW2_JAPAN_RELATIONS=" # build 36: the turn the grudges of the war between Japan and the others ended
+TAG_PEACE_CIVICS = "<WW2_PEACE_CIVICS=" # build 36: the turn the other nations got their peacetime civics
 TAG_CHINA_TECHS = "<WW2_CHINA_TECHS=" # build 36: the turn the two Chinas got their allies' techs
 TAG_CALCUTTA = "<WW2_CALCUTTA_INDIA=" # build 36: the turn CALCUTTA went to India
 CALCUTTA = (17, 63)
@@ -52,6 +53,17 @@ PRC = 7
 # Japan after 1945: the 1947 constitution (Democracy; Article 25, public welfare; Article 9, no war), an ordinary army instead of
 # the drafted one, and the rebuilding of its industry
 POSTWAR_CIVICS = ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BUREAUCRACY", "CIVIC_SLAVERY", "CIVIC_MERCANTILISM", "CIVIC_PAGANISM")
+# the other nations' civics of 1946 (Tigran, 29 Dec 2026: "Adjust peace time civics for everyone except Chinas"): nobody stays in
+# Mobilization. (player, side techs the civics need, civics)
+PEACE_CIVICS = (
+	(1, (), ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BUREAUCRACY", "CIVIC_SERFDOM", "CIVIC_DECENTRALIZATION", "CIVIC_ORGANIZED_RELIGION")), # America: the consumer boom, the Truman Doctrine
+	(2, ("TECH_NEUTRAL", ), ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BUREAUCRACY", "CIVIC_SLAVERY", "CIVIC_MERCANTILISM", "CIVIC_ORGANIZED_RELIGION")), # Commonwealth: Attlee's welfare state, export drive
+	(4, ("TECH_NEUTRAL", ), ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BARBARISM", "CIVIC_SLAVERY", "CIVIC_MERCANTILISM", "CIVIC_ORGANIZED_RELIGION")), # Netherlands: conscripts sent to Java, reconstruction
+	(5, ("TECH_NEUTRAL", ), ("CIVIC_HEREDITARY_RULE", "CIVIC_BUREAUCRACY", "CIVIC_TRIBALISM", "CIVIC_MERCANTILISM", "CIVIC_ORGANIZED_RELIGION")), # USSR: Stalin, the fourth Five-Year Plan
+	(6, ("TECH_ALLIED", "TECH_NEUTRAL"), ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BUREAUCRACY", "CIVIC_SLAVERY", "CIVIC_MERCANTILISM", "CIVIC_PAGANISM")), # India: Nehru's planning and non-alignment
+	(8, ("TECH_ALLIED", "TECH_NEUTRAL"), ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BUREAUCRACY", "CIVIC_SERFDOM", "CIVIC_DECENTRALIZATION", "CIVIC_PAGANISM")), # Thailand: the constitution of May 1946, rice trade
+	(9, ("TECH_ALLIED", "TECH_NEUTRAL"), ("CIVIC_UNIVERSAL_SUFFRAGE", "CIVIC_BARBARISM", "CIVIC_SLAVERY", "CIVIC_MERCANTILISM", "CIVIC_ORGANIZED_RELIGION")), # France: Social Security, the Monnet Plan, Indochina
+)
 
 lBombUnits = None # unit types of UNITCLASS_ATOMIC, filled once
 
@@ -487,6 +499,7 @@ def endWar(szHow):
 		postwarJapan()
 		macArthurJapan()
 		forgetWar()
+	peaceCivics()
 	shareChinaTechs()
 	szShip = sendShip()
 
@@ -526,6 +539,33 @@ def macArthurJapan():
 	pJapan.ww2ChangeLeader(iNew, u"")
 	tellAll(localText.getText("TXT_KEY_WW2_MACARTHUR_LEADS_JAPAN", ()), "AS2D_POSITIVE_DINK")
 	CvUtil.pyPrint("WW2 turn %d: MacArthur is the leader of Japan" % gc.getGame().getGameTurn())
+
+def peaceCivics():
+	'''Build 36: once, the peacetime civics of every nation but Japan (postwarJapan) and the two Chinas, at once and without
+	anarchy. A person can change them later; computer nations keep them (CvPlayerAI::AI_doCivics).'''
+	if getTag(TAG_PEACE_CIVICS) >= 0:
+		return
+	setTag(TAG_PEACE_CIVICS, gc.getGame().getGameTurn())
+	lNews = []
+	for (iPlayer, lTechs, lCivics) in PEACE_CIVICS:
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive():
+			continue
+		for szTech in lTechs:
+			gc.getTeam(pPlayer.getTeam()).setHasTech(gc.getInfoTypeForString(szTech), True, iPlayer, False, False)
+		iNew = 0
+		for szCivic in lCivics:
+			iCivic = gc.getInfoTypeForString(szCivic)
+			if iCivic < 0 or not pPlayer.canDoCivics(iCivic):
+				lNews.append("player %d cannot adopt %s" % (iPlayer, szCivic))
+				continue
+			iOption = gc.getCivicInfo(iCivic).getCivicOptionType()
+			if pPlayer.getCivics(iOption) != iCivic:
+				pPlayer.setCivics(iOption, iCivic)
+				iNew += 1
+		lNews.append("player %d: %d new" % (iPlayer, iNew))
+	tellAll(localText.getText("TXT_KEY_WW2_PEACE_CIVICS", ()), "AS2D_POSITIVE_DINK")
+	CvUtil.pyPrint("WW2 turn %d: peacetime civics: %s" % (gc.getGame().getGameTurn(), "; ".join(lNews)))
 
 def forgetWar():
 	'''Build 36 (Tigran, 29 Dec 2026: "Adjust relations between MacArthur and the rest, including worst enemies. He doe snot need
@@ -647,6 +687,7 @@ def repairOldGame():
 	postwarJapan()
 	macArthurJapan()
 	forgetWar()
+	peaceCivics()
 	shareChinaTechs()
 	returnCalcutta()
 	returnThailand()

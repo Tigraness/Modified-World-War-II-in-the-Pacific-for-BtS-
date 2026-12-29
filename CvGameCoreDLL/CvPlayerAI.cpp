@@ -11661,9 +11661,15 @@ void CvPlayerAI::AI_doCivics()
 	}
 
 	// build 36 (Tigran, 29 Dec 2026: "apply real life civics"): a computer Japan keeps its postwar civics after its defeat
-	if (AI_ww2IsJapanAI() && isWW2JapanDefeated())
+	// and so does every other computer nation (WW2Surrender.peaceCivics) but the two Chinas, whose war goes on
+	if (isWW2JapanDefeated())
 	{
-		return;
+		static int s_iKMTCiv = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+		static int s_iPRCCiv = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+		if (getCivilizationType() != s_iKMTCiv && getCivilizationType() != s_iPRCCiv)
+		{
+			return;
+		}
 	}
 
 	if (AI_getCivicTimer() > 0)
