@@ -25094,6 +25094,7 @@ BeginPlot
 		CityName=Padang
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_AQUEDUCT
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -27233,6 +27234,7 @@ BeginPlot
 		CityName=Kuala Lumpur
 		CityPopulation=7
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_LIGHTHOUSE
 		BuildingType=BUILDING_HARBOR
@@ -38363,6 +38365,7 @@ BeginPlot
 		CityName=Sibu
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_LIGHTHOUSE
 		BuildingType=BUILDING_HARBOR
@@ -42913,6 +42916,7 @@ BeginPlot
 		CityName=Kudat
 		CityPopulation=5
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_LIGHTHOUSE
@@ -46935,6 +46939,7 @@ BeginPlot
 		CityName=Aparri
 		CityPopulation=3
 		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
 		BuildingType=BUILDING_GRANARY
 		BuildingType=BUILDING_HOSPITAL
 		BuildingType=BUILDING_HARBOR
