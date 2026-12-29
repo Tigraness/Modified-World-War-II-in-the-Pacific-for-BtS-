@@ -7444,6 +7444,12 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 
 int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 {
+	// WWII in the Pacific+ (Tigranes, build 36): under Communism corporations are closed, so they need no resources. Without
+	// this Stalin asked the triple corporate price for resources that only closed branches in captured cities use
+	if (isNoCorporations())
+	{
+		return 0;
+	}
 
 	int iValue = 0;
 	int iCityCount = getNumCities();
