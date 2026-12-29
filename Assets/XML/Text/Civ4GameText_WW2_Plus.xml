@@ -307,19 +307,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_UNITS_INTERNED</Tag>
-		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</English>
-		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</French>
-		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</German>
-		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned (%d3 units).[COLOR_REVERT]</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_WW2_UNITS_INTERNED_DESTROYED</Tag>
-		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</English>
-		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</French>
-		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</German>
-		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and destroyed (%d3 units).[COLOR_REVERT]</Spanish>
+		<English>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and disbanded (%d3 units).[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and disbanded (%d3 units).[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and disbanded (%d3 units).[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and disbanded (%d3 units).[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]%s1's units ended up in neutral %s2's territory and have been interned and disbanded (%d3 units).[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW2_FUKKAKU_GARRISON_PEDIA</Tag>

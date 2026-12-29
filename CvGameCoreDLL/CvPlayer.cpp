@@ -22290,8 +22290,8 @@ bool CvPlayer::hasSpaceshipArrived() const
 
 // WWII in the Pacific+ (Tigranes, build 12, PBEM house rule #2): internment. Runs at the end of this player's
 // turn (start of CvPlayer::doTurn). Every military unit of a nation at war that ends its turn on land or sea
-// owned by a neutral nation (at war with nobody) is interned: given to that nation if the computer plays it,
-// destroyed if a human does. All players read one line per neutral in the event log. One pass over the units.
+// owned by a neutral nation (at war with nobody) is interned: destroyed with its cargo (build 36; before, a computer
+// neutral was given it). All players read one line per neutral in the event log. One pass over the units.
 void CvPlayer::doWW2Internment()
 {
 	if (!isAlive() || isBarbarian() || GET_TEAM(getTeam()).getAtWarCount(true) == 0)
@@ -22338,7 +22338,7 @@ void CvPlayer::doWW2Internment()
 			continue;
 		}
 		PlayerTypes eNeutral = (PlayerTypes)iI;
-		CvWString szBuffer = gDLL->getText(GET_PLAYER(eNeutral).isHuman() ? "TXT_KEY_WW2_UNITS_INTERNED_DESTROYED" : "TXT_KEY_WW2_UNITS_INTERNED",
+		CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_UNITS_INTERNED",
 			getCivilizationShortDescriptionKey(), GET_PLAYER(eNeutral).getCivilizationShortDescriptionKey(), aiCount[iI]);
 		for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
 		{

@@ -18617,61 +18617,17 @@ bool CvUnit::isWW2Internable() const
 	return true;
 }
 
-// Hands the unit (and its cargo) to the neutral tile owner. A human neutral cannot receive units (no back-door
-// gifts between players; Lend-Lease covers aid), so the unit is destroyed instead. Never destroyed for limits:
-// the gift may exceed a national unit cap, and a unit with no valid place to stand moves to the nearest one.
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "simply disband interned units, dont let them join neutral
+// power's military"): an interned unit is destroyed with its cargo, whoever plays the neutral. Before, a computer neutral got
+// it: in the game of 28 Dec 2026 Stalin was given America's Iowa-class battleship New Jersey on turn 95.
 void CvUnit::ww2Intern(PlayerTypes eTo)
 {
-	if (GET_PLAYER(eTo).isHuman())
-	{
-		kill(true);
-		return;
-	}
-
-	std::vector<CvUnit*> aCargoUnits;
-	getCargoUnits(aCargoUnits);
-	for (uint i = 0; i < aCargoUnits.size(); ++i)
-	{
-		aCargoUnits[i]->ww2Intern(eTo);
-	}
-
-	CvUnit* pNewUnit = GET_PLAYER(eTo).initUnit(getUnitType(), getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
-	if (pNewUnit == NULL)
-	{
-		return;
-	}
-	pNewUnit->convert(this);
-
-	if (!pNewUnit->isCargo())
-	{
-		if (pNewUnit->getDomainType() == DOMAIN_AIR)
-		{
-			// a plane needs an airfield with room: the neutral's nearest city that has some
-			if (!pNewUnit->ww2AirSpaceFor(pNewUnit->plot(), eTo))
-			{
-				CvCity* pBest = NULL;
-				int iBestDist = MAX_INT;
-				int iLoop;
-				for (CvCity* pLoopCity = GET_PLAYER(eTo).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eTo).nextCity(&iLoop))
-				{
-					int iDist = plotDistance(pNewUnit->getX_INLINE(), pNewUnit->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
-					if (iDist < iBestDist && pNewUnit->ww2AirSpaceFor(pLoopCity->plot(), eTo))
-					{
-						iBestDist = iDist;
-						pBest = pLoopCity;
-					}
-				}
-				if (pBest != NULL)
-				{
-					pNewUnit->setXY(pBest->getX_INLINE(), pBest->getY_INLINE());
-				}
-			}
-		}
-		else if (!pNewUnit->plot()->isValidDomainForLocation(*pNewUnit))
-		{
-			pNewUnit->jumpToNearestValidPlot();
-		}
-	}
+	CvString szLine;
+	szLine.Format("Turn %d: %S's %S at (%d,%d) interned by neutral %S and disbanded, with %d aboard\n", GC.getGameINLINE().getGameTurn(),
+		GET_PLAYER(getOwnerINLINE()).getCivilizationShortDescription(), getName().GetCString(), getX_INLINE(), getY_INLINE(),
+		GET_PLAYER(eTo).getCivilizationShortDescription(), getCargo());
+	gDLL->logMsg("WW2_Interned.log", szLine);
+	kill(true);
 }
 
 // true when ePlayer's team has room for this plane in the city on pPlot (the mod's airfield limit: 2 planes in a
