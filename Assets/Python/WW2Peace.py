@@ -9,7 +9,8 @@
 ## China out, break Britain in Asia, beat the US fleet, then make the war too costly for Washington before American
 ## shipyards bury Japan. EVENTTRIGGER_AMERICA_SUES_FOR_PEACE is offered to America (player 1), once a game, at its turn,
 ## while every line of peaceChecks passes:
-##   turn 70 (Early December 1943, two years of war) or earlier; nobody has won; America has not refused before; Japan and its
+##   nobody has won (any turn since build 36; Tigran, 28 Dec 2026: "lets drop it. make it anytime. its also simpler rule";
+##   builds 34 and 35 stopped at turn 70, Early December 1943); America has not refused before; Japan and its
 ##   vassals own 17 or more of the 20 victory cities, whichever they are (build 36; Tigran, 28 Dec 2026: "Japan and vassals own
 ##   17 or more"). Builds 34 and 35 asked for 17 named cities, so America fought on without San Francisco, Sydney and Pearl
 ##   Harbor if two others held; America has 5 or
@@ -31,8 +32,8 @@
 ## AI odds as for Japan: the AI picks by a dice roll, 0-999 for peace against 0-99 for the coup (about 1 in 20 refuses).
 ## An autorun with -AmericaRefuses (americarefuses=1) closes the peace to the AI America.
 ##
-## Cost: until turn 70, at the start of America's turn, a script-data lookup, then the turn, 20 plots and the bomb lookups;
-## America's units are looped over only once everything else has passed. After turn 70 one integer compare. The city loop runs once, on
+## Cost: once a turn, at America's turn, a script-data lookup and 20 plots; the bomb lookups only when Japan and its vassals
+## own 17 or more, and America's units are looped over only once everything else has passed. The city loop runs once, on
 ## refusal. No loop can run on: every loop is over a fixed list of cities or units.
 
 from CvPythonExtensions import *
@@ -53,7 +54,6 @@ TAG_COUP_LEFT = "<WW2_US_COUP_LEFT=" # America's turn processings still to run i
 TAG_PEACE = "<WW2_US_SUED_FOR_PEACE=" # the turn America accepted
 TAG_MAC_LOST = "<WW2_MAC_LOST=" # the DLL's mark that MacArthur is dead (CvGameCoreUtils ww2MacArthurLost)
 
-PEACE_TURN = 70 # Early December 1943, two years after Pearl Harbor (T22); Tigran chose it on 26 Dec 2026 ("Turn 70"; was 60)
 PEACE_MIN_CITIES = 17 # victory cities Japan and its vassals must own together (WW2Surrender.japanVictoryCities)
 # Tigran, 26 Dec 2026: "Make mirror condition about American BB and fleet CV count": the surrender's own classes and limit
 PEACE_SHIP_CLASSES = WW2Surrender.SURRENDER_SHIP_CLASSES # fleet carriers and battleships
@@ -107,12 +107,8 @@ def bombBlocked():
 
 def peaceChecks(bStopAtFail):
 	'''[(condition, passed, detail)] for America Sues for Peace; with bStopAtFail it stops at the first failed condition
-	(the trigger's own use, every American turn until turn 70). America's units are looped over only at the end.'''
+	(the trigger's own use, every American turn). America's units are looped over only at the end.'''
 	lChecks = []
-	iTurn = gc.getGame().getGameTurn()
-	lChecks.append(("Turn %d or earlier" % PEACE_TURN, iTurn <= PEACE_TURN, "turn %d" % iTurn))
-	if bStopAtFail and not lChecks[-1][1]:
-		return lChecks
 	bOpen = gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON)
 	if bOpen:
 		szOpen = "still open"
@@ -309,8 +305,8 @@ def applyRefusal(iPlayer):
 ## The coup anarchy, kept exactly as Japan's (see WW2Surrender: begin and end of the player's turn processing)
 
 def logPeace(iTurn):
-	'Every 5 turns from turn 40 to turn 70: one log line with what still stands between Japan and America\'s peace offer'
-	if iTurn < 40 or iTurn > PEACE_TURN or iTurn % 5 != 0:
+	'Every 5 turns from turn 40 until the game is won or America refuses: one log line with what still stands between Japan and America\'s peace offer'
+	if iTurn < 40 or iTurn % 5 != 0 or isCaesar() or gc.getGame().getGameState() != int(GameStateTypes.GAMESTATE_ON):
 		return
 	lMissing = []
 	for (szName, bPass, szDetail) in peaceChecks(False):
