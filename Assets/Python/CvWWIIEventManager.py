@@ -1067,6 +1067,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 32: Vichy France breaks away from Japan and the Japanese attack it, on a random turn from 95 to 105
 		try:
 			WW2Vichy.beginTurn(iGameTurn)
+			WW2Vichy.trackFrenchShips(iGameTurn) # build 36: where Richelieu and Le Fantasque are, for the log
 		except:
 			import traceback
 			traceback.print_exc()
@@ -1833,6 +1834,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		except:
 			print "PY:WW2 Hilfskreuzer return failed"
 		WW2Yamamoto.killed(argsList[0], argsList[1]) # build 32: Yamamoto's flagship sunk
+		try:
+			WW2Vichy.shipKilled(argsList[0], argsList[1]) # build 36: who sank Richelieu
+		except:
+			print "PY:WW2 French ship report failed"
 
 	def onUnitMove(self, argsList):
 		'Build 35 easter egg (Tigran, 28 Dec 2026, "every game must have an easter egg"): the first unit to set foot on Nauru finds the Flying Pig, once a game.'

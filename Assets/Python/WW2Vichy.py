@@ -313,6 +313,37 @@ def joinFrenchShips():
 		if gc.getPlayer(iPlayer).isAlive():
 			CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_FR_RICHELIEU", (", ".join(lNames), )), "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), pNew.getX(), pNew.getY(), True, True)
 
+lastSeen = {} # name -> (owner, x, y) at the last report; for the log only, so it may be lost when a save is loaded
+
+def trackFrenchShips(iGameTurn):
+	'''Build 36 (Tigran, 29 Dec 2026: "Tag Richelieu and find out what is going on with her"): one line a turn in PythonDbg.log
+	for each French ship: owner, tile, damage and how many warships are with her, and one line when a ship is gone.
+	It only reads the game, so it cannot put a multiplayer game out of step.'''
+	dNow = {}
+	for iPlayer in (2, VICHY):
+		(pUnit, iter) = gc.getPlayer(iPlayer).firstUnit(False)
+		while pUnit:
+			if pUnit.getNameNoDesc() in FRENCH_SHIPS and not pUnit.isDead():
+				pPlot = pUnit.plot()
+				iWith = 0
+				for i in range(pPlot.getNumUnits()):
+					pOther = pPlot.getUnit(i)
+					if pOther.getID() != pUnit.getID() and pOther.getOwner() == iPlayer and pOther.getDomainType() == DomainTypes.DOMAIN_SEA and pOther.canFight():
+						iWith += 1
+				dNow[pUnit.getNameNoDesc()] = (iPlayer, pUnit.getX(), pUnit.getY())
+				CvUtil.pyPrint("WW2 French ships: turn %d %s, player %d, at (%d,%d), city %d, damage %d, warships with her %d" % (iGameTurn, pUnit.getNameNoDesc(), iPlayer, pUnit.getX(), pUnit.getY(), pPlot.isCity(), pUnit.getDamage(), iWith))
+			(pUnit, iter) = gc.getPlayer(iPlayer).nextUnit(iter, False)
+	for szName in lastSeen.keys():
+		if not dNow.has_key(szName):
+			CvUtil.pyPrint("WW2 French ships: turn %d %s is gone, last seen with player %d at (%d,%d)" % ((iGameTurn, szName) + lastSeen[szName]))
+	lastSeen.clear()
+	lastSeen.update(dNow)
+
+def shipKilled(pUnit, iKiller):
+	'From onUnitKilled: who sank a French ship, and where. The handover from Britain has no killer (-1).'
+	if iKiller >= 0 and pUnit.getOwner() in (2, VICHY) and pUnit.getNameNoDesc() in FRENCH_SHIPS:
+		CvUtil.pyPrint("WW2 French ships: turn %d %s of player %d sunk at (%d,%d) by player %d" % (gc.getGame().getGameTurn(), pUnit.getNameNoDesc(), pUnit.getOwner(), pUnit.getX(), pUnit.getY(), iKiller))
+
 def placeWallis():
 	'''Build 34 (Tigran, 26 Dec 2026): a French Fort on Wallis (108,30), held by a Garrison '41 with Garrison II and Medic I.
 	Only if the tile is still empty land.'''
