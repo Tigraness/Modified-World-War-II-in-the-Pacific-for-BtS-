@@ -40,7 +40,7 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 | BUILDING_AIRPORT, BUILDING_AIR_TRANSPORT | Airbase, Air Transport (the airlift wonder, 5 on the map) |
 | BUILDING_GREAT_PALACE | Forbidden Palace (marks a dominion or colony capital) |
 | BUILDING_PENTAGON | Makalapa |
-| BUILDING_JAIL | POW Barracks |
+| BUILDING_JAIL | Detention Barracks |
 | BUILDING_THEATRE, BUILDING_COLOSSEUM, BUILDING_BROADCAST_TOWER | Cinema, Stadium, Radio Tower |
 | BUILDING_AQUEDUCT, BUILDING_OBELISK | Sewer System, Monument |
 | BUILDING_INTELLIGENCE_AGENCY, BUILDING_NATIONAL_INTELLIGENCE | Intercept Station, Signals Intelligence Center |

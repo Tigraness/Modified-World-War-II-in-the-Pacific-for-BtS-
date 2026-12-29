@@ -9194,7 +9194,7 @@ def ww2MacArthurStaysSelected():
 
 # Build 29: Internment (Executive Order 9066, 19 Feb 1942), turn 27, every game (human or AI Japan).
 # America (1) and the Commonwealth (2) each get the popup if they hold one of their cities; each held city
-# gets a POW Barracks standing in for the camp (Tanforan, Walerga, Hastings Park, Loveday). Fires once.
+# gets a Detention Barracks standing in for the camp (Tanforan, Walerga, Hastings Park, Loveday). Fires once.
 WW2_INTERNMENT_CITIES = {1: ((158, 80), (159, 84)), 2: ((158, 96), (66, 7))}
 
 def canTriggerInternment(argsList):
@@ -9218,7 +9218,7 @@ def applyInternment(argsList):
 			if city.getNumRealBuilding(iJail) == 0:
 				city.setNumRealBuilding(iJail, 1)
 				lNames.append(city.getName())
-	CvUtil.pyPrint("WW2 turn %d: Internment: player %d gets a POW Barracks in %s" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer, ", ".join(lNames)))
+	CvUtil.pyPrint("WW2 turn %d: Internment: player %d gets a Detention Barracks in %s" % (gc.getGame().getGameTurn(), kTriggeredData.ePlayer, ", ".join(lNames)))
 
 # Build 29: Battle of the Pips (Tigran, 19 Dec; the US fleet off Kiska fired on radar ghosts on 26 July 1943).
 # Once per game, on one random turn from Early June 1942 (turn 34) to Early August 1943 (turn 62), the owner

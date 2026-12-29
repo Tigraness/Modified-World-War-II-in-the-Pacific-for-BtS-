@@ -12376,7 +12376,7 @@ bool CvUnitAI::AI_construct(int iMaxCount, int iMaxSingleBuildingCount, int iThr
 }
 
 
-// WWII in the Pacific+ (Tigranes, build 29): an AI POW builds a POW Barracks (and is used up) in the nearest city of
+// WWII in the Pacific+ (Tigranes, build 29): an AI POW builds a Detention Barracks (and is used up) in the nearest city of
 // its own, at most 8 turns away, that is in resistance or has 4 or more forest/jungle tiles. One POW per city.
 // Returns true if a mission was pushed...
 // WWII in the Pacific+ (Tigranes, build 29, his words: "teach AI that ALL cities on the map are targets. some

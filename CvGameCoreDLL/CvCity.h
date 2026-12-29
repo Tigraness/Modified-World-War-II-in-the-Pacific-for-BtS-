@@ -908,7 +908,7 @@ public:
 	virtual int AI_projectValue(ProjectTypes eProject) = 0;
 	virtual int AI_neededSeaWorkers() = 0;
 	bool isWW2GiftAllowedTo(PlayerTypes eTo) const; // WWII in the Pacific+ (Tigranes, build 12): house rule #4
-	static BuildingTypes getWW2PowBarracksType(); // WWII in the Pacific+ (Tigranes, build 29): the POW Barracks (BUILDING_JAIL)
+	static BuildingTypes getWW2PowBarracksType(); // WWII in the Pacific+ (Tigranes, build 29): the Detention Barracks (BUILDING_JAIL)
 	bool hasWW2PowBarracks() const;
 	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
 	bool isWW2SurrenderCity() const; // build 31: a city the AI Allies take first to make Japan surrender (WW2_AI_SURRENDER_CITIES)
