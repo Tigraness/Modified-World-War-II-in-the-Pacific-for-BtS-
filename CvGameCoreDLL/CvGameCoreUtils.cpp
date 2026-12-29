@@ -569,7 +569,9 @@ TeamTypes getWW2LifelongEnemy(TeamTypes eTeam)
 	{
 		iEnemyCiv = iJapan;
 	}
-	if (iEnemyCiv < 0)
+	// build 36 (Tigran, 29 Dec 2026: "Adjust relations between MacArthur and the rest, including worst enemies"): the hatred
+	// ends with the war; occupied Japan under MacArthur is nobody's lifelong enemy
+	if (iEnemyCiv < 0 || isWW2JapanDefeated())
 	{
 		return NO_TEAM;
 	}
@@ -1304,6 +1306,17 @@ bool isWW2MacArthurTokyoHolder(const CvCity* pTokyo)
 bool isWW2JapanDefeated()
 {
 	return (getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") >= 0);
+}
+
+// build 36: the team of Japan after its defeat (occupied Japan), false for every other team and before the defeat
+bool isWW2DefeatedJapanTeam(TeamTypes eTeam)
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	return (eTeam != NO_TEAM && s_iJapan >= 0 && ww2TeamHasLivingCiv(eTeam, s_iJapan) && isWW2JapanDefeated());
 }
 
 // after the surrender Tokyo is still a Japanese city and, for a player who goes on with "one more turn", the nations are

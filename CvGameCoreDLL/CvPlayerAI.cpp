@@ -5678,6 +5678,12 @@ int CvPlayerAI::AI_getTradeAttitude(PlayerTypes ePlayer) const
 
 int CvPlayerAI::AI_getRivalTradeAttitude(PlayerTypes ePlayer) const
 {
+	// build 36: trade with the enemies of the war years is not held against occupied Japan, nor by it
+	if (isWW2DefeatedJapanTeam(getTeam()) || isWW2DefeatedJapanTeam(GET_PLAYER(ePlayer).getTeam()))
+	{
+		return 0;
+	}
+
 	// XXX human only?
 	return -(range(((GET_TEAM(getTeam()).AI_getEnemyPeacetimeGrantValue(GET_PLAYER(ePlayer).getTeam()) + (GET_TEAM(getTeam()).AI_getEnemyPeacetimeTradeValue(GET_PLAYER(ePlayer).getTeam()) / 3)) / ((GET_TEAM(getTeam()).AI_getHasMetCounter(GET_PLAYER(ePlayer).getTeam()) + 1) * 10)), 0, 4));
 }

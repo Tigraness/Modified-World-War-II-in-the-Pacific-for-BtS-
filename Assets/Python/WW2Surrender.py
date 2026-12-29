@@ -39,6 +39,7 @@ TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain
 TAG_SOVIETS = "<WW2_SOVIETS_TOOK_CITY=" # the turn the USSR first conquered a city from Japan
 
 TAG_POSTWAR = "<WW2_JAPAN_POSTWAR=" # build 36: the turn the defeated Japan got Neutral Tech and its postwar civics
+TAG_RELATIONS = "<WW2_JAPAN_RELATIONS=" # build 36: the turn the grudges of the war between Japan and the others ended
 TAG_CHINA_TECHS = "<WW2_CHINA_TECHS=" # build 36: the turn the two Chinas got their allies' techs
 TAG_CALCUTTA = "<WW2_CALCUTTA_INDIA=" # build 36: the turn CALCUTTA went to India
 CALCUTTA = (17, 63)
@@ -485,6 +486,7 @@ def endWar(szHow):
 		tellAll(localText.getText("TXT_KEY_WW2_JAPAN_PEACE", ()), "AS2D_WELOVEKING")
 		postwarJapan()
 		macArthurJapan()
+		forgetWar()
 	shareChinaTechs()
 	szShip = sendShip()
 
@@ -524,6 +526,33 @@ def macArthurJapan():
 	pJapan.ww2ChangeLeader(iNew, u"")
 	tellAll(localText.getText("TXT_KEY_WW2_MACARTHUR_LEADS_JAPAN", ()), "AS2D_POSITIVE_DINK")
 	CvUtil.pyPrint("WW2 turn %d: MacArthur is the leader of Japan" % gc.getGame().getGameTurn())
+
+def forgetWar():
+	'''Build 36 (Tigran, 29 Dec 2026: "Adjust relations between MacArthur and the rest, including worst enemies. He doe snot need
+	to love American president, just remove past events malus"): once, both ways between Japan and every other nation: the hostility
+	written in the map ("Past events have drawn our people apart") and the memories of the war are gone. Good feelings stay.
+	The worst enemies are in the DLL (CvTeamAI::AI_updateWorstEnemy).'''
+	pJapan = gc.getPlayer(JAPAN)
+	if getTag(TAG_RELATIONS) >= 0 or not pJapan.isAlive():
+		return
+	setTag(TAG_RELATIONS, gc.getGame().getGameTurn())
+	lMemories = (MemoryTypes.MEMORY_DECLARED_WAR, MemoryTypes.MEMORY_DECLARED_WAR_ON_FRIEND, MemoryTypes.MEMORY_HIRED_WAR_ALLY,
+		MemoryTypes.MEMORY_NUKED_US, MemoryTypes.MEMORY_NUKED_FRIEND, MemoryTypes.MEMORY_RAZED_CITY, MemoryTypes.MEMORY_RAZED_HOLY_CITY,
+		MemoryTypes.MEMORY_SPY_CAUGHT, MemoryTypes.MEMORY_EVENT_BAD_TO_US)
+	lNews = []
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if iPlayer == JAPAN or not pPlayer.isAlive():
+			continue
+		lNews.append("%d: %d and %d" % (iPlayer, pPlayer.AI_getAttitudeExtra(JAPAN), pJapan.AI_getAttitudeExtra(iPlayer)))
+		for (pWho, iAbout) in ((pPlayer, JAPAN), (pJapan, iPlayer)):
+			if pWho.AI_getAttitudeExtra(iAbout) < 0:
+				pWho.AI_setAttitudeExtra(iAbout, 0)
+			for iMemory in lMemories:
+				iCount = pWho.AI_getMemoryCount(iAbout, iMemory)
+				if iCount > 0:
+					pWho.AI_changeMemoryCount(iAbout, iMemory, -iCount)
+	CvUtil.pyPrint("WW2 turn %d: grudges between Japan and the others end; past events before (toward Japan, Japan's): %s" % (gc.getGame().getGameTurn(), "; ".join(lNews)))
 
 def shareChinaTechs():
 	'''Build 36 (Tigran, 29 Dec 2026: "Make Soviets and America share all non nuclear techs they have discovered with respective
@@ -617,6 +646,7 @@ def repairOldGame():
 	# build 36: also for a game that was won before these rules existed; each runs once
 	postwarJapan()
 	macArthurJapan()
+	forgetWar()
 	shareChinaTechs()
 	returnCalcutta()
 	returnThailand()

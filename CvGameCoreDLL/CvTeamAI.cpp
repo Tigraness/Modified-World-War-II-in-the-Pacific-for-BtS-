@@ -2409,6 +2409,13 @@ void CvTeamAI::AI_updateWorstEnemy()
 		return;
 	}
 
+	// build 36: occupied Japan has no worst enemy and is nobody's
+	if (isWW2DefeatedJapanTeam(getID()))
+	{
+		m_eWorstEnemy = NO_TEAM;
+		return;
+	}
+
 	TeamTypes eBestTeam = NO_TEAM;
 	int iBestValue = MAX_INT;
 
@@ -2418,7 +2425,7 @@ void CvTeamAI::AI_updateWorstEnemy()
 		CvTeam& kLoopTeam = GET_TEAM(eLoopTeam);
 		if (kLoopTeam.isAlive())
 		{
-			if (iI != getID() && !kLoopTeam.isVassal(getID()))
+			if (iI != getID() && !kLoopTeam.isVassal(getID()) && !isWW2DefeatedJapanTeam(eLoopTeam))
 			{
 				if (isHasMet(eLoopTeam))
 				{
