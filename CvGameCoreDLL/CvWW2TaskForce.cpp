@@ -8520,6 +8520,38 @@ bool CvUnitAI::AI_ww2USForwardShuttleMove()
 // starts again. Cost: a few integer checks a turn; the port search only after 5 idle turns.
 // ------------------------------------------------------------------------------------------------------------------
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 28 Dec 2026: "this time ground troops arrive in Transports"): the
+// Transports that bring Free France's reinforcements (WW2Vichy.py, reinforce) appear in port with the troops aboard and
+// carry the mark <WW2_FR_LANDING> in their script data. A computer France lands them at the start of its next turn, before
+// its ships are planned; otherwise the invasion code would take them for a loaded invasion and sail off with them. The mark
+// is cleared, so afterwards these are ordinary Transports. Cost: one look at each French unit a turn, no other nation.
+void CvPlayerAI::AI_ww2FrenchLanding()
+{
+	static int s_iFrance = -2;
+	if (s_iFrance == -2)
+	{
+		s_iFrance = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
+	}
+	if (isHuman() || s_iFrance < 0 || (int)getCivilizationType() != s_iFrance)
+	{
+		return;
+	}
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getDomainType() == DOMAIN_SEA && pLoopUnit->getScriptData() == "<WW2_FR_LANDING>")
+		{
+			pLoopUnit->setScriptData("");
+			CvCity* pPort = pLoopUnit->plot()->getPlotCity();
+			if (pPort != NULL && pLoopUnit->hasCargo())
+			{
+				int iUnloaded = ww2UnloadLandCargo(pLoopUnit);
+				ww2ShuttleLog(pLoopUnit, "French reinforcements landed in", pPort, iUnloaded);
+			}
+		}
+	}
+}
+
 bool CvUnitAI::AI_ww2StuckTransportHome()
 {
 	if (isHuman() || getDomainType() != DOMAIN_SEA || isCargo() || AI_getUnitAIType() != UNITAI_ASSAULT_SEA)

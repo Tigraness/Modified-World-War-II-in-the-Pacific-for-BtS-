@@ -49,17 +49,23 @@ ESPIRITU_SANTO = (92, 28) # build 34: British at the start, French after the bre
 WALLIS = (108, 30) # build 34: empty island; a French Fort with a Garrison appears there at the break
 TRINCOMALEE = (11, 49)
 # build 34 (Tigran, 26 Dec 2026, "in what if scenario of Japan not surrendering"): Free French reinforcements, by turn.
-# Each entry: the turn, the text key of its name, the place ("SAIGON" = Saigon if France or an Ally holds it, else
-# Trincomalee, else Noumea; "TRINCOMALEE"; "HANOI" = beside Hanoi, else as SAIGON) and the units (type, how many).
+# Each entry: the turn, the text key of its name, the place ("PORT" = the first of REINFORCEMENT_PORTS that France or an
+# Ally holds; "OVERLAND" = on foot, beside Hanoi, else as PORT) and the units (type, how many).
 # A type that is not in the game falls back to the second name (None: no fallback). The Panhard 178B, AAC.1 Toucan and
 # Foreign Legion '45 are France's own units since build 34 (CIV4UnitInfos.xml), so they need no stand-in.
+# build 36 (Tigran, 28 Dec 2026: "Free France reinforcements go to Hanoi first, then to any available coastal Indochina, then
+# to New Caledonia. And this time ground troops arrive in Transports"): every port is on the sea. Trincomalee is only the last
+# resort, so that nothing is lost when the enemy holds all the others. Each land unit comes aboard its own Transport (one
+# Transport carries one unit), inside the port, where neither mines nor submarines can reach it before it lands.
+REINFORCEMENT_PORTS = (HANOI, SAIGON, HUE, PHNOM_PENH, NOUMEA, TRINCOMALEE)
+LANDING_MARK = "<WW2_FR_LANDING>" # script data of those Transports: a computer France lands the troops on its turn (CvPlayerAI::AI_ww2FrenchLanding)
 REINFORCEMENTS = (
-	(105, "TXT_KEY_WW2_FR_REINF_5E_RIC", "TRINCOMALEE", (("UNIT_INFANTRY_3", None, 1), ("UNIT_DESTROYER_2", None, 1))),
-	(114, "TXT_KEY_WW2_FR_REINF_CEFEO", "SAIGON", (("UNIT_GREAT_GENERAL", None, 1), ("UNIT_PANHARD_178", None, 1), ("UNIT_MOTORIZED_INFANTRY", None, 1))),
-	(117, "TXT_KEY_WW2_FR_REINF_TOUCAN", "SAIGON", (("UNIT_TOUCAN", None, 2),)),
-	(118, "TXT_KEY_WW2_FR_REINF_9E_DIC", "SAIGON", (("UNIT_INFANTRY_3", None, 2), ("UNIT_ARTILLERY", None, 1))),
-	(122, "TXT_KEY_WW2_FR_REINF_ALESSANDRI", "HANOI", (("UNIT_FOREIGN_LEGION", None, 2),)),
-	(124, "TXT_KEY_WW2_FR_REINF_3E_DIC", "SAIGON", (("UNIT_INFANTRY_3", None, 2),)),
+	(105, "TXT_KEY_WW2_FR_REINF_5E_RIC", "PORT", (("UNIT_INFANTRY_3", None, 1), ("UNIT_DESTROYER_2", None, 1))),
+	(114, "TXT_KEY_WW2_FR_REINF_CEFEO", "PORT", (("UNIT_GREAT_GENERAL", None, 1), ("UNIT_PANHARD_178", None, 1), ("UNIT_MOTORIZED_INFANTRY", None, 1))),
+	(117, "TXT_KEY_WW2_FR_REINF_TOUCAN", "PORT", (("UNIT_TOUCAN", None, 2),)),
+	(118, "TXT_KEY_WW2_FR_REINF_9E_DIC", "PORT", (("UNIT_INFANTRY_3", None, 2), ("UNIT_ARTILLERY", None, 1))),
+	(122, "TXT_KEY_WW2_FR_REINF_ALESSANDRI", "OVERLAND", (("UNIT_FOREIGN_LEGION", None, 2),)),
+	(124, "TXT_KEY_WW2_FR_REINF_3E_DIC", "PORT", (("UNIT_INFANTRY_3", None, 2),)),
 )
 RICHELIEU_TURN = 114 # Richelieu, with Britain since turn 78 (applyUKships8a), joins France with the CEFEO
 
@@ -207,8 +213,8 @@ def isFree():
 	return isHere() and not isVassal() and not WW2Surrender.hasSurrendered()
 
 def reinforcementPlot(szPlace):
-	'Where a French reinforcement lands (see REINFORCEMENTS). None if nowhere fits.'
-	if szPlace == "HANOI":
+	'Where a French reinforcement arrives (see REINFORCEMENTS), and whether it comes by sea. (None, False) if nowhere fits.'
+	if szPlace == "OVERLAND":
 		pHanoi = gc.getMap().plot(HANOI[0], HANOI[1])
 		for iDX in range(-1, 2):
 			for iDY in range(-1, 2):
@@ -219,16 +225,12 @@ def reinforcementPlot(szPlace):
 					continue
 				if pPlot.getNumUnits() > 0 and pPlot.getUnit(0).getOwner() not in alliedSide():
 					continue
-				return pPlot
-		szPlace = "SAIGON"
-	lPlaces = [TRINCOMALEE, NOUMEA]
-	if szPlace == "SAIGON":
-		lPlaces = [SAIGON, TRINCOMALEE, NOUMEA]
-	for tCity in lPlaces:
+				return (pPlot, False)
+	for tCity in REINFORCEMENT_PORTS:
 		pPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if pPlot.isCity() and pPlot.getOwner() in alliedSide():
-			return pPlot
-	return None
+			return (pPlot, True)
+	return (None, False)
 
 def reinforce(iTurn):
 	'''Free French reinforcements (build 34; Tigran, 26 Dec 2026): on the turns in REINFORCEMENTS, only after the break and only
@@ -239,11 +241,13 @@ def reinforce(iTurn):
 	for (iWhen, szKey, szPlace, tUnits) in REINFORCEMENTS:
 		if iWhen != iTurn:
 			continue
-		pPlot = reinforcementPlot(szPlace)
+		(pPlot, bBySea) = reinforcementPlot(szPlace)
 		if pPlot is None:
 			CvUtil.pyPrint("WW2 turn %d: French reinforcements (%s) have nowhere to land" % (iTurn, szKey))
 			continue
 		lNames = []
+		iTransport = gc.getInfoTypeForString("UNIT_TRANSPORT")
+		iShips = 0
 		for (szType, szFallback, iCount) in tUnits:
 			iType = gc.getInfoTypeForString(szType)
 			if iType < 0 and szFallback is not None:
@@ -251,8 +255,15 @@ def reinforce(iTurn):
 			if iType < 0:
 				continue
 			for i in range(iCount):
-				pVichy.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+				pUnit = pVichy.initUnit(iType, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+				if bBySea and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+					pShip = pVichy.initUnit(iTransport, pPlot.getX(), pPlot.getY(), UnitAITypes.UNITAI_ASSAULT_SEA, DirectionTypes.DIRECTION_SOUTH)
+					pShip.setScriptData(LANDING_MARK)
+					pUnit.setTransportUnit(pShip)
+					iShips += 1
 			lNames.append("%d %s" % (iCount, gc.getUnitInfo(iType).getDescription()))
+		if iShips > 0:
+			lNames.append("%d %s" % (iShips, gc.getUnitInfo(iTransport).getDescription()))
 		szWhere = pPlot.isCity() and pPlot.getPlotCity().getName() or gc.getMap().plot(HANOI[0], HANOI[1]).getPlotCity().getName()
 		szText = localText.getText("TXT_KEY_WW2_FR_REINF", (localText.getText(szKey, ()), szWhere, ", ".join(lNames)))
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):

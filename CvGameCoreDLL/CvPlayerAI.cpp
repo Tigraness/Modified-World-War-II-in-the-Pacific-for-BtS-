@@ -477,6 +477,9 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 		return;
 	}
 
+	// WW2 build 36: the French reinforcements that arrived aboard Transports land before anything else is planned
+	AI_ww2FrenchLanding();
+
 	// WW2 build 24: task forces (CvWW2TaskForce.cpp) update their rosters, targets and states before any unit moves
 	AI_ww2NotePortShips(); // build 31: before that, what last turn's scouts still see in Japan's ports
 	AI_ww2DoTaskForces();

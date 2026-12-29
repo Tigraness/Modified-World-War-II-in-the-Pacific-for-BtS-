@@ -144,6 +144,7 @@ public:
 	CvCity* AI_ww2FrontStaging() const;
 	CvCity* AI_ww2FrontTarget() const;	// WW2 build 22: the target in slot 0
 	// WWII in the Pacific+ (build 27d): the AI US Pearl Harbor hub (CvWW2TaskForce.cpp)
+	void AI_ww2FrenchLanding();	// WW2 build 36: Free France's reinforcements leave their Transports in port
 	CvCity* AI_ww2USHub() const;	// Pearl Harbor while the AI US holds it, else NULL (hub rules off)
 	bool AI_ww2IsUSMainland(const CvCity* pCity) const;	// an AI US city on the capital's landmass, hub on
 	int AI_ww2USTransportRole(const CvUnit* pUnit) const;	// 0 none, 1 shuttle (mainland <-> hub), 2 front (based at the hub), 3 forward shuttle (hub <-> front port, build 28)
