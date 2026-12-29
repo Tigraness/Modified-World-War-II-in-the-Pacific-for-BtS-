@@ -3233,4 +3233,20 @@
 		<Italian>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</Italian>
 		<Spanish>[ICON_BULLET]The Oil reaches only your cities on this landmass that are linked to this city, and it cannot be traded.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAJ_MAHAL_TEAM</Tag>
+		<English>[ICON_BULLET]-%d1%% Inflation for the Owner and the Whole Team</English>
+		<French>[ICON_BULLET]-%d1%% Inflation for the Owner and the Whole Team</French>
+		<German>[ICON_BULLET]-%d1%% Inflation for the Owner and the Whole Team</German>
+		<Italian>[ICON_BULLET]-%d1%% Inflation for the Owner and the Whole Team</Italian>
+		<Spanish>[ICON_BULLET]-%d1%% Inflation for the Owner and the Whole Team</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TAJ_MAHAL_OWNER</Tag>
+		<English>[ICON_BULLET]-%d1%% Inflation for the Owner</English>
+		<French>[ICON_BULLET]-%d1%% Inflation for the Owner</French>
+		<German>[ICON_BULLET]-%d1%% Inflation for the Owner</German>
+		<Italian>[ICON_BULLET]-%d1%% Inflation for the Owner</Italian>
+		<Spanish>[ICON_BULLET]-%d1%% Inflation for the Owner</Spanish>
+	</TEXT>
 </Civ4GameText>

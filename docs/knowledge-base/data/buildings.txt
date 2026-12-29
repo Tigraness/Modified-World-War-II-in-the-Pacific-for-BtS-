@@ -57,7 +57,7 @@ BUILDING_MT_RUSHMORE "~BUILDING_MT_RUSHMORE" [MT_RUSHMORE] NW iCost=500 iGreatPe
 BUILDING_RED_CROSS "~BUILDING_RED_CROSS" [RED_CROSS] NW iCost=600 iGreatPeopleRateChange=1 FreePromotion=PROMOTION_MEDIC1 PrereqBuildingClasses=[BUILDINGCLASS_HOSPITAL 4] BuildingClassNeededs=[BUILDINGCLASS_HOSPITAL 1]
 BUILDING_CENTRAL_BUREAU "~Central Bureau" [CENTRAL_BUREAU]  iConquestProb=100 CommerceModifiers=[100]
 BUILDING_ANGKOR_WAT "~BUILDING_ANGKOR_WAT" [ANGKOR_WAT] WW iCost=500 iGreatPeopleRateChange=2 bNukeImmune=1 iConquestProb=100 ObsoleteTech=TECH_WW2_TOTAL_MOBILIZATION SpecialistCounts=[SPECIALIST_PRIEST 3]
-BUILDING_TAJ_MAHAL "~BUILDING_TAJ_MAHAL" [TAJ_MAHAL] WW iCost=700 iGreatPeopleRateChange=2 bGovernmentCenter=1 bNukeImmune=1 iConquestProb=100
+BUILDING_TAJ_MAHAL "~BUILDING_TAJ_MAHAL" [TAJ_MAHAL] WW iCost=700 iGreatPeopleRateChange=2 bNukeImmune=1 iConquestProb=100
 BUILDING_KREMLIN "~BUILDING_KREMLIN" [KREMLIN] WW iCost=800 iGreatPeopleRateChange=2 bNukeImmune=1 iConquestProb=100 CommerceModifiers=[100; 100] CommerceChanges=[50] SpecialistCounts=[SPECIALIST_SPY 2]
 BUILDING_GOLDEN_GATE "~The Golden Gate Bridge" [GOLDEN_GATE] WW iCost=1500 bWater=1 iGreatPeopleRateChange=2 iAreaFreeSpecialist=1 bNukeImmune=1 iConquestProb=100 BuildingClassNeededs=[BUILDINGCLASS_FORGE 1]
 BUILDING_IMPERIAL_PALACE "~The Imperial Palace" [IMPERIAL_PALACE] WW iCost=800 iDefense=50 iBombardDefense=50 iGreatPeopleRateChange=2 iAllCityDefense=25 bNukeImmune=1 iConquestProb=100 SpecialistCounts=[SPECIALIST_SPY 2]

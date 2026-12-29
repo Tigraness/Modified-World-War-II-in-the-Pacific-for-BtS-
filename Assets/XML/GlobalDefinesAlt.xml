@@ -2242,9 +2242,14 @@
 		<DefineName>WW2_CONVOY_OTHER_PERCENT</DefineName>
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 36): America's inflation, percent of the normal rate. 100 = as everybody -->
+	<!-- WWII in the Pacific+ (Tigranes, build 36): the holder of the Taj Mahal (Delhi) pays this percent of the normal
+	     inflation (100 = no effect); 1 = so does the holder's whole team, 0 = the holder alone -->
 	<Define>
-		<DefineName>WW2_AMERICA_INFLATION_PERCENT</DefineName>
+		<DefineName>WW2_TAJ_MAHAL_INFLATION_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_TAJ_MAHAL_WHOLE_TEAM</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 </Civ4Defines>

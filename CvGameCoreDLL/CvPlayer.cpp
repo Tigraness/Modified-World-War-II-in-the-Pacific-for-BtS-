@@ -6787,12 +6787,21 @@ int CvPlayer::calculateInflationRate() const
 
 	FAssert(iRatePercent >= 0);
 
-	// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "halve the rate of American inflation"): America's
-	// war economy was financed at home, so her inflation is WW2_AMERICA_INFLATION_PERCENT of the normal rate.
-	static int s_iWW2America = GC.getInfoTypeForString("CIVILIZATION_AMERICA", true);
-	if (getCivilizationType() == s_iWW2America)
+	// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: the Taj Mahal "Halves the inflation rate for owner",
+	// and for the "Owner's whole team"): whoever holds it pays WW2_TAJ_MAHAL_INFLATION_PERCENT of the normal rate, and so
+	// does the rest of the team while WW2_TAJ_MAHAL_WHOLE_TEAM is 1.
+	static int s_iWW2TajMahal = GC.getInfoTypeForString("BUILDINGCLASS_TAJ_MAHAL", true);
+	if (s_iWW2TajMahal != -1)
 	{
-		iRatePercent = (iRatePercent * std::max(0, GC.getDefineINT("WW2_AMERICA_INFLATION_PERCENT"))) / 100;
+		bool bTajMahal = (getBuildingClassCount((BuildingClassTypes)s_iWW2TajMahal) > 0);
+		if (!bTajMahal && GC.getDefineINT("WW2_TAJ_MAHAL_WHOLE_TEAM") != 0)
+		{
+			bTajMahal = (GET_TEAM(getTeam()).getBuildingClassCount((BuildingClassTypes)s_iWW2TajMahal) > 0);
+		}
+		if (bTajMahal)
+		{
+			iRatePercent = (iRatePercent * std::max(0, GC.getDefineINT("WW2_TAJ_MAHAL_INFLATION_PERCENT"))) / 100;
+		}
 	}
 
 	return iRatePercent;

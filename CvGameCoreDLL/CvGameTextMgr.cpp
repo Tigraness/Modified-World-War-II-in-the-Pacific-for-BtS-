@@ -6951,6 +6951,14 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REDUCES_MAINTENANCE"));
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): the Taj Mahal cuts inflation (CvPlayer::calculateInflationRate)
+	static int s_iWW2TajMahalText = GC.getInfoTypeForString("BUILDINGCLASS_TAJ_MAHAL", true);
+	if (s_iWW2TajMahalText != -1 && kBuilding.getBuildingClassType() == s_iWW2TajMahalText)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText((GC.getDefineINT("WW2_TAJ_MAHAL_WHOLE_TEAM") != 0) ? "TXT_KEY_WW2_TAJ_MAHAL_TEAM" : "TXT_KEY_WW2_TAJ_MAHAL_OWNER", 100 - GC.getDefineINT("WW2_TAJ_MAHAL_INFLATION_PERCENT")));
+	}
+
 	if (kBuilding.isGoldenAge())
 	{
 		szBuffer.append(NEWLINE);
