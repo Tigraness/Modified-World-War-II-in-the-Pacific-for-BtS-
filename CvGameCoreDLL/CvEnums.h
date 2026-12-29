@@ -584,7 +584,7 @@ enum ButtonPopupTypes			// Exposed to Python
 	BUTTONPOPUP_DOESPIONAGE_TARGET,
 	BUTTONPOPUP_CHOOSETECH,
 	BUTTONPOPUP_RAZECITY,
-	BUTTONPOPUP_DISBANDCITY,
+	BUTTONPOPUP_DISBANDCITY,	// build 36: data3 = 1 is the free building list of Interventionism
 	BUTTONPOPUP_CHOOSEPRODUCTION,
 	BUTTONPOPUP_CHANGECIVIC,
 	BUTTONPOPUP_CHANGERELIGION,
@@ -1107,6 +1107,7 @@ enum TaskTypes				// Exposed to Python
 	TASK_RALLY_PLOT,
 	TASK_CLEAR_RALLY_PLOT,
 	TASK_LIBERATE,
+	TASK_WW2_FREE_BUILDING,	// build 36: Interventionism, the player picked the free building (iData1)
 
 #ifdef _USRDLL
 	NUM_TASK_TYPES

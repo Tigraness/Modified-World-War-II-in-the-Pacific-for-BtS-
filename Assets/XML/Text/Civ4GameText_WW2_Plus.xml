@@ -3387,11 +3387,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_CIVIC_INTERVENTION_BUILDING</Tag>
-		<English>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</English>
-		<French>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</French>
-		<German>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</German>
-		<Italian>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</Italian>
-		<Spanish>[ICON_BULLET]One free building in a conquered city when its resistance ends (no wonders)</Spanish>
+		<English>[ICON_BULLET]Choose one free building in a conquered city when its resistance ends (no wonders)</English>
+		<French>[ICON_BULLET]Choose one free building in a conquered city when its resistance ends (no wonders)</French>
+		<German>[ICON_BULLET]Choose one free building in a conquered city when its resistance ends (no wonders)</German>
+		<Italian>[ICON_BULLET]Choose one free building in a conquered city when its resistance ends (no wonders)</Italian>
+		<Spanish>[ICON_BULLET]Choose one free building in a conquered city when its resistance ends (no wonders)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_INTERVENTION_BUILDING_MSG</Tag>
@@ -3400,5 +3400,13 @@
 		<German>Resistance in %s1 is over. Interventionism gives the city a free %s2.</German>
 		<Italian>Resistance in %s1 is over. Interventionism gives the city a free %s2.</Italian>
 		<Spanish>Resistance in %s1 is over. Interventionism gives the city a free %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_INTERVENTION_BUILDING_CHOOSE</Tag>
+		<English>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</English>
+		<French>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</French>
+		<German>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</German>
+		<Italian>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</Italian>
+		<Spanish>Resistance in %s1 is over. Interventionism pays for one building there. Which one?</Spanish>
 	</TEXT>
 </Civ4GameText>

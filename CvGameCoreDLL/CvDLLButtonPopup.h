@@ -37,6 +37,7 @@ private:
 	bool launchDiploVotePopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchDisbandCityPopup(CvPopup* pPopup, CvPopupInfo &info);
+	bool launchWW2FreeBuildingPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchChooseTechPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchChangeCivicsPopup(CvPopup* pPopup, CvPopupInfo &info);
 	bool launchAlarmPopup(CvPopup* pPopup, CvPopupInfo &info);

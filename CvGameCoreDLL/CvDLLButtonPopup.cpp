@@ -358,7 +358,24 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		break;
 
 	case BUTTONPOPUP_DISBANDCITY:
-		if (pPopupReturn->getButtonClicked() == 1)
+		if (info.getData3() == 1) // build 36: Interventionism's free building
+		{
+			const int iClicked = pPopupReturn->getButtonClicked();
+			if (iClicked > 0 && iClicked <= GC.getNumBuildingInfos())
+			{
+				CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_WW2_FREE_BUILDING, iClicked - 1, -1, false, false, false, false);
+			}
+			else if (iClicked > GC.getNumBuildingInfos()) // look at the city first; the list comes back
+			{
+				CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
+				if (NULL != pCity)
+				{
+					gDLL->getInterfaceIFace()->selectCity(pCity, false);
+				}
+				gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_DISBANDCITY, info.getData1(), info.getData2(), 1), GC.getGameINLINE().getActivePlayer(), false, true);
+			}
+		}
+		else if (pPopupReturn->getButtonClicked() == 1)
 		{
 			CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_DISBAND, -1, -1, false, false, false, false);
 		}
@@ -823,7 +840,7 @@ void CvDLLButtonPopup::OnFocus(CvPopup* pPopup, CvPopupInfo &info)
 			PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
 			CvCity* pCity = GET_PLAYER(ePlayer).getCity(info.getData1());
 
-			if (NULL == pCity || pCity->getOwnerINLINE() != ePlayer)
+			if (NULL == pCity || pCity->getOwnerINLINE() != ePlayer || (info.getButtonPopupType() == BUTTONPOPUP_DISBANDCITY && info.getData3() == 1 && !pCity->isWW2FreeBuildingOwed()))
 			{
 				gDLL->getInterfaceIFace()->popupSetAsCancelled(pPopup);
 				break;
@@ -1453,8 +1470,50 @@ bool CvDLLButtonPopup::launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 	return (true);
 }
 
+// WWII in the Pacific+ (build 36; Tigran, 29 Dec 2026: "It will feel cool to select something from list and each city will
+// offer something different"): Interventionism's free building, dearest first. The rule itself is in CvCity::doWW2FreeBuilding.
+bool CvDLLButtonPopup::launchWW2FreeBuildingPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
+	if (NULL == pCity || !pCity->isWW2FreeBuildingOwed())
+	{
+		return false;
+	}
+
+	std::vector<std::pair<int, int> > aList; // (minus the cost, building)
+	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		if (pCity->canWW2FreeBuilding((BuildingTypes)iI))
+		{
+			aList.push_back(std::make_pair(-pCity->getProductionNeeded((BuildingTypes)iI), iI));
+		}
+	}
+	if (aList.empty())
+	{
+		return false;
+	}
+	std::sort(aList.begin(), aList.end());
+
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_WW2_INTERVENTION_BUILDING_CHOOSE", pCity->getNameKey()));
+	CvWString szButton;
+	for (int iI = 0; iI < (int)aList.size(); iI++)
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)aList[iI].second;
+		szButton.Format(L"%s (%d%c)", GC.getBuildingInfo(eBuilding).getDescription(), -aList[iI].first, GC.getYieldInfo(YIELD_PRODUCTION).getChar());
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szButton, GC.getBuildingInfo(eBuilding).getButton(), eBuilding + 1, WIDGET_HELP_BUILDING, eBuilding, 1, false, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+	}
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_EXAMINE_CITY").c_str(), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), GC.getNumBuildingInfos() + 1, WIDGET_GENERAL, -1, -1, true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+	return true;
+}
+
 bool CvDLLButtonPopup::launchDisbandCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
+	if (info.getData3() == 1)
+	{
+		return launchWW2FreeBuildingPopup(pPopup, info);
+	}
+
 	CvPlayer& player = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
 
 	CvCity* pNewCity = player.getCity(info.getData1());

@@ -523,6 +523,10 @@ public:
 
 	void setWW2ConquestResistance(bool bNewValue);	// build 36
 	void doWW2ResistanceOver();	// build 36: Interventionism's free building
+	bool isWW2FreeBuildingOwed() const;
+	bool canWW2FreeBuilding(BuildingTypes eBuilding) const;
+	void doWW2FreeBuilding();	// asks a person, picks for the computer
+	void setWW2FreeBuilding(BuildingTypes eBuilding);
 	int getOccupationTimer() const;															// Exposed to Python
 	bool isOccupation() const;																	// Exposed to Python 
 	void setOccupationTimer(int iNewValue);													// Exposed to Python
@@ -1006,6 +1010,7 @@ protected:
 	int m_iWW2TurnsCutOff;
 	int m_iWW2PowRushTurn;
 	bool m_bWW2ConquestResistance;	// build 36: resisting since it was conquered (not a revolt)
+	bool m_bWW2FreeBuildingOwed;	// build 36: the owner has not picked the free building yet
 	int m_iWW2LandmassFreeBonus;	// build 35: Oil from a Synthetic Oil Plant here, for this landmass only
 	int m_iConscriptAngerTimer;
 	int m_iDefyResolutionAngerTimer;

@@ -407,6 +407,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iWW2PowRushTurn = -1;
 	m_iWW2LandmassFreeBonus = 0;
 	m_bWW2ConquestResistance = false;
+	m_bWW2FreeBuildingOwed = false;
 	m_iConscriptAngerTimer = 0;
 	m_iDefyResolutionAngerTimer = 0;
 	m_iHappinessTimer = 0;
@@ -924,6 +925,8 @@ void CvCity::doTurn()
 		changeCultureUpdateTimer(-1);
 	}
 
+	doWW2FreeBuilding();	// build 36: ask again if the window was closed or lost to a reload
+
 	if (getOccupationTimer() > 0)
 	{
 		// WWII in the Pacific+ (Tigranes, build 29): a Detention Camp halves the resistance (occupation) time
@@ -1167,6 +1170,10 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 
 	case TASK_LIBERATE:
 		liberate(iData1 != 0);
+		break;
+
+	case TASK_WW2_FREE_BUILDING:
+		setWW2FreeBuilding((BuildingTypes)iData1);
 		break;
 
 	case TASK_SET_AUTOMATED_CITIZENS:
@@ -7358,10 +7365,13 @@ int CvCity::getDefenseModifier(bool bIgnoreBuilding) const
 
 
 // WWII in the Pacific+ (build 36; Tigran, 29 Dec 2026: "Remove 10 free units and instead give one elible building for free
-// upom the end of resistance. No wonders"): when a conquered city stops resisting and its owner runs Interventionism, it gets
-// the building the computer rates best there, out of those the city could build itself. No wonders of any kind (world, team,
-// national; the Palace counts as national). Once per conquest: a later revolt gives nothing. Nothing random, so multiplayer
-// stays in step. Cost: one look through the buildings, once per conquered city.
+// upom the end of resistance. No wonders", then "Players like to make choices. It will feel cool to select something from
+// list"): when a conquered city stops resisting and its owner runs Interventionism, it gets one building out of those it
+// could build itself, so the city's size, coast, resources and the owner's techs shape the list. No wonders of any kind
+// (world, team, national; the Palace counts as national). A person picks from a window (CvDLLButtonPopup); the computer
+// takes the one it rates best there. Once per conquest: a later revolt gives nothing. The debt is saved, so a window lost
+// to a reload comes back next turn. Only the click changes the game, and it goes to every machine as a city task, so
+// multiplayer stays in step.
 void CvCity::setWW2ConquestResistance(bool bNewValue)
 {
 	m_bWW2ConquestResistance = bNewValue;
@@ -7374,42 +7384,91 @@ void CvCity::doWW2ResistanceOver()
 		return;
 	}
 	m_bWW2ConquestResistance = false;
-	if (!isWW2InterventionistPlayer(getOwnerINLINE()))
+	if (isWW2InterventionistPlayer(getOwnerINLINE()))
+	{
+		m_bWW2FreeBuildingOwed = true;
+		doWW2FreeBuilding();
+	}
+}
+
+bool CvCity::isWW2FreeBuildingOwed() const
+{
+	return m_bWW2FreeBuildingOwed;
+}
+
+bool CvCity::canWW2FreeBuilding(BuildingTypes eBuilding) const
+{
+	if (eBuilding < 0 || eBuilding >= GC.getNumBuildingInfos())
+	{
+		return false;
+	}
+	const BuildingClassTypes eClass = (BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType();
+	if (eBuilding != (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eClass))
+	{
+		return false;
+	}
+	if (isLimitedWonderClass(eClass) || getNumBuilding(eBuilding) > 0 || GC.getBuildingInfo(eBuilding).getProductionCost() <= 0)
+	{
+		return false;
+	}
+	return canConstruct(eBuilding);
+}
+
+void CvCity::doWW2FreeBuilding()
+{
+	if (!m_bWW2FreeBuildingOwed)
 	{
 		return;
 	}
 
+	const bool bHuman = GET_PLAYER(getOwnerINLINE()).isHuman();
 	BuildingTypes eBest = NO_BUILDING;
 	int iBestValue = -1;
 	int iBestCost = -1;
-	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 	{
-		BuildingTypes eLoop = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI);
-		if (eLoop == NO_BUILDING || isLimitedWonderClass((BuildingClassTypes)iI) || getNumBuilding(eLoop) > 0)
+		if (canWW2FreeBuilding((BuildingTypes)iI))
 		{
-			continue;
+			if (bHuman)
+			{
+				eBest = (BuildingTypes)iI; // there is something to choose from
+				break;
+			}
+			int iCost = GC.getBuildingInfo((BuildingTypes)iI).getProductionCost();
+			int iValue = std::max(0, AI_buildingValue((BuildingTypes)iI));
+			if (iValue > iBestValue || (iValue == iBestValue && iCost > iBestCost))
+			{
+				eBest = (BuildingTypes)iI;
+				iBestValue = iValue;
+				iBestCost = iCost;
+			}
 		}
-		int iCost = GC.getBuildingInfo(eLoop).getProductionCost();
-		if (iCost <= 0 || !canConstruct(eLoop))
-		{
-			continue;
-		}
-		int iValue = std::max(0, AI_buildingValue(eLoop));
-		if (iValue > iBestValue || (iValue == iBestValue && iCost > iBestCost))
-		{
-			eBest = eLoop;
-			iBestValue = iValue;
-			iBestCost = iCost;
-		}
-	}
-	if (eBest == NO_BUILDING)
-	{
-		return;
 	}
 
-	setNumRealBuilding(eBest, getNumRealBuilding(eBest) + 1);
-	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_INTERVENTION_BUILDING_MSG", getNameKey(), GC.getBuildingInfo(eBest).getTextKeyWide());
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, GC.getBuildingInfo(eBest).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+	if (eBest == NO_BUILDING)
+	{
+		m_bWW2FreeBuildingOwed = false; // nothing left to build here
+	}
+	else if (bHuman)
+	{
+		gDLL->getInterfaceIFace()->addPopup(new CvPopupInfo(BUTTONPOPUP_DISBANDCITY, getID(), -1, 1), getOwnerINLINE());
+	}
+	else
+	{
+		setWW2FreeBuilding(eBest);
+	}
+}
+
+void CvCity::setWW2FreeBuilding(BuildingTypes eBuilding)
+{
+	if (!m_bWW2FreeBuildingOwed || !canWW2FreeBuilding(eBuilding))
+	{
+		return; // a second click, or something changed since the window opened
+	}
+	m_bWW2FreeBuildingOwed = false;
+	setNumRealBuilding(eBuilding, getNumRealBuilding(eBuilding) + 1);
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_INTERVENTION_BUILDING_MSG", getNameKey(), GC.getBuildingInfo(eBuilding).getTextKeyWide());
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, GC.getBuildingInfo(eBuilding).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 }
 
 
@@ -12631,6 +12690,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	if (uiFlag >= 4)
 	{
 		pStream->Read(&m_bWW2ConquestResistance);
+		pStream->Read(&m_bWW2FreeBuildingOwed);
 	}
 }
 
@@ -12858,6 +12918,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWW2PowRushTurn);
 	pStream->Write(m_iWW2LandmassFreeBonus);
 	pStream->Write(m_bWW2ConquestResistance);
+	pStream->Write(m_bWW2FreeBuildingOwed);
 }
 
 
