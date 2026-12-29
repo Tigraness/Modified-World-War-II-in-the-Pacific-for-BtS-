@@ -109,6 +109,9 @@ WW2_DRAFT_TECH_BONUS = 2
 # Build 34 (Tigran, 27 Dec 2026: "Enable one additional draft ability with Devine Wind (conscription of youth)"): this many more drafts a turn for Japan once it has TECH_DIVINE_WIND, while Drafted Army is in force. 0 = none.
 WW2_DRAFT_DIVINE_WIND_BONUS = 1
 
+# Build 36: a computer nation sells a resource that its own corporations use at this percent of the normal price (300 = triple); before, it always refused
+WW2_CORP_RESOURCE_PRICE_PERCENT = 300
+
 # Build 30, Paranoid trait (Stalin): an AI with it values what it gives a human in a trade at this percent (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged
 WW2_PARANOID_HUMAN_TRADE_PERCENT = 200
 

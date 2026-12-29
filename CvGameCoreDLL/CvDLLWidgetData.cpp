@@ -3582,6 +3582,15 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			szBuffer.append(NEWLINE);
 			szBuffer.append(szTempBuffer);
 		}
+		// build 36: say why the price is not the usual one
+		else if (item.m_eItemType == TRADE_RESOURCES && eWhoFrom != NO_PLAYER && eWhoTo != NO_PLAYER)
+		{
+			if (GET_PLAYER(eWhoFrom).AI_ww2IsCorporatePrice((BonusTypes)item.m_iData, eWhoTo))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_CORPORATE_PRICE", GET_PLAYER(eWhoFrom).getNameKey(), GC.getDefineINT("WW2_CORP_RESOURCE_PRICE_PERCENT")));
+			}
+		}
 	}
 }
 

@@ -3337,4 +3337,12 @@
 		<Italian>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</Italian>
 		<Spanish>[ICON_BULLET]%s1 Detention Camp: counts as +%d2 resource</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TRADE_CORPORATE_PRICE</Tag>
+		<English>%s1: my corporations use this, so I ask %d2 percent of the usual price</English>
+		<French>%s1: my corporations use this, so I ask %d2 percent of the usual price</French>
+		<German>%s1: my corporations use this, so I ask %d2 percent of the usual price</German>
+		<Italian>%s1: my corporations use this, so I ask %d2 percent of the usual price</Italian>
+		<Spanish>%s1: my corporations use this, so I ask %d2 percent of the usual price</Spanish>
+	</TEXT>
 </Civ4GameText>

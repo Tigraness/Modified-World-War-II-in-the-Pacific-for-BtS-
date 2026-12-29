@@ -6396,6 +6396,25 @@ bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<T
 	int iOurValue = GET_PLAYER(ePlayer).AI_dealVal(getID(), pOurList, false, iChange);
 	int iTheirValue = AI_dealVal(ePlayer, pTheirList, false, iChange);
 
+	// build 36: with nothing in return there is no price to raise. A computer nation still gives away no resource that its own
+	// corporations use (the gift window, bIgnoreDenial, decides by its own rules), and a gift is judged by its normal value
+	if (pTheirList->getLength() == 0)
+	{
+		for (pNode = pOurList->head(); pNode; pNode = pOurList->next(pNode))
+		{
+			if (pNode->m_data.m_eItemType == TRADE_RESOURCES)
+			{
+				BonusTypes eGiven = (BonusTypes)pNode->m_data.m_iData;
+				if (iChange > -1 && !bIgnoreDenial && AI_ww2IsCorporatePrice(eGiven, ePlayer))
+				{
+					return false;
+				}
+				iOurValue += GET_PLAYER(ePlayer).AI_ww2BonusBaseTradeVal(eGiven, getID(), iChange);
+				iOurValue -= GET_PLAYER(ePlayer).AI_bonusTradeVal(eGiven, getID(), iChange);
+			}
+		}
+	}
+
 	// WWII in the Pacific+ (build 30; Tigran, 20 Dec: "Human allies must bribe him good to get trades going"): an AI
 	// with the Paranoid trait values what it gives a human at WW2_PARANOID_HUMAN_TRADE_PERCENT (200 = twice).
 	// AI-to-AI deals are unchanged.
@@ -7472,7 +7491,36 @@ int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 }
 
 
+// build 36 (Tigran, 29 Dec 2026: "AI always refuses to sell corporate resources. Can we make it willing for triple the usual
+// price?"): true if this computer nation's own corporations use the resource, so eBuyer pays WW2_CORP_RESOURCE_PRICE_PERCENT.
+// A vassal selling to its master and an enemy at war never refused for corporations, so for them nothing changes
+bool CvPlayerAI::AI_ww2IsCorporatePrice(BonusTypes eBonus, PlayerTypes eBuyer) const
+{
+	if (isHuman() || eBuyer == NO_PLAYER || GET_PLAYER(eBuyer).getTeam() == getTeam()
+		|| GET_TEAM(getTeam()).isVassal(GET_PLAYER(eBuyer).getTeam()) || atWar(getTeam(), GET_PLAYER(eBuyer).getTeam()))
+	{
+		return false;
+	}
+	return (AI_corporationBonusVal(eBonus) > 0);
+}
+
+
+// build 36: the price of a resource for this nation, when ePlayer sells it. Gifts are judged by AI_ww2BonusBaseTradeVal
 int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const
+{
+	int iValue = AI_ww2BonusBaseTradeVal(eBonus, ePlayer, iChange);
+
+	if (GET_PLAYER(ePlayer).AI_ww2IsCorporatePrice(eBonus, getID()))
+	{
+		iValue *= std::max(100, GC.getDefineINT("WW2_CORP_RESOURCE_PRICE_PERCENT"));
+		iValue /= 100;
+	}
+
+	return iValue;
+}
+
+
+int CvPlayerAI::AI_ww2BonusBaseTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const
 {
 	int iValue;
 
@@ -7548,10 +7596,7 @@ DenialTypes CvPlayerAI::AI_ww2BonusTrade(BonusTypes eBonus, PlayerTypes ePlayer,
 		return DENIAL_WORST_ENEMY;
 	}
 
-	if (!bIgnoreCorporations && AI_corporationBonusVal(eBonus) > 0)
-	{
-		return DENIAL_JOKING;
-	}
+	// build 36: no refusal any more because this nation's own corporations use the resource; it costs more (AI_bonusTradeVal)
 
 	bStrategic = false;
 
@@ -12012,7 +12057,7 @@ void CvPlayerAI::AI_doDiplo()
 
 								for (iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
 								{
-									if (getNumTradeableBonuses((BonusTypes)iJ) > 1)
+									if (getNumTradeableBonuses((BonusTypes)iJ) > 1 && !AI_ww2IsCorporatePrice((BonusTypes)iJ, (PlayerTypes)iI)) // build 36: no gift of what its corporations use
 									{
 										if ((GET_PLAYER((PlayerTypes)iI).AI_bonusTradeVal(((BonusTypes)iJ), getID(), 1) > 0)
 											&& (GET_PLAYER((PlayerTypes)iI).AI_bonusVal((BonusTypes)iJ, 1) > AI_bonusVal((BonusTypes)iJ, -1)))
@@ -13057,7 +13102,7 @@ void CvPlayerAI::AI_doDiplo()
 												{
 													if (iJ != eBestReceiveBonus)
 													{
-														if (getNumTradeableBonuses((BonusTypes)iJ) > 1)
+														if (getNumTradeableBonuses((BonusTypes)iJ) > 1 && !AI_ww2IsCorporatePrice((BonusTypes)iJ, (PlayerTypes)iI)) // build 36: no even swap of what its corporations use
 														{
 															if (GET_PLAYER((PlayerTypes)iI).AI_bonusTradeVal(((BonusTypes)iJ), getID(), 1) > 0)
 															{
@@ -18818,7 +18863,8 @@ void CvPlayerAI::AI_ww2AlliedSupply()
 			if (iGet < 0 && kUSSR.getNumTradeableBonuses((BonusTypes)iBonus) > 1 && getNumAvailableBonuses((BonusTypes)iBonus) == 0)
 			{
 				setTradeItem(&item, TRADE_RESOURCES, iBonus);
-				if (kUSSR.canTradeItem(getID(), item, false) && kUSSR.getTradeDenial(getID(), item) == NO_DENIAL)
+				if (kUSSR.canTradeItem(getID(), item, false) && kUSSR.getTradeDenial(getID(), item) == NO_DENIAL
+					&& !kUSSR.AI_ww2IsCorporatePrice((BonusTypes)iBonus, getID())) // build 36: no even swap of what Soviet corporations use
 				{
 					iGet = iBonus;
 				}

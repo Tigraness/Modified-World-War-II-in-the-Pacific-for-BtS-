@@ -329,6 +329,8 @@ public:
 	int AI_bonusVal(BonusTypes eBonus, int iChange = 1) const;
 	int AI_baseBonusVal(BonusTypes eBonus) const;
 	int AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const;
+	int AI_ww2BonusBaseTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const; // build 36
+	bool AI_ww2IsCorporatePrice(BonusTypes eBonus, PlayerTypes eBuyer) const; // build 36
 	DenialTypes AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const;
 	DenialTypes AI_ww2BonusTrade(BonusTypes eBonus, PlayerTypes ePlayer, bool bIgnoreCorporations) const; // build 33
 	int AI_corporationBonusVal(BonusTypes eBonus) const;
