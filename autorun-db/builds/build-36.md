@@ -6,7 +6,8 @@ The two games side by side: https://claude.ai/artifact/7Qh42s1EugwjXF9mA6wgK5
 ## Games
 - Game 1, 28 Dec 2026: 741a037, seed 1977453524, -NewGame -JapanRefuses, T22 to T176 in about 3 h 03. Allied conquest T176.
 - Game 2, 29 Dec 2026: d78bafd, seed 2018608765, same switches, T22 to T183 in about 1 h 58. Allied conquest T183.
-- Stability: 0 Python errors, no crash, no hang in both. Summaries in build-36-games/.
+- Game 3, 29 Dec 2026: 4a66681, seed 1213794938, normal rules, T22 to T140 in about 1 h 05. Japan surrendered T140.
+- Stability: 0 Python errors, no crash, no hang in all three. Summaries in build-36-games/.
 - Game 1 already had the midget fix, American Caesar aboard submarines and helicopters, the first lone-ship rule and no
   free atomic bombers. Everything later is only in game 2, so game 1 is not a clean "before".
 
@@ -33,3 +34,13 @@ The two games side by side: https://claude.ai/artifact/7Qh42s1EugwjXF9mA6wgK5
 - CHUNGKING fell to Japan T86 and T88.
 - Not seen working: midget against a destroyer, an interned warship, postwar civics, technology gifts to the two Chinas,
   CALCUTTA to India (game 2 ended on the turn Japan gave up), handover of Richelieu and Le Fantasque.
+
+## Game 3 (normal rules)
+- Surrender waited only for America's atomic bombs from T112 to T139 (T110 and T111: also for the first Soviet city).
+- The first bomb fell on Osaka, a home island city, as the new rule asks.
+- Battleships / carriers lost (light carriers included): Japan 19 / 15, America 15 / 9, Commonwealth 9 / 1. Midget attacks 17, 10 sunk.
+- CHUNGKING held all game (Japan took it T86 and T88 in games 1 and 2); the log shows 14 fighter flights to guard it.
+- The new Golden Age rule was used by five nations: America T34, Thailand T56, Japan T60, the USSR T67, the Commonwealth T91.
+- Myitkyina quest lost again T86. The game ran before the Myitkyina changes (f23919e to 8c6340e), which are not played yet.
+- Worked for the first time: postwar civics, MacArthur as Japan's leader, technologies to both Chinas (12 and 16).
+- Not reached: map of 1946, CALCUTTA to India, Thai cities. They need one more turn after the victory. No empty fort changed hands.
