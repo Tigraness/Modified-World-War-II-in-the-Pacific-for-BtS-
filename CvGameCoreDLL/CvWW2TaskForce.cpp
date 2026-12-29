@@ -4584,6 +4584,7 @@ bool CvUnitAI::AI_ww2CapitalAttack(int iMaxSteps, int iMinOdds, bool bMustReturn
 		return false;
 	}
 	ww2CapitalLog(this, bMustReturn ? "sorties from port against" : "attacks next to it", pBest);
+	m_iWW2GatherTurn = GC.getGameINLINE().getGameTurn(); // build 36: the turn of its last lone attack (saved)
 	getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE());
 	return true;
 }
@@ -4684,9 +4685,19 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 		}
 	}
 
+	// build 36: no two lone attacks in a row. A ship that attacked alone within the last WW2_AI_CAPITAL_SORTIE_REST turns stays
+	// in its port (shelling from port is still allowed). In the game of 28 Dec 2026 Illinois made two lone attacks in a row
+	// at Hanoi. The field is the transports' waiting turn, which a battleship or carrier never uses.
+	int iNow = GC.getGameINLINE().getGameTurn();
+	if (bAfterAttack && !bInPort && isMadeAttack())
+	{
+		m_iWW2GatherTurn = iNow;
+	}
+	bool bRests = bInPort && m_iWW2GatherTurn >= 0 && iNow - m_iWW2GatherTurn <= GC.getDefineINT("WW2_AI_CAPITAL_SORTIE_REST");
+
 	// now and then it takes the risk and gets its usual orders. No dice here: the answer must stay the same for some turns,
 	// or a ship that sailed would be called home the next turn. It comes from the ship's saved birthmark and the date.
-	if (!bAfterAttack && !bHit)
+	if (!bAfterAttack && !bHit && !bRests)
 	{
 		int iPeriod = ww2Define("WW2_AI_LONE_CAPITAL_TURNS", 8);
 		unsigned int uiRoll = (unsigned int)AI_getBirthmark() * 7919u + (unsigned int)getID() * 104729u
@@ -4706,7 +4717,7 @@ int CvUnitAI::AI_ww2CapitalEscort(bool bAfterAttack)
 		{
 			return 1;
 		}
-		if (!bHit && AI_ww2CapitalAttack(MAX_INT, ww2Define("WW2_AI_CAPITAL_SORTIE_ODDS", 60), true))
+		if (!bHit && !bRests && AI_ww2CapitalAttack(MAX_INT, ww2Define("WW2_AI_CAPITAL_SORTIE_ODDS", 60), true))
 		{
 			return 1;
 		}
