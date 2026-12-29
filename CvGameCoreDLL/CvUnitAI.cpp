@@ -420,6 +420,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): AI MacArthur is never at sea without a task force around his ship
+	if (AI_ww2MacArthurShipHome())
+	{
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 34): ferries, Australia - New Guinea and Pearl Harbor - Saipan
 	if (AI_ww2FerryMove())
 	{

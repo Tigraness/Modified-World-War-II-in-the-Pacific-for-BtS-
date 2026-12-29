@@ -329,6 +329,7 @@ protected:
 	bool AI_ww2USFrontToHub();	// WW2 build 27d: an AI US front Liberty ship in a mainland port sails to Pearl Harbor
 	bool AI_ww2USForwardShuttleMove();	// WW2 build 28: AI US forward shuttle, Pearl Harbor <-> the front staging port
 	bool AI_ww2StuckTransportHome();
+	bool AI_ww2MacArthurShipHome();	// WW2 build 36: a ship with MacArthur aboard and no task force around it goes to port
 	bool AI_ww2FerryMove();	// WW2 build 34: ferries, Australia - New Guinea (Commonwealth) and Pearl Harbor - Saipan (US)
 	bool AI_ww2BeachheadMove();	// WW2 build 30: beachhead ships carry surplus troops from crowded ports to a land front	// WW2 build 28: a loaded AI transport idle at sea for 5 turns goes home and unloads
 	bool AI_ww2TaskForceTroopMove();	// WW2 build 24

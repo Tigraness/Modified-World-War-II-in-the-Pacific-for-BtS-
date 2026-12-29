@@ -9421,6 +9421,25 @@ bool CvUnitAI::AI_ww2FerryMove()
 // once his side holds it (CvUnitAI::AI_ww2MacArthurMove). A ship sunk under him still kills him for good (CvGameCoreUtils).
 // Cost: a pass over the AI US task forces (at most 3, about 20 ships each) when his AI moves or he is loaded.
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// build 36: the landing troops aboard a transport (not MacArthur, guns or garrisons), 0 for any other ship
+static int ww2LandingTroopsAboard(const CvUnit* pShip)
+{
+	int iTroops = 0;
+	if (ww2ShipClass(pShip) == WW2SHIP_TRANSPORT && pShip->hasCargo())
+	{
+		std::vector<CvUnit*> aAboard;
+		pShip->getCargoUnits(aAboard);
+		for (size_t j = 0; j < aAboard.size(); j++)
+		{
+			if (aAboard[j]->getUnitType() != getWW2MacArthurType() && ww2IsLandingTroop(aAboard[j]))
+			{
+				iTroops++;
+			}
+		}
+	}
+	return iTroops;
+}
+
 static bool ww2MacArthurTaskForceOK(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 {
 	if (!kPlayer.AI_isWW2America() || kPlayer.isHuman() || kTF.iState != WW2TF_FORMING || kTF.iTargetPlot < 0
@@ -9435,7 +9454,122 @@ static bool ww2MacArthurTaskForceOK(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	}
 	WW2TaskForceCount kAll;
 	ww2CountTaskForce(kPlayer, kTF, NULL, kAll);
-	return kAll.warships() >= ww2Define("WW2_AI_MACARTHUR_TF_WARSHIPS", 6) && kAll.aiClass[WW2SHIP_CARRIER] >= 1;
+	if (kAll.warships() < ww2Define("WW2_AI_MACARTHUR_TF_WARSHIPS", 6) || kAll.aiClass[WW2SHIP_CARRIER] < 1)
+	{
+		return false;
+	}
+	// build 36: with troops aboard its transports in that port, not only on the way there
+	int iTroops = 0;
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit != NULL && pUnit->plot() == pStaging)
+		{
+			iTroops += ww2LandingTroopsAboard(pUnit);
+		}
+	}
+	return iTroops >= ww2Define("WW2_AI_MACARTHUR_TF_TROOPS", 2);
+}
+
+// ------------------------------------------------------------------------------------------------------------------
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "He can be in sea but only with Task Force with Liberty Ships
+// and GIs. Never alone."): is his ship in proper company? On its tile are at least
+// WW2_AI_MACARTHUR_ESCORTS warships of its task force, and WW2_AI_MACARTHUR_TF_TROOPS landing troops aboard; the troops are not asked
+// for while they land or once the stack is on its way home.
+// ------------------------------------------------------------------------------------------------------------------
+static bool ww2MacArthurCompany(CvPlayerAI& kPlayer, const CvUnit* pShip)
+{
+	CvWW2TaskForce* pTF = (pShip != NULL) ? kPlayer.AI_ww2TaskForceAt(kPlayer.AI_ww2TaskForceIndex(pShip)) : NULL;
+	if (pTF == NULL)
+	{
+		return false;
+	}
+	int iWarships = 0;
+	int iTroops = 0;
+	for (size_t i = 0; i < pTF->aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(pTF->aiMembers[i]);
+		if (pUnit != NULL && pUnit->plot() == pShip->plot())
+		{
+			int iClass = ww2ShipClass(pUnit);
+			if (iClass == WW2SHIP_CARRIER || iClass == WW2SHIP_BATTLESHIP || iClass == WW2SHIP_CRUISER || iClass == WW2SHIP_DESTROYER)
+			{
+				iWarships++;
+			}
+			iTroops += ww2LandingTroopsAboard(pUnit);
+		}
+	}
+	return iWarships >= ww2Define("WW2_AI_MACARTHUR_ESCORTS", 2)
+		&& (pTF->iState == WW2TF_SOFTENING || pTF->iState == WW2TF_LANDING || pTF->iState == WW2TF_RETURNING
+			|| iTroops >= ww2Define("WW2_AI_MACARTHUR_TF_TROOPS", 2));
+}
+
+// The stack that carries him without that company (its escorts sunk, its troops lost, a ship cut off, a task force given up at
+// sea) sails to the nearest port of his team, and he goes ashore there; in port he goes ashore before it sails. Computer
+// America only. Cost: one comparison for every other ship; a path to three ports at most, only while he is stranded.
+bool CvUnitAI::AI_ww2MacArthurShipHome()
+{
+	if (isHuman() || getDomainType() != DOMAIN_SEA)
+	{
+		return false;
+	}
+	CvUnit* pMac = getWW2MacArthur();
+	if (pMac == NULL || pMac->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+	CvUnit* pShip = pMac->getTransportUnit();
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (pShip == NULL || pShip->getGroup() != getGroup() || pMac->isCombat() || ww2MacArthurCompany(kOwner, pShip))
+	{
+		return false;
+	}
+	if (plot()->isCity() && plot()->getTeam() == getTeam())
+	{
+		CvWW2TaskForce* pTF = kOwner.AI_ww2TaskForceAt(kOwner.AI_ww2TaskForceIndex(pShip));
+		if (pTF != NULL && pTF->iState == WW2TF_FORMING && ww2Plot(pTF->iStagingPlot) == plot())
+		{
+			return false; // it forms here and stays in port; AI_ww2MacArthurAboard decides
+		}
+		pMac->setTransportUnit(NULL);
+		logWW2MacArthur(CvString::format("AI: MacArthur goes ashore in %s: his ship has no task force with escorts and troops around it", ww2CityText(plot()).GetCString()));
+		return false;
+	}
+	std::vector<std::pair<int, int> > aPorts; // (distance, plot index) of his team's ports on this sea
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		CvPlayer& kAlly = GET_PLAYER((PlayerTypes)iP);
+		if (!kAlly.isAlive() || kAlly.getTeam() != getTeam())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pCity = kAlly.firstCity(&iLoop); pCity != NULL; pCity = kAlly.nextCity(&iLoop))
+		{
+			if (ww2CityOnWater(pCity, ww2SeaArea(plot())))
+			{
+				aPorts.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()), ww2PlotIndex(pCity->plot())));
+			}
+		}
+	}
+	std::sort(aPorts.begin(), aPorts.end());
+	for (size_t i = 0; i < aPorts.size() && i < 3; i++)
+	{
+		CvPlot* pPort = ww2Plot(aPorts[i].second);
+		if (pPort == NULL || !generatePath(pPort, 0, true))
+		{
+			continue;
+		}
+		CvPlot* pBefore = plot();
+		logWW2MacArthur(CvString::format("AI: MacArthur's ship is without a task force with escorts and troops at (%d,%d) and sails to %s", getX_INLINE(), getY_INLINE(), ww2CityText(pPort).GetCString()));
+		getGroup()->pushMission(MISSION_MOVE_TO, pPort->getX_INLINE(), pPort->getY_INLINE());
+		if (plot() == pBefore && getGroup()->readyToMove())
+		{
+			getGroup()->pushMission(MISSION_SKIP); // the move was refused: not asked again this turn
+		}
+		return true;
+	}
+	return false; // no port in reach: its usual orders
 }
 
 bool CvPlayerAI::AI_ww2MacArthurMayBoard(const CvUnit* pTransport)
@@ -9512,6 +9646,11 @@ int CvPlayerAI::AI_ww2MacArthurAboard(const CvUnit* pMac, CvPlot*& pAshore)
 	}
 	if (pMac->plot()->isWater())
 	{
+		return 1; // build 36: AI_ww2MacArthurShipHome takes a ship without company to port
+	}
+	// build 36: its stack has its orders to sail and leaves this turn, with escorts and troops
+	if (pTF != NULL && pTF->iState == WW2TF_SAILING && ww2MacArthurCompany(*this, pShip))
+	{
 		return 1;
 	}
 	// build 32: he also stays aboard for the turn or two in which it looks for a new target
@@ -9542,6 +9681,15 @@ static void ww2MacArthurJoins(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 	CvUnit* pShip = NULL;
 	CvUnit* pStays = NULL; // the weakest troop, and its ship, when every transport is full
 	CvUnit* pFullShip = NULL;
+	int iTroops = 0; // build 36
+	for (size_t i = 0; i < kTF.aiMembers.size(); i++)
+	{
+		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
+		if (pUnit != NULL && pUnit->plot() == pStaging)
+		{
+			iTroops += ww2LandingTroopsAboard(pUnit);
+		}
+	}
 	for (size_t i = 0; i < kTF.aiMembers.size() && pShip == NULL; i++)
 	{
 		CvUnit* pUnit = kPlayer.getUnit(kTF.aiMembers[i]);
@@ -9558,7 +9706,8 @@ static void ww2MacArthurJoins(CvPlayerAI& kPlayer, CvWW2TaskForce& kTF)
 		pUnit->getCargoUnits(aCargo);
 		for (size_t j = 0; j < aCargo.size(); j++)
 		{
-			if (aCargo[j]->getDomainType() == DOMAIN_LAND && (pStays == NULL || ww2BoardingValue(aCargo[j]) < ww2BoardingValue(pStays)))
+			if (aCargo[j]->getDomainType() == DOMAIN_LAND && (!ww2IsLandingTroop(aCargo[j]) || iTroops > ww2Define("WW2_AI_MACARTHUR_TF_TROOPS", 2)) // build 36: enough troops stay aboard with him
+				&& (pStays == NULL || ww2BoardingValue(aCargo[j]) < ww2BoardingValue(pStays)))
 			{
 				pStays = aCargo[j];
 				pFullShip = pUnit;

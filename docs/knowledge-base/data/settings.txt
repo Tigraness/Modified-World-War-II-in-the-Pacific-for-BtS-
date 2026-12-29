@@ -822,6 +822,10 @@ WW2_MACARTHUR_TRAINING = 25
 
 # build 30 (Tigran, 21 Dec 2026: "can we encourage MacArthur joining task force on board of transport?"): the AI's MacArthur boards a transport of an AI US task force forming in port with a target and at least this many warships, a carrier among them; he walks to such a staging port within WW2_AI_MACARTHUR_TF_RANGE tiles on his own land.
 WW2_AI_MACARTHUR_TF_WARSHIPS = 6
+
+# build 36 (Tigran, 29 Dec 2026: "He can be in sea but only with Task Force with Liberty Ships and GIs. Never alone."): the AI's MacArthur boards only when this many landing troops are aboard that task force's transports in port. At sea his stack needs WW2_AI_MACARTHUR_ESCORTS warships and, until it lands or turns home, these troops; without them it sails to the nearest port of his team and he goes ashore.
+WW2_AI_MACARTHUR_TF_TROOPS = 2
+WW2_AI_MACARTHUR_ESCORTS = 2
 WW2_AI_MACARTHUR_TF_RANGE = 12
 
 # build 32 (Tigran, 23 Dec 2026: "make him occasionally load into transports and be part of task forces. Even with risk of death"): percent chance each turn, while such a task force forms in any port of his team, that the AI's MacArthur flies there and boards it (0 = never flies out). A task force forms for about 3 to 10 turns.
