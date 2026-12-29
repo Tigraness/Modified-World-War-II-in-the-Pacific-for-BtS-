@@ -2108,6 +2108,11 @@
 		<DefineName>WW2_AI_FISSION_EMERGENCY</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 36: 1 = computer Japan researches the techs that lead only to the atomic bomb last while it has no uranium, and first (Fission, Atomic Bomb Design, Strategic Bombing) while it owns a uranium tile, with a mine or not, or gets uranium by trade. 0 switches it off. -->
+	<Define>
+		<DefineName>WW2_AI_JAPAN_URANIUM_RULE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 32): spies of computer nations: guards kept for good; most spies a nation trains for attacks; submarines that may carry spies; 1 = spies in an Air Transport city jump to any enemy city, 0 = off -->
 	<Define>
 		<DefineName>WW2_AI_SPY_GUARDS</DefineName>

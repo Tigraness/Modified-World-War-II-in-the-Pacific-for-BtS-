@@ -3442,6 +3442,30 @@ int CvPlayerAI::AI_goldTarget() const
 }
 
 
+// build 36: the techs that lead only to the bomb and the reactor. Future Tech, the repeatable last tech, needs Fission, so
+// while that is missing it would bring it in by the back door. Mechanical Bombsights and Strategic Bombing are not here:
+// jets, better engines and mines need them.
+static bool ww2IsBombTech(TechTypes eTech, TeamTypes eTeam)
+{
+	static int s_aiTech[5] = { -2, -2, -2, -2, -2 };
+	if (s_aiTech[0] == -2)
+	{
+		const char* aszTech[5] = { "TECH_FISSION", "TECH_ATOMIC_RESEARCH_INITIATIVE", "TECH_ATOMIC_BOMB_DESIGN", "TECH_ATOMIC_BOMB", "TECH_FUTURE_TECH" };
+		for (int iI = 0; iI < 5; iI++)
+		{
+			s_aiTech[iI] = GC.getInfoTypeForString(aszTech[iI], true);
+		}
+	}
+	for (int iI = 0; iI < 4; iI++)
+	{
+		if (eTech == s_aiTech[iI])
+		{
+			return true;
+		}
+	}
+	return (eTech == s_aiTech[4] && s_aiTech[0] >= 0 && !GET_TEAM(eTeam).isHasTech((TechTypes)s_aiTech[0]));
+}
+
 TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAsync, TechTypes eIgnoreTech, AdvisorTypes eIgnoreAdvisor) const
 {
 	PROFILE("CvPlayerAI::AI_bestTech");
@@ -3490,6 +3514,13 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 	}
 	// WWII in the Pacific+ (build 30; Tigran, 21 Dec 2026: "In the same way directed USA AI to to go after nuclear tech,
 	// make Japanese to go after Steam Catapult"): AI Japan, the same boost for Steam Catapults and what it still needs.
+	// Build 36: AI Japan with uranium goes for the bomb first, without it for the bomb's techs last (AI_ww2JapanUranium).
+	int iWW2Uranium = AI_ww2JapanUranium();
+	if (iWW2Uranium > 0)
+	{
+		AI_ww2NuclearTechs(abWW2Nuclear);
+		iWW2NuclearPercent = std::max(100, GC.getDefineINT("WW2_AI_NUCLEAR_TECH_PERCENT"));
+	}
 	else if (AI_isWW2CatapultProgram())
 	{
 		AI_ww2NeededTechs("TECH_STEAM_CATAPULTS", NULL, abWW2Nuclear);
@@ -4887,6 +4918,12 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 									iValue = (int)std::min((__int64)MAX_INT, iBig);
 								}
 
+								// build 36: AI Japan without uranium: the techs that lead only to the bomb come last
+								if (iWW2Uranium < 0 && ww2IsBombTech((TechTypes)iI, getTeam()))
+								{
+									iValue = 1;
+								}
+
 								iValue = std::max(1, iValue);
 
 								if (iValue > iBestValue)
@@ -4998,6 +5035,16 @@ void CvPlayerAI::AI_chooseResearch()
 			CvString szLine;
 			szLine.Format("turn %d: %S research goes straight for %s, now %s\n", GC.getGameINLINE().getGameTurn(), getCivilizationShortDescription(), aszGoals[iG], GC.getTechInfo(getCurrentResearch()).getType());
 			gDLL->logMsg("WW2_Nuclear.log", szLine);
+		}
+	}
+
+	// build 36: AI Japan with uranium goes straight for the bomb, before Steam Catapults
+	if (getCurrentResearch() == NO_TECH && AI_ww2JapanUranium() > 0)
+	{
+		TechTypes eGoal = AI_ww2NuclearGoal();
+		if (eGoal != NO_TECH && (!pushResearch(eGoal) || getCurrentResearch() == NO_TECH))
+		{
+			clearResearchQueue();
 		}
 	}
 
@@ -11170,6 +11217,7 @@ void CvPlayerAI::AI_doResearch()
 	FAssertMsg(!isHuman(), "isHuman did not return false as expected");
 
 	AI_ww2FissionEmergency(); // build 32: before the normal choice
+	AI_ww2JapanNuclearResearch(); // build 36
 
 	if (getCurrentResearch() == NO_TECH)
 	{
@@ -19616,6 +19664,105 @@ void CvPlayerAI::AI_ww2FissionEmergency()
 	szLine.Format("turn %d emergency: %S drops %s for %s, now %s\n", GC.getGameINLINE().getGameTurn(), getCivilizationShortDescription(),
 		(eOldResearch != NO_TECH) ? GC.getTechInfo(eOldResearch).getType() : "nothing", GC.getTechInfo(eTech).getType(), GC.getTechInfo(getCurrentResearch()).getType());
 	gDLL->logMsg("WW2_Nuclear.log", szLine);
+}
+
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 28 Dec 2026: "teach Japan to assign lowest priority to nuclear techs if
+// she has no uranium but make 180 if an event or conquest gets even unimproved uranium to them"). For computer Japan: 1 when
+// she owns a tile with uranium, mine or not, or uranium reaches her by trade; -1 when neither; 0 when the rule does not
+// apply. A vassal's uranium counts only once it is delivered. A bombed Japan needs Fission to clear the fallout, so with a
+// radioactive city or fallout on her land it is never demoted (AI_ww2FissionEmergency). Cost: one pass over the map each
+// time it is asked, about twice a turn, for Japan only. WW2_AI_JAPAN_URANIUM_RULE 0 switches it off.
+int CvPlayerAI::AI_ww2JapanUranium() const
+{
+	if (isHuman() || !isAlive() || GC.getDefineINT("WW2_AI_JAPAN_URANIUM_RULE") <= 0)
+	{
+		return 0;
+	}
+	static int iJapanCiv = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	static int iUranium = GC.getInfoTypeForString("BONUS_URANIUM", true);
+	static int iFallout = GC.getInfoTypeForString("FEATURE_FALLOUT", true);
+	if (iJapanCiv < 0 || iUranium < 0 || getCivilizationType() != iJapanCiv)
+	{
+		return 0;
+	}
+	if (getNumAvailableBonuses((BonusTypes)iUranium) > 0)
+	{
+		return 1;
+	}
+	bool bFallout = false;
+	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		const CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+		if (pLoopPlot->getOwnerINLINE() != getID())
+		{
+			continue;
+		}
+		if (pLoopPlot->getBonusType() == iUranium)
+		{
+			return 1;
+		}
+		if (pLoopPlot->getWW2Radiation() > 0 || (iFallout >= 0 && pLoopPlot->getFeatureType() == iFallout))
+		{
+			bFallout = true;
+		}
+	}
+	return (bFallout && AI_ww2MissingFalloutTech() != NO_TECH) ? 0 : -1;
+}
+
+TechTypes CvPlayerAI::AI_ww2NuclearGoal() const
+{
+	const char* aszGoals[3] = { "TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_STRATEGIC_BOMBING" };
+	for (int iG = 0; iG < 3; iG++)
+	{
+		TechTypes eGoal = (TechTypes)GC.getInfoTypeForString(aszGoals[iG], true);
+		if (eGoal != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eGoal) && canEverResearch(eGoal))
+		{
+			return eGoal;
+		}
+	}
+	return NO_TECH;
+}
+
+// build 36: at the start of computer Japan's turn: with uranium she drops research that does not lead to the bomb, without it
+// research that leads only there, and picks again. Points already spent on the old tech are kept.
+void CvPlayerAI::AI_ww2JapanNuclearResearch()
+{
+	TechTypes eOld = getCurrentResearch();
+	if (eOld == NO_TECH)
+	{
+		return; // AI_chooseResearch follows
+	}
+	int iUranium = AI_ww2JapanUranium();
+	if (iUranium == 0)
+	{
+		return;
+	}
+	if (iUranium > 0)
+	{
+		TechTypes eGoal = AI_ww2NuclearGoal();
+		if (eGoal == NO_TECH)
+		{
+			return;
+		}
+		std::vector<bool> abNeeded;
+		AI_ww2NeededTechs(GC.getTechInfo(eGoal).getType(), NULL, abNeeded);
+		if (abNeeded[eOld])
+		{
+			return;
+		}
+	}
+	else if (!ww2IsBombTech(eOld, getTeam()))
+	{
+		return;
+	}
+	AI_chooseResearch();
+	if (getCurrentResearch() != eOld)
+	{
+		CvString szLine;
+		szLine.Format("turn %d: Japan %s uranium, drops %s, now %s\n", GC.getGameINLINE().getGameTurn(), (iUranium > 0) ? "has" : "has no",
+			GC.getTechInfo(eOld).getType(), (getCurrentResearch() != NO_TECH) ? GC.getTechInfo(getCurrentResearch()).getType() : "nothing");
+		gDLL->logMsg("WW2_Nuclear.log", szLine);
+	}
 }
 
 // build 30: AI Japan's Steam Catapults program, from turn WW2_AI_JAPAN_CATAPULT_TURN (0 = off) until Japan's team
