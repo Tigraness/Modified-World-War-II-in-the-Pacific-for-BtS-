@@ -5956,6 +5956,9 @@ void CvGame::doTurn()
 		doWW2ClaimOwnerPass();
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): empty Forts and Radar Stations enclosed by another nation's land
+	doWW2EnclosedClaims();
+
 	updateScore();
 
 	doDeals();

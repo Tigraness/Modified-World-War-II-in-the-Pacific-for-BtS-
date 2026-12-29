@@ -3620,6 +3620,106 @@ void doWW2CityCaptureClaims(const CvPlot* pCityPlot, PlayerTypes eNewOwner, Play
 	}
 }
 
+/* WWII in the Pacific+ (Tigranes, build 36; Tigran, 29 Dec 2026: "empty forts and radar stations of   */
+/* one civ surrounded by culture of another civ on all sides must change hands. But keeping military   */
+/* bases looks cool"): once a turn an EMPTY Fort or Radar Station goes to the nation whose land         */
+/* encloses it. Enclosed: every tile around it belongs to one other team, at least 5 of them; neutral   */
+/* water and the holder's own Forts and Radar Stations next door don't count. Any unit of the holder's  */
+/* team on the tile, a plane too, keeps it. Masters and vassals keep theirs among each other. One pass  */
+/* over the map, only Fort and Radar tiles do any work.                                                 */
+void doWW2EnclosedClaims()
+{
+	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); ++iI)
+	{
+		CvPlot* pPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+		if (!isWW2ClaimImprovement(pPlot->getImprovementType()) || !pPlot->isOwned() || pPlot->isCity())
+		{
+			continue;
+		}
+		PlayerTypes eHolder = pPlot->getOwnerINLINE();
+		TeamTypes eHolderTeam = pPlot->getTeam();
+		TeamTypes eAround = NO_TEAM;
+		int aiTiles[MAX_PLAYERS];
+		for (int iP = 0; iP < MAX_PLAYERS; ++iP)
+		{
+			aiTiles[iP] = 0;
+		}
+		int iAround = 0;
+		bool bEnclosed = true;
+		for (int iD = 0; iD < NUM_DIRECTION_TYPES && bEnclosed; ++iD)
+		{
+			CvPlot* pNext = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iD);
+			if (pNext == NULL)
+			{
+				continue;
+			}
+			if (!pNext->isOwned())
+			{
+				bEnclosed = pNext->isWater();
+				continue;
+			}
+			TeamTypes eNextTeam = pNext->getTeam();
+			if (eNextTeam == eHolderTeam)
+			{
+				bEnclosed = (!pNext->isCity() && isWW2ClaimImprovement(pNext->getImprovementType()));
+				continue;
+			}
+			if (eAround == NO_TEAM)
+			{
+				eAround = eNextTeam;
+			}
+			if (eNextTeam != eAround)
+			{
+				bEnclosed = false;
+				continue;
+			}
+			++aiTiles[pNext->getOwnerINLINE()];
+			++iAround;
+		}
+		if (!bEnclosed || eAround == NO_TEAM || iAround < 5 || GET_TEAM(eAround).isBarbarian()
+			|| GET_TEAM(eHolderTeam).isVassal(eAround) || GET_TEAM(eAround).isVassal(eHolderTeam))
+		{
+			continue;
+		}
+		bool bOccupied = false;
+		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getTeam() == eHolderTeam)
+			{
+				bOccupied = true;
+				break;
+			}
+		}
+		if (bOccupied)
+		{
+			continue;
+		}
+		PlayerTypes eNew = NO_PLAYER;
+		for (int iP = 0; iP < MAX_PLAYERS; ++iP)
+		{
+			if (aiTiles[iP] > 0 && (eNew == NO_PLAYER || aiTiles[iP] > aiTiles[eNew]))
+			{
+				eNew = (PlayerTypes)iP;
+			}
+		}
+		if (eNew == NO_PLAYER || !GET_PLAYER(eNew).isAlive())
+		{
+			continue;
+		}
+		pPlot->setOwner(eNew, false, true);
+		CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_CLAIM_ENCLOSED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), GET_PLAYER(eHolder).getCivilizationShortDescriptionKey(), GET_PLAYER(eNew).getCivilizationShortDescriptionKey());
+		gDLL->getInterfaceIFace()->addMessage(eHolder, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		gDLL->getInterfaceIFace()->addMessage(eNew, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREEXPANDS", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		CvString szLine;
+		szLine.Format("Turn %d: empty %S at (%d,%d) enclosed by %d tiles: %S gives it to %S\n", GC.getGameINLINE().getGameTurn(), GC.getImprovementInfo(pPlot->getImprovementType()).getDescription(),
+			pPlot->getX_INLINE(), pPlot->getY_INLINE(), iAround, GET_PLAYER(eHolder).getCivilizationShortDescription(), GET_PLAYER(eNew).getCivilizationShortDescription());
+		gDLL->logMsg("WW2_Forts.log", szLine);
+	}
+}
+
 /* WWII in the Pacific+ (Tigranes, build 17): run once at the first turn after a load, so saves made   */
 /* before build 17 lose their patchwork of vassal and teammate Forts and Radar Stations. One pass over */
 /* the map; only Fort and Radar tiles do any work.                                                    */

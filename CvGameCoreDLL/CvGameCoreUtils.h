@@ -425,6 +425,7 @@ bool isWW2ClaimImprovement(ImprovementTypes eImprovement);
 int getWW2AirBombDestroyChance(ImprovementTypes eImprovement);	// WW2 build 30
 PlayerTypes getWW2ClaimHandover(const CvPlot* pPlot, PlayerTypes eHolder);	// WW2 build 17
 void doWW2ClaimOwnerPass();	// WW2 build 17
+void doWW2EnclosedClaims();	// WW2 build 36: empty Forts and Radar Stations enclosed by another nation go to it
 void doWW2CityCaptureClaims(const CvPlot* pCityPlot, PlayerTypes eNewOwner, PlayerTypes eOldOwner);	// WW2 build 19
 ImprovementTypes getWW2FortImprovement();
 int getWW2RadarRange();
