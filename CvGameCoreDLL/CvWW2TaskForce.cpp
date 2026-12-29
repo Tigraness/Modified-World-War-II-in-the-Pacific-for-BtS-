@@ -9142,6 +9142,11 @@ void CvPlayerAI::AI_ww2UpdateFerries() const
 	{
 		return;
 	}
+	// build 36: no new Commonwealth ferry ship while New Guinea needs nobody (AI_ww2FerryMove lets idle ones go)
+	if (!bUS && !ww2CWFerryNeeded(*this, ww2CWFerryEnd(*this)))
+	{
+		return;
+	}
 	std::sort(aiFree.begin(), aiFree.end());
 	int iFirst = bUS ? std::min((int)aiFree.size(), ww2USFirstTargetShips(*this)) : 0; // the oldest stay kept for the first target
 	while (iHave < iWant)
@@ -9288,9 +9293,53 @@ bool CvUnitAI::AI_ww2FerryMove()
 				int iUnloaded = ww2UnloadLandCargo(this);
 				ww2ShuttleLog(this, "ferry waits, unloaded in", pHere, iUnloaded);
 			}
+			// build 36: after WW2_AI_STUCK_TRANSPORT_TURNS (5) idle turns a Commonwealth ship leaves ferry duty and sails to
+			// the port with the most troops waiting. In the game of 28 Dec 2026 two Transports waited in Horn Island for 56
+			// turns. When New Guinea needs troops again, AI_ww2UpdateFerries takes the nearest free ones back.
+			if (!bUS)
+			{
+				if (m_iWW2GatherTurn < 0)
+				{
+					m_iWW2GatherTurn = iTurn;
+				}
+				else if (iTurn - m_iWW2GatherTurn >= iStuckTurns)
+				{
+					m_iWW2GatherTurn = -1;
+					setScriptData("");
+					CvCity* pBusy = NULL;
+					int iMost = 0;
+					int iCityLoop;
+					for (CvCity* pLoopCity = kPlayer.firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iCityLoop))
+					{
+						if (pLoopCity == pHere || !ww2CityOnWater(pLoopCity, iSea))
+						{
+							continue;
+						}
+						int iWaiting = ww2IdleLandingTroops(pLoopCity->plot(), getOwnerINLINE()) - ww2PortGarrison(pLoopCity, 2);
+						if (iWaiting > iMost && generatePath(pLoopCity->plot(), 0, true))
+						{
+							iMost = iWaiting;
+							pBusy = pLoopCity;
+						}
+					}
+					ww2ShuttleLog(this, "ferry idle too long, off duty, to", pBusy, 0);
+					if (pBusy != NULL && generatePath(pBusy->plot(), 0, true))
+					{
+						getGroup()->pushMission(MISSION_MOVE_TO, pBusy->getX_INLINE(), pBusy->getY_INLINE());
+						return true;
+					}
+					return false; // the usual orders for a transport
+				}
+				getGroup()->pushMission(MISSION_SKIP);
+				return true;
+			}
 			m_iWW2GatherTurn = -1;
 			getGroup()->pushMission(MISSION_SKIP);
 			return true;
+		}
+		if (!hasCargo())
+		{
+			m_iWW2GatherTurn = -1; // build 36: it may still hold the first idle turn
 		}
 		ww2FerryLoad(this, ww2PortGarrison(pHere, 2), !bUS); // the New Guinea army takes its guns along; US artillery stays (build 24)
 		int iAboard = getCargo();
