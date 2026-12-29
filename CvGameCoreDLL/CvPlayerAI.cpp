@@ -7444,6 +7444,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 
 int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 {
+
 	int iValue = 0;
 	int iCityCount = getNumCities();
 	iCityCount += iCityCount / 6 + 1;
@@ -11800,6 +11801,24 @@ void CvPlayerAI::AI_doCivics()
 		if (iWW2Draft >= 0 && isCivic((CivicTypes)iWW2Draft))
 		{
 			paeBestCivic[GC.getCivicInfo((CivicTypes)iWW2Draft).getCivicOptionType()] = (CivicTypes)iWW2Draft;
+		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): computer Communist China keeps Communism all game, and Guerrilla War until
+	// Japan is defeated. In all 29 logged games of builds 33 to 35 it left both on turn 24, paid anarchy for it, and came
+	// back to Communism only about turn 65 (4 long games): the draft and trade routes score far too high for a nation with one city
+	static int s_iWW2PRCCiv = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+	if (s_iWW2PRCCiv >= 0 && getCivilizationType() == s_iWW2PRCCiv)
+	{
+		static int s_iWW2Communism = GC.getInfoTypeForString("CIVIC_TRIBALISM", true);
+		static int s_iWW2Guerrilla = GC.getInfoTypeForString("CIVIC_VASSALAGE", true);
+		if (s_iWW2Communism >= 0 && canDoCivics((CivicTypes)s_iWW2Communism))
+		{
+			paeBestCivic[GC.getCivicInfo((CivicTypes)s_iWW2Communism).getCivicOptionType()] = (CivicTypes)s_iWW2Communism;
+		}
+		if (s_iWW2Guerrilla >= 0 && !isWW2JapanDefeated() && canDoCivics((CivicTypes)s_iWW2Guerrilla))
+		{
+			paeBestCivic[GC.getCivicInfo((CivicTypes)s_iWW2Guerrilla).getCivicOptionType()] = (CivicTypes)s_iWW2Guerrilla;
 		}
 	}
 
