@@ -697,11 +697,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 		# build 23: AI Japan keeps seeing northern Luzon (Aparri, Lingayen Gulf, the road to Manila) through
 		# turn 32, until Manila falls; then the extra sight is taken away again
-		# build 25: through turn 40 (the Manila push now lasts until then)
-		self.ww2LuzonRecon(iGameTurn >= 22 and iGameTurn < 40 and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0)
+		# build 36: as long as the Manila landings go on (WW2_AI_MANILA_LAST_TURN)
+		iManilaLast = max(40, gc.getDefineINT("WW2_AI_MANILA_LAST_TURN"))
+		self.ww2LuzonRecon(iGameTurn >= 22 and iGameTurn < iManilaLast and not gc.getPlayer(0).isHuman() and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0)
 
-		# build 25: AI Japan's Manila push, turns 22 to 40 (see the function)
-		if iGameTurn >= 22 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
+		# build 25: AI Japan's Manila push, from turn 22 (see the function); build 36: until the landings end
+		if iGameTurn >= 22 and iGameTurn <= iManilaLast and not gc.getPlayer(0).isHuman():
 			self.ww2ManilaPush(iGameTurn)
 
 		# build 26: Manila an open city, the Bataan pocket and its surrender (AI Japan only since build 29; see the function)
@@ -953,25 +954,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				import traceback
 				traceback.print_exc()
 
-		if iGameTurn >= 23 and iGameTurn <= 40 and not gc.getPlayer(0).isHuman():
-			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() != 0:
-			# if Aparri captured, throw everything at Manila (build 25: through turn 40, was 32)
-			# build 26: to (50,56), the free tile next to Manila (the DLL's attack rule only counts units next to
-			# it; (49,57) was 2 tiles away), or (49,57) if foreign units hold (50,56); 16 Hoheishidan, landed at
-			# (51,55), also 2 tiles away, joins them
-				tTarget = None
-				for (x, y) in ((50, 56), (49, 57)):
-					if not self.ww2ForeignUnitOn(x, y, 0):
-						tTarget = (x, y)
-						break
-				if tTarget != None:
-					for (x, y) in ((49, 60), (51, 55)):
-						pPlot = CyMap().plot(x, y)
-						for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]: # build 19: every unit once (the old loop skipped units)
-							if unit.isNone(): continue
-							if unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getOwner() == 0:
-								unit.setXY(tTarget[0], tTarget[1], false, true, true)
-								unit.finishMoves()
+		# build 36: the landings at MANILA (was: turns 23 to 40, every unit in Aparri sent at once, even alone)
+		if iGameTurn >= 23 and iGameTurn <= gc.getDefineINT("WW2_AI_MANILA_LAST_TURN") and not gc.getPlayer(0).isHuman():
+			self.ww2ManilaLandings(iGameTurn)
 
 		if iGameTurn >= 23 and iGameTurn <= 32 and not gc.getPlayer(0).isHuman():
 			if gc.getMap().plot(49, 60).getPlotCity().getOwner() == 0 and gc.getMap().plot(49, 55).getPlotCity().getOwner() == 0:
@@ -3303,8 +3288,110 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				iShips += 1
 		CvUtil.pyPrint("WW2 opening: Wake Invasion Force, %d ships off Wake (93,60), %d Wildcats in Wake damaged" % (iShips, iHit))
 
+	def ww2ManilaTroops(self, x, y, bLanding):
+		'Build 36: the Japanese land units on tile (x, y) that can attack. With bLanding also the others, except one defender that stays behind.'
+		lTroops = []
+		lOthers = []
+		pPlot = gc.getMap().plot(x, y)
+		for unit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:
+			if unit.isNone() or unit.getOwner() != 0 or unit.getDomainType() != DomainTypes.DOMAIN_LAND or unit.isCargo(): continue
+			if unit.canFight() and not unit.isOnlyDefensive():
+				lTroops.append(unit)
+			else:
+				lOthers.append(unit)
+		if bLanding:
+			for unit in lOthers:
+				if unit.canFight():
+					lOthers.remove(unit) # this one holds the port
+					break
+			return lTroops + lOthers
+		return lTroops
+
+	def ww2ManilaLandings(self, iGameTurn):
+		'Build 36 (Tigran: MANILA never fell in the game of 28 Dec 2026): while Aparri (49,60) is Japanese and MANILA (49,55) is not, the Japanese troops in Aparri and at (51,55) land next to MANILA together, only when at least WW2_AI_MANILA_LANDING_UNITS of them are there or already next to it. Before, each unit went alone the turn it reached Aparri and was lost alone. From WW2_AI_MANILA_REINFORCE_TURN, every 3rd turn, large garrisons send the troops that are missing, as the 4th Division and the Nagano Detachment were sent to Luzon in 1942.'
+		pMap = gc.getMap()
+		pAparri = pMap.plot(49, 60).getPlotCity()
+		pManila = pMap.plot(49, 55).getPlotCity()
+		if pAparri.isNone() or pManila.isNone() or pAparri.getOwner() != 0 or pManila.getOwner() == 0:
+			return
+		if not gc.getTeam(gc.getPlayer(0).getTeam()).isAtWar(gc.getPlayer(pManila.getOwner()).getTeam()):
+			return
+		iNeed = max(1, gc.getDefineINT("WW2_AI_MANILA_LANDING_UNITS"))
+		# the troops next to MANILA, and the best free tile next to it: the one with most of them, then (50,56)
+		iThere = 0
+		tTarget = None
+		iBest = -1
+		for (x, y) in ((50, 56), (49, 56), (48, 56), (50, 55), (48, 55), (50, 54), (49, 54), (48, 54)):
+			pPlot = pMap.plot(x, y)
+			if pPlot.isNone() or pPlot.isWater() or pPlot.isImpassable() or pPlot.isCity(): continue
+			iHere = len(self.ww2ManilaTroops(x, y, False))
+			iThere += iHere
+			if iHere > iBest and not self.ww2ForeignUnitOn(x, y, 0):
+				iBest = iHere
+				tTarget = (x, y)
+		if tTarget == None and not self.ww2ForeignUnitOn(49, 57, 0):
+			tTarget = (49, 57)
+		if tTarget == None:
+			return
+		iWaiting = len(self.ww2ManilaTroops(49, 60, False)) + len(self.ww2ManilaTroops(51, 55, False))
+		iFirst = gc.getDefineINT("WW2_AI_MANILA_REINFORCE_TURN")
+		iMissing = iNeed + 1 - iThere - iWaiting
+		if iGameTurn >= iFirst and (iGameTurn - iFirst) % 3 == 0 and iMissing > 0:
+			iWaiting += self.ww2ManilaReinforce(iGameTurn, iMissing)
+		if iWaiting <= 0 or iThere + iWaiting < iNeed:
+			return
+		iMoved = 0
+		for (x, y) in ((49, 60), (51, 55)):
+			for unit in self.ww2ManilaTroops(x, y, True):
+				unit.setXY(tTarget[0], tTarget[1], False, True, True)
+				unit.finishMoves()
+				iMoved += 1
+		CvUtil.pyPrint("WW2 opening turn %d: %d Japanese units land at (%d,%d) near MANILA, %d were next to it" % (iGameTurn, iMoved, tTarget[0], tTarget[1], iThere))
+
+	def ww2ManilaReinforce(self, iGameTurn, iMissing):
+		'Build 36: up to iMissing healthy Japanese troops go to Aparri (49,60), always from the garrison with the most land units, which keeps at least 4 and has no enemy next to it. Returns how many went.'
+		lCities = []
+		(pCity, iter) = gc.getPlayer(0).firstCity(False)
+		while pCity:
+			x = pCity.getX()
+			y = pCity.getY()
+			if (x, y) != (49, 60) and pCity.isCoastal(10):
+				bEnemy = False
+				for dx in range(-1, 2):
+					for dy in range(-1, 2):
+						pNear = gc.getMap().plot(x + dx, y + dy)
+						if not pNear.isNone() and pNear.isVisibleEnemyUnit(0):
+							bEnemy = True
+				if not bEnemy:
+					pPlot = pCity.plot()
+					iLand = 0
+					for j in range(pPlot.getNumUnits()):
+						unit = pPlot.getUnit(j)
+						if unit.getOwner() == 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.canFight() and not unit.isCargo():
+							iLand += 1
+					lTroops = [unit for unit in self.ww2ManilaTroops(x, y, False) if unit.getDamage() == 0]
+					if iLand > 4 and len(lTroops) > 0:
+						lCities.append([iLand, pCity.getID(), pCity.getName(), lTroops])
+			(pCity, iter) = gc.getPlayer(0).nextCity(iter, False)
+		iSent = 0
+		while iSent < iMissing:
+			lCities = [lCity for lCity in lCities if lCity[0] > 4 and len(lCity[3]) > 0]
+			if len(lCities) == 0:
+				break
+			lBest = lCities[0]
+			for lCity in lCities:
+				if lCity[0] > lBest[0]:
+					lBest = lCity
+			unit = lBest[3].pop()
+			lBest[0] -= 1
+			CvUtil.pyPrint("WW2 opening turn %d: %s goes from %s to Aparri for MANILA" % (iGameTurn, CvUtil.convertToStr(unit.getName()), CvUtil.convertToStr(lBest[2])))
+			unit.setXY(49, 60, False, True, True)
+			unit.finishMoves()
+			iSent += 1
+		return iSent
+
 	def ww2ManilaPush(self, iGameTurn):
-		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to 40, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'
+		'Build 25 (Tigran: Manila should fall in 4 games of 5): while AI Japan has a land unit next to Manila (49,55), turns 22 to WW2_AI_MANILA_LAST_TURN, Manila starts each turn with its defenses at 0 (Japanese air raids). The DLL then orders the Japanese stacks next to Manila to attack once they are 1.5 times as strong as the defenders (WW2_JapanOpening.log). One look at the 8 tiles around Manila a turn.'
 		pCity = gc.getMap().plot(49, 55).getPlotCity()
 		if pCity.isNone() or pCity.getOwner() == 0:
 			return

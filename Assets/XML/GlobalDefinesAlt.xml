@@ -1364,6 +1364,21 @@
 		<DefineName>WW2_AI_KIDO_BUTAI_ESCORT_RANGE</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
+	<!-- build 36: AI Japan keeps landing at MANILA until it falls, up to WW2_AI_MANILA_LAST_TURN. Troops go in together, at least
+	     WW2_AI_MANILA_LANDING_UNITS of them. From WW2_AI_MANILA_REINFORCE_TURN, every 3rd turn, garrisons with more than 4 land
+	     units send what is missing (Python ww2ManilaLandings). -->
+	<Define>
+		<DefineName>WW2_AI_MANILA_LAST_TURN</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MANILA_LANDING_UNITS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_MANILA_REINFORCE_TURN</DefineName>
+		<iDefineIntVal>28</iDefineIntVal>
+	</Define>
 	<!-- build 25: AI Japan's land units next to Manila (turns 22-40) or Batavia attack when their strength is at least this
 	     percent of the defenders' (100 while the Kido Butai lands at Batavia). -->
 	<Define>

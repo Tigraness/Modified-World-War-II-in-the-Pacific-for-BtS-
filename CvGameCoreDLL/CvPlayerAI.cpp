@@ -19393,7 +19393,7 @@ void CvPlayerAI::AI_ww2SetVeteranRetryTurn(int iUnitID, int iTurn)
 void CvPlayerAI::AI_ww2LogManila()
 {
 	int iTurn = GC.getGameINLINE().getGameTurn();
-	if (iTurn < 22 || iTurn > 40 || !AI_ww2IsJapanAI())
+	if (iTurn < 22 || iTurn > std::max(40, GC.getDefineINT("WW2_AI_MANILA_LAST_TURN")) || !AI_ww2IsJapanAI())
 	{
 		return;
 	}

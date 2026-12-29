@@ -24011,7 +24011,7 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 		return false;
 	}
 	CvPlot* apTargets[3];
-	apTargets[0] = (iTurn <= 40) ? GC.getMapINLINE().plot(49, 55) : NULL;
+	apTargets[0] = (iTurn <= std::max(40, GC.getDefineINT("WW2_AI_MANILA_LAST_TURN"))) ? GC.getMapINLINE().plot(49, 55) : NULL;
 	apTargets[1] = NULL;
 	apTargets[2] = NULL;
 	{
@@ -24089,13 +24089,25 @@ bool CvUnitAI::AI_ww2OpeningAssault()
 				iTheirs += pLoopUnit->currCombatStr(pTarget, this);
 			}
 		}
+		// build 36: next to MANILA the troops that cannot attack yet stay together and wait for the next landing.
+		// They used to fall through to the normal AI, which sent them off or into the city one at a time.
 		if (iOurs * 100 < iTheirs * iRatio || !canMoveInto(pTarget, true))
 		{
+			if (iT == 0)
+			{
+				getGroup()->pushMission(MISSION_SKIP);
+				return true;
+			}
 			continue;
 		}
 		int iOdds = AI_attackOdds(pTarget, true);
 		if (iOdds < 20 && collateralDamage() <= 0 && iTheirs > 0)
 		{
+			if (iT == 0)
+			{
+				getGroup()->pushMission(MISSION_SKIP);
+				return true;
+			}
 			continue;
 		}
 		CvString szLine;
