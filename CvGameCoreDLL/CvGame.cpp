@@ -6208,7 +6208,13 @@ void CvGame::doTurn()
 
 	stopProfilingDLL();
 
-	gDLL->getEngineIFace()->AutoSave();
+	// WW2 build 36 (Tigran, 30 Dec 2026: "to speed up loading turns pause autosaves during autoplay on default"): none while
+	// the computer plays until V-J Day. The wait is over before this point on its last turn, so that turn is saved again.
+	// The person's own autosave setting is not touched
+	if (!isWW2CivilWarWait() || GC.getDefineINT("WW2_CIVIL_WAR_WAIT_AUTOSAVE") > 0)
+	{
+		gDLL->getEngineIFace()->AutoSave();
+	}
 }
 
 

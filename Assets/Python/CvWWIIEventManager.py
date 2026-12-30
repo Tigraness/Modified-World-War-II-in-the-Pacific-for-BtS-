@@ -1598,7 +1598,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			bRunning = gc.getGame().getWW2AutoPlayTurn() > 0
 			if theKey == int(InputTypes.KB_A) and self.bCtrl and not self.bAlt and not self.bShift:
 				if bRunning:
-					self.ww2StopAutoPlay()
+					self.ww2StopAutoPlay("Ctrl+A")
 					return 1
 				if getattr(self, "bAllowCheats", True):
 					self.beginEvent(WW2_AUTOPLAY_EVENT)
@@ -1613,7 +1613,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				return 1
 			iPause = getattr(InputTypes, "KB_PAUSE", None)
 			if bRunning and iPause != None and theKey == int(iPause):
-				self.ww2StopAutoPlay()
+				self.ww2StopAutoPlay("Pause")
 				return 1
 			if WW2CivilWarWait.isKeyBlocked(theKey, self.bCtrl): # build 36
 				return 1
@@ -1651,11 +1651,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		CvUtil.pyPrint("WW2: Ctrl+C, the person now plays %s (player %d) instead of player %d" % (gc.getPlayer(iNew).getCivilizationDescription(0), iNew, iOld))
 		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_CIV_SWITCH_DONE", (gc.getPlayer(iNew).getCivilizationShortDescription(0), )), "")
 
-	def ww2StopAutoPlay(self):
+	def ww2StopAutoPlay(self, szKey):
 		iNext = gc.getGame().getGameTurn() + 1
 		if gc.getGame().getWW2AutoPlayTurn() > iNext:
 			gc.getGame().setWW2AutoPlayTurn(iNext)
-		WW2CivilWarWait.stopped()
+		WW2CivilWarWait.stopped(szKey)
 		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STOPPING", ()), "")
 
 	def ww2AutoPlayBegin(self, argsList):

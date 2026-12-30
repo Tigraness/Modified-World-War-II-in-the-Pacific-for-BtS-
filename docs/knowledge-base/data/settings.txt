@@ -865,6 +865,9 @@ WW2_AUTORUN_PAST_VICTORY = 0
 # WWII in the Pacific+ (build 36, Tigran: "create a little box and Play Chinese Civil War Instead next to it"): the computer plays until Japan is defeated, then the person takes over. 1 = the box on the Select a Civilization screen, 2 = a question on the first turn instead, 0 = off.
 WW2_CIVIL_WAR_CHOICE = 1
 
+# WWII in the Pacific+ (build 36, Tigran: "pause autosaves during autoplay on default"): 0 = no autosaves while the computer plays until V-J Day, 1 = autosaves as in any game.
+WW2_CIVIL_WAR_WAIT_AUTOSAVE = 0
+
 # WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced into Logs/WW2_Loops.log (unit state, each mission given and its result).
 WW2_AI_LOOP_TRACE = 5
 

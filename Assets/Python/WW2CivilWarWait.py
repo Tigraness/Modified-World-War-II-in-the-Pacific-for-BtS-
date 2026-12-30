@@ -323,10 +323,11 @@ def beginGameTurn():
 	if pGame.getWW2AutoPlayTurn() <= iTurn + 1:
 		WW2Surrender.setTag(TAG_WAIT, -1)
 
-def stopped():
+def stopped(szKey):
 	'Ctrl+A or Pause (ww2StopAutoPlay): the nation comes back next turn, in the middle of the war'
 	if bWaiting:
 		WW2Surrender.setTag(TAG_WAIT, -1)
+		CvUtil.pyPrint("WW2 civil war wait: stopped by hand on turn %d, key %s" % (gc.getGame().getGameTurn(), szKey))
 
 def finish(manager, bGameEnds):
 	'The nation is the person\'s again. bGameEnds: Japan won, or the time is up, and the victory window says the rest'
@@ -337,6 +338,8 @@ def finish(manager, bGameEnds):
 	pGame = gc.getGame()
 	iPlayer = pGame.getActivePlayer()
 	pPlayer = gc.getPlayer(iPlayer)
+	# read before the mark goes: still there = neither a key nor V-J Day ended the wait
+	CvUtil.pyPrint("WW2 civil war wait: ends with game state %d, mark %d (-1 = ended by a key or by V-J Day)" % (pGame.getGameState(), WW2Surrender.getTag(TAG_WAIT)))
 	WW2Surrender.setTag(TAG_WAIT, -1)
 	gc.setDefineINT("WW2_AUTORUN_PAST_VICTORY", 0)
 	pGame.setWW2CivilWarWait(False)
