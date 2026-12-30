@@ -8491,7 +8491,7 @@ def applyFallHawaii(argsList):
 # WWII in the Pacific+ (Tigranes, build 35; Tigran, 28 Dec 2026): after the Guadalcanal quest, the team that holds the
 # island has WW2_CONVOY_HOLDER_PERCENT (50) of the normal chance of a Convoy Sunk event, the other team
 # WW2_CONVOY_OTHER_PERCENT (200), for the rest of the game. Nothing is stored: the owner of the city is read each time,
-# so a recapture swaps the odds at once. The teams are Japan and USA/Commonwealth/Netherlands; China keeps the normal odds.
+# so a recapture swaps the odds at once. Build 36 (Tigran, 30 Dec 2026): no convoy is sunk after the defeat of Japan. The teams are Japan and USA/Commonwealth/Netherlands; China keeps the normal odds.
 def ww2ConvoySide(iOwner):
 	'0 = the Japanese side, 1 = the Allied side, -1 = nobody (barbarians)'
 	if iOwner in WW2Vichy.japaneseSide():
@@ -8501,7 +8501,7 @@ def ww2ConvoySide(iOwner):
 	return -1
 
 def ww2ConvoyOddsActive():
-	return gc.getGame().getGameTurn() > WW2_GUADALCANAL_LAST_TURN and ww2EventDone("WW2_GUADALCANAL_QUEST")
+	return gc.getGame().getGameTurn() > WW2_GUADALCANAL_LAST_TURN and ww2EventDone("WW2_GUADALCANAL_QUEST") and not WW2Surrender.hasSurrendered()
 
 def ww2ConvoyPercent(iPlayer):
 	if iPlayer not in (0, 1, 2, 4) or not ww2ConvoyOddsActive():
@@ -8564,6 +8564,10 @@ def canTriggerConvoySunk(argsList):
 		return false
 
 	if gc.getGame().getGameTurn() < 25:
+		return false
+
+	# build 36: the war at sea ends with the defeat of Japan
+	if WW2Surrender.hasSurrendered():
 		return false
 
 	# build 35: the holder of Guadalcanal escapes part of the attacks
