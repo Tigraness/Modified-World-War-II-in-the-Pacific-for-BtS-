@@ -4384,7 +4384,13 @@ void CvSelectionGroup::updateMissionTimer(int iSteps)
 
 		if (isHuman() && (isAutomated() || (GET_PLAYER((GC.getGameINLINE().isNetworkMultiPlayer()) ? getOwnerINLINE() : GC.getGameINLINE().getActivePlayer()).isOption(PLAYEROPTION_QUICK_MOVES))))
 		{
-			iTime = std::min(iTime, 1);
+			// build 36 (Tigran, 30 Dec 2026: "it is supposed to be just one objects not two"): with Quick Moves the interface went to the
+			// next gun or ship of the stack while this one was still firing, so both were drawn. In a stack, a range bombard keeps its
+			// full time: the next unit is selected, and drawn, when the shot is over. A unit alone on its tile stays quick.
+			if (isAutomated() || headMissionQueueNode()->m_data.eMissionType != MISSION_RBOMBARD || plot()->getNumUnits() <= getNumUnits())
+			{
+				iTime = std::min(iTime, 1);
+			}
 		}
 	}
 	else
