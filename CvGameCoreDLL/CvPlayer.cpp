@@ -6521,7 +6521,8 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	}
 
 	// WWII in the Pacific+ (Tigranes, build 20): Militarism (the old Police State civic) costs AI players more.
-	// An AI player running it gets only half of that civic's free military support, and pays a flat 2 gold
+	// An AI player running it gets none of that civic's free military support (half until build 36; Tigran, 30 Dec 2026:
+	// "Remove free units from Militarism [...] do it for AI for now"), and pays a flat 2 gold
 	// for every military unit it keeps (free or not). Human players keep the plain civic. The civic type is
 	// looked up once per game session. Cost: one civic check per call.
 	static int s_iWW2MilitarismCivic = -2;
@@ -6533,7 +6534,7 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	if (!isHuman() && !isBarbarian() && (s_iWW2MilitarismCivic >= 0) && isCivic((CivicTypes)s_iWW2MilitarismCivic))
 	{
 		bWW2Militarism = true;
-		iFreeMilitaryUnits -= ((getTotalPopulation() * GC.getCivicInfo((CivicTypes)s_iWW2MilitarismCivic).getFreeMilitaryUnitsPopulationPercent()) / 100) / 2;
+		iFreeMilitaryUnits -= ((getTotalPopulation() * GC.getCivicInfo((CivicTypes)s_iWW2MilitarismCivic).getFreeMilitaryUnitsPopulationPercent()) / 100);
 		iFreeMilitaryUnits = std::max(0, iFreeMilitaryUnits);
 	}
 
