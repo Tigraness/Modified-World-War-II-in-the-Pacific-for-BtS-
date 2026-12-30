@@ -19128,7 +19128,7 @@ int CvPlayerAI::AI_ww2TargetPowerTurn(const CvCity* pTarget) const
 // that can take a Tunnel. The production side (a qualifying city with no Fukkaku trains one) is CvCityAI::AI_ww2ChooseFukkaku.
 void CvPlayerAI::AI_ww2ForceTunnels()
 {
-	if (!AI_ww2IsJapanAI())
+	if (!AI_ww2IsJapanAI() || isWW2JapanDefeated()) // build 36: not under MacArthur, who keeps the postwar civics
 	{
 		return;
 	}
