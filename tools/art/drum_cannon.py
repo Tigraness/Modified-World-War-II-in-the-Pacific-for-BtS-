@@ -41,18 +41,22 @@ for c, d in (((1.04, -.52, .10), (0, 0, 1)), ((1.02, -.50, .28), (.05, 0, 1)), (
 
 # the crew
 both = lambda b, *r: {'Bip01 L ' + b: list(r), 'Bip01 R ' + b: [(a, d if a == 'z' else -d) for a, d in r]}
-EARS = {'Bip01 L Thigh': [('z', 80), ('y', -12)], 'Bip01 L Calf': [('z', -85)], 'Bip01 R Thigh': [('z', -5), ('y', 14)], 'Bip01 R Calf': [('z', -85)], 'Bip01 R Foot': [('z', -35)], 'Bip01 Spine': [('z', 26)], 'Bip01 Head': [('z', 15)],
+EARS = {'Bip01 L Thigh': [('z', 106), ('y', -12)], 'Bip01 L Calf': [('z', -112)], 'Bip01 R Thigh': [('z', -5), ('y', 14)], 'Bip01 R Calf': [('z', -88)], 'Bip01 R Foot': [('z', -35)], 'Bip01 Spine': [('z', 26)], 'Bip01 Head': [('z', 15)],
         **both('UpperArm', ('z', -34), ('y', 12)), **both('Forearm', ('y', -154), ('z', -20))}
 LOAD = {'Bip01 L Thigh': [('z', 38), ('y', -10)], 'Bip01 L Calf': [('z', -32)], 'Bip01 R Thigh': [('z', -12), ('y', 10)], 'Bip01 R Calf': [('z', -18)], 'Bip01 R Foot': [('z', -14)], 'Bip01 Spine': [('z', 14)],
         **both('UpperArm', ('z', -84), ('y', 14)), **both('Forearm', ('z', -8))}
-men = []
-def stand(pose, x, y, facing, z=.0):
-    "facing: degrees, 0 = forward (-y), 90 = to +x."
-    a = np.radians(facing); Q = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]); k = 61.5 / 122 / S
-    for v, no, uv, t, tex in soldier(MAN, pose): men.append((v * k @ Q + (x, y, z), no @ Q, uv, t, tex))
+men, joint = [], []
+# seconds and degrees, positive = bends forward; the loader heaves the pack toward the mouth, then the other man ducks
+BEAT = [{'torso': [(0, 0), (1.0, -10), (1.8, 20), (2.4, 20), (3.4, 0), (4.6, 3), (6, 0)], 'arms': [(0, 0), (1.0, 16), (1.8, -26), (2.4, -22), (3.4, 0), (6, 0)], 'head': [(0, 0), (1.0, 8), (1.8, -14), (2.4, -14), (3.4, 0), (4.3, -10), (5.2, -10), (6, 0)]},
+        {'torso': [(0, 0), (1.8, -13), (2.4, -11), (2.7, 16), (3.7, 14), (4.8, 0), (6, 0)], 'arms': [(0, 0), (1.8, -7), (2.4, -7), (2.7, 13), (3.7, 13), (4.8, 0), (6, 0)]}]
+def stand(pose, x, y, facing, z=.0, one=()):
+    "facing: degrees, 0 = forward (-y), 90 = to +x. one: parts that move as one, {'head': 'arms'}."
+    a = np.radians(facing); Q = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]]); k = 61.5 / 122 / S; w = len(joint); got, js = soldier(MAN, pose)
+    for v, no, uv, t, tex, part in got: men.append((v * k @ Q + (x, y, z), no @ Q, uv, t, tex, (w, dict(one).get(part, part))))
+    joint.append(({p: js[p] * k @ Q + (x, y, z) for p in js}, Q[0]))
     return lambda p: np.array(p) @ Q + (x, y, z)
-stand(EARS, 1.02, .98 + .25, -40, -.05)
-at = stand(LOAD, -1.30, -.62, 72); pack(at((0, -.57, 1.17)), at((0, 1, .25)) - at((0, 0, 0)), .25, .16)
+at = stand(LOAD, -1.30, -.62, 72); stand(EARS, 1.02, .98 + .25, -40, -.05, {'head': 'arms'})
+HELD = 2; made = len(parts); pack(at((0, -.57, 1.17)), at((0, 1, .25)) - at((0, 0, 0)), .25, .16); parts[made:] = [(*p[:3], HELD, p[4]) for p in parts[made:]]
 
 m = Model(COL, seed=48, extra=[(q[0], q[3]) for q in men], base=(118, 92, 62)); X, Y, Z = m.P.T; c = m.C; M = m.M
 k = {'earth': 1.5, 'bag': .8, 'pack': .7}; g = np.array([k.get(q, 1.) for q in M]); c *= (1 + g * (.26 * m.noise(.30) + .22 * m.noise(.09) + .18 * m.noise(.03)))[:, None]
@@ -68,12 +72,21 @@ d = read(SRC); root = d.roots[0]; geo = [b for b in root.tree() if isinstance(b,
 drop(root, [find(root, 'artillery')] + [b for b in root.tree() if isinstance(b, N.NiTextureEffect)])
 still, jump = find(root, 'MD NonAccum'), find(root, 'Dummy_Artillery_Body')
 for node, who, name in ((STILL, still, 'Emplacement'), (JUMP, jump, 'Drum')): hang(root, who, name, m.V * S, m.N, m.UV, m.T[m.node == node], 'drum_cannon.dds', mat)
-for tex in sorted({q[4] for q in men}):                    # the men: body and head have their own pictures, copied next to the model
-    V, NO, U, T, n = [], [], [], [], 0
-    for v, no, u, t, x in men:
-        if x == tex: V.append(v); NO.append(no); U.append(u); T.append(t + n); n += len(v)
-    name = {'infantry_128.dds': 'crew_body.dds', 'modern_worker_128.dds': 'crew_head.dds'}[tex.lower()]; T = np.vstack(T); V = np.vstack(V)
+cloth = N.NiMaterialProperty(); cloth.deepcopy(mat); cloth.name = b'Crew'                                    # the infantry's own light: full ambient and diffuse, no shine
+for q, v in ((cloth.ambient_color, 1.), (cloth.diffuse_color, 1.), (cloth.specular_color, 0.), (cloth.emissive_color, 0.)): q.r = q.g = q.b = v
+nodes = {}
+for w, (js, axis) in enumerate(joint):
+    nodes[w, 'legs'] = still; body = nodes[w, 'torso'] = nodder(still, 'Crew%d_Torso' % w, js['torso'] * S, axis, BEAT[w]['torso'])
+    for p in BEAT[w]:
+        if p != 'torso': nodes[w, p] = nodder(body, 'Crew%d_%s' % (w, p.title()), (js[p] - js['torso']) * S, axis, BEAT[w][p])
+hang(root, nodes[0, 'arms'], 'Pack', m.V * S, m.N, m.UV, m.T[m.node == HELD], 'drum_cannon.dds', mat)
+for tex in sorted({q[4] for q in men}):                    # body and head have their own pictures, copied next to the model
+    name = {'infantry_128.dds': 'crew_body.dds', 'modern_worker_128.dds': 'crew_head.dds'}[tex.lower()]
     im = Image.open(next(os.path.join(os.path.dirname(MAN), f) for f in os.listdir(os.path.dirname(MAN)) if f.lower() == tex.lower())).convert('RGB').convert('RGBA'); ddswrite.save(im, os.path.join(OUT, name), 'DXT1')
-    hang(root, still, name[:-4].title().replace('_', ''), V * S, np.vstack(NO), np.vstack(U), T, name, mat)
+    for key in sorted({q[5] for q in men if q[4] == tex}):
+        V, NO, U, T, n = [], [], [], [], 0
+        for v, no, u, t, x, who in men:
+            if x == tex and who == key: V.append(v); NO.append(no); U.append(u); T.append(t + n); n += len(v)
+        hang(root, nodes[key], 'Crew%d_%s_%s' % (key[0], key[1].title(), name[5:-4]), np.vstack(V) * S, np.vstack(NO), np.vstack(U), np.vstack(T), name, cloth)
 move(root, 'EFFECT_Artillery_Fire', (O + D * (L + .05)) * S)
 write(d, os.path.join(OUT, 'drum_cannon.nif'))
