@@ -182,7 +182,7 @@ for b in sorted(by):
         if p['PlotType']=='3': tag=' [sea]'
         if 'ImprovementType' in p: tag+=' ['+p['ImprovementType'].replace('IMPROVEMENT_','').lower()+']'
         lst.append('(%d,%d) %s%s'%(k[0],k[1],near(k)[0],tag))
-    w('### %s (%d)'%(b.replace('BONUS_','').title(),len(lst)))
+    w('### %s (%d)'%(b.replace('BONUS_INCENSE','OPIUM').replace('BONUS_','').title(),len(lst)))
     w('')
     w('; '.join(lst))
     w('')

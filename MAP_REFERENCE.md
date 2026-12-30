@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 439f8bc (2026-12-29).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 16ede3ec (2026-12-29).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -496,7 +496,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (553)
+## Resources (557)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -560,9 +560,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (26,77) Sining [pasture]; (31,90) Noyon [pasture]; (53,91) Harbin [pasture]; (56,84) Pyongyang [pasture]; (73,12) Broken Hill [pasture]; (167,77) Las Vegas [pasture]; (167,85) Salt Lake City [pasture]
 
-### Incense (6)
+### Opium (10)
 
-(0,68) Delhi; (3,64) Indore [plantation]; (3,74) Delhi; (4,69) Delhi [plantation]; (17,72) Lhasa [plantation]; (20,65) Imphal
+(0,68) Delhi; (3,64) Indore [plantation]; (3,74) Delhi; (4,69) Delhi [plantation]; (17,72) Lhasa [plantation]; (20,65) Imphal; (29,63) Kengtung [plantation]; (32,67) Kunming [plantation]; (33,61) Vientiane [plantation]; (49,85) Rehe [plantation]
 
 ### Iron (31)
 
