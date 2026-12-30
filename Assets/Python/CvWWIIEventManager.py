@@ -283,6 +283,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.tWW2AutorunAfterTest = None # (folder, turn, target, seed text): the autoplay to start after it
 		self.ww2AutorunSaveReset() # autorun final save (see WW2_AUTORUN_SAVE_ASK)
 		self.bAutorunPastVictory = False # build 36 (-PastVictory): play on after an Allied win (Chinese civil war)
+		self.bCivilWarEnding = False # build 36: True only while ww2CheckCivilWar ends the game
 		self.szAutorunVJFile = "" # and the one "VJ" save, made when the map of 1946 is drawn
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
@@ -693,6 +694,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 32: peace in a game that Japan surrendered in before the peace terms existed
 		WW2Surrender.repairOldGame()
 		self.ww2AutorunVJ() # build 36: the "VJ" save of the Chinese civil war autorun
+		self.ww2CheckCivilWar() # build 36: one China has no city left
 
 		# check for the Conquest victory (all 20 victory cities). Build 34 (Tigran, 26 Dec 2026: "make conquest possible anytime"):
 		# also checked the moment a victory city changes hands (onCityAcquired), WorldBuilder included
@@ -2214,8 +2216,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# over the game stops sending updates (the launcher asked for a save then and got no answer in 10 minutes).
 		# The game calls this once per game, so it is one save, no loop.
 		self.parent.onGameEnd(self, argsList)
-		self.ww2LogGameOver()
-		self.ww2LogDemographics(gc.getGame().getGameTurn(), "end")
+		if not self.bCivilWarEnding: # build 36: the winner of the war was logged when it was won
+			self.ww2LogGameOver()
+			self.ww2LogDemographics(gc.getGame().getGameTurn(), "end")
 		iTurn = gc.getGame().getGameTurn()
 		szFolder = self.szAutorunSaveFolder or self.szAutorunFolder
 		if szFolder:
@@ -2241,6 +2244,50 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			CvUtil.pyPrint("WW2 autorun: victory on turn %d, the game plays on" % iTurn)
 			if self.szAutorunFolder:
 				ww2AutorunWriteStatus(self.szAutorunFolder, "victory %d" % iTurn)
+
+	def ww2CheckCivilWar(self):
+		'''Build 36 (Tigran, 30 Dec 2026: "Could you put a simple message Chinese Civil war is over and the victor is..., save
+		that turn and make sure game ends both in autorun and with human player?"). Once a turn, four quick reads. An
+		autorun makes its final save in onGameEnd, as at every end; a person gets a save with a name of its own.'''
+		iVictor = WW2Map1946.civilWarVictor()
+		if iVictor < 0:
+			return
+		pGame = gc.getGame()
+		if getattr(pGame, "endWW2CivilWar", None) == None: # an older DLL
+			return
+		iTurn = pGame.getGameTurn()
+		WW2Surrender.setTag(WW2Map1946.TAG_CIVIL_WAR, iTurn) # first, so that a mistake below cannot repeat every turn
+		pVictor = gc.getPlayer(iVictor)
+		CvUtil.pyPrint("WW2 civil war over turn %d | victor %d %s | cities %d" % (iTurn, iVictor, pVictor.getCivilizationShortDescription(0).encode("ascii", "replace"), pVictor.getNumCities()))
+		pCapital = pVictor.getCapitalCity()
+		iX = -1
+		iY = -1
+		if pCapital and not pCapital.isNone():
+			iX = pCapital.getX()
+			iY = pCapital.getY()
+		szText = localText.getText("TXT_KEY_WW2_CIVIL_WAR_OVER", (pVictor.getCivilizationShortDescriptionKey(), ))
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			if gc.getPlayer(iPlayer).isAlive():
+				CyInterface().addMessage(iPlayer, True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), iX, iY, True, True)
+		bAutorunSave = (self.szAutorunSaveFile != "")
+		if not self.bAutorunPastVictory:
+			self.ww2LogChina("end")
+		self.bCivilWarEnding = True
+		try:
+			pGame.endWW2CivilWar(iVictor)
+		except:
+			import traceback
+			traceback.print_exc()
+		self.bCivilWarEnding = False
+		if bAutorunSave:
+			return
+		szSide = "KMT"
+		if iVictor == WW2Map1946.PRC:
+			szSide = "PRC"
+		szSaved = pGame.ww2SaveNamed("Chinese Civil War over, %s wins, turn %d" % (szSide, iTurn))
+		CvUtil.pyPrint("WW2 civil war save: '%s'" % szSaved)
+		if szSaved:
+			CyInterface().addMessage(pGame.getActivePlayer(), True, 20, localText.getText("TXT_KEY_WW2_CIVIL_WAR_SAVED", (szSaved, )), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), -1, -1, False, False)
 
 	def ww2AutorunSetPastVictory(self, bOn):
 		'Build 36 (-PastVictory): tells the DLL (CvGame::setWinner) whether an Allied win ends the game. Off again after the run.'

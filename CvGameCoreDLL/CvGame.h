@@ -242,6 +242,8 @@ public:
 	int getWW2AutoPlayTurn() const;
 	void setWW2AutoPlayTurn(int iTurn);
 	void ww2SaveGame(const CvString& szFile);	// WW2 autorun final save (tools/autorun)
+	CvString ww2SaveNamed(const CvString& szName);	// WW2 build 36: save under this name in the game's own save folder
+	void endWW2CivilWar(PlayerTypes eVictor);	// WW2 build 36: the Chinese civil war is over, the game ends
 	bool setWW2HumanSeat(PlayerTypes eNewHuman);	// WW2 build 35: new game as another nation (Run Autorun.cmd choice 2)
 	void ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer);	// WW2: AI diplomacy popups, held back during Ctrl+A autoplay
 	CvString ww2DateText(int iGameTurn) const;	// WW2 build 21: "Early Jan 1944" (2 turns a month, turn 22 = Early Dec 1941)

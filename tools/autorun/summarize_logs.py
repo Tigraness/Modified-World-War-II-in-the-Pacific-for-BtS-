@@ -53,6 +53,7 @@ RE_ATTITUDE = re.compile(r"ATTITUDE (.+?) toward (.+?): (\S+) ([+-]\d+) \((first
 # game ends (CvWWIIEventManager.ww2LogGameOver); without it, the victory cities of the last logged turn are counted.
 RE_VICTORY = re.compile(r"Victory!\s+Team (\d+) achieves an? (.+?) [Vv]ictory")  # the game's own line (CvEventManager.onVictory)
 RE_GAMEOVER = re.compile(r"WW2 game over turn (\d+) \| winner (-?\d+) (.*?) \| victory (\S+) \| victory cities Japan side (\d+) Allied side (\d+) India (\d+) of (\d+)")
+RE_CIVILWAR = re.compile(r"WW2 civil war over turn (\d+) \| victor (\d+) ")  # build 36: ww2CheckCivilWar
 RE_CHINA = re.compile(r"WW2 china turn (\d+) (\S+) player (\d+) \| (.*?) \|(.*)$")  # build 36: ww2LogChina
 JAPANESE_SIDE = ("0", "8")                      # Japan and Siam, as the mod's victory checks count them
 ALLIED_SIDE = ("1", "2", "3", "4", "5", "7")    # America, Commonwealth, Nationalist China, Netherlands, Russia, Communist China
@@ -197,6 +198,12 @@ def china_report(dbg, cap):
             continue
         lines.append("- %s: gained %s; lost %s." % (names[p], ", ".join(c for c in has if c not in had) or "nothing",
                                                     ", ".join(c for c in had if c not in has) or "nothing"))
+    over = [m for m in (RE_CIVILWAR.search(l) for l in dbg) if m]
+    if over:
+        lines.append("- **The Chinese Civil War ended on turn %s (%s). The victor: %s.**" % (
+            over[0].group(1), turn_date(int(over[0].group(1))), names.get(over[0].group(2), "player " + over[0].group(2))))
+    else:
+        lines.append("- Nobody won the civil war: both Chinas still had cities at the end.")
     taken = [m for m in (RE_CAPTURE.search(l) for l in cap or []) if m and int(m.group(1)) > start and
              (m.group(6) in names or m.group(8) in names)]
     lines.append("")

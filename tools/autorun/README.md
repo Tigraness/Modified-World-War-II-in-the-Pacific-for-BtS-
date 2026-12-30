@@ -42,7 +42,8 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
 - `-PastVictory` (build 36, choice 5 of Run Autorun.cmd): writes `pastvictory=1` and `vjsave=<file>`. An Allied win does
   not end the run: the status file says "victory <turn>", the map of 1946 is drawn at the end of that turn, the mod saves the game
   right then (status "vjsave <turn>", kept as "Claude VJ turn <turn> <time>" in the run folder) and the AI plays on to the target
-  turn. A Japanese win ends the run. With no winner before January 1950 there is no civil war. The mod sets
+  turn. A Japanese win ends the run. With no winner before January 1950 there is no civil war.
+  When one China has no city left the run ends early ("over <turn>", log line "WW2 civil war over"). The mod sets
   WW2_AUTORUN_PAST_VICTORY for the DLL and puts it back to 0. The summary gets a "Chinese civil war" section from the
   "WW2 china" lines of PythonDbg.log.
 - `Save Double-Click.cmd` (mod root, build 29): the user runs it once (1 on, 2 off); it points HKCU\Software\Classes\CivBeyondSwordSave_auto_file\shell\open\command at

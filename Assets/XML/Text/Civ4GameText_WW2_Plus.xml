@@ -2,6 +2,22 @@
 <!-- WWII in the Pacific+ (Tigranes): text for rules added in the rebuilt DLL -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_OVER</Tag>
+		<English>The Chinese Civil War is over, and the victor is %s1_CivShort!</English>
+		<French>The Chinese Civil War is over, and the victor is %s1_CivShort!</French>
+		<German>The Chinese Civil War is over, and the victor is %s1_CivShort!</German>
+		<Italian>The Chinese Civil War is over, and the victor is %s1_CivShort!</Italian>
+		<Spanish>The Chinese Civil War is over, and the victor is %s1_CivShort!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_SAVED</Tag>
+		<English>This turn was saved as &quot;%s1_SaveName&quot;.</English>
+		<French>This turn was saved as &quot;%s1_SaveName&quot;.</French>
+		<German>This turn was saved as &quot;%s1_SaveName&quot;.</German>
+		<Italian>This turn was saved as &quot;%s1_SaveName&quot;.</Italian>
+		<Spanish>This turn was saved as &quot;%s1_SaveName&quot;.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_FINANCE_CROWDED_SUPPLY</Tag>
 		<English>%d1_Units units crowded in cities and Forts: %d2_Gold gold (a Fort holds %d3_Base units free, a city that many plus its size; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</English>
 		<French>%d1_Units units crowded in cities and Forts: %d2_Gold gold (a Fort holds %d3_Base units free, a city that many plus its size; units there under %d4_Turns turns, aboard ships, near the enemy or on land where the enemy holds a city are free)</French>

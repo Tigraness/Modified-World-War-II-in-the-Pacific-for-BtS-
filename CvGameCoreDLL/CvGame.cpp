@@ -4011,6 +4011,75 @@ void CvGame::ww2SaveGame(const CvString& szFile)
 }
 
 
+// WW2 build 36: a save with a name of its own, where the person finds it: Documents\My Games\Beyond the Sword\Saves, in
+// the folder of this kind of game. A file that is already there is never replaced: a number is added instead. Windows is
+// asked for the Documents folder, because it may have been moved (to OneDrive, for one). Returns the name, "" on failure.
+CvString CvGame::ww2SaveNamed(const CvString& szName)
+{
+	typedef HRESULT (WINAPI *FolderPathFunc)(HWND, int, HANDLE, DWORD, LPSTR);
+	char szDocuments[MAX_PATH] = "";
+	HMODULE hShell = LoadLibraryA("shell32.dll");
+	if (hShell != NULL)
+	{
+		FolderPathFunc pFolderPath = (FolderPathFunc)GetProcAddress(hShell, "SHGetFolderPathA");
+		if (pFolderPath == NULL || pFolderPath(NULL, 5 /* CSIDL_PERSONAL */, NULL, 0, szDocuments) != S_OK)
+		{
+			szDocuments[0] = 0;
+		}
+		FreeLibrary(hShell);
+	}
+	if (szDocuments[0] == 0)
+	{
+		return "";
+	}
+
+	CvString szFolder(szDocuments);
+	szFolder += "\\My Games\\Beyond the Sword\\Saves\\";
+	szFolder += isPbem() ? "pbem" : (isHotSeat() ? "hotseat" : (isNetworkMultiPlayer() ? "multi" : "single"));
+	DWORD dwFolder = GetFileAttributesA(szFolder.GetCString());
+	if (dwFolder == INVALID_FILE_ATTRIBUTES || !(dwFolder & FILE_ATTRIBUTE_DIRECTORY))
+	{
+		return "";
+	}
+
+	for (int iTry = 1; iTry < 100; iTry++)
+	{
+		CvString szUsed(szName);
+		if (iTry > 1)
+		{
+			char szNumber[16];
+			sprintf(szNumber, " (%d)", iTry);
+			szUsed += szNumber;
+		}
+		CvString szFile = szFolder + "\\" + szUsed + ".CivBeyondSwordSave";
+		if (GetFileAttributesA(szFile.GetCString()) == INVALID_FILE_ATTRIBUTES)
+		{
+			ww2SaveGame(szFile);
+			return szUsed;
+		}
+	}
+	return "";
+}
+
+
+// WW2 build 36 (Tigran, 30 Dec 2026: "Because we have always alive rule, capturing the last Chinese city will not end the
+// game ... make sure game ends both in autorun and with human player"). The game was won before (the war with Japan) and
+// goes on after "one more turn", or in a civil war autorun, so nothing tests for a victory any more. The winner of the
+// war stays the winner; the game ends a second time, through the same steps, with its own text in showEndGameSequence.
+static PlayerTypes s_eWW2CivilWarVictor = NO_PLAYER;	// set only while endWW2CivilWar runs
+
+void CvGame::endWW2CivilWar(PlayerTypes eVictor)
+{
+	if (eVictor < 0 || eVictor >= MAX_CIV_PLAYERS || getGameState() != GAMESTATE_EXTENDED)
+	{
+		return;
+	}
+	s_eWW2CivilWarVictor = eVictor;
+	setGameState(GAMESTATE_OVER);
+	s_eWW2CivilWarVictor = NO_PLAYER;
+}
+
+
 // WWII in the Pacific+ (build 35, Tigran: "start a new game with random seed in full screen mod for the player
 // matching that number"): PLAY NOW! always seats Japan, so the mod's Python moves the person's seat at game start
 // (CvWWIIEventManager.onGameStart, autorun.txt "seat=<player>"). The seat's slot, its difficulty and its network id
@@ -8690,7 +8759,13 @@ void CvGame::showEndGameSequence()
 			pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
 			if (NULL != pInfo)
 			{
-				if (bWW2Won)
+				if (s_eWW2CivilWarVictor != NO_PLAYER)	// build 36: the second end of the game, see endWW2CivilWar
+				{
+					bWW2Won = true;
+					bWW2WinningSide = (s_eWW2CivilWarVictor == iI) || ((PlayerTypes)iI != (PlayerTypes)3 && (PlayerTypes)iI != (PlayerTypes)7);	// only the losing China is defeated
+					pInfo->setText(gDLL->getText("TXT_KEY_WW2_CIVIL_WAR_OVER", GET_PLAYER(s_eWW2CivilWarVictor).getCivilizationShortDescriptionKey()));
+				}
+				else if (bWW2Won)
 				{
 					pInfo->setText(gDLL->getText("TXT_KEY_GAME_WON", GET_TEAM(getWinner()).getName().GetCString(), GC.getVictoryInfo(getVictory()).getTextKeyWide()));
 				}
@@ -8718,7 +8793,7 @@ void CvGame::showEndGameSequence()
 			// movie (Hirohito's broadcast) to a human Japan too, a Japanese win the vanilla conquest movie to a human America too
 			// (CvVictoryInfo::getMovie picks it by winner). Before, only the winning side saw it, so Tigran, playing America and
 			// accepting America Sues for Peace, got the win text and no movie
-			if (bWW2Won)
+			if (bWW2Won && s_eWW2CivilWarVictor == NO_PLAYER)	// build 36: not again when the Chinese civil war ends
 			{
 				if (!CvString(GC.getVictoryInfo(getVictory()).getMovie()).empty())
 				{

@@ -39,7 +39,8 @@ For the time victory it is called from `CvGameUtils.isVictoryTest`. The two Chin
 
 **After a victory**: the game asks "one more turn?" (`CvGame::setGameState`). Going on sets GAMESTATE_EXTENDED. Python calls
 `setWinner` only while the state is GAMESTATE_ON, so there is no second victory, and Japan is no longer offered surrender (build 32).
-An autorun stops at the first victory: it writes "over", saves, and hands the nations back.
+The one exception (build 36): when KMT or PRC has no city left after the map of 1946 is drawn, `ww2CheckCivilWar` names the
+victor, and `CvGame::endWW2CivilWar` ends the game once more. An autorun stops at the first victory (choice 5 plays on): it writes "over", saves, and hands the nations back.
 
 **Surrender conditions** (`WW2Surrender.py`; `import WW2Surrender as S; S.why()` in the console prints pass or fail):
 T110 or later; Japan and her vassals own 6 or fewer of the 20 victory cities, whichever they are (build 36);

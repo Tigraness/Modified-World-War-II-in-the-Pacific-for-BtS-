@@ -568,6 +568,19 @@ bool CyGame::ww2SaveGame(std::string szFile)
 	return true;
 }
 
+// WW2 build 36: saves the game under this name in the game's own save folder; returns the name used, "" if it could not
+std::string CyGame::ww2SaveNamed(std::string szName)
+{
+	return std::string((NULL != m_pGame && !szName.empty()) ? m_pGame->ww2SaveNamed(CvString(szName)).GetCString() : "");
+}
+
+// WW2 build 36: ends the game with eVictor as the winner of the Chinese civil war (see CvGame::endWW2CivilWar)
+void CyGame::endWW2CivilWar(int /*PlayerTypes*/ eVictor)
+{
+	if (m_pGame)
+		m_pGame->endWW2CivilWar((PlayerTypes)eVictor);
+}
+
 // WW2 build 35: moves the person's seat to ePlayer at game start (see CvGame::setWW2HumanSeat)
 bool CyGame::setWW2HumanSeat(int /*PlayerTypes*/ ePlayer)
 {

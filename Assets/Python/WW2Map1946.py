@@ -19,6 +19,7 @@ TAG_MAP1946 = "<WW2_MAP_1946=" # the turn it was done
 TAG_CAMPS = "<WW2_CAMPS_1946=" # the turn the Detention Camps closed
 TAG_FORTS = "<WW2_FORTS_1946=" # the turn the Forts and Radar Stations were settled
 TAG_GIFT = "<WW2_SOVIET_GIFT=" # the turn the Soviets armed Communist China
+TAG_CIVIL_WAR = "<WW2_CIVIL_WAR_OVER=" # the turn the Chinese civil war ended
 TAG_OIL = "<WW2_SOVIET_OIL=" # the turn the Oil appeared in a border city of Communist China
 JAPAN = 0
 AMERICA = 1
@@ -571,6 +572,23 @@ def run():
 	settleForts()
 	sovietGift()
 	sovietOil()
+
+def civilWarVictor():
+	'''The China that won the civil war, or -1. Build 36 (Tigran, 30 Dec 2026): the Always Alive rule keeps a nation without
+	cities in the game, so the war is over when one China has no city left and the other still has one. Only after the map
+	of 1946 is drawn, and once per game: whoever takes "one more turn" after it plays on without a third end.'''
+	import WW2Surrender
+	if gc.getGame().getGameState() != int(GameStateTypes.GAMESTATE_EXTENDED):
+		return -1
+	if WW2Surrender.getTag(TAG_MAP1946) < 0 or WW2Surrender.getTag(TAG_CIVIL_WAR) >= 0:
+		return -1
+	iKMT = gc.getPlayer(KMT).getNumCities()
+	iPRC = gc.getPlayer(PRC).getNumCities()
+	if iKMT > 0 and iPRC == 0:
+		return KMT
+	if iPRC > 0 and iKMT == 0:
+		return PRC
+	return -1
 
 def drawMap():
 	global bSwapping
