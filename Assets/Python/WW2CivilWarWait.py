@@ -116,7 +116,8 @@ class WaitScreen:
 		screen = self.getScreen()
 		screen.setAlwaysShown(True)
 		screen.setForcedRedraw(True)
-		screen.setDimensions(screen.getXResolution() / 2 - 280, 16, 560, 104)
+		# bottom center (Tigran, 30 Dec 2026): the news of the war is at the top, and the hidden interface leaves the bottom free
+		screen.setDimensions(screen.getXResolution() / 2 - 280, screen.getYResolution() - 104 - 16, 560, 104)
 		screen.showWindowBackground(False)
 		screen.setCloseOnEscape(False)
 		screen.addPanel("WW2WaitPanel", "", "", True, False, 0, 0, 560, 104, PanelStyles.PANEL_STYLE_MAIN)
