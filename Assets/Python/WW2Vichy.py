@@ -86,12 +86,11 @@ ARMY = (
 	(VIENTIANE, "GARRISON_41", ""),
 )
 # What a computer Japan gets on top. Not a person (Tigran, 24 Dec 2026: "they need to plan ahead if they know history")
+# Build 36 (Tigran, 29 Dec 2026: "Remove free Artillery with Immobile promotion gift in Bright Moon for all cities except for Hanoi")
 ARMY_EXTRA = (
 	(HANOI, "ARTILLERY", ""),
 	(HANOI, "GARRISON", ""),
-	(HUE, "ARTILLERY", ""),
 	(HUE, "GARRISON", ""),
-	(SAIGON, "ARTILLERY", ""),
 	(SAIGON, "GARRISON", ""),
 )
 MARK = "<WW2_38TH_ARMY>" # in the script data of a computer Japan's Garrisons and Artillery until they are posted in a captured city
@@ -452,7 +451,7 @@ def unitType(szKind):
 def raiseArmy():
 	'''The 38th Army, each unit only if its city is still French on that night. Called after Japan has declared war: at Hanoi the units
 	appear next to the city; in Hue, Saigon, Phnom-Penh and Vientiane they appear inside, which captures the city and pushes the
-	French troops out to the nearest free tiles (CvUnit::setXY). A computer Japan also gets 3 artillery and 3 Garrisons. Those
+	French troops out to the nearest free tiles (CvUnit::setXY). A computer Japan also gets 1 Artillery (Hanoi) and 3 Garrisons. Those
 	Garrisons are immobile: Hanoi's holds the camp beside the city until postGarrisons moves it in.'''
 	bHuman = gc.getPlayer(JAPAN).isHuman()
 	lArmy = ARMY
@@ -484,7 +483,7 @@ def raiseArmy():
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
 		elif szKind != "GARRISON_41":
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
-		if szKind in ("GARRISON", "ARTILLERY") and not bHuman:
+		if (szKind == "GARRISON" or (szKind == "ARTILLERY" and tCity == HANOI)) and not bHuman: # only Hanoi keeps an immobile Artillery
 			pUnit.setScriptData(MARK)
 		if szName:
 			pUnit.setName(szName)
@@ -494,8 +493,8 @@ def raiseArmy():
 	return iRaised
 
 def postGarrisons():
-	'''Every turn after the break, for a computer Japan: once Hanoi, Hue or Saigon is Japanese, its 38th Army Garrison and 1 Artillery that is still
-	within 2 tiles move in and stay for good (Immobile Garrison). The rest of the artillery goes on with the war.'''
+	'''Every turn after the break, for a computer Japan: once Hanoi, Hue or Saigon is Japanese, its 38th Army Garrison that is still
+	within 2 tiles moves in and stays for good (Immobile Garrison); at Hanoi 1 Artillery does too. The rest of the artillery goes on with the war.'''
 	if gc.getPlayer(JAPAN).isHuman():
 		return
 	iFixed = gc.getInfoTypeForString("PROMOTION_GARRISON")
@@ -504,7 +503,7 @@ def postGarrisons():
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if not pCityPlot.isCity() or pCityPlot.getOwner() != JAPAN:
 			continue
-		bNeedArtillery = True
+		bNeedArtillery = (tCity == HANOI)
 		for pUnit in unitsOn(pCityPlot):
 			if pUnit.getOwner() == JAPAN and pUnit.getUnitType() == iArtillery and pUnit.isHasPromotion(iFixed):
 				bNeedArtillery = False
