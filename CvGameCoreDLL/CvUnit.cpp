@@ -17610,6 +17610,10 @@ bool CvUnit::canBombardAtRanged(const CvPlot* pPlot, int iX, int iY) const
 // over the tile's units, only for a tile that passed the checks above.
 bool CvUnit::isWW2RangedBombardOfUse(const CvPlot* pTargetPlot) const
 {
+	// build 36 (bug): this asks about a bombardment, so it needs the usual best defender. Without this line getBestDefender
+	// used the counter-battery rule for field artillery and found only enemy guns: troops and ships next to a gun were "no
+	// target", so since build 34 the button stayed gray and the AI's guns had the same orders refused.
+	CvWW2BombardFire kWW2Fire;
 	CvCity* pCity = pTargetPlot->getPlotCity();
 	if (pCity != NULL && pCity->isBombardable(this))
 	{
