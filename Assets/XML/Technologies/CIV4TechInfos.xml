@@ -930,7 +930,9 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_REINFORCED_TANK_ARMOR</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs/>
+			<AndPreReqs>
+				<PrereqTech>TECH_ASSAULT_RIFLES</PrereqTech>
+			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_ARTILLERY_QUOTE</Quote>
 			<Sound>AS2D_TECH_GENERIC</Sound>
 			<SoundMP>AS2D_TECH_GENERIC</SoundMP>
@@ -1423,7 +1425,6 @@
 				<PrereqTech>TECH_SELF_PROPELLED_ARTILLERY</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_ASSAULT_RIFLES</PrereqTech>
 				<PrereqTech>TECH_SUPERCHARGED_ENGINES</PrereqTech>
 				<PrereqTech>NONE</PrereqTech>
 			</AndPreReqs>
