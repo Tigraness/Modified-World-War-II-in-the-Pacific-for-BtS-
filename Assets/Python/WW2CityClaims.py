@@ -63,8 +63,8 @@ def ww2HasCamp(pCity):
 
 def ww2CloseCamp(pPlot):
 	'''Build 36 (Tigran, 29 Dec 2026): the Detention Camp of a city that was handed over in peace closes, and the new owner gets one
-	Laborer called Repats, as after a capture (CvPlayer::acquireCity). Not Japan or the American team. India turns the camp into
-	her own building of the same class, so every building of the class goes. Returns True if a Laborer came.'''
+	Laborer called Repats, as after a capture (CvPlayer::acquireCity). Not Japan or the American team. Look for the camp
+	before the city passes to India: the DLL removes it there, because India's Temple has the same building class. Returns True if a Laborer came.'''
 	pCity = pPlot.getPlotCity()
 	iOwner = pCity.getOwner()
 	iClass = gc.getInfoTypeForString("BUILDINGCLASS_JAIL")

@@ -36,6 +36,8 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 | CIVIC_DECENTRALIZATION / MERCANTILISM / FREE_MARKET | Consumer Goods / Modernization / Mobilization |
 | CIVIC_PAGANISM / ORGANIZED_RELIGION / THEOCRACY | Isolationism / Interventionism / Fanaticism |
 | BUILDING_INDUSTRIAL_PARK | Aircraft Plant |
+| BUILDING_JAIL, BUILDING_INDIAN_MAUSOLEUM | Detention Camp, Temple (India's unique building) |
+| BONUS_INCENSE | Opium |
 | BUILDING_FORGE, BUILDING_DOCKYARD, BUILDING_DRYDOCK | Foundry, Shipyard (battleships, fleet carriers), Drydock (the other warships) |
 | BUILDING_AIRPORT, BUILDING_AIR_TRANSPORT | Airbase, Air Transport (the airlift wonder, 5 on the map) |
 | BUILDING_GREAT_PALACE | Forbidden Palace (marks a dominion or colony capital) |

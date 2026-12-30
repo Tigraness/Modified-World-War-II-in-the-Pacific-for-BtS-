@@ -6445,15 +6445,16 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 		}
 
 		// WWII in the Pacific+ (Tigranes, build 29): +1 hammer on forest and jungle worked by a city with a Detention Camp
-		if (eYield == YIELD_PRODUCTION && isWW2ForestOrJungle())
+		// Build 36: +1 hammer and +1 food with India's Temple
+		if ((eYield == YIELD_PRODUCTION || eYield == YIELD_FOOD) && isWW2ForestOrJungle())
 		{
 			pWorkingCity = getWorkingCity();
 
-			if (NULL != pWorkingCity && pWorkingCity->hasWW2PowBarracks())
+			if (NULL != pWorkingCity)
 			{
 				if (!bDisplay || pWorkingCity->isRevealed(GC.getGameINLINE().getActiveTeam(), false))
 				{
-					iYield += 1;
+					iYield += pWorkingCity->getWW2ForestJungleYield(eYield);
 				}
 			}
 		}

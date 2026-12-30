@@ -1448,6 +1448,25 @@ int CvCity::countNumWaterPlots() const
 	return iCount;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): forest and jungle tiles this city can work, for the AI's view of the Temple
+int CvCity::countWW2ForestJunglePlots() const
+{
+	int iCount = 0;
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(iI);
+
+		if (iI != CITY_HOME_PLOT && pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this && pLoopPlot->isWW2ForestOrJungle())
+		{
+			++iCount;
+		}
+	}
+
+	return iCount;
+}
+
+
 int CvCity::countNumRiverPlots() const
 {
 	int iCount = 0;
@@ -3931,7 +3950,8 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolet
 		}
 
 		// WWII in the Pacific+ (Tigranes, build 29): the Detention Camp adds 1 hammer to the city's forest and jungle tiles
-		if (eBuilding == getWW2PowBarracksType())
+		// Build 36: India's Temple adds 1 hammer and 1 food
+		if (eBuilding == getWW2PowBarracksType() || eBuilding == getWW2TempleType())
 		{
 			updateYield();
 		}
@@ -14470,6 +14490,56 @@ bool CvCity::hasWW2PowBarracks() const
 {
 	BuildingTypes eBarracks = getWW2PowBarracksType();
 	return (eBarracks != NO_BUILDING && getNumBuilding(eBarracks) > 0);
+}
+
+// WWII in the Pacific+ (Tigranes, build 36): India's Temple, the former Mausoleum (BUILDING_INDIAN_MAUSOLEUM). It takes the
+// place of the Detention Camp for India (same building class) but shares none of its rules except the forest and jungle hammer.
+BuildingTypes CvCity::getWW2TempleType()
+{
+	static int iWW2Temple = -2;
+	if (iWW2Temple == -2)
+	{
+		iWW2Temple = GC.getInfoTypeForString("BUILDING_INDIAN_MAUSOLEUM", true);
+	}
+	return (BuildingTypes)iWW2Temple;
+}
+
+bool CvCity::hasWW2Temple() const
+{
+	BuildingTypes eTemple = getWW2TempleType();
+	return (eTemple != NO_BUILDING && getNumBuilding(eTemple) > 0);
+}
+
+// Build 36: what a building adds to each forest and jungle tile its city works. Detention Camp 1 hammer, Temple 1 hammer and 1 food.
+int CvCity::getWW2ForestJungleYieldChange(BuildingTypes eBuilding, YieldTypes eYield)
+{
+	if (eBuilding == NO_BUILDING)
+	{
+		return 0;
+	}
+	if (eBuilding == getWW2PowBarracksType())
+	{
+		return (eYield == YIELD_PRODUCTION) ? 1 : 0;
+	}
+	if (eBuilding == getWW2TempleType())
+	{
+		return (eYield == YIELD_PRODUCTION || eYield == YIELD_FOOD) ? 1 : 0;
+	}
+	return 0;
+}
+
+int CvCity::getWW2ForestJungleYield(YieldTypes eYield) const
+{
+	int iYield = 0;
+	if (hasWW2PowBarracks())
+	{
+		iYield += getWW2ForestJungleYieldChange(getWW2PowBarracksType(), eYield);
+	}
+	if (hasWW2Temple())
+	{
+		iYield += getWW2ForestJungleYieldChange(getWW2TempleType(), eYield);
+	}
+	return iYield;
 }
 
 // WWII in the Pacific+ (Tigranes, build 36): "make detention camp to count as a grim "resource" for each corporation present

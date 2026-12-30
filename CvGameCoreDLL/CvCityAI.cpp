@@ -4145,6 +4145,11 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					{
 						iTempValue += (kBuilding.getRiverPlotYieldChange(iI) * countNumRiverPlots() * 4);
 					}
+					// WWII in the Pacific+ (Tigranes, build 36): India's Temple, food and hammers from forest and jungle
+					if (getWW2ForestJungleYieldChange(eBuilding, (YieldTypes)iI) > 0)
+					{
+						iTempValue += (getWW2ForestJungleYieldChange(eBuilding, (YieldTypes)iI) * countWW2ForestJunglePlots() * 4);
+					}
 					iTempValue += (kBuilding.getGlobalSeaPlotYieldChange(iI) * kOwner.countNumCoastalCities() * 8);
 					iTempValue += (kBuilding.getYieldChange(iI) * 6);
 					iTempValue += ((kBuilding.getYieldModifier(iI) * getBaseYieldRate((YieldTypes)iI)) / 10);
@@ -4221,6 +4226,11 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					{
 						iValue += (kBuilding.getRiverPlotYieldChange(YIELD_FOOD) * countNumRiverPlots() * 4);
 					}
+
+					if (getWW2ForestJungleYieldChange(eBuilding, YIELD_FOOD) > 0) // build 36: India's Temple
+					{
+						iValue += (getWW2ForestJungleYieldChange(eBuilding, YIELD_FOOD) * countWW2ForestJunglePlots() * 4);
+					}
 				}
 
 				if (iFocusFlags & BUILDINGFOCUS_PRODUCTION)
@@ -4238,6 +4248,10 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 					if (kBuilding.getRiverPlotYieldChange(YIELD_PRODUCTION) > 0)
 					{
 						iTempValue += (kBuilding.getRiverPlotYieldChange(YIELD_PRODUCTION) * countNumRiverPlots() * 4);
+					}
+					if (getWW2ForestJungleYieldChange(eBuilding, YIELD_PRODUCTION) > 0) // build 36: India's Temple
+					{
+						iTempValue += (getWW2ForestJungleYieldChange(eBuilding, YIELD_PRODUCTION) * countWW2ForestJunglePlots() * 4);
 					}
 					if (bProvidesPower && !isPower())
 					{
@@ -5496,6 +5510,13 @@ int CvCityAI::AI_clearFeatureValue(int iIndex)
 	iValue += kFeatureInfo.getYieldChange(YIELD_FOOD) * 100;
 	iValue += kFeatureInfo.getYieldChange(YIELD_PRODUCTION) * 60;
 	iValue += kFeatureInfo.getYieldChange(YIELD_COMMERCE) * 40;
+
+	// WWII in the Pacific+ (Tigranes, build 36): clearing forest or jungle also loses what India's Temple adds to it
+	if (hasWW2Temple() && pPlot->isWW2ForestOrJungle())
+	{
+		iValue += getWW2ForestJungleYield(YIELD_FOOD) * 100;
+		iValue += getWW2ForestJungleYield(YIELD_PRODUCTION) * 60;
+	}
 	
 	if (iValue > 0 && pPlot->isBeingWorked())
 	{

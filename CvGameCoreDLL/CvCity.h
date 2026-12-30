@@ -54,6 +54,7 @@ public:
 	int countNumImprovedPlots(ImprovementTypes eImprovement = NO_IMPROVEMENT, bool bPotential = false) const;																			// Exposed to Python
 	int countNumWaterPlots() const;																					// Exposed to Python
 	int countNumRiverPlots() const;																					// Exposed to Python
+	int countWW2ForestJunglePlots() const; // WWII in the Pacific+ (Tigranes, build 36)
 
 	int findPopulationRank() const;																					// Exposed to Python
 	int findBaseYieldRateRank(YieldTypes eYield) const;											// Exposed to Python
@@ -916,6 +917,10 @@ public:
 	bool isWW2GiftAllowedTo(PlayerTypes eTo) const; // WWII in the Pacific+ (Tigranes, build 12): house rule #4
 	static BuildingTypes getWW2PowBarracksType(); // WWII in the Pacific+ (Tigranes, build 29): the Detention Camp (BUILDING_JAIL)
 	bool hasWW2PowBarracks() const;
+	static BuildingTypes getWW2TempleType(); // WWII in the Pacific+ (Tigranes, build 36): India's Temple (BUILDING_INDIAN_MAUSOLEUM)
+	bool hasWW2Temple() const;
+	static int getWW2ForestJungleYieldChange(BuildingTypes eBuilding, YieldTypes eYield); // build 36: per worked forest or jungle tile
+	int getWW2ForestJungleYield(YieldTypes eYield) const;
 	int getWW2CampCorporationBonus() const; // WWII in the Pacific+ (Tigranes, build 36): resources a Detention Camp counts as for each corporation here
 	bool isWW2Objective() const; // WWII in the Pacific+ (Tigranes, build 13): one of the 20 objective cities
 	bool isWW2SurrenderCity() const; // build 31: a city the AI Allies take first to make Japan surrender (WW2_AI_SURRENDER_CITIES)

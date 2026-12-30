@@ -1640,6 +1640,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 			else
 			{
 				eBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass);
+
+				// WWII in the Pacific+ (Tigranes, build 36): India's Temple and the Detention Camp share a building class, so a
+				// city that changed hands turned one into the other. Now the building is gone instead.
+				if (eBuilding != (BuildingTypes)iI && ((BuildingTypes)iI == CvCity::getWW2TempleType() || eBuilding == CvCity::getWW2TempleType()))
+				{
+					eBuilding = NO_BUILDING;
+				}
 			}
 
 			if (eBuilding != NO_BUILDING)

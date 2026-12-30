@@ -7298,6 +7298,14 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 
 	setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_RIVER_PLOTS").c_str(), L": ", L"", kBuilding.getRiverPlotYieldChangeArray());
 
+	// WWII in the Pacific+ (Tigranes, build 36): the Detention Camp's and the Temple's forest and jungle tiles
+	int aiWW2ForestJungle[NUM_YIELD_TYPES];
+	for (int iWW2Yield = 0; iWW2Yield < NUM_YIELD_TYPES; ++iWW2Yield)
+	{
+		aiWW2ForestJungle[iWW2Yield] = CvCity::getWW2ForestJungleYieldChange(eBuilding, (YieldTypes)iWW2Yield);
+	}
+	setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_WW2_BUILDING_FOREST_JUNGLE_PLOTS").c_str(), L": ", L"", aiWW2ForestJungle);
+
 	setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_BUILDING_WATER_PLOTS_ALL_CITIES").c_str(), L": ", L"", kBuilding.getGlobalSeaPlotYieldChangeArray());
 
 	setYieldChangeHelp(szBuffer, L"", L"", gDLL->getText("TXT_KEY_BUILDING_WITH_POWER").c_str(), kBuilding.getPowerYieldModifierArray(), true);
@@ -7570,9 +7578,16 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		// Trait
 		for (int i = 0; i < GC.getNumTraitInfos(); ++i)
 		{
-			if (kBuilding.getProductionTraits((TraitTypes)i) != 0)
+			// WWII in the Pacific+ (Tigranes, build 36): with the special building's trait, as in CvPlayer::getProductionModifier,
+			// so the Temple's page shows Spiritual
+			int iWW2TraitMod = kBuilding.getProductionTraits((TraitTypes)i);
+			if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
 			{
-				if (kBuilding.getProductionTraits((TraitTypes)i) == 100)
+				iWW2TraitMod += GC.getSpecialBuildingInfo((SpecialBuildingTypes)kBuilding.getSpecialBuildingType()).getProductionTraits(i);
+			}
+			if (iWW2TraitMod != 0)
+			{
+				if (iWW2TraitMod == 100)
 				{
 					szBuffer.append(NEWLINE);
 					szBuffer.append(gDLL->getText("TXT_KEY_DOUBLE_SPEED_TRAIT", GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
@@ -7580,7 +7595,7 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 				else
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_PRODUCTION_MODIFIER_TRAIT", kBuilding.getProductionTraits((TraitTypes)i), GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_PRODUCTION_MODIFIER_TRAIT", iWW2TraitMod, GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
 				}
 			}
 		}

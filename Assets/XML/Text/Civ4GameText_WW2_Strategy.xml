@@ -170,12 +170,12 @@
 		<Spanish>Clean power for the city's Factory, with no health cost; only river cities can build it.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_INDIAN_MAUSOLEUM_STRATEGY</Tag>
-		<English>India only, in place of the Detention Camp: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</English>
-		<French>India only, in place of the Detention Camp: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</French>
-		<German>India only, in place of the Detention Camp: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</German>
-		<Italian>India only, in place of the Detention Camp: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</Italian>
-		<Spanish>India only, in place of the Detention Camp: happiness, less war weariness, espionage and Spy slots. India has cities only after its independence in 1947.</Spanish>
+		<Tag>TXT_KEY_BUILDING_WW2_TEMPLE_STRATEGY</Tag>
+		<English>India only, in place of the Detention Camp. Any Indian city can build it from the start, with no technology needed; under a Spiritual leader such as Gandhi it takes half the hammers. Best in cities with many forest and jungle tiles: leave the trees standing. It is lost when the city goes to another nation.</English>
+		<French>India only, in place of the Detention Camp. Any Indian city can build it from the start, with no technology needed; under a Spiritual leader such as Gandhi it takes half the hammers. Best in cities with many forest and jungle tiles: leave the trees standing. It is lost when the city goes to another nation.</French>
+		<German>India only, in place of the Detention Camp. Any Indian city can build it from the start, with no technology needed; under a Spiritual leader such as Gandhi it takes half the hammers. Best in cities with many forest and jungle tiles: leave the trees standing. It is lost when the city goes to another nation.</German>
+		<Italian>India only, in place of the Detention Camp. Any Indian city can build it from the start, with no technology needed; under a Spiritual leader such as Gandhi it takes half the hammers. Best in cities with many forest and jungle tiles: leave the trees standing. It is lost when the city goes to another nation.</Italian>
+		<Spanish>India only, in place of the Detention Camp. Any Indian city can build it from the start, with no technology needed; under a Spiritual leader such as Gandhi it takes half the hammers. Best in cities with many forest and jungle tiles: leave the trees standing. It is lost when the city goes to another nation.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_INTELLIGENCE_AGENCY_STRATEGY</Tag>
