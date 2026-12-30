@@ -5397,13 +5397,6 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		return false;
 	}
 
-	// build 36: the civil war units of the two Chinas wait for Japan's defeat. The computer's choice of units, the upgrade of
-	// Cavalry and the city screen all come through here
-	if (isWW2CivilWarUnitLocked(eUnit))
-	{
-		return false;
-	}
-
 	// build 32 (Tigran, 23 Dec 2026: "Disable any military unit production, except for garrisons, Flaks (civil air defense),
 	// merchant ships until vassal breaks free in 1945"). Laborers are not military, so they stay. The computer player's
 	// choice of units comes through here too, and so does the draft
