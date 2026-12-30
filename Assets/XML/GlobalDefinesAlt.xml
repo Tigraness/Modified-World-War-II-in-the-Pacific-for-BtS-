@@ -852,10 +852,10 @@
 		<DefineName>WW2_AI_BURMA_FIGHTERS</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
-	<!-- WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "just one atomic bomb successfully detonated on against island city. that should be enough , I may change this later"): the Japanese Surrender event needs this many American or British atomic bombs that went off on a city of the home islands (the landmass of WW2_AI_NUKE_HOME). A bomb stopped by fighters or interception does not count. 0 = no bomb needed. -->
+	<!-- WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "just one atomic bomb successfully detonated on against island city. that should be enough , I may change this later", and later that day: "surrender requires 2 drops on home islands"): the Japanese Surrender event needs this many American or British atomic bombs that went off on a city of the home islands (the landmass of WW2_AI_NUKE_HOME). A bomb stopped by fighters or interception does not count. 0 = no bomb needed. -->
 	<Define>
 		<DefineName>WW2_SURRENDER_HOME_BOMBS</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "let me play test game without counting Dutch at all. So just double the pay is fair for 2 world empires"): how much of a full team member the Netherlands count for the team's tech prices, in percent. 0 = not at all (America's team pays double), 100 = as before (it pays triple). The four atomic techs always count them in full; Strategic Bombing has the regular price (Tigran, 30 Dec 2026). -->
 	<Define>

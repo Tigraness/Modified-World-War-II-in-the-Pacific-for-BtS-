@@ -43,8 +43,8 @@ An autorun stops at the first victory: it writes "over", saves, and hands the na
 
 **Surrender conditions** (`WW2Surrender.py`; `import WW2Surrender as S; S.why()` in the console prints pass or fail):
 T110 or later; Japan and her vassals own 6 or fewer of the 20 victory cities, whichever they are (build 36);
-at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 1 American or British atomic bomb that went off on
-a home-island city (build 36, WW2_SURRENDER_HOME_BOMBS; before, 2 bombs built);
+at most 5 Japanese carriers and battleships (Naval Air Stations don't count); 2 American or British atomic bombs that went off on
+home-island cities (build 36, WW2_SURRENDER_HOME_BOMBS; before, 2 bombs built);
 Japan has lost a city to the USSR (build 32: any city, once is enough, even if it changes hands again);
 Japan has not refused before. Refusing brings 12 turns of anarchy, then a fanatic regime to the end.
 

@@ -160,7 +160,7 @@ SURRENDER_SHIP_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS
 	"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
 SURRENDER_NOT_SHIPS = ("UNIT_CARRIER",) # Naval Air Stations share UNITCLASS_CARRIER but are bases (Tigran, 22 Dec 2026)
 SURRENDER_MAX_SHIPS = 5
-# Build 36 (Tigran, 30 Dec 2026: "just one atomic bomb successfully detonated on against island city"): before, 2 bombs built
+# Build 36 (Tigran, 30 Dec 2026: "surrender requires 2 drops on home islands"; first he asked for one): before, 2 bombs built
 # were enough, dropped or not. How many are needed is WW2_SURRENDER_HOME_BOMBS in GlobalDefinesAlt.xml.
 
 def homeBombs():
