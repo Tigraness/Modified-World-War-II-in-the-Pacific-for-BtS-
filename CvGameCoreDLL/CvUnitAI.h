@@ -152,6 +152,7 @@ protected:
 	bool AI_ww2ShipToPort(int iDamagePercent, int iMaxPath);	// WW2 build 30
 	bool AI_afterAttack();
 	bool AI_ww2Airlift(); // WWII in the Pacific+ (build 12)
+	bool AI_ww2CarryGarrison(); // build 36: helicopters and Armored Trucks take a spare Garrison to a city that needs one
 	void AI_ww2HelicopterMove(); // build 32: AI helicopters carry Garrisons and nurse the wounded, never attack
 	void AI_ww2MacArthurMove(); // build 30: AI MacArthur stays parked in a city of his team
 	bool AI_ww2LayMines(); // WWII in the Pacific+ (build 14)

@@ -4191,8 +4191,14 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
-	// build 36: a midget submarine counts as a civilian for the submarine that carries it, but no helicopter lifts it
-	if (isWW2KoHyoteki() && isWW2Helicopter(pUnit->getUnitType()))
+	// build 36: a midget submarine counts as a civilian for the submarine that carries it, but no helicopter or truck lifts it
+	if (isWW2KoHyoteki() && isWW2GarrisonCarrier(pUnit->getUnitType()))
+	{
+		return false;
+	}
+
+	// build 36: a dug in unit (Immobile Garrison, 0 moves) does not leave its place in an Armored Truck
+	if (maxMoves() <= 0 && isWW2GarrisonCarrier(pUnit->getUnitType()) && !isWW2Helicopter(pUnit->getUnitType()))
 	{
 		return false;
 	}
@@ -13261,8 +13267,14 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 		return;
 	}
 
-	// build 36: nor does a helicopter lift a midget submarine
-	if (pTransportUnit != NULL && isWW2KoHyoteki() && isWW2Helicopter(pTransportUnit->getUnitType()))
+	// build 36: nor does a helicopter or truck lift a midget submarine
+	if (pTransportUnit != NULL && isWW2KoHyoteki() && isWW2GarrisonCarrier(pTransportUnit->getUnitType()))
+	{
+		return;
+	}
+
+	// build 36: nor does an Armored Truck lift a dug in unit (Immobile Garrison)
+	if (pTransportUnit != NULL && maxMoves() <= 0 && isWW2GarrisonCarrier(pTransportUnit->getUnitType()) && !isWW2Helicopter(pTransportUnit->getUnitType()))
 	{
 		return;
 	}
@@ -13280,7 +13292,8 @@ void CvUnit::setTransportUnit(CvUnit* pTransportUnit)
 
 			// WWII in the Pacific+ (Tigranes, build 32; Tigran, 22 Dec: "They end turn after unloading those Garrisons"): a
 			// helicopter that sets a Garrison down has no moves left this turn, whether the Garrison was unloaded or walked off
-			if (isWW2Helicopter(pOldTransportUnit->getUnitType()) && GC.getGameINLINE().isFinalInitialized())
+			// build 36: the same for the Armored Truck
+			if (isWW2GarrisonCarrier(pOldTransportUnit->getUnitType()) && GC.getGameINLINE().isFinalInitialized())
 			{
 				pOldTransportUnit->finishMoves();
 			}
@@ -14054,6 +14067,13 @@ void CvUnit::read(FDataStreamBase* pStream)
 				m_iDCMBombAccuracy += GC.getPromotionInfo((PromotionTypes)iI).getDCMBombAccuracyChange();
 			}
 		}
+	}
+
+	// WW2 build 36: the number of seats is saved with each unit too. Armored Trucks built before they could carry anyone
+	// were saved with none; they get their seat when the game is loaded.
+	if (isWW2GarrisonCarrier(m_eUnitType) && m_iCargoCapacity < m_pUnitInfo->getCargoSpace())
+	{
+		m_iCargoCapacity = m_pUnitInfo->getCargoSpace();
 	}
 }
 

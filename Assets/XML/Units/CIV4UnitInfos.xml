@@ -10021,9 +10021,9 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>NONE</SpecialCargo>
-			<DomainCargo>NONE</DomainCargo>
-			<iCargo>0</iCargo>
+			<SpecialCargo>SPECIALUNIT_GARRISON</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
+			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>8</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>

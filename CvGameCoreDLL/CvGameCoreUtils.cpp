@@ -898,10 +898,29 @@ bool isWW2Helicopter(UnitTypes eUnit)
 	return (s_iClass >= 0 && GC.getUnitInfo(eUnit).getUnitClassType() == s_iClass);
 }
 
+/* WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "Let's add land transport infantry just like          */
+/* Helicopter has ... Not just Garrisons but everything else helicopter can, like spies or executives, but of course no */
+/* tanks or divisions"): a land unit whose cargo in CIV4UnitInfos.xml is SPECIALUNIT_GARRISON, so the three helicopters */
+/* and Nationalist China's Armored Truck. All follow the same rules for the one passenger. No unit is named here.       */
+bool isWW2GarrisonCarrier(UnitTypes eUnit)
+{
+	static int s_iGarrison = -2;
+	if (eUnit == NO_UNIT)
+	{
+		return false;
+	}
+	if (s_iGarrison == -2)
+	{
+		s_iGarrison = GC.getInfoTypeForString("SPECIALUNIT_GARRISON", true);
+	}
+	CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+	return (s_iGarrison >= 0 && kUnit.getSpecialCargo() == s_iGarrison && kUnit.getDomainType() == DOMAIN_LAND);
+}
+
 /* WWII in the Pacific+ (Tigranes, build 36; Tigran, 28 Dec 2026: "American Caesar unit must be like any civilian such  */
 /* as spy or great general to load into submarine as well as transport and helicopter"): the XML gives a carrier one    */
-/* kind of cargo only. An early helicopter's is Garrisons; it takes the civilians that submarines take (Spy, Great      */
-/* General, American Caesar) as well. The Ko-hyoteki is of that kind too; canLoadUnit keeps it out of helicopters.      */
+/* kind of cargo only. An early helicopter's and the Armored Truck's is Garrisons; it takes the civilians that submarines take (Spy, Great      */
+/* General, American Caesar) as well. The Ko-hyoteki is of that kind too; canLoadUnit keeps it off them.      */
 bool isWW2SpecialCargoAllowed(UnitTypes eCarrier, SpecialUnitTypes eCargo)
 {
 	static int s_iPeople = -2;
@@ -914,7 +933,7 @@ bool isWW2SpecialCargoAllowed(UnitTypes eCarrier, SpecialUnitTypes eCargo)
 	{
 		s_iPeople = GC.getInfoTypeForString("SPECIALUNIT_PEOPLE", true);
 	}
-	return (s_iPeople >= 0 && (int)eCargo == s_iPeople && isWW2Helicopter(eCarrier));
+	return (s_iPeople >= 0 && (int)eCargo == s_iPeople && isWW2GarrisonCarrier(eCarrier));
 }
 
 /* WWII in the Pacific+ (Tigranes, build 32; Tigran, 23 Dec 2026): Admiral Yamamoto is the Great General aboard one     */

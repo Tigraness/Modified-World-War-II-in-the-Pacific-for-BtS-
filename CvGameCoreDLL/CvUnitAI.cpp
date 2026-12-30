@@ -323,6 +323,17 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): an Armored Truck with a passenger delivers it before any other order. The
+	// passenger waits; the truck decides where it gets off.
+	if (hasCargo() && isWW2GarrisonCarrier(getUnitType()) && !isWW2Helicopter(getUnitType()))
+	{
+		if (!AI_ww2CarryGarrison())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+		}
+		return false;
+	}
+
 	// WWII in the Pacific+ (Tigranes, build 36): SYDNEY's garrison does not leave
 	if (AI_ww2FortressStay())
 	{
@@ -347,9 +358,16 @@ bool CvUnitAI::AI_update()
 		AI_ww2HelicopterMove();
 		return false;
 	}
-	if (getTransportUnit() != NULL && isWW2Helicopter(getTransportUnit()->getUnitType()))
+	if (getTransportUnit() != NULL && isWW2GarrisonCarrier(getTransportUnit()->getUnitType()))
 	{
-		getGroup()->pushMission(MISSION_SKIP); // the helicopter decides where it gets off
+		getGroup()->pushMission(MISSION_SKIP); // the helicopter or truck decides where it gets off
+		return false;
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): a lone Armored Truck resting in an own city takes a Garrison that city can
+	// spare to one that lacks defenders; with nothing to carry it fights on as before
+	if (isWW2GarrisonCarrier(getUnitType()) && plot()->isCity() && getGroup()->getNumUnits() == 1 && !hasMoved() && AI_ww2CarryGarrison())
+	{
 		return false;
 	}
 
@@ -5850,7 +5868,9 @@ bool CvUnitAI::AI_ww2NukeForwardBase(bool bHomeOnly)
 /* up for such a city; otherwise it goes to the own city with the most wounded land units (Medic) and stays there as a */
 /* defender; outside a city it flies home. It never attacks, pillages or looks for Forts. Cost: at most 4 helicopters  */
 /* a nation, one pass over its cities each, and a path only for cities that qualify and can beat the best so far.      */
-void CvUnitAI::AI_ww2HelicopterMove()
+/* Build 36: the Garrison part is a function of its own, because Nationalist China's Armored Trucks use it as well.    */
+/* It returns true when the unit has its order for now, false when there is nothing to carry.                          */
+bool CvUnitAI::AI_ww2CarryGarrison()
 {
 	if (getGroup()->getNumUnits() > 1)
 	{
@@ -5868,12 +5888,13 @@ void CvUnitAI::AI_ww2HelicopterMove()
 	{
 		unloadAll();
 		getGroup()->pushMission(MISSION_SKIP);
-		return;
+		return true;
 	}
 
-	// a Garrison this city can spare: whole, not dug in (Immobile Garrison), not moved this turn
+	// a Garrison this city can spare: whole, not dug in (Immobile Garrison), not moved this turn. Nationalist China's
+	// capital spares none: AI_ww2KMTCapitalDefense would call another unit there in its place.
 	CvUnit* pGarrison = NULL;
-	if (!hasCargo() && pHere != NULL && !isHurt() && pHere->AI_isDefended(-2) && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
+	if (!hasCargo() && pHere != NULL && !isHurt() && pHere != kOwner.AI_ww2KMTCapital() && pHere->AI_isDefended(-2) && kOwner.AI_getPlotDanger(plot(), 2, false) == 0)
 	{
 		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
 		while (pUnitNode != NULL && pGarrison == NULL)
@@ -5892,11 +5913,12 @@ void CvUnitAI::AI_ww2HelicopterMove()
 	CvCity* pBest = NULL;
 	int iBestValue = 0;
 	int iLoop;
+	int iRange = std::max(12, 3 * baseMoves()); // 12 tiles, also for the truck (2 moves): roads take it that far in 3 turns
 	if (hasCargo() || pGarrison != NULL)
 	{
 		for (CvCity* pCity = kOwner.firstCity(&iLoop); pCity != NULL; pCity = kOwner.nextCity(&iLoop))
 		{
-			if (pCity == pHere || pCity->area() != area() || plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) > 3 * baseMoves())
+			if (pCity == pHere || pCity->area() != area() || plotDistance(getX_INLINE(), getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE()) > iRange)
 			{
 				continue;
 			}
@@ -5932,7 +5954,7 @@ void CvUnitAI::AI_ww2HelicopterMove()
 		if (hasCargo())
 		{
 			getGroup()->pushMission(MISSION_MOVE_TO, pBest->getX_INLINE(), pBest->getY_INLINE(), 0, false, false, MISSIONAI_GUARD_CITY, pBest->plot());
-			return;
+			return true;
 		}
 	}
 	if (hasCargo())
@@ -5944,11 +5966,34 @@ void CvUnitAI::AI_ww2HelicopterMove()
 		}
 		else if (AI_retreatToCity())
 		{
-			return;
+			return true;
 		}
 		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	return false;
+}
+
+
+void CvUnitAI::AI_ww2HelicopterMove()
+{
+	if (AI_ww2CarryGarrison())
+	{
 		return;
 	}
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pHere = plot()->getPlotCity();
+	if (pHere != NULL && pHere->getOwnerINLINE() != getOwnerINLINE())
+	{
+		pHere = NULL;
+	}
+	CvCity* pBest = NULL;
+	int iBestValue = 0;
+	int iLoop;
 
 	// medevac: the own city with the most wounded land units; the one it stands in wins unless another has 2 more
 	if (!isHurt())
@@ -21637,6 +21682,12 @@ bool CvUnitAI::AI_allowGroup(const CvUnit* pUnit, UnitAITypes eUnitAI) const
 	}
 
 	if (pUnit->isCargo())
+	{
+		return false;
+	}
+
+	// build 36: nobody joins an Armored Truck on its way with a passenger, or the stack would take the Garrison to the front
+	if (pUnit->hasCargo() && isWW2GarrisonCarrier(pUnit->getUnitType()))
 	{
 		return false;
 	}
