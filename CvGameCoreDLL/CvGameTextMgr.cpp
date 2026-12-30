@@ -10953,6 +10953,8 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_WW2_CLAIM_FEATURE_HELP"));
+		szBuffer.append(NEWLINE); // build 36: Forts and Radar Stations keep the distance of cities (CvPlot::canBuild)
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_CLAIM_DISTANCE_HELP", std::max(1, GC.getMIN_CITY_RANGE())));
 		if (info.getDefenseModifier() != 0)
 		{
 			szBuffer.append(NEWLINE);

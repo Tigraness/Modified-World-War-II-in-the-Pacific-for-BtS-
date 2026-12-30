@@ -2492,12 +2492,13 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 /* (greyed out); human players and the AI are both stopped here.                                 */
 /* Build 36 (Tigran, 30 Dec 2026: "Give RS flat  2 hammers for any terrain for representing major military activity on that tile, but make them follow regular civ4 city placement rules (2 tiles distance between any 2 RS)"): stations keep the distance of cities, MIN_CITY_RANGE */
 /* (2), so at least two tiles stay between them. Any two stations count, whoever owns them and  */
-/* on whatever land they stand. Only these two builds look around: 8 tiles for a Fort, 24 for a  */
-/* station.                                                                                      */
+/* on whatever land they stand. Forts too (Tigran, 30 Dec 2026: "make forts to follow same       */
+/* placement restrictions as RS"): the distance only, not the coast. Only these two builds look  */
+/* around, 24 tiles each. What already stands is not touched.                                    */
 /************************************************************************************************/
 		if (!bTestVisible && (eImprovement == getWW2FortImprovement() || eImprovement == getWW2RadarImprovement()))
 		{
-			const int iApart = (eImprovement == getWW2RadarImprovement()) ? std::max(1, GC.getMIN_CITY_RANGE()) : 1;
+			const int iApart = std::max(1, GC.getMIN_CITY_RANGE());
 			for (int iApartX = -iApart; iApartX <= iApart; iApartX++)
 			{
 				for (int iApartY = -iApart; iApartY <= iApart; iApartY++)

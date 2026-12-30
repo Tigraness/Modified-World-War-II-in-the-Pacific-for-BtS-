@@ -2582,6 +2582,12 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 				if (!bValid)
 				{
+					// WWII in the Pacific+ (Tigranes, build 36): a greyed Fort or Radar Station button names the distance rule
+					if (isWW2ClaimImprovement(eImprovement))
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_WW2_CLAIM_DISTANCE_HELP", std::max(1, GC.getMIN_CITY_RANGE())));
+					}
 					if (eImprovement != NO_IMPROVEMENT)
 					{
 						if (pMissionPlot->getTeam() != pHeadSelectedUnit->getTeam())
