@@ -857,6 +857,11 @@
 		<DefineName>WW2_SURRENDER_HOME_BOMBS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "let me play test game without counting Dutch at all. So just double the pay is fair for 2 world empires"): how much of a full team member the Netherlands count for the team's tech prices, in percent. 0 = not at all (America's team pays double), 100 = as before (it pays triple). The four atomic techs and Strategic Bombing always count them in full. -->
+	<Define>
+		<DefineName>WW2_TECH_COST_DUTCH_PERCENT</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<!-- build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units. -->
 	<Define>
 		<DefineName>WW2_AI_VC_THREAT_RANGE</DefineName>

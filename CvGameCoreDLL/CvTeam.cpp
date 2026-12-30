@@ -2494,6 +2494,41 @@ int CvTeam::countEnemyDangerByArea(CvArea* pArea) const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "let me play test game without counting Dutch at all. So
+// just double the pay is fair for 2 world empires"). How much the team's members beyond the first add to the price of a
+// tech, in percent. The Netherlands add only WW2_TECH_COST_DUTCH_PERCENT (0) of a member's share. It is the team list that
+// counts, not who is alive, so the price does not jump when the Dutch are wiped out. The atomic techs and Strategic Bombing
+// keep the full price, so the bomb itself does not get cheaper. Everything that asks for a price (the tech screen, the AI,
+// tech trades) comes through getResearchCost. A short loop over the players, only for teams of two or more.
+static int ww2TeamTechCostPercent(TeamTypes eTeam, int iMembers, TechTypes eTech)
+{
+	const int iEach = GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER");
+	int iExtra = iEach * (iMembers - 1);
+	if (iMembers < 2)
+	{
+		return iExtra;
+	}
+	static const char* aszFull[5] = { "TECH_ATOMIC_RESEARCH_INITIATIVE", "TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_ATOMIC_BOMB", "TECH_STRATEGIC_BOMBING" };
+	for (int iT = 0; iT < 5; iT++)
+	{
+		if (eTech == GC.getInfoTypeForString(aszFull[iT], true))
+		{
+			return iExtra;
+		}
+	}
+	const int iDutch = GC.getInfoTypeForString("CIVILIZATION_NETHERLANDS", true);
+	for (int iP = 0; iP < MAX_CIV_PLAYERS; iP++)
+	{
+		const CvPlayer& kMember = GET_PLAYER((PlayerTypes)iP);
+		if (kMember.getTeam() == eTeam && iDutch >= 0 && kMember.getCivilizationType() == iDutch)
+		{
+			iExtra -= iEach * (100 - GC.getDefineINT("WW2_TECH_COST_DUTCH_PERCENT")) / 100;
+			break;
+		}
+	}
+	return std::max(0, iExtra);
+}
+
 int CvTeam::getResearchCost(TechTypes eTech) const
 {
 	int iCost;
@@ -2514,7 +2549,7 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 	iCost *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getResearchPercent();
 	iCost /= 100;
 
-	iCost *= std::max(0, ((GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER") * (getNumMembers() - 1)) + 100));
+	iCost *= std::max(0, ww2TeamTechCostPercent(getID(), getNumMembers(), eTech) + 100); // build 36: without the Dutch
 	iCost /= 100;
 
 	return std::max(1, iCost);
