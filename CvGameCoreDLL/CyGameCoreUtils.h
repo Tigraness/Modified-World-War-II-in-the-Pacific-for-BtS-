@@ -54,6 +54,7 @@ int cyGetWorldSizeMaxConscript(int /*CivicTypes*/ eCivic);
 bool cyIsReligionTech(int /*TechTypes*/ eTech);
 
 bool cyIsTechRequiredForUnit(int /*TechTypes*/ eTech, int /*UnitTypes*/ eUnit);
+int cyGetWW2UnitPrereqTech(int /*UnitTypes*/ eUnit, int /*CivilizationTypes*/ eCivilization);	// build 36
 bool cyIsTechRequiredForBuilding(int /*TechTypes*/ eTech, int /*BuildingTypes*/ eBuilding);
 bool cyIsTechRequiredForProject(int /*TechTypes*/ eTech, int /*ProjectTypes*/ eProject);
 bool cyIsWorldUnitClass(int /*UnitClassTypes*/ eUnitClass);

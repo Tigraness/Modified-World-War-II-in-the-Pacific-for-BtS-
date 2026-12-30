@@ -1711,12 +1711,35 @@ bool isCorporationTech(TechTypes eTech)
 	return false;
 }
 
-bool isTechRequiredForUnit(TechTypes eTech, UnitTypes eUnit)
+// build 36 (Tigran, 30 Dec 2026: "the only way for Mao to have a fighting chance is to have his '45 Chinese Infantry to unlock
+// before KMT's"): the main technology a unit needs, for one nation. It is the unit's PrereqTech from the XML, except that Chinese
+// Infantry '45 needs WW2_MAO_INFANTRY_45_TECH (GlobalDefinesAlt.xml) for Communist China. Both Chinas build the same unit. If the
+// define is missing or misspelt, the XML's technology counts. Cost: one compare for every other unit.
+TechTypes getWW2UnitPrereqTech(UnitTypes eUnit, CivilizationTypes eCivilization)
+{
+	static int s_iUnit = -2;
+	static int s_iMaoCiv = -1;
+	static int s_iMaoTech = -1;
+	if (s_iUnit == -2)
+	{
+		s_iMaoCiv = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+		const char* szTech = GC.getDefineSTRING("WW2_MAO_INFANTRY_45_TECH");
+		s_iMaoTech = (szTech != NULL && szTech[0] != 0) ? GC.getInfoTypeForString(szTech, true) : -1;
+		s_iUnit = GC.getInfoTypeForString("UNIT_CHINESE_INFANTRY_3", true);
+	}
+	if ((int)eUnit == s_iUnit && s_iMaoTech != -1 && s_iMaoCiv != -1 && (int)eCivilization == s_iMaoCiv)
+	{
+		return (TechTypes)s_iMaoTech;
+	}
+	return (TechTypes)GC.getUnitInfo(eUnit).getPrereqAndTech();
+}
+
+bool isTechRequiredForUnit(TechTypes eTech, UnitTypes eUnit, CivilizationTypes eCivilization)
 {
 	int iI;
 	CvUnitInfo& info = GC.getUnitInfo(eUnit);
 
-	if (info.getPrereqAndTech() == eTech)
+	if (getWW2UnitPrereqTech(eUnit, eCivilization) == eTech)
 	{
 		return true;
 	}

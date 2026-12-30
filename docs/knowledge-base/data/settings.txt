@@ -963,6 +963,9 @@ DCM_RB_CITY_INACCURACY = 100
 WW2_AI_JAPAN_CATAPULT_TURN = 48
 WW2_AI_JAPAN_CATAPULT_TECH_PERCENT = 1000
 
+# WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026): the technology that opens Chinese Infantry '45 for Communist China only; Nationalist China needs Mechanized Wave, as in CIV4UnitInfos.xml. TECH_MECHANIZED_WAVE here = no head start for Mao.
+WW2_MAO_INFANTRY_45_TECH = TECH_SUPERCHARGED_ENGINES
+
 # WWII in the Pacific+ (Tigranes, build 30): raiders (Hilfskreuzers and every Submarine I and II, CvUnitAI::AI_ww2RaiderMove). An AI raider attacks a ship it can reach this turn with at least WW2_RAIDER_ATTACK_ODDS percent odds (never a tile with two or more enemy warships), sails to port once more than WW2_RAIDER_REPAIR_PERCENT percent damaged (and repairs there until at most 10 percent), and cruises to stations 2 tiles off enemy coastal cities up to WW2_RAIDER_PATROL_RANGE tiles away.
 WW2_RAIDER_ATTACK_ODDS = 65
 WW2_RAIDER_REPAIR_PERCENT = 40

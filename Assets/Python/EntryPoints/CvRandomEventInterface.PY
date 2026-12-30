@@ -8259,7 +8259,8 @@ def applyChinesePartisans(argsList):
 	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_ASSAULT_RIFLES')):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_2')
 
-	if team.isHasTech(CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MECHANIZED_WAVE')):
+	# build 36: Mechanized Wave, or Mao's own earlier technology (the DLL knows which)
+	if team.isHasTech(getWW2UnitPrereqTech(gc.getInfoTypeForString('UNIT_CHINESE_INFANTRY_3'), otherPlayer.getCivilizationType())):
 		iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CHINESE_INFANTRY_3')
 
 	# Tigranes: a small band of 1 or 2 units on an empty tile near the city,

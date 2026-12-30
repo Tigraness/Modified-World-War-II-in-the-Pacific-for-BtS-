@@ -188,6 +188,11 @@ bool cyIsTechRequiredForUnit(int /*TechTypes*/ eTech, int /*UnitTypes*/ eUnit)
 	return isTechRequiredForUnit((TechTypes)eTech, (UnitTypes)eUnit);
 }
 
+int cyGetWW2UnitPrereqTech(int /*UnitTypes*/ eUnit, int /*CivilizationTypes*/ eCivilization)
+{
+	return (int)getWW2UnitPrereqTech((UnitTypes)eUnit, (CivilizationTypes)eCivilization);
+}
+
 bool cyIsTechRequiredForBuilding(int /*TechTypes*/ eTech, int /*BuildingTypes*/ eBuilding)
 {
 	return isTechRequiredForBuilding((TechTypes)eTech, (BuildingTypes)eBuilding);

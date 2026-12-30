@@ -4036,7 +4036,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 
 									if (eLoopUnit != NO_UNIT)
 									{
-										if (isTechRequiredForUnit(((TechTypes)iI), eLoopUnit))
+										if (isTechRequiredForUnit(((TechTypes)iI), eLoopUnit, getCivilizationType()))
 										{
 											CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
 											iValue += 200;
@@ -4049,7 +4049,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
                                                 iUnitValue += 600;
                                             }
 
-											if (kLoopUnit.getPrereqAndTech() == iI)
+											if (getWW2UnitPrereqTech(eLoopUnit, getCivilizationType()) == iI)
 											{
 												iMilitaryValue = 0;
 
@@ -14775,7 +14775,7 @@ int CvPlayerAI::AI_cultureVictoryTechValue(TechTypes eTech) const
 
 		if (eLoopUnit != NO_UNIT)
 		{
-			if (isTechRequiredForUnit((eTech), eLoopUnit))
+			if (isTechRequiredForUnit((eTech), eLoopUnit, getCivilizationType()))
 			{
 				int iTempValue = (GC.getUnitInfo(eLoopUnit).getCombat() * 100) / std::max(1, (GC.getGame().getBestLandUnitCombat()));
 				iTempValue *= bAnyWarplan ? 2 : 1;

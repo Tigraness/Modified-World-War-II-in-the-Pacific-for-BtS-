@@ -203,7 +203,7 @@ class CvTechChooser:
 			for j in range( gc.getNumUnitClassInfos() ):
 				eLoopUnit = gc.getCivilizationInfo(gc.getGame().getActiveCivilizationType()).getCivilizationUnits(j)
 				if (eLoopUnit != -1):
-					if (gc.getUnitInfo(eLoopUnit).getPrereqAndTech() == i):
+					if (getWW2UnitPrereqTech(eLoopUnit, gc.getGame().getActiveCivilizationType()) == i): # build 36: Mao's Chinese Infantry '45 (DLL)
 						szUnitButton = "Unit" + str(j)
 						screen.addDDSGFCAt( szUnitButton, szTechRecord, gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eLoopUnit), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, 1, True )
 						fX += X_INCREMENT

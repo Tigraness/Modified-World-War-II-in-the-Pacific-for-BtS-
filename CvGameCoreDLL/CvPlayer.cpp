@@ -5453,7 +5453,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		}
 	}
 
-	if (!(GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getUnitInfo(eUnit).getPrereqAndTech()))))
+	if (!(GET_TEAM(getTeam()).isHasTech(getWW2UnitPrereqTech(eUnit, getCivilizationType()))))
 	{
 		return false;
 	}

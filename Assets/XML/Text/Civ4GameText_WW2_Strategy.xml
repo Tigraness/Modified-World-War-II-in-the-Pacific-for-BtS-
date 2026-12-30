@@ -731,11 +731,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MECHANIZED_WAVE_STRATEGY</Tag>
-		<English>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</English>
-		<French>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</French>
-		<German>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</German>
-		<Italian>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Italian>
-		<Spanish>Infantry '45 for every nation and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Spanish>
+		<English>Infantry '45 for every nation (Communist China has it already with Supercharged Engines) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</English>
+		<French>Infantry '45 for every nation (Communist China has it already with Supercharged Engines) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</French>
+		<German>Infantry '45 for every nation (Communist China has it already with Supercharged Engines) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</German>
+		<Italian>Infantry '45 for every nation (Communist China has it already with Supercharged Engines) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Italian>
+		<Spanish>Infantry '45 for every nation (Communist China has it already with Supercharged Engines) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MONARCHY_STRATEGY</Tag>
@@ -811,11 +811,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SUPERCHARGED_ENGINES_STRATEGY</Tag>
-		<English>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</English>
-		<French>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</French>
-		<German>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</German>
-		<Italian>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</Italian>
-		<Spanish>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes.</Spanish>
+		<English>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes. For Communist China also Chinese Infantry '45, two technologies before everyone else's Infantry '45.</English>
+		<French>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes. For Communist China also Chinese Infantry '45, two technologies before everyone else's Infantry '45.</French>
+		<German>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes. For Communist China also Chinese Infantry '45, two technologies before everyone else's Infantry '45.</German>
+		<Italian>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes. For Communist China also Chinese Infantry '45, two technologies before everyone else's Infantry '45.</Italian>
+		<Spanish>Fighter III for every nation, the Carrier Fighter III (America only) and the Range II promotion for planes. For Communist China also Chinese Infantry '45, two technologies before everyone else's Infantry '45.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_UTOPIA_STRATEGY</Tag>

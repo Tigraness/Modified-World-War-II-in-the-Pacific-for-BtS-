@@ -54,6 +54,7 @@ void CyGameCoreUtilsPythonInterface()
 	python::def("isReligionTech", cyIsReligionTech, "int (int /*TechTypes*/ eTech)");
 
 	python::def("isTechRequiredForUnit", cyIsTechRequiredForUnit, "bool (int /*TechTypes*/ eTech, int /*UnitTypes*/ eUnit)");
+	python::def("getWW2UnitPrereqTech", cyGetWW2UnitPrereqTech, "int /*TechTypes*/ (int /*UnitTypes*/ eUnit, int /*CivilizationTypes*/ eCivilization)");	// build 36
 	python::def("isTechRequiredForBuilding", cyIsTechRequiredForBuilding, "bool (int /*TechTypes*/ eTech, int /*BuildingTypes*/ eBuilding)");
 	python::def("isTechRequiredForProject", cyIsTechRequiredForProject, "bool (int /*TechTypes*/ eTech, int /*ProjectTypes*/ eProject)");
 	python::def("isWorldUnitClass", cyIsWorldUnitClass, "bool (int /*UnitClassTypes*/ eUnitClass)");

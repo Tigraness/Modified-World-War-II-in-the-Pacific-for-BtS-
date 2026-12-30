@@ -312,7 +312,8 @@ void logWW2MacArthur(const CvString& szLine);
 
 bool isReligionTech(TechTypes eTech);														// Exposed to Python
 
-bool isTechRequiredForUnit(TechTypes eTech, UnitTypes eUnit);							// Exposed to Python
+bool isTechRequiredForUnit(TechTypes eTech, UnitTypes eUnit, CivilizationTypes eCivilization = NO_CIVILIZATION);							// Exposed to Python
+TechTypes getWW2UnitPrereqTech(UnitTypes eUnit, CivilizationTypes eCivilization);	// build 36: Mao's early Chinese Infantry '45. Exposed to Python
 bool isTechRequiredForBuilding(TechTypes eTech, BuildingTypes eBuilding);	// Exposed to Python
 bool isTechRequiredForProject(TechTypes eTech, ProjectTypes eProject);		// Exposed to Python
 
