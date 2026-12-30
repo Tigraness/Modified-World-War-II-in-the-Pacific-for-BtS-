@@ -1921,7 +1921,7 @@
 	     2 = a question on the first turn instead, 0 = off. -->
 	<Define>
 		<DefineName>WW2_CIVIL_WAR_CHOICE</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<!-- WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced
 	     into Logs/WW2_Loops.log (unit state, each mission given and its result). -->

@@ -35,6 +35,9 @@ CAMERA_SECONDS = 0.25
 BOX_HIDE = 0 # OK: the choice is kept
 BOX_FORGET = 1 # GO BACK: so is nothing
 BOX_SHOW = 2
+BOX_CLICK = 3 # a click: x, y and the size of the window follow
+BOX_TOGGLE = 4 # the C key
+BOX_AREA = (8, 440, 40) # left, width, height; it stands on the bar
 
 bChecked = False # the box, from the menu until a game starts
 bBoxUp = False
@@ -55,7 +58,7 @@ class BoxScreen:
 
 	def show(self):
 		screen = self.getScreen()
-		screen.setDimensions(8, screen.getYResolution() - FOOTER - 48, 440, 40)
+		screen.setDimensions(BOX_AREA[0], screen.getYResolution() - FOOTER - 48, BOX_AREA[1], BOX_AREA[2])
 		screen.showWindowBackground(False)
 		screen.setCloseOnEscape(False)
 		screen.addPanel("WW2CivilWarPanel", "", "", True, False, 0, 0, 440, 40, PanelStyles.PANEL_STYLE_MAIN)
@@ -68,20 +71,38 @@ class BoxScreen:
 		if bChecked:
 			szArt = BOX_ART[1]
 		screen.setImageButton("WW2CivilWarCheck", szArt, 10, 8, 24, 24, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		szText = u"<font=3>" + localText.getText("TXT_KEY_WW2_CIVIL_WAR_BOX", ()) + u"</font>"
+		szText = u"<font=3>" + localText.getText("TXT_KEY_WW2_CIVIL_WAR_BOX_KEY", ()) + u"</font>"
 		screen.setText("WW2CivilWarLabel", "Background", szText, CvUtil.FONT_LEFT_JUSTIFY, 42, 10, -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 	def hide(self):
 		self.getScreen().hideScreen()
 
 	def handleInput(self, inputClass):
-		global bChecked
-		if inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() in ("WW2CivilWarCheck", "WW2CivilWarLabel"):
-			bChecked = not bChecked
-			CvUtil.pyPrint("WW2 civil war box: checked %d" % bChecked)
-			self.draw()
-			return 1
+		# in the menu the clicks on our screen did not get here (Tigran's first try, 30 Dec 2026), so the DLL reads the mouse
+		# itself and click() below does the work. Nothing is toggled here, or a click that does arrive would count twice
 		return 0
+
+	def click(self, iX, iY, iWidth, iHeight):
+		'A click anywhere in the window. True when it closes the box: GO BACK or OK'
+		screen = self.getScreen()
+		iScreenW = screen.getXResolution()
+		iScreenH = screen.getYResolution()
+		if iWidth <= 0 or iHeight <= 0:
+			return False
+		iPX = iX * iScreenW / iWidth
+		iPY = iY * iScreenH / iHeight
+		CvUtil.pyPrint("WW2 civil war box: click at %d,%d of %dx%d, screen %dx%d" % (iX, iY, iWidth, iHeight, iScreenW, iScreenH))
+		iTop = iScreenH - FOOTER - 48
+		if iPX >= BOX_AREA[0] and iPX < BOX_AREA[0] + BOX_AREA[1] and iPY >= iTop and iPY < iTop + BOX_AREA[2]:
+			toggle("mouse")
+		elif iPY >= iScreenH - FOOTER:
+			if iPX < 180:
+				box(BOX_FORGET)
+				return True
+			if iPX >= iScreenW - 120:
+				box(BOX_HIDE)
+				return True
+		return False
 
 	def update(self, fDelta):
 		return
@@ -130,6 +151,12 @@ CvScreensInterface.HandleInputMap[WAIT_SCREEN] = waitScreen
 def logError():
 	import traceback
 	traceback.print_exc()
+
+def toggle(szHow):
+	global bChecked
+	bChecked = not bChecked
+	CvUtil.pyPrint("WW2 civil war box: checked %d (%s)" % (bChecked, szHow))
+	boxScreen.draw()
 
 def box(iWhat):
 	'Called by the DLL (through CvEventInterface.civilWarBox) while the menu is up'

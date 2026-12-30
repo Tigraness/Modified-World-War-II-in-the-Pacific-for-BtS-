@@ -863,7 +863,7 @@ WW2_AUTORUN_ACTIVE = 0
 WW2_AUTORUN_PAST_VICTORY = 0
 
 # WWII in the Pacific+ (build 36, Tigran: "create a little box and Play Chinese Civil War Instead next to it"): the computer plays until Japan is defeated, then the person takes over. 1 = the box on the Select a Civilization screen, 2 = a question on the first turn instead, 0 = off.
-WW2_CIVIL_WAR_CHOICE = 2
+WW2_CIVIL_WAR_CHOICE = 1
 
 # WWII in the Pacific+ (build 29, loop protocol step 2): the last this-many AI updates before that limit are traced into Logs/WW2_Loops.log (unit state, each mission given and its result).
 WW2_AI_LOOP_TRACE = 5

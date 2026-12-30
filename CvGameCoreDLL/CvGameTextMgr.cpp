@@ -3698,85 +3698,199 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 // WWII in the Pacific+ (Tigranes, build 36): the "Play Chinese Civil War Instead" box on the Select a Civilization screen.
 // That screen belongs to the game's program. It asks parseLeaderTraits below for the text under the leader, which is how
 // the DLL knows that it is open; Python (WW2CivilWarWait.box) then lays a small screen with the box over it. Nothing tells
-// the DLL when the screen closes, so a timer looks 10 times a second for a click on GO BACK or OK, Esc or Enter while the
-// box is up, and stops with it. The idea of a Python screen over a menu is f1rpo's (CivFanatics, 2021).
+// the DLL when the screen closes, and clicks do not reach a Python screen there, so while the box is up the DLL looks for a
+// click, C, Esc or Enter itself: with a timer on the game's window, which asks Windows for the keys 50 times a second, and
+// with a mouse and a key hook on the game's thread. The first timer, without a window, never saw a click. All stop with the box. The idea of a Python screen over a menu is f1rpo's (CivFanatics, 2021).
 #pragma comment(lib, "user32.lib")
 
 static UINT_PTR s_uiWW2BoxTimer = 0;
 
-static void ww2CallCivilWarBox(int iWhat) // 0 hide, 1 hide and forget the choice, 2 show
+// 0 hide, 1 hide and forget the choice, 2 show, 3 a click at iX, iY in a window of iWidth x iHeight, 4 the C key.
+// Returns true when the click closed the box
+static bool ww2CallCivilWarBox(int iWhat, int iX = 0, int iY = 0, int iWidth = 0, int iHeight = 0)
 {
 	CyArgsList argsList;
 	argsList.add(iWhat);
-	gDLL->getPythonIFace()->callFunction(PYEventModule, "civilWarBox", argsList.makeFunctionArgs());
+	argsList.add(iX);
+	argsList.add(iY);
+	argsList.add(iWidth);
+	argsList.add(iHeight);
+	long lResult = 0;
+	gDLL->getPythonIFace()->callFunction(PYEventModule, "civilWarBox", argsList.makeFunctionArgs(), &lResult);
+	return (lResult == 1);
 }
 
-static void ww2StopBoxTimer()
+// True once for each press. Bit 0 (pressed since the last look) can be used up by the game's own look at the key, so the
+// state of the key is compared with the last one too
+static bool ww2KeyPressed(int iKey, bool& bWasDown)
 {
+	SHORT nState = GetAsyncKeyState(iKey);
+	bool bDown = ((nState & 0x8000) != 0);
+	bool bPressed = (!bWasDown && (bDown || (nState & 1) != 0));
+	bWasDown = bDown;
+	return bPressed;
+}
+
+static bool s_abWW2BoxKeyDown[4] = { false, false, false, false };
+
+static HHOOK s_hWW2BoxMouse = NULL;
+static HHOOK s_hWW2BoxKeys = NULL;
+static HWND s_hWW2BoxWindow = NULL;
+static DWORD s_dwWW2BoxLastInput = 0;
+static bool s_bWW2BoxWatch = false;
+static bool s_abWW2BoxSeen[3] = { false, false, false };	// logged once for each opening: timer, mouse hook, key hook
+
+static void ww2StopBoxWatch()
+{
+	s_bWW2BoxWatch = false;
 	if (s_uiWW2BoxTimer != 0)
 	{
-		KillTimer(NULL, s_uiWW2BoxTimer);
+		KillTimer(s_hWW2BoxWindow, s_uiWW2BoxTimer);
 		s_uiWW2BoxTimer = 0;
+	}
+	if (s_hWW2BoxMouse != NULL)
+	{
+		UnhookWindowsHookEx(s_hWW2BoxMouse);
+		s_hWW2BoxMouse = NULL;
+	}
+	if (s_hWW2BoxKeys != NULL)
+	{
+		UnhookWindowsHookEx(s_hWW2BoxKeys);
+		s_hWW2BoxKeys = NULL;
+	}
+}
+
+// First sign of life of each of the three ways, for WW2_CivilWarBox.log. False (and all of them end) once a game runs
+static bool ww2BoxWatching(int iSource)
+{
+	if (s_bWW2BoxWatch && gDLL->isGameActive())
+	{
+		ww2StopBoxWatch(); // onGameStart or onLoadGame hides the box
+	}
+	if (!s_bWW2BoxWatch)
+	{
+		return false;
+	}
+	if (!s_abWW2BoxSeen[iSource])
+	{
+		s_abWW2BoxSeen[iSource] = true;
+		gDLL->logMsg("WW2_CivilWarBox.log", (iSource == 0) ? "timer works" : ((iSource == 1) ? "mouse hook works" : "key hook works"));
+	}
+	return true;
+}
+
+// iKey: VK_LBUTTON, VK_ESCAPE, VK_RETURN or C, pressed just now. The timer and the hooks may both see the same press
+static void ww2BoxPressed(int iKey, const char* szSource)
+{
+	DWORD dwNow = GetTickCount();
+	if (dwNow - s_dwWW2BoxLastInput < 200)
+	{
+		return;
+	}
+	s_dwWW2BoxLastInput = dwNow;
+
+	POINT kPoint = { -1, -1 };
+	RECT kRect = { 0, 0, 0, 0 };
+	GetCursorPos(&kPoint);
+	ScreenToClient(s_hWW2BoxWindow, &kPoint);
+	GetClientRect(s_hWW2BoxWindow, &kRect);
+	CvString szLine;
+	szLine.Format("%s: key %d, mouse at %d,%d of %dx%d", szSource, iKey, (int)kPoint.x, (int)kPoint.y, (int)kRect.right, (int)kRect.bottom);
+	gDLL->logMsg("WW2_CivilWarBox.log", szLine.GetCString());
+
+	if (iKey == VK_ESCAPE || iKey == VK_RETURN)
+	{
+		ww2StopBoxWatch();
+		ww2CallCivilWarBox((iKey == VK_ESCAPE) ? 1 : 0);
+	}
+	else if (iKey == 'C')
+	{
+		ww2CallCivilWarBox(4);
+	}
+	else if (ww2CallCivilWarBox(3, kPoint.x, kPoint.y, kRect.right, kRect.bottom))
+	{
+		ww2StopBoxWatch();
 	}
 }
 
 static VOID CALLBACK ww2BoxTimer(HWND, UINT, UINT_PTR, DWORD)
 {
-	if (gDLL->isGameActive())
+	if (!ww2BoxWatching(0))
 	{
-		ww2StopBoxTimer(); // onGameStart or onLoadGame hides the box
 		return;
 	}
-	// bit 0: pressed since the last look. All are read every time, so that no old press is left over
-	bool bClick = ((GetAsyncKeyState(VK_LBUTTON) & 1) != 0);
-	bool bBack = ((GetAsyncKeyState(VK_ESCAPE) & 1) != 0);
-	bool bOK = ((GetAsyncKeyState(VK_RETURN) & 1) != 0);
-	HWND hWindow = GetForegroundWindow();
-	DWORD dwProcess = 0;
-	GetWindowThreadProcessId(hWindow, &dwProcess);
-	if (hWindow == NULL || dwProcess != GetCurrentProcessId())
+	static const int aiKeys[4] = { VK_LBUTTON, VK_ESCAPE, VK_RETURN, 'C' };
+	int iPressed = 0;
+	for (int iI = 0; iI < 4; iI++) // all are read every time, so that no old press is left over
 	{
-		return; // another program is in front
-	}
-	POINT kPoint;
-	RECT kRect;
-	if (bClick && GetCursorPos(&kPoint) && ScreenToClient(hWindow, &kPoint) && GetClientRect(hWindow, &kRect))
-	{
-		if (kPoint.y >= kRect.bottom - 48 && kPoint.y < kRect.bottom) // the bar at the bottom, as high in every resolution
+		if (ww2KeyPressed(aiKeys[iI], s_abWW2BoxKeyDown[iI]))
 		{
-			bBack = bBack || (kPoint.x >= 0 && kPoint.x < 180);
-			bOK = bOK || (kPoint.x >= kRect.right - 120 && kPoint.x < kRect.right);
+			iPressed = aiKeys[iI];
 		}
 	}
-	if (bBack || bOK)
+	if (iPressed != 0 && GetForegroundWindow() == s_hWW2BoxWindow) // else another program is in front
 	{
-		ww2StopBoxTimer();
-		ww2CallCivilWarBox(bBack ? 1 : 0);
+		ww2BoxPressed(iPressed, "timer");
 	}
+}
+
+static LRESULT CALLBACK ww2BoxMouseHook(int iCode, WPARAM wParam, LPARAM lParam)
+{
+	if (iCode == HC_ACTION && ww2BoxWatching(1) && (wParam == WM_LBUTTONDOWN || wParam == WM_LBUTTONDBLCLK))
+	{
+		ww2BoxPressed(VK_LBUTTON, "mouse hook");
+	}
+	return CallNextHookEx(NULL, iCode, wParam, lParam);
+}
+
+static LRESULT CALLBACK ww2BoxKeyHook(int iCode, WPARAM wParam, LPARAM lParam)
+{
+	// bit 31: the key goes up; bit 30: it was down before
+	if (iCode == HC_ACTION && ww2BoxWatching(2) && (lParam & 0xC0000000) == 0 && (wParam == VK_ESCAPE || wParam == VK_RETURN || wParam == 'C'))
+	{
+		ww2BoxPressed((int)wParam, "key hook");
+	}
+	return CallNextHookEx(NULL, iCode, wParam, lParam);
 }
 
 static void ww2CivPickerSeen(CivilizationTypes eCivilization)
 {
-	if (gDLL->isGameActive() || GC.getDefineINT("WW2_CIVIL_WAR_CHOICE") != 1)
+	if (s_bWW2BoxWatch || gDLL->isGameActive() || GC.getDefineINT("WW2_CIVIL_WAR_CHOICE") != 1)
 	{
 		return;
 	}
 	CvInitCore& kInit = GC.getInitCore();
 	bool bShow = (kInit.getType() == GAME_SP_SCENARIO && eCivilization != NO_CIVILIZATION);
-	if (s_uiWW2BoxTimer == 0)
+	CvString szLine;
+	szLine.Format("leader text asked in the menu: game type %d, civilization %d, box %d, map %s", (int)kInit.getType(), (int)eCivilization, bShow ? 1 : 0, CvString(kInit.getMapScriptName()).GetCString());
+	gDLL->logMsg("WW2_CivilWarBox.log", szLine.GetCString());
+	if (!bShow)
 	{
-		CvString szLine;
-		szLine.Format("leader text asked in the menu: game type %d, civilization %d, box %d, map %s", (int)kInit.getType(), (int)eCivilization, bShow ? 1 : 0, CvString(kInit.getMapScriptName()).GetCString());
-		gDLL->logMsg("WW2_CivilWarBox.log", szLine.GetCString());
+		return;
 	}
-	if (bShow && s_uiWW2BoxTimer == 0)
+
+	// a window of this thread, or the timer and the hooks would not be ours
+	s_hWW2BoxWindow = GetActiveWindow();
+	if (s_hWW2BoxWindow == NULL)
 	{
-		GetAsyncKeyState(VK_LBUTTON); // the click that opened the screen does not count
-		GetAsyncKeyState(VK_ESCAPE);
-		GetAsyncKeyState(VK_RETURN);
-		s_uiWW2BoxTimer = SetTimer(NULL, 0, 100, ww2BoxTimer);
-		ww2CallCivilWarBox(2);
+		s_hWW2BoxWindow = GetForegroundWindow();
 	}
+	s_bWW2BoxWatch = true;
+	s_dwWW2BoxLastInput = GetTickCount(); // the click that opened the screen does not count
+	ww2KeyPressed(VK_LBUTTON, s_abWW2BoxKeyDown[0]);
+	ww2KeyPressed(VK_ESCAPE, s_abWW2BoxKeyDown[1]);
+	ww2KeyPressed(VK_RETURN, s_abWW2BoxKeyDown[2]);
+	ww2KeyPressed('C', s_abWW2BoxKeyDown[3]);
+	for (int iI = 0; iI < 3; iI++)
+	{
+		s_abWW2BoxSeen[iI] = false;
+	}
+	s_uiWW2BoxTimer = SetTimer(s_hWW2BoxWindow, 7618, 20, ww2BoxTimer);
+	s_hWW2BoxMouse = SetWindowsHookEx(WH_MOUSE, ww2BoxMouseHook, NULL, GetCurrentThreadId());
+	s_hWW2BoxKeys = SetWindowsHookEx(WH_KEYBOARD, ww2BoxKeyHook, NULL, GetCurrentThreadId());
+	szLine.Format("watching: timer %d, mouse hook %d, key hook %d", (s_uiWW2BoxTimer != 0) ? 1 : 0, (s_hWW2BoxMouse != NULL) ? 1 : 0, (s_hWW2BoxKeys != NULL) ? 1 : 0);
+	gDLL->logMsg("WW2_CivilWarBox.log", szLine.GetCString());
+	ww2CallCivilWarBox(2);
 }
 
 //

@@ -35,13 +35,20 @@ def beginEvent(context, argsList=-1):
 	return getEventManager().beginEvent(context, argsList)
 
 def civilWarBox(argsList):
-	'Build 36: the DLL shows (2) or hides (0, 1) the "Play Chinese Civil War Instead" box on the Select a Civilization screen'
+	'Build 36: the DLL shows (2) or hides (0, 1) the "Play Chinese Civil War Instead" box on the Select a Civilization screen, or reports a click (3) or the C key (4). Returns 1 when a click closed the box'
 	try:
 		import WW2CivilWarWait
-		WW2CivilWarWait.box(argsList[0])
+		if argsList[0] == WW2CivilWarWait.BOX_CLICK:
+			if WW2CivilWarWait.boxScreen.click(argsList[1], argsList[2], argsList[3], argsList[4]):
+				return 1
+		elif argsList[0] == WW2CivilWarWait.BOX_TOGGLE:
+			WW2CivilWarWait.toggle("C key")
+		else:
+			WW2CivilWarWait.box(argsList[0])
 	except:
 		import traceback
 		traceback.print_exc()
+	return 0
 
 
 # WWII in the Pacific+ (Tigranes, build 13): radar contact signs.

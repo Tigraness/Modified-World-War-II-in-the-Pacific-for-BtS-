@@ -1362,6 +1362,14 @@
 		<Spanish>Autoplay works only with cheat mode on.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_BOX_KEY</Tag>
+		<English>Play Chinese Civil War Instead (or press C)</English>
+		<French>Play Chinese Civil War Instead (or press C)</French>
+		<German>Play Chinese Civil War Instead (or press C)</German>
+		<Italian>Play Chinese Civil War Instead (or press C)</Italian>
+		<Spanish>Play Chinese Civil War Instead (or press C)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_CIVIL_WAR_BOX</Tag>
 		<English>Play Chinese Civil War Instead</English>
 		<French>Play Chinese Civil War Instead</French>
