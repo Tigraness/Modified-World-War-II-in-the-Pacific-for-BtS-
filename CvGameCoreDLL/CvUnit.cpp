@@ -5507,7 +5507,9 @@ bool CvUnit::recon(int iX, int iY)
 	// 100 the plane is hit and loses WW2_RECON_RISK_DAMAGE_PERCENT (25) percent of its full health; a plane
 	// already at WW2_RECON_LOST_HEALTH (34) percent health or less (the red part of the bar) is lost instead.
 	// The tiles it scouted stay revealed this turn either way. One roll per mission, no loops.
-	if (rollWW2Chance(getWW2Define("WW2_RECON_RISK_PERCENT", 10), "WW2 recon risk"))
+	// Build 36 (Tigran, 30 Dec 2026: "Random damage from scouting must be in red and should discontinue after VJ"): both
+	// messages are red, and there is no risk once Japan is defeated, for any nation.
+	if (!isWW2JapanDefeated() && rollWW2Chance(getWW2Define("WW2_RECON_RISK_PERCENT", 10), "WW2 recon risk"))
 	{
 		CvWString szBuffer;
 		if (currHitPoints() * 100 <= maxHitPoints() * getWW2Define("WW2_RECON_LOST_HEALTH", 34))
@@ -5519,7 +5521,7 @@ bool CvUnit::recon(int iX, int iY)
 		}
 		changeDamage((maxHitPoints() * getWW2Define("WW2_RECON_RISK_DAMAGE_PERCENT", 25)) / 100, NO_PLAYER);
 		szBuffer = gDLL->getText("TXT_KEY_WW2_RECON_PLANE_HIT", getWW2LogName().GetCString());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 
 	if (pPlot->isActiveVisible(false))
