@@ -1399,8 +1399,8 @@
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_INCENSE</Type>
-			<Description>TXT_KEY_BONUS_INCENSE</Description>
-			<Civilopedia>TXT_KEY_BONUS_INCENSE_PEDIA</Civilopedia>
+			<Description>TXT_KEY_BONUS_OPIUM</Description>
+			<Civilopedia>TXT_KEY_BONUS_OPIUM_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
 			<ArtDefineTag>ART_DEF_BONUS_INCENSE</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>

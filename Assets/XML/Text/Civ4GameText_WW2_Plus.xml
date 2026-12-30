@@ -3184,6 +3184,23 @@
 		<Italian>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</Italian>
 		<Spanish>[ICON_BULLET]The city's defenses are down to the %d1%% its Fortifications keep.</Spanish>
 	</TEXT>
+	<!-- build 36 (Tigranes): Incense became Opium; the internal name is still BONUS_INCENSE -->
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_OPIUM</Tag>
+		<English>Opium</English>
+		<French>Opium</French>
+		<German>Opium</German>
+		<Italian>Opium</Italian>
+		<Spanish>Opium</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_OPIUM_PEDIA</Tag>
+		<English>[TAB]Opium grows on a [LINK=IMPROVEMENT_PLANTATION]Plantation[\LINK]. It keeps people content, and every [LINK=BUILDING_HOSPITAL]Hospital[\LINK] of a nation that has it gives 1 more health, thanks to morphine.[PARAGRAPH:1]The poppy fed two trades at once. From it came morphine, the painkiller every army carried to the front, and the smoke of the opium dens. British India had grown it for the China trade since the eighteenth century, French Indochina and Siam sold it through state monopolies, and Yunnan and the Shan hills lived on it. In occupied China and Manchukuo Japan ran the trade as a source of money for the occupation, with the poppy fields of Rehe among its main suppliers.</English>
+		<French>[TAB]Opium grows on a [LINK=IMPROVEMENT_PLANTATION]Plantation[\LINK]. It keeps people content, and every [LINK=BUILDING_HOSPITAL]Hospital[\LINK] of a nation that has it gives 1 more health, thanks to morphine.[PARAGRAPH:1]The poppy fed two trades at once. From it came morphine, the painkiller every army carried to the front, and the smoke of the opium dens. British India had grown it for the China trade since the eighteenth century, French Indochina and Siam sold it through state monopolies, and Yunnan and the Shan hills lived on it. In occupied China and Manchukuo Japan ran the trade as a source of money for the occupation, with the poppy fields of Rehe among its main suppliers.</French>
+		<German>[TAB]Opium grows on a [LINK=IMPROVEMENT_PLANTATION]Plantation[\LINK]. It keeps people content, and every [LINK=BUILDING_HOSPITAL]Hospital[\LINK] of a nation that has it gives 1 more health, thanks to morphine.[PARAGRAPH:1]The poppy fed two trades at once. From it came morphine, the painkiller every army carried to the front, and the smoke of the opium dens. British India had grown it for the China trade since the eighteenth century, French Indochina and Siam sold it through state monopolies, and Yunnan and the Shan hills lived on it. In occupied China and Manchukuo Japan ran the trade as a source of money for the occupation, with the poppy fields of Rehe among its main suppliers.</German>
+		<Italian>[TAB]Opium grows on a [LINK=IMPROVEMENT_PLANTATION]Plantation[\LINK]. It keeps people content, and every [LINK=BUILDING_HOSPITAL]Hospital[\LINK] of a nation that has it gives 1 more health, thanks to morphine.[PARAGRAPH:1]The poppy fed two trades at once. From it came morphine, the painkiller every army carried to the front, and the smoke of the opium dens. British India had grown it for the China trade since the eighteenth century, French Indochina and Siam sold it through state monopolies, and Yunnan and the Shan hills lived on it. In occupied China and Manchukuo Japan ran the trade as a source of money for the occupation, with the poppy fields of Rehe among its main suppliers.</Italian>
+		<Spanish>[TAB]Opium grows on a [LINK=IMPROVEMENT_PLANTATION]Plantation[\LINK]. It keeps people content, and every [LINK=BUILDING_HOSPITAL]Hospital[\LINK] of a nation that has it gives 1 more health, thanks to morphine.[PARAGRAPH:1]The poppy fed two trades at once. From it came morphine, the painkiller every army carried to the front, and the smoke of the opium dens. British India had grown it for the China trade since the eighteenth century, French Indochina and Siam sold it through state monopolies, and Yunnan and the Shan hills lived on it. In occupied China and Manchukuo Japan ran the trade as a source of money for the occupation, with the poppy fields of Rehe among its main suppliers.</Spanish>
+	</TEXT>
 	<!-- build 35 (Tigranes): Pearls and Harvest Boats, after Leoreth's Dawn of Civilization -->
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_PEARL</Tag>

@@ -155,11 +155,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOSPITAL_STRATEGY</Tag>
-		<English>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</English>
-		<French>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</French>
-		<German>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</German>
-		<Italian>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</Italian>
-		<Spanish>Heals units in the city faster and adds health. In a city struck by the plague it halves the harm to troops.</Spanish>
+		<English>Heals units in the city faster and adds health, 1 more with Opium (morphine). In a city struck by the plague it halves the harm to troops.</English>
+		<French>Heals units in the city faster and adds health, 1 more with Opium (morphine). In a city struck by the plague it halves the harm to troops.</French>
+		<German>Heals units in the city faster and adds health, 1 more with Opium (morphine). In a city struck by the plague it halves the harm to troops.</German>
+		<Italian>Heals units in the city faster and adds health, 1 more with Opium (morphine). In a city struck by the plague it halves the harm to troops.</Italian>
+		<Spanish>Heals units in the city faster and adds health, 1 more with Opium (morphine). In a city struck by the plague it halves the harm to troops.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HYDRO_PLANT_STRATEGY</Tag>

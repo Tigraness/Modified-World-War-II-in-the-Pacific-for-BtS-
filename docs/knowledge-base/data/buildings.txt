@@ -8,7 +8,7 @@ BUILDING_TUNNEL_COMPLEX "Tunnel Complex" [TUNNEL_COMPLEX]  bWater=1 bNeverCaptur
 BUILDING_GRANARY "~BUILDING_GRANARY" [GRANARY]  iCost=60 iCitySizePrereq=4 iDCMAirbombMission=2 iFoodKept=50 iConquestProb=80 BonusHealthChanges=[BONUS_CORN 1; BONUS_RICE 1; BONUS_WHEAT 1] ProductionTraits=[TRAIT_EXPANSIVE 100]
 BUILDING_AQUEDUCT "~Sewer System" [AQUEDUCT]  iCost=100 iCitySizePrereq=6 iDCMAirbombMission=2 iHealth=2 bCenterInCity=1 iConquestProb=80 TechTypes=[NONE; NONE; NONE]
 BUILDING_KHMER_BARAY "~BUILDING_KHMER_BARAY" [AQUEDUCT]  iCost=100 iCitySizePrereq=4 iDCMAirbombMission=2 iHealth=2 bCenterInCity=1 iConquestProb=80 YieldChanges=[1] TechTypes=[NONE; NONE; NONE]
-BUILDING_HOSPITAL "~BUILDING_HOSPITAL" [HOSPITAL]  iCost=200 iCitySizePrereq=3 iDCMAirbombMission=2 iHealth=4 iHealRateChange=10 iConquestProb=80
+BUILDING_HOSPITAL "~BUILDING_HOSPITAL" [HOSPITAL]  iCost=200 iCitySizePrereq=3 iDCMAirbombMission=2 iHealth=3 iHealRateChange=10 iConquestProb=80 BonusHealthChanges=[BONUS_INCENSE 1]
 BUILDING_LIGHTHOUSE "~BUILDING_LIGHTHOUSE" [LIGHTHOUSE]  iCost=60 iCitySizePrereq=4 iDCMAirbombMission=2 bWater=1 iMinAreaSize=10 iConquestProb=66 SeaPlotYieldChanges=[1] ProductionTraits=[TRAIT_ORGANIZED 100; TRAIT_IMPERIALIST 100]
 BUILDING_HARBOR "~BUILDING_HARBOR" [HARBOR]  iCost=80 iDCMAirbombMission=2 bWater=1 iMinAreaSize=10 iConquestProb=80 DomainProductionModifiers=[DOMAIN_SEA 25] BonusHealthChanges=[BONUS_CLAM 1; BONUS_CRAB 1; BONUS_FISH 1] ProductionTraits=[TRAIT_EXPANSIVE 100; TRAIT_IMPERIALIST 100]
 BUILDING_CUSTOM_HOUSE "~BUILDING_CUSTOM_HOUSE" [CUSTOM_HOUSE]  iCost=180 iCitySizePrereq=3 iDCMAirbombMission=2 bWater=1 iMinAreaSize=10 iConquestProb=66 BuildingClassNeededs=[BUILDINGCLASS_HARBOR 1]

@@ -7276,6 +7276,9 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 
 					iTempValue += kLoopBuilding.getBonusProductionModifier(eBonus) / 10;
 
+					// build 36 (Tigranes): the AI also wants a resource for the health it gives through a building (Opium and Hospitals)
+					iTempValue += std::max(0, kLoopBuilding.getBonusHealthChanges(eBonus)) * 10;
+
 					if (kLoopBuilding.getPowerBonus() == eBonus)
 					{
 						iTempValue += 60;
