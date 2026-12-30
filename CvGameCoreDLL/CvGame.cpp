@@ -2523,7 +2523,7 @@ void CvGame::implementDeal(PlayerTypes eWho, PlayerTypes eOtherWho, CLinkList<Tr
 		const PlayerTypes eParanoid = bFirst ? eWho : eOtherWho;
 		const PlayerTypes eOther = bFirst ? eOtherWho : eWho;
 		int iPercent = 100;
-		if (!GET_PLAYER(eParanoid).isHuman() && GET_PLAYER(eOther).isHuman())
+		if (!GET_PLAYER(eParanoid).isHuman() && GET_PLAYER(eOther).isHuman() && !GET_PLAYER(eParanoid).AI_ww2IsFavoriteCivicPrice(eOther))
 		{
 			iPercent = std::max(100, GC.getDefineINT("WW2_PARANOID_HUMAN_TRADE_PERCENT"));
 		}

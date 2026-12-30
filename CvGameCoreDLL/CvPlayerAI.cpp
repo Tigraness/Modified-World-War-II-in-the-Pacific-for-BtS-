@@ -6241,10 +6241,12 @@ bool CvPlayerAI::AI_goldDeal(const CLinkList<TradeData>* pList) const
 
 
 // WWII in the Pacific+ (build 30): what an AI with the Paranoid trait gives a human player is worth
-// WW2_PARANOID_HUMAN_TRADE_PERCENT percent of its normal value (Tigran: "Human allies must bribe him good").
+// WW2_PARANOID_HUMAN_TRADE_PERCENT percent of its normal value (Tigran: "Human allies must bribe him good"). Build 36
+// (Tigran, 30 Dec 2026: "teach Stalin that greed is bad with Communist brothers"): not to a human who runs Stalin's favorite
+// civic, Communism. The doubling used to cancel the 50% discount on resources (AI_ww2IsFavoriteCivicPrice).
 int CvPlayerAI::AI_ww2ParanoidHumanPrice(PlayerTypes ePlayer, int iValue) const
 {
-	if (isHuman() || ePlayer == NO_PLAYER || !GET_PLAYER(ePlayer).isHuman() || !isWW2ParanoidPlayer(getID()))
+	if (isHuman() || ePlayer == NO_PLAYER || !GET_PLAYER(ePlayer).isHuman() || !isWW2ParanoidPlayer(getID()) || AI_ww2IsFavoriteCivicPrice(ePlayer))
 	{
 		return iValue;
 	}

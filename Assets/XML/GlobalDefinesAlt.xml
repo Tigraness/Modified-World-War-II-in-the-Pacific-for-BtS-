@@ -234,7 +234,8 @@
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<!-- Build 30, Paranoid trait (Stalin): an AI with it values what it gives a human in a trade at this percent
-	     (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged -->
+	     (200 = twice; Tigran: "Human allies must bribe him good"); AI-to-AI deals unchanged, and since build 36 a human
+	     running Communism is not charged this -->
 	<Define>
 		<DefineName>WW2_PARANOID_HUMAN_TRADE_PERCENT</DefineName>
 		<iDefineIntVal>200</iDefineIntVal>
