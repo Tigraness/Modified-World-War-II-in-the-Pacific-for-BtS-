@@ -9750,11 +9750,7 @@
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>BUILDING_FORGE</PrereqBuilding>
 			<PrereqTech>TECH_SELF_PROPELLED_ARTILLERY</PrereqTech>
-			<TechTypes>
-				<PrereqTech>TECH_ASSAULT_RIFLES</PrereqTech>
-				<PrereqTech>NONE</PrereqTech>
-				<PrereqTech>NONE</PrereqTech>
-			</TechTypes>
+			<TechTypes/>
 			<BonusType>BONUS_OIL</BonusType>
 			<PrereqBonuses>
 				<BonusType>BONUS_RUBBER</BonusType>
@@ -9948,11 +9944,7 @@
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>BUILDING_FORGE</PrereqBuilding>
 			<PrereqTech>TECH_SELF_PROPELLED_ARTILLERY</PrereqTech>
-			<TechTypes>
-				<PrereqTech>TECH_ASSAULT_RIFLES</PrereqTech>
-				<PrereqTech>NONE</PrereqTech>
-				<PrereqTech>NONE</PrereqTech>
-			</TechTypes>
+			<TechTypes/>
 			<BonusType>BONUS_OIL</BonusType>
 			<PrereqBonuses/>
 			<ProductionTraits/>
@@ -14546,12 +14538,8 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_ASSAULT_RIFLES</PrereqTech>
-			<TechTypes>
-				<PrereqTech>TECH_SELF_PROPELLED_ARTILLERY</PrereqTech>
-				<PrereqTech>NONE</PrereqTech>
-				<PrereqTech>NONE</PrereqTech>
-			</TechTypes>
+			<PrereqTech>TECH_SELF_PROPELLED_ARTILLERY</PrereqTech>
+			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
 			<ProductionTraits/>
