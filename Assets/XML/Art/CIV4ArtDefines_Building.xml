@@ -250,13 +250,13 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HARBOR</Type>
-			<LSystem>LSYSTEM_HARBOR</LSystem>
+			<LSystem>LSYSTEM_DOCKYARD</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/HarborModern/harbormodern.nif</NIF>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Large_Shipyard/LargeShipyard.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/HarborModern.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/WW2_Harbor.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CARTHAGE_COTHON</Type>
@@ -1754,11 +1754,11 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_LARGE_SHIPYARD</Type>
-			<LSystem>LSYSTEM_DOCKYARD</LSystem>
+			<LSystem>LSYSTEM_HARBOR</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Large_Shipyard/LargeShipyard.nif</NIF>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HarborModern/harbormodern.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/shipyard.dds</Button>
 		</BuildingArtInfo>
