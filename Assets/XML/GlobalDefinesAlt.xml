@@ -2294,6 +2294,11 @@
 		<DefineName>WW2_AI_JAPAN_URANIUM_RULE</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 36: how many turns after its defeat Japan cannot stop being America's vassal (24 turns are a year, so 120 are MacArthur's five years). Then the ordinary rules for vassals count again. 0 = they always count. -->
+	<Define>
+		<DefineName>WW2_JAPAN_OCCUPATION_TURNS</DefineName>
+		<iDefineIntVal>120</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (Tigranes, build 32): spies of computer nations: guards kept for good; most spies a nation trains for attacks; submarines that may carry spies; 1 = spies in an Air Transport city jump to any enemy city, 0 = off -->
 	<Define>
 		<DefineName>WW2_AI_SPY_GUARDS</DefineName>

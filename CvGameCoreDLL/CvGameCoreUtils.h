@@ -231,6 +231,7 @@ DllExport CvUnit* getUnit(IDInfo unit);	// Exposed to Python
 bool isBeforeUnitCycle(const CvUnit* pFirstUnit, const CvUnit* pSecondUnit);
 bool isWW2JapanDefeated();	// WWII in the Pacific+ (build 36): Japan has surrendered or lost the war
 bool isWW2DefeatedJapanTeam(TeamTypes eTeam); // build 36
+int getWW2OccupationTurnsLeft(TeamTypes eVassal, TeamTypes eMaster); // build 36: turns that occupied Japan must still stay America's vassal, 0 for everybody else
 bool isWW2NationalPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit);	// WWII in the Pacific+
 bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader);	// Exposed to Python
 

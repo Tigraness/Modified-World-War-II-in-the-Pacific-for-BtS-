@@ -2175,6 +2175,13 @@ bool CvTeam::canVassalRevolt(TeamTypes eMaster) const
 
 	CvTeam& kMaster = GET_TEAM(eMaster);
 
+	// build 36: occupied Japan stays America's vassal. The map of 1946 takes most of its land in the turn of its defeat (from
+	// 1226 tiles to 184 in Tigran's game of 30 Dec 2026), and the first rule below then set it free in that same turn
+	if (getWW2OccupationTurnsLeft(getID(), eMaster) > 0)
+	{
+		return false;
+	}
+
 	if (isVassal(eMaster))
 	{
 		if (100 * getTotalLand(false) < GC.getDefineINT("VASSAL_REVOLT_OWN_LOSSES_FACTOR") * getVassalPower())

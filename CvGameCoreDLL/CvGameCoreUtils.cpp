@@ -1389,6 +1389,21 @@ bool isWW2DefeatedJapanTeam(TeamTypes eTeam)
 	return (eTeam != NO_TEAM && s_iJapan >= 0 && ww2TeamHasLivingCiv(eTeam, s_iJapan) && isWW2JapanDefeated());
 }
 
+// build 36 (Tigran, 30 Dec 2026: "MaCArthur always breaks free the very first turn after V-J"; 23 Dec: he rules Japan "for next 5
+// years"): for WW2_JAPAN_OCCUPATION_TURNS turns after its defeat Japan cannot leave America, whatever the stock rules for a
+// vassal say (CvTeam::canVassalRevolt). Returns the turns left, 0 when nothing holds eVassal to eMaster.
+int getWW2OccupationTurnsLeft(TeamTypes eVassal, TeamTypes eMaster)
+{
+	PlayerTypes eUS = getWW2AmericaPlayer();
+	if (eVassal == NO_TEAM || eMaster == NO_TEAM || eUS == NO_PLAYER || GET_PLAYER(eUS).getTeam() != eMaster
+		|| !GET_TEAM(eVassal).isVassal(eMaster) || !isWW2DefeatedJapanTeam(eVassal))
+	{
+		return 0;
+	}
+	int iEnd = getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") + GC.getDefineINT("WW2_JAPAN_OCCUPATION_TURNS");
+	return std::max(0, iEnd - GC.getGameINLINE().getGameTurn());
+}
+
 // after the surrender Tokyo is still a Japanese city and, for a player who goes on with "one more turn", the nations are
 // still at war. He lives there among the Japanese units, like a spy does: neither side pushes the other out of the city.
 bool isWW2MacArthurOccupier(const CvUnit* pUnit)

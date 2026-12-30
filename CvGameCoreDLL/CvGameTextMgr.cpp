@@ -12487,6 +12487,14 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 		return;
 	}
 
+	// build 36: the land and population rules below do not count while America occupies Japan
+	int iWW2Occupation = getWW2OccupationTurnsLeft(eVassal, eMaster);
+	if (iWW2Occupation > 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_OCCUPATION_TURNS", iWW2Occupation));
+		return;
+	}
+
 	CvTeam& kMaster = GET_TEAM(eMaster);
 	CvTeam& kVassal = GET_TEAM(eVassal);
 

@@ -1019,6 +1019,9 @@ WW2_AI_FISSION_EMERGENCY = 1
 # build 36: 1 = computer Japan researches the techs that lead only to the atomic bomb last while it has no uranium, and first (Fission, Atomic Bomb Design, Strategic Bombing) while it owns a uranium tile, with a mine or not, or gets uranium by trade. 0 switches it off.
 WW2_AI_JAPAN_URANIUM_RULE = 1
 
+# build 36: how many turns after its defeat Japan cannot stop being America's vassal (24 turns are a year, so 120 are MacArthur's five years). Then the ordinary rules for vassals count again. 0 = they always count.
+WW2_JAPAN_OCCUPATION_TURNS = 120
+
 # WWII in the Pacific+ (Tigranes, build 32): spies of computer nations: guards kept for good; most spies a nation trains for attacks; submarines that may carry spies; 1 = spies in an Air Transport city jump to any enemy city, 0 = off
 WW2_AI_SPY_GUARDS = 2
 WW2_AI_SPY_MAX = 8

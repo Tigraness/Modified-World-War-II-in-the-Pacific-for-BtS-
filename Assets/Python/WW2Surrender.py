@@ -40,6 +40,7 @@ TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain (W
 TAG_HOME_BOMBS = "<WW2_ALLIED_HOME_BOMBS=" # build 36: American and British bombs on a home-island city, kept by the DLL
 TAG_SOVIETS = "<WW2_SOVIETS_TOOK_CITY=" # the turn the USSR first conquered a city from Japan
 
+TAG_OCCUPIED_AGAIN = "<WW2_JAPAN_OCCUPIED_AGAIN=" # build 36: the turn a Japan that had broken free became America's vassal again
 TAG_POSTWAR = "<WW2_JAPAN_POSTWAR=" # build 36: the turn the defeated Japan got Neutral Tech and its postwar civics
 TAG_RELATIONS = "<WW2_JAPAN_RELATIONS=" # build 36: the turn the grudges of the war between Japan and the others ended
 TAG_PEACE_CIVICS = "<WW2_PEACE_CIVICS=" # build 36: the turn the other nations got their peacetime civics
@@ -728,6 +729,28 @@ def repairOldGame():
 	if gc.getTeam(gc.getPlayer(JAPAN).getTeam()).isAtWar(gc.getPlayer(AMERICA).getTeam()):
 		setTag(TAG_SURRENDERED, -1)
 		endWar("a surrender from before the peace terms")
+	occupyAgain()
+
+def occupyAgain():
+	'''Build 36 (Tigran, 30 Dec 2026: "MaCArthur always breaks free the very first turn after V-J"): once, in a game where Japan
+	broke free before the DLL kept it (CvTeam::canVassalRevolt), it becomes America's vassal again, and a computer Japan that went
+	back to Fanaticism returns to its postwar civic. Nothing happens in a new game, or once the occupation is over.'''
+	pJapan = gc.getPlayer(JAPAN)
+	pAmerica = gc.getPlayer(AMERICA)
+	if getTag(TAG_OCCUPIED_AGAIN) >= 0 or not pJapan.isAlive() or not pAmerica.isAlive():
+		return
+	iTurn = gc.getGame().getGameTurn()
+	pJapanTeam = gc.getTeam(pJapan.getTeam())
+	pUSTeam = gc.getTeam(pAmerica.getTeam())
+	if pJapanTeam.isAVassal() or pUSTeam.isAVassal() or iTurn >= getTag(TAG_SURRENDERED) + gc.getDefineINT("WW2_JAPAN_OCCUPATION_TURNS"):
+		return
+	setTag(TAG_OCCUPIED_AGAIN, iTurn)
+	pUSTeam.assignVassal(pJapan.getTeam(), True)
+	iFanaticism = gc.getInfoTypeForString("CIVIC_THEOCRACY")
+	if not pJapan.isHuman() and iFanaticism >= 0 and pJapan.isCivic(iFanaticism):
+		iPostwar = gc.getInfoTypeForString("CIVIC_PAGANISM")
+		pJapan.setCivics(gc.getCivicInfo(iPostwar).getCivicOptionType(), iPostwar)
+	CvUtil.pyPrint("WW2 turn %d: Japan had broken free and is America's vassal again: %d" % (iTurn, pJapanTeam.isVassal(pAmerica.getTeam())))
 
 def beforeVictoryTest():
 	'''Called by CvGameUtils.isVictoryTest, once a turn, right after the game has updated the scores and right before it
