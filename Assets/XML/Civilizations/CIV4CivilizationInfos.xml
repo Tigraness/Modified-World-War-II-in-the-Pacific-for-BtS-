@@ -407,7 +407,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MOTORIZED_INFANTRY</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_ARMORED_TRUCK</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassType>
@@ -673,7 +673,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MOBILE_ARTILLERY</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_FLYING_THUNDER</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_COLONIAL_INFANTRY</UnitClassType>

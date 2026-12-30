@@ -1365,6 +1365,24 @@ bool isWW2MacArthurOccupier(const CvUnit* pUnit)
 	return (pUnit != NULL && pUnit->getUnitType() == getWW2MacArthurType() && isWW2MacArthurInTokyo(pUnit) && getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") >= 0);
 }
 
+// build 36 (Tigranes): the two Chinas' civil war units, Flying Thunder and Armored Truck, open when Japan is defeated, whichever
+// way (WW2Surrender.endWar writes the tag). Cost: two compares for every other unit; the tag is read only for these two.
+bool isWW2CivilWarUnitLocked(UnitTypes eUnit)
+{
+	static int s_iDrum = -2;
+	static int s_iTruck = -2;
+	if (s_iDrum == -2)
+	{
+		s_iDrum = GC.getInfoTypeForString("UNIT_FLYING_THUNDER", true);
+		s_iTruck = GC.getInfoTypeForString("UNIT_ARMORED_TRUCK", true);
+	}
+	if (eUnit == NO_UNIT || ((int)eUnit != s_iDrum && (int)eUnit != s_iTruck))
+	{
+		return false;
+	}
+	return (getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") < 0);
+}
+
 // Called once a turn (CvGame::doTurn) and when a nation wins (CvGame::setWinner). Once a game: when an Ally other
 // than the Soviets holds Tokyo, or Japan surrendered and still has it, he is moved there with a popup.
 // Not when he is dead. Cost: one tile and one script data lookup a turn, no loop.

@@ -4300,7 +4300,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MARINE")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MARINE_2")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MARINE_3"))
 
 		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_MOTORIZED_INFANTRY") or infoUnit == gc.getInfoTypeForString("UNITCLASS_MECHANIZED_INFANTRY")):
-			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MOTORIZED_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MECHANIZED_INFANTRY"))
+			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MOTORIZED_INFANTRY")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_ARMORED_TRUCK")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_MECHANIZED_INFANTRY"))
 
 		if (infoUnit == gc.getInfoTypeForString("UNITCLASS_DESTROYER") or infoUnit == gc.getInfoTypeForString("UNITCLASS_DESTROYER_2")):
 			iCount = CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_DESTROYER")) + CyStatistics().getPlayerNumUnitsBuilt(owner, gc.getInfoTypeForString("UNIT_DESTROYER_2"))

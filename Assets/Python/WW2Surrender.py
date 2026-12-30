@@ -634,6 +634,9 @@ def shareChinaTechs():
 		lCounts.append(iNew)
 	if lCounts[0] + lCounts[1] > 0:
 		tellAll(localText.getText("TXT_KEY_WW2_CHINA_TECHS", (lCounts[0], lCounts[1])), "AS2D_POSITIVE_DINK")
+	# the DLL opens both units on this turn (isWW2CivilWarUnitLocked), so tell the players
+	if gc.getPlayer(KMT).isAlive() and gc.getPlayer(PRC).isAlive():
+		tellAll(localText.getText("TXT_KEY_WW2_CHINA_CIVIL_WAR_UNITS", ()), "AS2D_POSITIVE_DINK")
 	CvUtil.pyPrint("WW2 turn %d: techs after the war: America gives Nationalist China %d, the Soviets give Communist China %d" % (gc.getGame().getGameTurn(), lCounts[0], lCounts[1]))
 
 def returnCalcutta():

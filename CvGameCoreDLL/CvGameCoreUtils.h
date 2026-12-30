@@ -294,6 +294,7 @@ bool isWW2MacArthurWLTK(const CvCity* pCity);
 bool isWW2MacArthurInTokyo(const CvUnit* pUnit);
 bool isWW2MacArthurTokyoHolder(const CvCity* pTokyo);
 bool isWW2MacArthurOccupier(const CvUnit* pUnit);
+bool isWW2CivilWarUnitLocked(UnitTypes eUnit);	// build 36: Flying Thunder and Armored Truck before Japan is defeated
 void doWW2MacArthurTokyo();
 void doWW2MacArthurMoveTo(CvUnit* pMac, CvCity* pCity);
 // build 30: the Doolittle raid, see CvGameCoreUtils.cpp
