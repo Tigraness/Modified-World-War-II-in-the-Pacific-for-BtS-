@@ -86,14 +86,15 @@ ARMY = (
 	(VIENTIANE, "GARRISON_41", ""),
 )
 # What a computer Japan gets on top. Not a person (Tigran, 24 Dec 2026: "they need to plan ahead if they know history")
-# Build 36 (Tigran, 29 Dec 2026: "Remove free Artillery with Immobile promotion gift in Bright Moon for all cities except for Hanoi")
+# Build 36 (Tigran, 29 Dec 2026: "Remove free Artillery with Immobile promotion gift in Bright Moon for all cities except for Hanoi";
+# "No Artillery should have been immobile, I only meant those for Garrisons, in Hanoi they start outside and need to fight")
 ARMY_EXTRA = (
 	(HANOI, "ARTILLERY", ""),
 	(HANOI, "GARRISON", ""),
 	(HUE, "GARRISON", ""),
 	(SAIGON, "GARRISON", ""),
 )
-MARK = "<WW2_38TH_ARMY>" # in the script data of a computer Japan's Garrisons and Artillery until they are posted in a captured city
+MARK = "<WW2_38TH_ARMY>" # in the script data of a computer Japan's Garrisons until they are posted in a captured city
 
 def isHere():
 	'Vichy France is in this game and alive (not in saves from before build 32).'
@@ -483,7 +484,7 @@ def raiseArmy():
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), True)
 		elif szKind != "GARRISON_41":
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT1"), True)
-		if (szKind == "GARRISON" or (szKind == "ARTILLERY" and tCity == HANOI)) and not bHuman: # only Hanoi keeps an immobile Artillery
+		if szKind == "GARRISON" and not bHuman:
 			pUnit.setScriptData(MARK)
 		if szName:
 			pUnit.setName(szName)
@@ -494,7 +495,7 @@ def raiseArmy():
 
 def postGarrisons():
 	'''Every turn after the break, for a computer Japan: once Hanoi, Hue or Saigon is Japanese, its 38th Army Garrison that is still
-	within 2 tiles moves in and stays for good (Immobile Garrison); at Hanoi 1 Artillery does too. The rest of the artillery goes on with the war.'''
+	within 2 tiles moves in and stays for good (Immobile Garrison). The Artillery is never immobile: it fights for Hanoi and goes on with the war.'''
 	if gc.getPlayer(JAPAN).isHuman():
 		return
 	iFixed = gc.getInfoTypeForString("PROMOTION_GARRISON")
@@ -503,10 +504,6 @@ def postGarrisons():
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if not pCityPlot.isCity() or pCityPlot.getOwner() != JAPAN:
 			continue
-		bNeedArtillery = (tCity == HANOI)
-		for pUnit in unitsOn(pCityPlot):
-			if pUnit.getOwner() == JAPAN and pUnit.getUnitType() == iArtillery and pUnit.isHasPromotion(iFixed):
-				bNeedArtillery = False
 		for iDX in (0, -1, 1, -2, 2):
 			for iDY in (0, -1, 1, -2, 2):
 				pPlot = gc.getMap().plot(tCity[0] + iDX, tCity[1] + iDY)
@@ -515,10 +512,8 @@ def postGarrisons():
 				for pUnit in unitsOn(pPlot):
 					if pUnit.isNone() or pUnit.isDead() or pUnit.getOwner() != JAPAN or pUnit.isCargo() or pUnit.getScriptData() != MARK:
 						continue
-					if pUnit.getUnitType() == iArtillery:
-						if not bNeedArtillery:
-							continue
-						bNeedArtillery = False
+					if pUnit.getUnitType() == iArtillery: # marked in a save from before build 36's change
+						continue
 					pUnit.setScriptData("")
 					if iDX != 0 or iDY != 0:
 						pUnit.setXY(tCity[0], tCity[1], False, True, False)
