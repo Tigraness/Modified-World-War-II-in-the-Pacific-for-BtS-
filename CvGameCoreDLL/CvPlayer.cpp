@@ -6108,8 +6108,14 @@ int CvPlayer::getBuildingClassPrereqBuilding(BuildingTypes eBuilding, BuildingCl
 
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
 
-	iPrereqs *= std::max(0, (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getBuildingClassPrereqModifier() + 100));
-	iPrereqs /= 100;
+	// WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "Go over national wonders requiring 8 buildings, they now
+	// require 5"): a national wonder needs exactly the number in the building XML (5). The Huge map doubled it (4 became 8),
+	// and the Civilopedia went on showing the number before doubling. Other buildings, like the Dockyard, still scale.
+	if (!isNationalWonderClass(eBuildingClass))
+	{
+		iPrereqs *= std::max(0, (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getBuildingClassPrereqModifier() + 100));
+		iPrereqs /= 100;
+	}
 
 	if (!isLimitedWonderClass(eBuildingClass))
 	{
