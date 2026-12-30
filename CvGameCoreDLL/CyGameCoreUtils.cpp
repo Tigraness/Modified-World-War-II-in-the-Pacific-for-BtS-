@@ -185,7 +185,8 @@ bool cyIsReligionTech(int /*TechTypes*/ eTech)
 
 bool cyIsTechRequiredForUnit(int /*TechTypes*/ eTech, int /*UnitTypes*/ eUnit)
 {
-	return isTechRequiredForUnit((TechTypes)eTech, (UnitTypes)eUnit);
+	// build 36: only the Civilopedia's technology page and the new technology window call this: the nation on the screen
+	return isTechRequiredForUnit((TechTypes)eTech, (UnitTypes)eUnit, GC.getGameINLINE().getActiveCivilizationType());
 }
 
 int cyGetWW2UnitPrereqTech(int /*UnitTypes*/ eUnit, int /*CivilizationTypes*/ eCivilization)

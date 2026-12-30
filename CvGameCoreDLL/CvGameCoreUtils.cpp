@@ -1751,7 +1751,7 @@ TechTypes getWW2UnitPrereqTech(UnitTypes eUnit, CivilizationTypes eCivilization)
 	static int s_iUnit = -2;
 	static int s_iMaoCiv = -1;
 	static int s_iMaoTech = -1;
-	if (s_iUnit == -2)
+	if (s_iUnit < 0) // again, if the first call came before the XML was read
 	{
 		s_iMaoCiv = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
 		const char* szTech = GC.getDefineSTRING("WW2_MAO_INFANTRY_45_TECH");

@@ -1,5 +1,19 @@
 #include "CvGameCoreDLL.h"
 #include "CvInfos.h"
+#include "CvGameCoreUtils.h"
+
+// build 36 (Tigran, 30 Dec 2026: "For mao CHinese Infantry 45 is still locked under Mechanical Wave"): the Civilopedia's unit page is the
+// stock game's and asks the unit itself for its technology. Python now gets the one that holds for the nation on the screen
+// (getWW2UnitPrereqTech). For display only: a rule for a given nation must call getWW2UnitPrereqTech.
+static int pyGetWW2UnitPrereqAndTech(CvUnitInfo& kUnit)
+{
+	UnitTypes eUnit = (UnitTypes)GC.getInfoTypeForString(kUnit.getType(), true);
+	if (eUnit == NO_UNIT)
+	{
+		return kUnit.getPrereqAndTech();
+	}
+	return (int)getWW2UnitPrereqTech(eUnit, GC.getGameINLINE().getActiveCivilizationType());
+}
 
 //
 // Python interface for info classes (formerly structs)
@@ -259,7 +273,7 @@ void CyInfoPythonInterface1()
 		.def("getPrereqReligion", &CvUnitInfo::getPrereqReligion, "int ()")
 		.def("getPrereqCorporation", &CvUnitInfo::getPrereqCorporation, "int ()")
 		.def("getPrereqBuilding", &CvUnitInfo::getPrereqBuilding, "int ()")
-		.def("getPrereqAndTech", &CvUnitInfo::getPrereqAndTech, "int ()")
+		.def("getPrereqAndTech", &pyGetWW2UnitPrereqAndTech, "int ()")	// build 36: Mao's Chinese Infantry '45
 		.def("getPrereqAndBonus", &CvUnitInfo::getPrereqAndBonus, "int ()")
 		.def("getGroupSize", &CvUnitInfo::getGroupSize, "int ()")
 		.def("getGroupDefinitions", &CvUnitInfo::getGroupDefinitions, "int ()")
