@@ -321,7 +321,7 @@
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_LABORATORY</Type>
-			<Description>TXT_KEY_BUILDING_LABORATORY</Description>
+			<Description>TXT_KEY_BUILDING_WW2_MILITARY_LAB</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>

@@ -102,18 +102,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LABORATORY_STRATEGY</Tag>
-		<English>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</English>
-		<French>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</French>
-		<German>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</German>
-		<Italian>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</Italian>
-		<Spanish>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Laboratories open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</Spanish>
+		<English>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Military Labs open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</English>
+		<French>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Military Labs open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</French>
+		<German>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Military Labs open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</German>
+		<Italian>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Military Labs open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</Italian>
+		<Spanish>More research at a small cost in health. Japan needs one, in a city with Chinese Manpower, to build PX Sakusen, and enough Military Labs open the Nuclear Reactor. Level bombers Japan makes here get Biohazard. American B-29s made here, or starting a turn here, get Firebombing.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RUSSIAN_RESEARCH_INSTITUTE_STRATEGY</Tag>
-		<English>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</English>
-		<French>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</French>
-		<German>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</German>
-		<Italian>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</Italian>
-		<Spanish>USSR only, in place of the Laboratory: the same research bonus plus 2 free Scientists.</Spanish>
+		<English>USSR only, in place of the Military Lab: the same research bonus plus 2 free Scientists.</English>
+		<French>USSR only, in place of the Military Lab: the same research bonus plus 2 free Scientists.</French>
+		<German>USSR only, in place of the Military Lab: the same research bonus plus 2 free Scientists.</German>
+		<Italian>USSR only, in place of the Military Lab: the same research bonus plus 2 free Scientists.</Italian>
+		<Spanish>USSR only, in place of the Military Lab: the same research bonus plus 2 free Scientists.</Spanish>
 	</TEXT>
 </Civ4GameText>
