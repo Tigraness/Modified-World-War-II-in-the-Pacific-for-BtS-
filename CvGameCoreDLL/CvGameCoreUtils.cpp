@@ -1760,18 +1760,32 @@ bool isCorporationTech(TechTypes eTech)
 // build 36 (Tigran, 30 Dec 2026: "the only way for Mao to have a fighting chance is to have his '45 Chinese Infantry to unlock
 // before KMT's"): the main technology a unit needs, for one nation. It is the unit's PrereqTech from the XML, except that Chinese
 // Infantry '45 needs WW2_MAO_INFANTRY_45_TECH (GlobalDefinesAlt.xml) for Communist China. Both Chinas build the same unit. If the
-// define is missing or misspelt, the XML's technology counts. Cost: one compare for every other unit.
+// define is missing or misspelt, Self-Propelled Artillery counts, Tigran's choice. (To switch the rule off, put
+// TECH_MECHANIZED_WAVE in the define.) The names are looked up until all three are found, so a call that comes before the XML
+// is read can't switch the rule off for the whole session; Logs/WW2_Research.log gets one line with what was found. Cost: one
+// compare for every other unit.
 TechTypes getWW2UnitPrereqTech(UnitTypes eUnit, CivilizationTypes eCivilization)
 {
-	static int s_iUnit = -2;
+	static int s_iUnit = -1;
 	static int s_iMaoCiv = -1;
 	static int s_iMaoTech = -1;
-	if (s_iUnit < 0) // again, if the first call came before the XML was read
+	if (s_iUnit < 0 || ((int)eUnit == s_iUnit && (s_iMaoCiv < 0 || s_iMaoTech < 0)))
 	{
 		s_iMaoCiv = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
 		const char* szTech = GC.getDefineSTRING("WW2_MAO_INFANTRY_45_TECH");
 		s_iMaoTech = (szTech != NULL && szTech[0] != 0) ? GC.getInfoTypeForString(szTech, true) : -1;
+		if (s_iMaoTech < 0)
+		{
+			s_iMaoTech = GC.getInfoTypeForString("TECH_SELF_PROPELLED_ARTILLERY", true);
+		}
 		s_iUnit = GC.getInfoTypeForString("UNIT_CHINESE_INFANTRY_3", true);
+		if (s_iUnit >= 0 && s_iMaoCiv >= 0 && s_iMaoTech >= 0)
+		{
+			CvString szLine;
+			szLine.Format("Mao's Chinese Infantry '45: unit %d, nation %d, technology %d (%s; define: %s)\n", s_iUnit, s_iMaoCiv, s_iMaoTech,
+				GC.getTechInfo((TechTypes)s_iMaoTech).getType(), (szTech != NULL) ? szTech : "missing");
+			gDLL->logMsg("WW2_Research.log", szLine);
+		}
 	}
 	if ((int)eUnit == s_iUnit && s_iMaoTech != -1 && s_iMaoCiv != -1 && (int)eCivilization == s_iMaoCiv)
 	{

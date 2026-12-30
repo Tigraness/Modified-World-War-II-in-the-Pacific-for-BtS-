@@ -36,6 +36,10 @@ class CvTechChooser:
 	def __init__(self):
 		self.nWidgetCount = 0
 		self.iCivSelected = 0
+		# build 36: the nation whose units and buildings are on the cards (iCivSelected also changes with the debug list, which
+		# moves no icons), and the names of those icons
+		self.drawnFor = None
+		self.lNationIcons = []
 		self.aiCurrentState = []
 		
 		# Advanced Start
@@ -75,9 +79,18 @@ class CvTechChooser:
 		else:
 			screen.hide( "CivDropDown" )
 			
-		if ( screen.isPersistent() and self.iCivSelected == gc.getGame().getActivePlayer()):
+		drawFor = (gc.getGame().getActivePlayer(), gc.getGame().getActiveCivilizationType())
+		if ( screen.isPersistent() and self.iCivSelected == gc.getGame().getActivePlayer() and self.drawnFor == drawFor):
 			self.updateTechRecords(false)
 			return
+
+		# build 36 (Tigran, 30 Dec 2026: Mao's Chinese Infantry '45 "sitting all the way inside Mechanical Wave"): icons are named
+		# after the unit class, and one class can sit on another card for another nation. Take the last nation's icons off first
+		if ( screen.isPersistent() ):
+			for szIcon in self.lNationIcons:
+				screen.deleteWidget(szIcon)
+		self.lNationIcons = []
+		self.drawnFor = drawFor
 		
 		self.nWidgetCount = 0
 		self.iCivSelected = gc.getGame().getActivePlayer()
@@ -206,6 +219,9 @@ class CvTechChooser:
 					if (getWW2UnitPrereqTech(eLoopUnit, gc.getGame().getActiveCivilizationType()) == i): # build 36: Mao's Chinese Infantry '45 (DLL)
 						szUnitButton = "Unit" + str(j)
 						screen.addDDSGFCAt( szUnitButton, szTechRecord, gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eLoopUnit), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, 1, True )
+						self.lNationIcons.append(szUnitButton)
+						if (gc.getUnitInfo(eLoopUnit).getType() == "UNIT_CHINESE_INFANTRY_3"):
+							CvUtil.pyPrint("WW2 tech screen: player %d, nation %d: Chinese Infantry '45 is on %s" % (self.drawnFor[0], self.drawnFor[1], gc.getTechInfo(i).getType()))
 						fX += X_INCREMENT
 
 			j = 0
@@ -220,6 +236,7 @@ class CvTechChooser:
 					if (gc.getBuildingInfo(eLoopBuilding).getPrereqAndTech() == i):
 						szBuildingButton = "Building" + str(j)
 						screen.addDDSGFCAt( szBuildingButton, szTechRecord, gc.getBuildingInfo(eLoopBuilding).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, True )
+						self.lNationIcons.append(szBuildingButton)
 						fX += X_INCREMENT
 
 			j = 0
