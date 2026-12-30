@@ -6345,7 +6345,14 @@ bool CvUnit::pillage()
 	{
 		eTempImprovement = pPlot->getImprovementType();
 
-		if (pPlot->getTeam() != getTeam())
+		// WWII in the Pacific+ (Tigranes, build 36): no gold from a nation we are at peace with, or a friend's land could be
+		// looted again and again. Its owner still gets the message. Enemy land and land nobody owns pay as before.
+		if (pPlot->isOwned() && pPlot->getTeam() != getTeam() && !isEnemy(pPlot->getTeam(), pPlot))
+		{
+			szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getWW2LogName().GetCString(), getVisualCivAdjective(pPlot->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+		}
+		else if (pPlot->getTeam() != getTeam())
 		{
 			// Use python to determine pillage amounts...
 			lPillageGold = 0;
