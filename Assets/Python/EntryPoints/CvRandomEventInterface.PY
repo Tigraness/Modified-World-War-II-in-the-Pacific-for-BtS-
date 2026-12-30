@@ -8640,9 +8640,8 @@ def getHelpConvoySunk(argsList):
 # during wartime!" memory (the game's own MEMORY_GIVE_HELP and MEMORY_REFUSED_HELP), each capped at
 # WW2_LEND_LEASE_MEMORY_MAX. When it comes: ww2LendLeaseSchedule (iWeight of both triggers in
 # CIV4EventTriggerInfos.xml is 0, so the random draw never picks them).
-# Build 36 (Tigran, 29 Dec 2026: "All lend lease requests after the Japanese defeat must be refused by AI (but keep them coming,
-# this will worsen relations)"): once Japan is defeated a computer America always refuses, it is asked even when it has nothing to
-# send or no trade connection, and refusals count up to WW2_LEND_LEASE_REFUSED_MAX_POSTWAR. A human America still chooses.
+# Build 36 (Tigran, 30 Dec 2026: "Also stop Lend lease to all after VJ", and on a card "Stop everything, requests too"): once Japan is
+# defeated nobody asks and nothing is sent, whoever plays America. This replaces his rule of 29 Dec (requests go on, always refused).
 
 WW2_LEND_LEASE_MEMORY_MAX = 3
 WW2_LEND_LEASE_PER_YEAR = 3	# spread evenly: one in every 4 months (must divide 24)
@@ -8653,7 +8652,6 @@ WW2_LEND_LEASE_USA_PLOT = (158, 80)	# San Francisco: its landmass is continental
 WW2_LEND_LEASE_TAG = "<WW2_LL "
 WW2_LEND_LEASE_CHINA_ARTILLERY = ("UNITCLASS_ARTILLERY", "UNITCLASS_MOBILE_ARTILLERY")
 WW2_LEND_LEASE_CHINA_FIGHTERS = ("UNITCLASS_EARLY_FIGHTER", "UNITCLASS_FIGHTER", "UNITCLASS_FIGHTER_2", "UNITCLASS_FIGHTER_3")
-WW2_LEND_LEASE_REFUSED_MAX_POSTWAR = 10	# build 36: refusals after Japan's defeat go on hurting relations past the 3
 
 # The AI's random answer, rolled when the trigger is set up: {receiver: (triggered data id, answer)}.
 # Answers: 0 = refuse, 1 = first give option, 2 = second give option.
@@ -8667,10 +8665,7 @@ def ww2LendLeaseMemory(iReceiver, iGiver, bHelped):
 		eMemory = MemoryTypes.MEMORY_GIVE_HELP
 	else:
 		eMemory = MemoryTypes.MEMORY_REFUSED_HELP
-	iMax = WW2_LEND_LEASE_MEMORY_MAX
-	if not bHelped and WW2Surrender.hasSurrendered():
-		iMax = WW2_LEND_LEASE_REFUSED_MAX_POSTWAR
-	if pReceiver.AI_getMemoryCount(iGiver, eMemory) < iMax:
+	if pReceiver.AI_getMemoryCount(iGiver, eMemory) < WW2_LEND_LEASE_MEMORY_MAX:
 		pReceiver.AI_changeMemoryCount(iGiver, eMemory, 1)
 	CvUtil.pyPrint("WW2 turn %d: Lend-Lease: player %d %s player %d" % (gc.getGame().getGameTurn(), iGiver, ("helped", "refused")[not bHelped], iReceiver))
 
@@ -8688,6 +8683,8 @@ def ww2LendLeaseSchedule(iGameTurn, iPlayer):
 	if iPlayer != WW2_LEND_LEASE_GIVER or iGameTurn < WW2_LEND_LEASE_FIRST_TURN:
 		return
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS) or not gc.getPlayer(iPlayer).isAlive():
+		return
+	if WW2Surrender.hasSurrendered():
 		return
 	for iReceiver in (5, 3):
 		iLength = 24 / WW2_LEND_LEASE_PER_YEAR
@@ -8741,9 +8738,8 @@ def ww2LendLeaseCanTrigger(kTriggeredData, iReceiver):
 		return False
 	if ww2LendLeaseRequestsThisYear(iReceiver) >= WW2_LEND_LEASE_PER_YEAR:
 		return False
-	if WW2Surrender.hasSurrendered() and not gc.getPlayer(WW2_LEND_LEASE_GIVER).isHuman():
-		g_dWW2LendLeaseChoice[iReceiver] = (kTriggeredData.iId, 0)	# build 36: always asked, always refused
-		return True
+	if WW2Surrender.hasSurrendered():
+		return False	# build 36: Lend-Lease ended with the war
 	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).canTradeNetworkWith(iReceiver):
 		return False
 	lOptions = [0]
@@ -8852,6 +8848,8 @@ def ww2TestLendLease(iReceiver=5):
 		else:
 			lFound.append("%s at %d,%d" % (gc.getUnitInfo(pUnit.getUnitType()).getType(), pUnit.getX(), pUnit.getY()))
 	szInfo = "options %s / %s; requests this year %d of %d" % (lFound[0], lFound[1], ww2LendLeaseRequestsThisYear(iReceiver), WW2_LEND_LEASE_PER_YEAR)
+	if WW2Surrender.hasSurrendered():
+		return "Lend-Lease test: Japan is defeated, so Lend-Lease is over (%s)" % szInfo
 	if not gc.getPlayer(WW2_LEND_LEASE_GIVER).canTradeNetworkWith(iReceiver):
 		return "Lend-Lease test: America and player %d have no trade connection, so the event cannot fire (%s)" % (iReceiver, szInfo)
 	gc.getPlayer(WW2_LEND_LEASE_GIVER).trigger(gc.getInfoTypeForString(szTrigger))
