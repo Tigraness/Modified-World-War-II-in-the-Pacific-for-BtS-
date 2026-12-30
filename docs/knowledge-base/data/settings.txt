@@ -1035,3 +1035,6 @@ WW2_TAJ_MAHAL_WHOLE_TEAM = 1
 
 # Build 36 (Tigran, 29 Dec 2026: "Make it 50% more loot instead and something else"): Interventionism. Percent more gold from pillaging and captured cities
 WW2_INTERVENTION_LOOT_PERCENT = 50
+
+# Build 36 (Tigran, 30 Dec 2026): under Communism a draft gives this percent of the normal anger, both in unhappy citizens (CONSCRIPT_POP_ANGER 2, so 1) and in turns (10, so 5). Halves round up. 100 = no effect
+WW2_COMMUNISM_DRAFT_ANGER_PERCENT = 50

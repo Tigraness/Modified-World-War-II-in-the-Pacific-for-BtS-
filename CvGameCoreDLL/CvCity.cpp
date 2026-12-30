@@ -3599,6 +3599,13 @@ int CvCity::conscriptMinCityPopulation() const
 }
 
 
+// WWII in the Pacific+ (build 36): unhappy citizens per draft, half under Communism; a half counts as a whole one
+int CvCity::conscriptPopAnger() const
+{
+	return (GC.getDefineINT("CONSCRIPT_POP_ANGER") * getWW2DraftAngerPercent(getOwnerINLINE()) + 99) / 100;
+}
+
+
 int CvCity::flatConscriptAngerLength() const
 {
 	int iAnger;
@@ -3607,6 +3614,9 @@ int CvCity::flatConscriptAngerLength() const
 
 	iAnger *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent();
 	iAnger /= 100;
+
+	// WWII in the Pacific+ (build 36): half as long under Communism; a half turn counts as a whole one
+	iAnger = (iAnger * getWW2DraftAngerPercent(getOwnerINLINE()) + 99) / 100;
 
 	return std::max(1, iAnger);
 }
@@ -4408,7 +4418,7 @@ int CvCity::getConscriptPercentAnger(int iExtra) const
 		return 0;
 	}
 
-	return ((((((getConscriptAngerTimer() - 1) / flatConscriptAngerLength()) + 1) * GC.getDefineINT("CONSCRIPT_POP_ANGER") * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra)) + 1);
+	return ((((((getConscriptAngerTimer() - 1) / flatConscriptAngerLength()) + 1) * conscriptPopAnger() * GC.getPERCENT_ANGER_DIVISOR()) / std::max(1, getPopulation() + iExtra)) + 1);
 }
 
 int CvCity::getDefyResolutionPercentAnger(int iExtra) const

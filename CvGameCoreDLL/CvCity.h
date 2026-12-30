@@ -133,6 +133,7 @@ public:
 	CvUnit* initConscriptedUnit();
 	int getConscriptPopulation() const;																// Exposed to Python
 	int conscriptMinCityPopulation() const;																			// Exposed to Python
+	int conscriptPopAnger() const;	// WWII in the Pacific+ (build 36): unhappy citizens per draft
 	int flatConscriptAngerLength() const;																				// Exposed to Python
 	bool canConscript() const;																				// Exposed to Python
 	void conscript();																											// Exposed to Python

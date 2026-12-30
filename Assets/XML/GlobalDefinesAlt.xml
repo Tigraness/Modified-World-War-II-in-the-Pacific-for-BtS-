@@ -2339,4 +2339,10 @@
 		<DefineName>WW2_INTERVENTION_LOOT_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<!-- Build 36 (Tigran, 30 Dec 2026): under Communism a draft gives this percent of the normal anger, both in unhappy
+	     citizens (CONSCRIPT_POP_ANGER 2, so 1) and in turns (10, so 5). Halves round up. 100 = no effect -->
+	<Define>
+		<DefineName>WW2_COMMUNISM_DRAFT_ANGER_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 </Civ4Defines>

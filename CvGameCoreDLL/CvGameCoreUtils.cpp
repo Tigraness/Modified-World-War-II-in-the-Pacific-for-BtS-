@@ -522,6 +522,37 @@ bool isWW2InterventionCivic(CivicTypes eCivic)
 	return (iCivic >= 0 && eCivic == (CivicTypes)iCivic);
 }
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "Under Communism anger from drafting is halved both for the
+// duration and number of angry faces from the base"): percent of the normal draft anger for this player, 100 = normal. Used
+// by CvCity::flatConscriptAngerLength (turns) and CvCity::conscriptPopAnger (faces). Setting: WW2_COMMUNISM_DRAFT_ANGER_PERCENT.
+// Read from the current civic each time, so nothing is saved and it works in old saves. Cost: one look at a few civics.
+bool isWW2CommunismCivic(CivicTypes eCivic)
+{
+	static int iCivic = -2;
+	if (iCivic == -2)
+	{
+		iCivic = GC.getInfoTypeForString("CIVIC_TRIBALISM", true);
+	}
+	return (iCivic >= 0 && eCivic == (CivicTypes)iCivic);
+}
+
+int getWW2DraftAngerPercent(PlayerTypes ePlayer)
+{
+	int iPercent = GC.getDefineINT("WW2_COMMUNISM_DRAFT_ANGER_PERCENT");
+	if (ePlayer == NO_PLAYER || iPercent <= 0)
+	{
+		return 100;
+	}
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		if (isWW2CommunismCivic(GET_PLAYER(ePlayer).getCivics((CivicOptionTypes)iI)))
+		{
+			return iPercent;
+		}
+	}
+	return 100;
+}
+
 bool isWW2InterventionistPlayer(PlayerTypes ePlayer)
 {
 	if (ePlayer == NO_PLAYER)

@@ -4757,6 +4757,17 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		}
 	}
 
+	// WWII in the Pacific+ (build 36): less draft anger under Communism
+	if (isWW2CommunismCivic(eCivic))
+	{
+		int iWW2DraftAnger = GC.getDefineINT("WW2_COMMUNISM_DRAFT_ANGER_PERCENT");
+		if (iWW2DraftAnger > 0 && iWW2DraftAnger < 100)
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText("TXT_KEY_WW2_CIVIC_COMMUNISM_DRAFT", 100 - iWW2DraftAnger));
+		}
+	}
+
 	// WWII in the Pacific+ (build 36): Interventionism's loot and free building
 	if (isWW2InterventionCivic(eCivic))
 	{

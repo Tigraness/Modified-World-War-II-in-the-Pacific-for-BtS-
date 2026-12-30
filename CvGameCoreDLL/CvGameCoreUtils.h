@@ -250,6 +250,8 @@ int getWW2DivineWindDraftBonus(PlayerTypes ePlayer);	// build 34: +1 draft for J
 TechTypes getWW2DraftTech();	// build 30
 bool isWW2ParanoidPlayer(PlayerTypes ePlayer);	// build 30
 bool isWW2InterventionCivic(CivicTypes eCivic);	// build 36
+bool isWW2CommunismCivic(CivicTypes eCivic);	// build 36
+int getWW2DraftAngerPercent(PlayerTypes ePlayer);	// build 36
 bool isWW2InterventionistPlayer(PlayerTypes ePlayer);	// build 36
 int getWW2InterventionLoot(PlayerTypes ePlayer, int iGold);	// build 36
 bool isWW2ParanoidTeam(TeamTypes eTeam);	// build 30
