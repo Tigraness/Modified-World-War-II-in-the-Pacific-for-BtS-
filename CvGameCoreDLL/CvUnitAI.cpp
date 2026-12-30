@@ -22651,6 +22651,11 @@ bool CvUnitAI::AI_ww2PillageSupplyRoad(CvCity* pTarget)
 	{
 		return false;
 	}
+	// the list of roads is made once a turn: a tile that has become ours or a friend's since then is left alone
+	if (plot()->isOwned() && !isEnemy(plot()->getTeam(), plot()))
+	{
+		return false;
+	}
 	std::vector<int> aiCut;
 	GET_PLAYER(getOwnerINLINE()).AI_ww2SupplyCutPlots(pTarget, aiCut);
 	if (std::find(aiCut.begin(), aiCut.end(), GC.getMapINLINE().plotNumINLINE(getX_INLINE(), getY_INLINE())) == aiCut.end())

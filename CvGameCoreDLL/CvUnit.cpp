@@ -6258,7 +6258,10 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 		}
 	}
 
-	if (pPlot->isOwned())
+	// WWII in the Pacific+ (Tigranes, build 36; Tigran: "Military units should be able to pillage improvements and roads
+	// anywhere on the map, friend, foe, or self alike"): a human player's units need no war for it. Computer players keep
+	// the old limits, so that they never wreck their own or a friend's land.
+	if (pPlot->isOwned() && !isHuman())
 	{
 		if (!potentialWarAction(pPlot))
 		{
@@ -6310,7 +6313,7 @@ bool CvUnit::pillage()
 		return false;
 	}
 
-	if (pPlot->isOwned())
+	if (pPlot->isOwned() && !isHuman()) // build 36: humans pillage anywhere, see canPillage
 	{
 		// we should not be calling this without declaring war first, so do not declare war here
 		if (!isEnemy(pPlot->getTeam(), pPlot))

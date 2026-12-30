@@ -176,6 +176,11 @@
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_HARD_GROUND_PEDIA</Civilopedia>
 		</NewConceptInfo>
 		<NewConceptInfo>
+			<Type>CONCEPT_WW2_PILLAGING</Type>
+			<Description>TXT_KEY_CONCEPT_WW2_PILLAGING</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_WW2_PILLAGING_PEDIA</Civilopedia>
+		</NewConceptInfo>
+		<NewConceptInfo>
 			<Type>CONCEPT_WW2_RADIATION</Type>
 			<Description>TXT_KEY_CONCEPT_WW2_RADIATION</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_WW2_RADIATION_PEDIA</Civilopedia>
