@@ -2497,8 +2497,9 @@ int CvTeam::countEnemyDangerByArea(CvArea* pArea) const
 // WWII in the Pacific+ (Tigranes, build 36; Tigran, 30 Dec 2026: "let me play test game without counting Dutch at all. So
 // just double the pay is fair for 2 world empires"). How much the team's members beyond the first add to the price of a
 // tech, in percent. The Netherlands add only WW2_TECH_COST_DUTCH_PERCENT (0) of a member's share. It is the team list that
-// counts, not who is alive, so the price does not jump when the Dutch are wiped out. The atomic techs and Strategic Bombing
-// keep the full price, so the bomb itself does not get cheaper. Everything that asks for a price (the tech screen, the AI,
+// counts, not who is alive, so the price does not jump when the Dutch are wiped out. The four atomic techs keep
+// the full price, so the bomb itself does not get cheaper; Strategic Bombing has the regular price (Tigran, 30 Dec 2026:
+// "make Strategic Bombing regular price but surrender requires 2 drops on home islands"). Everything that asks for a price (the tech screen, the AI,
 // tech trades) comes through getResearchCost. A short loop over the players, only for teams of two or more.
 static int ww2TeamTechCostPercent(TeamTypes eTeam, int iMembers, TechTypes eTech)
 {
@@ -2508,8 +2509,8 @@ static int ww2TeamTechCostPercent(TeamTypes eTeam, int iMembers, TechTypes eTech
 	{
 		return iExtra;
 	}
-	static const char* aszFull[5] = { "TECH_ATOMIC_RESEARCH_INITIATIVE", "TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_ATOMIC_BOMB", "TECH_STRATEGIC_BOMBING" };
-	for (int iT = 0; iT < 5; iT++)
+	static const char* aszFull[4] = { "TECH_ATOMIC_RESEARCH_INITIATIVE", "TECH_FISSION", "TECH_ATOMIC_BOMB_DESIGN", "TECH_ATOMIC_BOMB" };
+	for (int iT = 0; iT < 4; iT++)
 	{
 		if (eTech == GC.getInfoTypeForString(aszFull[iT], true))
 		{
