@@ -38,6 +38,9 @@ void ww2FlushWorkerTotals(); // CvUnit.cpp, WW2_Workers.log
 
 // Public Functions...
 
+// WW2 build 36: the autoplay is the wait for the Chinese civil war (setWW2CivilWarWait). Not saved.
+static bool s_bWW2CivilWarWait = false;
+
 CvGame::CvGame()
 {
 	m_aiRankPlayer = new int[MAX_PLAYERS];        // Ordered by rank...
@@ -445,6 +448,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iInitWonders = 0;
 	m_iAIAutoPlay = 0;
 	m_iWW2AutoPlayTurn = 0;
+	s_bWW2CivilWarWait = false;
 	m_bWW2ClaimPassPending = false;
 	m_mapWW2FortCutOff.clear();
 	for (int iWW2 = 0; iWW2 < MAX_PLAYERS; iWW2++)
@@ -2299,6 +2303,11 @@ void CvGame::testExtendedGame()
 
 void CvGame::cityPushOrder(CvCity* pCity, OrderTypes eOrder, int iData, bool bAlt, bool bShift, bool bCtrl) const
 {
+	if (isWW2CivilWarWait())
+	{
+		return;
+	}
+
 	if (pCity->getProduction() > 0)
 	{
 		CvMessageControl::getInstance().sendPushOrder(pCity->getID(), eOrder, iData, bAlt, bShift, !bShift);
@@ -3957,7 +3966,7 @@ void CvGame::setWW2AutoPlayTurn(int iTurn)
 {
 	if (iTurn > 0)
 	{
-		if (gDLL->getChtLvl() <= 0)
+		if (gDLL->getChtLvl() <= 0 && !s_bWW2CivilWarWait)
 		{
 			return;
 		}
@@ -3985,13 +3994,51 @@ void CvGame::setWW2AutoPlayTurn(int iTurn)
 		if (GC.getInitCore().getHuman((PlayerTypes)iI))
 		{
 			GET_PLAYER((PlayerTypes)iI).setWW2HumanDisabled(bOn);
-			if (!bOn && GET_PLAYER((PlayerTypes)iI).isAlive())
+			if (!bOn && !s_bWW2CivilWarWait && GET_PLAYER((PlayerTypes)iI).isAlive())
 			{
 				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iI, true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_AUTOPLAY_DONE", getGameTurn()), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
 			}
 		}
 	}
+	if (!bOn)
+	{
+		s_bWW2CivilWarWait = false;
+	}
 	gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
+}
+
+
+// WWII in the Pacific+ (Tigranes, build 36): "Play Chinese Civil War Instead" (WW2CivilWarWait.py). The autoplay above, for
+// a person: no cheat mode needed, until the last turn at most, and without its message. Python ends it (setWW2AutoPlayTurn)
+// once Japan is defeated. While it is on, the selected units and cities take no orders (CvGameInterface.cpp). Single player only.
+void CvGame::setWW2CivilWarWait(bool bWait)
+{
+	if (!bWait)
+	{
+		setWW2AutoPlayTurn(0);
+		s_bWW2CivilWarWait = false;
+		return;
+	}
+	if (isGameMultiPlayer())
+	{
+		return;
+	}
+	s_bWW2CivilWarWait = true;
+	setWW2AutoPlayTurn(getEstimateEndTurn());
+	if (getWW2AutoPlayTurn() <= 0)
+	{
+		s_bWW2CivilWarWait = false; // the last turn is over already
+	}
+	else if (getActivePlayer() != NO_PLAYER && GET_PLAYER(getActivePlayer()).isTurnActive())
+	{
+		gDLL->getInterfaceIFace()->clearSelectionList();
+		gDLL->getInterfaceIFace()->clearSelectedCities();
+	}
+}
+
+bool CvGame::isWW2CivilWarWait() const
+{
+	return s_bWW2CivilWarWait;
 }
 
 

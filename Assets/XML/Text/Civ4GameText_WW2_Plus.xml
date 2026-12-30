@@ -1362,6 +1362,86 @@
 		<Spanish>Autoplay works only with cheat mode on.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_BOX</Tag>
+		<English>Play Chinese Civil War Instead</English>
+		<French>Play Chinese Civil War Instead</French>
+		<German>Play Chinese Civil War Instead</German>
+		<Italian>Play Chinese Civil War Instead</Italian>
+		<Spanish>Play Chinese Civil War Instead</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_WAIT_TITLE</Tag>
+		<English>The computer plays the Pacific War until V-J Day</English>
+		<French>The computer plays the Pacific War until V-J Day</French>
+		<German>The computer plays the Pacific War until V-J Day</German>
+		<Italian>The computer plays the Pacific War until V-J Day</Italian>
+		<Spanish>The computer plays the Pacific War until V-J Day</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_WAIT_TURN</Tag>
+		<English>%s1, turn %d2</English>
+		<French>%s1, turn %d2</French>
+		<German>%s1, turn %d2</German>
+		<Italian>%s1, turn %d2</Italian>
+		<Spanish>%s1, turn %d2</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_WAIT_HINT</Tag>
+		<English>Japan usually falls between turns 111 and 190. Pause: take over. Esc: menu.</English>
+		<French>Japan usually falls between turns 111 and 190. Pause: take over. Esc: menu.</French>
+		<German>Japan usually falls between turns 111 and 190. Pause: take over. Esc: menu.</German>
+		<Italian>Japan usually falls between turns 111 and 190. Pause: take over. Esc: menu.</Italian>
+		<Spanish>Japan usually falls between turns 111 and 190. Pause: take over. Esc: menu.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_BEGINS</Tag>
+		<English>V-J Day has come. Japan is defeated, the borders of 1946 are drawn, and it is turn %d2.[NEWLINE][NEWLINE]%s1_CivShort is yours to play. The Chinese Civil War goes on until one China has no city left.</English>
+		<French>V-J Day has come. Japan is defeated, the borders of 1946 are drawn, and it is turn %d2.[NEWLINE][NEWLINE]%s1_CivShort is yours to play. The Chinese Civil War goes on until one China has no city left.</French>
+		<German>V-J Day has come. Japan is defeated, the borders of 1946 are drawn, and it is turn %d2.[NEWLINE][NEWLINE]%s1_CivShort is yours to play. The Chinese Civil War goes on until one China has no city left.</German>
+		<Italian>V-J Day has come. Japan is defeated, the borders of 1946 are drawn, and it is turn %d2.[NEWLINE][NEWLINE]%s1_CivShort is yours to play. The Chinese Civil War goes on until one China has no city left.</Italian>
+		<Spanish>V-J Day has come. Japan is defeated, the borders of 1946 are drawn, and it is turn %d2.[NEWLINE][NEWLINE]%s1_CivShort is yours to play. The Chinese Civil War goes on until one China has no city left.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_STOPPED</Tag>
+		<English>It is turn %d2, and the war with Japan is not over. %s1_CivShort is yours to play from here.</English>
+		<French>It is turn %d2, and the war with Japan is not over. %s1_CivShort is yours to play from here.</French>
+		<German>It is turn %d2, and the war with Japan is not over. %s1_CivShort is yours to play from here.</German>
+		<Italian>It is turn %d2, and the war with Japan is not over. %s1_CivShort is yours to play from here.</Italian>
+		<Spanish>It is turn %d2, and the war with Japan is not over. %s1_CivShort is yours to play from here.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_NO_CITY</Tag>
+		<English>Your nation has no city left. Pick the nation you want to play.</English>
+		<French>Your nation has no city left. Pick the nation you want to play.</French>
+		<German>Your nation has no city left. Pick the nation you want to play.</German>
+		<Italian>Your nation has no city left. Pick the nation you want to play.</Italian>
+		<Spanish>Your nation has no city left. Pick the nation you want to play.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_ASK_TITLE</Tag>
+		<English>A new war</English>
+		<French>A new war</French>
+		<German>A new war</German>
+		<Italian>A new war</Italian>
+		<Spanish>A new war</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_ASK_BODY</Tag>
+		<English>Play the Pacific War from December 1941, or let the computer play it until Japan is defeated and take over for the Chinese Civil War?</English>
+		<French>Play the Pacific War from December 1941, or let the computer play it until Japan is defeated and take over for the Chinese Civil War?</French>
+		<German>Play the Pacific War from December 1941, or let the computer play it until Japan is defeated and take over for the Chinese Civil War?</German>
+		<Italian>Play the Pacific War from December 1941, or let the computer play it until Japan is defeated and take over for the Chinese Civil War?</Italian>
+		<Spanish>Play the Pacific War from December 1941, or let the computer play it until Japan is defeated and take over for the Chinese Civil War?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_ASK_NO</Tag>
+		<English>Play the Pacific War</English>
+		<French>Play the Pacific War</French>
+		<German>Play the Pacific War</German>
+		<Italian>Play the Pacific War</Italian>
+		<Spanish>Play the Pacific War</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_AUTOPLAY_DONE</Tag>
 		<English>Autoplay is over: it is turn %d1 and your nation is yours again.</English>
 		<French>Autoplay is over: it is turn %d1 and your nation is yours again.</French>

@@ -34,6 +34,15 @@ def applyEvent(argsList):
 def beginEvent(context, argsList=-1):
 	return getEventManager().beginEvent(context, argsList)
 
+def civilWarBox(argsList):
+	'Build 36: the DLL shows (2) or hides (0, 1) the "Play Chinese Civil War Instead" box on the Select a Civilization screen'
+	try:
+		import WW2CivilWarWait
+		WW2CivilWarWait.box(argsList[0])
+	except:
+		import traceback
+		traceback.print_exc()
+
 
 # WWII in the Pacific+ (Tigranes, build 13): radar contact signs.
 # Called by the DLL when a human nation's turn begins. lContacts holds one number per tile where its

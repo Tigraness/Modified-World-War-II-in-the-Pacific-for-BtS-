@@ -557,6 +557,13 @@ void CyGame::setWW2AutoPlayTurn(int iTurn)
 		m_pGame->setWW2AutoPlayTurn(iTurn);
 }
 
+// WW2 build 36: "Play Chinese Civil War Instead" (see CvGame::setWW2CivilWarWait)
+void CyGame::setWW2CivilWarWait(bool bWait)
+{
+	if (m_pGame)
+		m_pGame->setWW2CivilWarWait(bWait);
+}
+
 // WW2 autorun: saves the game to szFile (a full path) through the engine, as the game's own saves do
 bool CyGame::ww2SaveGame(std::string szFile)
 {

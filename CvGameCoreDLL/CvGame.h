@@ -241,6 +241,8 @@ public:
 	// WWII in the Pacific+ (build 16): Ctrl+A autoplay to a turn
 	int getWW2AutoPlayTurn() const;
 	void setWW2AutoPlayTurn(int iTurn);
+	void setWW2CivilWarWait(bool bWait);	// WW2 build 36: "Play Chinese Civil War Instead"
+	bool isWW2CivilWarWait() const;
 	void ww2SaveGame(const CvString& szFile);	// WW2 autorun final save (tools/autorun)
 	CvString ww2SaveNamed(const CvString& szName);	// WW2 build 36: save under this name in the game's own save folder
 	void endWW2CivilWar(PlayerTypes eVictor);	// WW2 build 36: the Chinese civil war is over, the game ends

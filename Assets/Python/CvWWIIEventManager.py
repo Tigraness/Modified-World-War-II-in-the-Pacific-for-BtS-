@@ -30,6 +30,7 @@ import WW2Yamamoto # build 32: Admiral Yamamoto aboard Nagato, Yamato and Musash
 import WW2Vichy # build 32: Vichy France in Indochina, Japan's vassal until early 1945, and which side it counts for
 import WW2Console # build 32: short commands for the Python console, more() and find("name")
 import WW2Map1946 # build 36: the map of 1946 after an Allied victory
+import WW2CivilWarWait # build 36: "Play Chinese Civil War Instead", the computer plays until Japan is defeated
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 import WW2Fukkaku # build 35: the stronghold Fukkaku Garrisons come back when Japan can train them
 	
@@ -288,6 +289,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Ctrl+A autoplay popup (build 16)
 		self.Events[WW2_AUTOPLAY_EVENT] = ('WW2AutoPlay', self.ww2AutoPlayApply, self.ww2AutoPlayBegin)
 		self.Events[WW2_CIV_SWITCH_EVENT] = ('WW2CivSwitch', self.ww2CivSwitchApply, self.ww2CivSwitchBegin)
+		self.Events[WW2CivilWarWait.ASK_EVENT] = ('WW2CivilWarAsk', WW2CivilWarWait.askApply, WW2CivilWarWait.askBegin)
 		
 		
 
@@ -299,6 +301,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		WW2Surrender.bAIMustRefuse = False # build 32: set again by ww2CheckAutorun for an autorun with -JapanRefuses
 		WW2Peace.bAIMustRefuse = False # build 34: the same for -AmericaRefuses
 		self.ww2AutorunSetPastVictory(False)
+		WW2CivilWarWait.gameStart()
 
 		# autorun.txt with "load=<save>" (see WW2_AUTORUN_REQUEST): this game is a QuickStart game that only
 		# exists to load that save, likely not on the Pacific map, so none of the scenario start-up runs
@@ -440,7 +443,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		for i in range(gc.getMAX_CIV_PLAYERS()):
 			self.doAIWarPlans(i)
 
-
+		WW2CivilWarWait.gameStarted()
 
 	def ww2TrukAirStation(self):
 		'Build 35 (Tigran, 28 Dec 2026: "place 1 claude on intercept and one kate loaded into truk NAS"): the map puts an A5M Claude (Chitose Air Group, on intercept) and a B5N Kate (4th Air Group) in TRUK (78,49). A map cannot place a plane aboard a ship: a plane in a city boards the Naval Air Station only when the city\'s air space is full. So at game start the Kate is put aboard Truk Lagoon, the station on the same tile. Once, new games only; the save keeps it.'
@@ -694,6 +697,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# build 32: peace in a game that Japan surrendered in before the peace terms existed
 		WW2Surrender.repairOldGame()
 		self.ww2AutorunVJ() # build 36: the "VJ" save of the Chinese civil war autorun
+		WW2CivilWarWait.beginGameTurn() # build 36: Japan is defeated, the person plays from the next turn on
 		self.ww2CheckCivilWar() # build 36: one China has no city left
 
 		# check for the Conquest victory (all 20 victory cities). Build 34 (Tigran, 26 Dec 2026: "make conquest possible anytime"):
@@ -1501,6 +1505,8 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				self.bAutorunChecked = True
 				self.ww2CheckAutorun()
 
+		WW2CivilWarWait.update(self) # build 36: "Play Chinese Civil War Instead"
+
 		# autorun final save (see WW2_AUTORUN_SAVE_ASK): a save that is due is made here, between frames
 		if self.szAutorunSaveFile:
 			self.ww2AutorunSaveUpdate()
@@ -1609,7 +1615,15 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			if bRunning and iPause != None and theKey == int(iPause):
 				self.ww2StopAutoPlay()
 				return 1
+			if WW2CivilWarWait.isKeyBlocked(theKey, self.bCtrl): # build 36
+				return 1
 		return self.parent.onKbdEvent(self, argsList)
+
+	def onMouseEvent(self, argsList):
+		'mouse handler - returns 1 if the event was consumed'
+		if WW2CivilWarWait.bWaiting: # build 36: no orders while the computer plays until V-J Day
+			return 1
+		return self.parent.onMouseEvent(self, argsList)
 
 	def ww2CivSwitchBegin(self, argsList):
 		'Build 35, Ctrl+C (after Leoreth\'s civ switch in Dawn of Civilization, Shortcuts.py): a list of the living nations; the one picked becomes the person\'s.'
@@ -1641,6 +1655,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		iNext = gc.getGame().getGameTurn() + 1
 		if gc.getGame().getWW2AutoPlayTurn() > iNext:
 			gc.getGame().setWW2AutoPlayTurn(iNext)
+		WW2CivilWarWait.stopped()
 		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_AUTOPLAY_STOPPING", ()), "")
 
 	def ww2AutoPlayBegin(self, argsList):
@@ -2216,6 +2231,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# over the game stops sending updates (the launcher asked for a save then and got no answer in 10 minutes).
 		# The game calls this once per game, so it is one save, no loop.
 		self.parent.onGameEnd(self, argsList)
+		WW2CivilWarWait.finish(self, True)
 		if not self.bCivilWarEnding: # build 36: the winner of the war was logged when it was won
 			self.ww2LogGameOver()
 			self.ww2LogDemographics(gc.getGame().getGameTurn(), "end")
@@ -3633,6 +3649,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		WW2Surrender.bAIMustRefuse = False # build 32: as in onGameStart
 		WW2Peace.bAIMustRefuse = False # build 34: as in onGameStart
 		self.ww2AutorunSetPastVictory(False)
+		WW2CivilWarWait.loadGame()
 		self.szAutorunLoad = ""
 		self.bAutorunLeaving = False # the save asked for by autorun.txt "load=" (if any) is now loaded
 		self.ww2AutorunSaveReset() # another game: an autorun's final save never goes over it

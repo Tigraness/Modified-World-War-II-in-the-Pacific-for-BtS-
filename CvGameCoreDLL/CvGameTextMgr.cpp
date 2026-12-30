@@ -30,6 +30,7 @@
 #include "FProfiler.h"
 #include "CyArgsList.h"
 #include "CvDLLPythonIFaceBase.h"
+#include "CvInitCore.h"
 #include "CvWW2Plague.h"	// WWII in the Pacific+ (build 30)
 
 int shortenID(int iId)
@@ -3694,12 +3695,101 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36): the "Play Chinese Civil War Instead" box on the Select a Civilization screen.
+// That screen belongs to the game's program. It asks parseLeaderTraits below for the text under the leader, which is how
+// the DLL knows that it is open; Python (WW2CivilWarWait.box) then lays a small screen with the box over it. Nothing tells
+// the DLL when the screen closes, so a timer looks 10 times a second for a click on GO BACK or OK, Esc or Enter while the
+// box is up, and stops with it. The idea of a Python screen over a menu is f1rpo's (CivFanatics, 2021).
+#pragma comment(lib, "user32.lib")
+
+static UINT_PTR s_uiWW2BoxTimer = 0;
+
+static void ww2CallCivilWarBox(int iWhat) // 0 hide, 1 hide and forget the choice, 2 show
+{
+	CyArgsList argsList;
+	argsList.add(iWhat);
+	gDLL->getPythonIFace()->callFunction(PYEventModule, "civilWarBox", argsList.makeFunctionArgs());
+}
+
+static void ww2StopBoxTimer()
+{
+	if (s_uiWW2BoxTimer != 0)
+	{
+		KillTimer(NULL, s_uiWW2BoxTimer);
+		s_uiWW2BoxTimer = 0;
+	}
+}
+
+static VOID CALLBACK ww2BoxTimer(HWND, UINT, UINT_PTR, DWORD)
+{
+	if (gDLL->isGameActive())
+	{
+		ww2StopBoxTimer(); // onGameStart or onLoadGame hides the box
+		return;
+	}
+	// bit 0: pressed since the last look. All are read every time, so that no old press is left over
+	bool bClick = ((GetAsyncKeyState(VK_LBUTTON) & 1) != 0);
+	bool bBack = ((GetAsyncKeyState(VK_ESCAPE) & 1) != 0);
+	bool bOK = ((GetAsyncKeyState(VK_RETURN) & 1) != 0);
+	HWND hWindow = GetForegroundWindow();
+	DWORD dwProcess = 0;
+	GetWindowThreadProcessId(hWindow, &dwProcess);
+	if (hWindow == NULL || dwProcess != GetCurrentProcessId())
+	{
+		return; // another program is in front
+	}
+	POINT kPoint;
+	RECT kRect;
+	if (bClick && GetCursorPos(&kPoint) && ScreenToClient(hWindow, &kPoint) && GetClientRect(hWindow, &kRect))
+	{
+		if (kPoint.y >= kRect.bottom - 48 && kPoint.y < kRect.bottom) // the bar at the bottom, as high in every resolution
+		{
+			bBack = bBack || (kPoint.x >= 0 && kPoint.x < 180);
+			bOK = bOK || (kPoint.x >= kRect.right - 120 && kPoint.x < kRect.right);
+		}
+	}
+	if (bBack || bOK)
+	{
+		ww2StopBoxTimer();
+		ww2CallCivilWarBox(bBack ? 1 : 0);
+	}
+}
+
+static void ww2CivPickerSeen(CivilizationTypes eCivilization)
+{
+	if (gDLL->isGameActive() || GC.getDefineINT("WW2_CIVIL_WAR_CHOICE") != 1)
+	{
+		return;
+	}
+	CvInitCore& kInit = GC.getInitCore();
+	bool bShow = (kInit.getType() == GAME_SP_SCENARIO && eCivilization != NO_CIVILIZATION);
+	if (s_uiWW2BoxTimer == 0)
+	{
+		CvString szLine;
+		szLine.Format("leader text asked in the menu: game type %d, civilization %d, box %d, map %s", (int)kInit.getType(), (int)eCivilization, bShow ? 1 : 0, CvString(kInit.getMapScriptName()).GetCString());
+		gDLL->logMsg("WW2_CivilWarBox.log", szLine.GetCString());
+	}
+	if (bShow && s_uiWW2BoxTimer == 0)
+	{
+		GetAsyncKeyState(VK_LBUTTON); // the click that opened the screen does not count
+		GetAsyncKeyState(VK_ESCAPE);
+		GetAsyncKeyState(VK_RETURN);
+		s_uiWW2BoxTimer = SetTimer(NULL, 0, 100, ww2BoxTimer);
+		ww2CallCivilWarBox(2);
+	}
+}
+
 //
 // parseLeaderTraits - SimpleCivPicker							// LOCALIZATION READY
 //
 void CvGameTextMgr::parseLeaderTraits(CvWStringBuffer &szHelpString, LeaderHeadTypes eLeader, CivilizationTypes eCivilization, bool bDawnOfMan, bool bCivilopediaText)
 {
 	PROFILE_FUNC();
+
+	if (!bCivilopediaText)
+	{
+		ww2CivPickerSeen(eCivilization);
+	}
 
 	CvWString szTempBuffer;	// Formatting
 	int iI;

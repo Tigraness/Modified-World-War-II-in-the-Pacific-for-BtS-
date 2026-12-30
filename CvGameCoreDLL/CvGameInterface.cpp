@@ -875,6 +875,11 @@ bool CvGame::selectCity(CvCity* pSelectCity, bool bCtrl, bool bAlt, bool bShift)
 
 void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl) const
 {
+	if (isWW2CivilWarWait())	// WW2 build 36: no orders while the computer plays until V-J Day
+	{
+		return;
+	}
+
 	CLLNode<IDInfo>* pSelectedUnitNode;
 	CvUnit* pHeadSelectedUnit;
 	CvUnit* pSelectedUnit;
@@ -947,6 +952,11 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 
 void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift) const
 {
+	if (isWW2CivilWarWait())	// WW2 build 36: no orders while the computer plays until V-J Day
+	{
+		return;
+	}
+
 	CLLNode<IDInfo>* pSelectedUnitNode;
 	CvUnit* pHeadSelectedUnit;
 	CvUnit* pSelectedUnit;
@@ -1040,6 +1050,11 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 
 void CvGame::selectedCitiesGameNetMessage(int eMessage, int iData2, int iData3, int iData4, bool bOption, bool bAlt, bool bShift, bool bCtrl) const
 {
+	if (isWW2CivilWarWait())	// WW2 build 36: no orders while the computer plays until V-J Day
+	{
+		return;
+	}
+
 	CLLNode<IDInfo>* pSelectedCityNode;
 	CvCity* pSelectedCity;
 
