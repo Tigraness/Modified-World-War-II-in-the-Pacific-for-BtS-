@@ -1433,7 +1433,9 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 			iWW2Kind = WW2_WORKER_DISBANDED;
 			szWW2Reason = "by " + getWW2WorkerPlayer(eCapturingPlayer);
 		}
-		if (GET_PLAYER(eCapturingPlayer).isHuman() || GET_PLAYER(eCapturingPlayer).AI_captureUnit(eCaptureUnitType, pPlot) || 0 == GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
+		// build 36 (Tigran, 30 Dec 2026: "yes keep them always they will help to rebuild worn torn land"): a computer nation
+		// always keeps a freed Allied POW, also with an enemy near or far from its own land
+		if (bWW2Repats || GET_PLAYER(eCapturingPlayer).isHuman() || GET_PLAYER(eCapturingPlayer).AI_captureUnit(eCaptureUnitType, pPlot) || 0 == GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
 		{
 			CvUnit* pkCapturedUnit = GET_PLAYER(eCapturingPlayer).initUnit(eCaptureUnitType, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
@@ -1464,7 +1466,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 					CvPlot* pPlot = pkCapturedUnit->plot();
 					if (pPlot && !pPlot->isCity(false))
 					{
-						if (GET_PLAYER(eCapturingPlayer).AI_getPlotDanger(pPlot) && GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
+						if (!bWW2Repats && GET_PLAYER(eCapturingPlayer).AI_getPlotDanger(pPlot) && GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
 						{
 							if (isWW2WorkerUnit(pkCapturedUnit)) // the line below tells it
 							{
@@ -9032,7 +9034,7 @@ SpecialUnitTypes CvUnit::getSpecialUnitType() const
 
 // WWII in the Pacific+ (Tigranes, build 29): capture rules for the 5 worker units (Laborer, Seabees, Korean Laborers,
 // Allied POW, Fast Worker). Japan capturing a Laborer or Seabees of a Caucasian nation (America, the Commonwealth, the
-// Netherlands, the USSR) gets a POW; a POW captured by anyone becomes a Laborer; any other worker unit stays what it
+// Netherlands, the USSR, France since build 36) gets a POW; a POW captured by anyone becomes a Laborer; any other worker unit stays what it
 // is, whoever captures it (also where the capturer's civ could not build it). Returns NO_UNIT for any other unit.
 UnitTypes CvUnit::getWW2WorkerCaptureType(CivilizationTypes eCivilization) const
 {
@@ -9049,7 +9051,7 @@ UnitTypes CvUnit::getWW2WorkerCaptureType(CivilizationTypes eCivilization) const
 		aiWW2[7] = GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true);
 		aiWW2[8] = GC.getInfoTypeForString("CIVILIZATION_NETHERLANDS", true);
 		aiWW2[9] = GC.getInfoTypeForString("CIVILIZATION_RUSSIA", true);
-		aiWW2[10] = 0;
+		aiWW2[10] = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
 	}
 
 	int iType = getUnitType();
@@ -9066,7 +9068,7 @@ UnitTypes CvUnit::getWW2WorkerCaptureType(CivilizationTypes eCivilization) const
 	if ((iType == aiWW2[0] || iType == aiWW2[1]) && aiWW2[3] >= 0 && aiWW2[5] >= 0 && eCivilization == aiWW2[5])
 	{
 		int iOwnerCiv = getCivilizationType();
-		if (iOwnerCiv == aiWW2[6] || iOwnerCiv == aiWW2[7] || iOwnerCiv == aiWW2[8] || iOwnerCiv == aiWW2[9])
+		if (iOwnerCiv == aiWW2[6] || iOwnerCiv == aiWW2[7] || iOwnerCiv == aiWW2[8] || iOwnerCiv == aiWW2[9] || (aiWW2[10] >= 0 && iOwnerCiv == aiWW2[10]))
 		{
 			return (UnitTypes)aiWW2[3];
 		}

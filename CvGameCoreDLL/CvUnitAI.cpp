@@ -2167,7 +2167,8 @@ void CvUnitAI::AI_workerMove()
 		return;		
 	}
 
-	if (!(isHuman()) && (AI_getUnitAIType() == UNITAI_WORKER))
+	// build 36: a freed Allied POW (a Laborer with the name Repats) is never disbanded for want of work
+	if (!(isHuman()) && (AI_getUnitAIType() == UNITAI_WORKER) && getNameNoDesc().empty())
 	{			
 		if (GC.getGameINLINE().getElapsedGameTurns() > 10)
 		{
