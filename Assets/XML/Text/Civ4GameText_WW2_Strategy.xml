@@ -731,11 +731,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MECHANIZED_WAVE_STRATEGY</Tag>
-		<English>Infantry '45 for every nation (Communist China has it already with Semi-Automatic Tank Guns) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</English>
-		<French>Infantry '45 for every nation (Communist China has it already with Semi-Automatic Tank Guns) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</French>
-		<German>Infantry '45 for every nation (Communist China has it already with Semi-Automatic Tank Guns) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</German>
-		<Italian>Infantry '45 for every nation (Communist China has it already with Semi-Automatic Tank Guns) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Italian>
-		<Spanish>Infantry '45 for every nation (Communist China has it already with Semi-Automatic Tank Guns) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Spanish>
+		<English>Infantry '45 for every nation (Communist China has it already with Self-Propelled Artillery) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</English>
+		<French>Infantry '45 for every nation (Communist China has it already with Self-Propelled Artillery) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</French>
+		<German>Infantry '45 for every nation (Communist China has it already with Self-Propelled Artillery) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</German>
+		<Italian>Infantry '45 for every nation (Communist China has it already with Self-Propelled Artillery) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Italian>
+		<Spanish>Infantry '45 for every nation (Communist China has it already with Self-Propelled Artillery) and Mechanized Infantry '45; with Airborne Warfare also the Paratroopers '45. Leads to Early Helicopters.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MONARCHY_STRATEGY</Tag>
@@ -779,19 +779,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SELF_PROPELLED_ARTILLERY_STRATEGY</Tag>
-		<English>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</English>
-		<French>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</French>
-		<German>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</German>
-		<Italian>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</Italian>
-		<Spanish>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison.</Spanish>
+		<English>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison. For Communist China also Chinese Infantry '45, two technologies before Mechanized Wave gives everyone else theirs.</English>
+		<French>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison. For Communist China also Chinese Infantry '45, two technologies before Mechanized Wave gives everyone else theirs.</French>
+		<German>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison. For Communist China also Chinese Infantry '45, two technologies before Mechanized Wave gives everyone else theirs.</German>
+		<Italian>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison. For Communist China also Chinese Infantry '45, two technologies before Mechanized Wave gives everyone else theirs.</Italian>
+		<Spanish>Self-Propelled Artillery (at most 10 per nation), the Garrison '44 and Motorized Infantry, and for Japan with Divine Wind the Fukkaku Garrison. For Communist China also Chinese Infantry '45, two technologies before Mechanized Wave gives everyone else theirs.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SEMI_AUTOMATIC_TANK_GUNS_STRATEGY</Tag>
-		<English>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45. For Communist China also Chinese Infantry '45, one step before Mechanized Wave gives everyone else theirs.</English>
-		<French>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45. For Communist China also Chinese Infantry '45, one step before Mechanized Wave gives everyone else theirs.</French>
-		<German>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45. For Communist China also Chinese Infantry '45, one step before Mechanized Wave gives everyone else theirs.</German>
-		<Italian>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45. For Communist China also Chinese Infantry '45, one step before Mechanized Wave gives everyone else theirs.</Italian>
-		<Spanish>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45. For Communist China also Chinese Infantry '45, one step before Mechanized Wave gives everyone else theirs.</Spanish>
+		<English>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</English>
+		<French>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</French>
+		<German>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</German>
+		<Italian>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</Italian>
+		<Spanish>Heavy tanks for every nation (at most 4 each); with Advanced Hull Construction also the Marines '45.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_STEAM_CATAPULTS_STRATEGY</Tag>
