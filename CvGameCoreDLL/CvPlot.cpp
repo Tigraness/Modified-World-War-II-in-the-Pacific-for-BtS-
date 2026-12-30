@@ -2488,18 +2488,25 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 
 /************************************************************************************************/
 /* WWII in the Pacific+ (Tigranes, build 13): no Fort next to another Fort and no Radar Station  */
-/* next to another Radar Station (a Fort next to a station is fine). Only these two builds look  */
-/* at the 8 neighbouring tiles, so the cost is 8 comparisons per check. The button still shows  */
+/* next to another Radar Station (a Fort next to a station is fine). The button still shows      */
 /* (greyed out); human players and the AI are both stopped here.                                 */
+/* Build 36 (Tigran, 30 Dec 2026: "Give RS flat  2 hammers for any terrain for representing major military activity on that tile, but make them follow regular civ4 city placement rules (2 tiles distance between any 2 RS)"): stations keep the distance of cities, MIN_CITY_RANGE */
+/* (2), so at least two tiles stay between them. Any two stations count, whoever owns them and  */
+/* on whatever land they stand. Only these two builds look around: 8 tiles for a Fort, 24 for a  */
+/* station.                                                                                      */
 /************************************************************************************************/
 		if (!bTestVisible && (eImprovement == getWW2FortImprovement() || eImprovement == getWW2RadarImprovement()))
 		{
-			for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+			const int iApart = (eImprovement == getWW2RadarImprovement()) ? std::max(1, GC.getMIN_CITY_RANGE()) : 1;
+			for (int iApartX = -iApart; iApartX <= iApart; iApartX++)
 			{
-				CvPlot* pAdjacent = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iDir);
-				if (pAdjacent != NULL && pAdjacent->getImprovementType() == eImprovement)
+				for (int iApartY = -iApart; iApartY <= iApart; iApartY++)
 				{
-					return false;
+					CvPlot* pNearPlot = plotXY(getX_INLINE(), getY_INLINE(), iApartX, iApartY);
+					if (pNearPlot != NULL && pNearPlot != this && pNearPlot->getImprovementType() == eImprovement)
+					{
+						return false;
+					}
 				}
 			}
 		}
@@ -6254,13 +6261,6 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 	int iBestYield;
 	int iYield;
 	int iI;
-
-	// WWII in the Pacific+ (Tigranes, build 17): Forts and Radar Stations give their Mine-like
-	// yield only on a tile with no feature (jungle, forest, swamp...). One compare, no loop.
-	if (isWW2ClaimImprovement(eImprovement) && getFeatureType() != NO_FEATURE)
-	{
-		return 0;
-	}
 
 	iYield = GC.getImprovementInfo(eImprovement).getYieldChange(eYield);
 

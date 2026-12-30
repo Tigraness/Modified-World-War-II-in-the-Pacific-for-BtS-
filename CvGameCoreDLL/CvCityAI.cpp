@@ -8420,7 +8420,10 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						eBestTempBuild = eForcedBuild;
 					}
 				}
-				else
+				// WWII in the Pacific+ (Tigranes, build 36): a Radar Station gives 2 production on any land tile, so to a
+				// city it looks like a Mine and the AI would put one wherever it can. Where stations go stays a military
+				// choice (CvUnitAI::AI_ww2BuildRadar); one that stands is still judged and worked like any other tile.
+				else if (eImprovement != getWW2RadarImprovement())
 				{
 					for (iJ = 0; iJ < GC.getNumBuildInfos(); iJ++)
 					{

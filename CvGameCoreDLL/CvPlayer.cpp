@@ -6245,7 +6245,7 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 	// WWII in the Pacific+ (Tigranes, build 29): the AI does not build over a Fort or Radar Station the map
 	// placed at the start (Python marks those tiles "WW2_START" in onGameStart). Tigran: "AI should not replace
 	// initial forts and radars, but no across the board rule. Humans can chose, and later forts/RS are fair game"
-	// Build 33: Forts and Radar Stations give no production, so to a city a Mine always looks better; at war the AI
+	// Build 33: Forts give no production and Radar Stations only 2 (build 36), so to a city a Mine can look better; at war the AI
 	// therefore keeps all of them, or it would build and replace the same Fort over and over.
 	if (!isHuman() && GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT && pPlot->getImprovementType() != NO_IMPROVEMENT)
 	{
