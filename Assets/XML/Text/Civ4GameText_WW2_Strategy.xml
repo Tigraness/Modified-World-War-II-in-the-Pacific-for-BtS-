@@ -507,11 +507,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_STRATEGY</Tag>
-		<English>Communist nations only: +10% production in all cities, better Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</English>
-		<French>Communist nations only: +10% production in all cities, better Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</French>
-		<German>Communist nations only: +10% production in all cities, better Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</German>
-		<Italian>Communist nations only: +10% production in all cities, better Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</Italian>
-		<Spanish>Communist nations only: +10% production in all cities, better Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</Spanish>
+		<English>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</English>
+		<French>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</French>
+		<German>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</German>
+		<Italian>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</Italian>
+		<Spanish>Communist nations only: +10% production in all cities, +1 food from Workshops and Watermills, War Requisition and half the anger from drafting, but Great People appear at half the rate and corporations do nothing.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_THEOCRACY_STRATEGY</Tag>
