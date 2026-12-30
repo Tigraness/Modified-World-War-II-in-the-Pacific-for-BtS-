@@ -5138,7 +5138,25 @@ extern CvArea* ww2NukeHomeArea(); // CvUnitAI.cpp
 
 // WWII in the Pacific+ (Tigranes, build 36): counts the atomic bombs that fell on Japan's home islands, for
 // WW2_AI_NUKE_HOME_FIRST (CvUnitAI.cpp, ww2NukeHomeFirst). Kept in the game's script data, so saves keep their format.
-static void ww2CountHomeBomb(const CvPlot* pTarget)
+// ww2TakeTag cuts a number kept as <NAME=n> out of the script data and returns it, or -1 when it is not there.
+static int ww2TakeTag(std::string& szData, const std::string& szTag)
+{
+	const std::string::size_type iPos = szData.find(szTag);
+	if (iPos == std::string::npos)
+	{
+		return -1;
+	}
+	const int iValue = atoi(szData.c_str() + iPos + szTag.size());
+	const std::string::size_type iEnd = szData.find(">", iPos);
+	szData.erase(iPos, (iEnd == std::string::npos) ? std::string::npos : iEnd - iPos + 1);
+	return iValue;
+}
+
+// Tigran, 30 Dec 2026: "just one atomic bomb successfully detonated on against island city": the second count, for
+// WW2Surrender.py, is of American and British bombs on a home-island city. It is kept at every bomb there, so it still
+// counts when the city changes hands or is razed. A game saved before this rule has no such count: it starts from the
+// bombs the home-island cities remember (getWW2NukeStrikes; who dropped those is not known). Runs before the explosion.
+static void ww2CountHomeBomb(const CvUnit* pBomb, const CvPlot* pTarget)
 {
 	CvArea* pHome = ww2NukeHomeArea();
 	if (pHome == NULL || pTarget->area() != pHome)
@@ -5146,17 +5164,34 @@ static void ww2CountHomeBomb(const CvPlot* pTarget)
 		return;
 	}
 	std::string szData = GC.getGameINLINE().getScriptData();
-	const std::string szTag = "<WW2_HOME_BOMBS=";
-	int iCount = 0;
-	const std::string::size_type iPos = szData.find(szTag);
-	if (iPos != std::string::npos)
+	const int iAll = std::max(0, ww2TakeTag(szData, "<WW2_HOME_BOMBS=")) + 1;
+	int iAllied = ww2TakeTag(szData, "<WW2_ALLIED_HOME_BOMBS=");
+	if (iAllied < 0)
 	{
-		iCount = atoi(szData.c_str() + iPos + szTag.size());
-		const std::string::size_type iEnd = szData.find(">", iPos);
-		szData.erase(iPos, (iEnd == std::string::npos) ? std::string::npos : iEnd - iPos + 1);
+		iAllied = 0;
+		for (int iP = 0; iP < MAX_PLAYERS; iP++)
+		{
+			int iLoop;
+			for (CvCity* pCity = GET_PLAYER((PlayerTypes)iP).firstCity(&iLoop); pCity != NULL; pCity = GET_PLAYER((PlayerTypes)iP).nextCity(&iLoop))
+			{
+				if (pCity->area() == pHome)
+				{
+					iAllied += pCity->plot()->getWW2NukeStrikes();
+				}
+			}
+		}
 	}
-	szData += CvString::format("<WW2_HOME_BOMBS=%d>", iCount + 1).GetCString();
+	const int iCiv = GET_PLAYER(pBomb->getOwnerINLINE()).getCivilizationType();
+	if (pTarget->isCity() && (iCiv == GC.getInfoTypeForString("CIVILIZATION_AMERICA", true) || iCiv == GC.getInfoTypeForString("CIVILIZATION_ENGLAND", true)))
+	{
+		iAllied++;
+	}
+	szData += CvString::format("<WW2_HOME_BOMBS=%d><WW2_ALLIED_HOME_BOMBS=%d>", iAll, iAllied).GetCString();
 	GC.getGameINLINE().setScriptData(szData);
+
+	CvString szLine;
+	szLine.Format("turn %d: bombs on the home islands: %d, American or British on a city there: %d\n", GC.getGameINLINE().getGameTurn(), iAll, iAllied);
+	gDLL->logMsg("WW2_Nuclear.log", szLine);
 }
 
 static void logWW2NukeEvent(const CvUnit* pBomb, const CvPlot* pTarget, const char* szResult)
@@ -5322,7 +5357,7 @@ bool CvUnit::nuke(int iX, int iY)
 	setMadeAttack(true);
 	setAttackPlot(pPlot, false);
 	logWW2NukeEvent(this, pPlot, "dropped"); // build 30
-	ww2CountHomeBomb(pPlot); // build 36
+	ww2CountHomeBomb(this, pPlot); // build 36
 
 	for (iI = 0; iI < MAX_TEAMS; iI++)
 	{

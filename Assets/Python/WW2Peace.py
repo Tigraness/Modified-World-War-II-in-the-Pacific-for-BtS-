@@ -95,7 +95,7 @@ def bigShips():
 
 def bombBlocked():
 	'''(passed, detail): America's team has neither Atomic Bomb Design nor the Manhattan Project, and the USA and Britain have
-	built no atomic bomb (counted as the surrender counts them: alive, built, or our own counter)'''
+	built no atomic bomb (WW2Surrender.countAtomicBombs: alive, built, or our own counter)'''
 	pTeam = gc.getTeam(gc.getPlayer(AMERICA).getTeam())
 	iTech = gc.getInfoTypeForString(BOMB_TECH)
 	iProject = gc.getInfoTypeForString(BOMB_PROJECT)

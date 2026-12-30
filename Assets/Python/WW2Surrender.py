@@ -13,7 +13,8 @@
 ##      Both buildings are never captured; a city Japan takes later gets them too (onCityAcquired).
 ##   3. The offer never comes back (the trigger is not recurring, and canTrigger checks TAG_REGIME too).
 ## Bug fix with it: the trigger counted only atomic bombs still alive, and a dropped bomb is used up.
-## Now it counts every bomb the USA and Britain built (game statistics and a counter of our own) or still have.
+## Build 36: it counts the American and British bombs that went off on a home-island city (homeBombs); the count of bombs
+## built (game statistics and a counter of our own) is still used by WW2Peace.py.
 ##
 ## Cost: nothing per turn but a script-data lookup for Japan at the start and end of its turn; the city loop
 ## runs once, on refusal. No loop can run on: every loop is over a fixed list of cities or unit types.
@@ -35,7 +36,8 @@ HOME_ISLANDS_PLOT = (66, 78) # Tokyo; its landmass is the home islands
 
 TAG_REGIME = "<WW2_FANATIC_REGIME>"
 TAG_COUP_LEFT = "<WW2_COUP_LEFT=" # turn processings still to run in coup anarchy
-TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain
+TAG_ABOMBS = "<WW2_ABOMBS_BUILT=" # atomic bombs built by the USA and Britain (WW2Peace.py)
+TAG_HOME_BOMBS = "<WW2_ALLIED_HOME_BOMBS=" # build 36: American and British bombs on a home-island city, kept by the DLL
 TAG_SOVIETS = "<WW2_SOVIETS_TOOK_CITY=" # the turn the USSR first conquered a city from Japan
 
 TAG_POSTWAR = "<WW2_JAPAN_POSTWAR=" # build 36: the turn the defeated Japan got Neutral Tech and its postwar civics
@@ -158,7 +160,24 @@ SURRENDER_SHIP_CLASSES = ("UNITCLASS_CARRIER", "UNITCLASS_CARRIER_2", "UNITCLASS
 	"UNITCLASS_BATTLESHIP", "UNITCLASS_BATTLESHIP_2", "UNITCLASS_BATTLESHIP_3")
 SURRENDER_NOT_SHIPS = ("UNIT_CARRIER",) # Naval Air Stations share UNITCLASS_CARRIER but are bases (Tigran, 22 Dec 2026)
 SURRENDER_MAX_SHIPS = 5
-SURRENDER_MIN_BOMBS = 2
+# Build 36 (Tigran, 30 Dec 2026: "just one atomic bomb successfully detonated on against island city"): before, 2 bombs built
+# were enough, dropped or not. How many are needed is WW2_SURRENDER_HOME_BOMBS in GlobalDefinesAlt.xml.
+
+def homeBombs():
+	'''American and British atomic bombs that went off on a home-island city. The DLL counts them (CvUnit::nuke). A game
+	saved before this rule has no count until its next bomb there, so the cities are asked how many bombs ever hit them.'''
+	iCount = getTag(TAG_HOME_BOMBS)
+	if iCount >= 0:
+		return iCount
+	iCount = 0
+	iHome = gc.getMap().plot(HOME_ISLANDS_PLOT[0], HOME_ISLANDS_PLOT[1]).getArea()
+	for iPlayer in range(gc.getMAX_PLAYERS()):
+		(pCity, iIter) = gc.getPlayer(iPlayer).firstCity(False)
+		while pCity:
+			if pCity.plot().getArea() == iHome:
+				iCount += pCity.plot().getWW2NukeStrikes()
+			(pCity, iIter) = gc.getPlayer(iPlayer).nextCity(iIter, False)
+	return iCount
 
 def bigShips():
 	'Japan\'s carriers and battleships as a list of units, without the Naval Air Stations (same rule as ww2IsBigShip in the DLL)'
@@ -241,9 +260,9 @@ def surrenderChecks(bStopAtFail):
 	lChecks.append(("Japan has %d or fewer carriers and battleships" % SURRENDER_MAX_SHIPS, iShips <= SURRENDER_MAX_SHIPS, "%d (classes %s)" % (iShips, ", ".join(SURRENDER_SHIP_CLASSES))))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
-	(iAlive, iBuilt, iTag) = bombCounts()
-	iBombs = max(iAlive, iBuilt, iTag)
-	lChecks.append(("%d or more atomic bombs (USA, Britain)" % SURRENDER_MIN_BOMBS, iBombs >= SURRENDER_MIN_BOMBS, "%d: alive %d, built %d, own counter %d" % (iBombs, iAlive, iBuilt, iTag)))
+	iBombs = homeBombs()
+	iNeed = gc.getDefineINT("WW2_SURRENDER_HOME_BOMBS")
+	lChecks.append(("%d or more American or British atomic bombs went off on a home-island city" % iNeed, iBombs >= iNeed, "%d; %d built in all" % (iBombs, countAtomicBombs())))
 	if bStopAtFail and not lChecks[-1][1]:
 		return lChecks
 	(bBlow, szBlow) = sovietBlow()
@@ -315,7 +334,7 @@ def applyRefusal(iPlayer):
 		iHome += addRegimeBuildings(pCity)
 		iCities += 1
 		(pCity, iter) = pPlayer.nextCity(iter, False)
-	CvUtil.pyPrint("WW2 turn %d: Japan refused to surrender (coup): anarchy %d turns; fanatic regime in %d cities, %d on the home islands; Allied atomic bombs counted %d" % (iTurn, pPlayer.getAnarchyTurns(), iCities, iHome, countAtomicBombs()))
+	CvUtil.pyPrint("WW2 turn %d: Japan refused to surrender (coup): anarchy %d turns; fanatic regime in %d cities, %d on the home islands; Allied atomic bombs built %d, on home-island cities %d" % (iTurn, pPlayer.getAnarchyTurns(), iCities, iHome, countAtomicBombs(), homeBombs()))
 
 def keepCoupAnarchy(pPlayer, iLeft, iTurn):
 	'Anarchy can be cut short only by a golden age (CvPlayer::changeGoldenAgeTurns wipes it); put it back'

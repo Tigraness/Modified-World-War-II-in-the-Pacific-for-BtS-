@@ -183,6 +183,7 @@ public:
 	void setTerrainType(int /*TerrainTypes*/ eNewValue, bool bRecalculate, bool bRebuildGraphics);
 	int /*FeatureTypes*/ getFeatureType();
 	int getWW2Radiation(); // build 32
+	int getWW2NukeStrikes(); // build 36
 	void setFeatureType(int /*FeatureTypes*/ eNewValue, int iVariety);
 	void setFeatureDummyVisibility(std::string dummyTag, bool show); 
 	void addFeatureDummyModel(std::string dummyTag, std::string modelTag);

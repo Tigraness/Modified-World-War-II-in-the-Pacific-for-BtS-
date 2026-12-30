@@ -664,6 +664,11 @@ void CyPlot::setTerrainType(int /*TerrainTypes*/ eNewValue, bool bRecalculate, b
 		m_pPlot->setTerrainType((TerrainTypes)eNewValue, bRecalculate, bRebuildGraphics);
 }
 
+int CyPlot::getWW2NukeStrikes() // build 36: WW2Surrender.py
+{
+	return m_pPlot ? m_pPlot->getWW2NukeStrikes() : 0;
+}
+
 int CyPlot::getWW2Radiation()
 {
 	return m_pPlot ? m_pPlot->getWW2Radiation() : 0;

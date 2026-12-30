@@ -511,6 +511,10 @@ def main():
             sum(1 for l in drops if l.endswith(": dropped")), sum(1 for l in drops if l.endswith("no drop")),
             sum(1 for l in drops if l.endswith("interception")), len(bases)))
         w("Tactical strikes on big stacks: %d (build 32)." % sum(1 for l in nuc if " tactical strike on a stack " in l))
+        # build 36: the surrender needs one American or British bomb on a home-island city
+        home = [l for l in nuc if "bombs on the home islands: " in l and not l.endswith("on a city there: 0")]
+        if home:
+            w("First American or British bomb on a home-island city (surrender condition): %s." % home[0].split(":", 1)[0])
         for l in drops:
             w("- " + l)
     else:
