@@ -25946,7 +25946,60 @@ bool CvUnitAI::AI_ww2CounterBattery()
 			}
 		}
 	}
-	return bFired;
+	if (bFired)
+	{
+		return true;
+	}
+
+	// build 36: with no enemy gun to fight, the guns range-bombard enemy ships next to them. The ranged bombardment AI
+	// (AI_RbombardUnit) looks only at tiles of the gun's own land area, so AI guns never fired out to sea. City defenses
+	// and stacks of 3 or more troops in reach come first: then the guns are left to the AI that handles those.
+	for (unsigned int iShore = 0; iShore < aGuns.size(); iShore++)
+	{
+		CvUnit* pShoreGun = aGuns[iShore];
+		if (pShoreGun->isMadeAttack() || !pShoreGun->canMove())
+		{
+			continue;
+		}
+		CvPlot* pShipPlot = NULL;
+		int iMostShips = 0;
+		bool bLandTarget = false;
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+		{
+			CvPlot* pNextPlot = plotDirection(pShoreGun->getX_INLINE(), pShoreGun->getY_INLINE(), ((DirectionTypes)iDir));
+			if (pNextPlot == NULL || !pNextPlot->isVisible(getTeam(), false)
+				|| !pShoreGun->canBombardAtRanged(pShoreGun->plot(), pNextPlot->getX_INLINE(), pNextPlot->getY_INLINE()))
+			{
+				continue;
+			}
+			int iDefenders = pNextPlot->getNumVisibleEnemyDefenders(pShoreGun);
+			if (!pNextPlot->isWater())
+			{
+				if (pNextPlot->isCity() || iDefenders >= 3)
+				{
+					bLandTarget = true;
+					break;
+				}
+			}
+			else if (iDefenders > iMostShips)
+			{
+				iMostShips = iDefenders;
+				pShipPlot = pNextPlot;
+			}
+		}
+		if (bLandTarget || pShipPlot == NULL)
+		{
+			continue;
+		}
+		// the whole group gets the order, as in AI_RbombardUnit: every gun in it fires, the other units do nothing
+		pShoreGun->getGroup()->pushMission(MISSION_RBOMBARD, pShipPlot->getX_INLINE(), pShipPlot->getY_INLINE());
+		// as above, only a shot that was really fired counts
+		if (pShoreGun->isMadeAttack())
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 // WWII in the Pacific+ (Tigranes, build 29): AI Ko-hyoteki midget submarines. Tigran: "lets make it a proper unit".
