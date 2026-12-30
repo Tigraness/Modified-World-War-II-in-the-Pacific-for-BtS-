@@ -613,28 +613,40 @@ def forgetWar():
 					pWho.AI_changeMemoryCount(iAbout, iMemory, -iCount)
 	CvUtil.pyPrint("WW2 turn %d: grudges between Japan and the others end; past events before (toward Japan, Japan's): %s" % (gc.getGame().getGameTurn(), "; ".join(lNews)))
 
+def giveTechs(iGiver, iChina):
+	'''Every tech the giver knows and this China lacks. Techs that can never be traded (the atomic ones, and the side techs such
+	as Comintern and Allied) and nuclear fission stay home. Returns the techs given.'''
+	lNew = []
+	if not gc.getPlayer(iGiver).isAlive() or not gc.getPlayer(iChina).isAlive():
+		return lNew
+	iFission = gc.getInfoTypeForString("TECH_FISSION")
+	pGiverTeam = gc.getTeam(gc.getPlayer(iGiver).getTeam())
+	pChinaTeam = gc.getTeam(gc.getPlayer(iChina).getTeam())
+	for iTech in range(gc.getNumTechInfos()):
+		if iTech != iFission and gc.getTechInfo(iTech).isTrade() and pGiverTeam.isHasTech(iTech) and not pChinaTeam.isHasTech(iTech):
+			pChinaTeam.setHasTech(iTech, True, iChina, False, False)
+			lNew.append(iTech)
+	return lNew
+
 def shareChinaTechs():
 	'''Build 36 (Tigran, 29 Dec 2026: "Make Soviets and America share all non nuclear techs they have discovered with respective
-	Chinas after Japanese surrender/defeat"): once. Techs that can never be traded (the atomic ones, and the side techs such as
-	Comintern and Allied) and nuclear fission stay home.'''
+	Chinas after Japanese surrender/defeat"): once. Then, for Communist China only (Tigran, 30 Dec 2026: "make him automatically
+	get any tech Soviets researched and will research AFTER VJ"; the nuclear ones stay off limits), again at the start of every
+	turn, so that a new Soviet tech reaches Mao by the next turn. One pass over the techs a turn, only after Japan's defeat.'''
+	iTurn = gc.getGame().getGameTurn()
 	if getTag(TAG_CHINA_TECHS) >= 0:
+		if gc.getTeam(gc.getPlayer(USSR).getTeam()).isAtWar(gc.getPlayer(PRC).getTeam()):
+			return
+		for iTech in giveTechs(USSR, PRC):
+			CyInterface().addMessage(PRC, True, 10, localText.getText("TXT_KEY_WW2_SOVIET_TECH", (gc.getTechInfo(iTech).getDescription(), )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), -1, -1, False, False)
+			CvUtil.pyPrint("WW2 turn %d: the Soviets share %s with Communist China" % (iTurn, gc.getTechInfo(iTech).getType()))
 		return
-	setTag(TAG_CHINA_TECHS, gc.getGame().getGameTurn())
-	iFission = gc.getInfoTypeForString("TECH_FISSION")
-	lCounts = []
-	for (iGiver, iChina) in ((AMERICA, KMT), (USSR, PRC)):
-		iNew = 0
-		if gc.getPlayer(iGiver).isAlive() and gc.getPlayer(iChina).isAlive():
-			pGiverTeam = gc.getTeam(gc.getPlayer(iGiver).getTeam())
-			pChinaTeam = gc.getTeam(gc.getPlayer(iChina).getTeam())
-			for iTech in range(gc.getNumTechInfos()):
-				if iTech != iFission and gc.getTechInfo(iTech).isTrade() and pGiverTeam.isHasTech(iTech) and not pChinaTeam.isHasTech(iTech):
-					pChinaTeam.setHasTech(iTech, True, iChina, False, False)
-					iNew += 1
-		lCounts.append(iNew)
-	if lCounts[0] + lCounts[1] > 0:
-		tellAll(localText.getText("TXT_KEY_WW2_CHINA_TECHS", (lCounts[0], lCounts[1])), "AS2D_POSITIVE_DINK")
-	CvUtil.pyPrint("WW2 turn %d: techs after the war: America gives Nationalist China %d, the Soviets give Communist China %d" % (gc.getGame().getGameTurn(), lCounts[0], lCounts[1]))
+	setTag(TAG_CHINA_TECHS, iTurn)
+	iKMT = len(giveTechs(AMERICA, KMT))
+	iPRC = len(giveTechs(USSR, PRC))
+	if iKMT + iPRC > 0:
+		tellAll(localText.getText("TXT_KEY_WW2_CHINA_TECHS", (iKMT, iPRC)), "AS2D_POSITIVE_DINK")
+	CvUtil.pyPrint("WW2 turn %d: techs after the war: America gives Nationalist China %d, the Soviets give Communist China %d" % (iTurn, iKMT, iPRC))
 
 def returnCalcutta():
 	'''Build 36 (Tigran, 29 Dec 2026: "finally return CALCUTTA to India"): once, when Japan is defeated and the game already has
@@ -702,7 +714,7 @@ def repairOldGame():
 	the turn (from onBeginGameTurn). One script data lookup a turn; the rest runs only after a surrender.'''
 	if not hasSurrendered():
 		return
-	# build 36: also for a game that was won before these rules existed; each runs once
+	# build 36: also for a game that was won before these rules existed; each runs once (shareChinaTechs goes on for Mao)
 	postwarJapan()
 	macArthurJapan()
 	forgetWar()

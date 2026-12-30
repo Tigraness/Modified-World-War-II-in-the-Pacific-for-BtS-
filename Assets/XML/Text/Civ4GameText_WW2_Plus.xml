@@ -2165,6 +2165,14 @@
 		<Spanish>After the war America shares %d1 technologies with Nationalist China, and the Soviet Union %d2 with Communist China.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_SOVIET_TECH</Tag>
+		<English>The Soviet Union shares %s1 with Communist China.</English>
+		<French>The Soviet Union shares %s1 with Communist China.</French>
+		<German>The Soviet Union shares %s1 with Communist China.</German>
+		<Italian>The Soviet Union shares %s1 with Communist China.</Italian>
+		<Spanish>The Soviet Union shares %s1 with Communist China.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_CALCUTTA_INDIA</Tag>
 		<English>CALCUTTA is returned to India.</English>
 		<French>CALCUTTA is returned to India.</French>
