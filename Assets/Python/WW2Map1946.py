@@ -19,6 +19,7 @@ TAG_MAP1946 = "<WW2_MAP_1946=" # the turn it was done
 TAG_CAMPS = "<WW2_CAMPS_1946=" # the turn the Detention Camps closed
 TAG_FORTS = "<WW2_FORTS_1946=" # the turn the Forts and Radar Stations were settled
 TAG_GIFT = "<WW2_SOVIET_GIFT=" # the turn the Soviets armed Communist China
+TAG_TANKS = "<WW2_JAPAN_TANKS=" # the turn Japan left its tanks in China to the two Chinas
 TAG_CIVIL_WAR = "<WW2_CIVIL_WAR_OVER=" # the turn the Chinese civil war ended
 TAG_OIL = "<WW2_SOVIET_OIL=" # the turn the Oil appeared in a border city of Communist China
 JAPAN = 0
@@ -78,6 +79,13 @@ PLANT_CITIES = MANCHURIA[:2]
 OIL_CITIES = ((51, 93), (54, 90), (47, 86), (52, 88), (51, 86))
 SOVIET_GIFT = (("UNIT_ARTILLERY", 6), ("UNIT_YAK9", 2), ("UNIT_PE2", 2))
 GIFT_REACH = 16
+
+# the tanks Japan leaves in China. The cities Japan held there in 1941: a China that ends up with one of them gets tanks. New ones appear
+# in this order: Mukden, whose arsenal gave the Communists their first two Type 97s in 1945, then Peking and the rest
+TANK_CITIES = ((51, 86), (44, 83), (54, 90), (52, 88), (46, 73), (49, 73), (42, 77), (41, 86), (40, 82), (48, 78), (41, 72),
+	(47, 86), (51, 93), (42, 66), (50, 82), (50, 66), (39, 61))
+TANKS_MIN = 2 # for each China with such a city; what is missing is added as new Type 97s
+TANKS_MAX = 4 # for each China; the other Japanese tanks go home
 
 bSwapping = False # True while the cities change hands: no capture events (CvWWIIEventManager.onCityAcquired)
 
@@ -561,13 +569,87 @@ def sovietOil():
 			WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_SOVIET_OIL", (pCity.getName(), )), "AS2D_POSITIVE_DINK")
 			return
 
+def tanksInChina():
+	'''Japan's tanks near a Chinese city before the map of 1946 is drawn, as [(unit id, (x, y) of the nearest city)]. The nearest city
+	of all on the same landmass counts, so tanks in Korea, Indochina or Burma are not in it. Not those aboard ships or led by a general.'''
+	iArmor = gc.getInfoTypeForString("UNITCOMBAT_ARMOR")
+	lCities = [(t, plotOf(t).getArea()) for t in listCities()]
+	lTanks = []
+	(pUnit, iIter) = gc.getPlayer(JAPAN).firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitCombatType() == iArmor and not pUnit.isDead() and not pUnit.isCargo() and pUnit.getLeaderUnitType() < 0:
+			iArea = pUnit.plot().getArea()
+			lNear = [(distance(pUnit.getX(), pUnit.getY(), t), t) for (t, iCityArea) in lCities if iCityArea == iArea]
+			if len(lNear) > 0:
+				lTanks.append((pUnit.getID(), min(lNear)[1]))
+		(pUnit, iIter) = gc.getPlayer(JAPAN).nextUnit(iIter, False)
+	return lTanks
+
+def leaveTanks(lTanks):
+	'''Tigran (30 Dec 2026): "Make Japanese to leave some tanks stationed in China on the V-J to both sides according to final handover
+	(erase their names)". lTanks comes from tanksInChina; each tank goes to the China that now holds its city, TANKS_MIN to TANKS_MAX for
+	each. A China without any city that Japan held in 1941 gets none. Once, right after the map of 1946; a game where that map was
+	drawn before this rule gets TANKS_MIN new ones each, because the old tanks went home. Also when a person plays Japan.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_TANKS) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_TANKS, iTurn)
+	pJapan = gc.getPlayer(JAPAN)
+	iNewTank = gc.getInfoTypeForString("UNIT_TYPE97")
+	dCount = {}
+	lNews = []
+	for iChina in (KMT, PRC):
+		dCount[iChina] = 0
+		pChina = gc.getPlayer(iChina)
+		lCities = [t for t in TANK_CITIES if plotOf(t).isCity() and plotOf(t).getOwner() == iChina]
+		if not pChina.isAlive() or len(lCities) == 0:
+			lNews.append("player %d: none, it holds no city that was Japan's in 1941" % iChina)
+			continue
+		# one tank from every city before the second of any, the least experienced first
+		dByCity = {}
+		for (iID, t) in lTanks:
+			pOld = pJapan.getUnit(iID)
+			if pOld is None or pOld.isNone() or pOld.isDead() or not plotOf(t).isCity() or plotOf(t).getOwner() != iChina:
+				continue
+			dByCity.setdefault(t, []).append((pOld.getExperience(), iID))
+		lPick = []
+		for t in dByCity.keys():
+			dByCity[t].sort()
+			for i in range(len(dByCity[t])):
+				lPick.append((i, dByCity[t][i], t))
+		lPick.sort()
+		for (i, (iExperience, iID), t) in lPick[:TANKS_MAX]:
+			pOld = pJapan.getUnit(iID)
+			pNew = pChina.initUnit(pOld.getUnitType(), t[0], t[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			pNew.convert(pOld) # keeps its experience and promotions; the Japanese unit is gone
+			pNew.setName("") # no Japanese regiment in a Chinese army
+			pNew.setDamage(0, -1)
+			dCount[iChina] += 1
+		iOld = dCount[iChina]
+		while dCount[iChina] < TANKS_MIN and iNewTank >= 0:
+			t = lCities[(dCount[iChina] - iOld) % len(lCities)]
+			pChina.initUnit(iNewTank, t[0], t[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			dCount[iChina] += 1
+		lNews.append("player %d: %d (%d from the Japanese army)" % (iChina, dCount[iChina], iOld))
+	CvUtil.pyPrint("WW2 turn %d: Japan leaves tanks in China: %s; %d Japanese tanks stood there" % (iTurn, "; ".join(lNews), len(lTanks)))
+	if dCount[KMT] + dCount[PRC] > 0:
+		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_JAPAN_TANKS", (dCount[KMT], dCount[PRC])), "AS2D_POSITIVE_DINK")
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
 	if gc.getGame().getGameState() == int(GameStateTypes.GAMESTATE_ON):
 		return
+	lTanks = []
 	if WW2Surrender.getTag(TAG_MAP1946) < 0:
+		try:
+			lTanks = tanksInChina() # before the map sends Japan's troops home
+		except:
+			import traceback
+			traceback.print_exc()
 		drawMap()
+	leaveTanks(lTanks)
 	closeCamps()
 	settleForts()
 	sovietGift()

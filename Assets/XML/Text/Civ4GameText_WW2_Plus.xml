@@ -3507,6 +3507,14 @@
 		<Spanish>Switch to KMT (play on as Chiang Kai-shek)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_JAPAN_TANKS</Tag>
+		<English>Japan leaves tanks behind in China: %d1 for Nationalist China and %d2 for Communist China.</English>
+		<French>Japan leaves tanks behind in China: %d1 for Nationalist China and %d2 for Communist China.</French>
+		<German>Japan leaves tanks behind in China: %d1 for Nationalist China and %d2 for Communist China.</German>
+		<Italian>Japan leaves tanks behind in China: %d1 for Nationalist China and %d2 for Communist China.</Italian>
+		<Spanish>Japan leaves tanks behind in China: %d1 for Nationalist China and %d2 for Communist China.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_SOVIET_GIFT</Tag>
 		<English>The Soviet Union hands its guns and planes in Manchuria to Communist China: 6 Artillery, 2 Yak-9 fighters and 2 Pe-2 bombers.</English>
 		<French>The Soviet Union hands its guns and planes in Manchuria to Communist China: 6 Artillery, 2 Yak-9 fighters and 2 Pe-2 bombers.</French>
