@@ -918,6 +918,9 @@ class CvMainInterface:
 			screen.hide( "MilitaryAdvisorButton" )
 			screen.hide( "VictoryAdvisorButton" )
 			screen.hide( "InfoAdvisorButton" )
+			import WW2CivilWarWait
+			if WW2CivilWarWait.bWaiting: # build 36: the minimap keeps its frame while the computer plays until V-J Day
+				screen.show( "MiniMapPanel" )
 			
 		elif ( CyInterface().isCityScreenUp() ):
 			screen.show( "InterfaceLeftBackgroundWidget" )

@@ -5125,6 +5125,11 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 			}
 		}
 
+		if (GC.getGameINLINE().isWW2CivilWarWait())
+		{
+			updateMinimapColor(); // WW2 build 36: the minimap shows today's owners (plotMinimapColor)
+		}
+
 		updateSymbols();
 	}
 }
@@ -8905,6 +8910,17 @@ ColorTypes CvPlot::plotMinimapColor()
 			{
 				return ((ColorTypes)(GC.getPlayerColorInfo(GET_PLAYER(pCenterUnit->getVisualOwner()).getPlayerColor()).getColorTypePrimary()));
 			}
+		}
+
+		// WW2 build 36 (Tigran, 30 Dec 2026: "the minimap in the corner showing the progress"): while the computer plays until
+		// V-J Day, the land has the color of its owner of today, also where the chosen nation sees nothing. Units stay hidden
+		if (GC.getGameINLINE().isWW2CivilWarWait() && isRevealed(GC.getGameINLINE().getActiveTeam(), true))
+		{
+			if (getOwnerINLINE() != NO_PLAYER && getOwnerINLINE() != BARBARIAN_PLAYER)
+			{
+				return ((ColorTypes)(GC.getPlayerColorInfo(GET_PLAYER(getOwnerINLINE()).getPlayerColor()).getColorTypePrimary()));
+			}
+			return (ColorTypes)GC.getInfoTypeForString("COLOR_CLEAR");
 		}
 
 		if ((getRevealedOwner(GC.getGameINLINE().getActiveTeam(), true) != NO_PLAYER) && !isRevealedBarbarian())

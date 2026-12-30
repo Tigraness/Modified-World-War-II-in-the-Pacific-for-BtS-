@@ -256,11 +256,13 @@ def start(manager):
 
 def showWait(bOn):
 	if bOn:
-		CyInterface().setShowInterface(InterfaceVisibility.INTERFACE_HIDE_ALL)
+		CyInterface().setShowInterface(InterfaceVisibility.INTERFACE_MINIMAP_ONLY)
 		waitScreen.show()
 	else:
 		waitScreen.hide()
 		CyInterface().setShowInterface(InterfaceVisibility.INTERFACE_SHOW)
+	CyInterface().setDirty(InterfaceDirtyBits.MiscButtons_DIRTY_BIT, True) # the minimap and its frame
+	gc.getMap().updateMinimapColor() # during the wait it shows today's owners everywhere (CvPlot::plotMinimapColor)
 
 def lookAtCapital():
 	'The capital, wherever it is now; without a city, the place of the last one'
@@ -275,7 +277,7 @@ def lookAtCapital():
 		CyCamera().JustLookAtPlot(gc.getMap().plot(tCapital[0], tCapital[1]))
 
 def update(manager):
-	'From onGameUpdate, many times a second: starts the wait, keeps the camera on the capital, and ends the wait'
+	'From onGameUpdate, many times a second: starts the wait, keeps the camera on the capital (a click on the minimap moves it for a moment only), and ends the wait'
 	global bAsk, bStartDue, iShownTurn, fCameraNext
 	if not (bWaiting or bStartDue or bAsk):
 		return
@@ -288,8 +290,8 @@ def update(manager):
 		if fNow >= fCameraNext:
 			fCameraNext = fNow + CAMERA_SECONDS
 			lookAtCapital()
-			if CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL:
-				CyInterface().setShowInterface(InterfaceVisibility.INTERFACE_HIDE_ALL)
+			if CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY:
+				CyInterface().setShowInterface(InterfaceVisibility.INTERFACE_MINIMAP_ONLY)
 		if iShownTurn != pGame.getGameTurn():
 			iShownTurn = pGame.getGameTurn()
 			waitScreen.draw()
