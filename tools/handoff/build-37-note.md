@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 3062388eb958800ab588dac4e2f9e38b671c8c76, 5705728 bytes, compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 68647a289f3e12d5d6c2b70b07b57d37f721ff8c, 5709824 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -49,22 +49,29 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
 - His answers: Drill I for all ships incl. Merchant Ships (kept); absorbed units become China's own (kept); Ulan Bator keeps
   its School; computer guns may walk alone while no enemy within 4 tiles (WW2_AI_GUN_SAFE_RANGE 4).
 
-## NEXT THREAD: waiting request (his words, 2 Jan 11:29Z)
-- "show decimal value for hammers, Leoreth found the way to display it": the trade route hover shows State Capitalism's
-  25% trade hammers as a whole number (Kalgan screenshot); show it with decimals like trade commerce (1.40). Look up how
-  Leoreth's Dawn of Civilization displays fractional production, mind the DLL cost. Not started.
+## Build 37 patches (2 Jan, 11:40-12:10 UTC, thread "Build 37 patches: decimal hammers")
+DLL now sha1 68647a289f3e12d5d6c2b70b07b57d37f721ff8c, 5709824 bytes (cloud, 0 errors, 0 warnings). No save format change:
+build 37 saves still load (map changes need a new game).
+- Decimal route hammers: trade route hover shows State Capitalism hammers in hundredths (this route, all routes) and the whole
+  hammers the city gets; production hover adds the exact value. Display only; the rule still drops the fraction. Leoreth's way
+  = BUG "Fractional Trade Routes" (_MOD_FRACTRADE in DoC: route profit x100, %d.%02d).
+- ww2InheritCulture: half of the giver's culture (rounded up) goes to the receiver, giver keeps the rest, first ring +1.
+- Spices 48,76 -> 48,75 (Plantation, road; SHANGHAI radius). Fish 49,76 unused (Yantai already has Fish 47,81).
+- WW2AirRoom.findBasePlot: Japan's planes use vassal cities and Forts (Japan's and vassals'); evict at Bright Moon uses it
+  (skipping Vichy). Map: Jake -> Fort 34,50 (7 tiles from Singapore, range 8); Nates 77th/1st/11th -> Phuket (range 4: no Axis
+  base within 4 of Singapore at start).
+- History of WWII iLevelPrereq 4 -> 0. West Point stays level 6.
+- getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
+  owner is a living vassal of Japan -> that vassal.
 
-## Open questions for Tigran (asked in the build 37 report)
-- Armored Truck cap: XML already had 6 (iMaxPlayerInstances); where was the 3?
-- Absorbed units become China's own version of the class: OK?
-- Merchant Ships and transports also get Aggressive Drill I: OK, or warships only?
-- AI guns never walk alone (WW2_AI_GUN_SAFE_RANGE 0): OK?
-- Pondicherry at Bright Moon takes a few British tiles' culture (Pearls 9,50, Bangalore tiles). Accept?
-- Spices (48,76) and Fish (49,76) are out of every city's reach after Yantai moved.
-- Phnom-Penh's extra planes went to Vichy cities (no Japanese Fort nearby).
-- Ulan Bator (Mongolia) already had a School; keep?
-- History of WWII still needs a unit of level 4: keep?
+## Open questions for Tigran
+- West Point asks for a level 6 unit; he thought 5. Change?
+- The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
+  culture there into theirs. Keep as their own rule, or follow the new "other cultures stay" rule?
+- Carry State Capitalism's hammer fractions over to the next turn (needs a saved field per city)?
 - Bar clicks: no fault found in the code; if a click does nothing, read "WW2 bar click" in PythonDbg.log.
+- Answered 2 Jan: Armored Truck cap (never mind), absorbed units, Drill I for all ships, Ulan Bator School, AI gun range 4,
+  Pondicherry (half-culture rule), Spices/Fish, Phnom-Penh planes, History of WWII level.
 
 ## Not investigated / loose ends
 - Everything in build-36-send-off.md "Open bugs" still stands (AI_executiveValue rival loop now asks
