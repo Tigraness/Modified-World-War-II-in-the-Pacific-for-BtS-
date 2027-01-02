@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, the Gurkhas and the Kukri promotion -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_KUKRI</Tag>
+		<English>Kukri</English>
+		<French>Kukri</French>
+		<German>Kukri</German>
+		<Italian>Kukri</Italian>
+		<Spanish>Kukri</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_KUKRI_HELP</Tag>
+		<English>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</English>
+		<French>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</French>
+		<German>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</German>
+		<Italian>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</Italian>
+		<Spanish>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</Spanish>
+	</TEXT>
+</Civ4GameText>
