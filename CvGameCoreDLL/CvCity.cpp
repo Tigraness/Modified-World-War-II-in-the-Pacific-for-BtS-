@@ -886,7 +886,16 @@ static void doWW2BankRice(CvCity* pCity)
 	{
 		return;
 	}
-	const int iChange = (pCity->isActiveCorporation(eBank) ? 1 : 0) - pCity->getFreeBonus(eRice);
+	// build 37 patches (Tigran, 2 Jan 2027, picking "Rice only in French cities"): only a branch in a French city ships rice (Vichy
+	// France and, after Bright Moon, Free France: the same player). Branches held by anyone else (Hong Kong and Pondicherry under the
+	// Commonwealth, BANGKOK, captured ones) still pay gold and commerce. One cached lookup.
+	static int s_iWW2France = -2;
+	if (s_iWW2France == -2)
+	{
+		s_iWW2France = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
+	}
+	const bool bFrench = (s_iWW2France >= 0 && GET_PLAYER(pCity->getOwnerINLINE()).getCivilizationType() == (CivilizationTypes)s_iWW2France);
+	const int iChange = ((bFrench && pCity->isActiveCorporation(eBank)) ? 1 : 0) - pCity->getFreeBonus(eRice);
 	if (iChange != 0)
 	{
 		pCity->changeFreeBonus(eRice, iChange);
