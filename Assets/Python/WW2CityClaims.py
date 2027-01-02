@@ -163,7 +163,7 @@ def ww2NearestCity(pUnit, pNotPlot):
 	return None
 
 def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
-	'''Build 36: the city on pPlot goes back to iNew in peace. The old holder's culture there and on its tiles becomes the new
+	'''Build 36: the city on pPlot goes back to iNew in peace. Half of the old holder's culture there and on its tiles becomes the new (build 37 patches; was all of it)
 	owner's, Forts and Radar Stations follow, and one infantry unit with City Garrison I and II holds it. Units of other nations
 	step out, or stay as guests when bGuestsStay and they may be in that nation's land. lGuards: other unit types to hold it with.
 	Build 37: after the war with Japan there are no new guards (lGuards None): one of the new owner's own defenders moves in
@@ -185,7 +185,7 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 		CvUtil.pyPrint("WW2 turn %d: %s: %s (%d,%d) could not go to player %d" % (iTurn, szWhy, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew))
 		return False
 	pCity = pPlot.getPlotCity()
-	# the DLL hands over the old holder's culture and land with the city (CvPlayer::ww2InheritCulture)
+	# the DLL hands over half of the old holder's culture with the city (CvPlayer::ww2InheritCulture)
 	ww2CityClaims(pPlot, iNew, szWhy)
 	iMoved = 0
 	for pUnit in [pPlot.getUnit(j) for j in range(pPlot.getNumUnits())]:

@@ -425,7 +425,11 @@ def evict(pCityPlot):
 			continue
 		iDomain = pUnit.getDomainType()
 		if iDomain == DomainTypes.DOMAIN_AIR:
-			pTarget = nearestJapaneseCity(pCityPlot.getX(), pCityPlot.getY())
+			# build 37 patches (Tigran, 2 Jan 2027: "Japan should treat Vichy and Thai cities and Forts as her own when placing planes"):
+			# the nearest base with room, a Siamese city or a Fort included (not a French one: all of them turn at once)
+			pTarget = WW2AirRoom.findBasePlot(JAPAN, pCityPlot.getX(), pCityPlot.getY(), True, (VICHY,))
+			if pTarget is None:
+				pTarget = nearestJapaneseCity(pCityPlot.getX(), pCityPlot.getY())
 		else:
 			pTarget = tileOutside(pCityPlot, iDomain == DomainTypes.DOMAIN_SEA)
 		if pTarget is None:
@@ -576,7 +580,7 @@ def returnIslands():
 		if not pCityPlot.isCity() or pCityPlot.getOwner() != VICHY:
 			continue
 		pCity = pCityPlot.getPlotCity()
-		# the old holder's culture becomes French with the city (CvPlayer::ww2InheritCulture): no revolts, and the land follows the city
+		# half of the old holder's culture becomes French with the city (CvPlayer::ww2InheritCulture, build 37 patches): the city keeps its first ring, other land follows where France already had culture
 		WW2CityClaims.ww2CityClaims(pCityPlot, VICHY, "French islands returned")
 		lNames.append(pCity.getName())
 	return lNames

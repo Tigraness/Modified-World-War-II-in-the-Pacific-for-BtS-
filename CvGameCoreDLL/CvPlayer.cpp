@@ -1236,6 +1236,13 @@ CvCity* CvPlayer::initCity(int iX, int iY, bool bBumpUnits, bool bUpdatePlotGrou
 // scripted handovers, never for a conquest. The giver's culture in the city and on its land (the city radius, or as far as its
 // borders reached if that is wider) is added to the receiver's and becomes 0. A tile that lies nearer to another city the giver
 // keeps stays the giver's, so that city doesn't lose its own land. Other nations' culture is not touched.
+// Build 37 patches (Tigran, 2 Jan 2027: "create an across the board rule : if city is traded to new owner, only half of the old owners
+// culture translates to new owners culture, any preexisting cultures stay the same (even if it is new owner culture)"): only half
+// of the giver's culture (rounded up) goes to the receiver, in the city and on each tile; the giver keeps the other half. The
+// receiver's own culture and everyone else's stay as they were. On the city tile and the eight around it the receiver gets 1 more, so
+// the city always holds its first ring, as in the original game (which wiped the giver's culture there). Further out the two halves
+// are equal where the receiver had no culture of its own, and a tie leaves a tile with its present owner, the giver: such a tile
+// joins the new owner's city only as the city's own culture grows. Same loop as before, no extra cost.
 void CvPlayer::ww2InheritCulture(CvCity* pCity, PlayerTypes eGiver, int iOldRange)
 {
 	if (pCity == NULL || eGiver == NO_PLAYER || eGiver == getID())
@@ -1250,8 +1257,9 @@ void CvPlayer::ww2InheritCulture(CvCity* pCity, PlayerTypes eGiver, int iOldRang
 	std::vector<CvPlot*> apChanged;
 
 	int iCityCulture = pCity->getCultureTimes100(eGiver);
-	pCity->setCultureTimes100(getID(), pCity->getCultureTimes100(getID()) + iCityCulture, false, false);
-	pCity->setCultureTimes100(eGiver, 0, false, false);
+	int iCityGiven = (iCityCulture + 1) / 2; // build 37 patches: half of it
+	pCity->setCultureTimes100(getID(), pCity->getCultureTimes100(getID()) + iCityGiven, false, false);
+	pCity->setCultureTimes100(eGiver, iCityCulture - iCityGiven, false, false);
 
 	for (int iDX = -iRange; iDX <= iRange; iDX++)
 	{
@@ -1288,8 +1296,10 @@ void CvPlayer::ww2InheritCulture(CvCity* pCity, PlayerTypes eGiver, int iOldRang
 					continue;
 				}
 			}
-			pPlot->setCulture(getID(), pPlot->getCulture(getID()) + iCulture + 1, false, false);
-			pPlot->setCulture(eGiver, 0, false, false);
+			int iGiven = (iCulture + 1) / 2; // build 37 patches: half of it; the first ring gets 1 more
+			bool bFirstRing = (iDX >= -1 && iDX <= 1 && iDY >= -1 && iDY <= 1);
+			pPlot->setCulture(getID(), pPlot->getCulture(getID()) + iGiven + (bFirstRing ? 1 : 0), false, false);
+			pPlot->setCulture(eGiver, iCulture - iGiven, false, false);
 			apChanged.push_back(pPlot);
 			iTiles++;
 		}
@@ -1302,8 +1312,8 @@ void CvPlayer::ww2InheritCulture(CvCity* pCity, PlayerTypes eGiver, int iOldRang
 	}
 
 	CvString szLine;
-	szLine.Format("turn %d culture of %S: %d from player %d to player %d, %d tiles, %d tiles stay with a nearer city of the giver\n",
-		GC.getGameINLINE().getGameTurn(), CvWString(pCity->getName()).GetCString(), iCityCulture / 100, (int)eGiver, (int)getID(), iTiles, iKept);
+	szLine.Format("turn %d culture of %S: %d of %d from player %d to player %d (half), %d tiles, %d tiles stay with a nearer city of the giver\n",
+		GC.getGameINLINE().getGameTurn(), CvWString(pCity->getName()).GetCString(), iCityGiven / 100, iCityCulture / 100, (int)eGiver, (int)getID(), iTiles, iKept);
 	gDLL->logMsg("WW2_Captures.log", szLine);
 }
 
