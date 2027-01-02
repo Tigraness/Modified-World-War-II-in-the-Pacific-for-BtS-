@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, after V-J Day (free civics for a China, Onoda, the Chinas in 1946, post-war inflation) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FREE_CIVICS</Tag>
+		<English>You lead %s1_CivShort now: on this first turn you may change civics with no anarchy and no wait.</English>
+		<French>You lead %s1_CivShort now: on this first turn you may change civics with no anarchy and no wait.</French>
+		<German>You lead %s1_CivShort now: on this first turn you may change civics with no anarchy and no wait.</German>
+		<Italian>You lead %s1_CivShort now: on this first turn you may change civics with no anarchy and no wait.</Italian>
+		<Spanish>You lead %s1_CivShort now: on this first turn you may change civics with no anarchy and no wait.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_ONODA_NAME</Tag>
+		<English>Lt. Onoda (Lubang)</English>
+		<French>Lt. Onoda (Lubang)</French>
+		<German>Lt. Onoda (Lubang)</German>
+		<Italian>Lt. Onoda (Lubang)</Italian>
+		<Spanish>Lt. Onoda (Lubang)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_ONODA</Tag>
+		<English>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</English>
+		<French>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</French>
+		<German>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</German>
+		<Italian>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</Italian>
+		<Spanish>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -23,6 +23,8 @@ TAG_GIFT = "<WW2_SOVIET_GIFT=" # the turn the Soviets armed Communist China
 TAG_TANKS = "<WW2_JAPAN_TANKS=" # the turn Japan left its tanks in China to the two Chinas
 TAG_CIVIL_WAR = "<WW2_CIVIL_WAR_OVER=" # the turn the Chinese civil war ended
 TAG_OIL = "<WW2_SOVIET_OIL=" # the turn the Oil appeared in a border city of Communist China
+TAG_MANPOWER = "<WW2_MANPOWER_1946=" # build 37: the turn Japanese Manpower left every city outside Japan
+TAG_ONODA = "<WW2_ONODA=" # build 37: the turn the holdout on Lubang was left behind
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -638,6 +640,61 @@ def leaveTanks(lTanks):
 	if dCount[KMT] + dCount[PRC] > 0:
 		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_JAPAN_TANKS", (dCount[KMT], dCount[PRC])), "AS2D_POSITIVE_DINK")
 
+def japaneseManpower():
+	'''Build 37 (Tigran, 2 Jan 2027: "Remove Japanese manpower from any city on the map, including Davao and Formosa on VJ"): once,
+	right after the map of 1946, every city that is not Japan's loses its Japanese Manpower (RELIGION_JUDAISM), so nobody else raises
+	Japanese infantry after the war. Japan's own cities keep it, and so does its holy city wherever it is.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_MANPOWER) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_MANPOWER, iTurn)
+	iManpower = gc.getInfoTypeForString("RELIGION_JUDAISM")
+	if iManpower < 0:
+		return
+	lGone = []
+	for t in listCities():
+		pCity = plotOf(t).getPlotCity()
+		if pCity.getOwner() == JAPAN or not pCity.isHasReligion(iManpower) or pCity.isHolyCityByType(iManpower):
+			continue
+		pCity.setHasReligion(iManpower, False, False, False)
+		lGone.append(pCity.getName().encode("ascii", "replace"))
+	CvUtil.pyPrint("WW2 turn %d: map of 1946: Japanese Manpower gone from %d cities: %s" % (iTurn, len(lGone), ", ".join(lGone)))
+
+# Lubang, where Second Lieutenant Onoda Hiroo held out until March 1974. The map has no island of its own for it: this is the
+# north-east tip of the Mindoro islet south-west of MANILA, the land nearest to Lubang
+LUBANG = (48, 53)
+ONODA_UNIT = "UNIT_MACHINE_GUN" # Garrison '41
+ONODA_PROMOTIONS = ("PROMOTION_GARRISON", "PROMOTION_GUERILLA1") # Immobile Garrison: he never left his island
+
+def onodaHoldout():
+	'''Build 37 (Tigran, 2 Jan 2027: "Leave one confused Japanese unit on Philippines", then "make it one Japanese GARRISON on
+	Lubang"): once, right after Japan's army went home, one Japanese Garrison '41 stands on Lubang, immobile, named after Onoda.
+	It is Japan's, so it is at peace with everyone (Japan is America's vassal, and a vassal may stand in its master's land), it only
+	defends, and nothing counts it: the surrender and the peace count cities and ships, never land units abroad.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_ONODA) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_ONODA, iTurn)
+	pJapan = gc.getPlayer(JAPAN)
+	pPlot = plotOf(LUBANG)
+	iUnit = gc.getInfoTypeForString(ONODA_UNIT)
+	if not pJapan.isAlive() or iUnit < 0 or pPlot.isNone() or pPlot.isWater() or pPlot.isCity() or pPlot.isPeak():
+		CvUtil.pyPrint("WW2 turn %d: no holdout on Lubang (Japan alive %d, tile %d,%d)" % (iTurn, pJapan.isAlive(), LUBANG[0], LUBANG[1]))
+		return
+	pUnit = pJapan.initUnit(iUnit, LUBANG[0], LUBANG[1], UnitAITypes.UNITAI_CITY_SPECIAL, DirectionTypes.DIRECTION_SOUTH)
+	if pUnit is None or pUnit.isNone():
+		return
+	for szPromotion in ONODA_PROMOTIONS:
+		iPromotion = gc.getInfoTypeForString(szPromotion)
+		if iPromotion >= 0:
+			pUnit.setHasPromotion(iPromotion, True)
+	pUnit.setName(localText.getText("TXT_KEY_WW2_ONODA_NAME", ()))
+	pUnit.finishMoves()
+	CvUtil.pyPrint("WW2 turn %d: map of 1946: Onoda's Garrison holds out on Lubang (%d,%d), tile of player %d" % (iTurn, LUBANG[0], LUBANG[1], pPlot.getOwner()))
+	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_ONODA", ()), "AS2D_POSITIVE_DINK")
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
@@ -651,6 +708,8 @@ def run():
 			import traceback
 			traceback.print_exc()
 		drawMap()
+	japaneseManpower() # build 37
+	onodaHoldout() # build 37
 	leaveTanks(lTanks)
 	closeCamps()
 	settleForts()

@@ -633,14 +633,11 @@ def shareChinaTechs():
 	'''Build 36 (Tigran, 29 Dec 2026: "Make Soviets and America share all non nuclear techs they have discovered with respective
 	Chinas after Japanese surrender/defeat"): once. Then, for Communist China only (Tigran, 30 Dec 2026: "make him automatically
 	get any tech Soviets researched and will research AFTER VJ"; the nuclear ones stay off limits), again at the start of every
-	turn, so that a new Soviet tech reaches Mao by the next turn. One pass over the techs a turn, only after Japan's defeat.'''
+	turn, so that a new Soviet tech reaches Mao by the next turn.
+	Build 37 (Tigran, 2 Jan 2027: "stop free gifts of techs to Chinas after the initial big gifts on VJ from Soviets and American
+	team"): only the gift of V-J Day is left. After it both Chinas research, trade or steal what they need.'''
 	iTurn = gc.getGame().getGameTurn()
 	if getTag(TAG_CHINA_TECHS) >= 0:
-		if gc.getTeam(gc.getPlayer(USSR).getTeam()).isAtWar(gc.getPlayer(PRC).getTeam()):
-			return
-		for iTech in giveTechs(USSR, PRC):
-			CyInterface().addMessage(PRC, True, 10, localText.getText("TXT_KEY_WW2_SOVIET_TECH", (gc.getTechInfo(iTech).getDescription(), )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), -1, -1, False, False)
-			CvUtil.pyPrint("WW2 turn %d: the Soviets share %s with Communist China" % (iTurn, gc.getTechInfo(iTech).getType()))
 		return
 	setTag(TAG_CHINA_TECHS, iTurn)
 	iKMT = len(giveTechs(AMERICA, KMT))
@@ -715,7 +712,7 @@ def repairOldGame():
 	the turn (from onBeginGameTurn). One script data lookup a turn; the rest runs only after a surrender.'''
 	if not hasSurrendered():
 		return
-	# build 36: also for a game that was won before these rules existed; each runs once (shareChinaTechs goes on for Mao)
+	# build 36: also for a game that was won before these rules existed; each runs once
 	postwarJapan()
 	macArthurJapan()
 	forgetWar()

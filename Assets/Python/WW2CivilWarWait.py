@@ -204,6 +204,7 @@ def gameStart():
 	needs a person's turn to close its loading box.'''
 	global bChecked, bStartDue, bAsk
 	reset()
+	freeCivicsLoad() # build 37
 	bWanted = bChecked
 	box(BOX_FORGET) # the choice is good for one game
 	pGame = gc.getGame()
@@ -227,6 +228,7 @@ def loadGame():
 	'A save made during the wait goes on waiting'
 	global bChecked, bStartDue
 	reset()
+	freeCivicsLoad() # build 37
 	box(BOX_FORGET)
 	if WW2Surrender.getTag(TAG_WAIT) >= 0 and not gc.getGame().isGameMultiPlayer():
 		bStartDue = True
@@ -279,6 +281,7 @@ def lookAtCapital():
 def update(manager):
 	'From onGameUpdate, many times a second: starts the wait, keeps the camera on the capital (a click on the minimap moves it for a moment only), and ends the wait'
 	global bAsk, bStartDue, iShownTurn, fCameraNext
+	freeCivicsUpdate() # build 37
 	if not (bWaiting or bStartDue or bAsk):
 		return
 	pGame = gc.getGame()
@@ -353,6 +356,7 @@ def finish(manager, bGameEnds):
 		CyInterface().addImmediateMessage(localText.getText("TXT_KEY_WW2_CIVIL_WAR_NO_CITY", ()), "")
 		manager.ww2CivSwitchBegin([])
 		return
+	freeCivicsStart(iPlayer, "the end of the wait") # build 37
 	szKey = "TXT_KEY_WW2_CIVIL_WAR_STOPPED"
 	if bWon:
 		szKey = "TXT_KEY_WW2_CIVIL_WAR_BEGINS"
@@ -385,3 +389,86 @@ def askApply(iPlayer, userData, popupReturn):
 	global bStartDue
 	if popupReturn.getButtonClicked() == 1:
 		bStartDue = True
+
+
+#################### a free change of civics for a person who takes over a China (build 37) ####################
+##
+## Tigran (2 Jan 2027): "Allow free civic change for human player assuming control of any China during the initial turn." A person
+## who takes over Nationalist or Communist China, by the victory window's buttons, by Ctrl+C or at the end of the wait above, may change
+## civics on that nation's first turn of theirs with no anarchy and no wait. The mark <WW2_FREE_CIVICS=player> in the game script data
+## says which China; the DLL reads it (CvPlayer::isWW2FreeCivicTurn: no anarchy, and no revolution timer before the next change), and
+## until the DLL has that, update() below ends any anarchy of that turn at once. The mark goes at that China's end of turn.
+## Single player only: in a hot-seat game the seat moves every turn. Cost: one getter a frame, a few more while the mark is there.
+
+TAG_FREE_CIVICS = "<WW2_FREE_CIVICS=" # the China whose civics are free this turn
+TAG_FREE_SEEN = "<WW2_FREE_CIVICS_SEEN=" # 1 once the person's turn of that China has begun
+CHINAS = (WW2Map1946.KMT, WW2Map1946.PRC)
+iLastActive = -1 # the active player at the last frame
+iFreePlayer = -1 # copies of the two marks, so that no frame has to read the script data
+bFreeSeen = False
+
+def freeCivicsLoad():
+	'A new game or a loaded one: the copies follow the marks'
+	global iLastActive, iFreePlayer, bFreeSeen
+	iLastActive = -1
+	iFreePlayer = WW2Surrender.getTag(TAG_FREE_CIVICS)
+	bFreeSeen = WW2Surrender.getTag(TAG_FREE_SEEN) >= 0
+
+def endAnarchy(pPlayer):
+	'Returns the turns of anarchy taken away'
+	iLeft = pPlayer.getAnarchyTurns()
+	if iLeft > 0:
+		pPlayer.changeAnarchyTurns(-iLeft)
+	return max(0, iLeft)
+
+def freeCivicsStart(iPlayer, szHow):
+	'The person now plays iPlayer: if it is a China, its civics are free on its first turn'
+	global iFreePlayer, bFreeSeen
+	pGame = gc.getGame()
+	pPlayer = gc.getPlayer(iPlayer)
+	if iPlayer not in CHINAS or pGame.isGameMultiPlayer() or not pPlayer.isAlive() or not pPlayer.isHuman():
+		return
+	iFreePlayer = iPlayer
+	bFreeSeen = False
+	WW2Surrender.setTag(TAG_FREE_CIVICS, iPlayer)
+	WW2Surrender.setTag(TAG_FREE_SEEN, -1)
+	iAnarchy = endAnarchy(pPlayer) # the computer may have left it in anarchy
+	CyInterface().addMessage(iPlayer, True, 20, localText.getText("TXT_KEY_WW2_FREE_CIVICS", (pPlayer.getCivilizationShortDescriptionKey(), )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")), -1, -1, False, False)
+	CvUtil.pyPrint("WW2 turn %d: free civics: the person takes over player %d (%s); anarchy ended %d, revolution timer %d" % (pGame.getGameTurn(), iPlayer, szHow, iAnarchy, pPlayer.getRevolutionTimer()))
+
+def freeCivicsUpdate():
+	'From onGameUpdate: notices that the person now plays a China (the victory window and Ctrl+C change the active player), and keeps that first turn free of anarchy'
+	global iLastActive, bFreeSeen
+	pGame = gc.getGame()
+	iActive = pGame.getActivePlayer()
+	if iActive != iLastActive:
+		iOld = iLastActive
+		iLastActive = iActive
+		if iOld >= 0 and iActive in CHINAS and iActive != iFreePlayer and not bWaiting and not pGame.isGameMultiPlayer():
+			freeCivicsStart(iActive, "player %d before" % iOld)
+	if iFreePlayer < 0:
+		return
+	pPlayer = gc.getPlayer(iFreePlayer)
+	if not pPlayer.isHuman():
+		return
+	if not bFreeSeen and pPlayer.isTurnActive():
+		bFreeSeen = True
+		WW2Surrender.setTag(TAG_FREE_SEEN, 1)
+	if pPlayer.getAnarchyTurns() > 0:
+		CvUtil.pyPrint("WW2 turn %d: free civics: player %d changed civics, %d turns of anarchy taken away" % (pGame.getGameTurn(), iFreePlayer, endAnarchy(pPlayer)))
+
+def freeCivicsTurnEnds(iPlayer):
+	'From onBeginPlayerTurn, the processing at the end of a player\'s turn: the free turn is over'
+	global iFreePlayer, bFreeSeen
+	if iPlayer != iFreePlayer or iFreePlayer < 0:
+		return
+	pPlayer = gc.getPlayer(iPlayer)
+	if not bFreeSeen and pPlayer.isHuman():
+		return # the computer's turn of this China, before the person's
+	if pPlayer.isHuman():
+		endAnarchy(pPlayer)
+	iFreePlayer = -1
+	bFreeSeen = False
+	WW2Surrender.setTag(TAG_FREE_CIVICS, -1)
+	WW2Surrender.setTag(TAG_FREE_SEEN, -1)
+	CvUtil.pyPrint("WW2 turn %d: free civics: the first turn of player %d is over" % (gc.getGame().getGameTurn(), iPlayer))

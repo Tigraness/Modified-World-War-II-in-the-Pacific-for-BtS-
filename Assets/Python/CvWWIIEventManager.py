@@ -4007,6 +4007,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# Build 30: the coup anarchy after Japan refuses to surrender runs its full length
 		try:
 			WW2Surrender.onBeginPlayerTurn(iGameTurn, iPlayer)
+			WW2CivilWarWait.freeCivicsTurnEnds(iPlayer) # build 37: the free change of civics of a China the person took over
 		except:
 			import traceback
 			traceback.print_exc()
