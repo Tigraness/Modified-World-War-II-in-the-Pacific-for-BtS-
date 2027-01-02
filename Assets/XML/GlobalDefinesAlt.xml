@@ -296,7 +296,7 @@
 	<!-- Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded). -->
 	<Define>
 		<DefineName>WW2_GIFT_CHINA_CITIES</DefineName>
-		<DefineTextVal>29,71;39,71;25,75;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,66;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,88;51,93;50,82;37,81;51,86</DefineTextVal>
+		<DefineTextVal>29,71;39,71;25,75;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,66;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,79;41,72;47,86;54,90;52,88;51,93;50,82;37,81;51,86</DefineTextVal>
 	</Define>
 	<!-- India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Imphal, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded. -->
 	<Define>
@@ -2361,5 +2361,50 @@
 	<Define>
 		<DefineName>WW2_IMPERIALIST_RICE_HEALTH</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- build 37: Free Labor's commerce on every city tile -->
+	<Define>
+		<DefineName>WW2_FREE_LABOR_CITY_COMMERCE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- build 37: percent chance that a Chinese Infantry '45 absorbs the unit it defeats -->
+	<Define>
+		<DefineName>WW2_ABSORB_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- build 37: health (percent) of an absorbed unit -->
+	<Define>
+		<DefineName>WW2_ABSORB_HEALTH</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- build 37: percent chance that an air raid hitting an improvement kills a worker there instead -->
+	<Define>
+		<DefineName>WW2_AIRBOMB_WORKER_KILL_CHANCE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- build 37: escorts a computer gun needs to leave a city; -1 = off -->
+	<Define>
+		<DefineName>WW2_AI_GUN_ESCORTS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<!-- build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never -->
+	<Define>
+		<DefineName>WW2_AI_GUN_SAFE_RANGE</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<!-- build 37: computer stacks above this size take a medic; -1 = off -->
+	<Define>
+		<DefineName>WW2_AI_STACK_MEDIC_SIZE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- build 37: percent chance a turn that a big computer stack takes a Garrison or anti-tank; -1 = off -->
+	<Define>
+		<DefineName>WW2_AI_STACK_HELPER_CHANCE</DefineName>
+		<iDefineIntVal>33</iDefineIntVal>
+	</Define>
+	<!-- build 37: other defenders a city always keeps when a stack takes a helper -->
+	<Define>
+		<DefineName>WW2_AI_STACK_HELPER_KEEP</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 </Civ4Defines>
