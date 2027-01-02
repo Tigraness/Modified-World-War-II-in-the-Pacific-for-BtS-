@@ -511,6 +511,25 @@ int CyPlayer::calculateInflationRate()
 	return m_pPlayer ? m_pPlayer->calculateInflationRate() : -1;
 }
 
+// WWII in the Pacific+ (build 37): the scripted post-war inflation (CvPlayer::calculateInflationRate)
+int CyPlayer::calculateWW2NaturalInflationRate()
+{
+	return m_pPlayer ? m_pPlayer->calculateWW2NaturalInflationRate() : -1;
+}
+
+int CyPlayer::getWW2ExtraInflation()
+{
+	return m_pPlayer ? m_pPlayer->getWW2ExtraInflation() : 0;
+}
+
+void CyPlayer::setWW2ExtraInflation(int iPercent)
+{
+	if (m_pPlayer)
+	{
+		m_pPlayer->setWW2ExtraInflation(iPercent);
+	}
+}
+
 int CyPlayer::calculateInflatedCosts()
 {
 	return m_pPlayer ? m_pPlayer->calculateInflatedCosts() : -1;

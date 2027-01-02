@@ -228,6 +228,9 @@ public:
 	bool isWW2CrowdExemptPlot(const CvPlot* pPlot) const;	// a land front (an enemy city on this landmass) or enemy units within WW2_CROWD_DANGER_RANGE (2) tiles
 	int calculatePreInflatedCosts() const;																																// Exposed to Python
 	int calculateInflationRate() const;																																		// Exposed to Python
+	int calculateWW2NaturalInflationRate() const;	// build 37: the game's own rate, before the scripted post-war extra; exposed to Python
+	int getWW2ExtraInflation() const;	// build 37: percent added to the natural rate by Python (300 = four times); exposed to Python
+	void setWW2ExtraInflation(int iPercent);	// build 37: -100 to 10000; saved
 	int calculateInflatedCosts() const;																																		// Exposed to Python
 
 	int calculateBaseNetGold() const;
@@ -1176,6 +1179,7 @@ protected:
 	bool m_bWW2HumanDisabled;	// WW2 build 16, not saved
 	int m_iWW2PxState;	// WW2 build 30: PX Sakusen stage (WW2PxStates in CvWW2Plague.h). Saved (version 3).
 	int m_iWW2PxYozakura;	// WW2 build 30: unit ID of the human's Yozakura while it waits to strike, else -1. Saved (version 3).
+	int m_iWW2ExtraInflation;	// WW2 build 37: scripted post-war inflation, percent on top of the natural rate (Python). Saved (version 4).
 	int m_iWW2PxSub;	// WW2 build 30: unit ID of the I-400 it must launch from, else -1. Saved (version 3).
 	int m_iWW2PlagueTurns;	// WW2 build 30: plague countdown (CvWW2Plague.cpp): >0 outbreak turns left, <0 immunity turns left, 0 vulnerable. Saved.
 

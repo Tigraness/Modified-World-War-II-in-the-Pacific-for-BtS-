@@ -451,6 +451,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iWW2PxState = 0;
 	m_iWW2PxYozakura = -1;
 	m_iWW2PxSub = -1;
+	m_iWW2ExtraInflation = 0; // build 37
 	updateTeamType();
 	updateHuman();
 
@@ -6780,7 +6781,41 @@ int CvPlayer::calculatePreInflatedCosts() const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "Introduce scripted hyperinflation in post VJ world,
+// which can be seen in Financial Advisor screen under Inflation break down"): the rate below is the game's own, the
+// "natural" one (turns, game speed, difficulty, Taj Mahal); Python (setWW2ExtraInflation) adds a percent on top of it, so
+// the rate the player pays is natural x (100 + extra) / 100: extra 300 is four times the natural rate. 0 = none.
+// Cost: one multiplication more wherever the game asks for the rate.
 int CvPlayer::calculateInflationRate() const
+{
+	int iRate = calculateWW2NaturalInflationRate();
+	if (m_iWW2ExtraInflation != 0)
+	{
+		iRate = std::max(0, (iRate * (100 + m_iWW2ExtraInflation)) / 100);
+	}
+	return iRate;
+}
+
+int CvPlayer::getWW2ExtraInflation() const
+{
+	return m_iWW2ExtraInflation;
+}
+
+// -100 (no inflation at all) to 10000 (101 times the natural rate)
+void CvPlayer::setWW2ExtraInflation(int iPercent)
+{
+	iPercent = range(iPercent, -100, 10000);
+	if (iPercent != m_iWW2ExtraInflation)
+	{
+		m_iWW2ExtraInflation = iPercent;
+		if (getID() == GC.getGameINLINE().getActivePlayer())
+		{
+			gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
+		}
+	}
+}
+
+int CvPlayer::calculateWW2NaturalInflationRate() const
 {
 	int iTurns = ((GC.getGameINLINE().getGameTurn() + GC.getGameINLINE().getElapsedGameTurns()) / 2);
 
@@ -16990,6 +17025,12 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iWW2PxYozakura);
 		pStream->Read(&m_iWW2PxSub);
 	}
+	// build 37, version 4: the scripted post-war inflation (setWW2ExtraInflation)
+	m_iWW2ExtraInflation = 0;
+	if (uiFlag >= 4)
+	{
+		pStream->Read(&m_iWW2ExtraInflation);
+	}
 }
 
 //
@@ -17000,7 +17041,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 3;	// WWII in the Pacific+ (build 30): 2 adds the plague countdown at the end, 3 the PX Sakusen stage and Yozakura
+	uint uiFlag = 4;	// WWII in the Pacific+ (build 30): 2 adds the plague countdown at the end, 3 the PX Sakusen stage and Yozakura; build 37: 4 the extra inflation
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iStartingX);
@@ -17412,6 +17453,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iWW2PxState);	// version 3
 	pStream->Write(m_iWW2PxYozakura);
 	pStream->Write(m_iWW2PxSub);
+	pStream->Write(m_iWW2ExtraInflation);	// build 37, version 4
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)

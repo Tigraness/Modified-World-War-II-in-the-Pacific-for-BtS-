@@ -136,6 +136,9 @@ public:
 	int calculateUnitSupply();
 	int calculatePreInflatedCosts();
 	int calculateInflationRate();
+	int calculateWW2NaturalInflationRate();	// build 37
+	int getWW2ExtraInflation();	// build 37
+	void setWW2ExtraInflation(int iPercent);	// build 37
 	int calculateInflatedCosts();
 	int calculateGoldRate();
 	int calculateTotalCommerce();
