@@ -9847,6 +9847,13 @@ void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTyp
 		}
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 36): cereal corporations spread only to cities with Phosphate
+	if (isWW2PhosphateCorporation(eCorporation) && getWW2PhosphateBonus() != NO_BONUS)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_PHOSPHATE_CORPORATION_HELP", GC.getBonusInfo(getWW2PhosphateBonus()).getChar()));
+	}
+
 	if (kCorporation.getBonusProduced() != NO_BONUS)
 	{
 		szBuffer.append(NEWLINE);
@@ -10941,6 +10948,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_WW2_FORT_DEFENSE_HELP"));
 		}
+	}
+
+	// WWII in the Pacific+ (Tigranes, build 36): new Farms need Phosphate (CvPlot::canBuild)
+	if (isWW2PhosphateImprovement(eImprovement) && getWW2PhosphateBonus() != NO_BONUS)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_PHOSPHATE_FARM_HELP", GC.getBonusInfo(getWW2PhosphateBonus()).getChar()));
 	}
 
 	if (0 != info.getHappiness())

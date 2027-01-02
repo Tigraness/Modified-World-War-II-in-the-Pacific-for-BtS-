@@ -2281,6 +2281,13 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 							szBuffer.append(NEWLINE);
 							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_CORPORATION_NO_RESOURCES", pMissionCity->getNameKey(), szBonusList.getCString()));
 						}
+
+						// WWII in the Pacific+ (Tigranes, build 36): cereal corporations also ask for Phosphate
+						if (isWW2PhosphateCorporation(eCorporation) && getWW2PhosphateBonus() != NO_BONUS && !pMissionCity->hasBonus(getWW2PhosphateBonus()))
+						{
+							szBuffer.append(NEWLINE);
+							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getBonusInfo(getWW2PhosphateBonus()).getTextKeyWide()));
+						}
 					}
 				}
 			}
@@ -2587,6 +2594,17 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					{
 						szBuffer.append(NEWLINE);
 						szBuffer.append(gDLL->getText("TXT_KEY_WW2_CLAIM_DISTANCE_HELP", std::max(1, GC.getMIN_CITY_RANGE())));
+					}
+					// build 36: a greyed Farm button names the missing Phosphate
+					if (isWW2PhosphateImprovement(eImprovement) && getWW2PhosphateBonus() != NO_BONUS)
+					{
+						CvCity* pFarmCity = pMissionPlot->getWorkingCity();
+						if ((pFarmCity == NULL || pFarmCity->getOwnerINLINE() != pHeadSelectedUnit->getOwnerINLINE() || !pFarmCity->hasBonus(getWW2PhosphateBonus()))
+							&& !pMissionPlot->isAdjacentPlotGroupConnectedBonus(pHeadSelectedUnit->getOwnerINLINE(), getWW2PhosphateBonus()))
+						{
+							szBuffer.append(NEWLINE);
+							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getBonusInfo(getWW2PhosphateBonus()).getTextKeyWide()));
+						}
 					}
 					if (eImprovement != NO_IMPROVEMENT)
 					{

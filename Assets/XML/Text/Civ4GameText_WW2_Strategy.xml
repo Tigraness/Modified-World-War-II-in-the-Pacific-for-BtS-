@@ -115,19 +115,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GRANARY_STRATEGY</Tag>
-		<English>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</English>
-		<French>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</French>
-		<German>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</German>
-		<Italian>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</Italian>
-		<Spanish>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it.</Spanish>
+		<English>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it. A city can build one only with Phosphate in its trade network.</English>
+		<French>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it. A city can build one only with Phosphate in its trade network.</French>
+		<German>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it. A city can build one only with Phosphate in its trade network.</German>
+		<Italian>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it. A city can build one only with Phosphate in its trade network.</Italian>
+		<Spanish>Helps a city grow back fast after drafting or losses: it keeps half the stored food each time the city grows. Corn, Rice and Wheat also give health with it. A city can build one only with Phosphate in its trade network.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GROCER_STRATEGY</Tag>
-		<English>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</English>
-		<French>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</French>
-		<German>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</German>
-		<Italian>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</Italian>
-		<Spanish>More gold, and spices, wine and bananas give health with it; a Supermarket needs one.</Spanish>
+		<English>More gold, and spices, wine and bananas give health with it; a Supermarket needs one. A city can build one only with Phosphate in its trade network.</English>
+		<French>More gold, and spices, wine and bananas give health with it; a Supermarket needs one. A city can build one only with Phosphate in its trade network.</French>
+		<German>More gold, and spices, wine and bananas give health with it; a Supermarket needs one. A city can build one only with Phosphate in its trade network.</German>
+		<Italian>More gold, and spices, wine and bananas give health with it; a Supermarket needs one. A city can build one only with Phosphate in its trade network.</Italian>
+		<Spanish>More gold, and spices, wine and bananas give health with it; a Supermarket needs one. A city can build one only with Phosphate in its trade network.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HARBOR_STRATEGY</Tag>
@@ -251,11 +251,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MONUMENT_STRATEGY</Tag>
-		<English>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</English>
-		<French>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</French>
-		<German>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</German>
-		<Italian>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</Italian>
-		<Spanish>Cheap happiness, but a city can build one only with Marble in its trade network, so keep your capital's Marble quarry connected. Never captured.</Spanish>
+		<English>Cheap happiness in any city. Never captured.</English>
+		<French>Cheap happiness in any city. Never captured.</French>
+		<German>Cheap happiness in any city. Never captured.</German>
+		<Italian>Cheap happiness in any city. Never captured.</Italian>
+		<Spanish>Cheap happiness in any city. Never captured.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MT_RUSHMORE_STRATEGY</Tag>

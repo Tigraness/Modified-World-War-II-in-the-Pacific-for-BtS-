@@ -7258,6 +7258,12 @@ bool CvUnit::canSpreadCorporation(const CvPlot* pPlot, CorporationTypes eCorpora
 			return false;
 		}
 
+		// WWII in the Pacific+ (Tigranes, build 36): corporations that use cereals spread only to cities with Phosphate
+		if (isWW2PhosphateCorporation(eCorporation) && getWW2PhosphateBonus() != NO_BONUS && !pCity->hasBonus(getWW2PhosphateBonus()))
+		{
+			return false;
+		}
+
 		if (GET_PLAYER(getOwnerINLINE()).getGold() < spreadCorporationCost(eCorporation, pCity))
 		{
 			return false;

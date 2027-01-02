@@ -3663,6 +3663,67 @@ bool isWW2ClaimImprovement(ImprovementTypes eImprovement)
 	return (eImprovement != NO_IMPROVEMENT && (eImprovement == getWW2RadarImprovement() || eImprovement == getWW2FortImprovement()));
 }
 
+/* WWII in the Pacific+ (Tigranes, build 36; Tigran, 2 Jan 2027: "add requirement for granary, grocer, farm    */
+/* improvement and spread of corporation dependent on cereals, like Rice"): Marble is now Phosphate. The key     */
+/* BONUS_MARBLE stays, so maps and saves keep working. Granary and Grocer ask for it in the XML.                 */
+BonusTypes getWW2PhosphateBonus()
+{
+	static int iPhosphate = -2;
+	if (iPhosphate == -2)
+	{
+		if (GC.getNumBonusInfos() == 0)
+		{
+			return NO_BONUS; // XML not loaded yet: look again next time
+		}
+		iPhosphate = GC.getInfoTypeForString("BONUS_MARBLE", true);
+	}
+	return (BonusTypes)iPhosphate;
+}
+
+/* Farms are fertilized with phosphate: no new Farm without it (CvPlot::canBuild). */
+bool isWW2PhosphateImprovement(ImprovementTypes eImprovement)
+{
+	static int iFarm = -2;
+	if (iFarm == -2)
+	{
+		if (GC.getNumImprovementInfos() == 0)
+		{
+			return false;
+		}
+		iFarm = GC.getInfoTypeForString("IMPROVEMENT_FARM", true);
+	}
+	return (eImprovement != NO_IMPROVEMENT && eImprovement == iFarm);
+}
+
+/* A corporation that uses Wheat, Corn or Rice spreads only to a city with phosphate (CvUnit::canSpreadCorporation). */
+bool isWW2PhosphateCorporation(CorporationTypes eCorporation)
+{
+	if (eCorporation == NO_CORPORATION)
+	{
+		return false;
+	}
+	static int aiCereal[3] = { -2, -2, -2 };
+	if (aiCereal[0] == -2)
+	{
+		if (GC.getNumBonusInfos() == 0)
+		{
+			return false;
+		}
+		aiCereal[0] = GC.getInfoTypeForString("BONUS_WHEAT", true);
+		aiCereal[1] = GC.getInfoTypeForString("BONUS_CORN", true);
+		aiCereal[2] = GC.getInfoTypeForString("BONUS_RICE", true);
+	}
+	for (int i = 0; i < GC.getNUM_CORPORATION_PREREQ_BONUSES(); ++i)
+	{
+		int iBonus = GC.getCorporationInfo(eCorporation).getPrereqBonus(i);
+		if (iBonus != NO_BONUS && (iBonus == aiCereal[0] || iBonus == aiCereal[1] || iBonus == aiCereal[2]))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 /* WWII in the Pacific+ (build 30; Tigran, 20 Dec: "5 % and 10% each"): the percent chance that one air bomb   */
 /* destroys a Fort (WW2_FORT_DESTROY_CHANCE, 5) or a Radar Station (WW2_RADAR_DESTROY_CHANCE, 10), whatever the */
 /* bomb rate; -1 for any other improvement, which keeps the bomb rate against air bomb defense roll.             */

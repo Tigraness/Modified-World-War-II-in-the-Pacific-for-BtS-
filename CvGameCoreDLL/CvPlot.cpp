@@ -2560,6 +2560,20 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 					return false;
 				}
 			}
+
+			// WWII in the Pacific+ (Tigranes, build 36): a new Farm needs Phosphate, in the city that works the tile or
+			// in the trade network next to it (as a railroad asks for Coal). Farms already standing are not touched.
+			if (isWW2PhosphateImprovement(eImprovement) && getWW2PhosphateBonus() != NO_BONUS)
+			{
+				CvCity* pFarmCity = getWorkingCity();
+				if (pFarmCity == NULL || pFarmCity->getOwnerINLINE() != ePlayer || !pFarmCity->hasBonus(getWW2PhosphateBonus()))
+				{
+					if (!isAdjacentPlotGroupConnectedBonus(ePlayer, getWW2PhosphateBonus()))
+					{
+						return false;
+					}
+				}
+			}
 		}
 
 		bValid = true;

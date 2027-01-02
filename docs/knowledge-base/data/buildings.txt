@@ -5,7 +5,7 @@ BUILDING_TRAINING_GROUNDS "~Training Grounds" [BARRACKS]  iCost=50 iDCMAirbombMi
 BUILDING_FORTIFICATIONS "~Fortifications" [FORTIFICATIONS]  iCost=100 iDefense=50 iBombardDefense=50 bNeverCapture=1 bNukeImmune=1
 BUILDING_BUNKER "~BUILDING_BUNKER" [BUNKER]  iCost=100 iAirModifier=-50 bNeverCapture=1 bNukeImmune=1 BuildingClassNeededs=[BUILDINGCLASS_FORTIFICATIONS 1]
 BUILDING_TUNNEL_COMPLEX "Tunnel Complex" [TUNNEL_COMPLEX]  bWater=1 bNeverCapture=1 bNukeImmune=1 iMinAreaSize=10 BuildingClassNeededs=[BUILDINGCLASS_FORTIFICATIONS 1; BUILDINGCLASS_BUNKER 1]
-BUILDING_GRANARY "~BUILDING_GRANARY" [GRANARY]  iCost=60 iCitySizePrereq=4 iDCMAirbombMission=2 iFoodKept=50 iConquestProb=80 BonusHealthChanges=[BONUS_CORN 1; BONUS_RICE 1; BONUS_WHEAT 1] ProductionTraits=[TRAIT_EXPANSIVE 100]
+BUILDING_GRANARY "~BUILDING_GRANARY" [GRANARY]  iCost=60 iCitySizePrereq=4 Bonus=BONUS_MARBLE iDCMAirbombMission=2 iFoodKept=50 iConquestProb=80 BonusHealthChanges=[BONUS_CORN 1; BONUS_RICE 1; BONUS_WHEAT 1] ProductionTraits=[TRAIT_EXPANSIVE 100]
 BUILDING_AQUEDUCT "~Sewer System" [AQUEDUCT]  iCost=100 iCitySizePrereq=6 iDCMAirbombMission=2 iHealth=2 bCenterInCity=1 iConquestProb=80 TechTypes=[NONE; NONE; NONE]
 BUILDING_KHMER_BARAY "~BUILDING_KHMER_BARAY" [AQUEDUCT]  iCost=100 iCitySizePrereq=4 iDCMAirbombMission=2 iHealth=2 bCenterInCity=1 iConquestProb=80 YieldChanges=[1] TechTypes=[NONE; NONE; NONE]
 BUILDING_HOSPITAL "~BUILDING_HOSPITAL" [HOSPITAL]  iCost=200 iCitySizePrereq=3 iDCMAirbombMission=2 iHealth=3 iHealRateChange=10 iConquestProb=80 BonusHealthChanges=[BONUS_INCENSE 1]
@@ -23,7 +23,7 @@ BUILDING_COAL_PLANT "~BUILDING_COAL_PLANT" [COAL_PLANT]  iCost=150 iCitySizePrer
 BUILDING_JAPANESE_SHALE_PLANT "~BUILDING_JAPANESE_SHALE_PLANT" [COAL_PLANT]  iCost=150 iCitySizePrereq=7 iDCMAirbombMission=3 bPower=1 bDirtyPower=1 iConquestProb=75 BuildingClassNeededs=[BUILDINGCLASS_FACTORY 1] YieldModifiers=[10]
 BUILDING_HYDRO_PLANT "~BUILDING_HYDRO_PLANT" [HYDRO_PLANT]  iCost=200 iCitySizePrereq=7 iDCMAirbombMission=3 bRiver=1 bPower=1 iConquestProb=75 BuildingClassNeededs=[BUILDINGCLASS_FACTORY 1]
 BUILDING_INDUSTRIAL_PARK "~Aircraft Plant" [INDUSTRIAL_PARK]  iCost=200 iCitySizePrereq=7 iDCMAirbombMission=3 iHealth=-2 iConquestProb=75 BuildingClassNeededs=[BUILDINGCLASS_FACTORY 1] BonusHealthChanges=[BONUS_OIL -1; BONUS_COAL -1] SpecialistCounts=[SPECIALIST_ENGINEER 2] FreeSpecialistCounts=[SPECIALIST_ENGINEER 1]
-BUILDING_OBELISK "~BUILDING_MONUMENT" [OBELISK]  iCost=30 Bonus=BONUS_MARBLE iHappiness=2 bNeverCapture=1 bCenterInCity=1
+BUILDING_OBELISK "~BUILDING_MONUMENT" [OBELISK]  iCost=30 iHappiness=2 bNeverCapture=1 bCenterInCity=1
 BUILDING_PUBLIC_TRANSPORTATION "~BUILDING_PUBLIC_TRANSPORTATION" [PUBLIC_TRANSPORTATION]  iCost=150 iCitySizePrereq=7 iDCMAirbombMission=2 iHealth=1 BonusHealthChanges=[BONUS_OIL 1]
 BUILDING_ACADEMY "~BUILDING_ACADEMY" [ACADEMY]  iConquestProb=100 CommerceModifiers=[50]
 BUILDING_LIBRARY "~BUILDING_LIBRARY" [LIBRARY]  iCost=90 iCitySizePrereq=4 iDCMAirbombMission=2 bNeverCapture=1 CommerceModifiers=[25] SpecialistCounts=[SPECIALIST_SCIENTIST 2]
@@ -36,7 +36,7 @@ BUILDING_THEATRE "Cinema" [THEATRE]  iCost=50 iCitySizePrereq=4 iDCMAirbombMissi
 BUILDING_COLOSSEUM "~Stadium" [COLOSSEUM]  iCost=80 iCitySizePrereq=4 iDCMAirbombMission=2 iHappiness=2 iConquestProb=70
 BUILDING_BROADCAST_TOWER "~Radio Tower" [BROADCAST_TOWER]  iCost=175 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[50] BonusHappinessChanges=[BONUS_MUSIC 1] SpecialistCounts=[SPECIALIST_ARTIST 2]
 BUILDING_MARKET "Department Store" [MARKET]  iCost=150 iCitySizePrereq=3 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[25] BonusHappinessChanges=[BONUS_FUR 1; BONUS_IVORY 1; BONUS_SILK 1; BONUS_WHALE 1; BONUS_PEARL 1; BONUS_DYE 1] ProductionTraits=[TRAIT_FINANCIAL 100] SpecialistCounts=[SPECIALIST_MERCHANT 2]
-BUILDING_GROCER "~BUILDING_GROCER" [GROCER]  iCost=150 iCitySizePrereq=4 iDCMAirbombMission=2 iConquestProb=70 CommerceModifiers=[25] BonusHealthChanges=[BONUS_SPICES 1; BONUS_WINE 1; BONUS_BANANA 1] TechTypes=[NONE; NONE; NONE] SpecialistCounts=[SPECIALIST_MERCHANT 2]
+BUILDING_GROCER "~BUILDING_GROCER" [GROCER]  iCost=150 iCitySizePrereq=4 Bonus=BONUS_MARBLE iDCMAirbombMission=2 iConquestProb=70 CommerceModifiers=[25] BonusHealthChanges=[BONUS_SPICES 1; BONUS_WINE 1; BONUS_BANANA 1] TechTypes=[NONE; NONE; NONE] SpecialistCounts=[SPECIALIST_MERCHANT 2]
 BUILDING_BANK "~BUILDING_BANK" [BANK]  iCost=200 iCitySizePrereq=5 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[50]
 BUILDING_ENGLISH_STOCK_EXCHANGE "~BUILDING_ENGLISH_STOCK_EXCHANGE" [BANK]  iCost=200 iCitySizePrereq=5 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[65]
 BUILDING_SUPERMARKET "~BUILDING_SUPERMARKET" [SUPERMARKET]  iCost=150 iCitySizePrereq=6 iDCMAirbombMission=2 iConquestProb=80 BuildingClassNeededs=[BUILDINGCLASS_GROCER 1] YieldChanges=[1] BonusHealthChanges=[BONUS_COW 1; BONUS_DEER 1; BONUS_PIG 1; BONUS_SHEEP 1]
@@ -63,7 +63,7 @@ BUILDING_GOLDEN_GATE "~The Golden Gate Bridge" [GOLDEN_GATE] WW iCost=1500 bWate
 BUILDING_IMPERIAL_PALACE "~The Imperial Palace" [IMPERIAL_PALACE] WW iCost=800 iDefense=50 iBombardDefense=50 iGreatPeopleRateChange=2 iAllCityDefense=25 bNukeImmune=1 iConquestProb=100 SpecialistCounts=[SPECIALIST_SPY 2]
 BUILDING_HOLLYWOOD "~BUILDING_HOLLYWOOD" [HOLLYWOOD] WW iCost=1000 iGreatPeopleRateChange=2 FreeBonus=BONUS_MOVIES bNukeImmune=1 iConquestProb=100 CommerceModifiers=[50]
 BUILDING_GREAT_DAM "~Hoover Dam" [GREAT_DAM] WW iCost=1750 bRiver=1 iGreatPeopleRateChange=2 bAreaCleanPower=1 bNukeImmune=1 iConquestProb=100
-BUILDING_PENTAGON "Makalapa" [PENTAGON] WW iCost=1250 PrereqTech=TECH_WW2_TOTAL_MOBILIZATION iCitySizePrereq=4 Bonus=BONUS_STONE iGreatPeopleRateChange=2 bNukeImmune=1 iConquestProb=100 PrereqBonuses=[BONUS_MARBLE]
+BUILDING_PENTAGON "Makalapa" [PENTAGON] WW iCost=1250 PrereqTech=TECH_WW2_TOTAL_MOBILIZATION iCitySizePrereq=4 Bonus=BONUS_STONE iGreatPeopleRateChange=2 bNukeImmune=1 iConquestProb=100
 BUILDING_YAWATA "Yawata Steel Works" [YAWATA] WW iCost=1250 PrereqTech=TECH_AMPHIBIOUS_OPERATIONS iCitySizePrereq=4 Bonus=BONUS_COAL bNukeImmune=1 iConquestProb=100 PrereqBonuses=[BONUS_IRON]
 BUILDING_MILITARY_ACADEMY "~BUILDING_MILITARY_ACADEMY" [MILITARY_ACADEMY]  iMilitaryProductionModifier=50 iConquestProb=100
 BUILDING_SHWEDAGON_PAYA "~BUILDING_SHWEDAGON_PAYA" [SHWEDAGON_PAYA] WW iCost=450 iGreatPeopleRateChange=2 iAreaHappiness=1 bNukeImmune=1 iConquestProb=100 TechTypes=[NONE; NONE; NONE]

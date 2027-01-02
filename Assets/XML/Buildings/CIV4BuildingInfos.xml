@@ -1228,7 +1228,7 @@
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
-			<Bonus>NONE</Bonus>
+			<Bonus>BONUS_MARBLE</Bonus>
 			<PrereqBonuses/>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -4434,7 +4434,7 @@
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<PrereqTech>NONE</PrereqTech>
 			<TechTypes/>
-			<Bonus>BONUS_MARBLE</Bonus>
+			<Bonus>NONE</Bonus>
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<HappinessTraits>
@@ -6785,7 +6785,7 @@
 				<PrereqTech>NONE</PrereqTech>
 				<PrereqTech>NONE</PrereqTech>
 			</TechTypes>
-			<Bonus>NONE</Bonus>
+			<Bonus>BONUS_MARBLE</Bonus>
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<HappinessTraits/>
@@ -9002,12 +9002,7 @@
 			<ConstructSound/>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
-			<BonusProductionModifiers>
-				<BonusProductionModifier>
-					<BonusType>BONUS_MARBLE</BonusType>
-					<iProductonModifier>100</iProductonModifier>
-				</BonusProductionModifier>
-			</BonusProductionModifiers>
+			<BonusProductionModifiers/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -10634,12 +10629,7 @@
 			<ConstructSound/>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
-			<BonusProductionModifiers>
-				<BonusProductionModifier>
-					<BonusType>BONUS_MARBLE</BonusType>
-					<iProductonModifier>100</iProductonModifier>
-				</BonusProductionModifier>
-			</BonusProductionModifiers>
+			<BonusProductionModifiers/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -11581,9 +11571,7 @@
 			<PrereqTech>TECH_WW2_TOTAL_MOBILIZATION</PrereqTech>
 			<TechTypes/>
 			<Bonus>BONUS_STONE</Bonus>
-			<PrereqBonuses>
-				<BonusType>BONUS_MARBLE</BonusType>
-			</PrereqBonuses>
+			<PrereqBonuses/>
 			<ProductionTraits/>
 			<HappinessTraits/>
 			<NoBonus>NONE</NoBonus>

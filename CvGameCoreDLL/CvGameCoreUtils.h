@@ -433,6 +433,10 @@ PromotionTypes getWW2MarchPromotion();
 PromotionTypes getWW2BoxDefensePromotion();
 CivilizationTypes getWW2EnglandCiv();
 bool isWW2ClaimImprovement(ImprovementTypes eImprovement);
+// WWII in the Pacific+ (Tigranes, build 36): Phosphate (still keyed BONUS_MARBLE), and what needs it besides buildings
+BonusTypes getWW2PhosphateBonus();
+bool isWW2PhosphateImprovement(ImprovementTypes eImprovement);
+bool isWW2PhosphateCorporation(CorporationTypes eCorporation);
 int getWW2AirBombDestroyChance(ImprovementTypes eImprovement);	// WW2 build 30
 PlayerTypes getWW2ClaimHandover(const CvPlot* pPlot, PlayerTypes eHolder);	// WW2 build 17
 void doWW2ClaimOwnerPass();	// WW2 build 17

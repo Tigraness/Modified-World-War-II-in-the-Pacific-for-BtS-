@@ -7428,6 +7428,20 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 				}
 			}
 
+			// WWII in the Pacific+ (Tigranes, build 36): Phosphate also opens Farms (valued like a railroad's Coal) and the
+			// spread of this nation's cereal corporations; Granary and Grocer are counted with the buildings above
+			if (eBonus == getWW2PhosphateBonus())
+			{
+				iValue += 80;
+				for (iI = 0; iI < GC.getNumCorporationInfos(); iI++)
+				{
+					if (isWW2PhosphateCorporation((CorporationTypes)iI) && kTeam.hasHeadquarters((CorporationTypes)iI) && !isNoCorporations())
+					{
+						iValue += 40;
+					}
+				}
+			}
+
 			//	int iCorporationValue = AI_corporationBonusVal(eBonus);
 			//	iValue += iCorporationValue;
 			//
@@ -9458,6 +9472,12 @@ int CvPlayerAI::AI_executiveValue(CvArea* pArea, CorporationTypes eCorporation, 
 	CvTeam& kTeam = GET_TEAM(getTeam());
 	CvGame& kGame = GC.getGame();
 	CvCorporationInfo& kCorp = GC.getCorporationInfo(eCorporation);
+
+	// WWII in the Pacific+ (Tigranes, build 36): no executives for a cereal corporation while our cities have no Phosphate
+	if (isWW2PhosphateCorporation(eCorporation) && getWW2PhosphateBonus() != NO_BONUS && !hasBonus(getWW2PhosphateBonus()))
+	{
+		return 0;
+	}
 
 	int iSpreadInternalValue = 100;
 	int iSpreadExternalValue = 0;
