@@ -20,13 +20,12 @@ INCENSE,4,69,GRASS,PLANTATION,Delhi,Commonwealth,2
 IRON,5,54,GRASS,MINE,Bangalore,Commonwealth,1
 WHEAT,5,62,GRASS,FARM,Indore,Commonwealth,2
 WHEAT,5,68,GRASS,FARM,Delhi,Commonwealth,2
-WHEAT,6,54,GRASS,FARM,Bangalore,Commonwealth,1
 WHEAT,6,63,GRASS,FARM,Indore,Commonwealth,1
 WHEAT,6,72,GRASS,FARM,Delhi,Commonwealth,2
 MARBLE,6,88,PLAINS,QUARRY,Alma Ata,USSR,1
 DEER,6,96,GRASS,,Karaganda,USSR,1
-FISH,7,49,COAST,,Pondicherry,Commonwealth,2
-WHEAT,7,52,GRASS,FARM,Bangalore,Commonwealth,1
+FISH,7,49,COAST,,Pondicherry,Commonwealth,3
+WHEAT,7,52,GRASS,FARM,Pondicherry,Commonwealth,1
 WHEAT,7,54,GRASS,FARM,Bangalore,Commonwealth,1
 WHEAT,7,65,GRASS,FARM,Indore,Commonwealth,1
 WHEAT,7,70,GRASS,FARM,Delhi,Commonwealth,1
@@ -37,7 +36,7 @@ GOLD,8,59,GRASS,,Madras,Commonwealth,4
 COAL,8,96,GRASS,MINE,Karaganda,USSR,1
 IRON,8,102,TUNDRA,MINE,Omsk,USSR,1
 OIL,8,104,TUNDRA,WELL,Omsk,USSR,2
-PEARL,9,50,COAST,HARVEST_BOATS,Pondicherry,Commonwealth,1
+PEARL,9,50,COAST,HARVEST_BOATS,Pondicherry,Commonwealth,2
 STONE,9,71,GRASS,QUARRY,Delhi,Commonwealth,3
 RUBBER,10,50,GRASS,PLANTATION,Trincomalee,Commonwealth,1
 FISH,10,54,COAST,,Madras,Commonwealth,1
