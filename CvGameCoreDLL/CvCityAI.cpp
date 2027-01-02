@@ -3075,13 +3075,11 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
                                     {
                                         for (iK = 0; iK < GC.getNumPromotionInfos(); iK++)
                                         {
-                                            if (GC.getTraitInfo((TraitTypes) iJ).isFreePromotion(iK))
+                                            // build 37: the same pairing as CvUnit::init (Aggressive: Drill I for ships)
+                                            if (CvPlayer::isWW2TraitFreePromotion((TraitTypes)iJ, (PromotionTypes)iK, (UnitCombatTypes)GC.getUnitInfo(eLoopUnit).getUnitCombatType()))
                                             {
-                                                if ((GC.getUnitInfo(eLoopUnit).getUnitCombatType() != NO_UNITCOMBAT) && GC.getTraitInfo((TraitTypes) iJ).isFreePromotionUnitCombat(GC.getUnitInfo(eLoopUnit).getUnitCombatType()))
-                                                {
-                                                    iPromotionValue += 15;
-                                                    break;
-                                                }
+                                                iPromotionValue += 15;
+                                                break;
                                             }
                                         }
                                     }

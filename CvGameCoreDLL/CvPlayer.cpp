@@ -20731,6 +20731,37 @@ bool CvPlayer::isFreePromotion(UnitCombatTypes eUnitCombat, PromotionTypes eProm
 	return false;
 }
 
+// WWII in the Pacific+ (Tigranes, build 37): which of a trait's free promotions a unit type gets. A trait lists its promotions and
+// its unit types apart, and the game gives every listed promotion to every listed type. Aggressive now gives Combat I to troops and
+// Drill I to ships (Tigran, 2 Jan 2027: "frame drill for naval units as part of Aggressive trait"), and troops can take Drill I too,
+// so the rule is: when a trait names ships (UNITCOMBAT_NAVAL), the promotions that ships can take go to ships only, and the ones
+// they cannot take go to its other unit types. A trait that names no ships works as before (Protective still gives Garrison I
+// and Drill I to troops). Used where a unit is made (CvUnit::init) and where the computer values units (CvCityAI::AI_bestUnitAI).
+// One cached lookup and three array reads.
+bool CvPlayer::isWW2TraitFreePromotion(TraitTypes eTrait, PromotionTypes ePromotion, UnitCombatTypes eUnitCombat)
+{
+	if (eTrait == NO_TRAIT || ePromotion == NO_PROMOTION || eUnitCombat == NO_UNITCOMBAT)
+	{
+		return false;
+	}
+	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
+	if (!kTrait.isFreePromotion(ePromotion) || !kTrait.isFreePromotionUnitCombat(eUnitCombat))
+	{
+		return false;
+	}
+	static int s_iNaval = -2;
+	if (s_iNaval == -2)
+	{
+		s_iNaval = GC.getInfoTypeForString("UNITCOMBAT_NAVAL", true);
+	}
+	if (s_iNaval < 0 || !kTrait.isFreePromotionUnitCombat(s_iNaval))
+	{
+		return true;
+	}
+	const bool bShipPromotion = GC.getPromotionInfo(ePromotion).getUnitCombat(s_iNaval);
+	return (bShipPromotion == (eUnitCombat == (UnitCombatTypes)s_iNaval));
+}
+
 void CvPlayer::setFreePromotion(UnitCombatTypes eUnitCombat, PromotionTypes ePromotion, bool bFree)
 {
 	for (UnitCombatPromotionArray::iterator it = m_aFreeUnitCombatPromotions.begin(); it != m_aFreeUnitCombatPromotions.end(); ++it)

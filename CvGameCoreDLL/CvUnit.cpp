@@ -887,12 +887,11 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		{
 			for (iJ = 0; iJ < GC.getNumPromotionInfos(); iJ++)
 			{
-				if (GC.getTraitInfo((TraitTypes) iI).isFreePromotion(iJ))
+				// build 37: a trait that names ships gives them only the promotions ships can take (Aggressive: Drill I to ships,
+				// Combat I to troops), see CvPlayer::isWW2TraitFreePromotion
+				if (CvPlayer::isWW2TraitFreePromotion((TraitTypes)iI, (PromotionTypes)iJ, getUnitCombatType()))
 				{
-					if ((getUnitCombatType() != NO_UNITCOMBAT) && GC.getTraitInfo((TraitTypes) iI).isFreePromotionUnitCombat(getUnitCombatType()))
-					{
-						setHasPromotion(((PromotionTypes)iJ), true);
-					}
+					setHasPromotion(((PromotionTypes)iJ), true);
 				}
 			}
 		}

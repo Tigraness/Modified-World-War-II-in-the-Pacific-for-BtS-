@@ -945,6 +945,8 @@ public:
 	void resetEventCountdown(EventTypes eEvent);
 
 	bool isFreePromotion(UnitCombatTypes eUnitCombat, PromotionTypes ePromotion) const;
+	// build 37: a trait's free promotion for a unit type; a trait that names ships keeps their promotions for ships (CvPlayer.cpp)
+	static bool isWW2TraitFreePromotion(TraitTypes eTrait, PromotionTypes ePromotion, UnitCombatTypes eUnitCombat);
 	void setFreePromotion(UnitCombatTypes eUnitCombat, PromotionTypes ePromotion, bool bFree);
 	bool isFreePromotion(UnitClassTypes eUnitCombat, PromotionTypes ePromotion) const;
 	void setFreePromotion(UnitClassTypes eUnitCombat, PromotionTypes ePromotion, bool bFree);
