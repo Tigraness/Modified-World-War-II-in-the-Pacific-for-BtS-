@@ -2431,6 +2431,11 @@
 		<DefineName>WW2_VIET_MINH_MAX_BANDS</DefineName>
 		<iDefineIntVal>4</iDefineIntVal>
 	</Define>
+	<!-- build 37: Lu Han's symbolic occupation: Nationalist China's largest stack camps by Hue this many turns after the civil war start; 0 = off -->
+	<Define>
+		<DefineName>WW2_KMT_HUE_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
 	<!-- build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never -->
 	<Define>
 		<DefineName>WW2_AI_GUN_SAFE_RANGE</DefineName>
