@@ -32,8 +32,9 @@ Bomb1 to Bomb6 are the missions Airbomb Defenses, (unused), Strategic, Port, (un
 | TRAIT_CREATIVE | Paranoid (Stalin) |
 | CIVIC_HEREDITARY_RULE / POLICE_STATE / UNIVERSAL_SUFFRAGE | Personality Cult / Militarism / Democracy |
 | CIVIC_BARBARISM / VASSALAGE / BUREAUCRACY | Drafted Army / Guerrilla War / Standing Army |
-| CIVIC_TRIBALISM / SLAVERY / SERFDOM | Communism / Welfare State / Free Market |
-| CIVIC_DECENTRALIZATION / MERCANTILISM / FREE_MARKET | Consumer Goods / Modernization / Mobilization |
+| CIVIC_TRIBALISM / SLAVERY / SERFDOM | Communism / Welfare State / State Capitalism (Free Market until build 37) |
+| CIVIC_DECENTRALIZATION / MERCANTILISM / FREE_MARKET | Free Labor (Consumer Goods until build 37) / Modernization / Mobilization |
+| HANDICAP_WARLORD / NOBLE / PRINCE | Puppet / Leader / Great Leader difficulty (Lieutenant / Captain / Admiral until build 37) |
 | CIVIC_PAGANISM / ORGANIZED_RELIGION / THEOCRACY | Isolationism / Interventionism / Fanaticism |
 | BUILDING_INDUSTRIAL_PARK | Aircraft Plant |
 | BUILDING_JAIL, BUILDING_INDIAN_MAUSOLEUM | Detention Camp, Temple (India's unique building) |

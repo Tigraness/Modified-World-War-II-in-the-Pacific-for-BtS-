@@ -1,5 +1,5 @@
-BUILDING_PALACE "~BUILDING_PALACE" [PALACE] NW iCitySizePrereq=4 bCapital=1 iHappiness=1 iCitiesPrereq=4 bGovernmentCenter=1 bNukeImmune=1 YieldChanges=[8] CommerceChanges=[4]
-BUILDING_GREAT_PALACE "~BUILDING_GREAT_PALACE" [GREAT_PALACE] WW iGreatPeopleRateChange=1 bGovernmentCenter=1 bNukeImmune=1 iConquestProb=100
+BUILDING_PALACE "~BUILDING_PALACE" [PALACE] NW iCitySizePrereq=4 bCapital=1 iHappiness=1 iGreatPeopleRateChange=2 iCitiesPrereq=4 bGovernmentCenter=1 bNukeImmune=1 YieldChanges=[8] CommerceChanges=[4]
+BUILDING_GREAT_PALACE "~BUILDING_GREAT_PALACE" [GREAT_PALACE] WW iHappiness=1 bGovernmentCenter=1 bNukeImmune=1 iConquestProb=100 CommerceChanges=[2]
 BUILDING_BARRACKS "~BUILDING_BARRACKS" [BARRACKS]  iCost=50 iCitySizePrereq=2 iDCMAirbombMission=2 DomainFreeExperiences=[DOMAIN_LAND 3] ProductionTraits=[TRAIT_CREATIVE 100]
 BUILDING_TRAINING_GROUNDS "~Training Grounds" [BARRACKS]  iCost=50 iDCMAirbombMission=2 DomainFreeExperiences=[DOMAIN_LAND 3] DomainProductionModifiers=[DOMAIN_LAND 50] ProductionTraits=[TRAIT_AGGRESSIVE 100; TRAIT_CREATIVE 100]
 BUILDING_FORTIFICATIONS "~Fortifications" [FORTIFICATIONS]  iCost=100 iDefense=50 iBombardDefense=50 bNeverCapture=1 bNukeImmune=1
@@ -48,12 +48,12 @@ BUILDING_LEVEE "~BUILDING_LEVEE" [LEVEE]  iCost=180 iCitySizePrereq=3 iDCMAirbom
 BUILDING_NETHERLANDS_DIKE "~BUILDING_NETHERLANDS_DIKE" [LEVEE]  iCost=180 bWater=1 bRiver=1 iConquestProb=75 SeaPlotYieldChanges=[1]
 BUILDING_INTELLIGENCE_AGENCY "~Intercept Station" [INTELLIGENCE_AGENCY]  iCost=180 PrereqTech=TECH_CRYPTOGRAPHY iCitySizePrereq=4 iDCMAirbombMission=2 iConquestProb=66 CommerceModifiers=[50] CommerceChanges=[8] SpecialistCounts=[SPECIALIST_SPY 2]
 BUILDING_NATIONAL_SECURITY "~BUILDING_NATIONAL_SECURITY" [NATIONAL_SECURITY]  iCost=220 PrereqTech=TECH_BASIC_COMPUTERS iCitySizePrereq=7 iDCMAirbombMission=2 iEspionageDefense=50 iConquestProb=66 CommerceChanges=[8] SpecialistCounts=[SPECIALIST_SPY 2]
-BUILDING_HEROIC_EPIC "~History of WWII" [HEROIC_EPIC] NW iCost=200 iMilitaryProductionModifier=50 iGreatPeopleRateChange=1 BuildingClassNeededs=[BUILDINGCLASS_BARRACKS 1]
+BUILDING_HEROIC_EPIC "~History of WWII" [HEROIC_EPIC] NW iCost=500 iMilitaryProductionModifier=50 iGreatPeopleRateChange=1 FreePromotion=PROMOTION_MORALE PrereqBuildingClasses=[BUILDINGCLASS_MILITARY_ACADEMY 5] BuildingClassNeededs=[BUILDINGCLASS_BARRACKS 1]
 BUILDING_OXFORD_UNIVERSITY "~BUILDING_OXFORD_UNIVERSITY" [OXFORD_UNIVERSITY] NW iCost=400 iGreatPeopleRateChange=1 PrereqBuildingClasses=[BUILDINGCLASS_UNIVERSITY 5] BuildingClassNeededs=[BUILDINGCLASS_UNIVERSITY 1] CommerceModifiers=[100] SpecialistCounts=[SPECIALIST_SCIENTIST 3]
 BUILDING_WALL_STREET "~BUILDING_WALL_STREET" [WALL_STREET] NW iCost=600 iGreatPeopleRateChange=1 PrereqBuildingClasses=[BUILDINGCLASS_BANK 5] BuildingClassNeededs=[BUILDINGCLASS_BANK 1] CommerceModifiers=[100] SpecialistCounts=[SPECIALIST_MERCHANT 3]
 BUILDING_IRON_WORKS "~BUILDING_IRONWORKS" [IRON_WORKS] NW iCost=700 iDCMAirbombMission=3 iHealth=-2 iGreatPeopleRateChange=1 PrereqBuildingClasses=[BUILDINGCLASS_FORGE 5] BuildingClassNeededs=[BUILDINGCLASS_FORGE 1] SpecialistCounts=[SPECIALIST_ENGINEER 3]
 BUILDING_WEST_POINT "~BUILDING_WEST_POINT" [WEST_POINT] NW iCost=800 iGreatPeopleRateChange=1
-BUILDING_MT_RUSHMORE "~BUILDING_MT_RUSHMORE" [MT_RUSHMORE] NW iCost=500 iGreatPeopleRateChange=1 iGlobalWarWearinessModifier=-25
+BUILDING_MT_RUSHMORE "~BUILDING_MT_RUSHMORE" [MT_RUSHMORE] WW iCost=500 iGreatPeopleRateChange=1 iGlobalWarWearinessModifier=-25 iConquestProb=100
 BUILDING_RED_CROSS "~BUILDING_RED_CROSS" [RED_CROSS] NW iCost=600 iGreatPeopleRateChange=1 FreePromotion=PROMOTION_MEDIC1 PrereqBuildingClasses=[BUILDINGCLASS_HOSPITAL 5] BuildingClassNeededs=[BUILDINGCLASS_HOSPITAL 1]
 BUILDING_CENTRAL_BUREAU "~Central Bureau" [CENTRAL_BUREAU]  iConquestProb=100 CommerceModifiers=[100]
 BUILDING_ANGKOR_WAT "~BUILDING_ANGKOR_WAT" [ANGKOR_WAT] WW iCost=500 iGreatPeopleRateChange=2 bNukeImmune=1 iConquestProb=100 ObsoleteTech=TECH_WW2_TOTAL_MOBILIZATION SpecialistCounts=[SPECIALIST_PRIEST 3]

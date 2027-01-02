@@ -145,7 +145,7 @@ WW2_FIREBOMB_EXTRA_POP_LOSS = 1
 WW2_GIFT_NEVER_CITIES = 17,63;26,58;34,43;34,72;35,36;44,83;46,73;49,55;49,73;55,68;66,78;68,67;72,58;74,33;77,9;87,34;93,50;107,70;125,63;158,80
 
 # Mainland China: all Nationalist cities except Dinjan (Assam, India), Yenan, and the Japanese-held cities of China and Manchuria (Hong Kong and Formosa excluded).
-WW2_GIFT_CHINA_CITIES = 29,71;39,71;25,75;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,66;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,78;41,72;47,86;54,90;52,88;51,93;50,82;37,81;51,86
+WW2_GIFT_CHINA_CITIES = 29,71;39,71;25,75;42,70;32,76;34,72;27,78;47,69;21,80;5,84;34,67;32,80;38,67;33,84;45,69;37,77;15,86;18,91;42,66;39,61;42,77;41,86;46,73;44,83;49,73;40,82;48,79;41,72;47,86;54,90;52,88;51,93;50,82;37,81;51,86
 
 # India: Bombay, Bangalore, Delhi, Indore, Kanpur, Madras, Visakhapatnam, Imphal, Dinjan, Port Blair (build 19: Port Blair added; Calcutta removed, it is a victory city and stays British). Ceylon and Burma excluded.
 WW2_GIFT_INDIA_CITIES = 3,59;6,53;6,70;6,64;11,67;9,55;12,60;21,67;23,68;22,53
@@ -421,6 +421,9 @@ WW2_TECH_COST_DUTCH_PERCENT = 0
 # build 36: a victory city of a computer enemy of Japan with enemy troops aboard ships within this many tiles (0 = off) gets its nation's airlifts first, until it holds that many land combat units.
 WW2_AI_VC_THREAT_RANGE = 8
 WW2_AI_VC_THREAT_UNITS = 10
+
+# build 37 (Tigran, 2 Jan 2027: America should hold MIDWAY in about 60% of games; Japan took it in 0 of 16 build 36 games): 0 = while Japan is a computer player, MIDWAY is left out of the rule above through turn WW2_AI_MIDWAY_MAGIC_UNTIL (40), the Midway quest's deadline, so the only units flown there are the Magic airlift's; the rule above flew one a turn there while the Kido Butai lay off the island. 1 = as in build 36.
+WW2_AI_MIDWAY_THREAT_AIRLIFTS = 0
 
 # build 31: the cities Japan must lose before it surrenders are worth this much % more to Allied AI armies on land.
 WW2_AI_SURRENDER_TARGET_PERCENT = 100
@@ -793,9 +796,9 @@ WW2_AI_KIDO_BUTAI_MIDWAY_TRANSPORT_RANGE = 45
 # build 31: while no troops are aboard it waits up to this many turns more
 WW2_AI_KIDO_BUTAI_MIDWAY_WAIT_TROOPS = 2
 
-# build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard. More troops or an earlier turn helps Japan; 0 troops switches it off. Build 32 (Tigran: "needs to be 50-50"): 2, was 5, and it is also the most that board for Midway (0: no limit).
+# build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard. More troops or an earlier turn helps Japan; 0 troops switches it off. Build 32 (Tigran: "needs to be 50-50"): 2, was 5, and it is also the most that board for Midway (0: no limit). Build 37 (Tigran, 2 Jan 2027: America should hold MIDWAY in about 60% of games): 3. With 2 (6000 strength) Japan took it in 0 of 16 build 36 games: since build 35 MIDWAY meets the Kido Butai with 8 to 10 defenders (18378 strength in the 29 Dec game). Each troop needs its own transport (one troop each); the Kido Butai calls 5 (WW2_AI_KIDO_BUTAI_TRANSPORTS), Japan's cap of 16 is unchanged.
 WW2_AI_MIDWAY_JAPAN_TROOPS_TURN = 28
-WW2_AI_MIDWAY_JAPAN_TROOPS = 2
+WW2_AI_MIDWAY_JAPAN_TROOPS = 3
 
 # build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"): when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least WW2_AI_MIDWAY_MAGIC_STRENGTH strength from San Francisco to Midway until WW2_AI_MIDWAY_MAGIC_UNITS of them stand there (it starts with one), and keeps them there through turn WW2_AI_MIDWAY_MAGIC_UNTIL, the quest's deadline. A later MAGIC_TURN helps the US more often: 29 is about half the games, 30 about 6 in 10, 33 all; 0 switches it off. Build 32: 30, was 29.
 WW2_AI_MIDWAY_MAGIC_TURN = 30
@@ -917,6 +920,9 @@ WW2_AI_COUNTER_BATTERY_ODDS = 60
 
 # WWII in the Pacific+ (build 28): the AI builds no more artillery in an area once it has one gun per this many attack troops there, plus one.
 WW2_AI_TROOPS_PER_GUN = 2
+
+# WWII in the Pacific+ (build 37, Tigran: "Teaching computer Mao to build artillery"): after Japan's defeat the computer Mao makes a gun instead of its next attack unit while its area has fewer than one gun per this many attack troops. 0: off.
+WW2_AI_MAO_TROOPS_PER_GUN = 3
 
 # WWII in the Pacific+ (build 27d): the AI US hub (Pearl Harbor). While the AI US holds it, its old Transports and WW2_AI_US_SHUTTLE_LIBERTY Liberty ships shuttle troops from the mainland ports to the hub (sailing when full, or WW2_AI_US_SHUTTLE_WAIT turns after troops first boarded); the other Liberty ships are based at the hub and never sail back to the mainland. Invasions and task forces stage at the hub or further west.
 WW2_AI_US_HUB = 125,63
@@ -1047,3 +1053,30 @@ WW2_COMMUNISM_DRAFT_ANGER_PERCENT = 50
 
 # Build 36 (Tigran, 2 Jan 2027): under an Imperialistic leader every copy of Rice a city is connected to gives the city this much health, on top of the ordinary health of Rice. 0 = off
 WW2_IMPERIALIST_RICE_HEALTH = 1
+
+# build 37: Free Labor's commerce on every city tile
+WW2_FREE_LABOR_CITY_COMMERCE = 1
+
+# build 37: percent chance that a Chinese Infantry '45 absorbs the unit it defeats
+WW2_ABSORB_CHANCE = 20
+
+# build 37: health (percent) of an absorbed unit
+WW2_ABSORB_HEALTH = 10
+
+# build 37: percent chance that an air raid hitting an improvement kills a worker there instead
+WW2_AIRBOMB_WORKER_KILL_CHANCE = 20
+
+# build 37: escorts a computer gun needs to leave a city; -1 = off
+WW2_AI_GUN_ESCORTS = 1
+
+# build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never
+WW2_AI_GUN_SAFE_RANGE = 0
+
+# build 37: computer stacks above this size take a medic; -1 = off
+WW2_AI_STACK_MEDIC_SIZE = 10
+
+# build 37: percent chance a turn that a big computer stack takes a Garrison or anti-tank; -1 = off
+WW2_AI_STACK_HELPER_CHANCE = 33
+
+# build 37: other defenders a city always keeps when a stack takes a helper
+WW2_AI_STACK_HELPER_KEEP = 2

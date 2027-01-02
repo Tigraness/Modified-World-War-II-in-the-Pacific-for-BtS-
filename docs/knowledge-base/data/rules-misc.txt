@@ -59,14 +59,14 @@ TECH_WW2_EARLY_HELICOPTERS "Early Helicopters" Era=ERA_INDUSTRIAL iCost=2000 iGr
 === civic
 CIVIC_HEREDITARY_RULE "~Personality Cult" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDistanceMaintenanceModifier=-25 iHappyPerMilitaryUnit=1 BuildingHappinessChanges=[BUILDINGCLASS_OBELISK 1]
 CIVIC_POLICE_STATE "~Militarism" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_AXIS iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeMilitaryUnitsPopulationPercent=20 iWarWearinessModifier=-25 bNoForeignCorporations=1 CommerceModifiers=[-25; 25] Hurrys=[HURRY_POPULATION 1] BuildingHappinessChanges=[BUILDINGCLASS_BARRACKS 1]
-CIVIC_UNIVERSAL_SUFFRAGE "~Democracy" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_ALLIED iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iLargestCityHappiness=3 iWarWearinessModifier=25 Hurrys=[HURRY_GOLD 1]
+CIVIC_UNIVERSAL_SUFFRAGE "~Democracy" CivicOptionType=CIVICOPTION_GOVERNMENT TechPrereq=TECH_ALLIED iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iLargestCityHappiness=3 iWarWearinessModifier=25 iTradeRoutes=1 Hurrys=[HURRY_GOLD 1]
 CIVIC_BARBARISM "~Drafted Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iMaxConscript=4
 CIVIC_VASSALAGE "~Guerrilla War" CivicOptionType=CIVICOPTION_LEGAL TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iDomesticGreatGeneralRateModifier=25 iBaseFreeUnits=25 iFreeUnitsPopulationPercent=20 bMilitaryFoodProduction=1 iExpInBorderModifier=100 Hurrys=[HURRY_POPULATION 1]
 CIVIC_BUREAUCRACY "~Standing Army" CivicOptionType=CIVICOPTION_LEGAL iAnarchyLength=1 Upkeep=UPKEEP_HIGH iFreeExperience=2 iFreeUnitsPopulationPercent=10
-CIVIC_TRIBALISM "~Communism" CivicOptionType=CIVICOPTION_LABOR TechPrereq=TECH_COMINTERN iAnarchyLength=1 Upkeep=UPKEEP_HIGH iGreatPeopleRateModifier=-50 bNoCorporations=1 YieldModifiers=[10] Hurrys=[HURRY_POPULATION 1]
+CIVIC_TRIBALISM "~Communism" CivicOptionType=CIVICOPTION_LABOR TechPrereq=TECH_COMINTERN iAnarchyLength=1 Upkeep=UPKEEP_LOW iGreatPeopleRateModifier=-50 bNoCorporations=1 YieldModifiers=[10] Hurrys=[HURRY_POPULATION 1]
 CIVIC_SLAVERY "~Welfare State" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_HIGH iGreatPeopleRateModifier=50 iCorporationMaintenanceModifier=25 BuildingHealthChanges=[BUILDINGCLASS_HOSPITAL 2]
-CIVIC_SERFDOM "~Free Market" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=-50 iTradeRoutes=1
-CIVIC_DECENTRALIZATION "~Consumer Goods" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=-10 iLargestCityHappiness=3 SpecialistExtraCommerces=[3]
+CIVIC_SERFDOM "~State Capitalism" CivicOptionType=CIVICOPTION_LABOR iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iCorporationMaintenanceModifier=-50 TradeYieldModifiers=[25]
+CIVIC_DECENTRALIZATION "~Free Labor" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_LOW iCorporationMaintenanceModifier=25 iLargestCityHappiness=3 iWarWearinessModifier=25 SpecialistExtraCommerces=[3]
 CIVIC_MERCANTILISM "~Modernization" CivicOptionType=CIVICOPTION_ECONOMY TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_MEDIUM iWorkerSpeedModifier=50
 CIVIC_FREE_MARKET "~Mobilization" CivicOptionType=CIVICOPTION_ECONOMY iAnarchyLength=1 Upkeep=UPKEEP_HIGH iMilitaryProductionModifier=25 iWarWearinessModifier=-25
 CIVIC_PAGANISM "~Isolationism" CivicOptionType=CIVICOPTION_RELIGION TechPrereq=TECH_NEUTRAL iAnarchyLength=1 Upkeep=UPKEEP_LOW iLargestCityHappiness=4 iWarWearinessModifier=100
@@ -184,7 +184,7 @@ PROJECT_MANHATTAN_PROJECT "~Atomic Bomb Test" TechPrereq=TECH_ATOMIC_BOMB_DESIGN
 PROJECT_PLAGUE "PX Sakusen" TechPrereq=TECH_STEAM_CATAPULTS iCost=3000 iMaxGlobalInstances=1 iMaxTeamInstances=1 CreateSound=AS2D_PLAGUE BonusProductionModifiers=[BONUS_HORSE 100]
 === trait
 TRAIT_PHILOSOPHICAL "~TRAIT_PHILOSOPHICAL" iGreatPeopleRateModifier=100
-TRAIT_AGGRESSIVE "~TRAIT_AGGRESSIVE" FreePromotions=[PROMOTION_COMBAT1 1] FreePromotionUnitCombats=[UNITCOMBAT_GUN 1]
+TRAIT_AGGRESSIVE "~TRAIT_AGGRESSIVE" FreePromotions=[PROMOTION_COMBAT1 1; PROMOTION_DRILL1 1] FreePromotionUnitCombats=[UNITCOMBAT_GUN 1; UNITCOMBAT_NAVAL 1]
 TRAIT_SPIRITUAL "~TRAIT_SPIRITUAL" 
 TRAIT_EXPANSIVE "~TRAIT_EXPANSIVE" iHealth=2
 TRAIT_INDUSTRIOUS "~TRAIT_INDUSTRIOUS" iMaxGlobalBuildingProductionModifier=50 iMaxTeamBuildingProductionModifier=50 iMaxPlayerBuildingProductionModifier=50
