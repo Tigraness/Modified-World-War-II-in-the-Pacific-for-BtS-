@@ -35,6 +35,7 @@ import WW2CivilWarWait # build 36: "Play Chinese Civil War Instead", the compute
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
 import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 import WW2Fukkaku # build 35: the stronghold Fukkaku Garrisons come back when Japan can train them
+import WW2VietMinh # build 37: Viet Minh bands around French Indochina after V-J Day (flavor)
 	
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -706,6 +707,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.ww2AutorunVJ() # build 36: the "VJ" save of the Chinese civil war autorun
 		WW2CivilWarWait.beginGameTurn() # build 36: Japan is defeated, the person plays from the next turn on
 		self.ww2CheckCivilWar() # build 36: one China has no city left
+		try:
+			WW2VietMinh.beginTurn(iGameTurn) # build 37: the First Indochina War, flavor only (after V-J Day)
+		except:
+			import traceback
+			traceback.print_exc()
 
 		# check for the Conquest victory (all 20 victory cities). Build 34 (Tigran, 26 Dec 2026: "make conquest possible anytime"):
 		# also checked the moment a victory city changes hands (onCityAcquired), WorldBuilder included

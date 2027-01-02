@@ -2421,6 +2421,16 @@
 		<DefineName>WW2_AI_GUN_ESCORTS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 37: Viet Minh bands (barbarians) near French Indochina after V-J Day: chance in percent per turn, 0 = off -->
+	<Define>
+		<DefineName>WW2_VIET_MINH_CHANCE</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- build 37: at most this many Viet Minh bands alive at once -->
+	<Define>
+		<DefineName>WW2_VIET_MINH_MAX_BANDS</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
 	<!-- build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never -->
 	<Define>
 		<DefineName>WW2_AI_GUN_SAFE_RANGE</DefineName>

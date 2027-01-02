@@ -1081,6 +1081,12 @@ WW2_AIRBOMB_WORKER_KILL_CHANCE = 20
 # build 37: escorts a computer gun needs to leave a city; -1 = off
 WW2_AI_GUN_ESCORTS = 1
 
+# build 37: Viet Minh bands (barbarians) near French Indochina after V-J Day: chance in percent per turn, 0 = off
+WW2_VIET_MINH_CHANCE = 10
+
+# build 37: at most this many Viet Minh bands alive at once
+WW2_VIET_MINH_MAX_BANDS = 4
+
 # build 37: a lone computer gun may leave while no enemy is within this many tiles; 0 = never
 WW2_AI_GUN_SAFE_RANGE = 4
 
