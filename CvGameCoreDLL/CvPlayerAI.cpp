@@ -27,6 +27,149 @@
 
 int getWW2RiceHealthPerCopy(PlayerTypes ePlayer, BonusTypes eBonus);	// build 36: Rice for Imperialistic leaders, CvGameCoreUtils.cpp
 
+// WWII in the Pacific+ (Tigranes, build 36; Tigran, 2 Jan 2027: "AI France has a fixed rate of exchanging one gold resource for
+// one rice resource for anyone not at war as long as they own Saigon. Otherwise regular Civ4 trade mechanics apply")
+static BonusTypes getWW2SwapRice()
+{
+	static int s_iRice = -2;
+	if (s_iRice == -2)
+	{
+		s_iRice = GC.getInfoTypeForString("BONUS_RICE", true);
+	}
+	return (BonusTypes)s_iRice;
+}
+
+static BonusTypes getWW2SwapGold()
+{
+	static int s_iGold = -2;
+	if (s_iGold == -2)
+	{
+		s_iGold = GC.getInfoTypeForString("BONUS_GOLD", true);
+	}
+	return (BonusTypes)s_iGold;
+}
+
+// true if eSeller is a computer France that owns Saigon and is not at war with eBuyer (also used by CvDLLWidgetData.cpp)
+bool isWW2RiceForGold(PlayerTypes eSeller, PlayerTypes eBuyer)
+{
+	static int s_iFrance = -2;
+	if (s_iFrance == -2)
+	{
+		s_iFrance = GC.getInfoTypeForString("CIVILIZATION_FRANCE_VICHY", true);
+	}
+	if (s_iFrance < 0 || eSeller == NO_PLAYER || eBuyer == NO_PLAYER || eSeller == eBuyer || getWW2SwapRice() == NO_BONUS || getWW2SwapGold() == NO_BONUS)
+	{
+		return false;
+	}
+	const CvPlayer& kSeller = GET_PLAYER(eSeller);
+	if (!kSeller.isAlive() || kSeller.isHuman() || (int)kSeller.getCivilizationType() != s_iFrance || atWar(kSeller.getTeam(), GET_PLAYER(eBuyer).getTeam()))
+	{
+		return false;
+	}
+	const CvPlot* pSaigon = GC.getMapINLINE().plot(36, 53);
+	const CvCity* pCity = (pSaigon != NULL) ? pSaigon->getPlotCity() : NULL;
+	return (pCity != NULL && pCity->getOwnerINLINE() == eSeller);
+}
+
+// France gives one Rice and nothing else, and gets at least one Gold
+static bool isWW2RiceForGoldDeal(PlayerTypes eSeller, PlayerTypes eBuyer, const CLinkList<TradeData>* pSellerList, const CLinkList<TradeData>* pBuyerList)
+{
+	if (pSellerList->getLength() != 1 || !isWW2RiceForGold(eSeller, eBuyer))
+	{
+		return false;
+	}
+	const TradeData& kGiven = pSellerList->head()->m_data;
+	if (kGiven.m_eItemType != TRADE_RESOURCES || kGiven.m_iData != getWW2SwapRice())
+	{
+		return false;
+	}
+	for (CLLNode<TradeData>* pNode = pBuyerList->head(); pNode != NULL; pNode = pBuyerList->next(pNode))
+	{
+		if (pNode->m_data.m_eItemType == TRADE_RESOURCES && pNode->m_data.m_iData == getWW2SwapGold())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// France's own turn: it swaps with every computer nation that has Gold to spare and a use for Rice, one for one and once a turn
+// each, and now and then offers the swap to a person. Both sides keep their last copy. A computer master takes France's Rice for
+// nothing when it asks (AI_doDiplo), so it pays only while it has to wait before it may ask again
+static void doWW2RiceForGold(CvPlayerAI& kFrance)
+{
+	const BonusTypes eRice = getWW2SwapRice();
+	const BonusTypes eGold = getWW2SwapGold();
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const PlayerTypes eBuyer = (PlayerTypes)iI;
+		CvPlayerAI& kBuyer = GET_PLAYER(eBuyer);
+		if (!kBuyer.isAlive() || kBuyer.getTeam() == kFrance.getTeam() || !isWW2RiceForGold(kFrance.getID(), eBuyer)
+			|| isWW2LifelongEnemies(kFrance.getTeam(), kBuyer.getTeam()))
+		{
+			continue;
+		}
+		if (kFrance.getNumTradeableBonuses(eRice) <= 1)
+		{
+			return;
+		}
+		if (kBuyer.getNumTradeableBonuses(eGold) <= 1 || kBuyer.AI_corporationBonusVal(eGold) > 0)
+		{
+			continue;
+		}
+		if (kBuyer.getNumAvailableBonuses(eRice) > 0 && getWW2RiceHealthPerCopy(eBuyer, eRice) <= 0 && kBuyer.AI_corporationBonusVal(eRice) <= 0)
+		{
+			continue;
+		}
+		if (!kFrance.canContact(eBuyer) || !kFrance.AI_isWillingToTalk(eBuyer))
+		{
+			continue;
+		}
+		if (!kBuyer.isHuman() && GET_TEAM(kFrance.getTeam()).isVassal(kBuyer.getTeam()) && kBuyer.AI_getContactTimer(kFrance.getID(), CONTACT_DEMAND_TRIBUTE) == 0)
+		{
+			continue;
+		}
+
+		TradeData kRice;
+		TradeData kGold;
+		setTradeItem(&kRice, TRADE_RESOURCES, eRice);
+		setTradeItem(&kGold, TRADE_RESOURCES, eGold);
+		if (!kFrance.canTradeItem(eBuyer, kRice, false) || !kBuyer.canTradeItem(kFrance.getID(), kGold, false))
+		{
+			continue;
+		}
+		CLinkList<TradeData> ourList;
+		CLinkList<TradeData> theirList;
+		ourList.insertAtEnd(kRice);
+		theirList.insertAtEnd(kGold);
+
+		if (kBuyer.isHuman())
+		{
+			const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(kFrance.getPersonalityType());
+			if (kFrance.AI_getContactTimer(eBuyer, CONTACT_TRADE_BONUS) == 0
+				&& GC.getGameINLINE().getSorenRandNum(std::max(1, kLeader.getContactRand(CONTACT_TRADE_BONUS)), "WW2 Rice for Gold") == 0)
+			{
+				kFrance.AI_changeContactTimer(eBuyer, CONTACT_TRADE_BONUS, kLeader.getContactDelay(CONTACT_TRADE_BONUS));
+				CvDiploParameters* pDiplo = new CvDiploParameters(kFrance.getID());
+				pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+				pDiplo->setAIContact(true);
+				pDiplo->setOurOfferList(theirList);
+				pDiplo->setTheirOfferList(ourList);
+				GC.getGameINLINE().ww2BeginDiplomacy(pDiplo, eBuyer);
+			}
+		}
+		else
+		{
+			GC.getGameINLINE().implementDeal(kFrance.getID(), eBuyer, &ourList, &theirList);
+			CvWString szTo(kBuyer.getCivilizationShortDescription());
+			CvString szLine;
+			szLine.Format("Turn %d: France swaps 1 Rice for 1 Gold with %S\n", GC.getGameINLINE().getGameTurn(), szTo.GetCString());
+			gDLL->logMsg("WW2_AlliedSupply.log", szLine);
+		}
+	}
+}
+
 // build 30: true when one of the two is Stalin (the Paranoid player) and the other is America, the
 // Commonwealth or the Netherlands.
 static bool ww2IsStalinAlliedPair(PlayerTypes eA, PlayerTypes eB)
@@ -447,6 +590,8 @@ void CvPlayerAI::AI_doTurnPost()
 	AI_doDiplo();
 
 	AI_ww2AlliedSupply(); // build 24: Allied resource gifts and trade with the USSR
+
+	doWW2RiceForGold(*this); // build 36: France's Rice for Gold, one for one
 
 	AI_doSplit();
 
@@ -6364,6 +6509,12 @@ bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<T
 		return false;
 	}
 
+	// build 36: one Gold buys one Rice from a computer France that owns Saigon, and that deal is never ended by it either
+	if (isWW2RiceForGoldDeal(getID(), ePlayer, pOurList, pTheirList))
+	{
+		return true;
+	}
+
 	if (AI_goldDeal(pTheirList) && AI_goldDeal(pOurList))
 	{
 		return false;
@@ -6373,7 +6524,9 @@ bool CvPlayerAI::AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<T
 	{
 		for (pNode = pOurList->head(); pNode; pNode = pOurList->next(pNode))
 		{
-			if (getTradeDenial(ePlayer, pNode->m_data) != NO_DENIAL)
+			// build 36: AI_bonusTrade opens France's Rice for the swap above only; for any other deal the normal answer counts
+			if (((pNode->m_data.m_eItemType == TRADE_RESOURCES) ? AI_ww2BonusTrade((BonusTypes)pNode->m_data.m_iData, ePlayer, false)
+				: getTradeDenial(ePlayer, pNode->m_data)) != NO_DENIAL)
 			{
 				return false;
 			}
@@ -7617,6 +7770,16 @@ int CvPlayerAI::AI_ww2BonusBaseTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, 
 
 DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const
 {
+	// build 36: the trade window asks item by item, before it knows what is offered for it. So that a person can always put France's
+	// Rice and their own Gold on the table, neither is refused here; AI_ww2ConsiderOfferInner looks at the whole deal
+	if (eBonus == getWW2SwapRice() && GET_PLAYER(ePlayer).isHuman() && isWW2RiceForGold(getID(), ePlayer))
+	{
+		return NO_DENIAL;
+	}
+	if (eBonus == getWW2SwapGold() && isHuman() && isWW2RiceForGold(ePlayer, getID()))
+	{
+		return NO_DENIAL;
+	}
 	return AI_ww2BonusTrade(eBonus, ePlayer, false);
 }
 

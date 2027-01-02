@@ -20,6 +20,8 @@
 #include "FProfiler.h"
 #include "CvMessageControl.h"
 
+bool isWW2RiceForGold(PlayerTypes eSeller, PlayerTypes eBuyer);	// build 36: France's Rice for Gold, CvPlayerAI.cpp
+
 CvDLLWidgetData* CvDLLWidgetData::m_pInst = NULL;
 
 CvDLLWidgetData& CvDLLWidgetData::getInstance()
@@ -3613,6 +3615,11 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			{
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_CORPORATE_PRICE", GET_PLAYER(eWhoFrom).getNameKey(), GC.getDefineINT("WW2_CORP_RESOURCE_PRICE_PERCENT")));
+			}
+			if (item.m_iData == GC.getInfoTypeForString("BONUS_RICE", true) && isWW2RiceForGold(eWhoFrom, eWhoTo))
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_RICE_FOR_GOLD", GET_PLAYER(eWhoFrom).getNameKey()));
 			}
 			if (GET_PLAYER(eWhoFrom).AI_ww2IsFavoriteCivicPrice(eWhoTo))
 			{

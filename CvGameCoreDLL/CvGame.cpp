@@ -8970,7 +8970,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 bool CvGame::isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const
 {
-	// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine uses only gold, which no other corporation does. It
+	// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine uses gold and silver, which no other corporation does. It
 	// competes with General Mills, Kawasaki and Minsheng Co. all the same
 	static int s_iWW2Banque = -2;
 	static int s_aiWW2BanqueRivals[3] = { -1, -1, -1 };

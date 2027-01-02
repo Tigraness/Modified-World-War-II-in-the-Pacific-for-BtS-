@@ -858,10 +858,10 @@ void CvCity::kill(bool bUpdatePlotGroups)
 }
 
 
-// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine turns gold into rice for export. What a corporation makes
+// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine turns gold and silver into rice for export. What a corporation makes
 // normally stays in the branch's own city (m_paiNumCorpProducedBonuses), so it can never be traded and Vichy France could not give
 // it to Japan. The bank's rice goes into the owner's trade network instead, as a building's free resource does: one for every
-// working branch, however much gold the city has. Set once a turn, so that no trade network changes while it is being worked out.
+// working branch, however much gold and silver the city has. Set once a turn, so that no trade network changes while it is being worked out.
 // No building gives rice, so getFreeBonus is itself the record of what the branch ships, and saves need nothing new.
 static CorporationTypes getWW2RiceBank()
 {
