@@ -6456,6 +6456,63 @@ def applyUKships10(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(10,10)
 
+###### The Gurkhas (build 37) ######
+
+# Build 37 (Tigran, 2 Jan 2027: "grant only 6 with listed names, on approximate historical forming dates bundled with other British
+# reinforcements (no new event, just add mention in existing announcements), make them all start as Indian Infantry 45 units with new
+# red Kukri promotion"). One battalion of each regiment whose men won the Victoria Cross in Burma: its name, its regiment and the
+# drop that brings it. UK_LAND_1 to 4 are the British land reinforcements at Delhi below, CHINDITS is Orde Wingate's Chindits
+# (CvWWIIEventManager.ww2ChinditsArrive). The regiment decides where the battalion goes at Indian independence (1947 Tripartite
+# Agreement): the 2nd, 6th, 7th and 10th Gurkha Rifles went to the British Army, the others to the Indian Army.
+WW2_GURKHA_BATTALIONS = (
+	("1/7th Gurkha Rifles", 7, "UK_LAND_1"),		# Burma from 1942; Ganju Lama VC, Ningthoukhong, June 1944
+	("2/5th Royal Gurkha Rifles", 5, "UK_LAND_1"),	# Burma from 1942; Gaje Ghale VC 1943, Netrabahadur Thapa and Agansing Rai VC 1944
+	("3/2nd Gurkha Rifles", 2, "CHINDITS"),			# the first Chindit expedition, 1943; Bhanbhagta Gurung VC, March 1945
+	("3/9th Gurkha Rifles", 9, "UK_LAND_2"),		# Chindits, 1944; Frank Blaker VC, Taungni, July 1944
+	("3/6th Gurkha Rifles", 6, "UK_LAND_3"),		# Chindits, 1944; Tulbahadur Pun and Michael Allmand VC, Mogaung, June 1944
+	("4/8th Gurkha Rifles", 8, "UK_LAND_4"))		# Lachhiman Gurung VC, Taungdaw, May 1945
+WW2_GURKHA_BRITISH_REGIMENTS = (2, 6, 7, 10)
+WW2_GURKHA_MARK = "<WW2_GURKHA:"
+
+def ww2AddGurkhas(player, iX, iY, szDrop):
+	'Build 37: the Gurkha battalions of one drop, as Indian Infantry \'45 with the Kukri promotion, their name and a mark with their regiment in the unit\'s script data. Returns how many.'
+	iType = gc.getInfoTypeForString("UNIT_COLONIAL_INFANTRY_3")
+	iKukri = gc.getInfoTypeForString("PROMOTION_KUKRI")
+	if iType < 0 or not player.isAlive():
+		return 0
+	iCount = 0
+	for (szName, iRegiment, szWhen) in WW2_GURKHA_BATTALIONS:
+		if szWhen != szDrop:
+			continue
+		unit = player.initUnit(iType, iX, iY, UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+		unit.setName(szName)
+		if iKukri >= 0:
+			unit.setHasPromotion(iKukri, True)
+		unit.setScriptData("%s%d>" % (WW2_GURKHA_MARK, iRegiment))
+		iCount += 1
+		CvUtil.pyPrint("WW2 Gurkhas: the %s join the Commonwealth at (%d,%d), unit id %d" % (szName, iX, iY, unit.getID()))
+	return iCount
+
+def ww2GurkhaRegiment(pUnit):
+	'Build 37: the regiment of a Gurkha battalion (its script data mark, else its name), -1 for any other unit.'
+	szData = pUnit.getScriptData()
+	i = szData.find(WW2_GURKHA_MARK)
+	if i != -1:
+		j = szData.find(">", i)
+		try:
+			return int(szData[i + len(WW2_GURKHA_MARK):j])
+		except:
+			pass
+	szName = pUnit.getNameNoDesc()
+	for (szBattalion, iRegiment, szWhen) in WW2_GURKHA_BATTALIONS:
+		if szName == szBattalion:
+			return iRegiment
+	return -1
+
+def ww2GurkhaStaysBritish(pUnit):
+	'Build 37: True for a battalion of the 2nd, 6th, 7th or 10th Gurkha Rifles, which stay with the Commonwealth at Indian independence.'
+	return ww2GurkhaRegiment(pUnit) in WW2_GURKHA_BRITISH_REGIMENTS
+
 ###### British Land Reinforcements - Late Dec '41 ######
 
 def canTriggerUKland1(argsList):
@@ -6486,6 +6543,7 @@ def applyUKland1(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("18th Infantry Division")
 	unit.setExperience(2,2)
+	ww2AddGurkhas(player, 6, 70, "UK_LAND_1") # build 37
 
 	player = gc.getPlayer(3)
 	plot = gc.getMap().plot(23, 68)
@@ -6630,6 +6688,7 @@ def applyUKland2(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("81st West African Division")
 	unit.setExperience(4,4)
+	ww2AddGurkhas(player, 6, 70, "UK_LAND_2") # build 37
 
 	player = gc.getPlayer(3)
 	plot = gc.getMap().plot(23, 68)
@@ -6667,6 +6726,7 @@ def applyUKland3(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("5th Indian Division")
 	unit.setExperience(13,13)
+	ww2AddGurkhas(player, 6, 70, "UK_LAND_3") # build 37
 
 	player = gc.getPlayer(3)
 	plot = gc.getMap().plot(23, 68)
@@ -6707,6 +6767,7 @@ def applyUKland4(argsList):
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setName("82nd West African Division")
 	unit.setExperience(4,4)
+	ww2AddGurkhas(player, 6, 70, "UK_LAND_4") # build 37
 
 	player = gc.getPlayer(3)
 	plot = gc.getMap().plot(23, 68)

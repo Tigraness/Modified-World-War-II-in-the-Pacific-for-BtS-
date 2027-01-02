@@ -17,4 +17,68 @@
 		<Italian>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</Italian>
 		<Spanish>[ICON_BULLET]Gurkha battalions only: given with the six named battalions, it cannot be earned[NEWLINE][ICON_BULLET]At Indian independence the 5th, 8th and 9th Gurkha Rifles join India; the 2nd, 6th and 7th stay with the Commonwealth</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_1</Tag>
+		<English>New divisions arrive in India, with two Gurkha battalions: the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles.</English>
+		<French>New divisions arrive in India, with two Gurkha battalions: the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles.</French>
+		<German>New divisions arrive in India, with two Gurkha battalions: the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles.</German>
+		<Italian>New divisions arrive in India, with two Gurkha battalions: the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles.</Italian>
+		<Spanish>New divisions arrive in India, with two Gurkha battalions: the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_1_NEWS</Tag>
+		<English>New British divisions and two Gurkha battalions, the 1/7th and the 2/5th Gurkha Rifles, have arrived in India.</English>
+		<French>New British divisions and two Gurkha battalions, the 1/7th and the 2/5th Gurkha Rifles, have arrived in India.</French>
+		<German>New British divisions and two Gurkha battalions, the 1/7th and the 2/5th Gurkha Rifles, have arrived in India.</German>
+		<Italian>New British divisions and two Gurkha battalions, the 1/7th and the 2/5th Gurkha Rifles, have arrived in India.</Italian>
+		<Spanish>New British divisions and two Gurkha battalions, the 1/7th and the 2/5th Gurkha Rifles, have arrived in India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_2</Tag>
+		<English>New divisions arrive in India, with the 3/9th Gurkha Rifles.</English>
+		<French>New divisions arrive in India, with the 3/9th Gurkha Rifles.</French>
+		<German>New divisions arrive in India, with the 3/9th Gurkha Rifles.</German>
+		<Italian>New divisions arrive in India, with the 3/9th Gurkha Rifles.</Italian>
+		<Spanish>New divisions arrive in India, with the 3/9th Gurkha Rifles.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_2_NEWS</Tag>
+		<English>New British divisions and the 3/9th Gurkha Rifles have arrived in India.</English>
+		<French>New British divisions and the 3/9th Gurkha Rifles have arrived in India.</French>
+		<German>New British divisions and the 3/9th Gurkha Rifles have arrived in India.</German>
+		<Italian>New British divisions and the 3/9th Gurkha Rifles have arrived in India.</Italian>
+		<Spanish>New British divisions and the 3/9th Gurkha Rifles have arrived in India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_3</Tag>
+		<English>New divisions arrive in India, with the 3/6th Gurkha Rifles.</English>
+		<French>New divisions arrive in India, with the 3/6th Gurkha Rifles.</French>
+		<German>New divisions arrive in India, with the 3/6th Gurkha Rifles.</German>
+		<Italian>New divisions arrive in India, with the 3/6th Gurkha Rifles.</Italian>
+		<Spanish>New divisions arrive in India, with the 3/6th Gurkha Rifles.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_3_NEWS</Tag>
+		<English>New British divisions and the 3/6th Gurkha Rifles have arrived in India.</English>
+		<French>New British divisions and the 3/6th Gurkha Rifles have arrived in India.</French>
+		<German>New British divisions and the 3/6th Gurkha Rifles have arrived in India.</German>
+		<Italian>New British divisions and the 3/6th Gurkha Rifles have arrived in India.</Italian>
+		<Spanish>New British divisions and the 3/6th Gurkha Rifles have arrived in India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_4</Tag>
+		<English>New divisions arrive in India, with the 4/8th Gurkha Rifles.</English>
+		<French>New divisions arrive in India, with the 4/8th Gurkha Rifles.</French>
+		<German>New divisions arrive in India, with the 4/8th Gurkha Rifles.</German>
+		<Italian>New divisions arrive in India, with the 4/8th Gurkha Rifles.</Italian>
+		<Spanish>New divisions arrive in India, with the 4/8th Gurkha Rifles.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_GURKHAS_UK_LAND_4_NEWS</Tag>
+		<English>New British divisions and the 4/8th Gurkha Rifles have arrived in India.</English>
+		<French>New British divisions and the 4/8th Gurkha Rifles have arrived in India.</French>
+		<German>New British divisions and the 4/8th Gurkha Rifles have arrived in India.</German>
+		<Italian>New British divisions and the 4/8th Gurkha Rifles have arrived in India.</Italian>
+		<Spanish>New British divisions and the 4/8th Gurkha Rifles have arrived in India.</Spanish>
+	</TEXT>
 </Civ4GameText>

@@ -5174,7 +5174,7 @@
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_UK_LAND_1</Type>
 			<WorldNewsTexts>
-				<Text>TXT_KEY_BRITAIN_INDIA_LAND</Text>
+				<Text>TXT_KEY_WW2_GURKHAS_UK_LAND_1_NEWS</Text>
 			</WorldNewsTexts>
 			<TriggerTexts>
 				<TriggerText>
@@ -5429,7 +5429,7 @@
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_UK_LAND_2</Type>
 			<WorldNewsTexts>
-				<Text>TXT_KEY_BRITAIN_INDIA_LAND</Text>
+				<Text>TXT_KEY_WW2_GURKHAS_UK_LAND_2_NEWS</Text>
 			</WorldNewsTexts>
 			<TriggerTexts>
 				<TriggerText>
@@ -5514,7 +5514,7 @@
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_UK_LAND_3</Type>
 			<WorldNewsTexts>
-				<Text>TXT_KEY_BRITAIN_INDIA_LAND</Text>
+				<Text>TXT_KEY_WW2_GURKHAS_UK_LAND_3_NEWS</Text>
 			</WorldNewsTexts>
 			<TriggerTexts>
 				<TriggerText>
@@ -5599,7 +5599,7 @@
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_UK_LAND_4</Type>
 			<WorldNewsTexts>
-				<Text>TXT_KEY_BRITAIN_INDIA_LAND</Text>
+				<Text>TXT_KEY_WW2_GURKHAS_UK_LAND_4_NEWS</Text>
 			</WorldNewsTexts>
 			<TriggerTexts>
 				<TriggerText>

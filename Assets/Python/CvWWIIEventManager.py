@@ -3026,6 +3026,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		unit.setExperience(5, -1)
 		unit.setLevel(3)
 		CvUtil.pyPrint("WW2 Chindits: they form at (%d,%d), unit id %d" % (x, y, unit.getID()))
+		# build 37: the 3/2nd Gurkha Rifles, the Gurkha battalion of the first Chindit expedition (1943)
+		import CvRandomEventInterface
+		CvRandomEventInterface.ww2AddGurkhas(pBritain, x, y, "CHINDITS")
 		self.ww2MessageAll("TXT_KEY_WW2_CHINDITS_FORMED", x, y, "COLOR_YELLOW")
 
 	# build 32: the two American units of the CBI Theater. Name, unit, last turn AI America keeps it as garrison, the towns it marches
