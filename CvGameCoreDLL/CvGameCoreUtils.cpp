@@ -1090,6 +1090,13 @@ static int getWW2GameTagValue(const char* szTag)
 	return atoi(szData.c_str() + iPos + strlen(szTag));
 }
 
+// build 37: the China whose civics are free this turn (<WW2_FREE_CIVICS=player>, set by WW2CivilWarWait.py when the person
+// takes over a China), or -1
+int getWW2FreeCivicsPlayer()
+{
+	return getWW2GameTagValue("<WW2_FREE_CIVICS=");
+}
+
 bool isWW2MacArthurOnPlot(const CvPlot* pPlot, TeamTypes eTeam)
 {
 	if (pPlot == NULL)

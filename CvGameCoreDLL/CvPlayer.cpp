@@ -7340,7 +7340,7 @@ bool CvPlayer::canRevolution(CivicTypes* paeNewCivics) const
 		return false;
 	}
 
-	if (getRevolutionTimer() > 0)
+	if (getRevolutionTimer() > 0 && !isWW2FreeCivicTurn()) // build 37: the timer the computer left does not block a free change
 	{
 		return false;
 	}
@@ -7796,7 +7796,9 @@ void CvPlayer::foundCorporation(CorporationTypes eCorporation)
 // human privilege only, AI could abuse it"): computer nations pay the usual anarchy on that turn too
 bool CvPlayer::isWW2FreeCivicTurn() const
 {
-	return isHuman() && GC.getGameINLINE().getElapsedGameTurns() == 0;
+	// build 37 (Tigran: "Allow free civic change for human player assuming control of any China during the initial turn"):
+	// also the first turn of a China the person has just taken over (WW2CivilWarWait.py sets the mark and clears it)
+	return isHuman() && (GC.getGameINLINE().getElapsedGameTurns() == 0 || getWW2FreeCivicsPlayer() == (int)getID());
 }
 
 // build 32 (Tigran, 23 Dec 2026): Vichy France holds Indochina as Japan's vassal until it breaks free in March 1945
