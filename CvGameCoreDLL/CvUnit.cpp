@@ -9568,6 +9568,18 @@ bool CvUnit::isOnlyDefensive() const
 
 bool CvUnit::isNoCapture() const
 {
+	// WWII in the Pacific+ (Tigranes, build 37): a Viet Minh band (PROMOTION_VIET_MINH, given only by WW2VietMinh.py) may beat a
+	// garrison but never walks into a city: the First Indochina War is flavor only (Tigran, 2 Jan 2027: "No major events").
+	// The promotion's number is looked up once; afterwards this is one array read.
+	static int iWW2VietMinh = -2;
+	if (iWW2VietMinh == -2)
+	{
+		iWW2VietMinh = GC.getInfoTypeForString("PROMOTION_VIET_MINH", true);
+	}
+	if (iWW2VietMinh >= 0 && isHasPromotion((PromotionTypes)iWW2VietMinh))
+	{
+		return true;
+	}
 	return m_pUnitInfo->isNoCapture();
 }
 
