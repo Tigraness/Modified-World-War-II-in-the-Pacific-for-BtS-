@@ -46126,15 +46126,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=48,y=75
-	ImprovementType=IMPROVEMENT_LUMBERMILL
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	BonusType=BONUS_SPICES
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=48,y=76
-	BonusType=BONUS_SPICES
 	RouteType=ROUTE_ROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
