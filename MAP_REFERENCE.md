@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 05c640e6 (2027-01-02).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit bc577155 (2027-01-02).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -23,7 +23,7 @@ Landmass = 8-connected group of land tiles. Size is in land tiles; box is x-rang
 
 | Landmass | Tiles | x | y | Cities |
 |---|---|---|---|---|
-| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 88 |
+| Eurasia mainland: India, Burma, China, Indochina, Malaya, Korea, Manchuria, Siberia, Kamchatka | 3577 | 0-97 | 43-116 | 90 |
 | North America: Alaska, Canada, US West Coast | 826 | 118-169 | 65-116 | 20 |
 | Australia (incl. Cape York) | 683 | 42-79 | 3-32 | 17 |
 | New Guinea | 68 | 59-76 | 33-42 | 6 |
@@ -173,7 +173,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  76 ^^nnnn^^^^^^^nnnnnnnnnn^n#######*##n#n#######nn##,...,,,,,#,##,*#,,,...........................................................................................,,,#n######
  75 nn###nn^^^^^^n^^^nnnnnnnn*#n#####nnnnn#nn####n#n#,,.....,*nn,,,,,,...............................................................................................,,#######
  74 nn###n^^^^^nnnn^nnnnnnn^^n#^n###n#n#####nn########,.....,,#n,.....................................................................................................,#*n##*#
- 73 n#####n^^^^^^nnn^^*nnnn^n###n################n*##*,......,#,,.....................................................................................................,,n#,###
+ 73 n#####n^^^^^^n*n^^*nnnn^n###n################n*##*,......,#,,.....................................................................................................,,n#,###
  72 n######nn^^^^^^nnnn^nnnn^n##nnn###*######*#######,,.....,,,,.......................................................................................................,##,,#n
  71 n#######nn^^^^^^^^^n^^^^^^n##*^n#nn####*,#####n#nn,.....,n,...............................................,,,......................................................,,n#,##
  70 n#####*##nn^n^^^^^^^^n^nn^^n##nn^nn##nn###*#n##nn#,....,,,,...............................................,*,,......................................................,,n,,#
@@ -195,7 +195,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
  54 ...,#n####,..........,#,...,#n,#n######,.......,,,,,,n,..............,#,,................,#,,,............................................................................
  53 ...,,#*##,,..........,*,...,nn,,,*##*##,......,,#,n#,*,...........,,,,,,.................,#,#,............................................................................
  52 ....,,n##,...........,,,...,n,,.,####,,,.....,,#,,,n#,,,........,,,#,......,,,...........,,,,,,...........................................................................
- 51 .....,###,,,,..............,n#,.,,##,,.......,##,.,,,,#,.....,,,,#,,,....,,,#,....,,,.....,#,#,,,,........................................................................
+ 51 .....,##*,,,,..............,n#,.,,##,,.......,##,.,,,,#,.....,,,,#,,,....,,,#,....,,,.....,#,#,,,,........................................................................
  50 .....,n#,,##,........,,,...,*n,,.,#,,........,,,,,,#nn#,....,,*,,,,..,,,,,#,#,,,..,#,,....,,,*#,#,........................................................................
  49 .....,,,,,#*,........,#,,..,,n#,,,,,........,,,,.,#,#*n,....,#,,.....,*,,#,,,,*,..,,#,......,,,,,,,.....................,,,...............................................
  48 .,,,.....,##,........,,#,,,,,,n#,,.........,,*n,,,,,nn,,....,,,......,,,,,,..,,,...,,,.......,,#,#,.....................,*,...............................................
@@ -249,7 +249,7 @@ North is up. `#` flat land, `n` hills, `^` peaks, `*` city, `,` coast water, `.`
   0 ......................................................................,n#*n........................,,#,...................................................................
 ```
 
-## Cities (198)
+## Cities (200)
 
 Capitalized names are victory objectives as named in the map. Pop is starting population.
 
@@ -334,7 +334,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Spokane | 162,91 | 6 |
 | Wake | 92,61 | 1 |
 
-### 2 Britain/Commonwealth (56 cities)
+### 2 Britain/Commonwealth (57 cities)
 
 | City | x,y | Pop |
 |---|---|---|
@@ -379,6 +379,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Onslow | 45,22 | 1 |
 | Papeete | 139,27 | 2 |
 | Perth | 45,11 | 7 |
+| Pondicherry | 8,51 | 2 |
 | Port Blair | 22,53 | 1 |
 | PORT MORESBY | 74,33 | 4 |
 | Prince Rupert | 151,103 | 2 |
@@ -495,11 +496,12 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Saigon | 36,53 | 8 |
 | Vientiane | 33,59 | 3 |
 
-### 18 Barbarian (Tibet) (1 cities)
+### 18 Barbarian (Tibet) (2 cities)
 
 | City | x,y | Pop |
 |---|---|---|
 | Lhasa | 18,73 | 7 |
+| Shigatse | 14,73 | 2 |
 
 ## Resources (560)
 
@@ -547,7 +549,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Fish (89)
 
-(0,62) Bombay [sea] [fishing_boats]; (1,61) Bombay [sea] [fishing_boats]; (2,56) Bombay [sea]; (2,58) Bombay [sea] [fishing_boats]; (4,53) Bangalore [sea] [fishing_boats]; (7,49) Trincomalee [sea]; (10,54) Madras [sea]; (10,55) Madras [sea] [fishing_boats]; (14,59) Visakhapatnam [sea] [fishing_boats]; (19,62) CALCUTTA [sea] [fishing_boats]; (20,62) Akyab [sea] [fishing_boats]; (25,56) RANGOON [sea] [fishing_boats]; (27,51) Phuket [sea] [fishing_boats]; (29,39) Padang [sea]; (30,55) Bangkok [sea] [fishing_boats]; (31,53) Phnom-Penh [sea] [fishing_boats]; (34,36) BATAVIA [sea] [fishing_boats]; (34,41) Palembang [sea] [fishing_boats]; (35,44) SINGAPORE [sea] [fishing_boats]; (36,50) Saigon [sea] [fishing_boats]; (36,59) Hue [sea] [fishing_boats]; (37,41) Pontianak [sea] [fishing_boats]; (37,52) Saigon [sea] [fishing_boats]; (39,54) Saigon [sea] [fishing_boats]; (40,46) Sibu [sea] [fishing_boats]; (42,21) Onslow [sea]; (42,63) Hong Kong [sea] [fishing_boats]; (43,11) Perth [sea] [fishing_boats]; (44,49) Kudat [sea] [fishing_boats]; (46,7) Perth [sea]; (46,39) Makassar [sea]; (47,81) Yantai [sea] [fishing_boats]; (48,55) MANILA [sea] [fishing_boats]; (48,68) Foochow [sea] [fishing_boats]; (49,61) Aparri [sea] [fishing_boats]; (49,76) SHANGHAI [sea] [fishing_boats]; (50,73) SHANGHAI [sea] [fishing_boats]; (50,74) SHANGHAI [sea] [fishing_boats]; (51,57) MANILA [sea] [fishing_boats]; (51,65) Formosa [sea] [fishing_boats]; (52,81) Dairen [sea] [fishing_boats]; (53,47) Davao [sea]; (54,42) Ternate [sea]; (55,48) Davao [sea]; (57,74) Nagasaki [sea] [fishing_boats]; (58,78) Hiroshima [sea] [fishing_boats]; (59,86) Vladivostok [sea] [fishing_boats]; (60,74) Nagasaki [sea] [fishing_boats]; (61,78) Hiroshima [sea] [fishing_boats]; (61,86) Vladivostok [sea] [fishing_boats]; (62,9) Adelaide [sea]; (62,37) Sansapor [sea]; (62,75) Osaka [sea] [fishing_boats]; (62,76) Osaka [sea] [fishing_boats]; (64,75) Osaka [sea] [fishing_boats]; (65,76) Osaka [sea] [fishing_boats]; (65,80) Niigata [sea] [fishing_boats]; (65,83) Niigata [sea] [fishing_boats]; (66,76) TOKYO [sea] [fishing_boats]; (67,76) TOKYO [sea] [fishing_boats]; (67,77) TOKYO [sea] [fishing_boats]; (67,88) Sapporo [sea] [fishing_boats]; (68,77) TOKYO [sea] [fishing_boats]; (69,83) Sendai [sea] [fishing_boats]; (70,111) Okhotsk [sea] [fishing_boats]; (71,31) Horn Island [sea]; (72,3) Melbourne [sea] [fishing_boats]; (73,39) Wewak [sea]; (74,26) Townsville [sea]; (75,112) Magadan [sea] [fishing_boats]; (77,6) Canberra [sea]; (77,7) Canberra [sea] [fishing_boats]; (78,21) Rockhampton [sea]; (79,9) SYDNEY [sea] [fishing_boats]; (80,13) Brisbane [sea]; (80,17) Brisbane [sea] [fishing_boats]; (83,98) Petropavlovsk [sea]; (84,100) Petropavlovsk [sea] [fishing_boats]; (96,25) Espiritu Santo [sea]; (100,6) Auckland [sea] [fishing_boats]; (103,0) Auckland [sea]; (129,109) Anchorage [sea]; (130,115) Anchorage [sea]; (152,101) Prince Rupert [sea]; (155,84) Sacramento [sea] [fishing_boats]; (157,94) Vancouver [sea] [fishing_boats]; (158,78) SAN FRANCISCO [sea] [fishing_boats]; (163,73) San Diego [sea] [fishing_boats]; (167,102) Edmonton [sea]
+(0,62) Bombay [sea] [fishing_boats]; (1,61) Bombay [sea] [fishing_boats]; (2,56) Bombay [sea]; (2,58) Bombay [sea] [fishing_boats]; (4,53) Bangalore [sea] [fishing_boats]; (7,49) Pondicherry [sea]; (10,54) Madras [sea]; (10,55) Madras [sea] [fishing_boats]; (14,59) Visakhapatnam [sea] [fishing_boats]; (19,62) CALCUTTA [sea] [fishing_boats]; (20,62) Akyab [sea] [fishing_boats]; (25,56) RANGOON [sea] [fishing_boats]; (27,51) Phuket [sea] [fishing_boats]; (29,39) Padang [sea]; (30,55) Bangkok [sea] [fishing_boats]; (31,53) Phnom-Penh [sea] [fishing_boats]; (34,36) BATAVIA [sea] [fishing_boats]; (34,41) Palembang [sea] [fishing_boats]; (35,44) SINGAPORE [sea] [fishing_boats]; (36,50) Saigon [sea] [fishing_boats]; (36,59) Hue [sea] [fishing_boats]; (37,41) Pontianak [sea] [fishing_boats]; (37,52) Saigon [sea] [fishing_boats]; (39,54) Saigon [sea] [fishing_boats]; (40,46) Sibu [sea] [fishing_boats]; (42,21) Onslow [sea]; (42,63) Hong Kong [sea] [fishing_boats]; (43,11) Perth [sea] [fishing_boats]; (44,49) Kudat [sea] [fishing_boats]; (46,7) Perth [sea]; (46,39) Makassar [sea]; (47,81) Yantai [sea] [fishing_boats]; (48,55) MANILA [sea] [fishing_boats]; (48,68) Foochow [sea] [fishing_boats]; (49,61) Aparri [sea] [fishing_boats]; (49,76) SHANGHAI [sea] [fishing_boats]; (50,73) SHANGHAI [sea] [fishing_boats]; (50,74) SHANGHAI [sea] [fishing_boats]; (51,57) MANILA [sea] [fishing_boats]; (51,65) Formosa [sea] [fishing_boats]; (52,81) Dairen [sea] [fishing_boats]; (53,47) Davao [sea]; (54,42) Ternate [sea]; (55,48) Davao [sea]; (57,74) Nagasaki [sea] [fishing_boats]; (58,78) Hiroshima [sea] [fishing_boats]; (59,86) Vladivostok [sea] [fishing_boats]; (60,74) Nagasaki [sea] [fishing_boats]; (61,78) Hiroshima [sea] [fishing_boats]; (61,86) Vladivostok [sea] [fishing_boats]; (62,9) Adelaide [sea]; (62,37) Sansapor [sea]; (62,75) Osaka [sea] [fishing_boats]; (62,76) Osaka [sea] [fishing_boats]; (64,75) Osaka [sea] [fishing_boats]; (65,76) Osaka [sea] [fishing_boats]; (65,80) Niigata [sea] [fishing_boats]; (65,83) Niigata [sea] [fishing_boats]; (66,76) TOKYO [sea] [fishing_boats]; (67,76) TOKYO [sea] [fishing_boats]; (67,77) TOKYO [sea] [fishing_boats]; (67,88) Sapporo [sea] [fishing_boats]; (68,77) TOKYO [sea] [fishing_boats]; (69,83) Sendai [sea] [fishing_boats]; (70,111) Okhotsk [sea] [fishing_boats]; (71,31) Horn Island [sea]; (72,3) Melbourne [sea] [fishing_boats]; (73,39) Wewak [sea]; (74,26) Townsville [sea]; (75,112) Magadan [sea] [fishing_boats]; (77,6) Canberra [sea]; (77,7) Canberra [sea] [fishing_boats]; (78,21) Rockhampton [sea]; (79,9) SYDNEY [sea] [fishing_boats]; (80,13) Brisbane [sea]; (80,17) Brisbane [sea] [fishing_boats]; (83,98) Petropavlovsk [sea]; (84,100) Petropavlovsk [sea] [fishing_boats]; (96,25) Espiritu Santo [sea]; (100,6) Auckland [sea] [fishing_boats]; (103,0) Auckland [sea]; (129,109) Anchorage [sea]; (130,115) Anchorage [sea]; (152,101) Prince Rupert [sea]; (155,84) Sacramento [sea] [fishing_boats]; (157,94) Vancouver [sea] [fishing_boats]; (158,78) SAN FRANCISCO [sea] [fishing_boats]; (163,73) San Diego [sea] [fishing_boats]; (167,102) Edmonton [sea]
 
 ### Fur (14)
 
@@ -591,7 +593,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Pearl (9)
 
-(9,50) Trincomalee [sea] [harvest_boats]; (38,62) Hainan [sea] [harvest_boats]; (50,26) Broome [sea] [harvest_boats]; (51,48) Davao [sea] [harvest_boats]; (61,50) Palau [sea] [harvest_boats]; (65,34) Merauke [sea] [harvest_boats]; (65,75) Osaka [sea] [harvest_boats]; (68,30) Horn Island [sea] [harvest_boats]; (141,27) Papeete [sea] [harvest_boats]
+(9,50) Pondicherry [sea] [harvest_boats]; (38,62) Hainan [sea] [harvest_boats]; (50,26) Broome [sea] [harvest_boats]; (51,48) Davao [sea] [harvest_boats]; (61,50) Palau [sea] [harvest_boats]; (65,34) Merauke [sea] [harvest_boats]; (65,75) Osaka [sea] [harvest_boats]; (68,30) Horn Island [sea] [harvest_boats]; (141,27) Papeete [sea] [harvest_boats]
 
 ### Pig (10)
 
@@ -607,7 +609,7 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 ### Sheep (13)
 
-(15,94) Barnaul [pasture]; (16,74) Lhasa [pasture]; (18,74) Lhasa [pasture]; (29,92) Biger [pasture]; (37,94) Ulan Bator [pasture]; (38,100) Ulan Ude [pasture]; (41,94) Choibalsan [pasture]; (98,7) Auckland [pasture]; (98,8) Auckland [pasture]; (99,2) Auckland [pasture]; (101,3) Auckland [pasture]; (103,5) Auckland [pasture]; (161,88) Spokane [pasture]
+(15,94) Barnaul [pasture]; (16,74) Shigatse [pasture]; (18,74) Lhasa [pasture]; (29,92) Biger [pasture]; (37,94) Ulan Bator [pasture]; (38,100) Ulan Ude [pasture]; (41,94) Choibalsan [pasture]; (98,7) Auckland [pasture]; (98,8) Auckland [pasture]; (99,2) Auckland [pasture]; (101,3) Auckland [pasture]; (103,5) Auckland [pasture]; (161,88) Spokane [pasture]
 
 ### Silk (6)
 
