@@ -417,6 +417,20 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			pPlot.setCulture(0, 2 * iOthers + 1000, True)
 			pPlot.setOwner(0)
 
+		# build 37 patches (Tigran, 2 Jan 2027: "place fort to replace quarry in Christmas island with British culture and a
+		# worker unit to be possibly captured"): the map has a Fort and a British Laborer (Christmas Island Phosphate Co) on
+		# Christmas Island (34,32), 4 tiles from BATAVIA, where no city's culture reaches. The tile gets British culture the
+		# same way and is Britain's, so the Fort keeps it until somebody lands and takes it (the island fell to Japan on
+		# 31 March 1942).
+		pPlot = CyMap().plot(34, 32)
+		if not pPlot.isNone() and not pPlot.isWater():
+			iOthers = 0
+			for iLoop in range(gc.getMAX_PLAYERS()):
+				if iLoop != 2:
+					iOthers += pPlot.getCulture(iLoop)
+			pPlot.setCulture(2, 2 * iOthers + 1000, True)
+			pPlot.setOwner(2)
+
 		self.ww2TokyoFish()
 		self.ww2RuijinStart()
 		self.ww2KengtungStart()
