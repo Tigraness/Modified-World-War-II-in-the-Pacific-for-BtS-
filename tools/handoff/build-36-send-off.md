@@ -3,8 +3,8 @@
 Build 36 is closed and frozen. Tigran, 1 Jan 2027: "This will be the last build 36 feature. Push everything, create send off note
 for Duet for cloud build 37 and wave goodbye for tonight."
 
-- Branch `build-36`. Top commit: this note's own commit, right after 3803016b (the last commit with code). Start `build-37` from it.
-- DLL in the build: sha1 0bdec3ddc979780df14d1af9f05e9a944bc71c0e, 5681152 bytes, compiled on Tigran's PC (0 errors, 0 warnings).
+- Branch `build-36`. Top commit: this note's own commit, right after 9266e0ea (the last commit with code). Start `build-37` from it.
+- DLL in the build: sha1 739809f6a64d559f2a83b78dc9b91dd89e62ebbc, 5685248 bytes, compiled on Tigran's PC (0 errors, 0 warnings).
 - **Older saves do not load. Every check below needs a new game** (new unit, building and company types).
 - Map: 198 cities (Papeete and Launceston are new). `main` was left alone.
 - Full description of every rule: `Complete List of New Features.txt`. Game results: branch `autorun-db`, `RESULTS.md` and
@@ -27,6 +27,9 @@ Compiled, text and XML checks passed, installed on his PC on 1 Jan. None of this
 | 64eb96d3 | Corporation Advisor: eight companies, oldest first, with founding years | first column Vickers-Armstrongs 1828, last Minsheng 1925, nothing overlaps; pointing at a symbol names that company; the French executive Edouard Hentsch stands in Saigon from the start |
 | 649f1c28 | The bar can be clicked; Western Allies line in the scoreboard | each click on red or blue, or on a word, moves the map to that side's next victory city (if not, read the "WW2 bar click" lines in PythonDbg.log); America, the Commonwealth and the Netherlands are indented under their sum |
 | 3803016b | The red and blue of the bar are see-through, at 0.6 | the map shows through both colors and the words stay readable; change BAR_ALPHA in WW2ScoreBar.py if not |
+| b96f0e1b | The Banque de l'Indochine takes gold and makes one Rice for each working branch; its rival is Kawasaki, not Mitsubishi | Petain's trade window shows more Rice than his fields give |
+| 9d3d2df9 | Imperialistic: every copy of Rice gives 1 health in connected cities, the extra food on tiles with 3 food is gone | the health line of TOKYO says "+N from Rice (Imperialistic)"; change WW2_IMPERIALIST_RICE_HEALTH if it is too weak or too strong |
+| 9266e0ea | The log has one "WW2 rice" line a turn for Imperialistic nations and Vichy France | the lines are in PythonDbg.log |
 | 708cea62 | Phosphate replaces Marble | farms need it (gray button with "Requires Phosphate" for Communist China); Granary asks for it, Monument asks for nothing |
 
 ## Earlier build 36 work nobody has confirmed in the game
