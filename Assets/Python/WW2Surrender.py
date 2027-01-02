@@ -657,6 +657,9 @@ def kmtLeavesDraft(szWhen):
 TAG_KMT_DEMOB = "<WW2_KMT_DEMOBILIZED=" # the turn it happened
 KMT_DEMOB_GROUPS = (("UNITCLASS_INFANTRY", "UNITCLASS_INFANTRY_2", "UNITCLASS_INFANTRY_3"), ("UNITCLASS_ARTILLERY", ),
 	("UNITCLASS_FLAK", ), ("UNITCLASS_WORKER", ))
+# Build 37 patches (Tigran, 2 Jan 2027, "Yes to all" to "Chiang's V-J demobilization also disbands half of his planes"): a fifth group,
+# every plane of Chiang's (fighters, bombers, transports; not missiles or other one-shot weapons), half of them picked the same way
+KMT_DEMOB_PLANES = len(KMT_DEMOB_GROUPS)
 
 def kmtDemobilizes():
 	if getTag(TAG_KMT_DEMOB) >= 0:
@@ -670,12 +673,14 @@ def kmtDemobilizes():
 	for i in range(len(KMT_DEMOB_GROUPS)):
 		for szClass in KMT_DEMOB_GROUPS[i]:
 			dGroup[gc.getInfoTypeForString(szClass)] = i
-	llUnits = [[] for i in range(len(KMT_DEMOB_GROUPS))]
+	llUnits = [[] for i in range(len(KMT_DEMOB_GROUPS) + 1)]
 	dGuards = {} # city tile: defenders of Chiang there
 	(pUnit, iIter) = pKMT.firstUnit(False)
 	while pUnit:
 		if not pUnit.isDead():
 			i = dGroup.get(pUnit.getUnitClassType(), -1)
+			if i < 0 and pUnit.getDomainType() == DomainTypes.DOMAIN_AIR and not gc.getUnitInfo(pUnit.getUnitType()).isSuicide():
+				i = KMT_DEMOB_PLANES
 			if i >= 0:
 				llUnits[i].append(pUnit)
 			if pUnit.plot().isCity() and WW2CityClaims.ww2IsGuard(pUnit):
@@ -700,9 +705,9 @@ def kmtDemobilizes():
 			pUnit.kill(False, -1)
 			iDone += 1
 		lGone.append(iDone)
-	CvUtil.pyPrint("WW2 turn %d: Nationalist China demobilizes: infantry %d of %d, artillery %d of %d, flak %d of %d, laborers %d of %d disbanded" % (iTurn, lGone[0], len(llUnits[0]), lGone[1], len(llUnits[1]), lGone[2], len(llUnits[2]), lGone[3], len(llUnits[3])))
+	CvUtil.pyPrint("WW2 turn %d: Nationalist China demobilizes: infantry %d of %d, artillery %d of %d, flak %d of %d, laborers %d of %d, planes %d of %d disbanded" % (iTurn, lGone[0], len(llUnits[0]), lGone[1], len(llUnits[1]), lGone[2], len(llUnits[2]), lGone[3], len(llUnits[3]), lGone[4], len(llUnits[4])))
 	if sum(lGone) > 0:
-		tellAll(localText.getText("TXT_KEY_WW2_KMT_DEMOBILIZED", (lGone[0], lGone[1], lGone[2], lGone[3])), "AS2D_POSITIVE_DINK")
+		tellAll(localText.getText("TXT_KEY_WW2_KMT_DEMOBILIZED", (lGone[0], lGone[1], lGone[2], lGone[3], lGone[4])), "AS2D_POSITIVE_DINK")
 
 def giveTechs(iGiver, iChina):
 	'''Every tech the giver knows and this China lacks. Techs that can never be traded (the atomic ones, and the side techs such
