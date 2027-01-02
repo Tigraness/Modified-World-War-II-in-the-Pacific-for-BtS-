@@ -56,7 +56,7 @@ autorun database (branch `autorun-db`, how-to in `autorun-db/REPORTING-SOP.md`).
   (0 Japan ... 8 Siam; India is not offered: no cities until independence, which only comes to a computer India) and
   starts a new game for the user to play, full screen, random seed, no autoplay (Open-Save.ps1 -NewGame -Player N;
   autorun.txt `play=1`, `seed=`, `seat=`; the mod moves the seat from Japan in onGameStart with CyGame.setWW2HumanSeat and
-  writes "starting <turn>", then "playing <turn> as <nation>"; the window closes at "playing"), 3 plays a full new game to T216 with -JapanRefuses, 5 plays the Chinese civil war (-TargetTurn 216 -NewGame -PastVictory); runs Start-Autorun.ps1.
+  writes "starting <turn>", then "playing <turn> as <nation>"; the window closes at "playing"), 3 plays one new game with -JapanRefuses until a victory, at the latest T216, 5 plays the Chinese civil war (-TargetTurn 216 -NewGame -PastVictory); runs Start-Autorun.ps1.
   The user does not use PowerShell directly.
 - `tools/autorun/summarize_logs.py <Logs folder>` reports any Logs folder without changing it.
 - Economy data (build 23): ww2LogEconomy in CvWWIIEventManager.py prints a "PY:WW2 economy turn ..." line per
