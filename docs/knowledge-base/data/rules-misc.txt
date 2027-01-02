@@ -135,6 +135,7 @@ PROMOTION_FIREBOMBING "Firebombing" PromotionPrereqOr1=PROMOTION_COMBAT2 TechPre
 PROMOTION_WW2_BOX_DEFENSE "Box Defense" 
 PROMOTION_KUKRI "Kukri" iWithdrawalChange=20 iHillsAttack=25 iHillsDefense=25 FeatureAttacks=[FEATURE_JUNGLE 25] FeatureDefenses=[FEATURE_JUNGLE 25]
 PROMOTION_VIET_MINH "Viet Minh" 
+PROMOTION_INSURGENT "Insurgents" 
 === bonus
 BONUS_ALUMINUM "~BONUS_ALUMINUM" BonusClassType=BONUSCLASS_MODERN TechCityTrade=TECH_CONSTRUCTION_ENGINEERING iPlacementOrder=2 iConstAppearance=100 YieldChanges=[1]
 BONUS_COAL "~BONUS_COAL" BonusClassType=BONUSCLASS_GENERAL TechCityTrade=TECH_CONSTRUCTION_ENGINEERING iPlacementOrder=2 iConstAppearance=100 YieldChanges=[1]

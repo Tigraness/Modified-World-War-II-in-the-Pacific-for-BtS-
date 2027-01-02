@@ -1098,6 +1098,12 @@ WW2_VIET_MINH_CHANCE = 10
 # build 37: at most this many Viet Minh bands alive at once
 WW2_VIET_MINH_MAX_BANDS = 4
 
+# build 37: the unrest of 1945-1949 after V-J Day (WW2Insurgency.py): Independent bands, news, the Kashmir stack; 1 = on, 0 = off
+WW2_INSURGENCY = 1
+
+# build 37: every band chance of WW2Insurgency.py in percent of itself (100 = as written, 200 = twice as often, 0 = no bands; news and the Kashmir stack stay)
+WW2_INSURGENCY_PERCENT = 100
+
 # build 37: Lu Han's symbolic occupation: Nationalist China's largest stack goes to Hue after the civil war start and walks home (open borders kept); 1 = on, 0 = off
 WW2_LU_HAN_OCCUPATION = 1
 

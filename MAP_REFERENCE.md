@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 94c1a6a (2027-01-02).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 83429ee (2027-01-02).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 

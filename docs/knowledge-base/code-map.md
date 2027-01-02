@@ -15,6 +15,8 @@
 | `WW2CityClaims.py` | Forts and radar stations follow a city handed over by Python |
 | `WW2Map1946.py` | The borders of 1946 after an Allied victory: owner tables, city swaps, troops going home, occupation of Japan |
 | `WW2Diplo1946.py` | The diplomacy of 1946 after V-J Day: every grudge and counter wiped (the DLL's `CvGame::ww2ForgetDiplomacy`), the 1946 leader attitudes table, worst enemies again |
+| `WW2VietMinh.py` | Viet Minh bands near French Indochina after V-J Day, Lu Han's occupation, Indochina news |
+| `WW2Insurgency.py` | The unrest of 1945-1949 after V-J Day: the MOVEMENTS table (Independent bands by place, dates, chance), NEWS, riots, the Kashmir stack and ceasefire, garrisons for a city the Independents take (`cityAcquired`). Log lines start "unrest:" in PythonDbg.log |
 | `UnitNames.py`, `CivSpecificNameUtils.py` | Historical names |
 | `Screens/CvMainInterface.py`, `Screens/CvTechChooser.py`, `Screens/CvCorporationScreen.py`, `WW2TechIcons.py`, `WW2ScoreBar.py` | Screens. A changed stock screen must stay in `Screens/`: the game looks there first, so a copy in `Assets/Python` itself is never loaded |
 
