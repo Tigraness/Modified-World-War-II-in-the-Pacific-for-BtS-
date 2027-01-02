@@ -81,4 +81,12 @@
 		<Italian>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Italian>
 		<Spanish>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_NEUTRALS_LEAVE_CHINA</Tag>
+		<English>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</English>
+		<French>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</French>
+		<German>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</German>
+		<Italian>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</Italian>
+		<Spanish>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</Spanish>
+	</TEXT>
 </Civ4GameText>

@@ -26,6 +26,7 @@ TAG_OIL = "<WW2_SOVIET_OIL=" # the turn the Oil appeared in a border city of Com
 TAG_MANPOWER = "<WW2_MANPOWER_1946=" # build 37: the turn Japanese Manpower left every city outside Japan
 TAG_ONODA = "<WW2_ONODA=" # build 37: the turn the holdout on Lubang was left behind
 TAG_CHINAS = "<WW2_CHINAS_1946=" # build 37: the turn the two Chinas got their civil war start (chinas1946)
+TAG_EXPEL = "<WW2_NEUTRALS_OUT_1946=" # build 37: the turn the foreign troops left China (expelNeutrals)
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -866,6 +867,51 @@ def chinas1946():
 	CvUtil.pyPrint("WW2 turn %d: civil war start: %s; Jingbei garrisons in %d cities (%s); %s" % (iTurn, ", ".join(lSpecial), len(lJingbei), ", ".join(lJingbei), szKoreans))
 	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_CIVIL_WAR_START", (len(lJingbei), )), "AS2D_POSITIVE_DINK")
 
+def expelNeutrals():
+	'''Build 37 (Tigran, 2 Jan 2027: "Expel neutral forces out of China right after 1946 map is drawn even with open borders. Later
+	neutrals can walk around as observers, just like with usual open borders"): once, right after the map of 1946 and the start of
+	the civil war, every unit that can fight (and every ship with cargo) of a nation at peace with the China whose land, city, Fort or
+	waters it stands in goes to its nation's nearest city, else its team's: a port for a ship, with its cargo, and room for a plane.
+	Workers, spies, Great People and executives stay. A nation at war with a China is not neutral and stays. Afterwards the usual rules
+	hold: with open borders their units may come back. Cost: one pass over the units of the other nations, once.'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_EXPEL) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_EXPEL, iTurn)
+	lKept = [(t[0], t[1], plotOf(t).getOwner()) for t in listCities()]
+	dTeams = {}
+	for iChina in (KMT, PRC):
+		if gc.getPlayer(iChina).isAlive():
+			dTeams[iChina] = gc.getPlayer(iChina).getTeam()
+	dGone = {}
+	iStay = 0
+	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if iPlayer in (KMT, PRC) or not pPlayer.isAlive() or pPlayer.isBarbarian():
+			continue
+		lOut = []
+		(pUnit, iIter) = pPlayer.firstUnit(False)
+		while pUnit:
+			if not pUnit.isDead() and not pUnit.isCargo() and (pUnit.canFight() or pUnit.getCargo() > 0):
+				iOwner = pUnit.plot().getOwner()
+				if iOwner in dTeams and not gc.getTeam(pPlayer.getTeam()).isAtWar(dTeams[iOwner]):
+					lOut.append(pUnit)
+			(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
+		for pUnit in lOut:
+			tHome = nearestHome(pUnit, lKept)
+			if tHome is None:
+				iStay += 1
+				continue
+			moveTo(pUnit, tHome)
+			dGone[iPlayer] = dGone.get(iPlayer, 0) + 1
+	iGone = 0
+	for iCount in dGone.values():
+		iGone += iCount
+	CvUtil.pyPrint("WW2 turn %d: foreign troops leave China: %d (by nation %s), %d have nowhere to go and stay" % (iTurn, iGone, dGone, iStay))
+	if iGone > 0:
+		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_NEUTRALS_LEAVE_CHINA", (iGone, )), "AS2D_POSITIVE_DINK")
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
@@ -886,6 +932,7 @@ def run():
 	settleForts()
 	sovietGift()
 	chinas1946() # build 37
+	expelNeutrals() # build 37
 	sovietOil()
 
 def civilWarVictor():
