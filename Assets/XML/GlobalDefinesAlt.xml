@@ -717,6 +717,11 @@
 		<DefineName>WW2_AI_US_FIRST_TARGETS</DefineName>
 		<DefineTextVal>87,34</DefineTextVal>
 	</Define>
+	<!-- build 37 patches (Tigran, 2 Jan 2027: "after Guadalcanal [...] USA must be laser focused on MIdway if it was lost"): 1 = while an enemy holds Midway (WW2_AI_KIDO_BUTAI_MIDWAY) and Guadalcanal (first of WW2_AI_US_FIRST_TARGETS) is in friendly hands, every AI US task force that can reach Midway goes there first, changing its goal if needed; 0 = off. -->
+	<Define>
+		<DefineName>WW2_AI_US_MIDWAY_FIRST</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them. -->
 	<Define>
 		<DefineName>WW2_AI_AIRLIFT_FRONT_CAP</DefineName>

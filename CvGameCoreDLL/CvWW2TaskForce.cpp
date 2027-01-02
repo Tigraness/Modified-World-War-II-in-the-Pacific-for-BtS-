@@ -1803,6 +1803,34 @@ static int ww2USFirstTarget(const CvPlayerAI& kPlayer, int iPlot)
 	return -1;
 }
 
+// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027: "after Guadalcanal -- USA must be laser focused on MIdway
+// if it was lost. number one priority for any existing Task force (change goal if nessesary, America would never go anywhere if
+// MIdway is not secured)"): on for the AI US (WW2_AI_US_MIDWAY_FIRST 1) while an enemy holds Midway (WW2_AI_KIDO_BUTAI_MIDWAY) and
+// Guadalcanal (the first of WW2_AI_US_FIRST_TARGETS) is in friendly hands. Then every US task force that can reach Midway takes it
+// as its target: new ones whatever the scores (and from any distance in the same sea), forming and sailing ones change their goal
+// (not during a landing). When Midway's defenses hold, the force goes back to port to form again for Midway instead of taking a
+// nearer target, so it never bounces between Midway and another city. A force that cannot reach Midway keeps its own goal.
+// Cost: one look at two cities per check; a sailing or forming force with another target scores the targets every second turn.
+static bool ww2MidwayFirstOn(const CvPlayerAI& kPlayer)
+{
+	if (GC.getDefineINT("WW2_AI_US_MIDWAY_FIRST") <= 0 || !kPlayer.AI_isWW2America() || kPlayer.isHuman())
+	{
+		return false;
+	}
+	CvPlot* pMidway = ww2Plot(ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY"));
+	CvPlot* pGuadalcanal = ww2Plot(ww2DefinePlot("WW2_AI_US_FIRST_TARGETS"));
+	if (pMidway == NULL || pGuadalcanal == NULL || pMidway->getPlotCity() == NULL || pGuadalcanal->getPlotCity() == NULL)
+	{
+		return false;
+	}
+	return atWar(pMidway->getTeam(), kPlayer.getTeam()) && !atWar(pGuadalcanal->getTeam(), kPlayer.getTeam());
+}
+
+static bool ww2IsMidwayFirst(const CvPlayerAI& kPlayer, int iPlot)
+{
+	return iPlot >= 0 && iPlot == ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY") && ww2MidwayFirstOn(kPlayer);
+}
+
 // build 35 (Tigran, 28 Dec 2026: "help AI America by giving them Leyte for free when quest fires, making it staging ground for
 // Manila task force"): once Python has handed Leyte to a computer America (<WW2_LEYTE_STAGING>, applyReturnToManila), and
 // until MacArthur's return (<WW2_MAC_RETURNED>), Leyte (WW2_AI_US_LEYTE) is a staging port even with enemies near, Manila
@@ -2297,7 +2325,8 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 				iBestNoTroops = 0;
 				iBestDistance = plotDistance(pFirstHub->getX_INLINE(), pFirstHub->getY_INLINE(), pCity->getX_INLINE(), pCity->getY_INLINE());
 			}
-			if (pBestPort == NULL || (iBestDistance > iMaxRange && pFirstHub == NULL))
+			bool bMidwayFirst = ww2IsMidwayFirst(kPlayer, ww2PlotIndex(pCityPlot)); // build 37 patches: from any distance in the same sea
+			if (pBestPort == NULL || (iBestDistance > iMaxRange && pFirstHub == NULL && !bMidwayFirst))
 			{
 				if (pBestPort == NULL)
 				{
@@ -2311,7 +2340,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			}
 			int iTargetIndex = ww2PlotIndex(pCityPlot);
 			int iRecruitRange = ww2RecruitRange(kPlayer, iTargetIndex); // build 32: further for a US first target
-			if ((std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() && !ww2NeedsTwoTaskForces(kPlayer, pCity)) // build 31: two together
+			if ((std::find(aiOwnTargets.begin(), aiOwnTargets.end(), iTargetIndex) != aiOwnTargets.end() && !ww2NeedsTwoTaskForces(kPlayer, pCity) && !bMidwayFirst) // build 31: two together (build 37 patches: all for Midway)
 				|| iTargetIndex == iExclude || iTargetIndex == iTokyoSkip)
 			{
 				continue; // another task force of ours is on it (build 26: or its defenses just held)
@@ -2455,6 +2484,10 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			{
 				iScore += 700; // the US leads the Allies: join its target
 			}
+			if (bMidwayFirst)
+			{
+				iScore = std::max(1, iScore); // build 37 patches: never dropped for its defenders
+			}
 			if (iScore <= 0)
 			{
 				continue;
@@ -2568,6 +2601,18 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 			}
 		}
 	}
+	// build 37 patches: Midway first (ww2MidwayFirstOn), in port or at sea, whatever the scores, when there is a tile to attack from
+	bool bMidwayPick = false;
+	for (int i = 0; i < (int)aChoices.size() && !bMidwayPick; i++)
+	{
+		if (ww2IsMidwayFirst(kPlayer, aChoices[i].iTarget)
+			&& ww2PickApproach(kPlayer, ww2Plot(aChoices[i].iTarget), aChoices[i].iWaterArea, (pFrom != NULL) ? pFrom : ww2Plot(aChoices[i].iStaging), iBombard, iLanding))
+		{
+			iPick = i;
+			bMidwayPick = true;
+			bFirstTarget = false;
+		}
+	}
 	const WW2TargetChoice& kPick = aChoices[iPick];
 	CvPlot* pTargetPlot = ww2Plot(kPick.iTarget);
 	CvPlot* pStagingPlot = ww2Plot(kPick.iStaging);
@@ -2585,7 +2630,7 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 
 	CvString szText;
 	szText.Format("target %s%s (score %d of %d choices, defenders seen %d), staging port %s, landing tile %s",
-		bFirstTarget ? "(first US target) " : "", ww2CityText(pTargetPlot).GetCString(), kPick.iScore, (int)aChoices.size(), ww2SeenDefenders(pTargetPlot, eTeam),
+		bMidwayPick ? "(Midway first) " : (bFirstTarget ? "(first US target) " : ""), ww2CityText(pTargetPlot).GetCString(), kPick.iScore, (int)aChoices.size(), ww2SeenDefenders(pTargetPlot, eTeam),
 		ww2CityText(pStagingPlot).GetCString(), (iLanding >= 0) ? ww2CityText(ww2Plot(iLanding)).GetCString() : "none (all attack from the ships)");
 	kPlayer.AI_ww2TaskForceLog(kTF, szText);
 	return true;
@@ -6019,6 +6064,37 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 			}
 		}
 
+		// build 37 patches: Midway first (ww2MidwayFirstOn). A forming force with another target, or one sailing or bombarding elsewhere,
+		// looks every second turn whether it can go for Midway instead, and changes its goal if so. Not during a landing, not the Kido
+		// Butai or the Midway guard, not a force that already changed its target because defenses held. One try per look, no loop.
+		if (((iTurn + iIndex) % 2) == 0 && !(kTF.iFlags & (WW2TF_FLAG_KIDO_BUTAI | WW2TF_FLAG_GUARD | WW2TF_FLAG_RETARGETED))
+			&& kTF.iTargetPlot >= 0 && !ww2IsMidwayFirst(*this, kTF.iTargetPlot) && ww2MidwayFirstOn(*this)
+			&& ((kTF.iState == WW2TF_FORMING && bTargetValid) || ((kTF.iState == WW2TF_SAILING || kTF.iState == WW2TF_SOFTENING) && pFlag != NULL)))
+		{
+			bool bAtSea = (kTF.iState != WW2TF_FORMING);
+			CvWW2TaskForce kOld = kTF;
+			if (ww2ChooseTarget(*this, iIndex, bAtSea ? pFlag->plot() : NULL, false) && ww2IsMidwayFirst(*this, kTF.iTargetPlot))
+			{
+				if (bAtSea)
+				{
+					kTF.iLaunchTurn = iTurn;
+					ww2SetState(*this, kTF, WW2TF_SAILING, "Midway first: changes its goal for Midway");
+				}
+				else
+				{
+					AI_ww2TaskForceLog(kTF, "Midway first: forms for Midway instead");
+				}
+				pTarget = ww2Plot(kTF.iTargetPlot);
+				pTargetCity = (pTarget != NULL) ? pTarget->getPlotCity() : NULL;
+				bTargetValid = (pTargetCity != NULL && atWar(pTargetCity->getTeam(), getTeam()));
+				pStaging = ww2Plot(kTF.iStagingPlot);
+			}
+			else
+			{
+				kTF = kOld; // Midway out of its reach: it keeps its goal
+			}
+		}
+
 		switch (kTF.iState)
 		{
 		case WW2TF_FORMING:
@@ -6662,6 +6738,11 @@ void CvPlayerAI::AI_ww2DoTaskForces()
 							{
 								ww2SetState(*this, kTF, WW2TF_RETURNING, "back to the rally");
 							}
+						}
+						else if (ww2IsMidwayFirst(*this, iOldTarget))
+						{
+							// build 37 patches: no nearer target while Midway comes first (it would be changed back next turn): more troops instead
+							ww2SetState(*this, kTF, WW2TF_RETURNING, "Midway first: its defenses hold, back to port to form again for Midway");
 						}
 						else if (!(kTF.iFlags & WW2TF_FLAG_RETARGETED) && pFlag != NULL
 							&& ww2ChooseTarget(*this, iIndex, pFlag->plot(), false, iOldTarget, ww2Define("WW2_AI_TF_RETARGET_RANGE", 12)))
