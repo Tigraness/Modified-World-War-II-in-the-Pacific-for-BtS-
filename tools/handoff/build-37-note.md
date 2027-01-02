@@ -160,6 +160,8 @@ His ask (19:14Z) is in the features list entry "The diplomacy of 1946". DLL sha1
   USBB1; USS Tang (Richard O'Kane) in USBB7 (turn 72), USS Barb (Eugene B. Fluckey) in USCV8 (turn 79): ww2LedSubmarine,
   leader promotion + UNIT_GREAT_GENERAL leader type + 10 XP, no DLL change. Last Levy (turn 98): ww2Tsurugi, a named Frank
   (Combat I-III, Ace, 10 XP) at Hiroshima for either choice. Untested in game.
+- Later: USS Marblehead + 58th DD Division moved from 48,45 into Balikpapan with Houston. Banque de l'Indochine also competes
+  with Vickers-Armstrongs (CvGame::isCompetingCorporation, DLL rebuilt). No city starts with both.
 
 ## Open questions for Tigran
 - The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
