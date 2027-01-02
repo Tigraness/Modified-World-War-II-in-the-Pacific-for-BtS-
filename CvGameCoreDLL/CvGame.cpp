@@ -9063,20 +9063,22 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 bool CvGame::isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const
 {
 	// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine uses gold and silver, which no other corporation does. It
-	// competes with General Mills, Kawasaki and Minsheng Co. all the same
+	// competes with General Mills, Kawasaki and Minsheng Co. all the same; build 37 (Tigran, 2 Jan 2027: "make BIC compete with
+	// Vickers as well"): and with Vickers-Armstrongs
 	static int s_iWW2Banque = -2;
-	static int s_aiWW2BanqueRivals[3] = { -1, -1, -1 };
+	static int s_aiWW2BanqueRivals[4] = { -1, -1, -1, -1 };
 	if (s_iWW2Banque == -2)
 	{
 		s_aiWW2BanqueRivals[0] = GC.getInfoTypeForString("CORPORATION_1", true); // General Mills
 		s_aiWW2BanqueRivals[1] = GC.getInfoTypeForString("CORPORATION_3", true); // Kawasaki
 		s_aiWW2BanqueRivals[2] = GC.getInfoTypeForString("CORPORATION_7", true); // Minsheng Co.
+		s_aiWW2BanqueRivals[3] = GC.getInfoTypeForString("CORPORATION_2", true); // Vickers-Armstrongs (build 37)
 		s_iWW2Banque = GC.getInfoTypeForString("CORPORATION_8", true);
 	}
 	if (s_iWW2Banque >= 0 && eCorporation1 != eCorporation2 && (eCorporation1 == s_iWW2Banque || eCorporation2 == s_iWW2Banque))
 	{
 		const int iOther = (eCorporation1 == s_iWW2Banque) ? eCorporation2 : eCorporation1;
-		for (int iRival = 0; iRival < 3; iRival++)
+		for (int iRival = 0; iRival < 4; iRival++)
 		{
 			if (iOther >= 0 && iOther == s_aiWW2BanqueRivals[iRival])
 			{
