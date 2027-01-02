@@ -840,7 +840,7 @@ void CvDLLButtonPopup::OnFocus(CvPopup* pPopup, CvPopupInfo &info)
 			PlayerTypes ePlayer = GC.getGameINLINE().getActivePlayer();
 			CvCity* pCity = GET_PLAYER(ePlayer).getCity(info.getData1());
 
-			if (NULL == pCity || pCity->getOwnerINLINE() != ePlayer || (info.getButtonPopupType() == BUTTONPOPUP_DISBANDCITY && info.getData3() == 1 && !pCity->isWW2FreeBuildingOwed()))
+			if (NULL == pCity || pCity->getOwnerINLINE() != ePlayer || (info.getButtonPopupType() == BUTTONPOPUP_DISBANDCITY && info.getData3() == 1 && (!pCity->isWW2FreeBuildingOwed() || pCity->isOccupation())))
 			{
 				gDLL->getInterfaceIFace()->popupSetAsCancelled(pPopup);
 				break;
@@ -1475,9 +1475,9 @@ bool CvDLLButtonPopup::launchRazeCityPopup(CvPopup* pPopup, CvPopupInfo &info)
 bool CvDLLButtonPopup::launchWW2FreeBuildingPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
 	CvCity* pCity = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCity(info.getData1());
-	if (NULL == pCity || !pCity->isWW2FreeBuildingOwed())
+	if (NULL == pCity || !pCity->isWW2FreeBuildingOwed() || pCity->isOccupation())
 	{
-		return false;
+		return false; // in revolt again since the window was ordered: CvCity::doTurn asks when that is over
 	}
 
 	std::vector<std::pair<int, int> > aList; // (minus the cost, building)
@@ -1500,7 +1500,9 @@ bool CvDLLButtonPopup::launchWW2FreeBuildingPopup(CvPopup* pPopup, CvPopupInfo &
 	{
 		const BuildingTypes eBuilding = (BuildingTypes)aList[iI].second;
 		szButton.Format(L"%s (%d%c)", GC.getBuildingInfo(eBuilding).getDescription(), -aList[iI].first, GC.getYieldInfo(YIELD_PRODUCTION).getChar());
-		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szButton, GC.getBuildingInfo(eBuilding).getButton(), eBuilding + 1, WIDGET_HELP_BUILDING, eBuilding, 1, false, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+		// bOption must be true: with false the EXE passes the click on but leaves the window open (launchEventPopup
+		// uses that for choices that can't be taken). Data2 = 2 keeps the full hover help, see CvDLLWidgetData::parseBuildingHelp.
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szButton, GC.getBuildingInfo(eBuilding).getButton(), eBuilding + 1, WIDGET_HELP_BUILDING, eBuilding, 2, true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
 	}
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_POPUP_EXAMINE_CITY").c_str(), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CITYSELECTION")->getPath(), GC.getNumBuildingInfos() + 1, WIDGET_GENERAL, -1, -1, true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);

@@ -3941,7 +3941,8 @@ void CvDLLWidgetData::parseBuildingHelp(CvWidgetDataStruct &widgetDataStruct, Cv
 {
 	if (widgetDataStruct.m_iData2 != 0)
 	{
-		GAMETEXT.setBuildingHelp(szBuffer, ((BuildingTypes)(widgetDataStruct.m_iData1)), false, false, widgetDataStruct.m_bOption, gDLL->getInterfaceIFace()->getHeadSelectedCity());
+		// build 36: Data2 = 2 is the free building window, whose buttons need bOption but not the tech chooser's short text
+		GAMETEXT.setBuildingHelp(szBuffer, ((BuildingTypes)(widgetDataStruct.m_iData1)), false, false, (widgetDataStruct.m_bOption && widgetDataStruct.m_iData2 != 2), gDLL->getInterfaceIFace()->getHeadSelectedCity());
 	}
 }
 

@@ -925,13 +925,18 @@ void CvCity::doTurn()
 		changeCultureUpdateTimer(-1);
 	}
 
-	doWW2FreeBuilding();	// build 36: ask again if the window was closed or lost to a reload
+	const bool bWW2AskAgain = m_bWW2FreeBuildingOwed;	// build 36: owed since an earlier turn
 
 	if (getOccupationTimer() > 0)
 	{
 		// WWII in the Pacific+ (Tigranes, build 29): a Detention Camp halves the resistance (occupation) time
 		changeOccupationTimer(-std::min(getOccupationTimer(), (hasWW2PowBarracks() ? 2 : 1)));
 		doWW2ResistanceOver();	// build 36
+	}
+
+	if (bWW2AskAgain)
+	{
+		doWW2FreeBuilding();	// build 36: ask again if the window was closed, lost to a reload or held back by a revolt
 	}
 
 	if (getHurryAngerTimer() > 0)
@@ -7402,6 +7407,8 @@ int CvCity::getDefenseModifier(bool bIgnoreBuilding) const
 // takes the one it rates best there. Once per conquest: a later revolt gives nothing. The debt is saved, so a window lost
 // to a reload comes back next turn. Only the click changes the game, and it goes to every machine as a city task, so
 // multiplayer stays in step.
+// A city can revolt (culture, CvPlot::doCulture) in the very turn change that ended its resistance, before the window shows.
+// No gift arrives while it is in revolt: the debt waits, and CvCity::doTurn asks when order is back.
 void CvCity::setWW2ConquestResistance(bool bNewValue)
 {
 	m_bWW2ConquestResistance = bNewValue;
@@ -7446,7 +7453,7 @@ bool CvCity::canWW2FreeBuilding(BuildingTypes eBuilding) const
 
 void CvCity::doWW2FreeBuilding()
 {
-	if (!m_bWW2FreeBuildingOwed)
+	if (!m_bWW2FreeBuildingOwed || isOccupation())
 	{
 		return;
 	}
@@ -7491,7 +7498,7 @@ void CvCity::doWW2FreeBuilding()
 
 void CvCity::setWW2FreeBuilding(BuildingTypes eBuilding)
 {
-	if (!m_bWW2FreeBuildingOwed || !canWW2FreeBuilding(eBuilding))
+	if (!m_bWW2FreeBuildingOwed || isOccupation() || !canWW2FreeBuilding(eBuilding))
 	{
 		return; // a second click, or something changed since the window opened
 	}
