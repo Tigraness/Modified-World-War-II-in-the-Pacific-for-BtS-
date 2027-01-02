@@ -640,6 +640,36 @@ static int s_iWW2ProdInvasionPct = -1;
 static int s_iWW2ProdMaxSpend = -1;
 static int s_iWW2ProdSeats = -1;
 
+// WWII in the Pacific+ (Tigranes, build 37): teaching computer Mao to build artillery (Tigran, 2 Jan 2027, approved). In the
+// Chinese civil war the computer Mao built no guns: artillery is a UNITAI_COLLATERAL unit, and a nation at war on land picks its
+// attack units from ATTACK_CITY, COUNTER, ATTACK, PARADROP and PILLAGE only (the invader list in AI_chooseProduction), so guns came
+// only as floating defenders, which a city at war rarely reaches. True when Mao (CIVILIZATION_COMMUNIST_CHINA, computer only) should
+// make a gun instead of its next attack unit: after Japan's defeat, when the area has fewer than one gun (UNITAI_COLLATERAL) for
+// every WW2_AI_MAO_TROOPS_PER_GUN (3) attack units (ATTACK, ATTACK_CITY, COUNTER). It stops by itself at that share, and the
+// build 28 cap (AI_ww2EnoughArtillery) still holds. Guns then leave a city only with troops (CvUnitAI AI_ww2GunEscort).
+// Cost: a few cached unit counts, only in Mao's cities when they choose an attack unit.
+static bool ww2MaoWantsGun(const CvCity* pCity, CvArea* pArea)
+{
+	static int s_iMao = -2;
+	if (s_iMao == -2)
+	{
+		s_iMao = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+	}
+	const CvPlayerAI& kOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	if (s_iMao < 0 || pArea == NULL || kOwner.isHuman() || kOwner.getCivilizationType() != (CivilizationTypes)s_iMao)
+	{
+		return false;
+	}
+	int iTroopsPerGun = GC.getDefineINT("WW2_AI_MAO_TROOPS_PER_GUN");
+	if (iTroopsPerGun <= 0)
+	{
+		return false; // 0 switches the rule off
+	}
+	const int iTroops = kOwner.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) + kOwner.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY) + kOwner.AI_totalAreaUnitAIs(pArea, UNITAI_COUNTER);
+	const int iGuns = kOwner.AI_totalAreaUnitAIs(pArea, UNITAI_COLLATERAL);
+	return (iGuns * iTroopsPerGun < iTroops && isWW2JapanDefeated());
+}
+
 // WW2 build 19 patch: the best amphibious land unit this city can train (a land unit whose free promotions
 // include one that gives amphibious attack, such as the US Marines). Which unit types are amphibious is worked
 // out once per game session and kept; after that each call is one pass over the unit classes with canTrain.
@@ -2236,6 +2266,12 @@ void CvCityAI::AI_chooseProduction()
 								return;
 							}
 						}
+					}
+
+					// build 37: computer Mao makes one gun for every 3 attack units in the civil war (ww2MaoWantsGun)
+					if (!bAssault && ww2MaoWantsGun(this, pArea) && AI_chooseUnit(UNITAI_COLLATERAL))
+					{
+						return;
 					}
 
 					UnitTypeWeightArray invaderTypes;

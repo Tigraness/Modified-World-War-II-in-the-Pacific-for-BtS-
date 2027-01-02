@@ -2067,6 +2067,12 @@
 		<DefineName>WW2_AI_TROOPS_PER_GUN</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- WWII in the Pacific+ (build 37, Tigran: "Teaching computer Mao to build artillery"): after Japan's defeat the computer Mao
+	     makes a gun instead of its next attack unit while its area has fewer than one gun per this many attack troops. 0: off. -->
+	<Define>
+		<DefineName>WW2_AI_MAO_TROOPS_PER_GUN</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 	<!-- WWII in the Pacific+ (build 27d): the AI US hub (Pearl Harbor). While the AI US holds it, its old Transports and
 	     WW2_AI_US_SHUTTLE_LIBERTY Liberty ships shuttle troops from the mainland ports to the hub (sailing when full, or
 	     WW2_AI_US_SHUTTLE_WAIT turns after troops first boarded); the other Liberty ships are based at the hub and never
