@@ -71,6 +71,7 @@ EVENTTRIGGER_FALL_OF_HAWAII | iWeight=-1 iPercentGamesActive=100 PythonCanDo=can
 EVENTTRIGGER_ULITHI_USA | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerUlithiUSA | events: EVENT_ULITHI_USA_1 | tech: 
 EVENTTRIGGER_ULITHI_UK | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerUlithiUK | events: EVENT_ULITHI_UK_1 | tech: 
 EVENTTRIGGER_RABAUL | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerRabaul | events: EVENT_RABAUL_1,EVENT_RABAUL_ARMY | tech: 
+EVENTTRIGGER_PH_DECISION | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerPhDecision | events: EVENT_PH_OPEN_CITY,EVENT_PH_FIGHT | tech: 
 EVENTTRIGGER_CONVOY_SUNK | iWeight=250 iPercentGamesActive=100 bRecurring=1 PythonCanDo=canTriggerConvoySunk PythonCanDoCity=canTriggerConvoySunkcity bPickCity=1 | events: EVENT_CONVOY_SUNK_1 | tech: 
 EVENTTRIGGER_MAGIC | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMagic | events: EVENT_MAGIC_1 | tech: 
 EVENTTRIGGER_JAPAN_CVL_CONVERSION_1 | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerJapanCVLConversion1 | events: EVENT_JAPAN_CVL_CONVERSION_1,EVENT_JAPAN_CVL_ARMY | tech: 
@@ -94,4 +95,4 @@ EVENTTRIGGER_WW2_DEFENSE_ZONE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=c
 EVENTTRIGGER_WW2_LAST_LEVY | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerLastLevy | events: EVENT_WW2_LAST_LEVY_ARMY,EVENT_WW2_LAST_LEVY_NAVY | tech: 
 EVENTTRIGGER_MUSASHI_FLAGSHIP | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerMusashiFlagship | events: EVENT_MUSASHI_1,EVENT_MUSASHI_ARMY | tech: 
 EVENTTRIGGER_VIETNAM_FAMINE | iWeight=-1 iPercentGamesActive=100 PythonCanDo=canTriggerVietnam | events: EVENT_VIETNAM_FAMINE_1,EVENT_VIETNAM_FAMINE_2 | tech: 
-active 96
+active 97
