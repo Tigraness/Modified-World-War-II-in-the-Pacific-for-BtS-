@@ -317,6 +317,8 @@ public:
 	int AI_ww2ParanoidHumanPrice(PlayerTypes ePlayer, int iValue) const; // build 30
 	int AI_ww2AttitudeValForLog(PlayerTypes ePlayer) const; // build 30: WW2_Diplomacy.log, leaves the AI's caches as they were
 	CvString AI_ww2AttitudeBreakdown(PlayerTypes ePlayer) const; // build 30: the same, its parts as text
+	int AI_ww2ForgetPlayer(PlayerTypes ePlayer); // build 37 patches: the diplomacy reset of 1946 (CvGame::ww2ForgetDiplomacy)
+	int AI_ww2SetAttitudeTarget(PlayerTypes ePlayer, int iTarget); // build 37 patches: the extra attitude that gives iTarget; exposed to Python
 	bool AI_ww2ConsiderOfferInner(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange, bool bIgnoreDenial = false) const; // build 30
 	bool AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange = 1) const;
 	bool AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, CLinkList<TradeData>* pTheirInventory, CLinkList<TradeData>* pOurInventory, CLinkList<TradeData>* pTheirCounter, CLinkList<TradeData>* pOurCounter) const;

@@ -4355,6 +4355,61 @@ void CvGame::ww2LogStalinAttitudes()
 	}
 }
 
+// WWII in the Pacific+ (build 37 patches; Tigran, 2 Jan 2027: "make a complete diplo reset if game continues after VJ, all game
+// related offences are forgiven and new scripted ones are set like with a new game, this includes worst enemies"): for every
+// pair of nations, what one remembers of the other (CvPlayerAI::AI_ww2ForgetPlayer) and what their teams counted
+// (CvTeamAI::AI_ww2ForgetTeam). The Independents are not a nation and are left alone. WW2Diplo1946.py calls it once, when the
+// map of 1946 is drawn, then sets the attitudes of 1946 and calls ww2UpdateWorstEnemies. Returns the memory counts wiped.
+// Cost: 18 x 18 players and teams, a few dozen numbers each, once a game; no loop can run on.
+int CvGame::ww2ForgetDiplomacy()
+{
+	int iWiped = 0;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+		{
+			if (iI != iJ)
+			{
+				iWiped += GET_PLAYER((PlayerTypes)iI).AI_ww2ForgetPlayer((PlayerTypes)iJ);
+			}
+		}
+	}
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		for (int iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
+		{
+			if (iI != iJ)
+			{
+				GET_TEAM((TeamTypes)iI).AI_ww2ForgetTeam((TeamTypes)iJ);
+			}
+		}
+	}
+	CvString szBody;
+	szBody.Format("RESET turn %d: the diplomacy of 1946; %d memories wiped, \"You nuked us!\" kept at -2", getGameTurn(), iWiped);
+	logWW2Diplomacy(szBody, false);
+	return iWiped;
+}
+
+// build 37 patches: every living team picks its worst enemy again now, instead of at the end of its turn. Cost: 18 x 18 team
+// attitude evaluations, once a game.
+void CvGame::ww2UpdateWorstEnemies()
+{
+	CvString szList;
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (GET_TEAM((TeamTypes)iI).isAlive())
+		{
+			GET_TEAM((TeamTypes)iI).AI_updateWorstEnemy();
+			CvString szTeam;
+			szTeam.Format(" %d:%d", iI, (int)GET_TEAM((TeamTypes)iI).AI_getWorstEnemy());
+			szList += szTeam;
+		}
+	}
+	CvString szBody;
+	szBody.Format("WORST ENEMIES after the reset of 1946 (team:its worst enemy, -1 none):%s", szList.GetCString());
+	logWW2Diplomacy(szBody, false);
+}
+
 void CvGame::ww2BeginDiplomacy(CvDiploParameters* pDiplo, PlayerTypes ePlayer)
 {
 	// build 30: every AI contact with a person (demands, requests, offers, threats) to WW2_Diplomacy.log; the answer

@@ -95,6 +95,7 @@ public:
 
 	TeamTypes AI_getWorstEnemy() const;
 	void AI_updateWorstEnemy();
+	void AI_ww2ForgetTeam(TeamTypes eTeam); // build 37 patches: the diplomacy reset of 1946 (CvGame::ww2ForgetDiplomacy)
 
 	int AI_getWarPlanStateCounter(TeamTypes eIndex) const;
 	void AI_setWarPlanStateCounter(TeamTypes eIndex, int iNewValue);

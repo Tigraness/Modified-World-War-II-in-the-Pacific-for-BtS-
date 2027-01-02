@@ -1056,6 +1056,8 @@ def run():
 	chinas1946() # build 37
 	expelNeutrals() # build 37
 	sovietOil()
+	import WW2Diplo1946
+	WW2Diplo1946.run() # build 37 patches: the diplomacy of 1946, last, once the map and the gifts are done
 
 def civilWarVictor():
 	'''The China that won the civil war, or -1. Build 36 (Tigran, 30 Dec 2026): the Always Alive rule keeps a nation without

@@ -475,6 +475,7 @@ public:
 	int AI_getNumAIUnits(int /*UnitAITypes*/ eIndex);
 	int AI_getAttitudeExtra(int /*PlayerTypes*/ eIndex);
 	void AI_setAttitudeExtra(int /*PlayerTypes*/ eIndex, int iNewValue);
+	int AI_ww2SetAttitudeTarget(int /*PlayerTypes*/ eIndex, int iTarget); // WW2 build 37 patches
 	void AI_changeAttitudeExtra(int /*PlayerTypes*/ eIndex, int iChange);
 	int AI_getMemoryCount(int /*PlayerTypes*/ eIndex1, int /*MemoryTypes*/ eIndex2);
 	void AI_changeMemoryCount(int /*PlayerTypes*/ eIndex1, int /*MemoryTypes*/ eIndex2, int iChange);

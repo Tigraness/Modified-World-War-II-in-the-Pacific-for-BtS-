@@ -6474,6 +6474,60 @@ CvString CvPlayerAI::AI_ww2AttitudeBreakdown(PlayerTypes ePlayer) const
 	return szOut;
 }
 
+// WWII in the Pacific+ (build 37 patches; Tigran, 2 Jan 2027: "make a complete diplo reset if game continues after VJ, all game
+// related offences are forgiven and new scripted ones are set like with a new game ... Keep -2 you nuked us for any civ that got
+// nuked or plagued"): what this player remembers of ePlayer is gone, as at the start of a new game. Every memory, good or bad,
+// but "You nuked us!" (PX Sakusen's plague gives the same memory, CvWW2Plague), which stays at the count worth -2 (one count
+// for every leader of the mod, whose percent is -200; it never fades); the counters behind same and different religion,
+// favorite civic, resource trade, trade and trades with rivals; and the extra attitude, which WW2Diplo1946.py then sets to the
+// attitude of 1946 (AI_ww2SetAttitudeTarget). Returns the memory counts wiped, for the log. Cost: about 35 numbers, once a game.
+int CvPlayerAI::AI_ww2ForgetPlayer(PlayerTypes ePlayer)
+{
+	if (ePlayer == NO_PLAYER || ePlayer == getID())
+	{
+		return 0;
+	}
+	int iWiped = 0;
+	for (int iI = 0; iI < NUM_MEMORY_TYPES; iI++)
+	{
+		const int iCount = m_aaiMemoryCount[ePlayer][iI];
+		int iKeep = 0;
+		if (iI == MEMORY_NUKED_US && iCount > 0)
+		{
+			const int iPercent = abs(GC.getLeaderHeadInfo(getPersonalityType()).getMemoryAttitudePercent((MemoryTypes)iI));
+			iKeep = (iPercent > 0) ? std::max(1, (200 + iPercent - 1) / iPercent) : 1;
+			iKeep = std::min(iKeep, iCount);
+		}
+		iWiped += std::max(0, iCount - iKeep);
+		m_aaiMemoryCount[ePlayer][iI] = iKeep;
+	}
+	m_aiSameReligionCounter[ePlayer] = 0;
+	m_aiDifferentReligionCounter[ePlayer] = 0;
+	m_aiFavoriteCivicCounter[ePlayer] = 0;
+	m_aiBonusTradeCounter[ePlayer] = 0;
+	m_aiPeacetimeTradeValue[ePlayer] = 0;
+	m_aiPeacetimeGrantValue[ePlayer] = 0;
+	m_aiAttitudeExtra[ePlayer] = 0;
+	m_aiCloseBordersAttitudeCache[ePlayer] = MAX_INT;
+	return iWiped;
+}
+
+// build 37 patches: the extra attitude ("Past events have drawn our people apart", or the good one) that brings this player's
+// attitude toward ePlayer to iTarget, counted without "You nuked us!", which comes on top as Tigran asked. The other parts
+// (leader, rank, borders, vassals, the war still going on) move later as in any game, so the level can drift a little.
+// Returns the attitude it gives now. Cost: two attitude evaluations (the close-borders part may scan the map once).
+int CvPlayerAI::AI_ww2SetAttitudeTarget(PlayerTypes ePlayer, int iTarget)
+{
+	if (ePlayer == NO_PLAYER || ePlayer == getID())
+	{
+		return 0;
+	}
+	AI_setAttitudeExtra(ePlayer, 0);
+	const int iRest = AI_getAttitudeVal(ePlayer) - AI_getMemoryAttitude(ePlayer, MEMORY_NUKED_US);
+	AI_setAttitudeExtra(ePlayer, iTarget - iRest);
+	return AI_getAttitudeVal(ePlayer);
+}
+
 // build 30: the stock decision runs in AI_ww2ConsiderOfferInner; a Paranoid AI's refusals (a human's offer it turns
 // down, or a running deal it cancels, iChange -1) go to WW2_Paranoid.log. One line per refusal, nothing otherwise.
 bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData>* pTheirList, const CLinkList<TradeData>* pOurList, int iChange) const

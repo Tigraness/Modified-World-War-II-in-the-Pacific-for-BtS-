@@ -581,6 +581,19 @@ std::string CyGame::ww2SaveNamed(std::string szName)
 	return std::string((NULL != m_pGame && !szName.empty()) ? m_pGame->ww2SaveNamed(CvString(szName)).GetCString() : "");
 }
 
+// WW2 build 37 patches: the diplomacy reset of 1946 (see CvGame::ww2ForgetDiplomacy); returns the memory counts wiped
+int CyGame::ww2ForgetDiplomacy()
+{
+	return m_pGame ? m_pGame->ww2ForgetDiplomacy() : 0;
+}
+
+// WW2 build 37 patches: every team picks its worst enemy again (see CvGame::ww2UpdateWorstEnemies)
+void CyGame::ww2UpdateWorstEnemies()
+{
+	if (m_pGame)
+		m_pGame->ww2UpdateWorstEnemies();
+}
+
 // WW2 build 36: ends the game with eVictor as the winner of the Chinese civil war (see CvGame::endWW2CivilWar)
 void CyGame::endWW2CivilWar(int /*PlayerTypes*/ eVictor)
 {

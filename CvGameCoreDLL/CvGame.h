@@ -251,6 +251,8 @@ public:
 	CvString ww2DateText(int iGameTurn) const;	// WW2 build 21: "Early Jan 1944" (2 turns a month, turn 22 = Early Dec 1941)
 	void ww2LogObjectives();	// WW2 build 21: Logs/WW2_Objectives.log, owner of each victory city once per turn
 	void ww2LogStalinAttitudes();	// WW2 build 30: Logs/WW2_Diplomacy.log, Stalin's attitude changes once per turn
+	int ww2ForgetDiplomacy();	// WW2 build 37 patches: the diplomacy reset of 1946, exposed to Python
+	void ww2UpdateWorstEnemies();	// WW2 build 37 patches: every team picks its worst enemy again, exposed to Python
 	bool isWW2FortStarving(const CvPlot* pPlot) const;	// WW2 build 27: a cut-off Fort whose grace turns are over
 	bool isWW2JapaneseWinner() const;	// WW2 build 34: Japan won (Conquest, Domination or Time); picks the victory movie
 	int getWW2FortTurnsCutOff(const CvPlot* pPlot) const;	// WW2 build 27

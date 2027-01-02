@@ -2115,6 +2115,15 @@ void CyPlayer::AI_setAttitudeExtra(int /*PlayerTypes*/ eIndex, int iNewValue)
 		m_pPlayer->AI_setAttitudeExtra((PlayerTypes)eIndex, iNewValue);
 }
 
+// WW2 build 37 patches: the extra attitude that brings this player's attitude toward eIndex to iTarget, "You nuked us!" on top
+// (CvPlayerAI::AI_ww2SetAttitudeTarget); returns the attitude it gives now
+int CyPlayer::AI_ww2SetAttitudeTarget(int /*PlayerTypes*/ eIndex, int iTarget)
+{
+	if (m_pPlayer == NULL || eIndex < 0 || eIndex >= MAX_PLAYERS)
+		return 0;
+	return GET_PLAYER(m_pPlayer->getID()).AI_ww2SetAttitudeTarget((PlayerTypes)eIndex, iTarget);
+}
+
 void CyPlayer::AI_changeAttitudeExtra(int /*PlayerTypes*/ eIndex, int iChange)
 {
 	if (m_pPlayer)

@@ -1441,6 +1441,13 @@ bool isWW2JapanDefeated()
 	return (getWW2GameTagValue("<WW2_JAPAN_SURRENDERED=") >= 0);
 }
 
+// build 37 patches (Tigran, 2 Jan 2027: "make a complete diplo reset if game continues after VJ"): WW2Diplo1946.py has wiped the
+// war's grudges and set the attitudes of 1946. Cost: one script data lookup.
+bool isWW2Diplomacy1946()
+{
+	return (getWW2GameTagValue("<WW2_DIPLO_1946=") >= 0);
+}
+
 // build 36: the team of Japan after its defeat (occupied Japan), false for every other team and before the defeat
 bool isWW2DefeatedJapanTeam(TeamTypes eTeam)
 {

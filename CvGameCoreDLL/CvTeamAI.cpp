@@ -2402,8 +2402,10 @@ void CvTeamAI::AI_updateWorstEnemy()
 		return;
 	}
 
-	// build 36: occupied Japan has no worst enemy and is nobody's
-	if (isWW2DefeatedJapanTeam(getID()))
+	// build 36: occupied Japan has no worst enemy and is nobody's. Build 37 patches (Tigran, 2 Jan 2027: "this includes worst
+	// enemies ... MaCArthur must hate Maos guts"): once the diplomacy of 1946 is set, MacArthur's Japan picks its worst enemy from
+	// its attitudes like everybody else (Mao's China, in the table of WW2Diplo1946.py). It stays nobody's: it has no army left.
+	if (isWW2DefeatedJapanTeam(getID()) && !isWW2Diplomacy1946())
 	{
 		m_eWorstEnemy = NO_TEAM;
 		return;
@@ -2437,6 +2439,30 @@ void CvTeamAI::AI_updateWorstEnemy()
 	}
 
 	m_eWorstEnemy = eBestTeam;
+}
+
+// build 37 patches (Tigran, 2 Jan 2027: "make a complete diplo reset if game continues after VJ ... like with a new game"): the
+// team's counters toward eTeam start again from nothing: years of peace, shared war (why MacArthur liked Mao: Japan and Mao both
+// fought Chiang the whole war, and the game counts that as fighting side by side), open borders, defensive pact, and trades
+// with the other's enemies. A war still going on (the Chinese civil war) keeps its length and its war success, which the AI's
+// war and peace choices use; every other pair loses both. Cost: 8 numbers, once a game.
+void CvTeamAI::AI_ww2ForgetTeam(TeamTypes eTeam)
+{
+	if (eTeam == NO_TEAM || eTeam == getID())
+	{
+		return;
+	}
+	m_aiAtPeaceCounter[eTeam] = 0;
+	m_aiShareWarCounter[eTeam] = 0;
+	m_aiOpenBordersCounter[eTeam] = 0;
+	m_aiDefensivePactCounter[eTeam] = 0;
+	m_aiEnemyPeacetimeTradeValue[eTeam] = 0;
+	m_aiEnemyPeacetimeGrantValue[eTeam] = 0;
+	if (!isAtWar(eTeam))
+	{
+		m_aiAtWarCounter[eTeam] = 0;
+		m_aiWarSuccess[eTeam] = 0;
+	}
 }
 
 
