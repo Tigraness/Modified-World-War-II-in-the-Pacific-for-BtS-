@@ -177,3 +177,21 @@ His ask (19:14Z) is in the features list entry "The diplomacy of 1946". DLL sha1
 
 ## How to work on it
 As build-36-send-off.md and build-34-send-off.md "How this build is made". Tigran's rules: that note and CLAUDE.md.
+
+## The unrest of 1945-1949, Kashmir, Mao's Infantry '45, Soviet Libraries (2 Jan, 19:45-20:40 UTC, task "Postwar unrest by Independents, 1945-1949")
+His asks 17:31Z (parked idea 4 back) and 19:42Z. DLL sha1 7ed41cf1c87c1f495bcfaada3e45a263bfbbdf8c, 5722112 bytes (cloud, 0 errors, 0 warnings; on top of the bank-rivals DLL).
+- WW2Insurgency.py (onBeginGameTurn, after V-J Day only): MOVEMENTS table, 17 movements with homes, holder nations, chance/cap by period, last
+  turn, end turn, leash; Independent Infantry '45 bands (PROMOTION_INSURGENT + March + Guerilla I-II / Woodsman I-II / Combat I), unit script
+  data <WW2_BAND=KEY>; NEWS (22 dated items); RIOTS (Calcutta T135, Delhi+Kanpur T160 via WW2Unrest); kashmir(): waves T163 and T176 (tags
+  WW2_KASHMIR, WW2_KASHMIR_ARMY), ceasefire T192 (WW2_KASHMIR_CEASEFIRE). Defines WW2_INSURGENCY 1, WW2_INSURGENCY_PERCENT 100.
+- cityAcquired (from onCityAcquired): an Independent conquest gets 2 Garrison '44 with City Garrison I+II (my reading of "2 Garrison II
+  units with city Garrison II"); CvGameUtils.canRazeCity False for the barbarian player (also skips auto-raze of size 1).
+- DLL: isNoCapture no longer reads PROMOTION_VIET_MINH (Viet Minh may take cities); canNukeAt also refuses a computer blast that reaches any
+  barbarian unit.
+- WW2Surrender.maoInfantry45 after the V-J gift: getWW2UnitPrereqTech for Mao + missing prerequisites (AND all, OR first if none known).
+- Map: BUILDING_LIBRARY in the 13 Soviet cities that lacked one (Mongolia's included). New game needed.
+- Tested: a mock of the game API with the real map (spawns by movement, caps, leash, news turns, Kashmir waves for V-J at 110/170/195,
+  ceasefire, garrisons on capture, the tech walk on the real tree). Not played.
+- First checks in a game: after V-J Day "unrest:" lines in PythonDbg.log; WW2_INSURGENCY_PERCENT 500 to see bands quickly; a band's name,
+  promotions and message; a band taking a weak city (2 Garrison '44 appear, no raze); the Kashmir stack on turn 163 at 2,76.
+- Watch: Independent cities build units like any barbarian city (no leash on those); many band messages in Indonesia/Burma years.
