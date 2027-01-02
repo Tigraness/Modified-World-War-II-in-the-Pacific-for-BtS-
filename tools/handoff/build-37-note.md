@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 f8acee45ac8981cf3713bc059d5c3a1e3d368212, 5718016 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 f953d88578b10b60923a7bbdda5ed9ace09de588, 5718016 bytes (after the Viet Minh commit below; patches f8acee45, first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -85,6 +85,15 @@ build 37 saves made before still load (map changes need a new game).
   set; PRC (7) left, KMT (3) right, player colors at 0.6 alpha, "CPP (n)" / "KMT (n)" = getNumCities; WIDGET_GENERAL, no hover, no click.
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
+
+## Viet Minh bands and the Independents (2 Jan, 16:20-17:00 UTC, thread "First Indochina War flavor after V-J Day")
+- Barbarians renamed (his words 16:42Z: "Rename Barbarians to Independents, and leader name to Independent Leader ... I just want it all be
+  represented by barbarians"): Independents / Independent / Independent Leader in every text (Civ4GameText_WW2_Plus.xml). Lhasa, Shigatse unchanged.
+- WW2VietMinh.py (onBeginGameTurn): after TAG_MAP1946, 10%/turn (WW2_VIET_MINH_CHANCE), max 4 (WW2_VIET_MINH_MAX_BANDS), barbarian
+  Chinese Infantry '45 near French Hanoi/Hue/Saigon/Phnom-Penh/Vientiane, named after real Viet Minh units, UNITAI_PILLAGE, leash 6 tiles.
+- PROMOTION_VIET_MINH (unearnable, gold star button): CvUnit::isNoCapture true for it, so bands never take a city. DLL f953d885.
+- Untested in the game. First checks: a band appears a turn or two after V-J Day with a game that goes on (set WW2_VIET_MINH_CHANCE 100 to
+  see one at once), its name and the message, that it cannot walk into an empty French city, "Viet Minh band" lines in PythonDbg.log.
 
 ## Midway (his words, 2 Jan 12:30-12:32Z)
 - "Japan captured Midway in new game I am running now, great job!" (first Build 37 game)
