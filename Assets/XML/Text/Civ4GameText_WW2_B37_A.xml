@@ -161,4 +161,20 @@
 		<Italian>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</Italian>
 		<Spanish>[TAB]Much of the Pacific War was fought in jungle: in Malaya and Burma, on New Guinea, in the Solomons and on Bataan. It hid troops from the air and slowed every advance, but disease killed and crippled more men than the fighting. Malaria, dysentery, scrub typhus and hunger broke whole divisions, and supplies had to be carried in by hand along muddy tracks. Japanese soldiers had a saying for it: [COLOR_HIGHLIGHT_TEXT]"Java is heaven, Burma is hell, and from New Guinea no one comes back alive"[COLOR_REVERT] (Jawa wa tengoku, Biruma wa jigoku, ikite kaerenu Nyuginia). Most of the Japanese soldiers sent to New Guinea never came home.[NEWLINE][NEWLINE][TAB]In the game, jungle gives 25% defense, and malaria takes 15% of full health each turn from every unit that ends its turn there, planes in jungle Forts included. A Fort heals 12% a turn, so even troops resting in a jungle Fort slowly waste away, and a stack in enemy jungle wears down even with a medic.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BAR_CPP</Tag>
+		<English>CPP (%d1)</English>
+		<French>CPP (%d1)</French>
+		<German>CPP (%d1)</German>
+		<Italian>CPP (%d1)</Italian>
+		<Spanish>CPP (%d1)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BAR_KMT</Tag>
+		<English>KMT (%d1)</English>
+		<French>KMT (%d1)</French>
+		<German>KMT (%d1)</German>
+		<Italian>KMT (%d1)</Italian>
+		<Spanish>KMT (%d1)</Spanish>
+	</TEXT>
 </Civ4GameText>
