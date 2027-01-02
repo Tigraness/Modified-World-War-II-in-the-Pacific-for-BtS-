@@ -1216,15 +1216,8 @@ int CvTeamAI::AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const
 	iValue *= std::max(0, (GC.getTechInfo(eTech).getAITradeModifier() + 100));
 	iValue /= 100;
 
-	// build 30: a tech another team trades to a Paranoid team (trait) is worth half (this team receives it here;
-	// the AI on either side of the deal values it with this call), so the Paranoid side gets it for half.
-	// build 30 fix: only when a person is on either side. Between two AIs each side values only what it receives,
-	// so AI Stalin saw every swap as worth half to him; the gap is thousands of gold at this game's tech costs, so
-	// no AI-to-AI tech deal with him ever passed the two-thirds balance check in AI_doDiplo.
-	if (eTeam != getID() && isWW2ParanoidTeam(getID()) && (isHuman() || GET_TEAM(eTeam).isHuman()))
-	{
-		iValue /= 2;
-	}
+	// build 30 gave a Paranoid team traded techs at half their value; build 37 patches replaced it with the cheap
+	// research of techs somebody already has (CvTeam::getResearchCost). The value above already follows that cost.
 
 	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 

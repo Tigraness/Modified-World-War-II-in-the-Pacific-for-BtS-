@@ -13967,11 +13967,8 @@ int CvPlayer::getEspionageMissionBaseCost(EspionageMissionTypes eMission, Player
 		{
 			if (canStealTech(eTargetPlayer, eTech))
 			{
-				// build 30: a Paranoid player (trait) steals techs at half their base value
-				if (isWW2ParanoidPlayer(getID()))
-				{
-					iProdCost /= 2;
-				}
+				// build 30 halved this for a Paranoid player; since the build 37 patches its research cost of a known
+				// tech is already 25% (CvTeam::getResearchCost), which this follows
 				iMissionCost = iBaseMissionCost + ((100 + kMission.getBuyTechCostFactor()) * iProdCost) / 100;
 			}
 		}

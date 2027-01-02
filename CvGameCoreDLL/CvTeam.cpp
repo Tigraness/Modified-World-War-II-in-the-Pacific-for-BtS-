@@ -2614,6 +2614,28 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 	iCost *= std::max(0, ww2TeamTechCostPercent(getID(), getNumMembers(), eTech) + 100); // build 36: without the Dutch
 	iCost /= 100;
 
+	// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027: "edit Paranoid thrait replacing previous tch
+	// related bonus with new one __ for Paranoid leaders techs costs 25% if anyone in the world already discovered them.
+	// that includes even nuclear techs"): a Paranoid team (Stalin's, Mao's) pays WW2_PARANOID_KNOWN_TECH_COST_PERCENT (25)
+	// percent of the cost for a tech that any other team, alive or gone (not the Independents), already has. It replaces
+	// the half price for traded and stolen techs. Cost: a pass over the players and teams per call; no loop.
+	if (isWW2ParanoidTeam(getID()))
+	{
+		bool bKnown = false;
+		for (int iI = 0; iI < MAX_CIV_TEAMS && !bKnown; iI++)
+		{
+			if (iI != getID() && GET_TEAM((TeamTypes)iI).isEverAlive() && GET_TEAM((TeamTypes)iI).isHasTech(eTech))
+			{
+				bKnown = true;
+			}
+		}
+		if (bKnown)
+		{
+			iCost *= std::max(0, std::min(100, GC.getDefineINT("WW2_PARANOID_KNOWN_TECH_COST_PERCENT")));
+			iCost /= 100;
+		}
+	}
+
 	return std::max(1, iCost);
 }
 
