@@ -548,11 +548,12 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
+			<!-- WW2 build 37 (Tigranes): a world wonder, only 2 in the world; the map places both (Helena, and Yantai for Mount Tai) -->
 			<Type>BUILDINGCLASS_MT_RUSHMORE</Type>
 			<Description>TXT_KEY_BUILDING_MT_RUSHMORE</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxGlobalInstances>2</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>

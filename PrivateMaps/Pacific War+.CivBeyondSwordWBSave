@@ -16154,7 +16154,6 @@ BeginPlot
 		BuildingType=BUILDING_WALL_STREET
 		BuildingType=BUILDING_IRON_WORKS
 		BuildingType=BUILDING_WEST_POINT
-		BuildingType=BUILDING_MT_RUSHMORE
 	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -31217,7 +31216,6 @@ BeginPlot
 		BuildingType=BUILDING_INTELLIGENCE_AGENCY
 		BuildingType=BUILDING_NATIONAL_SECURITY
 		BuildingType=BUILDING_WALL_STREET
-		BuildingType=BUILDING_MT_RUSHMORE
 		BuildingType=BUILDING_MILITARY_ACADEMY
 		BuildingType=BUILDING_CORPORATION_7
 		ReligionType=RELIGION_HINDUISM
@@ -42130,8 +42128,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=44,y=80
-	ImprovementType=IMPROVEMENT_FORT
-	RouteType=ROUTE_RAILROAD
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -43320,7 +43317,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=45,y=81
-	ImprovementType=IMPROVEMENT_TOWN
+	ImprovementType=IMPROVEMENT_FORT
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -44228,6 +44225,7 @@ BeginPlot
 	x=46,y=80
 	isNOfRiver
 	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_WORKSHOP
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -45161,8 +45159,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=47,y=82
-	ImprovementType=IMPROVEMENT_FORT
-	RouteType=ROUTE_ROAD
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -46076,9 +46073,17 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=48,y=78
+	ImprovementType=IMPROVEMENT_MINE
 	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
+	TeamReveal=0,1,3,5,6,7,8,9,
+EndPlot
+BeginPlot
+	x=48,y=79
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 	BeginUnit
 		UnitType=UNIT_NIPPONESE, UnitOwner=0
 		UnitName=17 Independent Mixed Brigade
@@ -46105,7 +46110,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=0
-		CityName=Tsingtao
+		CityName=Yantai
 		CityPopulation=10
 		ProductionProcess=PROCESS_WEALTH
 		BuildingType=BUILDING_BARRACKS
@@ -46124,17 +46129,11 @@ BeginPlot
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
+		BuildingType=BUILDING_MT_RUSHMORE
 		ReligionType=RELIGION_HINDUISM
 		Player0Culture=100
 		Player3Culture=1000
 	EndCity
-	TeamReveal=0,1,3,5,6,7,8,9,
-EndPlot
-BeginPlot
-	x=48,y=79
-	ImprovementType=IMPROVEMENT_MINE
-	TerrainType=TERRAIN_GRASS
-	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -60794,7 +60793,6 @@ BeginPlot
 		BuildingType=BUILDING_MORALE_DIRECTORATE
 		BuildingType=BUILDING_LEVEE
 		BuildingType=BUILDING_NATIONAL_SECURITY
-		BuildingType=BUILDING_MT_RUSHMORE
 		ReligionType=RELIGION_JUDAISM
 		CorporationType=CORPORATION_5
 		Player0Culture=1000
@@ -70870,7 +70868,6 @@ BeginPlot
 		BuildingType=BUILDING_MORALE_DIRECTORATE
 		BuildingType=BUILDING_LEVEE
 		BuildingType=BUILDING_INTELLIGENCE_AGENCY
-		BuildingType=BUILDING_MT_RUSHMORE
 		ReligionType=RELIGION_CONFUCIANISM
 		Player2Culture=1000
 	EndCity
@@ -141506,7 +141503,6 @@ BeginPlot
 		BuildingType=BUILDING_SUPERMARKET
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
-		BuildingType=BUILDING_MT_RUSHMORE
 		ReligionType=RELIGION_CHRISTIANITY
 		Player1Culture=1000
 	EndCity
@@ -141594,6 +141590,7 @@ BeginPlot
 		BuildingType=BUILDING_BANK
 		BuildingType=BUILDING_COURTHOUSE
 		BuildingType=BUILDING_MORALE_DIRECTORATE
+		BuildingType=BUILDING_MT_RUSHMORE
 		ReligionType=RELIGION_CHRISTIANITY
 		Player1Culture=1000
 	EndCity

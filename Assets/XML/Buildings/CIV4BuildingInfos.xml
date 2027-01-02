@@ -9787,8 +9787,8 @@
 			<Type>BUILDING_MT_RUSHMORE</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>TXT_KEY_BUILDING_MT_RUSHMORE</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MT_RUSHMORE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MT_RUSHMORE_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_MT_RUSHMORE_PEDIA_B37</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_MT_RUSHMORE_STRATEGY_B37</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MT_RUSHMORE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -9848,7 +9848,7 @@
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>-1</iMinAreaSize>
-			<iConquestProb>0</iConquestProb>
+			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
