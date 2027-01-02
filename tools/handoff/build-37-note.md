@@ -81,6 +81,8 @@ build 37 saves made before still load (map changes need a new game).
 - Map: Jungle on 48,56 (Bataan fort). Jungle iTurnDamage 10 -> 15 (his "Make it 15%"); hard ground Pedia text; new
   TXT_KEY_FEATURE_JUNGLE_PEDIA with the saying "Java is heaven, Burma is hell, and from New Guinea no one comes back alive".
   Side effects: Manus garrison and Bataan troops in a jungle Fort now lose 3% a turn (12% heal - 15%).
+- Chinese civil war bar (his ask 16:01Z): WW2ScoreBar.py, ChineseCivilWarBar in the Axis/Allies bar's place once TAG_MAP1946 is
+  set; PRC (7) left, KMT (3) right, player colors at 0.6 alpha, "CPP (n)" / "KMT (n)" = getNumCities; WIDGET_GENERAL, no hover, no click.
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 
