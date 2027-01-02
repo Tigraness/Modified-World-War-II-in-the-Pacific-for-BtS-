@@ -2116,6 +2116,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.parent.onEndGameTurn(self, argsList)
 		iGameTurn = argsList[0]
 		self.ww2LogEconomy(iGameTurn)
+		self.ww2LogRice(iGameTurn)
 		if iGameTurn % 50 == 0:
 			self.ww2LogDemographics(iGameTurn, "every 50")
 		self.ww2LogAtomic(iGameTurn)
@@ -2452,6 +2453,34 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_COMMERCE),
 					pPlayer.calculateTotalYield(YieldTypes.YIELD_PRODUCTION),
 					pPlayer.getNumCities(), pPlayer.getTotalPopulation(), pPlayer.getNumUnits(), iStrike, iTechs, iFuture, pPlayer.getWarWearinessPercentAnger()))
+		except:
+			import traceback
+			traceback.print_exc()
+
+	def ww2LogRice(self, iGameTurn):
+		'Build 36 (Rice gives health to Imperialistic leaders): one "WW2 rice" line in PythonDbg.log at the end of each turn for every living nation with the Imperialistic trait and for Vichy France: copies of Rice in the capital, imported and exported, how many cities are sick, the food they lose to sickness, and the five sickest cities with health and sickness. Read only; an error never stops the turn.'
+		try:
+			iRice = gc.getInfoTypeForString("BONUS_RICE")
+			iTrait = gc.getInfoTypeForString("TRAIT_IMPERIALIST")
+			for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive() or pPlayer.isBarbarian() or not (pPlayer.hasTrait(iTrait) or iPlayer == 9):
+					continue
+				lSick = []
+				iLost = 0
+				(pCity, iter) = pPlayer.firstCity(False)
+				while pCity:
+					iSick = pCity.badHealth(False) - pCity.goodHealth()
+					if iSick > 0:
+						lSick.append((iSick, CvUtil.convertToStr(pCity.getName()), pCity.getPopulation(), pCity.goodHealth(), pCity.badHealth(False)))
+						iLost += iSick
+					(pCity, iter) = pPlayer.nextCity(iter, False)
+				lSick.sort()
+				lSick.reverse()
+				szWorst = ", ".join(["%s size %d health %d sickness %d" % (x[1], x[2], x[3], x[4]) for x in lSick[:5]])
+				CvUtil.pyPrint("WW2 rice turn %d player %d | rice %d import %d export %d | cities %d sick %d foodlost %d | %s" % (
+					iGameTurn, iPlayer, pPlayer.getNumAvailableBonuses(iRice), pPlayer.getBonusImport(iRice), pPlayer.getBonusExport(iRice),
+					pPlayer.getNumCities(), len(lSick), iLost, szWorst))
 		except:
 			import traceback
 			traceback.print_exc()
