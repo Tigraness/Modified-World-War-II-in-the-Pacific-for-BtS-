@@ -11599,7 +11599,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 				pLoopUnit = ::getUnit(pUnitNode->m_data);
 				pUnitNode = oldUnits.next(pUnitNode);
 
-				if (pLoopUnit != NULL)
+				// build 37 fix: a ship that slipped out above took its cargo along; that cargo is no longer on this tile and
+				// must not be jumped off the ship or killed here
+				if (pLoopUnit != NULL && pLoopUnit->atPlot(pNewPlot))
 				{
 					if (isEnemy(pLoopUnit->getTeam(), pNewPlot) || pLoopUnit->isEnemy(getTeam()))
 					{
@@ -11609,6 +11611,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 							// free adjacent water tile if it is not in the red (more than 34% health); otherwise,
 							// or if no tile is free, it is lost as before. At most 8 tiles checked per ship.
 							if (pLoopUnit->getDomainType() == DOMAIN_SEA && pNewPlot->isCity() && pLoopUnit->doWW2EscapeCapturedCity(pNewPlot))
+							{
+								continue;
+							}
+							// build 37 (Tigran: "Only airborne (on intercept) planes in the city can escape to nearest friendly city or
+							// fort if enemy captured the city. Other parked planes get destroyed"): CvPlayer::doWW2PlaneFromCapturedCity
+							if (pLoopUnit->getDomainType() == DOMAIN_AIR && pNewPlot->isCity() && GET_PLAYER(pLoopUnit->getOwnerINLINE()).doWW2PlaneFromCapturedCity(pLoopUnit, pNewPlot, getOwnerINLINE()))
 							{
 								continue;
 							}
