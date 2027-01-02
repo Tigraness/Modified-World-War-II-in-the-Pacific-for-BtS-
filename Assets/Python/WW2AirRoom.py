@@ -13,8 +13,9 @@
 ##   nation's nearest city with room. A person is told where it went.
 ## - No city of the nation has room: the plane stays, over the limit, and looks again at each start of its nation's turn
 ##   (its owner and id are kept in the game script data). No plane is ever destroyed here.
-## - Only planes given or moved by a script are looked at. The map starts with more planes than the limit in some cities on
-##   purpose (Phnom-Penh 8, Formosa 7), and a city that loses its Airbase keeps its planes, as before.
+## - Only planes given or moved by a script are looked at. Since build 37's map audit no base starts over the limit (the
+##   extra planes of Phnom-Penh, Formosa and three other bases moved to bases with room), and a city that loses its
+##   Airbase keeps its planes, as before.
 ## - A game saved before this rule is tidied once (tidyOldSave).
 ## Cost: a list that is nearly always empty, looked at once per player turn.
 
