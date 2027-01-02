@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit 708cea62 (2027-01-01).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit c14d387e (2027-01-01).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -501,7 +501,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 |---|---|---|
 | Lhasa | 18,73 | 7 |
 
-## Resources (559)
+## Resources (560)
 
 Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an improvement already built in the map.
 
@@ -529,9 +529,9 @@ Each entry is `(x,y) nearest city`; `[sea]` marks a water tile, `[mine]` etc. an
 
 (160,79) SAN FRANCISCO [farm]; (162,85) Reno [farm]; (164,76) San Diego [farm]; (165,89) Boise [farm]; (166,75) San Diego [farm]; (167,76) Phoenix [farm]; (167,82) Salt Lake City [farm]
 
-### Cow (15)
+### Cow (16)
 
-(22,101) Krasnoyarsk [pasture]; (30,70) Kangting [pasture]; (30,96) Biger [pasture]; (32,98) Irkutsk [pasture]; (41,65) Canton [pasture]; (44,81) PEKING [pasture]; (47,88) Rehe [pasture]; (50,93) Qiqihar [pasture]; (54,86) Hsinking [pasture]; (54,89) Harbin [pasture]; (61,28) Darwin; (163,78) Los Angeles [pasture]; (164,87) Boise [pasture]; (167,92) Helena [pasture]; (168,99) Edmonton [pasture]
+(22,101) Krasnoyarsk [pasture]; (30,70) Kangting [pasture]; (30,96) Biger [pasture]; (32,98) Irkutsk [pasture]; (41,65) Canton [pasture]; (44,81) PEKING [pasture]; (47,88) Rehe [pasture]; (50,93) Qiqihar [pasture]; (54,86) Hsinking [pasture]; (54,89) Harbin [pasture]; (61,28) Darwin; (72,0) Launceston; (163,78) Los Angeles [pasture]; (164,87) Boise [pasture]; (167,92) Helena [pasture]; (168,99) Edmonton [pasture]
 
 ### Crab (8)
 
