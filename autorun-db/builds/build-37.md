@@ -42,6 +42,7 @@ A new game played on after the victory (Run Autorun choice 5), on 94dfe961 (bran
 ### Problems seen
 - **Atomic bombs on neutral Tibet.** On T153 America and the Commonwealth each dropped one on Lhasa (player 18, the barbarians); a try on T152 was met by fighters. The likely cause: the general target search `CvUnitAI::AI_nukeRange` takes any city whose units count as enemies, barbarians are always enemies, and nothing excludes them.
 - The USSR kept about 140 units in Pyongyang from T134 to T210, waiting for PEKING and never moving. City limit 22; crowding cost about 262 gold a turn.
+- Fixed on build-37 after this run (commits e9c72336 and bee10254, DLL 3ea14316): computer atomic bombs never fall where the blast reaches Independent land; after V-J Day a computer war plan against a nation it cannot declare war on (permanent war and peace) is dropped, with a line in WW2_Diplomacy.log. Not yet tested in a game.
 - The "no progress" loop guard stopped one British battleship (about 90 lines), American carrier planes (about 150) and a Nationalist medium tank (23). None hung the game.
 
 ### Against game 1
