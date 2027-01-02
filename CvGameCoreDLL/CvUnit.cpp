@@ -5253,6 +5253,26 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 /************************************************************************************************/
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 37 patches): no computer atomic bomb on the Independents' land. In the build 37 civil
+	// war autorun (T153) America and the Commonwealth, at peace with everyone else after V-J Day, both bombed Lhasa: the barbarian
+	// player is always an enemy, so Tibet was the only target left. Now a target whose blast would reach a tile owned by the
+	// Independents (Tibet, or any city of theirs) is refused to the computer; their units in the open do not stop a bomb.
+	// People keep the old rule. Cost: the blast's few tiles, only for computer bombs.
+	if (!isHuman())
+	{
+		for (int iDX = -(nukeRange()); iDX <= nukeRange(); iDX++)
+		{
+			for (int iDY = -(nukeRange()); iDY <= nukeRange(); iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(iX, iY, iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isOwned() && GET_PLAYER(pLoopPlot->getOwnerINLINE()).isBarbarian())
+				{
+					return false;
+				}
+			}
+		}
+	}
+
 	return true;
 }
 
