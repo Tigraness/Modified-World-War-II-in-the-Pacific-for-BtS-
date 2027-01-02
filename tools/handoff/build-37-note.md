@@ -129,6 +129,22 @@ His picks (18:46Z, confirmed by thumbs-up on the coordinator's reading): pillage
 - Map: Christmas Island 34,32 Fort + British Laborer (onGameStart gives tile culture/owner 2); road 17,74 (Shigatse-Lhasa).
   New game needed. autorun-db map tables rerun.
 
+## The diplomacy of 1946 (2 Jan, 19:20-20:00 UTC, thread "V-J diplomacy reset to 1946 leader attitudes")
+His ask (19:14Z) is in the features list entry "The diplomacy of 1946". DLL sha1 d92e24f9664e567088a8209947079a59ac600dd2 (cloud, 0 errors, 0 warnings).
+- Why MacArthur liked Mao: the shared-war counter. Japan and PRC were both at war with KMT all game, CvTeamAI::AI_doCounter
+  counts that as a shared war even while they fight each other, +3 (capped) once they are at peace. forgetWar (V-J Day) only
+  cleared negatives toward Japan.
+- WW2Diplo1946.run, last step of WW2Map1946.run, tag <WW2_DIPLO_1946= (the DLL reads it: isWW2Diplomacy1946).
+  CyGame.ww2ForgetDiplomacy (CvPlayerAI::AI_ww2ForgetPlayer + CvTeamAI::AI_ww2ForgetTeam: every memory but NUKED_US, capped
+  at the count worth -2; all attitude counters; AtWarCounter and WarSuccess only for pairs at peace), then
+  CyPlayer.AI_ww2SetAttitudeTarget per pair (extra = target - the rest, NUKED_US on top), then CyGame.ww2UpdateWorstEnemies.
+- Worst enemies: occupied Japan picks one again after the reset (PRC); it stays nobody's (AI_updateWorstEnemy).
+- Checked: permanent war/peace is set for every pair at onGameStart, so attitudes cannot start wars; the V-J war-plan drop
+  (AI_doWar) is unchanged; Independents are the barbarian player, outside every loop; the Vichy break cannot come after V-J
+  (WW2Vichy line 221), so De Gaulle's table cannot overwrite this one; PBEM and old saves get it once at the next turn start.
+- Untested in the game. First checks: the V-J message, the diplomacy screen (MacArthur Furious with Mao), PythonDbg "attitudes
+  of 1946", WW2_Diplomacy.log RESET and WORST ENEMIES lines.
+
 ## Midway (his words, 2 Jan 12:30-12:32Z)
 - "Japan captured Midway in new game I am running now, great job!" (first Build 37 game)
 - Target relaxed: "lets relax 40% to \"sometimes\"... we dont have to be literal about it, just not \"never\"". Do not push
