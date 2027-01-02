@@ -1,0 +1,22 @@
+[664352.000] turn 31 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 66,5 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[664352.000] turn 31 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 66,5 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[664361.938] turn 32 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 73,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[664361.938] turn 32 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 73,3 waters player 2 ENGLAND | health cost 10 | health now 80 of 100
+[664458.500] turn 41 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 64,7 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[664458.500] turn 41 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 64,7 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[664612.938] turn 53 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 74,3 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[664612.938] turn 53 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 74,3 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[664695.000] turn 58 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 71,2 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[664695.000] turn 58 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Kormoran (Hilfskreuzer)" at 71,2 waters player 2 ENGLAND | health cost 10 | health now 65 of 100
+[664727.875] turn 60 hit player 2 ENGLAND: UNIT_DESTROYER "10th Destroyer Flotilla (Destroyer I)" at 64,7 waters player 2 ENGLAND | damage 10 | health 90 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[664728.063] turn 60 sweep player 2 ENGLAND: UNIT_DESTROYER "10th Destroyer Flotilla (Destroyer I)" at 64,7 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[664951.375] turn 72 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 14,59 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[664951.375] turn 72 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 14,59 waters player 2 ENGLAND | health cost 10 | health now 90 of 100
+[665026.438] turn 76 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 10,57 waters player 2 ENGLAND | by ship | dropped 1 armed 0 | mines 0 -> 0
+[665026.438] turn 76 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 10,57 waters player 2 ENGLAND | health cost 10 | health now 86 of 100
+[665049.375] turn 77 lay player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 10,57 waters player 2 ENGLAND | by ship | dropped 1 armed 1 | mines 0 -> 1
+[665049.375] turn 77 cost player 0 JAPAN: UNIT_GERMAN_TRANSPORT "KMS Thor (Hilfskreuzer)" at 10,57 waters player 2 ENGLAND | health cost 10 | health now 76 of 100
+[666428.188] turn 113 hit player 9 FRANCE_VICHY: UNIT_DESTROYER_2 "Destroyer II" at 10,57 waters player 2 ENGLAND | damage 10 | health 80 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[666428.375] turn 113 sweep player 9 FRANCE_VICHY: UNIT_DESTROYER_2 "Destroyer II" at 10,57 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN
+[666491.625] turn 114 hit player 9 FRANCE_VICHY: UNIT_DESTROYER_2 "Destroyer II" at 14,59 waters player 2 ENGLAND | damage 10 | health 70 of 100 | sunk 0 | laid by team 0: player 0 JAPAN
+[666491.813] turn 114 sweep player 9 FRANCE_VICHY: UNIT_DESTROYER_2 "Destroyer II" at 14,59 waters player 2 ENGLAND | removed 1 | mines 1 -> 0 | laid by team 0: player 0 JAPAN

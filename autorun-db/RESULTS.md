@@ -2,7 +2,7 @@
 
 Read this first for any "how often / when / who wins" question. AI plays every nation unless noted.
 Turn to date: 2 turns a month, T22 = early Dec 1941, T48 = Jan 1943, T72 = Jan 1944, T96 = Jan 1945, T120 = Jan 1946, T216 = Jan 1950.
-Last updated: 2 Jan 2027, after the 17th build 36 game and the first build 37 game (8159febe). Commits of build 37 after 8159febe are in no game.
+Last updated: 2 Jan 2027, after the second build 37 game (94dfe961, Chinese Civil War). Commits of build 37 after 94dfe961 are in no game.
 
 <!-- TABLE START -->
 | Build | Games | Japan holds Midway at T42 | Singapore to Japan (turns) | Manila to Japan | Batavia to Japan | Guadalcanal back to the Allies | Wins |
@@ -24,7 +24,7 @@ Last updated: 2 Jan 2027, after the 17th build 36 game and the first build 37 ga
 | 35 Midway tests (to T42) | 10 | 8 of 10 | 10 of 10 (T27, T27, T27, T27, T27, T27, T27, T27, T27, T27) | 9 of 10, median T25 | 10 of 10, median T24 | too short | none |
 | 35 Philippines test (to T94) | 1 | 0 of 1 | 1 of 1 (T27) | 1 of 1, median T24 | 1 of 1, median T24 | 1 of 1 | none |
 | 36  | 17 | 0 of 17 | 17 of 17 (T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27, T27) | 16 of 17, median T24 | 17 of 17, median T28 | 17 of 17 | Allies T176 (conquest), Allies T183 (conquest), Allies T140 (surrender), Allies T134 (surrender), Allies T114 (surrender), Allies T125 (surrender), Allies T124 (surrender), Allies T114 (surrender), Allies T119 (surrender), Allies T140 (conquest), Allies T128 (surrender), Allies T165 (conquest), Allies T121 (surrender), Allies T119 (surrender), Allies T115 (surrender), Allies T127 (surrender) |
-| 37  | 1 | 0 of 1 | 1 of 1 (T27) | 1 of 1, median T25 | 1 of 1, median T28 | 1 of 1 | Allies T144 (surrender) |
+| 37  | 2 | 0 of 2 | 2 of 2 (T27, T27) | 2 of 2, median T25 | 2 of 2, median T28 | 2 of 2 | Allies T144 (surrender), Allies T123 (surrender) |
 <!-- TABLE END -->
 
 Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32) are left out. Three of build 32's 7 games crashed and one was stopped at T99, so only 3 have a winner. "?" = not recorded. Build 31's 13 games ran while the code was still changing, and 9 of them were stopped early, so "none" does not mean the Allies would have failed. "too short" = ended before it could happen.
@@ -43,7 +43,8 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - New bank and Rice rules (338913a3, T115) against the game before them (a71ebe2a, T119), one game each: Japan averaged 11% less production before T61, then 6% more population and 10% more commerce with level production. Japan had 21 Rice copies by T32, 7 to 9 from France. TOKYO was sick on 7 turns. France going to war on T104 ended its Rice.
 - Build 36, last version (3bb60942, 2 Jan 2027): surrender T127, 14 : 6.
 - **Build 37, first game (8159febe, 2 Jan 2027): surrender T144, 14 : 6**, the latest of the normal games of builds 36 and 37 (T114 to T140 before). One game, so luck is not ruled out. Against the T127 game Japan averaged 23% more production on T32 to T112 and America 12% more.
-- Chinese civil war after the surrender, 4 games played on: Communist China was wiped out in 2 (by T175 and T173; the second ended with the victory of Nationalist China on T173) and both Chinas were alive when the other 2 stopped (T155, T156), with Chiang gaining 2 to 3 cities. Mao has not won one.
+- Build 37, second game (94dfe961, 2 Jan 2027): surrender T123, 15 : 5, so the T144 of the first was not a pattern. Japan averaged 2032 production on T32 to T112 and America 1262 (first game 2120 and 1152).
+- Chinese civil war after the surrender, 5 games played on: Communist China was wiped out in 3 (by T175, T173 and T210; the last two ended with the victory of Nationalist China) and both Chinas were alive when the other 2 stopped (T155, T156), with Chiang gaining 2 to 3 cities. Mao has not won one. In the build 37 game Mao took no city at all.
 - Technologies of the two Chinas: 4 to 7 each before the surrender, then the handover gives Chiang about 18 to 22 and Mao 14 to 19; at the end Chiang 19 to 25, Mao 14 to 19.
 - **Build 31: all 4 games that were played out ended in a Japanese surrender**, on T125, T140, T144 and T149 (late March 1946 to late March 1947). Tigran's target is about T130, not in every game.
 - The logs and older notes call these "domination" victories. It is the same thing: real domination is switched off on our map (the time victory is on, and run 0048 showed that conquest also ends a game), and the surrender event is the only code that ends a game as "domination".
@@ -64,6 +65,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 36, 2 games of 1 Jan 2027: America held it all game and got the T40 reward in both, so Japan took it in 0 of 16.
 - Build 36, game of 2 Jan 2027: America held it all game, so Japan took it in 0 of 17.
 - Build 37, first game: America held it on T40 and got the reward, then a second Japanese task force took MIDWAY on T48. America took it back T116. It is the first time since build 35 that Japan took it.
+- Build 37, second game: America held it all game and got the T40 reward, so Japan took it in 1 of 2. The rule that sends America to MIDWAY first once it is lost has not been tested.
 - Build 36, two fanatics games: America held it all game in both. The T40 reward went once to America and once to Japan (none of its six fleet carriers lost).
 - America usually takes it back between T59 and T128. Main dial: WW2_AI_MIDWAY_MAGIC_TURN (29 in build 31, 30 in build 32).
 
@@ -72,6 +74,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 36: Singapore surrendered T27 in 14 of 14 games. The Allies had it back before the end by force in 6 of the 11 newest (T97 to T133), otherwise at the surrender.
 - Build 36, 2 games of 1 Jan 2027: surrendered T27 in both; America took it back T114 in the second, never in the first.
 - The last build 36 game and the first build 37 game (2 Jan 2027): surrendered T27, not taken back before the end in either.
+- Build 37, second game: surrendered T27, America took it back T91.
 - It surrendered on T33 to T35 in every build 29 game and in the build 30 games up to d818275 (20 Dec). After e677088 (the build 30 change that sent the Kido Butai to Midway) it did not surrender early in any long game: the few captures there are conquests, T50 at the earliest.
 - That includes a rerun of the same seed: T33 before, T61 after. The event needs a Japanese land unit next to the city from T27. Commit f34097b is meant to fix this. In the 4 short games with it (22 Dec) Singapore surrendered once, on T27. In the other three Japan did not hold Kuala Lumpur, so the siege never started. Build 32 leaves one more unit in Malaya for that; it surrendered T27 in 5 of 7 games. In the other two Kuala Lumpur never fell and the Commonwealth kept Singapore all game.
 
@@ -81,6 +84,7 @@ Counts only games that reached turn 42; 11 short build 32 runs of 24 Dec (to T32
 - Build 36, 2 games of 1 Jan 2027: MANILA fell T26 and T25, back T88 and T78. Japan took PORT MORESBY T50 (lost T108) in the first and never in the second. GUADALCANAL quest to America in both.
 - Build 36, game of 2 Jan 2027: MANILA fell T24, back only T116, so Japan won the Philippines quest on T95.
 - Build 37, first game: MANILA fell T25, back T90 (quest to America). Japan held PORT MORESBY T43 to T101. SYDNEY, CHUNGKING and CALCUTTA never fell.
+- Build 37, second game: MANILA fell T25, back T82 (quest to America). PORT MORESBY, SYDNEY, CHUNGKING and CALCUTTA never fell.
 - Atomic bombs in those 11 games: the first was used T105 to T131, and 1 to 10 were dropped per game.
 - Build 36, two fanatics games: MANILA never fell in the first and fell T24 in the second (America back T87, quest won). SYDNEY fell T110 in the first and held in the second, which had the SYDNEY defence fix.
 - Manila falls to Japan on T24 to T26 in nearly every game; the Allies usually take it back between T71 and T146.

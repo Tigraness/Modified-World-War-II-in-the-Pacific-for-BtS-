@@ -46,3 +46,5 @@ Build 35 Guadalcanal test, batch 2 (27 Dec 2026, 85dce2d, 5 games, T22-T51): Jap
 Build 35 Guadalcanal test, batch 3 (27 Dec 2026, 928fa11, 5 games, T22-T51): Japan 12.2 : Allies 7.8 on average; Midway American all game in 5 of 5 (T40 reward America 4 of 5); Guadalcanal quest won by America 4 of 5 (2 of 5 before). With early mainland troops and airlifts San Francisco to Pearl Harbor the force sails T36 to T43 instead of T42 to T47.
 
 Build 35 Philippines test (28 Dec 2026, 00d2c2f, 1 game, T22-T94): Japan 12 : Allies 8 at T93; Guadalcanal US T44 (quest won), Manila US T85 (Return to the Philippines quest won 10 turns early, Leyte handed over T71), Midway US all game, Port Moresby Japan T59, Chungking Japan T88; about 15 s a turn.
+
+Build 37 (2 Jan 2027, 2 games): surrender T144 at 14 : 6 (8159febe) and T123 at 15 : 5 (94dfe961); Midway Japan 1 of 2 (T48); Japan production averaged 2120 and 2032 on T32 to T112, America 1152 and 1262; civil war played on once, won by Nationalist China T210; about 43 to 45 s a turn.

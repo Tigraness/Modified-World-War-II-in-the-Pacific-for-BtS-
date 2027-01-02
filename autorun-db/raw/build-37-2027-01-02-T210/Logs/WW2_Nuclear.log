@@ -1,0 +1,428 @@
+[664522.125] turn 46: Commonwealth research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[664522.750] turn 46: Netherlands research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[664528.938] turn 47: America research goes straight for TECH_FISSION, now TECH_REINFORCED_TANK_ARMOR
+[664529.000] turn 47: Los Angeles (America) starts the Atomic Research Complex
+[664573.250] turn 50: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_REINFORCED_TANK_ARMOR | complex 0 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[664736.875] turn 60: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=101000 researching TECH_FISSION | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 0 fuel 0 | uranium tile owner 1 mine 1
+[664797.813] turn 63: Netherlands research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[664814.063] turn 64: America research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[664814.438] turn 64: Portland (America) starts the Nuclear Reactor
+[664820.125] turn 64: Commonwealth research goes straight for TECH_ATOMIC_BOMB_DESIGN, now TECH_ATOMIC_BOMB_DESIGN
+[664925.875] turn 70: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111000 researching TECH_ATOMIC_BOMB_DESIGN | complex 1 reactor 0 Manhattan 0 bombers 0 | uranium 1 fuel 0 | uranium tile owner 1 mine 1
+[665065.375] turn 77: Netherlands research goes straight for TECH_STRATEGIC_BOMBING, now TECH_AMPHIBIOUS_OPERATIONS
+[665079.500] turn 78: America research goes straight for TECH_STRATEGIC_BOMBING, now TECH_AMPHIBIOUS_OPERATIONS
+[665079.875] turn 78: Portland (America) starts the Manhattan Project
+[665082.750] turn 78: Commonwealth research goes straight for TECH_STRATEGIC_BOMBING, now TECH_AMPHIBIOUS_OPERATIONS
+[665135.438] turn 80: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111100 researching TECH_AMPHIBIOUS_OPERATIONS | complex 1 reactor 1 Manhattan 0 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[665396.313] turn 90: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_REINFORCED_CARRIER_DECKS | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[665808.375] turn 100: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111110 researching TECH_STRATEGIC_BOMBING | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[665901.375] turn 103: Los Angeles (America) starts a nuclear bomber
+[665947.125] turn 104: America research goes straight for TECH_WW2_AERIAL_MINING, now TECH_SELF_PROPELLED_ARTILLERY
+[666069.000] turn 107: Los Angeles (America) starts a nuclear bomber
+[666098.938] turn 108: atomic bomb 6168812 at 162,77: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[666098.938] turn 108: atomic bomb 6168812 at 162,77 rebases to IWO JIMA (68,67), score 1254 (here 0)
+[666136.188] turn 109: atomic bomb 6168812 at 68,67 goes for the home islands: TOKYO (66,78), size 23, big ships count 0
+[666136.188] turn 109: player 1 atomic bomb 6168812 from 68,67 at TOKYO (66,78) owner 0: met by fighters, no drop
+[666266.500] turn 110: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_NAVAL_ARTILLERY_RADAR | complex 1 reactor 1 Manhattan 1 bombers 0 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[666293.688] turn 111: Los Angeles (America) starts a nuclear bomber
+[666336.625] turn 112: atomic bomb 6308161 at 162,77: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[666336.625] turn 112: atomic bomb 6308161 at 162,77 rebases to IWO JIMA (68,67), score 1272 (here 0)
+[666400.438] turn 113: atomic bomb 6308161 at 68,67 goes for the home islands: TOKYO (66,78), size 20, big ships count 0
+[666400.438] turn 113: player 1 atomic bomb 6308161 from 68,67 at TOKYO (66,78) owner 0: met by fighters, no drop
+[666593.063] turn 116: Los Angeles (America) starts a nuclear bomber
+[666656.188] turn 117: atomic bomb 6611412 at 162,77: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[666656.188] turn 117: atomic bomb 6611412 at 162,77 rebases to IWO JIMA (68,67), score 1106 (here 0)
+[666729.750] turn 118: atomic bomb 6611412 at 68,67 goes for the home islands: Kushiro (71,87), size 19, big ships count 0
+[666729.750] turn 118: player 1 atomic bomb 6611412 from 68,67 at Kushiro (71,87) owner 0: dropped
+[666729.750] turn 118: bombs on the home islands: 1, American or British on a city there: 1
+[666729.750] turn 118 radiation: fallout on Kushiro at 71,87, 1 bomb(s) so far
+[666729.750] turn 118 emergency: Japan drops TECH_STRATEGIC_BOMBING for TECH_FISSION, now TECH_ATOMIC_RESEARCH_INITIATIVE
+[666924.750] turn 120: Los Angeles (America) starts a nuclear bomber
+[666955.563] turn 120: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_ADVANCED_HULL_CONSTRUCTION | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[666977.063] turn 121: atomic bomb 6767075 at 162,77: held for the home islands (turn 2, one of the first bombs, no time limit): no home-island city in range here
+[666977.063] turn 121: atomic bomb 6767075 at 162,77 rebases to IWO JIMA (68,67), score 884 (here 0)
+[667069.938] turn 122: atomic bomb 6767075 at 68,67 goes for the home islands: Osaka (63,76), size 17, big ships count 0
+[667069.938] turn 122: player 1 atomic bomb 6767075 from 68,67 at Osaka (63,76) owner 0: dropped
+[667069.938] turn 122: bombs on the home islands: 2, American or British on a city there: 2
+[667069.938] turn 122 radiation: fallout on Osaka at 63,76, 1 bomb(s) so far
+[667150.375] turn 123: Los Angeles (America) starts a nuclear bomber
+[667538.000] turn 127: Los Angeles (America) starts a nuclear bomber
+[667622.750] turn 128: atomic bomb 7029183 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[667705.750] turn 129: atomic bomb 7029183 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[667765.375] turn 130: atomic bomb 7029183 at 55,68: no enemy city is worth a bomb (size 8 or more), stock moves
+[667815.250] turn 130: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching none | complex 1 reactor 1 Manhattan 1 bombers 1 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[667826.813] turn 131: atomic bomb 7029183 at 55,68: no enemy city is worth a bomb (size 8 or more), stock moves
+[667894.000] turn 132: atomic bomb 7029183 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[667962.750] turn 133: atomic bomb 7029183 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668093.125] turn 134: atomic bomb 7127171 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668093.125] turn 134: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668135.125] turn 135: atomic bomb 7127171 at 159,93: no enemy city is worth a bomb (size 8 or more), stock moves
+[668135.125] turn 135: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668173.188] turn 136: atomic bomb 7127171 at 159,93: no enemy city is worth a bomb (size 8 or more), stock moves
+[668173.188] turn 136: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668213.688] turn 137 radiation: fallout cleared in Osaka at 63,76
+[668214.625] turn 137: atomic bomb 7127171 at 159,93: no enemy city is worth a bomb (size 8 or more), stock moves
+[668214.625] turn 137: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668266.563] turn 138 radiation: fallout cleared in Kushiro at 71,87
+[668266.813] turn 138: atomic bomb 7127171 at 159,93: no enemy city is worth a bomb (size 8 or more), stock moves
+[668266.813] turn 138: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668311.000] turn 139: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668311.000] turn 139: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668375.313] turn 140: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668375.313] turn 140: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668429.063] turn 140: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_WW2_EARLY_HELICOPTERS | complex 1 reactor 1 Manhattan 1 bombers 2 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[668434.313] turn 141: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668434.313] turn 141: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668489.813] turn 142: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668489.813] turn 142: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668541.375] turn 143: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668541.375] turn 143: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668588.500] turn 144: atomic bomb 7291086 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668588.500] turn 144: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668588.500] turn 144: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668639.938] turn 145: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668639.938] turn 145: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668639.938] turn 145: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668678.688] turn 146: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668678.688] turn 146: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668678.688] turn 146: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668739.875] turn 147: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668739.875] turn 147: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668739.938] turn 147: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668785.750] turn 148: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668785.750] turn 148: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668785.750] turn 148: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668845.313] turn 149: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668845.313] turn 149: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668845.313] turn 149: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668883.313] turn 150: atomic bomb 7487998 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668883.313] turn 150: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668883.313] turn 150: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668883.313] turn 150: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668917.813] turn 150: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 4 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[668923.125] turn 151: atomic bomb 7487998 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[668923.125] turn 151: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668923.125] turn 151: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668923.125] turn 151: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668967.000] turn 152: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668967.000] turn 152: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[668967.000] turn 152: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[668967.063] turn 152: player 1 atomic bomb 7487998 from 27,61 at Lhasa (18,73) owner 18: met by fighters, no drop
+[669017.125] turn 153: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669017.125] turn 153: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669017.125] turn 153: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669017.125] turn 153: player 1 atomic bomb 7487998 from 27,61 at Lhasa (18,73) owner 18: dropped
+[669017.125] turn 153 radiation: fallout on Lhasa at 18,73, 1 bomb(s) so far
+[669022.813] turn 153: player 2 atomic bomb 9691758 from 1,71 at Lhasa (18,73) owner 18: dropped
+[669022.813] turn 153 radiation: fallout on Lhasa at 18,73, 2 bomb(s) so far
+[669042.625] turn 153 emergency: Nationalist China drops TECH_SEMI_AUTOMATIC_TANK_GUNS for TECH_FISSION, now TECH_ATOMIC_RESEARCH_INITIATIVE
+[669060.938] turn 154: atomic bomb 7676432 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669060.938] turn 154: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669060.938] turn 154: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669060.938] turn 154: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669115.313] turn 155: atomic bomb 7676432 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[669115.375] turn 155: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669115.375] turn 155: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669115.375] turn 155: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669170.938] turn 156: atomic bomb 7676432 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[669171.000] turn 156: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669171.000] turn 156: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669171.000] turn 156: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669217.688] turn 157: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669217.688] turn 157: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669217.688] turn 157: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669217.688] turn 157: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669267.188] turn 158: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669267.250] turn 158: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669267.250] turn 158: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669267.250] turn 158: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669313.438] turn 159: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669313.500] turn 159: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669313.500] turn 159: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669313.500] turn 159: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669367.000] turn 160: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669367.000] turn 160: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669367.000] turn 160: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669367.000] turn 160: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669478.063] turn 160: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 4 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[669479.875] turn 161: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669479.875] turn 161: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669479.875] turn 161: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669479.875] turn 161: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669542.813] turn 162: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669542.813] turn 162: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669542.813] turn 162: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669542.813] turn 162: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669608.063] turn 163: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669608.063] turn 163: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669608.063] turn 163: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669608.063] turn 163: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669655.188] turn 164: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669655.188] turn 164: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669655.188] turn 164: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669655.250] turn 164: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669717.500] turn 165: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669717.500] turn 165: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669717.500] turn 165: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669717.500] turn 165: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669766.625] turn 166: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669766.625] turn 166: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669766.625] turn 166: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669766.625] turn 166: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669823.313] turn 167: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669823.313] turn 167: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669823.313] turn 167: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669823.313] turn 167: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669883.438] turn 168: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669883.438] turn 168: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669883.438] turn 168: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669883.500] turn 168: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669931.188] turn 169: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669931.188] turn 169: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669931.188] turn 169: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669931.188] turn 169: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[669975.375] turn 170: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[669975.375] turn 170: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669975.375] turn 170: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[669975.375] turn 170: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670021.375] turn 170: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 4 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[670022.063] turn 171: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670022.063] turn 171: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670022.063] turn 171: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670022.063] turn 171: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670064.875] turn 172: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670064.875] turn 172: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670064.875] turn 172: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670064.875] turn 172: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670119.750] turn 173: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670119.750] turn 173: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670119.750] turn 173: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670119.750] turn 173: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670160.125] turn 174: atomic bomb 8749693 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670160.125] turn 174: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670160.125] turn 174: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670160.125] turn 174: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670160.125] turn 174: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670214.875] turn 175: atomic bomb 8749693 at 146,111: no enemy city is worth a bomb (size 8 or more), stock moves
+[670214.875] turn 175: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670214.875] turn 175: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670214.875] turn 175: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670214.938] turn 175: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670255.250] turn 176: atomic bomb 8749693 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670255.313] turn 176: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670255.313] turn 176: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670255.313] turn 176: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670255.313] turn 176: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670302.125] turn 177: atomic bomb 8749693 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670302.188] turn 177: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670302.188] turn 177: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670302.188] turn 177: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670302.188] turn 177: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670369.938] turn 178: atomic bomb 8749693 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670369.938] turn 178: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670369.938] turn 178: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670369.938] turn 178: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670369.938] turn 178: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670426.938] turn 179: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670426.938] turn 179: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670426.938] turn 179: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670426.938] turn 179: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670426.938] turn 179: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670473.375] turn 180: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670473.438] turn 180: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670473.438] turn 180: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670473.438] turn 180: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670473.438] turn 180: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670509.563] turn 180: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 5 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[670513.938] turn 181: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670513.938] turn 181: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670513.938] turn 181: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670513.938] turn 181: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670513.938] turn 181: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670555.813] turn 182: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670555.875] turn 182: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670555.875] turn 182: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670555.875] turn 182: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670555.875] turn 182: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670623.000] turn 183: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670623.000] turn 183: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670623.000] turn 183: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670623.000] turn 183: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670623.000] turn 183: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670679.063] turn 184: atomic bomb 9315002 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670679.063] turn 184: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670679.063] turn 184: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670679.063] turn 184: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670679.063] turn 184: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670679.063] turn 184: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670719.813] turn 185: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670719.813] turn 185: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670719.875] turn 185: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670719.875] turn 185: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670719.875] turn 185: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670719.875] turn 185: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670791.313] turn 186: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670791.313] turn 186: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670791.375] turn 186: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670791.375] turn 186: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670791.375] turn 186: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670791.375] turn 186: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670865.375] turn 187: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670865.375] turn 187: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670865.375] turn 187: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670865.438] turn 187: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670865.438] turn 187: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670865.438] turn 187: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670932.063] turn 188: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670932.063] turn 188: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670932.063] turn 188: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670932.125] turn 188: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670932.125] turn 188: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670932.125] turn 188: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[670983.438] turn 189: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[670983.438] turn 189: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[670983.438] turn 189: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[670983.500] turn 189: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670983.500] turn 189: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[670983.500] turn 189: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671028.438] turn 190: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671028.438] turn 190: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671028.438] turn 190: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671028.438] turn 190: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671028.438] turn 190: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671028.500] turn 190: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671090.813] turn 190: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 6 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[671091.813] turn 191: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671091.813] turn 191: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671091.813] turn 191: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671091.813] turn 191: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671091.813] turn 191: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671091.813] turn 191: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671136.438] turn 192: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671136.438] turn 192: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671136.500] turn 192: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671136.500] turn 192: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671136.500] turn 192: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671136.500] turn 192: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671222.250] turn 193: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671222.250] turn 193: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671222.250] turn 193: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671222.250] turn 193: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671222.250] turn 193: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671222.313] turn 193: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671283.375] turn 194: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671283.375] turn 194: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671283.375] turn 194: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671283.375] turn 194: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671283.375] turn 194: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671283.375] turn 194: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671344.875] turn 195: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671344.938] turn 195: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671344.938] turn 195: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671344.938] turn 195: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671344.938] turn 195: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671344.938] turn 195: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671411.000] turn 196: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671411.000] turn 196: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671411.000] turn 196: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671411.000] turn 196: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671411.063] turn 196: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671411.063] turn 196: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671482.750] turn 197: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671482.750] turn 197: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671482.750] turn 197: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671482.750] turn 197: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671482.750] turn 197: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671482.750] turn 197: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671570.500] turn 198: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671570.500] turn 198: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671570.563] turn 198: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671570.563] turn 198: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671570.563] turn 198: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671570.563] turn 198: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671616.813] turn 198 radiation: fallout cleared in Lhasa at 18,73
+[671626.563] turn 199: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671626.563] turn 199: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671626.563] turn 199: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671626.563] turn 199: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671626.563] turn 199: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671626.625] turn 199: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 10216223 at 162,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671696.563] turn 200: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671784.375] turn 200: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 7 | uranium 1 fuel 1 | uranium tile owner 1 mine 1
+[671788.938] turn 201: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[671788.938] turn 201: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671788.938] turn 201: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671789.000] turn 201: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671789.000] turn 201: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671789.000] turn 201: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671789.000] turn 201: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671873.250] turn 202: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.375] turn 203: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.375] turn 203: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.438] turn 203: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.438] turn 203: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.438] turn 203: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.438] turn 203: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671937.438] turn 203: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.188] turn 204: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.188] turn 204: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.188] turn 204: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.250] turn 204: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.250] turn 204: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.250] turn 204: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[671998.250] turn 204: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.625] turn 205: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.625] turn 205: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.625] turn 205: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.625] turn 205: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.688] turn 205: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.688] turn 205: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672082.688] turn 205: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.813] turn 206: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.813] turn 206: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.813] turn 206: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.813] turn 206: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.813] turn 206: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.813] turn 206: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672169.875] turn 206: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.250] turn 207: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.250] turn 207: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.250] turn 207: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.250] turn 207: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.250] turn 207: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.313] turn 207: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672229.313] turn 207: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.438] turn 208: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.438] turn 208: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.500] turn 208: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.500] turn 208: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.500] turn 208: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.500] turn 208: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672330.500] turn 208: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.750] turn 209: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.750] turn 209: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.750] turn 209: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.813] turn 209: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.813] turn 209: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.813] turn 209: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672408.813] turn 209: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.000] turn 210: atomic bomb 10216223 at 166,89: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.000] turn 210: atomic bomb 9315002 at 162,91: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.000] turn 210: atomic bomb 8749693 at 164,74: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.000] turn 210: atomic bomb 7676432 at 53,49: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.063] turn 210: atomic bomb 7029183 at 158,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.063] turn 210: atomic bomb 7127171 at 55,80: no enemy city is worth a bomb (size 8 or more), stock moves
+[672499.063] turn 210: atomic bomb 7291086 at 68,67: no enemy city is worth a bomb (size 8 or more), stock moves
+[672556.125] turn 210: US techs (ARI,Fission,Bombsights,Design,Bomb,StratBomb)=111111 researching TECH_FUTURE_TECH | complex 1 reactor 1 Manhattan 1 bombers 7 | uranium 1 fuel 1 | uranium tile owner 1 mine 1

@@ -1,0 +1,22 @@
+[664256.500] turn 25: killed in the field at (49,55) by player 0: moves to Brisbane (79,16)
+[664617.813] turn 53: AI: MacArthur from Brisbane (79,16) boards Landing Ship in Wake (92,61) to sail with its task force for SAIPAN (72,58), 98th Coastal Artillery (Flak) stays behind
+[664707.813] turn 59: leap: player 1 27th 'New York' NG Division (American G.I. '41) attacks from (73,58) (from a ship) to (72,58) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[664707.813] turn 59: leap: player 1 7th Armored 'Lucky Seventh' Div. (M3 Stuart) attacks from (73,58) (from a ship) to (72,58) with no landing penalty, defender killed; MacArthur has 0 of 2 moves left
+[664722.063] turn 60: leap: player 1 27th 'New York' NG Division (American G.I. '41) attacks from (73,58) (from a ship) to (72,58) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[664726.688] turn 60: AI: MacArthur goes ashore from his task force into SAIPAN (72,58)
+[664783.688] turn 63: AI: MacArthur from SAIPAN (72,58) boards Landing Ship in Wake (92,61) to sail with its task force for OKINAWA (55,68), Americal Division (American G.I. '41) stays behind
+[664967.938] turn 73: leap: player 1 40th Armored 'Grizzly' Div. (M4 Sherman) attacks from (55,69) (from a ship) to (55,68) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[664967.938] turn 73: leap: player 1 6th 'Sightseeing Sixth' Division (American G.I. '41) attacks from (55,69) (from a ship) to (55,68) with no landing penalty, attacker killed; MacArthur has 0 of 2 moves left
+[664987.500] turn 74: AI: MacArthur goes ashore from his task force into OKINAWA (55,68)
+[665005.000] turn 75: AI: MacArthur from OKINAWA (55,68) boards Landing Ship in SAIPAN (72,58) to sail with its task force for MANILA (49,55), Americal Division (American G.I. '41) stays behind
+[665143.500] turn 81: leap: player 1 11th Armored 'Thunderbolt' Div. (M3 Stuart) attacks from (50,55) (from a ship) to (49,55) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[665143.500] turn 81: leap: player 1 12th Armored 'Hellcat' Div. (M3 Stuart) attacks from (50,55) (from a ship) to (49,55) with no landing penalty, defender killed; MacArthur has 0 of 2 moves left
+[665166.125] turn 82: leap: player 1 11th Armored 'Thunderbolt' Div. (M3 Stuart) attacks from (50,55) (from a ship) to (49,55) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[665166.875] turn 82: Manila retaken by player 1 from player 0: MacArthur returns from (50,55); We Love the King in every American city to turn 84
+[665166.875] turn 82: Philippines reward choice offered to player 1 (fired)
+[665633.063] turn 97: AI: MacArthur from MANILA (49,55) boards Landing Ship in SAIPAN (72,58) to sail with its task force for IWO JIMA (68,67)
+[666056.625] turn 107: leap: player 1 48th Armored 'Hurricane' Div. (M4 Sherman) attacks from (69,66) (from a ship) to (68,67) with no landing penalty, defender killed; MacArthur has 1 of 2 moves left
+[666056.625] turn 107: leap: player 1 8th 'Pathfinder' Division (American G.I. '41) attacks from (69,66) (from a ship) to (68,67) with no landing penalty, defender killed; MacArthur has 0 of 2 moves left
+[666098.250] turn 108: AI: MacArthur goes ashore from his task force into IWO JIMA (68,67)
+[666975.688] turn 121: AI: MacArthur from IWO JIMA (68,67) boards Landing Ship in Aparri (49,60) to sail with its task force for BATAVIA (35,36), 92nd 'Buffalo Soldiers' Division (American G.I. '41) stays behind
+[667137.938] turn 123: TOKYO: MacArthur moves from (34,36) to Tokyo (66,78), Japan has surrendered
