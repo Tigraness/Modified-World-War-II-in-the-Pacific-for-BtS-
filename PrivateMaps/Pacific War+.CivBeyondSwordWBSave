@@ -12061,6 +12061,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=73
+	ImprovementType=IMPROVEMENT_WINDMILL
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
@@ -12846,54 +12847,6 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MACHINE_GUN_44, UnitOwner=18
-		Damage=0
-		Level=1, Experience=0
-		PromotionType=PROMOTION_CITY_GARRISON1
-		PromotionType=PROMOTION_DRILL1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_FLAK, UnitOwner=18
-		Damage=0
-		Level=1, Experience=1
-		PromotionType=PROMOTION_GARRISON
-		FacingDirection=4
-		UnitAIType=UNITAI_COUNTER
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_FLAK, UnitOwner=18
 		Damage=0
 		Level=1, Experience=1
@@ -12914,6 +12867,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=14,y=74
+	ImprovementType=IMPROVEMENT_WINDMILL
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
