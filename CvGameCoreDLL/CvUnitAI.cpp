@@ -41,6 +41,159 @@ static bool isWW2AIKeepImprovement(ImprovementTypes eImprovement)
 	return (eImprovement != NO_IMPROVEMENT && (int)eImprovement == iWW2Well);
 }
 
+// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027, yes to the Three Alls plan's "Japanese air raids"
+// and "Japanese land pillage", after "very often i open vj save and see devasted Manchuria for Mao but Chiangs land shows
+// little scars of war"): Japan's Three Alls (Sanko Sakusen). Computer Japan only; a person playing Japan is never touched.
+// Helpers: whose land is Chinese, whose unit is Japan's (cached type lookups).
+static bool isWW2ChinaPlayer(PlayerTypes ePlayer)
+{
+	static int s_iKMT = -2;
+	static int s_iCCP = -2;
+	if (s_iKMT == -2)
+	{
+		s_iKMT = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+		s_iCCP = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+	}
+	if (ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
+	int iCiv = (int)GET_PLAYER(ePlayer).getCivilizationType();
+	return (iCiv >= 0 && (iCiv == s_iKMT || iCiv == s_iCCP));
+}
+
+static bool isWW2JapanAIPlayer(PlayerTypes ePlayer)
+{
+	static int s_iJapan = -2;
+	if (s_iJapan == -2)
+	{
+		s_iJapan = GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+	}
+	return (ePlayer != NO_PLAYER && s_iJapan >= 0 && !GET_PLAYER(ePlayer).isHuman() && (int)GET_PLAYER(ePlayer).getCivilizationType() == s_iJapan);
+}
+
+// An improvement the Three Alls may destroy: on a Chinese (KMT or PRC) tile, not a city, not an Oil Well (kept for whoever
+// wins it back) and not a Fort or Radar Station (those are taken, not burned).
+static bool isWW2ThreeAllsTarget(const CvPlot* pPlot)
+{
+	ImprovementTypes eImprovement = pPlot->getImprovementType();
+	return (eImprovement != NO_IMPROVEMENT && !pPlot->isCity() && !isWW2AIKeepImprovement(eImprovement) && getWW2AirBombDestroyChance(eImprovement) < 0
+		&& isWW2ChinaPlayer(pPlot->getOwnerINLINE()));
+}
+
+// Land pillage (WW2_AI_THREE_ALLS_PILLAGE 1): a computer Japanese land fighting unit that stands, with moves left, on an
+// enemy Chinese tile inside north China (WW2_AI_THREE_ALLS_MIN_X/MAX_X/MIN_Y/MAX_Y: 33-53, 75-90, from Sian and Yenan to the
+// Great Wall and Shandong) pillages its improvement as it passes, then goes on with its orders. Roads are left alone
+// (Japan needs them). Cost: a few compares per unit update; each pillage uses a move, so it ends.
+static bool ww2ThreeAllsPillage(CvUnit* pUnit)
+{
+	if (GC.getDefineINT("WW2_AI_THREE_ALLS_PILLAGE") <= 0 || pUnit->getDomainType() != DOMAIN_LAND || !pUnit->canFight()
+		|| pUnit->isCargo() || pUnit->movesLeft() <= 0 || !isWW2JapanAIPlayer(pUnit->getOwnerINLINE()))
+	{
+		return false;
+	}
+	CvPlot* pPlot = pUnit->plot();
+	int iX = pPlot->getX_INLINE();
+	int iY = pPlot->getY_INLINE();
+	if (iX < GC.getDefineINT("WW2_AI_THREE_ALLS_MIN_X") || iX > GC.getDefineINT("WW2_AI_THREE_ALLS_MAX_X")
+		|| iY < GC.getDefineINT("WW2_AI_THREE_ALLS_MIN_Y") || iY > GC.getDefineINT("WW2_AI_THREE_ALLS_MAX_Y"))
+	{
+		return false;
+	}
+	if (!isWW2ThreeAllsTarget(pPlot) || !pUnit->isEnemy(pPlot->getTeam(), pPlot) || !pUnit->canPillage(pPlot))
+	{
+		return false;
+	}
+	return pUnit->pillage();
+}
+
+// Air raids (WW2_AI_THREE_ALLS_RAIDS, 3 a turn): a computer Japanese strike plane (attack air AI) based in China (x 25-56,
+// y 58-95) that has found no better target bombs an improvement on an enemy Chinese tile within its range, a tile with a
+// Chinese worker first (the build 37 rule may then kill the worker). It weighs interceptors like the stock raid. At most
+// that many raids a turn for Japan, so the search is made only a few times. Cost: one scan of the plane's range per try.
+static int s_iWW2ThreeAllsRaidTurn = -1;
+static int s_iWW2ThreeAllsRaids = 0;
+
+static bool ww2ThreeAllsRaid(CvUnit* pUnit)
+{
+	int iCap = GC.getDefineINT("WW2_AI_THREE_ALLS_RAIDS");
+	if (iCap <= 0 || pUnit->getDomainType() != DOMAIN_AIR || !isWW2JapanAIPlayer(pUnit->getOwnerINLINE()))
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (s_iWW2ThreeAllsRaidTurn != iTurn)
+	{
+		s_iWW2ThreeAllsRaidTurn = iTurn;
+		s_iWW2ThreeAllsRaids = 0;
+	}
+	if (s_iWW2ThreeAllsRaids >= iCap)
+	{
+		return false;
+	}
+	int iBaseX = pUnit->getX_INLINE();
+	int iBaseY = pUnit->getY_INLINE();
+	if (iBaseX < 25 || iBaseX > 56 || iBaseY < 58 || iBaseY > 95)
+	{
+		return false;
+	}
+	int iRange = pUnit->airRange();
+	CvPlot* pBest = NULL;
+	int iBestValue = 0;
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(iBaseX, iBaseY, iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->isWater() || !isWW2ThreeAllsTarget(pLoopPlot) || !pUnit->isEnemy(pLoopPlot->getTeam(), pLoopPlot))
+			{
+				continue;
+			}
+			if (!pUnit->canAirBombAt(pUnit->plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+			{
+				continue;
+			}
+			int iValue = 10 + GC.getGameINLINE().getSorenRandNum(10, "WW2 Three Alls raid");
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && !pLoopUnit->isCargo() && pLoopUnit->getUnitInfo().getWorkRate() > 0 && pLoopUnit->getDomainType() == DOMAIN_LAND
+					&& pUnit->isEnemy(pLoopUnit->getTeam(), pLoopPlot))
+				{
+					iValue += 100; // a worker there
+					break;
+				}
+			}
+			CvUnit* pInterceptor = pUnit->bestInterceptor(pLoopPlot);
+			if (pInterceptor != NULL)
+			{
+				int iInterceptProb = (pInterceptor->currInterceptionProbability() * std::max(0, 100 - pUnit->evasionProbability())) / 100;
+				iValue = (iValue * std::max(0, 100 - iInterceptProb)) / 100;
+			}
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBest = pLoopPlot;
+			}
+		}
+	}
+	if (pBest == NULL)
+	{
+		return false;
+	}
+	s_iWW2ThreeAllsRaids++;
+	CvWString szName = pUnit->getName();
+	CvString szLine;
+	szLine.Format("turn %d | Three Alls raid | by %S from (%d,%d) on (%d,%d), tile of player %d, value %d (%d of %d this turn)",
+		iTurn, szName.GetCString(), iBaseX, iBaseY, pBest->getX_INLINE(), pBest->getY_INLINE(), (int)pBest->getOwnerINLINE(),
+		iBestValue, s_iWW2ThreeAllsRaids, iCap);
+	gDLL->logMsg("WW2_Pillage.log", szLine);
+	pUnit->getGroup()->pushMission(MISSION_AIRBOMB, pBest->getX_INLINE(), pBest->getY_INLINE());
+	return true;
+}
+
 // Public Functions...
 
 CvUnitAI::CvUnitAI()
@@ -320,6 +473,12 @@ bool CvUnitAI::AI_update()
 	// land unit with no enemy within 2 tiles ends its turn here until the USSR is at war with Japan. Cities still build
 	// and research. Plain integer checks per group; it ends by itself on the war declaration (logged once).
 	if (AI_ww2SovietSleep())
+	{
+		return false;
+	}
+
+	// build 37 patches: the Three Alls, computer Japan's troops pillage Chinese land in north China as they pass
+	if (ww2ThreeAllsPillage(this) && movesLeft() <= 0)
 	{
 		return false;
 	}
@@ -8088,6 +8247,12 @@ void CvUnitAI::AI_attackAirMove()
 	}
 		
 	if (AI_airStrike())
+	{
+		return;
+	}
+
+	// build 37 patches: the Three Alls, computer Japan's planes in China raid Chinese improvements and workers (a few a turn)
+	if (ww2ThreeAllsRaid(this))
 	{
 		return;
 	}

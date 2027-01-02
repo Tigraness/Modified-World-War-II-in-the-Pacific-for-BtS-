@@ -261,6 +261,35 @@
 		<DefineName>WW2_PARANOID_KNOWN_TECH_COST_PERCENT</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
+	<!-- Build 37 patches, the Three Alls (Tigran, 2 Jan 2027, picks from the plan: "Japanese air raids" and "Japanese land
+	     pillage"), computer Japan only. WW2_AI_THREE_ALLS_PILLAGE: 1 = a Japanese land fighting unit standing on an enemy
+	     Chinese tile inside the box below pillages its improvement as it passes (roads are left); 0 = off. The box is north
+	     China, from Sian and Yenan to the Great Wall and Shandong. WW2_AI_THREE_ALLS_RAIDS: how many air raids a turn Japan's
+	     strike planes in China fly on Chinese improvements, tiles with a worker first, when they have no better target; 0 = off -->
+	<Define>
+		<DefineName>WW2_AI_THREE_ALLS_PILLAGE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_THREE_ALLS_MIN_X</DefineName>
+		<iDefineIntVal>33</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_THREE_ALLS_MAX_X</DefineName>
+		<iDefineIntVal>53</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_THREE_ALLS_MIN_Y</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_THREE_ALLS_MAX_Y</DefineName>
+		<iDefineIntVal>90</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WW2_AI_THREE_ALLS_RAIDS</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
 	<!-- Build 30 (Tigran, 15 Dec: "Unit should not be able to heal above the damage level of transport"): 1 = a land
 	     unit aboard a transport is never healthier, in percent, than the transport (every nation); 0 = off -->
 	<Define>
