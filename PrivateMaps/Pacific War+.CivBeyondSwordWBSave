@@ -49993,8 +49993,8 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_MACHINE_GUN, UnitOwner=4
-		UnitName=Timor Garrison
+		UnitType=UNIT_MACHINE_GUN, UnitOwner=2
+		UnitName=Sparrow Force
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_CITY_GARRISON1
@@ -66587,13 +66587,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=70,y=0
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=70,y=1
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -67357,14 +67357,14 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=71,y=0
-	TerrainType=TERRAIN_OCEAN
-	PlotType=3
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=71,y=1
-	BonusType=BONUS_WHALE
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -68200,19 +68200,19 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=72,y=0
-	TerrainType=TERRAIN_OCEAN
-	PlotType=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=72,y=1
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=72,y=2
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -69098,19 +69098,47 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=73,y=0
-	TerrainType=TERRAIN_OCEAN
-	PlotType=3
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_SWORDFISH, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_CARRIER_AIR
+	EndUnit
+	BeginCity
+		CityOwner=2
+		CityName=Launceston
+		CityPopulation=2
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_CONFUCIANISM
+		Player2Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=73,y=1
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=73,y=2
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -69887,19 +69915,20 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=74,y=0
-	TerrainType=TERRAIN_OCEAN
-	PlotType=3
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=74,y=1
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=74,y=2
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -70734,13 +70763,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=75,y=1
+	BonusType=BONUS_WHALE
+	ImprovementType=IMPROVEMENT_WHALING_BOATS
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=75,y=2
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -118845,15 +118876,31 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=139,y=26
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=139,y=27
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	BeginCity
+		CityOwner=2
+		CityName=Papeete
+		CityPopulation=2
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_GREAT_PALACE
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_COURTHOUSE
+		Player2Culture=100
+	EndCity
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
@@ -119567,7 +119614,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=140,y=29
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -120259,19 +120306,24 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=141,y=27
+	BonusType=BONUS_PEARL
+	ImprovementType=IMPROVEMENT_HARVEST_BOATS
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=141,y=28
-	TerrainType=TERRAIN_OCEAN
-	PlotType=3
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=141,y=29
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
@@ -120969,13 +121021,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=142,y=28
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot
 BeginPlot
 	x=142,y=29
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=0,1,3,5,6,7,8,9,
 EndPlot

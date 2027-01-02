@@ -4013,6 +4013,24 @@ bool CvPlot::isTradeNetwork(TeamTypes eTeam) const
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36): a phosphate island without a city, such as Makatea off Tahiti, ships from its own loading
+// pier: its owner's Road on the phosphate tile (BONUS_MARBLE) joins the sea next to it, so the cities get the resource. Without this only
+// cities, Forts and rivers join land to the sea.
+static bool isWW2PhosphatePier(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (!pPlot->isRoute() || pPlot->isWater() || pPlot->getTeam() != eTeam || pPlot->getBonusType() == NO_BONUS)
+	{
+		return false;
+	}
+	static int s_iPhosphate = -2;
+	if (s_iPhosphate == -2)
+	{
+		s_iPhosphate = GC.getInfoTypeForString("BONUS_MARBLE", true);
+	}
+	return (pPlot->getBonusType() == s_iPhosphate);
+}
+
+
 bool CvPlot::isTradeNetworkConnected(const CvPlot* pPlot, TeamTypes eTeam) const
 {
 	FAssertMsg(eTeam != NO_TEAM, "eTeam is not assigned a valid value");
@@ -4089,6 +4107,15 @@ bool CvPlot::isTradeNetworkConnected(const CvPlot* pPlot, TeamTypes eTeam) const
 				return true;
 			}
 		}
+	}
+
+	if (isWW2PhosphatePier(this, eTeam) && pPlot->isNetworkTerrain(eTeam))
+	{
+		return true;
+	}
+	if (isWW2PhosphatePier(pPlot, eTeam) && isNetworkTerrain(eTeam))
+	{
+		return true;
 	}
 
 	return false;

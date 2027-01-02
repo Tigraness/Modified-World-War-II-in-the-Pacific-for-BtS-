@@ -22,7 +22,7 @@
 			<!-- WW2 build 13 (Tigranes): a world wonder placed only by the map, one per dominion or puppet capital; cannot be built -->
 			<Type>BUILDINGCLASS_GREAT_PALACE</Type>
 			<Description>TXT_KEY_BUILDING_GREAT_PALACE</Description>
-			<iMaxGlobalInstances>10</iMaxGlobalInstances>
+			<iMaxGlobalInstances>11</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>

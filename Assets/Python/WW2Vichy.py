@@ -47,6 +47,7 @@ VIENTIANE = (33, 59)
 INDOCHINA_GIVERS = (1, 2, 3, 4, 6) # build 36: America, Britain, Nationalist China, Netherlands, India
 NOUMEA = (92, 21)
 BORA_BORA = (134, 26)
+PAPEETE = (139, 27) # build 36: Tahiti, British at the start, French after the break
 ESPIRITU_SANTO = (92, 28) # build 34: British at the start, French after the break
 WALLIS = (108, 30) # build 34: empty island; a French Fort with a Garrison appears there at the break
 TRINCOMALEE = (11, 49)
@@ -558,12 +559,12 @@ def placeBoraBoraOil():
 	return True
 
 def returnIslands():
-	'''The Allies give Noumea and Bora Bora back to France, now Free France (build 33; Tigran, 24 Dec 2026: "Allies will return to
+	'''The Allies give Noumea, Papeete and Bora Bora back to France, now Free France (build 33; Tigran, 24 Dec 2026: "Allies will return to
 	French Indochina her pacific possessions"; 25 Dec: always, also from a person). An island Japan or Thailand holds stays with them.
 	Called after the open borders are signed, so Allied units there stay as guests. Returns the names of the islands.'''
 	pVichy = gc.getPlayer(VICHY)
 	lNames = []
-	for tCity in (NOUMEA, BORA_BORA, ESPIRITU_SANTO): # build 34: Espiritu Santo too
+	for tCity in (NOUMEA, PAPEETE, BORA_BORA, ESPIRITU_SANTO): # build 34: Espiritu Santo too; build 36: Papeete
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if not pCityPlot.isCity() or pCityPlot.getOwner() not in ALLIES:
 			continue
@@ -601,7 +602,7 @@ def breakFree(iGameTurn):
 	game's own rules, and every resource deal ends); the French cities are caught by surprise (city defenses at zero, they
 	repair as usual); French units lose Immobile Garrison; the 38th Army appears next to Hanoi and inside the other four
 	cities, which it takes; open borders with the Allies; De Gaulle replaces Petain; the Allies give
-	Noumea and Bora Bora back.'''
+	Noumea, Papeete and Bora Bora back.'''
 	pVichy = gc.getPlayer(VICHY)
 	iVichyTeam = pVichy.getTeam()
 	iJapanTeam = gc.getPlayer(JAPAN).getTeam()

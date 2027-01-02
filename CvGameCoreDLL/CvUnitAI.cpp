@@ -4418,6 +4418,17 @@ void CvUnitAI::AI_cityDefenseExtraMove()
 		}
 	}
 
+	// build 36: Sparrow Force, a British Garrison in Dutch Koepang: the last defender of a teammate's city stays there. Without this the
+	// computer flew it out of the airport to guard a city of its own.
+	if ((pCity != NULL) && (pCity->getOwnerINLINE() != getOwnerINLINE()) && (pCity->getTeam() == getTeam()))
+	{
+		if (plot()->plotCount(PUF_canDefendGroupHead, -1, -1, NO_PLAYER, getTeam()) <= 1)
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+	}
+
 	if (AI_guardCityAirlift())
 	{
 		return;
