@@ -25,6 +25,7 @@ TAG_CIVIL_WAR = "<WW2_CIVIL_WAR_OVER=" # the turn the Chinese civil war ended
 TAG_OIL = "<WW2_SOVIET_OIL=" # the turn the Oil appeared in a border city of Communist China
 TAG_MANPOWER = "<WW2_MANPOWER_1946=" # build 37: the turn Japanese Manpower left every city outside Japan
 TAG_ONODA = "<WW2_ONODA=" # build 37: the turn the holdout on Lubang was left behind
+TAG_CHINAS = "<WW2_CHINAS_1946=" # build 37: the turn the two Chinas got their civil war start (chinas1946)
 JAPAN = 0
 AMERICA = 1
 BRITAIN = 2
@@ -89,6 +90,7 @@ TANK_CITIES = ((51, 86), (44, 83), (54, 90), (52, 88), (46, 73), (49, 73), (42, 
 	(47, 86), (51, 93), (42, 66), (50, 82), (50, 66), (39, 61))
 TANKS_MIN = 2 # for each China with such a city; what is missing is added as new Type 97s
 TANKS_MAX = 4 # for each China; the other Japanese tanks go home
+KMT_STUART = "UNIT_STUART" # build 37: half of Nationalist China's tanks are American M3 Stuarts
 
 bSwapping = False # True while the cities change hands: no capture events (CvWWIIEventManager.onCityAcquired)
 
@@ -228,30 +230,13 @@ def moveCulture(tCity, iFrom, iTo, lCities):
 				pTile.changeCulture(iTo, iCulture, False)
 				pTile.setCulture(iFrom, 0, True)
 
-def guardsFor(iNew, tCity):
-	'The units that garrison the city: two infantry in a victory city or one of size 8 and more, one Garrison on a size 1 island, else one infantry'
-	import WW2Surrender
-	pPlayer = gc.getPlayer(iNew)
-	iInfantry = WW2CityClaims.ww2BestInfantry(iNew)
-	iSize = plotOf(tCity).getPlotCity().getPopulation()
-	if iSize >= 8 or tCity in [(t[0], t[1]) for t in WW2Surrender.VICTORY_CITIES]:
-		return [iInfantry, iInfantry]
-	if iSize == 1:
-		pCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType())
-		for szClass in ("UNITCLASS_MACHINE_GUN_44", "UNITCLASS_MACHINE_GUN"):
-			iClass = gc.getInfoTypeForString(szClass)
-			if iClass >= 0:
-				iUnit = pCiv.getCivilizationUnits(iClass)
-				if iUnit >= 0 and pPlayer.canTrain(iUnit, False, False):
-					return [iUnit]
-	return [iInfantry]
-
 def swapCity(tCity, iNew, lKept, lCities):
 	'Returns True if the city changed hands'
 	iMoved = evict(tCity, iNew, lKept)
-	lGuards = guardsFor(iNew, tCity)
 	pPlot = plotOf(tCity)
-	if not WW2CityClaims.ww2ReturnCity(pPlot, iNew, "map of 1946 (%d units went home first)" % iMoved, True, lGuards):
+	# build 37 (Tigran, 2 Jan 2027: "DO NOT give each city KMT gets or holds after VJ those 2 free Infantries, Don't do it for anyone"):
+	# no new guards; one of the new owner's own defenders moves in (WW2CityClaims.ww2RelocateGuard)
+	if not WW2CityClaims.ww2ReturnCity(pPlot, iNew, "map of 1946 (%d units went home first)" % iMoved, True):
 		return False
 	pPlot.getPlotCity().setScriptData("") # a handover date set for the old holder is void
 	return True
@@ -593,7 +578,9 @@ def leaveTanks(lTanks):
 	'''Tigran (30 Dec 2026): "Make Japanese to leave some tanks stationed in China on the V-J to both sides according to final handover
 	(erase their names)". lTanks comes from tanksInChina; each tank goes to the China that now holds its city, TANKS_MIN to TANKS_MAX for
 	each. A China without any city that Japan held in 1941 gets none. Once, right after the map of 1946; a game where that map was
-	drawn before this rule gets TANKS_MIN new ones each, because the old tanks went home. Also when a person plays Japan.'''
+	drawn before this rule gets TANKS_MIN new ones each, because the old tanks went home. Also when a person plays Japan.
+	Build 37 (Tigran, 2 Jan 2027: "Half of the KMT's tank budget will be American Stuart tanks instead of Japanese"): of the tanks
+	Nationalist China gets, half (rounded down) are new American M3 Stuarts and the rest Japanese. Communist China's are unchanged.'''
 	import WW2Surrender
 	if WW2Surrender.getTag(TAG_TANKS) >= 0:
 		return
@@ -601,8 +588,10 @@ def leaveTanks(lTanks):
 	WW2Surrender.setTag(TAG_TANKS, iTurn)
 	pJapan = gc.getPlayer(JAPAN)
 	iNewTank = gc.getInfoTypeForString("UNIT_TYPE97")
+	iStuart = gc.getInfoTypeForString(KMT_STUART)
 	dCount = {}
 	lNews = []
+	iStuarts = 0
 	for iChina in (KMT, PRC):
 		dCount[iChina] = 0
 		pChina = gc.getPlayer(iChina)
@@ -623,7 +612,14 @@ def leaveTanks(lTanks):
 			for i in range(len(dByCity[t])):
 				lPick.append((i, dByCity[t][i], t))
 		lPick.sort()
-		for (i, (iExperience, iID), t) in lPick[:TANKS_MAX]:
+		iJapanese = TANKS_MAX
+		iMin = TANKS_MIN
+		if iChina == KMT and iStuart >= 0:
+			iBudget = max(TANKS_MIN, min(len(lPick), TANKS_MAX))
+			iStuarts = iBudget / 2
+			iJapanese = iBudget - iStuarts
+			iMin = iJapanese
+		for (i, (iExperience, iID), t) in lPick[:iJapanese]:
 			pOld = pJapan.getUnit(iID)
 			pNew = pChina.initUnit(pOld.getUnitType(), t[0], t[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 			pNew.convert(pOld) # keeps its experience and promotions; the Japanese unit is gone
@@ -631,14 +627,20 @@ def leaveTanks(lTanks):
 			pNew.setDamage(0, -1)
 			dCount[iChina] += 1
 		iOld = dCount[iChina]
-		while dCount[iChina] < TANKS_MIN and iNewTank >= 0:
+		while dCount[iChina] < iMin and iNewTank >= 0:
 			t = lCities[(dCount[iChina] - iOld) % len(lCities)]
 			pChina.initUnit(iNewTank, t[0], t[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 			dCount[iChina] += 1
+		if iChina == KMT:
+			for i in range(iStuarts):
+				t = lCities[i % len(lCities)]
+				pChina.initUnit(iStuart, t[0], t[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		lNews.append("player %d: %d (%d from the Japanese army)" % (iChina, dCount[iChina], iOld))
-	CvUtil.pyPrint("WW2 turn %d: Japan leaves tanks in China: %s; %d Japanese tanks stood there" % (iTurn, "; ".join(lNews), len(lTanks)))
+	CvUtil.pyPrint("WW2 turn %d: Japan leaves tanks in China: %s; %d Japanese tanks stood there; %d American Stuarts for Nationalist China" % (iTurn, "; ".join(lNews), len(lTanks), iStuarts))
 	if dCount[KMT] + dCount[PRC] > 0:
 		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_JAPAN_TANKS", (dCount[KMT], dCount[PRC])), "AS2D_POSITIVE_DINK")
+	if iStuarts > 0:
+		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_KMT_STUARTS", (iStuarts, )), "AS2D_POSITIVE_DINK")
 
 def japaneseManpower():
 	'''Build 37 (Tigran, 2 Jan 2027: "Remove Japanese manpower from any city on the map, including Davao and Formosa on VJ"): once,
@@ -695,6 +697,173 @@ def onodaHoldout():
 	CvUtil.pyPrint("WW2 turn %d: map of 1946: Onoda's Garrison holds out on Lubang (%d,%d), tile of player %d" % (iTurn, LUBANG[0], LUBANG[1], pPlot.getOwner()))
 	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_ONODA", ()), "AS2D_POSITIVE_DINK")
 
+# build 37 (Tigran, 2 Jan 2027: "Add additional CPP culture to KMT cities on VJ according to your 1946 situation estimates"): the share
+# of Communist culture in each city Nationalist China holds after the map of 1946, and on its tiles, in percent. A city or tile that
+# has more already keeps it. Never as much as Nationalist China's own culture there, so no tile and no city changes hands by it.
+# North China and Manchuria, where the Eighth Route Army and the Northeast army held the countryside around the cities, the most;
+# the Yangtze, where the New Fourth Army had been, less; the south and Sichuan little; Formosa, Xinjiang and Tibet's border none.
+COMMUNIST_SHARE = {
+	(41, 86): 45, (48, 79): 45, (54, 90): 45, (51, 93): 45, (47, 86): 45, # Kalgan, Yantai, Harbin, Qiqihar, Rehe
+	(51, 86): 40, (52, 88): 40, (40, 82): 40, (44, 83): 35, (42, 77): 35, # Mukden, Hsinking, Taiyuan, PEKING, Kaifeng
+	(37, 77): 25, (46, 73): 20, (49, 73): 20, (41, 72): 20, (42, 70): 15, (39, 71): 15, # Sian, NANKING, SHANGHAI, Wuhan, Changsha, Changde
+	(45, 69): 40, (39, 61): 30, (42, 66): 15, (38, 67): 10, (47, 69): 10, # Ruijin, Hainan (the Qiongya column), Canton, Kweilin, Foochow
+	(34, 72): 10, (34, 67): 10, (32, 76): 5, (32, 80): 10, (33, 84): 10, (27, 78): 5, # CHUNGKING, Kunming, Chengdu, Lanchow, Ningsia, Sining
+	(50, 66): 0, (29, 71): 0, (25, 75): 0, (21, 80): 0, (5, 84): 0, (15, 86): 0, (18, 91): 0, # Formosa, Kangting, Yushu, Xinjiang
+}
+COMMUNIST_SHARE_ELSE = 10 # any other city of Nationalist China
+# both Chinas start the civil war with their own special unit, whatever their techs (Tigran: "their respective truck and cannon")
+CHINA_SPECIALS = ((KMT, "UNIT_ARMORED_TRUCK"), (PRC, "UNIT_FLYING_THUNDER"))
+# Communist China: a Garrison '44 with 2 experience in each of its cities, the city's garrison command ("Jingbei Silingbu")
+JINGBEI_CLASS = "UNITCLASS_MACHINE_GUN_44"
+JINGBEI_EXPERIENCE = 2
+# the Koreans of the People's Liberation Army (the Yi Hong-gwang Detachment). North Korea is Soviet in 1946 and the Soviet border is
+# closed to a nation at war, so they gather in the Communist city nearest to Pyongyang (in Pyongyang itself if it is Mao's)
+PYONGYANG = (54, 82)
+KOREAN_INFANTRY = ("UNIT_INFANTRY_3", ("PROMOTION_MARCH", ), 5, "TXT_KEY_WW2_KOREAN_INFANTRY") # Infantry '45
+KOREAN_FLAK = ("UNITCLASS_FLAK", (), 0, "TXT_KEY_WW2_KOREAN_FLAK")
+KOREAN_GARRISON = ("UNITCLASS_MACHINE_GUN_44", ("PROMOTION_MEDIC1", "PROMOTION_GARRISON"), 0, "TXT_KEY_WW2_KOREAN_GARRISON") # Garrison '44, Medic I, Immobile
+
+def civUnit(iPlayer, szType):
+	'A unit type by name, or the nation\'s own unit of a class (UNITCLASS_...); -1 if none'
+	if szType.startswith("UNITCLASS_"):
+		iClass = gc.getInfoTypeForString(szType)
+		if iClass < 0:
+			return -1
+		return gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getCivilizationUnits(iClass)
+	return gc.getInfoTypeForString(szType)
+
+def capitalOf(iPlayer):
+	'(x, y) of the capital, else of the first city; None without a city'
+	pPlayer = gc.getPlayer(iPlayer)
+	pCity = pPlayer.getCapitalCity()
+	if pCity is None or pCity.isNone():
+		(pCity, iIter) = pPlayer.firstCity(False)
+	if pCity is None or pCity.isNone():
+		return None
+	return (pCity.getX(), pCity.getY())
+
+def addCommunistShare(pPlot, iShare):
+	'''Communist culture on the plot up to iShare percent of all culture there, never as much as Nationalist China's own. Returns the
+	culture added.'''
+	iTotal = pPlot.countTotalCulture()
+	iHave = pPlot.getCulture(PRC)
+	iAdd = (iShare * iTotal - 100 * iHave) / (100 - iShare)
+	iAdd = min(iAdd, pPlot.getCulture(KMT) - iHave - 1)
+	if iAdd <= 0:
+		return 0
+	pPlot.changeCulture(PRC, iAdd, True)
+	return iAdd
+
+def communistCulture():
+	'Returns the cities that got Communist culture, for the log'
+	lNews = []
+	if not gc.getPlayer(PRC).isAlive():
+		return lNews
+	for t in listCities():
+		pPlot = plotOf(t)
+		pCity = pPlot.getPlotCity()
+		if pCity.getOwner() != KMT:
+			continue
+		iShare = COMMUNIST_SHARE.get(t, COMMUNIST_SHARE_ELSE)
+		if iShare <= 0:
+			continue
+		# the city's own culture (the nationality in the city screen is its tile's, below)
+		iTotal = 0
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			iTotal += pCity.getCulture(iPlayer)
+		iAdd = (iShare * iTotal - 100 * pCity.getCulture(PRC)) / (100 - iShare)
+		iAdd = min(iAdd, pCity.getCulture(KMT) - pCity.getCulture(PRC) - 1)
+		if iAdd > 0:
+			pCity.changeCulture(PRC, iAdd, False)
+		iTiles = 0
+		for iDX in range(-2, 3):
+			for iDY in range(-2, 3):
+				if abs(iDX) == 2 and abs(iDY) == 2:
+					continue
+				pTile = plotXY(t[0], t[1], iDX, iDY)
+				if pTile.isNone() or pTile.getOwner() != KMT or (pTile.isCity() and (iDX != 0 or iDY != 0)):
+					continue
+				if addCommunistShare(pTile, iShare) > 0:
+					iTiles += 1
+		lNews.append("%s %d%% (%d tiles)" % (pCity.getName().encode("ascii", "replace"), iShare, iTiles))
+	return lNews
+
+def newUnit(iPlayer, iUnit, t, tPromotions, iExperience, szNameKey, eAI):
+	pUnit = gc.getPlayer(iPlayer).initUnit(iUnit, t[0], t[1], eAI, DirectionTypes.DIRECTION_SOUTH)
+	if pUnit is None or pUnit.isNone():
+		return None
+	for szPromotion in tPromotions:
+		iPromotion = gc.getInfoTypeForString(szPromotion)
+		if iPromotion >= 0:
+			pUnit.setHasPromotion(iPromotion, True)
+	if iExperience > 0:
+		pUnit.setExperience(iExperience, -1)
+	if szNameKey:
+		pUnit.setName(localText.getText(szNameKey, ()))
+	return pUnit
+
+def koreanVolunteers():
+	'''Tigran (2 Jan 2027): "Tens of thousands of ethnic Koreans enlisted in the People's Liberation Army (PLA), forming dedicated units
+	like the Yi Hong-gwang Detachment. Represent it on VJ with regular Infantry 45 unit belonging to CCP with free March promotion and
+	5 XP in Soviet North Korean city together with Flak and Garrison II", only the Garrison with Medic and the immobile promotion.
+	Returns where they stand, or why not.'''
+	tTo = None
+	if plotOf(PYONGYANG).isCity() and plotOf(PYONGYANG).getOwner() == PRC:
+		tTo = PYONGYANG
+	else:
+		iArea = plotOf(PYONGYANG).getArea()
+		lNear = [(distance(t[0], t[1], PYONGYANG), t) for t in listCities() if plotOf(t).getOwner() == PRC and plotOf(t).getArea() == iArea]
+		if len(lNear) > 0:
+			lNear.sort()
+			tTo = lNear[0][1]
+	if tTo is None:
+		return "no Korean volunteers: Communist China has no city on the mainland"
+	lDone = []
+	for (szType, tPromotions, iExperience, szName) in (KOREAN_INFANTRY, KOREAN_FLAK, KOREAN_GARRISON):
+		iUnit = civUnit(PRC, szType)
+		if iUnit >= 0 and newUnit(PRC, iUnit, tTo, tPromotions, iExperience, szName, UnitAITypes.UNITAI_CITY_DEFENSE) is not None:
+			lDone.append(gc.getUnitInfo(iUnit).getType())
+	return "Korean volunteers in %s: %s" % (plotOf(tTo).getPlotCity().getName().encode("ascii", "replace"), ", ".join(lDone))
+
+def chinas1946():
+	'''Build 37 (Tigran, 2 Jan 2027), the start of the Chinese civil war, once, right after the map of 1946 and the Soviet gift:
+	Communist culture in Nationalist cities, the Armored Truck for Chiang and the Flying Thunder for Mao (Tigran: "Let both Chinas
+	start after VJ with their respective truck and cannon even if they don't have tech for it"), a Garrison '44 with 2 experience
+	named "<city> Jingbei Silingbu" in every city of Communist China ("CPP gets one Garrison 44 with 2 XP in every city they start
+	civil war with"), and the Korean volunteers. For people and the computer alike. Tigran's goal: "being Mao is not fun and my goal
+	to make it difficult but possible for human player first".'''
+	import WW2Surrender
+	if WW2Surrender.getTag(TAG_CHINAS) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	WW2Surrender.setTag(TAG_CHINAS, iTurn)
+	lCulture = communistCulture()
+	CvUtil.pyPrint("WW2 turn %d: civil war start: Communist culture in Nationalist cities: %s" % (iTurn, ", ".join(lCulture)))
+	lSpecial = []
+	for (iChina, szUnit) in CHINA_SPECIALS:
+		t = capitalOf(iChina)
+		iUnit = gc.getInfoTypeForString(szUnit)
+		if gc.getPlayer(iChina).isAlive() and t is not None and iUnit >= 0:
+			gc.getPlayer(iChina).initUnit(iUnit, t[0], t[1], UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			lSpecial.append("%s at %d,%d" % (szUnit, t[0], t[1]))
+	pMao = gc.getPlayer(PRC)
+	lJingbei = []
+	iGarrison = civUnit(PRC, JINGBEI_CLASS)
+	if pMao.isAlive() and iGarrison >= 0:
+		for t in listCities():
+			pCity = plotOf(t).getPlotCity()
+			if pCity.getOwner() != PRC:
+				continue
+			# no accents in the name (Tigran: "no accents just in case it will break civ4")
+			szCity = pCity.getName().encode("ascii", "ignore")
+			pUnit = newUnit(PRC, iGarrison, t, (), JINGBEI_EXPERIENCE, "", UnitAITypes.UNITAI_CITY_DEFENSE)
+			if pUnit is not None:
+				pUnit.setName(localText.getText("TXT_KEY_WW2_JINGBEI_NAME", (szCity, )))
+				lJingbei.append(szCity)
+	szKoreans = koreanVolunteers()
+	CvUtil.pyPrint("WW2 turn %d: civil war start: %s; Jingbei garrisons in %d cities (%s); %s" % (iTurn, ", ".join(lSpecial), len(lJingbei), ", ".join(lJingbei), szKoreans))
+	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_CIVIL_WAR_START", (len(lJingbei), )), "AS2D_POSITIVE_DINK")
+
 def run():
 	'Called at the start of every turn after the war with Japan; does its work once'
 	import WW2Surrender
@@ -714,6 +883,7 @@ def run():
 	closeCamps()
 	settleForts()
 	sovietGift()
+	chinas1946() # build 37
 	sovietOil()
 
 def civilWarVictor():

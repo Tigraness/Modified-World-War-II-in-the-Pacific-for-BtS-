@@ -77,17 +77,103 @@ def ww2CloseCamp(pPlot):
 	pUnit.setName(CyTranslator().getText("TXT_KEY_WW2_REPATS", ()))
 	return True
 
+GARRISON_CLASSES = ("UNITCLASS_MACHINE_GUN", "UNITCLASS_MACHINE_GUN_44", "UNITCLASS_MACHINE_GUN_2")
+
+def ww2AfterVJ():
+	'The war with Japan is over (WW2Surrender.hasSurrendered, read here without importing it)'
+	return gc.getGame().getScriptData().find("<WW2_JAPAN_SURRENDERED=") != -1
+
+def ww2IsGarrison(pUnit):
+	return pUnit.getUnitClassType() in [gc.getInfoTypeForString(sz) for sz in GARRISON_CLASSES]
+
+def ww2IsGuard(pUnit):
+	'A land unit that can hold a city: infantry of any kind, or a Garrison'
+	if pUnit.isNone() or pUnit.isDead() or pUnit.isCargo() or pUnit.getDomainType() != DomainTypes.DOMAIN_LAND:
+		return False
+	if not pUnit.canFight() or not pUnit.canDefend(pUnit.plot()):
+		return False
+	return pUnit.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_GUN") or ww2IsGarrison(pUnit)
+
+def ww2Guards(pPlot, iPlayer):
+	'The units of iPlayer on pPlot that can hold a city'
+	lGuards = []
+	for i in range(pPlot.getNumUnits()):
+		pUnit = pPlot.getUnit(i)
+		if pUnit.getOwner() == iPlayer and ww2IsGuard(pUnit):
+			lGuards.append(pUnit)
+	return lGuards
+
+def ww2RelocateGuard(pPlot, iNew):
+	'''Build 37 (Tigran, 2 Jan 2027: "DO NOT give each city KMT gets or holds after VJ those 2 free Infantries, Don't do it for anyone,
+	relocated existing garrisons"): a city handed over after the war gets no new units. If the new owner has no defender in it, one of
+	its own moves in from its nearest city on the same landmass that keeps another defender, a Garrison before infantry. Nothing moves
+	if there is none. Returns a few words for the log. Cost: one pass over the new owner's cities, once per handover.'''
+	if len(ww2Guards(pPlot, iNew)) > 0:
+		return "held already"
+	pNew = gc.getPlayer(iNew)
+	iArea = pPlot.getArea()
+	tBest = None
+	pBest = None
+	(pCity, iIter) = pNew.firstCity(False)
+	while pCity:
+		pFrom = pCity.plot()
+		if pFrom.getArea() == iArea and (pFrom.getX() != pPlot.getX() or pFrom.getY() != pPlot.getY()):
+			lGuards = ww2Guards(pFrom, iNew)
+			if len(lGuards) >= 2:
+				iDist = plotDistance(pPlot.getX(), pPlot.getY(), pFrom.getX(), pFrom.getY())
+				for pUnit in lGuards:
+					tValue = (-iDist, ww2IsGarrison(pUnit), -pUnit.baseCombatStr())
+					if tBest is None or tValue > tBest:
+						tBest = tValue
+						pBest = pUnit
+		(pCity, iIter) = pNew.nextCity(iIter, False)
+	if pBest is None:
+		return "no defender to spare"
+	szFrom = "%d,%d" % (pBest.getX(), pBest.getY())
+	pBest.setXY(pPlot.getX(), pPlot.getY(), False, True, False)
+	return "%s came from %s" % (pBest.getName().encode("ascii", "replace"), szFrom)
+
+def ww2NearestCity(pUnit, pNotPlot):
+	'''Build 37: the nearest city for a unit that must leave pNotPlot: its own nation's, else its team's; a port for a ship, a
+	city with room for a plane. None if there is none.'''
+	for bOwn in (True, False):
+		lCities = []
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive() or (bOwn and iPlayer != pUnit.getOwner()) or (not bOwn and (iPlayer == pUnit.getOwner() or pPlayer.getTeam() != pUnit.getTeam())):
+				continue
+			(pCity, iIter) = pPlayer.firstCity(False)
+			while pCity:
+				if pCity.getX() != pNotPlot.getX() or pCity.getY() != pNotPlot.getY():
+					lCities.append((plotDistance(pUnit.getX(), pUnit.getY(), pCity.getX(), pCity.getY()), pCity.getX(), pCity.getY()))
+				(pCity, iIter) = pPlayer.nextCity(iIter, False)
+		lCities.sort()
+		for (iDist, iX, iY) in lCities:
+			pTo = gc.getMap().plot(iX, iY)
+			if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and not pTo.getPlotCity().isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()):
+				continue
+			if pUnit.getDomainType() == DomainTypes.DOMAIN_AIR and not pUnit.canMoveInto(pTo, False, False, True):
+				continue
+			return pTo
+	return None
+
 def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 	'''Build 36: the city on pPlot goes back to iNew in peace. The old holder's culture there and on its tiles becomes the new
 	owner's, Forts and Radar Stations follow, and one infantry unit with City Garrison I and II holds it. Units of other nations
-	step out, or stay as guests when bGuestsStay and they may be in that nation's land. lGuards: other unit types to hold it with
-	(the map of 1946). Returns True if it worked.'''
+	step out, or stay as guests when bGuestsStay and they may be in that nation's land. lGuards: other unit types to hold it with.
+	Build 37: after the war with Japan there are no new guards (lGuards None): one of the new owner's own defenders moves in
+	(ww2RelocateGuard), and units that must leave go to their nation's nearest city rather than to the nearest tile.
+	Returns True if it worked.'''
 	iOld = pPlot.getOwner()
 	szName = pPlot.getPlotCity().getName()
 	iTurn = gc.getGame().getGameTurn()
 	pNew = gc.getPlayer(iNew)
+	bAfterVJ = ww2AfterVJ()
 	if lGuards is None:
-		lGuards = [ww2BestInfantry(iNew)]
+		if bAfterVJ:
+			lGuards = []
+		else:
+			lGuards = [ww2BestInfantry(iNew)]
 	bCamp = ww2HasCamp(pPlot.getPlotCity())
 	pNew.acquireCity(pPlot.getPlotCity(), False, True)
 	if not pPlot.isCity() or pPlot.getOwner() != iNew:
@@ -102,10 +188,19 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 			continue
 		if bGuestsStay and pUnit.canEnterArea(pNew.getTeam(), pPlot.area(), False):
 			continue
-		pUnit.jumpToNearestValidPlot()
+		pTo = None
+		if bAfterVJ:
+			pTo = ww2NearestCity(pUnit, pPlot)
+		if pTo is not None:
+			pUnit.setXY(pTo.getX(), pTo.getY(), False, True, False)
+		else:
+			pUnit.jumpToNearestValidPlot()
 		iMoved += 1
 	if bCamp:
 		ww2CloseCamp(pPlot)
+	szGuard = ""
+	if bAfterVJ and len(lGuards) == 0:
+		szGuard = "; guard: " + ww2RelocateGuard(pPlot, iNew)
 	for iUnit in lGuards:
 		if iUnit < 0:
 			continue
@@ -113,5 +208,5 @@ def ww2ReturnCity(pPlot, iNew, szWhy, bGuestsStay, lGuards=None):
 		for szPromo in ("PROMOTION_CITY_GARRISON1", "PROMOTION_CITY_GARRISON2"):
 			if gc.getInfoTypeForString(szPromo) >= 0:
 				pGuard.setHasPromotion(gc.getInfoTypeForString(szPromo), True)
-	CvUtil.pyPrint("WW2 turn %d: %s: player %d gives %s (%d,%d) to player %d; %d units moved out" % (iTurn, szWhy, iOld, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew, iMoved))
+	CvUtil.pyPrint("WW2 turn %d: %s: player %d gives %s (%d,%d) to player %d; %d units moved out%s" % (iTurn, szWhy, iOld, szName.encode("ascii", "replace"), pPlot.getX(), pPlot.getY(), iNew, iMoved, szGuard))
 	return True

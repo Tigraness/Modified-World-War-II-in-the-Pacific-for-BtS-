@@ -158,6 +158,10 @@ class CvGameUtils:
 	def cannotDoCivic(self,argsList):
 		ePlayer = argsList[0]
 		eCivic = argsList[1]
+		# WWII in the Pacific+ (Tigranes, build 37; Tigran: "Block somehow draft army civic from KMT on VJ"): two numbers are compared
+		# first, so every other call costs nothing more
+		if ePlayer == WW2Surrender.KMT and WW2Surrender.kmtCannotDraft(ePlayer, eCivic):
+			return True
 		return False
 		
 	def canTrain(self,argsList):

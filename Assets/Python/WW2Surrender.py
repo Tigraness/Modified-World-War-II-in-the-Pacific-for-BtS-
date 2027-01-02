@@ -359,6 +359,8 @@ def onBeginPlayerTurn(iTurn, iPlayer):
 	'Start of Japan\'s turn processing: this processing runs in anarchy and uses up one coup turn'
 	# build 32: called from here because this runs at the start of every player's turn
 	WW2Unrest.onBeginPlayerTurn(iTurn)
+	if iPlayer == KMT and hasSurrendered():
+		kmtLeavesDraft("start of its turn") # build 37: should it have the draft again
 	if iPlayer != JAPAN:
 		return
 	logSurrender(iTurn)
@@ -521,6 +523,8 @@ def endWar(szHow):
 		forgetWar()
 	peaceCivics()
 	shareChinaTechs()
+	kmtLeavesDraft("V-J Day") # build 37
+	kmtDemobilizes() # build 37
 	szShip = sendShip()
 
 	lWars = []
@@ -613,6 +617,91 @@ def forgetWar():
 				if iCount > 0:
 					pWho.AI_changeMemoryCount(iAbout, iMemory, -iCount)
 	CvUtil.pyPrint("WW2 turn %d: grudges between Japan and the others end; past events before (toward Japan, Japan's): %s" % (gc.getGame().getGameTurn(), "; ".join(lNews)))
+
+## Build 37 (Tigran, 2 Jan 2027: "Block somehow draft army civic from KMT on VJ"): from the end of the war with Japan Nationalist China
+## cannot have the Drafted Army (CIVIC_BARBARISM), people and the computer alike. It leaves it on V-J Day with no anarchy, for the
+## Standing Army. CvGameUtils.cannotDoCivic keeps it from being chosen again, and the start of each of its turns takes it off again
+## should it have it anyway (one civic check a turn).
+DRAFT_CIVIC = "CIVIC_BARBARISM" # Drafted Army
+KMT_ARMY_CIVICS = ("CIVIC_BUREAUCRACY", "CIVIC_VASSALAGE") # Standing Army, else Guerrilla War
+iDraftCivic = -2
+
+def draftCivic():
+	global iDraftCivic
+	if iDraftCivic == -2:
+		iDraftCivic = gc.getInfoTypeForString(DRAFT_CIVIC)
+	return iDraftCivic
+
+def kmtCannotDraft(iPlayer, iCivic):
+	'For CvGameUtils.cannotDoCivic: the two numbers are compared before the script data is read'
+	return iPlayer == KMT and iCivic == draftCivic() and hasSurrendered()
+
+def kmtLeavesDraft(szWhen):
+	pKMT = gc.getPlayer(KMT)
+	iDraft = draftCivic()
+	if iDraft < 0 or not pKMT.isAlive() or not pKMT.isCivic(iDraft):
+		return
+	for szCivic in KMT_ARMY_CIVICS:
+		iCivic = gc.getInfoTypeForString(szCivic)
+		if iCivic >= 0 and iCivic != iDraft and pKMT.canDoCivics(iCivic):
+			pKMT.setCivics(gc.getCivicInfo(iCivic).getCivicOptionType(), iCivic)
+			CvUtil.pyPrint("WW2 turn %d: Nationalist China leaves the Drafted Army for %s (%s); cannotDoCivic callback %d" % (gc.getGame().getGameTurn(), szCivic, szWhen, gc.getDefineINT("USE_CANNOT_DO_CIVIC_CALLBACK")))
+			return
+
+## Build 37 (Tigran, 2 Jan 2027: "Right after any side accepting surrender or conquest victory -- disband half of the KMT Laborers, Flaks,
+## Artillery and Infantry of any kind (41,43,45) chosen randomly (historically both official disbandments and widespread desertions
+## occurred within KMT forces shortly after VJ Day in August 1945)"): once, at the end of the war with Japan, whichever way it ends.
+## Half of each group, rounded down, picked by the game's own dice (the same in every copy of a network game). The last defender of a
+## city always stays, so no city of Chiang is left empty by it.
+TAG_KMT_DEMOB = "<WW2_KMT_DEMOBILIZED=" # the turn it happened
+KMT_DEMOB_GROUPS = (("UNITCLASS_INFANTRY", "UNITCLASS_INFANTRY_2", "UNITCLASS_INFANTRY_3"), ("UNITCLASS_ARTILLERY", ),
+	("UNITCLASS_FLAK", ), ("UNITCLASS_WORKER", ))
+
+def kmtDemobilizes():
+	if getTag(TAG_KMT_DEMOB) >= 0:
+		return
+	iTurn = gc.getGame().getGameTurn()
+	setTag(TAG_KMT_DEMOB, iTurn)
+	pKMT = gc.getPlayer(KMT)
+	if not pKMT.isAlive():
+		return
+	dGroup = {}
+	for i in range(len(KMT_DEMOB_GROUPS)):
+		for szClass in KMT_DEMOB_GROUPS[i]:
+			dGroup[gc.getInfoTypeForString(szClass)] = i
+	llUnits = [[] for i in range(len(KMT_DEMOB_GROUPS))]
+	dGuards = {} # city tile: defenders of Chiang there
+	(pUnit, iIter) = pKMT.firstUnit(False)
+	while pUnit:
+		if not pUnit.isDead():
+			i = dGroup.get(pUnit.getUnitClassType(), -1)
+			if i >= 0:
+				llUnits[i].append(pUnit)
+			if pUnit.plot().isCity() and WW2CityClaims.ww2IsGuard(pUnit):
+				t = (pUnit.getX(), pUnit.getY())
+				dGuards[t] = dGuards.get(t, 0) + 1
+		(pUnit, iIter) = pKMT.nextUnit(iIter, False)
+	lGone = []
+	for lUnits in llUnits:
+		for i in range(len(lUnits) - 1, 0, -1): # shuffled with the game's dice
+			j = gc.getGame().getSorenRandNum(i + 1, "WW2 KMT demobilization")
+			(lUnits[i], lUnits[j]) = (lUnits[j], lUnits[i])
+		iWant = len(lUnits) / 2
+		iDone = 0
+		for pUnit in lUnits:
+			if iDone >= iWant:
+				break
+			t = (pUnit.getX(), pUnit.getY())
+			if pUnit.plot().isCity() and WW2CityClaims.ww2IsGuard(pUnit):
+				if dGuards.get(t, 0) <= 1:
+					continue # the last defender of the city
+				dGuards[t] -= 1
+			pUnit.kill(False, -1)
+			iDone += 1
+		lGone.append(iDone)
+	CvUtil.pyPrint("WW2 turn %d: Nationalist China demobilizes: infantry %d of %d, artillery %d of %d, flak %d of %d, laborers %d of %d disbanded" % (iTurn, lGone[0], len(llUnits[0]), lGone[1], len(llUnits[1]), lGone[2], len(llUnits[2]), lGone[3], len(llUnits[3])))
+	if sum(lGone) > 0:
+		tellAll(localText.getText("TXT_KEY_WW2_KMT_DEMOBILIZED", (lGone[0], lGone[1], lGone[2], lGone[3])), "AS2D_POSITIVE_DINK")
 
 def giveTechs(iGiver, iChina):
 	'''Every tech the giver knows and this China lacks. Techs that can never be traded (the atomic ones, and the side techs such

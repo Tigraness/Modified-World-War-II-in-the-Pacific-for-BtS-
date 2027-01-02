@@ -25,4 +25,60 @@
 		<Italian>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</Italian>
 		<Spanish>On Lubang in the Philippines, Second Lieutenant Onoda Hiroo and his men have not heard that the war is over. They will hold the island until ordered otherwise.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_KMT_STUARTS</Tag>
+		<English>American aid: %d1 M3 Stuart light tanks reach Nationalist China.</English>
+		<French>American aid: %d1 M3 Stuart light tanks reach Nationalist China.</French>
+		<German>American aid: %d1 M3 Stuart light tanks reach Nationalist China.</German>
+		<Italian>American aid: %d1 M3 Stuart light tanks reach Nationalist China.</Italian>
+		<Spanish>American aid: %d1 M3 Stuart light tanks reach Nationalist China.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_KMT_DEMOBILIZED</Tag>
+		<English>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</English>
+		<French>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</French>
+		<German>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</German>
+		<Italian>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</Italian>
+		<Spanish>After V-J Day Nationalist China's army melts away in disbandments and desertions: %d1 infantry, %d2 artillery, %d3 flak and %d4 laborer units are gone.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_JINGBEI_NAME</Tag>
+		<English>%s1 Jingbei Silingbu</English>
+		<French>%s1 Jingbei Silingbu</French>
+		<German>%s1 Jingbei Silingbu</German>
+		<Italian>%s1 Jingbei Silingbu</Italian>
+		<Spanish>%s1 Jingbei Silingbu</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_KOREAN_INFANTRY</Tag>
+		<English>Yi Hong-gwang Detachment</English>
+		<French>Yi Hong-gwang Detachment</French>
+		<German>Yi Hong-gwang Detachment</German>
+		<Italian>Yi Hong-gwang Detachment</Italian>
+		<Spanish>Yi Hong-gwang Detachment</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_KOREAN_FLAK</Tag>
+		<English>Korean Volunteer Flak</English>
+		<French>Korean Volunteer Flak</French>
+		<German>Korean Volunteer Flak</German>
+		<Italian>Korean Volunteer Flak</Italian>
+		<Spanish>Korean Volunteer Flak</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_KOREAN_GARRISON</Tag>
+		<English>Korean Volunteer Garrison</English>
+		<French>Korean Volunteer Garrison</French>
+		<German>Korean Volunteer Garrison</German>
+		<Italian>Korean Volunteer Garrison</Italian>
+		<Spanish>Korean Volunteer Garrison</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CIVIL_WAR_START</Tag>
+		<English>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</English>
+		<French>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</French>
+		<German>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</German>
+		<Italian>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Italian>
+		<Spanish>The Chinese civil war begins. Communist China sets up a garrison command (Jingbei Silingbu) in each of its %d1 cities, Korean volunteers of the Yi Hong-gwang Detachment join the People's Liberation Army, and the Communists have many friends in the cities of the Nationalist north.</Spanish>
+	</TEXT>
 </Civ4GameText>
