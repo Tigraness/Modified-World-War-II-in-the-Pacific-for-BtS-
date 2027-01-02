@@ -2143,6 +2143,101 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "Provide both China '45 Infantries with new ability -- they
+// can now capture any defeated unit with 20% chance, this new unit is given just 10% health and sent to capital for
+// re-education. Message should say something about "CPP/KMT forces defeated and absorbed..."). When a Chinese Infantry '45
+// (UNIT_CHINESE_INFANTRY_3, the '45 infantry of both Nationalist and Communist China) wins a fight, attacking or
+// defending, and the loser dies, then WW2_ABSORB_CHANCE (20) times out of 100 its owner gets a unit of the loser's class:
+// its own nation's unit of that class (a Japanese Infantry '45 comes back as a Chinese Infantry '45, a tank as China's
+// tank), in its capital, with WW2_ABSORB_HEALTH (10) percent health and no moves left. Nothing is absorbed when the loser
+// is not a land unit, is a great person, spy, executive or American Caesar, when the winner's nation has no unit of that
+// class, when that class is at its limit for the winner, or when the winner has no capital. One roll, made only after
+// these checks. Both sides get a message; Logs/WW2_Absorb.log has one line each time. The computer needs nothing new.
+// Cost: a few compares after a won fight; a unit is created only on a successful roll.
+static void doWW2AbsorbDefeated(CvUnit* pWinner, CvUnit* pLoser)
+{
+	static int s_iAbsorber = -2;
+	static int s_iPeople = -2;
+	static int s_iKMT = -2;
+	static int s_iCCP = -2;
+	if (s_iAbsorber == -2)
+	{
+		s_iAbsorber = GC.getInfoTypeForString("UNIT_CHINESE_INFANTRY_3", true);
+		s_iPeople = GC.getInfoTypeForString("SPECIALUNIT_PEOPLE", true);
+		s_iKMT = GC.getInfoTypeForString("CIVILIZATION_CHINA", true);
+		s_iCCP = GC.getInfoTypeForString("CIVILIZATION_COMMUNIST_CHINA", true);
+	}
+	if (pWinner == NULL || pLoser == NULL || s_iAbsorber < 0 || (int)pWinner->getUnitType() != s_iAbsorber || pWinner->isDead())
+	{
+		return;
+	}
+	if (pLoser->getDomainType() != DOMAIN_LAND || pLoser->getUnitType() == getWW2MacArthurType()
+		|| (s_iPeople >= 0 && (int)pLoser->getSpecialUnitType() == s_iPeople) || pLoser->getUnitInfo().isHiddenNationality())
+	{
+		return;
+	}
+	PlayerTypes eWinner = pWinner->getOwnerINLINE();
+	CvPlayer& kWinner = GET_PLAYER(eWinner);
+	CvCity* pCapital = kWinner.getCapitalCity();
+	if (pCapital == NULL)
+	{
+		return;
+	}
+	UnitClassTypes eClass = pLoser->getUnitClassType();
+	UnitTypes eNew = (UnitTypes)GC.getCivilizationInfo(kWinner.getCivilizationType()).getCivilizationUnits(eClass);
+	if (eNew == NO_UNIT || GC.getUnitInfo(eNew).getDomainType() != DOMAIN_LAND)
+	{
+		return;
+	}
+	if (GC.getGameINLINE().isUnitClassMaxedOut(eClass) || GET_TEAM(kWinner.getTeam()).isUnitClassMaxedOut(eClass) || kWinner.isUnitClassMaxedOut(eClass))
+	{
+		return;
+	}
+	if (!rollWW2Chance(getWW2Define("WW2_ABSORB_CHANCE", 20), "WW2 absorb defeated unit"))
+	{
+		return;
+	}
+
+	CvUnit* pNew = kWinner.initUnit(eNew, pCapital->getX_INLINE(), pCapital->getY_INLINE(), (UnitAITypes)GC.getUnitInfo(eNew).getDefaultUnitAIType());
+	if (pNew == NULL)
+	{
+		return;
+	}
+	int iHealth = std::max(1, std::min(100, getWW2Define("WW2_ABSORB_HEALTH", 10)));
+	pNew->setDamage(std::min(pNew->maxHitPoints() - 1, (pNew->maxHitPoints() * (100 - iHealth)) / 100));
+	pNew->finishMoves();
+
+	int iCiv = (int)kWinner.getCivilizationType();
+	CvWString szSide;
+	if (iCiv == s_iKMT)
+	{
+		szSide = gDLL->getText("TXT_KEY_WW2_B37_SIDE_KMT");
+	}
+	else if (iCiv == s_iCCP)
+	{
+		szSide = gDLL->getText("TXT_KEY_WW2_B37_SIDE_CCP");
+	}
+	else
+	{
+		szSide = kWinner.getCivilizationAdjective();
+	}
+	CvWString szLoserName = pLoser->getWW2LogName();
+	CvWString szBuffer = gDLL->getText("TXT_KEY_WW2_B37_ABSORB_YOU", szSide.GetCString(), szLoserName.GetCString(), pCapital->getNameKey(), pNew->getName().GetCString());
+	gDLL->getInterfaceIFace()->addMessage(eWinner, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_INFO, pNew->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCapital->getX_INLINE(), pCapital->getY_INLINE(), true, true);
+	if (pLoser->getOwnerINLINE() != eWinner)
+	{
+		szBuffer = gDLL->getText("TXT_KEY_WW2_B37_ABSORB_THEM", szSide.GetCString(), szLoserName.GetCString(), pCapital->getNameKey());
+		gDLL->getInterfaceIFace()->addMessage(pLoser->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, pLoser->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoser->getX_INLINE(), pLoser->getY_INLINE());
+	}
+
+	CvWString szNewName = pNew->getName();
+	CvString szLine;
+	szLine.Format("turn %d: player %d absorbed %S of player %d at (%d,%d): %S in its capital (%d,%d)\n",
+		GC.getGameINLINE().getGameTurn(), (int)eWinner, szLoserName.GetCString(), (int)pLoser->getOwnerINLINE(),
+		pLoser->getX_INLINE(), pLoser->getY_INLINE(), szNewName.GetCString(), pCapital->getX_INLINE(), pCapital->getY_INLINE());
+	gDLL->logMsg("WW2_Absorb.log", szLine);
+}
+
 void CvUnit::updateCombat(bool bQuick)
 {
 /************************************************************************************************/
@@ -2414,6 +2509,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
+			doWW2AbsorbDefeated(pDefender, this); // build 37: Chinese Infantry '45 may absorb the beaten attacker
 		}
 		else if (pDefender->isDead())
 		{
@@ -2444,6 +2540,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
+			doWW2AbsorbDefeated(this, pDefender); // build 37: Chinese Infantry '45 may absorb the beaten defender
 
 			bool bAdvance = false;
 

@@ -2,6 +2,46 @@
 <!-- WWII in the Pacific+ (Tigranes): build 37 text, worker D1 (absorbed units, air raids on workers) -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_WW2_B37_SIDE_KMT</Tag>
+		<English>KMT</English>
+		<French>KMT</French>
+		<German>KMT</German>
+		<Italian>KMT</Italian>
+		<Spanish>KMT</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_B37_SIDE_CCP</Tag>
+		<English>CCP</English>
+		<French>CCP</French>
+		<German>CCP</German>
+		<Italian>CCP</Italian>
+		<Spanish>CCP</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_B37_ABSORB_YOU</Tag>
+		<English>%s1 forces defeated and absorbed the enemy %s2! The prisoners are marched to %s3 for re-education and join our ranks, badly weakened, as %s4.</English>
+		<French>%s1 forces defeated and absorbed the enemy %s2! The prisoners are marched to %s3 for re-education and join our ranks, badly weakened, as %s4.</French>
+		<German>%s1 forces defeated and absorbed the enemy %s2! The prisoners are marched to %s3 for re-education and join our ranks, badly weakened, as %s4.</German>
+		<Italian>%s1 forces defeated and absorbed the enemy %s2! The prisoners are marched to %s3 for re-education and join our ranks, badly weakened, as %s4.</Italian>
+		<Spanish>%s1 forces defeated and absorbed the enemy %s2! The prisoners are marched to %s3 for re-education and join our ranks, badly weakened, as %s4.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_B37_ABSORB_THEM</Tag>
+		<English>%s1 forces defeated and absorbed our %s2. The survivors are marched to %s3 for re-education.</English>
+		<French>%s1 forces defeated and absorbed our %s2. The survivors are marched to %s3 for re-education.</French>
+		<German>%s1 forces defeated and absorbed our %s2. The survivors are marched to %s3 for re-education.</German>
+		<Italian>%s1 forces defeated and absorbed our %s2. The survivors are marched to %s3 for re-education.</Italian>
+		<Spanish>%s1 forces defeated and absorbed our %s2. The survivors are marched to %s3 for re-education.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHINESE_INFANTRY_3_HELP</Tag>
+		<English>[ICON_BULLET]Absorbs the defeated: each time it wins a fight, attacking or defending, there is a 20% chance that the beaten land unit joins its nation as that nation's unit of the same kind, in the capital, with 10% health, for re-education (not for great people, spies, executives or American Caesar, nor when that kind of unit is at its limit).</English>
+		<French>[ICON_BULLET]Absorbs the defeated: each time it wins a fight, attacking or defending, there is a 20% chance that the beaten land unit joins its nation as that nation's unit of the same kind, in the capital, with 10% health, for re-education (not for great people, spies, executives or American Caesar, nor when that kind of unit is at its limit).</French>
+		<German>[ICON_BULLET]Absorbs the defeated: each time it wins a fight, attacking or defending, there is a 20% chance that the beaten land unit joins its nation as that nation's unit of the same kind, in the capital, with 10% health, for re-education (not for great people, spies, executives or American Caesar, nor when that kind of unit is at its limit).</German>
+		<Italian>[ICON_BULLET]Absorbs the defeated: each time it wins a fight, attacking or defending, there is a 20% chance that the beaten land unit joins its nation as that nation's unit of the same kind, in the capital, with 10% health, for re-education (not for great people, spies, executives or American Caesar, nor when that kind of unit is at its limit).</Italian>
+		<Spanish>[ICON_BULLET]Absorbs the defeated: each time it wins a fight, attacking or defending, there is a 20% chance that the beaten land unit joins its nation as that nation's unit of the same kind, in the capital, with 10% health, for re-education (not for great people, spies, executives or American Caesar, nor when that kind of unit is at its limit).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_B37_AIRBOMB_WORKER_YOU</Tag>
 		<English>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</English>
 		<French>%s1 caught the enemy %s2 at work on the %s3 and killed them. The %s3 still stands.</French>
