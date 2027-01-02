@@ -57,13 +57,18 @@ OWNER_1946 = {
 # with each other, so what either of them holds is left alone.
 CHINA_FROM_JAPAN = {
 	(42, 66): KMT, (50, 66): KMT, (39, 61): KMT, (42, 77): KMT, (41, 86): PRC, # Canton, Formosa, Hainan, Kaifeng, Kalgan
-	(46, 73): KMT, (44, 83): KMT, (49, 73): KMT, (40, 82): PRC, (48, 78): KMT, (41, 72): KMT, # NANKING, PEKING, SHANGHAI, Taiyuan, Tsingtao, Wuhan
+	(46, 73): KMT, (44, 83): KMT, (49, 73): KMT, (40, 82): PRC, (48, 79): PRC, (41, 72): KMT, # NANKING, PEKING, SHANGHAI, Taiyuan, Yantai, Wuhan
 	(51, 86): PRC, (52, 88): PRC, (54, 90): PRC, (51, 93): PRC, (47, 86): PRC, # Mukden, Hsinking, Harbin, Qiqihar, Rehe
 	(50, 82): USSR, # Dairen, a Soviet base until 1955
 }
 # Tigran (29 Dec 2026): "Kalgan and Tayuan go to CPP unless KMT holds them when game ends in victory". So Communist China gets these
 # two from every other holder, the Western Allies too.
 PRC_UNLESS_KMT = ((41, 86), (40, 82)) # Kalgan, Taiyuan
+# Build 37: Tsingtao (48,78) became Yantai, one tile north. Tigran (2 Jan 2027): Yantai "must be free gifted to CPP like Kalgan,
+# regardless of owner on VJ": it goes to Communist China from every holder, Nationalist China too. The Eighth Route Army took
+# Yantai (Chefoo) in August 1945, and it was the Communists' port to Dairen and Manchuria.
+YANTAI = (48, 79)
+PRC_ALWAYS = (YANTAI, )
 # Forts and Radar Stations on islands of a nation whose nearest city is somebody else's: the Kurils, Sakhalin, Wallis
 FORTS_1946 = {(73, 89): USSR, (69, 95): USSR, (108, 30): FRANCE}
 # the cities India gets with her independence (ww2IndianIndependence)
@@ -87,7 +92,7 @@ GIFT_REACH = 16
 
 # the tanks Japan leaves in China. The cities Japan held there in 1941: a China that ends up with one of them gets tanks. New ones appear
 # in this order: Mukden, whose arsenal gave the Communists their first two Type 97s in 1945, then Peking and the rest
-TANK_CITIES = ((51, 86), (44, 83), (54, 90), (52, 88), (46, 73), (49, 73), (42, 77), (41, 86), (40, 82), (48, 78), (41, 72),
+TANK_CITIES = ((51, 86), (44, 83), (54, 90), (52, 88), (46, 73), (49, 73), (42, 77), (41, 86), (40, 82), (48, 79), (41, 72),
 	(47, 86), (51, 93), (42, 66), (50, 82), (50, 66), (39, 61))
 TANKS_MIN = 2 # for each China with such a city; what is missing is added as new Type 97s
 TANKS_MAX = 4 # for each China; the other Japanese tanks go home
@@ -102,6 +107,8 @@ def owner1946(x, y, iHolder, iOriginal, bIndiaFree):
 		return AMERICA
 	if tCity in NOT_HERE:
 		return iHolder
+	if tCity in PRC_ALWAYS:
+		return PRC
 	if tCity in CHINA_FROM_JAPAN or (iOriginal in (KMT, PRC) and tCity not in OWNER_1946):
 		if iHolder in (KMT, PRC):
 			return iHolder
@@ -979,7 +986,7 @@ def redraw(iTurn):
 		pCity = plotOf(t).getPlotCity()
 		iHolder = pCity.getOwner()
 		iNew = owner1946(t[0], t[1], iHolder, pCity.getOriginalOwner(), bIndiaFree)
-		if iNew == PRC and t in PRC_UNLESS_KMT and not gc.getPlayer(PRC).isAlive():
+		if iNew == PRC and (t in PRC_UNLESS_KMT or t in PRC_ALWAYS) and not gc.getPlayer(PRC).isAlive():
 			iNew = KMT # no Communist China left to take it
 		if iNew == iHolder or not gc.getPlayer(iNew).isAlive():
 			lKept.append((t[0], t[1], iHolder))

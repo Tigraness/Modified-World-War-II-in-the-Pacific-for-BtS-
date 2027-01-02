@@ -8185,7 +8185,7 @@ def pickChinesePartisanFaction(city):
 	# Tigranes: guerrillas come from Nationalist China (player 3) or Communist
 	# China (player 7) in rough historical proportion for the region and year.
 	# Communist share of risings:
-	#   North China, y >= 76 (Peking, Taiyuan, Tsingtao, Kaifeng): 75%.
+	#   North China, y >= 76 (Peking, Taiyuan, Yantai, Kaifeng): 75%.
 	#     Eighth Route Army base areas; most Nationalist guerrillas there had
 	#     been destroyed or gone over to the puppets by 1942.
 	#   Central China, y 70-75 (Nanking, Shanghai, Wuhan): 55%.
