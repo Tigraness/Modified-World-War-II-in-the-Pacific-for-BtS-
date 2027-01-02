@@ -1955,27 +1955,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LAST_LEVY_HELP_1</Tag>
-		<English>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw to their capital, and 3 land units are airlifted in from TOKYO.</English>
-		<French>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</French>
-		<German>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</German>
-		<Italian>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</Italian>
-		<Spanish>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw.</Spanish>
+		<English>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw to their capital, and 3 land units are airlifted in from TOKYO. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</English>
+		<French>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</French>
+		<German>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</German>
+		<Italian>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</Italian>
+		<Spanish>Japan takes a random Nationalist Chinese city on the front line (never its capital), as if by treaty: no fight, no razing; its defenders withdraw. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LAST_LEVY_HELP_1_NONE</Tag>
-		<English>No Nationalist Chinese city can be taken now: this choice gives nothing.</English>
-		<French>No Nationalist Chinese city can be taken now: this choice gives nothing.</French>
-		<German>No Nationalist Chinese city can be taken now: this choice gives nothing.</German>
-		<Italian>No Nationalist Chinese city can be taken now: this choice gives nothing.</Italian>
-		<Spanish>No Nationalist Chinese city can be taken now: this choice gives nothing.</Spanish>
+		<English>No Nationalist Chinese city can be taken now: the Army takes nothing, but the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</English>
+		<French>No Nationalist Chinese city can be taken now: the Army takes nothing, but the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</French>
+		<German>No Nationalist Chinese city can be taken now: the Army takes nothing, but the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</German>
+		<Italian>No Nationalist Chinese city can be taken now: the Army takes nothing, but the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</Italian>
+		<Spanish>No Nationalist Chinese city can be taken now: the Army takes nothing, but the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_LAST_LEVY_HELP_2</Tag>
-		<English>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</English>
-		<French>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</French>
-		<German>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</German>
-		<Italian>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</Italian>
-		<Spanish>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind.</Spanish>
+		<English>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</English>
+		<French>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</French>
+		<German>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</German>
+		<Italian>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</Italian>
+		<Spanish>A random American, British or Dutch carrier goes down with every plane aboard, and 2 Kamikaze appear in your capital, even without Divine Wind. Either way, the 343rd Naval Air Group 'Tsurugi' (a veteran Ki-84 Frank) forms at HIROSHIMA, else your capital.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_RIVALRY_HELP</Tag>
@@ -2008,6 +2008,14 @@
 		<German>Army reinforcements arrive at %s2: %s1.</German>
 		<Italian>Army reinforcements arrive at %s2: %s1.</Italian>
 		<Spanish>Army reinforcements arrive at %s2: %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TSURUGI_ARRIVED</Tag>
+		<English>Captain Minoru Genda's 343rd Naval Air Group 'Tsurugi' forms at %s1: the Navy's last veteran fighter pilots.</English>
+		<French>Captain Minoru Genda's 343rd Naval Air Group 'Tsurugi' forms at %s1: the Navy's last veteran fighter pilots.</French>
+		<German>Captain Minoru Genda's 343rd Naval Air Group 'Tsurugi' forms at %s1: the Navy's last veteran fighter pilots.</German>
+		<Italian>Captain Minoru Genda's 343rd Naval Air Group 'Tsurugi' forms at %s1: the Navy's last veteran fighter pilots.</Italian>
+		<Spanish>Captain Minoru Genda's 343rd Naval Air Group 'Tsurugi' forms at %s1: the Navy's last veteran fighter pilots.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_RIVALRY_SUBS_ARRIVED</Tag>

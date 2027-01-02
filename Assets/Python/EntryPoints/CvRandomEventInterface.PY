@@ -4245,6 +4245,7 @@ def applyUSBB1(argsList):
 	# Silversides, Grenadier, Grampus, Grayback, Trigger
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_SUBMARINE')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName("USS Silversides") # build 37 (Tigran, 2 Jan 2027: name the US submarine reinforcements)
 	unit.setExperience(2,2)
 
 	# assigned to Far East Air Force, February '42
@@ -4531,6 +4532,9 @@ def applyUSBB7(argsList):
 	unit.setName("USS Canberra")
 	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_RADAR"), True)
 	unit.setExperience(5,5)
+
+	# build 37: USS Tang (SS-306), commissioned 15 October 1943, at Pearl Harbor 8 January 1944, first patrol 22 January
+	ww2LedSubmarine(player, plot, "USS Tang (Richard O'Kane)")
 
 
 ###### US BBs Arrive 8 - Wisconsin, Oct '44 ######
@@ -5305,6 +5309,10 @@ def applyUSCV8(argsList):
 	unit.setName("USS Miami")
 	unit.setExperience(5,5)
 
+	# build 37: USS Barb (SS-220), Atlantic in 1942-43, Pacific from September 1943; Eugene B. Fluckey took her on her
+	# eighth patrol, from Pearl Harbor on 21 May 1944
+	ww2LedSubmarine(player, plot, "USS Barb (Eugene B. Fluckey)")
+
 
 
 ###### US Carriers Arrive 9 - Ticonderoga, Hancock, Sep '44 ######
@@ -5874,6 +5882,12 @@ def applyUKships1(argsList):
 	unit.setName("HMS Hermes")
 	unit.setExperience(2,2)
 
+	# build 37 (Dec 7 audit): HMAS Hobart was in the Mediterranean on 7 December 1941 and reached Singapore on 3 January 1942
+	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CRUISER')
+	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName("HMAS Hobart")
+	unit.setExperience(4,4)
+
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_DESTROYER')
 	unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 	unit.setExperience(2,2)
@@ -5989,8 +6003,8 @@ def applyUKships4(argsList):
 	unit.setExperience(4,4)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_QUEEN_ELIZABETH')
-	namedict = ["HMS Revenge", "HMS Resolution", "HMS Ramillies", "HMS Royal Sovereign", "HMS Valiant"]
-	for i in range(5):
+	namedict = ["HMS Resolution", "HMS Ramillies", "HMS Royal Sovereign", "HMS Valiant"] # build 37: HMS Revenge starts at Trincomalee (at sea from Bombay to Colombo on 7 December 1941)
+	for i in range(4):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setName(namedict[i])
 		unit.setExperience(2,2)
@@ -10125,6 +10139,15 @@ def ww2JapaneseInfantry(iPlayer):
 		szUnit = 'UNIT_NIPPONESE_3'
 	return gc.getInfoTypeForString(szUnit)
 
+def ww2LedSubmarine(player, plot, szName):
+	'Build 37 (Tigran, 2 Jan 2027: USS Tang and USS Barb "lead by great general plus 10 starting XP"; "Richard O\'Kane and Eugene B. Fluckey should be the names of those Great Generals"). A Submarine II with Commerce Raiding, else a Submarine I, with a Great General aboard as if one had joined it (the stock leader promotion and leader unit type, as WW2Yamamoto.board does) and 10 experience. The skipper is named in the unit name; if she is sunk the stock message tells of it.'
+	unit = player.initUnit(ww2JapaneseSubmarine(player.getID()), plot.getX(), plot.getY(), UnitAITypes.UNITAI_RESERVE_SEA, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName(szName)
+	unit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_LEADER"), True)
+	unit.setLeaderUnitType(gc.getInfoTypeForString("UNIT_GREAT_GENERAL"))
+	unit.setExperience(10,10)
+	return unit
+
 def ww2JapaneseSubmarine(iPlayer):
 	'Submarine II with Commerce Raiding, else Submarine I (as for the Monsun boats).'
 	if gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(gc.getInfoTypeForString('TECH_RAIDER_PATROL')):
@@ -10504,6 +10527,32 @@ def ww2RivalryNotify(szMsg, x, y):
 		if gc.getPlayer(iLoop).isAlive() and gc.getPlayer(iLoop).isHuman():
 			CyInterface().addMessage(iLoop, True, gc.getEVENT_MESSAGE_TIME(), szMsg, "", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", gc.getInfoTypeForString("COLOR_YELLOW"), x, y, True, True)
 
+def ww2Tsurugi(iPlayer):
+	'''Build 37 (Tigran, 2 Jan 2027: "design a unit gift like that and bundle it with Last Levy event regardless of navy or
+	army pick"): the 343rd Naval Air Group "Tsurugi" (Sword), formed by Captain Minoru Genda at Matsuyama in December 1944
+	from the Navy's surviving veteran pilots in the N1K2-J Shiden-Kai; its first big fight was over Kure on 19 March 1945.
+	The mod has no Shiden-Kai, so it is a Ki-84 Frank, Japan's best fighter here, even without the tech, at Hiroshima (by
+	Kure) or else the capital, with Combat I-III, Ace (its aces Naoshi Kanno and Shoichi Sugita) and 10 experience. Both
+	choices of the event give it: neither gave a fighter before. WW2AirRoom moves it on if Hiroshima has no room.'''
+	player = gc.getPlayer(iPlayer)
+	pCity = None
+	pPlot = gc.getMap().plot(59, 77) # Hiroshima
+	if pPlot.isCity() and pPlot.getOwner() == iPlayer:
+		pCity = pPlot.getPlotCity()
+	else:
+		pCity = player.getCapitalCity()
+	if pCity is None or pCity.isNone():
+		CvUtil.pyPrint("WW2 turn %d: Last Levy: no city for the 343rd Naval Air Group" % gc.getGame().getGameTurn())
+		return
+	unit = player.initUnit(gc.getInfoTypeForString('UNIT_FRANK'), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	unit.setName("343rd Naval Air Group 'Tsurugi'")
+	for szPromotion in ('PROMOTION_COMBAT1', 'PROMOTION_COMBAT2', 'PROMOTION_COMBAT3', 'PROMOTION_ACE'):
+		unit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)
+	unit.setExperience(10, 10)
+	if player.isHuman():
+		CyInterface().addMessage(iPlayer, False, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_TSURUGI_ARRIVED", (pCity.getName(),)), "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, "", gc.getInfoTypeForString("COLOR_YELLOW"), pCity.getX(), pCity.getY(), True, True)
+	CvUtil.pyPrint("WW2 turn %d: Last Levy: the 343rd Naval Air Group (Frank) at %s for player %d" % (gc.getGame().getGameTurn(), pCity.getName(), iPlayer))
+
 def applyLastLevyArmy(argsList):
 	'''Ichi-Go: Japan takes the city as if by trade (no razing, buildings kept by the trade rules); the units of other
 	nations in it go to their own capital (Tigran, 20 Dec 2026, after the light run where the KMT retook Changde the same
@@ -10511,6 +10560,7 @@ def applyLastLevyArmy(argsList):
 	nearest tile they may hold if they have none; 3 random Japanese land combat units in Tokyo are airlifted into it; empty
 	Forts and Radar Stations of the KMT side around it go to Japan, as when a city is taken (WW2CityClaims).'''
 	iPlayer = argsList[1].ePlayer
+	ww2Tsurugi(iPlayer)
 	lCities = ww2IchiGoCities(iPlayer)
 	if not lCities:
 		CvUtil.pyPrint("WW2 turn %d: Last Levy, Army choice: no Nationalist city to take" % gc.getGame().getGameTurn())
@@ -10581,6 +10631,7 @@ def ww2KamikazeTarget():
 def applyLastLevyNavy(argsList):
 	iPlayer = argsList[1].ePlayer
 	player = gc.getPlayer(iPlayer)
+	ww2Tsurugi(iPlayer)
 	pShip = ww2KamikazeTarget()
 	if pShip is not None:
 		iVictim = pShip.getOwner()
