@@ -133,6 +133,7 @@ void CyTeamPythonInterface()
 
 		.def("isStolenVisibility", &CyTeam::isStolenVisibility, "int (int /*TeamTypes*/ eIndex)")
 		.def("getWarWeariness", &CyTeam::getWarWeariness, "int (int /*TeamTypes*/ eIndex)")
+		.def("getWW2FrozenWarWeariness", &CyTeam::getWW2FrozenWarWeariness, "int () - build 37: Nationalist China's war weariness from the war with Japan, frozen at the peace")
 		.def("setWarWeariness", &CyTeam::setWarWeariness, "void (int /*TeamTypes*/ eIndex, iNewValue)")
 		.def("changeWarWeariness", &CyTeam::changeWarWeariness, "void (int /*TeamTypes*/ eIndex, iChange)")
 		.def("getTechShareCount", &CyTeam::getTechShareCount, "int (int iIndex)")

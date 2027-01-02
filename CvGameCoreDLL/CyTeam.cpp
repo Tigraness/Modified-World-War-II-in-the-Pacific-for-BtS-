@@ -569,6 +569,12 @@ int CyTeam::getWarWeariness(int /*TeamTypes*/ eIndex)
 	return m_pTeam ? m_pTeam->getWarWeariness((TeamTypes)eIndex) : -1;
 }
 
+// WWII in the Pacific+ (build 37): Nationalist China's war weariness from the war with Japan, frozen at the peace
+int CyTeam::getWW2FrozenWarWeariness()
+{
+	return m_pTeam ? m_pTeam->getWW2FrozenWarWeariness() : 0;
+}
+
 void CyTeam::setWarWeariness(int /*TeamTypes*/ eIndex, int iNewValue)
 {
 	if (m_pTeam)

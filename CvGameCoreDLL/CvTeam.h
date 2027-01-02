@@ -240,6 +240,9 @@ public:
 
 	int getProjectCount(ProjectTypes eIndex) const;														// Exposed to Python
 	bool isWW2NukesAllowed() const; // WW2 build 30: this team built a project that allows nukes (Atomic Bomb Test)
+	int getWW2FrozenWarWeariness() const; // WW2 build 37: Nationalist China's war weariness from the war with Japan, frozen at the peace; exposed to Python
+	bool isWW2CivTeam(const char* szCivilization) const; // WW2 build 37: the team's leader is of this civilization (CIVILIZATION_...)
+	void doWW2PeaceWithJapan(TeamTypes eOther); // WW2 build 37: war weariness when this team (Japan's) and eOther make peace
 	DllExport int getProjectDefaultArtType(ProjectTypes eIndex) const;
 	DllExport void setProjectDefaultArtType(ProjectTypes eIndex, int value);
 	DllExport int getProjectArtType(ProjectTypes eIndex, int number) const;
@@ -392,6 +395,7 @@ protected:
 	int m_iEnemyWarWearinessModifier;
 	int m_iRiverTradeCount;
 	int m_iEspionagePointsEver;
+	int m_iWW2FrozenWarWeariness; // WW2 build 37: see getWW2FrozenWarWeariness. Saved (version 1).
 
 	bool m_bMapCentering;
 	bool m_bCapitulated;

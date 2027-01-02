@@ -139,6 +139,7 @@ public:
 
 	bool isStolenVisibility(int /*TeamTypes*/ eIndex);
 	int getWarWeariness(int /*TeamTypes*/ eIndex);								 
+	int getWW2FrozenWarWeariness();	// build 37
 	void setWarWeariness(int /*TeamTypes*/ eIndex, int iNewValue);	 
 	void changeWarWeariness(int /*TeamTypes*/ eIndex, int iChange);	 
 	int getTechShareCount(int iIndex);

@@ -173,6 +173,7 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 	m_iEnemyWarWearinessModifier = 0;
 	m_iRiverTradeCount = 0;
 	m_iEspionagePointsEver = 0;
+	m_iWW2FrozenWarWeariness = 0; // build 37
 
 	m_bMapCentering = false;
 	m_bCapitulated = false;
@@ -997,6 +998,51 @@ void CvTeam::updateCommerce()
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 37)
+int CvTeam::getWW2FrozenWarWeariness() const
+{
+	return m_iWW2FrozenWarWeariness;
+}
+
+// the team's leader is of this civilization. Players keep their civilization all game (Japan under MacArthur too, and a
+// China that a person takes over), so this names the same team all game. Cost: one text lookup per call.
+bool CvTeam::isWW2CivTeam(const char* szCivilization) const
+{
+	if (!isAlive() || getLeaderID() == NO_PLAYER)
+	{
+		return false;
+	}
+	int iCiv = GC.getInfoTypeForString(szCivilization, true);
+	return iCiv >= 0 && GET_PLAYER(getLeaderID()).getCivilizationType() == (CivilizationTypes)iCiv;
+}
+
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "War weariness goes away when peace with Japanese start.
+// Exclude KMT from that. Freeze their Japanese war weariness at the VJ levels and let them get more on top of that in
+// natural ways from fighting CPP."): this is Japan's team; eOther has just made peace with it (V-J Day, America suing for
+// peace, or any other peace). The war weariness of that war goes to 0 on both sides, so it no longer decays slowly and
+// comes back in full if the war ever starts again. Nationalist China keeps hers: it is frozen at this value (no decay, no
+// growth) and CvPlayer::updateWarWearinessPercentAnger counts it while she is at war with anybody, on top of the normal
+// war weariness of the civil war. Japan's vassals (Thailand, Vichy France) keep the stock rules. Cost: nothing per turn.
+void CvTeam::doWW2PeaceWithJapan(TeamTypes eOther)
+{
+	if (eOther == NO_TEAM || eOther == getID())
+	{
+		return;
+	}
+	CvTeam& kOther = GET_TEAM(eOther);
+	if (kOther.isWW2CivTeam("CIVILIZATION_CHINA"))
+	{
+		int iFrozen = (kOther.getWarWeariness(getID()) * std::max(0, 100 + getEnemyWarWearinessModifier())) / 100;
+		kOther.m_iWW2FrozenWarWeariness += iFrozen;
+		CvString szLine;
+		szLine.Format("turn %d: Nationalist China's war weariness from the war with Japan is frozen at %d (%d in all)\n",
+			GC.getGameINLINE().getGameTurn(), iFrozen, kOther.m_iWW2FrozenWarWeariness);
+		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+	}
+	kOther.setWarWeariness(getID(), 0);
+	setWarWeariness(eOther, 0);
+}
+
 bool CvTeam::canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal) const
 {
 	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_CHANGING_WAR_PEACE))
@@ -1541,6 +1587,16 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 		FAssertMsg(eTeam != getID(), "eTeam is not expected to be equal with getID()");
 		setAtWar(eTeam, false);
 		GET_TEAM(eTeam).setAtWar(getID(), false);
+
+		// build 37: peace with Japan ends the war weariness of that war (Nationalist China keeps hers, frozen)
+		if (isWW2CivTeam("CIVILIZATION_JAPAN"))
+		{
+			doWW2PeaceWithJapan(eTeam);
+		}
+		else if (GET_TEAM(eTeam).isWW2CivTeam("CIVILIZATION_JAPAN"))
+		{
+			GET_TEAM(eTeam).doWW2PeaceWithJapan(getID());
+		}
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -6188,6 +6244,13 @@ void CvTeam::read(FDataStreamBase* pStream)
 		pStream->Read((int*)&eBonus);
 		m_aeRevealedBonuses.push_back(eBonus);
 	}
+
+	// WWII in the Pacific+ (build 37), version 1: Nationalist China's frozen war weariness from the war with Japan
+	m_iWW2FrozenWarWeariness = 0;
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iWW2FrozenWarWeariness);
+	}
 }
 
 
@@ -6195,7 +6258,7 @@ void CvTeam::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 0;
+	uint uiFlag = 1;	// WWII in the Pacific+ (build 37): 1 adds the frozen war weariness at the end
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iNumMembers);
@@ -6280,6 +6343,8 @@ void CvTeam::write(FDataStreamBase* pStream)
 	{
 		pStream->Write(*it);
 	}
+
+	pStream->Write(m_iWW2FrozenWarWeariness);	// build 37, version 1
 }
 
 // CACHE: cache frequently used values

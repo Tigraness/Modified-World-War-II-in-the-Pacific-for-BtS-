@@ -9430,6 +9430,13 @@ void CvPlayer::updateWarWearinessPercentAnger()
 				}
 			}
 		}
+
+		// WWII in the Pacific+ (build 37): Nationalist China's war weariness from the war with Japan, frozen at the peace
+		// (CvTeam::doWW2PeaceWithJapan), still weighs on her while she fights anybody (the civil war)
+		if (GET_TEAM(getTeam()).getWW2FrozenWarWeariness() > 0 && GET_TEAM(getTeam()).getAtWarCount(true) > 0)
+		{
+			iNewWarWearinessPercentAnger += GET_TEAM(getTeam()).getWW2FrozenWarWeariness() / 100;
+		}
 	}
 
 	iNewWarWearinessPercentAnger = getModifiedWarWearinessPercentAnger(iNewWarWearinessPercentAnger);
