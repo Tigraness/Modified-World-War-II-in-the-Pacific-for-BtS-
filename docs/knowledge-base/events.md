@@ -51,7 +51,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **USA: Fast battleships and USS Wasp**: The South Dakota-class battleship USS North Carolina (Radar), the Yorktown-class carrier USS Wasp (Radar) with a Wildcat, an Avenger and 2 Dauntlesses, the cruisers USS San Diego and San Juan, a destroyer and a transport.
 
 ### Early July 1942 (turn 36)
-- **Japan: the raider Thor**: The German auxiliary cruiser Thor (Hilfskreuzer) enters at the west edge of the map, south of Addu, under Japanese command.
+- **Japan: the raider KMS Thor**: The German auxiliary cruiser KMS Thor (Hilfskreuzer) enters at the west edge of the map, south of Addu, under Japanese command.
 
 ### Late July 1942 (turn 37)
 - **Japan: Musashi and Hiyo**: The Yamato-class battleship IJN Musashi joins the fleet at Nagasaki, and the converted liner IJN Hiyo (Light Carrier, Heavy Carrier promotion) arrives off Nagasaki. Each is its own event with an Army choice instead: 2 Chi-Nu heavy tanks (10 experience) for the Musashi, 2 Japanese Infantry divisions for the Hiyo, in Japan's most populous city with Chinese Manpower on the mainland (else its capital). Army-Navy rivalry: the computer picks either choice at random. While Yamamoto is alive the event adds that he will raise his flag aboard her in February 1943.
@@ -69,7 +69,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **USA: USS Indiana**: The South Dakota-class battleship USS Indiana, the cruiser USS Columbia and a destroyer.
 
 ### Early November 1942 (turn 44)
-- **Japan: the raider Michel**: The German auxiliary cruiser Michel (Hilfskreuzer) enters at the west edge of the map under Japanese command. If she is sunk she comes back once, as on her second cruise. (Event photo: Bundesarchiv, Bild 146-1969-117-48, CC BY-SA 3.0 DE.)
+- **Japan: the raider KMS Michel**: The German auxiliary cruiser KMS Michel (Hilfskreuzer) enters at the west edge of the map under Japanese command. A computer Japan that loses her gets her back once, in TOKYO (or in the Indian Ocean if TOKYO is lost), for her second cruise. (Event photo: Bundesarchiv, Bild 146-1969-117-48, CC BY-SA 3.0 DE.)
 
 ## Events 1943: The Arsenal Awakes
 

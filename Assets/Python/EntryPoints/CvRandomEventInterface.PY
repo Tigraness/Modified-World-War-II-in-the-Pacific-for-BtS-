@@ -9843,7 +9843,7 @@ def applyGermanSubs(argsList):
 
 ######## WWII in the Pacific+ (Tigranes, build 30): German raiders for Japan, each fires once per game ########
 # Tigran's spec (19 Dec 2026): Thor enters at the west edge south of Addu at Early July 1942 (turn 36); Michel at
-# the same edge at Early November 1942 (turn 44), its second cruise being the Hilfskreuzer's one return; the
+# the same edge at Early November 1942 (turn 44), its second cruise being the computer's one return; the
 # Monsun U-boats reach the Malacca Strait near Medan at Early October 1943 (turn 66), or Singapore if Japan has
 # lost Medan, or Tokyo if Japan has lost both, as Submarine II with Commerce Raiding, else Submarine I. Japan (player 0) owns every unit. Each one
 # goes on the nearest water tile to its spot that is not a city and holds no other team's unit. The triggers are
@@ -9899,13 +9899,13 @@ def canTriggerThor(argsList):
 	return ww2RaiderJapanTurn(argsList[0], 36)
 
 def applyThor(argsList):
-	ww2RaiderHilfskreuzer(argsList[1], WW2_THOR_SPOT, "Thor")
+	ww2RaiderHilfskreuzer(argsList[1], WW2_THOR_SPOT, "KMS Thor")
 
 def canTriggerMichel(argsList):
 	return ww2RaiderJapanTurn(argsList[0], 44)
 
 def applyMichel(argsList):
-	ww2RaiderHilfskreuzer(argsList[1], WW2_MICHEL_SPOT, "Michel")
+	ww2RaiderHilfskreuzer(argsList[1], WW2_MICHEL_SPOT, "KMS Michel")
 
 def ww2MonsunBase():
 	'Medan if Japan holds it, else Singapore, else Tokyo (Tigran, 19 Dec), else None (no base: the boats do not come).'

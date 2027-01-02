@@ -987,11 +987,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TRANSPORT_STRATEGY</Tag>
-		<English>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</English>
-		<French>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</French>
-		<German>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</German>
-		<Italian>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</Italian>
-		<Spanish>Carries troops by sea: a Transport 1 land unit, the Liberty Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</Spanish>
+		<English>Carries troops by sea: a Transport 1 land unit, the Landing Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</English>
+		<French>Carries troops by sea: a Transport 1 land unit, the Landing Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</French>
+		<German>Carries troops by sea: a Transport 1 land unit, the Landing Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</German>
+		<Italian>Carries troops by sea: a Transport 1 land unit, the Landing Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</Italian>
+		<Spanish>Carries troops by sea: a Transport 1 land unit, the Landing Ship 2. Landing on an enemy shore or an empty tile ends the ship's turn (unloading in a friendly port does not), troops aboard share the ship's damage and cannot switch ships at sea. Escort them. An empty Transport can lay a mine.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORK_BOAT_STRATEGY</Tag>

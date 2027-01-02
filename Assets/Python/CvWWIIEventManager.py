@@ -2059,22 +2059,9 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		else:
 			pPig.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pBest.getX(), pBest.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pBest, pPig)
 
-	def ww2HilfskreuzerReturn(self, pUnit):
-		'Build 30: a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) comes back once, with the same name, at half health and 5 XP, in the lower-left corner of the map.'
-		iType = gc.getInfoTypeForString("UNIT_GERMAN_TRANSPORT")
-		if iType < 0 or pUnit.isNone() or pUnit.getUnitType() != iType:
-			return
-		# only a ship sunk by an enemy (onUnitKilled); not one disbanded or removed with its nation
-		# one return only: the returned ship is marked, so sinking it again is final
-		if pUnit.getScriptData() == "WW2 HSK returned":
-			return
-		pPlayer = gc.getPlayer(pUnit.getOwner())
-		if not pPlayer.isAlive():
-			return
-		iTeam = pPlayer.getTeam()
+	def ww2HilfskreuzerCorner(self, iTeam):
+		'The lower-left corner tile, or the nearest open water within 3 tiles that holds no other team unit; None if none.'
 		pMap = CyMap()
-		# the corner tile, or the nearest open water within 3 tiles that holds no other team's unit
-		pBest = None
 		for iRange in range(4):
 			for iX in range(iRange + 1):
 				for iY in range(iRange + 1):
@@ -2089,12 +2076,26 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 							bClear = False
 							break
 					if bClear:
-						pBest = pPlot
-						break
-				if pBest != None:
-					break
-			if pBest != None:
-				break
+						return pPlot
+		return None
+
+	def ww2HilfskreuzerReturn(self, pUnit):
+		'Build 30, changed in build 36 (Tigran, 1 Jan 2027): a sunk Hilfskreuzer (UNIT_GERMAN_TRANSPORT) of a computer player comes back once, with the same name, at half health and 5 XP, in Tokyo, or in the lower-left corner of the map (the Indian Ocean) if its owner does not hold Tokyo. A human player gets no second life.'
+		iType = gc.getInfoTypeForString("UNIT_GERMAN_TRANSPORT")
+		if iType < 0 or pUnit.isNone() or pUnit.getUnitType() != iType:
+			return
+		# only a ship sunk by an enemy (onUnitKilled); not one disbanded or removed with its nation
+		# one return only: the returned ship is marked, so sinking it again is final
+		if pUnit.getScriptData() == "WW2 HSK returned":
+			return
+		pPlayer = gc.getPlayer(pUnit.getOwner())
+		if not pPlayer.isAlive() or pPlayer.isHuman():
+			return
+		szKey = "TXT_KEY_WW2_HILFSKREUZER_RETURNS"
+		pBest = CyMap().plot(tTokyo[0], tTokyo[1])
+		if not pBest.isCity() or pBest.getPlotCity().getOwner() != pUnit.getOwner():
+			szKey = "TXT_KEY_WW2_HILFSKREUZER_RETURNS_SEA"
+			pBest = self.ww2HilfskreuzerCorner(pPlayer.getTeam())
 		if pBest == None:
 			return
 		szName = pUnit.getNameNoDesc()
@@ -2106,7 +2107,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		pNew.setDamage(pNew.maxHitPoints() / 2, PlayerTypes.NO_PLAYER)
 		pNew.setExperience(5, -1)
 		pNew.setScriptData("WW2 HSK returned")
-		szText = localText.getText("TXT_KEY_WW2_HILFSKREUZER_RETURNS", (pNew.getName(),))
+		szText = localText.getText(szKey, (pNew.getName(),))
 		CyInterface().addMessage(pUnit.getOwner(), True, 20, szText, "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, "", ColorTypes(gc.getInfoTypeForString("COLOR_WHITE")), pBest.getX(), pBest.getY(), True, True)
 		print "PY:WW2 Hilfskreuzer %s returns at %d,%d" % (szName, pBest.getX(), pBest.getY())
 

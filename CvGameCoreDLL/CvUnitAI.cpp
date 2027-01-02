@@ -23378,6 +23378,56 @@ static int ww2RaiderThreat(const CvUnit* pRaider, int iRange, int& iSumX, int& i
 	return iThreat;
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): a Hilfskreuzer strikes hard but is as weak as a Transport when attacked.
+// True if it would fight a warship on pTarget where another enemy warship within 3 tiles could hit it back: one the
+// raider's team sees, whose own team sees hidden ships on pTarget. Merchant Ships and troop ships are worth the risk.
+// Cost: 49 tiles, only for a target already within reach at good odds.
+static bool ww2RaiderHitBackAt(const CvUnit* pRaider, const CvPlot* pTarget)
+{
+	bool bPrey = false;
+	CvUnit* pFoe = NULL;
+	int iOthers = 0;
+	for (int iDX = -3; iDX <= 3; iDX++)
+	{
+		for (int iDY = -3; iDY <= 3; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pTarget->getX_INLINE(), pTarget->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isVisible(pRaider->getTeam(), false))
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pNode = pLoopPlot->headUnitNode();
+			while (pNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+				pNode = pLoopPlot->nextUnitNode(pNode);
+				if (pLoopUnit == NULL || pLoopUnit->getDomainType() != DOMAIN_SEA || pLoopUnit->isCargo()
+					|| !pRaider->isEnemy(pLoopUnit->getTeam(), pLoopPlot) || pLoopUnit->isInvisible(pRaider->getTeam(), false))
+				{
+					continue;
+				}
+				const bool bWarship = (pLoopUnit->canAttack() && !pLoopUnit->isWW2CargoShip());
+				if (pLoopPlot == pTarget)
+				{
+					if (bWarship)
+					{
+						pFoe = pLoopUnit;
+					}
+					else
+					{
+						bPrey = true;
+					}
+				}
+				else if (bWarship && (pRaider->getInvisibleType() == NO_INVISIBLE || pTarget->isInvisibleVisible(pLoopUnit->getTeam(), pRaider->getInvisibleType())))
+				{
+					iOthers++;
+				}
+			}
+		}
+	}
+	return (pFoe != NULL && !bPrey && iOthers > 0);
+}
+
 void CvUnitAI::AI_ww2RaiderLog(const char* szWhat, const CvPlot* pPlot) const
 {
 	CvString szLine;
@@ -23507,6 +23557,11 @@ bool CvUnitAI::AI_ww2RaiderAttack()
 			}
 			int iPlotOdds = getGroup()->AI_attackOdds(pLoopPlot, true);
 			if (iPlotOdds < iOdds)
+			{
+				continue;
+			}
+			// build 36: no fight with a warship when another one can hit the weak Hilfskreuzer back (submarines as before)
+			if (isWW2HealsAtSea() && ww2RaiderHitBackAt(this, pLoopPlot))
 			{
 				continue;
 			}
