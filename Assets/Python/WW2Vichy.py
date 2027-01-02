@@ -14,6 +14,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 import WW2CityClaims
 
 gc = CyGlobalContext()
@@ -427,6 +428,7 @@ def evict(pCityPlot):
 			continue
 		pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GARRISON"), False) # a Hanoi Garrison still waiting for Borneo would be stuck outside
 		pUnit.setXY(pTarget.getX(), pTarget.getY(), False, True, False)
+		WW2AirRoom.note(pUnit)
 		attackCity(pUnit)
 		iMoved += 1
 	return iMoved

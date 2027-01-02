@@ -10,6 +10,7 @@
 
 from CvPythonExtensions import *
 import CvUtil
+import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 import WW2CityClaims
 
 gc = CyGlobalContext()
@@ -173,6 +174,7 @@ def nearestHome(pUnit, lKept):
 def moveTo(pUnit, tCity):
 	'A ship takes its cargo along'
 	pUnit.setXY(tCity[0], tCity[1], False, True, False)
+	WW2AirRoom.note(pUnit)
 
 def evict(tCity, iNew, lKept):
 	'''Units of other nations leave the city before it changes hands. In TOKYO the surrender battleship and American Caesar stay.

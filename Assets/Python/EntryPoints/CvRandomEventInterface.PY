@@ -16,6 +16,7 @@ import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina ques
 import WW2Yamamoto # build 32: Admiral Yamamoto's death when his flagship is disbanded
 import WW2Vichy # build 32: which side Vichy France counts for
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
+import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 from CvPythonExtensions import *
 
 gc = CyGlobalContext()
@@ -7337,6 +7338,7 @@ def ww2LeyteMoveOut(pPlot):
 			iLost += 1
 		else:
 			unit.setXY(pBest.getX(), pBest.getY(), False, True, True)
+			WW2AirRoom.note(unit) # build 36
 			iMoved += 1
 	return (iMoved, iLost)
 
@@ -8710,9 +8712,23 @@ def ww2LendLeaseIsKind(pUnit, iReceiver, iOption):
 			and kInfo.getSpecialUnitType() != gc.getInfoTypeForString("SPECIALUNIT_CV_FIGHTER") and szClass != "UNITCLASS_HEAVY_BOMBER")
 	return kInfo.getDomainType() == DomainTypes.DOMAIN_LAND and kInfo.getMoves() == 2 and kInfo.getCombat() > 0 and kInfo.getUnitCombatType() != -1
 
+def ww2LendLeasePlaneOption(iReceiver):
+	if iReceiver == 3:
+		return 2
+	return 1
+
+def ww2LendLeaseBase(iReceiver):
+	"""Build 36 (Tigran, 30 Dec 2026): a plane goes to the capital if its plane limit allows, else to the receiver's nearest city with room."""
+	pCapital = gc.getPlayer(iReceiver).getCapitalCity()
+	if pCapital is None or pCapital.isNone():
+		return None
+	return WW2AirRoom.findBase(iReceiver, pCapital.getX(), pCapital.getY())
+
 def ww2LendLeaseFindUnit(iReceiver, iOption):
 	"""America's unit to send for this option, or None: continental USA first, then the whole map; least experience."""
 	pGiver = gc.getPlayer(WW2_LEND_LEASE_GIVER)
+	if iOption == ww2LendLeasePlaneOption(iReceiver) and ww2LendLeaseBase(iReceiver) is None:
+		return None	# build 36: no city of the receiver has room for a plane
 	iUSArea = gc.getMap().plot(WW2_LEND_LEASE_USA_PLOT[0], WW2_LEND_LEASE_USA_PLOT[1]).getArea()
 	pBestHome = None
 	pBestAway = None
@@ -8766,7 +8782,9 @@ def ww2LendLeaseSend(kTriggeredData, iReceiver, iOption):
 	ww2LendLeaseCountRequest(iReceiver)
 	pOld = ww2LendLeaseFindUnit(iReceiver, iOption)
 	pCity = gc.getPlayer(iReceiver).getCapitalCity()
-	if pOld is None or pCity.isNone():
+	if iOption == ww2LendLeasePlaneOption(iReceiver):
+		pCity = ww2LendLeaseBase(iReceiver)
+	if pOld is None or pCity is None or pCity.isNone():
 		CvUtil.pyPrint("WW2 turn %d: Lend-Lease: nothing could be sent to player %d" % (gc.getGame().getGameTurn(), iReceiver))
 		return
 	iUnit = pOld.getUnitType()
@@ -9043,6 +9061,7 @@ def ww2MagicBuffaloToMidway(player):
 	(iFromX, iFromY) = (pUnit.getX(), pUnit.getY())
 	if (iFromX, iFromY) != (107, 70):
 		pUnit.setXY(107, 70, False, True, False)
+		WW2AirRoom.makeRoom(pUnit) # build 36: the Buffalos stay, another plane leaves if MIDWAY is full
 		CyInterface().addMessage(player.getID(), True, gc.getEVENT_MESSAGE_TIME(), localText.getText("TXT_KEY_WW2_MAGIC_BUFFALO", (pUnit.getName(), )), "AS2D_POSITIVE_DINK", InterfaceMessageTypes.MESSAGE_TYPE_INFO, pUnit.getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_UNIT_TEXT")), 107, 70, True, True)
 	pUnit.getGroup().setActivityType(ActivityTypes.ACTIVITY_INTERCEPT)
 	print("PY:WW2 Magic: the 221st Marine Fighting Squadron goes from (%d,%d) to Midway (107,70), on intercept" % (iFromX, iFromY))
@@ -10418,6 +10437,7 @@ def applyLastLevyArmy(argsList):
 			pCapital = gc.getPlayer(unit.getOwner()).getCapitalCity()
 			if pCapital is not None and not pCapital.isNone():
 				unit.setXY(pCapital.getX(), pCapital.getY(), False, True, False)
+				WW2AirRoom.note(unit) # build 36
 				iToCapital += 1
 			else:
 				unit.jumpToNearestValidPlot()
@@ -10608,3 +10628,6 @@ def ww2TestCaveFire(iX=68, iY=67):
 		pMarine.setTransportUnit(pShip)
 	szMoves = (pGarrison.canMove() and not pGarrison.isMadeAttack()) and "can fire now" or "has used its turn: fire next turn"
 	return "Cave fire test: %s at %d,%d with 2 U.S. Marines '45 aboard, next to %s. Added: %s. The Fukkaku %s (Bombard button, click the ship)." % (pShip.getName(), pSea.getX(), pSea.getY(), pCity.getName(), ", ".join(lDone) or "nothing", szMoves)
+
+# build 36: the planes an event gave find a city with room as soon as the event is over. Keep this at the end of the file.
+WW2AirRoom.wrapEvents(globals())

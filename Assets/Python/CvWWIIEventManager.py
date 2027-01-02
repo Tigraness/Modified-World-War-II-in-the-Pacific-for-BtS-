@@ -32,6 +32,7 @@ import WW2Console # build 32: short commands for the Python console, more() and 
 import WW2Map1946 # build 36: the map of 1946 after an Allied victory
 import WW2CivilWarWait # build 36: "Play Chinese Civil War Instead", the computer plays until Japan is defeated
 import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city's 21 tiles join its new owner
+import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 import WW2Fukkaku # build 35: the stronghold Fukkaku Garrisons come back when Japan can train them
 	
 gc = CyGlobalContext()
@@ -295,6 +296,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
+		WW2AirRoom.reset()
 		self.parent.onGameStart(self, argsList)
 		self.lFirstUnitDone = []
 		self.bAutorunChecked = False
@@ -679,6 +681,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		if WW2_SHOW_TOP_CIVS and gc.getGame().getAIAutoPlay() == 0: # build 29: Greatest Civilizations pop-up only if WW2_SHOW_TOP_CIVS (off) and never during AI autoplay
 			self.parent.onBeginGameTurn(self, argsList)
 		iGameTurn = argsList[0]
+		try:
+			WW2AirRoom.tidyOldSave(iGameTurn)
+		except:
+			print "PY:WW2 plane limit failed"
 
 		# build 30: AI America's view of Tokyo and Osaka for the Doolittle raid ends after the raid's 6 turns or once it struck
 		szData = gc.getGame().getScriptData()
@@ -1323,6 +1329,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 				pUnit.kill(False, -1)
 			else:
 				pUnit.setXY(pTarget.getX(), pTarget.getY(), False, True, False)
+				WW2AirRoom.note(pUnit) # build 36
 		szText = localText.getText("TXT_KEY_WW2_INDIA_INDEPENDENCE", (iJoined, ))
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
 			if gc.getPlayer(iPlayer).isAlive():
@@ -1952,6 +1959,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Build 35: the Flying Pig is the only unit of its type; its owner and id are kept in the game script data (it changes hands by capture, which makes a new unit).'
 		self.parent.onUnitCreated(self, argsList)
 		pUnit = argsList[0]
+		WW2AirRoom.note(pUnit) # build 36
 		if pUnit.getUnitType() == self.ww2PigType():
 			self.ww2SetTag("<WW2_PIG=", "%d,%d" % (pUnit.getOwner(), pUnit.getID()))
 
@@ -3637,6 +3645,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 
 	def onLoadGame(self, argsList):
 		'Called when a saved game is loaded'
+		WW2AirRoom.reset()
 		self.parent.onLoadGame(self, argsList)
 		self.lFirstUnitDone = []
 		self.bRadarSignsChecked = False
@@ -3917,6 +3926,10 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		'Called at the beginning of a players turn'
 		self.parent.onBeginPlayerTurn(self, argsList)
 		iGameTurn, iPlayer = argsList
+		try:
+			WW2AirRoom.onBeginPlayerTurn(iPlayer) # build 36: planes given by a script since the last turn, and those waiting for room
+		except:
+			print "PY:WW2 plane limit failed"
 		try:
 			self.ww2PigAI(iPlayer) # build 35: a computer nation takes the Flying Pig to a Pigs tile
 		except:

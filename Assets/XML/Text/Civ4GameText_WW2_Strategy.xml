@@ -11,11 +11,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AIRPORT_STRATEGY</Tag>
-		<English>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</English>
-		<French>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</French>
-		<German>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</German>
-		<Italian>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</Italian>
-		<Spanish>Lets the city base 3 more planes (a city alone bases 2), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</Spanish>
+		<English>Lets the city base 3 more planes (a city alone bases 2; planes given by an event go to your nearest city with room), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</English>
+		<French>Lets the city base 3 more planes (a city alone bases 2; planes given by an event go to your nearest city with room), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</French>
+		<German>Lets the city base 3 more planes (a city alone bases 2; planes given by an event go to your nearest city with room), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</German>
+		<Italian>Lets the city base 3 more planes (a city alone bases 2; planes given by an event go to your nearest city with room), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</Italian>
+		<Spanish>Lets the city base 3 more planes (a city alone bases 2; planes given by an event go to your nearest city with room), and new planes start with experience. Any worker can be used up to build it at once. Usually destroyed when the city is captured.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ANGKOR_WAT_STRATEGY</Tag>
