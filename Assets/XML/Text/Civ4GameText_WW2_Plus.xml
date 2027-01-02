@@ -627,11 +627,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_WW2_NEVER_DIE_PEDIA</Tag>
-		<English>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</English>
-		<French>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</French>
-		<German>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</German>
-		<Italian>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</Italian>
-		<Spanish>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Barbarians (Tibet) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</Spanish>
+		<English>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Independents (the barbarian player: Tibet and the partisan bands) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</English>
+		<French>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Independents (the barbarian player: Tibet and the partisan bands) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</French>
+		<German>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Independents (the barbarian player: Tibet and the partisan bands) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</German>
+		<Italian>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Independents (the barbarian player: Tibet and the partisan bands) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</Italian>
+		<Spanish>[TAB]No nation was wiped out by the Pacific War. The Dutch government ran the East Indies from exile after Java fell, the Philippine Commonwealth carried on from Washington, and the people of every occupied country stayed loyal to their old flag. In this scenario a nation therefore never leaves the game, even after it has lost every city and every unit.[PARAGRAPH:1][ICON_BULLET]A nation without cities is still at war, still counts for its side, and can win its cities back.[NEWLINE][ICON_BULLET]Its culture keeps counting in the cities it lost, so their people stay unhappy under the occupier. (In standard Civilization IV a nation that dies takes its culture with it.)[NEWLINE][ICON_BULLET]The rule is built into the game, so no unit has to be kept alive anywhere. Complete Kills stays switched on as a fallback.[NEWLINE][ICON_BULLET]Independents (the barbarian player: Tibet and the partisan bands) follow the standard rule.[NEWLINE][ICON_BULLET]WW2_NATIONS_NEVER_DIE in GlobalDefinesAlt.xml: 1 = on, 0 = standard rule.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_CITY_CUT_OFF</Tag>
@@ -2486,100 +2486,100 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_GREAT_WALL_PEDIA</Tag>
-		<English>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</English>
-		<French>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</French>
-		<German>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</German>
-		<Italian>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</Italian>
-		<Spanish>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and Tibetans cannot enter its owner's land on the continent.</Spanish>
+		<English>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and independent troops (Tibet, partisan bands) cannot enter its owner's land on the continent.</English>
+		<French>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and independent troops (Tibet, partisan bands) cannot enter its owner's land on the continent.</French>
+		<German>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and independent troops (Tibet, partisan bands) cannot enter its owner's land on the continent.</German>
+		<Italian>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and independent troops (Tibet, partisan bands) cannot enter its owner's land on the continent.</Italian>
+		<Spanish>The Great Wall of China runs some 8,850 km from Shanhaiguan on the Bohai coast, north of Peking and past Kalgan, to Jiayuguan in the Gansu corridor. Most of what stands was built under the Ming. In 1933 Chinese and Japanese troops fought along it in the Battle of the Great Wall, and by 1941 Japan held its eastern passes.[NEWLINE][NEWLINE]In this scenario the wall starts in Peking and is drawn along its historical line rather than around the owner's borders. It still inspires: its city gains 6 culture and 1 Great Engineer point a turn, and independent troops (Tibet, partisan bands) cannot enter its owner's land on the continent.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WW2_GREAT_WALL_STRATEGY</Tag>
-		<English>Cannot be built; whoever holds Peking holds it. Barbarian (Tibetan) troops cannot enter its owner's land on that continent.</English>
-		<French>Cannot be built; whoever holds Peking holds it. Barbarian (Tibetan) troops cannot enter its owner's land on that continent.</French>
-		<German>Cannot be built; whoever holds Peking holds it. Barbarian (Tibetan) troops cannot enter its owner's land on that continent.</German>
-		<Italian>Cannot be built; whoever holds Peking holds it. Barbarian (Tibetan) troops cannot enter its owner's land on that continent.</Italian>
-		<Spanish>Cannot be built; whoever holds Peking holds it. Barbarian (Tibetan) troops cannot enter its owner's land on that continent.</Spanish>
+		<English>Cannot be built; whoever holds Peking holds it. Independent troops (Tibet, partisan bands) cannot enter its owner's land on that continent.</English>
+		<French>Cannot be built; whoever holds Peking holds it. Independent troops (Tibet, partisan bands) cannot enter its owner's land on that continent.</French>
+		<German>Cannot be built; whoever holds Peking holds it. Independent troops (Tibet, partisan bands) cannot enter its owner's land on that continent.</German>
+		<Italian>Cannot be built; whoever holds Peking holds it. Independent troops (Tibet, partisan bands) cannot enter its owner's land on that continent.</Italian>
+		<Spanish>Cannot be built; whoever holds Peking holds it. Independent troops (Tibet, partisan bands) cannot enter its owner's land on that continent.</Spanish>
 	</TEXT>
-	<!-- Barbarians are Tibet in this scenario (Tigran, build 30): stock texts renamed -->
+	<!-- Barbarians are the Independents (Tigran, build 37; were Tibet since build 30): Tibet, the Viet Minh bands, later unrest: stock texts renamed -->
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BARBARIAN_DESC</Tag>
-		<English>Tibet</English>
-		<French>Tibet</French>
-		<German>Tibet</German>
-		<Italian>Tibet</Italian>
-		<Spanish>Tibet</Spanish>
+		<English>Independents</English>
+		<French>Independents</French>
+		<German>Independents</German>
+		<Italian>Independents</Italian>
+		<Spanish>Independents</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BARBARIAN_SHORT_DESC</Tag>
-		<English>Tibetans</English>
-		<French>Tibetans</French>
-		<German>Tibetans</German>
-		<Italian>Tibetans</Italian>
-		<Spanish>Tibetans</Spanish>
+		<English>Independents</English>
+		<French>Independents</French>
+		<German>Independents</German>
+		<Italian>Independents</Italian>
+		<Spanish>Independents</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BARBARIAN_ADJECTIVE</Tag>
-		<English>Tibetan</English>
-		<French>Tibetan</French>
-		<German>Tibetan</German>
-		<Italian>Tibetan</Italian>
-		<Spanish>Tibetan</Spanish>
+		<English>Independent</English>
+		<French>Independent</French>
+		<German>Independent</German>
+		<Italian>Independent</Italian>
+		<Spanish>Independent</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_BARBARIAN</Tag>
-		<English>Regent Taktra</English>
-		<French>Regent Taktra</French>
-		<German>Regent Taktra</German>
-		<Italian>Regent Taktra</Italian>
-		<Spanish>Regent Taktra</Spanish>
+		<English>Independent Leader</English>
+		<French>Independent Leader</French>
+		<German>Independent Leader</German>
+		<Italian>Independent Leader</Italian>
+		<Spanish>Independent Leader</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_BARBARIANS</Tag>
-		<English>Tibetans</English>
-		<French>Tibetans</French>
-		<German>Tibetans</German>
-		<Italian>Tibetans</Italian>
-		<Spanish>Tibetans</Spanish>
+		<English>Independents</English>
+		<French>Independents</French>
+		<German>Independents</German>
+		<Italian>Independents</Italian>
+		<Spanish>Independents</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BORDER_OBSTACLE</Tag>
-		<English>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</English>
-		<French>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</French>
-		<German>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</German>
-		<Italian>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</Italian>
-		<Spanish>[ICON_BULLET]Prevents Tibetans from Entering Borders on Continent</Spanish>
+		<English>[ICON_BULLET]Prevents Independents from Entering Borders on Continent</English>
+		<French>[ICON_BULLET]Prevents Independents from Entering Borders on Continent</French>
+		<German>[ICON_BULLET]Prevents Independents from Entering Borders on Continent</German>
+		<Italian>[ICON_BULLET]Prevents Independents from Entering Borders on Continent</Italian>
+		<Spanish>[ICON_BULLET]Prevents Independents from Entering Borders on Continent</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_MESSAGE_BARBARIAN_COMBAT</Tag>
-		<English>(Tibetan Combat: %D1%%)</English>
-		<French>(Tibetan Combat: %D1%%)</French>
-		<German>(Tibetan Combat: %D1%%)</German>
-		<Italian>(Tibetan Combat: %D1%%)</Italian>
-		<Spanish>(Tibetan Combat: %D1%%)</Spanish>
+		<English>(Independent Combat: %D1%%)</English>
+		<French>(Independent Combat: %D1%%)</French>
+		<German>(Independent Combat: %D1%%)</German>
+		<Italian>(Independent Combat: %D1%%)</Italian>
+		<Spanish>(Independent Combat: %D1%%)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_MESSAGE_BARBARIAN_AI_COMBAT</Tag>
-		<English>(AI Tibetan Combat: %D1%%)</English>
-		<French>(AI Tibetan Combat: %D1%%)</French>
-		<German>(AI Tibetan Combat: %D1%%)</German>
-		<Italian>(AI Tibetan Combat: %D1%%)</Italian>
-		<Spanish>(AI Tibetan Combat: %D1%%)</Spanish>
+		<English>(AI Independent Combat: %D1%%)</English>
+		<French>(AI Independent Combat: %D1%%)</French>
+		<German>(AI Independent Combat: %D1%%)</German>
+		<Italian>(AI Independent Combat: %D1%%)</Italian>
+		<Spanish>(AI Independent Combat: %D1%%)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_MESSAGE_CITY_BARBARIAN_DEFENSE</Tag>
-		<English>(City Tibetan Defense: %D1%%)</English>
-		<French>(City Tibetan Defense: %D1%%)</French>
-		<German>(City Tibetan Defense: %D1%%)</German>
-		<Italian>(City Tibetan Defense: %D1%%)</Italian>
-		<Spanish>(City Tibetan Defense: %D1%%)</Spanish>
+		<English>(City Independent Defense: %D1%%)</English>
+		<French>(City Independent Defense: %D1%%)</French>
+		<German>(City Independent Defense: %D1%%)</German>
+		<Italian>(City Independent Defense: %D1%%)</Italian>
+		<Spanish>(City Independent Defense: %D1%%)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BARBARIAN_COMBAT_MOD</Tag>
-		<English>[ICON_BULLET]%D1_Change%% vs. Tibetans</English>
-		<French>[ICON_BULLET]%D1_Change%% vs. Tibetans</French>
-		<German>[ICON_BULLET]%D1_Change%% vs. Tibetans</German>
-		<Italian>[ICON_BULLET]%D1_Change%% vs. Tibetans</Italian>
-		<Spanish>[ICON_BULLET]%D1_Change%% vs. Tibetans</Spanish>
+		<English>[ICON_BULLET]%D1_Change%% vs. Independents</English>
+		<French>[ICON_BULLET]%D1_Change%% vs. Independents</French>
+		<German>[ICON_BULLET]%D1_Change%% vs. Independents</German>
+		<Italian>[ICON_BULLET]%D1_Change%% vs. Independents</Italian>
+		<Spanish>[ICON_BULLET]%D1_Change%% vs. Independents</Spanish>
 	</TEXT>
 	<!-- Great Leader pedia (build 30, Tigran): it kept the stock Great Prophet texts -->
 	<TEXT>
