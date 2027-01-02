@@ -49,7 +49,7 @@ NOUMEA = (92, 21)
 BORA_BORA = (134, 26)
 PAPEETE = (139, 27) # build 36: Tahiti, British at the start, French after the break
 ESPIRITU_SANTO = (92, 28) # build 34: British at the start, French after the break
-PONDICHERRY = (8, 51) # build 37: French India, British at the start like Papeete, French after the break (not one of India's cities)
+PONDICHERRY = (8, 52) # build 37 (8,52 since the build 37 patches): French India, British at the start like Papeete, French after the break (not one of India's cities)
 WALLIS = (108, 30) # build 34: empty island; a French Fort with a Garrison appears there at the break
 TRINCOMALEE = (11, 49)
 # build 34 (Tigran, 26 Dec 2026, "in what if scenario of Japan not surrendering"): Free French reinforcements, by turn.

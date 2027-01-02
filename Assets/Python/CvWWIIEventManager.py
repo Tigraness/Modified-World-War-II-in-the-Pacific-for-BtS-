@@ -1019,7 +1019,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(2) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
@@ -1030,7 +1030,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(2) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(2) # Kanpur
@@ -1041,7 +1041,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(1) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(1) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(1) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
@@ -1052,7 +1052,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(1) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(1) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(1) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(1) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
@@ -1063,7 +1063,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(2) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
@@ -1074,7 +1074,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(2) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(2) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(2) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(2) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(2) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(2) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(2) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
@@ -1085,7 +1085,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(1) # Delhi
 			gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(1) # Indore
 			gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(1) # Bombay
-			gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(1) # Bangalore
+			gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(1) # Bangalore
 			gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(1) # Madras
 			gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(1) # Visakhapatnam
 			gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(1) # Kanpur
@@ -1228,7 +1228,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		pIndia = gc.getPlayer(iIndia)
 		if pIndia.isHuman():
 			return
-		lCities = [(6,70), (3,59), (6,53), (6,64), (9,55), (11,67), (12,60), (21,67), (22,53), (23,68)] # Delhi first
+		lCities = [(6,70), (3,59), (6,54), (6,64), (9,55), (11,67), (12,60), (21,67), (22,53), (23,68)] # Delhi first
 		lIndianInfantry = []
 		for szType in ("UNIT_COLONIAL_INFANTRY", "UNIT_COLONIAL_INFANTRY_2", "UNIT_COLONIAL_INFANTRY_3", "UNIT_INDIAN_FAST_WORKER"): # Fast Workers: build 36
 			iType = gc.getInfoTypeForString(szType)

@@ -7659,7 +7659,7 @@ WW2_LEDO_ALLIED_PLOTS = ((23,68), (21,67), (17,63))
 # Mandalay, else Myitkyina
 WW2_LEDO_JAPAN_PLOTS = ((27,63), (27,66))
 # the cities of Quit India: Delhi, Indore, Bombay, Bangalore, Madras, Visakhapatnam, Kanpur, Calcutta, Imphal
-WW2_LEDO_INDIA = ((6,70), (6,64), (3,59), (6,53), (9,55), (12,60), (11,67), (17,63), (21,67))
+WW2_LEDO_INDIA = ((6,70), (6,64), (3,59), (6,54), (9,55), (12,60), (11,67), (17,63), (21,67))
 # the landmass of Tokyo: Tokyo, Osaka, Hiroshima, Nagasaki, Sendai, Niigata, Hakodate, Sapporo, Kushiro
 WW2_LEDO_HOME_ISLANDS = ((66,78), (63,76), (59,77), (57,75), (68,82), (66,81), (67,86), (68,88), (71,87))
 
@@ -8193,7 +8193,7 @@ def applyQuitIndia(argsList):
 	gc.getMap().plot(6,70).getPlotCity().changeExtraHappiness(-16) # Delhi
 	gc.getMap().plot(6,64).getPlotCity().changeExtraHappiness(-15) # Indore
 	gc.getMap().plot(3,59).getPlotCity().changeExtraHappiness(-15) # Bombay
-	gc.getMap().plot(6,53).getPlotCity().changeExtraHappiness(-15) # Bangalore
+	gc.getMap().plot(6,54).getPlotCity().changeExtraHappiness(-15) # Bangalore
 	gc.getMap().plot(9,55).getPlotCity().changeExtraHappiness(-15) # Madras
 	gc.getMap().plot(12,60).getPlotCity().changeExtraHappiness(-15) # Visakhapatnam
 	gc.getMap().plot(11,67).getPlotCity().changeExtraHappiness(-15) # Kanpur
