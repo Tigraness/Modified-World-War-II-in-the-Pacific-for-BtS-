@@ -15,7 +15,7 @@
 | `WW2CityClaims.py` | Forts and radar stations follow a city handed over by Python |
 | `WW2Map1946.py` | The borders of 1946 after an Allied victory: owner tables, city swaps, troops going home, occupation of Japan |
 | `UnitNames.py`, `CivSpecificNameUtils.py` | Historical names |
-| `Screens/CvMainInterface.py`, `Screens/CvTechChooser.py`, `WW2TechIcons.py`, `WW2ScoreBar.py` | Screens. A changed stock screen must stay in `Screens/`: the game looks there first, so a copy in `Assets/Python` itself is never loaded |
+| `Screens/CvMainInterface.py`, `Screens/CvTechChooser.py`, `Screens/CvCorporationScreen.py`, `WW2TechIcons.py`, `WW2ScoreBar.py` | Screens. A changed stock screen must stay in `Screens/`: the game looks there first, so a copy in `Assets/Python` itself is never loaded |
 
 ## DLL (`CvGameCoreDLL`, search for "WW2")
 | File | What it does |

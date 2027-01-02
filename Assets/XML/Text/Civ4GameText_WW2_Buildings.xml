@@ -50,7 +50,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CORPORATION_ALL_PEDIA</Tag>
-		<English>[TAB]In this scenario, the default corporations have been changed to reflect contemporary industries of Allied and Axis nations. The corporations represented are:[NEWLINE][NEWLINE][COLOR_BUILDING_TEXT]General Mills[COLOR_REVERT] (increases food output with wheat, corn, rice)[NEWLINE][COLOR_BUILDING_TEXT]Vickers-Armstrongs[COLOR_REVERT] (increases production with iron, coal)[NEWLINE][COLOR_BUILDING_TEXT]Kawasaki[COLOR_REVERT] (increases science and gold output with coal)[NEWLINE][COLOR_BUILDING_TEXT]Ford Motor Company[COLOR_REVERT] (generates rubber; increases production, gold with iron, coal, aluminum, oil)[NEWLINE][COLOR_BUILDING_TEXT]Mitsubishi[COLOR_REVERT] (increases production, gold with iron, rubber and oil)[NEWLINE][COLOR_BUILDING_TEXT]De Havilland[COLOR_REVERT] (increases production, science with copper and aluminum)[NEWLINE][COLOR_BUILDING_TEXT]Minsheng Co.[COLOR_REVERT] (increases production, culture with copper, coal, iron)[NEWLINE][COLOR_BUILDING_TEXT]Banque de l'Indochine[COLOR_REVERT] (increases gold, commerce with gold, rice and rubber)[PARAGRAPH:2][TAB]A Detention Camp counts as one more resource for every corporation present in its city, on either side of the war: more output, and more upkeep. Big business always finds a way to profit from misery.</English>
+		<English>[TAB]In this scenario, the default corporations have been changed to reflect contemporary industries of Allied and Axis nations. The corporations represented are, with the year in which the real company was founded, oldest first:[NEWLINE][NEWLINE][COLOR_BUILDING_TEXT]Vickers-Armstrongs[COLOR_REVERT] (1828; increases production with iron, coal)[NEWLINE][COLOR_BUILDING_TEXT]General Mills[COLOR_REVERT] (1866; increases food output with wheat, corn, rice)[NEWLINE][COLOR_BUILDING_TEXT]Mitsubishi[COLOR_REVERT] (1870; increases production, gold with iron, rubber and oil)[NEWLINE][COLOR_BUILDING_TEXT]Banque de l'Indochine[COLOR_REVERT] (1875; increases gold, commerce with gold, rice and rubber)[NEWLINE][COLOR_BUILDING_TEXT]Kawasaki[COLOR_REVERT] (1878; increases science and gold output with coal)[NEWLINE][COLOR_BUILDING_TEXT]Ford Motor Company[COLOR_REVERT] (1903; generates rubber; increases production, gold with iron, coal, aluminum, oil)[NEWLINE][COLOR_BUILDING_TEXT]De Havilland[COLOR_REVERT] (1920; increases production, science with copper and aluminum)[NEWLINE][COLOR_BUILDING_TEXT]Minsheng Co.[COLOR_REVERT] (1925; increases production, culture with copper, coal, iron)[PARAGRAPH:2][TAB]A Detention Camp counts as one more resource for every corporation present in its city, on either side of the war: more output, and more upkeep. Big business always finds a way to profit from misery.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CORPORATION_SCREEN_HQ</Tag>
+		<English>Headquarters:</English>
+		<French>Headquarters:</French>
+		<German>Headquarters:</German>
+		<Italian>Headquarters:</Italian>
+		<Spanish>Headquarters:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_BANQUE_INDOCHINE_PEDIA</Tag>
