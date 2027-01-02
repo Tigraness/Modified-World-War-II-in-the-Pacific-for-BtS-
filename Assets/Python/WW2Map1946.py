@@ -872,7 +872,8 @@ def chinas1946():
 				lJingbei.append(szCity)
 	szKoreans = koreanVolunteers()
 	CvUtil.pyPrint("WW2 turn %d: civil war start: %s; Jingbei garrisons in %d cities (%s); %s" % (iTurn, ", ".join(lSpecial), len(lJingbei), ", ".join(lJingbei), szKoreans))
-	WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_CIVIL_WAR_START", (len(lJingbei), )), "AS2D_POSITIVE_DINK")
+	if len(lJingbei) > 0:
+		WW2Surrender.tellAll(localText.getText("TXT_KEY_WW2_CIVIL_WAR_START", (len(lJingbei), )), "AS2D_POSITIVE_DINK")
 
 def expelNeutrals():
 	'''Build 37 (Tigran, 2 Jan 2027: "Expel neutral forces out of China right after 1946 map is drawn even with open borders. Later

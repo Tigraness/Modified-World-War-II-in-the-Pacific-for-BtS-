@@ -83,8 +83,13 @@ def ww2AfterVJ():
 	'The war with Japan is over (WW2Surrender.hasSurrendered, read here without importing it)'
 	return gc.getGame().getScriptData().find("<WW2_JAPAN_SURRENDERED=") != -1
 
+lGarrisonClasses = None # filled once
+
 def ww2IsGarrison(pUnit):
-	return pUnit.getUnitClassType() in [gc.getInfoTypeForString(sz) for sz in GARRISON_CLASSES]
+	global lGarrisonClasses
+	if lGarrisonClasses is None:
+		lGarrisonClasses = [gc.getInfoTypeForString(sz) for sz in GARRISON_CLASSES]
+	return pUnit.getUnitClassType() in lGarrisonClasses
 
 def ww2IsGuard(pUnit):
 	'A land unit that can hold a city: infantry of any kind, or a Garrison'
