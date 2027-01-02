@@ -104,6 +104,18 @@ build 37 saves made before still load (map changes need a new game).
 - Untested in the game. First checks: a band appears a turn or two after V-J Day with a game that goes on (set WW2_VIET_MINH_CHANCE 100 to
   see one at once), its name and the message, that it cannot walk into an empty French city, "Viet Minh band" lines in PythonDbg.log.
 
+## V-J China setup for a human Mao (2 Jan, 18:05-18:40 UTC, thread "Build 37 patches: V-J China setup for a human Mao")
+His "Yes to all" (18:03Z) to the five proposals, and "Capturing enemy units will become generic ability to any Chinese Infantry".
+- Chinese Infantry '41 and '43 absorb like the '45 (CvUnit.cpp doWW2AbsorbDefeated, three unit types; Help text on all three).
+  Also in the war with Japan. DLL sha1 0319ced4c4c031e368ce961b4ce22122e694ac4f, 5718016 bytes (cloud, 0 errors, 0 warnings).
+- KMT demobilization: a fifth group, planes (DOMAIN_AIR, not isSuicide), half disbanded (WW2Surrender.kmtDemobilizes, text %d5).
+- chinas1946 (WW2Map1946.py), once, person or computer Mao: a Flak in each Mao city; Yantai gets Fortifications if it has none
+  (Japan's map Yantai has none; trade handovers keep walls anyway) and its Jingbei garrison gets MAX_FORTIFY_TURNS; Yantai's 21
+  tiles: Mao's culture = 2 x largest other + 20 (tiles nearer another city skipped); Forts held by Mao on hills 36,80 (Yenan,
+  toward Sian) and 47,78 (Yantai, rail from SW), replacing mines; skipped if the city isn't Mao's or a foreign unit stands there.
+  One log line "civil war start for Mao" (in try/except). Forts start empty.
+- Tested: a mock of the game API for the Yantai, culture and fort steps. Not played.
+
 ## Midway (his words, 2 Jan 12:30-12:32Z)
 - "Japan captured Midway in new game I am running now, great job!" (first Build 37 game)
 - Target relaxed: "lets relax 40% to \"sometimes\"... we dont have to be literal about it, just not \"never\"". Do not push
