@@ -980,6 +980,7 @@ public:
 	void invalidateCommerceRankCache(CommerceTypes eCommerce = NO_COMMERCE);
 
 	PlayerTypes pickConqueredCityOwner(const CvCity& kCity) const;
+	PlayerTypes getWW2VassalClaim(const CvCity& kCity) const; // build 37 patches: Japan hands her vassals' cities back
 	bool canHaveTradeRoutesWith(PlayerTypes ePlayer) const;
 
 	void forcePeace(PlayerTypes ePlayer);    // exposed to Python

@@ -81,4 +81,12 @@
 		<Italian>the Fort at %d1,%d2</Italian>
 		<Spanish>the Fort at %d1,%d2</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_CITY_TO_VASSAL</Tag>
+		<English>%s1 goes to %s2: Japan hands her vassals their cities back.</English>
+		<French>%s1 goes to %s2: Japan hands her vassals their cities back.</French>
+		<German>%s1 goes to %s2: Japan hands her vassals their cities back.</German>
+		<Italian>%s1 goes to %s2: Japan hands her vassals their cities back.</Italian>
+		<Spanish>%s1 goes to %s2: Japan hands her vassals their cities back.</Spanish>
+	</TEXT>
 </Civ4GameText>

@@ -11773,6 +11773,14 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					pNewCity = NULL;
 					// WW2 build 19: the empty Forts and Radar Stations around the city go to the conqueror
 					doWW2CityCaptureClaims(pNewPlot, eNewOwner, eOldCityOwner);
+					// build 37 patches: a city Japan took went to her vassal (CvPlayer::getWW2VassalClaim); Japan is told
+					if (eNewOwner != getOwnerINLINE() && pNewPlot->getPlotCity() != NULL)
+					{
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_WW2_CITY_TO_VASSAL", pNewPlot->getPlotCity()->getNameKey(), GET_PLAYER(eNewOwner).getCivilizationShortDescriptionKey()), "AS2D_CITYCAPTURE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+						CvString szWW2Line;
+						szWW2Line.Format("turn %d city at %d,%d taken by player %d goes to its vassal %d (vassal claim)\n", GC.getGameINLINE().getGameTurn(), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), (int)getOwnerINLINE(), (int)eNewOwner);
+						gDLL->logMsg("WW2_Captures.log", szWW2Line);
+					}
 				}
 			}
 		}

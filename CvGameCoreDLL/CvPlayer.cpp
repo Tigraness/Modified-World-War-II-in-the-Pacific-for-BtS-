@@ -21298,8 +21298,59 @@ bool CvPlayer::isVotingMember(VoteSourceTypes eVoteSource) const
 	return (getVotes(NO_VOTE, eVoteSource) > 0);
 }
 
+// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027: "Japan always hands this city and recuptured starting cities
+// of her vassals back to them immidiately"): a city Japan conquers goes at once to the vassal of Japan that held it at the start of
+// the game (its original owner: Siam or Vichy France, while alive and still Japan's vassal), and Kengtung (30,64) goes to Siam, whose
+// Phayap Army took it in May 1942. The vassal acquires it as a conquest, so the stock recapture rules (no lost population when its
+// culture leads) apply. Japan's troops stay in the city as guests. Called once per city captured, no loop.
+PlayerTypes CvPlayer::getWW2VassalClaim(const CvCity& kCity) const
+{
+	static CivilizationTypes eJapan = NO_CIVILIZATION;
+	static CivilizationTypes eSiam = NO_CIVILIZATION;
+	static bool bLooked = false;
+	if (!bLooked)
+	{
+		eJapan = (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_JAPAN", true);
+		eSiam = (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_KHMER", true);
+		bLooked = true;
+	}
+	if (eJapan == NO_CIVILIZATION || getCivilizationType() != eJapan)
+	{
+		return NO_PLAYER;
+	}
+	PlayerTypes eClaim = kCity.getOriginalOwner();
+	if (kCity.getX_INLINE() == 30 && kCity.getY_INLINE() == 64 && eSiam != NO_CIVILIZATION)
+	{
+		eClaim = NO_PLAYER;
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getCivilizationType() == eSiam)
+			{
+				eClaim = (PlayerTypes)iI;
+				break;
+			}
+		}
+	}
+	if (eClaim == NO_PLAYER || eClaim == getID() || eClaim >= MAX_CIV_PLAYERS)
+	{
+		return NO_PLAYER;
+	}
+	CvPlayer& kClaim = GET_PLAYER(eClaim);
+	if (!kClaim.isAlive() || kClaim.getTeam() == getTeam() || !GET_TEAM(kClaim.getTeam()).isVassal(getTeam()))
+	{
+		return NO_PLAYER;
+	}
+	return eClaim;
+}
+
 PlayerTypes CvPlayer::pickConqueredCityOwner(const CvCity& kCity) const
 {
+	PlayerTypes eWW2Claim = getWW2VassalClaim(kCity); // build 37 patches
+	if (eWW2Claim != NO_PLAYER)
+	{
+		return eWW2Claim;
+	}
+
 	PlayerTypes eBestPlayer = kCity.getLiberationPlayer(true);
 
 	if (NO_PLAYER != eBestPlayer)
