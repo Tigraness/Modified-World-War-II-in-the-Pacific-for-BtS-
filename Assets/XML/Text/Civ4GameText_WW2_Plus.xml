@@ -3717,11 +3717,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_INTERVENTION_BUILDING_MSG</Tag>
-		<English>Resistance in %s1 is over. Interventionism gives the city a free %s2.</English>
-		<French>Resistance in %s1 is over. Interventionism gives the city a free %s2.</French>
-		<German>Resistance in %s1 is over. Interventionism gives the city a free %s2.</German>
-		<Italian>Resistance in %s1 is over. Interventionism gives the city a free %s2.</Italian>
-		<Spanish>Resistance in %s1 is over. Interventionism gives the city a free %s2.</Spanish>
+		<English>%s2 was requisitioned for war effort under Intervention policies.</English>
+		<French>%s2 was requisitioned for war effort under Intervention policies.</French>
+		<German>%s2 was requisitioned for war effort under Intervention policies.</German>
+		<Italian>%s2 was requisitioned for war effort under Intervention policies.</Italian>
+		<Spanish>%s2 was requisitioned for war effort under Intervention policies.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_INTERVENTION_BUILDING_CHOOSE</Tag>
