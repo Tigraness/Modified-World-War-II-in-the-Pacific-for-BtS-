@@ -3261,6 +3261,28 @@ void CvTeamAI::AI_doWar()
 		return;
 	}
 
+	// WWII in the Pacific+ (Tigranes, build 37 patches): after V-J Day a war plan against a nation this team cannot declare war on
+	// is dropped. In the build 37 civil war autorun the USSR, at peace with everyone from T123, kept planning a war on Nationalist
+	// China: the area stayed offensive with PEKING as its target, the Soviet stack in Pyongyang grew to 140 units from T134 to T210
+	// and never moved, since it could not march into land it may not declare war on, and the crowding cost 262 gold a turn. A plan
+	// comes back only when a war can be declared again (the choices below ask canDeclareWar). Before V-J Day nothing changes. Cost:
+	// one look per team a turn; it only clears plans, so it cannot loop.
+	if (isWW2JapanDefeated())
+	{
+		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			WarPlanTypes eWW2Plan = AI_getWarPlan((TeamTypes)iI);
+			if (iI != getID() && !isAtWar((TeamTypes)iI) && eWW2Plan != NO_WARPLAN && eWW2Plan != WARPLAN_ATTACKED_RECENT && eWW2Plan != WARPLAN_ATTACKED
+				&& !canDeclareWar((TeamTypes)iI))
+			{
+				AI_setWarPlan((TeamTypes)iI, NO_WARPLAN);
+				CvString szWW2Line;
+				szWW2Line.Format("turn %d: team %d drops its war plan %d against team %d: it cannot declare war on it\n", GC.getGameINLINE().getGameTurn(), (int)getID(), (int)eWW2Plan, iI);
+				gDLL->logMsg("WW2_Diplomacy.log", szWW2Line);
+			}
+		}
+	}
+
 	for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
 	{
 		if (GET_TEAM((TeamTypes)iI).isAlive())
