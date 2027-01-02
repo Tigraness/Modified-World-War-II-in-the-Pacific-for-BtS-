@@ -1,6 +1,6 @@
 # Map reference: Pacific War+ scenario
 
-Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit bc577155 (2027-01-02).
+Generated from `PrivateMaps/Pacific War+.CivBeyondSwordWBSave` as of commit f49fdb99 (2027-01-02).
 This is the only scenario map in the repo on this branch. Check this file first when discussing map positions,
 and regenerate or edit it whenever the map changes (see "Keeping this file current" at the end).
 
@@ -379,7 +379,7 @@ Capitalized names are victory objectives as named in the map. Pop is starting po
 | Onslow | 45,22 | 1 |
 | Papeete | 139,27 | 2 |
 | Perth | 45,11 | 7 |
-| Pondicherry | 8,51 | 2 |
+| Pondicherry | 8,51 | 4 |
 | Port Blair | 22,53 | 1 |
 | PORT MORESBY | 74,33 | 4 |
 | Prince Rupert | 151,103 | 2 |
