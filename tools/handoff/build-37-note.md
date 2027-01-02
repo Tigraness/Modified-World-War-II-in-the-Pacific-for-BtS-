@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 82a634c2459d61e2e059e5ba4f11f22fd57999ee, 5705728 bytes, compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 3062388eb958800ab588dac4e2f9e38b671c8c76, 5705728 bytes, compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -40,6 +40,19 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
 - Midway: Japan brings 3 troops (was 2) and America's threatened-city airlift leaves Midway alone until T40.
   Expected Japan 25-45%; tune WW2_AI_MIDWAY_JAPAN_TROOPS / WW2_AI_MIDWAY_THREAT_AIRLIFTS.
 - Intervention message: "<building> was requisitioned for war effort under Intervention policies."
+
+## Added after the first push (2 Jan, 11:00-11:40 UTC)
+- Gurkhas (Tigran: "grant only 6 with listed names ... Indian Infantry 45 units with new red Kukri promotion which includes
+  20% withdrawal chance. Pedia tells their contribution under Kukri promotion"): 1/7th and 2/5th T23, 3/2nd T28 (Chindits),
+  3/9th T62, 3/6th T67, 4/8th T86, at Delhi on existing UK_LAND drops; PROMOTION_KUKRI (+20% withdrawal, +25% jungle/hills,
+  red button); at independence 5th/8th/9th go to India, 2nd/6th/7th stay (1947 split). Kukri Pedia via setPromotionHelp.
+- His answers: Drill I for all ships incl. Merchant Ships (kept); absorbed units become China's own (kept); Ulan Bator keeps
+  its School; computer guns may walk alone while no enemy within 4 tiles (WW2_AI_GUN_SAFE_RANGE 4).
+
+## NEXT THREAD: waiting request (his words, 2 Jan 11:29Z)
+- "show decimal value for hammers, Leoreth found the way to display it": the trade route hover shows State Capitalism's
+  25% trade hammers as a whole number (Kalgan screenshot); show it with decimals like trade commerce (1.40). Look up how
+  Leoreth's Dawn of Civilization displays fractional production, mind the DLL cost. Not started.
 
 ## Open questions for Tigran (asked in the build 37 report)
 - Armored Truck cap: XML already had 6 (iMaxPlayerInstances); where was the 3?
