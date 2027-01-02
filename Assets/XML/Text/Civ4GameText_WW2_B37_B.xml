@@ -17,4 +17,12 @@
 		<Italian>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</Italian>
 		<Spanish>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HEROIC_EPIC_STRATEGY_B37</Tag>
+		<English>Speeds up military units in its city by half and gives them the Morale promotion (+1 move); build it where you train most of your army. It needs 5 Military Academies in your nation and Barracks in the city, and goes twice as fast with Wine.</English>
+		<French>Speeds up military units in its city by half and gives them the Morale promotion (+1 move); build it where you train most of your army. It needs 5 Military Academies in your nation and Barracks in the city, and goes twice as fast with Wine.</French>
+		<German>Speeds up military units in its city by half and gives them the Morale promotion (+1 move); build it where you train most of your army. It needs 5 Military Academies in your nation and Barracks in the city, and goes twice as fast with Wine.</German>
+		<Italian>Speeds up military units in its city by half and gives them the Morale promotion (+1 move); build it where you train most of your army. It needs 5 Military Academies in your nation and Barracks in the city, and goes twice as fast with Wine.</Italian>
+		<Spanish>Speeds up military units in its city by half and gives them the Morale promotion (+1 move); build it where you train most of your army. It needs 5 Military Academies in your nation and Barracks in the city, and goes twice as fast with Wine.</Spanish>
+	</TEXT>
 </Civ4GameText>
