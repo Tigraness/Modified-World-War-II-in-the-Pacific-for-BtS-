@@ -7656,6 +7656,7 @@ BeginPlot
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_COURTHOUSE
 		ReligionType=RELIGION_TAOISM
+		CorporationType=CORPORATION_8
 		Player2Culture=300
 		Player6Culture=200
 		Player9Culture=200
