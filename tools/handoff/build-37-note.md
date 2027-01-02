@@ -162,6 +162,9 @@ His ask (19:14Z) is in the features list entry "The diplomacy of 1946". DLL sha1
   (Combat I-III, Ace, 10 XP) at Hiroshima for either choice. Untested in game.
 - Later: USS Marblehead + 58th DD Division moved from 48,45 into Balikpapan with Houston. Banque de l'Indochine also competes
   with Vickers-Armstrongs (CvGame::isCompetingCorporation, DLL rebuilt). No city starts with both.
+- Traded food (Tigran's override): CvPlayer::updateWW2FoodTrade, on changeBonusExport and player doTurn; CvCity
+  m_iWW2FoodTradeUnhealth saved (city flag 6), in badHealth and setBadHealthHelp (TXT_KEY_WW2_HEALTH_FROM_TRADED_FOOD).
+  AI trade valuation not taught yet. Untested in game.
 
 ## Open questions for Tigran
 - The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
