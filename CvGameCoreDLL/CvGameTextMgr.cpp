@@ -12396,6 +12396,38 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 	szBuffer.append(NEWLINE);
 }
 
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "show decimal value for hammers, Leoreth found the way to display it"):
+// State Capitalism's hammers from trade routes in hundredths, as BUG's Fractional Trade Routes (used by Leoreth's Dawn of Civilization)
+// shows commerce. The rule itself is unchanged: CvCity::updateTradeRoutes adds the whole route profits and keeps only whole hammers
+// (getTradeYield), so this is the exact value before the game drops the fraction. Hover text only: a loop over the city's routes.
+static int ww2TradeHammersTimes100(const CvCity* pCity, const CvCity* pOnlyRoute)
+{
+	if (pCity == NULL || pCity->getOwnerINLINE() == NO_PLAYER)
+	{
+		return 0;
+	}
+	int iPercent = GET_PLAYER(pCity->getOwnerINLINE()).getTradeYieldModifier(YIELD_PRODUCTION);
+	if (iPercent <= 0)
+	{
+		return 0;
+	}
+	int iProfit = 0;
+	for (int iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	{
+		CvCity* pTradeCity = pCity->getTradeCity(iI);
+		if (pTradeCity != NULL && (pOnlyRoute == NULL || pTradeCity == pOnlyRoute))
+		{
+			iProfit += pCity->calculateTradeProfit(pTradeCity);
+		}
+	}
+	return iProfit * iPercent;
+}
+
+static CvWString ww2Hundredths(int iTimes100)
+{
+	return CvWString::format(L"%d.%02d", iTimes100 / 100, iTimes100 % 100);
+}
+
 void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldTypes eYieldType)
 {
 	FAssertMsg(NO_PLAYER != city.getOwnerINLINE(), "City must have an owner");
@@ -12420,6 +12452,12 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 	if (eYieldType != YIELD_COMMERCE && city.getTradeYield(eYieldType) > 0)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_TRADE_YIELD", city.getTradeYield(eYieldType), info.getChar()));
+		// build 37 patches: the exact hammers with two decimals when the game dropped a fraction
+		int iWW2Exact = (eYieldType == YIELD_PRODUCTION) ? ww2TradeHammersTimes100(&city, NULL) : 0;
+		if (iWW2Exact % 100 != 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_WW2_HELP_TRADE_YIELD_EXACT", ww2Hundredths(iWW2Exact).GetCString(), info.getChar()));
+		}
 		szBuffer.append(NEWLINE);
 	}
 
@@ -14018,11 +14056,21 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_TOTAL", iProfit));
 
 			// WWII in the Pacific+ (Tigranes, build 37): State Capitalism turns part of the route's commerce into hammers too
+			// build 37 patches: the hammers with two decimals, for this route and for all the city's routes, and the whole hammers it gets
 			int iWW2TradeHammerPercent = GET_PLAYER(pCity->getOwnerINLINE()).getTradeYieldModifier(YIELD_PRODUCTION);
 			if (iWW2TradeHammerPercent > 0)
 			{
+				int iWW2Route = ww2TradeHammersTimes100(pCity, pOtherCity);
+				int iWW2All = ww2TradeHammersTimes100(pCity, NULL);
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS", iWW2TradeHammerPercent, pCity->getTradeYield(YIELD_PRODUCTION)));
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS", iWW2TradeHammerPercent));
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_VALUE", ww2Hundredths(iWW2Route).GetCString(), ww2Hundredths(iWW2All).GetCString()));
+				if (iWW2All % 100 != 0)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_WHOLE", pCity->getTradeYield(YIELD_PRODUCTION)));
+				}
 			}
 		}
 	}

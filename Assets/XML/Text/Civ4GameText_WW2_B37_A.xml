@@ -34,12 +34,36 @@
 		<Spanish>[ICON_BULLET]Of this, +%d1%F2 from trade routes (State Capitalism)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WW2_HELP_TRADE_YIELD_EXACT</Tag>
+		<English> (%s1%F2 before the fraction is dropped)</English>
+		<French> (%s1%F2 before the fraction is dropped)</French>
+		<German> (%s1%F2 before the fraction is dropped)</German>
+		<Italian> (%s1%F2 before the fraction is dropped)</Italian>
+		<Spanish> (%s1%F2 before the fraction is dropped)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WW2_TRADE_ROUTE_HAMMERS</Tag>
-		<English>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</English>
-		<French>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</French>
-		<German>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</German>
-		<Italian>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</Italian>
-		<Spanish>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION] (this city: +%d2[ICON_PRODUCTION] from all its routes)</Spanish>
+		<English>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION]</English>
+		<French>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION]</French>
+		<German>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION]</German>
+		<Italian>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION]</Italian>
+		<Spanish>State Capitalism: %d1%% of trade route commerce also comes as [ICON_PRODUCTION]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_VALUE</Tag>
+		<English>%s1[ICON_PRODUCTION] from this route, %s2[ICON_PRODUCTION] from all this city's routes</English>
+		<French>%s1[ICON_PRODUCTION] from this route, %s2[ICON_PRODUCTION] from all this city's routes</French>
+		<German>%s1[ICON_PRODUCTION] from this route, %s2[ICON_PRODUCTION] from all this city's routes</German>
+		<Italian>%s1[ICON_PRODUCTION] from this route, %s2[ICON_PRODUCTION] from all this city's routes</Italian>
+		<Spanish>%s1[ICON_PRODUCTION] from this route, %s2[ICON_PRODUCTION] from all this city's routes</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_TRADE_ROUTE_HAMMERS_WHOLE</Tag>
+		<English>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</English>
+		<French>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</French>
+		<German>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</German>
+		<Italian>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</Italian>
+		<Spanish>The city gets whole [ICON_PRODUCTION] only: +%d1[ICON_PRODUCTION] a turn</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_CAPITALISM_PEDIA</Tag>
