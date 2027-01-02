@@ -52,7 +52,7 @@ g_tCivilShown = None # what the civil war bar shows now: (Communist cities, Nati
 # No hover text and no click. Cost: two city counts when the bar is redrawn.
 CIVIL_BAR_NAME = "ChineseCivilWarBar"
 CIVIL_TEXT_NAMES = ("ChineseCivilWarBarCpp", "ChineseCivilWarBarKmt") # no digits, as above
-CIVIL_LABEL_KEYS = ("TXT_KEY_WW2_BAR_CPP", "TXT_KEY_WW2_BAR_KMT")
+CIVIL_LABEL_KEYS = ("TXT_KEY_WW2_BAR_CCP", "TXT_KEY_WW2_BAR_KMT")
 CIVIL_PLAYERS = (7, 3) # Communist China (Mao) on the left, Nationalist China (Chiang) on the right
 
 # The Western Allies: one line with their power added up, and the three of them indented under it (Tigran, 1 Jan 2027: "I want
