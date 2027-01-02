@@ -2112,6 +2112,22 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 		}
 	}
 
+	// build 37 patches (Tigran, 2 Jan 2027, "Fix it"): a computer US task force that already has ships and no fighter on its carriers
+	// takes MIDWAY as its target (by Midway first or by the scores) only when a land-based fighter covers MIDWAY, or, while it forms,
+	// when it has a carrier and a land-based fighter can fly to the staging port to board it. In the first build 37 game (T51-T71) such
+	// a force chose MIDWAY, waited for air cover, dropped the target every 5 turns and chose MIDWAY again. Without a target in reach of
+	// its fighters it takes another one or, after 5 turns with none, disbands as before. One count of its members per call.
+	bool bMidwayCoverRule = false;
+	bool bOwnCarrier = false;
+	int iMidwayPlot = ww2DefinePlot("WW2_AI_KIDO_BUTAI_MIDWAY");
+	if (!bNeedPool && !kTF.aiMembers.empty() && iMidwayPlot >= 0 && kPlayer.AI_isWW2America() && !kPlayer.isHuman())
+	{
+		WW2TaskForceCount kOwn;
+		ww2CountTaskForce(kPlayer, kTF, NULL, kOwn);
+		bMidwayCoverRule = (kOwn.iFighters <= 0);
+		bOwnCarrier = (kOwn.aiClass[WW2SHIP_CARRIER] > 0);
+	}
+
 	// own staging ports: coastal cities on a real sea, not threatened
 	std::vector<CvCity*> apPorts;
 	int iLoop;
@@ -2405,6 +2421,15 @@ static bool ww2ChooseTarget(CvPlayerAI& kPlayer, int iIndex, const CvPlot* pFrom
 						&& plotDistance(apPoolCarriers[k]->getX_INLINE(), apPoolCarriers[k]->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= iRecruitRange);
 				}
 				for (size_t k = 0; k < aCover.size() && bPoolCarrier && !bCarrierCover; k++)
+				{
+					bCarrierCover = (plotDistance(aCover[k].first->getX_INLINE(), aCover[k].first->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= aCover[k].second);
+				}
+			}
+			if (bMidwayCoverRule && !bLandCover && iTargetIndex == iMidwayPlot)
+			{
+				// build 37 patches: MIDWAY needs air cover of this force's own (see bMidwayCoverRule)
+				bCarrierCover = false;
+				for (size_t k = 0; k < aCover.size() && bOwnCarrier && pFrom == NULL && !bCarrierCover; k++)
 				{
 					bCarrierCover = (plotDistance(aCover[k].first->getX_INLINE(), aCover[k].first->getY_INLINE(), pBestPort->getX_INLINE(), pBestPort->getY_INLINE()) <= aCover[k].second);
 				}
