@@ -69,6 +69,11 @@ build 37 saves made before still load (map changes need a new game).
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 
+## Midway (his words, 2 Jan 12:30-12:32Z)
+- "Japan captured Midway in new game I am running now, great job!" (first Build 37 game)
+- Target relaxed: "lets relax 40% to \"sometimes\"... we dont have to be literal about it, just not \"never\"". Do not push
+  WW2_AI_MIDWAY_JAPAN_TROOPS / WW2_AI_MIDWAY_THREAT_AIRLIFTS further.
+
 ## Open questions for Tigran
 - The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
   culture there into theirs. Keep as their own rule, or follow the new "other cultures stay" rule?
