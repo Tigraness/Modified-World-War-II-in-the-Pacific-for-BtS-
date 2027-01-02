@@ -10256,6 +10256,15 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_CITY_SPECIAL
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_QUEEN_ELIZABETH, UnitOwner=2
+		UnitName=HMS Revenge
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
 	BeginCity
 		CityOwner=2
 		CityName=Trincomalee
@@ -11172,7 +11181,7 @@ BeginPlot
 	PlotType=2
 	BeginUnit
 		UnitType=UNIT_COLONIAL_INFANTRY, UnitOwner=2
-		UnitName=3rd Indian Division
+		UnitName=Madras District Troops
 		Damage=0
 		Level=2, Experience=2
 		PromotionType=PROMOTION_COMBAT1
@@ -20164,7 +20173,6 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=3
-		UnitName=New 38th Division
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -30517,6 +30525,16 @@ BeginPlot
 		FacingDirection=5
 		UnitAIType=UNITAI_WORKER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_CRUISER, UnitOwner=2
+		UnitName=HMS Dragon
+		Damage=0
+		Level=3, Experience=4
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_DRILL2
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
 	BeginCity
 		CityOwner=2
 		CityName=SINGAPORE
@@ -30946,6 +30964,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=3
+		UnitName=5th Army
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -30959,6 +30978,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=3
+		UnitName=6th Army
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -34473,6 +34493,7 @@ BeginPlot
 	PlotType=1
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=7
+		UnitName=Eighth Route Army
 		Damage=0
 		Level=4, Experience=10
 		PromotionType=PROMOTION_GUERILLA1
@@ -34487,6 +34508,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=7
+		UnitName=115th Division (8th Route)
 		Damage=0
 		Level=4, Experience=10
 		PromotionType=PROMOTION_GUERILLA1
@@ -34501,6 +34523,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=7
+		UnitName=120th Division (8th Route)
 		Damage=0
 		Level=4, Experience=10
 		PromotionType=PROMOTION_GUERILLA1
@@ -34515,6 +34538,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=7
+		UnitName=129th Division (8th Route)
 		Damage=0
 		Level=4, Experience=10
 		PromotionType=PROMOTION_MEDIC1
@@ -34529,6 +34553,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=7
+		UnitName=New Fourth Army
 		Damage=0
 		Level=4, Experience=10
 		PromotionType=PROMOTION_COMBAT1
@@ -40033,7 +40058,7 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_CHINESE_INFANTRY, UnitOwner=3
-		UnitName=New 6th Army
+		UnitName=10th Army
 		Damage=0
 		Level=3, Experience=5
 		PromotionType=PROMOTION_COMBAT1
@@ -47369,19 +47394,6 @@ BeginPlot
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_NIPPONESE, UnitOwner=0
-		UnitName=38 Hoheishidan
-		Damage=0
-		Level=3, Experience=8
-		PromotionType=PROMOTION_COMBAT1
-		PromotionType=PROMOTION_COMBAT2
-		PromotionType=PROMOTION_COMBAT3
-		PromotionType=PROMOTION_AMPHIBIOUS
-		PromotionType=PROMOTION_WOODSMAN1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_NIPPONESE, UnitOwner=0
 		UnitName=11 Independent Mixed Brigade
 		Damage=0
 		Level=3, Experience=6
@@ -52449,6 +52461,18 @@ BeginPlot
 		Sleep
 		UnitAIType=UNITAI_COUNTER
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=19 Hoheishidan
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
 	BeginCity
 		CityOwner=0
 		CityName=Pyongyang
@@ -53534,6 +53558,18 @@ BeginPlot
 		Level=1, Experience=0
 		FacingDirection=5
 		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_NIPPONESE, UnitOwner=0
+		UnitName=20 Hoheishidan
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_COMBAT3
+		PromotionType=PROMOTION_WOODSMAN1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginCity
 		CityOwner=0
@@ -57116,7 +57152,7 @@ BeginPlot
 	BeginUnit
 		UnitType=UNIT_LIGHT_CARRIER, UnitOwner=0
 		UnitName=IJN Shoho
-		Damage=0
+		Damage=70
 		Level=3, Experience=5
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_DRILL2
