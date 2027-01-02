@@ -4137,6 +4137,25 @@ void CvGame::endWW2CivilWar(PlayerTypes eVictor)
 // setActivePlayer(eNewHuman, false), which only redraws the map (the network ids are swapped here instead). (The first
 // version also did the hot-seat hand-over, setActivePlayer(eNewHuman, true), in onGameStart; it was taken out after the
 // first crash, which turned out to be the STANDARD_HANDICAP read below.)
+// Build 37: one line per seat in Logs/WW2_Diplomacy.log (logging on), before and after the swap, so that a seat that still
+// waits for a connection can be read from the log. Twice per swap; a swap is a click of the person's.
+static void logWW2Seat(const char* szWhen, PlayerTypes eOld, PlayerTypes eNew)
+{
+	if (!GC.getLogging())
+	{
+		return;
+	}
+	CvInitCore& kInit = GC.getInitCore();
+	PlayerTypes aePlayers[2] = {eOld, eNew};
+	for (int iI = 0; iI < 2; iI++)
+	{
+		PlayerTypes ePlayer = aePlayers[iI];
+		TCHAR szLine[256];
+		sprintf(szLine, "Turn %d: seat swap %s, player %d: slot %d, claim %d, net id %d, ready %d, human %d, turn active %d", GC.getGameINLINE().getGameTurn(), szWhen, ePlayer, kInit.getSlotStatus(ePlayer), kInit.getSlotClaim(ePlayer), kInit.getNetID(ePlayer), kInit.getReady(ePlayer) ? 1 : 0, GET_PLAYER(ePlayer).isHuman() ? 1 : 0, GET_PLAYER(ePlayer).isTurnActive() ? 1 : 0);
+		gDLL->logMsg("WW2_Diplomacy.log", szLine);
+	}
+}
+
 bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
 {
 	PlayerTypes eOld = getActivePlayer();
@@ -4171,11 +4190,29 @@ bool CvGame::setWW2HumanSeat(PlayerTypes eNewHuman)
 	}
 	kInit.setHandicap(eNewHuman, eHumanHandicap);
 	kInit.setHandicap(eOld, eAIHandicap);
+	// Build 37 fix (Tigran, 2 Jan 2027: "Upon assuming any China as human player from autorun autosave it shows Player 0 is
+	// joining the game please wait"): the seat is the person's connection, and the game's program knows that connection by
+	// its net id, its "ready" flag and its slot claim. Only the net id used to move. In a new game every slot is ready, so
+	// that went unseen; in a loaded game (an autorun's save) only the person's own slot is ready, so the new seat got the
+	// person's net id without the ready flag, and the program waited for that connection (net id 0, "Player 0") to join.
+	// Now all of the connection moves together, and the new seat's claim is the person's (ASSIGNED, as setActivePlayer does).
+	logWW2Seat("before", eOld, eNewHuman);
 	int iOldNetID = kInit.getNetID(eOld);
 	kInit.setNetID(eOld, kInit.getNetID(eNewHuman));
 	kInit.setNetID(eNewHuman, iOldNetID);
+	bool bOldReady = kInit.getReady(eOld);
+	kInit.setReady(eOld, kInit.getReady(eNewHuman));
+	kInit.setReady(eNewHuman, bOldReady);
+	CvString szOldPythonCheck = kInit.getPythonCheck(eOld);
+	kInit.setPythonCheck(eOld, kInit.getPythonCheck(eNewHuman));
+	kInit.setPythonCheck(eNewHuman, szOldPythonCheck);
+	CvString szOldXMLCheck = kInit.getXMLCheck(eOld);
+	kInit.setXMLCheck(eOld, kInit.getXMLCheck(eNewHuman));
+	kInit.setXMLCheck(eNewHuman, szOldXMLCheck);
+	kInit.setSlotClaim(eNewHuman, SLOTCLAIM_ASSIGNED);
 	kInit.setSlotStatus(eNewHuman, SS_TAKEN);	// both call CvPlayer::updateHuman
 	kInit.setSlotStatus(eOld, SS_COMPUTER);
+	logWW2Seat("after", eOld, eNewHuman);
 	return GET_PLAYER(eNewHuman).isHuman() && !GET_PLAYER(eOld).isHuman();
 }
 
