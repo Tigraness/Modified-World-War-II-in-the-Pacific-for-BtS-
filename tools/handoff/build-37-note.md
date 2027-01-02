@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 68647a289f3e12d5d6c2b70b07b57d37f721ff8c, 5709824 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 ab82f5d2db04e8585b33a7dae1a0f6eb2ecd277a, 5709824 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -50,10 +50,10 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
   its School; computer guns may walk alone while no enemy within 4 tiles (WW2_AI_GUN_SAFE_RANGE 4).
 
 ## Build 37 patches (2 Jan, 11:40-12:10 UTC, thread "Build 37 patches: decimal hammers")
-DLL now sha1 68647a289f3e12d5d6c2b70b07b57d37f721ff8c, 5709824 bytes (cloud, 0 errors, 0 warnings). No save format change:
-build 37 saves still load (map changes need a new game).
+DLL now sha1 ab82f5d2db04e8585b33a7dae1a0f6eb2ecd277a, 5709824 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
+build 37 saves made before still load (map changes need a new game).
 - Decimal route hammers: trade route hover shows State Capitalism hammers in hundredths (this route, all routes) and the whole
-  hammers the city gets; production hover adds the exact value. Display only; the rule still drops the fraction. Leoreth's way
+  hammers the city gets; production hover adds the exact value. His pick 12:08Z "Carry fractions over": m_iWW2TradeHammerCarry. Leoreth's way
   = BUG "Fractional Trade Routes" (_MOD_FRACTRADE in DoC: route profit x100, %d.%02d).
 - ww2InheritCulture: half of the giver's culture (rounded up) goes to the receiver, giver keeps the rest, first ring +1.
 - Spices 48,76 -> 48,75 (Plantation, road; SHANGHAI radius). Fish 49,76 unused (Yantai already has Fish 47,81).
@@ -70,7 +70,6 @@ build 37 saves still load (map changes need a new game).
 ## Open questions for Tigran
 - The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
   culture there into theirs. Keep as their own rule, or follow the new "other cultures stay" rule?
-- Carry State Capitalism's hammer fractions over to the next turn (needs a saved field per city)?
 - Bar clicks: no fault found in the code; if a click does nothing, read "WW2 bar click" in PythonDbg.log.
 - Answered 2 Jan: Armored Truck cap (never mind), absorbed units, Drill I for all ships, Ulan Bator School, AI gun range 4,
   Pondicherry (half-culture rule), Spices/Fish, Phnom-Penh planes, History of WWII level.
