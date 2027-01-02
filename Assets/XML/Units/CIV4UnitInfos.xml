@@ -2895,7 +2895,7 @@
 			<Class>UNITCLASS_AT_INFANTRY</Class>
 			<Type>UNIT_AT_INFANTRY</Type>
 			<UniqueNames/>
-			<Special>NONE</Special>
+			<Special>SPECIALUNIT_GARRISON</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
 			<Domain>DOMAIN_LAND</Domain>
@@ -6836,7 +6836,7 @@
 			<Class>UNITCLASS_FLAK</Class>
 			<Type>UNIT_FLAK</Type>
 			<UniqueNames/>
-			<Special>NONE</Special>
+			<Special>SPECIALUNIT_GARRISON</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
 			<Domain>DOMAIN_LAND</Domain>

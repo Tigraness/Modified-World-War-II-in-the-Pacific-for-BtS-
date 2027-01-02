@@ -110,11 +110,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_STRATEGY</Tag>
-		<English>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</English>
-		<French>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</French>
-		<German>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</German>
-		<Italian>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</Italian>
-		<Spanish>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry.</Spanish>
+		<English>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry. Like a Garrison it can ride in a helicopter or in Nationalist China's Armored Truck.</English>
+		<French>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry. Like a Garrison it can ride in a helicopter or in Nationalist China's Armored Truck.</French>
+		<German>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry. Like a Garrison it can ride in a helicopter or in Nationalist China's Armored Truck.</German>
+		<Italian>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry. Like a Garrison it can ride in a helicopter or in Nationalist China's Armored Truck.</Italian>
+		<Spanish>Anti-aircraft guns: Flak can shoot at enemy planes that strike or bomb its own tile, once a turn. Put it in cities, Forts and ports under air attack; it is weak in a ground fight, so keep infantry with it. Needs a Foundry. Like a Garrison it can ride in a helicopter or in Nationalist China's Armored Truck.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACHINE_GUN_STRATEGY</Tag>
