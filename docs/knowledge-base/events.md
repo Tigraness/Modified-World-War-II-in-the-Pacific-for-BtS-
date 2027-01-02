@@ -15,7 +15,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Late December 1941 (turn 23)
 - **USA: Atlantic ships to the Pacific**: Three Pennsylvania-class battleships (USS New Mexico, Mississippi, Idaho) and the Yorktown-class carrier USS Yorktown (Radar) with a Wildcat, a Devastator and 2 Dauntlesses aboard; the cruiser USS Atlanta, a destroyer division, a transport and a submarine. At San Francisco: a P-40 Warhawk (49th Fighter Group) and a B-25 Mitchell (3rd Light Bombardment Group).
-- **Britain: 18th Infantry Division (if Delhi is not Japanese)**: A British Infantry '41 division lands at Delhi. Over the Hump, China receives a Garrison at Dinjan.
+- **Britain: 18th Infantry Division (if Delhi is not Japanese)**: A British Infantry '41 division lands at Delhi, with two Gurkha battalions, the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles (Indian Infantry '45 with the Kukri promotion). Over the Hump, China receives a Garrison at Dinjan.
 
 ## Events 1942: Carriers Decide
 
@@ -38,7 +38,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 ### Early March 1942 (turn 28)
 - **Britain: Cruisers HMS Caradoc, Gambia and Dorsetshire**: Three cruisers and a destroyer. China receives an Artillery at Dinjan.
 - **Britain: Australian divisions recalled**: The 6th Australian Division (ANZAC Infantry '40) lands at Trincomalee (or Delhi if Ceylon is lost) and the 7th Australian Division at Perth (or Alice Springs). China receives a Garrison at Dinjan.
-- **Britain: Orde Wingate and the Chindits**: Orde Wingate is summoned to India to organize the Chindits, a British Infantry '43 with March, Commando and Woodsman I, II and III. They form at Kanpur (or Delhi, Indore, Calcutta or Imphal, the first of them in Commonwealth hands).
+- **Britain: Orde Wingate and the Chindits**: Orde Wingate is summoned to India to organize the Chindits, a British Infantry '43 with March, Commando and Woodsman I, II and III. They form at Kanpur (or Delhi, Indore, Calcutta or Imphal, the first of them in Commonwealth hands), with the 3/2nd Gurkha Rifles (Indian Infantry '45 with the Kukri promotion).
 
 ### Late March 1942 (turn 29)
 - **Britain: The old dreadnoughts**: Five Queen Elizabeth-class battleships (HMS Revenge, Resolution, Ramillies, Royal Sovereign and Valiant) and the cruiser HMS Devonshire. China receives an Artillery at Dinjan.
@@ -101,7 +101,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Early August 1943 (turn 62)
 - **USA: USS Lexington and Princeton**: The Essex-class USS Lexington and the light carrier USS Princeton, with air groups as above.
-- **Britain: 81st West African Division (if Delhi is not Japanese)**: A British Infantry '43 division lands at Delhi. China receives a Garrison at Dinjan.
+- **Britain: 81st West African Division (if Delhi is not Japanese)**: A British Infantry '43 division lands at Delhi, with the 3/9th Gurkha Rifles (Indian Infantry '45 with the Kukri promotion). China receives a Garrison at Dinjan.
 
 ### Late August 1943 (turn 63)
 - **USA: USS Alabama**: The South Dakota-class battleship USS Alabama and the cruiser USS Birmingham.
@@ -114,7 +114,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Japan: the Monsun U-boats**: U-168, U-183 and U-188 arrive near Medan (else Singapore, else Tokyo): Submarine II if Japan has Commerce Raiding, else Submarine I.
 
 ### Late October 1943 (turn 67)
-- **Britain: 5th Indian Division (if Delhi is not Japanese)**: An Indian Infantry '43 division lands at Delhi. China receives a Garrison at Dinjan.
+- **Britain: 5th Indian Division (if Delhi is not Japanese)**: An Indian Infantry '43 division lands at Delhi, with the 3/6th Gurkha Rifles (Indian Infantry '45 with the Kukri promotion). China receives a Garrison at Dinjan.
 - **Japan: Indian National Army marches on (from now, if Japan holds Singapore, Rangoon and Calcutta)**: 2 more Indian Infantry '41 at Calcutta.
 
 ### Early December 1943 (turn 70)
@@ -153,7 +153,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 
 ### Early August 1944 (turn 86)
 - **Japan or the Allies: The Road to Myitkyina decided**: If the USA, Britain or Nationalist China holds Myitkyina, the Ledo Road links Assam to the Burma Road, and China chooses X Force (4 veteran Chinese Infantry and 2 Artillery at Kunming) or the 14th Air Force (3 P-40s at Kunming and all its city defenses restored). The USA gets a B-24 Liberator and the 45th Engineer Regiment (Seabees; US Army engineers, among the first to work on the road) at Dinjan, and Britain a veteran British Infantry and a veteran Indian Infantry there (else at Imphal, Calcutta or the capital). The 8 cities of Japan's home islands get 1 unhappy face for 10 turns. If Japan or Thailand holds it, Japan gets 2 veteran Japanese Infantry at Mandalay (else at Myitkyina), every Nationalist Chinese city falls into disorder for 3 turns and loses its defenses, and every American city and Britain's 9 cities in India get 1 unhappy face for 10 turns.
-- **Britain: East and West Africans (if Delhi is not Japanese)**: The 11th East African and 82nd West African Divisions (British Infantry '43) land at Delhi. China receives a Garrison at Dinjan.
+- **Britain: East and West Africans (if Delhi is not Japanese)**: The 11th East African and 82nd West African Divisions (British Infantry '43) land at Delhi, with the 4/8th Gurkha Rifles (Indian Infantry '45 with the Kukri promotion). China receives a Garrison at Dinjan.
 
 ### Early September 1944 (turn 88)
 - **USA: USS Ticonderoga and Hancock**: Two Essex-class carriers, each with a Hellcat, an Avenger and 2 Helldivers, a Destroyer II and a transport.
