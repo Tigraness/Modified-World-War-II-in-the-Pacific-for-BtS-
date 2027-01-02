@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, worker B (buildings and map) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WW2_FORBIDDEN_PALACE_STRATEGY_B37</Tag>
+		<English>Cannot be built: the 11 on the map mark the capitals of dominions, colonies and puppet states. It cuts distance maintenance in nearby cities like a second Palace, gives 1 happy face and 2 espionage, and changes hands with the city. It makes no Great Leader points: the Palace makes them.</English>
+		<French>Cannot be built: the 11 on the map mark the capitals of dominions, colonies and puppet states. It cuts distance maintenance in nearby cities like a second Palace, gives 1 happy face and 2 espionage, and changes hands with the city. It makes no Great Leader points: the Palace makes them.</French>
+		<German>Cannot be built: the 11 on the map mark the capitals of dominions, colonies and puppet states. It cuts distance maintenance in nearby cities like a second Palace, gives 1 happy face and 2 espionage, and changes hands with the city. It makes no Great Leader points: the Palace makes them.</German>
+		<Italian>Cannot be built: the 11 on the map mark the capitals of dominions, colonies and puppet states. It cuts distance maintenance in nearby cities like a second Palace, gives 1 happy face and 2 espionage, and changes hands with the city. It makes no Great Leader points: the Palace makes them.</Italian>
+		<Spanish>Cannot be built: the 11 on the map mark the capitals of dominions, colonies and puppet states. It cuts distance maintenance in nearby cities like a second Palace, gives 1 happy face and 2 espionage, and changes hands with the city. It makes no Great Leader points: the Palace makes them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PALACE_STRATEGY_B37</Tag>
+		<English>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</English>
+		<French>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</French>
+		<German>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</German>
+		<Italian>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</Italian>
+		<Spanish>Marks the capital and cannot be built; if the capital falls, it moves to another city by itself. It makes 2 Great Leader points a turn. A city with no trade link to the capital (and no Air Transport) is cut off: its troops soon starve and it cannot rush with gold.</Spanish>
+	</TEXT>
+</Civ4GameText>
