@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 f392366dc78c5458d87a7f444275d65a0f2b8302, 5713920 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 f8acee45ac8981cf3713bc059d5c3a1e3d368212, 5718016 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -50,7 +50,7 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
   its School; computer guns may walk alone while no enemy within 4 tiles (WW2_AI_GUN_SAFE_RANGE 4).
 
 ## Build 37 patches (2 Jan, 11:40-12:10 UTC, thread "Build 37 patches: decimal hammers")
-DLL now sha1 f392366dc78c5458d87a7f444275d65a0f2b8302, 5713920 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
+DLL now sha1 f8acee45ac8981cf3713bc059d5c3a1e3d368212, 5718016 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
 build 37 saves made before still load (map changes need a new game).
 - Decimal route hammers: trade route hover shows State Capitalism hammers in hundredths (this route, all routes) and the whole
   hammers the city gets; production hover adds the exact value. His pick 12:08Z "Carry fractions over": m_iWW2TradeHammerCarry. Leoreth's way
@@ -73,6 +73,14 @@ build 37 saves made before still load (map changes need a new game).
   (ww2ChooseTarget, bMidwayCoverRule). Cause: game 1 TF3 chose MIDWAY T51-T71 and waited for air cover.
 - One airlift a turn per human team (his words 14:54Z; WW2_HUMAN_TEAM_AIRLIFTS 1): CvTeam m_iWW2HumanAirliftTurn (team save flag 2,
   old saves load), checked in CvUnit::canAirlift for human units, set in CvUnit::airlift. AI unchanged.
+- Philippine decision (his design 15:09Z; EVENTTRIGGER_PH_DECISION, EVENT_PH_OPEN_CITY / EVENT_PH_FIGHT, CvRandomEventInterface.PY):
+  human America only, T23-24 when Japan holds Aparri and America Manila. Open city: the 8 named divisions -> 48,56 (else 48,57/58),
+  setFortifyTurns(MAX_FORTIFY_TURNS) (new CyUnit.setFortifyTurns), no Immobile Garrison, no surrender. Fight: Manila occupation
+  timer +3 (WW2_PH_PANIC_TURNS), tag <WW2_PH_NO_AIRLIFT_UNTIL n> (WW2_PH_FIGHT_NO_AIRLIFT_TURNS 20, his length not given yet) read in
+  CvUnit::canAirliftAt for America's team into Manila, Aparri, Leyte, Davao. ww2ManilaOpenCity skips a human America.
+- Map: Jungle on 48,56 (Bataan fort). Jungle iTurnDamage 10 -> 15 (his "Make it 15%"); hard ground Pedia text; new
+  TXT_KEY_FEATURE_JUNGLE_PEDIA with the saying "Java is heaven, Burma is hell, and from New Guinea no one comes back alive".
+  Side effects: Manus garrison and Bataan troops in a jungle Fort now lose 3% a turn (12% heal - 15%).
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 
