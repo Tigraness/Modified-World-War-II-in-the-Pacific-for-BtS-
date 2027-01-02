@@ -24,6 +24,7 @@ import CvUtil
 import WW2CityClaims
 import WW2Map1946 # build 36: every city goes to its owner of 1946 after an Allied victory
 import WW2Unrest # build 32: unhappiness that ends by itself (the Myitkyina quest)
+import WW2Inflation # build 37: post-war inflation
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -810,6 +811,7 @@ def repairOldGame():
 	returnCalcutta()
 	returnThailand()
 	WW2Map1946.run()
+	WW2Inflation.update() # build 37
 	if not gc.getPlayer(JAPAN).isAlive():
 		return
 	if gc.getTeam(gc.getPlayer(JAPAN).getTeam()).isAtWar(gc.getPlayer(AMERICA).getTeam()):

@@ -89,4 +89,20 @@
 		<Italian>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</Italian>
 		<Spanish>%d1 foreign units leave China: the civil war is for the Chinese to fight. With open borders, observers may come back later.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_POSTWAR_INFLATION</Tag>
+		<English>The war economies unravel: post-war inflation hits every nation but the Communist ones, worst of all Nationalist China, whose prices run at four times the usual rate for four years. The Financial Advisor shows how much under Inflation.</English>
+		<French>The war economies unravel: post-war inflation hits every nation but the Communist ones, worst of all Nationalist China, whose prices run at four times the usual rate for four years. The Financial Advisor shows how much under Inflation.</French>
+		<German>The war economies unravel: post-war inflation hits every nation but the Communist ones, worst of all Nationalist China, whose prices run at four times the usual rate for four years. The Financial Advisor shows how much under Inflation.</German>
+		<Italian>The war economies unravel: post-war inflation hits every nation but the Communist ones, worst of all Nationalist China, whose prices run at four times the usual rate for four years. The Financial Advisor shows how much under Inflation.</Italian>
+		<Spanish>The war economies unravel: post-war inflation hits every nation but the Communist ones, worst of all Nationalist China, whose prices run at four times the usual rate for four years. The Financial Advisor shows how much under Inflation.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_FINANCE_POSTWAR_INFLATION</Tag>
+		<English>Post-war inflation: +%d1%% on the natural rate</English>
+		<French>Post-war inflation: +%d1%% on the natural rate</French>
+		<German>Post-war inflation: +%d1%% on the natural rate</German>
+		<Italian>Post-war inflation: +%d1%% on the natural rate</Italian>
+		<Spanish>Post-war inflation: +%d1%% on the natural rate</Spanish>
+	</TEXT>
 </Civ4GameText>
