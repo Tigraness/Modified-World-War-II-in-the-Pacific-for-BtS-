@@ -8,19 +8,19 @@ Civilopedia text and rerun. Trigger names and Python functions: `data/event-trig
 The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Early" means the 1st to the 15th, "Late" the 16th to the end of the month. Reinforcement waves always arrive on their date, as long as the nation is still in the game. Events marked "if" need a condition on the map. Ships arrive off San Diego (USA) or off Ceylon (Britain) unless noted.
 
 ### Early December 1941 (turn 22, start)
-- **All: Climb Mount Niitaka**: From the battleship Nagato at Hiroshima Bay, Isoroku Yamamoto sends the coded order for Pearl Harbor. He is the Great General aboard IJN Nagato: she starts with the Great General promotion and 20 experience, and can take the promotions only a led unit can. She fights like any other ship, but if she is sunk he dies with her (see Turning Point Events). IJN Yamato starts at red health in Hiroshima and is ready for sea in Early February 1942.
+- **All: Climb Mount Niitaka**: From the battleship Nagato at Hiroshima Bay, Isoroku Yamamoto sends the coded order for Pearl Harbor. He is the Great General aboard IJN Nagato: she starts with the Great General promotion and 20 experience, and can take the promotions only a led unit can. She fights like any other ship, but if she is sunk he dies with her (see Turning Point Events). IJN Yamato starts at red health in Hiroshima and is ready for sea in Early February 1942. IJN Shoho, commissioned on 26 January 1942, also starts damaged there.
 - **Japan: Tora! Tora! Tora!**: The Kido Butai's 21 carrier planes (Kates, Vals and Zeros) begin with the Surprise promotion; no other unit has it, the midget submarines included. It is gone after the opening turn.
 - **USA: Aftermath of Pearl Harbor**: "A date which will live in infamy." Recruits flood the stations: +1 happiness in every city and 10 units of extra free unit support. At Pearl Harbor: a B-25 Mitchell (30th Bombardment Group) and 4 Flak batteries (64th, 97th, 98th and 251st Coastal Artillery). At Anchorage: a P-36 Hawk (11th Fighter Squadron).
 - **Japan (computer only): The Centrifugal Offensive**: When the computer plays Japan, the historical opening is scripted: the Kido Butai raids Pearl Harbor (the two midget submarines attack first, then every carrier plane bombs the ships in port, so the damage differs from game to game) and then withdraws, and landings go in at Guam, Malaya, Hong Kong, the Philippines, Borneo, Tarawa, Amboina, Sansapor, Sibu and Ternate, with paratroopers poised for Palembang. Navy and Army bombers from Indochina, Genzan's torpedo bombers first, raid HMS Prince of Wales and Repulse in SINGAPORE harbour. Follow-up landings (Lingayen, Wake, Rabaul, Celebes, Java, Timor, Burma, Guadalcanal and more) come over the next turns. In Malaya the Takumi and Koba Detachments of the 18th Division, from Canton, land as the second wave. The two Japanese Garrisons in Hanoi have Immobile Garrison; once Balikpapan is Japanese, one takes Banjarmasin and the other Pontianak, and the defenders are pushed out. The two in Phnom-Penh fly to Sibu and Kudat, one each, once Japan has captured them, and stay there with Immobile Garrison.
 
 ### Late December 1941 (turn 23)
-- **USA: Atlantic ships to the Pacific**: Three Pennsylvania-class battleships (USS New Mexico, Mississippi, Idaho) and the Yorktown-class carrier USS Yorktown (Radar) with a Wildcat, a Devastator and 2 Dauntlesses aboard; the cruiser USS Atlanta, a destroyer division, a transport and a submarine. At San Francisco: a P-40 Warhawk (49th Fighter Group) and a B-25 Mitchell (3rd Light Bombardment Group).
+- **USA: Atlantic ships to the Pacific**: Three Pennsylvania-class battleships (USS New Mexico, Mississippi, Idaho) and the Yorktown-class carrier USS Yorktown (Radar) with a Wildcat, a Devastator and 2 Dauntlesses aboard; the cruiser USS Atlanta, a destroyer division, a transport and the submarine USS Silversides. At San Francisco: a P-40 Warhawk (49th Fighter Group) and a B-25 Mitchell (3rd Light Bombardment Group).
 - **Britain: 18th Infantry Division (if Delhi is not Japanese)**: A British Infantry '41 division lands at Delhi, with two Gurkha battalions, the 1/7th Gurkha Rifles and the 2/5th Royal Gurkha Rifles (Indian Infantry '45 with the Kukri promotion). Over the Hump, China receives a Garrison at Dinjan.
 
 ## Events 1942: Carriers Decide
 
 ### Early January 1942 (turn 24)
-- **Britain: Eastern Fleet**: The Illustrious-class carrier HMS Indomitable with a Fulmar and a Swordfish, the light carrier HMS Hermes, a destroyer and a submarine. China receives an Artillery at Dinjan.
+- **Britain: Eastern Fleet**: The Illustrious-class carrier HMS Indomitable with a Fulmar and a Swordfish, the light carrier HMS Hermes, the cruiser HMAS Hobart (back from the Mediterranean), a destroyer and a submarine. China receives an Artillery at Dinjan.
 
 ### Late January 1942 (turn 25)
 - **Britain: Cruisers for the Indian Ocean**: Cruisers HMS Newcastle and Birmingham and a destroyer. China receives an Artillery at Dinjan.
@@ -41,7 +41,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Britain: Orde Wingate and the Chindits**: Orde Wingate is summoned to India to organize the Chindits, a British Infantry '43 with March, Commando and Woodsman I, II and III. They form at Kanpur (or Delhi, Indore, Calcutta or Imphal, the first of them in Commonwealth hands), with the 3/2nd Gurkha Rifles (Indian Infantry '45 with the Kukri promotion).
 
 ### Late March 1942 (turn 29)
-- **Britain: The old dreadnoughts**: Five Queen Elizabeth-class battleships (HMS Revenge, Resolution, Ramillies, Royal Sovereign and Valiant) and the cruiser HMS Devonshire. China receives an Artillery at Dinjan.
+- **Britain: The old dreadnoughts**: Four Queen Elizabeth-class battleships (HMS Resolution, Ramillies, Royal Sovereign and Valiant; HMS Revenge is at Trincomalee from the start) and the cruiser HMS Devonshire. China receives an Artillery at Dinjan.
 
 ### Late April 1942 (turn 31)
 - **Japan: Junyo commissioned**: The converted liner Junyo joins the fleet at Nagasaki as a Light Carrier with the Heavy Carrier promotion (one more plane), or the Army says it already has its own carrier and takes 2 Ha-Go light tanks in Japan's most populous city with Chinese Manpower on the mainland (else its capital) instead. Army-Navy rivalry: the computer picks either choice at random.
@@ -126,7 +126,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 ## Events 1944: Wind of the Gods
 
 ### Early January 1944 (turn 72)
-- **USA: The Iowas**: The Iowa-class battleships USS Iowa and New Jersey and the Cruiser II USS Canberra (Radar).
+- **USA: The Iowas**: The Iowa-class battleships USS Iowa and New Jersey, the Cruiser II USS Canberra (Radar) and the submarine USS Tang, with Richard O'Kane aboard as her Great General (leader promotion, 10 experience; Submarine II with Commerce Raiding). By the later count she sank 33 ships of 116,454 tons, the most of any US submarine; JANAC's postwar count was 24 ships of 93,824 tons.
 - **Britain: Back to the Indian Ocean**: The battleship HMS Queen Elizabeth, the cruisers HMS Kenya and Nigeria, and 3 submarines. China receives an Artillery at Dinjan.
 - **Japan: Divine Wind (from now, if Saipan and Kwajalein are lost and at least one Philippine city is in Allied hands)**: Japan learns the Divine Wind technology: Kamikaze, Banzai and Fanaticism.
 - **Japan: Home Islands reinforcements (from now, while Tokyo holds)**: When Iwo Jima falls, 4 Japanese Infantry divisions are raised at Tokyo; when Okinawa falls, 6 more. Their model ('41, '43 or '45) depends on Assault Rifles and Mechanized Wave. Each also grants Divine Wind if Japan lacks it. Each time the Navy may take the steel instead: 2 submarines at Tokyo for Iwo Jima, 3 for Okinawa (Submarine II with Commerce Raiding, else Submarine I), each with a Ko-hyoteki midget aboard, and Divine Wind all the same. Army-Navy rivalry: the computer picks either choice at random.
@@ -143,7 +143,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **Britain: Richelieu**: The Free French battleship Richelieu (as a King George V-class battleship), the French destroyer Le Fantasque (Destroyer II), her escort, and the cruiser HMS Phoebe. If France has joined the Allies, the French ships still afloat pass to France in October 1945 (turn 114). China receives an Artillery at Dinjan.
 
 ### Late April 1944 (turn 79)
-- **USA: USS Franklin**: The Essex-class USS Franklin with a Hellcat, an Avenger and 2 Helldivers, and the cruiser USS Miami.
+- **USA: USS Franklin**: The Essex-class USS Franklin with a Hellcat, an Avenger and 2 Helldivers, the cruiser USS Miami and the submarine USS Barb, with Eugene B. Fluckey aboard as her Great General (leader promotion, 10 experience; Submarine II with Commerce Raiding).
 
 ### Early June 1944 (turn 82)
 - **Japan: Chalo Delhi! (from now, if Japan holds Singapore, Rangoon, Calcutta, Kanpur and Visakhapatnam)**: 3 more Indian Infantry '41 at Kanpur.
@@ -184,7 +184,7 @@ The war in the Pacific opens on 7 December 1941. Each turn is half a month: "Ear
 - **USA: USS Shangri-La**: The Essex-class USS Shangri-La with a Corsair, an Avenger and 2 Helldivers.
 
 ### Early February 1945 (turn 98)
-- **Japan: The Last Levy (if Tokyo is Japanese)**: One last levy, and both services claim it (photo: USS Bunker Hill hit by two kamikazes, 11 May 1945, U.S. Navy, public domain). Army, Ichi-Go: Japan takes a random Nationalist Chinese city on the front line (not its capital; Japanese land or a Japanese unit within 3 tiles; else the one nearest to a Japanese city), as if by treaty: no fight, no razing, and its defenders withdraw to the nearest tile. Navy: a random American, British or Dutch carrier (not a Naval Air Station) goes down with every plane aboard, and 2 Kamikaze appear in Japan's capital even without Divine Wind. Army-Navy rivalry: the computer picks either choice at random.
+- **Japan: The Last Levy (if Tokyo is Japanese)**: One last levy, and both services claim it (photo: USS Bunker Hill hit by two kamikazes, 11 May 1945, U.S. Navy, public domain). Army, Ichi-Go: Japan takes a random Nationalist Chinese city on the front line (not its capital; Japanese land or a Japanese unit within 3 tiles; else the one nearest to a Japanese city), as if by treaty: no fight, no razing, and its defenders withdraw to the nearest tile. Navy: a random American, British or Dutch carrier (not a Naval Air Station) goes down with every plane aboard, and 2 Kamikaze appear in Japan's capital even without Divine Wind. Either way the 343rd Naval Air Group 'Tsurugi' forms at HIROSHIMA (else the capital): Captain Minoru Genda's veteran pilots, a Ki-84 Frank with Combat I to III, Ace and 10 experience, even without the tech. Army-Navy rivalry: the computer picks either choice at random.
 
 ### Early March 1945 (turn 100)
 - **USA: USS Bon Homme Richard**: The Essex-class USS Bon Homme Richard with a Corsair, an Avenger and 2 Helldivers, and the Cruiser II USS Quincy (Radar).

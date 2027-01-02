@@ -150,6 +150,17 @@ His ask (19:14Z) is in the features list entry "The diplomacy of 1946". DLL sha1
 - Target relaxed: "lets relax 40% to \"sometimes\"... we dont have to be literal about it, just not \"never\"". Do not push
   WW2_AI_MIDWAY_JAPAN_TROOPS / WW2_AI_MIDWAY_THREAT_AIRLIFTS further.
 
+## Dec 7 order of battle audit, named subs, 343rd Naval Air Group (2 Jan, task thread "Dec 7 1941 iconic unit audit")
+- Map: HMS Dragon (Singapore), HMS Revenge (Trincomalee), 19 Hoheishidan (Pyongyang), 20 Hoheishidan (Seoul) added; renames
+  only at Yenan (Eighth Route Army, 115th/120th/129th Divisions (8th Route), New Fourth Army), Kunming (5th, 6th Army),
+  Changsha (New 6th Army -> 10th Army), Visakhapatnam (3rd Indian Division -> Madras District Troops); Dinjan unit unnamed
+  (Burma roster gives "New 38th Division" near Kunming, AI China); second 38 Hoheishidan (Shanghai) removed; IJN Shoho Damage=70.
+  New game needed. autorun-db map tables rerun.
+- Events: HMAS Hobart in UKships1 (turn 24); Revenge out of UKships4; USS Silversides named in
+  USBB1; USS Tang (Richard O'Kane) in USBB7 (turn 72), USS Barb (Eugene B. Fluckey) in USCV8 (turn 79): ww2LedSubmarine,
+  leader promotion + UNIT_GREAT_GENERAL leader type + 10 XP, no DLL change. Last Levy (turn 98): ww2Tsurugi, a named Frank
+  (Combat I-III, Ace, 10 XP) at Hiroshima for either choice. Untested in game.
+
 ## Open questions for Tigran
 - The scripted handovers to KMT (Allied conquests with Chinese Manpower) and the Soviet handover to the PRC still turn Japan's
   culture there into theirs. Keep as their own rule, or follow the new "other cultures stay" rule?
