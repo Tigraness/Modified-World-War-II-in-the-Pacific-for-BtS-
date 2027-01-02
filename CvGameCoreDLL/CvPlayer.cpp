@@ -12227,12 +12227,28 @@ bool CvPlayer::isActiveCorporation(CorporationTypes eIndex) const
 		return false;
 	}
 
-	if (isNoForeignCorporations() && !hasHeadquarters(eIndex))
+	if (isNoForeignCorporations() && !hasHeadquarters(eIndex) && !isWW2ForeignCorporationWelcome(eIndex))
 	{
 		return false;
 	}
 
 	return true;
+}
+
+// WWII in the Pacific+ (Tigranes, build 37): Police State closes the branches of foreign companies, but Thailand's branch of the
+// Banque de l'Indochine stays open (Tigran, 2 Jan 2027, on "BANGKOK's branch of the bank is closed while Thailand has Police State":
+// it should work). The bank had its Bangkok branch from 1897 and kept working there through the war. Only this bank and only
+// Thailand (CIVILIZATION_KHMER), wherever her cities are; every other rule of Police State stays. Two cached lookups, no loop.
+bool CvPlayer::isWW2ForeignCorporationWelcome(CorporationTypes eIndex) const
+{
+	static int s_iBank = -2;
+	static int s_iThailand = -2;
+	if (s_iBank == -2)
+	{
+		s_iBank = GC.getInfoTypeForString("CORPORATION_8", true);
+		s_iThailand = GC.getInfoTypeForString("CIVILIZATION_KHMER", true);
+	}
+	return (s_iBank != -1 && s_iThailand != -1 && eIndex == (CorporationTypes)s_iBank && getCivilizationType() == (CivilizationTypes)s_iThailand);
 }
 
 

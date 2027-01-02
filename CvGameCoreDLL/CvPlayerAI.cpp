@@ -9780,7 +9780,8 @@ int CvPlayerAI::AI_executiveValue(CvArea* pArea, CorporationTypes eCorporation, 
 				{
 					if (GET_TEAM(kLoopPlayer.getTeam()).isOpenBorders(getTeam()))
 					{
-						if (!kLoopPlayer.isNoCorporations() && !kLoopPlayer.isNoForeignCorporations())
+						// build 37: isActiveCorporation, so that Thailand's Police State lets the Banque de l'Indochine in (isWW2ForeignCorporationWelcome)
+						if (kLoopPlayer.isActiveCorporation(eCorporation))
 						{
 							int iCitiesCount = 0;
 							int iCitiesHave = 0;
@@ -10243,7 +10244,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	{
 		for (int iCorp = 0; iCorp < GC.getNumCorporationInfos(); ++iCorp)
 		{
-			if (!GET_TEAM(getTeam()).hasHeadquarters((CorporationTypes)iCorp))
+			// build 37: a company that this civic lets in (Thailand's Banque de l'Indochine) is not lost with it
+			if (!GET_TEAM(getTeam()).hasHeadquarters((CorporationTypes)iCorp) && !isWW2ForeignCorporationWelcome((CorporationTypes)iCorp))
 			{
 				iValue += countCorporations((CorporationTypes)iCorp) * 3;
 			}

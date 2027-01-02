@@ -797,6 +797,7 @@ public:
 	int countTotalHasCorporation() const;																																// Exposed to Python
 	void changeHasCorporationCount(CorporationTypes eIndex, int iChange);
 	bool isActiveCorporation(CorporationTypes eIndex) const;
+	bool isWW2ForeignCorporationWelcome(CorporationTypes eIndex) const; // build 37: Thailand's Banque de l'Indochine under Police State
 
 	int getUpkeepCount(UpkeepTypes eIndex) const;																											// Exposed to Python
 	void changeUpkeepCount(UpkeepTypes eIndex, int iChange);
