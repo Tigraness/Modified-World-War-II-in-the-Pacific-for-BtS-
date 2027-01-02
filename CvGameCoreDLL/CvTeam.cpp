@@ -912,6 +912,7 @@ void CvTeam::doTurn()
 	// with no deal behind it, so nothing could ever end it. War and peace are fixed in this scenario, so the freed nation then makes
 	// peace with every nation it is at war with, and stays at peace for the rest of the game.
 	// build 32: not Vichy France, which breaks away in March 1945 and only then (Assets/Python/WW2Vichy.py)
+	// build 37: the peace is made by setVassal itself (doWW2FreedVassalPeace), whichever way a vassal goes free
 	if (!isBarbarian() && isAVassal() && !GET_PLAYER(getLeaderID()).isWW2VichyVassal())
 	{
 		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
@@ -920,24 +921,6 @@ void CvTeam::doTurn()
 			if (eMaster != getID() && isVassal(eMaster) && GET_TEAM(eMaster).isAlive() && canVassalRevolt(eMaster))
 			{
 				setVassal(eMaster, false, false);
-
-				for (iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
-				{
-					if (iJ != getID() && GET_TEAM((TeamTypes)iJ).isAlive() && isAtWar((TeamTypes)iJ))
-					{
-						makePeace((TeamTypes)iJ);
-					}
-				}
-
-				CvWString szMessage = gDLL->getText("TXT_KEY_WW2_VASSAL_FREED_PEACE", getName().GetCString());
-				GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getLeaderID(), szMessage, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
-				for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
-				{
-					if (GET_PLAYER((PlayerTypes)iJ).isAlive() && GET_PLAYER((PlayerTypes)iJ).isHuman())
-					{
-						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iJ, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
-					}
-				}
 				break;
 			}
 		}
@@ -4090,7 +4073,70 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 		{
 			CvEventReporter::getInstance().vassalState(eIndex, getID(), bNewValue);
 		}
+
+		// build 37: a vassal that goes free makes peace with everyone
+		if (!bNewValue)
+		{
+			doWW2FreedVassalPeace(eIndex);
+		}
 	}
+}
+
+// WWII in the Pacific+ (Tigranes, build 37; Tigran, 2 Jan 2027: "When vassal breaks free -- they make peace with everyone."):
+// called by setVassal whenever this team stops being eOldMaster's vassal: it revolts (doTurn, canVassalRevolt), its vassal
+// deal is cancelled (CvDeal), its master dies or sets it free, or a script ends it. Before, only the revolt in doTurn made
+// peace (build 30). The freed team makes peace with every team it is at war with; war and peace are fixed in this scenario,
+// so it stays at peace. Kept as they are: the Chinese Civil War (a China never makes peace with the other China this way),
+// and Vichy France leaving a living Japan at Bright Moon (Assets/Python/WW2Vichy.py makes that peace itself, and Japan
+// declares war on it right after). Nothing happens while the map loads, in the WorldBuilder, or with Always War.
+// Cost: one pass over the teams, only when a vassal goes free.
+void CvTeam::doWW2FreedVassalPeace(TeamTypes eOldMaster)
+{
+	if (!GC.getGameINLINE().isFinalInitialized() || gDLL->GetWorldBuilderMode() || !isAlive() || isBarbarian() || isMinorCiv())
+	{
+		return;
+	}
+	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_WAR))
+	{
+		return;
+	}
+	if (eOldMaster != NO_TEAM && GET_TEAM(eOldMaster).isAlive() && isWW2CivTeam("CIVILIZATION_FRANCE_VICHY"))
+	{
+		return;
+	}
+	bool bChina = isWW2CivTeam("CIVILIZATION_CHINA") || isWW2CivTeam("CIVILIZATION_COMMUNIST_CHINA");
+	int iPeace = 0;
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		TeamTypes eLoopTeam = (TeamTypes)iI;
+		if (eLoopTeam == getID() || !GET_TEAM(eLoopTeam).isAlive() || !isAtWar(eLoopTeam))
+		{
+			continue;
+		}
+		if (bChina && (GET_TEAM(eLoopTeam).isWW2CivTeam("CIVILIZATION_CHINA") || GET_TEAM(eLoopTeam).isWW2CivTeam("CIVILIZATION_COMMUNIST_CHINA")))
+		{
+			continue; // the Chinese Civil War goes on
+		}
+		makePeace(eLoopTeam);
+		iPeace++;
+	}
+	if (iPeace == 0)
+	{
+		return;
+	}
+
+	CvWString szMessage = gDLL->getText("TXT_KEY_WW2_VASSAL_FREED_PEACE", getName().GetCString());
+	GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getLeaderID(), szMessage, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+	for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)
+	{
+		if (GET_PLAYER((PlayerTypes)iJ).isAlive() && GET_PLAYER((PlayerTypes)iJ).isHuman())
+		{
+			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iJ, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
+	}
+	CvString szLine;
+	szLine.Format("turn %d: team %d is free of team %d and makes peace with %d teams\n", GC.getGameINLINE().getGameTurn(), (int)getID(), (int)eOldMaster, iPeace);
+	gDLL->logMsg("WW2_Diplomacy.log", szLine);
 }
 
 void CvTeam::assignVassal(TeamTypes eVassal, bool bSurrender) const
