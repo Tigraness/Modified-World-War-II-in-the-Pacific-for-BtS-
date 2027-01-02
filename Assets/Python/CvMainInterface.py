@@ -5,6 +5,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import CvEventInterface
+import WW2ScoreBar # build 36: nations ranked by power, and the Axis / Allies bar
 import time
 
 # globals
@@ -521,6 +522,7 @@ class CvMainInterface:
 		screen.setStackedBarColors( "ResearchBar", InfoBarTypes.INFOBAR_RATE_EXTRA, gc.getInfoTypeForString("COLOR_EMPTY") )
 		screen.setStackedBarColors( "ResearchBar", InfoBarTypes.INFOBAR_EMPTY, gc.getInfoTypeForString("COLOR_EMPTY") )
 		screen.hide( "ResearchBar" )
+		WW2ScoreBar.create( screen )
 		
 		# *********************************************************************************
 		# SELECTION DATA BUTTONS/STRINGS
@@ -664,6 +666,9 @@ class CvMainInterface:
 		
 		# This should recreate the minimap on load games and returns if already exists -JW
 		screen.initMinimap( xResolution - 210, xResolution - 9, yResolution - 131, yResolution - 9, -0.1 )
+
+		if WW2ScoreBar.powerChanged(): # build 36: the scoreboard shows power, which changes with every unit built or lost
+			CyInterface().setDirty(InterfaceDirtyBits.Score_DIRTY_BIT, True)
 
 		messageControl = CyMessageControl()
 		
@@ -1615,6 +1620,8 @@ class CvMainInterface:
 						self.setResearchButtonPosition(szName, iCount)
 
 					iCount = iCount + 1
+
+		WW2ScoreBar.update()
 					
 		return 0
 		
@@ -1832,6 +1839,8 @@ class CvMainInterface:
 						screen.setBarPercentage( "ResearchBar", InfoBarTypes.INFOBAR_RATE, 0.0 )
 
 					screen.show( "ResearchBar" )
+
+		WW2ScoreBar.update()
 					
 		return 0
 		
@@ -2821,94 +2830,87 @@ class CvMainInterface:
 		if ((CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY)):
 			if (CyInterface().isScoresVisible() and not CyInterface().isCityScreenUp() and CyEngine().isGlobeviewUp() == false):
 
-				i = gc.getMAX_CIV_TEAMS() - 1
-				while (i > -1):
-					eTeam = gc.getGame().getRankTeam(i)
+				# WWII in the Pacific+ (build 36, Tigranes): every nation has its own line, the strongest at the top, and the number
+				# is its power. Before, the lines were grouped by team and the number was the count of victory cities (now the bar).
+				# The lines are drawn from the bottom up, so the weakest nation comes first.
+				lRanked = WW2ScoreBar.rankedPlayers()
+				lRanked.reverse()
+				for ePlayer in lRanked:
+					eTeam = gc.getPlayer(ePlayer).getTeam()
+					if (not CyInterface().isScoresMinimized() or gc.getGame().getActivePlayer() == ePlayer):
+						szBuffer = u"<font=2>"
 
-					if (gc.getTeam(gc.getGame().getActiveTeam()).isHasMet(eTeam) or gc.getTeam(eTeam).isHuman() or gc.getGame().isDebugMode()):
-						j = gc.getMAX_CIV_PLAYERS() - 1
-						while (j > -1):
-							ePlayer = gc.getGame().getRankPlayer(j)
+						if (gc.getGame().isGameMultiPlayer()):
+							if (not (gc.getPlayer(ePlayer).isTurnActive())):
+								szBuffer = szBuffer + "*"
 
-							if (not CyInterface().isScoresMinimized() or gc.getGame().getActivePlayer() == ePlayer):
-								if (gc.getPlayer(ePlayer).isAlive() and not gc.getPlayer(ePlayer).isMinorCiv()):
+						if (not CyInterface().isFlashingPlayer(ePlayer) or CyInterface().shouldFlash(ePlayer)):
+							if (ePlayer == gc.getGame().getActivePlayer()):
+								szTempBuffer = u"%d: [<color=%d,%d,%d,%d>%s</color>]" %(gc.getPlayer(ePlayer).getPower(), gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
+							else:
+								szTempBuffer = u"%d: <color=%d,%d,%d,%d>%s</color>" %(gc.getPlayer(ePlayer).getPower(), gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
+						else:
+							szTempBuffer = u"%d: %s" %(gc.getPlayer(ePlayer).getPower(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
+						szBuffer = szBuffer + szTempBuffer
 
-									if (gc.getPlayer(ePlayer).getTeam() == eTeam):
-										szBuffer = u"<font=2>"
-
-										if (gc.getGame().isGameMultiPlayer()):
-											if (not (gc.getPlayer(ePlayer).isTurnActive())):
-												szBuffer = szBuffer + "*"
-
-										if (not CyInterface().isFlashingPlayer(ePlayer) or CyInterface().shouldFlash(ePlayer)):
-											if (ePlayer == gc.getGame().getActivePlayer()):
-												szTempBuffer = u"%d: [<color=%d,%d,%d,%d>%s</color>]" %(gc.getGame().getPlayerScore(ePlayer), gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
-											else:
-												szTempBuffer = u"%d: <color=%d,%d,%d,%d>%s</color>" %(gc.getGame().getPlayerScore(ePlayer), gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
-										else:
-											szTempBuffer = u"%d: %s" %(gc.getGame().getPlayerScore(ePlayer), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
-										szBuffer = szBuffer + szTempBuffer
-
-										if (gc.getTeam(eTeam).isAlive()):
-											if ( not (gc.getTeam(gc.getGame().getActiveTeam()).isHasMet(eTeam)) ):
-												szBuffer = szBuffer + (" ?")
-											if (gc.getTeam(eTeam).isAtWar(gc.getGame().getActiveTeam())):
-												szBuffer = szBuffer + "("  + localText.getColorText("TXT_KEY_CONCEPT_WAR", (), gc.getInfoTypeForString("COLOR_RED")).upper() + ")"
-											if (gc.getPlayer(ePlayer).canTradeNetworkWith(gc.getGame().getActivePlayer()) and (ePlayer != gc.getGame().getActivePlayer())):
-												szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.TRADE_CHAR))
-												szBuffer = szBuffer + szTempBuffer
-											if (gc.getTeam(eTeam).isOpenBorders(gc.getGame().getActiveTeam())):
-												szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.OPEN_BORDERS_CHAR))
-												szBuffer = szBuffer + szTempBuffer
-											if (gc.getTeam(eTeam).isDefensivePact(gc.getGame().getActiveTeam())):
-												szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.DEFENSIVE_PACT_CHAR))
-												szBuffer = szBuffer + szTempBuffer
-											if (gc.getPlayer(ePlayer).getStateReligion() != -1):
-												if (gc.getPlayer(ePlayer).hasHolyCity(gc.getPlayer(ePlayer).getStateReligion())):
-													szTempBuffer = u"%c" %(gc.getReligionInfo(gc.getPlayer(ePlayer).getStateReligion()).getHolyCityChar())
-													szBuffer = szBuffer + szTempBuffer
-												else:
-													szTempBuffer = u"%c" %(gc.getReligionInfo(gc.getPlayer(ePlayer).getStateReligion()).getChar())
-													szBuffer = szBuffer + szTempBuffer
-											if (gc.getTeam(eTeam).getEspionagePointsAgainstTeam(gc.getGame().getActiveTeam()) < gc.getTeam(gc.getGame().getActiveTeam()).getEspionagePointsAgainstTeam(eTeam)):
-												szTempBuffer = u"%c" %(gc.getCommerceInfo(CommerceTypes.COMMERCE_ESPIONAGE).getChar())
-												szBuffer = szBuffer + szTempBuffer
+						if (gc.getTeam(eTeam).isAlive()):
+							if ( not (gc.getTeam(gc.getGame().getActiveTeam()).isHasMet(eTeam)) ):
+								szBuffer = szBuffer + (" ?")
+							if (gc.getTeam(eTeam).isAtWar(gc.getGame().getActiveTeam())):
+								szBuffer = szBuffer + "("  + localText.getColorText("TXT_KEY_CONCEPT_WAR", (), gc.getInfoTypeForString("COLOR_RED")).upper() + ")"
+							if (gc.getPlayer(ePlayer).canTradeNetworkWith(gc.getGame().getActivePlayer()) and (ePlayer != gc.getGame().getActivePlayer())):
+								szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.TRADE_CHAR))
+								szBuffer = szBuffer + szTempBuffer
+							if (gc.getTeam(eTeam).isOpenBorders(gc.getGame().getActiveTeam())):
+								szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.OPEN_BORDERS_CHAR))
+								szBuffer = szBuffer + szTempBuffer
+							if (gc.getTeam(eTeam).isDefensivePact(gc.getGame().getActiveTeam())):
+								szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.DEFENSIVE_PACT_CHAR))
+								szBuffer = szBuffer + szTempBuffer
+							if (gc.getPlayer(ePlayer).getStateReligion() != -1):
+								if (gc.getPlayer(ePlayer).hasHolyCity(gc.getPlayer(ePlayer).getStateReligion())):
+									szTempBuffer = u"%c" %(gc.getReligionInfo(gc.getPlayer(ePlayer).getStateReligion()).getHolyCityChar())
+									szBuffer = szBuffer + szTempBuffer
+								else:
+									szTempBuffer = u"%c" %(gc.getReligionInfo(gc.getPlayer(ePlayer).getStateReligion()).getChar())
+									szBuffer = szBuffer + szTempBuffer
+							if (gc.getTeam(eTeam).getEspionagePointsAgainstTeam(gc.getGame().getActiveTeam()) < gc.getTeam(gc.getGame().getActiveTeam()).getEspionagePointsAgainstTeam(eTeam)):
+								szTempBuffer = u"%c" %(gc.getCommerceInfo(CommerceTypes.COMMERCE_ESPIONAGE).getChar())
+								szBuffer = szBuffer + szTempBuffer
 										
-										bEspionageCanSeeResearch = false
-										for iMissionLoop in range(gc.getNumEspionageMissionInfos()):
-											if (gc.getEspionageMissionInfo(iMissionLoop).isSeeResearch()):
-												bEspionageCanSeeResearch = gc.getPlayer(gc.getGame().getActivePlayer()).canDoEspionageMission(iMissionLoop, ePlayer, None, -1)
-												break
+						bEspionageCanSeeResearch = false
+						for iMissionLoop in range(gc.getNumEspionageMissionInfos()):
+							if (gc.getEspionageMissionInfo(iMissionLoop).isSeeResearch()):
+								bEspionageCanSeeResearch = gc.getPlayer(gc.getGame().getActivePlayer()).canDoEspionageMission(iMissionLoop, ePlayer, None, -1)
+								break
 										
-										if (((gc.getPlayer(ePlayer).getTeam() == gc.getGame().getActiveTeam()) and (gc.getTeam(gc.getGame().getActiveTeam()).getNumMembers() > 1)) or (gc.getTeam(gc.getPlayer(ePlayer).getTeam()).isVassal(gc.getGame().getActiveTeam())) or gc.getGame().isDebugMode() or bEspionageCanSeeResearch):
-											if (gc.getPlayer(ePlayer).getCurrentResearch() != -1):
-												szTempBuffer = u"-%s (%d)" %(gc.getTechInfo(gc.getPlayer(ePlayer).getCurrentResearch()).getDescription(), gc.getPlayer(ePlayer).getResearchTurnsLeft(gc.getPlayer(ePlayer).getCurrentResearch(), True))
-												szBuffer = szBuffer + szTempBuffer
-										if (CyGame().isNetworkMultiPlayer()):
-											szBuffer = szBuffer + CyGameTextMgr().getNetStats(ePlayer)
+						if (((gc.getPlayer(ePlayer).getTeam() == gc.getGame().getActiveTeam()) and (gc.getTeam(gc.getGame().getActiveTeam()).getNumMembers() > 1)) or (gc.getTeam(gc.getPlayer(ePlayer).getTeam()).isVassal(gc.getGame().getActiveTeam())) or gc.getGame().isDebugMode() or bEspionageCanSeeResearch):
+							if (gc.getPlayer(ePlayer).getCurrentResearch() != -1):
+								szTempBuffer = u"-%s (%d)" %(gc.getTechInfo(gc.getPlayer(ePlayer).getCurrentResearch()).getDescription(), gc.getPlayer(ePlayer).getResearchTurnsLeft(gc.getPlayer(ePlayer).getCurrentResearch(), True))
+								szBuffer = szBuffer + szTempBuffer
+						if (CyGame().isNetworkMultiPlayer()):
+							szBuffer = szBuffer + CyGameTextMgr().getNetStats(ePlayer)
 											
-										if (gc.getPlayer(ePlayer).isHuman() and CyInterface().isOOSVisible()):
-											szTempBuffer = u" <color=255,0,0>* %s *</color>" %(CyGameTextMgr().getOOSSeeds(ePlayer))
-											szBuffer = szBuffer + szTempBuffer
+						if (gc.getPlayer(ePlayer).isHuman() and CyInterface().isOOSVisible()):
+							szTempBuffer = u" <color=255,0,0>* %s *</color>" %(CyGameTextMgr().getOOSSeeds(ePlayer))
+							szBuffer = szBuffer + szTempBuffer
 											
-										szBuffer = szBuffer + "</font>"
+						szBuffer = szBuffer + "</font>"
 
-										if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
-											iWidth = CyInterface().determineWidth( szBuffer )
+						if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
+							iWidth = CyInterface().determineWidth( szBuffer )
 
-										szName = "ScoreText" + str(ePlayer)
-										if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW or CyInterface().isInAdvancedStart()):
-											yCoord = yResolution - 206
-										else:
-											yCoord = yResolution - 88
-										screen.setText( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 12, yCoord - (iCount * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, ePlayer, -1 )
-										screen.show( szName )
+						szName = "ScoreText" + str(ePlayer)
+						if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW or CyInterface().isInAdvancedStart()):
+							yCoord = yResolution - 206
+						else:
+							yCoord = yResolution - 88
+						screen.setText( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 12, yCoord - (iCount * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, ePlayer, -1 )
+						screen.show( szName )
 										
-										CyInterface().checkFlashReset(ePlayer)
+						CyInterface().checkFlashReset(ePlayer)
 
-										iCount = iCount + 1
-							j = j - 1
-					i = i - 1
+						iCount = iCount + 1
 
 				if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW or CyInterface().isInAdvancedStart()):
 					yCoord = yResolution - 186
@@ -2916,6 +2918,8 @@ class CvMainInterface:
 					yCoord = yResolution - 68
 				screen.setPanelSize( "ScoreBackground", xResolution - 21 - iWidth, yCoord - (iBtnHeight * iCount) - 4, iWidth + 12, (iBtnHeight * iCount) + 8 )
 				screen.show( "ScoreBackground" )
+
+		WW2ScoreBar.update()
 
 	# Will update the help Strings
 	def updateHelpStrings( self ):
@@ -3190,7 +3194,7 @@ class CvMainInterface:
 
 	# Will handle the input for this screen...
 	def handleInput (self, inputClass):
-		return 0
+		return WW2ScoreBar.handleInput( inputClass )
 	
 	def update(self, fDelta):
 		return

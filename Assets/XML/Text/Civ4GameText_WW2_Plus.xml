@@ -602,6 +602,22 @@
 		<Spanish>Radioactive fallout (atomic bombs: %d1). Units here lose %d2%% health each turn and cannot heal. The city tile gives nothing until workers clear it (needs Fission).</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_SCOREBOARD</Tag>
+		<English>Scoreboard and Victory Cities</English>
+		<French>Scoreboard and Victory Cities</French>
+		<German>Scoreboard and Victory Cities</German>
+		<Italian>Scoreboard and Victory Cities</Italian>
+		<Spanish>Scoreboard and Victory Cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_WW2_SCOREBOARD_PEDIA</Tag>
+		<English>[TAB]Two parts of the main screen show who is winning the war: the scoreboard, lower right, and the red and blue bar at the top.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Scoreboard[COLOR_REVERT][NEWLINE][ICON_BULLET]Every nation has a line, the strongest at the top, also nations you have no contact with.[NEWLINE][ICON_BULLET]The number is the nation's power, the same as on the Power graph: mostly its military units, plus its technologies, buildings and population. It changes as soon as a unit is built or lost.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Axis and Allies bar[COLOR_REVERT][NEWLINE][ICON_BULLET]Red is the share of the 20 victory cities held by the Axis, blue the share held by the Allies. The numbers say how many.[NEWLINE][ICON_BULLET]The Axis is Japan and Thailand, and Vichy France until it breaks with Japan. The Allies are America, Britain, the Netherlands, both Chinas and the Soviet Union, and Free France after the break.[NEWLINE][ICON_BULLET]A vassal counts for its master. Victory cities of neutral India count for nobody and leave a dark part in the bar.[NEWLINE][ICON_BULLET]Point at the word Axis or Allies to see the cities of that side. Click it to center the map on the first of them, click again for the next, from west to east and then from the start.[PARAGRAPH:1]A side that holds all 20 victory cities wins the war. If nobody does by January 1950, the side with more of them wins.</English>
+		<French>[TAB]Two parts of the main screen show who is winning the war: the scoreboard, lower right, and the red and blue bar at the top.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Scoreboard[COLOR_REVERT][NEWLINE][ICON_BULLET]Every nation has a line, the strongest at the top, also nations you have no contact with.[NEWLINE][ICON_BULLET]The number is the nation's power, the same as on the Power graph: mostly its military units, plus its technologies, buildings and population. It changes as soon as a unit is built or lost.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Axis and Allies bar[COLOR_REVERT][NEWLINE][ICON_BULLET]Red is the share of the 20 victory cities held by the Axis, blue the share held by the Allies. The numbers say how many.[NEWLINE][ICON_BULLET]The Axis is Japan and Thailand, and Vichy France until it breaks with Japan. The Allies are America, Britain, the Netherlands, both Chinas and the Soviet Union, and Free France after the break.[NEWLINE][ICON_BULLET]A vassal counts for its master. Victory cities of neutral India count for nobody and leave a dark part in the bar.[NEWLINE][ICON_BULLET]Point at the word Axis or Allies to see the cities of that side. Click it to center the map on the first of them, click again for the next, from west to east and then from the start.[PARAGRAPH:1]A side that holds all 20 victory cities wins the war. If nobody does by January 1950, the side with more of them wins.</French>
+		<German>[TAB]Two parts of the main screen show who is winning the war: the scoreboard, lower right, and the red and blue bar at the top.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Scoreboard[COLOR_REVERT][NEWLINE][ICON_BULLET]Every nation has a line, the strongest at the top, also nations you have no contact with.[NEWLINE][ICON_BULLET]The number is the nation's power, the same as on the Power graph: mostly its military units, plus its technologies, buildings and population. It changes as soon as a unit is built or lost.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Axis and Allies bar[COLOR_REVERT][NEWLINE][ICON_BULLET]Red is the share of the 20 victory cities held by the Axis, blue the share held by the Allies. The numbers say how many.[NEWLINE][ICON_BULLET]The Axis is Japan and Thailand, and Vichy France until it breaks with Japan. The Allies are America, Britain, the Netherlands, both Chinas and the Soviet Union, and Free France after the break.[NEWLINE][ICON_BULLET]A vassal counts for its master. Victory cities of neutral India count for nobody and leave a dark part in the bar.[NEWLINE][ICON_BULLET]Point at the word Axis or Allies to see the cities of that side. Click it to center the map on the first of them, click again for the next, from west to east and then from the start.[PARAGRAPH:1]A side that holds all 20 victory cities wins the war. If nobody does by January 1950, the side with more of them wins.</German>
+		<Italian>[TAB]Two parts of the main screen show who is winning the war: the scoreboard, lower right, and the red and blue bar at the top.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Scoreboard[COLOR_REVERT][NEWLINE][ICON_BULLET]Every nation has a line, the strongest at the top, also nations you have no contact with.[NEWLINE][ICON_BULLET]The number is the nation's power, the same as on the Power graph: mostly its military units, plus its technologies, buildings and population. It changes as soon as a unit is built or lost.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Axis and Allies bar[COLOR_REVERT][NEWLINE][ICON_BULLET]Red is the share of the 20 victory cities held by the Axis, blue the share held by the Allies. The numbers say how many.[NEWLINE][ICON_BULLET]The Axis is Japan and Thailand, and Vichy France until it breaks with Japan. The Allies are America, Britain, the Netherlands, both Chinas and the Soviet Union, and Free France after the break.[NEWLINE][ICON_BULLET]A vassal counts for its master. Victory cities of neutral India count for nobody and leave a dark part in the bar.[NEWLINE][ICON_BULLET]Point at the word Axis or Allies to see the cities of that side. Click it to center the map on the first of them, click again for the next, from west to east and then from the start.[PARAGRAPH:1]A side that holds all 20 victory cities wins the war. If nobody does by January 1950, the side with more of them wins.</Italian>
+		<Spanish>[TAB]Two parts of the main screen show who is winning the war: the scoreboard, lower right, and the red and blue bar at the top.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Scoreboard[COLOR_REVERT][NEWLINE][ICON_BULLET]Every nation has a line, the strongest at the top, also nations you have no contact with.[NEWLINE][ICON_BULLET]The number is the nation's power, the same as on the Power graph: mostly its military units, plus its technologies, buildings and population. It changes as soon as a unit is built or lost.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Axis and Allies bar[COLOR_REVERT][NEWLINE][ICON_BULLET]Red is the share of the 20 victory cities held by the Axis, blue the share held by the Allies. The numbers say how many.[NEWLINE][ICON_BULLET]The Axis is Japan and Thailand, and Vichy France until it breaks with Japan. The Allies are America, Britain, the Netherlands, both Chinas and the Soviet Union, and Free France after the break.[NEWLINE][ICON_BULLET]A vassal counts for its master. Victory cities of neutral India count for nobody and leave a dark part in the bar.[NEWLINE][ICON_BULLET]Point at the word Axis or Allies to see the cities of that side. Click it to center the map on the first of them, click again for the next, from west to east and then from the start.[PARAGRAPH:1]A side that holds all 20 victory cities wins the war. If nobody does by January 1950, the side with more of them wins.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_WW2_NEVER_DIE</Tag>
 		<English>Nations Never Die</English>
 		<French>Nations Never Die</French>
@@ -760,6 +776,38 @@
 		<German>Radar contact: %s1 (* ship, . plane)</German>
 		<Italian>Radar contact: %s1 (* ship, . plane)</Italian>
 		<Spanish>Radar contact: %s1 (* ship, . plane)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BAR_AXIS</Tag>
+		<English>Axis (%d1)</English>
+		<French>Axis (%d1)</French>
+		<German>Axis (%d1)</German>
+		<Italian>Axis (%d1)</Italian>
+		<Spanish>Axis (%d1)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BAR_ALLIES</Tag>
+		<English>Allies (%d1)</English>
+		<French>Allies (%d1)</French>
+		<German>Allies (%d1)</German>
+		<Italian>Allies (%d1)</Italian>
+		<Spanish>Allies (%d1)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BAR_AXIS_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Axis victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]Axis victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Axis victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Axis victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Axis victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_BAR_ALLIES_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Allied victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]Allied victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Allied victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Allied victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Allied victory cities: %d1 of 20[COLOR_REVERT][NEWLINE]%s2[NEWLINE]Click to look at the next one</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_RADAR_UNDER_SIGN</Tag>

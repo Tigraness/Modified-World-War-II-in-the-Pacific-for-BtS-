@@ -3756,6 +3756,7 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		# final save, made in this very step, still showed Japan 1. Recompute it now, before any win or save. Cost: 20 plot
 		# reads for each of the 10 nations (CvGameUtils.calculateScore), only when a victory city changes hands and once a turn
 		gc.getGame().updateScore(True)
+		CyInterface().setDirty(InterfaceDirtyBits.Score_DIRTY_BIT, True) # build 36: the Axis / Allies bar is drawn again with it
 
 		# Build 32 (Tigran, 23 Dec 2026: "game can continue even after victory"): the first victory is the only one.
 		# CvGame::setWinner takes a second, different one, which would end a game that goes on after "one more turn"

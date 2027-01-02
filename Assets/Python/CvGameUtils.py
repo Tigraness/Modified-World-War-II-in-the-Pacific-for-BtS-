@@ -9,6 +9,7 @@ from CvPythonExtensions import *
 import CvEventInterface
 import WW2Vichy # build 32: which side Vichy France counts for
 import WW2TechIcons
+import WW2ScoreBar
 import WW2Surrender # build 32: peace with Japan before an Allied victory on time
 
 
@@ -520,7 +521,8 @@ class CvGameUtils:
 		eWidgetType, iData1, iData2, bOption = argsList
 		# WWII in the Pacific+ (build 30): hover text of the tech screen's icons for DLL rules (WW2TechIcons.py)
 		if eWidgetType == WidgetTypes.WIDGET_PYTHON:
-			return WW2TechIcons.getHelp(iData1)
+			# build 36: and of the two names on the Axis / Allies bar (WW2ScoreBar.py)
+			return WW2TechIcons.getHelp(iData1) or WW2ScoreBar.getHelp(iData1)
 		
 		return u""
 		
