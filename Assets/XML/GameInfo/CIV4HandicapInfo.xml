@@ -8,7 +8,7 @@
 	<HandicapInfos>
 		<HandicapInfo>
 			<Type>HANDICAP_WARLORD</Type>
-			<Description>Lieutenant</Description>
+			<Description>Puppet</Description>
 			<Help/>
 			<iFreeWinsVsBarbs>3</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>75</iAnimalAttackProb>
@@ -86,7 +86,7 @@
 		</HandicapInfo>
 		<HandicapInfo>
 			<Type>HANDICAP_NOBLE</Type>
-			<Description>Captain</Description>
+			<Description>Leader</Description>
 			<Help/>
 			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>85</iAnimalAttackProb>
@@ -166,7 +166,7 @@
 		</HandicapInfo>
 		<HandicapInfo>
 			<Type>HANDICAP_PRINCE</Type>
-			<Description>Admiral</Description>
+			<Description>Great Leader</Description>
 			<Help/>
 			<iFreeWinsVsBarbs>1</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>90</iAnimalAttackProb>
