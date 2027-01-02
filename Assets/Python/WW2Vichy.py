@@ -49,6 +49,7 @@ NOUMEA = (92, 21)
 BORA_BORA = (134, 26)
 PAPEETE = (139, 27) # build 36: Tahiti, British at the start, French after the break
 ESPIRITU_SANTO = (92, 28) # build 34: British at the start, French after the break
+PONDICHERRY = (8, 51) # build 37: French India, British at the start like Papeete, French after the break (not one of India's cities)
 WALLIS = (108, 30) # build 34: empty island; a French Fort with a Garrison appears there at the break
 TRINCOMALEE = (11, 49)
 # build 34 (Tigran, 26 Dec 2026, "in what if scenario of Japan not surrendering"): Free French reinforcements, by turn.
@@ -561,12 +562,12 @@ def placeBoraBoraOil():
 	return True
 
 def returnIslands():
-	'''The Allies give Noumea, Papeete and Bora Bora back to France, now Free France (build 33; Tigran, 24 Dec 2026: "Allies will return to
+	'''The Allies give Noumea, Papeete, Bora Bora and Pondicherry back to France, now Free France (build 33; Tigran, 24 Dec 2026: "Allies will return to
 	French Indochina her pacific possessions"; 25 Dec: always, also from a person). An island Japan or Thailand holds stays with them.
 	Called after the open borders are signed, so Allied units there stay as guests. Returns the names of the islands.'''
 	pVichy = gc.getPlayer(VICHY)
 	lNames = []
-	for tCity in (NOUMEA, PAPEETE, BORA_BORA, ESPIRITU_SANTO): # build 34: Espiritu Santo too; build 36: Papeete
+	for tCity in (NOUMEA, PAPEETE, BORA_BORA, ESPIRITU_SANTO, PONDICHERRY): # build 34: Espiritu Santo too; build 36: Papeete; build 37: Pondicherry
 		pCityPlot = gc.getMap().plot(tCity[0], tCity[1])
 		if not pCityPlot.isCity() or pCityPlot.getOwner() not in ALLIES:
 			continue
@@ -604,7 +605,7 @@ def breakFree(iGameTurn):
 	game's own rules, and every resource deal ends); the French cities are caught by surprise (city defenses at zero, they
 	repair as usual); French units lose Immobile Garrison; the 38th Army appears next to Hanoi and inside the other four
 	cities, which it takes; open borders with the Allies; De Gaulle replaces Petain; the Allies give
-	Noumea, Papeete and Bora Bora back.'''
+	Noumea, Papeete, Bora Bora and Pondicherry back.'''
 	pVichy = gc.getPlayer(VICHY)
 	iVichyTeam = pVichy.getTeam()
 	iJapanTeam = gc.getPlayer(JAPAN).getTeam()

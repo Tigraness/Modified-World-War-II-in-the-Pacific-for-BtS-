@@ -52,6 +52,7 @@ OWNER_1946 = {
 	(72, 58): AMERICA, (78, 49): AMERICA, (70, 49): AMERICA, SEOUL: AMERICA, # SAIPAN, Truk, Ulithi, Seoul
 	(69, 92): USSR, (79, 93): USSR, (80, 96): USSR, (54, 82): USSR, # Toyohara, Matsuwa, Paramushiro, Pyongyang
 	(92, 21): FRANCE, (92, 28): FRANCE, (134, 26): FRANCE, (139, 27): FRANCE, # Noumea, Espiritu Santo, Bora Bora, Papeete
+	(8, 51): FRANCE, # Pondicherry (build 37): French until 1954, never one of India's cities
 	(23, 68): BRITAIN, # Dinjan (India's once she is independent)
 }
 # the Chinese cities Japan starts with: this counts only while Japan, Thailand or nobody holds them. The Chinas are still at war
