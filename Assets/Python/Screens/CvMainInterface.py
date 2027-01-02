@@ -2823,6 +2823,7 @@ class CvMainInterface:
 		for i in range( gc.getMAX_PLAYERS() ):
 			szName = "ScoreText" + str(i)
 			screen.hide( szName )
+		screen.hide( WW2ScoreBar.WESTERN_NAME )
 
 		iWidth = 0
 		iCount = 0
@@ -2833,10 +2834,17 @@ class CvMainInterface:
 
 				# WWII in the Pacific+ (build 36, Tigranes): every nation has its own line, the strongest at the top, and the number
 				# is its power. Before, the lines were grouped by team and the number was the count of victory cities (now the bar).
-				# The lines are drawn from the bottom up, so the weakest nation comes first.
-				lRanked = WW2ScoreBar.rankedPlayers()
-				lRanked.reverse()
-				for ePlayer in lRanked:
+				# The Western Allies have a line with their sum, and their own lines are indented under it. The lines start at the
+				# left edge of the board (an indent does not show on lines that end at the right edge), so they are drawn at the end,
+				# when the longest is known.
+				lDraw = []
+				for (ePlayer, iPower, bIndent) in WW2ScoreBar.scoreLines():
+					if (ePlayer == -1):
+						if (not CyInterface().isScoresMinimized()):
+							szBuffer = u"<font=2>%d: %s</font>" %(iPower, localText.getText("TXT_KEY_WW2_WESTERN_ALLIES", ()))
+							iWidth = max( iWidth, CyInterface().determineWidth( szBuffer ) )
+							lDraw.append( (WW2ScoreBar.WESTERN_NAME, szBuffer, 0, -1) )
+						continue
 					eTeam = gc.getPlayer(ePlayer).getTeam()
 					if (not CyInterface().isScoresMinimized() or gc.getGame().getActivePlayer() == ePlayer):
 						szBuffer = u"<font=2>"
@@ -2847,11 +2855,11 @@ class CvMainInterface:
 
 						if (not CyInterface().isFlashingPlayer(ePlayer) or CyInterface().shouldFlash(ePlayer)):
 							if (ePlayer == gc.getGame().getActivePlayer()):
-								szTempBuffer = u"%d: [<color=%d,%d,%d,%d>%s</color>]" %(gc.getPlayer(ePlayer).getPower(), gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
+								szTempBuffer = u"%d: [<color=%d,%d,%d,%d>%s</color>]" %(iPower, gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
 							else:
-								szTempBuffer = u"%d: <color=%d,%d,%d,%d>%s</color>" %(gc.getPlayer(ePlayer).getPower(), gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
+								szTempBuffer = u"%d: <color=%d,%d,%d,%d>%s</color>" %(iPower, gc.getPlayer(ePlayer).getPlayerTextColorR(), gc.getPlayer(ePlayer).getPlayerTextColorG(), gc.getPlayer(ePlayer).getPlayerTextColorB(), gc.getPlayer(ePlayer).getPlayerTextColorA(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
 						else:
-							szTempBuffer = u"%d: %s" %(gc.getPlayer(ePlayer).getPower(), gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
+							szTempBuffer = u"%d: %s" %(iPower, gc.getPlayer(ePlayer).getCivilizationShortDescription(0))
 						szBuffer = szBuffer + szTempBuffer
 
 						if (gc.getTeam(eTeam).isAlive()):
@@ -2898,20 +2906,26 @@ class CvMainInterface:
 											
 						szBuffer = szBuffer + "</font>"
 
-						if ( CyInterface().determineWidth( szBuffer ) > iWidth ):
-							iWidth = CyInterface().determineWidth( szBuffer )
+						iIndent = 0
+						if (bIndent and not CyInterface().isScoresMinimized()):
+							iIndent = WW2ScoreBar.WESTERN_INDENT
+						iWidth = max( iWidth, CyInterface().determineWidth( szBuffer ) + iIndent )
+						lDraw.append( ("ScoreText" + str(ePlayer), szBuffer, iIndent, ePlayer) )
 
-						szName = "ScoreText" + str(ePlayer)
-						if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW or CyInterface().isInAdvancedStart()):
-							yCoord = yResolution - 206
-						else:
-							yCoord = yResolution - 88
-						screen.setText( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 12, yCoord - (iCount * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, ePlayer, -1 )
-						screen.show( szName )
-										
 						CyInterface().checkFlashReset(ePlayer)
 
-						iCount = iCount + 1
+				if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW or CyInterface().isInAdvancedStart()):
+					yCoord = yResolution - 206
+				else:
+					yCoord = yResolution - 88
+				lDraw.reverse() # from the bottom up
+				for (szName, szBuffer, iIndent, ePlayer) in lDraw:
+					eWidget = WidgetTypes.WIDGET_CONTACT_CIV
+					if (ePlayer == -1):
+						eWidget = WidgetTypes.WIDGET_GENERAL
+					screen.setText( szName, "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, xResolution - 12 - iWidth + iIndent, yCoord - (iCount * iBtnHeight), -0.3, FontTypes.SMALL_FONT, eWidget, ePlayer, -1 )
+					screen.show( szName )
+					iCount = iCount + 1
 
 				if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW or CyInterface().isInAdvancedStart()):
 					yCoord = yResolution - 186
