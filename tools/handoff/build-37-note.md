@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 5d6a621d36d2444a956a399c96420b48cc902338, 5709824 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 f392366dc78c5458d87a7f444275d65a0f2b8302, 5713920 bytes (after the patches below; first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -50,7 +50,7 @@ Rules of every change: `Complete List of New Features.txt` (entries marked build
   its School; computer guns may walk alone while no enemy within 4 tiles (WW2_AI_GUN_SAFE_RANGE 4).
 
 ## Build 37 patches (2 Jan, 11:40-12:10 UTC, thread "Build 37 patches: decimal hammers")
-DLL now sha1 5d6a621d36d2444a956a399c96420b48cc902338, 5709824 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
+DLL now sha1 f392366dc78c5458d87a7f444275d65a0f2b8302, 5713920 bytes (cloud, 0 errors, 0 warnings). City save flag 5 (trade hammer carry):
 build 37 saves made before still load (map changes need a new game).
 - Decimal route hammers: trade route hover shows State Capitalism hammers in hundredths (this route, all routes) and the whole
   hammers the city gets; production hover adds the exact value. His pick 12:08Z "Carry fractions over": m_iWW2TradeHammerCarry. Leoreth's way
@@ -71,6 +71,8 @@ build 37 saves made before still load (map changes need a new game).
   Air cover (his "Fix it", 14:19Z): an AI US TF with members and no fighter aboard takes MIDWAY (forced or scored) only with a
   land fighter in range of MIDWAY, or (forming) a carrier of its own plus a land fighter in reach of the staging port
   (ww2ChooseTarget, bMidwayCoverRule). Cause: game 1 TF3 chose MIDWAY T51-T71 and waited for air cover.
+- One airlift a turn per human team (his words 14:54Z; WW2_HUMAN_TEAM_AIRLIFTS 1): CvTeam m_iWW2HumanAirliftTurn (team save flag 2,
+  old saves load), checked in CvUnit::canAirlift for human units, set in CvUnit::airlift. AI unchanged.
 - getWW2VassalClaim (CvPlayer) in pickConqueredCityOwner: Japan's conquest of Kengtung -> Thailand; of a city whose original
   owner is a living vassal of Japan -> that vassal.
 

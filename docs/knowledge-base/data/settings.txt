@@ -348,6 +348,9 @@ WW2_AI_US_FIRST_TARGETS = 87,34
 # build 37 patches (Tigran, 2 Jan 2027: "after Guadalcanal [...] USA must be laser focused on MIdway if it was lost"): 1 = while an enemy holds Midway (WW2_AI_KIDO_BUTAI_MIDWAY) and Guadalcanal (first of WW2_AI_US_FIRST_TARGETS) is in friendly hands, every AI US task force that can reach Midway goes there first, changing its goal if needed; 0 = off.
 WW2_AI_US_MIDWAY_FIRST = 1
 
+# build 37 patches (Tigran, 2 Jan 2027: "Can you limit airlifts one per human team even if they own 2 air transports now?"): 1 = the human players of a team share one airlift a game turn, whatever the number of Air Transports; computer players keep one a turn for each Air Transport; 0 = off.
+WW2_HUMAN_TEAM_AIRLIFTS = 1
+
 # build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them.
 WW2_AI_AIRLIFT_FRONT_CAP = 16
 
