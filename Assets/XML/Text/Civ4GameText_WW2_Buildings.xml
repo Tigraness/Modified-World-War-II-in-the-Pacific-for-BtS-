@@ -62,11 +62,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_BANK_RICE_HELP</Tag>
-		<English>Each working branch ships 1 %c1 to all connected cities of its owner</English>
-		<French>Each working branch ships 1 %c1 to all connected cities of its owner</French>
-		<German>Each working branch ships 1 %c1 to all connected cities of its owner</German>
-		<Italian>Each working branch ships 1 %c1 to all connected cities of its owner</Italian>
-		<Spanish>Each working branch ships 1 %c1 to all connected cities of its owner</Spanish>
+		<English>Each working branch ships 1 %s1 %s2 to all connected cities of its owner</English>
+		<French>Each working branch ships 1 %s1 %s2 to all connected cities of its owner</French>
+		<German>Each working branch ships 1 %s1 %s2 to all connected cities of its owner</German>
+		<Italian>Each working branch ships 1 %s1 %s2 to all connected cities of its owner</Italian>
+		<Spanish>Each working branch ships 1 %s1 %s2 to all connected cities of its owner</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WW2_CORPORATION_SCREEN_HQ</Tag>

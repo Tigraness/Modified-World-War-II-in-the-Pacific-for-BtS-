@@ -9790,7 +9790,12 @@ static CvWString getWW2CorporationProducedText(CorporationTypes eCorporation)
 	const int iChar = GC.getBonusInfo((BonusTypes)kCorporation.getBonusProduced()).getChar();
 	if (eCorporation == (CorporationTypes)GC.getInfoTypeForString("CORPORATION_8", true))
 	{
-		return gDLL->getText("TXT_KEY_WW2_BANK_RICE_HELP", iChar);
+		// build 37 fix (Tigran, 2 Jan 2027: "for BIC Rice shows as ?", in the city screen hover): the icon went through the text's
+		// %c1 as a bare number and came out as "?". It is now made here as text (as the Detention Camp line does) and passed as
+		// %s1, with the bonus's name as %s2, so the line reads "ships 1 <rice icon> Rice" and the name shows even without the icon
+		CvWString szIcon;
+		szIcon.Format(L"%c", (wchar)iChar);
+		return gDLL->getText("TXT_KEY_WW2_BANK_RICE_HELP", szIcon.GetCString(), GC.getBonusInfo((BonusTypes)kCorporation.getBonusProduced()).getTextKeyWide());
 	}
 	return gDLL->getText("TXT_KEY_CORPORATION_BONUS_PRODUCED", iChar);
 }
