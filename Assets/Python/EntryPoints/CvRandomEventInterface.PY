@@ -5989,7 +5989,7 @@ def applyUKships4(argsList):
 	unit.setExperience(4,4)
 
 	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_QUEEN_ELIZABETH')
-	namedict = ["HMS Revenge", "HMS Resolution", "HMS Ramilles", "HMS Royal Sovereign", "HMS Valiant"]
+	namedict = ["HMS Revenge", "HMS Resolution", "HMS Ramillies", "HMS Royal Sovereign", "HMS Valiant"]
 	for i in range(5):
 		unit = player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 		unit.setName(namedict[i])
