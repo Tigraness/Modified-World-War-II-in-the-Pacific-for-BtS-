@@ -1,7 +1,7 @@
 # Build 37 note (2 Jan 2027), cloud thread "Build 37 cloud build"
 
 Build 37 is open: everything Tigran asked for on 2 Jan is in, compiled and pushed, and none of it has been played.
-Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 f953d88578b10b60923a7bbdda5ed9ace09de588, 5718016 bytes (after the Viet Minh commit below; patches f8acee45, first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
+Branch `build-37` (from build-36 fab4ba80). DLL in the build: sha1 3ea14316ad247c777b100fc823b268027396e008, 5718016 bytes (after the Viet Minh commit below; patches f8acee45, first build 37 DLL 3062388e), compiled in the cloud (0 errors, 0 warnings).
 **Older saves do not load: a new game is needed** (map: 200 cities, Yantai moved; player save version 4, team save version 1).
 Rules of every change: `Complete List of New Features.txt` (entries marked build 37, all [needs test]). Database: branch
 `autorun-db` has the build 37 map tables (no games yet).
@@ -92,6 +92,10 @@ build 37 saves made before still load (map changes need a new game).
 - WW2VietMinh.py (onBeginGameTurn): after TAG_MAP1946, 10%/turn (WW2_VIET_MINH_CHANCE), max 4 (WW2_VIET_MINH_MAX_BANDS), barbarian
   Chinese Infantry '45 near French Hanoi/Hue/Saigon/Phnom-Penh/Vientiane, named after real Viet Minh units, UNITAI_PILLAGE, leash 6 tiles.
 - PROMOTION_VIET_MINH (unearnable, gold star button): CvUnit::isNoCapture true for it, so bands never take a city. DLL f953d885.
+- Bugs from the civil war autorun (run 0934, T210): CvUnit::canNukeAt refuses computer bombs whose blast reaches barbarian-owned
+  land (Lhasa nuked T153). CvTeamAI::AI_doWar drops war plans vs teams it cannot declare war on (permanent war/peace) after
+  isWW2JapanDefeated (USSR 140 units in Pyongyang for PEKING). Loop guard stops (HMS Ramilles/Anson, SBDs, KMT infantry) left: cheap.
+  DLL 3ea14316ad247c777b100fc823b268027396e008 (with the Viet Minh change).
 - His go on 3 of 4 ideas (17:31Z): Binh Xuyen band near Saigon (until T177), messages Haiphong T141 / Battle of Hanoi T143 / Elysee T196
   (only if V-J came first), Lu Han: the turn after TAG_CHINAS and TAG_EXPEL, KMT's largest land stack (a city keeps 2) -> free tile by Hue,
   walks home itself: KMT-France open borders (from the Vichy break) kept/re-signed until every marked unit is on KMT land
