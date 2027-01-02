@@ -11601,6 +11601,12 @@ void CvGameTextMgr::buildFinanceInflationString(CvWStringBuffer& szBuffer, Playe
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_INFLATION", iPreInflation, iInflationRate, iInflationRate, iPreInflation, (iPreInflation * iInflationRate) / 100));
 	}
+	// build 37: the scripted post-war inflation (WW2Inflation.py) in the breakdown
+	if (kPlayer.getWW2ExtraInflation() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_WW2_FINANCE_POSTWAR_INFLATION", kPlayer.getWW2ExtraInflation()));
+	}
 }
 
 void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer)
