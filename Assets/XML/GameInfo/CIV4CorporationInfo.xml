@@ -253,24 +253,22 @@
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
 				<BonusType>BONUS_GOLD</BonusType>
-				<BonusType>BONUS_RICE</BonusType>
-				<BonusType>BONUS_RUBBER</BonusType>
 			</PrereqBonuses>
 			<HeadquarterCommerces>
 				<iHeadquarterCommerce>4</iHeadquarterCommerce>
 				<iHeadquarterCommerce>0</iHeadquarterCommerce>
 				<iHeadquarterCommerce>0</iHeadquarterCommerce>
 			</HeadquarterCommerces>
-			<BonusProduced>NONE</BonusProduced>
+			<BonusProduced>BONUS_RICE</BonusProduced>
 			<CommercesProduced>
-				<iCommerceProduced>100</iCommerceProduced>
+				<iCommerceProduced>200</iCommerceProduced>
 				<iCommerceProduced>0</iCommerceProduced>
 				<iCommerceProduced>0</iCommerceProduced>
 			</CommercesProduced>
 			<YieldsProduced>
 				<iYieldProduced>0</iYieldProduced>
 				<iYieldProduced>0</iYieldProduced>
-				<iYieldProduced>50</iYieldProduced>
+				<iYieldProduced>100</iYieldProduced>
 			</YieldsProduced>
 			<Button>Art/Interface/Buttons/Corporations/Banque_Indochine.dds</Button>
 			<MovieFile>NONE</MovieFile>

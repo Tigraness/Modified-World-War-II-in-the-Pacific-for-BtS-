@@ -9722,6 +9722,19 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 	}
 }
 
+// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine's rice goes to the whole nation (doWW2BankRice in CvCity.cpp),
+// what the other corporations make stays in the branch's city
+static CvWString getWW2CorporationProducedText(CorporationTypes eCorporation)
+{
+	const CvCorporationInfo& kCorporation = GC.getCorporationInfo(eCorporation);
+	const int iChar = GC.getBonusInfo((BonusTypes)kCorporation.getBonusProduced()).getChar();
+	if (eCorporation == (CorporationTypes)GC.getInfoTypeForString("CORPORATION_8", true))
+	{
+		return gDLL->getText("TXT_KEY_WW2_BANK_RICE_HELP", iChar);
+	}
+	return gDLL->getText("TXT_KEY_CORPORATION_BONUS_PRODUCED", iChar);
+}
+
 void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTypes eCorporation, bool bCivilopedia)
 {
 	UnitTypes eFreeUnit;
@@ -9857,7 +9870,7 @@ void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTyp
 	if (kCorporation.getBonusProduced() != NO_BONUS)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_BONUS_PRODUCED", GC.getBonusInfo((BonusTypes)kCorporation.getBonusProduced()).getChar()));
+		szBuffer.append(getWW2CorporationProducedText(eCorporation));
 	}
 
 	if (kCorporation.getFreeUnitClass() != NO_UNITCLASS)
@@ -10045,7 +10058,7 @@ void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer, Corporatio
 			if (kCorporation.getBonusProduced() != NO_BONUS)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_BONUS_PRODUCED", GC.getBonusInfo((BonusTypes)kCorporation.getBonusProduced()).getChar()));
+				szBuffer.append(getWW2CorporationProducedText(eCorporation));
 			}
 		}
 	}

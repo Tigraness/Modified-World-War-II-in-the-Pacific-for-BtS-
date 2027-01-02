@@ -8970,19 +8970,27 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 bool CvGame::isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const
 {
-	// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine competes with Minsheng Co. although they share no
-	// resource. With General Mills (rice) and Mitsubishi (rubber) it competes by the normal rule below
+	// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine uses only gold, which no other corporation does. It
+	// competes with General Mills, Kawasaki and Minsheng Co. all the same
 	static int s_iWW2Banque = -2;
-	static int s_iWW2Minsheng = -2;
+	static int s_aiWW2BanqueRivals[3] = { -1, -1, -1 };
 	if (s_iWW2Banque == -2)
 	{
+		s_aiWW2BanqueRivals[0] = GC.getInfoTypeForString("CORPORATION_1", true); // General Mills
+		s_aiWW2BanqueRivals[1] = GC.getInfoTypeForString("CORPORATION_3", true); // Kawasaki
+		s_aiWW2BanqueRivals[2] = GC.getInfoTypeForString("CORPORATION_7", true); // Minsheng Co.
 		s_iWW2Banque = GC.getInfoTypeForString("CORPORATION_8", true);
-		s_iWW2Minsheng = GC.getInfoTypeForString("CORPORATION_7", true);
 	}
-	if (s_iWW2Banque >= 0 && s_iWW2Minsheng >= 0
-		&& ((eCorporation1 == s_iWW2Banque && eCorporation2 == s_iWW2Minsheng) || (eCorporation1 == s_iWW2Minsheng && eCorporation2 == s_iWW2Banque)))
+	if (s_iWW2Banque >= 0 && eCorporation1 != eCorporation2 && (eCorporation1 == s_iWW2Banque || eCorporation2 == s_iWW2Banque))
 	{
-		return true;
+		const int iOther = (eCorporation1 == s_iWW2Banque) ? eCorporation2 : eCorporation1;
+		for (int iRival = 0; iRival < 3; iRival++)
+		{
+			if (iOther >= 0 && iOther == s_aiWW2BanqueRivals[iRival])
+			{
+				return true;
+			}
+		}
 	}
 
 	bool bShareResources = false;

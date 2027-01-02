@@ -856,6 +856,41 @@ void CvCity::kill(bool bUpdatePlotGroups)
 }
 
 
+// WWII in the Pacific+ (Tigranes, build 36): the Banque de l'Indochine turns gold into rice for export. What a corporation makes
+// normally stays in the branch's own city (m_paiNumCorpProducedBonuses), so it can never be traded and Vichy France could not give
+// it to Japan. The bank's rice goes into the owner's trade network instead, as a building's free resource does: one for every
+// working branch, however much gold the city has. Set once a turn, so that no trade network changes while it is being worked out.
+// No building gives rice, so getFreeBonus is itself the record of what the branch ships, and saves need nothing new.
+static CorporationTypes getWW2RiceBank()
+{
+	static int s_iBank = -2;
+	if (s_iBank == -2)
+	{
+		s_iBank = GC.getInfoTypeForString("CORPORATION_8", true);
+	}
+	return (CorporationTypes)s_iBank;
+}
+
+static void doWW2BankRice(CvCity* pCity)
+{
+	const CorporationTypes eBank = getWW2RiceBank();
+	if (eBank == NO_CORPORATION)
+	{
+		return;
+	}
+	const BonusTypes eRice = (BonusTypes)GC.getCorporationInfo(eBank).getBonusProduced();
+	if (eRice == NO_BONUS)
+	{
+		return;
+	}
+	const int iChange = (pCity->isActiveCorporation(eBank) ? 1 : 0) - pCity->getFreeBonus(eRice);
+	if (iChange != 0)
+	{
+		pCity->changeFreeBonus(eRice, iChange);
+		pCity->updateCorporation();
+	}
+}
+
 void CvCity::doTurn()
 {
 	PROFILE("CvCity::doTurn()");
@@ -876,6 +911,7 @@ void CvCity::doTurn()
 	setCurrAirlift(0);
 
 	doWW2LandmassBonusUpgrade();
+	doWW2BankRice(this);
 
 	AI_doTurn();
 
@@ -8895,7 +8931,7 @@ void CvCity::updateCorporationBonus()
 		{
 			int iBonusProduced = GC.getCorporationInfo((CorporationTypes)iCorp).getBonusProduced();
 
-			if (NO_BONUS != iBonusProduced)
+			if (NO_BONUS != iBonusProduced && iCorp != getWW2RiceBank()) // the bank's rice goes to the network: doWW2BankRice
 			{
 				if (!GET_TEAM(getTeam()).isBonusObsolete((BonusTypes)iBonusProduced))
 				{
