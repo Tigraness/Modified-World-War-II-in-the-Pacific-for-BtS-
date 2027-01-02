@@ -21,9 +21,9 @@
 ## - a Binh Xuyen band near Saigon (until mid-1948, when the Binh Xuyen went over to the French);
 ## - three dated messages (DATED), each only if V-J Day came before its date: a date already past at V-J Day is skipped;
 ## - Lu Han's occupation (luHan): once, the turn after the civil war start (WW2Map1946.TAG_CHINAS) and the expulsion of neutrals, whatever the
-##   turn of V-J Day, Nationalist China's largest land stack moves next to Hue. It cannot walk home through French land without open borders,
-##   so after WW2_KMT_HUE_TURNS turns (10; 0 = off) what is left of it goes home to Nationalist China's nearest city. The cities stay French
-##   (the map of 1946 already gives France every city of Indochina).
+##   turn of V-J Day, Nationalist China's largest land stack moves next to Hue and walks home by itself: the open borders Nationalist China and
+##   France signed at the break with Vichy are kept (signed again if cancelled) until all of those units are back on Nationalist land
+##   (WW2_LU_HAN_OCCUPATION, 1 = on, 0 = off). The cities stay French (the map of 1946 already gives France every city of Indochina).
 ##
 ## History: the Viet Minh, the League for the Independence of Vietnam, was founded by Ho Chi Minh in 1941. Its guerrillas took
 ## power in Hanoi in the August Revolution of 1945; the French came back to Saigon in September 1945 and to Hanoi in March 1946,
@@ -79,7 +79,7 @@ KMT = 3
 TAG_CHINAS = "<WW2_CHINAS_1946=" # as in WW2Map1946: the civil war start
 TAG_EXPEL = "<WW2_NEUTRALS_OUT_1946=" # as in WW2Map1946: the foreign troops left China
 TAG_LU_HAN = "<WW2_LU_HAN=" # the turn Nationalist China's largest stack went to Hue
-TAG_LU_HAN_HOME = "<WW2_LU_HAN_HOME=" # the turn it went home
+TAG_LU_HAN_HOME = "<WW2_LU_HAN_HOME=" # the turn the last of it was home (or none was left)
 LU_HAN_MARK = "<WW2_LU_HAN>" # script data of the units that went
 LU_HAN_KEEP = 2 # a stack taken from a city leaves this many units behind
 
@@ -223,15 +223,15 @@ def bands(iTurn):
 
 def luHan(iTurn):
 	'''Lu Han's occupation of northern Indochina: once, the turn after the civil war start and the expulsion of neutrals, Nationalist
-	China's largest stack of land units that can move and fight goes next to Hue; WW2_KMT_HUE_TURNS turns later what is left of it goes
-	home. Cost: one pass over Nationalist China's units on those two turns, one script data lookup on the others.'''
-	iStay = gc.getDefineINT("WW2_KMT_HUE_TURNS")
-	if iStay <= 0:
+	China's largest stack of land units that can move and fight goes next to Hue. Its way home is its own: Nationalist China and France
+	keep the open borders they signed at the break with Vichy (WW2Vichy.breakFree), and until every unit of that stack is back on
+	Nationalist land they are signed again if either side cancelled them (Tigran, 2 Jan 2027: "Let them keep open borders they had since the war with
+	Japanese"). Cost: one script data lookup a turn; while the stack is away, one pass over Nationalist China's units a turn.'''
+	if gc.getDefineINT("WW2_LU_HAN_OCCUPATION") <= 0:
 		return
-	iGone = WW2Surrender.getTag(TAG_LU_HAN)
-	if iGone >= 0:
-		if iTurn >= iGone + iStay and WW2Surrender.getTag(TAG_LU_HAN_HOME) < 0:
-			luHanHome(iTurn)
+	if WW2Surrender.getTag(TAG_LU_HAN) >= 0:
+		if WW2Surrender.getTag(TAG_LU_HAN_HOME) < 0:
+			luHanWatch(iTurn)
 		return
 	iChinas = WW2Surrender.getTag(TAG_CHINAS)
 	iExpel = WW2Surrender.getTag(TAG_EXPEL)
@@ -275,8 +275,22 @@ def luHan(iTurn):
 	pFromPlot = gc.getMap().plot(tFrom[0], tFrom[1])
 	if pFromPlot.isCity():
 		szFrom = pFromPlot.getPlotCity().getName()
-	CvUtil.pyPrint("WW2 turn %d: Lu Han: %d Nationalist units from %s to %d,%d by Hue, home on turn %d" % (iTurn, len(lBest), szFrom, pTo.getX(), pTo.getY(), iTurn + iStay))
-	tellAll(localText.getText("TXT_KEY_WW2_LU_HAN", (len(lBest), iStay)), (pTo.getX(), pTo.getY()), "")
+	keepBorders()
+	CvUtil.pyPrint("WW2 turn %d: Lu Han: %d Nationalist units from %s to %d,%d by Hue; open borders with France %d" % (iTurn, len(lBest), szFrom, pTo.getX(), pTo.getY(), gc.getTeam(pKMT.getTeam()).isOpenBorders(gc.getPlayer(FRANCE).getTeam())))
+	tellAll(localText.getText("TXT_KEY_WW2_LU_HAN", (len(lBest), )), (pTo.getX(), pTo.getY()), "")
+
+def keepBorders():
+	'Nationalist China and France keep open borders (signed again if cancelled), while both are alive and at peace'
+	pKMT = gc.getPlayer(KMT)
+	pFrance = gc.getPlayer(FRANCE)
+	if not pKMT.isAlive() or not pFrance.isAlive():
+		return
+	pTeam = gc.getTeam(pKMT.getTeam())
+	iFranceTeam = pFrance.getTeam()
+	if pTeam.isAtWar(iFranceTeam) or pTeam.isOpenBorders(iFranceTeam):
+		return
+	pTeam.signOpenBorders(iFranceTeam)
+	CvUtil.pyPrint("WW2 turn %d: Lu Han: open borders between Nationalist China and France signed again: %d" % (gc.getGame().getGameTurn(), pTeam.isOpenBorders(iFranceTeam)))
 
 def hueTile():
 	'The nearest free land tile to Hue, one to three tiles away, on its landmass, French or nobody\'s, with no unit of another team'
@@ -300,30 +314,22 @@ def hueTile():
 					return pPlot
 	return None
 
-def luHanHome(iTurn):
-	'What is left of the stack goes to Nationalist China\'s nearest city'
-	WW2Surrender.setTag(TAG_LU_HAN_HOME, iTurn)
+def luHanWatch(iTurn):
+	'''Each turn while the stack is away: a marked unit back on Nationalist China's own land loses its mark; while any marked unit is
+	still away, the open borders with France stay. When none is left (home or dead) the watch ends for good (TAG_LU_HAN_HOME).'''
 	pKMT = gc.getPlayer(KMT)
-	lCities = []
-	(pCity, iter) = pKMT.firstCity(False)
-	while pCity:
-		lCities.append((pCity.getX(), pCity.getY()))
-		(pCity, iter) = pKMT.nextCity(iter, False)
-	lUnits = []
+	iLeft = 0
 	(pUnit, iter) = pKMT.firstUnit(False)
 	while pUnit:
 		if not pUnit.isDead() and pUnit.getScriptData().find(LU_HAN_MARK) != -1:
-			lUnits.append(pUnit)
+			if pUnit.plot().getOwner() != KMT:
+				iLeft += 1
+			else:
+				pUnit.setScriptData(pUnit.getScriptData().replace(LU_HAN_MARK, ""))
 		(pUnit, iter) = pKMT.nextUnit(iter, False)
-	iHome = 0
-	for pUnit in lUnits:
-		pUnit.setScriptData(pUnit.getScriptData().replace(LU_HAN_MARK, ""))
-		if pUnit.isCargo() or len(lCities) == 0:
-			continue
-		lNear = [(plotDistance(pUnit.getX(), pUnit.getY(), x, y), x, y) for (x, y) in lCities]
-		lNear.sort()
-		pUnit.setXY(lNear[0][1], lNear[0][2], False, True, False)
-		iHome += 1
-	CvUtil.pyPrint("WW2 turn %d: Lu Han: %d of %d Nationalist units went home" % (iTurn, iHome, len(lUnits)))
-	if iHome > 0:
-		tellAll(localText.getText("TXT_KEY_WW2_LU_HAN_HOME", (iHome, )), HUE, "")
+	if iLeft > 0 and pKMT.isAlive():
+		keepBorders()
+		return
+	WW2Surrender.setTag(TAG_LU_HAN_HOME, iTurn)
+	CvUtil.pyPrint("WW2 turn %d: Lu Han: the Nationalist army is home" % iTurn)
+	tellAll(localText.getText("TXT_KEY_WW2_LU_HAN_HOME", ()), HUE, "")

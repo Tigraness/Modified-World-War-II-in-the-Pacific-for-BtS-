@@ -94,7 +94,8 @@ build 37 saves made before still load (map changes need a new game).
 - PROMOTION_VIET_MINH (unearnable, gold star button): CvUnit::isNoCapture true for it, so bands never take a city. DLL f953d885.
 - His go on 3 of 4 ideas (17:31Z): Binh Xuyen band near Saigon (until T177), messages Haiphong T141 / Battle of Hanoi T143 / Elysee T196
   (only if V-J came first), Lu Han: the turn after TAG_CHINAS and TAG_EXPEL, KMT's largest land stack (a city keeps 2) -> free tile by Hue,
-  home to nearest KMT city after WW2_KMT_HUE_TURNS (10), tags WW2_LU_HAN / WW2_LU_HAN_HOME, unit mark <WW2_LU_HAN>. Parked: idea 4
+  walks home itself: KMT-France open borders (from the Vichy break) kept/re-signed until every marked unit is on KMT land
+  (his words 17:42Z; WW2_LU_HAN_OCCUPATION 1), tags WW2_LU_HAN / WW2_LU_HAN_HOME, unit mark <WW2_LU_HAN>. Parked: idea 4
   (Indonesia/Malaya bands, later with Independents on India's Pakistan border).
 - Untested in the game. First checks: a band appears a turn or two after V-J Day with a game that goes on (set WW2_VIET_MINH_CHANCE 100 to
   see one at once), its name and the message, that it cannot walk into an empty French city, "Viet Minh band" lines in PythonDbg.log.
