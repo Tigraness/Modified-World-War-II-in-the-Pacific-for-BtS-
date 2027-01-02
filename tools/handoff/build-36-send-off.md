@@ -3,7 +3,7 @@
 Build 36 is closed and frozen. Tigran, 1 Jan 2027: "This will be the last build 36 feature. Push everything, create send off note
 for Duet for cloud build 37 and wave goodbye for tonight."
 
-- Branch `build-36`. Top commit: this note's own commit, right after f82bb12f (the last commit with code). Start `build-37` from it.
+- Branch `build-36`. Top commit: this note's own commit, right after 64eb96d3 (the last commit with code). Start `build-37` from it.
 - DLL in the build: sha1 0bdec3ddc979780df14d1af9f05e9a944bc71c0e, 5681152 bytes, compiled on Tigran's PC (0 errors, 0 warnings).
 - **Older saves do not load. Every check below needs a new game** (new unit, building and company types).
 - Map: 198 cities (Papeete and Launceston are new). `main` was left alone.
@@ -17,12 +17,13 @@ Compiled, text and XML checks passed, installed on his PC on 1 Jan. None of this
 |---|---|---|
 | e8d90792 | Run Autorun choice 3 stops after its game | the window closes by itself and no second game starts |
 | e0e70d6b | Gift planes keep to the city's plane limit | PythonDbg.log "plane limit"; `import CvRandomEventInterface as P; P.ww2TestLendLease(3)`, choose the fighter: it lands in a city with room and the message names it; Phnom-Penh keeps its 8 planes on turn 23 |
-| 4d518f0d | Scoreboard by power, Axis and Allies bar | bar reads Axis (8), Allies (12) and is filled end to end; clicking a side walks through its cities; the bar hides with the interface; PythonErr.log empty |
+| 4d518f0d, 4e007681 | Scoreboard by power, Axis and Allies bar. 4e007681 moved CvMainInterface.py and CvTechChooser.py to Assets/Python/Screens: before it the game loaded the stock files, so nothing in our two files had ever run | Python console: `import CvMainInterface; print hasattr(CvMainInterface, "WW2ScoreBar")` and `import CvTechChooser; print hasattr(CvTechChooser, "WW2TechIcons")` both say True; also new on screen: radiation signs in the city screen, manpower flag on Encourage Emigration, rule icons on technology cards; bar reads Axis (8), Allies (12) and is filled end to end; clicking a side walks through its cities; the bar hides with the interface; PythonErr.log empty |
 | 9beceb2f | Free building window (Interventionism) closes, and waits out a revolt | take a city, wait out the resistance, pick a building: window closes, building is there |
 | bd3150ad | Great Vietnamese Famine; pay 4000 (Bengal) or 2000 (Vietnam) gold to avert a famine | human Britain from turn 54 with Japan in RANGOON and Mandalay, human Japan on turn 90: two choices, the second gray without the gold; PythonDbg.log "Vietnamese famine", and "health +" when it ends |
 | e01a9e6a | German raiders as disguised cruisers, HMAS Sydney, Landing Ship | Kormoran 40,18 and Sydney 41,17; odds about 76%; WW2_Raiders.log; a sunk computer raider comes back in TOKYO, a human one does not; Transport and Landing Ship have swapped looks |
 | a47e5848 | Tahiti (Papeete, Makatea), northern Tasmania, Sparrow Force | both cities work their sea resource; Commonwealth gets Makatea's phosphate; mines can be laid in Bass Strait; Koepang keeps Sparrow Force; Papeete turns French at Bright Moon |
-| 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; hover shows +0.50 gold and +0.25 commerce for each gold, rice and rubber; the eighth column fits in the corporation advisor; size of the building in Saigon |
+| 74ceb4c2 | Banque de l'Indochine, headquarters in Saigon | eight company symbols fit in the city screen; hover shows +0.50 gold and +0.25 commerce for each gold, rice and rubber; size of the building in Saigon |
+| 64eb96d3 | Corporation Advisor: eight companies, oldest first, with founding years | first column Vickers-Armstrongs 1828, last Minsheng 1925, nothing overlaps; pointing at a symbol names that company; the French executive Edouard Hentsch stands in Saigon from the start |
 | 708cea62 | Phosphate replaces Marble | farms need it (gray button with "Requires Phosphate" for Communist China); Granary asks for it, Monument asks for nothing |
 
 ## Earlier build 36 work nobody has confirmed in the game
