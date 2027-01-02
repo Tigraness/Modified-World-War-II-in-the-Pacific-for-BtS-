@@ -36,6 +36,7 @@ import WW2CityClaims # build 30: Forts and Radar Stations in a handed-over city'
 import WW2AirRoom # build 36: planes that a script gives or moves keep to the city's plane limit
 import WW2Fukkaku # build 35: the stronghold Fukkaku Garrisons come back when Japan can train them
 import WW2VietMinh # build 37: Viet Minh bands around French Indochina after V-J Day (flavor)
+import WW2Insurgency # build 37: the unrest of 1945-1949 by the Independents (after V-J Day), the Kashmir war
 	
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -723,6 +724,11 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 		self.ww2CheckCivilWar() # build 36: one China has no city left
 		try:
 			WW2VietMinh.beginTurn(iGameTurn) # build 37: the First Indochina War, flavor only (after V-J Day)
+		except:
+			import traceback
+			traceback.print_exc()
+		try:
+			WW2Insurgency.beginTurn(iGameTurn) # build 37: the unrest of 1945-1949, the Kashmir war (after V-J Day)
 		except:
 			import traceback
 			traceback.print_exc()
@@ -3757,6 +3763,12 @@ class CvWWIIEventManager(CvEventManager.CvEventManager, object):
 			traceback.print_exc()
 		if WW2Map1946.bSwapping: # build 36: the peace settlement is no capture, so no capture events
 			return
+		# Build 37: a city the Independents take gets two Garrison '44 with City Garrison I and II
+		try:
+			WW2Insurgency.cityAcquired(iPreviousOwner, iNewOwner, pCity, bConquest)
+		except:
+			import traceback
+			traceback.print_exc()
 		tPlot = (pCity.getX(), pCity.getY())
 		lTriggers = []
 		if tPlot == (70, 49):

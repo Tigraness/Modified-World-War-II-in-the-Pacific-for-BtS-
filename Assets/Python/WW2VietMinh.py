@@ -6,8 +6,8 @@
 ## Once the game goes on after V-J Day (the map of 1946 has been drawn, WW2Map1946.TAG_MAP1946), now and then a Viet Minh band,
 ## a barbarian Chinese Infantry '45 named after a real Viet Minh unit, appears in the jungle or the hills two or three tiles from a
 ## city of Indochina that France holds, most often near Hanoi (Tonkin was the Viet Minh's heartland). Every player gets a short
-## message. A band pillages and ambushes, but the Viet Minh promotion it carries keeps it out of cities (CvUnit::isNoCapture): it
-## can beat a garrison, but never walk in. A band that wanders more than WANDER tiles from every city of Indochina melts away, so
+## message. A band pillages and ambushes. Until the unrest of 1945-1949 was added (WW2Insurgency.py) the Viet Minh promotion kept it out
+## of cities; now, as every Independent, it may take one (Tigran, 2 Jan 2027: "allow them capturing cities"). A band that wanders more than WANDER tiles from every city of Indochina melts away, so
 ## the rest of the map never sees one.
 ##
 ## One random number a turn while the game is at war with Japan or before V-J Day: nothing else runs then. After V-J Day: one roll
@@ -40,7 +40,7 @@ localText = CyTranslator()
 FRANCE = 9
 TAG_MAP1946 = "<WW2_MAP_1946=" # as in WW2Map1946 (not imported here, so that this module stays light)
 UNIT = "UNIT_CHINESE_INFANTRY_3" # Chinese Infantry '45
-PROMOTION = "PROMOTION_VIET_MINH" # keeps the band out of cities (DLL), tells the player what it is
+PROMOTION = "PROMOTION_VIET_MINH" # marks the band and tells the player what it is
 PROMOTIONS = ("PROMOTION_COMBAT1", "PROMOTION_GUERILLA3", "PROMOTION_COMMANDO") # as the Chinese partisans
 WANDER = 6 # a band farther than this from every city below melts away
 

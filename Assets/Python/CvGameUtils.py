@@ -66,6 +66,10 @@ class CvGameUtils:
 	
 	def canRazeCity(self,argsList):
 		iRazingPlayer, pCity = argsList
+		# WWII in the Pacific+ (Tigranes, build 37): the Independents keep the cities they take (Tigran, 2 Jan 2027: "allow them
+		# capturing cities"). False here also skips the automatic razing of a size 1 city (CvPlayer::acquireCity asks this first).
+		if iRazingPlayer == gc.getBARBARIAN_PLAYER():
+			return False
 		return True
 	
 	def canDeclareWar(self,argsList):

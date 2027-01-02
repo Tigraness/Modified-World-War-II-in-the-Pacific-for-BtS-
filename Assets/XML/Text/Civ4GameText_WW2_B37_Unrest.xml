@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- WWII in the Pacific+ (Tigranes): build 37 text, the unrest of 1945-1949 (WW2Insurgency.py) and Mao's Infantry '45 -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INSURGENT</Tag>
+		<English>Insurgents</English>
+		<French>Insurgents</French>
+		<German>Insurgents</German>
+		<Italian>Insurgents</Italian>
+		<Spanish>Insurgents</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INSURGENT_HELP</Tag>
+		<English>[ICON_BULLET]An Independent band of the unrest after V-J Day (1945-1949); it cannot be earned[NEWLINE][ICON_BULLET]Its name tells which movement it fights for[NEWLINE][ICON_BULLET]May take a city: the city then gets two Garrison '44 with City Garrison I and II[NEWLINE][ICON_BULLET]Melts away if it wanders far from the cities of its movement</English>
+		<French>[ICON_BULLET]An Independent band of the unrest after V-J Day (1945-1949); it cannot be earned[NEWLINE][ICON_BULLET]Its name tells which movement it fights for[NEWLINE][ICON_BULLET]May take a city: the city then gets two Garrison '44 with City Garrison I and II[NEWLINE][ICON_BULLET]Melts away if it wanders far from the cities of its movement</French>
+		<German>[ICON_BULLET]An Independent band of the unrest after V-J Day (1945-1949); it cannot be earned[NEWLINE][ICON_BULLET]Its name tells which movement it fights for[NEWLINE][ICON_BULLET]May take a city: the city then gets two Garrison '44 with City Garrison I and II[NEWLINE][ICON_BULLET]Melts away if it wanders far from the cities of its movement</German>
+		<Italian>[ICON_BULLET]An Independent band of the unrest after V-J Day (1945-1949); it cannot be earned[NEWLINE][ICON_BULLET]Its name tells which movement it fights for[NEWLINE][ICON_BULLET]May take a city: the city then gets two Garrison '44 with City Garrison I and II[NEWLINE][ICON_BULLET]Melts away if it wanders far from the cities of its movement</Italian>
+		<Spanish>[ICON_BULLET]An Independent band of the unrest after V-J Day (1945-1949); it cannot be earned[NEWLINE][ICON_BULLET]Its name tells which movement it fights for[NEWLINE][ICON_BULLET]May take a city: the city then gets two Garrison '44 with City Garrison I and II[NEWLINE][ICON_BULLET]Melts away if it wanders far from the cities of its movement</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INSURGENT_PEDIA</Tag>
+		<English>[TAB]V-J Day did not bring peace to Asia. From 1945 to 1949 the old colonial order came apart, and the new states fought over what would replace it. In the game these wars are fought by the Independents: bands of Infantry '45 that rise near the cities where the fighting was, in the years it happened, more often where it was fiercer.[PARAGRAPH:2][COLOR_HIGHLIGHT_TEXT]Indonesia[COLOR_REVERT]: the Republic proclaimed on 17 August 1945 fought the British at Surabaya in November 1945 and the Dutch in two police actions (July 1947 and December 1948) before the Netherlands transferred sovereignty on 27 December 1949. Republican army units, the pemuda youth groups, the laskar militias, the Islamic Hizbullah and, from 1948, the Darul Islam of West Java all took up arms; in September 1948 the communists rose against the Republic itself at Madiun.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Malaya[COLOR_REVERT]: the killing of three British planters at Sungai Siput on 16 June 1948 began the Malayan Emergency, the Malayan Communist Party's jungle war, supplied by the Min Yuen, its network among the villages.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Burma[COLOR_REVERT]: within months of independence (4 January 1948) the Communist Party went underground (28 March 1948), followed by the White Band People's Volunteer Organisation in July 1948 and the Karen in January 1949, when fighting reached Insein on the edge of Rangoon; Karen and communist forces held Mandalay from March to April 1949. The Red Flag communists had been underground since 1946, the Mujahid of northern Arakan fought from 1947, and Kachin troops mutinied in February 1949.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]The Philippines[COLOR_REVERT]: the Hukbalahap, the wartime peasant guerrillas of Central Luzon, took up arms again in 1946 and grew toward their peak of 1950.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Korea[COLOR_REVERT]: the Autumn Uprising of 1946, the Jeju uprising of 3 April 1948 and the Yeosu-Suncheon rebellion of 19 October 1948, after which communist partisans held out in the Jirisan mountains.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]India[COLOR_REVERT]: the Great Calcutta Killings of August 1946 and the riots of Partition; the Telangana peasant revolt from July 1946; the Razakars of Hyderabad until Operation Polo in September 1948. In October 1947 tribal lashkars from the North-West Frontier invaded Kashmir, Pakistan's army followed in May 1948, and the war ended in the ceasefire of 1 January 1949; in the game it comes as a stack at the west edge of the map north of Delhi, not as partisans.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]China[COLOR_REVERT]: the East Turkestan Republic of the Ili rebellion in Xinjiang, and the February 28 Incident of 1947 on Formosa.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Laos and Cambodia[COLOR_REVERT]: the Lao Issara and the Khmer Issarak, beside the Viet Minh, who have their own promotion.[PARAGRAPH:2]Band names tell the movement, not the real units. A band that takes a city keeps it: the Independents never raze, and two Garrison '44 arrive to hold it.</English>
+		<French>[TAB]V-J Day did not bring peace to Asia. From 1945 to 1949 the old colonial order came apart, and the new states fought over what would replace it. In the game these wars are fought by the Independents: bands of Infantry '45 that rise near the cities where the fighting was, in the years it happened, more often where it was fiercer.[PARAGRAPH:2][COLOR_HIGHLIGHT_TEXT]Indonesia[COLOR_REVERT]: the Republic proclaimed on 17 August 1945 fought the British at Surabaya in November 1945 and the Dutch in two police actions (July 1947 and December 1948) before the Netherlands transferred sovereignty on 27 December 1949. Republican army units, the pemuda youth groups, the laskar militias, the Islamic Hizbullah and, from 1948, the Darul Islam of West Java all took up arms; in September 1948 the communists rose against the Republic itself at Madiun.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Malaya[COLOR_REVERT]: the killing of three British planters at Sungai Siput on 16 June 1948 began the Malayan Emergency, the Malayan Communist Party's jungle war, supplied by the Min Yuen, its network among the villages.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Burma[COLOR_REVERT]: within months of independence (4 January 1948) the Communist Party went underground (28 March 1948), followed by the White Band People's Volunteer Organisation in July 1948 and the Karen in January 1949, when fighting reached Insein on the edge of Rangoon; Karen and communist forces held Mandalay from March to April 1949. The Red Flag communists had been underground since 1946, the Mujahid of northern Arakan fought from 1947, and Kachin troops mutinied in February 1949.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]The Philippines[COLOR_REVERT]: the Hukbalahap, the wartime peasant guerrillas of Central Luzon, took up arms again in 1946 and grew toward their peak of 1950.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Korea[COLOR_REVERT]: the Autumn Uprising of 1946, the Jeju uprising of 3 April 1948 and the Yeosu-Suncheon rebellion of 19 October 1948, after which communist partisans held out in the Jirisan mountains.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]India[COLOR_REVERT]: the Great Calcutta Killings of August 1946 and the riots of Partition; the Telangana peasant revolt from July 1946; the Razakars of Hyderabad until Operation Polo in September 1948. In October 1947 tribal lashkars from the North-West Frontier invaded Kashmir, Pakistan's army followed in May 1948, and the war ended in the ceasefire of 1 January 1949; in the game it comes as a stack at the west edge of the map north of Delhi, not as partisans.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]China[COLOR_REVERT]: the East Turkestan Republic of the Ili rebellion in Xinjiang, and the February 28 Incident of 1947 on Formosa.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Laos and Cambodia[COLOR_REVERT]: the Lao Issara and the Khmer Issarak, beside the Viet Minh, who have their own promotion.[PARAGRAPH:2]Band names tell the movement, not the real units. A band that takes a city keeps it: the Independents never raze, and two Garrison '44 arrive to hold it.</French>
+		<German>[TAB]V-J Day did not bring peace to Asia. From 1945 to 1949 the old colonial order came apart, and the new states fought over what would replace it. In the game these wars are fought by the Independents: bands of Infantry '45 that rise near the cities where the fighting was, in the years it happened, more often where it was fiercer.[PARAGRAPH:2][COLOR_HIGHLIGHT_TEXT]Indonesia[COLOR_REVERT]: the Republic proclaimed on 17 August 1945 fought the British at Surabaya in November 1945 and the Dutch in two police actions (July 1947 and December 1948) before the Netherlands transferred sovereignty on 27 December 1949. Republican army units, the pemuda youth groups, the laskar militias, the Islamic Hizbullah and, from 1948, the Darul Islam of West Java all took up arms; in September 1948 the communists rose against the Republic itself at Madiun.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Malaya[COLOR_REVERT]: the killing of three British planters at Sungai Siput on 16 June 1948 began the Malayan Emergency, the Malayan Communist Party's jungle war, supplied by the Min Yuen, its network among the villages.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Burma[COLOR_REVERT]: within months of independence (4 January 1948) the Communist Party went underground (28 March 1948), followed by the White Band People's Volunteer Organisation in July 1948 and the Karen in January 1949, when fighting reached Insein on the edge of Rangoon; Karen and communist forces held Mandalay from March to April 1949. The Red Flag communists had been underground since 1946, the Mujahid of northern Arakan fought from 1947, and Kachin troops mutinied in February 1949.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]The Philippines[COLOR_REVERT]: the Hukbalahap, the wartime peasant guerrillas of Central Luzon, took up arms again in 1946 and grew toward their peak of 1950.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Korea[COLOR_REVERT]: the Autumn Uprising of 1946, the Jeju uprising of 3 April 1948 and the Yeosu-Suncheon rebellion of 19 October 1948, after which communist partisans held out in the Jirisan mountains.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]India[COLOR_REVERT]: the Great Calcutta Killings of August 1946 and the riots of Partition; the Telangana peasant revolt from July 1946; the Razakars of Hyderabad until Operation Polo in September 1948. In October 1947 tribal lashkars from the North-West Frontier invaded Kashmir, Pakistan's army followed in May 1948, and the war ended in the ceasefire of 1 January 1949; in the game it comes as a stack at the west edge of the map north of Delhi, not as partisans.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]China[COLOR_REVERT]: the East Turkestan Republic of the Ili rebellion in Xinjiang, and the February 28 Incident of 1947 on Formosa.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Laos and Cambodia[COLOR_REVERT]: the Lao Issara and the Khmer Issarak, beside the Viet Minh, who have their own promotion.[PARAGRAPH:2]Band names tell the movement, not the real units. A band that takes a city keeps it: the Independents never raze, and two Garrison '44 arrive to hold it.</German>
+		<Italian>[TAB]V-J Day did not bring peace to Asia. From 1945 to 1949 the old colonial order came apart, and the new states fought over what would replace it. In the game these wars are fought by the Independents: bands of Infantry '45 that rise near the cities where the fighting was, in the years it happened, more often where it was fiercer.[PARAGRAPH:2][COLOR_HIGHLIGHT_TEXT]Indonesia[COLOR_REVERT]: the Republic proclaimed on 17 August 1945 fought the British at Surabaya in November 1945 and the Dutch in two police actions (July 1947 and December 1948) before the Netherlands transferred sovereignty on 27 December 1949. Republican army units, the pemuda youth groups, the laskar militias, the Islamic Hizbullah and, from 1948, the Darul Islam of West Java all took up arms; in September 1948 the communists rose against the Republic itself at Madiun.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Malaya[COLOR_REVERT]: the killing of three British planters at Sungai Siput on 16 June 1948 began the Malayan Emergency, the Malayan Communist Party's jungle war, supplied by the Min Yuen, its network among the villages.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Burma[COLOR_REVERT]: within months of independence (4 January 1948) the Communist Party went underground (28 March 1948), followed by the White Band People's Volunteer Organisation in July 1948 and the Karen in January 1949, when fighting reached Insein on the edge of Rangoon; Karen and communist forces held Mandalay from March to April 1949. The Red Flag communists had been underground since 1946, the Mujahid of northern Arakan fought from 1947, and Kachin troops mutinied in February 1949.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]The Philippines[COLOR_REVERT]: the Hukbalahap, the wartime peasant guerrillas of Central Luzon, took up arms again in 1946 and grew toward their peak of 1950.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Korea[COLOR_REVERT]: the Autumn Uprising of 1946, the Jeju uprising of 3 April 1948 and the Yeosu-Suncheon rebellion of 19 October 1948, after which communist partisans held out in the Jirisan mountains.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]India[COLOR_REVERT]: the Great Calcutta Killings of August 1946 and the riots of Partition; the Telangana peasant revolt from July 1946; the Razakars of Hyderabad until Operation Polo in September 1948. In October 1947 tribal lashkars from the North-West Frontier invaded Kashmir, Pakistan's army followed in May 1948, and the war ended in the ceasefire of 1 January 1949; in the game it comes as a stack at the west edge of the map north of Delhi, not as partisans.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]China[COLOR_REVERT]: the East Turkestan Republic of the Ili rebellion in Xinjiang, and the February 28 Incident of 1947 on Formosa.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Laos and Cambodia[COLOR_REVERT]: the Lao Issara and the Khmer Issarak, beside the Viet Minh, who have their own promotion.[PARAGRAPH:2]Band names tell the movement, not the real units. A band that takes a city keeps it: the Independents never raze, and two Garrison '44 arrive to hold it.</Italian>
+		<Spanish>[TAB]V-J Day did not bring peace to Asia. From 1945 to 1949 the old colonial order came apart, and the new states fought over what would replace it. In the game these wars are fought by the Independents: bands of Infantry '45 that rise near the cities where the fighting was, in the years it happened, more often where it was fiercer.[PARAGRAPH:2][COLOR_HIGHLIGHT_TEXT]Indonesia[COLOR_REVERT]: the Republic proclaimed on 17 August 1945 fought the British at Surabaya in November 1945 and the Dutch in two police actions (July 1947 and December 1948) before the Netherlands transferred sovereignty on 27 December 1949. Republican army units, the pemuda youth groups, the laskar militias, the Islamic Hizbullah and, from 1948, the Darul Islam of West Java all took up arms; in September 1948 the communists rose against the Republic itself at Madiun.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Malaya[COLOR_REVERT]: the killing of three British planters at Sungai Siput on 16 June 1948 began the Malayan Emergency, the Malayan Communist Party's jungle war, supplied by the Min Yuen, its network among the villages.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Burma[COLOR_REVERT]: within months of independence (4 January 1948) the Communist Party went underground (28 March 1948), followed by the White Band People's Volunteer Organisation in July 1948 and the Karen in January 1949, when fighting reached Insein on the edge of Rangoon; Karen and communist forces held Mandalay from March to April 1949. The Red Flag communists had been underground since 1946, the Mujahid of northern Arakan fought from 1947, and Kachin troops mutinied in February 1949.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]The Philippines[COLOR_REVERT]: the Hukbalahap, the wartime peasant guerrillas of Central Luzon, took up arms again in 1946 and grew toward their peak of 1950.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Korea[COLOR_REVERT]: the Autumn Uprising of 1946, the Jeju uprising of 3 April 1948 and the Yeosu-Suncheon rebellion of 19 October 1948, after which communist partisans held out in the Jirisan mountains.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]India[COLOR_REVERT]: the Great Calcutta Killings of August 1946 and the riots of Partition; the Telangana peasant revolt from July 1946; the Razakars of Hyderabad until Operation Polo in September 1948. In October 1947 tribal lashkars from the North-West Frontier invaded Kashmir, Pakistan's army followed in May 1948, and the war ended in the ceasefire of 1 January 1949; in the game it comes as a stack at the west edge of the map north of Delhi, not as partisans.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]China[COLOR_REVERT]: the East Turkestan Republic of the Ili rebellion in Xinjiang, and the February 28 Incident of 1947 on Formosa.[PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Laos and Cambodia[COLOR_REVERT]: the Lao Issara and the Khmer Issarak, beside the Viet Minh, who have their own promotion.[PARAGRAPH:2]Band names tell the movement, not the real units. A band that takes a city keeps it: the Independents never raze, and two Garrison '44 arrive to hold it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_BAND</Tag>
+		<English>Unrest: %s1 take up arms near %s2.</English>
+		<French>Unrest: %s1 take up arms near %s2.</French>
+		<German>Unrest: %s1 take up arms near %s2.</German>
+		<Italian>Unrest: %s1 take up arms near %s2.</Italian>
+		<Spanish>Unrest: %s1 take up arms near %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_SOMEONE</Tag>
+		<English>Independent fighters</English>
+		<French>Independent fighters</French>
+		<German>Independent fighters</German>
+		<Italian>Independent fighters</Italian>
+		<Spanish>Independent fighters</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_CITY_TAKEN</Tag>
+		<English>%s1 take %s2 from the %s3 and hold it for the Independents.</English>
+		<French>%s1 take %s2 from the %s3 and hold it for the Independents.</French>
+		<German>%s1 take %s2 from the %s3 and hold it for the Independents.</German>
+		<Italian>%s1 take %s2 from the %s3 and hold it for the Independents.</Italian>
+		<Spanish>%s1 take %s2 from the %s3 and hold it for the Independents.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_KASHMIR</Tag>
+		<English>Kashmir, 22 October 1947: thousands of tribesmen from the North-West Frontier, led by Pakistani officers, cross into Kashmir with the Azad Kashmir irregulars. The Maharaja signs the Instrument of Accession, and India flies troops to Srinagar. The first India-Pakistan war has begun.</English>
+		<French>Kashmir, 22 October 1947: thousands of tribesmen from the North-West Frontier, led by Pakistani officers, cross into Kashmir with the Azad Kashmir irregulars. The Maharaja signs the Instrument of Accession, and India flies troops to Srinagar. The first India-Pakistan war has begun.</French>
+		<German>Kashmir, 22 October 1947: thousands of tribesmen from the North-West Frontier, led by Pakistani officers, cross into Kashmir with the Azad Kashmir irregulars. The Maharaja signs the Instrument of Accession, and India flies troops to Srinagar. The first India-Pakistan war has begun.</German>
+		<Italian>Kashmir, 22 October 1947: thousands of tribesmen from the North-West Frontier, led by Pakistani officers, cross into Kashmir with the Azad Kashmir irregulars. The Maharaja signs the Instrument of Accession, and India flies troops to Srinagar. The first India-Pakistan war has begun.</Italian>
+		<Spanish>Kashmir, 22 October 1947: thousands of tribesmen from the North-West Frontier, led by Pakistani officers, cross into Kashmir with the Azad Kashmir irregulars. The Maharaja signs the Instrument of Accession, and India flies troops to Srinagar. The first India-Pakistan war has begun.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_PAKISTAN_ARMY</Tag>
+		<English>Kashmir, May 1948: Pakistan's army enters the war openly to hold the front against the Indian offensive.</English>
+		<French>Kashmir, May 1948: Pakistan's army enters the war openly to hold the front against the Indian offensive.</French>
+		<German>Kashmir, May 1948: Pakistan's army enters the war openly to hold the front against the Indian offensive.</German>
+		<Italian>Kashmir, May 1948: Pakistan's army enters the war openly to hold the front against the Indian offensive.</Italian>
+		<Spanish>Kashmir, May 1948: Pakistan's army enters the war openly to hold the front against the Indian offensive.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_CEASEFIRE</Tag>
+		<English>Kashmir, 1 January 1949: a ceasefire arranged by the United Nations ends the first India-Pakistan war. The fighters outside the cities go home.</English>
+		<French>Kashmir, 1 January 1949: a ceasefire arranged by the United Nations ends the first India-Pakistan war. The fighters outside the cities go home.</French>
+		<German>Kashmir, 1 January 1949: a ceasefire arranged by the United Nations ends the first India-Pakistan war. The fighters outside the cities go home.</German>
+		<Italian>Kashmir, 1 January 1949: a ceasefire arranged by the United Nations ends the first India-Pakistan war. The fighters outside the cities go home.</Italian>
+		<Spanish>Kashmir, 1 January 1949: a ceasefire arranged by the United Nations ends the first India-Pakistan war. The fighters outside the cities go home.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_SURABAYA</Tag>
+		<English>Indonesia, 10 November 1945: British troops attack Surabaya after the death of Brigadier Mallaby. Three weeks of street fighting make the city the symbol of the Indonesian revolution.</English>
+		<French>Indonesia, 10 November 1945: British troops attack Surabaya after the death of Brigadier Mallaby. Three weeks of street fighting make the city the symbol of the Indonesian revolution.</French>
+		<German>Indonesia, 10 November 1945: British troops attack Surabaya after the death of Brigadier Mallaby. Three weeks of street fighting make the city the symbol of the Indonesian revolution.</German>
+		<Italian>Indonesia, 10 November 1945: British troops attack Surabaya after the death of Brigadier Mallaby. Three weeks of street fighting make the city the symbol of the Indonesian revolution.</Italian>
+		<Spanish>Indonesia, 10 November 1945: British troops attack Surabaya after the death of Brigadier Mallaby. Three weeks of street fighting make the city the symbol of the Indonesian revolution.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_XINJIANG</Tag>
+		<English>Xinjiang, 2 January 1946: the Eleven-Point Agreement brings a truce between the Nationalist government and the East Turkestan Republic of the Ili rebellion, which keeps its three northern districts.</English>
+		<French>Xinjiang, 2 January 1946: the Eleven-Point Agreement brings a truce between the Nationalist government and the East Turkestan Republic of the Ili rebellion, which keeps its three northern districts.</French>
+		<German>Xinjiang, 2 January 1946: the Eleven-Point Agreement brings a truce between the Nationalist government and the East Turkestan Republic of the Ili rebellion, which keeps its three northern districts.</German>
+		<Italian>Xinjiang, 2 January 1946: the Eleven-Point Agreement brings a truce between the Nationalist government and the East Turkestan Republic of the Ili rebellion, which keeps its three northern districts.</Italian>
+		<Spanish>Xinjiang, 2 January 1946: the Eleven-Point Agreement brings a truce between the Nationalist government and the East Turkestan Republic of the Ili rebellion, which keeps its three northern districts.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_LAOS</Tag>
+		<English>Laos, 24 April 1946: French troops retake Vientiane. The Lao Issara government flees across the Mekong to Thailand and fights on from there.</English>
+		<French>Laos, 24 April 1946: French troops retake Vientiane. The Lao Issara government flees across the Mekong to Thailand and fights on from there.</French>
+		<German>Laos, 24 April 1946: French troops retake Vientiane. The Lao Issara government flees across the Mekong to Thailand and fights on from there.</German>
+		<Italian>Laos, 24 April 1946: French troops retake Vientiane. The Lao Issara government flees across the Mekong to Thailand and fights on from there.</Italian>
+		<Spanish>Laos, 24 April 1946: French troops retake Vientiane. The Lao Issara government flees across the Mekong to Thailand and fights on from there.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_TELANGANA</Tag>
+		<English>Hyderabad, July 1946: the killing of a peasant leader in Telangana starts an armed communist revolt against the landlords and the Nizam's government.</English>
+		<French>Hyderabad, July 1946: the killing of a peasant leader in Telangana starts an armed communist revolt against the landlords and the Nizam's government.</French>
+		<German>Hyderabad, July 1946: the killing of a peasant leader in Telangana starts an armed communist revolt against the landlords and the Nizam's government.</German>
+		<Italian>Hyderabad, July 1946: the killing of a peasant leader in Telangana starts an armed communist revolt against the landlords and the Nizam's government.</Italian>
+		<Spanish>Hyderabad, July 1946: the killing of a peasant leader in Telangana starts an armed communist revolt against the landlords and the Nizam's government.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_CALCUTTA</Tag>
+		<English>Calcutta, 16 August 1946: Direct Action Day ends in days of communal killing. Thousands die in the Great Calcutta Killings, and the riots spread across Bengal and Bihar.</English>
+		<French>Calcutta, 16 August 1946: Direct Action Day ends in days of communal killing. Thousands die in the Great Calcutta Killings, and the riots spread across Bengal and Bihar.</French>
+		<German>Calcutta, 16 August 1946: Direct Action Day ends in days of communal killing. Thousands die in the Great Calcutta Killings, and the riots spread across Bengal and Bihar.</German>
+		<Italian>Calcutta, 16 August 1946: Direct Action Day ends in days of communal killing. Thousands die in the Great Calcutta Killings, and the riots spread across Bengal and Bihar.</Italian>
+		<Spanish>Calcutta, 16 August 1946: Direct Action Day ends in days of communal killing. Thousands die in the Great Calcutta Killings, and the riots spread across Bengal and Bihar.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_HUKS</Tag>
+		<English>Luzon, August 1946: after the killing of the peasant leader Juan Feleo, the Hukbalahap take up arms again in Central Luzon.</English>
+		<French>Luzon, August 1946: after the killing of the peasant leader Juan Feleo, the Hukbalahap take up arms again in Central Luzon.</French>
+		<German>Luzon, August 1946: after the killing of the peasant leader Juan Feleo, the Hukbalahap take up arms again in Central Luzon.</German>
+		<Italian>Luzon, August 1946: after the killing of the peasant leader Juan Feleo, the Hukbalahap take up arms again in Central Luzon.</Italian>
+		<Spanish>Luzon, August 1946: after the killing of the peasant leader Juan Feleo, the Hukbalahap take up arms again in Central Luzon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_DAEGU</Tag>
+		<English>Korea, 1 October 1946: a general strike in Daegu turns into the Autumn Uprising, which spreads through the American zone.</English>
+		<French>Korea, 1 October 1946: a general strike in Daegu turns into the Autumn Uprising, which spreads through the American zone.</French>
+		<German>Korea, 1 October 1946: a general strike in Daegu turns into the Autumn Uprising, which spreads through the American zone.</German>
+		<Italian>Korea, 1 October 1946: a general strike in Daegu turns into the Autumn Uprising, which spreads through the American zone.</Italian>
+		<Spanish>Korea, 1 October 1946: a general strike in Daegu turns into the Autumn Uprising, which spreads through the American zone.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_CELEBES</Tag>
+		<English>Indonesia, December 1946: Captain Raymond Westerling's special forces begin their counter-insurgency campaign in South Celebes, remembered for its summary executions.</English>
+		<French>Indonesia, December 1946: Captain Raymond Westerling's special forces begin their counter-insurgency campaign in South Celebes, remembered for its summary executions.</French>
+		<German>Indonesia, December 1946: Captain Raymond Westerling's special forces begin their counter-insurgency campaign in South Celebes, remembered for its summary executions.</German>
+		<Italian>Indonesia, December 1946: Captain Raymond Westerling's special forces begin their counter-insurgency campaign in South Celebes, remembered for its summary executions.</Italian>
+		<Spanish>Indonesia, December 1946: Captain Raymond Westerling's special forces begin their counter-insurgency campaign in South Celebes, remembered for its summary executions.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_FORMOSA</Tag>
+		<English>Formosa, 28 February 1947: a clash over contraband cigarettes in Taipei sets off an island-wide uprising against the Nationalist administration. Troops from the mainland put it down within weeks, and thousands are killed.</English>
+		<French>Formosa, 28 February 1947: a clash over contraband cigarettes in Taipei sets off an island-wide uprising against the Nationalist administration. Troops from the mainland put it down within weeks, and thousands are killed.</French>
+		<German>Formosa, 28 February 1947: a clash over contraband cigarettes in Taipei sets off an island-wide uprising against the Nationalist administration. Troops from the mainland put it down within weeks, and thousands are killed.</German>
+		<Italian>Formosa, 28 February 1947: a clash over contraband cigarettes in Taipei sets off an island-wide uprising against the Nationalist administration. Troops from the mainland put it down within weeks, and thousands are killed.</Italian>
+		<Spanish>Formosa, 28 February 1947: a clash over contraband cigarettes in Taipei sets off an island-wide uprising against the Nationalist administration. Troops from the mainland put it down within weeks, and thousands are killed.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_PRODUCT</Tag>
+		<English>Indonesia, 21 July 1947: the Dutch launch Operation Product, their first police action, and take the plantations and ports of Java and Sumatra from the Republic.</English>
+		<French>Indonesia, 21 July 1947: the Dutch launch Operation Product, their first police action, and take the plantations and ports of Java and Sumatra from the Republic.</French>
+		<German>Indonesia, 21 July 1947: the Dutch launch Operation Product, their first police action, and take the plantations and ports of Java and Sumatra from the Republic.</German>
+		<Italian>Indonesia, 21 July 1947: the Dutch launch Operation Product, their first police action, and take the plantations and ports of Java and Sumatra from the Republic.</Italian>
+		<Spanish>Indonesia, 21 July 1947: the Dutch launch Operation Product, their first police action, and take the plantations and ports of Java and Sumatra from the Republic.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_DELHI</Tag>
+		<English>Delhi, September 1947: the violence of Partition reaches the capital. Refugees pour in from the Punjab, and riots break out in the city.</English>
+		<French>Delhi, September 1947: the violence of Partition reaches the capital. Refugees pour in from the Punjab, and riots break out in the city.</French>
+		<German>Delhi, September 1947: the violence of Partition reaches the capital. Refugees pour in from the Punjab, and riots break out in the city.</German>
+		<Italian>Delhi, September 1947: the violence of Partition reaches the capital. Refugees pour in from the Punjab, and riots break out in the city.</Italian>
+		<Spanish>Delhi, September 1947: the violence of Partition reaches the capital. Refugees pour in from the Punjab, and riots break out in the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_BURMA</Tag>
+		<English>Burma, 28 March 1948: the Communist Party of Burma goes underground and takes up arms against the government in Rangoon.</English>
+		<French>Burma, 28 March 1948: the Communist Party of Burma goes underground and takes up arms against the government in Rangoon.</French>
+		<German>Burma, 28 March 1948: the Communist Party of Burma goes underground and takes up arms against the government in Rangoon.</German>
+		<Italian>Burma, 28 March 1948: the Communist Party of Burma goes underground and takes up arms against the government in Rangoon.</Italian>
+		<Spanish>Burma, 28 March 1948: the Communist Party of Burma goes underground and takes up arms against the government in Rangoon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_JEJU</Tag>
+		<English>Korea, 3 April 1948: communist guerrillas rise on Jeju island against the coming elections in the south. The suppression costs tens of thousands of lives.</English>
+		<French>Korea, 3 April 1948: communist guerrillas rise on Jeju island against the coming elections in the south. The suppression costs tens of thousands of lives.</French>
+		<German>Korea, 3 April 1948: communist guerrillas rise on Jeju island against the coming elections in the south. The suppression costs tens of thousands of lives.</German>
+		<Italian>Korea, 3 April 1948: communist guerrillas rise on Jeju island against the coming elections in the south. The suppression costs tens of thousands of lives.</Italian>
+		<Spanish>Korea, 3 April 1948: communist guerrillas rise on Jeju island against the coming elections in the south. The suppression costs tens of thousands of lives.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_MALAYA</Tag>
+		<English>Malaya, June 1948: communist guerrillas kill three British planters at Sungai Siput, and the government declares a state of emergency. The Malayan Emergency has begun.</English>
+		<French>Malaya, June 1948: communist guerrillas kill three British planters at Sungai Siput, and the government declares a state of emergency. The Malayan Emergency has begun.</French>
+		<German>Malaya, June 1948: communist guerrillas kill three British planters at Sungai Siput, and the government declares a state of emergency. The Malayan Emergency has begun.</German>
+		<Italian>Malaya, June 1948: communist guerrillas kill three British planters at Sungai Siput, and the government declares a state of emergency. The Malayan Emergency has begun.</Italian>
+		<Spanish>Malaya, June 1948: communist guerrillas kill three British planters at Sungai Siput, and the government declares a state of emergency. The Malayan Emergency has begun.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_POLO</Tag>
+		<English>Hyderabad, 13-18 September 1948: in Operation Polo the Indian Army takes Hyderabad in five days. The Razakars are disbanded and the Nizam accedes to India.</English>
+		<French>Hyderabad, 13-18 September 1948: in Operation Polo the Indian Army takes Hyderabad in five days. The Razakars are disbanded and the Nizam accedes to India.</French>
+		<German>Hyderabad, 13-18 September 1948: in Operation Polo the Indian Army takes Hyderabad in five days. The Razakars are disbanded and the Nizam accedes to India.</German>
+		<Italian>Hyderabad, 13-18 September 1948: in Operation Polo the Indian Army takes Hyderabad in five days. The Razakars are disbanded and the Nizam accedes to India.</Italian>
+		<Spanish>Hyderabad, 13-18 September 1948: in Operation Polo the Indian Army takes Hyderabad in five days. The Razakars are disbanded and the Nizam accedes to India.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_MADIUN</Tag>
+		<English>Indonesia, 18 September 1948: communists seize Madiun and proclaim a soviet government. Republican troops crush the rising within weeks.</English>
+		<French>Indonesia, 18 September 1948: communists seize Madiun and proclaim a soviet government. Republican troops crush the rising within weeks.</French>
+		<German>Indonesia, 18 September 1948: communists seize Madiun and proclaim a soviet government. Republican troops crush the rising within weeks.</German>
+		<Italian>Indonesia, 18 September 1948: communists seize Madiun and proclaim a soviet government. Republican troops crush the rising within weeks.</Italian>
+		<Spanish>Indonesia, 18 September 1948: communists seize Madiun and proclaim a soviet government. Republican troops crush the rising within weeks.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_YEOSU</Tag>
+		<English>Korea, 19 October 1948: an army regiment at Yeosu refuses to sail against the Jeju rebels and mutinies. The survivors take to the Jirisan mountains as partisans.</English>
+		<French>Korea, 19 October 1948: an army regiment at Yeosu refuses to sail against the Jeju rebels and mutinies. The survivors take to the Jirisan mountains as partisans.</French>
+		<German>Korea, 19 October 1948: an army regiment at Yeosu refuses to sail against the Jeju rebels and mutinies. The survivors take to the Jirisan mountains as partisans.</German>
+		<Italian>Korea, 19 October 1948: an army regiment at Yeosu refuses to sail against the Jeju rebels and mutinies. The survivors take to the Jirisan mountains as partisans.</Italian>
+		<Spanish>Korea, 19 October 1948: an army regiment at Yeosu refuses to sail against the Jeju rebels and mutinies. The survivors take to the Jirisan mountains as partisans.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_KRAAI</Tag>
+		<English>Indonesia, 19 December 1948: in Operation Kraai, the second police action, Dutch paratroopers take Yogyakarta and capture the Republic's leaders. The Republic's army answers with guerrilla war.</English>
+		<French>Indonesia, 19 December 1948: in Operation Kraai, the second police action, Dutch paratroopers take Yogyakarta and capture the Republic's leaders. The Republic's army answers with guerrilla war.</French>
+		<German>Indonesia, 19 December 1948: in Operation Kraai, the second police action, Dutch paratroopers take Yogyakarta and capture the Republic's leaders. The Republic's army answers with guerrilla war.</German>
+		<Italian>Indonesia, 19 December 1948: in Operation Kraai, the second police action, Dutch paratroopers take Yogyakarta and capture the Republic's leaders. The Republic's army answers with guerrilla war.</Italian>
+		<Spanish>Indonesia, 19 December 1948: in Operation Kraai, the second police action, Dutch paratroopers take Yogyakarta and capture the Republic's leaders. The Republic's army answers with guerrilla war.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_KAREN</Tag>
+		<English>Burma, 31 January 1949: the Karen rise against the government, and fighting reaches Insein on the edge of Rangoon.</English>
+		<French>Burma, 31 January 1949: the Karen rise against the government, and fighting reaches Insein on the edge of Rangoon.</French>
+		<German>Burma, 31 January 1949: the Karen rise against the government, and fighting reaches Insein on the edge of Rangoon.</German>
+		<Italian>Burma, 31 January 1949: the Karen rise against the government, and fighting reaches Insein on the edge of Rangoon.</Italian>
+		<Spanish>Burma, 31 January 1949: the Karen rise against the government, and fighting reaches Insein on the edge of Rangoon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_MANDALAY</Tag>
+		<English>Burma, 13 March 1949: Karen and communist rebels take Mandalay. The government holds little more than Rangoon.</English>
+		<French>Burma, 13 March 1949: Karen and communist rebels take Mandalay. The government holds little more than Rangoon.</French>
+		<German>Burma, 13 March 1949: Karen and communist rebels take Mandalay. The government holds little more than Rangoon.</German>
+		<Italian>Burma, 13 March 1949: Karen and communist rebels take Mandalay. The government holds little more than Rangoon.</Italian>
+		<Spanish>Burma, 13 March 1949: Karen and communist rebels take Mandalay. The government holds little more than Rangoon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_QUEZON</Tag>
+		<English>Luzon, 28 April 1949: Huk guerrillas ambush a convoy and kill Aurora Quezon, widow of the late president, and her daughter.</English>
+		<French>Luzon, 28 April 1949: Huk guerrillas ambush a convoy and kill Aurora Quezon, widow of the late president, and her daughter.</French>
+		<German>Luzon, 28 April 1949: Huk guerrillas ambush a convoy and kill Aurora Quezon, widow of the late president, and her daughter.</German>
+		<Italian>Luzon, 28 April 1949: Huk guerrillas ambush a convoy and kill Aurora Quezon, widow of the late president, and her daughter.</Italian>
+		<Spanish>Luzon, 28 April 1949: Huk guerrillas ambush a convoy and kill Aurora Quezon, widow of the late president, and her daughter.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_UNREST_HAGUE</Tag>
+		<English>The Hague, 2 November 1949: the Round Table Conference ends. The Netherlands agree to transfer sovereignty to the United States of Indonesia by the end of the year.</English>
+		<French>The Hague, 2 November 1949: the Round Table Conference ends. The Netherlands agree to transfer sovereignty to the United States of Indonesia by the end of the year.</French>
+		<German>The Hague, 2 November 1949: the Round Table Conference ends. The Netherlands agree to transfer sovereignty to the United States of Indonesia by the end of the year.</German>
+		<Italian>The Hague, 2 November 1949: the Round Table Conference ends. The Netherlands agree to transfer sovereignty to the United States of Indonesia by the end of the year.</Italian>
+		<Spanish>The Hague, 2 November 1949: the Round Table Conference ends. The Netherlands agree to transfer sovereignty to the United States of Indonesia by the end of the year.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WW2_MAO_INFANTRY_45</Tag>
+		<English>The Soviet gift left Communist China without the new rifles and tactics of 1945. Mao's arsenals and captured Japanese weapons make up for it: %d1 technologies, with Chinese Infantry '45.</English>
+		<French>The Soviet gift left Communist China without the new rifles and tactics of 1945. Mao's arsenals and captured Japanese weapons make up for it: %d1 technologies, with Chinese Infantry '45.</French>
+		<German>The Soviet gift left Communist China without the new rifles and tactics of 1945. Mao's arsenals and captured Japanese weapons make up for it: %d1 technologies, with Chinese Infantry '45.</German>
+		<Italian>The Soviet gift left Communist China without the new rifles and tactics of 1945. Mao's arsenals and captured Japanese weapons make up for it: %d1 technologies, with Chinese Infantry '45.</Italian>
+		<Spanish>The Soviet gift left Communist China without the new rifles and tactics of 1945. Mao's arsenals and captured Japanese weapons make up for it: %d1 technologies, with Chinese Infantry '45.</Spanish>
+	</TEXT>
+</Civ4GameText>
