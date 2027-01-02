@@ -740,6 +740,47 @@ def shareChinaTechs():
 	if iKMT + iPRC > 0:
 		tellAll(localText.getText("TXT_KEY_WW2_CHINA_TECHS", (iKMT, iPRC)), "AS2D_POSITIVE_DINK")
 	CvUtil.pyPrint("WW2 turn %d: techs after the war: America gives Nationalist China %d, the Soviets give Communist China %d" % (iTurn, iKMT, iPRC))
+	# Build 37 (Tigran, 2 Jan 2027: "give Mao his Infantry 45 tech (and techs leading to it) for free if Stalin didnt manage to research
+	# it by VJ day"): right after the gift, so only what the Soviets could not give
+	try:
+		maoInfantry45(iTurn)
+	except:
+		import traceback
+		traceback.print_exc()
+
+def techsLeadingTo(pTeam, iTech, lNeed):
+	'''Adds to lNeed the techs the team lacks to research iTech, prerequisites first, and iTech itself: every AND prerequisite, and of
+	the OR prerequisites none when one is known, else the first. Each tech is looked at once, so this ends (at most every tech).'''
+	if iTech < 0 or pTeam.isHasTech(iTech) or iTech in lNeed:
+		return
+	pInfo = gc.getTechInfo(iTech)
+	for i in range(gc.getNUM_AND_TECH_PREREQS()):
+		techsLeadingTo(pTeam, pInfo.getPrereqAndTechs(i), lNeed)
+	lOr = [pInfo.getPrereqOrTechs(i) for i in range(gc.getNUM_OR_TECH_PREREQS()) if pInfo.getPrereqOrTechs(i) >= 0]
+	bKnown = False
+	for iOr in lOr:
+		if pTeam.isHasTech(iOr) or iOr in lNeed:
+			bKnown = True
+	if not bKnown and len(lOr) > 0:
+		techsLeadingTo(pTeam, lOr[0], lNeed)
+	if iTech not in lNeed:
+		lNeed.append(iTech)
+
+def maoInfantry45(iTurn):
+	'Communist China gets the tech of Chinese Infantry \'45 and the techs leading to it, if the V-J Day gift did not bring them'
+	pMao = gc.getPlayer(PRC)
+	if not pMao.isAlive():
+		return
+	# Mao's own tech for the unit (WW2_MAO_INFANTRY_45_TECH, CvGameCoreUtils getWW2UnitPrereqTech), not the unit's XML one
+	iTech = getWW2UnitPrereqTech(gc.getInfoTypeForString("UNIT_CHINESE_INFANTRY_3"), pMao.getCivilizationType())
+	pTeam = gc.getTeam(pMao.getTeam())
+	lNeed = []
+	techsLeadingTo(pTeam, iTech, lNeed)
+	for i in lNeed:
+		pTeam.setHasTech(i, True, PRC, False, False)
+	CvUtil.pyPrint("WW2 turn %d: Mao's Infantry '45: %d techs given (%s)" % (iTurn, len(lNeed), ", ".join([gc.getTechInfo(i).getType() for i in lNeed])))
+	if len(lNeed) > 0:
+		tellAll(localText.getText("TXT_KEY_WW2_MAO_INFANTRY_45", (len(lNeed), )), "AS2D_POSITIVE_DINK")
 
 def returnCalcutta():
 	'''Build 36 (Tigran, 29 Dec 2026: "finally return CALCUTTA to India"): once, when Japan is defeated and the game already has
