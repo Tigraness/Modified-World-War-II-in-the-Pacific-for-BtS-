@@ -1743,14 +1743,17 @@
 	<!-- build 31 (Tigran, 22 Dec 2026: "even the odds"): from turn WW2_AI_MIDWAY_JAPAN_TROOPS_TURN until the AI Kido Butai sails for Midway
 	     from Truk, Tokyo's airlift flies Marines and infantry there until this many landing troops are there or aboard.
 	     More troops or an earlier turn helps Japan; 0 troops switches it off.
-	     Build 32 (Tigran: "needs to be 50-50"): 2, was 5, and it is also the most that board for Midway (0: no limit). -->
+	     Build 32 (Tigran: "needs to be 50-50"): 2, was 5, and it is also the most that board for Midway (0: no limit).
+	     Build 37 (Tigran, 2 Jan 2027: America should hold MIDWAY in about 60% of games): 3. With 2 (6000 strength) Japan took it in 0 of 16
+	     build 36 games: since build 35 MIDWAY meets the Kido Butai with 8 to 10 defenders (18378 strength in the 29 Dec game). Each troop needs its
+	     own transport (one troop each); the Kido Butai calls 5 (WW2_AI_KIDO_BUTAI_TRANSPORTS), Japan's cap of 16 is unchanged. -->
 	<Define>
 		<DefineName>WW2_AI_MIDWAY_JAPAN_TROOPS_TURN</DefineName>
 		<iDefineIntVal>28</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>WW2_AI_MIDWAY_JAPAN_TROOPS</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
+		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
 	<!-- build 31 (Tigran, 22 Dec 2026: "USA must act on intelligence and reinforce the island with airlift if Magic event fires early"):
 	     when the Magic event (turns 27-33) comes by turn WW2_AI_MIDWAY_MAGIC_TURN, the AI US flies units of at least
