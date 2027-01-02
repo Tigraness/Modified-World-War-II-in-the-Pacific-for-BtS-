@@ -4980,6 +4980,12 @@ bool CvUnit::canAirlift(const CvPlot* pPlot) const
 		return false;
 	}
 
+	// build 37 patches (Tigran: "limit airlifts one per human team even if they own 2 air transports"): see CvTeam::isWW2HumanAirliftUsed
+	if (isHuman() && GET_TEAM(getTeam()).isWW2HumanAirliftUsed())
+	{
+		return false;
+	}
+
 	return true;
 }
 
@@ -5084,6 +5090,10 @@ bool CvUnit::airlift(int iX, int iY)
 	FAssert(pCity != pTargetCity);
 
 	pCity->changeCurrAirlift(1);
+	if (isHuman())
+	{
+		GET_TEAM(getTeam()).setWW2HumanAirliftUsed(); // build 37 patches: the team's one airlift of this turn
+	}
 	if (pTargetCity->getMaxAirlift() == 0)
 	{
 		pTargetCity->setAirliftTargeted(true);

@@ -241,6 +241,8 @@ public:
 	int getProjectCount(ProjectTypes eIndex) const;														// Exposed to Python
 	bool isWW2NukesAllowed() const; // WW2 build 30: this team built a project that allows nukes (Atomic Bomb Test)
 	int getWW2FrozenWarWeariness() const; // WW2 build 37: Nationalist China's war weariness from the war with Japan, frozen at the peace; exposed to Python
+	bool isWW2HumanAirliftUsed() const; // WW2 build 37 patches: a human player of this team has airlifted a unit this game turn (WW2_HUMAN_TEAM_AIRLIFTS)
+	void setWW2HumanAirliftUsed(); // WW2 build 37 patches: marks this game turn's airlift as used
 	bool isWW2CivTeam(const char* szCivilization) const; // WW2 build 37: the team's leader is of this civilization (CIVILIZATION_...)
 	void doWW2PeaceWithJapan(TeamTypes eOther); // WW2 build 37: war weariness when this team (Japan's) and eOther make peace
 	void doWW2FreedVassalPeace(TeamTypes eOldMaster); // WW2 build 37: a vassal that breaks free makes peace with everyone
@@ -397,6 +399,7 @@ protected:
 	int m_iRiverTradeCount;
 	int m_iEspionagePointsEver;
 	int m_iWW2FrozenWarWeariness; // WW2 build 37: see getWW2FrozenWarWeariness. Saved (version 1).
+	int m_iWW2HumanAirliftTurn; // WW2 build 37 patches: game turn of the last airlift by a human player of this team, -1 none. Saved (version 2).
 
 	bool m_bMapCentering;
 	bool m_bCapitulated;

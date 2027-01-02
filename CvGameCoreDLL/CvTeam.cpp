@@ -174,6 +174,7 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 	m_iRiverTradeCount = 0;
 	m_iEspionagePointsEver = 0;
 	m_iWW2FrozenWarWeariness = 0; // build 37
+	m_iWW2HumanAirliftTurn = -1; // build 37 patches
 
 	m_bMapCentering = false;
 	m_bCapitulated = false;
@@ -985,6 +986,20 @@ void CvTeam::updateCommerce()
 int CvTeam::getWW2FrozenWarWeariness() const
 {
 	return m_iWW2FrozenWarWeariness;
+}
+
+// WWII in the Pacific+ (Tigranes, build 37 patches; Tigran, 2 Jan 2027: "Can you limit airlifts one per human team even if they own 2
+// air transports now?"): the human players of a team share one airlift a game turn, however many Air Transports they own. The
+// computer players keep one airlift a turn for each Air Transport. The turn is kept in the save, so a PBEM player who loads the
+// turn after a teammate sees it used. Cost: one compare per airlift test of a human unit.
+bool CvTeam::isWW2HumanAirliftUsed() const
+{
+	return GC.getDefineINT("WW2_HUMAN_TEAM_AIRLIFTS") > 0 && m_iWW2HumanAirliftTurn == GC.getGameINLINE().getGameTurn();
+}
+
+void CvTeam::setWW2HumanAirliftUsed()
+{
+	m_iWW2HumanAirliftTurn = GC.getGameINLINE().getGameTurn();
 }
 
 // the team's leader is of this civilization. Players keep their civilization all game (Japan under MacArthur too, and a
@@ -6297,6 +6312,12 @@ void CvTeam::read(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iWW2FrozenWarWeariness);
 	}
+	// build 37 patches, version 2: the game turn of the human team's last airlift
+	m_iWW2HumanAirliftTurn = -1;
+	if (uiFlag >= 2)
+	{
+		pStream->Read(&m_iWW2HumanAirliftTurn);
+	}
 }
 
 
@@ -6304,7 +6325,7 @@ void CvTeam::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 1;	// WWII in the Pacific+ (build 37): 1 adds the frozen war weariness at the end
+	uint uiFlag = 2;	// WWII in the Pacific+ (build 37): 1 adds the frozen war weariness at the end, 2 the human team's airlift turn
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iNumMembers);
@@ -6391,6 +6412,7 @@ void CvTeam::write(FDataStreamBase* pStream)
 	}
 
 	pStream->Write(m_iWW2FrozenWarWeariness);	// build 37, version 1
+	pStream->Write(m_iWW2HumanAirliftTurn);	// build 37 patches, version 2
 }
 
 // CACHE: cache frequently used values

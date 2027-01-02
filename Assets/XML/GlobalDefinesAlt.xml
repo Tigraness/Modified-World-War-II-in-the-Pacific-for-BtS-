@@ -722,6 +722,11 @@
 		<DefineName>WW2_AI_US_MIDWAY_FIRST</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<!-- build 37 patches (Tigran, 2 Jan 2027: "Can you limit airlifts one per human team even if they own 2 air transports now?"): 1 = the human players of a team share one airlift a game turn, whatever the number of Air Transports; computer players keep one a turn for each Air Transport; 0 = off. -->
+	<Define>
+		<DefineName>WW2_HUMAN_TEAM_AIRLIFTS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 	<!-- build 21: the AI US airlifts landing troops (attack, city attack, counter, artillery) to its front port, where its transports gather, until that port holds this many of them. -->
 	<Define>
 		<DefineName>WW2_AI_AIRLIFT_FRONT_CAP</DefineName>
